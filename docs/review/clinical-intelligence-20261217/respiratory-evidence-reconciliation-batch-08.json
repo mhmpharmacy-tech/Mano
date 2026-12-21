@@ -1,0 +1,884 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "aeb7dee77f0e404613a87572247749e0fb34a74c",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "Source observations are research leads, not product-specific efficacy, authorization, validated age or composition. Existing catalog and holds remain authoritative. Indexed retailer reports may be inaccurate. No runtime import, dose recommendation or public content approval. Do not use numeric retailer instructions. No patients activated.",
+  "sourceRegister": {
+    "NICE": {
+      "url": "https://www.nice.org.uk/guidance/ng120/chapter/recommendations",
+      "access": "indexed recommendations",
+      "accessDate": "2026-12-17"
+    },
+    "IVY": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33523253/",
+      "access": "indexed systematic review abstract, 2021",
+      "accessDate": "2026-12-17"
+    },
+    "PEL": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835051/",
+      "access": "review abstract, 2013",
+      "accessDate": "2026-12-17"
+    },
+    "PEL17": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28610802/",
+      "access": "indexed abstract, 2017",
+      "accessDate": "2026-12-17"
+    },
+    "HONEY": {
+      "url": "https://www.cochrane.org/evidence/CD007094_honey-acute-cough-children",
+      "access": "direct Cochrane summary and abstract, 2018",
+      "accessDate": "2026-12-17"
+    },
+    "RECENT": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42839197/",
+      "access": "indexed abstract, 2026; full appraisal pending",
+      "accessDate": "2026-12-17"
+    },
+    "EMAIVY": {
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+      "access": "indexed EMA summary",
+      "accessDate": "2026-12-17"
+    },
+    "EMAEUC": {
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/eucalypti-aetheroleum",
+      "access": "EMA summary excerpt",
+      "accessDate": "2026-12-17"
+    },
+    "FDA": {
+      "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+      "access": "FDA page excerpt",
+      "accessDate": "2026-12-17"
+    },
+    "FDA26": {
+      "url": "https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids",
+      "access": "indexed current FDA guidance",
+      "accessDate": "2026-12-17"
+    },
+    "PEL_K": {
+      "url": "https://asamdaroo.com/product/pars-gita-darou-pelargin-kids-syrup-120-ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "PEL_K2": {
+      "url": "https://darunex.com/product/pelargin-kids-syrup/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "PEL_D": {
+      "url": "https://medicib.com/product/2207/قطره-سرماخوردگی-و-ضد-سرفه-پلارژین",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "PED": {
+      "url": "https://www.pediabest.com/cough/",
+      "access": "direct manufacturer HTML lines 44–97",
+      "accessDate": "2026-12-17"
+    },
+    "PED_R": {
+      "url": "https://darunet.com/product/کاف-پدیابست/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "PED_R2": {
+      "url": "https://www.davacenter.com/product/pedia-best-cough-syrup-150-ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "ZING": {
+      "url": "https://ebneyamin.ir/Store/artiman-zingavish-syrup-120-ml/",
+      "access": "indexed retailer; no quantitative label",
+      "accessDate": "2026-12-17"
+    },
+    "TUS": {
+      "url": "https://darunet.com/product/شربت-توسیان-اطفال-گل-دارو/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "BRON": {
+      "url": "https://ebneyamin.ir/Store/tolidaru-broncho-t-d-syrup-120-ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "ASMA": {
+      "url": "https://darunex.com/product/vitabiotics-asmavit-syrup/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "BB28": {
+      "url": "https://rx1.ir/product/پماد-ب-ب-کلد-گل-دارو/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "BB30": {
+      "url": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+      "access": "indexed category listing, 30 g",
+      "accessDate": "2026-12-17"
+    },
+    "IVORA": {
+      "url": "https://asamdaroo.com/product/ahura-darou-ivora-kids-cough-syrup-60-ml/",
+      "access": "indexed retailer; does not establish current authorization",
+      "accessDate": "2026-12-17"
+    },
+    "DINEH": {
+      "url": "https://ebneyamin.ir/Store/شربت-سرفه-گیاهی-اطفال-پدی-کاف-دینه-60-میل/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "DINEH2": {
+      "url": "https://asamdaroo.com/product/dineh-pedi-cough-herbal-pediatric-cough-syrup-60-ml/",
+      "access": "indexed retailer; differing narrative",
+      "accessDate": "2026-12-17"
+    },
+    "RESPO": {
+      "url": "https://darunex.com/product/respovit-vitan-syrup/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "RESPO2": {
+      "url": "https://asamdaroo.com/product/vitane-respovit-oral-liquid-200-ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "PROS_C": {
+      "url": "https://mer30daru.com/product/115833/behestan-behdasht-prospan-cough-syrup/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "PROS_M": {
+      "url": "https://ebneyamin.ir/Store/behestan-behdasht-prospan-liquid-100-ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "CO": {
+      "url": "https://ebneyamin.ir/Store/co-night-syrup-aras-60ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "ART": {
+      "url": "https://baladdaroo.com/product/salamat-gostar-artiman-avishan-syrup/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "ART2": {
+      "url": "https://www.davacenter.com/product/avishan-s-g-artiman-syrup-avishanhoney-120ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "IC": {
+      "url": "https://ebneyamin.ir/Store/شربت-آی-کاف-کودکان-60-میلی-لیتر/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "AVI": {
+      "url": "https://asamdaroo.com/product/dineh-avipect-syrup-120-ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "PL": {
+      "url": "https://baladdaroo.com/product/behshad-peliom-syrup/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "PLP": {
+      "url": "https://asamdaroo.com/product/behshad-darou-syrup-peliom-plus-120-ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "PLP2": {
+      "url": "https://darunet.com/product/شربت-پلیوم-پلاس-بهشاد-دارو/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "TH120": {
+      "url": "https://www.davacenter.com/product/iran-thymex-syrup-120ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "TH140": {
+      "url": "https://asamdaroo.com/product/iran-darouk-thymex-140-ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "THP": {
+      "url": "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "THP2": {
+      "url": "https://ebneyamin.ir/Store/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/",
+      "access": "indexed retailer; conflicting description",
+      "accessDate": "2026-12-17"
+    }
+  },
+  "claims": [
+    {
+      "id": "IVY21",
+      "sources": [
+        "IVY",
+        "EMAIVY"
+      ],
+      "fa": "مرور ۲۰۲۱ شامل ۶ RCT، یک مطالعه کنترل‌شده و چهار مشاهده‌ای، اهمیت بالینی اثر عشقه را محدود دانست. EMA زیر دو سال منع مصرف دارد؛ نه تایید هر برند یا ترکیب."
+    },
+    {
+      "id": "PEL13_17",
+      "sources": [
+        "PEL",
+        "PEL17",
+        "NICE"
+      ],
+      "fa": "کاکرین ۲۰۱۳ در سه مطالعه کودکان با برونشیت حاد (۸۱۹ کودک) شواهد کم‌کیفیت و ناهمگنی برحسب آماده‌سازی گزارش کرد؛ مرور ۲۰۱۷ سیگنال اثربخشی گزارش کرد. NICE برای خودمراقبتی سرفه حاد پلارگونیوم را در ۱۲ سال به بالا با شواهد محدود ذکر می‌کند؛ به شیرخوار یا تمام عصاره‌ها تعمیم نشود."
+    },
+    {
+      "id": "HONEY18",
+      "sources": [
+        "HONEY",
+        "NICE"
+      ],
+      "fa": "کاکرین ۲۰۱۸، ۶ RCT و ۸۹۹ کودک ۱۲ ماه تا ۱۸ سال؛ کاهش کوتاه‌مدت فراوانی سرفه در قیاس با عدم درمان با MD −1.05 (95% CI −1.48 تا −0.62) در مقیاس ۷ امتیازی، دو مطالعه و ۱۵۴ کودک، قطعیت متوسط. بیشتر مطالعات کوتاه بودند. زیر ۱۲ ماه عسل ممنوع؛ شواهد عسل به شربت چندترکیبی منتقل نشود."
+    },
+    {
+      "id": "EUC",
+      "sources": [
+        "EMAEUC"
+      ],
+      "fa": "EMA روغن اکالیپتوس را در کودک زیر ۳۰ ماه و سابقه تشنج منع می‌کند؛ نتیجه مختص آماده‌سازی‌های تک‌نگار است و تایید پماد ایرانی نیست."
+    },
+    {
+      "id": "OTC",
+      "sources": [
+        "FDA",
+        "FDA26"
+      ],
+      "fa": "FDA مصرف داروهای OTC سرفه و سرماخوردگی را در زیر دو سال توصیه نمی‌کند؛ برچسب داوطلبانه آمریکا زیر چهار سال را منع می‌کند. همپوشانی مواد فعال و وسیله مدرج بررسی شوند. این راهنما مجوز سن برای گیاهان ایران نیست."
+    },
+    {
+      "id": "REVIEW26",
+      "sources": [
+        "RECENT"
+      ],
+      "fa": "مرور مرورهای نظام‌مند ۲۰۲۶ سیگنال‌هایی از سود برخی گیاهان گزارش کرده اما به کارآزمایی‌های بزرگ و باکیفیت برای تأیید سود و ایمنی نیاز دارد. چکیده ایندکس‌شده بررسی شد، نه متن کامل؛ نتیجه اختصاصی کودک یا برند استنتاج نشود."
+    },
+    {
+      "id": "TRIAGE",
+      "sources": [
+        "FDA",
+        "NICE"
+      ],
+      "fa": "سرفه همراه دشواری تنفس، کبودی، بدحالی شدید یا کم‌آبی به ارزیابی فوری نیاز دارد. سرفه حاد معمولاً خودمحدودشونده است؛ هیچ شربت یا مکمل نباید مراجعه لازم یا درمان آسم/عفونت را به تأخیر بیندازد."
+    }
+  ],
+  "rows": [
+    {
+      "key": "family:pelargin-kids",
+      "name": "شربت پلارژین کیدز ۱۲۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "عصاره ریشه پلارگونیوم + عسل",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "pelargonium-honey-syrup-review"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "PEL_K",
+          "PEL_K2",
+          "PEL"
+        ],
+        "status": "SOURCE_RECONCILIATION",
+        "fa": "گزارش شربت ۱۲۰ میلی‌لیتر؛ فروشنده ادعای مصرف از یک سال و عدم عارضه دارد. وجود عسل طبق رجیستری، نوع عصاره، سن و برچسب باید تأیید شوند؛ ادعای عدم عارضه یا درمان عفونت از شواهد نتیجه نمی‌شود."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:pediabest-cough",
+      "name": "شربت کاف پدیابست",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_cough_herbal_and_cold"
+      ],
+      "observation": {
+        "sources": [
+          "PED",
+          "PED_R",
+          "PED_R2",
+          "EMAIVY"
+        ],
+        "status": "P0_AGE_VARIANT_CONFLICT",
+        "fa": "صفحه رسمی ۱۵۰ mL، طعم گیلاس و نشان +۲ سال دارد، اما متن همان صفحه از یک سال ذکر می‌کند؛ فروشندگان ایران طعم لیمو، عسل، عشقه، C و زینک و یک منبع سن بالای سه سال گزارش کرده‌اند. فرمول و سن نسخه ایران از صفحه جهانی استنتاج نشود. دستور فروشگاهی مبنای دوز نیست."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:zingavish-artiman",
+      "name": "شربت زینگاویش ۱۲۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_cough_herbal_and_cold"
+      ],
+      "observation": {
+        "sources": [
+          "ZING"
+        ],
+        "status": "CATEGORY_REVIEW",
+        "fa": "یک فروشنده زینک همراه آویشن، بابونه، رازیانه و زنجبیل و کاربری تقویتی را ذکر کرده است؛ ترکیب و رده درمانی نامطمئن‌اند. مقدار المنتال و گونه/بخش گیاه از برچسب تأیید شود؛ ادعای ضدسرفه یا رشد خودکار نباشد."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:tussiyan-kids-goldaru",
+      "name": "شربت توسیان اطفال ۶۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_cough_herbal_and_cold"
+      ],
+      "observation": {
+        "sources": [
+          "TUS"
+        ],
+        "status": "RETAIL_LEAD",
+        "fa": "آویشن و نشانگرهای تیمول/کارواکرول در شرح فروشنده؛ گونه، نسبت عصاره و سن روی بسته تأیید نشده. تیمول معادل جرم عصاره نیست؛ توسیان اطفال با نسخه بزرگسال یا دیاتوسین یکی نیست."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bronchotidi-toliddaru",
+      "name": "شربت برونکوتیدی ۱۲۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_cough_herbal_and_cold"
+      ],
+      "observation": {
+        "sources": [
+          "BRON"
+        ],
+        "status": "SPECIES_BOUNDARY",
+        "fa": "آویشن شیرازی Zataria multiflora گزارش شده؛ شواهد Thymus vulgaris به این گونه منتقل نشود. ادعای درمان سیاه‌سرفه یا برونکواسپاسم به جای درمان استاندارد پذیرفته نشود."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:pelargin-drops",
+      "name": "قطره پلارژین ۳۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_cough_herbal_and_cold"
+      ],
+      "observation": {
+        "sources": [
+          "PEL_D",
+          "PEL",
+          "NICE"
+        ],
+        "status": "P0_AGE_DENOMINATOR",
+        "fa": "فروشنده ۱۳۶٫۵ mg عصاره استاندارد بدون مخرج روشن در نتیجه جستجو و دستور مصرف برای شیرخوار را ذکر می‌کند. هویت و مخرج، نسبت استخراج و مجوز سن جاری تأیید نشده؛ از توصیه به شیرخوار و انتقال دوز شربت جلوگیری شود. ادعای بدون الکل مستقل بررسی شود."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:asmavit-vitabiotics",
+      "name": "سوسپانسیون آسماویت ۲۰۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_cough_herbal_and_cold"
+      ],
+      "observation": {
+        "sources": [
+          "ASMA"
+        ],
+        "status": "CATEGORY_REVIEW",
+        "fa": "فروشنده مولتی‌ویتامین/مینرال، لیزین و بیوفلاونوئید گزارش می‌کند. عنوان آسماویت به معنی داروی آسم یا ضدسرفه نیست؛ مقدار A/D/آهن/زینک و هویت شرکت بررسی شوند. دسته‌بندی موجود تا تأیید مستقل تغییر نکند."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bb-cold-goldaru",
+      "name": "پماد ب ب کلد ۳۰ گرم",
+      "reportedIdentity": {
+        "active": null,
+        "form": "پماد",
+        "strength": null,
+        "pack": "30 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_topical_menthol_camphor_balm"
+      ],
+      "observation": {
+        "sources": [
+          "BB28",
+          "BB30",
+          "EMAEUC"
+        ],
+        "status": "P0_ROUTE_AGE_PACK",
+        "fa": "فروشنده بسته ۲۸ گرم و منتول، سینئول و تیمول، فروشگاه دیگر ۳۰ گرم گزارش می‌کند. روغن اکالیپتوس در EMA زیر ۳۰ ماه منع دارد؛ این حد، تأیید محصول ترکیبی نیست. مسیر موضعی از خوراکی جدا؛ بلع و تماس نزدیک صورت شیرخوار در مسیر توصیه خودکار مسدود بماند."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:ivoramy-kids-ahura",
+      "name": "شربت آیورامی کودکان ۶۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "عصاره خشک برگ عشقه",
+        "form": "شربت",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "ivy-dry-extract-reported-syrup-review"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "IVORA",
+          "EMAIVY"
+        ],
+        "status": "P0_AUTHORIZATION_PENDING",
+        "fa": "عشقه در شربت ۶۰ mL گزارش شده؛ وجود صفحه فروش اثبات رفع فراخوان/مجوز جاری نیست. سابقه و محدودیت موجود حفظ؛ هیچ اعلام وضعیت فعلی فراخوان بدون منبع رسمی انجام نشود. ادعای بی‌عارضه مردود."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:pedi-cough-dineh",
+      "name": "شربت پدی کاف ۶۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "عصاره آویشن + عشقه + ختمی",
+        "form": "شربت",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "thyme-ivy-marshmallow-syrup-review"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "DINEH",
+          "DINEH2",
+          "EMAIVY"
+        ],
+        "status": "COMPOSITION_NARRATIVE_CONFLICT",
+        "fa": "عشقه، آویشن و گل/ریشه ختمی در یک منبع؛ منبع دیگر میخک نیز در شرح دارد. هویت گونه، بخش گیاه، مواد جانبی و ترکیب رسمی تأیید شود. شواهد منفرد عشقه یا ختمی اثربخشی این ترکیب را ثابت نمی‌کند."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:respovit-vitane",
+      "name": "شربت رسپوویت ۲۰۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_cough_herbal_and_cold"
+      ],
+      "observation": {
+        "sources": [
+          "RESPO",
+          "RESPO2"
+        ],
+        "status": "CATEGORY_REVIEW",
+        "fa": "فروشنده ریزمغذی، عشقه و بیوفلاونوئید گزارش می‌کند؛ گزارش دوم بیشتر بر ریزمغذی‌ها متمرکز است. وجود و مقدار عشقه و سن مجاز بررسی شود؛ مکمل جایگزین داروی کنترل آسم یا درمان عفونت نیست."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:behestan-prospan-cherry-100",
+      "name": "شربت پروسپان بهستان بهداشت طعم گیلاس ۱۰۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "عصاره خشک برگ عشقه",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "ivy-dry-extract-syrup"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "PROS_C",
+          "EMAIVY",
+          "IVY"
+        ],
+        "status": "VARIANT_BOUNDARY",
+        "fa": "نسخه گیلاس ۱۰۰ mL گزارش شده؛ هویت عصاره، حلال، DER و مواد جانبی بسته جاری تأیید شوند. شربت گیلاس و محلول منتول نباید غلظت یا سن را به اشتراک بگذارند."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:behestan-prospan-menthol-100",
+      "name": "محلول پروسپان منتول بهستان بهداشت ۱۰۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "عصاره خشک برگ عشقه؛ طعم منتول",
+        "form": "محلول خوراکی",
+        "strength": null,
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "ivy-menthol-oral-solution-review"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "PROS_M",
+          "EMAIVY"
+        ],
+        "status": "VARIANT_BOUNDARY",
+        "fa": "محلول ۱۰۰ mL عشقه گزارش شده؛ منتول در نام تجاری اثبات غلظت منتول یا مسیر موضعی نیست. مواد طعم‌دهنده و مقدار عصاره روی برچسب تطبیق شود."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:aras-co-night-60",
+      "name": "شربت کو نایت ارس — 60 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آویشن + گل ختمی + بابونه آلمانی + عسل؛ مقادیر و مشخصات عصاره نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_cough_herbal_and_cold"
+      ],
+      "observation": {
+        "sources": [
+          "CO",
+          "HONEY"
+        ],
+        "status": "HONEY_AGE_REVIEW",
+        "fa": "آویشن، گل ختمی، بابونه آلمانی و عسل گزارش شده‌اند؛ مصرف زیر یک سال به علت عسل ممنوع؛ مجاز بودن سن بالاتر استنتاج نشود. نام Night اثبات اثر خواب‌آور یا ایمنی مصرف شبانه نیست."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:artiman-thyme-120",
+      "name": "شربت آویشن سلامت گستر آرتیمان — 120 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "عصاره آویشن شیرازی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_cough_herbal_and_cold"
+      ],
+      "observation": {
+        "sources": [
+          "ART",
+          "ART2",
+          "HONEY"
+        ],
+        "status": "P0_HONEY_COMPOSITION_LEAD",
+        "fa": "علاوه بر آویشن شیرازی، یک فروشنده انجیر، شکر سرخ و عسل ذکر می‌کند. این ترکیبات در هویت فعلی ثبت نشده‌اند؛ نبود عسل فرض نشود، استفاده شیرخوار مسدود بماند و بسته جاری بررسی شود."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:sina-icough-kids-60",
+      "name": "شربت آی کاف کودکان — 60 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "عصاره خشک برگ عشقه",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "ivy-dry-extract-syrup"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "IC",
+          "EMAIVY"
+        ],
+        "status": "P0_AGE_CONFLICT",
+        "fa": "فروشنده عصاره عشقه و کاربرد از یک سال گزارش می‌کند، EMA زیر دو سال منع دارد. اختلاف حوزه قضایی با مجوز محلی اشتباه نشود؛ استفاده خودکار زیر دو سال مسدود و برچسب رسمی بررسی شود."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:dineh-avipact-120",
+      "name": "شربت آوی پکت دینه — 120 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "عصاره مایع سرشاخه‌های گلدار آویشن",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_cough_herbal_and_cold"
+      ],
+      "observation": {
+        "sources": [
+          "AVI"
+        ],
+        "status": "ETHANOL_VARIANT",
+        "fa": "فروشنده عصاره آویشن و وجود الکل را ذکر کرده؛ مقدار الکل و عصاره بررسی شود. از پدی‌کاف مستقل؛ دوز یا نسبت تبدیل از فروشگاه انتقال نیابد."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:peliom-behshad",
+      "name": "شربت پلیوم بهشاد دارو",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_peliom_pelargonium_review"
+      ],
+      "observation": {
+        "sources": [
+          "PL",
+          "PEL"
+        ],
+        "status": "VARIANT_BOUNDARY",
+        "fa": "عصاره ریشه پلارگونیوم گزارش شده؛ وجود کومارین به‌تنهایی اثبات تداخل بالینی با وارفارین نیست؛ هشدارهای قبلی کبدی و ارزیابی تداخل حفظ شوند. ساده و پلاس مستقل‌اند."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:peliom-plus-behshad-120",
+      "name": "شربت پلیوم پلاس بهشاد دارو — ۱۲۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "عصاره ریشه پلارگونیوم سیدوئیدز + عصاره برگ پیچک",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_peliom_plus_pelargonium_ivy_review"
+      ],
+      "observation": {
+        "sources": [
+          "PLP",
+          "PLP2",
+          "EMAIVY",
+          "PEL"
+        ],
+        "status": "COMBINATION_EVIDENCE_GAP",
+        "fa": "دو فروشنده ترکیب پلارگونیوم و عشقه گزارش می‌کنند؛ تعارض سن و مقدار در پرونده قبلی حل نشده. مطالعات تک عصاره مجوز اثربخشی ترکیب نیستند."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:thymex-irandarouk",
+      "name": "شربت تیمکس ایران داروک — حجم بسته نیازمند تطبیق",
+      "reportedIdentity": {
+        "active": "عصاره آویشن باغی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_thymex_thyme_review"
+      ],
+      "observation": {
+        "sources": [
+          "TH120",
+          "TH140"
+        ],
+        "status": "PACK_CONFLICT",
+        "fa": "گزارش ۱۲۰ و ۱۴۰ mL برای نسخه ساده؛ حجم بسته قطعی نیست. گونه و حلال عصاره، نشانگر و غلظت جدا بررسی شوند."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:thymex-plus-irandarouk-140",
+      "name": "شربت تیمکس پلاس ایران داروک — ۱۴۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "عصاره آویشن باغی + عسل",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "140 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_thymex_plus_thyme_honey_review"
+      ],
+      "observation": {
+        "sources": [
+          "THP",
+          "THP2",
+          "HONEY"
+        ],
+        "status": "P0_COMPOSITION_CONFLICT",
+        "fa": "یک فروشنده آویشن باغی و عسل، دیگری آویشن، اکیناسه، زنجبیل، شیرین‌بیان و نعناع گزارش می‌کند. هیچ ترکیبی جایگزین رجیستری نشود؛ برچسب و بروشور رسمی جاری لازم است. وجود احتمالی عسل و شیرین‌بیان به‌عنوان تعارض بررسی شوند؛ استفاده شیرخوار تأیید نشده."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    }
+  ],
+  "proposedTests": [
+    "PediaBest age and flavor discrepancy blocks age clearance",
+    "ivy under two not cleared by retailer",
+    "honey under 12 months and unknown honey content block automatic recommendations",
+    "eucalyptus route/age and seizure warning retained",
+    "Zataria not equivalent to Thymus",
+    "AsmaVit not recommended as asthma treatment",
+    "Ivoramy listing does not clear existing authorization hold",
+    "Thymex Plus ingredient conflict not resolved by averaging",
+    "Prospan cherry vs menthol separate",
+    "herbal efficacy does not delay respiratory red-flag triage"
+  ],
+  "testsExecuted": [
+    "21 unique active product keys",
+    "all source IDs resolved",
+    "all approval flags false"
+  ]
+}

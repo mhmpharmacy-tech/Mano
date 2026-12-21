@@ -3,7 +3,7 @@
   "date": "2026-12-17",
   "baseMain": "19585f95820a7bbfb97b1e09d9fd9434f117258d",
   "mode": "internal_review_only_nonruntime",
-  "scope": "52 active formula/special formula/special nutrition rows; no exact Iranian label validation; no actual clinical approval. Draft educational content requires professional review. Sources are not brand efficacy endorsements. Candidate classifications explicitly tentative.",
+  "scope": "51 active formula/special formula/special nutrition rows; no exact Iranian label validation; no actual clinical approval. Draft educational content requires professional review. Sources are not brand efficacy endorsements. Candidate classifications explicitly tentative.",
   "sourceRegister": {
     "CMA": {
       "url": "https://onlinelibrary.wiley.com/doi/full/10.1097/MPG.0000000000003897",
@@ -308,31 +308,6 @@
       ],
       "localVerificationRequiredFa": "درجه هیدرولیز واقعی، پروتئین، مرحله و اندیکاسیون",
       "productSpecificNoteFa": null,
-      "labelVerified": false,
-      "clinicalApproved": false,
-      "publishAllowed": false
-    },
-    {
-      "key": "base:nan-al110",
-      "name": "شیر خشک نان AL 110 نستله (بدون لاکتوز)",
-      "sourceGroup": "formula",
-      "candidateReviewClass": "lf",
-      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
-      "sourceIds": [
-        "CMA",
-        "AAP",
-        "CDC"
-      ],
-      "benefitDraftFa": "در برخی موارد عدم تحمل لاکتوز با تشخیص بالینی، فرمول بدون لاکتوز ممکن است کاربرد داشته باشد.",
-      "limitationsFa": "حذف لاکتوز به معنی حذف پروتئین شیر گاو نیست؛ جایگزین خودکار eHF یا AAF نیست.",
-      "faqDraftFa": [
-        [
-          "آیا LF برای آلرژی شیر گاو مناسب است؟",
-          "صرف بدون لاکتوز بودن کافی نیست."
-        ]
-      ],
-      "localVerificationRequiredFa": "لاکتوز، پروتئین، کربوهیدرات جایگزین، مرحله؛ عدم ادغام نسخه‌ها",
-      "productSpecificNoteFa": "دو کلید مستقل؛ ادغام ممنوع تا بررسی هویت دقیق.",
       "labelVerified": false,
       "clinicalApproved": false,
       "publishAllowed": false
@@ -1416,6 +1391,33 @@
       ],
       "localVerificationRequiredFa": "نوع غلیظ‌کننده، انرژی، پروتئین و روش آماده‌سازی",
       "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    }
+  ],
+  "historicalExcludedRows": [
+    {
+      "key": "base:nan-al110",
+      "name": "شیر خشک نان AL 110 نستله (بدون لاکتوز)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "lf",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "CMA",
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "در برخی موارد عدم تحمل لاکتوز با تشخیص بالینی، فرمول بدون لاکتوز ممکن است کاربرد داشته باشد.",
+      "limitationsFa": "حذف لاکتوز به معنی حذف پروتئین شیر گاو نیست؛ جایگزین خودکار eHF یا AAF نیست.",
+      "faqDraftFa": [
+        [
+          "آیا LF برای آلرژی شیر گاو مناسب است؟",
+          "صرف بدون لاکتوز بودن کافی نیست."
+        ]
+      ],
+      "localVerificationRequiredFa": "لاکتوز، پروتئین، کربوهیدرات جایگزین، مرحله؛ عدم ادغام نسخه‌ها",
+      "productSpecificNoteFa": "دو کلید مستقل؛ ادغام ممنوع تا بررسی هویت دقیق.",
       "labelVerified": false,
       "clinicalApproved": false,
       "publishAllowed": false

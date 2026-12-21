@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "scope": "geometry-only derivatives of existing published visuals; no new images or product mappings",
+  "baseCommit": "e2c4d64edea89a361b3fecabe5d005f6df4f46d1",
+  "clinicalApprovalGranted": false,
+  "sourceFilesModified": 0,
+  "count": 24,
+  "entries": [
+    {
+      "previousDisplaySha256": "1de369cf308958269a019de67fa34cf708b581fbb2ffded0f2a8ff63a184a9be",
+      "previousBytes": 509280,
+      "displaySha256": "40c01a0c6776fb1bb110399a7abd735648f03ba6ba8a27ace058556a80ddb1ad",
+      "displayBytes": 565694,
+      "productKeys": [
+        "family:pediabest-multivitamin"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8025,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/30d15f9af9f2be7dcaaa407e379e5978d911473607eed5e511cfbeb8c20ac9aa.webp",
+      "displayPath": "/assets/images/normalized-display/30d15f9af9f2be7dcaaa407e379e5978d911473607eed5e511cfbeb8c20ac9aa.webp",
+      "productKey": "family:pediabest-multivitamin",
+      "name": "شربت مولتی ویتامین پدیابست ۱۵۰ میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "08e0d288cdcc016a9655d9f09212506e8f008462c04c8d39dc10b687f5da3669",
+      "previousBytes": 514300,
+      "displaySha256": "b80738ee00f7870545fa31880631167410abd4c813ee4fea1d3973569b7e5db1",
+      "displayBytes": 580258,
+      "productKeys": [
+        "family:shayegan-quatrekids-zinc-30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7963,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/310f2fdd46bf9e3ea1289e5f6db0c7cd113c86b53878728df94c34244f56b8b1.webp",
+      "displayPath": "/assets/images/normalized-display/310f2fdd46bf9e3ea1289e5f6db0c7cd113c86b53878728df94c34244f56b8b1.webp",
+      "productKey": "family:shayegan-quatrekids-zinc-30",
+      "name": "قطره کواترکیدز زینک — 30 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "b6d627a9e14abe2ca2069d4e10edc7453cdff8f42ecb1da31483639de068bf3b",
+      "previousBytes": 263394,
+      "displaySha256": "60a788e79c46a0bbe60d365ff1ec884df6d0616615fcd4e25363dd10d2d006cf",
+      "displayBytes": 329378,
+      "productKeys": [
+        "base:yomogi-capsule"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7031,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/31808e2503ffa2e3bd7b5ae17754465f70dfdf2d8ba8ce817eb9289059c96296.webp",
+      "displayPath": "/assets/images/normalized-display/31808e2503ffa2e3bd7b5ae17754465f70dfdf2d8ba8ce817eb9289059c96296.webp",
+      "productKey": "base:yomogi-capsule",
+      "name": "کپسول پروبیوتیک یوموگی آیریانیک"
+    },
+    {
+      "previousDisplaySha256": "eb574954a4d26794d364c98bc72541d5f7ec38652a8c5a604aabdeb986f4922e",
+      "previousBytes": 707922,
+      "displaySha256": "af2a4a7f40c9b68987c48e13ead20aa67a512cbab93d873cb166c452e82d9352",
+      "displayBytes": 791508,
+      "productKeys": [
+        "family:ardene-solaris-newgen-kids-100"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7731,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/337d09b04c1f69f649e20932ce38d96c87d88b3d2a2d167fb2108c17e69ed319.png",
+      "displayPath": "/assets/images/normalized-display/337d09b04c1f69f649e20932ce38d96c87d88b3d2a2d167fb2108c17e69ed319.webp",
+      "productKey": "family:ardene-solaris-newgen-kids-100",
+      "name": "ضدآفتاب میلک نیوژن کودک آردن سولاریس — 100 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "f13c6c6359e5e1c7f9e2a79665ae31454edde59b7bfba3f5431d07c193111d45",
+      "previousBytes": 772948,
+      "displaySha256": "4d57e4457e9f8abcdca25318fe7f426f1e4a0a74141657171640ceb82d2580f9",
+      "displayBytes": 864558,
+      "productKeys": [
+        "family:zist-wellgut-d3-15"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7994,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/33d24ca8eddcf6f706ceabbd2f889210dc4ff11a4d5eb59faffdf03ca045277e.png",
+      "displayPath": "/assets/images/normalized-display/33d24ca8eddcf6f706ceabbd2f889210dc4ff11a4d5eb59faffdf03ca045277e.webp",
+      "productKey": "family:zist-wellgut-d3-15",
+      "name": "ول گات D3 زیست تخمیر — 15 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "33a0787b77beb69f8e02ed35a9a3169df29034fa2bd3f870c7a5fcc577c4d8f0",
+      "previousBytes": 540378,
+      "displaySha256": "71e2c6670d49284d5d7bc70844af218496cff219cdbb864244a30826a5a9d6da",
+      "displayBytes": 636964,
+      "productKeys": [
+        "family:sam-health-colostrum-lysine-30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7556,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/3479d5e7046c30fe80f99b117e2d3631f347ad05b536d90a9cf340fc250cac87.jpg",
+      "displayPath": "/assets/images/normalized-display/3479d5e7046c30fe80f99b117e2d3631f347ad05b536d90a9cf340fc250cac87.webp",
+      "productKey": "family:sam-health-colostrum-lysine-30",
+      "name": "ساشه کلستروم + ال‌لایزین سام هلس — ۳۰ عدد، طعم شکلاتی گزارش شده"
+    },
+    {
+      "previousDisplaySha256": "5bff67ddb9dda95ff0674443df3c5f84958ac77d4dc7f900908928de97bc600e",
+      "previousBytes": 862874,
+      "displaySha256": "85bc73adeda1d2bdcd77e5b95ea7a011f0c3478b002deb4e8170d244a888dd83",
+      "displayBytes": 952568,
+      "productKeys": [
+        "family:tru-vital-rice-milk"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8006,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/34f7918902b4214c95cffc7af24f274a98374eb394f7a92b01f79b8fc6b4a7b8.jpg",
+      "displayPath": "/assets/images/normalized-display/34f7918902b4214c95cffc7af24f274a98374eb394f7a92b01f79b8fc6b4a7b8.webp",
+      "productKey": "family:tru-vital-rice-milk",
+      "name": "تروویتال سرآل برنج به همراه شیر"
+    },
+    {
+      "previousDisplaySha256": "c1c3dbe9b6b7ab5134f7f88d91e9520c1ec3910d1fab6970688ead2943387cff",
+      "previousBytes": 287144,
+      "displaySha256": "a7351d6a5fe007b78c248cea3afc8d226823533ef2ca51dcd686a5acbb515e37",
+      "displayBytes": 332602,
+      "productKeys": [
+        "family:coral-calcium-d-citrate-180"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7806,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/35627a3ab73baac835a7ff49463bc31c1bc0dc9f1fdbd233c427f7fe995dd702.webp",
+      "displayPath": "/assets/images/normalized-display/35627a3ab73baac835a7ff49463bc31c1bc0dc9f1fdbd233c427f7fe995dd702.webp",
+      "productKey": "family:coral-calcium-d-citrate-180",
+      "name": "کلسیم سیترات و ویتامین D کورال ال ال سی — 180 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "f9b3cfa14ba123a86358a3fdcefdc91f28b663c0fd813dfaf0c2283fba59174d",
+      "previousBytes": 749216,
+      "displaySha256": "e4e3320d237d04efbb0158068f2ca5080a1f7ccbd1306cc4fd943aab707e8f25",
+      "displayBytes": 861948,
+      "productKeys": [
+        "family:hydroderm-kids-spf30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7819,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/369779206ef8a58bb336a257541b5d721472819f6a7b114d43c8047877bb4da8.webp",
+      "displayPath": "/assets/images/normalized-display/369779206ef8a58bb336a257541b5d721472819f6a7b114d43c8047877bb4da8.webp",
+      "productKey": "family:hydroderm-kids-spf30",
+      "name": "کرم ضد آفتاب کودک هیدرودرم SPF30"
+    },
+    {
+      "previousDisplaySha256": "0453fa1b2de9e7e1a4ee0844c6a03515edc5ec0ac9455f212f663dbcdb5671ee",
+      "previousBytes": 573150,
+      "displaySha256": "df8f12d039d67f81da9d22cd8df4b2253d2dbab4617d864f809697e7b26dfe01",
+      "displayBytes": 712156,
+      "productKeys": [
+        "base:biomil-plus-1"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.735,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/36e2a880ff0a9c34983e9597d7cdae8224ffdcc22bf0b4a2b8ebda5910ca84f2.webp",
+      "displayPath": "/assets/images/normalized-display/36e2a880ff0a9c34983e9597d7cdae8224ffdcc22bf0b4a2b8ebda5910ca84f2.webp",
+      "productKey": "base:biomil-plus-1",
+      "name": "شیر خشک بیومیل پلاس ۱ فاسکا"
+    },
+    {
+      "previousDisplaySha256": "db99110b3165c36c8fe00de0ade18cccdfe5a5bd390237b0edd02ea3d8ddc64d",
+      "previousBytes": 778492,
+      "displaySha256": "776b8fa88ea8d94a9c2135551981988afe759101828feca0fe85fd63f7f0090a",
+      "displayBytes": 968310,
+      "productKeys": [
+        "base:biomil-2"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7219,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/38062eeff1e5d595904feea3c8976fec9e3f23956e3ba1459acec3ce4b58957c.webp",
+      "displayPath": "/assets/images/normalized-display/38062eeff1e5d595904feea3c8976fec9e3f23956e3ba1459acec3ce4b58957c.webp",
+      "productKey": "base:biomil-2",
+      "name": "شیر خشک بیومیل ۲ فاسکا (۴۰۰ گرم)"
+    },
+    {
+      "previousDisplaySha256": "674493daa9965fe4a752d9786a90e28165931df6f1cb94e99ace157290e1504a",
+      "previousBytes": 396764,
+      "displaySha256": "cde2bc1a4bbdf615861f8368c5c0a7cebdb37feee27ad4da072a820850696196",
+      "displayBytes": 485116,
+      "productKeys": [
+        "family:pediabest-colic-mint-30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7244,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/3a06a9bbfec07c62d864dcad72ccdda4937d33450cb92aa660b9a00db859a254.webp",
+      "displayPath": "/assets/images/normalized-display/3a06a9bbfec07c62d864dcad72ccdda4937d33450cb92aa660b9a00db859a254.webp",
+      "productKey": "family:pediabest-colic-mint-30",
+      "name": "قطره کولیک پدیابست با طعم نعنا — ۳۰ میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "4a4ec840f29d196acb959e8e69da2a4bcbcea5f9f0f3f5a4f7ad13b4423ce090",
+      "previousBytes": 657222,
+      "displaySha256": "f1f94fcc75c5df629841ae48dd6e5c845361f2bc91be53c952d7b7fa5484b0c9",
+      "displayBytes": 799714,
+      "productKeys": [
+        "family:bebjunior-400"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.6869,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/3d022dd287e7816983dc90fdf253c40099146ebbd7ae4bf1f12fad48dcb120fd.png",
+      "displayPath": "/assets/images/normalized-display/3d022dd287e7816983dc90fdf253c40099146ebbd7ae4bf1f12fad48dcb120fd.webp",
+      "productKey": "family:bebjunior-400",
+      "name": "ببجونیور — ۴۰۰ گرم؛ پودر شیر کودکان در حال رشد"
+    },
+    {
+      "previousDisplaySha256": "4f3a109d2c68b9151371465acf72f7fe0e2208fbe9b8a84d06342c497aa3da99",
+      "previousBytes": 816108,
+      "displaySha256": "6f76b9b4608ca7ceea866bf1b816dbb1c8c531efea1b2dc713633b6be149e5e8",
+      "displayBytes": 973118,
+      "productKeys": [
+        "family:cerelac-wheat-apple-milk"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7425,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/404be29f9935bfc4d3d72ec9dd4e336cd2d1783404900266ace1ce7c3075e299.webp",
+      "displayPath": "/assets/images/normalized-display/404be29f9935bfc4d3d72ec9dd4e336cd2d1783404900266ace1ce7c3075e299.webp",
+      "productKey": "family:cerelac-wheat-apple-milk",
+      "name": "سرلاک گندم و سیب به همراه شیر ۴۰۰ گرم"
+    },
+    {
+      "previousDisplaySha256": "a1caddd8b1571a58d71beb141fb5fd01271c6c21592ea91fab9c905300c81b92",
+      "previousBytes": 854574,
+      "displaySha256": "f9bdbb847d2acf8a4328433f64671c31b1f010173cb05fbdacffc26b1e55f65f",
+      "displayBytes": 916434,
+      "productKeys": [
+        "base:eurhovital-baby-juice"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8075,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/41641de7e012e7c7ca4cddda36568ef4d96eaa562c8824b956a57cc284c7e7db.webp",
+      "displayPath": "/assets/images/normalized-display/41641de7e012e7c7ca4cddda36568ef4d96eaa562c8824b956a57cc284c7e7db.webp",
+      "productKey": "base:eurhovital-baby-juice",
+      "name": "قطره مولتی ویتامین بیبی جویس یوروویتال"
+    },
+    {
+      "previousDisplaySha256": "6df1b38d56227a819a76515ed5391e47755651eba23d043adc04acd6bcf2c492",
+      "previousBytes": 236192,
+      "displaySha256": "fd98f879b348c72753a15f2e079c851fadc43d7cb241e8db833a8479e051fb64",
+      "displayBytes": 256440,
+      "productKeys": [
+        "family:matilda-kids-roll-spf50plus"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8031,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/418d6a06e4f453087d5a948cd4ca9923c6f3502bb5c3d917db4414678efe2cfb.webp",
+      "displayPath": "/assets/images/normalized-display/418d6a06e4f453087d5a948cd4ca9923c6f3502bb5c3d917db4414678efe2cfb.webp",
+      "productKey": "family:matilda-kids-roll-spf50plus",
+      "name": "لوسیون رولی ضد آفتاب کودک ماتیلدا SPF50+"
+    },
+    {
+      "previousDisplaySha256": "1b6091179b02618082bb673b47b714e560963df72a2aa627e872e8a43e7d8c5c",
+      "previousBytes": 543030,
+      "displaySha256": "88d6052de1ec6fb4fb68f55ad58f1c721341c35176e4a842f949a94c1187f911",
+      "displayBytes": 582810,
+      "productKeys": [
+        "family:misswake-kitty-50"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8006,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/433104c6f9ac3200fc9ca281ba5d2ad939a63d00f8d0fb4bbf4a2f7e77726611.webp",
+      "displayPath": "/assets/images/normalized-display/433104c6f9ac3200fc9ca281ba5d2ad939a63d00f8d0fb4bbf4a2f7e77726611.webp",
+      "productKey": "family:misswake-kitty-50",
+      "name": "خمیردندان کودک میسویک مدل کیتی ۵۰ میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "5817cf579fac9a256ecb355cc19c625657dda7f5797e4e97bf4ac2462f9fe135",
+      "previousBytes": 647830,
+      "displaySha256": "efb6ee50d84544e561ce2e4717f328b02fb94995993bec37c900d355fcfe7603",
+      "displayBytes": 758644,
+      "productKeys": [
+        "base:aptamil-2"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.775,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/462bbea113d89044d06488bcc90f7ad63ef4f3805141b2d41625738f4266cf7a.webp",
+      "displayPath": "/assets/images/normalized-display/462bbea113d89044d06488bcc90f7ad63ef4f3805141b2d41625738f4266cf7a.webp",
+      "productKey": "base:aptamil-2",
+      "name": "شیر خشک آپتامیل ۲ نوتریشیا (۴۰۰ گرم)"
+    },
+    {
+      "previousDisplaySha256": "0b8aa5ed5433853b36b34dcc8d387db13b4c2fc443470bb92fc3e61f66441c73",
+      "previousBytes": 682536,
+      "displaySha256": "8c989d7b087230df54a21f1e7105ac495563eb2c893bf83164642bdba38acf89",
+      "displayBytes": 727470,
+      "productKeys": [
+        "family:cerelac-nutribiscuit"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7975,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/46fd9ca9a1a17a2eb055303ab918070e11387d982699b5e4ff80d7c0aba411c3.webp",
+      "displayPath": "/assets/images/normalized-display/46fd9ca9a1a17a2eb055303ab918070e11387d982699b5e4ff80d7c0aba411c3.webp",
+      "productKey": "family:cerelac-nutribiscuit",
+      "name": "نوتری بیسکوئیت سرلاک ۸۰ گرم"
+    },
+    {
+      "previousDisplaySha256": "8db8b61b78b03ee2910a3205dff3c91ee2f145c3e555497fe52d49e32d7b11c3",
+      "previousBytes": 272590,
+      "displaySha256": "c74265bf4e6c12a87fd87726214c9f32c6a9e2d39268c1b87789ad9bb297f073",
+      "displayBytes": 297406,
+      "productKeys": [
+        "base:irox-sweet-sleep-shampoo"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8037,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69.jpg",
+      "displayPath": "/assets/images/normalized-display/472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69.webp",
+      "productKey": "base:irox-sweet-sleep-shampoo",
+      "name": "شامپو موی کودک سوییت اسلیپ ایروکس (۲۰۰ گرم)"
+    },
+    {
+      "previousDisplaySha256": "079b7573fc4dccd511ac0f45a856565efbae950bb6ec4d0aace6ee0b2d98e56c",
+      "previousBytes": 934076,
+      "displaySha256": "bce982b6b4a6c11b90564b91d941519bc62ce6ed572bd8fe356e3bee787a63a0",
+      "displayBytes": 1011638,
+      "productKeys": [
+        "family:cerelac-wheat-honey-milk"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8063,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/48d7c7ef0ee69b95e130446a8ae207bbdb454dedbab44b8eecf75c674d49088a.webp",
+      "displayPath": "/assets/images/normalized-display/48d7c7ef0ee69b95e130446a8ae207bbdb454dedbab44b8eecf75c674d49088a.webp",
+      "productKey": "family:cerelac-wheat-honey-milk",
+      "name": "سرلاک گندم و عسل با شیر ۴۰۰ گرم"
+    },
+    {
+      "previousDisplaySha256": "b2d5d11c9ded555e0ccb842309a4a01e351ab87a0f88b8553e3c58334607ab32",
+      "previousBytes": 493124,
+      "displaySha256": "db8446d5081bd86c85586f525e148c15d2761b68a50ecc1afd5fd3fe6e05ff34",
+      "displayBytes": 539772,
+      "productKeys": [
+        "family:vitane-kids-plus-drops-30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8094,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/4999f1822a3124432da5d8665feec51be75742c6a55d7a23658e06cb430ab9f5.png",
+      "displayPath": "/assets/images/normalized-display/4999f1822a3124432da5d8665feec51be75742c6a55d7a23658e06cb430ab9f5.webp",
+      "productKey": "family:vitane-kids-plus-drops-30",
+      "name": "قطره کیدز پلاس ویتان — 30 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "9173b114ddb84fcd611a8dbeb5599ae009402d5581d8a50467ee4c2cde79e569",
+      "previousBytes": 504672,
+      "displaySha256": "bd33053d1dd97638def5d7d513e5c3ce9e6309a9208462cb4cb025b33c73791c",
+      "displayBytes": 548932,
+      "productKeys": [
+        "base:pediabest-omega3"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.805,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/4aedb3153e0d6ccdce501e75f71500991a742f678f7e40dd922feea6712e6526.webp",
+      "displayPath": "/assets/images/normalized-display/4aedb3153e0d6ccdce501e75f71500991a742f678f7e40dd922feea6712e6526.webp",
+      "productKey": "base:pediabest-omega3",
+      "name": "شربت امگا ۳ پدیابست (طعم لیمو)"
+    },
+    {
+      "previousDisplaySha256": "e5379480d6a0a6f7f135684031bb79048e0c1f670c6bc30ae4e314f1b694de92",
+      "previousBytes": 735064,
+      "displaySha256": "db828d005b03ac0974381c22353b743a0827598bdc449a2ae1f4eb6e96d3b738",
+      "displayBytes": 796934,
+      "productKeys": [
+        "family:nova-liposomag-omega3-120"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8037,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/4b72f3fd1ba52d3c11632ddee31d85f6e2072f2a6fe5900e041faaba238f902a.webp",
+      "displayPath": "/assets/images/normalized-display/4b72f3fd1ba52d3c11632ddee31d85f6e2072f2a6fe5900e041faaba238f902a.webp",
+      "productKey": "family:nova-liposomag-omega3-120",
+      "name": "لیپوزومگ امگا ۳ نوا هلث — 120 میلی‌لیتر"
+    }
+  ]
+}

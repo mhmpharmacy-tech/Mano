@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "baseMain": "367bfbfd508ef098b0d63f1f8727a70aabca62d5",
+  "mode": "PROFESSIONAL_REVIEW_ONLY",
+  "policy": "Ingredient-level reference research only. Registry associations are review leads, not verified product identity. No family publication, dose activation, clinical approval, or automatic equivalence. Numeric metabolite evidence is not parent drug PK, dose or interval. Prior respiratory, iron and vitamin evidence reconciliation remains authoritative for its separate review scope.",
+  "sourceRegister": [
+    {
+      "id": "ivy",
+      "title": "EMA Hederae helicis folium",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+      "sections": "Medicinal uses, mechanism, risks",
+      "scope": "Specified ivy leaf preparations; not blends",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved sections reviewed; product-specific Iranian label and independent clinical approval pending."
+    },
+    {
+      "id": "ivypk",
+      "title": "EMA Hedera helix assessment report revision 2",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-hedera-helix-l-folium-revision-2_en.pdf",
+      "sections": "§3.1–3.2, p.37",
+      "scope": "Animal and nonclinical data; no clinical product half-life established",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved sections reviewed; product-specific Iranian label and independent clinical approval pending."
+    },
+    {
+      "id": "pel",
+      "title": "EMA Pelargonium root monograph revision 2",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-pelargonium-sidoides-dc-pelargonium-reniforme-curt-radix-revision-2_en.pdf",
+      "sections": "§4.2–4.4",
+      "scope": "Specified traditional-use preparations, hepatic warnings",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved sections reviewed; product-specific Iranian label and independent clinical approval pending."
+    },
+    {
+      "id": "pelpk",
+      "title": "EMA Pelargonium root assessment report revision 2",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-pelargonium-sidoides-dc-pelargonium-reniforme-curt-radix-revision-2_en.pdf",
+      "sections": "§3.1.5–3.2, p.16",
+      "scope": "No PK parameters of whole extract; constituent evidence not transferable",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved sections reviewed; product-specific Iranian label and independent clinical approval pending."
+    },
+    {
+      "id": "thyme",
+      "title": "EMA Thymi herba",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba",
+      "sections": "Medicinal use and age limitations",
+      "scope": "Traditional use; single herb, not combination",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved sections reviewed; product-specific Iranian label and independent clinical approval pending."
+    },
+    {
+      "id": "mallow",
+      "title": "EMA Althaeae radix",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/althaeae-radix",
+      "sections": "Medicinal uses and age limitations",
+      "scope": "Traditional use; single herb, not combination",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved sections reviewed; product-specific Iranian label and independent clinical approval pending."
+    },
+    {
+      "id": "honey",
+      "title": "CDC Foods and Drinks to Avoid or Limit",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+      "sections": "Honey before 12 months",
+      "scope": "Infant botulism prevention",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved sections reviewed; product-specific Iranian label and independent clinical approval pending."
+    },
+    {
+      "id": "iron",
+      "title": "NIH ODS Iron Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "sections": "Introduction, sources, supplements, health risks, interactions",
+      "scope": "Nutrient physiology and safety; not Iranian brand comparative bioavailability",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved sections reviewed; product-specific Iranian label and independent clinical approval pending."
+    },
+    {
+      "id": "b12",
+      "title": "NIH ODS Vitamin B12 Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+      "sections": "Introduction",
+      "scope": "General nutrient physiology",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved sections reviewed; product-specific Iranian label and independent clinical approval pending."
+    },
+    {
+      "id": "folate",
+      "title": "NIH ODS Folate Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+      "sections": "Folate deficiency",
+      "scope": "General nutrient physiology; not combination efficacy",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved sections reviewed; product-specific Iranian label and independent clinical approval pending."
+    },
+    {
+      "id": "d3",
+      "title": "NIH ODS Vitamin D Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+      "sections": "Introduction, status, health risks",
+      "scope": "Metabolite physiology and toxicity; not parent compound product PK",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved sections reviewed; product-specific Iranian label and independent clinical approval pending."
+    }
+  ],
+  "rows": [
+    {
+      "id": "ivy-dry-extract-syrup",
+      "active": "عصاره خشک برگ عشقه",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:behestan-prospan-cherry-100",
+        "family:sina-icough-kids-60"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified product-specific human elimination half-life; not inferred from constituent or nutrient physiology.",
+      "mechanismFa": "خروج ترشحات در سرفه خلط‌دار؛ مسیرهای پیشنهادی شامل اثر بر ترشح و عضله صاف برونش است، اما اهمیت بالینی سازوکار آزمایشگاهی قطعی نیست.",
+      "pkFa": "شواهد جذب و متابولیسم ساپونین/آلفا-هدرین عمدتاً پیش‌بالینی‌اند؛ از آنها نیمه‌عمر، شروع اثر یا زیست‌فراهمی در کودک استنباط نمی‌شود.",
+      "safetyFa": "EMA برای فرآورده‌های تک‌عصاره مشمول مونوگراف منع زیر ۲ سال و نیاز به ارزیابی در صورت بدترشدن یا ماندگاری علائم را ذکر می‌کند؛ سن مصرف فرآورده ایرانی هنوز تأیید نشده است.",
+      "identityReviewFa": "برای هر برند گونه، بخش گیاه، نسبت دارو به عصاره (DER)، حلال استخراج، مقدار عصاره در واحد حجم، مواد جانبی و بروشور ثبت شود؛ هیچ برابری خودکار بر اساس نام عشقه.",
+      "refs": [
+        "ivy",
+        "ivypk"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "ivy-menthol-oral-solution-review",
+      "active": "عصاره خشک برگ عشقه؛ طعم منتول",
+      "forms": [
+        "محلول خوراکی"
+      ],
+      "productKeys": [
+        "family:behestan-prospan-menthol-100"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified product-specific human elimination half-life; not inferred from constituent or nutrient physiology.",
+      "mechanismFa": "خروج ترشحات در سرفه خلط‌دار؛ مسیرهای پیشنهادی شامل اثر بر ترشح و عضله صاف برونش است، اما اهمیت بالینی سازوکار آزمایشگاهی قطعی نیست.",
+      "pkFa": "شواهد جذب و متابولیسم ساپونین/آلفا-هدرین عمدتاً پیش‌بالینی‌اند؛ از آنها نیمه‌عمر، شروع اثر یا زیست‌فراهمی در کودک استنباط نمی‌شود.",
+      "safetyFa": "EMA برای فرآورده‌های تک‌عصاره مشمول مونوگراف منع زیر ۲ سال و نیاز به ارزیابی در صورت بدترشدن یا ماندگاری علائم را ذکر می‌کند؛ سن مصرف فرآورده ایرانی هنوز تأیید نشده است. هویت منتول به‌عنوان طعم‌دهنده یا ماده مؤثر و مقدار آن نیازمند تأیید است.",
+      "identityReviewFa": "برای هر برند گونه، بخش گیاه، نسبت دارو به عصاره (DER)، حلال استخراج، مقدار عصاره در واحد حجم، مواد جانبی و بروشور ثبت شود؛ هیچ برابری خودکار بر اساس نام عشقه. محلول منتول‌دار به شربت ساده تعمیم داده نمی‌شود.",
+      "refs": [
+        "ivy",
+        "ivypk"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "ivy-dry-extract-reported-syrup-review",
+      "active": "عصاره خشک برگ عشقه",
+      "forms": [
+        "شربت"
+      ],
+      "productKeys": [
+        "family:ivoramy-kids-ahura"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified product-specific human elimination half-life; not inferred from constituent or nutrient physiology.",
+      "mechanismFa": "خروج ترشحات در سرفه خلط‌دار؛ مسیرهای پیشنهادی شامل اثر بر ترشح و عضله صاف برونش است، اما اهمیت بالینی سازوکار آزمایشگاهی قطعی نیست.",
+      "pkFa": "شواهد جذب و متابولیسم ساپونین/آلفا-هدرین عمدتاً پیش‌بالینی‌اند؛ از آنها نیمه‌عمر، شروع اثر یا زیست‌فراهمی در کودک استنباط نمی‌شود.",
+      "safetyFa": "EMA برای فرآورده‌های تک‌عصاره مشمول مونوگراف منع زیر ۲ سال و نیاز به ارزیابی در صورت بدترشدن یا ماندگاری علائم را ذکر می‌کند؛ سن مصرف فرآورده ایرانی هنوز تأیید نشده است.",
+      "identityReviewFa": "برای هر برند گونه، بخش گیاه، نسبت دارو به عصاره (DER)، حلال استخراج، مقدار عصاره در واحد حجم، مواد جانبی و بروشور ثبت شود؛ هیچ برابری خودکار بر اساس نام عشقه. گزارش نام عصاره هنوز معادل احراز هویت بسته نیست.",
+      "refs": [
+        "ivy",
+        "ivypk"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "pelargonium-honey-syrup-review",
+      "active": "عصاره ریشه پلارگونیوم + عسل",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:pelargin-kids"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified product-specific human elimination half-life; not inferred from constituent or nutrient physiology.",
+      "mechanismFa": "اثر بالینی عصاره ریشه را نمی‌توان از مدل‌های آزمایشگاهی یا یک ترکیب منفرد اثبات کرد؛ مونوگراف EMA برای فرآورده‌های مشخص سنتی است.",
+      "pkFa": "گزارش EMA پارامترهای PK کل عصاره را در دسترس نمی‌داند؛ داده کومارین منفرد به محصول ترکیبی تعمیم ندارد.",
+      "safetyFa": "هشدار آسیب کبدی در EMA، محدودیت سن و شکل طبق مونوگراف عصاره‌های مشخص، منع مصرف عسل زیر ۱۲ ماه در CDC؛ مجوز سنی محصول ترکیبی احراز نشده.",
+      "identityReviewFa": "گونه و ریشه، DER، حلال، مقدار عصاره، عسل و سایر اجزا به‌طور مستقل احراز شوند.",
+      "refs": [
+        "pel",
+        "pelpk",
+        "honey"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "thyme-ivy-marshmallow-syrup-review",
+      "active": "عصاره آویشن + عشقه + ختمی",
+      "forms": [
+        "شربت"
+      ],
+      "productKeys": [
+        "family:pedi-cough-dineh"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified product-specific human elimination half-life; not inferred from constituent or nutrient physiology.",
+      "mechanismFa": "مراجع تک‌گیاه آویشن و عشقه برای سرفه خلط‌دار و ختمی برای تحریک حلق و سرفه خشک بررسی شده‌اند؛ اثر ترکیب از جمع آنها نتیجه نمی‌شود.",
+      "pkFa": "شواهد غیر بالینی یا فرآورده تک‌گیاه PK شربت سه‌گیاهی را مشخص نمی‌کند.",
+      "safetyFa": "محدودیت سنی وابسته به عصاره، شکل و ترکیب است؛ سن هیچ تک‌گیاه به محصول سه‌گیاهی منتقل نمی‌شود.",
+      "identityReviewFa": "گونه، بخش گیاه، DER، حلال و مقدار هر سه عصاره در واحد حجم و برچسب ترکیبی لازم است.",
+      "refs": [
+        "thyme",
+        "ivy",
+        "ivypk",
+        "mallow"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-iron-1",
+      "active": "آهن + فولیک اسید + ویتامین C + B12",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:vivakids-ferosis-drops-30"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified product-specific human elimination half-life; not inferred from constituent or nutrient physiology.",
+      "mechanismFa": "آهن جزء هموگلوبین و میوگلوبین و لازم برای عملکرد سلولی است. جذب و توزیع آن تحت تنظیم هپسیدین قرار دارد. فولیک اسید و B12 در متابولیسم و ساخت سلول‌های خونی نقش دارند؛ وجود آنها علت کم‌خونی را تعیین نمی‌کند.",
+      "pkFa": "جذب به شکل شیمیایی، مقدار آهن عنصری، وضعیت آهن و التهاب و اجزای همراه بستگی دارد. اطلاعات عمومی تغذیه‌ای معادل آزمون زیست‌فراهمی اختصاصی یک محصول نیست؛ نیمه‌عمر حذف واحد برای آهن تغذیه‌ای تعیین نمی‌شود. آسکوربات ممکن است جذب آهن غیرهِم را افزایش دهد؛ مقدار اثر در این قطره اثبات نشده.",
+      "safetyFa": "خطر مسمومیت در بلع ناخواسته، تداخل با لووتیروکسین و احتمال دریافت هم‌زمان چند مکمل آهن باید جداگانه بررسی شوند. مقدار آهن عنصری در هر واحد و سن مصرف تا دریافت برچسب محلی قفل است.",
+      "identityReviewFa": "نوع نمک/کمپلکس آهن، میلی‌گرم آهن عنصری در هر mL/قطره، حجم بسته، مقدار ریزمغذی‌های همراه و بروشور هر SKU لازم است؛ نام تجاری یا ادعای فناوری دلیل بر برابری نیست.",
+      "refs": [
+        "iron",
+        "b12",
+        "folate"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-iron-2",
+      "active": "آهن نانولیپوزومال + ویتامین B12 + فولیک اسید",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:kimazi-lipiferr-drops-30",
+        "base:kimiakala-lipiferr-forte"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified product-specific human elimination half-life; not inferred from constituent or nutrient physiology.",
+      "mechanismFa": "آهن جزء هموگلوبین و میوگلوبین و لازم برای عملکرد سلولی است. جذب و توزیع آن تحت تنظیم هپسیدین قرار دارد. فولیک اسید و B12 در متابولیسم و ساخت سلول‌های خونی نقش دارند؛ وجود آنها علت کم‌خونی را تعیین نمی‌کند.",
+      "pkFa": "جذب به شکل شیمیایی، مقدار آهن عنصری، وضعیت آهن و التهاب و اجزای همراه بستگی دارد. اطلاعات عمومی تغذیه‌ای معادل آزمون زیست‌فراهمی اختصاصی یک محصول نیست؛ نیمه‌عمر حذف واحد برای آهن تغذیه‌ای تعیین نمی‌شود. ادعای نانولیپوزومال بودن، پارامتر PK یا برتری بالینی برند را ثابت نمی‌کند.",
+      "safetyFa": "خطر مسمومیت در بلع ناخواسته، تداخل با لووتیروکسین و احتمال دریافت هم‌زمان چند مکمل آهن باید جداگانه بررسی شوند. مقدار آهن عنصری در هر واحد و سن مصرف تا دریافت برچسب محلی قفل است.",
+      "identityReviewFa": "نوع نمک/کمپلکس آهن، میلی‌گرم آهن عنصری در هر mL/قطره، حجم بسته، مقدار ریزمغذی‌های همراه و بروشور هر SKU لازم است؛ نام تجاری یا ادعای فناوری دلیل بر برابری نیست. نسخه معمول و Forte جدا بمانند.",
+      "refs": [
+        "iron",
+        "b12",
+        "folate"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-iron-3",
+      "active": "آهن لیپوزومال",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:hihealth-felip-fort-30",
+        "family:hihealth-felip-30",
+        "family:simorgh-ferrosomal-30",
+        "family:vitabiotics-wellbaby-iron-30",
+        "base:bsk-liposofer",
+        "base:abidi-ferro-fort-children",
+        "base:intrapharm-fefol-kids"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified product-specific human elimination half-life; not inferred from constituent or nutrient physiology.",
+      "mechanismFa": "آهن جزء هموگلوبین و میوگلوبین و لازم برای عملکرد سلولی است. جذب و توزیع آن تحت تنظیم هپسیدین قرار دارد.",
+      "pkFa": "جذب به شکل شیمیایی، مقدار آهن عنصری، وضعیت آهن و التهاب و اجزای همراه بستگی دارد. اطلاعات عمومی تغذیه‌ای معادل آزمون زیست‌فراهمی اختصاصی یک محصول نیست؛ نیمه‌عمر حذف واحد برای آهن تغذیه‌ای تعیین نمی‌شود. عنوان لیپوزومال در رجیستری یک ادعای هویت است و نه شواهد زیست‌فراهمی مشترک.",
+      "safetyFa": "خطر مسمومیت در بلع ناخواسته، تداخل با لووتیروکسین و احتمال دریافت هم‌زمان چند مکمل آهن باید جداگانه بررسی شوند. مقدار آهن عنصری در هر واحد و سن مصرف تا دریافت برچسب محلی قفل است.",
+      "identityReviewFa": "نوع نمک/کمپلکس آهن، میلی‌گرم آهن عنصری در هر mL/قطره، حجم بسته، مقدار ریزمغذی‌های همراه و بروشور هر SKU لازم است؛ نام تجاری یا ادعای فناوری دلیل بر برابری نیست. به‌ویژه Fefol Kids به عنوان هویت حل‌نشده نگه داشته شود؛ برای همه کلیدها ترکیب واقعی احراز نشده است.",
+      "refs": [
+        "iron"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-iron-4",
+      "active": "آهن + ویتامین B12 + فولیک اسید",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:vitane-vitaglobin-drops-30"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified product-specific human elimination half-life; not inferred from constituent or nutrient physiology.",
+      "mechanismFa": "آهن جزء هموگلوبین و میوگلوبین و لازم برای عملکرد سلولی است. جذب و توزیع آن تحت تنظیم هپسیدین قرار دارد. فولیک اسید و B12 در متابولیسم و ساخت سلول‌های خونی نقش دارند؛ وجود آنها علت کم‌خونی را تعیین نمی‌کند.",
+      "pkFa": "جذب به شکل شیمیایی، مقدار آهن عنصری، وضعیت آهن و التهاب و اجزای همراه بستگی دارد. اطلاعات عمومی تغذیه‌ای معادل آزمون زیست‌فراهمی اختصاصی یک محصول نیست؛ نیمه‌عمر حذف واحد برای آهن تغذیه‌ای تعیین نمی‌شود.",
+      "safetyFa": "خطر مسمومیت در بلع ناخواسته، تداخل با لووتیروکسین و احتمال دریافت هم‌زمان چند مکمل آهن باید جداگانه بررسی شوند. مقدار آهن عنصری در هر واحد و سن مصرف تا دریافت برچسب محلی قفل است.",
+      "identityReviewFa": "نوع نمک/کمپلکس آهن، میلی‌گرم آهن عنصری در هر mL/قطره، حجم بسته، مقدار ریزمغذی‌های همراه و بروشور هر SKU لازم است؛ نام تجاری یا ادعای فناوری دلیل بر برابری نیست.",
+      "refs": [
+        "iron",
+        "b12",
+        "folate"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-iron-5",
+      "active": "آهن میکروکپسوله",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:eadeh-sunactin-forte-30"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified product-specific human elimination half-life; not inferred from constituent or nutrient physiology.",
+      "mechanismFa": "آهن جزء هموگلوبین و میوگلوبین و لازم برای عملکرد سلولی است. جذب و توزیع آن تحت تنظیم هپسیدین قرار دارد.",
+      "pkFa": "جذب به شکل شیمیایی، مقدار آهن عنصری، وضعیت آهن و التهاب و اجزای همراه بستگی دارد. اطلاعات عمومی تغذیه‌ای معادل آزمون زیست‌فراهمی اختصاصی یک محصول نیست؛ نیمه‌عمر حذف واحد برای آهن تغذیه‌ای تعیین نمی‌شود. میکروکپسوله بودن به‌تنهایی تحمل بهتر، PK مشخص یا معادل بودن را ثابت نمی‌کند.",
+      "safetyFa": "خطر مسمومیت در بلع ناخواسته، تداخل با لووتیروکسین و احتمال دریافت هم‌زمان چند مکمل آهن باید جداگانه بررسی شوند. مقدار آهن عنصری در هر واحد و سن مصرف تا دریافت برچسب محلی قفل است.",
+      "identityReviewFa": "نوع نمک/کمپلکس آهن، میلی‌گرم آهن عنصری در هر mL/قطره، حجم بسته، مقدار ریزمغذی‌های همراه و بروشور هر SKU لازم است؛ نام تجاری یا ادعای فناوری دلیل بر برابری نیست.",
+      "refs": [
+        "iron"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-iron-6",
+      "active": "آهن لیپوزومال + فولیک اسید + ویتامین B12",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:vitabiotics-wellkid-liposomal-iron-200"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified product-specific human elimination half-life; not inferred from constituent or nutrient physiology.",
+      "mechanismFa": "آهن جزء هموگلوبین و میوگلوبین و لازم برای عملکرد سلولی است. جذب و توزیع آن تحت تنظیم هپسیدین قرار دارد. فولیک اسید و B12 در متابولیسم و ساخت سلول‌های خونی نقش دارند؛ وجود آنها علت کم‌خونی را تعیین نمی‌کند.",
+      "pkFa": "جذب به شکل شیمیایی، مقدار آهن عنصری، وضعیت آهن و التهاب و اجزای همراه بستگی دارد. اطلاعات عمومی تغذیه‌ای معادل آزمون زیست‌فراهمی اختصاصی یک محصول نیست؛ نیمه‌عمر حذف واحد برای آهن تغذیه‌ای تعیین نمی‌شود. شربت لیپوزومال هم‌ارزی با قطره ندارد.",
+      "safetyFa": "خطر مسمومیت در بلع ناخواسته، تداخل با لووتیروکسین و احتمال دریافت هم‌زمان چند مکمل آهن باید جداگانه بررسی شوند. مقدار آهن عنصری در هر واحد و سن مصرف تا دریافت برچسب محلی قفل است.",
+      "identityReviewFa": "نوع نمک/کمپلکس آهن، میلی‌گرم آهن عنصری در هر mL/قطره، حجم بسته، مقدار ریزمغذی‌های همراه و بروشور هر SKU لازم است؛ نام تجاری یا ادعای فناوری دلیل بر برابری نیست. واحد حجم شربت جدا از قطره ثبت شود.",
+      "refs": [
+        "iron",
+        "b12",
+        "folate"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-iron-multivitamin-drops-review",
+      "active": "آهن لیپوزومال + ویتامین A + D3 + E + B1 + B2 + B3 + B6 + B12 + فولیک اسید",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:liposofer-multi"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified product-specific human elimination half-life; not inferred from constituent or nutrient physiology.",
+      "mechanismFa": "آهن جزء هموگلوبین و میوگلوبین و لازم برای عملکرد سلولی است. جذب و توزیع آن تحت تنظیم هپسیدین قرار دارد. فولیک اسید و B12 در متابولیسم و ساخت سلول‌های خونی نقش دارند؛ وجود آنها علت کم‌خونی را تعیین نمی‌کند. اثر سایر ریزمغذی‌ها جداگانه نیازمند بررسی است.",
+      "pkFa": "جذب به شکل شیمیایی، مقدار آهن عنصری، وضعیت آهن و التهاب و اجزای همراه بستگی دارد. اطلاعات عمومی تغذیه‌ای معادل آزمون زیست‌فراهمی اختصاصی یک محصول نیست؛ نیمه‌عمر حذف واحد برای آهن تغذیه‌ای تعیین نمی‌شود. پارامتر واحد برای مخلوط چند ماده معتبر نیست.",
+      "safetyFa": "خطر مسمومیت در بلع ناخواسته، تداخل با لووتیروکسین و احتمال دریافت هم‌زمان چند مکمل آهن باید جداگانه بررسی شوند. مقدار آهن عنصری در هر واحد و سن مصرف تا دریافت برچسب محلی قفل است. دریافت تکراری ویتامین D از مکمل‌های دیگر نیز ارزیابی شود.",
+      "identityReviewFa": "نوع نمک/کمپلکس آهن، میلی‌گرم آهن عنصری در هر mL/قطره، حجم بسته، مقدار ریزمغذی‌های همراه و بروشور هر SKU لازم است؛ نام تجاری یا ادعای فناوری دلیل بر برابری نیست. مقادیر تمام ویتامین‌ها و اشکال شیمیایی آنها لازم است؛ هیچ توصیه مولتی‌ویتامین فعال نیست.",
+      "refs": [
+        "iron",
+        "b12",
+        "folate",
+        "d3"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-d3-1",
+      "active": "ویتامین D3",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:pediabest-d3-30",
+        "family:vitabiotics-ultra-d3-30",
+        "family:bsk-kid3-15",
+        "family:bsk-kid3-fort-15",
+        "family:vitane-d-trol-30"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified product-specific human elimination half-life; not inferred from constituent or nutrient physiology.",
+      "mechanismFa": "ویتامین D3 پس از هیدروکسیلاسیون در کبد و عمدتاً کلیه فعال می‌شود و در تنظیم جذب کلسیم و هموستاز فسفات نقش دارد.",
+      "pkFa": "نیمه‌عمر گردش 25(OH)D حدود ۱۵ روز است؛ این عدد برای متابولیت و نشانگر وضعیت ویتامین D است، نه نیمه‌عمر حذف کلکلسیفرول یا تعیین فاصله مصرف. PK اختصاصی محصول تأیید نشده.",
+      "safetyFa": "دریافت تجمعی D از همه مکمل‌ها، پرقدرت بودن برخی قطره‌ها، خطر هیپرکلسمی و تفاوت IU در هر قطره یا mL را بررسی کنید.",
+      "identityReviewFa": "مقدار D3 در واحد دقیق، حجم هر قطره یا تعداد پاستیل، روش اندازه‌گیری و بروشور برند باید تأیید شود. Kid3 Fort تا احراز مستقل غلظت/واحد به هیچ برند دیگری معادل نشود.",
+      "refs": [
+        "d3"
+      ],
+      "metaboliteHalfLifeEvidence": [
+        {
+          "analyte": "serum 25(OH)D",
+          "valueText": "about 15 days",
+          "population": "general physiological reference",
+          "ref": "d3",
+          "notParentDrugHalfLife": true
+        }
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-d3-gummy-review",
+      "active": "ویتامین D3",
+      "forms": [
+        "پاستیل"
+      ],
+      "productKeys": [
+        "family:bsk-dear-bear-d3-60"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified product-specific human elimination half-life; not inferred from constituent or nutrient physiology.",
+      "mechanismFa": "ویتامین D3 پس از هیدروکسیلاسیون در کبد و عمدتاً کلیه فعال می‌شود و در تنظیم جذب کلسیم و هموستاز فسفات نقش دارد.",
+      "pkFa": "نیمه‌عمر گردش 25(OH)D حدود ۱۵ روز است؛ این عدد برای متابولیت و نشانگر وضعیت ویتامین D است، نه نیمه‌عمر حذف کلکلسیفرول یا تعیین فاصله مصرف. PK اختصاصی محصول تأیید نشده.",
+      "safetyFa": "دریافت تجمعی D از همه مکمل‌ها، پرقدرت بودن برخی قطره‌ها، خطر هیپرکلسمی و تفاوت IU در هر قطره یا mL را بررسی کنید. شکل پاستیل نیازمند تأیید سن، ارزیابی توانایی جویدن و جلوگیری از دسترسی بدون نظارت است.",
+      "identityReviewFa": "مقدار D3 در واحد دقیق، حجم هر قطره یا تعداد پاستیل، روش اندازه‌گیری و بروشور برند باید تأیید شود. به قطره تبدیل نشود.",
+      "refs": [
+        "d3"
+      ],
+      "metaboliteHalfLifeEvidence": [
+        {
+          "analyte": "serum 25(OH)D",
+          "valueText": "about 15 days",
+          "population": "general physiological reference",
+          "ref": "d3",
+          "notParentDrugHalfLife": true
+        }
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "coverageAudit": {
+    "registryProfiles": 138,
+    "priorMergedMonographProfiles": 60,
+    "priorMergedMonographProductKeys": 206,
+    "priorPendingPR735Profiles": 7,
+    "priorPendingPR735ProductKeys": 28,
+    "addedProfiles": 14,
+    "addedRegistryAssociations": 26,
+    "projectedAfterBothPRsProfiles": 81,
+    "projectedAfterBothPRsProductKeys": 260,
+    "notVerifiedLabels": true
+  }
+}

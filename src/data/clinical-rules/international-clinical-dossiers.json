@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "international_reference_dossier_review_only",
   "reviewDate": "2026-12-04",
-  "policy": "INTERNAL REVIEW ONLY. 83 pending product keys, 33 draft dossiers. Source links are review candidates, not independently verified evidence or approval of local formulation, indication, dose, storage or advice. All mappings remain subject to source-by-source pharmacist review. No executable dosing. Display only in internal review builds.",
+  "policy": "INTERNAL REVIEW ONLY. 84 pending product keys, 34 draft dossiers. Source links are review candidates, not independently verified evidence or approval of local formulation, indication, dose, storage or advice. All mappings remain subject to source-by-source pharmacist review. No executable dosing. Display only in internal review builds.",
   "dossiers": [
     {
       "id": "pediatric_multivitamin_general_zinc",
@@ -1882,6 +1882,44 @@
           "authority": "DailyMed",
           "title": "Ibuprofen infants oral suspension 50 mg/1.25 mL; US comparator",
           "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bc816597-a85a-4143-9f99-bb0699ca57c5"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_racip_cyproheptadine_review",
+      "classNameFa": "سیپروهپتادین خوراکی — راسیپ",
+      "scopeFa": "هویت دارویی گزارش‌شده در فهرست بازار ایران: سیپروهپتادین هیدروکلراید ۲ mg/5 mL؛ سایر اجزای فرآورده و برچسب رسمی هنوز تطبیق نشده‌اند. شواهد سیپروهپتادین به معنی تأیید فرمول ترکیبی راسیپ یا کاربرد افزایش قد نیست.",
+      "productKeys": [
+        "family:rasip-raha"
+      ],
+      "ageRestrictionFa": "برچسب آمریکا مصرف در نوزادان و نوزادان نارس را منع می‌کند و ایمنی و اثربخشی زیر ۲ سال تعیین نشده است؛ حداقل سن و اندیکاسیون نسخه ایران باید مستقل تأیید شود.",
+      "warningsFa": [
+        "خواب‌آلودگی، آثار آنتی‌کولینرژیک و گاهی تحریک متناقض در کودکان؛ ارزیابی حرفه‌ای قبل از مصرف لازم است.",
+        "مطالعات افزایش وزن در جمعیت‌های منتخب و ناهمگون انجام شده‌اند؛ دارو مکمل روتین یا درمان کوتاهی قد نیست.",
+        "هویت و غلظت گزارش‌شده برای شناسایی هستند، نه دستور مصرف. احتمال مصرف اتفاقی یا علائم شدید نیازمند ارزیابی فوری است."
+      ],
+      "interactionsFa": [
+        "داروهای آرام‌بخش، سایر داروهای آنتی‌کولینرژیک و مهارکننده‌های MAO نیازمند بررسی تداخل اختصاصی توسط داروساز هستند."
+      ],
+      "administrationFa": "بدون تأیید بروشور و دستور فردی پزشک، هیچ دوز یا حجم مصرف محاسبه یا پیشنهاد نشود.",
+      "sources": [
+        {
+          "authority": "Iran market directory (Pillix)",
+          "title": "Racip reported medicine identity",
+          "url": "https://pillix.ir/medicine/med-uari"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Cyproheptadine hydrochloride drug labeling (US comparator)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=cyproheptadine"
+        },
+        {
+          "authority": "Systematic review",
+          "title": "Use of cyproheptadine to stimulate appetite and body weight gain",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30825493/"
         }
       ],
       "iranLabelVerified": false,

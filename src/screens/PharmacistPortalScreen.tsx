@@ -30,6 +30,55 @@ export const PharmacistPortalScreen: React.FC = () => {
         backLabelFa="بازگشت به فضای خانواده"
       />
 
+      {/* Clinical Boundary & Emergency Escalation Reminder */}
+      <section id="pharmacist-authorized-desk" tabIndex={-1} aria-label="میز کار و ورود داروساز" data-testid="pharmacist-authorized-desk" className="mano-sheet-section min-w-0 space-y-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]">
+        <SeverityAlert
+          severity="danger"
+          title="مرز ایمنی و ارجاع فوری"
+          body="پرتال داروسازان صرفاً برای بررسی و مشاوره غیرفوری دارویی است. در مشاهده علائم خطر (تب نوزاد زیر ۳ ماه، تنگی نفس، بی‌حالی شدید یا تشنج)، ارجاع فوری به نزدیک‌ترین مرکز اورژانس الزامی است."
+        />
+
+        {privateCareEnabled ? (
+          <React.Suspense
+            fallback={
+              <p role="status" className="py-6 text-center text-sm text-[var(--mano-muted)]">
+                در حال آماده‌سازی میز کار داروساز…
+              </p>
+            }
+          >
+            <PrivateCarePanel surface="desk" />
+          </React.Suspense>
+        ) : (
+          <div className="space-y-4">
+            <div className="flex flex-col justify-between gap-3 rounded-[20px] border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/55 p-4 sm:flex-row sm:items-center">
+              <div className="flex items-start gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-plum)] text-[var(--mano-on-plum)]">
+                  <ShieldAlert aria-hidden="true" className="h-5 w-5 shrink-0" />
+                </span>
+                <div className="space-y-1">
+                  <div className="text-xs font-extrabold text-[var(--mano-ink)]">
+                    ورود سرورمحور کادر داروخانه به سامانه پاسخ‌گویی
+                  </div>
+                  <p className="text-xs leading-6 text-[var(--mano-muted)]">
+                    دسترسی به صندوق پرسش‌های خانواده‌ها و چک‌لیست ایمنی داروساز تنها پس از تایید هویت داروساز در سرور انجام می‌شود.
+                  </p>
+                </div>
+              </div>
+              <a
+                href="/pharmacist/"
+                data-testid="pharmacist-portal-external-link"
+                className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--mano-plum)] px-5 py-2.5 text-xs font-extrabold text-[var(--mano-on-plum)] shadow-[var(--mano-shadow-card)] transition-opacity hover:opacity-95"
+              >
+                <span>ورود به میز آنلاین داروساز</span>
+                <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </a>
+            </div>
+
+            <OnlineConsultationPanel />
+          </div>
+        )}
+      </section>
+
       {/* Clinical Plum Portal Banner & Role-Focused Quick Desk Cards */}
       <section
         aria-labelledby="pharmacist-portal-desk-heading"
@@ -51,11 +100,11 @@ export const PharmacistPortalScreen: React.FC = () => {
                 </h2>
                 <span className="inline-flex items-center gap-1 rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-surface)]/85 px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-plum-ink)]">
                   <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[var(--mano-plum)]" />
-                  <span>احراز هویت سرورمحور</span>
+                  <span>دسترسی پرونده با احراز هویت</span>
                 </span>
               </div>
               <p className="text-xs leading-6 text-[var(--mano-muted)]">
-                در این نما فقط ابزارهای حرفه‌ای داروخانه نمایش داده می‌شوند و هیچ تب یا بخش نامرتبطی از نمای والدین مزاحم کار شما نخواهد بود.
+                ابزارهای مرجع و بررسی بسته در کنار میز کار داروخانه؛ دسترسی به پرونده‌ها و صدور کارت تابع احراز هویت و مجوز سرور است.
               </p>
             </div>
           </div>
@@ -75,7 +124,12 @@ export const PharmacistPortalScreen: React.FC = () => {
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
           <button
             type="button"
-            onClick={() => navigate({ name: 'care-cards' })}
+            onClick={() => {
+              if (!privateCareEnabled) { navigate({ name: 'care-cards' }); return; }
+              const desk = document.getElementById('pharmacist-authorized-desk');
+              desk?.focus();
+              desk?.scrollIntoView({ block: 'start' });
+            }}
             data-testid="pharmacist-quick-care-cards"
             className="group flex min-h-[84px] min-w-0 items-start gap-3 rounded-[18px] border border-[var(--mano-plum-border)]/75 bg-[var(--mano-surface)]/90 p-3.5 text-right shadow-[var(--mano-shadow-card)] transition-all hover:-translate-y-0.5 hover:border-[var(--mano-plum)]"
           >
@@ -84,10 +138,10 @@ export const PharmacistPortalScreen: React.FC = () => {
             </span>
             <div className="min-w-0 flex-1">
               <div className="font-display-fa text-xs font-extrabold text-[var(--mano-ink)] group-hover:text-[var(--mano-plum)]">
-                کارت‌های مراقبت داروخانه
+                {privateCareEnabled ? 'صدور و بررسی کارت مراقبت' : 'خلاصه‌های محلی مراقبت'}
               </div>
               <p className="mt-1 break-words text-xs leading-6 text-[var(--mano-muted)]">
-                ساخت و مرور کارت تحویل دارو و نکات مصرف ایمن برای والدین
+                {privateCareEnabled ? 'بازگشت به صف پرونده‌های حساب مستقل؛ صدور فقط پس از احراز هویت' : 'ساخت خلاصه ثبت‌شده در دستگاه؛ نه دستور تأییدشده داروساز'}
               </p>
             </div>
             <ArrowLeft aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-[var(--mano-muted)] transition-transform group-hover:-translate-x-0.5 group-hover:text-[var(--mano-plum)]" />
@@ -135,54 +189,6 @@ export const PharmacistPortalScreen: React.FC = () => {
         </div>
       </section>
 
-      {/* Clinical Boundary & Emergency Escalation Reminder */}
-      <section className="mano-sheet-section space-y-4">
-        <SeverityAlert
-          severity="danger"
-          title="مرز ایمنی و ارجاع فوری"
-          body="پرتال داروسازان صرفاً برای بررسی و مشاوره غیرفوری دارویی است. در مشاهده علائم خطر (تب نوزاد زیر ۳ ماه، تنگی نفس، بی‌حالی شدید یا تشنج)، ارجاع فوری به اورژانس ۱۱۵ الزامی است."
-        />
-
-        {privateCareEnabled ? (
-          <React.Suspense
-            fallback={
-              <p role="status" className="py-6 text-center text-sm text-[var(--mano-muted)]">
-                در حال آماده‌سازی میز کار داروساز…
-              </p>
-            }
-          >
-            <PrivateCarePanel surface="desk" />
-          </React.Suspense>
-        ) : (
-          <div className="space-y-4">
-            <div className="flex flex-col justify-between gap-3 rounded-[20px] border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/55 p-4 sm:flex-row sm:items-center">
-              <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-plum)] text-[var(--mano-on-plum)]">
-                  <ShieldAlert aria-hidden="true" className="h-5 w-5 shrink-0" />
-                </span>
-                <div className="space-y-1">
-                  <div className="text-xs font-extrabold text-[var(--mano-ink)]">
-                    ورود سرورمحور کادر داروخانه به سامانه پاسخ‌گویی
-                  </div>
-                  <p className="text-xs leading-6 text-[var(--mano-muted)]">
-                    دسترسی به صندوق پرسش‌های خانواده‌ها و چک‌لیست ایمنی داروساز تنها پس از تایید هویت داروساز در سرور انجام می‌شود.
-                  </p>
-                </div>
-              </div>
-              <a
-                href="/pharmacist/"
-                data-testid="pharmacist-portal-external-link"
-                className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--mano-plum)] px-5 py-2.5 text-xs font-extrabold text-[var(--mano-on-plum)] shadow-[var(--mano-shadow-card)] transition-opacity hover:opacity-95"
-              >
-                <span>ورود به میز آنلاین داروساز</span>
-                <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
-              </a>
-            </div>
-
-            <OnlineConsultationPanel />
-          </div>
-        )}
-      </section>
     </div>
   );
 };

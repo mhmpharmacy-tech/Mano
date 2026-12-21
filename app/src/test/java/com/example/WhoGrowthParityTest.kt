@@ -68,7 +68,8 @@ class WhoGrowthParityTest {
 
   @Test fun referenceMedianProducesApproximateFiftiethPercentile() {
     for (metric in GrowthMetric.entries) for (sex in ChildSex.entries) {
-      for (age in listOf(0.0, 12.5, 23.999, 24.0, 60.0)) {
+      val ages = listOf(0.0, 12.5, 23.999, 24.0, 60.0).filter { it <= metric.maxAgeMonths }
+      for (age in ages) {
         val lms = WhoGrowthStandardsEngine.interpolateLms(metric, sex, age)
         val result = WhoGrowthStandardsEngine.evaluate(metric, sex, age, lms.m)
         assertNotNull(result)
@@ -78,11 +79,26 @@ class WhoGrowthParityTest {
     }
   }
 
+  @Test fun headCircumferenceIsStrictlyBoundedTo0Through24Months() {
+    assertEquals(25, WhoReferenceData.headCircumferenceBoys.size)
+    assertEquals(25, WhoReferenceData.headCircumferenceGirls.size)
+    assertEquals(34.4618, WhoReferenceData.headCircumferenceBoys.first().m, 1e-4)
+    assertEquals(48.2515, WhoReferenceData.headCircumferenceBoys.last().m, 1e-4)
+    assertEquals(33.8787, WhoReferenceData.headCircumferenceGirls.first().m, 1e-4)
+    assertEquals(47.1822, WhoReferenceData.headCircumferenceGirls.last().m, 1e-4)
+    assertNotNull(WhoGrowthStandardsEngine.evaluate(GrowthMetric.HEAD_CIRCUMFERENCE_FOR_AGE, ChildSex.BOY, 0.0, 34.4618))
+    assertNotNull(WhoGrowthStandardsEngine.evaluate(GrowthMetric.HEAD_CIRCUMFERENCE_FOR_AGE, ChildSex.GIRL, 24.0, 47.1822))
+    assertNull(WhoGrowthStandardsEngine.evaluate(GrowthMetric.HEAD_CIRCUMFERENCE_FOR_AGE, ChildSex.BOY, 24.1, 48.3))
+    assertNull(WhoGrowthStandardsEngine.evaluate(GrowthMetric.HEAD_CIRCUMFERENCE_FOR_AGE, ChildSex.GIRL, 36.0, 49.0))
+    assertNull(WhoGrowthStandardsEngine.evaluate(GrowthMetric.HEAD_CIRCUMFERENCE_FOR_AGE, ChildSex.BOY, 6.0, 20.0))
+    assertNull(WhoGrowthStandardsEngine.evaluate(GrowthMetric.HEAD_CIRCUMFERENCE_FOR_AGE, ChildSex.BOY, 6.0, 60.0))
+  }
+
   @Test fun curveGenerationHasBoundedStepAndOrderedReferenceLines() {
     for (metric in GrowthMetric.entries) for (sex in ChildSex.entries) {
       val curves = WhoGrowthStandardsEngine.buildCurves(metric, sex)
       assertEquals(0.0, curves.agesMonths.first(), 0.0)
-      assertEquals(60.0, curves.agesMonths.last(), 0.0)
+      assertEquals(metric.maxAgeMonths, curves.agesMonths.last(), 0.0)
       for (i in curves.agesMonths.indices) {
         assertTrue(curves.p3[i] < curves.p15[i] && curves.p15[i] < curves.p50[i] &&
           curves.p50[i] < curves.p85[i] && curves.p85[i] < curves.p97[i])

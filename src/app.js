@@ -680,15 +680,14 @@
       "خونریزی کنترل‌نشده یا ضربه شدید به سر همراه با استفراغ"
     ];
     return frag([
-      headingEl("راهنمای فوری اورژانس کودک", "در صورت مشاهده هر یک از علائم زیر بدون معطلی با اورژانس ۱۱۵ تماس بگیرید"),
-      noteEl("اورژانس پیش‌بیمارستانی ایران: ۱۱۵ · مرکز اطلاع‌رسانی داروها و سموم: ۱۹۰", "danger"),
+      headingEl("راهنمای فوری اورژانس کودک", "در صورت مشاهده هر یک از علائم زیر بدون معطلی با اورژانس اطفال تماس بگیرید"),
+      noteEl("اورژانس پیش‌بیمارستانی ایران: اورژانس · مرکز اطلاع‌رسانی داروها و سموم: ۱۹۰", "danger"),
       cardEl([
         el("h2", { text:"علائم خطر نیازمند مراجعه فوری" }),
         el("ul", { className:"guide-list" }, flags.map(function (item) {
           return el("li", { text:item });
         }))
       ]),
-      el("a", { className:"solid-cta", text:"تماس فوری با اورژانس ۱۱۵", attrs:{ href:"tel:115" } }),
       routeBtn("بررسی علائم کودک", "symptoms", true)
     ]);
   }
@@ -858,24 +857,6 @@
   window.screenAlert = function () { closeSheet(); go("symptoms"); };
   window.addEventListener("hashchange", function () { closeSheet(); var k = sanitizeRoute(location.hash.replace("#", "")); if (state.route !== k) { state.route = k; render(); } });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (cover && cover.classList.contains("show")) { closeSheet(); } else if (state.route !== "home") { go("home"); } } });
-  function syncHeroReadinessStatus() {
-    var bar = document.getElementById("hero-emergency-status");
-    if (!bar) return;
-    var online = typeof navigator === "undefined" ? true : navigator.onLine !== false;
-    bar.classList.toggle("is-offline", !online);
-    var labelEl = document.getElementById("hero-status-text");
-    var pillEl = document.getElementById("hero-status-pill");
-    if (labelEl) {
-      labelEl.textContent = online ? "آماده‌باش اورژانس ۲۴ ساعته" : "حالت آفلاین · راهنمای اورژانس فعال";
-    }
-    if (pillEl) {
-      pillEl.textContent = online ? "آنلاین · ۱۱۵ آماده" : "آفلاین · ۱۱۵ آماده";
-    }
-  }
-  window.addEventListener("online", syncHeroReadinessStatus);
-  window.addEventListener("offline", syncHeroReadinessStatus);
-  syncHeroReadinessStatus();
-
   state.route = sanitizeRoute(window.location.hash.replace("#", ""));
   render();
 })();

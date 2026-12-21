@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "scope": "review_only_no_publication",
+  "productKey": "base:seagull-kids-sunscreen-spray-spf50",
+  "baseMain": "85dcaf67cfddbcb2ac6883556a9e42d8085afb33",
+  "discoveryRun": 50064201415,
+  "transferRun": 50064392707,
+  "artifactId": 17119824324,
+  "clinicalApproved": false,
+  "publicationAllowed": false,
+  "runtimeImported": false,
+  "entries": [
+    {
+      "source": "https://mer30daru.com/wp-content/uploads/2025/02/Mer30daru-baby-first-high-protection-sunscreen-lotion-spray-1.jpg",
+      "originalSha256": "9f5b2b1b3c7a55deb97903d7c69f07ca6e9fc7cfb45779b0a3a60ab7493bff29",
+      "pixels": [
+        1048,
+        1048
+      ],
+      "disposition": "reject_watermark_on_pack_and_background"
+    },
+    {
+      "source": "https://asamdaroo.com/wp-content/uploads/2026/06/15331427536202551311.webp",
+      "originalSha256": "53811ca483e758291198bd1a42289f14f4c75c884e0d934f9b651b2ebd36c7d8",
+      "pixels": [
+        600,
+        600
+      ],
+      "normalizedSha256": "5cb5726fe265c18408bc7de079e4d5801063685c049919c2f29ddbc09bbd7af3",
+      "crop": [
+        239,
+        5,
+        361,
+        594
+      ],
+      "contentSize": [
+        272,
+        1312
+      ],
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "lossless": true,
+      "whiteOuterBorder": true,
+      "disposition": "matches 200 mL Baby First package visually; review only, rights unverified; modest improvement in subject size, not high-resolution original"
+    }
+  ],
+  "notes": "Both original hashes verified; no package label text modified. No increase in intrinsic detail claimed from resampling. Hold current published package until rights and meaningful quality improvement are confirmed."
+}

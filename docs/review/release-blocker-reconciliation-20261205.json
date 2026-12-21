@@ -8,19 +8,19 @@
     "catalog": 550,
     "ingredientProfiles": 138,
     "ingredientLinked": 327,
-    "internationalDossiers": 33,
-    "dossierOnly": 83,
-    "clinicalReferenceCoverage": 410,
-    "outsideIngredientDossierScope": 140,
+    "internationalDossiers": 34,
+    "dossierOnly": 84,
+    "clinicalReferenceCoverage": 411,
+    "outsideIngredientDossierScope": 139,
     "pendingByStatus": {
       "SOURCE_CONFLICT": 3,
       "NEEDS_STRUCTURED_IDENTITY": 50,
-      "NEEDS_FORMULATION_RECONCILIATION": 30
+      "NEEDS_FORMULATION_RECONCILIATION": 31
     },
     "pendingByGroup": {
       "supplement": 57,
       "cough": 15,
-      "medicine": 11
+      "medicine": 12
     },
     "unresolvedIdentity": 20,
     "storageRecords": 59,
@@ -28,9 +28,9 @@
     "storageNoExactRecord": 28,
     "storageComparatorOnly": 11,
     "storagePhysicalPackPending": 3,
-    "priorityQueueUnique": 130,
+    "priorityQueueUnique": 131,
     "priorityByLevel": {
-      "P1_RECONCILE_EVIDENCE": 82,
+      "P1_RECONCILE_EVIDENCE": 83,
       "P0_EXACT_IDENTITY_OR_STORAGE": 48
     },
     "catalogLabelVerified": 0,
@@ -1514,6 +1514,17 @@
         "NO_EXACT_STORAGE_RECORD"
       ],
       "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:rasip-raha",
+      "group": "medicine",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
       "clinicalApproved": false,
       "labelVerified": false,
       "doseCalculationEligible": false

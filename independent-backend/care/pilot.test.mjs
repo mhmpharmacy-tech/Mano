@@ -156,7 +156,27 @@ try{
   await atlas.waitFor();
   const atlasLayout=atlas.getByTestId('atlas-layout-controls');
   const results=atlas.getByTestId('atlas-public-results');
-  assert.equal(await results.getAttribute('data-layout'),'compact');
+  assert.equal(await results.getAttribute('data-layout'),'grid');
+  const catalogResults=atlas.getByTestId('atlas-catalog-results');
+  assert.equal(await catalogResults.evaluate(el=>el.open),false,'Visual results are prioritized over the full textual list');
+  await catalogResults.locator('summary').click();
+  assert.equal(await catalogResults.evaluate(el=>el.open),true,'All product records remain reachable');
+  await catalogResults.locator('summary').click();
+  const familyGallery=atlas.getByTestId('family-representative-gallery');
+  const familyCards=familyGallery.locator('[data-representative-key]');
+  const historicalFamilyRows=JSON.parse(readFileSync(new URL('../../src/data/catalog-review/family-representative-visuals.json',import.meta.url),'utf8')).entries;
+  const approvedFamilyRows=JSON.parse(readFileSync(new URL('../../src/data/catalog-review/owner-visual-reference-three.json',import.meta.url),'utf8')).entries;
+  const historicalFamilyKeys=new Set(historicalFamilyRows.map(row=>row.productKey));
+  const expectedFamilyKeys=[...historicalFamilyRows,...approvedFamilyRows.filter(row=>!historicalFamilyKeys.has(row.productKey))]
+    .filter(row=>row.displayScope!=='general_reference').map(row=>row.productKey);
+  assert.equal(await familyCards.count(),Math.min(12,expectedFamilyKeys.length),'Initial atlas family cards are bounded');
+  const moreFamily=familyGallery.getByTestId('atlas-more-family-references');
+  for(let i=12;i<expectedFamilyKeys.length;i+=12){
+    await moreFamily.click();
+    await familyCards.nth(Math.min(i+12,expectedFamilyKeys.length)-1).waitFor();
+  }
+  assert.deepEqual(await familyCards.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-representative-key'))),expectedFamilyKeys,'Every representative is progressively reachable in original order');
+  assert.equal(await moreFamily.count(),0);
   const firstKey=await results.locator('[data-product-key]').first().getAttribute('data-product-key');
   assert.ok(firstKey);
   await atlasLayout.getByRole('button',{name:'شبکه تصویری'}).click();
@@ -165,6 +185,31 @@ try{
   await atlasLayout.getByRole('button',{name:'فهرست فشرده'}).click();
   assert.equal(await results.getAttribute('data-layout'),'compact');
   assert.equal(await atlasLayout.getByRole('button',{name:'فهرست فشرده'}).getAttribute('aria-pressed'),'true');
+  const search=atlas.getByLabel('جست‌وجوی محصول',{exact:true});
+  await search.fill('zzzz-mano-no-match-987654321');
+  await atlas.getByText('محصول فعالی با این جست‌وجو پیدا نشد.',{exact:true}).waitFor();
+  assert.equal(await catalogResults.evaluate(el=>el.open),true,'Textual results open when no package matches');
+  await search.fill('');
+  assert.equal(await catalogResults.evaluate(el=>el.open),false,'Returning to visual discovery restores compact presentation');
+  assert.equal(await familyCards.count(),Math.min(12,expectedFamilyKeys.length),'Search reset restores bounded family rendering');
+  const returnQuery = 'پالمیکورت ۰٫۲۵';
+  const lowStrength = 'family:pulmicort-cobel-neb-025';
+  await search.fill(returnQuery);
+  const selectedProduct = catalogResults.locator('[data-atlas-product-link="'+lowStrength+'"]');
+  await selectedProduct.waitFor();
+  await selectedProduct.press('Enter');
+  await atlasPage.getByTestId('atlas-detail-identity-layout').waitFor();
+  const photoStatus = atlasPage.getByTestId('atlas-detail-photo-status');
+  await photoStatus.waitFor();
+  assert.match(await photoStatus.textContent(),/تصویر نماینده خانواده؛ عکس دقیق این فرآورده نیست/);
+  await atlasPage.getByText('Pulmicort 0.25 mg/mL · بسته مرجع خارجی',{exact:false}).waitFor();
+  await atlasPage.getByText(/تطابق دقیق بسته بازار ایران و متن برچسب مستقل تأیید نشده است/).waitFor();
+  assert.equal(await atlasPage.getByTestId('atlas-residual-reference').count(),0,'The selected reference remains explicitly representative');
+  await atlasPage.getByRole('button',{name:'بازگشت به اطلس',exact:true}).click();
+  await selectedProduct.waitFor();
+  assert.equal(await search.inputValue(),returnQuery,'Returning to the Atlas restores the query for this visit');
+  assert.equal(await selectedProduct.evaluate(node=>document.activeElement===node),true,'Returning restores keyboard focus');
+  assert.equal(await atlasPage.evaluate(query=>[...Object.values(localStorage),...Object.values(sessionStorage)].some(value=>value.includes(query)),returnQuery),false,'The Atlas query is kept out of browser storage');
   await atlasPage.close();
   async function account(invitation,mobile,role=mobile?'family':'pharmacist'){
     const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1100,height:800}});

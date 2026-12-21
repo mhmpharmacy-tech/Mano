@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "scope": "visual_review_only",
+  "source": "docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6523.jpeg",
+  "originalSha256": "2a88fcd8d02b066cecea7ac330820a2dacbaf86d8481825451b8953958cf53de",
+  "derivative": "docs/review/catalog-photo-discovery/20261221-owner-shelf-variants/sda-mct-green-review.webp",
+  "sha256": "bdc97dcec6c450ceaa1711c250f09dba007cd672d15b79e0b676a2471ae92a90",
+  "imageOrigin": "owner_supplied_photo",
+  "relatedKey": "pack:simorgh-mct-oil-120",
+  "status": "packaging_identity_review",
+  "notes": "طرح سبز با نشان SDA؛ تطبیق نسخه بسته‌بندی با رکورد سیمرغ نیازمند تأیید است.",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false
+}

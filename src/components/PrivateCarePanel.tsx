@@ -48,12 +48,10 @@ export function PrivateCareScreen({ surface }: { surface: CareSurface }) {
           <SeverityAlert
             severity="danger"
             title="تذکر فوری ایمنی"
-            body="در موارد فوری به اورژانس ۱۱۵ مراجعه کنید؛ این مسیر فقط برای پرسش غیرفوری است."
+            body="در موارد فوری به اورژانس اطفال مراجعه کنید؛ این مسیر فقط برای پرسش غیرفوری است."
           />
         </div>
       ) : null}
-
-      {surface === 'cards' && <div className="mano-sheet-section no-print"><MedicationUseEducation newTab /></div>}
 
       <React.Suspense
         fallback={
@@ -67,6 +65,12 @@ export function PrivateCareScreen({ surface }: { surface: CareSurface }) {
       >
         <PrivateCarePanel surface={surface} />
       </React.Suspense>
+      {surface === 'cards' && <div className="mano-sheet-section no-print">
+        <details className="rounded-xl border border-[var(--mano-border)]" data-testid="care-general-education">
+          <summary className="min-h-[48px] cursor-pointer p-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2">راهنمای عمومی مصرف دارو</summary>
+          <MedicationUseEducation newTab />
+        </details>
+      </div>}
     </div>
   );
 }

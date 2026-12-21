@@ -68,6 +68,40 @@ async function openRoute(page, routeName, testId) {
   if (testId) await page.getByTestId(testId).waitFor({ state: "visible" });
 }
 
+// Reproduce a stale tab after an update: the old lazy route asset no longer
+// loads. Recovery must keep navigation available and preserve the deep link.
+async function verifyLazyRouteFailureRecovery(browser) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: "fa-IR" });
+  try {
+    const page = await context.newPage();
+    const chunk = /\/assets\/SupplementsHygieneScreen-[^/]+\.js(?:\?.*)?$/;
+    let blocked = 0;
+    await page.route(chunk, async route => { blocked++; await route.abort("failed"); });
+    await page.goto(`${origin}/?autostart=1`, { waitUntil: "networkidle" });
+    await page.getByTestId("home-screen").waitFor({ state: "visible" });
+    await page.getByTestId("home-drawer-supplements-toggle").click();
+    await page.getByTestId("home-supplement-rec_probiotic").click();
+    await page.getByTestId("route-load-error").waitFor({ state: "visible" });
+    assert.ok(blocked > 0, "The test must actually fail a lazy route asset");
+    assert.match(page.url(), /#\/supplements-hygiene\?guide=supp_probiotic$/);
+    assert.ok(await page.getByRole("button", { name: "خانه", exact: true }).first().isVisible(), "App shell must remain usable");
+    await assertNoPageOverflow(page, "Route load failure desktop");
+    await page.getByTestId("route-load-home").click();
+    await page.getByTestId("home-screen").waitFor({ state: "visible" });
+    // React.lazy may retain the failed promise until a full document reload.
+    await openRoute(page, "supplements-hygiene?guide=supp_probiotic", "route-load-error");
+    await page.unroute(chunk);
+    await page.getByTestId("route-load-retry").click();
+    await page.getByTestId("dedicated-category-hub-supp_probiotic").waitFor({ state: "visible" });
+    assert.equal(await page.getByTestId("route-load-error").count(), 0);
+    assert.match(page.url(), /#\/supplements-hygiene\?guide=supp_probiotic$/);
+    await page.getByTestId("open-supplement-variant-var_prob_pedilact").click();
+    await page.getByTestId("supplement-variant-page-var_prob_pedilact").waitFor({ state: "visible" });
+  } finally {
+    await context.close();
+  }
+}
+
 // Open the actual accessible disclosure, not a hidden control or forced click.
 async function openChildDisclosure(page, title) {
   const summary = page.locator("details > summary, button[aria-expanded][aria-controls]").filter({ hasText: title });
@@ -118,6 +152,92 @@ async function assertShortScreenModal(page, dialog, { requireScroll = true } = {
   assert.equal(await dialog.evaluate(panel => document.activeElement === [...panel.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')].find(element => element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length)), true);
   await page.keyboard.press("Shift+Tab");
   assert.equal(await dialog.evaluate(panel => document.activeElement === [...panel.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')].filter(element => element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length).at(-1)), true);
+}
+
+async function verifyIronProductDesign(browser) {
+  const context = await browser.newContext({ viewport: { width: 320, height: 820 }, locale: 'fa-IR' });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${origin}/?autostart=1`, { waitUntil: 'networkidle' });
+    await page.getByTestId('home-screen').waitFor();
+    // Owner-provided packaging references, not clinical advice or cross-variant substitution.
+    await openRoute(page, 'supplements-hygiene?guide=supp_zinc_multi&variant=var_multi_adzir', 'supplement-variant-page-var_multi_adzir');
+    const adzir = page.getByTestId('supplement-variant-page-var_multi_adzir').getByTestId('owner-supplement-card-photo');
+    await adzir.locator('img').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('[data-testid="owner-supplement-card-photo"] img')?.naturalWidth === 1600);
+    assert.match(await adzir.textContent(), /آدزیر.*۳۰ میلی‌لیتر/);
+    await openRoute(page, 'supplements-hygiene?guide=supp_food_cereal&variant=var_food_gainup_pediatric', 'supplement-variant-page-var_food_gainup_pediatric');
+    const gain = page.getByTestId('supplement-variant-page-var_food_gainup_pediatric');
+    const cover = gain.getByTestId('owner-supplement-card-photo');
+    await cover.locator('img').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('[data-testid="owner-supplement-card-photo"] img')?.naturalWidth === 1600);
+    assert.match(await cover.textContent(), /موزی.*نمونهٔ یکی از طعم‌ها/);
+    const variants = gain.getByTestId('supplement-pack-flavors');
+    await variants.locator('summary').press('Enter');
+    assert.equal(await variants.evaluate(el => el.open), true);
+    assert.equal(await variants.locator('img').count(), 5);
+    assert.equal(new Set(await variants.locator('img').evaluateAll(imgs => imgs.map(img => img.getAttribute('src')))).size, 5);
+    await assertNoPageOverflow(page, '320px GainUp pack references');
+    await openRoute(page, 'supplements-hygiene?guide=supp_food_cereal&variant=var_food_pediasure_complete', 'supplement-variant-page-var_food_pediasure_complete');
+    const completePhoto = page.getByTestId('supplement-variant-page-var_food_pediasure_complete').getByTestId('owner-supplement-card-photo');
+    await completePhoto.locator('img').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('[data-testid="owner-supplement-card-photo"] img')?.naturalWidth === 1600);
+    assert.match(await completePhoto.textContent(), /کامپلیت وانیلی ابوت ۹۰۰ گرم.*بسته‌بندی خارجی.*Smart Choice FSMP نیست/);
+    await openRoute(page, 'supplements-hygiene?guide=supp_vit_ad_d3&variant=var_vit_ad_hph', 'supplement-variant-page-var_vit_ad_hph');
+    const hph = page.getByTestId('supplement-variant-page-var_vit_ad_hph').getByTestId('product-photo-published');
+    await hph.locator('img').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('[data-testid="product-photo-published"] img')?.naturalWidth === 1600);
+    assert.match(await hph.locator('img').getAttribute('src'), /normalized-display\/858540d284/);
+    // Formula: lactose-free does not remove the allergy warning.
+    const formulaVariant = 'var_form_bebelac_lf';
+    await openRoute(page, 'supplements-hygiene?guide=supp_formula&variant='+formulaVariant, 'supplement-variant-page-'+formulaVariant);
+    const formula = page.getByTestId('supplement-variant-page-'+formulaVariant);
+    await formula.getByRole('heading',{name:/ببلاک LF/}).first().waitFor();
+    assert.equal(await formula.getByTestId('formula-product-audience').getAttribute('aria-expanded'),'false');
+    assert.equal(await formula.getByTestId('formula-product-use').getAttribute('aria-expanded'),'false');
+    const allergy = formula.getByTestId('variant-overlap-warning');
+    await allergy.waitFor({state:'visible'});
+    assert.match(await allergy.textContent(),/آلرژی به پروتئین شیر گاو/);
+    assert.equal(await allergy.evaluate(el=>Boolean(el.closest('[hidden], [aria-hidden="true"], details:not([open])'))),false,'Allergy warning is not inside a collapsed panel');
+    await assertNoPageOverflow(page, '320px lactose-free formula detail');
+    // Iron pilot: test real deep links, mobile disclosures, and deliberate selection.
+    await openRoute(page, 'supplements-hygiene?guide=supp_iron&variant=var_iron_ferrofort', 'supplement-variant-page-var_iron_ferrofort');
+    const ironPage = page.getByTestId('supplement-variant-page-var_iron_ferrofort');
+    const ingredients = ironPage.getByTestId('iron-product-ingredients');
+    assert.equal(await ingredients.getAttribute('aria-expanded'), 'false');
+    assert.equal(await ironPage.getByTestId('iron-product-use').getAttribute('aria-expanded'), 'false');
+    assert.equal(await ironPage.getByTestId('iron-product-faq').getAttribute('aria-expanded'), 'false');
+    assert.ok(await ironPage.getByTestId('variant-overlap-warning').isVisible());
+    await ingredients.press('Enter');
+    assert.equal(await ingredients.getAttribute('aria-expanded'), 'true');
+    await assertNoPageOverflow(page, '320px iron detail');
+    await ironPage.getByTestId('supplement-variant-back').click();
+    const ironHub = page.getByTestId('dedicated-category-hub-supp_iron');
+    await ironHub.getByRole('button', { name: 'مقایسه برندهای این دسته', exact: true }).click();
+    const names = ironHub.getByTestId('iron-name-picker');
+    await names.waitFor();
+    const result = ironHub.getByTestId('iron-comparison-results');
+    assert.equal(await result.count(), 0, 'No default pair is compared');
+    const search = names.getByTestId('iron-compare-search');
+    await search.fill('zzzznonexistent');
+    assert.equal(await names.getByRole('status').isVisible(), true);
+    await search.fill('');
+    const firstChoice = names.getByTestId('visual-compare-left-var_iron_ferrofort');
+    const duplicate = names.getByTestId('visual-compare-right-var_iron_ferrofort');
+    await firstChoice.click();
+    assert.equal(await result.count(), 0, 'One selected product does not start a comparison');
+    assert.equal(await duplicate.isDisabled(), true);
+    await names.getByTestId('visual-compare-right-var_iron_sideral').click();
+    await result.waitFor();
+    assert.match(await result.innerText(), /مقدار ترکیبات فقط در صفحه/);
+    await assertNoPageOverflow(page, '320px iron comparison');
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await assertNoPageOverflow(page, '1024px iron comparison');
+    assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
+    console.log('Iron product details and image-first comparison passed at mobile and desktop widths.');
+  } finally {
+    await context.close();
+  }
 }
 
 async function verifyRemainingFormDialogs(browser, errors) {
@@ -211,6 +331,8 @@ async function verifyRemainingFormDialogs(browser, errors) {
   assert.equal(await productPage.locator('[data-testid^="iranian-variant-"]').count(), 1);
   assert.ok(await productPage.getByTestId('supplement-audience').isVisible());
   const productFaq = productPage.getByTestId('supplement-product-faq');
+  const ironFaq = productPage.getByTestId('iron-product-faq');
+  if (await ironFaq.count()) await ironFaq.click();
   assert.ok(await productFaq.locator('details').count() >= 5);
   const question = productFaq.locator('details').first();
   assert.equal(await question.getAttribute('open'), null);
@@ -657,6 +779,38 @@ async function verifyShortScreenCareDialogs(browser, errors) {
   console.log("Short-screen care dialog browser checks passed: heading focus, both keyboard traps, inert background, scrolling, explicit emergency acknowledgement and preserved measurements.");
 }
 
+async function verifyAtlasComparePicker(browser, errors) {
+  const context = await browser.newContext({ viewport: { width: 360, height: 800 }, locale: "fa-IR" });
+  try {
+    const page = await context.newPage();
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(`${origin}/?autostart=1#/product-atlas`, { waitUntil: "networkidle" });
+    const panel = page.getByTestId("atlas-comparison");
+    await panel.locator("summary").first().click();
+    const searchFirst = panel.getByRole("searchbox", { name: "محصول اول", exact: true });
+    const searchSecond = panel.getByRole("searchbox", { name: "محصول دوم", exact: true });
+    const first = panel.getByRole("group", { name: "محصول اول — انتخاب تصویری", exact: true });
+    const second = panel.getByRole("group", { name: "محصول دوم — انتخاب تصویری", exact: true });
+    await first.waitFor();
+    assert.equal(await first.locator("[data-atlas-choice]").count(), 12);
+    await panel.getByRole("button", { name: "نمایش گزینه‌های بیشتر", exact: true }).first().click();
+    assert.equal(await first.locator("[data-atlas-choice]").count(), 24);
+    await searchFirst.fill("Pulmicort 0.25 mg/mL");
+    await first.locator('[data-atlas-choice="family:pulmicort-cobel-neb-025"]').click();
+    await searchSecond.fill("Pulmicort 0.5 mg/mL");
+    await second.locator('[data-atlas-choice="family:pulmicort-cobel-neb-05"]').click();
+    await panel.getByTestId("atlas-compare-differences").waitFor();
+    await searchFirst.fill("zzzz-unknown-pack");
+    await panel.getByText("انتخاب فعلی حفظ شده و جزو نتایج این جست‌وجو نیست.", { exact: true }).waitFor();
+    assert.equal(await first.locator("[data-atlas-choice]").count(), 0);
+    assert.equal(await panel.locator('[data-atlas-choice="family:pulmicort-cobel-neb-025"]').getAttribute("aria-pressed"), "true");
+    assert.match(await panel.getByTestId("atlas-compare-differences").textContent(), /0\.25|۰٫۲۵/);
+    await assertNoPageOverflow(page, "360px Atlas comparison");
+  } finally {
+    await context.close();
+  }
+}
+
 async function verifyKeyboardAndTaskNavigation(browser, errors) {
   const context = await browser.newContext({ viewport: { width: 360, height: 820 }, locale: "fa-IR", reducedMotion: "reduce" });
   context.setDefaultTimeout(12_000);
@@ -866,10 +1020,8 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
       (atlas.compareDocumentPosition(toolbox) & Node.DOCUMENT_POSITION_FOLLOWING));
   });
   assert.equal(homeOrder, true, "Role access, primary care, atlas and extended tools follow the intended reading order");
-  const connectionStatus = page.getByTestId("hero-emergency-status");
-  assert.match(await connectionStatus.textContent(), /دسترسی به خدمات آنلاین تأیید نشده است/);
-  assert.doesNotMatch(await connectionStatus.textContent(), /۱۱۵/, "Network status must not imply emergency service readiness");
-  assert.equal(await page.getByTestId("hero-quick-call-115-btn").getAttribute("href"), "tel:115");
+  assert.equal(await page.getByTestId("hero-emergency-status").count(), 0);
+  assert.equal(await page.getByTestId("hero-quick-call-115-btn").count(), 0);
   assert.ok(await page.getByTestId("hero-quick-emergency-btn").isVisible());
   assert.doesNotMatch(await page.getByTestId("orbit-hero-trust-strip").textContent(), /پاسخ سریع/);
   assert.match(await page.getByTestId("home-pharmacist-spotlight").textContent(), /برای علائم خطر منتظر پاسخ نمانید/);
@@ -897,11 +1049,28 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
 
   await page.setViewportSize({ width: 360, height: 820 });
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+  const roleLayout = await page.getByTestId('home-role-entry').evaluate(async section => {
+    await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const family = section.querySelector('[data-testid="home-family-entry"]')?.getBoundingClientRect();
+    const pharmacist = section.querySelector('[data-testid="home-pharmacist-entry"]')?.getBoundingClientRect();
+    // Read both positions in the same frame so Chromium scroll anchoring after
+    // changing root text size cannot shift the coordinate origin between reads.
+    return family && pharmacist ? {
+      familyBottom: family.bottom, pharmacistTop: pharmacist.top,
+      familyWidth: family.width, pharmacistWidth: pharmacist.width,
+      familyLeft: family.left, pharmacistLeft: pharmacist.left,
+      familyTextWidth: section.querySelector('#home-family-title')?.getBoundingClientRect().width,
+      pharmacistTextWidth: section.querySelector('#home-pharmacist-title')?.getBoundingClientRect().width,
+    } : null;
+  });
+  assert.ok(roleLayout && roleLayout.familyWidth > 0 && roleLayout.pharmacistWidth > 0 &&
+    Math.abs(roleLayout.familyLeft - roleLayout.pharmacistLeft) <= 1 &&
+    roleLayout.pharmacistTop >= roleLayout.familyBottom - 1,
+    `Role entry cards must stack rather than split Persian words into narrow columns at 200% text size: ${JSON.stringify(roleLayout)}`);
+  assert.ok(roleLayout.familyTextWidth >= 160 && roleLayout.pharmacistTextWidth >= 160,
+    `Role cards must leave space for Persian text at 200% size: ${JSON.stringify(roleLayout)}`);
   await assertNoPageOverflow(page, "200% text-size home reflow");
-  const familyRole = await page.getByTestId('home-family-entry').boundingBox();
-  const pharmacistRole = await page.getByTestId('home-pharmacist-entry').boundingBox();
-  assert.ok(familyRole && pharmacistRole && pharmacistRole.y >= familyRole.y + familyRole.height - 1,
-    'Role entry cards must stack rather than split Persian words into narrow columns at 200% text size');
   const atlasCopy = await page.getByTestId('home-atlas-copy').boundingBox();
   assert.ok(atlasCopy && atlasCopy.width >= 160,
     'Atlas text must retain at least 160px at 360px viewport with 200% text size');
@@ -961,6 +1130,205 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await onboardingPage.screenshot({ path: "web-artifacts/react-home-short-screen.png", fullPage: true });
   await onboardingContext.close();
   console.log("UX browser checks passed: first-viewport tasks, 17 grouped routes, modal keyboard/inert/focus contracts, reduced motion, 200% text reflow and optional short-screen onboarding.");
+}
+
+async function verifyRetiredAtlasSearch(browser, errors) {
+  const context = await browser.newContext({ viewport: { width: 360, height: 800 }, locale: "fa-IR" });
+  try {
+    const page = await context.newPage();
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(`${origin}/?autostart=1#/product-atlas`, { waitUntil: "networkidle" });
+    const section = page.getByTestId("published-product-photos");
+    const search = section.getByRole("searchbox", { name: "جست‌وجوی محصول", exact: true });
+    const notice = section.getByTestId("atlas-retired-search");
+    const catalog = section.getByTestId("atlas-catalog-results");
+    // No query: opening the catalog shows a registered product image on the first page.
+    if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
+    const ordinaryRow = catalog.locator("ul > li").filter({ hasText: "مرجع تصویری عمومی" })
+      .filter({ hasNotText: "فقط شناسایی بسته" }).filter({ has: page.locator("img") }).first();
+    const browsePhoto = ordinaryRow.locator("img");
+    await browsePhoto.scrollIntoViewIfNeeded();
+    await browsePhoto.evaluate(image => image.decode());
+    assert.equal(await search.inputValue(), "");
+    for (const q of ["NAN AL 110", "نان ال ۱۱۰"]) {
+      await search.fill(q);
+      await notice.waitFor();
+      assert.equal(await notice.getAttribute("role"), "status");
+      assert.match(await notice.textContent(), /در فهرست فعال اطلس نیست/);
+      assert.doesNotMatch(await notice.textContent(), /AL\s*110|نان ال\s*۱۱۰/i);
+      assert.equal(await catalog.count(), 0, "A retired query must not display a substitute card");
+      assert.equal(await section.getByTestId("atlas-public-results").locator("img").count(), 0);
+      assert.equal(await section.getByTestId("family-representative-gallery").count(), 0);
+      assert.equal(await section.getByTestId("general-reference-gallery").count(), 0);
+    }
+    for (const q of ["NAN-LF", "نان ال‌اف"]) {
+      await search.fill(q);
+      await notice.waitFor({ state: "detached" });
+      await catalog.getByText(/NAN Expertpro LF/).waitFor();
+      assert.equal(await catalog.locator("ul > li").count(), 1, "Only the active LF record should match an exact LF query");
+    }
+    for (const [q, key] of [
+      ["فولیمکس", "family:alltone-folimax-30"],
+      ["فروگلوبین پلاس", "family:vitabiotics-feroglobin-plus-liquid-200"],
+    ]) {
+      await search.fill(q);
+      await catalog.locator('[data-atlas-product-link="'+key+'"]').waitFor();
+      const result = catalog.locator("ul > li");
+      assert.equal(await result.count(), 1);
+      if (key === "family:alltone-folimax-30") {
+        assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /تصویر نماینده؛ عکس دقیق این فرآورده نیست/);
+        assert.equal(await result.locator("img").count(), 1, "Folimax has a labeled photographic reference");
+      } else {
+        assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /مرجع تصویری عمومی در صفحه اختصاصی؛ توصیه مصرف کودک نیست/);
+        assert.equal(await result.locator("img").count(), 0, "Restricted reference must remain detail-only");
+      }
+    }
+    await search.fill("استامینوفن فارماشیمی");
+    const resultFor = (key) => catalog.locator("ul > li").filter({ has: page.locator('[data-atlas-product-link="'+key+'"]') });
+    const rebuilt325 = resultFor("family:acetaminophen-pharmachemi-rectal-325");
+    const existing125 = resultFor("family:acetaminophen-pharmachemi-rectal-125");
+    await rebuilt325.waitFor();
+    assert.match(await rebuilt325.getByTestId("atlas-result-photo-status").innerText(), /بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست/);
+    const rebuiltImage = /6408f6f6359f61c2/;
+    assert.match(await rebuilt325.locator("img").getAttribute("src"), rebuiltImage);
+    assert.match(await existing125.getByTestId("atlas-result-photo-status").innerText(), /تصویر نماینده/);
+    assert.equal(await existing125.locator('img[src*="6408f6f6359f61c2"]').count(), 0);
+    await search.fill("استامینوفن داروپخش");
+    const daroupakhsh325 = resultFor("family:acetaminophen-daroupakhsh-rectal-325");
+    await daroupakhsh325.waitFor();
+    assert.equal(await daroupakhsh325.locator('img[src*="6408f6f6359f61c2"]').count(), 0);
+    assert.equal(await daroupakhsh325.locator('img[src*="atlas-identification-only"]').count(), 1);
+    assert.match(await daroupakhsh325.textContent(), /راهنمای مصرف کودک نیست/);
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    const status = section.getByTestId("atlas-search-status");
+    const category = section.getByLabel("دسته‌بندی", { exact: true });
+    const subcategory = section.getByTestId("atlas-subcategory-filters").getByRole("combobox");
+    const shelves = section.getByTestId("atlas-quick-categories");
+    await shelves.locator("summary").filter({ hasText: "دارو و مکمل" }).click();
+    const medicine = shelves.getByRole("button", { name: /^داروها/ });
+    await medicine.click();
+    assert.equal(await medicine.getAttribute("aria-pressed"), "true");
+    assert.equal(await category.inputValue(), "medicine");
+    await subcategory.selectOption("antiviral");
+    const pulmicort = "پالمیکورت ۰٫۲۵ mg/mL";
+    await search.fill(pulmicort);
+    assert.equal(await status.getAttribute("role"), "status");
+    assert.match(await status.textContent(), /۰ نتیجه در داروها، ضد ویروس/);
+    assert.equal(await catalog.locator("ul > li").count(), 0, "The unrelated subcategory must not show substitute cards");
+    assert.equal(await catalog.getByRole("status").count(), 0, "The search count must own the results announcement");
+    const broaden = section.getByRole("button", { name: "جست‌وجو در همهٔ زیرگروه‌های همین دسته", exact: true });
+    await broaden.focus();
+    await page.keyboard.press("Enter");
+    await catalog.locator('[data-atlas-product-link="family:pulmicort-cobel-neb-025"]').waitFor();
+    assert.equal(await catalog.locator("ul > li").count(), 1);
+    assert.equal(await search.inputValue(), pulmicort, "Widening the subcategory must keep the original query");
+    assert.equal(await category.inputValue(), "medicine");
+    assert.equal(await subcategory.inputValue(), "");
+    assert.equal(await search.evaluate(element => element === document.activeElement), true);
+    assert.doesNotMatch(await status.textContent(), /ضد ویروس/);
+    await assertNoPageOverflow(page, "320px Atlas query widening at 200% text size");
+
+    // A detail round-trip belongs to the same mounted browse session.
+    await subcategory.selectOption("respiratory");
+    const result = catalog.locator('[data-atlas-product-link="family:pulmicort-cobel-neb-025"]');
+    await result.click();
+    const detail = page.getByTestId("atlas-product-detail");
+    await detail.getByRole("button", { name: "بازگشت به اطلس", exact: true }).click();
+    await result.waitFor();
+    assert.equal(await search.inputValue(), pulmicort);
+    assert.equal(await category.inputValue(), "medicine");
+    assert.equal(await subcategory.inputValue(), "respiratory");
+    assert.equal(await result.evaluate(element => element === document.activeElement), true, "Returning should focus the opened product");
+
+    const clearFilters = section.getByRole("button", { name: "پاک‌کردن فیلتر", exact: true });
+    await clearFilters.click();
+    assert.equal(await category.inputValue(), "");
+    assert.equal(await subcategory.count(), 0);
+    assert.ok(await clearFilters.isDisabled());
+    assert.equal(await search.inputValue(), pulmicort, "Clearing filters must not erase the exact package query");
+    assert.equal(await search.evaluate(element => element === document.activeElement), true);
+    assert.equal(await catalog.locator("ul > li").count(), 1);
+    assert.match(await status.textContent(), /۱ نتیجه در همهٔ دسته‌ها/);
+
+    await search.fill("FTECO Nasal Aspirator");
+    const aspirator = catalog.locator('[data-atlas-product-link="pack:fteco-nasal-aspirator"]');
+    await aspirator.waitFor();
+    assert.equal(await catalog.locator('img[src*="device-detail-references"]').count(), 0);
+    assert.equal(await catalog.locator('img[src*="mano-intake-fteco-nasal-aspirator"]').count(), 0);
+    await aspirator.click();
+    const device = page.getByTestId("atlas-product-detail");
+    const caption = device.getByTestId("atlas-device-photo-caption");
+    await caption.waitFor();
+    assert.match(await caption.textContent(), /شمارهٔ مدل در عکس قابل تأیید نیست/);
+    const deviceImage = device.locator('img[src*="device-detail-references/fteco-nasal-aspirator.webp"]');
+    await deviceImage.scrollIntoViewIfNeeded();
+    await page.waitForFunction(
+      () => {
+        const img = document.querySelector('[data-testid="atlas-product-detail"] img[src*="device-detail-references/fteco-nasal-aspirator.webp"]');
+        return img instanceof HTMLImageElement && img.complete && img.naturalWidth === 1600;
+      },
+      undefined,
+      { timeout: 12_000 }
+    );
+    assert.equal(await deviceImage.count(), 1);
+    await assertNoPageOverflow(page, "320px FTECO aspirator detail at 200% text size");
+    // Bring the lazy photo into view before waiting for its recovery at 200%.
+    const supramilHash = '006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7';
+    const source = '/assets/images/published-products/'+supramilHash+'.jpg';
+    const derivative = '/assets/images/normalized-display/'+supramilHash+'.webp';
+    const matchesDerivative = url => url.pathname === derivative;
+    let intercepted = 0;
+    const failDerivative = async route => { intercepted++; await route.abort(); };
+    await page.route(matchesDerivative, failDerivative);
+    try {
+      await openRoute(page,'product-atlas/'+encodeURIComponent('base:supramil-2'),'atlas-product-detail');
+      const packageLink = detail.locator('a[href="'+source+'"]');
+      await packageLink.scrollIntoViewIfNeeded();
+      await page.waitForFunction(src => {
+        const image = document.querySelector('img[src="'+src+'"]');
+        return image?.complete && image.naturalWidth > 0;
+      },source,{timeout:12_000});
+      assert.equal(intercepted,1,'the normalized Supramil asset must fail exactly once');
+    } finally {
+      await page.unroute(matchesDerivative,failDerivative);
+    }
+    // Use a pack actually rendered by the current catalog, rather than a stale hard-coded binding.
+    await page.goto(`${origin}/?autostart=1#/product-atlas`, { waitUntil: "networkidle" });
+    if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
+    await search.fill("reset");
+    await search.fill("");
+    const resetCatalog = section.getByRole("button", { name: "پاک‌کردن فیلتر", exact: true });
+    if (await resetCatalog.isEnabled()) await resetCatalog.click();
+    const registry = JSON.parse(await readFile(new URL("../src/data/catalog-review/normalized-display-photos.json", import.meta.url), "utf8"));
+    const safePaths = new Map(registry.entries
+      .filter(row => row.displayAllowed && row.sourceFlags?.length === 0 && row.sourcePath !== row.displayPath)
+      .map(row => [row.displayPath, row.sourcePath]));
+    const nextPage = catalog.getByRole("button", { name: "بعدی", exact: true });
+    const findDerivative = async () => {
+      const rows = await catalog.locator("ul > li").evaluateAll(elements => elements.map(row => ({
+        key: row.querySelector("[data-atlas-product-link]")?.getAttribute("data-atlas-product-link"),
+        path: row.querySelector("img")?.getAttribute("src"),
+      })));
+      return rows.find(row => row.key && safePaths.has(row.path));
+    };
+    let candidate = await findDerivative();
+    let candidatePage = 0;
+    while (!candidate && await nextPage.count() && await nextPage.isEnabled()) {
+      await nextPage.click();
+      candidatePage++;
+      candidate = await findDerivative();
+    }
+    assert.ok(candidate, "The unfiltered catalog must render a clean registered derivative");
+    const targetRow = catalog.locator("ul > li").filter({ has: page.locator(`[data-atlas-product-link=${JSON.stringify(candidate.key)}]`) });
+    const thumbnail = targetRow.locator(`img[src=${JSON.stringify(candidate.path)}]`);
+    await thumbnail.evaluate(async image => { image.loading = "eager"; await image.decode(); });
+    assert.equal(await thumbnail.evaluate(image => image.naturalWidth), 1600);
+    assert.equal(await targetRow.locator("img").count(), 1, "The row must keep a single image");
+
+  } finally {
+    await context.close();
+  }
 }
 
 async function verifyCarePlanTrust(browser, errors) {
@@ -1381,6 +1749,7 @@ try {
   assert.ok(!(await (await fetch(`${origin}/api/health`)).text()).includes(serverOnlyToken), "Health response must not disclose server credentials");
 
   browser = await browserType.launch({ headless: true });
+  await verifyLazyRouteFailureRecovery(browser);
   const context = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, locale: "fa-IR" });
   const page = await context.newPage();
   const errors = [];
@@ -1536,9 +1905,12 @@ try {
   await page.screenshot({ path: "web-artifacts/react-infant-fever-triage.png", fullPage: true });
 
   await verifyHistoricalCareCardPrintIdentity(browser, errors);
+  await verifyIronProductDesign(browser);
   await verifyClinicalPrivacyAndDeletion(browser, errors);
   await verifyCarePlanTrust(browser, errors);
+  await verifyRetiredAtlasSearch(browser, errors);
   await verifyKeyboardAndTaskNavigation(browser, errors);
+  await verifyAtlasComparePicker(browser, errors);
   await verifyShortScreenCareDialogs(browser, errors);
   await verifyRemainingFormDialogs(browser, errors);
   await verifyDailyChecklistRollover(browser, errors);
@@ -1574,3 +1946,4 @@ try {
     await once(server, "exit");
   }
 }
+

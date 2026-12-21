@@ -45,6 +45,9 @@ private val publicAliases = mapOf(
 )
 
 /** Exact published keys only. A malformed/duplicate direct entry cannot fall back to an alias. */
+internal fun publicNativePackageName(key: String, name: String): String =
+  if (key == "family:nan-expertpro-lf") name.replace(Regex("\\s*—\\s*مستقل از AL\\s*110\\s*$", RegexOption.IGNORE_CASE), "") else name
+
 internal fun readPublishedNativeVisual(
     registry: JSONObject, origin: String, id: String, read: (String) -> ByteArray
 ): PublishedNativeVisual? = runCatching {
@@ -59,7 +62,7 @@ internal fun readPublishedNativeVisual(
     val hash = entry.getString("sha256")
     val path = entry.getString("path")
     val kind = entry.getString("visualKind")
-    val name = entry.getString("name")
+    val name = publicNativePackageName(entry.getString("productKey"), entry.getString("name"))
     require(Regex("[a-f0-9]{64}").matches(hash) && name.isNotBlank())
     require(kind in setOf("manufacturer_visual", "reference_reconstruction", "package_reference", "photographic_reference"))
     require(entry.opt("clinicalApprovalGranted") == false)

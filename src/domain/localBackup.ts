@@ -237,7 +237,7 @@ const dose = object<TimelineDosePoint>({
 
 const growth = object<GrowthMeasurementEntry>({
   id,
-  metricId: enumeration(['weight_for_age', 'height_for_age']),
+  metricId: enumeration(['weight_for_age', 'height_for_age', 'head_circumference_for_age']),
   sex: enumeration(['boy', 'girl']),
   ageMonths: number(0, 60),
   measuredValue: number(1, 140),

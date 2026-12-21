@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "productKey": "family:fefol-kids-immunity-120",
+  "sourceKind": "owner_supplied_label_image",
+  "sourceDescription": "تصویر برچسب شربت ففول کیدز پلاس ایمیونیتی بدون طعم، ارائه‌شده توسط مالک",
+  "sourcePage": "https://ofoghdarou.com/supplements/ففول/fefolkids-immunity-syrup/",
+  "serving": "۵ میلی‌لیتر",
+  "pack": "۱۲۰ میلی‌لیتر",
+  "gtin": "6269470800419",
+  "manufacturer": "افق دارو",
+  "license": "اینترافارم آمریکا",
+  "labelVerified": false,
+  "clinicalApprovalGranted": false,
+  "items": [
+    {
+      "name": "ویتامین A",
+      "amount": "۱۵۰۰ IU"
+    },
+    {
+      "name": "ویتامین C",
+      "amount": "۳۵ mg"
+    },
+    {
+      "name": "ویتامین D3",
+      "amount": "۴۰۰ IU"
+    },
+    {
+      "name": "ویتامین E",
+      "amount": "۵ IU"
+    },
+    {
+      "name": "ویتامین B1",
+      "amount": "۰٫۵ mg"
+    },
+    {
+      "name": "ویتامین B2",
+      "amount": "۰٫۶ mg"
+    },
+    {
+      "name": "ویتامین B3 (نیاسینامید)",
+      "amount": "۸ mg"
+    },
+    {
+      "name": "ویتامین B5",
+      "amount": "۳ mg"
+    },
+    {
+      "name": "ویتامین B6",
+      "amount": "۰٫۴ mg"
+    },
+    {
+      "name": "بیوتین B7",
+      "amount": "۵۰ mcg"
+    },
+    {
+      "name": "ویتامین B12",
+      "amount": "۲ mcg"
+    },
+    {
+      "name": "زینک (گلوکونات)",
+      "amount": "۳٫۵ mg"
+    },
+    {
+      "name": "آهن المنتال (فریک گلیسینات)",
+      "amount": "۱۵ mg"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "productKey": "family:picodrop-nona-15",
+  "imageOrigin": "real_photograph",
+  "relationship": "family_representative",
+  "sourceBrand": "Picodrop",
+  "manufacturer": "Nona Darou Pars",
+  "sourcePackMl": 30,
+  "targetPackMl": 15,
+  "sourceStrength": "sodium picosulfate 7.5 mg/mL",
+  "sourceForm": "oral drops",
+  "sourcePage": "https://poostmootan.ir/nona-daro-pars-pico-drop-7-5-mg-volume-30-ml/",
+  "imageUrl": "https://dkstatics-public.digikala.com/digikala-products/702fdd1eaddb262650b2a393695ed9efb5cdd8df_1762161180.jpg",
+  "retrievedOn": "2026-12-19",
+  "originalFile": "source.jpg",
+  "originalSha256": "523b9b5c97bec3a8e11a652be3c6a2c09be16a41bcc9d977b93eef4c030f687e",
+  "normalizedFile": "normalized-candidate.webp",
+  "normalizedSha256": "923c698df48ea8eab8f9fed73e46ef02923ce920e37393abe818567fd95b2804",
+  "normalization": {
+    "canvas": [
+      1600,
+      1600
+    ],
+    "background": "#FFFFFF",
+    "longSidePx": 1312,
+    "format": "lossless_webp",
+    "cropSourcePixels": [
+      248,
+      27,
+      711,
+      884
+    ]
+  },
+  "rightsStatus": "unverified",
+  "reviewState": "owner_visual_approved_for_representative_replacement",
+  "limitation": "Photograph shows 30 mL carton; catalog record remains 15 mL. Visual representative only. No exact-pack, label or clinical approval. Reuse rights not independently verified.",
+  "photoApproved": false,
+  "clinicalApproved": false,
+  "productionDisplayAllowed": true,
+  "ownerVisualApproved": true,
+  "ownerApprovalOn": "2026-12-19",
+  "ownerApprovalScope": "30 mL image as representative only; no exact 15 mL pack or clinical approval",
+  "representativePath": "/assets/images/family-representatives/923c698df48ea8eab8f9fed73e46ef02923ce920e37393abe818567fd95b2804.webp"
+}

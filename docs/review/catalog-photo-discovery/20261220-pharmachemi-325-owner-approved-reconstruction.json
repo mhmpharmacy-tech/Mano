@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "publicationAuthorizedBy": "owner",
+  "publicationAuthorizedOn": "2026-12-20",
+  "mode": "reconstructed_visual_only",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "entries": [
+    {
+      "productKey": "family:acetaminophen-pharmachemi-rectal-325",
+      "file": "6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706.webp",
+      "sha256": "6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706",
+      "origin": "generated_reference_reconstruction",
+      "provenance": "docs/review/assets/acetaminophen-pharmachemi-rectal-325-reconstruction/provenance.json",
+      "original": "docs/review/assets/acetaminophen-pharmachemi-rectal-325-reconstruction/generated-original.png",
+      "sourceImage": "/assets/images/family-representatives/e444bfc17f6c6ec5f87aedf12f79bed62ddb07fa7360ec97e7485fd44b7b6ae2.webp",
+      "identitySource": "https://pillix.ir/medicine/med-eopu",
+      "exact325PackageArtworkVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    }
+  ]
+}

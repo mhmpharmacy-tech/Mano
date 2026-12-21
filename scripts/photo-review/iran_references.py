@@ -58,7 +58,8 @@ def validate_review(report, pins, queue):
     by_key = {m["key"]: u for u in queue["units"] for m in u["members"]}
     owner_excluded = set(read(ROOT / "src/data/clinical-rules/owner-catalog-scope-v71.json")["excludedKeys"])
     historical_excluded = owner_excluded.intersection(targets)
-    require(historical_excluded == {"family:tobradex-reza-5"}, "unexpected historical scope drift")
+    historical_decisions = {"family:tobradex-reza-5": "source_required", "base:nan-al110": "identity_conflict"}
+    require(historical_excluded == set(historical_decisions), "unexpected historical scope drift")
     rows = report["rows"]
     require(report["schemaVersion"] == pins["schemaVersion"] == 1 and closed(report), "review gates")
     require(len(set(targets)) == len(rows) == 80 and [r["targetKey"] for r in rows] == targets,
@@ -79,7 +80,7 @@ def validate_review(report, pins, queue):
         active = set(by_key[key]["activeReviewKeys"])
         require(status in DISPOSITIONS and closed(r) and r["reason"].strip(), f"invalid review: {key}")
         if key in historical_excluded:
-            require(key not in active and status == "source_required" and r["group"] == by_key[key]["group"]
+            require(key not in active and status == historical_decisions[key] and r["group"] == by_key[key]["group"]
                     and r["activeKeys"] == [key] and r["productKey"] == key
                     and all(p["productKey"] == key for p in r["probes"])
                     and not any(k in r for k in ("sourceImage", "sourcePage", "sha256", "file", "pixelSha256")),

@@ -119,7 +119,10 @@ class UnifiedNativeCatalogValidationTest {
   val scope=read("owner-catalog-scope-v71")
   val rows=validatedNativeProductRows(read("unified-product-review"),read("iran-product-evidence"),read("family-care-intake"))
   val visible=com.example.ui.screens.ownerScopedNativeCatalogRows(rows,scope)
-  assertEquals(537,visible.size)
+  assertEquals(536,visible.size)
+  assertFalse(visible.any{it.optString("key")=="base:nan-al110"})
+  assertTrue(visible.any{it.optString("key")=="family:nan-expertpro-lf"})
+  assertTrue(rows.any{it.optString("key")=="base:nan-al110"})
   assertFalse(visible.any{it.optString("key")=="family:tobradex-reza-5"})
   val cards=com.example.ui.screens.nativeCompactMedicineCards(visible,emptySet(),scope)
   val card=cards.first{it.strengths.any{g->g.members.any{p->p.optString("key")=="family:mahbaflu-30"}}}

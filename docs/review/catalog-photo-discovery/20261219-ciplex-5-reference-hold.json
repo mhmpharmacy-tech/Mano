@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "disposition": "review_only_different_volume",
+  "sourceReview": "https://github.com/mhmpharmacy-tech/Mano/pull/782",
+  "reason": "No exact 5 mL image, no owner visual approval; the unchanged 10 mL image remains published only for the 10 mL identity. Keep the 5 mL product active and its photos unbound.",
+  "runtimeDisplayAllowed": false,
+  "clinicalApprovalGranted": false,
+  "priorRepresentative": {
+    "productKey": "family:ciplex-sina-5",
+    "name": "سیپلکس — سیپروفلوکساسین (به صورت هیدروکلراید) محلول قطره چشمی 0.3%، 5 میلی‌لیتر",
+    "category": "medicine",
+    "path": "/assets/images/published-products/28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114.webp",
+    "sha256": "28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114",
+    "visualKind": "family_representative",
+    "sourceProductKey": "family:ciplex-sina-10",
+    "sourceName": "سیپلکس — سیپروفلوکساسین (به صورت هیدروکلراید) محلول قطره چشمی 0.3%، 10 میلی‌لیتر",
+    "sourceArchive": null,
+    "clinicalApprovalGranted": false,
+    "labelTextVerified": false,
+    "ownerVisualApproved": false,
+    "limitation": "عکس منتشرشده سیپلکس ۱۰ میلی‌لیتر با غلظت ۰٫۳٪ است. تصویر دقیق بسته ۵ میلی‌لیتری ثبت نشده است.",
+    "publicationBasis": "Existing published visual; same brand, form and strength, different volume."
+  }
+}

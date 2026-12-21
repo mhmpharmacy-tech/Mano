@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "targetKey": "family:ciplex-sina-5",
+  "sourcePage": "https://drbeigi.com/قطره-چشمی-سیپلکس/",
+  "sourceImage": "https://drbeigi.com/wp-content/uploads/2025/12/Ciplex-eye-drop.jpg",
+  "retrievedDate": "2026-12-19",
+  "sourceFile": "source.jpg",
+  "sourceSha256": "88d887a1d55e2ecd74858a12c5324af11f16cc7f0fa753488a8c9d827d093610",
+  "normalizedFile": "normalized-candidate.webp",
+  "normalizedSha256": "8b109f18a803eef03dcc5b738add51fe0162499772f98edf43cbccdda7b0dd19",
+  "imageOrigin": "real_photograph",
+  "sourceIdentity": {
+    "brand": "Ciplex",
+    "manufacturer": "Sina Darou",
+    "form": "ophthalmic drops",
+    "strength": "0.3%",
+    "packMl": 10
+  },
+  "targetIdentity": {
+    "form": "ophthalmic drops",
+    "strength": "0.3%",
+    "packMl": 5
+  },
+  "normalization": {
+    "canvas": [
+      1600,
+      1600
+    ],
+    "background": "#FFFFFF",
+    "longSidePx": 1312,
+    "format": "lossless_webp",
+    "crop": "front carton only; exterior masked, label unchanged"
+  },
+  "status": "source_lead_only",
+  "ownerVisualApproved": false,
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "rightsStatus": "unverified",
+  "limitation": "Historical 10 mL package photograph; 5 mL target differs in volume. Visible bottle has expiry 2022. Source rights and current Iranian packaging require review. No runtime mapping. Source photo and derivative were inspected locally; no image bytes distributed in this public repository.",
+  "identityCrossCheck": "https://www.darooyab.ir/B-1228036651/CIPLEX-OPH-DROP",
+  "binaryPublication": false
+}

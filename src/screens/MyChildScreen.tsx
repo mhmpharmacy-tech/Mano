@@ -86,9 +86,9 @@ const PAST_HISTORY_QUICK_CHIPS_FA = [
 
 function splitTagsFa(raw: string): string[] {
   return raw
-    .split(/[،,\n]+/)
-    .map((item) => item.trim())
-    .filter(Boolean);
+.split(/[،,\n]+/)
+.map((item) => item.trim())
+.filter(Boolean);
 }
 
 function toggleProfileTagFa(current: string, tag: string, noneLabel: string): string {
@@ -237,7 +237,7 @@ const LegacyMyChildScreen: React.FC = () => {
     ? null
     : (activeBirthEpochMs ?? parsedNewBirthEpoch);
   const draftAge = resolveClinicalAge({
-    ...childProfile,
+...childProfile,
     ageMonthsExact: parsedAge,
     birthDateOrAgeFa: '',
     birthDateEpochMs: effectiveDraftBirthEpoch,
@@ -468,8 +468,8 @@ const LegacyMyChildScreen: React.FC = () => {
               </div>
               <div className="mt-0.5 break-words text-xs leading-6 font-medium text-[var(--mano-ink)]">
                 {childProfile.allergiesFa.trim()
-                  ? `حساسیت ثبت‌شده: ${childProfile.allergiesFa.trim()} · مشاهده راهنمای اورژانس ۱۱۵`
-                  : 'کپی مشخصات فوری کودک و راهنمای شرایط اورژانسی ۱۱۵'}
+                  ? `حساسیت ثبت‌شده: ${childProfile.allergiesFa.trim()} · مشاهده راهنمای اورژانس`
+                  : 'کپی مشخصات فوری کودک و راهنمای شرایط اورژانسی'}
               </div>
             </div>
           </div>
@@ -615,7 +615,16 @@ const LegacyMyChildScreen: React.FC = () => {
             subtitleFa="خلاصه وضعیت کودک، حساسیت‌ها و دوزهای ۲۴ ساعت اخیر برای ارائه به پزشک یا داروساز"
             icon={<ClipboardList aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />}
           >
-            <div className="pt-2">
+            <div className="space-y-3 pt-2">
+              <button
+                type="button"
+                data-testid="my-child-open-visit-sheet-btn"
+                onClick={() => navigate({ name: 'visit-sheet' })}
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-extrabold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] sm:w-auto"
+              >
+                <FileText aria-hidden="true" className="h-4 w-4 shrink-0" />
+                <span>باز کردن برگه یکپارچه ویزیت پزشک و PDF جامع</span>
+              </button>
               <PharmacyClinicSummaryCard compact embedded />
             </div>
           </DisclosureSection>

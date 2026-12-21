@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Read-only input check for an already extracted MANO Liara review bundle.
+
+Usage: python3 scripts/verify-liara-review-inputs.py <full-checkout> <extracted-bundle>
+This is a targeted prebuild dependency/hash check, not a build or provider test.
+Do not pass a live application directory or extract an untrusted archive.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+import sys
+
+
+def resolve_inside(root, rel):
+    path = PurePosixPath(rel)
+    if path.is_absolute() or ".." in path.parts or "\\" in rel:
+        raise ValueError(f"Unsafe bundle path: {rel}")
+    candidate = (root / path).resolve()
+    if not candidate.is_relative_to(root):
+        raise ValueError(f"Path resolves outside input root: {rel}")
+    return candidate
+
+
+def inventory(root):
+    paths = {
+        "package.json", "package-lock.json", "preview/index.html",
+        "scripts/validate-published-product-photos.mjs",
+        "scripts/prepare-mascot.mjs", "scripts/prepare-care-build.mjs",
+        "app/src/main/res/drawable/img_mano_orbit_hero.png",
+        "public/assets/images/img_mano_orbit_hero.png",
+        "public/assets/images/img_mano_orbital_mascot.png",
+        "docs/product-photo-review.json", "public/.well-known/assetlinks.json",
+    }
+    registry = "src/data/catalog-review/published-product-photos.json"
+    paths.add(registry)
+    for row in json.loads(resolve_inside(root, registry).read_text(encoding="utf-8"))["entries"]:
+        manifest = row.get("sourceManifest")
+        if not isinstance(manifest, str) or not re.fullmatch(r"[a-zA-Z0-9._-]+[.]json", manifest):
+            continue
+        rel = f"src/data/catalog-review/{manifest}"
+        p = resolve_inside(root, rel)
+        if p.is_file():
+            paths.add(rel)
+            source = json.loads(p.read_text(encoding="utf-8")).get("sourceOriginalPath")
+            if source:
+                paths.add(source)
+    validator = resolve_inside(root, "scripts/validate-published-product-photos.mjs")
+    for rel in re.findall(r"""['"](docs/review/[^'"]+)['"]""", validator.read_text(encoding="utf-8")):
+        if resolve_inside(root, rel).is_file():
+            paths.add(rel)
+            # Archive photo literals select a sibling manifest dynamically in the
+            # published-photo validator. Preserve the manifest, not the whole review tree.
+            archive = PurePosixPath(rel)
+            if archive.parts[:3] == ("docs", "review", "packshots") and len(archive.parts) == 5:
+                manifest = str(archive.with_name("manifest.json"))
+                if resolve_inside(root, manifest).is_file():
+                    paths.add(manifest)
+    for folder in ("20261215-owner-selected-ten", "20261215-owner-nine-originals", "20261215-owner-cetadin-eight-originals"):
+        base = f"docs/review/packshots/{folder}"
+        rel = f"{base}/manifest.json"
+        paths.add(rel)
+        manifest = json.loads(resolve_inside(root, rel).read_text(encoding="utf-8"))
+        for row in manifest.get("entries", []) + manifest.get("publishedSelections", []):
+            path = row.get("file")
+            if not isinstance(path, str) or not re.fullmatch(r"[a-zA-Z0-9._-]+", path):
+                raise ValueError(f"Invalid archive source path in {rel}")
+            original = f"{base}/{path}"
+            if resolve_inside(root, original).is_file():
+                paths.add(original)
+    return sorted(paths)
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def verify(checkout, bundle):
+    checkout, bundle = checkout.resolve(), bundle.resolve()
+    if not checkout.is_dir() or not bundle.is_dir() or checkout == bundle:
+        raise ValueError("Provide two different directories: checkout and extracted candidate")
+    paths = inventory(checkout)
+    missing, mismatched = [], []
+    for rel in paths:
+        expected = resolve_inside(checkout, rel)
+        candidate = resolve_inside(bundle, rel)
+        if not expected.is_file():
+            raise ValueError(f"Baseline lacks a required input: {rel}")
+        if not candidate.is_file():
+            missing.append(rel)
+        elif digest(expected) != digest(candidate):
+            mismatched.append(rel)
+    return {"scope": "targeted_prebuild_input_parity_only",
+            "checkedPaths": len(paths), "missing": missing, "mismatched": mismatched,
+            "ok": not (missing or mismatched), "providerVerified": False}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("checkout", type=Path)
+    parser.add_argument("extracted_bundle", type=Path)
+    inputs = parser.parse_args()
+    try:
+        report = verify(inputs.checkout, inputs.extracted_bundle)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(f"Invalid verification inputs: {error}", file=sys.stderr)
+        return 2
+    print(json.dumps(report, indent=2))
+    return 0 if report["ok"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

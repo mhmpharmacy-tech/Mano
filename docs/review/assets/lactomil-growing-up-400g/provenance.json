@@ -1,0 +1,26 @@
+{
+  "product": "Lactomil Growing Up 400 g",
+  "canonicalProductKey": "darooyab-lactomil-growing-up",
+  "sourcePage": "https://rotbe1.ir/shop/شیر-خشک-کودکان-بالای-یک-سال-لاکتومیل-پگاه-400-گرم/product_8422937",
+  "sourceImage": "https://dkstatics-public.digikala.com/digikala-products/635f178ba47dac9db7d20ee58cef4798e6bbbee9_1651479997.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90",
+  "retrievedDate": "2026-12-19",
+  "sourceDimensions": [
+    600,
+    600
+  ],
+  "sourceFile": "source.webp",
+  "derivative": "normalized-candidate.webp",
+  "sourceSha256": "9f41a6c8f004344d1966ac1dc54fdd2ef7db4978c8c7ae1a04d6526d0dfaba27",
+  "normalizedSha256": "15377e01b500bb65570642f6b8bce136d5add8174a60714f5ac1eeec43799374",
+  "imageOrigin": "retailer_photograph",
+  "reconstruction": false,
+  "transform": "Cropped package bounds with 4 px margin, aspect preserved, centered on 1600x1600 pure white RGB canvas, 82% long side, lossless WebP.",
+  "status": "published_gallery_reference",
+  "ownerVisualDecision": "approved_for_gallery_only",
+  "rightsStatus": "not_reviewed",
+  "note": "Retailer page names matching stage and size. Independent label and clinical approval remain pending.",
+  "ownerDecisionDate": "2026-12-19",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "publicationScope": "standalone_visual_reference"
+}

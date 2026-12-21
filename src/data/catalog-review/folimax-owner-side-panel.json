@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "productKey": "family:alltone-folimax-30",
+  "path": "/assets/images/owner-package-panels/b0fa3ed308a691908f8b376c880217b6fd812d54ef54bbe4a83e228be2c32fb1.webp",
+  "sha256": "b0fa3ed308a691908f8b376c880217b6fd812d54ef54bbe4a83e228be2c32fb1",
+  "originalPath": "docs/review/source-originals/20261221-owner/b4d4c9c3fc0d79b35effe404f83db3674694cf4eea3637278ba1e2f5f09a533d.jpeg",
+  "originalSha256": "b4d4c9c3fc0d79b35effe404f83db3674694cf4eea3637278ba1e2f5f09a533d",
+  "source": "owner_supplied",
+  "sourceFilename": "IMG_6602.jpeg",
+  "scope": "side_panel_only",
+  "visualKind": "photographic_reference",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "observedComposition": "فولیک اسید ۴۰۰ میکروگرم در هر ۱ میلی‌لیتر",
+  "normalization": {
+    "canvas": [
+      1600,
+      1600
+    ],
+    "background": "#FFFFFF",
+    "longEdgeFraction": 0.82,
+    "format": "lossless_webp",
+    "sourceDimensions": [
+      2560,
+      2560
+    ],
+    "polygon": [
+      [
+        872,
+        214
+      ],
+      [
+        896,
+        196
+      ],
+      [
+        913,
+        155
+      ],
+      [
+        1000,
+        123
+      ],
+      [
+        1120,
+        105
+      ],
+      [
+        1270,
+        100
+      ],
+      [
+        1420,
+        107
+      ],
+      [
+        1550,
+        125
+      ],
+      [
+        1640,
+        157
+      ],
+      [
+        1705,
+        190
+      ],
+      [
+        1731,
+        217
+      ],
+      [
+        1690,
+        2393
+      ],
+      [
+        1658,
+        2420
+      ],
+      [
+        1510,
+        2443
+      ],
+      [
+        1280,
+        2453
+      ],
+      [
+        1020,
+        2440
+      ],
+      [
+        895,
+        2424
+      ],
+      [
+        870,
+        2390
+      ]
+    ]
+  }
+}

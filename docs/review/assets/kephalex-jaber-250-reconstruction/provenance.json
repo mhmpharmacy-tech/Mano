@@ -1,0 +1,15 @@
+{
+  "productKey": "family:cephalexin-jaber-250",
+  "origin": "owner_supplied_ifda_watermarked_photo_and_generated_cleanup",
+  "originalFile": "source-original-watermarked.jpeg",
+  "originalSha256": "d1a11d3fb2ff46cc78f7c166b8f06143f65b0949aaa24b63f70c64604567f679",
+  "generatedOriginal": "generated-original.png",
+  "generatedOriginalSha256": "a603656461c0ada8bc9ec894d8e4480a07e53450430db593a5640fdd28788bb7",
+  "normalizedFile": "normalized-candidate.webp",
+  "normalizedSha256": "80a6e229c39f9ee73788420147fc62836d36d873a56aa99a5d11cc04d6d46c8e",
+  "normalization": "1600x1600 pure white, longest package side approximately 1312 px, lossless WebP",
+  "visibleIdentity": "Kephalex 250, Cephalexin, powder for 100 mL oral suspension, Jaber Ebne Hayyan Pharmaceutical Mfg. Co., Tehran-Iran",
+  "limitations": "Watermark-covered text was reconstructed by image generation and may not reproduce the original label exactly. This is not a raw photograph, complete label verification, or clinical approval.",
+  "labelTextVerified": false,
+  "clinicalApprovalGranted": false
+}

@@ -1,21 +1,77 @@
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { AtlasBrowseSession, type AtlasBrowseState } from '../components/atlasBrowseSession.ts';
 import { AtlasProductDetail } from '../components/AtlasProductDetail.tsx';
 import { AtlasCompare } from '../components/AtlasCompare.tsx';
+import { LensLabelLookup } from '../components/LensLabelLookup.tsx';
 import { PublicProductPhotos } from '../components/PublicProductPhotos.tsx';
 import { useMano } from '../state/ManoStore.tsx';
 
 export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
   const { navigate } = useMano();
+  const [snapshot, remember] = useState<AtlasBrowseState | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const compareRef = useRef<HTMLDivElement>(null);
+  const goToAtlasStep = (step: 'search'|'categories'|'compare') => {
+    const target = step==='compare' ? compareRef.current
+      : listRef.current?.querySelector<HTMLElement>(step==='search' ? 'input[type="search"]' : '[data-testid="atlas-quick-categories"]');
+    if (!target) return;
+    if (step==='compare') {
+      const disclosure=target.querySelector('details');
+      if (disclosure) disclosure.open=true;
+    }
+    const focusTarget=step==='compare' ? target.querySelector<HTMLElement>('summary')
+      : step==='categories' ? target.querySelector<HTMLElement>('button') : target;
+    focusTarget?.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:'instant'});
+  };
+  const previousProduct = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    if (productKey) {
+      previousProduct.current = productKey;
+      return;
+    }
+    const key = previousProduct.current;
+    previousProduct.current = null;
+    if (!key || !listRef.current) return;
+    const links = Array.from(listRef.current.querySelectorAll<HTMLAnchorElement>('[data-atlas-product-link]'));
+    const target = links.find(link => link.dataset.atlasProductLink === key && link.getClientRects().length > 0)
+      ?? listRef.current.querySelector<HTMLInputElement>('input[type="search"]');
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, [productKey]);
   if(productKey) return <AtlasProductDetail key={productKey} productKey={productKey}/>;
-  return <div dir="rtl" className="mano-flow-page min-w-0 space-y-4" data-testid="product-atlas-screen">
-    <button type="button" onClick={() => navigate({ name: 'home' })} className="mano-btn-outline min-h-[44px]">بازگشت به خانه</button>
-    <header className="space-y-2 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-5">
-      <p className="text-xs font-bold text-[var(--mano-primary)]" lang="en" dir="ltr">MANO ATLAS</p>
-      <h1 className="font-display-fa text-xl font-extrabold">چه محصولی را می‌خواهید بشناسید؟</h1>
-      <p className="text-sm leading-7">نام فارسی یا انگلیسی، برند یا غلظت را جست‌وجو کنید و بسته‌بندی را با محصول خود مقایسه کنید.</p>
-      <p className="text-xs leading-6 text-[var(--mano-muted)]">این اطلس برای شناسایی ظاهر است؛ انتخاب دارو، جایگزینی و تعیین دوز نیازمند بررسی مشخصات واقعی و نظر داروساز است.</p>
-    </header>
-    <AtlasCompare />
-    <PublicProductPhotos atlasMode />
+  return <div ref={listRef} dir="rtl" className="mano-flow-page min-w-0 space-y-4" data-testid="product-atlas-screen">
+    <ManoPageHeader
+      density="compact"
+      accentTone="emerald"
+      eyebrowFa="شناخت بسته‌بندی"
+      titleFa="اطلس بسته‌بندی مانو"
+      descriptionFa="برای شناخت ظاهر بسته. انتخاب دارو، جایگزینی و تعیین دوز نیازمند بررسی با داروساز است."
+      withMascot={false}
+      testId="atlas-catalog-hero"
+      onBackHome={() => navigate({ name: 'home' })}
+    />
+    <nav aria-label="مسیر دسترسی به محصولات" className="grid grid-cols-3 gap-2">
+      {([
+        ['search','جست‌وجو','نام یا غلظت'],
+        ['categories','دسته‌ها','مرور تصویری'],
+        ['compare','مقایسه','انتخاب دو بسته'],
+      ] as const).map(([step,title,hint],index)=><button key={step} type="button" onClick={()=>goToAtlasStep(step)}
+        className={'min-w-0 rounded-xl border p-2 text-start focus-visible:outline-2 focus-visible:outline-offset-2 '+[
+          'border-teal-200 bg-teal-50 text-teal-950 dark:border-teal-800 dark:bg-teal-950 dark:text-teal-100',
+          'border-sky-200 bg-sky-50 text-sky-950 dark:border-sky-800 dark:bg-sky-950 dark:text-sky-100',
+          'border-indigo-200 bg-indigo-50 text-indigo-950 dark:border-indigo-800 dark:bg-indigo-950 dark:text-indigo-100',
+        ][index]}>
+        <span className="block text-xs">{(index+1).toLocaleString('fa-IR')}</span>
+        <span className="block text-sm font-bold">{title}</span>
+        <span className="block text-xs leading-5">{hint}</span>
+      </button>)}
+    </nav>
+    <AtlasBrowseSession.Provider value={{snapshot, remember}}>
+      <PublicProductPhotos atlasMode afterSearch={<LensLabelLookup />} />
+    </AtlasBrowseSession.Provider>
+    <div ref={compareRef} className="scroll-mt-4"><AtlasCompare /></div>
     <section className="space-y-2 rounded-2xl border border-[var(--mano-border)] p-4">
       <h2 className="font-bold">برای تطبیق با دستور مصرف نیاز به کمک دارید؟</h2>
       <div className="flex flex-wrap gap-2">
@@ -26,3 +82,4 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
     </section>
   </div>;
 }
+

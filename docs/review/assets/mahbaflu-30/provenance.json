@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "productKey": "family:mahbaflu-30",
+  "imageOrigin": "reference_artwork_crop",
+  "relationship": "exact_strength_artwork_candidate",
+  "sourceBrand": "Mahbaflu",
+  "sourceStrength": "30 mg",
+  "sourceForm": "oral capsules",
+  "sourcePack": "10 capsules",
+  "sourcePage": "https://media.licdn.com/dms/image/v2/D4D22AQFP939EgD_tBg/feedshare-shrink_1280/B4DZPTXQitGUAk-/0/1734417911205?e=2147483647&t=9oroUXdq8rsiKegMVY3GZ8FQjbV2v6UNlmSaJcoMYA8&v=beta",
+  "identityCrossCheck": "https://www.darooha.com/brands/mahbaflu",
+  "retrievedOn": "2026-12-19",
+  "originalFile": "source.jpg",
+  "originalSha256": "f37a7858377d91b554c9169a1b0840bd41f556658d16a5c080d634bc6609fd40",
+  "normalizedFile": "normalized-candidate.webp",
+  "normalizedSha256": "6debefb3ed0679d76c67ffc774371c6b76eefb2a307ff2d97af3e77f6930dadf",
+  "normalization": {
+    "canvas": [
+      1600,
+      1600
+    ],
+    "background": "#FFFFFF",
+    "longSidePx": 1312,
+    "format": "lossless_webp",
+    "method": "isolated right-hand 30 mg carton from multi-pack artwork; no label edits",
+    "cropSourcePixels": [
+      533,
+      308,
+      764,
+      489
+    ]
+  },
+  "rightsStatus": "unverified",
+  "reviewState": "pending_owner_visual_review",
+  "limitation": "Artwork, not a photograph. Source attribution and Iranian market packaging need verification; low source resolution. No clinical or production approval.",
+  "photoApproved": false,
+  "clinicalApproved": false,
+  "productionDisplayAllowed": false
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "scope": "verified_image_recovery_review_only",
+  "baseMain": "87ed9acac338d82d9b090282ebf5d7c0031bb8e7",
+  "discoveryRun": 50062746030,
+  "transferRun": 50063573721,
+  "artifact": 17120542867,
+  "originalsHashVerified": 4,
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "publicationAllowed": false,
+  "runtimeImported": false,
+  "entries": [
+    {
+      "productKey": "family:hydroderm-baby-sun-spray-100",
+      "view": "front",
+      "source": "https://darumika.com/wp-content/uploads/2024/04/Hydroderm-SPF30-Sunblock-Spray.webp",
+      "sha256": "713270a9e5a02cbe0ad3a8a696692dbdb6755d16cc7f7033aa9104e683354f76",
+      "normalizedSha256": "f6986a7b37135fa30420b0a3a94ca5ed6c84fb08bf18b87cdd67c1929baee6ad",
+      "sourcePixels": [
+        800,
+        800
+      ],
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "crop": [
+        276,
+        67,
+        521,
+        736
+      ],
+      "longSide": 1312,
+      "center": [
+        800,
+        800
+      ],
+      "whiteOuterBorder": true,
+      "lossless": true,
+      "disposition": "matching front appearance; hold reuse rights"
+    },
+    {
+      "productKey": "family:hydroderm-baby-sun-spray-100",
+      "view": "back",
+      "source": "https://darumika.com/wp-content/uploads/2024/04/Hydroderm-SPF30-Sunblock-Spray-100-ml.webp",
+      "sha256": "33a6990e23d46643743f4d2574ae8d7ddcbb2889835c082be53cc74bcc3189ac",
+      "normalizedSha256": "6b05ffcf4be51b30669e0a6c140f03308d60d508df78352b6cb9301285aef633",
+      "sourcePixels": [
+        800,
+        800
+      ],
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "crop": [
+        274,
+        64,
+        524,
+        732
+      ],
+      "longSide": 1312,
+      "center": [
+        799.5,
+        800
+      ],
+      "whiteOuterBorder": true,
+      "lossless": true,
+      "disposition": "recognition review only; hold reuse rights"
+    },
+    {
+      "productKey": "base:seagull-kids-sunscreen-spray-spf50",
+      "sha256": "909acfda249bfcf91468171789a3fd629eae90d08d8bf89f698b6554de68f47c",
+      "disposition": "reject as exact current 200 mL package; 150 mL pink trigger spray with retailer mark"
+    },
+    {
+      "productKey": "base:seagull-kids-sunscreen-spray-spf50",
+      "sha256": "2c4e3f498d8cb7e036d55835b580794167bf4d1b906211204e369cba07ed40a3",
+      "disposition": "reject as exact current 200 mL package; 150 mL green trigger spray with retailer mark"
+    }
+  ],
+  "unresolved": [
+    "Demitron: generic placeholder from both pages",
+    "Hydrocortisone Emad: generic molecule placeholder",
+    "Clotrimazole Emad: generic molecule placeholder"
+  ],
+  "note": "All four original hashes verified in processing environment. Two Hydroderm images decoded, reviewed and normalized using border-connected near-white background and aspect-preserving crop/resize; no watermark stripping. No image bytes published. Exact 200 mL Seagull sources for next review: https://mer30daru.com/product/446461/baby-first-high-protection-sunscreen-lotion-spray/ and https://asamdaroo.com/product/high-protection-sunscreen-lotion-spray-spf50/."
+}

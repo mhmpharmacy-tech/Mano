@@ -109,7 +109,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
       <section aria-label="مسیرهای مشاوره و ایمنی" className="mano-sheet-band-sage grid grid-cols-1 divide-y divide-[var(--mano-hairline)] sm:grid-cols-3 sm:divide-x sm:divide-x-reverse sm:divide-y-0">
         <div className="px-4 py-3 text-xs leading-5">
           <div className="font-extrabold text-[var(--mano-danger)]">۱. علائم خطر و اورژانس</div>
-          <p className="mt-0.5 text-[var(--mano-muted)]">در تنگی نفس، تشنج، بی‌حالی شدید یا تب نوزاد زیر ۳ ماه معطل نمانید و با ۱۱۵ تماس بگیرید.</p>
+          <p className="mt-0.5 text-[var(--mano-muted)]">در تنگی نفس، تشنج، بی‌حالی شدید یا تب نوزاد زیر ۳ ماه معطل نمانید و به نزدیک‌ترین مرکز اورژانس مراجعه کنید.</p>
         </div>
         <div className="px-4 py-3 text-xs leading-5">
           <div className="font-extrabold text-[var(--mano-plum)]">۲. پرسش آنلاین غیرفوری</div>
@@ -117,7 +117,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
         </div>
         <div className="px-4 py-3 text-xs leading-5">
           <div className="font-extrabold text-[var(--mano-primary)]">۳. یادداشت آماده داروخانه</div>
-          <p className="mt-0.5 text-[var(--mano-muted)]">تنظیم خلاصه دوز، وزن و برچسب بطری روی همین دستگاه برای ارائه به دکتر داروساز.</p>
+          <p className="mt-0.5 text-[var(--mano-muted)]">تنظیم خلاصه دوز، وزن و برچسب بطری روی همین دستگاه برای ارائه به داروساز.</p>
         </div>
       </section>
 
@@ -244,7 +244,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
               <SeverityAlert
                 severity="danger"
                 title="هشدار فوری: این مورد نباید منتظر پاسخ داروساز بماند"
-                body="نشانه‌های انتخاب‌شده می‌توانند علامت وضعیت اورژانسی باشند. لطفاً بدون معطلی با اورژانس (۱۱۵) تماس بگیرید یا فوراً به نزدیک‌ترین مرکز درمانی مراجعه کنید."
+                body="نشانه‌های انتخاب‌شده می‌توانند علامت وضعیت اورژانسی باشند. لطفاً بدون معطلی به نزدیک‌ترین مرکز اورژانس اطفال مراجعه کنید یا فوراً به نزدیک‌ترین مرکز درمانی مراجعه کنید."
               />
             ) : urgencyLevel === 'NEEDS_PHYSICIAN_TODAY' ? (
               <SeverityAlert
@@ -318,7 +318,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
               const rank = (u: ConsultationUrgencyLevel) =>
                 u === 'EMERGENCY_BYPASS' ? 0 : u === 'NEEDS_PHYSICIAN_TODAY' ? 1 : 2;
               const filteredQueue = [...pharmacistConsultations]
-                .filter((c) => {
+.filter((c) => {
                   if (queueFilter === 'URGENT') {
                     return c.urgencyLevel === 'EMERGENCY_BYPASS' || c.urgencyLevel === 'NEEDS_PHYSICIAN_TODAY';
                   }
@@ -326,7 +326,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
                   if (queueFilter === 'REPLIED') return Boolean(c.pharmacistReplyFa);
                   return true;
                 })
-                .sort((a, b) => rank(a.urgencyLevel) - rank(b.urgencyLevel));
+.sort((a, b) => rank(a.urgencyLevel) - rank(b.urgencyLevel));
 
               if (filteredQueue.length === 0) {
                 return (

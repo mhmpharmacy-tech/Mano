@@ -133,11 +133,11 @@ fun TreatmentPlanScreen(
     Column(
       modifier =
         Modifier
-          .fillMaxSize()
-          .widthIn(max = 600.dp)
-          .verticalScroll(rememberScrollState())
-          .padding(horizontal = 12.dp, vertical = 8.dp)
-          .testTag("treatment_plan_screen"),
+.fillMaxSize()
+.widthIn(max = 600.dp)
+.verticalScroll(rememberScrollState())
+.padding(horizontal = 12.dp, vertical = 8.dp)
+.testTag("treatment_plan_screen"),
       verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
       // Unified Luxury Pediatric Treatment Plan Card Container
@@ -153,9 +153,9 @@ fun TreatmentPlanScreen(
             Column(
               modifier =
                 Modifier
-                  .fillMaxWidth()
-                  .background(headerBg)
-                  .padding(horizontal = 16.dp, vertical = 14.dp),
+.fillMaxWidth()
+.background(headerBg)
+.padding(horizontal = 16.dp, vertical = 14.dp),
               verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
               // Row 1: Pharmacy name + Verified Pharmacist Seal + Edit Header trigger
@@ -172,9 +172,9 @@ fun TreatmentPlanScreen(
                   Box(
                     modifier =
                       Modifier
-                        .size(8.dp)
-                        .clip(CircleShape)
-                        .background(headerAccent),
+.size(8.dp)
+.clip(CircleShape)
+.background(headerAccent),
                   )
                   Text(
                     text = plan.pharmacyNameFa,
@@ -247,17 +247,17 @@ fun TreatmentPlanScreen(
                 Box(
                   modifier =
                     Modifier
-                      .size(54.dp)
-                      .clip(RoundedCornerShape(16.dp))
-                      .background(Brush.linearGradient(listOf(headerAccent, headerFg)))
-                      .padding(2.dp),
+.size(54.dp)
+.clip(RoundedCornerShape(16.dp))
+.background(Brush.linearGradient(listOf(headerAccent, headerFg)))
+.padding(2.dp),
                 ) {
                   Box(
                     modifier =
                       Modifier
-                        .fillMaxSize()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(ManoIdentityPalette.MutedSageAccent),
+.fillMaxSize()
+.clip(RoundedCornerShape(14.dp))
+.background(ManoIdentityPalette.MutedSageAccent),
                     contentAlignment = Alignment.Center,
                   ) {
                     Image(
@@ -369,10 +369,10 @@ fun TreatmentPlanScreen(
             Column(
               modifier =
                 Modifier
-                  .fillMaxWidth()
-                  .background(colors.elevated)
-                  .padding(horizontal = 14.dp, vertical = 10.dp)
-                  .testTag("rx_measure_safety_bar"),
+.fillMaxWidth()
+.background(colors.elevated)
+.padding(horizontal = 14.dp, vertical = 10.dp)
+.testTag("rx_measure_safety_bar"),
               verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
               Row(
@@ -436,9 +436,9 @@ fun TreatmentPlanScreen(
                     Box(
                       modifier =
                         Modifier
-                          .size(ManoIconScale.MedallionXl)
-                          .clip(CircleShape)
-                          .background(colors.sage.container),
+.size(ManoIconScale.MedallionXl)
+.clip(CircleShape)
+.background(colors.sage.container),
                       contentAlignment = Alignment.Center,
                     ) {
                       Icon(
@@ -544,7 +544,7 @@ fun TreatmentPlanScreen(
                     modifier = Modifier.size(18.dp),
                   )
                   Text(
-                    text = "هشدار قطع فوری: در صورت بروز کهیر، تورم لب یا پلک، خس‌خس یا تنگی نفس، مصرف دارو را متوقف کرده و فوراً با اورژانس ۱۱۵ یا پزشک تماس بگیرید.",
+                    text = "هشدار قطع فوری: در صورت بروز کهیر، تورم لب یا پلک، خس‌خس یا تنگی نفس، مصرف دارو را متوقف کرده و بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال یا پزشک مراجعه کنید.",
                     style = ManoTheme.typeScale.microCaption.copy(fontWeight = FontWeight.SemiBold),
                     color = if (isDark) DarkOnErrorContainer else DangerCrimson,
                   )
@@ -701,10 +701,10 @@ private fun TreatmentMedicationCard(
         Box(
           modifier =
             Modifier
-              .size(66.dp)
-              .clip(ManoTheme.shapes.chip)
-              .background(colors.elevated)
-              .border(1.dp, colors.border, ManoTheme.shapes.chip),
+.size(66.dp)
+.clip(ManoTheme.shapes.chip)
+.background(colors.elevated)
+.border(1.dp, colors.border, ManoTheme.shapes.chip),
         ) {
           Column(
             modifier = Modifier.fillMaxSize().padding(top = 6.dp, bottom = 4.dp, start = 4.dp, end = 4.dp),
@@ -731,10 +731,10 @@ private fun TreatmentMedicationCard(
             contentAlignment = Alignment.Center,
             modifier =
               Modifier
-                .align(Alignment.TopStart)
-                .size(22.dp)
-                .clip(RoundedCornerShape(bottomEnd = 10.dp))
-                .background(sageAccent),
+.align(Alignment.TopStart)
+.size(22.dp)
+.clip(RoundedCornerShape(bottomEnd = 10.dp))
+.background(sageAccent),
           ) {
             Text(
               text = numberFa,

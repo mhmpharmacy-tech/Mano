@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "scope": "geometry-only derivatives of existing published visuals; no new images or product mappings",
+  "baseCommit": "3c4a18f92f05ff5af4ddb0bfbaf93f231173f75b",
+  "clinicalApprovalGranted": false,
+  "sourceFilesModified": 0,
+  "count": 23,
+  "heldDuringVisualReview": [
+    {
+      "productKey": "base:vivakids-ad-drops",
+      "reason": "Visible loose dosing accessory requires separate SOP assessment; unchanged."
+    }
+  ],
+  "entries": [
+    {
+      "previousDisplaySha256": "d55a69cb773fa9333dbabba2b57b2c390d1fce19fb33e725253c4792f7952430",
+      "previousBytes": 638990,
+      "displaySha256": "880e4f79d60b0b80960fa9c798b180b3a93c0035c1b44802e667552d47401cc5",
+      "displayBytes": 723352,
+      "productKeys": [
+        "base:vivakids-zinc-plus"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7856,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/1d2a51a4668596f241c59d78fe71be58a3a3979d5f74072290313f1806a9a376.webp",
+      "displayPath": "/assets/images/normalized-display/1d2a51a4668596f241c59d78fe71be58a3a3979d5f74072290313f1806a9a376.webp",
+      "productKey": "base:vivakids-zinc-plus",
+      "name": "شربت زینک پلاس ویوا کیدز (۲۰۰ میلی‌لیتر)"
+    },
+    {
+      "previousDisplaySha256": "6c0191d28cbdd99268a4b366eed68760e6f7c048a2e74829c1f0766be513bd16",
+      "previousBytes": 541516,
+      "displaySha256": "9d2b5f0c84e1169f6fea2bf519e60853b1f2684047479b247965f811918dcc01",
+      "displayBytes": 777072,
+      "productKeys": [
+        "base:kharazmi-adsol"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.6581,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/1f3eb2806f4537f6e8010b4a16254928fb1d03e8f2140effc5aa0fb283345594.jpg",
+      "displayPath": "/assets/images/normalized-display/1f3eb2806f4537f6e8010b4a16254928fb1d03e8f2140effc5aa0fb283345594.webp",
+      "productKey": "base:kharazmi-adsol",
+      "name": "قطره ویتامین آ د آدسول خوارزمی (۳۰ میلی‌لیتر)"
+    },
+    {
+      "previousDisplaySha256": "176573e41c2147f52e05e37a87f248fbd6aeccd0918c36d1e7dde28f1755d195",
+      "previousBytes": 707212,
+      "displaySha256": "29ce0e45a160bf7e5edcd62e726d29b63e8805449d2943201e4c43141cea72fd",
+      "displayBytes": 863838,
+      "productKeys": [
+        "family:biomil-plus-junior-400"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7475,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/1fb0dc28fb96a454f9b14f8edcd7360069290e6128f8a17465cad5594b31854d.webp",
+      "displayPath": "/assets/images/normalized-display/1fb0dc28fb96a454f9b14f8edcd7360069290e6128f8a17465cad5594b31854d.webp",
+      "productKey": "family:biomil-plus-junior-400",
+      "name": "بیومیل پلاس جونیور — ۴۰۰ گرم؛ شیر کودکان در حال رشد"
+    },
+    {
+      "previousDisplaySha256": "39293c7a5818b8d76041b9927ce52bab256ea31aae5d3ed5f82aa35e668357bf",
+      "previousBytes": 1163374,
+      "displaySha256": "aa80b36e21e5f3fb309048a3a74587516a70c8ab1653c117863b1f40a6c0a7b5",
+      "displayBytes": 1215732,
+      "productKeys": [
+        "base:aptamil-1"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7481,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/1fd986814fd5cbe72c43520a0a7929d345cd77df06b48063cbb24c322f2ce30e.png",
+      "displayPath": "/assets/images/normalized-display/1fd986814fd5cbe72c43520a0a7929d345cd77df06b48063cbb24c322f2ce30e.webp",
+      "productKey": "base:aptamil-1",
+      "name": "شیر خشک آپتامیل ۱ نوتریشیا (۴۰۰ گرم)"
+    },
+    {
+      "previousDisplaySha256": "bb92f6a2336e22dc1e26773a7d1604649da14178d67174e25c6df9951b1fe78c",
+      "previousBytes": 456972,
+      "displaySha256": "46e5169bb82e5a6cb4b5ad8d2a1e8b5a3af8d311e74dc59b6b3ac1222c5e7363",
+      "displayBytes": 488060,
+      "productKeys": [
+        "base:zisttakhmir-kidiguard"
+      ],
+      "originalIssues": [
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8125,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/20ed93d7be9e9a7bd7597651c2a530241bceb34fd134898a3e8f8bca94df8e71.webp",
+      "displayPath": "/assets/images/normalized-display/20ed93d7be9e9a7bd7597651c2a530241bceb34fd134898a3e8f8bca94df8e71.webp",
+      "productKey": "base:zisttakhmir-kidiguard",
+      "name": "ساشه پروبیوتیک کیدی گارد زیست تخمیر"
+    },
+    {
+      "previousDisplaySha256": "efc9a1b1710345ca5aed78d0a7c817383503736ac0cf94018743ae98d2cb3c4f",
+      "previousBytes": 184728,
+      "displaySha256": "ecd275a7130f29ac6df303246b8b194ec931005db0465eed73cab00521da62fa",
+      "displayBytes": 203760,
+      "productKeys": [
+        "base:dayonix-kidssi-ad"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7956,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/2126103fc0bdba526ef1938362f928c2d8925d72b1c634507a8cf773aefd6a70.webp",
+      "displayPath": "/assets/images/normalized-display/2126103fc0bdba526ef1938362f928c2d8925d72b1c634507a8cf773aefd6a70.webp",
+      "productKey": "base:dayonix-kidssi-ad",
+      "name": "قطره ویتامین آ د کیدزی دایونیکس فارما"
+    },
+    {
+      "previousDisplaySha256": "be085f74c430fac046481fae66a064037b72576e15ba1e089240dddbb9620bcf",
+      "previousBytes": 342568,
+      "displaySha256": "a70db1b4cbc2c68363a233c70b679235e94c53d619477cd6eeab59ed932ee549",
+      "displayBytes": 373594,
+      "productKeys": [
+        "family:vanda-bonizom-plus-150"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7987,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/21e0ac709d33dba41ee938530a90a5aebc8dde9da300ede9b696ce1c45e6e212.webp",
+      "displayPath": "/assets/images/normalized-display/21e0ac709d33dba41ee938530a90a5aebc8dde9da300ede9b696ce1c45e6e212.webp",
+      "productKey": "family:vanda-bonizom-plus-150",
+      "name": "بنییزوم پلاس وندا فارمد — 150 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "c4203af3bd791b244577e158387ce9b0947dadabca0dc3350a178beced76ef6b",
+      "previousBytes": 247866,
+      "displaySha256": "93f82d10c76b528119635dc8275751a4769e0790d1fef3aa9e790e73078cdfe1",
+      "displayBytes": 269920,
+      "productKeys": [
+        "family:elvina-kids-sun-spray-150"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8044,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/221800c06ee14d17459c4917ee9d32b64019d125b5c7da5fb328fd0dd369f531.webp",
+      "displayPath": "/assets/images/normalized-display/221800c06ee14d17459c4917ee9d32b64019d125b5c7da5fb328fd0dd369f531.webp",
+      "productKey": "family:elvina-kids-sun-spray-150",
+      "name": "اسپری ضدآفتاب کودک الوینا — 150 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "18a89382cdff47323d65ca7edcc2bc9f7a245db41c3d20e820b0b2aff6ffca30",
+      "previousBytes": 533994,
+      "displaySha256": "523d79c69e84f67d9c5d808e37f98278a5d8fc2a68378ad34bcc5c9770a3b300",
+      "displayBytes": 589490,
+      "productKeys": [
+        "family:kimazi-lipiferr-drops-30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8044,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/233523e1608fa63d9057ee68355c64611e09932b40b3278856ceaa85568511fb.webp",
+      "displayPath": "/assets/images/normalized-display/233523e1608fa63d9057ee68355c64611e09932b40b3278856ceaa85568511fb.webp",
+      "productKey": "family:kimazi-lipiferr-drops-30",
+      "name": "قطره لیپیفر کیمازی — 30 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "469feacb2e363f54d5d8f833a9c40bba51e3c1219595bcf1f90fbad535c28ce2",
+      "previousBytes": 572576,
+      "displaySha256": "f28a3791e78662a09f996a449d88b453839396f421120a7a7506887d2fe17fc1",
+      "displayBytes": 634536,
+      "productKeys": [
+        "family:vitabiotics-wellbaby-iron-30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7981,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250.webp",
+      "displayPath": "/assets/images/normalized-display/238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250.webp",
+      "productKey": "family:vitabiotics-wellbaby-iron-30",
+      "name": "قطره آهن ول بیبی ویتابیوتیکس — 30 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "f7aefe67240336349a828c23a2687741e573c4ecc619652cf44911f800898055",
+      "previousBytes": 608288,
+      "displaySha256": "73d22d0c1d5026b347a0230ff23b8c5c6ebdc0d655e39da2e196d60c13fba949",
+      "displayBytes": 729510,
+      "productKeys": [
+        "family:aptakid-pronutra-3plus-400"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7538,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/248947797300713fcc2113bde3d2d6e28ced4820a0502d5da3de23642fa045d6.webp",
+      "displayPath": "/assets/images/normalized-display/248947797300713fcc2113bde3d2d6e28ced4820a0502d5da3de23642fa045d6.webp",
+      "productKey": "family:aptakid-pronutra-3plus-400",
+      "name": "آپتاکید پرونوترا بالای ۳ سال — ۴۰۰ گرم"
+    },
+    {
+      "previousDisplaySha256": "25f9f5178338626b9b8b8d951f0ee06995d9c40984b487657c2de00060626214",
+      "previousBytes": 522428,
+      "displaySha256": "48aaaa51e5df14b4c3867a1ca68b6b65920f085eb18d7e729a0ed9d70dc8466a",
+      "displayBytes": 572348,
+      "productKeys": [
+        "family:zist-wellgut-eczema-30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8031,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66.webp",
+      "displayPath": "/assets/images/normalized-display/24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66.webp",
+      "productKey": "family:zist-wellgut-eczema-30",
+      "name": "ول گات اگزما پروزیست — 30 ساشه"
+    },
+    {
+      "previousDisplaySha256": "3a69de5021a94bd7250700a384b35a1f918ba9cd85eae8327ebdb3f56c50fe72",
+      "previousBytes": 694970,
+      "displaySha256": "cabaae8df618cfb96560ec5c7098d45e1c13de7145320f884ab4bba1cb88ad37",
+      "displayBytes": 854038,
+      "productKeys": [
+        "family:biomil-lf-400"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.6925,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/2595ac8cb16c7ad743b08c11312f5b4a431601943fb2fe55b5b54067a4992fe9.png",
+      "displayPath": "/assets/images/normalized-display/2595ac8cb16c7ad743b08c11312f5b4a431601943fb2fe55b5b54067a4992fe9.webp",
+      "productKey": "family:biomil-lf-400",
+      "name": "بیومیل LF — ۴۰۰ گرم؛ پودر فرمول تخصصی"
+    },
+    {
+      "previousDisplaySha256": "4d4026c68cbd35fa5c6f061bc223eabbb2b69ffb6f71e1ec3a8983fe74dc910a",
+      "previousBytes": 717654,
+      "displaySha256": "4e69c53d4276ecfcbe9192c5054f9b60a931f61d00b537f84cbb8c5cff59d22e",
+      "displayBytes": 803706,
+      "productKeys": [
+        "family:cerelac-wheat-milk"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8069,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/262e0f5778ba6f6437eb08c42db2230423e7f37d37208c3f2aaccc7110e37cbf.png",
+      "displayPath": "/assets/images/normalized-display/262e0f5778ba6f6437eb08c42db2230423e7f37d37208c3f2aaccc7110e37cbf.webp",
+      "productKey": "family:cerelac-wheat-milk",
+      "name": "سرلاک گندم و شیر"
+    },
+    {
+      "previousDisplaySha256": "1de18456dd0fd5127383904bb60d98d47c106ed5a32c28bf7bfeb44842f46837",
+      "previousBytes": 863524,
+      "displaySha256": "cc872a297b5eb98fe6cfe632214279d8037b22800aa2eddc6bde97b943da473a",
+      "displayBytes": 994716,
+      "productKeys": [
+        "family:cerelac-multigrain-fruit"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7875,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/268c18fbed776cba8014b76782da120c17727d1c2be1fedfedafbd6e44fc2e8c.webp",
+      "displayPath": "/assets/images/normalized-display/268c18fbed776cba8014b76782da120c17727d1c2be1fedfedafbd6e44fc2e8c.webp",
+      "productKey": "family:cerelac-multigrain-fruit",
+      "name": "سرلاک چند غله چند میوه همراه شیر ۴۰۰ گرم"
+    },
+    {
+      "previousDisplaySha256": "faa7ad1f6a1f6a3c9c943675d2072cbba9208ac1912eb3298d07fec624739503",
+      "previousBytes": 293442,
+      "displaySha256": "b38d9f7e233c1bb73de2f504920443f7e8ca004e9d2edef7ba3d3560055b31e3",
+      "displayBytes": 386058,
+      "productKeys": [
+        "base:irox-baby-body-lotion"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.685,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50.webp",
+      "displayPath": "/assets/images/normalized-display/274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50.webp",
+      "productKey": "base:irox-baby-body-lotion",
+      "name": "لوسیون بدن بچه ایروکس (۱۰۰ گرم)"
+    },
+    {
+      "previousDisplaySha256": "deb62e27a1784fc226375ba89fa19d3c96964b135e6caf628e02194d6f15e9ac",
+      "previousBytes": 330780,
+      "displaySha256": "706ea5ac97e0f02cb5fffe14ec2fb73a3a53d7793b350c366206d7a65424d071",
+      "displayBytes": 484192,
+      "productKeys": [
+        "family:hihealth-felip-fort-30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.6269,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/2b5e9f36bc9453b8e883a37cfad32cc682c57d80b7de3f24e0c42b4933936eae.webp",
+      "displayPath": "/assets/images/normalized-display/2b5e9f36bc9453b8e883a37cfad32cc682c57d80b7de3f24e0c42b4933936eae.webp",
+      "productKey": "family:hihealth-felip-fort-30",
+      "name": "قطره فلیپ فورت های هلث — 30 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "53717169afa7b60834fb2c3d9c38f6b3c711cfcef22587f3dbe4d9c0473a4d41",
+      "previousBytes": 442664,
+      "displaySha256": "124c37bc0bcf8dc098fd890821a87000163fbd7ebebc0dc53e07b0f7ee992090",
+      "displayBytes": 490452,
+      "productKeys": [
+        "family:zingavish-artiman"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8031,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/2cee5d54dc08e886262fd3f6da3f6b20cdd7e1d7c711f35985d3a8c72c56480b.webp",
+      "displayPath": "/assets/images/normalized-display/2cee5d54dc08e886262fd3f6da3f6b20cdd7e1d7c711f35985d3a8c72c56480b.webp",
+      "productKey": "family:zingavish-artiman",
+      "name": "شربت زینگاویش ۱۲۰ میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "32d0b824d1d1cfa3012fbaaf1d74945b9438a907fea0b951921640984696ec0b",
+      "previousBytes": 697922,
+      "displaySha256": "12bb38abfb7d6823aa11c64cfa9ba57f168f5754fbe3684f669675f7d4d04884",
+      "displayBytes": 863828,
+      "productKeys": [
+        "family:bsk-adzofer-30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7319,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2.webp",
+      "displayPath": "/assets/images/normalized-display/2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2.webp",
+      "productKey": "family:bsk-adzofer-30",
+      "name": "قطره آدزوفر بنیان سلامت کسری — 30 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "d629318adbaeafd787d9c1b5761030e81f6e94835796dcd7adbe473145b7c484",
+      "previousBytes": 584182,
+      "displaySha256": "5ce39284cc096ec674530dca1e966c78e444f68c428a1686fd1f6fca207a85e4",
+      "displayBytes": 667720,
+      "productKeys": [
+        "base:bebelac-comfort"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7825,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/2e6f23eae482f5c25f8bfd773565a68bf79ed06273f4ead5ca0c6f66f3c0c764.webp",
+      "displayPath": "/assets/images/normalized-display/2e6f23eae482f5c25f8bfd773565a68bf79ed06273f4ead5ca0c6f66f3c0c764.webp",
+      "productKey": "base:bebelac-comfort",
+      "name": "شیر خشک ببلاک کامفورت میلوپا (۴۰۰ گرم)"
+    },
+    {
+      "previousDisplaySha256": "c68089c6ff10a680d2196cc168989a1a99ef7b1a2a839d2d8daffdeab515bec3",
+      "previousBytes": 499044,
+      "displaySha256": "642fc282b9d7f2eb872512760ce7b6afa187fd60de53837e9bee2de23486e618",
+      "displayBytes": 728684,
+      "productKeys": [
+        "base:biogaia-drops"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.55,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/2eff22dcbb85e8240611593074273add8c680d874d64cd4c1c0990f40d70496e.png",
+      "displayPath": "/assets/images/normalized-display/2eff22dcbb85e8240611593074273add8c680d874d64cd4c1c0990f40d70496e.webp",
+      "productKey": "base:biogaia-drops",
+      "name": "قطره پروبیوتیک بیوگایا پروتکتیس بیبی (۵ میلی‌لیتر)"
+    },
+    {
+      "previousDisplaySha256": "6552241b0e354de92e86cc5fad25c38c14cdd476aa496fc7e12f6f53bfd8b596",
+      "previousBytes": 142910,
+      "displaySha256": "2938b2df66b8db8afaba798e49d00336718d3bc20fa836f8b550ab2695889b1d",
+      "displayBytes": 157366,
+      "productKeys": [
+        "family:matilda-gentle-shampoo"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8094,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/302f981ac532ec05ddeafbd5d51c2601d522153707a95f78d0f7a7511f22a4f0.webp",
+      "displayPath": "/assets/images/normalized-display/302f981ac532ec05ddeafbd5d51c2601d522153707a95f78d0f7a7511f22a4f0.webp",
+      "productKey": "family:matilda-gentle-shampoo",
+      "name": "شامپو ملایم کودک ماتیلدا"
+    },
+    {
+      "previousDisplaySha256": "0f11a05a940a743a784e37750ce13692776016a50a15157feb5176507adc5c77",
+      "previousBytes": 464020,
+      "displaySha256": "3e1c4893a5a864747e47e41eda308af4dadde28e64edddb60486ba979a64c19d",
+      "displayBytes": 514582,
+      "productKeys": [
+        "family:tussiyan-kids-goldaru"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8037,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf.webp",
+      "displayPath": "/assets/images/normalized-display/30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf.webp",
+      "productKey": "family:tussiyan-kids-goldaru",
+      "name": "شربت توسیان اطفال ۶۰ میلی‌لیتر"
+    }
+  ]
+}

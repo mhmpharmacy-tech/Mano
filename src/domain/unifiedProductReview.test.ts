@@ -32,7 +32,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":464,"missing_pack":43,"missing_manufacturer":452,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":464,"missing_pack":43,"missing_manufacturer":216,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -390,9 +390,9 @@ test('legacy reported identity cannot be fabricated or promoted in the unified c
 test('clinical review gaps separate absent references from missing reported strengths',()=>{
  const unlinked=search('','all','all','all','clinical_unlinked');
  const missing=search('','all','all','all','linked_missing_strength');
- assert.equal(unlinked.length,83);
- assert.equal(missing.length,69);
- assert.equal(search('','supplement','all','all','linked_missing_strength').length,63);
+ assert.equal(unlinked.length,84);
+ assert.equal(missing.length,65);
+ assert.equal(search('','supplement','all','all','linked_missing_strength').length,59);
  assert.equal(search('','cough','all','all','linked_missing_strength').length,6);
  assert.equal(search('','medicine','all','all','linked_missing_strength').length,0);
  const missingKeys=new Set(missing.map(p=>p.key));
@@ -483,7 +483,7 @@ test('representative grouping ledger matches conflict-aware runtime and preserve
  const registry=JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-storage-brand-review.json',import.meta.url),'utf8'));
  const conflicts=new Set<string>(registry.identityConflicts.map((c:{key:string})=>c.key));
  const groups=medicineFormulationGroups(d.items,conflicts);
- assert.equal(groups.length,100);
+ assert.equal(groups.length,101);
  assert.equal(ledger.counts.groups,groups.length);
  assert.equal(ledger.counts.medicineRecords,groups.flatMap(g=>g.members).length);
  assert.equal(ledger.counts.multiRecordGroups,groups.filter(g=>g.members.length>1).length);
@@ -571,7 +571,10 @@ import {ownerCatalogVisibleProducts} from './unifiedProductReview.ts';
 test('owner catalog scope hides only requested records without modifying source evidence',()=>{
  const visible=ownerCatalogVisibleProducts(d.items);
  assert.equal(d.items.length,550);
- assert.equal(visible.length,537);
+ assert.equal(visible.length,536);
+ assert.ok(!visible.some(p=>p.key==='base:nan-al110'));
+ assert.ok(visible.some(p=>p.key==='family:nan-expertpro-lf'));
+ assert.ok(d.items.some(p=>p.key==='base:nan-al110'));
  assert.ok(!visible.some(p=>p.key==='family:ciprofloxacin-irandarou-ointment-5'||p.key==='family:cofex-toliddaru-60'||p.key==='family:ibuprofen-kharazmi-40'));
  assert.ok(!visible.some(p=>p.key==='family:tobradex-reza-5'));
  assert.ok(d.items.some(p=>p.key==='family:tobradex-reza-5'));
@@ -625,3 +628,5 @@ test('PediaBest iron conflicting retail strengths never authorize comparison or 
  assert.equal(compare([row.key,'family:dayonix-irofix-drops-30']),null);
  assert.equal(compare(['family:dayonix-irofix-drops-30',row.key]),null);
 });
+
+ test('Racip exact key is reclassified without clinical or label approval',()=>{const p=d.items.find(x=>x.key==='family:rasip-raha');assert.ok(p);assert.equal(p.group,'medicine');assert.equal(p.drugGroup,'antihistamine');assert.equal(p.reportedIdentity?.strength,'2 mg/5 mL');assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.ok(!search('','appetite_growth','all','all').some(x=>x.key===p.key));assert.equal(ingredientReviewFor(p),null);assert.equal(validate(),true);});

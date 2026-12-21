@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "baseMain": "14ece12ea61f25f2b2c5d0d1633383c9dae8188b",
+  "mode": "PROFESSIONAL_REVIEW_ONLY",
+  "sourceRegister": [
+    {
+      "id": "nih",
+      "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
+    },
+    {
+      "id": "who",
+      "url": "https://iris.who.int/bitstream/handle/10665/380059/9789240103412-eng.pdf",
+      "section": "Recommendation 3, p.35"
+    },
+    {
+      "id": "pes",
+      "url": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/"
+    },
+    {
+      "id": "review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13031728/",
+      "section": "Table 1, populations and interventions"
+    }
+  ],
+  "rows": [
+    {
+      "id": "supplement-amino-growth-1",
+      "active": "ال-آرژینین + لیزین + زینک + ویتامین‌های A، D3 و گروه B",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:kasra-vitargin-200"
+      ],
+      "refs": [
+        "pes",
+        "review"
+      ],
+      "halfLife": null,
+      "evidenceReviewFa": "مطالعات آرژینین خوراکی جمعیت‌ها و مداخلات متفاوتی دارند. ادعای افزایش قد نهایی برای فرآورده مشخص نیازمند شاهد مستقیم است. سرعت رشد و مسیر صدک‌ها برای ارزیابی و ارجاع ثبت شوند.",
+      "identityReviewFa": "مقدار آرژینین و سایر مواد در واحد مصرف، نسخه بسته ایرانی، سن درج‌شده و دریافت هم‌زمان مکمل‌ها بررسی شوند.",
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-amino-growth-2",
+      "active": "ال آرژینین + ویتامین‌ها و مواد معدنی؛ ترکیب کمی نیازمند تطبیق",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:abian-liquo-up-250"
+      ],
+      "refs": [
+        "pes",
+        "review"
+      ],
+      "halfLife": null,
+      "evidenceReviewFa": "مطالعات آرژینین خوراکی جمعیت‌ها و مداخلات متفاوتی دارند. ادعای افزایش قد نهایی برای فرآورده مشخص نیازمند شاهد مستقیم است. سرعت رشد و مسیر صدک‌ها برای ارزیابی و ارجاع ثبت شوند.",
+      "identityReviewFa": "مقدار آرژینین و سایر مواد در واحد مصرف، نسخه بسته ایرانی، سن درج‌شده و دریافت هم‌زمان مکمل‌ها بررسی شوند.",
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-amino-growth-3",
+      "active": "ال آرژینین؛ ترکیب کامل و مقدار نیازمند تطبیق",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:vitamediq-tallfactor-240"
+      ],
+      "refs": [
+        "pes",
+        "review"
+      ],
+      "halfLife": null,
+      "evidenceReviewFa": "مطالعات آرژینین خوراکی جمعیت‌ها و مداخلات متفاوتی دارند. ادعای افزایش قد نهایی برای فرآورده مشخص نیازمند شاهد مستقیم است. سرعت رشد و مسیر صدک‌ها برای ارزیابی و ارجاع ثبت شوند.",
+      "identityReviewFa": "مقدار آرژینین و سایر مواد در واحد مصرف، نسخه بسته ایرانی، سن درج‌شده و دریافت هم‌زمان مکمل‌ها بررسی شوند.",
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-amino-growth-4",
+      "active": "ال آرژینین + ویتامین‌ها + مواد معدنی",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:buddy-baby-arginine-multi-200"
+      ],
+      "refs": [
+        "pes",
+        "review"
+      ],
+      "halfLife": null,
+      "evidenceReviewFa": "مطالعات آرژینین خوراکی جمعیت‌ها و مداخلات متفاوتی دارند. ادعای افزایش قد نهایی برای فرآورده مشخص نیازمند شاهد مستقیم است. سرعت رشد و مسیر صدک‌ها برای ارزیابی و ارجاع ثبت شوند.",
+      "identityReviewFa": "مقدار آرژینین و سایر مواد در واحد مصرف، نسخه بسته ایرانی، سن درج‌شده و دریافت هم‌زمان مکمل‌ها بررسی شوند.",
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-amino-growth-5",
+      "active": "ال آرژینین + کلسیم + فسفر + زینک + ید + ویتامین‌های A، B2، D3 و K",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:eurhovital-argi-plus-200"
+      ],
+      "refs": [
+        "pes",
+        "review"
+      ],
+      "halfLife": null,
+      "evidenceReviewFa": "مطالعات آرژینین خوراکی جمعیت‌ها و مداخلات متفاوتی دارند. ادعای افزایش قد نهایی برای فرآورده مشخص نیازمند شاهد مستقیم است. سرعت رشد و مسیر صدک‌ها برای ارزیابی و ارجاع ثبت شوند.",
+      "identityReviewFa": "مقدار آرژینین و سایر مواد در واحد مصرف، نسخه بسته ایرانی، سن درج‌شده و دریافت هم‌زمان مکمل‌ها بررسی شوند.",
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-amino-growth-6",
+      "active": "ال آرژینین + ال لیزین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:smartymax-arginine-lysine-150"
+      ],
+      "refs": [
+        "pes",
+        "review"
+      ],
+      "halfLife": null,
+      "evidenceReviewFa": "مطالعات آرژینین خوراکی جمعیت‌ها و مداخلات متفاوتی دارند. ادعای افزایش قد نهایی برای فرآورده مشخص نیازمند شاهد مستقیم است. سرعت رشد و مسیر صدک‌ها برای ارزیابی و ارجاع ثبت شوند.",
+      "identityReviewFa": "مقدار آرژینین و سایر مواد در واحد مصرف، نسخه بسته ایرانی، سن درج‌شده و دریافت هم‌زمان مکمل‌ها بررسی شوند.",
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "sanostol-zinc-carton-review",
+      "active": "مولتی‌ویتامین + روی",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "base:sanostol-plus-zinc"
+      ],
+      "refs": [
+        "nih",
+        "who"
+      ],
+      "halfLife": null,
+      "evidenceReviewFa": "راهنمای WHO در توصیهٔ ۳ روی خوراکی را درمان کمکی اسهال آبکی حاد یا پایدار بررسی می‌کند. توصیهٔ مقدار مصرف نسبت به راهنمای قدیمی تغییر کرده است. انتقال به مولتی‌ویتامین ایرانی مستلزم احراز مقدار روی عنصری و بررسی دستورالعمل محلی است.",
+      "identityReviewFa": "نمک روی، مقدار روی عنصری در واحد مصرف، ریزمغذی‌های همراه و دریافت از مکمل‌های دیگر ثبت شود.",
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "eurhovital-zinc-plus-oral-review",
+      "active": "روی + ویتامین C + ویتامین‌های گروه B",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "base:eurhovital-zinc-plus"
+      ],
+      "refs": [
+        "nih",
+        "who"
+      ],
+      "halfLife": null,
+      "evidenceReviewFa": "راهنمای WHO در توصیهٔ ۳ روی خوراکی را درمان کمکی اسهال آبکی حاد یا پایدار بررسی می‌کند. توصیهٔ مقدار مصرف نسبت به راهنمای قدیمی تغییر کرده است. انتقال به مولتی‌ویتامین ایرانی مستلزم احراز مقدار روی عنصری و بررسی دستورالعمل محلی است.",
+      "identityReviewFa": "نمک روی، مقدار روی عنصری در واحد مصرف، ریزمغذی‌های همراه و دریافت از مکمل‌های دیگر ثبت شود.",
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ]
+}

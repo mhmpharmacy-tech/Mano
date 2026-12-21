@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "productKey": "family:flubaan-tehrandaru-30",
+  "sourcePage": "https://daroomaroo.com/product/oseltamivir-30mg-cap/",
+  "sourceImageUrl": "https://daroomaroo.com/wp-content/uploads/2022/01/کپسول-اسلتامیویر-۳۰-میلی-گرم.webp",
+  "retrievedOn": "2026-12-21",
+  "sourceOriginal": "docs/review/source-originals/20261221-flubaan/1c1031b93cb416133c14aca1aadc93c1277851c3da37db1542a7f42ab096b888.webp",
+  "sourceSha256": "1c1031b93cb416133c14aca1aadc93c1277851c3da37db1542a7f42ab096b888",
+  "displayPath": "/assets/images/published-products/d4f89660089e09ac8cc9b2d69431cb13901e33402c863dd80ba41b889e16591c.webp",
+  "displaySha256": "d4f89660089e09ac8cc9b2d69431cb13901e33402c863dd80ba41b889e16591c",
+  "sourceDimensions": [
+    627,
+    411
+  ],
+  "sourceMaskPolygon": [
+    [
+      27,
+      53
+    ],
+    [
+      566,
+      13
+    ],
+    [
+      604,
+      31
+    ],
+    [
+      603,
+      352
+    ],
+    [
+      555,
+      384
+    ],
+    [
+      27,
+      397
+    ]
+  ],
+  "displayDimensions": [
+    1600,
+    1600
+  ],
+  "longSide": 1312,
+  "origin": "retailer_photographic_reference",
+  "visualReview": "front_panel_brand_strength_pack_manufacturer_checked",
+  "ownerReuseAttested": true,
+  "independentThirdPartyRightsVerified": false,
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "iranianRetailPackVerified": false,
+  "limitation": "مرجع ظاهری از داروخانه؛ اصالت و متن برچسب مستقل تأیید نشده است."
+}
