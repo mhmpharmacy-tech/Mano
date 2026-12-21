@@ -126,23 +126,17 @@ test('detail-only photo references have explicit search notices without exact-ph
   assert.equal(atlasResidualSearchNotice('unknown'),undefined);
 });
 
-test('Flixotide is a disclosed Turkish normalized detail reference',()=>{
+test('Flixotide now uses a labeled regional photographic reference',()=>{
   const key='family:flixotide-armad-mdi-125';
   const manifest=JSON.parse(readFileSync(new URL('../data/catalog-review/20261220-flixotide-turkey-reference.json',import.meta.url),'utf8'));
-  const reference=atlasResidualReference(key);
-  assert.equal(reference?.kind,'regional_pack');
-  assert.match(reference?.title??'',/۱۲۵.*۱۲۰.*ترکیه/);
-  assert.match(reference?.warning??'',/نمونهٔ خارجی.*بازار ایران تأیید نشده.*واترمارک.*اصل عکس/);
   assert.equal(manifest.ownerApprovedReconstruction,true);
   assert.equal(manifest.iranianRetailPackVerified,false);
   assert.equal(manifest.clinicalApprovalGranted,false);
-  const bytes=readFileSync(new URL('../..'+'/public'+reference!.path,import.meta.url));
-  assert.equal(bytes.length,manifest.displayBytes);
-  assert.equal(bytes.toString('ascii',12,16),'VP8L');
-  assert.equal(createHash('sha256').update(bytes).digest('hex'),manifest.displaySha256);
-  assert.notEqual(manifest.displaySha256,manifest.sourceSha256);
-  assert.notEqual(atlasResidualReference('family:flutizox-jaber-mdi-50')?.path,reference?.path);
-  assert.equal(findPublicAtlasProduct(key)?.visual.path===reference?.path,false);
+  assert.equal(atlasResidualReference(key),undefined);
+  const photo=findPublicAtlasProduct(key);
+  assert.ok(photo?.representative && photo.visual.regionalPhotographicReference);
+  assert.match(photo.visual.limitation??'',/بازار ایران/);
+  assert.notEqual(photo.visual.path,manifest.displayPath);
 });
 
 test('reviewed alternate images remain separate from selected-product identity', async () => {
