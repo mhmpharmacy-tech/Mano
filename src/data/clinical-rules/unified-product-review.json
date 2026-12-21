@@ -17903,7 +17903,7 @@
         "active": "اس امپرازول (بصورت منیزیم)",
         "form": "گرانول انتریک کوتد خوراکی",
         "strength": "5 mg",
-        "pack": "28 ساشه",
+        "pack": null,
         "manufacturer": "کیهان دارو شیمی",
         "authorizationHolder": "کیمیاکالای رازی"
       }
@@ -17937,7 +17937,7 @@
         "active": "اس امپرازول (بصورت منیزیم)",
         "form": "گرانول انتریک کوتد خوراکی",
         "strength": "10 mg",
-        "pack": "28 ساشه",
+        "pack": null,
         "manufacturer": null,
         "authorizationHolder": null
       }
