@@ -206,6 +206,62 @@
       "modelCode": "360",
       "photo": 7,
       "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Breast Pump",
+      "photo": 7,
+      "modelCode": null,
+      "status": "needs_exact_record_check",
+      "note": "Model not readable"
+    },
+    {
+      "brand": "Wee Care",
+      "type": "Orthodontic Pacifier with Holder 2-in-1",
+      "photo": 3,
+      "modelCode": null,
+      "status": "needs_exact_record_check",
+      "note": "6+ months label"
+    },
+    {
+      "brand": "Wee Care",
+      "type": "Spoon and Fork",
+      "photo": 3,
+      "modelCode": null,
+      "status": "needs_exact_record_check",
+      "note": "12+ months label"
+    },
+    {
+      "brand": "Wee Care",
+      "type": "Scissors & Nail File Set",
+      "photo": 6,
+      "modelCode": null,
+      "status": "needs_exact_record_check",
+      "note": "Model not readable"
+    },
+    {
+      "brand": "Firooz",
+      "type": "Breast Pump",
+      "photo": 7,
+      "modelCode": null,
+      "status": "needs_exact_record_check",
+      "note": "Model not readable"
+    },
+    {
+      "brand": "Firooz",
+      "type": "Cloth Diaper Cover",
+      "photo": 8,
+      "modelCode": null,
+      "status": "needs_exact_record_check",
+      "note": "Model not readable"
+    },
+    {
+      "brand": "Unconfirmed",
+      "type": "Nasal Cleaner",
+      "photo": 8,
+      "modelCode": null,
+      "status": "needs_exact_record_check",
+      "note": "Brand and model require verification"
     }
   ],
   "unresolved": [
