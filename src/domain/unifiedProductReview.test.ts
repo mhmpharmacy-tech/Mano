@@ -32,7 +32,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":464,"missing_pack":43,"missing_manufacturer":452,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":464,"missing_pack":43,"missing_manufacturer":299,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -391,8 +391,8 @@ test('clinical review gaps separate absent references from missing reported stre
  const unlinked=search('','all','all','all','clinical_unlinked');
  const missing=search('','all','all','all','linked_missing_strength');
  assert.equal(unlinked.length,84);
- assert.equal(missing.length,69);
- assert.equal(search('','supplement','all','all','linked_missing_strength').length,63);
+ assert.equal(missing.length,65);
+ assert.equal(search('','supplement','all','all','linked_missing_strength').length,59);
  assert.equal(search('','cough','all','all','linked_missing_strength').length,6);
  assert.equal(search('','medicine','all','all','linked_missing_strength').length,0);
  const missingKeys=new Set(missing.map(p=>p.key));

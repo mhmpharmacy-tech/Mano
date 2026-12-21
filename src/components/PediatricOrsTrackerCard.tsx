@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Circle,
   Droplets,
-  PhoneCall,
   Save,
   ShieldCheck,
 } from 'lucide-react';
