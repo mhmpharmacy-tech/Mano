@@ -1,9 +1,10 @@
+import shelfFollowup from '../data/catalog-review/20261221-shelf-followup.json';
 import shelfReconstructions from '../data/catalog-review/shelf-reference-reconstructions.json';
 import babylandGuide from '../data/catalog-review/babyland-guide-packages.json';
 import manufacturerRenders from '../data/catalog-review/atlas-manufacturer-pack-renders.json';
 import marketVisuals from '../data/catalog-review/20261221-pediatric-market-visual-provenance.json';
 import { atlasVisualIdentityText } from './atlasVisualIdentity.ts';
-import { atlasOwnerPackageEntries, atlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
+import { atlasOwnerPackageEntries, atlasOwnerPackageEntry, isAtlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
 import regionalPhotos from '../data/catalog-review/atlas-regional-photo-references.json';
 import familyVisualCrosswalk from '../data/catalog-review/atlas-family-visual-crosswalk.json';
 import published from '../data/catalog-review/published-product-photos.json';
@@ -75,6 +76,30 @@ if (babylandGuide.schemaVersion === 1 && babylandGuide.scope === 'package_identi
       path:row.photoPath, sha256:row.sha256, visualKind:'photographic_reference',
       clinicalApprovalGranted:false, labelTextVerified:false,
       limitation:('visualLimitation' in row && typeof row.visualLimitation === 'string') ? row.visualLimitation : 'تصویر مرجع همین کد از کاتالوگ یا داروخانه است. تطابق بسته موجود در بازار ایران و تأیید بالینی مستقل بررسی نشده است.'}});
+  }
+}
+
+// Retail product photographs are retained as identification references only.
+if (shelfFollowup.schemaVersion === 1 && shelfFollowup.scope === 'package_identification_only' &&
+    shelfFollowup.clinicalApprovalGranted === false && shelfFollowup.labelTextVerified === false &&
+    shelfFollowup.items.every(isAtlasOwnerPackageEntry)) {
+  for (const row of shelfFollowup.items) {
+    if (products.has(row.key) || excluded.has(row.key) || retiredFromPublicAtlas.has(row.key)) continue;
+    const name = row.nameFa + ' (' + row.nameEn + ') — ' + row.form + '، ' + row.pack;
+    products.set(row.key, {key:row.key, name, group:row.group, company:row.brand,
+      sourceStatus:row.evidenceType, packageIdentificationOnly:true,
+      reportedIdentity:{active:row.ingredients, form:row.form, pack:row.pack,
+        strength:'strengthReferenceFa' in row ? row.strengthReferenceFa : null}});
+    const visual = shelfFollowup.visuals.find(v => v.productKey === row.key);
+    if (!row.photo || !visual || visual.clinicalApprovalGranted !== false || visual.labelTextVerified !== false ||
+        visual.sourcePage !== row.sourceUrl || visual.sourceImageUrl !== row.photo.sourceImageUrl ||
+        visual.displayPath !== row.photo.path || visual.displaySha256 !== row.photo.sha256 ||
+        visual.originalSha256 !== row.photo.originalSha256) continue;
+    photos.set(row.key, {representative: /نمای بطری/.test(visual.limitation), visual:{
+      productKey:row.key, name, category:row.group, path:row.photo.path, sha256:row.photo.sha256,
+      visualKind:'photographic_reference', clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:visual.limitation + ' متن برچسب و مصرف بالینی مستقلاً تأیید نشده است.'
+    }});
   }
 }
 
@@ -373,3 +398,4 @@ export function findLensLabelCandidates(nameOrBrand:string,observed:AtlasIdentit
    return {product,rows,conflict,referenceKind} as const;
  })};
 }
+
