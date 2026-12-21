@@ -6,6 +6,7 @@ import { atlasOwnerPackageEntries, isAtlasOwnerPackageEntry } from './atlasOwner
 import { atlasProductPhotoState, findActiveAtlasProduct, findLensLabelCandidates, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
 import ledger from '../../docs/review/catalog-photo-discovery/20261220-owner-intake-batch-ledger.json';
 import intake from '../data/catalog-review/owner-intake-package-references.json';
+import marketIdentities from '../data/catalog-review/20261221-pediatric-market-identities.json';
 import ownerOriginals from '../../docs/review/catalog-photo-discovery/20261220-owner-original-provenance.json';
 import ownerDerivatives from '../../docs/review/catalog-photo-discovery/20261220-normalized-owner-assets.json';
 
@@ -17,12 +18,12 @@ test('approved identity-only rows are unique, traceable and available in exactly
   assert.equal(ledger.entries.length, 143);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
-  assert.equal(atlasOwnerPackageEntries.length, intake.items.length);
+  assert.equal(atlasOwnerPackageEntries.length, intake.items.length + marketIdentities.items.length);
   const originalKeys = ledger.entries.flatMap(x => x.catalogKey ? [x.catalogKey] : []);
   assert.equal(new Set(originalKeys).size, originalKeys.length);
-  assert.equal(new Set([...originalKeys, ...ownerRows.keys()]).size, atlasOwnerPackageEntries.length);
-  assert.deepEqual(new Set(originalKeys), new Set(atlasOwnerPackageEntries.map(row => row.key)));
-  for (const row of atlasOwnerPackageEntries) {
+  assert.equal(new Set([...originalKeys, ...ownerRows.keys()]).size, intake.items.length);
+  assert.deepEqual(new Set(originalKeys), new Set(intake.items.map(row => row.key)));
+  for (const row of intake.items) {
     assert.ok(isAtlasOwnerPackageEntry(row));
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
     assert.equal(findActiveAtlasProduct(row.key)?.reportedIdentity?.strength, null);
@@ -88,7 +89,7 @@ test('approved identity-only rows are unique, traceable and available in exactly
 
 test('photo files are key-bound lossless WebP references, and held rows have no public asset', () => {
   const sums = new Set<string>();
-  for (const row of atlasOwnerPackageEntries) {
+  for (const row of intake.items) {
     const state = atlasProductPhotoState(row.key);
     if (!row.photo) { assert.equal(state.kind, 'missing'); continue; }
     assert.equal(state.kind, 'available');
@@ -492,9 +493,9 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(atlasOwnerPackageEntries.length, 135);
-  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 134);
-  for (const entry of atlasOwnerPackageEntries) {
+  assert.equal(intake.items.length, 135);
+  assert.equal(intake.items.filter(item => item.photo).length, 134);
+  for (const entry of intake.items) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
 });
@@ -853,5 +854,20 @@ test('nine priority derivatives retain their registered hashes and 1600 square l
     const bits = bytes.readUInt32LE(21);
     assert.equal((bits & 0x3fff) + 1, 1600, key);
     assert.equal(((bits >>> 14) & 0x3fff) + 1, 1600, key);
+  }
+});
+
+test('pediatric market identities are searchable without claiming photo or clinical approval', () => {
+  assert.equal(marketIdentities.clinicalApprovalGranted, false);
+  assert.equal(marketIdentities.labelTextVerified, false);
+  assert.equal(marketIdentities.items.length, 6);
+  for (const row of marketIdentities.items) {
+    assert.ok(isAtlasOwnerPackageEntry(row), row.key);
+    const product = findActiveAtlasProduct(row.key);
+    assert.equal(product?.packageIdentificationOnly, true);
+    assert.equal(product?.reportedIdentity?.strength, null);
+    assert.ok(searchPublicAtlasProducts(row.nameEn, row.group).some(p => p.key === row.key));
+    assert.equal(atlasProductPhotoState(row.key).kind, row.key === 'pack:salbutamol-alborz-120' ? 'available' : 'missing');
+    assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key));
   }
 });

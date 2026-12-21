@@ -40,6 +40,19 @@ for (const row of atlasOwnerPackageEntries) {
   }, representative: false });
 }
 
+// Reuse the already approved Alborz syrup reference. Its source is explicitly
+// pinned; it is displayed as a visual reference, never as label verification.
+const alborzReference = representatives.entries.find(visual =>
+  visual.sourceProductKey === 'unassigned:salbutamol-alborz-120'
+  && visual.sha256 === '3611c30b2183cf39e454d70c0d9dca6dfce5908bc19a406d20d1e0b7c492f5f8');
+const alborzKey = 'pack:salbutamol-alborz-120';
+if (alborzReference && products.has(alborzKey)) {
+  photos.set(alborzKey, { representative: true, visual: {
+    ...alborzReference, productKey: alborzKey, sourceProductKey: alborzKey,
+    limitation: 'تصویر نماینده شربت البرز دارو؛ متن برچسب و اطلاعات بالینی جداگانه بررسی شوند.',
+  } });
+}
+
 const directKeys = new Set(published.entries.map(v=>v.productKey));
 // Mirrors the reviewed, explicit brand-alias allowlist in build-complete-image-queue.py.
 // Never infer an image from a similar product name or strength.
