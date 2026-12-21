@@ -85,7 +85,13 @@
           "possibleExistingKeys": [
             "pack:alltone-and-infants-30"
           ],
-          "status": "identity_and_pack_review"
+          "status": "existing_reference_retained",
+          "mainReference": {
+            "key": "pack:alltone-and-infants-30",
+            "asset": "/assets/images/products/mano-intake-alltone-and-infants-30.webp",
+            "baseline": "6ea87fea230b284730a46e13914ec333985b72c7",
+            "scope": "visual_reference_only"
+          }
         },
         {
           "labelRead": "EuRho Vital MultiVit Eisen & Zink 30 mL",
@@ -166,7 +172,13 @@
           "possibleExistingKeys": [
             "pack:simosed-sleep-120"
           ],
-          "status": "identity_and_pack_review"
+          "status": "existing_reference_retained",
+          "mainReference": {
+            "key": "pack:simosed-sleep-120",
+            "asset": "/assets/images/products/mano-intake-simosed-sleep-120.webp",
+            "baseline": "6ea87fea230b284730a46e13914ec333985b72c7",
+            "scope": "visual_reference_only"
+          }
         },
         {
           "labelRead": "Ginkgoviton syrup 200 mL",
@@ -178,7 +190,13 @@
           "possibleExistingKeys": [
             "pack:bebewink-defense-strawberry-150"
           ],
-          "status": "identity_and_pack_review"
+          "status": "existing_reference_retained",
+          "mainReference": {
+            "key": "pack:bebewink-defense-strawberry-150",
+            "asset": "/assets/images/products/mano-intake-bebewink-defense-strawberry-150.webp",
+            "baseline": "6ea87fea230b284730a46e13914ec333985b72c7",
+            "scope": "visual_reference_only"
+          }
         },
         {
           "labelRead": "Milkazyme lactase",
@@ -243,8 +261,16 @@
         },
         {
           "labelRead": "Zingavish syrup 120 mL",
-          "possibleExistingKeys": [],
-          "status": "identity_and_pack_review"
+          "possibleExistingKeys": [
+            "family:zingavish-artiman"
+          ],
+          "status": "existing_reference_retained",
+          "mainReference": {
+            "key": "family:zingavish-artiman",
+            "asset": "/assets/images/published-products/2cee5d54dc08e886262fd3f6da3f6b20cdd7e1d7c711f35985d3a8c72c56480b.webp",
+            "baseline": "6ea87fea230b284730a46e13914ec333985b72c7",
+            "scope": "visual_reference_only"
+          }
         },
         {
           "labelRead": "Peliom Plus syrup 120 mL",
@@ -265,5 +291,6 @@
       "url": "https://www.ramin24.com/products/88486",
       "scope": "retailer_name_and_count_match_only"
     }
-  ]
+  ],
+  "mainReconciliationNoteFa": "تصاویر موجود در main برای موارد تطبیق‌یافته حفظ شدند. بازسازی تکراری از شاخه حذف شد؛ تأیید بالینی صادر نشده است."
 }
