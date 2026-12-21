@@ -1,3 +1,4 @@
+import babylandGuide from '../data/catalog-review/babyland-guide-packages.json';
 import manufacturerRenders from '../data/catalog-review/atlas-manufacturer-pack-renders.json';
 import marketVisuals from '../data/catalog-review/20261221-pediatric-market-visual-provenance.json';
 import { atlasVisualIdentityText } from './atlasVisualIdentity.ts';
@@ -54,6 +55,26 @@ if (alborzReference && products.has(alborzKey)) {
     ...alborzReference, productKey: alborzKey, sourceProductKey: alborzKey,
     limitation: 'تصویر نماینده شربت البرز دارو؛ متن برچسب و اطلاعات بالینی جداگانه بررسی شوند.',
   } });
+}
+
+// Article-number references are searchable for package identification only.
+if (babylandGuide.schemaVersion === 1 && babylandGuide.scope === 'package_identification_only' &&
+    babylandGuide.clinicalApprovalGranted === false && babylandGuide.labelTextVerified === false) {
+  for (const row of babylandGuide.entries) {
+    if (products.has(row.key) || excluded.has(row.key) || !row.visualReviewed ||
+        row.clinicalApprovalGranted !== false || row.labelTextVerified !== false ||
+        !/^[0-9]{3}$/.test(row.code) || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.photoPath !== '/assets/images/products/babyland-guide-' + row.code + '.webp') continue;
+    const faCode = row.code.replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+    const name = row.nameFa + ' بیبی‌لند (Babyland) — کد ' + faCode + ' / ' + row.code;
+    products.set(row.key, {key:row.key, name, group:row.group, company:row.brand,
+      sourceStatus:row.sourceKind, packageIdentificationOnly:true,
+      reportedIdentity:{form:row.form, pack:'کد ' + row.code, strength:null}});
+    photos.set(row.key, {representative:true, visual:{productKey:row.key, name, category:row.group,
+      path:row.photoPath, sha256:row.sha256, visualKind:'photographic_reference',
+      clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:'تصویر مرجع همین کد از کاتالوگ یا داروخانه است. تطابق بسته موجود در بازار ایران و تأیید بالینی مستقل بررسی نشده است.'}});
+  }
 }
 
 const directKeys = new Set(published.entries.map(v=>v.productKey));
@@ -292,7 +313,7 @@ export function searchPublicAtlasProducts(query: string, category?: string) {
     if (exactNanLf) return product.key === NAN_LF_KEY;
     const identity = product.reportedIdentity;
     // Keep typed quantities on this catalog record, never on a family photo alias.
-    const fields = [identity?.strength, identity?.pack].filter((value): value is string => !!value?.trim());
+    const fields = [identity?.strength, identity?.pack, ...(product.packageIdentificationOnly ? [product.name] : [])].filter((value): value is string => !!value?.trim());
     const searchText = [atlasSearchableName(product.key, product.name), product.key.replace(/[:_0-9-]/g, ' '),
       ...Object.values(identity ?? {}).filter(Boolean)].join(' ');
     return matches(searchText, fields.length ? fields : [product.name]);

@@ -16,7 +16,7 @@ const ownerSources = new Map(ownerOriginals.originals.map(x => [x.filename, x]))
 
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 148);
+  assert.equal(ledger.entries.length, 162);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length + marketIdentities.items.length);
@@ -500,8 +500,8 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(intake.items.length, 140);
-  assert.equal(intake.items.filter(item => item.photo).length, 139);
+  assert.equal(intake.items.length, 154);
+  assert.equal(intake.items.filter(item => item.photo).length, 153);
   for (const entry of intake.items) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
@@ -864,6 +864,23 @@ test('nine priority derivatives retain their registered hashes and 1600 square l
   }
 });
 
+test('shelf additions retain distinct original files and identity-only photos', () => {
+  for (const slug of [
+    'colda-maris-pro-20', 'sivand-calendula-vitamin-e-baby-soap',
+    'saponine-sapo-zinc-200', 'facedoux-keratosome-urea-5-75',
+    'facedoux-keratosome-urea-10-75', 'facedoux-keratosome-urea-15-75',
+    'eviderm-evikids-head-body-200',
+  ]) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(row.evidenceType, 'retailer_and_reviewed_pack');
+    assert.equal(row.photo!.sourceImageUrl, receipt.imageSourceUrl);
+    const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+  }
+});
 
 test('pediatric market identities retain pinned public visuals without clinical approval', () => {
   assert.equal(marketIdentities.clinicalApprovalGranted, false);
