@@ -32,7 +32,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":464,"missing_pack":43,"missing_manufacturer":216,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":464,"missing_pack":34,"missing_manufacturer":216,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -119,7 +119,7 @@ test('unresolved iron strengths and sleep products stay unapproved',()=>{
 
 test('five new 30 mL supplement drops remain separate and photo-linked only',()=>{
  const ids=['vivakids-ferosis-drops-30','kimazi-lipiferr-drops-30','hihealth-felip-fort-30','hihealth-felip-30','shayegan-quatrekids-zinc-30'];
- for(const id of ids){const p=d.items.find(p=>p.key==='family:'+id);assert.ok(p);assert.equal(p.reportedIdentity?.pack,'30 میلی‌لیتر');assert.equal(p.reportedIdentity?.strength,null);assert.ok(p.photoReference);assert.equal(p.photoApproved,false);assert.equal(p.clinicalApproved,false);assert.equal(p.irc,null);}
+ for(const id of ids){const p=d.items.find(p=>p.key==='family:'+id);assert.ok(p);assert.equal(p.reportedIdentity?.pack,'30 میلی‌لیتر');assert.equal(p.reportedIdentity?.strength,({'hihealth-felip-fort-30':'15 mg / 1 mL','hihealth-felip-30':'7 mg / 1 mL'} as Record<string,string>)[id]??null);assert.equal(p.labelVerified,false);assert.ok(p.photoReference);assert.equal(p.photoApproved,false);assert.equal(p.clinicalApproved,false);assert.equal(p.irc,null);}
 });
 
 test('eight new drops keep source-only strength and image status separate',()=>{
@@ -188,7 +188,7 @@ test('ophthalmic and otic forms remain separate and unknown packaging remains un
  assert.equal(compare(['family:ciplex-sina-5','family:ciprosonate-sina-otic']),null);
  assert.equal(compare(['family:ciplex-sina-5','family:ciplex-sina-10'])?.length,2);
  assert.equal(compare(['family:ketoftalmic-sina-5','family:ketozifen-behvazan-5'])?.length,2);
- const x=d.items.find(p=>p.key==='family:ciprosonate-sina-otic');assert.ok(x);assert.equal(x.reportedIdentity?.pack,null);assert.equal(x.clinicalApproved,false);assert.equal(x.irc,null);
+ const x=d.items.find(p=>p.key==='family:ciprosonate-sina-otic');assert.ok(x);assert.equal(x.reportedIdentity?.pack,'10 mL');assert.equal(x.labelVerified,false);assert.equal(x.clinicalApproved,false);assert.equal(x.irc,null);
 });
 
 test('dermatologic dosage forms, salts and strength variants remain distinct',()=>{
@@ -206,7 +206,7 @@ test('antiviral and antiparasitic review preserves form, strength, manufacturer 
  assert.deepEqual(compare(['family:mahbaflu-30','family:mahbaflu-75'])?.map(p=>p.reportedIdentity?.strength),['30 mg','75 mg']);
  assert.equal(compare(['family:mebendazole-mehr-100','family:alenda-sina-400']),null);
  const c=d.items.find(p=>p.key==='family:cloviraz-razan-120');assert.ok(c);assert.equal(c.reportedIdentity?.manufacturer,'داروسازی روژین');assert.equal(c.reportedIdentity?.authorizationHolder,'رازان فارمد ایرانیان');
- const m=d.items.find(p=>p.key==='family:mebendazole-modava-100');assert.ok(m);assert.equal(m.reportedIdentity?.pack,null);
+ const m=d.items.find(p=>p.key==='family:mebendazole-modava-100');assert.ok(m);assert.equal(m.reportedIdentity?.pack,'120 عددی (۱۰ بلیستر ۱۲ عددی؛ نیازمند تطبیق بسته)');
  assert.ok(d.items.filter(p=>['antiviral','antiparasitic'].includes(p.drugGroup??'')).every(p=>p.irc===null&&!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved));
 });
 
