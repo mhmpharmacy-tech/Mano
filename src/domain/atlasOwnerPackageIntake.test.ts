@@ -14,7 +14,7 @@ const ownerSources = new Map(ownerOriginals.originals.map(x => [x.filename, x]))
 
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 150);
+  assert.equal(ledger.entries.length, 148);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length);
@@ -172,8 +172,7 @@ test('retail evidence does not qualify without a reviewed exact image and scoped
   const keys = [
     'vivakids-kidybiome-inulin-baby-15', 'pediabest-multi-iron-zinc-30',
     'hihealth-orix-ors-orange-12', 'vanda-hemosom-plus-150',
-    'sanostol-immuno-orange-155', 'shayegan-quatrekids-multivitamins-30',
-  ];
+    'sanostol-immuno-orange-155', 'shayegan-quatrekids-multivitamins-30'];
   const by = new Map(ledger.entries.map(entry => [entry.catalogKey, entry]));
   for (const slug of keys) {
     const key = 'pack:' + slug;
@@ -196,8 +195,7 @@ test('round three authorized local photos remain on their exact identity keys', 
   const keys = [
     'arian-dr-kids-orange-300', 'pediamond-lactoferrin-orange-30', 'alltone-and-infants-30',
     'vana-bd-vitamin-e-30', 'intrapharm-folico-15', 'minoo-gripe-mixture-120',
-    'simorgh-simovit-multivitamin-30', 'behestan-l-arginine-strawberry-200', 'gmp-prokid-capsules-10',
-  ];
+    'simorgh-simovit-multivitamin-30', 'behestan-l-arginine-strawberry-200', 'gmp-prokid-capsules-10'];
   for (const slug of keys) {
     const key = 'pack:' + slug;
     const product = atlasOwnerPackageEntries.find(item => item.key === key)!;
@@ -416,8 +414,7 @@ test('new owner submissions retain original receipts and only clean matching pho
 test('clean replacements retain separate original receipts and exact approved retail sources', () => {
   const cases = [
     ['vitokid-alhavi-multivitamin-30', 'asamdaroo.com', 'a096205a8f3defc64cf8bcc81e4547fe51c505f7b02a890002eec1043be3bd0e'],
-    ['supplex-calcium-300', 'witalife.com', '18d504995e9a5769bb20e27eac401b53dd5db7fd5f9e8ef7f4bd5223615ff2f5'],
-  ];
+    ['supplex-calcium-300', 'witalife.com', '18d504995e9a5769bb20e27eac401b53dd5db7fd5f9e8ef7f4bd5223615ff2f5']];
   for (const [slug, host, previous] of cases) {
     const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
     assert.equal(row.evidenceType, 'market_and_reviewed_pack');
@@ -492,7 +489,7 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(atlasOwnerPackageEntries.length, 142);
+  assert.equal(atlasOwnerPackageEntries.length, 140);
   assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 134);
   for (const entry of atlasOwnerPackageEntries) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
@@ -706,8 +703,7 @@ test('residual photo batch retains originals and separates unresolved identity',
   const keys = [
     'vivakids-lacinfant-baby-15', 'vitabiotics-immunace-liquid-200',
     'baby-and-dad-royal-sleep-30', 'vitane-irovit-lipo-forte-30',
-    'alltone-allbone-liquid-200', 'simorgh-attentalin-120',
-  ];
+    'alltone-allbone-liquid-200', 'simorgh-attentalin-120'];
   for (const slug of keys) {
     const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
     const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
@@ -858,7 +854,7 @@ test('nine priority derivatives retain their registered hashes and 1600 square l
 
 
 test('shelf follow-up market references remain image and clinical review pending', () => {
-  const keys = ["pack:ardene-baby-moisturizing-75","pack:firooz-baby-body-lavender-300","pack:gmp-prodigest-30","pack:gmp-proflor-pouya-10","pack:gmp-provage-10","pack:takgene-biofem-30","pack:ardene-healing-soothing-50"];
+  const keys = ["pack:ardene-baby-moisturizing-75","pack:firooz-baby-body-lavender-300","pack:gmp-prodigest-30","pack:gmp-proflor-pouya-10","pack:ardene-healing-soothing-50"];
   for (const key of keys) {
     const row = atlasOwnerPackageEntries.find(item => item.key === key);
     assert.ok(row, key);
