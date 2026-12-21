@@ -1276,6 +1276,7 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     // Use a pack actually rendered by the current catalog, rather than a stale hard-coded binding.
     await page.goto(`${origin}/?autostart=1#/product-atlas`, { waitUntil: "networkidle" });
     if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
+    await search.fill("reset");
     await search.fill("");
     const resetCatalog = section.getByRole("button", { name: "پاک‌کردن فیلتر", exact: true });
     if (await resetCatalog.isEnabled()) await resetCatalog.click();
@@ -1306,6 +1307,9 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     await page.route(matchDerivative, abortDerivative);
     try {
       await page.reload({ waitUntil: "domcontentloaded" });
+      if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
+      await search.fill("reset");
+      await search.fill("");
       if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
       for (let index = 0; index < candidatePage; index++) {
         await catalog.getByRole("button", { name: "بعدی", exact: true }).click();
