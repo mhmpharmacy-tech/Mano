@@ -32,17 +32,21 @@
       "photo": 2,
       "nameEn": "Ardene Baby Moisturizing Cream",
       "nameFa": "کرم مرطوب‌کننده کودک آردن",
-      "status": "candidate_gap",
+      "status": "market_reference_added",
       "related": null,
-      "notes": "۷۵ گرم روی تصویر؛ رکورد مستقل دقیق احراز نشد"
+      "notes": "۷۵ گرم روی تصویر؛ رکورد مستقل دقیق احراز نشد؛ تصویر اختصاصی هنوز ثبت نشده",
+      "catalogKey": "pack:ardene-baby-moisturizing-75",
+      "sourceUrl": "https://www.davacenter.com/product/ardene-baby-moisturizing-cream-75g/"
     },
     {
       "photo": 3,
       "nameEn": "Firooz Baby Body Shampoo Lavender",
       "nameFa": "شامپو بدن کودک فیروز اسطوخودوس",
-      "status": "candidate_gap",
+      "status": "market_reference_added",
       "related": "hyg_firooz_shampoo",
-      "notes": "۳۰۰ میلی‌لیتر؛ مدل بدن اسطوخودوس از شامپو بچه عمومی تفکیک شود"
+      "notes": "۳۰۰ میلی‌لیتر؛ مدل بدن اسطوخودوس از شامپو بچه عمومی تفکیک شود؛ تصویر اختصاصی هنوز ثبت نشده",
+      "catalogKey": "pack:firooz-baby-body-lavender-300",
+      "sourceUrl": "https://ebneyamin.ir/Store/firooz-baby-body-shampoo-with-lavender/"
     },
     {
       "photo": 4,
@@ -78,27 +82,33 @@
     },
     {
       "photo": 6,
-      "nameEn": "ProDigest Pouya",
-      "nameFa": "پرودایجست پویا",
-      "status": "candidate_gap",
+      "nameEn": "ProDigest",
+      "nameFa": "پرودایجست گسترش میلاد فارمد",
+      "status": "market_reference_added",
       "related": null,
-      "notes": "پروبیوتیک؛ ۳۰ روی بسته به نظر می‌رسد؛ فرم و تعداد تأیید شود"
+      "notes": "پروبیوتیک؛ ۳۰ روی بسته به نظر می‌رسد؛ فرم و تعداد تأیید شود؛ تصویر اختصاصی هنوز ثبت نشده",
+      "catalogKey": "pack:gmp-prodigest-30",
+      "sourceUrl": "https://daroozhi.com/product/کپسول-پرودایجست-گسترش-میلاد-فارمد-30-عدد/"
     },
     {
       "photo": 6,
       "nameEn": "ProFlor Pouya",
       "nameFa": "پروفلور پویا",
-      "status": "candidate_gap",
+      "status": "market_reference_added",
       "related": null,
-      "notes": "فقط بخشی از بسته خواناست؛ هویت و سازنده بررسی شود"
+      "notes": "فقط بخشی از بسته خواناست؛ هویت و سازنده بررسی شود؛ تصویر اختصاصی هنوز ثبت نشده",
+      "catalogKey": "pack:gmp-proflor-pouya-10",
+      "sourceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-proflor-pouya-10-caps/"
     },
     {
       "photo": 6,
       "nameEn": "ProVage",
       "nameFa": "پروواژ",
-      "status": "candidate_gap",
+      "status": "market_reference_added",
       "related": null,
-      "notes": "کپسول واژینال؛ خارج از گروه کودک، در فهرست عمومی مانو بررسی شود"
+      "notes": "کپسول واژینال؛ خارج از گروه کودک، در فهرست عمومی مانو بررسی شود؛ تصویر اختصاصی هنوز ثبت نشده",
+      "catalogKey": "pack:gmp-provage-10",
+      "sourceUrl": "https://digionlinepharmacy.com/product/provage/"
     },
     {
       "photo": 7,
@@ -112,9 +122,11 @@
       "photo": 7,
       "nameEn": "BioFem Takgene",
       "nameFa": "بایوفم تک‌ژن",
-      "status": "candidate_gap",
+      "status": "market_reference_added",
       "related": null,
-      "notes": "۳۰ کپسول روی بسته؛ خارج از گروه کودک"
+      "notes": "۳۰ کپسول روی بسته؛ خارج از گروه کودک؛ تصویر اختصاصی هنوز ثبت نشده",
+      "catalogKey": "pack:takgene-biofem-30",
+      "sourceUrl": "https://mosbatesabz.com/product/takgene-pharma-bio-fem-capsules/"
     },
     {
       "photo": 7,
@@ -144,9 +156,11 @@
       "photo": 9,
       "nameEn": "Ardene Healing & Soothing Cream",
       "nameFa": "کرم التیام‌بخش آردن",
-      "status": "candidate_gap",
+      "status": "market_reference_added",
       "related": "hyg_ardene_diaper",
-      "notes": "زینک اکساید ۱۵٪، روغن ماهی، آلوئه ورا و ویتامین A؛ از کرم پای کودک تفکیک شود"
+      "notes": "زینک اکساید ۱۵٪، روغن ماهی، آلوئه ورا و ویتامین A؛ از کرم پای کودک تفکیک شود؛ تصویر اختصاصی هنوز ثبت نشده",
+      "catalogKey": "pack:ardene-healing-soothing-50",
+      "sourceUrl": "https://ebneyamin.ir/Store/ardene-healing-and-soothing-cream-50-ml/"
     }
   ]
 }
