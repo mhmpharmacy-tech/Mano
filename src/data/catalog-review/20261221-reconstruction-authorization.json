@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "publicationAuthorizedBy": "owner",
+  "publicationAuthorizedOn": "2026-12-21",
+  "scope": "visual_identification_only",
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "family:alltone-folimax-30",
+      "sourceManifest": "docs/review/packshots/20261215-owner-approved-folimax/manifest.json",
+      "sourceSha256": "096581afcaf6207aec824bfec20d85ee833655026ccddd8214a9387ba9ae190e",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "disposition": "held_identity_or_label_conflict",
+      "reason": "Source pack states preconception, pregnancy and breastfeeding; generated visual omits this statement. Pediatric indication and concentration remain unresolved in catalog-storage-brand-review.json. Owner authorizes this generated illustration, not any third-party source photo. No clinical or label evidence."
+    },
+    {
+      "productKey": "family:aptamil-fms",
+      "sourceManifest": "docs/review/packshots/20261215-owner-approved-recovered/manifest.json",
+      "sourceSha256": "6cc7411df52d1ddd5013cdba30db84796ccdd8eb464e39fe4b3b88d0fc9f9ae6",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "disposition": "held_identity_or_label_conflict",
+      "reason": "Historical owner-approved generated recognition visual matches Austrian updated 200 g packaging; Iranian formula version differs in reported composition. Archive only; not a verified Iranian-market pack. See docs/review/catalog-photo-discovery/20261214-aptamil-fms-market-pack-evidence.json."
+    },
+    {
+      "productKey": "base:vitabiotics-osteocare",
+      "sourceManifest": "docs/review/packshots/20261215-owner-approved-recovered/manifest.json",
+      "sourceSha256": "461fcca9e51ce1ce3fa1d3544dedf86708664f558629f29db62c57f753c2dfcc",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "disposition": "held_identity_or_label_conflict",
+      "reason": "Owner-approved generated recognition visual preserved exactly; existing Osteocare formulation hold remains. Not a verified label."
+    },
+    {
+      "productKey": "family:thymex-irandarouk",
+      "sourceManifest": "docs/review/packshots/20261215-owner-thymex-enhanced/manifest.json",
+      "sourceSha256": "7adb895772969b8c7143136f83f90fcc7dfd63c06cd3c7d306c83018e0d63b5c",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "disposition": "supplemental_visual",
+      "reason": "بازسازی تصویری بسته با تأیید مالک؛ نوشته‌ها، حجم و مشخصات بالینی از روی تصویر تأیید نشده‌اند. فقط برای شناخت محصول در گالری مستقل؛ نه تعیین دوز یا جایگزینی."
+    },
+    {
+      "productKey": "pack:amiphen-amin-15",
+      "sourceManifest": "docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/manifest.json",
+      "sourceSha256": "9b8f43ca108cf3b78d148cb36d6443a2089223a1de2e9a12dde28ad6e0d0dff3",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "disposition": "existing_public_reference",
+      "existingPublicSha256": "9b8f43ca108cf3b78d148cb36d6443a2089223a1de2e9a12dde28ad6e0d0dff3"
+    },
+    {
+      "productKey": "pack:acetaminophen-daroupakhsh-drops-15",
+      "sourceManifest": "docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/manifest.json",
+      "sourceSha256": "1a1c38d115e4d24b8ad87bca571a2c7287157656707dc31ae247e0d8769a2b8a",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "disposition": "existing_public_reference",
+      "existingPublicSha256": "1a1c38d115e4d24b8ad87bca571a2c7287157656707dc31ae247e0d8769a2b8a"
+    },
+    {
+      "productKey": "base:eurhovital-ferrokids",
+      "sourceManifest": "docs/review/packshots/v134-owner-approved-reconstructions/manifest.json",
+      "sourceSha256": "871d0b8f1bd1400f689a6630760e91873badcfe2a1e5b83e23398a2d17ea2899",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "disposition": "held_identity_or_label_conflict",
+      "reason": "Iron concentration unresolved: 10 vs 15 mg/mL; generated label not verified."
+    },
+    {
+      "productKey": "base:eurhovital-kinder-multivitamin",
+      "sourceManifest": "docs/review/packshots/v134-owner-approved-reconstructions/manifest.json",
+      "sourceSha256": "d2b005f0db528c0c6546ba3e859f5bf27eeb92eed86a0a9682fcbc8ffa8bd035",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "disposition": "held_identity_or_label_conflict",
+      "reason": "Formulation and vitamin K conflict; generated nutrient text differs from reference."
+    },
+    {
+      "productKey": "base:eurhovital-omega3-zinc-kids",
+      "sourceManifest": "docs/review/packshots/v134-owner-approved-reconstructions/manifest.json",
+      "sourceSha256": "c3d03e034514be38c6a650657ff7dc80e5e7d285f2cf01c1ca3e32beac8844c1",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "disposition": "existing_public_reference",
+      "existingPublicSha256": "53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac"
+    },
+    {
+      "productKey": "base:intrapharm-fefol-kids",
+      "sourceManifest": "docs/review/packshots/v134-owner-approved-reconstructions/manifest.json",
+      "sourceSha256": "968438c4886e69b503b6e749b33594c3268854b12d1c2e5dec2b11bf4c8d9ebf",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "disposition": "held_identity_or_label_conflict",
+      "reason": "7 vs 14 mg strength unresolved, flavor cannot identify strength; generated text is not verified."
+    },
+    {
+      "productKey": "base:irox-sweet-sleep-shampoo",
+      "sourceManifest": "docs/review/packshots/v134-owner-approved-reconstructions/manifest.json",
+      "sourceSha256": "33c46bf62dc013ca98964174bf35cda40f790b76c5ed13d1cb6a044bf6c565c1",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "disposition": "existing_public_reference",
+      "existingPublicSha256": "472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69"
+    },
+    {
+      "productKey": "base:osteo-quinone-syrup",
+      "sourceManifest": "docs/review/packshots/v134-owner-approved-reconstructions/manifest.json",
+      "sourceSha256": "7b893e14250f0625279a80ca0b56a4761240be76b632d29ccf2430084ce4f73d",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "disposition": "existing_public_reference",
+      "existingPublicSha256": "95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660"
+    },
+    {
+      "productKey": "base:sanostol-omega3",
+      "sourceManifest": "docs/review/packshots/v134-owner-approved-reconstructions/manifest.json",
+      "sourceSha256": "57de5acd7ae8ae1f80db99fe07c53bce06de9e69c9a3007c2708b32c1a8c06be",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "disposition": "existing_public_reference",
+      "existingPublicSha256": "da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812"
+    },
+    {
+      "productKey": "base:sanostol-plus-iron",
+      "sourceManifest": "docs/review/packshots/v134-owner-approved-reconstructions/manifest.json",
+      "sourceSha256": "aad16e4025b44703d0a14669419b68fa3ac9fc7077ae34984a126148a0cfb756",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "disposition": "held_identity_or_label_conflict",
+      "reason": "Iron concentration conflict 5 vs 10 mg/5 mL; generated text differs from reference."
+    }
+  ]
+}
