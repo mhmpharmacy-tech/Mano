@@ -760,35 +760,43 @@
     },
     {
       "productKey": "family:budecort-koushan-neb-05",
-      "path": "/assets/images/regional-pack-references/cfc47496ec0e526c4968d903f7be362fbcfa628ab5e445570fbf57d024997911.webp",
-      "sha256": "cfc47496ec0e526c4968d903f7be362fbcfa628ab5e445570fbf57d024997911",
-      "sourcePage": "https://www.jeevandip.com/product/budecort-1-respules",
-      "sourceImageUrl": "https://www.jeevandip.com/media/product/image/720/budecort-1-respules-mainimage-xrxgp47r3ijzmq7furkeeb5o.webp",
-      "sourceOriginal": "docs/review/source-originals/20261221-residual/03ad544f3c1b4f6a18dc18441bb05897298c5db3e05cf59f0ec2ad35a6d6a9f7.webp",
-      "sourceSha256": "03ad544f3c1b4f6a18dc18441bb05897298c5db3e05cf59f0ec2ad35a6d6a9f7",
+      "path": "/assets/images/regional-pack-references/66fb0291d6a66a55570544f97bc33066d891d7eea0359dc73b872c7c4e1e99fe.webp",
+      "sha256": "66fb0291d6a66a55570544f97bc33066d891d7eea0359dc73b872c7c4e1e99fe",
+      "sourcePage": "https://frankrosspharmacy.com/budecort-respules-1-mg-2-ml?varientId=2207",
+      "sourceImageUrl": "https://emami-production-2.s3.amazonaws.com/variant_images/files/000/001/992/normal_webp/DSC_8128.webp?1649930440",
+      "sourceOriginal": "docs/review/source-originals/20261221-budecort/85a81f84ad8f60d5ea3aded73bd10d7f2f987bda64b4717b04879e11de3ffaaa.webp",
+      "sourceSha256": "85a81f84ad8f60d5ea3aded73bd10d7f2f987bda64b4717b04879e11de3ffaaa",
       "sourceDimensions": [
-        720,
-        720
+        480,
+        480
       ],
       "sourceMaskPolygon": [
         [
-          170,
-          60
+          49,
+          35
         ],
         [
-          537,
-          60
+          271,
+          21
         ],
         [
-          537,
-          661
+          439,
+          28
         ],
         [
-          170,
-          661
+          439,
+          442
+        ],
+        [
+          142,
+          458
+        ],
+        [
+          50,
+          431
         ]
       ],
-      "sourceName": "Budecort Respules Cipla، ۱ mg در ۲ mL؛ بسته مرجع ۲۰ واحدی هند",
+      "sourceName": "Budecort Respules 1 mg/2 mL، Cipla، ۴۰ واحد · بسته مرجع خارجی",
       "origin": "retailer_photographic_reference",
       "retrievedOn": "2026-12-21",
       "expectedIdentity": {
