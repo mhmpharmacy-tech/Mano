@@ -100,14 +100,28 @@
         },
         {
           "labelRead": "Adokid A+D",
-          "possibleExistingKeys": [],
-          "status": "variant_and_manufacturer_review",
-          "sourceLead": "https://www.davacenter.com/product/alhavi-adokid-ad-drop-15ml/"
+          "possibleExistingKeys": [
+            "base:alhavi-adokid"
+          ],
+          "status": "existing_family_reference_review",
+          "sourceLead": "https://www.davacenter.com/product/alhavi-adokid-ad-drop-15ml/",
+          "mainReference": {
+            "key": "base:alhavi-adokid",
+            "asset": "/assets/images/published-products/9c5baa395a2c9f5bf7f24308d7a29c215b20cd89eefddc50ac22dc3241203304.webp",
+            "sourcePage": "https://darunex.com/product/drops-of-adokide-vitamin-a-d/",
+            "scope": "family_visual_reference_only",
+            "noteFa": "پیش از تطبیق بسته یا غلظت، تصویر جدید جایگزین نشود."
+          }
         },
         {
           "labelRead": "Folimax 30 mL",
           "possibleExistingKeys": [],
-          "status": "identity_and_pack_review"
+          "status": "existing_review_reference_only",
+          "mainReference": {
+            "key": "family:alltone-folimax-30",
+            "sourceManifest": "docs/review/packshots/20261215-owner-approved-folimax/manifest.json",
+            "runtimeApproved": false
+          }
         },
         {
           "labelRead": "Parakid acetaminophen drops",
@@ -116,8 +130,17 @@
         },
         {
           "labelRead": "Ayorami cough syrup",
-          "possibleExistingKeys": [],
-          "status": "identity_and_pack_review"
+          "possibleExistingKeys": [
+            "family:ivoramy-kids-ahura"
+          ],
+          "status": "existing_family_reference_review",
+          "mainReference": {
+            "key": "family:ivoramy-kids-ahura",
+            "asset": "/assets/images/published-products/10ac179fee7ff30b83f2606506e11a5c5865c66dce9f13c8baafeb7ed762ad17.png",
+            "sourcePage": null,
+            "scope": "family_visual_reference_only",
+            "noteFa": "پیش از تطبیق بسته یا غلظت، تصویر جدید جایگزین نشود."
+          }
         },
         {
           "labelRead": "Ketocheat MCT Oil",
@@ -136,9 +159,18 @@
       "candidates": [
         {
           "labelRead": "VitoKid Multivitamin oral drops (حجم نیازمند تطبیق)",
-          "possibleExistingKeys": [],
-          "status": "variant_and_manufacturer_review",
-          "sourceLead": "https://ebneyamin.ir/Store/zahravi-vito-kid-multivitamin-drop-15ml/"
+          "possibleExistingKeys": [
+            "base:alhavi-vitokid"
+          ],
+          "status": "existing_family_reference_review",
+          "sourceLead": "https://ebneyamin.ir/Store/zahravi-vito-kid-multivitamin-drop-15ml/",
+          "mainReference": {
+            "key": "base:alhavi-vitokid",
+            "asset": "/assets/images/published-products/9207c7a8e43d37c957d7c58ed43d71dbad2c11bae8e10f2654b71d5ccbb6ff87.webp",
+            "sourcePage": "https://sabads.com/product/alhavi-vitokid/",
+            "scope": "family_visual_reference_only",
+            "noteFa": "پیش از تطبیق بسته یا غلظت، تصویر جدید جایگزین نشود."
+          }
         },
         {
           "labelRead": "Qualifol drops 30 mL",
@@ -150,7 +182,11 @@
           "possibleExistingKeys": [
             "pack:ams-pediawell-d800-30"
           ],
-          "status": "identity_and_pack_review"
+          "status": "existing_intake_reference",
+          "mainReference": {
+            "key": "pack:ams-pediawell-d800-30",
+            "asset": "/assets/images/products/mano-intake-ams-pediawell-d800-30.webp"
+          }
         },
         {
           "labelRead": "Lipiferr oral drops 30 mL",
@@ -164,8 +200,17 @@
       "candidates": [
         {
           "labelRead": "VivaKids Ferosis Liposomal Liquid 200 mL",
-          "possibleExistingKeys": [],
-          "status": "identity_and_pack_review"
+          "possibleExistingKeys": [
+            "base:vivakids-ferosis-liposomal"
+          ],
+          "status": "existing_family_reference_review",
+          "mainReference": {
+            "key": "base:vivakids-ferosis-liposomal",
+            "asset": "/assets/images/published-products/246f78af592ec7bfcb4374082108da6016eecbb8d4919c8fa90495adbef7e4ec.webp",
+            "sourcePage": "https://darunet.com/product/%D9%81%D8%B1%D9%88%D8%B3%DB%8C%D8%B3-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%DA%A9%D9%88%D8%A6%DB%8C%D8%AF-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/",
+            "scope": "family_visual_reference_only",
+            "noteFa": "پیش از تطبیق بسته یا غلظت، تصویر جدید جایگزین نشود."
+          }
         },
         {
           "labelRead": "Simosed Herbal Sleep Syrup",
@@ -274,8 +319,11 @@
         },
         {
           "labelRead": "Peliom Plus syrup 120 mL",
-          "possibleExistingKeys": [],
-          "status": "identity_and_pack_review"
+          "possibleExistingKeys": [
+            "family:peliom-behshad"
+          ],
+          "status": "variant_review_required",
+          "matchNote": "پلیوم پلاس را با پلیوم معمولی یکی نکنید."
         }
       ]
     }
