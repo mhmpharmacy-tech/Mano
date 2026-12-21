@@ -1278,7 +1278,7 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
     await search.fill("");
     const resetCatalog = section.getByRole("button", { name: "پاک‌کردن فیلتر", exact: true });
-    if (await resetCatalog.isVisible()) await resetCatalog.click();
+    if (await resetCatalog.isEnabled()) await resetCatalog.click();
     const registry = JSON.parse(await readFile(new URL("../src/data/catalog-review/normalized-display-photos.json", import.meta.url), "utf8"));
     const safePaths = new Map(registry.entries
       .filter(row => row.displayAllowed && row.sourceFlags?.length === 0 && row.sourcePath !== row.displayPath)
