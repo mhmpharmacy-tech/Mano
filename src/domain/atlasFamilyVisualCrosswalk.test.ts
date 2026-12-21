@@ -64,5 +64,7 @@ test('owner-approved mapped family images remain labeled and checksum-bound', ()
     assert.ok(hash, key);
     assert.equal(createHash('sha256').update(readFileSync(fileURLToPath(new URL('../../public' + path, import.meta.url)))).digest('hex'), hash, key);
   }
-  assert.notEqual(atlasProductPhotoState('family:albendazole-cipla-400').kind, 'available', 'Chewable form is unverified in the source');
+  const albendazole = atlasProductPhotoState('family:albendazole-cipla-400');
+  assert.ok(albendazole.kind === 'available' && albendazole.entry.visual.regionalPhotographicReference);
+  assert.match(albendazole.entry.visual.sourceName ?? '', /Bendex-400 Cipla/);
 });

@@ -757,6 +757,171 @@
       "iranianRetailPackVerified": false,
       "clinicalApprovalGranted": false,
       "labelTextVerified": false
+    },
+    {
+      "productKey": "family:budecort-koushan-neb-05",
+      "path": "/assets/images/regional-pack-references/66fb0291d6a66a55570544f97bc33066d891d7eea0359dc73b872c7c4e1e99fe.webp",
+      "sha256": "66fb0291d6a66a55570544f97bc33066d891d7eea0359dc73b872c7c4e1e99fe",
+      "sourcePage": "https://frankrosspharmacy.com/budecort-respules-1-mg-2-ml?varientId=2207",
+      "sourceImageUrl": "https://emami-production-2.s3.amazonaws.com/variant_images/files/000/001/992/normal_webp/DSC_8128.webp?1649930440",
+      "sourceOriginal": "docs/review/source-originals/20261221-budecort/85a81f84ad8f60d5ea3aded73bd10d7f2f987bda64b4717b04879e11de3ffaaa.webp",
+      "sourceSha256": "85a81f84ad8f60d5ea3aded73bd10d7f2f987bda64b4717b04879e11de3ffaaa",
+      "sourceDimensions": [
+        480,
+        480
+      ],
+      "sourceMaskPolygon": [
+        [
+          49,
+          35
+        ],
+        [
+          271,
+          21
+        ],
+        [
+          439,
+          28
+        ],
+        [
+          439,
+          442
+        ],
+        [
+          142,
+          458
+        ],
+        [
+          50,
+          431
+        ]
+      ],
+      "sourceName": "Budecort Respules 1 mg/2 mL، Cipla، ۴۰ واحد · بسته مرجع خارجی",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "بودزوناید",
+        "form": "سوسپانسیون استنشاقی نبولایزر",
+        "strength": "0.5 mg/mL",
+        "pack": "2 میلی‌لیتر در واحد؛ 40 واحد در جعبه"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "productKey": "family:albendazole-cipla-400",
+      "path": "/assets/images/regional-pack-references/468df73cce94b2d58660ccaf296b17ba54b4167fd16ba83d1f0ea2dd74fbc285.webp",
+      "sha256": "468df73cce94b2d58660ccaf296b17ba54b4167fd16ba83d1f0ea2dd74fbc285",
+      "sourcePage": "https://www.apollopharmacy.in/medicine/bendex-400mg-chewable-tablet-1-s",
+      "sourceImageUrl": "https://images.apollo247.in/pub/media/catalog/product/B/E/BEN0106_2_1.jpg?tr=q-80",
+      "sourceOriginal": "docs/review/source-originals/20261221-residual/7341528a4b7776ab570812b4e3a3198a2552d3e5c23eee45ff4e1898a2caafce.jpg",
+      "sourceSha256": "7341528a4b7776ab570812b4e3a3198a2552d3e5c23eee45ff4e1898a2caafce",
+      "sourceDimensions": [
+        3000,
+        3000
+      ],
+      "sourceMaskPolygon": [
+        [
+          102,
+          770
+        ],
+        [
+          2895,
+          770
+        ],
+        [
+          2912,
+          1102
+        ],
+        [
+          2912,
+          2224
+        ],
+        [
+          87,
+          2224
+        ],
+        [
+          87,
+          1102
+        ]
+      ],
+      "sourceName": "Bendex-400 Cipla، آلبندازول ۴۰۰ mg؛ بسته مرجع برند دیگر",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "آلبندازول",
+        "form": "قرص جویدنی خوراکی",
+        "strength": "400 mg",
+        "pack": "100 قرص در بطری"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "productKey": "family:kingazole-rayan-400",
+      "path": "/assets/images/regional-pack-references/468df73cce94b2d58660ccaf296b17ba54b4167fd16ba83d1f0ea2dd74fbc285.webp",
+      "sha256": "468df73cce94b2d58660ccaf296b17ba54b4167fd16ba83d1f0ea2dd74fbc285",
+      "sourcePage": "https://www.apollopharmacy.in/medicine/bendex-400mg-chewable-tablet-1-s",
+      "sourceImageUrl": "https://images.apollo247.in/pub/media/catalog/product/B/E/BEN0106_2_1.jpg?tr=q-80",
+      "sourceOriginal": "docs/review/source-originals/20261221-residual/7341528a4b7776ab570812b4e3a3198a2552d3e5c23eee45ff4e1898a2caafce.jpg",
+      "sourceSha256": "7341528a4b7776ab570812b4e3a3198a2552d3e5c23eee45ff4e1898a2caafce",
+      "sourceDimensions": [
+        3000,
+        3000
+      ],
+      "sourceMaskPolygon": [
+        [
+          102,
+          770
+        ],
+        [
+          2895,
+          770
+        ],
+        [
+          2912,
+          1102
+        ],
+        [
+          2912,
+          2224
+        ],
+        [
+          87,
+          2224
+        ],
+        [
+          87,
+          1102
+        ]
+      ],
+      "sourceName": "Bendex-400 Cipla، آلبندازول ۴۰۰ mg؛ بسته مرجع برند دیگر",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "آلبندازول",
+        "form": "قرص جویدنی خوراکی",
+        "strength": "400 mg",
+        "pack": "100 قرص در 10 بلیستر"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
     }
   ]
 }
