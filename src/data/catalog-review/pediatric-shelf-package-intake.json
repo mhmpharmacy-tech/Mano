@@ -327,6 +327,26 @@
         "originalSha256": "4d58eee576edb19c8984d5021e5cd1ed2c257637503f440c9a36f5ee6ef894dd",
         "rights": "owner_supplied_original"
       }
+    },
+    {
+      "key": "pack:eurhovital-multivit-eisen-zink-30",
+      "group": "supplement",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره مولتی‌ویت آیزن و زینک یوروویتال",
+      "nameEn": "EuRho Vital MultiVit + Eisen & Zink Drops",
+      "brand": "EuRho Vital",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/eurhovital-multivit-eisen-and-zink-drop-30-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-eurhovital-multivit-eisen-zink-30.webp",
+        "sha256": "bdfda28c4a810f86e278410107ba76cc0bdb88bdf2ec952aaa34c8e6d5eefd22",
+        "originalSha256": "26baf0a83ec9b7da276310ce21db2f0aee85e8097c0592ecc0fda685ff70ac5d",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Eurhovital-Multivit-Eisen-And-Zink-Drop.jpg",
+        "rights": "retailer_published_source"
+      }
     }
   ]
 }
