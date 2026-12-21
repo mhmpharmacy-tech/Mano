@@ -214,12 +214,6 @@ def build(root=ROOT):
     # Explicitly pinned, owner-supplied references without a canonical product.
     # Verify their bytes and approval flags, but never count them as product coverage.
     unassigned_pins={
-        ("docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/manifest.json", "amiphen-amin-15-source.jpeg"): "7bf0e1f673369a9485a2f77eed9011b4ed23bb5a02ea26bc3008a5a5f4053689",
-        ("docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/manifest.json", "acetaminophen-daroupakhsh-drops-15-source.webp"): "5c8840c097bf786e1361c485ce540ad7d9224bb51d5d8386214eda12e8f806f6",
-        ("docs/review/packshots/20261221-three-source-candidates/manifest.json", "rougin-ibuprofen-registry-candidate.png"): "f7ee0452dc4b0a635e27c359b7c8f0d9c8546720ad957284d88a8d558723fe40",
-        ("docs/review/packshots/20261221-pediatric-owner-acetaminophen/manifest.json", "IMG_6593.jpeg"): "261917a580110ffe8c821c32b4b5bec0902ae4541373a8045b6c674b2c208e83",
-        ("docs/review/packshots/20261221-pediatric-owner-acetaminophen/manifest.json", "IMG_6596.png"): "3bf74f4b25c5e8fa98d51fca04b6a9ac8cd423d931057b8e9314066650246afa",
-        ("docs/review/packshots/20261221-pediatric-owner-acetaminophen/manifest.json", "IMG_6598.webp"): "da05d4e8b8aaa0bd724319ebcf42d0d3ae3567ecd6f42959b41ca1e730d22540",
         # Atlas-only shelf sources, not assigned to the legacy canonical catalog.
         ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "laxaplus-barij-120.jpg"): "9ce9559b761455308dd676f4bfb0148b4c69e78bc0ba880dda9103c7eafbc567",
         ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "recolic-knowtechphar-120.png"): "3fff05feb836ff9f0020a78f194b96701f3ee38e22c74cbaa45d220baa523e3e",

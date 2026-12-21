@@ -280,7 +280,7 @@ try {
         if(folder==='20261221-pediatric-owner-acetaminophen'){
           const pins=JSON.parse(await readFile('src/data/catalog-review/20261221-pediatric-owner-image-pins.json','utf8'));
           const expected=['pack:behsa-acetaminophen-15','pack:tylanol-kimidarou-15','pack:velotyl-kharazmi-15'].map(key=>pins[key].original).sort();
-          const actual=await Promise.all((await readdir(folderPath)).filter(file=>file!=='manifest.json').map(async file=>createHash('sha256').update(await readFile(folderPath+'/'+file)).digest('hex')));
+          const actual=await Promise.all((await readdir(folderPath)).map(async file=>createHash('sha256').update(await readFile(folderPath+'/'+file)).digest('hex')));
           assert.deepEqual(actual.sort(),expected,'Owner originals must match their Atlas pins');
           continue;
         }

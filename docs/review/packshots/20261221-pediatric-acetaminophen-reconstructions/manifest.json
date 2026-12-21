@@ -14,14 +14,7 @@
       "display": "public/assets/images/products/mano-intake-amiphen-amin-15.webp",
       "displaySha256": "9b8f43ca108cf3b78d148cb36d6443a2089223a1de2e9a12dde28ad6e0d0dff3",
       "publicationAuthorizedBy": "owner",
-      "labelTextVerified": false,
-      "productKey": null,
-      "file": "amiphen-amin-15-source.jpeg",
-      "sha256": "7bf0e1f673369a9485a2f77eed9011b4ed23bb5a02ea26bc3008a5a5f4053689",
-      "photoApproved": false,
-      "labelVerified": false,
-      "clinicalApproved": false,
-      "runtimeImported": false
+      "labelTextVerified": false
     },
     {
       "key": "pack:acetaminophen-daroupakhsh-drops-15",
@@ -36,14 +29,7 @@
       "display": "public/assets/images/products/mano-intake-acetaminophen-daroupakhsh-drops-15.webp",
       "displaySha256": "1a1c38d115e4d24b8ad87bca571a2c7287157656707dc31ae247e0d8769a2b8a",
       "publicationAuthorizedBy": "owner",
-      "labelTextVerified": false,
-      "productKey": null,
-      "file": "acetaminophen-daroupakhsh-drops-15-source.webp",
-      "sha256": "5c8840c097bf786e1361c485ce540ad7d9224bb51d5d8386214eda12e8f806f6",
-      "photoApproved": false,
-      "labelVerified": false,
-      "clinicalApproved": false,
-      "runtimeImported": false
+      "labelTextVerified": false
     }
   ]
 }
