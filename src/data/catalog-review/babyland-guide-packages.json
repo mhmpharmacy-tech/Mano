@@ -387,6 +387,30 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "iranianRetailPackVerified": false
+    },
+    {
+      "key": "pack:babyland-guide-218",
+      "code": "218",
+      "nameFa": "ست قاشق و چنگال کودک",
+      "nameEn": "Spoon & Fork Set",
+      "group": "feeding_device",
+      "form": "ست قاشق و چنگال",
+      "brand": "بیبی‌لند",
+      "photoPath": "/assets/images/products/babyland-guide-218.webp",
+      "sha256": "ab288a6dd35695b8056ac0a35e54d1ef3f5c27d684d6f49ad06992dd05d51f3a",
+      "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-retail-originals/218-original.webp",
+      "originalSha256": "d02bf6b2b25cee183955587b6fe883a0f2c57bfe28db1f8907e22d4a4b04573c",
+      "sourceUrl": "https://mm7kala.ir/p/54019/%D8%B3%D8%AA-%D9%82%D8%A7%D8%B4%D9%82-%D9%88-%DA%86%D9%86%DA%AF%D8%A7%D9%84-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%84%D9%86%D8%AF-%D9%85%D8%AF%D9%84-218",
+      "sourceImageUrl": "https://mm7kala.ir/img/p/03/20330803.webp",
+      "sourceKind": "retailer_photograph",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false
     }
   ]
 }
