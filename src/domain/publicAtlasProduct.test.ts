@@ -200,3 +200,19 @@ test('owner-authorized 325 mg Pharma Chemie illustration does not spill into Dar
   assert.equal(image.entry.product.reportedIdentity?.strength,'325 mg');
   assert.equal(atlasProductPhotoState('family:acetaminophen-daroupakhsh-rectal-325').kind,'different-strength');
 });
+
+test('reviewed regional family photos retain their actual source brand and nonclinical scope', () => {
+  for (const [key, source] of [
+    ['family:budecort-koushan-neb-05', /Budecort/],
+    ['family:albendazole-cipla-400', /Bendex-400/],
+    ['family:kingazole-rayan-400', /Bendex-400/],
+  ] as const) {
+    const photo = atlasProductPhotoState(key);
+    assert.ok(photo.kind === 'available' && photo.entry.representative);
+    assert.ok(photo.entry.visual.regionalPhotographicReference);
+    assert.match(photo.entry.visual.sourceName ?? '', source);
+    assert.equal(photo.entry.visual.clinicalApprovalGranted, false);
+    assert.equal(photo.entry.visual.labelTextVerified, false);
+  }
+  assert.notEqual(atlasProductPhotoState('family:ciprofloxacin-dana-unitdose-05').kind, 'available');
+});
