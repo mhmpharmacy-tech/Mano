@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { atlasResidualReference, atlasResidualSearchNotice } from './atlasResidualReference.ts';
-import { findPublicAtlasProduct } from './publicAtlasProduct.ts';
+import { atlasResidualReference, atlasResidualSearchNotice, atlasDisplayableIdentificationReference } from './atlasResidualReference.ts';
+import { findPublicAtlasProduct, atlasProductPhotoState } from './publicAtlasProduct.ts';
 
 test('active residual products retain distinct limitations without becoming ordinary product images',()=>{
   for(const [key,kind] of [
@@ -170,4 +170,18 @@ test('Folimax uses its own labeled photographic reference',()=>{
   assert.ok(photo?.representative && photo.visual.regionalPhotographicReference);
   assert.equal(atlasResidualReference(key),undefined);
   assert.equal(photo.visual.clinicalApprovalGranted,false);
+});
+
+test('identification thumbnails retain explicit regional and adult restrictions',()=>{
+  for(const [key,kind,warning] of [
+    ['family:amoxicillin-kowsar','regional_pack',/صادراتی.*ایران تأیید نشده/],
+    ['family:acetaminophen-daroupakhsh-rectal-325','adult_pack',/راهنمای مصرف کودک نیست/],
+  ] as const){
+    const ref=atlasDisplayableIdentificationReference(key);
+    assert.equal(ref?.kind,kind);
+    assert.match(ref?.warning??'',warning);
+    assert.equal(atlasProductPhotoState(key).kind,'different-strength');
+  }
+  assert.equal(atlasDisplayableIdentificationReference('family:alfamino-400-recall-review'),undefined);
+  assert.equal(atlasDisplayableIdentificationReference('family:amorax-dana'),undefined);
 });
