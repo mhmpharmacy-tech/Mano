@@ -1954,6 +1954,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/d0f24a05f1c6e3f052dd99667591aa5ed4e0af17"
       ],
       "note": "Reused existing branch, seven owner-supplied visuals matched hashes and identity; three incomplete carton front crops retained with provenance in review-only location. Strong #914 test transferred exactly. Unified catalog and public-photo registry unchanged. No merge or deployment yet."
+    },
+    {
+      "id": "mano-916-three-replacements-ef0da72",
+      "type": "image-review",
+      "observed_main": "f47c087033d2c47b8bfdf73350f07f879249905a",
+      "status": "three_authorized_real_packshots_staged_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/916",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/ef0da72fb36b93c46fc8f759fcf6de5082622c55",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/905"
+      ],
+      "note": "All three prior held crops replaced using owner-attested authorized exact retail photos: Dilice, Nixetrin and Laminin. Alternate Laminin Iranian packaging preserved as distinct source revision. Exact six uploaded blobs verified; 1600 RGB VP8L white, long edge 1312. PR #905 merged independently, #916 still pending."
     }
   ]
 }
