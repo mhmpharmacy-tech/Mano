@@ -1,0 +1,57 @@
+[
+  {
+    "key": "pack:ardene-baby-moisturizing-75",
+    "sourcePage": "https://ebneyamin.ir/Store/ardene-baby-moisturizing-cream-75-g/",
+    "status": "needs_visual_review",
+    "imageUrl": "https://ebneyamin.ir/wp-content/uploads/2024/07/1623201561202681011.webp",
+    "original": "ardene-baby-moisturizing-75.webp",
+    "originalSha256": "0ab0f212cbb01f0f0179786e216694307e70f1a4c1fd9e47229e34ca528396df",
+    "preview": "ardene-baby-moisturizing-75-preview.webp",
+    "previewSha256": "ab3ece83cc94d16cb093f0c76b03e94cc208f5979a1989aac876dab537435971",
+    "limitation": "Preview retains source background. Identity and SOP require visual review."
+  },
+  {
+    "key": "pack:firooz-baby-body-lavender-300",
+    "sourcePage": "https://asamdaroo.com/product/firooz-baby-body-shampoo-with-lavender/",
+    "status": "needs_visual_review",
+    "imageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Firooz-Baby-Body-Shampoo-With-Lavender-300-ml.jpg",
+    "original": "firooz-baby-body-lavender-300.jpeg",
+    "originalSha256": "6939c00a42c968233deb818680e7e2a7915d84d9454f16b291d0f917ed2a39ad",
+    "preview": "firooz-baby-body-lavender-300-preview.webp",
+    "previewSha256": "55ec1b9e8550e1505a1ecba1dd5154c5c6e2883026952ceb487685a32875b5ee",
+    "limitation": "Preview retains source background. Identity and SOP require visual review."
+  },
+  {
+    "key": "pack:gmp-prodigest-30",
+    "sourcePage": "https://asamdaroo.com/product/gostaresh-milad-pharmed-prodigest-pouya-30-caps/",
+    "status": "needs_visual_review",
+    "imageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Gostaresh-Milad-Pharmed-Prodigest-Pouya-30-Caps.jpg",
+    "original": "gmp-prodigest-30.jpeg",
+    "originalSha256": "af80d31ff3fe202c0ef7b4306e66e095ec591362d620d419076f8d8974e94383",
+    "preview": "gmp-prodigest-30-preview.webp",
+    "previewSha256": "a6c608a451a4f03294b3f3894339bda6579a0c63ff230a4ec063ba8a5e76a9ef",
+    "limitation": "Preview retains source background. Identity and SOP require visual review."
+  },
+  {
+    "key": "pack:gmp-proflor-pouya-10",
+    "sourcePage": "https://asamdaroo.com/product/gostaresh-milad-pharmed-proflor-pouya-10-caps/",
+    "status": "needs_visual_review",
+    "imageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Gostaresh-Milad-Pharmed-Proflor-Pouya-Caps.jpg",
+    "original": "gmp-proflor-pouya-10.jpeg",
+    "originalSha256": "614644abfb8ddcdac01f114b45aa55a1353753afd06dff91cc245c726fd478f2",
+    "preview": "gmp-proflor-pouya-10-preview.webp",
+    "previewSha256": "9323bff2106318105a64de4210a0c3a75316af27e3e84e8945524e479f62ab63",
+    "limitation": "Preview retains source background. Identity and SOP require visual review."
+  },
+  {
+    "key": "pack:ardene-healing-soothing-50",
+    "sourcePage": "https://asamdaroo.com/product/ardene-healing-and-soothing-cream-50-ml/",
+    "status": "needs_visual_review",
+    "imageUrl": "https://asamdaroo.com/wp-content/uploads/2024/07/Ardene-Healing-And-Soothing-Cream-50ml.jpg",
+    "original": "ardene-healing-soothing-50.jpeg",
+    "originalSha256": "3a51f7a0da71e2b7808286a916854e3733a374c0ee0858ee3d722a3098175e65",
+    "preview": "ardene-healing-soothing-50-preview.webp",
+    "previewSha256": "7dde8d1df668d289e0c6ede071caa283a14efcefa2c7ec0b0ca55519ecd21022",
+    "limitation": "Preview retains source background. Identity and SOP require visual review."
+  }
+]
