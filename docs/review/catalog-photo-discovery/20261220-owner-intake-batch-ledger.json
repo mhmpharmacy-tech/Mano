@@ -2587,6 +2587,24 @@
       "publicationScope": "visual_identification_only",
       "sourceFileSha256BeforeMetadataRemoval": "3a51f7a0da71e2b7808286a916854e3733a374c0ee0858ee3d722a3098175e65",
       "sourceMetadataTreatment": "EXIF, XMP, IPTC and comments removed; decoded RGB pixels unchanged. Source page retained."
+    },
+    {
+      "candidate": "ProFlor Pouya",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "614644abfb8ddcdac01f114b45aa55a1353753afd06dff91cc245c726fd478f2",
+      "catalogKey": "pack:gmp-proflor-pouya-10",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-proflor-pouya-10-caps/",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerPhotoNumber": 6,
+      "imageDerivativeSha256": "7c28fbf9f4a64b5e99f1d374a358004d99425a6959c2c8603b92b219565acbcd",
+      "imageSourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Gostaresh-Milad-Pharmed-Proflor-Pouya-Caps.jpg",
+      "imageRightsStatus": "retailer_published_source",
+      "sourceOriginalPath": "docs/review/owner-shelf-candidates-20261221/gmp-proflor-pouya-10.jpeg",
+      "imageOrigin": "retailer_photo_background_normalization",
+      "publicationScope": "visual_identification_only"
     }
   ],
   "ownerDirectedCatalogUse": true,

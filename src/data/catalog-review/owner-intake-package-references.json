@@ -3254,6 +3254,27 @@
         "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/07/Ardene-Healing-And-Soothing-Cream-50ml.jpg",
         "rights": "retailer_published_source"
       }
+    },
+    {
+      "key": "pack:gmp-proflor-pouya-10",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کپسول پروفلور پویا",
+      "nameEn": "ProFlor Pouya",
+      "brand": "گسترش میلاد فارمد",
+      "form": "کپسول خوراکی",
+      "pack": "۱۰ عدد",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-proflor-pouya-10-caps/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-gmp-proflor-pouya-10.webp",
+        "sha256": "7c28fbf9f4a64b5e99f1d374a358004d99425a6959c2c8603b92b219565acbcd",
+        "originalSha256": "614644abfb8ddcdac01f114b45aa55a1353753afd06dff91cc245c726fd478f2",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Gostaresh-Milad-Pharmed-Proflor-Pouya-Caps.jpg",
+        "rights": "retailer_published_source"
+      }
     }
   ]
 }
