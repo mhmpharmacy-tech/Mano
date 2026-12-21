@@ -270,6 +270,63 @@
         "originalSha256": "b235ab87d3186ea0e01cc9da7d803c2ce612b220f9b356322b30f327c1eddba6",
         "rights": "owner_authorized_reference_reconstruction"
       }
+    },
+    {
+      "key": "pack:baby-first-daily-wash-300",
+      "group": "baby_cleanser",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شامپو روزانه سر و بدن بیبی فرست ۳۰۰ گرم",
+      "nameEn": "Baby First Baby Daily Wash & Shampoo",
+      "brand": "Baby First",
+      "form": "شامپو سر و بدن",
+      "pack": "۳۰۰ گرم",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mer30daru.com/product/452503/baby-first-baby-daily-wash-shampoo/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-baby-first-daily-wash-300.webp",
+        "sha256": "542b61e3f8125492de40d8c0d40eaf77428567838b8631e81e1190e8b299e2b8",
+        "originalSha256": "4d58eee576edb19c8984d5021e5cd1ed2c257637503f440c9a36f5ee6ef894dd",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:nini-love-kidsy-sunblock-35-50",
+      "group": "sun_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "کرم ضد آفتاب فیزیکال کیدزی نی‌نی‌لاو SPF35",
+      "nameEn": "Nini Love Kidsy Physical Sunblock Cream SPF35",
+      "brand": "Nini Love",
+      "form": "کرم",
+      "pack": "۵۰ گرم",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://ebneyamin.ir/Store/%DA%A9%D8%B1%D9%85-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%81%D8%A7%D9%82%D8%AF-%D8%AC%D8%A7%D8%B0%D8%A8-%D9%87%D8%A7%DB%8C-%D8%B4%DB%8C%D9%85%DB%8C%D8%A7/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-nini-love-kidsy-sunblock-35-50.webp",
+        "sha256": "beacd453f78b7bd125fc11417a39810ab9f2936a6e978afbecc7e7cd7996e1f4",
+        "originalSha256": "4d58eee576edb19c8984d5021e5cd1ed2c257637503f440c9a36f5ee6ef894dd",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:ardene-kids-sunscreen-spf30-75",
+      "group": "sun_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "لوسیون ضد آفتاب کودکان و پوست حساس آردن SPF30",
+      "nameEn": "Ardene Baby Care Sunscreen Lotion SPF30",
+      "brand": "Ardene",
+      "form": "لوسیون",
+      "pack": "۷۵ گرم",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://www.ramin24.com/products/87278",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ardene-kids-sunscreen-spf30-75.webp",
+        "sha256": "c87c5a9ce6baaf5078716e3e794cc92d6f28a606bfb83b4bbcef46614603ead9",
+        "originalSha256": "4d58eee576edb19c8984d5021e5cd1ed2c257637503f440c9a36f5ee6ef894dd",
+        "rights": "owner_supplied_original"
+      }
     }
   ]
 }
