@@ -27,7 +27,8 @@ test('family references retain exact identity evidence and existing source bytes
     assert.equal(createHash('sha256').update(asset).digest('hex'), row.sourceSha256);
     const state = atlasProductPhotoState(row.targetKey);
     assert.ok(state.kind === 'available' && state.entry.representative && state.entry.familyIdentityReference, row.targetKey);
-    assert.equal(findPublicAtlasProduct(row.targetKey), undefined, 'Family references never become exact-package images');
+    const legacy = findPublicAtlasProduct(row.targetKey);
+    assert.ok(!legacy || legacy.representative, 'Family references never become exact-package images');
   }
 });
 
@@ -36,4 +37,11 @@ test('visual matching tolerates spacing only and never converts strengths', () =
   assert.notEqual(atlasVisualIdentityText('100 mg/5 mL'), atlasVisualIdentityText('200 mg/5 mL'));
   assert.notEqual(atlasVisualIdentityText('0.25 mg/mL'), atlasVisualIdentityText('0.5 mg/mL'));
   assert.equal(atlasVisualIdentityText('1 0 mg'), undefined);
+});
+
+test('validated oral syrup reference takes precedence over a legacy representative', () => {
+  const state = atlasProductPhotoState('family:salbutamol-kharazmi-120');
+  assert.ok(state.kind === 'available' && state.entry.familyIdentityReference);
+  assert.equal(state.entry.visual.sourceProductKey, 'family:salbutamol-emad-120');
+  assert.equal(state.entry.representative, true);
 });
