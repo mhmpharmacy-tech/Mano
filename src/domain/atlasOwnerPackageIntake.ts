@@ -1,4 +1,6 @@
 import intake from '../data/catalog-review/owner-intake-package-references.json';
+import shelfIntake from '../data/catalog-review/pediatric-shelf-package-intake.json';
+import shelfProvenance from '../../docs/review/catalog-photo-discovery/20261221-pediatric-shelf-photo-provenance.json';
 import marketIdentities from '../data/catalog-review/20261221-pediatric-market-identities.json';
 import marketVisuals from '../data/catalog-review/20261221-pediatric-market-visual-provenance.json';
 import { ATLAS_CATEGORIES } from './atlasBrowseTaxonomy.ts';
@@ -36,6 +38,11 @@ function matchesReviewedRetailPhoto(row: OwnerPackageValidationInput): boolean {
   if (row.key === 'pack:fteco-nasal-aspirator' && row.photo) return false;
   if (row.evidenceType === 'retailer_and_reviewed_pack') {
     if (row.market !== 'iran-pack' || row.photo?.rights !== 'retailer_published_source' || !row.photo.sourceImageUrl) return false;
+    // Exact pinned Daruland listing and original receipt for the Bili Cut package.
+    if (row.key === 'pack:bili-cut-150-15'
+      && row.sourceUrl === 'https://www.daruland.shop/products/d-33350'
+      && row.photo.sourceImageUrl === 'https://api.daruland.shop/storage/products/d66129f9b63c4c2ebcc3ce66560a8910.webp'
+      && row.photo.originalSha256 === '60111fac8b401fe47ad2d88f342b2ef9637629596540e7c0fb88eb6db9d1d287') return true;
     try {
       const listing = new URL(row.sourceUrl);
       const image = new URL(row.photo.sourceImageUrl);
@@ -100,5 +107,22 @@ export const atlasOwnerPackageEntries = intake.schemaVersion === 1
   && intake.clinicalApprovalGranted === false && intake.labelTextVerified === false
   && allRows.every(isAtlasOwnerPackageEntry)
   && new Set(allRows.map(row => row.key)).size === allRows.length ? allRows : [];
-const byKey = new Map(atlasOwnerPackageEntries.map(row => [row.key, row]));
+// Shelf evidence is independent of the market and owner ledgers.
+export const atlasShelfPackageEntries = shelfIntake.schemaVersion === 1
+  && shelfIntake.scope === 'package_identification_only'
+  && shelfIntake.clinicalApprovalGranted === false && shelfIntake.labelTextVerified === false
+  && shelfIntake.items.every(row => {
+    if (!isAtlasOwnerPackageEntry(row)) return false;
+    const receipt = shelfProvenance.entries.find(entry => entry.key === row.key);
+    return row.photo === null ? row.evidenceType === 'market_reference' && !receipt
+      : !!receipt && receipt.clinicalApproval === false && receipt.ownerVisualApproval === false
+        && receipt.display === 'public' + row.photo.path
+        && receipt.displaySha256 === row.photo.sha256 && receipt.originalSha256 === row.photo.originalSha256
+        && receipt.sourcePage === row.sourceUrl && receipt.sourceImage === row.photo.sourceImageUrl;
+  })
+  && new Set(shelfIntake.items.map(row => row.key)).size === shelfIntake.items.length
+  && shelfIntake.items.every(row => !atlasOwnerPackageEntries.some(old => old.key === row.key))
+  ? shelfIntake.items : [];
+export const atlasBrowsablePackageEntries = [...atlasOwnerPackageEntries, ...atlasShelfPackageEntries];
+const byKey = new Map(atlasBrowsablePackageEntries.map(row => [row.key, row]));
 export function atlasOwnerPackageEntry(key: string) { return byKey.get(key); }
