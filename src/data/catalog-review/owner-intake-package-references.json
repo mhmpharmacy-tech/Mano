@@ -2950,6 +2950,27 @@
         "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/04/0024277_0.jpeg.webp",
         "rights": "retailer_published_source"
       }
+    },
+    {
+      "key": "pack:colda-maris-plus-20",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "اسپری بینی کلداماریس پلاس",
+      "nameEn": "Colda Maris Plus Nasal Spray",
+      "brand": "سیگما فارم",
+      "form": "اسپری بینی",
+      "pack": "۲۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "foreign",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://coldamaris.at/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-colda-maris-plus-20.webp",
+        "sha256": "75f037be0e83e376bd549bb855666f03fb523b59f508d1d0a6f5cd6b681f845f",
+        "originalSha256": "a1e93734188955781a808ea736849120e7eb0a303ee88dc752a6bde2370088b0",
+        "sourceImageUrl": "https://coldamaris.at/wp-content/uploads/sites/10/2022/08/coldamaris-plus-1.png",
+        "rights": "manufacturer_published_source"
+      }
     }
   ]
 }

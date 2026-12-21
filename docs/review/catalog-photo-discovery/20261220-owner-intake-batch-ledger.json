@@ -2322,6 +2322,23 @@
       "publicationScope": "visual_identification_only",
       "imageDerivativeSha256": "a8784553a9d32223d3d0fc637767952386ea4ceb25148efa6bb04004e96a7efe",
       "identityReview": "تطبیق ظاهری با منبع داروخانه؛ تأیید بالینی انجام نشده است."
+    },
+    {
+      "candidate": "Colda Maris Plus Nasal Spray",
+      "proposedSection": "medicine",
+      "imageReceiptSha256": "a1e93734188955781a808ea736849120e7eb0a303ee88dc752a6bde2370088b0",
+      "catalogKey": "pack:colda-maris-plus-20",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://coldamaris.at/",
+      "imageSourceUrl": "https://coldamaris.at/wp-content/uploads/sites/10/2022/08/coldamaris-plus-1.png",
+      "sourceOriginalPath": "docs/review/care-packshot-originals/20261221-owner-shelf-sources/colda-maris-plus-20.original",
+      "imageRightsStatus": "manufacturer_published_source",
+      "imageOrigin": "manufacturer_photo_normalized",
+      "clinicalApprovalGranted": false,
+      "publicationScope": "visual_identification_only",
+      "imageDerivativeSha256": "75f037be0e83e376bd549bb855666f03fb523b59f508d1d0a6f5cd6b681f845f",
+      "identityReview": "تصویر مرجع سازنده برای بسته خارجی؛ تطبیق بسته بازار ایران و تأیید بالینی انجام نشده است."
     }
   ],
   "ownerDirectedCatalogUse": true,
