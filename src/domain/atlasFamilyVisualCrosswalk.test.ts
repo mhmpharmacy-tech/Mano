@@ -50,3 +50,17 @@ test('validated oral syrup reference takes precedence over a legacy representati
   assert.equal(state.entry.visual.sourceProductKey, 'family:salbutamol-emad-120');
   assert.equal(state.entry.representative, true);
 });
+
+test('owner-approved mapped family images remain labeled and checksum-bound', () => {
+  for (const key of ['family:azithromycin-farabi','family:ondansetron-asa','family:domperidone-nona-100',
+    'family:hydrocortisone-toliddaru-cream-15','family:mebendazole-mehr-100','family:loratadine-nixada-60']) {
+    const state = atlasProductPhotoState(key);
+    assert.ok(state.kind === 'available' && state.entry.familyIdentityReference && state.entry.representative, key);
+    assert.ok(state.entry.visual.sourceName && state.entry.visual.clinicalApprovalGranted === false, key);
+    const path = state.entry.visual.path;
+    const hash = path.match(/([a-f0-9]{64})\.webp$/)?.[1];
+    assert.ok(hash, key);
+    assert.equal(createHash('sha256').update(readFileSync(fileURLToPath(new URL('../../public' + path, import.meta.url)))).digest('hex'), hash, key);
+  }
+  assert.notEqual(atlasProductPhotoState('family:albendazole-cipla-400').kind, 'available', 'Chewable form is unverified in the source');
+});
