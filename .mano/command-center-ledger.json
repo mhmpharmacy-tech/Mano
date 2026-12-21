@@ -1943,6 +1943,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/05ef97b004746a9706ce195553434899e5460315"
       ],
       "note": "Corrects two missing hex characters in mano-intake-829-last-two-5ed317e. Exact same downloaded file/link, no source change."
+    },
+    {
+      "id": "mano-consolidated-image-905-d0f24a0",
+      "type": "image-review",
+      "observed_main": "9f32ec25b2e79f7de230a0d6c1e054b587c45ef8",
+      "status": "seven_visuals_staged_three_review_only_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/905",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/d0f24a05f1c6e3f052dd99667591aa5ed4e0af17"
+      ],
+      "note": "Reused existing branch, seven owner-supplied visuals matched hashes and identity; three incomplete carton front crops retained with provenance in review-only location. Strong #914 test transferred exactly. Unified catalog and public-photo registry unchanged. No merge or deployment yet."
     }
   ]
 }
