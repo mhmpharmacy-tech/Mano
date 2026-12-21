@@ -65,13 +65,13 @@
       "nameFa": "ایبوگان روژین سوسپانسیون ۱۰۰ mg/5 mL، ۱۲۰ mL",
       "status": "staged_catalog_review",
       "relatedKey": null,
-      "notes": "رکورد ایبوپروفن داروپخش جایگزین این برند نیست. رکورد در ورودی بررسی مستقل آماده شد؛ تأیید بالینی یا انتشار عکس انجام نشده است.",
+      "notes": "عکس جعبه و بطری از مالک دریافت و استاندارد شد. تأیید بالینی و برچسب انجام نشده است.",
       "sourcePage": "https://pillix.ir/medicine/med-1sl9",
       "archive": null,
       "proposedKey": "family:ibugun-rougin-120",
       "atlasKey": "pack:ibugun-rougin-120",
       "atlasScope": "package_identification_only",
-      "photoStatus": "missing"
+      "photoStatus": "owner_reference_normalized"
     },
     {
       "photo": 4,
