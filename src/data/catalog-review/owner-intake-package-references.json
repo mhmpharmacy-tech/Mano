@@ -3150,6 +3150,26 @@
         "originalSha256": "835ddd44cf873d880b6a0d22e7773ccb458ddef146b3c6aa155e5647ea420eb5",
         "rights": "owner_supplied"
       }
+    },
+    {
+      "key": "pack:kidizol-ddp-90",
+      "group": "medicine",
+      "subcategory": "oral",
+      "nameFa": "کیدیزول دارودرمان پارس",
+      "nameEn": "Kidizol Darou Darman Pars",
+      "brand": "دارودرمان پارس",
+      "form": "پودر و حلال برای تهیه سوسپانسیون خوراکی",
+      "pack": "۹۰ میلی‌لیتر حلال و یک ساشه",
+      "ingredients": "Omeprazole",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6513.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-kidizol-ddp-90.webp",
+        "sha256": "7f376398ff11aed9431698d8954f378290d5a8c0040850261642826151d6d396",
+        "originalSha256": "3b1a95e8fb97259729929414ae4ebc44cbfb90c80f99c24a243b9756fe3a1632",
+        "rights": "owner_supplied"
+      }
     }
   ]
 }

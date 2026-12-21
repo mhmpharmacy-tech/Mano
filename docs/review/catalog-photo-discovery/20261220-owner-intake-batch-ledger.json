@@ -2491,6 +2491,24 @@
       "labelTextVerified": false,
       "imageOrigin": "owner_supplied_photo",
       "normalization": "front panel crop from shelf photograph, 1600px lossless WebP, 82% long edge"
+    },
+    {
+      "candidate": "KIDIZOL Darou Darman Pars",
+      "proposedSection": "medicine",
+      "imageReceiptSha256": "3b1a95e8fb97259729929414ae4ebc44cbfb90c80f99c24a243b9756fe3a1632",
+      "imageDerivativeSha256": "7f376398ff11aed9431698d8954f378290d5a8c0040850261642826151d6d396",
+      "catalogKey": "pack:kidizol-ddp-90",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6513.webp",
+      "ownerSubmissionPath": "docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6513.webp",
+      "imageRightsStatus": "owner_supplied",
+      "publicationScope": "visual_identification_only",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "imageOrigin": "owner_supplied_photo",
+      "normalization": "Shelf front-panel crop, centered lossless WebP; right upper package edge outside source frame. No label text reconstructed.",
+      "identityReview": "Brand and omeprazole corroborated by https://pillix.ir/medicine/med-1ggm and https://www.darooha.com/brands/kidizol ; sachet and diluent volumes from owner photograph."
     }
   ],
   "ownerDirectedCatalogUse": true,

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "baseline": "de1756f3eb00c6126b9f4810c4c10a75d5257ffa",
   "scope": "Owner supplied 10 photos, 2026-12-21",
-  "limitations": "Seven products from this batch registered for visual identification, plus two previously published. Kidezol and unidentified MCT 500 remain under review; green SDA is a packaging variant. No clinical approval.",
+  "limitations": "Kidezol registered for visual identification; unidentified MCT 500 remains under review. Green SDA is a packaging variant. No clinical approval.",
   "imageSop": {
     "width": 1600,
     "height": 1600,
@@ -180,7 +180,7 @@
       "catalogKey": "pack:children-advalgin-abidi-120"
     },
     {
-      "nameEn": "Kidezol",
+      "nameEn": "Kidizol",
       "nameFa": "کیدیزول",
       "ingredient": "omeprazole",
       "strength": "20 mg/10 mL after reconstitution",
@@ -188,9 +188,10 @@
       "pack": "180 mg sachet + 90 mL diluent",
       "manufacturer": "Darou Darman Pars",
       "photo": 10,
-      "status": "candidate_gap",
+      "status": "identity_only_registered",
       "notes": "غلظت پس از آماده‌سازی از جعبه خوانده شده",
-      "source": "https://pillix.ir/medicine/med-1ggm"
+      "source": "https://pillix.ir/medicine/med-1ggm",
+      "catalogKey": "pack:kidizol-ddp-90"
     }
   ]
 }

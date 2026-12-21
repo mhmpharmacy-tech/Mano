@@ -16,7 +16,7 @@ const ownerSources = new Map(ownerOriginals.originals.map(x => [x.filename, x]))
 
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 164);
+  assert.equal(ledger.entries.length, 165);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length + marketIdentities.items.length);
@@ -72,7 +72,7 @@ test('approved identity-only rows are unique, traceable and available in exactly
           'pack:darou-afshan-pedia-ad-plus-k',
         ].includes(row.key));
         assert.equal(receipt.publicationScope, 'owner_approved_visual_only');
-      } else if (['pack:norm-life-mct-oil-250', 'pack:simorgh-mct-oil-120', 'pack:bildex-raha-250', 'pack:children-advalgin-abidi-120', 'pack:pepsomid-omid-50', 'pack:hydroxyzine-alborz-120'].includes(row.key)) {
+      } else if (['pack:norm-life-mct-oil-250', 'pack:simorgh-mct-oil-120', 'pack:bildex-raha-250', 'pack:children-advalgin-abidi-120', 'pack:pepsomid-omid-50', 'pack:hydroxyzine-alborz-120', 'pack:kidizol-ddp-90'].includes(row.key)) {
         assert.equal(row.photo.rights, 'owner_supplied');
         assert.equal(receipt.imageRightsStatus, 'owner_supplied');
         assert.equal(receipt.publicationScope, 'visual_identification_only');
@@ -500,8 +500,8 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(intake.items.length, 156);
-  assert.equal(intake.items.filter(item => item.photo).length, 155);
+  assert.equal(intake.items.length, 157);
+  assert.equal(intake.items.filter(item => item.photo).length, 156);
   for (const entry of intake.items) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
