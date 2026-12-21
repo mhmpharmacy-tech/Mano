@@ -304,6 +304,19 @@
       "ownerVisualApproval": false,
       "clinicalApproval": false,
       "notes": "نام، برند و حجم از تصویر مرجع خوانده شد. متن ترکیبات و مجوز مستقل بازنشر تأیید نشده است."
+    },
+    {
+      "key": "pack:capitano-baby-strawberry-75",
+      "sourcePage": "https://pastadelcapitano.it/en/baby-junior",
+      "sourceImage": "https://pastadelcapitano.it/media/cache/35/31/35318becb78d92bbf4bbeb2c995eb3fb.jpg",
+      "original": "docs/review/care-packshot-originals/20261222-capitano-baby-strawberry/original.jpg",
+      "originalSha256": "086493353097ed8ddb56d61f19fbc28117750f8c66862f157c26f5501c423a90",
+      "display": "public/assets/images/products/mano-intake-capitano-baby-strawberry-75.webp",
+      "displaySha256": "1de154f033b97bd91bfa2cbeec6a85db6ee31f1691a54ca4debb09ab430b22d6",
+      "origin": "manufacturer_pack_render",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "تصویر مرجع سازنده برای بسته ۷۵ میلی‌لیتر توت‌فرنگی ۳+؛ تطابق بسته وارداتی ایران و متن برچسب مستقل تأیید نشده است."
     }
   ]
 }
