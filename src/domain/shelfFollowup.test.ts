@@ -9,8 +9,12 @@ const registry = JSON.parse(readFileSync('src/data/catalog-review/20261221-shelf
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 
 test('shelf follow-up preserves sources and distinguishes missing imagery', () => {
-  assert.equal(registry.items.length, 5);
-  assert.equal(registry.visuals.length, 4);
+  assert.equal(registry.items.length, 2);
+  assert.equal(registry.visuals.length, 1);
+  for (const excluded of registry.excludedFromPediatricIntake) {
+    assert.equal(findActiveAtlasProduct(excluded.key), undefined);
+    assert.equal(atlasProductPhotoState(excluded.key).kind, 'missing');
+  }
   for (const row of registry.items) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     assert.ok(findActiveAtlasProduct(row.key), row.key);
