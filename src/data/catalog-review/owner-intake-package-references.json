@@ -3110,6 +3110,46 @@
         "originalSha256": "0b89f8a6f67fa2447bc70b61c2d0d45af41119766e8a3e84dcd9831728adad65",
         "rights": "owner_attested_exact_file"
       }
+    },
+    {
+      "key": "pack:pepsomid-omid-50",
+      "group": "medicine",
+      "subcategory": "oral",
+      "nameFa": "پپسومید",
+      "nameEn": "PEPSOMID",
+      "brand": "داروئی امید بهبود",
+      "form": "پودر برای تهیه سوسپانسیون خوراکی ۴۰ mg/5 mL",
+      "pack": "۵۰ میلی‌لیتر",
+      "ingredients": "Famotidine",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6527.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-pepsomid-omid-50.webp",
+        "sha256": "9100df80802bd2feceab25c05ccd5d61d8faaed15f14eb17dbfa51eb3fe76cee",
+        "originalSha256": "835ddd44cf873d880b6a0d22e7773ccb458ddef146b3c6aa155e5647ea420eb5",
+        "rights": "owner_supplied"
+      }
+    },
+    {
+      "key": "pack:hydroxyzine-alborz-120",
+      "group": "medicine",
+      "subcategory": "oral",
+      "nameFa": "هیدروکسی‌زین البرز دارو",
+      "nameEn": "Hydroxyzine Alborz Darou",
+      "brand": "البرز دارو",
+      "form": "شربت خوراکی ۱۰ mg/5 mL",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "Hydroxyzine hydrochloride",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6527.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-hydroxyzine-alborz-120.webp",
+        "sha256": "baa21b830de4a1584f07d88ff39d714150c457956fe3cf407ff596cb5640a1d1",
+        "originalSha256": "835ddd44cf873d880b6a0d22e7773ccb458ddef146b3c6aa155e5647ea420eb5",
+        "rights": "owner_supplied"
+      }
     }
   ]
 }

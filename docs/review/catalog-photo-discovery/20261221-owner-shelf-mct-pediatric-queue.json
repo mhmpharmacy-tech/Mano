@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "baseline": "de1756f3eb00c6126b9f4810c4c10a75d5257ffa",
   "scope": "Owner supplied 10 photos, 2026-12-21",
-  "limitations": "Five identity-only entries registered on this branch. Other candidates need clean exact photos or identity verification. No clinical approval or label verification.",
+  "limitations": "Seven products from this batch registered for visual identification, plus two previously published. Kidezol and unidentified MCT 500 remain under review; green SDA is a packaging variant. No clinical approval.",
   "imageSop": {
     "width": 1600,
     "height": 1600,
@@ -21,9 +21,10 @@
       "pack": "50 mL",
       "manufacturer": "Omid Behbood",
       "photo": 1,
-      "status": "candidate_gap",
+      "status": "identity_only_registered",
       "notes": "فاموتیدین شایگان رکورد دیگری است",
-      "source": "https://pillix.ir/medicine/med-6dsk"
+      "source": "https://pillix.ir/medicine/med-6dsk",
+      "catalogKey": "pack:pepsomid-omid-50"
     },
     {
       "nameEn": "Joyfast",
@@ -62,9 +63,10 @@
       "pack": "120 mL",
       "manufacturer": "Alborz Darou",
       "photo": 1,
-      "status": "candidate_gap",
+      "status": "identity_only_registered",
       "notes": "سازنده و غلظت از بسته؛ تطبیق رکورد دقیق لازم است",
-      "source": "https://www.darooha.com/drugs/hydroxyzine-hydrochloride"
+      "source": "https://www.darooha.com/drugs/hydroxyzine-hydrochloride",
+      "catalogKey": "pack:hydroxyzine-alborz-120"
     },
     {
       "nameEn": "MCT Oil 500",
@@ -158,9 +160,10 @@
       "pack": "120 mL",
       "manufacturer": "Exir",
       "photo": 8,
-      "status": "candidate_gap",
+      "status": "identity_only_registered",
       "notes": "عکس قدیمی با انقضای ۲۰۲۲؛ فقط مرجع بصری تاریخی",
-      "source": "https://www.daroosazi.com/drug-brands/salbutamol-exir-2mg-5ml-120ml-syrup/"
+      "source": "https://www.daroosazi.com/drug-brands/salbutamol-exir-2mg-5ml-120ml-syrup/",
+      "catalogKey": "pack:salbutamol-exir-120"
     },
     {
       "nameEn": "Children Advalgin",
