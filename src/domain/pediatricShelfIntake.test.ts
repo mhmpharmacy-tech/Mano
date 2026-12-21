@@ -8,7 +8,7 @@ import provenance from '../../docs/review/catalog-photo-discovery/20261221-pedia
 
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 test('shelf identities are searchable identification-only records', () => {
-  assert.equal(atlasShelfPackageEntries.length, 16);
+  assert.equal(atlasShelfPackageEntries.length, 17);
   for (const row of atlasShelfPackageEntries) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
@@ -17,7 +17,7 @@ test('shelf identities are searchable identification-only records', () => {
   }
 });
 test('shelf photographs retain original bytes, normalized geometry and provenance', () => {
-  assert.equal(provenance.entries.length, 16);
+  assert.equal(provenance.entries.length, 17);
   for (const receipt of provenance.entries) {
     const row = atlasShelfPackageEntries.find(p => p.key === receipt.key);
     assert.ok(row?.photo);
@@ -72,4 +72,14 @@ test('December shelf crops retain their own pinned visual identities', () => {
     assert.equal(provenance.entries.find(p => p.key === key)?.origin, 'owner_supplied_photograph_crop');
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...row.photo, sha256: '0'.repeat(64) } }), false);
   }
+});
+
+test('EuRho Vital MultiVit Eisen Zink is a distinct visual-only package', () => {
+  const key = 'pack:eurhovital-multivit-eisen-zink-30';
+  const row = atlasShelfPackageEntries.find(p => p.key === key);
+  assert.ok(row?.photo);
+  assert.equal(row.evidenceType, 'retailer_and_reviewed_pack');
+  assert.equal(atlasProductPhotoState(key).kind, 'available');
+  assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  assert.equal(provenance.entries.find(p => p.key === key)?.clinicalApproval, false);
 });

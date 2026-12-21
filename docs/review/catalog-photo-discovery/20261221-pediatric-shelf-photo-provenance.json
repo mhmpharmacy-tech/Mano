@@ -291,6 +291,19 @@
       "ownerVisualApproval": false,
       "clinicalApproval": false,
       "notes": "تصویر از بسته قفسه برش خورده است؛ برچسب اصالت روی ضلع جانبی دیده می‌شود."
+    },
+    {
+      "key": "pack:eurhovital-multivit-eisen-zink-30",
+      "sourcePage": "https://asamdaroo.com/product/eurhovital-multivit-eisen-and-zink-drop-30-ml/",
+      "sourceImage": "https://asamdaroo.com/wp-content/uploads/2024/06/Eurhovital-Multivit-Eisen-And-Zink-Drop.jpg",
+      "original": "docs/review/care-packshot-originals/20261222-eurhovital-multivit-eisen-zink/original.jpg",
+      "originalSha256": "26baf0a83ec9b7da276310ce21db2f0aee85e8097c0592ecc0fda685ff70ac5d",
+      "display": "public/assets/images/products/mano-intake-eurhovital-multivit-eisen-zink-30.webp",
+      "displaySha256": "bdfda28c4a810f86e278410107ba76cc0bdb88bdf2ec952aaa34c8e6d5eefd22",
+      "origin": "retailer_photograph_normalized",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "نام، برند و حجم از تصویر مرجع خوانده شد. متن ترکیبات و مجوز مستقل بازنشر تأیید نشده است."
     }
   ]
 }
