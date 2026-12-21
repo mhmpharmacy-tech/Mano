@@ -170,12 +170,20 @@ function familyVisualReference(key: string) {
     visual:{...sourceEntry.visual, sourceProductKey:source.key, sourceName:sourceEntry.visual.name,
       limitation:sourceEntry.visual.regionalPhotographicReference ? 'تصویر نماینده خانواده محصول از برند مرجع؛ بسته بازار ایران و معادل‌بودن بالینی تأیید نشده است.' : 'تصویر نماینده از بستهٔ مرجع با ماده، شکل و غلظت ثبت‌شده یکسان؛ اصالت بسته و معادل‌بودن بالینی تأیید نشده است.'}};
 }
+// Additional reviewed source assets for matching family identities only.
+const additionalFamilySources: Record<string, string> = {
+  'family:motilomid-omid-100': 'family:domperidone-sinapishgam-120',
+  'family:astalin-rayan-neb-2p5': 'family:salbutamol-ghazi-neb-2p5',
+  'family:betamethasone-behsa-cream-15': 'family:betamethasone-aburaihan-cream-15',
+  'family:pimoderm-tehranchemie-cream-15': 'family:exidel-aburaihan-cream-30',
+  'family:pimoderm-tehranchemie-cream-30': 'family:exidel-aburaihan-cream-30',
+};
 // Owner-approved family mappings remain separate from exact-package validation.
 function approvedFamilyReference(key: string) {
   const target = products.get(key);
   if (!target || target.group !== 'medicine' || target.packageIdentificationOnly) return undefined;
   for (const visual of representatives.entries as Visual[]) {
-    if (!visual.representedProductKeys?.includes(key) || visual.visualKind !== 'family_representative' ||
+    if ((!visual.representedProductKeys?.includes(key) && additionalFamilySources[key] !== visual.productKey) || visual.visualKind !== 'family_representative' ||
         visual.ownerVisualApproved !== true || visual.clinicalApprovalGranted !== false ||
         visual.labelTextVerified !== false || visual.identityConflictReferenceOnly || !visual.sourceName || /جویدنی بودن.*تأیید نشده/.test(visual.limitation ?? '') ||
         !visual.sha256 || !/^[a-f0-9]{64}$/.test(visual.sha256) ||

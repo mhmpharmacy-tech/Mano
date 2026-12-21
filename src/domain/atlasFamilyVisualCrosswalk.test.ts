@@ -53,7 +53,9 @@ test('validated oral syrup reference takes precedence over a legacy representati
 
 test('owner-approved mapped family images remain labeled and checksum-bound', () => {
   for (const key of ['family:azithromycin-farabi','family:ondansetron-asa','family:domperidone-nona-100',
-    'family:hydrocortisone-toliddaru-cream-15','family:mebendazole-mehr-100','family:loratadine-nixada-60']) {
+    'family:hydrocortisone-toliddaru-cream-15','family:mebendazole-mehr-100','family:loratadine-nixada-60',
+    'family:motilomid-omid-100','family:astalin-rayan-neb-2p5','family:betamethasone-behsa-cream-15',
+    'family:pimoderm-tehranchemie-cream-15','family:pimoderm-tehranchemie-cream-30']) {
     const state = atlasProductPhotoState(key);
     assert.ok(state.kind === 'available' && state.entry.familyIdentityReference && state.entry.representative, key);
     assert.ok(state.entry.visual.sourceName && state.entry.visual.clinicalApprovalGranted === false, key);
