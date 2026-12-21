@@ -2339,6 +2339,38 @@
       "publicationScope": "visual_identification_only",
       "imageDerivativeSha256": "75f037be0e83e376bd549bb855666f03fb523b59f508d1d0a6f5cd6b681f845f",
       "identityReview": "تصویر مرجع سازنده برای بسته خارجی؛ تطبیق بسته بازار ایران و تأیید بالینی انجام نشده است."
+    },
+    {
+      "candidate": "Flutizox 125 mcg/dose Jaber",
+      "proposedSection": "medicine",
+      "imageReceiptSha256": "3da71fef6fc3e37d7fd9214adf16e782da67877f54661edf26c354700c6979c8",
+      "catalogKey": "pack:flutizox-jaber-mdi-125-120",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/flutizox-jaber-mdi-125-120-scene.webp",
+      "ownerSubmissionPath": "docs/review/care-packshot-originals/20261221-owner-shelf-sources/flutizox-jaber-mdi-125-120-scene.webp",
+      "imageRightsStatus": "owner_attested_exact_file",
+      "imageOrigin": "owner_submitted_perspective_crop",
+      "clinicalApprovalGranted": false,
+      "publicationScope": "visual_identification_only",
+      "imageDerivativeSha256": "54d74ffa18581b3f7305798a04a6f43a044fd11f75d8bed8f6bc475db7c76bfa",
+      "identityReview": "برش و اصلاح زاویه عکس ارسالی مالک؛ تصویر سالمکس نمای نوشته‌دار جعبه است. تأیید بالینی انجام نشده است."
+    },
+    {
+      "candidate": "Salmex 25 mcg/dose Sina Darou",
+      "proposedSection": "medicine",
+      "imageReceiptSha256": "0b89f8a6f67fa2447bc70b61c2d0d45af41119766e8a3e84dcd9831728adad65",
+      "catalogKey": "pack:salmex-sina-mdi-25-200",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp",
+      "ownerSubmissionPath": "docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp",
+      "imageRightsStatus": "owner_attested_exact_file",
+      "imageOrigin": "owner_submitted_perspective_crop",
+      "clinicalApprovalGranted": false,
+      "publicationScope": "visual_identification_only",
+      "imageDerivativeSha256": "2d7b0910158018965f4f50fc3c9bebfdeb05959d931af0c467490c3935a2ae63",
+      "identityReview": "برش و اصلاح زاویه عکس ارسالی مالک؛ تصویر سالمکس نمای نوشته‌دار جعبه است. تأیید بالینی انجام نشده است."
     }
   ],
   "ownerDirectedCatalogUse": true,

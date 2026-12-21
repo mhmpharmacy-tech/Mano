@@ -2971,6 +2971,46 @@
         "sourceImageUrl": "https://coldamaris.at/wp-content/uploads/sites/10/2022/08/coldamaris-plus-1.png",
         "rights": "manufacturer_published_source"
       }
+    },
+    {
+      "key": "pack:flutizox-jaber-mdi-125-120",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "فلوتیزوکس ۱۲۵ جابر ابن حیان",
+      "nameEn": "Flutizox 125 mcg/dose Jaber",
+      "brand": "جابر ابن حیان",
+      "form": "اسپری استنشاقی",
+      "pack": "۱۲۰ پاف",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/flutizox-jaber-mdi-125-120-scene.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-flutizox-jaber-mdi-125-120.webp",
+        "sha256": "54d74ffa18581b3f7305798a04a6f43a044fd11f75d8bed8f6bc475db7c76bfa",
+        "originalSha256": "3da71fef6fc3e37d7fd9214adf16e782da67877f54661edf26c354700c6979c8",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:salmex-sina-mdi-25-200",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "سالمکس سینادارو ۲۵ میکروگرم در دوز",
+      "nameEn": "Salmex 25 mcg/dose Sina Darou",
+      "brand": "سینادارو",
+      "form": "اسپری استنشاقی",
+      "pack": "۲۰۰ پاف",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-salmex-sina-mdi-25-200.webp",
+        "sha256": "2d7b0910158018965f4f50fc3c9bebfdeb05959d931af0c467490c3935a2ae63",
+        "originalSha256": "0b89f8a6f67fa2447bc70b61c2d0d45af41119766e8a3e84dcd9831728adad65",
+        "rights": "owner_attested_exact_file"
+      }
     }
   ]
 }
