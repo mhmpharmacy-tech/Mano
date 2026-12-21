@@ -657,8 +657,8 @@
     },
     {
       "productKey": "family:alltone-folimax-30",
-      "path": "/assets/images/regional-pack-references/9346b6ba8ad8f47d65540ebc3fc0b2c218c9ab4135c41e8b62439ee631f154d1.webp",
-      "sha256": "9346b6ba8ad8f47d65540ebc3fc0b2c218c9ab4135c41e8b62439ee631f154d1",
+      "path": "/assets/images/regional-pack-references/c8e74592474e0510976e6873d75bb586cc86f2cdb8817d2eab4c05dfd3aab89b.webp",
+      "sha256": "c8e74592474e0510976e6873d75bb586cc86f2cdb8817d2eab4c05dfd3aab89b",
       "sourcePage": "https://darunet.com/?attachment_id=159102",
       "sourceImageUrl": "https://darunet.com/wp-content/uploads/2025/12/قطره-فولیمکس-آلتون.webp",
       "sourceOriginal": "docs/review/source-originals/20261221-darunet/9593dddb8afc3305e05d3973cc777a3bec0c07a2e8da25aac8483cebaa740bb0.webp",
@@ -669,88 +669,76 @@
       ],
       "sourceMaskPolygon": [
         [
-          72,
-          920
+          75,
+          933
         ],
         [
-          72,
-          386
+          75,
+          520
         ],
         [
-          98,
-          350
+          86,
+          485
         ],
         [
-          110,
-          274
+          116,
+          464
         ],
         [
-          161,
-          261
+          119,
+          285
         ],
         [
-          190,
-          278
+          292,
+          280
         ],
         [
-          197,
-          365
+          297,
+          427
         ],
         [
-          222,
-          385
+          281,
+          452
         ],
         [
-          255,
-          414
+          307,
+          466
         ],
         [
-          257,
-          921
+          303,
+          39
         ],
         [
-          287,
-          924
-        ],
-        [
-          288,
-          128
-        ],
-        [
-          325,
-          104
-        ],
-        [
-          830,
-          88
-        ],
-        [
-          892,
-          123
+          719,
+          17
         ],
         [
           897,
-          888
+          40
+        ],
+        [
+          898,
+          926
         ],
         [
           830,
-          930
+          971
         ],
         [
-          287,
-          947
+          346,
+          972
         ],
         [
-          257,
-          935
+          300,
+          957
         ],
         [
-          210,
-          954
+          279,
+          975
         ],
         [
-          112,
-          947
+          110,
+          977
         ]
       ],
       "sourceName": "فولیمکس آلتون ۳۰ میلی‌لیتر · تصویر مرجع",
