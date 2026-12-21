@@ -1,0 +1,37 @@
+[
+  {
+    "key": "pack:ardene-baby-moisturizing-75",
+    "sourcePage": "https://www.davacenter.com/product/ardene-baby-moisturizing-cream-75g/",
+    "status": "download_failed",
+    "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+  },
+  {
+    "key": "pack:firooz-baby-body-lavender-300",
+    "sourcePage": "https://ebneyamin.ir/Store/firooz-baby-body-shampoo-with-lavender/",
+    "status": "download_failed",
+    "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+  },
+  {
+    "key": "pack:gmp-prodigest-30",
+    "sourcePage": "https://daroozhi.com/product/کپسول-پرودایجست-گسترش-میلاد-فارمد-30-عدد/",
+    "status": "download_failed",
+    "error": "'ascii' codec can't encode characters in position 13-17: ordinal not in range(128)"
+  },
+  {
+    "key": "pack:gmp-proflor-pouya-10",
+    "sourcePage": "https://asamdaroo.com/product/gostaresh-milad-pharmed-proflor-pouya-10-caps/",
+    "status": "needs_visual_review",
+    "imageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Gostaresh-Milad-Pharmed-Proflor-Pouya-Caps.jpg",
+    "original": "gmp-proflor-pouya-10.jpeg",
+    "originalSha256": "614644abfb8ddcdac01f114b45aa55a1353753afd06dff91cc245c726fd478f2",
+    "preview": "gmp-proflor-pouya-10-preview.webp",
+    "previewSha256": "9323bff2106318105a64de4210a0c3a75316af27e3e84e8945524e479f62ab63",
+    "limitation": "Preview retains source background. Identity and SOP require visual review."
+  },
+  {
+    "key": "pack:ardene-healing-soothing-50",
+    "sourcePage": "https://ebneyamin.ir/Store/ardene-healing-and-soothing-cream-50-ml/",
+    "status": "download_failed",
+    "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+  }
+]
