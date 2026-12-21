@@ -1,3 +1,4 @@
+import ownerShelfVariantVisuals from '../data/catalog-review/owner-shelf-variant-visuals.json';
 import { ownerSupplementCardPackshotsFor } from '../domain/ownerSupplementCardPackshots.ts';
 import { supplementPublishedVisualFor } from '../domain/supplementPublishedVisual.ts';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
@@ -59,6 +60,17 @@ function getDosageVisualStyle(dosageFormFa: string) {
 
 export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProductVariant }) {
   const [failedPath, setFailedPath] = useState<string | null>(null);
+  const reconstruction = ownerShelfVariantVisuals.items.find(row =>
+    row.variantId === variant.id && row.path === variant.photoPath &&
+    row.visualKind === 'reference_reconstruction' && /^[a-f0-9]{64}$/.test(row.sha256));
+  if (reconstruction && failedPath !== reconstruction.path) {
+    return <figure className="w-28 max-w-[36%] shrink-0" data-testid="owner-shelf-reconstruction">
+      <a href={reconstruction.path} target="_blank" rel="noopener noreferrer" aria-label={`مشاهده تصویر بزرگ ${variant.nameFa}`}>
+        <img src={reconstruction.path} alt={variant.nameFa} width={1600} height={1600} loading="lazy" decoding="async" onError={() => setFailedPath(reconstruction.path)} className="mano-product-photo aspect-square w-full object-contain" />
+      </a>
+      <figcaption className="mt-1 text-xs leading-5">بازسازی تصویری برای شناخت بسته؛ متن برچسب تأیید نشده است.</figcaption>
+    </figure>;
+  }
   const ownerPhoto = ownerSupplementCardPackshotsFor(variant.id).find(row => row.primary);
   if (ownerPhoto && failedPath !== ownerPhoto.path) {
     return <figure className="w-28 max-w-[36%] shrink-0" data-testid="owner-supplement-card-photo">
