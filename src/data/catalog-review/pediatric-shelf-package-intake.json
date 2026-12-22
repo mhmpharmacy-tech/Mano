@@ -430,6 +430,27 @@
         "sourceImageUrl": "https://darumika.com/wp-content/uploads/2024/01/11-99.webp",
         "rights": "retailer_published_source"
       }
+    },
+    {
+      "key": "pack:frice-watermelon-100",
+      "group": "oral_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "خمیردندان ژل مایع ۲ در ۱ فریس، طعم هندوانه ۱۰۰ میلی‌لیتر",
+      "nameEn": "Frice Liquid Gel Toothpaste 2 in 1 Watermelon 100 mL",
+      "brand": "فریس",
+      "form": "خمیردندان ژل مایع",
+      "pack": "۱۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/87253",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-frice-watermelon-100.webp",
+        "sha256": "3b262573d3fe9e78c73c8ce69388ce30d3a9486d7a547ad9ba5e24eea3804825",
+        "originalSha256": "c22dd6171e3e2e74b4e79d8e5216ed6f5a187b5925bc65c2485db1fadb3e37f2",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/transfer-rosheh/c237089c-7b0d-4558-b3df-ea33f5a10237.webp",
+        "rights": "retailer_published_source"
+      }
     }
   ]
 }
