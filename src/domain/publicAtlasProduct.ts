@@ -1,3 +1,4 @@
+import ownerDec23 from '../data/catalog-review/20261223-owner-package-images.json';
 import zilineWeeCare from '../data/catalog-review/20261222-ziline-wee-care-n508.json';
 import ownerEyeSupplement from '../data/catalog-review/20261222-owner-eye-supplement-packs.json';
 import ownerEye from '../data/catalog-review/20261222-owner-eye-packages.json';
@@ -359,6 +360,42 @@ if (ownerBiliStop.schemaVersion === 1 && ownerBiliStop.ownerVisualApproved &&
     sha256:ownerBiliStop.sha256, category:biliProduct.group, visualKind:'photographic_reference',
     clinicalApprovalGranted:false, labelTextVerified:false, limitation:ownerBiliStop.limitation,
   }});
+}
+
+// Owner-approved package visuals remain identification-only. Foreign packages
+// retain separate identities and never replace Iranian brand photographs.
+if (ownerDec23.schemaVersion === 1 && ownerDec23.scope === 'owner_package_visual_only' &&
+    ownerDec23.clinicalApprovalGranted === false && ownerDec23.labelTextVerified === false) {
+  for (const row of ownerDec23.entries) {
+    if (!row.ownerVisualApproved || row.clinicalApprovalGranted !== false ||
+        row.labelTextVerified !== false || row.iranianRetailPackVerified !== false ||
+        row.watermarkOnLabel || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp') continue;
+    const key = row.catalogKey ?? row.key;
+    if (excluded.has(key) || retiredFromPublicAtlas.has(key)) continue;
+    if (row.catalogKey) {
+      const existing = products.get(key);
+      if (existing && (key === 'family:flixotide-armad-mdi-125' || key === 'family:pulmicort-cobel-neb-025')) {
+        if (existing.reportedIdentity?.strength !== row.identity.strength) continue;
+        photos.set(key, {representative:true, visual:{productKey:key, name:row.name,
+          sourceName:row.name, category:row.group, path:row.path, sha256:row.sha256,
+          visualKind:'photographic_reference', regionalPhotographicReference:true,
+          clinicalApprovalGranted:false, labelTextVerified:false, limitation:row.limitation}});
+        continue;
+      }
+      if (!existing || key !== 'family:acetaminophen-emad' ||
+          existing.reportedIdentity?.strength !== '120 mg/5mL' ||
+          existing.reportedIdentity?.pack !== '120 میلی‌لیتر') continue;
+    } else {
+      if (products.has(key) || !/^pack:owner-dec23-[a-z0-9-]+$/.test(key)) continue;
+      products.set(key, {key, name:row.name, group:row.group, company:row.company,
+        sourceStatus:row.origin, packageIdentificationOnly:true, reportedIdentity:row.identity});
+    }
+    photos.set(key, {representative:false, visual:{productKey:key, name:row.name,
+      category:row.group, path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
+      regionalPhotographicReference:true, clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:row.limitation}});
+  }
 }
 
 export function findPublicAtlasProduct(key: string) {
