@@ -31,7 +31,7 @@ export async function verifyMagazine(browser, origin) {
     const bookmark = detail.getByRole('button', { name: 'ذخیره', exact: true });
     await bookmark.click();
     assert.equal(await detail.getByRole('button', { name: 'نشان‌شده' }).getAttribute('aria-pressed'), 'true');
-    await page.goto(origin + '/?autostart=1#/topics');
+    await detail.getByRole('button', { name: 'مقالات', exact: true }).click();
     await magazine.waitFor();
     await magazine.getByRole('button', { name: 'ذخیره‌شده‌ها' }).click();
     await magazine.getByRole('heading', { name: /خواب ایمن/ }).waitFor();
