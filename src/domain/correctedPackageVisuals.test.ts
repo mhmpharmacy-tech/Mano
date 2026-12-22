@@ -33,7 +33,7 @@ test('Picodrop 30 mL is a separate identification record from the 15 mL represen
   const fifteen = findActiveAtlasProduct('family:picodrop-nona-15');
   assert.ok(thirty?.packageIdentificationOnly);
   assert.equal(thirty.reportedIdentity?.pack, '۳۰ میلی‌لیتر');
-  assert.equal(fifteen?.reportedIdentity?.pack, '15 میلی‌لیتر');
+  assert.equal(fifteen, undefined);
   const photo = atlasProductPhotoState('pack:picodrop-nona-30');
   assert.ok(photo.kind === 'available' && !photo.entry.representative);
   assert.equal(photo.entry.visual.productKey, 'pack:picodrop-nona-30');

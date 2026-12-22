@@ -654,6 +654,108 @@
         "originalSha256": "3b14585c16ba064c5da558315dd06998e879f4135b4f7e33cfd1906f0ee46401",
         "rights": "owner_supplied_original"
       }
+    },
+    {
+      "key": "pack:iran-daru-multivitamin-120",
+      "group": "supplement",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شربت مولتی‌ویتامین ایران دارو",
+      "nameEn": "Iran Daru Multivitamin Syrup",
+      "brand": "ایران دارو",
+      "form": "شربت",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://darunet.com/product/شربت-مولتی-ویتامین-ایران-دارو/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-iran-daru-multivitamin-120.webp",
+        "sha256": "48a193a605f16df04d5a6c229978cb0187058e769d19ba00ee845d7a5d1ae201",
+        "originalSha256": "58b18aa5eee51b2c48518e1cc54538ca352da71348541e33d0876fdbcf2dbb27",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2024/03/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-1.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:kharazmi-vita-zinc-plus-iron-30",
+      "group": "supplement",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره ویتا زینک پلاس آیرون خوارزمی",
+      "nameEn": "Kharazmi Vita Zinc Plus Iron Oral Drops",
+      "brand": "خوارزمی",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/kharazmi-vita-zinc-plus-iron-30-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-kharazmi-vita-zinc-plus-iron-30.webp",
+        "sha256": "2a76468e974903cdd69ae46010a1621a0f5d927c5eb67d419f67dd739f635497",
+        "originalSha256": "6a7d1f48f97d5f83bc356d69e77b324981eb47826285c79d9dbc3df95eedc706",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Kharazmi-Vita-Zinc-Plus-Iron-30.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:beezmax-honey-multi-zinc-145",
+      "group": "supplement",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شربت هانی مولتی و زینک بیزمکس",
+      "nameEn": "Beezmax Honey Multi Vitamins + Zinc",
+      "brand": "بیزمکس",
+      "form": "شربت",
+      "pack": "۱۴۵ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/0310df7f93dd53068e0fdddb694dfd25c2a490f7/docs/review/owner-batch-6658-6663-20261222/IMG_6659.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-beezmax-honey-multi-zinc-145.webp",
+        "sha256": "d80f879c7dc0c6dfd45dcec48b57fd959a274cc933afdf8e840c9beba5215034",
+        "originalSha256": "d534c02af5292a657b3a1d25aa7fac47529cd99eada52dea1a1d915f3f31197a",
+        "rights": "owner_supplied_normalized_reference"
+      }
+    },
+    {
+      "key": "pack:vita-pedia-omega-plus-120",
+      "group": "supplement",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شربت امگا پلاس کیوتن ویتاپدیا",
+      "nameEn": "Vita Pedia Omega Plus Q10 Vitamins A D3 E",
+      "brand": "ویتاپدیا",
+      "form": "شربت",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/0310df7f93dd53068e0fdddb694dfd25c2a490f7/docs/review/owner-batch-6658-6663-20261222/IMG_6661.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vita-pedia-omega-plus-120.webp",
+        "sha256": "c5c2d8bb939b73e08deef083e6c8e768d955afc0a3ba68194d7a6ccdae6fac18",
+        "originalSha256": "80ed20cc4119d3ba17ee37092daf5b0fe76e7f817c3c9dc419179c7969139d35",
+        "rights": "owner_supplied_normalized_reference"
+      }
+    },
+    {
+      "key": "pack:vita-pedia-vitamin-ad-30",
+      "group": "supplement",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره ویتامین A+D ویتاپدیا",
+      "nameEn": "Vita Pedia Vitamin A + D Oral Drops",
+      "brand": "ویتاپدیا",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/0310df7f93dd53068e0fdddb694dfd25c2a490f7/docs/review/owner-batch-6658-6663-20261222/IMG_6663.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vita-pedia-vitamin-ad-30.webp",
+        "sha256": "304ed6316f6ef1fd7b66b2e546175e5bbf71291fbbd3f65d4249bcf81c605959",
+        "originalSha256": "273601f15acb12fe77f9b1311dde2d3c63dc600a2054cb13a6506d14f10b1664",
+        "rights": "owner_supplied_normalized_reference"
+      }
     }
   ]
 }
