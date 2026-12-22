@@ -1,3 +1,4 @@
+import zilineWeeCare from '../data/catalog-review/20261222-ziline-wee-care-n508.json';
 import ownerEyeSupplement from '../data/catalog-review/20261222-owner-eye-supplement-packs.json';
 import ownerEye from '../data/catalog-review/20261222-owner-eye-packages.json';
 import ownerEyePacks from '../data/catalog-review/20261222-owner-eye-packs.json';
@@ -38,7 +39,7 @@ const retiredFromPublicAtlas = new Set<string>(['family:oseltamivir-mahhakim-60'
 const publicIdentityExceptions = new Set<string>(['family:tamavir-60-75']);
 const products = new Map((catalog.items as AtlasProduct[]).filter(p=>(!excluded.has(p.key)||publicIdentityExceptions.has(p.key))&&!retiredFromPublicAtlas.has(p.key)).map(p=>[p.key,p.key === NAN_LF_KEY ? {...p, name: atlasVisibleProductName(p.key,p.name)} : p]));
 const photos = new Map<string, Entry>();
-for (const row of atlasBrowsablePackageEntries) {
+for (const row of [...atlasBrowsablePackageEntries, ...zilineWeeCare.items.filter(isAtlasOwnerPackageEntry)]) {
   if (products.has(row.key) || excluded.has(row.key)) continue;
   const name = row.nameFa + ' (' + row.nameEn + ') — ' + row.pack;
   products.set(row.key, {
@@ -471,7 +472,7 @@ export function isRetiredAtlasPackageSearch(query: string): boolean {
 export function atlasSearchableName(key: string, name: string): string {
   // A transliteration of this exact written brand variant, not a supplement equivalence.
   if (key === 'family:vitabiotics-feroglobin-plus-liquid-200') return name+' Feroglobin Plus فروگلوبین پلاس فروگلوبین لیکوئید پلاس فروگلوبین لیکویید پلاس';
-  const intake = atlasOwnerPackageEntry(key);
+  const intake = atlasOwnerPackageEntry(key) ?? zilineWeeCare.items.find(row => row.key === key && isAtlasOwnerPackageEntry(row));
   if (intake) return [name, intake.nameEn, intake.brand].join(' ');
   if (key !== NAN_LF_KEY) return name;
   return [atlasVisibleProductName(key,name), NAN_LF_SEARCH_ALIASES].join(' ');
