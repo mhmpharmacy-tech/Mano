@@ -335,6 +335,27 @@
         "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2022/04/Jute-Baby-Nappy-Cream.jpg",
         "rights": "retailer_published_source"
       }
+    },
+    {
+      "key": "pack:shelf-nini-love-kidsy-cream-rich-body-wash-300",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "شامپو بدن کرمی کیدزی نی‌نی‌لاو",
+      "nameEn": "Nini Love Kidsy Cream Rich Body Wash",
+      "brand": "نی‌نی‌لاو",
+      "form": "شامپو بدن کرمی",
+      "pack": "۳۰۰ گرم",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://sabads.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D8%B1%D9%85%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%86%DB%8C-%D9%86%DB%8C-%D9%84%D8%A7%D9%88-%D9%85%D8%AF%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2%DB%8C/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-nini-love-kidsy-cream-rich-body-wash-300.webp",
+        "sha256": "e4b125a4de05883c30be2b69815c7f2e7d6d2705a87eec7f7ea6ab4bbcbaaa3a",
+        "originalSha256": "1ffaf1d31d8485984e4e652af56640a93921044b6fd5e406e5d7bf1d00fcce42",
+        "sourceImageUrl": "https://api.sabads.com/api/v1/media/01KXWHSHXK07JN3SAKCFBTEF04/variants/product_main",
+        "rights": "retailer_published_source"
+      }
     }
   ],
   "visuals": [
@@ -547,6 +568,20 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "limitation": "تصویر مرجع داروخانه برای شناسایی بسته؛ متن برچسب و تأیید بالینی مستقلاً بررسی نشده است."
+    },
+    {
+      "productKey": "pack:shelf-nini-love-kidsy-cream-rich-body-wash-300",
+      "sourcePage": "https://sabads.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D8%B1%D9%85%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%86%DB%8C-%D9%86%DB%8C-%D9%84%D8%A7%D9%88-%D9%85%D8%AF%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2%DB%8C/",
+      "sourceImageUrl": "https://api.sabads.com/api/v1/media/01KXWHSHXK07JN3SAKCFBTEF04/variants/product_main",
+      "originalPath": "docs/review/source-originals/20261222-shelf-batch/shelf-nini-love-kidsy-cream-rich-body-wash-300.jpg",
+      "originalSha256": "1ffaf1d31d8485984e4e652af56640a93921044b6fd5e406e5d7bf1d00fcce42",
+      "displayPath": "/assets/images/products/mano-intake-shelf-nini-love-kidsy-cream-rich-body-wash-300.webp",
+      "displaySha256": "e4b125a4de05883c30be2b69815c7f2e7d6d2705a87eec7f7ea6ab4bbcbaaa3a",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر مرجع فروشگاه برای شناسایی بسته؛ متن برچسب مستقلاً تأیید نشده است."
     }
   ],
   "excludedFromPediatricIntake": [
