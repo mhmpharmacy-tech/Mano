@@ -2080,39 +2080,6 @@
       "doseCalculationEligible": false
     },
     {
-      "key": "family:famotidine-shayegan",
-      "name": "فاموتیدین — پودر تهیه سوسپانسیون خوراکی 40 mg/5 mL، ۵۰ میلی‌لیتر",
-      "group": "gastrointestinal",
-      "reportedIdentity": {
-        "active": "فاموتیدین",
-        "form": "پودر تهیه سوسپانسیون خوراکی",
-        "strength": "40 mg/5 mL",
-        "pack": "50 میلی‌لیتر",
-        "manufacturer": "تولید مواد داروئی درسا دارو",
-        "authorizationHolder": "دارو افشان شایگان"
-      },
-      "existingProfileIds": [
-        "famotidine-oral-suspension"
-      ],
-      "existingDossierIds": [],
-      "claimIds": [
-        "acid"
-      ],
-      "reviewStatus": "targeted_claim_screened",
-      "requiredChecks": [
-        "exact local formulation and strength",
-        "indication-specific age and dose/max/duration",
-        "contraindications/interactions",
-        "renal/hepatic adjustment, onset and half-life",
-        "storage, reconstitution, administration",
-        "local off-label status and pharmacist signoff"
-      ],
-      "labelVerified": false,
-      "clinicalApproved": false,
-      "publishAllowed": false,
-      "doseCalculationEligible": false
-    },
-    {
       "key": "family:metronidazole-emad",
       "name": "مترونیدازول عماد — مترونیدازول (بنزوات)، سوسپانسیون خوراکی 125 mg/5 mL، ۱۲۰ میلی‌لیتر",
       "group": "antibiotic",

@@ -1194,11 +1194,8 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     assert.match(await existing125.getByTestId("atlas-result-photo-status").innerText(), /تصویر نماینده/);
     assert.equal(await existing125.locator('img[src*="6408f6f6359f61c2"]').count(), 0);
     await search.fill("استامینوفن داروپخش");
-    const daroupakhsh325 = resultFor("family:acetaminophen-daroupakhsh-rectal-325");
-    await daroupakhsh325.waitFor();
-    assert.equal(await daroupakhsh325.locator('img[src*="6408f6f6359f61c2"]').count(), 0);
-    assert.equal(await daroupakhsh325.locator('img[src*="atlas-identification-only"]').count(), 1);
-    assert.match(await daroupakhsh325.textContent(), /راهنمای مصرف کودک نیست/);
+    await section.getByTestId("atlas-search-status").filter({ hasText: /نتیجه/ }).waitFor();
+    assert.equal(await resultFor("family:acetaminophen-daroupakhsh-rectal-325").count(), 0, "Retired package must remain hidden");
     await page.setViewportSize({ width: 320, height: 800 });
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     const status = section.getByTestId("atlas-search-status");
