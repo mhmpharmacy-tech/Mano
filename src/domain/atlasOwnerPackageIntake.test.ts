@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { atlasOwnerPackageEntries, isAtlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
+import { atlasOwnerPackageEntries, atlasShelfPackageEntries, isAtlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
 import { atlasProductPhotoState, findActiveAtlasProduct, findLensLabelCandidates, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
 import ledger from '../../docs/review/catalog-photo-discovery/20261220-owner-intake-batch-ledger.json';
 import intake from '../data/catalog-review/owner-intake-package-references.json';
@@ -964,4 +964,19 @@ test('owner-supplied Alborz salbutamol retains its original and visual-only prov
   assert.equal(visual.imageOrigin, 'owner_supplied_photograph');
   assert.equal(visual.originalSha256, '3611c30b2183cf39e454d70c0d9dca6dfce5908bc19a406d20d1e0b7c492f5f8');
   assert.equal(visual.clinicalApprovalGranted, false);
+});
+
+test('Frice watermelon is a distinct identification-only package with a pinned original', () => {
+  const row = atlasShelfPackageEntries.find(item => item.key === 'pack:frice-watermelon-100');
+  assert.ok(row?.photo);
+  assert.equal(row.group, 'oral_care');
+  assert.match(row.nameFa, /هندوانه/);
+  assert.notEqual(row.photo.sha256, atlasOwnerPackageEntries.find(item => item.key === 'pack:frice-kids-gel')?.photo?.sha256);
+  const original = readFileSync(new URL('../../docs/review/packshots/20261222-frice-watermelon-original/source.webp', import.meta.url));
+  const display = readFileSync(new URL('../../public' + row.photo.path, import.meta.url));
+  assert.equal(createHash('sha256').update(original).digest('hex'), row.photo.originalSha256);
+  assert.equal(createHash('sha256').update(display).digest('hex'), row.photo.sha256);
+  assert.equal(display.toString('ascii', 12, 16), 'VP8L');
+  assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
+  assert.equal(atlasProductPhotoState(row.key).kind, 'available');
 });
