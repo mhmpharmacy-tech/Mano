@@ -62,6 +62,16 @@ class VisualAliasesTest(unittest.TestCase):
         self.assertIsNone(queue.residual_gallery_status({**row, "activeRegionalRepresentativeKeys": [key]}, set()))
         self.assertEqual(queue.regional_gallery_keys([{"productKey": key}], {key: {}}, Path(".")), set())
 
+    def test_atlas_only_mucolin_requires_pinned_owner_photo(self):
+        import json
+        root = Path(__file__).resolve().parents[2]
+        registry = json.loads((root / "src/data/catalog-review/published-product-photos.json").read_text())
+        entry = next(e for e in registry["entries"] if e["productKey"] == "pack:shelf-mucolin-toliddaru-8-tablet")
+        self.assertTrue(queue.is_atlas_only_published(entry, root))
+        for field in ("sha256", "sourceManifest", "productKey", "clinicalApprovalGranted", "labelTextVerified"):
+            with self.subTest(field=field):
+                self.assertFalse(queue.is_atlas_only_published({**entry, field: "invalid"}, root))
+
     def test_gallery_queue_distinguishes_unresolved_from_reference_only(self):
         report = queue.build()
         coverage = report["publishedVisualCoverage"]
