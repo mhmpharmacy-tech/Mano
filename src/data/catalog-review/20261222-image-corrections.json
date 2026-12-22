@@ -337,6 +337,168 @@
       "labelTextVerified": false,
       "iranianRetailPackVerified": false,
       "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct"
+    },
+    {
+      "productKey": "pack:velotyl-kharazmi-15",
+      "name": "قطره ولوتیل خوارزمی ۱۰۰ میلی‌گرم در میلی‌لیتر، ۱۵ میلی‌لیتر",
+      "sourcePage": "https://www.darooyab.ir/B-9576548097302236/VELOTYL-100-mg-ml-15-ml-Drop",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/d1fadd97-b5e8-49e7-b212-1389b179fc3d_velo%20acetha%20drop%20%282%29.jpg",
+      "originalSha256": "804e5991a82c964164c31ef2a59d74c10137164889fc3b023b1ddc72e67d78c3",
+      "originalDimensions": [
+        422,
+        397
+      ],
+      "sha256": "9892591bd4d0cee4e4e7162ea62f380f907de073b29fc6a3889b74c3b8f9779a",
+      "sourceMaskPolygons": [
+        [
+          [
+            166,
+            32
+          ],
+          [
+            184,
+            29
+          ],
+          [
+            373,
+            27
+          ],
+          [
+            393,
+            31
+          ],
+          [
+            392,
+            357
+          ],
+          [
+            374,
+            378
+          ],
+          [
+            167,
+            372
+          ]
+        ],
+        [
+          [
+            59,
+            81
+          ],
+          [
+            63,
+            66
+          ],
+          [
+            72,
+            61
+          ],
+          [
+            95,
+            60
+          ],
+          [
+            111,
+            65
+          ],
+          [
+            119,
+            78
+          ],
+          [
+            122,
+            128
+          ],
+          [
+            130,
+            137
+          ],
+          [
+            131,
+            168
+          ],
+          [
+            142,
+            183
+          ],
+          [
+            155,
+            207
+          ],
+          [
+            160,
+            232
+          ],
+          [
+            162,
+            333
+          ],
+          [
+            156,
+            354
+          ],
+          [
+            145,
+            366
+          ],
+          [
+            119,
+            372
+          ],
+          [
+            76,
+            370
+          ],
+          [
+            53,
+            362
+          ],
+          [
+            42,
+            349
+          ],
+          [
+            38,
+            329
+          ],
+          [
+            38,
+            235
+          ],
+          [
+            44,
+            207
+          ],
+          [
+            55,
+            185
+          ],
+          [
+            66,
+            169
+          ],
+          [
+            64,
+            139
+          ],
+          [
+            65,
+            130
+          ]
+        ]
+      ],
+      "identityEvidence": "نام ولوتیل و حجم ۱۵ میلی‌لیتر روی بسته دیده می‌شود. صفحه دارویاب غلظت ۱۰۰ میلی‌گرم در میلی‌لیتر را ثبت کرده است.",
+      "path": "/assets/images/published-products/9892591bd4d0cee4e4e7162ea62f380f907de073b29fc6a3889b74c3b8f9779a.webp",
+      "originalPath": "docs/review/source-originals/20261222-image-corrections/804e5991a82c964164c31ef2a59d74c10137164889fc3b023b1ddc72e67d78c3.jpg",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-22",
+      "visualReviewed": true,
+      "ownerVisualApproved": false,
+      "ownerReuseAttested": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct"
     }
   ]
 }

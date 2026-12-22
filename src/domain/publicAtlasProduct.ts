@@ -242,7 +242,7 @@ if (manufacturerRenders.schemaVersion === 1 &&
 }
 
 // Explicitly reviewed replacement photographs take precedence over older pins.
-for (const key of ['family:nystatin-emad', 'base:alhavi-vitokid']) {
+for (const key of ['family:nystatin-emad', 'base:alhavi-vitokid', 'pack:velotyl-kharazmi-15']) {
   const product = products.get(key);
   const visual = correctedPackageVisualFor(key);
   if (!product || !visual) continue;
