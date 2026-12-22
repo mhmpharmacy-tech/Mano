@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "scope": "visual_review_only",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "entries": [
+    {
+      "nameFa": "مولتی‌ویتامین ایران دارو شربت ۱۲۰ میلی‌لیتر",
+      "source": "docs/review/owner-batch-6658-6663-20261222/IMG_6658.jpeg",
+      "originalSha256": "b8675a6dbe61da2be1739676c8e015f05d34fe8b33b5a134df5dc55946427266",
+      "archivedSha256": "e0133ebe336a20076d7c70f699b747f543da503160ddda2a0ec21c4d7ddb4bf8",
+      "metadataRemoved": true,
+      "status": "hold_watermark",
+      "identity": "visual_transcription_unverified"
+    },
+    {
+      "nameFa": "هانی مولتی بیزمکس شربت ۱۴۵ میلی‌لیتر",
+      "source": "docs/review/owner-batch-6658-6663-20261222/IMG_6659.jpeg",
+      "originalSha256": "5e5f76f5d90a10bb02b1090db59639fe27321a4726dcce968053fdc0234baa1a",
+      "archivedSha256": "d534c02af5292a657b3a1d25aa7fac47529cd99eada52dea1a1d915f3f31197a",
+      "metadataRemoved": true,
+      "status": "normalized_review",
+      "display": "docs/review/owner-batch-6658-6663-20261222/IMG_6659.webp",
+      "displaySha256": "d80f879c7dc0c6dfd45dcec48b57fd959a274cc933afdf8e840c9beba5215034",
+      "identity": "visual_transcription_unverified"
+    },
+    {
+      "nameFa": "امگا پلاس کیوتن ویتاپدیا شربت ۱۲۰ میلی‌لیتر",
+      "source": "docs/review/owner-batch-6658-6663-20261222/IMG_6661.jpeg",
+      "originalSha256": "3a38be37d88934f0e59596f3c37673ebe294dabb3cb8e003fbcd79ee034f2704",
+      "archivedSha256": "80ed20cc4119d3ba17ee37092daf5b0fe76e7f817c3c9dc419179c7969139d35",
+      "metadataRemoved": true,
+      "status": "normalized_review",
+      "display": "docs/review/owner-batch-6658-6663-20261222/IMG_6661.webp",
+      "displaySha256": "c5c2d8bb939b73e08deef083e6c8e768d955afc0a3ba68194d7a6ccdae6fac18",
+      "identity": "visual_transcription_unverified"
+    },
+    {
+      "nameFa": "ویتا زینک پلاس آیرون خوارزمی قطره ۳۰ میلی‌لیتر",
+      "source": "docs/review/owner-batch-6658-6663-20261222/IMG_6662.jpeg",
+      "originalSha256": "8594547716a8a5bab674e857e03939edf131c8b054aa685a5832dff3791eab94",
+      "archivedSha256": "e5230bab32b20f95cb787291e4fef3f6da1f8c358d97a36322b98b1f3f9785b5",
+      "metadataRemoved": true,
+      "status": "hold_watermark",
+      "identity": "visual_transcription_unverified"
+    },
+    {
+      "nameFa": "ویتامین A+D ویتاپدیا قطره ۳۰ میلی‌لیتر",
+      "source": "docs/review/owner-batch-6658-6663-20261222/IMG_6663.jpeg",
+      "originalSha256": "ec5490f9aba6f7284820dba1176b62b14db8dd4eb1ccdb02f418b92be6c68438",
+      "archivedSha256": "273601f15acb12fe77f9b1311dde2d3c63dc600a2054cb13a6506d14f10b1664",
+      "metadataRemoved": true,
+      "status": "normalized_review",
+      "display": "docs/review/owner-batch-6658-6663-20261222/IMG_6663.webp",
+      "displaySha256": "304ed6316f6ef1fd7b66b2e546175e5bbf71291fbbd3f65d4249bcf81c605959",
+      "identity": "visual_transcription_unverified"
+    }
+  ],
+  "excluded": [
+    "Promotional collage: not a single product photograph"
+  ],
+  "existingArchive": [
+    "IMG_6421.webp",
+    "IMG_6420.jpeg",
+    "IMG_6422.png",
+    "IMG_6408.webp"
+  ]
+}
