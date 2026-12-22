@@ -32,6 +32,20 @@ PUBLISHED_VISUAL_ALIAS_PINS = {
     "base:kharazmi-calcicare": ("family:kharazmi-calcicare-200", "60b0e1e7d693207c98b17fae23107ed664632bc9f81193f0fee28a6fd77d025d", "package_reference", "/assets/images/published-products/60b0e1e7d693207c98b17fae23107ed664632bc9f81193f0fee28a6fd77d025d.png", None),
 }
 
+def is_atlas_only_published(entry, root):
+    # This package belongs to the Atlas shelf intake, outside the legacy catalog.
+    if entry.get("productKey") != "pack:shelf-mucolin-toliddaru-8-tablet":
+        return False
+    if (entry.get("sha256") != "0c541b14314b5455702a4ea1cc13606917d1065d85918e42dfddd4e1e7180e3d"
+        or entry.get("sourceManifest") != "20261222-owner-mucolin-8-photo.json"
+        or entry.get("visualKind") != "photographic_reference"
+        or entry.get("clinicalApprovalGranted") is not False
+        or entry.get("labelTextVerified") is not False):
+        return False
+    shelf = read(root / "src/data/catalog-review/20261221-shelf-followup.json")
+    return any(r.get("key") == entry["productKey"] and r.get("brand") == "تولید دارو"
+               and r.get("strengthReferenceFa") == "۸ میلی‌گرم" for r in shelf["items"])
+
 def published_visual_aliases(published, canonical_keys):
     aliases = {}
     for key, (target, digest, kind, path, date) in PUBLISHED_VISUAL_ALIAS_PINS.items():
@@ -186,8 +200,10 @@ def build(root=ROOT):
         require(isinstance(path,str) and path.startswith("/assets/images/") and ".." not in path.split("/"),"invalid published path")
         asset=root/"public"/path.lstrip("/")
         require(asset.is_file() and hashlib.sha256(asset.read_bytes()).hexdigest()==digest,"published image bytes mismatch")
-        published[key]=entry
         published_hashes.add(digest)
+        if is_atlas_only_published(entry, root):
+            continue  # Atlas shelf assets are outside legacy coverage denominators.
+        published[key]=entry
         if key.startswith("variant:"):
             variants+=1
         else:
