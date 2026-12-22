@@ -63,7 +63,7 @@ function SleepCover() {
   );
 }
 
-export function MagazineLead({ title, category, onOpen }: { title: string; category: string; onOpen: () => void }) {
+export function MagazineLead({ title, category, slug, onOpen }: { title: string; category: string; slug: string; onOpen: () => void }) {
   return (
     <section className="grid gap-4 rounded-[20px] border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-4 shadow-[var(--mano-shadow-elevated)] md:grid-cols-[1.15fr_1fr] md:p-6" aria-label="مطلب منتخب مجله">
       <div className="flex flex-col items-start justify-center gap-3">
@@ -72,7 +72,7 @@ export function MagazineLead({ title, category, onOpen }: { title: string; categ
         <h2 className="font-display-fa text-xl font-extrabold text-[var(--mano-ink)] sm:text-2xl">{title}</h2>
         <button type="button" onClick={onOpen} className="mano-btn-primary inline-flex items-center gap-2">مطالعه مطلب <ArrowLeft size={18} aria-hidden="true" /></button>
       </div>
-      <div className="min-w-0 overflow-hidden rounded-[20px]"><SleepCover /></div>
+      <div className="min-w-0 overflow-hidden rounded-[20px]">{slug === 'safe-sleep-and-routine' ? <SleepCover /> : <EditorialArt kind="book" />}</div>
     </section>
   );
 }
