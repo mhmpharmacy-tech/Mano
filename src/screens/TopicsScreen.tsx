@@ -29,7 +29,7 @@ export const TopicsScreen: React.FC = () => {
   const visible = useMemo(() => {
     return ALL_ARTICLES.filter((a) => {
       const catOk = selectedCategory === 'همه' || a.categoryFa === selectedCategory;
-      const ageOk = !matchChildAge || childAgeBand === null || a.ageBands.includes(childAgeBand);
+      const ageOk = !matchChildAge || (childAgeBand !== null && a.ageBands.includes(childAgeBand));
       const queryOk =
         !query.trim() ||
         scoreMatch(query, [a.titleFa, a.subtitleFa, a.categoryFa, ...a.keyTakeawaysFa]) > 0;
@@ -50,7 +50,7 @@ export const TopicsScreen: React.FC = () => {
       />
 
       {!query && selectedCategory === 'همه' && !matchChildAge && !savedOnly && spotlight && (
-        <MagazineLead title={spotlight.titleFa} category={spotlight.categoryFa}
+        <MagazineLead slug={spotlight.slug} title={spotlight.titleFa} category={spotlight.categoryFa}
           onOpen={() => navigate({ name: 'topic-detail', slug: spotlight.slug })} />
       )}
       {!query && selectedCategory === 'همه' && !matchChildAge && !savedOnly && spotlight?.keyTakeawaysFa[1] && (
@@ -131,16 +131,14 @@ export const TopicsScreen: React.FC = () => {
         </div>
       </div>
 
-      <p role="status" className="mano-sheet-section text-xs text-[var(--mano-muted)]">{toPersianDigits(visible.length)} مقاله یافت شد.{visible.length === 0 ? ' عبارت جست‌وجو یا دسته را تغییر دهید.' : ''}</p>
-      <div className="grid grid-cols-1 divide-y divide-[var(--mano-hairline)] md:grid-cols-2 md:divide-y-0">
-        {visible.map((article, idx) => (
+      <p role="status" className="mano-sheet-section text-xs text-[var(--mano-muted)]">{toPersianDigits(visible.length)} مقاله یافت شد.{visible.length === 0 ? (matchChildAge && childAgeBand === null ? ' ابتدا سن کودک را در پرونده ثبت کنید.' : ' عبارت جست‌وجو یا دسته را تغییر دهید.') : ''}</p>
+      <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 xl:grid-cols-3">
+        {visible.map((article) => (
           <button
             key={article.slug}
             type="button"
             onClick={() => navigate({ name: 'topic-detail', slug: article.slug })}
-            className={`mano-subrow group flex flex-col justify-between rounded-none p-5 text-right ${
-              idx % 2 === 1 ? 'md:border-s md:border-[var(--mano-hairline)]' : ''
-            } ${idx >= 2 ? 'md:border-t md:border-[var(--mano-hairline)]' : ''}`}
+            className="group flex min-w-0 flex-col justify-between gap-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-right shadow-[var(--mano-shadow-card)] transition-colors hover:border-[var(--mano-primary)] focus-visible:outline-offset-2"
           >
             <div className="space-y-3">
               <EditorialArt kind={article.categoryFa.includes('تغذیه') ? 'food' : article.categoryFa.includes('دارو') ? 'medicine' : 'care'} />
@@ -153,14 +151,17 @@ export const TopicsScreen: React.FC = () => {
                 <Clock className="h-4 w-4 shrink-0" />
                 <span className="tabular-nums">{toPersianDigits(article.readingTimeMin)} دقیقه مطالعه</span>
               </div>
+              <span className="inline-flex rounded-full bg-[var(--mano-surface-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--mano-muted)]">
+                {article.reviewStatus === 'VERIFIED' ? 'بازبینی‌شده' : 'در انتظار بازبینی'}
+              </span>
               <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
                 {article.titleFa}
               </h2>
-              <p className="text-xs leading-5 text-[var(--mano-muted)]">{article.subtitleFa}</p>
+              <p className="line-clamp-3 text-sm leading-6 text-[var(--mano-muted)]">{article.subtitleFa}</p>
             </div>
 
             <div className="mt-4 flex items-center justify-between text-xs font-bold text-[var(--mano-primary)]">
-              <span>{article.ageRelevanceFa}</span>
+              <span>مشاهده مطلب</span>
               <ChevronLeft className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-x-0.5" />
             </div>
           </button>
