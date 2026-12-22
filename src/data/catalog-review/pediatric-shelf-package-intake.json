@@ -541,9 +541,15 @@
       "form": "پودر ساشه",
       "pack": "۳۰ ساشه",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://digionlinepharmacy.com/product/sam-health-4/",
-      "photo": null
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://asamdaroo.com/product/barsam-pharmed-sam-health-30-sachets/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-sam-health-vanilla-30.webp",
+        "sha256": "d2f5f516811639e96065c07ac25225f1795efcbcb68dcc8731de3b8b7041e2f7",
+        "originalSha256": "b77b8e50202f1f62b6b6d138501fe20aebe10aad15a3ef2501afca0d5b690e3a",
+        "rights": "owner_supplied_normalized_reference"
+      },
+      "ingredients": "کلستروم + ال‌لایزین"
     },
     {
       "key": "pack:frice-watermelon-100",
