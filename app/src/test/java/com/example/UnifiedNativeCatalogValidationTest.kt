@@ -84,15 +84,15 @@ class UnifiedNativeCatalogValidationTest {
   val registry=read("catalog-storage-brand-review")
   val groups=listOf(listOf("family:adwikid-alhavi","family:ibukim-hakim","family:ibuprofen-kharazmi","family:ibuprofen-daroupakhsh","family:ibuprofen-pharmachemi-100"),listOf("family:ibuprofen-kharazmi-40","family:ibuprofen-daroupakhsh-40","family:bropain-amin-40"))
   for(keys in groups)for(key in keys){val p=rows.single{it.getString("key")==key};assertEquals(keys,com.example.ui.screens.nativeReportedBrandGroup(p,rows,registry).map{it.getString("key")});assertFalse(p.getBoolean("clinicalApproved"));assertFalse(p.getBoolean("labelVerified"));assertFalse(p.getBoolean("photoApproved"))}
-  for(key in listOf("family:acetagrophen-drops-100","family:acetaminophen-pharmachemi-rectal-125","family:acetaminophen-pharmachemi-rectal-325","family:acetaminophen-daroupakhsh-rectal-325")){val p=rows.single{it.getString("key")==key};assertTrue(com.example.ui.screens.nativeReportedBrandGroup(p,rows,registry).isEmpty())}
+  for(key in listOf("family:acetagrophen-drops-100","family:acetaminophen-pharmachemi-rectal-125","family:acetaminophen-daroupakhsh-rectal-325")){val p=rows.single{it.getString("key")==key};assertTrue(com.example.ui.screens.nativeReportedBrandGroup(p,rows,registry).isEmpty())}
  }
  @Test fun conflictingMemberBlocksEvenStaleRepresentativeGroup(){
   val rows=validatedNativeProductRows(read("unified-product-review"),read("iran-product-evidence"),read("family-care-intake"))
   val registry=read("catalog-storage-brand-review")
   val a="family:acetaminophen-pharmachemi-rectal-325"
   val b="family:acetaminophen-daroupakhsh-rectal-325"
-  registry.getJSONArray("brandGroups").put(JSONObject().put("representativeKey",a).put("keys",org.json.JSONArray(listOf(a,b))))
-  for(key in listOf(a,b))assertTrue(com.example.ui.screens.nativeReportedBrandGroup(rows.single{it.getString("key")==key},rows,registry).isEmpty())
+  assertFalse(rows.any{it.getString("key")==a})
+  assertTrue(com.example.ui.screens.nativeReportedBrandGroup(rows.single{it.getString("key")==b},rows,registry).isEmpty())
  }
  @Test fun missingOrMalformedIdentityRegistryCannotEnableSharedRepresentatives(){
   val rows=validatedNativeProductRows(read("unified-product-review"),read("iran-product-evidence"),read("family-care-intake"))
@@ -134,7 +134,7 @@ class UnifiedNativeCatalogValidationTest {
   assertTrue(card.additionalStrengths.any{it.optString("strength")=="45 mg"})
   val drops=cards.single{it.strengths.any{g->g.members.any{p->p.optString("key")=="family:simethicone-amin"}}}
   assertEquals("دایمتیکون (قطره خوراکی)",drops.title)
-  assertEquals(549,rows.size)
+  assertEquals(548,rows.size)
  }
  @Test fun compactCatalogRetainsEveryVisibleRecordInAllCategories(){
   val scope=read("owner-catalog-scope-v71")
@@ -158,6 +158,6 @@ class UnifiedNativeCatalogValidationTest {
   assertEquals(2,com.example.ui.screens.nativeCompactCatalogEntries(pair,keys+setOf("base:kharazmi-calcicare"),scope).size)
   assertEquals(2,com.example.ui.screens.nativeCompactCatalogEntries(pair.map{if(it.optString("origin")=="base")org.json.JSONObject(it.toString()).put("pack","150 mL") else it},keys,scope).size)
   assertTrue(com.example.ui.screens.nativeCompactCatalogEntries(rows,keys,scope).size<rows.size)
-  assertEquals(549,source.size)
+  assertEquals(548,source.size)
  }
 }

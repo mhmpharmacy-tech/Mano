@@ -251,7 +251,7 @@ class IngredientClinicalReviewTest {
   val family=load("family-care-intake.json")
   val catalog=load("unified-product-review.json")
   val validated=validatedNativeProductRows(catalog,base,family)
-  assertEquals(549,validated.size)
+  assertEquals(548,validated.size)
   val p=validated.single{it.getString("key")=="base:bsk-liposofer"}
   assertTrue(p.getJSONObject("reportedIdentity").isNull("strength"))
   val r=ingredientReviewFor(load("ingredient-clinical-review.json"),p)!!
@@ -270,7 +270,7 @@ class IngredientClinicalReviewTest {
  @Test fun ironForteAndMultiRemainDistinctReviewOnly(){
   val catalog=load("unified-product-review.json")
   val rows=validatedNativeProductRows(catalog,load("iran-product-evidence.json"),load("family-care-intake.json"))
-  assertEquals(549,rows.size)
+  assertEquals(548,rows.size)
   val registry=load("ingredient-clinical-review.json")
   val forte=rows.single{it.getString("key")=="base:kimiakala-lipiferr-forte"}
   val multi=rows.single{it.getString("key")=="family:liposofer-multi"}
@@ -286,7 +286,7 @@ class IngredientClinicalReviewTest {
 
  @Test fun speciesOnlyProbioticAndHoneySyrupRemainReviewOnly(){
   val rows=validatedNativeProductRows(load("unified-product-review.json"),load("iran-product-evidence.json"),load("family-care-intake.json"))
-  assertEquals(549,rows.size)
+  assertEquals(548,rows.size)
   val registry=load("ingredient-clinical-review.json")
   fun p(key:String)=rows.single{it.getString("key")==key}
   assertEquals("supplement-reuteri-unidentified-strain-sachet",ingredientReviewFor(registry,p("base:parsilact-kidiflora"))?.getString("id"))
@@ -297,7 +297,7 @@ class IngredientClinicalReviewTest {
  @Test fun newAntipyreticIdentitiesRemainUnapprovedAndUnlinked(){
    val rows=validatedNativeProductRows(load("unified-product-review.json"),load("iran-product-evidence.json"),load("family-care-intake.json"))
    val registry=load("ingredient-clinical-review.json")
-   val expected=mapOf("acetagrophen-drops-100" to ("100 mg/mL" to "قطره خوراکی"),"ibuprofen-kharazmi-40" to ("40 mg/mL" to "سوسپانسیون خوراکی"),"ibuprofen-daroupakhsh-40" to ("40 mg/mL" to "سوسپانسیون خوراکی"),"bropain-amin-40" to ("40 mg/mL" to "سوسپانسیون خوراکی"),"ibuprofen-pharmachemi-100" to ("100 mg/5 mL" to "سوسپانسیون خوراکی"),"acetaminophen-pharmachemi-rectal-125" to ("125 mg" to "شیاف مقعدی"),"acetaminophen-pharmachemi-rectal-325" to ("325 mg" to "شیاف مقعدی"),"acetaminophen-daroupakhsh-rectal-325" to ("325 mg" to "شیاف مقعدی"))
+   val expected=mapOf("acetagrophen-drops-100" to ("100 mg/mL" to "قطره خوراکی"),"ibuprofen-kharazmi-40" to ("40 mg/mL" to "سوسپانسیون خوراکی"),"ibuprofen-daroupakhsh-40" to ("40 mg/mL" to "سوسپانسیون خوراکی"),"bropain-amin-40" to ("40 mg/mL" to "سوسپانسیون خوراکی"),"ibuprofen-pharmachemi-100" to ("100 mg/5 mL" to "سوسپانسیون خوراکی"),"acetaminophen-pharmachemi-rectal-125" to ("125 mg" to "شیاف مقعدی"),"acetaminophen-daroupakhsh-rectal-325" to ("325 mg" to "شیاف مقعدی"))
    for((id,identity) in expected){
     val p=rows.single{it.getString("key")=="family:"+id}
     assertEquals(identity.first,p.getJSONObject("reportedIdentity").getString("strength"))
@@ -309,11 +309,11 @@ class IngredientClinicalReviewTest {
   @Test fun nativeClinicalGapFiltersSeparateMissingStrengthAndMissingReference(){
   val registry=load("ingredient-clinical-review.json")
   val rows=validatedNativeProductRows(load("unified-product-review.json"),load("iran-product-evidence.json"),load("family-care-intake.json"))
-  assertEquals(549,rows.size)
+  assertEquals(548,rows.size)
   val gaps=nativeClinicalReviewGaps(rows,registry)!!
   val unlinked=gaps.getValue("clinical_unlinked")
   val missing=gaps.getValue("linked_missing_strength")
-  assertEquals(84,unlinked.size)
+  assertEquals(83,unlinked.size)
   assertTrue(unlinked.contains("family:rasip-raha"))
   assertEquals(65,missing.size)
   assertTrue(unlinked.intersect(missing).isEmpty())

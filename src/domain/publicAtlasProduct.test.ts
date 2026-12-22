@@ -190,15 +190,8 @@ test('only the owner-removed Mahhakim 60 mL liquid is hidden; 30 mg capsules rem
   }
 });
 
-test('owner-authorized 325 mg Pharma Chemie illustration does not spill into Daroupakhsh or clinical approval', () => {
-  const key='family:acetaminophen-pharmachemi-rectal-325';
-  const image=atlasProductPhotoState(key);
-  assert.equal(image.kind,'available');
-  if(image.kind!=='available') throw new Error('Expected reconstruction');
-  assert.equal(image.entry.visual.visualKind,'reference_reconstruction');
-  assert.equal(image.entry.visual.clinicalApprovalGranted,false);
-  assert.equal(image.entry.visual.labelTextVerified,false);
-  assert.equal(image.entry.product.reportedIdentity?.strength,'325 mg');
+test('removed 325 mg packages have no public photo', () => {
+  assert.equal(atlasProductPhotoState('family:acetaminophen-pharmachemi-rectal-325').kind,'missing');
   assert.equal(atlasProductPhotoState('family:acetaminophen-daroupakhsh-rectal-325').kind,'missing');
 });
 

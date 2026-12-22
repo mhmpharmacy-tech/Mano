@@ -5,22 +5,22 @@
   "catalogBase": "72d6daaee6d718fa1d185085a97c7165d33efb1f",
   "scope": "Clinical catalog review readiness only. Not a complete product release, clinical sign-off, real-device or privacy audit.",
   "counts": {
-    "catalog": 549,
+    "catalog": 548,
     "ingredientProfiles": 138,
     "ingredientLinked": 326,
     "internationalDossiers": 34,
-    "dossierOnly": 84,
-    "clinicalReferenceCoverage": 410,
+    "dossierOnly": 83,
+    "clinicalReferenceCoverage": 409,
     "outsideIngredientDossierScope": 139,
     "pendingByStatus": {
       "SOURCE_CONFLICT": 3,
       "NEEDS_STRUCTURED_IDENTITY": 50,
-      "NEEDS_FORMULATION_RECONCILIATION": 31
+      "NEEDS_FORMULATION_RECONCILIATION": 30
     },
     "pendingByGroup": {
       "supplement": 57,
       "cough": 15,
-      "medicine": 12
+      "medicine": 11
     },
     "unresolvedIdentity": 20,
     "storageRecords": 59,
@@ -28,9 +28,9 @@
     "storageNoExactRecord": 27,
     "storageComparatorOnly": 11,
     "storagePhysicalPackPending": 3,
-    "priorityQueueUnique": 130,
+    "priorityQueueUnique": 129,
     "priorityByLevel": {
-      "P1_RECONCILE_EVIDENCE": 83,
+      "P1_RECONCILE_EVIDENCE": 82,
       "P0_EXACT_IDENTITY_OR_STORAGE": 47
     },
     "catalogLabelVerified": 0,
@@ -630,17 +630,6 @@
     },
     {
       "productKey": "family:acetaminophen-pharmachemi-rectal-125",
-      "group": "medicine",
-      "reasons": [
-        "NEEDS_FORMULATION_RECONCILIATION"
-      ],
-      "priority": "P1_RECONCILE_EVIDENCE",
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false
-    },
-    {
-      "productKey": "family:acetaminophen-pharmachemi-rectal-325",
       "group": "medicine",
       "reasons": [
         "NEEDS_FORMULATION_RECONCILIATION"

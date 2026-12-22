@@ -3914,20 +3914,6 @@
       "labelTextVerified": false
     },
     {
-      "productKey": "family:acetaminophen-pharmachemi-rectal-325",
-      "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
-      "category": "medicine",
-      "path": "/assets/images/published-products/6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706.webp",
-      "sha256": "6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706",
-      "visualKind": "reference_reconstruction",
-      "sourcePage": null,
-      "sourceManifest": "20261220-pharmachemi-325-owner-approved-reconstruction.json",
-      "publicationAuthorizedOn": "2026-12-20",
-      "clinicalApprovalGranted": false,
-      "labelTextVerified": false,
-      "limitation": "بازسازی از تصویر بستهٔ ۱۲۵ میلی‌گرم همان برند و مشخصات متنی ۳۲۵ میلی‌گرم؛ ظاهر دقیق بستهٔ ۳۲۵ و متن کامل برچسب مستقلاً تأیید نشده است. برای شناسایی قطعی یا تعیین مقدار مصرف استفاده نشود."
-    },
-    {
       "productKey": "family:cephalexin-jaber-250",
       "name": "کفالکس جابر ابن حیان — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
       "category": "medicine",

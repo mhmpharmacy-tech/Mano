@@ -263,11 +263,11 @@
     }
   },
   "counts": {
-    "total": 238,
-    "targeted": 192,
+    "total": 237,
+    "targeted": 191,
     "linkedOnly": 46,
     "byClaim": {
-      "acet": 20,
+      "acet": 19,
       "ibu": 5,
       "abx": 35,
       "mont": 6,
@@ -7938,39 +7938,6 @@
         "active": "استامینوفن",
         "form": "شیاف مقعدی",
         "strength": "125 mg",
-        "pack": "5 عدد",
-        "manufacturer": "فارماشیمی",
-        "authorizationHolder": "فارماشیمی"
-      },
-      "existingProfileIds": [],
-      "existingDossierIds": [
-        "iran_acetaminophen_rectal_review"
-      ],
-      "claimIds": [
-        "acet"
-      ],
-      "reviewStatus": "targeted_claim_screened",
-      "requiredChecks": [
-        "exact local formulation and strength",
-        "indication-specific age and dose/max/duration",
-        "contraindications/interactions",
-        "renal/hepatic adjustment, onset and half-life",
-        "storage, reconstitution, administration",
-        "local off-label status and pharmacist signoff"
-      ],
-      "labelVerified": false,
-      "clinicalApproved": false,
-      "publishAllowed": false,
-      "doseCalculationEligible": false
-    },
-    {
-      "key": "family:acetaminophen-pharmachemi-rectal-325",
-      "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
-      "group": "analgesic",
-      "reportedIdentity": {
-        "active": "استامینوفن",
-        "form": "شیاف مقعدی",
-        "strength": "325 mg",
         "pack": "5 عدد",
         "manufacturer": "فارماشیمی",
         "authorizationHolder": "فارماشیمی"

@@ -336,26 +336,6 @@ for (const p of registry.entries) {
     assert.equal(provenance.generatedOriginalSha256, m.generatedOriginalSha256);
     assert.equal(provenance.normalizedSha256, p.sha256);
     assert.equal(m.normalizedSha256, p.sha256);
-  } else if (p.sourceManifest === '20261220-pharmachemi-325-owner-approved-reconstruction.json') {
-    const m = read('docs/review/catalog-photo-discovery/20261220-pharmachemi-325-owner-approved-reconstruction.json');
-    const e = m.entries.find(e => e.productKey === p.productKey);
-    const c = catalog.items.find(c => c.key === p.productKey);
-    assert.equal(m.publicationAuthorizedBy, 'owner');
-    assert.equal(m.clinicalApprovalGranted, false);
-    assert.equal(m.labelTextVerified, false);
-    assert.equal(m.entries.length, 1);
-    assert(e && c && c.sourceStatus !== 'conflict');
-    assert.equal(e.sha256, p.sha256);
-    assert.equal(e.file, p.sha256 + '.webp');
-    assert.equal(e.exact325PackageArtworkVerified, false);
-    assert.equal(p.visualKind, 'reference_reconstruction');
-    assert.equal(p.labelTextVerified, false);
-    assert.equal(p.sourcePage, null);
-    assert.equal(p.name, c.name); assert.equal(p.category, c.group);
-    assert.equal(createHash('sha256').update(readFileSync(resolve(root, e.original))).digest('hex'), 'fc078f1c08691c3f62a1b6550746bf2cb86741e240df8f726b171fd705147d4c');
-    assert.equal(e.original, 'docs/review/assets/acetaminophen-pharmachemi-rectal-325-reconstruction/generated-original.png');
-    assert.equal(e.provenance, 'docs/review/assets/acetaminophen-pharmachemi-rectal-325-reconstruction/provenance.json');
-    assert.equal(read(e.provenance).derivativeSha256, p.sha256);
   } else if (p.sourceManifest === 'v112-owner-approved-reconstructions.json') {
     const e = v112.entries.find(e => e.productKey === p.productKey);
     const c = catalog.items.find(c => c.key === p.productKey);
