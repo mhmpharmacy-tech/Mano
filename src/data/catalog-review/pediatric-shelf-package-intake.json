@@ -756,6 +756,69 @@
         "originalSha256": "273601f15acb12fe77f9b1311dde2d3c63dc600a2054cb13a6506d14f10b1664",
         "rights": "owner_supplied_normalized_reference"
       }
+    },
+    {
+      "key": "pack:fulica-baby-shampoo-200",
+      "group": "baby_cleanser",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شامپو بچه فولیکا ۲۰۰ میلی‌لیتر",
+      "nameEn": "Fulica Baby Shampoo",
+      "brand": "فولیکا",
+      "form": "شامپو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/fulica-baby-shampoo-200-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-fulica-baby-shampoo-200.webp",
+        "sha256": "796a43a9e4c182987dfbad7f5986ad62da591030304e1a00228e01b3517b5307",
+        "originalSha256": "5e609658ff7e57f87a2eeb8847a3ed152de682e249e5e462da1264e9e04bbe39",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Fulica-Baby-Shampoo-200-ml-شامپو-بچه-فولیکا-۲۰۰-میلی-لیتر.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:babyskin-cradle-cap-foam-200",
+      "group": "baby_cleanser",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شامپو فوم ضد شوره نوزادان بیبی اسکین ۲۰۰ میلی‌لیتر",
+      "nameEn": "Baby Skin Cradle Cap Foam Shampoo for Newborns",
+      "brand": "بیبی اسکین",
+      "form": "فوم شامپو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/cradle-cap-foam-shampoo-for-newborns/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-babyskin-cradle-cap-foam-200.webp",
+        "sha256": "6b3e4c507bc5ce4fcc3904d46fb5a2b714282b67db5779a36521f5b6bce0f0cc",
+        "originalSha256": "4a64f4f306667502ef85303cb274f71bc22b741aa52aaf44632a385426255452",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/1404/11/baby_skin_cradle_cap_foam_shampoo_for_newborns_200_ml_539259.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:mama-baby-hair-body-200",
+      "group": "baby_cleanser",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شامپو سر و بدن نوزاد ماما بیبی ۲۰۰ میلی‌لیتر",
+      "nameEn": "Mama Baby Hair and Body Soft Wash",
+      "brand": "ماما بیبی",
+      "form": "شامپو سر و بدن",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/mama-baby-hair-and-body-soft-wash-200-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-mama-baby-hair-body-200.webp",
+        "sha256": "6be3abf92403672f1cf221f7785f65b175173d9b28a6ba8cc12131ed43adf171",
+        "originalSha256": "0898b16c90ca5429a2cd717dcbbb6aaf9594d4750562e98c2de4940dd2b79bad",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/07/Mama-Baby-Hair-and-Body-Soft-Wash-200-ml.jpg",
+        "rights": "retailer_published_source"
+      }
     }
   ]
 }
