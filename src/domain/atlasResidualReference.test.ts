@@ -159,7 +159,6 @@ test('reviewed alternate images remain separate from selected-product identity',
     'family:flutizox-jaber-mdi-50', 'family:loratadine-tehranchemie-60',
     'family:salbutamol-daroupakhsh-120', 'family:carbomer-sina-gel-10',
     'family:picolaxin-behsa-15',
-    'family:famotidine-shayegan',
   ];
   const {atlasProductPhotoState, findActiveAtlasProduct}=await import('./publicAtlasProduct.ts');
   for(const key of keys){
@@ -224,4 +223,11 @@ test('Exir dextromethorphan 120 mL is labeled for the 60 mL selection',()=>{
   assert.match(photo.visual.limitation??'',/۱۲۰.*۶۰/);
   assert.equal(photo.visual.clinicalApprovalGranted,false);
   assert.equal(atlasResidualReference('family:dextromethorphan-exir-60'),undefined);
+});
+
+test('owner-retired Shayegan famotidine is absent from the active atlas and references',()=>{
+  const key='family:famotidine-shayegan';
+  assert.equal(atlasResidualReference(key),undefined);
+  assert.equal(findPublicAtlasProduct(key),undefined);
+  assert.equal(atlasProductPhotoState(key).kind,'missing');
 });

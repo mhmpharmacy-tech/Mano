@@ -17,8 +17,8 @@ test('private text-first guide preserves exact snapshot and independent review g
  assert.equal(new Set(keys).size, 146);
  const rows = medicineTextGuideScope(ownerCatalogVisibleProducts(unifiedProductReview.items));
  assert.ok(keys.includes('family:tobradex-reza-5')); // Historical review snapshot remains intact.
- assert.equal(rows.length,145);
- assert.deepEqual(new Set(rows.map(p => p.key)), new Set(keys.filter(key => key !== 'family:tobradex-reza-5')));
+ assert.equal(rows.length,144);
+ assert.deepEqual(new Set(rows.map(p => p.key)), new Set(keys.filter(key => key !== 'family:tobradex-reza-5' && key !== 'family:famotidine-shayegan')));
  assert.ok(!rows.some(p => p.key === 'family:tobradex-reza-5'));
  assert.ok(rows.every(p => (p.group === 'medicine' || p.group === 'cough') && !p.clinicalApproved && !p.photoApproved && !p.labelVerified));
  assert.ok(rows.every(p => p === rows.find(q => q.key === p.key)));

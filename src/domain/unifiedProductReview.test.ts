@@ -571,7 +571,8 @@ import {ownerCatalogVisibleProducts} from './unifiedProductReview.ts';
 test('owner catalog scope hides only requested records without modifying source evidence',()=>{
  const visible=ownerCatalogVisibleProducts(d.items);
  assert.equal(d.items.length,550);
- assert.equal(visible.length,536);
+ assert.equal(visible.length,535);
+ assert.ok(!visible.some(p=>p.key==='family:famotidine-shayegan'));
  assert.ok(!visible.some(p=>p.key==='base:nan-al110'));
  assert.ok(visible.some(p=>p.key==='family:nan-expertpro-lf'));
  assert.ok(d.items.some(p=>p.key==='base:nan-al110'));

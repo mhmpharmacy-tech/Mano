@@ -237,7 +237,7 @@ test('owner-visible clinical coverage excludes hidden records without destroying
  const all=unifiedProductReview.items;
  const visible=ownerCatalogVisibleProducts(all);
  assert.equal(all.length,550);
- assert.equal(visible.length,536);
- assert.deepEqual(ownerScopedClinicalCoverage(),{sourceRecords:550,visibleRecords:536,excludedRecords:14,eligible:398,linked:318,pending:80,excludedLinked:9,excludedPending:4});
+ assert.equal(visible.length,535);
+ assert.deepEqual(ownerScopedClinicalCoverage(),{sourceRecords:550,visibleRecords:535,excludedRecords:15,eligible:397,linked:317,pending:80,excludedLinked:10,excludedPending:4});
  assert.equal(all.filter(p=>p.clinicalApproved||p.labelVerified||p.photoApproved).length,0);
 });
