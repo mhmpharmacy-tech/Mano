@@ -437,23 +437,6 @@
       "ownerVisualPublicationScope": "standalone_gallery_only"
     },
     {
-      "productKey": "family:amoxicillin-kowsar",
-      "name": "نماینده تصویری آموکسی‌سیلین پودر سوسپانسیون خوراکی — چند برند",
-      "category": "medicine",
-      "path": "/assets/images/published-products/4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9.webp",
-      "sha256": "4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9",
-      "visualKind": "family_representative",
-      "sourceProductKey": "family:faramox-bd-200",
-      "sourceName": "فاراموکس بی‌دی — آموکسی‌سیلین 200 mg/5 mL (بسته مرجع موجود)",
-      "clinicalApprovalGranted": false,
-      "labelTextVerified": false,
-      "ownerVisualApproved": true,
-      "otherBrandNames": [
-        "آموکسی‌سیلین کوثر 250 mg/5 mL"
-      ],
-      "limitation": "تنها نماینده دیداری شکل پودر سوسپانسیون است. تصویر متعلق به فاراموکس بی‌دی 200 mg/5 mL است؛ بسته و غلظت برند کوثر متفاوت است. از این تصویر برای انتخاب قدرت، دوز یا جایگزینی استفاده نشود."
-    },
-    {
       "productKey": "family:dextromethorphan-exir-60",
       "name": "دکسترومتورفان اکسیر — شربت خوراکی 15 mg/5 mL، 60 میلی‌لیتر",
       "category": "medicine",
