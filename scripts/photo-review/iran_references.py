@@ -88,7 +88,7 @@ def validate_review(report, pins, queue):
                     and key in r["activeKeys"] and len(set(r["activeKeys"])) == len(r["activeKeys"])
                     and set(r["activeKeys"]) == ({key, "family:picodrop-nona-15"}
                         if key == "family:picolaxin-behsa-15" else {key}) and r["productKey"] == key
-                    and all(p["productKey"] == key for p in r["probes"])
+                    and all(p["productKey"] in r["activeKeys"] for p in r["probes"])
                     and not any(k in r for k in ("sourceImage", "sourcePage", "sha256", "file", "pixelSha256")),
                     "excluded historical reference must not supply image bytes")
             continue
