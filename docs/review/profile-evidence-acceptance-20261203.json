@@ -7,7 +7,7 @@
   "totalProfiles": 138,
   "coreSafetyReviewed": 138,
   "coreSafetyPending": 0,
-  "linkedProductsInReviewedProfiles": 327,
+  "linkedProductsInReviewedProfiles": 326,
   "entries": [
     {
       "profileId": "acetaminophen-oral",
@@ -1391,9 +1391,7 @@
     {
       "profileId": "famotidine-oral-suspension",
       "active": "فاموتیدین",
-      "productKeys": [
-        "family:famotidine-shayegan"
-      ],
+      "productKeys": [],
       "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
       "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
       "reviewedOn": "2026-12-03",

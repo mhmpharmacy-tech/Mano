@@ -10,7 +10,6 @@ Uncovered representative records:
 | --- | --- | --- | --- |
 | Medicine | family:acetaminophen-shafa | missing | Exact branded packshot needed |
 | Medicine | family:amoxil-jaber | missing | Exact branded packshot needed |
-| Medicine | family:famotidine-shayegan | missing | Exact branded packshot needed |
 | Medicine | family:coamoxiclav-afachemi-125 | missing | Exact branded packshot needed |
 | Medicine | family:loratadine-nixada-60 | missing | Exact branded packshot needed |
 | Medicine | family:picodrop-nona-15 | missing | Exact branded packshot needed |
