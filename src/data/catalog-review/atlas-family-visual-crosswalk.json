@@ -324,17 +324,6 @@
       ]
     },
     {
-      "targetKey": "family:nystatin-emad",
-      "sourceKey": "family:nystatin-kimazi",
-      "sourcePath": "/assets/images/published-products/1c5e649088f3410cde1f296eac3ebd9b04c15dae8a6887b32f5831418dc41315.webp",
-      "sourceSha256": "1c5e649088f3410cde1f296eac3ebd9b04c15dae8a6887b32f5831418dc41315",
-      "identity": [
-        "نیستاتین",
-        "پودر تهیه سوسپانسیون خوراکی",
-        "100000 iu/ml"
-      ]
-    },
-    {
       "targetKey": "family:saline-ani-spray-065",
       "sourceKey": "family:rhinop-spray-065",
       "sourcePath": "/assets/images/published-products/90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166.webp",
