@@ -18,8 +18,8 @@
     "separateConflictAndSpecialVariantRecords": true
   },
   "counts": {
-    "medicineRecords": 251,
-    "groups": 100,
+    "medicineRecords": 250,
+    "groups": 99,
     "unresolved": 0,
     "multiRecordGroups": 61,
     "multiBrandGroups": 60,
@@ -1153,16 +1153,6 @@
       "strength": "125 mg",
       "records": [
         "family:acetaminophen-pharmachemi-rectal-125"
-      ],
-      "verifiedBrandKeys": [],
-      "representativePhotoKey": null
-    },
-    {
-      "active": "استامینوفن",
-      "form": "شیاف مقعدی",
-      "strength": "325 mg",
-      "records": [
-        "family:acetaminophen-pharmachemi-rectal-325"
       ],
       "verifiedBrandKeys": [],
       "representativePhotoKey": null

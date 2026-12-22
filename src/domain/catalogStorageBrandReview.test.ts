@@ -282,7 +282,7 @@ test('Darou Pakhsh 325 mg rectal storage and adult carton remain exact product r
 
 
 test('unresolved adult carton prevents shared representative on both 325 mg products',()=>{
- for(const id of ['acetaminophen-pharmachemi-rectal-325','acetaminophen-daroupakhsh-rectal-325']){
+ for(const id of ['acetaminophen-daroupakhsh-rectal-325']){
   const p=data.items.find(r=>r.key==='family:'+id)!;assert.deepEqual(reportedBrandGroup(p),[]);
  }
  assert.equal(catalogIdentityConflict('family:acetaminophen-daroupakhsh-rectal-325')?.status,'unresolved');

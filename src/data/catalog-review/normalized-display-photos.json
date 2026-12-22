@@ -7408,24 +7408,6 @@
       "clinicalApprovalGranted": false
     },
     {
-      "sourcePath": "/assets/images/published-products/6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706.webp",
-      "sourceSha256": "6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706",
-      "displayPath": "/assets/images/normalized-display/6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706.webp",
-      "displaySha256": "6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706",
-      "productKeys": [
-        "family:acetaminophen-pharmachemi-rectal-325"
-      ],
-      "width": 1600,
-      "height": 1600,
-      "longSide": 1312,
-      "sourceFlags": [
-        "inspect_nonwhite_edge_or_tight_crop"
-      ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
-    },
-    {
       "sourcePath": "/assets/images/published-products/6926d9313a857e71fdffd4ecf3cbe15ef2a315cc83d2c14272866a381358f174.webp",
       "sourceSha256": "6926d9313a857e71fdffd4ecf3cbe15ef2a315cc83d2c14272866a381358f174",
       "displayPath": "/assets/images/normalized-display/6926d9313a857e71fdffd4ecf3cbe15ef2a315cc83d2c14272866a381358f174.webp",

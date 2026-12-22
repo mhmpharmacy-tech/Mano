@@ -10947,29 +10947,6 @@
       }
     },
     {
-      "id": "acetaminophen-pharmachemi-rectal-325",
-      "category": "medicine",
-      "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
-      "brand": "فارماشیمی",
-      "source": "https://pillix.ir/medicine/med-eopu",
-      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
-      "irc": null,
-      "verifiedLabel": null,
-      "clinicalApproval": null,
-      "stock": "unknown",
-      "photoApproval": null,
-      "photoReference": null,
-      "drugGroup": "analgesic",
-      "reportedIdentity": {
-        "active": "استامینوفن",
-        "form": "شیاف مقعدی",
-        "strength": "325 mg",
-        "pack": "5 عدد",
-        "manufacturer": "فارماشیمی",
-        "authorizationHolder": "فارماشیمی"
-      }
-    },
-    {
       "id": "acetaminophen-daroupakhsh-rectal-325",
       "category": "medicine",
       "name": "استامینوفن داروپخش — استامینوفن شیاف مقعدی 325 mg، 5 عدد",

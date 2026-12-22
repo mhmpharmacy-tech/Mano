@@ -239,7 +239,6 @@ const familyPins: Record<string,string> = {
   "family:dicolic-kharazmi": "family:simethicone-amin",
   "family:dicolic-gut-kharazmi": "family:simethicone-amin",
   "family:salinal-sehat": "family:simethicone-amin",
-  "family:acetaminophen-pharmachemi-rectal-325": "family:acetaminophen-pharmachemi-rectal-125",
   "family:acetaminophen-daroupakhsh-rectal-325": "family:acetaminophen-pharmachemi-rectal-125",
   "family:cephalexin-jaber-125": "family:cephalexin-dana-125",
   "family:cephalexin-jaber-250": "family:cephalexin-dana-125",
