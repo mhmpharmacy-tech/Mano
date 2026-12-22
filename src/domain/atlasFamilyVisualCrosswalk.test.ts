@@ -78,3 +78,13 @@ test('Actolukast granules never display the Loterix brand package', () => {
     assert.notEqual(state.entry.visual.productKey, 'family:loterix-kimazi-4-gran');
   }
 });
+
+test('Emad nystatin never displays the Kimazi brand package', () => {
+  const key = 'family:nystatin-emad';
+  assert.ok(!crosswalk.entries.some(row => row.targetKey === key && row.sourceKey === 'family:nystatin-kimazi'));
+  const state = atlasProductPhotoState(key);
+  if (state.kind === 'available') {
+    assert.notEqual(state.entry.visual.sourceProductKey, 'family:nystatin-kimazi');
+    assert.notEqual(state.entry.visual.productKey, 'family:nystatin-kimazi');
+  }
+});
