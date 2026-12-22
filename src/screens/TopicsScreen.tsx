@@ -71,14 +71,14 @@ export const TopicsScreen: React.FC = () => {
       <div className="mano-sheet-section space-y-2"><MagazineGuide /></div>
 
       <div className="mano-sheet-section mano-sheet-band-warm flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
+        <div role="group" aria-label="دسته‌بندی مطالب" className="flex w-full gap-2 overflow-x-auto px-1 py-2">
           {categories.map((cat) => (
             <button
               key={cat}
               type="button"
               aria-pressed={selectedCategory === cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold transition-colors ${
+              className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-sm font-bold transition-colors ${
                 selectedCategory === cat
                   ? 'border-[var(--mano-gold)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)] hover:border-[var(--mano-primary-border)]'
@@ -90,14 +90,14 @@ export const TopicsScreen: React.FC = () => {
         </div>
 
         <div className="relative w-full sm:w-64">
-          <Search className="pointer-events-none absolute right-3 top-4 h-4 w-4 text-[var(--mano-muted)]" />
+          <Search className="pointer-events-none absolute start-3 top-4 h-4 w-4 text-[var(--mano-muted)]" />
           <input
             type="search"
             aria-label="جست‌وجو در کتابخانه مقالات"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="جست‌وجو در مقالات..."
-            className="mano-input pr-9 pl-3 text-xs"
+            className="mano-input pe-3 ps-9 text-sm"
           />
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -132,6 +132,14 @@ export const TopicsScreen: React.FC = () => {
       </div>
 
       <p role="status" className="mano-sheet-section text-xs text-[var(--mano-muted)]">{toPersianDigits(visible.length)} مقاله یافت شد.{visible.length === 0 ? (matchChildAge && childAgeBand === null ? ' ابتدا سن کودک را در پرونده ثبت کنید.' : ' عبارت جست‌وجو یا دسته را تغییر دهید.') : ''}</p>
+      {visible.length === 0 && (
+        <div className="space-y-3 p-4">
+          <p className="text-sm text-[var(--mano-muted)]">مطلبی با این انتخاب‌ها پیدا نشد.</p>
+          <button type="button" className="mano-btn-outline" onClick={() => {
+            setQuery(''); setSelectedCategory('همه'); setMatchChildAge(false); setSavedOnly(false);
+          }}>پاک کردن فیلترها</button>
+        </div>
+      )}
       <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 xl:grid-cols-3">
         {visible.map((article) => (
           <button
@@ -142,7 +150,7 @@ export const TopicsScreen: React.FC = () => {
           >
             <div className="space-y-3">
               <EditorialArt kind={article.categoryFa.includes('تغذیه') ? 'food' : article.categoryFa.includes('دارو') ? 'medicine' : 'care'} />
-              <div className="flex items-center gap-2 text-xs text-[var(--mano-muted)]">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--mano-muted)]">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--mano-gold-soft)] text-[var(--mano-gold)]">
                   <BookOpen className="h-4 w-4 shrink-0" />
                 </span>
