@@ -94,13 +94,12 @@ test('each Pulmicort concentration uses only its own clearly labeled regional de
   assert.equal(atlasResidualReference(keys[0]),undefined);
 });
 
-test('retired Darou Pakhsh packages are absent from the active atlas', async () => {
-  const {findActiveAtlasProduct}=await import('./publicAtlasProduct.ts');
-  for(const key of ['family:acetaminophen-daroupakhsh-rectal-325','family:salbutamol-daroupakhsh-120']){
-    assert.equal(findActiveAtlasProduct(key),undefined);
-    assert.equal(atlasResidualReference(key),undefined);
-    assert.equal(atlasProductPhotoState(key).kind,'missing');
-  }
+test('owner-retired Darou Pakhsh 325 is not publicly identifiable', async()=>{
+  const key='family:acetaminophen-daroupakhsh-rectal-325';
+  assert.equal(atlasResidualReference(key),undefined);
+  assert.equal(atlasProductPhotoState(key).kind,'missing');
+  const {findLensLabelCandidates}=await import('./publicAtlasProduct.ts');
+  assert.ok(!findLensLabelCandidates('استامینوفن داروپخش').candidates.some(x=>x.product.key===key));
 });
 
 test('Kosar 250 uses its own owner-supplied photo',()=>{

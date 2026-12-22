@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "scope": "owner_package_visual_only",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "entries": [
+    {
+      "key": "pack:owner-photo-betadine-soothing-relief",
+      "name": "بتادین سوذینگ ریلیف آلرژی چشم (Betadine Soothing Relief Eye Allergy) — ۱۰ میلی‌لیتر",
+      "company": "Mundipharma",
+      "group": "medicine",
+      "identity": {
+        "active": "اکتوئین",
+        "form": "قطره چشمی",
+        "strength": "2%",
+        "pack": "۱۰ میلی‌لیتر"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6686.jpeg",
+      "sourceSha256": "8c1124901ee1f50b674be88096d3f12e25cc659fe4b0846ec1580ca0bb5a3ae5",
+      "path": "/assets/images/regional-pack-references/70235b5ea07fa7d7dcf2db929b1b64fcf90c35fbbba81cf42573ee3af7c3e792.webp",
+      "sha256": "70235b5ea07fa7d7dcf2db929b1b64fcf90c35fbbba81cf42573ee3af7c3e792",
+      "referenceUrl": "https://kimiara.com/wp-content/uploads/2024/01/Kimiara-product-list.pdf#page=13",
+      "origin": "owner_supplied_photograph",
+      "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر مرجع شناسایی ظاهری بسته است. متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-photo-natrisalt",
+      "name": "ناتریسالت (Natrisalt) — ۵ گرم",
+      "company": "سینا دارو",
+      "group": "medicine",
+      "identity": {
+        "active": "سدیم کلراید",
+        "form": "پماد استریل چشمی",
+        "strength": "5%",
+        "pack": "۵ گرم"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6685.jpeg",
+      "sourceSha256": "726c2fcf11dbcc7855911f66cf3514095a5c747a0e9c3ad2f735c2aa7673217c",
+      "path": "/assets/images/regional-pack-references/bfa5c0a9a209a828793ce2a6ec9acafa41d7ff89fce6d55bdbf947d459d699bd.webp",
+      "sha256": "bfa5c0a9a209a828793ce2a6ec9acafa41d7ff89fce6d55bdbf947d459d699bd",
+      "referenceUrl": "https://pillix.ir/medicine/med-un63",
+      "origin": "owner_supplied_photograph",
+      "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر مرجع شناسایی ظاهری بسته است. متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-photo-viroliz",
+      "name": "ویرولیز (Virolyse) — ۳ گرم",
+      "company": "سینا دارو",
+      "group": "medicine",
+      "identity": {
+        "active": "آسیکلوویر",
+        "form": "پماد چشمی",
+        "strength": "3%",
+        "pack": "۳ گرم"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6684.jpeg",
+      "sourceSha256": "f1eb7d6e80250b105c19fbb274737c9847fdc556de6e085a214385586adf1bde",
+      "path": "/assets/images/regional-pack-references/645d4e538afbd57809e9b3353f8c814b5450cd13c6909e1dcf6fdbac3fbd5d06.webp",
+      "sha256": "645d4e538afbd57809e9b3353f8c814b5450cd13c6909e1dcf6fdbac3fbd5d06",
+      "referenceUrl": "https://pillix.ir/medicine/med-iht0",
+      "origin": "owner_supplied_photograph",
+      "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر مرجع شناسایی ظاهری بسته است. متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-photo-lubratex",
+      "name": "لوبراتکس (Lubratex) — ۳٫۵ گرم",
+      "company": "سینا دارو",
+      "group": "medicine",
+      "identity": {
+        "active": "پماد ساده چشمی",
+        "form": "پماد چشمی",
+        "strength": null,
+        "pack": "۳٫۵ گرم"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6683.jpeg",
+      "sourceSha256": "5b8dc4741de67909a9cb4c2ebf57cc092e620f029c2d40a058f1ead3348dc97b",
+      "path": "/assets/images/regional-pack-references/8f161d593d91cfa209b8c32f58c3ff9a11230c85859503c86ba8f5f26472c964.webp",
+      "sha256": "8f161d593d91cfa209b8c32f58c3ff9a11230c85859503c86ba8f5f26472c964",
+      "referenceUrl": "https://pillix.ir/medicine/med-c5ql",
+      "origin": "owner_supplied_photograph",
+      "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر مرجع شناسایی ظاهری بسته است. متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-photo-mulvit",
+      "name": "مول‌ویت (Mulvit) — ۲۰۰ میلی‌لیتر",
+      "company": "خوارزمی",
+      "group": "supplement",
+      "identity": {
+        "active": "مولتی‌ویتامین، مینرال و ال‌لایزین",
+        "form": "شربت",
+        "strength": null,
+        "pack": "۲۰۰ میلی‌لیتر"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6676.jpeg",
+      "sourceSha256": "e9fd152578a00281f965d3c82f476e425ac3250bd7360d426e657e0d45928f54",
+      "path": "/assets/images/regional-pack-references/9dc44f553e786226bdba43c96a92de884e8479331022aa8ccb41e11c4e332ae7.webp",
+      "sha256": "9dc44f553e786226bdba43c96a92de884e8479331022aa8ccb41e11c4e332ae7",
+      "referenceUrl": "https://mer30daru.com/product/432612/kharazmi-mulvit-syrup-200ml/",
+      "origin": "owner_supplied_photograph",
+      "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر مرجع شناسایی ظاهری بسته است. متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-photo-apovital-kids",
+      "name": "مولتی‌ویتامین کودکان آپوویتال (ApoVital Multivitamin Saft für Kids) — ۲۰۰ میلی‌لیتر",
+      "company": "ApoVital",
+      "group": "supplement",
+      "identity": {
+        "active": "مولتی‌ویتامین",
+        "form": "شربت",
+        "strength": null,
+        "pack": "۲۰۰ میلی‌لیتر"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6675.jpeg",
+      "sourceSha256": "df5f2181e1269ec822e834f86cdb1565682d73b66f1e7c6a010df900db54508d",
+      "path": "/assets/images/regional-pack-references/5646bd09e41f09d9f9720a08f980edaa7c46b9446904b98191c2616fd6af3839.webp",
+      "sha256": "5646bd09e41f09d9f9720a08f980edaa7c46b9446904b98191c2616fd6af3839",
+      "referenceUrl": "https://asamdaroo.com/product/apovital-multivitamin-syrup-for-kids-200-ml/",
+      "origin": "owner_supplied_photograph",
+      "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر مرجع شناسایی ظاهری بسته است. متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
+    }
+  ]
+}

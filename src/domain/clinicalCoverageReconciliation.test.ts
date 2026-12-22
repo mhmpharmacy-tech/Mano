@@ -237,9 +237,7 @@ test('owner-visible clinical coverage excludes hidden records without destroying
  const all=unifiedProductReview.items;
  const visible=ownerCatalogVisibleProducts(all);
  assert.equal(all.length,550);
- assert.equal(visible.length,530);
- const removedKeys=['family:acetaminophen-daroupakhsh-rectal-325','family:salbutamol-daroupakhsh-120'];
- const removedLinked=all.filter(p=>removedKeys.includes(p.key)&&ingredientReviewFor(p)!==null).length;
- assert.deepEqual(ownerScopedClinicalCoverage(),{sourceRecords:550,visibleRecords:530,excludedRecords:20,eligible:392,linked:314-removedLinked,pending:78+removedLinked,excludedLinked:13+removedLinked,excludedPending:6-removedLinked});
+ assert.equal(visible.length,528);
+ assert.deepEqual(ownerScopedClinicalCoverage(),{sourceRecords:550,visibleRecords:528,excludedRecords:22,eligible:390,linked:311,pending:79,excludedLinked:16,excludedPending:5});
  assert.equal(all.filter(p=>p.clinicalApproved||p.labelVerified||p.photoApproved).length,0);
 });

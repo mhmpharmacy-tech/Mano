@@ -276,11 +276,11 @@
       "sourceArchive": "docs/review/packshots/20261220-owner-authorized-residual-photos/folimax-30.webp",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
-      "ownerVisualApproved": false,
+      "ownerVisualApproved": true,
       "displayScope": "general_reference",
       "ownerGeneralGalleryAuthorized": true,
       "limitation": "مرجع عمومی؛ روی بسته کاربرد پیش از بارداری، بارداری و شیردهی ذکر شده است. کاربرد و غلظت برای کودک تأیید نشده؛ این تصویر توصیه مصرف نیست.",
-      "visualApprovalBasis": "owner_reuse_attested_ai_visual_review",
+      "visualApprovalBasis": "owner_visual_attestation_2026-12-22",
       "sourcePage": "https://darunex.com/product/folimax-alton-folic-acid-drops/"
     },
     {
@@ -295,10 +295,10 @@
       "sourceArchive": "docs/review/packshots/20261220-owner-authorized-residual-photos/feroglobin-plus-200.webp",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
-      "ownerVisualApproved": false,
+      "ownerVisualApproved": true,
       "displayScope": "general_reference",
       "ownerGeneralGalleryAuthorized": true,
-      "visualApprovalBasis": "owner_reuse_attested_ai_visual_review",
+      "visualApprovalBasis": "owner_visual_attestation_2026-12-22",
       "limitation": "مرجع عمومی؛ مناسب بودن برای کودک تأیید نشده و مرجع سازنده بریتانیا آن را برای کودکان مناسب نمی‌داند. بدون توصیه دوز یا مصرف.",
       "sourcePage": "https://genesabz.com/product/956/vitabiotics-ferroglobin-plus"
     },

@@ -1,3 +1,7 @@
+import ownerEyeSupplement from '../data/catalog-review/20261222-owner-eye-supplement-packs.json';
+import ownerEye from '../data/catalog-review/20261222-owner-eye-packages.json';
+import ownerEyePacks from '../data/catalog-review/20261222-owner-eye-packs.json';
+import ownerBiliStop from '../data/catalog-review/20261222-owner-bili-stop-15.json';
 import ownerFlixotide from '../data/catalog-review/20261222-owner-flixotide-50.json';
 import { correctedPackageVisualFor } from './correctedPackageVisuals.ts';
 import shelfFollowup from '../data/catalog-review/20261221-shelf-followup.json';
@@ -103,6 +107,60 @@ if (ownerFlixotide.schemaVersion === 1 && ownerFlixotide.ownerVisualApproved &&
     clinicalApprovalGranted:false, labelTextVerified:false, limitation:ownerFlixotide.limitation}});
 }
 
+// Owner-supplied ophthalmic packaging, for visual identification only.
+if (ownerEye.schemaVersion === 1 && ownerEye.scope === 'owner_package_visual_only' &&
+    ownerEye.clinicalApprovalGranted === false) {
+  for (const row of ownerEye.entries) {
+    if (!row.visualReviewed || row.clinicalApprovalGranted !== false || row.labelTextVerified !== false ||
+        row.iranianRetailPackVerified !== false || !/^pack:owner-eye-[a-z0-9-]+$/.test(row.key) ||
+        !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp' ||
+        products.has(row.key) || excluded.has(row.key) || retiredFromPublicAtlas.has(row.key)) continue;
+    products.set(row.key, {key:row.key, name:row.name, group:'medicine', company:row.company,
+      sourceStatus:row.origin, packageIdentificationOnly:true, reportedIdentity:row.identity});
+    photos.set(row.key, {representative:false, visual:{productKey:row.key, name:row.name,
+      path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
+      regionalPhotographicReference:true, clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:row.limitation}});
+  }
+}
+
+// Ophthalmic package photographs, for visual identification only.
+if (ownerEye.schemaVersion === 1 && ownerEye.scope === 'ophthalmic_package_visual_only' &&
+    ownerEye.clinicalApprovalGranted === false) {
+  for (const row of ownerEye.entries) {
+    if (!row.visualReviewed || row.clinicalApprovalGranted !== false || row.labelTextVerified !== false ||
+        row.iranianRetailPackVerified !== false || !/^pack:owner-eye-[a-z0-9-]+$/.test(row.key) ||
+        !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp' ||
+        products.has(row.key) || excluded.has(row.key) || retiredFromPublicAtlas.has(row.key)) continue;
+    products.set(row.key, {key:row.key, name:row.name, group:'medicine', company:row.company,
+      sourceStatus:row.origin, packageIdentificationOnly:true, reportedIdentity:row.identity});
+    photos.set(row.key, {representative:false, visual:{productKey:row.key, name:row.name,
+      path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
+      regionalPhotographicReference:true, clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:row.limitation}});
+  }
+}
+
+// Owner-supplied photographs for visual package identification only.
+if (ownerEyeSupplement.schemaVersion === 1 && ownerEyeSupplement.scope === 'owner_package_visual_only' &&
+    ownerEyeSupplement.clinicalApprovalGranted === false && ownerEyeSupplement.labelTextVerified === false) {
+  for (const row of ownerEyeSupplement.entries) {
+    if (!row.visualReviewed || row.clinicalApprovalGranted !== false || row.labelTextVerified !== false ||
+        row.iranianRetailPackVerified !== false || !/^pack:owner-photo-[a-z0-9-]+$/.test(row.key) ||
+        !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp' ||
+        products.has(row.key) || excluded.has(row.key) || retiredFromPublicAtlas.has(row.key)) continue;
+    products.set(row.key, {key:row.key, name:row.name, group:row.group, company:row.company,
+      sourceStatus:row.origin, packageIdentificationOnly:true, reportedIdentity:row.identity});
+    photos.set(row.key, {representative:false, visual:{productKey:row.key, name:row.name,
+      path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
+      regionalPhotographicReference:true, clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:row.limitation}});
+  }
+}
+
 // Retail product photographs are retained as identification references only.
 if (shelfFollowup.schemaVersion === 1 && shelfFollowup.scope === 'package_identification_only' &&
     shelfFollowup.clinicalApprovalGranted === false && shelfFollowup.labelTextVerified === false &&
@@ -146,6 +204,24 @@ if (shelfReconstructions.schemaVersion === 1 && shelfReconstructions.scope === '
   }
 }
 
+// Owner-supplied eye-drop packages are visual identification references only.
+if (ownerEyePacks.schemaVersion === 1 && ownerEyePacks.scope === 'package_identification_only' &&
+    ownerEyePacks.clinicalApprovalGranted === false && ownerEyePacks.labelTextVerified === false) {
+  for (const row of ownerEyePacks.entries) {
+    if (products.has(row.key) || excluded.has(row.key) || retiredFromPublicAtlas.has(row.key) ||
+        !/^pack:owner-(ortelag|sinalone)(-[a-z0-9]+)*$/.test(row.key) ||
+        !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp' ||
+        row.ownerVisualApproved !== true || row.clinicalApprovalGranted !== false ||
+        row.labelTextVerified !== false) continue;
+    products.set(row.key, {key:row.key, name:row.name, company:row.company, group:'medicine',
+      sourceStatus:'owner_supplied_image', packageIdentificationOnly:true, reportedIdentity:row.identity});
+    photos.set(row.key, {representative:false, visual:{productKey:row.key, name:row.name,
+      category:'medicine', path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
+      clinicalApprovalGranted:false, labelTextVerified:false, limitation:row.limitation}});
+  }
+}
+
 const directKeys = new Set(published.entries.map(v=>v.productKey));
 // Mirrors the reviewed, explicit brand-alias allowlist in build-complete-image-queue.py.
 // Never infer an image from a similar product name or strength.
@@ -182,8 +258,6 @@ const familyPins: Record<string,string> = {
   "family:ondansetron-daroupakhsh": "family:ondansetron-exir",
   "family:pulmicort-cobel-neb-025": "family:pulmicort-cobel-neb-05",
   "family:loratadine-nixada-60": "family:loratadine-tehranchemie-60",
-  "family:salbutamol-kharazmi-120": "family:salbutamol-daroupakhsh-120",
-  "family:salbutamol-emad-120": "family:salbutamol-daroupakhsh-120",
   "family:flixotide-armad-mdi-125": "family:flutizox-jaber-mdi-50"
 };
 for (const visual of published.entries as Visual[]) {
@@ -271,6 +345,20 @@ for (const key of ['family:nystatin-emad', 'base:alhavi-vitokid', 'pack:velotyl-
   if (!product || !visual) continue;
   photos.set(key, {representative:false, visual:{...visual, category:product.group,
     limitation:'عکس مرجع بسته؛ متن برچسب و مصرف بالینی مستقلاً تأیید نشده است.'}});
+}
+
+// Prefer the explicitly approved photo for this exact 15 mL package.
+const biliProduct = products.get(ownerBiliStop.productKey);
+if (ownerBiliStop.schemaVersion === 1 && ownerBiliStop.ownerVisualApproved &&
+    ownerBiliStop.clinicalApprovalGranted === false && ownerBiliStop.labelTextVerified === false &&
+    biliProduct?.reportedIdentity?.pack === '۱۵ میلی‌لیتر' &&
+    ownerBiliStop.path === '/assets/images/products/mano-intake-shelf-bili-stop-jahan-15-owner.webp' &&
+    /^[a-f0-9]{64}$/.test(ownerBiliStop.sha256)) {
+  photos.set(ownerBiliStop.productKey, {representative:false, visual:{
+    productKey:ownerBiliStop.productKey, name:ownerBiliStop.name, path:ownerBiliStop.path,
+    sha256:ownerBiliStop.sha256, category:biliProduct.group, visualKind:'photographic_reference',
+    clinicalApprovalGranted:false, labelTextVerified:false, limitation:ownerBiliStop.limitation,
+  }});
 }
 
 export function findPublicAtlasProduct(key: string) {

@@ -63,11 +63,11 @@ test('text-only active products support direct detail and consultation without c
   assert.equal(findActiveAtlasProduct('family:tamavir-60-75')?.reportedIdentity?.strength,'60 mg/5 mL');
 });
 
-test('retired Darou Pakhsh packages cannot display alternate packs', () => {
-  for (const key of ['family:acetaminophen-daroupakhsh-rectal-325','family:salbutamol-daroupakhsh-120']) {
-    assert.equal(findActiveAtlasProduct(key),undefined);
-    assert.equal(findPublicAtlasProduct(key),undefined);
-    assert.deepEqual(atlasProductPhotoState(key),{kind:'missing'});
+test('owner-retired packages cannot be found or shown in the public atlas', () => {
+  for (const key of ['family:acetaminophen-daroupakhsh-rectal-325','family:salbutamol-daroupakhsh-120','family:picodrop-nona-15','family:oseltamivir-mahhakim-60']) {
+    assert.equal(findActiveAtlasProduct(key), undefined, key);
+    assert.equal(findPublicAtlasProduct(key), undefined, key);
+    assert.equal(atlasProductPhotoState(key).kind, 'missing', key);
   }
   for (const key of ['family:pulmicort-cobel-neb-05', 'family:cephalexin-loghman-250', 'family:cephalexin-kowsar-250', 'family:coamoxiclav-tehranchemie-125', 'base:kharazmi-adsol']) {
     assert.equal(atlasProductPhotoState(key).kind, 'available', key);
@@ -175,7 +175,7 @@ test('Persian Feroglobin Plus brand spelling finds only that catalog record',()=
 
 test('only the owner-removed Mahhakim 60 mL liquid is hidden; 30 mg capsules remain',()=>{
   const key='family:oseltamivir-mahhakim-60';
-  assert.ok(!ownerCatalogScope.excludedKeys.includes(key));
+  assert.ok(ownerCatalogScope.excludedKeys.includes(key));
   assert.equal(unifiedCatalog.items.find(product=>product.key===key)?.reportedIdentity?.strength,'30 mg/5 mL');
   assert.equal(findActiveAtlasProduct(key),undefined);
   assert.equal(findPublicAtlasProduct(key),undefined);
