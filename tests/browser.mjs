@@ -1283,9 +1283,10 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     await page.route(matchesDerivative, failDerivative);
     try {
       await openRoute(page,'product-atlas/'+encodeURIComponent('base:supramil-2'),'atlas-product-detail');
-      // The derivative can fail and replace the link while Playwright is scrolling.
-      // Scroll the stable detail container before checking the recovered source.
-      await detail.scrollIntoViewIfNeeded();
+      // Force the lazy detail image to load without scrolling a transient link.
+      await detail.locator('img').evaluateAll(images => {
+        for (const image of images) image.loading = 'eager';
+      });
       await page.waitForFunction(src => {
         const image = document.querySelector('img[src="'+src+'"]');
         return image?.complete && image.naturalWidth > 0;
