@@ -16,9 +16,9 @@
         841,
         941
       ],
-      "ownerVisualApproval": true,
+      "ownerVisualApproval": false,
       "clinicalApproval": false,
-      "notes": "Owner-authorized visual publication after image and checksum review. Clinical label and third-party rights remain independently unverified."
+      "notes": "Public retailer reference; independent rights and clinical label verification pending."
     },
     {
       "key": "pack:baby-first-eczema-urea-3-100",
@@ -35,9 +35,9 @@
         651,
         939
       ],
-      "ownerVisualApproval": true,
+      "ownerVisualApproval": false,
       "clinicalApproval": false,
-      "notes": "Owner-authorized visual publication after image and checksum review. Clinical label and third-party rights remain independently unverified."
+      "notes": "Public retailer reference; independent rights and clinical label verification pending."
     },
     {
       "key": "pack:goldaru-golgripe-120",
@@ -54,9 +54,9 @@
         694,
         940
       ],
-      "ownerVisualApproval": true,
+      "ownerVisualApproval": false,
       "clinicalApproval": false,
-      "notes": "Owner-authorized visual publication after image and checksum review. Clinical label and third-party rights remain independently unverified."
+      "notes": "Public retailer reference; independent rights and clinical label verification pending."
     },
     {
       "key": "pack:nela-lice-stop-spray",
@@ -73,9 +73,9 @@
         446,
         599
       ],
-      "ownerVisualApproval": true,
+      "ownerVisualApproval": false,
       "clinicalApproval": false,
-      "notes": "Owner-authorized visual publication after image and checksum review. Clinical label and third-party rights remain independently unverified."
+      "notes": "Public retailer reference; independent rights and clinical label verification pending."
     }
   ]
 }
