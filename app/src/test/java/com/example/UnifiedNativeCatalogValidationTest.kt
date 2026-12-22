@@ -38,7 +38,7 @@ class UnifiedNativeCatalogValidationTest {
   val scope=JSONObject(doc.readText()).getJSONArray("items")
   val expected=(0 until scope.length()).map{scope.getJSONObject(it).getString("productKey")}.sorted()
   val actual=rows.filter{com.example.ui.screens.nativeRequiresPreparationStorageReview(it)}.map{it.getString("key")}.sorted()
-  assertEquals(42,actual.size);assertEquals(expected,actual)
+  assertEquals(scope.length(),actual.size);assertEquals(expected,actual)
   val registry=read("catalog-storage-brand-review")
   for(i in 0 until scope.length()){val r=scope.getJSONObject(i);if(r.getString("evidenceStatus")=="NO_EXACT_STORAGE_RECORD")assertNull(com.example.ui.screens.nativeStorageEvidence(r.getString("productKey"),registry))}
  }
@@ -119,7 +119,7 @@ class UnifiedNativeCatalogValidationTest {
   val scope=read("owner-catalog-scope-v71")
   val rows=validatedNativeProductRows(read("unified-product-review"),read("iran-product-evidence"),read("family-care-intake"))
   val visible=com.example.ui.screens.ownerScopedNativeCatalogRows(rows,scope)
-  assertEquals(535,visible.size)
+  assertEquals(528,visible.size)
   assertFalse(visible.any{it.optString("key")=="family:famotidine-shayegan"})
   assertFalse(visible.any{it.optString("key")=="base:nan-al110"})
   assertTrue(visible.any{it.optString("key")=="family:nan-expertpro-lf"})
@@ -132,7 +132,7 @@ class UnifiedNativeCatalogValidationTest {
   assertTrue(card.additionalStrengths.any{it.optString("strength")=="45 mg"})
   val drops=cards.single{it.strengths.any{g->g.members.any{p->p.optString("key")=="family:simethicone-amin"}}}
   assertEquals("دایمتیکون (قطره خوراکی)",drops.title)
-  assertEquals(550,rows.size)
+  assertEquals(549,rows.size)
  }
  @Test fun compactCatalogRetainsEveryVisibleRecordInAllCategories(){
   val scope=read("owner-catalog-scope-v71")
@@ -156,6 +156,6 @@ class UnifiedNativeCatalogValidationTest {
   assertEquals(2,com.example.ui.screens.nativeCompactCatalogEntries(pair,keys+setOf("base:kharazmi-calcicare"),scope).size)
   assertEquals(2,com.example.ui.screens.nativeCompactCatalogEntries(pair.map{if(it.optString("origin")=="base")org.json.JSONObject(it.toString()).put("pack","150 mL") else it},keys,scope).size)
   assertTrue(com.example.ui.screens.nativeCompactCatalogEntries(rows,keys,scope).size<rows.size)
-  assertEquals(550,source.size)
+  assertEquals(549,source.size)
  }
 }

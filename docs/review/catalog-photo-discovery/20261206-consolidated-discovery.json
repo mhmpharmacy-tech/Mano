@@ -9270,20 +9270,7 @@
         "پودر تهیه سوسپانسیون خوراکی",
         "40 mg/5 mL"
       ],
-      "attempts": [
-        {
-          "productKey": "family:famotidine-shayegan",
-          "page": "https://pillix.ir/medicine/med-eq9s",
-          "provenance": {
-            "artifactId": 15983110529,
-            "archiveSha256": "9bb0c1e67499f2b7d69135bd14f9c9dea5df9a13db9837f9bd416db4821f2527",
-            "runId": 47637705970,
-            "offset": 160
-          },
-          "errorType": null,
-          "httpStatus": null
-        }
-      ],
+      "attempts": [],
       "candidates": []
     },
     {
