@@ -10,7 +10,6 @@ const digest = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex
 test('December shelf batch binds distinct photographed packages and retains clinical gates', () => {
   for (const [key, pack] of [
     ['pack:shelf-adkim-hakim-15', '۱۵ میلی‌لیتر'],
-    ['pack:shelf-baby-first-urea-3-100', '۱۰۰ میلی‌لیتر'],
     ['pack:shelf-baby-first-urea-6-100', '۱۰۰ میلی‌لیتر'],
     ['pack:shelf-jute-baby-nappy-70', '۷۰ میلی‌لیتر'],
   ]) {

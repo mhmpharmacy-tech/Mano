@@ -294,28 +294,6 @@
       "strengthReferenceFa": "۱۵۰۰ و ۴۰۰ واحد در میلی‌لیتر"
     },
     {
-      "key": "pack:shelf-baby-first-urea-3-100",
-      "group": "skin_care",
-      "subcategory": "other",
-      "nameFa": "کرم اگزمای کودک بیبی فرست اوره ۳٪",
-      "nameEn": "Baby First Baby Eczema Relief Urea 3%",
-      "brand": "بیبی فرست",
-      "form": "کرم موضعی",
-      "pack": "۱۰۰ میلی‌لیتر",
-      "ingredients": null,
-      "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://darumika.com/product/%DA%A9%D8%B1%D9%85-%D9%86%D8%B1%D9%85-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%A9%D9%88%D8%AF%DA%A9-3-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%A7%D9%88%D8%B1%D9%87-%D8%A7%D9%88%D8%B3%D8%B1%DB%8C%D9%86-%D8%A8%DB%8C/",
-      "photo": {
-        "path": "/assets/images/products/mano-intake-shelf-baby-first-urea-3-100.webp",
-        "sha256": "2c8e1be46f71c419598c6dd01367c93f1423ccd54d32517aa8fe73f201e7ac4d",
-        "originalSha256": "d462fcb1775ec7e1cbab00e812065ca7d93b7b065b7d9393611f4982e4372fe0",
-        "sourceImageUrl": "https://darumika.com/wp-content/uploads/2024/07/15571528919202432411-1.webp",
-        "rights": "retailer_published_source"
-      },
-      "strengthReferenceFa": "اوره ۳٪"
-    },
-    {
       "key": "pack:shelf-baby-first-urea-6-100",
       "group": "skin_care",
       "subcategory": "other",
@@ -536,20 +514,6 @@
       "originalSha256": "12c74bec8dec1a2ab5ed1a383a2f7e73140b896977cccf15a8cb2cc2b7aca371",
       "displayPath": "/assets/images/products/mano-intake-shelf-adkim-hakim-15.webp",
       "displaySha256": "bc4a8d032963adca8a40afd68a07039f94e4e30394e1fdb55b602d29b6112d7e",
-      "imageOrigin": "retailer_product_image",
-      "retrievedOn": "2026-12-22",
-      "clinicalApprovalGranted": false,
-      "labelTextVerified": false,
-      "limitation": "تصویر مرجع داروخانه برای شناسایی بسته؛ متن برچسب و تأیید بالینی مستقلاً بررسی نشده است."
-    },
-    {
-      "productKey": "pack:shelf-baby-first-urea-3-100",
-      "sourcePage": "https://darumika.com/product/%DA%A9%D8%B1%D9%85-%D9%86%D8%B1%D9%85-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%A9%D9%88%D8%AF%DA%A9-3-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%A7%D9%88%D8%B1%D9%87-%D8%A7%D9%88%D8%B3%D8%B1%DB%8C%D9%86-%D8%A8%DB%8C/",
-      "sourceImageUrl": "https://darumika.com/wp-content/uploads/2024/07/15571528919202432411-1.webp",
-      "originalPath": "docs/review/source-originals/20261222-shelf-batch/shelf-baby-first-urea-3-100.webp",
-      "originalSha256": "d462fcb1775ec7e1cbab00e812065ca7d93b7b065b7d9393611f4982e4372fe0",
-      "displayPath": "/assets/images/products/mano-intake-shelf-baby-first-urea-3-100.webp",
-      "displaySha256": "2c8e1be46f71c419598c6dd01367c93f1423ccd54d32517aa8fe73f201e7ac4d",
       "imageOrigin": "retailer_product_image",
       "retrievedOn": "2026-12-22",
       "clinicalApprovalGranted": false,
