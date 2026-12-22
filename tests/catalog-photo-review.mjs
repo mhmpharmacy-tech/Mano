@@ -267,7 +267,15 @@ try {
           const audit=JSON.parse(await readFile('docs/review/catalog-photo-discovery/20261220-unlisted-babyfirst-image-provenance-audit.json','utf8'));
           assert.equal(audit.actionTaken,'MOVED_TO_RETIRED_PUBLIC_ARCHIVE');
           assert.ok(audit.archivedPath.startsWith(folderPath+'/'));
-          assert.deepEqual((await readdir(folderPath)).sort(),[audit.archivedPath.slice(folderPath.length+1)]);
+          assert.deepEqual((await readdir(folderPath)).sort(),['manifest.json',audit.archivedPath.slice(folderPath.length+1)].sort());
+          const manifest=JSON.parse(await readFile(folderPath+'/manifest.json','utf8'));
+          assert.equal(manifest.mode,'retired_unlisted_archive_only');
+          assert.equal(manifest.entries.length,1);
+          const retired=manifest.entries[0];
+          assert.equal(retired.productKey,null);
+          assert.equal(retired.file,audit.archivedPath.slice(folderPath.length+1));
+          assert.equal(retired.sha256,audit.sha256);
+          for(const flag of ['photoApproved','clinicalApproved','labelVerified','runtimeImported']) assert.equal(retired[flag],false);
           const bytes=await readFile(audit.archivedPath);
           assert.equal(bytes.length,audit.byteLength);
           assert.equal(audit.sha256,audit.matchedArchiveCopy.sha256);
