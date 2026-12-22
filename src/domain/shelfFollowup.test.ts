@@ -37,7 +37,10 @@ test('shelf follow-up preserves sources and distinguishes missing imagery', () =
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     assert.ok(findActiveAtlasProduct(row.key), row.key);
     const state = atlasProductPhotoState(row.key);
-    if (!row.photo) { assert.equal(state.kind, 'missing'); continue; }
+    if (!row.photo) {
+      assert.equal(state.kind, row.key === 'pack:shelf-mucolin-toliddaru-8-tablet' ? 'available' : 'missing');
+      continue;
+    }
     assert.equal(state.kind, 'available');
     const visual = registry.visuals.find((v: { productKey: string }) => v.productKey === row.key);
     assert.ok(visual);
@@ -53,11 +56,18 @@ test('shelf follow-up preserves sources and distinguishes missing imagery', () =
 });
 
 
-test('Mucolin reports directory packaging without claiming a verified photograph', () => {
+test('Mucolin uses the owner photo without claiming clinical label verification', () => {
   const row = registry.items.find((item: { key: string }) => item.key === 'pack:shelf-mucolin-toliddaru-8-tablet');
   assert.ok(row);
   assert.equal(row.pack, '۱۰۰ قرص در ۱۰ بلیستر (گزارش پیلیکس؛ بسته فعلی تأیید نشده)');
   assert.equal(row.sourceUrl, 'https://pillix.ir/medicine/med-9ifg');
   assert.equal(row.photo, null);
-  assert.equal(atlasProductPhotoState(row.key).kind, 'missing');
+  const state = atlasProductPhotoState(row.key);
+  assert.equal(state.kind, 'available');
+  if (state.kind === 'available') {
+    assert.equal(state.entry.visual.visualKind, 'photographic_reference');
+    assert.equal(state.entry.visual.clinicalApprovalGranted, false);
+    assert.equal(state.entry.visual.labelTextVerified, false);
+    assert.equal(state.entry.visual.sha256, '0c541b14314b5455702a4ea1cc13606917d1065d85918e42dfddd4e1e7180e3d');
+  }
 });
