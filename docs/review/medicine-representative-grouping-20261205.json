@@ -18,8 +18,8 @@
     "separateConflictAndSpecialVariantRecords": true
   },
   "counts": {
-    "medicineRecords": 252,
-    "groups": 101,
+    "medicineRecords": 251,
+    "groups": 100,
     "unresolved": 0,
     "multiRecordGroups": 61,
     "multiBrandGroups": 60,
@@ -197,16 +197,6 @@
         "family:lactulose-alborz",
         "family:lactulose-ramo",
         "family:lactulose-kimazi-120"
-      ],
-      "verifiedBrandKeys": [],
-      "representativePhotoKey": null
-    },
-    {
-      "active": "فاموتیدین",
-      "form": "پودر تهیه سوسپانسیون خوراکی",
-      "strength": "40 mg/5 mL",
-      "records": [
-        "family:famotidine-shayegan"
       ],
       "verifiedBrandKeys": [],
       "representativePhotoKey": null

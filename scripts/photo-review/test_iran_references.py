@@ -26,7 +26,7 @@ class PrivateReferencesTest(unittest.TestCase):
 
     def test_entire_80_groups(self):
         self.assertEqual(len(self.check()), 8)
-        self.assertEqual(sum(self.report['counts'].values()), 80)
+        self.assertEqual(sum(self.report['counts'].values()), 79)
 
     def test_missing_group_and_recall_never_pass(self):
         for mutate in ('missing', 'recall', 'alias', 'conflict'):

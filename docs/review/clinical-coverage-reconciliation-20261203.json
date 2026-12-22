@@ -4,9 +4,9 @@
   "reviewDate": "2026-12-05",
   "registryRevision": "70c1ce1989f39c428d8195a02422b174d4f80154",
   "counts": {
-    "catalog": 550,
+    "catalog": 549,
     "profiles": 138,
-    "linked": 327,
+    "linked": 326,
     "pending": 84
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",

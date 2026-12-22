@@ -489,24 +489,6 @@
       "limitation": "مرجع دیداری، بسته تایلوفن سوسپانسیون است؛ مینوفن محلول خوراکی برند و شکل فرآورده متفاوتی دارد. عکس برای شناسایی دقیق شکل، فرمولاسیون، دستور مصرف یا دوز مینوفن معتبر نیست."
     },
     {
-      "productKey": "family:famotidine-shayegan",
-      "name": "فاموتیدین — مرجع تصویری لوسیدامین",
-      "category": "medicine",
-      "path": "/assets/images/family-representatives/72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b.webp",
-      "sha256": "72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b",
-      "visualKind": "family_representative",
-      "sourceProductKey": "unassigned:lusidamin-120",
-      "sourceName": "لوسیدامین — فاموتیدین 40 mg/5 mL، 120 mL",
-      "sourceArchive": "docs/review/packshots/20261215-owner-nine-originals/lusidamin-120.webp",
-      "clinicalApprovalGranted": false,
-      "labelTextVerified": false,
-      "ownerVisualApproved": true,
-      "otherBrandNames": [
-        "فاموکید شایگان — ۵۰ میلی‌لیتر"
-      ],
-      "limitation": "عکس متعلق به لوسیدامین ۱۲۰ میلی‌لیتر است، نه فاموکید شایگان. تنها مرجع دیداری خانواده سوسپانسیون فاموتیدین است؛ برای انتخاب برند، غلظت یا دوز استفاده نشود."
-    },
-    {
       "productKey": "family:fluticomax-nasal-200",
       "name": "فلوتیکومکس — اسپری بینی فلوتیکازون",
       "category": "medicine",

@@ -8,17 +8,17 @@ test('private text-first guide preserves exact snapshot and independent review g
  assert.equal(guide.scope, 'pharmacist_review_only');
  assert.equal(guide.clinicalApprovalGranted, false);
  assert.equal(guide.photoPublicationGranted, false);
- assert.equal(medicineTextGuideGroups.length, 63);
+ assert.equal(medicineTextGuideGroups.length, 62);
  const keys = medicineTextGuideGroups.flatMap(group => {
   assert.ok(group.memberKeys.includes(group.representativeKey));
   return group.memberKeys;
  });
- assert.equal(keys.length, 146);
- assert.equal(new Set(keys).size, 146);
+ assert.equal(keys.length, 145);
+ assert.equal(new Set(keys).size, 145);
  const rows = medicineTextGuideScope(ownerCatalogVisibleProducts(unifiedProductReview.items));
  assert.ok(keys.includes('family:tobradex-reza-5')); // Historical review snapshot remains intact.
  assert.equal(rows.length,141);
- assert.deepEqual(new Set(rows.map(p => p.key)), new Set(keys.filter(key => key !== 'family:tobradex-reza-5' && key !== 'family:famotidine-shayegan' && !['family:flutizox-jaber-mdi-50','family:carbomer-sina-gel-10','family:picolaxin-behsa-15'].includes(key))));
+ assert.deepEqual(new Set(rows.map(p => p.key)), new Set(keys.filter(key => key !== 'family:tobradex-reza-5' && !['family:flutizox-jaber-mdi-50','family:carbomer-sina-gel-10','family:picolaxin-behsa-15'].includes(key))));
  assert.ok(!rows.some(p => p.key === 'family:tobradex-reza-5'));
  assert.ok(rows.every(p => (p.group === 'medicine' || p.group === 'cough') && !p.clinicalApproved && !p.photoApproved && !p.labelVerified));
  assert.ok(rows.every(p => p === rows.find(q => q.key === p.key)));
