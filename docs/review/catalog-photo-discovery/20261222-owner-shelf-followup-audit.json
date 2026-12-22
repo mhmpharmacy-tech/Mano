@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "scope": "owner_shelf_visual_intake_only",
+  "notes": [
+    "Names are provisional visual readings. Occluded packages require independent verification. Existing published assets take precedence after identity checks.",
+    "MCT designs are distinct packaging revisions; preserve separately. No exact-product clinical approval."
+  ],
+  "entries": [
+    {
+      "originalPath": "docs/review/source-originals/20261222-owner-shelf-followup/IMG_6494.webp",
+      "sha256": "9f8ba0d2adf25fcce91abda1390353779822a168aadf283484168e494123987c",
+      "dimensions": [
+        1536,
+        1152
+      ],
+      "observedNames": [
+        "فیروز کرم محافظ پای کودک کالاندولا",
+        "فیروز کرم کودک زینک اکساید 10٪ 50g",
+        "فیروز وازلین کرم",
+        "فیروز کرم بچه آلوئه ورا 50g",
+        "فیروز کرم مرطوب کننده 75g",
+        "ایروکس شامپو سر و بدن بچه سویت اسلیپ",
+        "Cineré Baby moisturizing cream",
+        "ایروکس کرم مرطوب کننده بچه",
+        "ایروکس لوسیون بدن بچه",
+        "ایروکس کرم محافظ پای بچه زینک اکساید 10٪",
+        "ایروکس آتوپیکس اوره 3٪",
+        "Instaheal Soducream zinc oxide 15٪ (هویت بازار نامشخص)",
+        "فیروز وازلین (بسته گرد)"
+      ],
+      "status": "review_only",
+      "identityEvidence": "owner_supplied_photo_visual_reading",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6523.jpeg",
+      "sha256": "2a88fcd8d02b066cecea7ac330820a2dacbaf86d8481825451b8953958cf53de",
+      "dimensions": [
+        800,
+        800
+      ],
+      "observedNames": [
+        "MCT Oil 120 mL SDA طرح بنفش و سبز"
+      ],
+      "status": "review_only",
+      "identityEvidence": "owner_supplied_photo_visual_reading",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6524.webp",
+      "sha256": "a9a5012b8ead1d634c94c734a7743d6457c6cded464ef3470e3de667043d6f38",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "observedNames": [
+        "MCT Oil 120 mL SDA طرح بنفش و آبی"
+      ],
+      "status": "review_only",
+      "identityEvidence": "owner_supplied_photo_visual_reading",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "originalPath": "docs/review/source-originals/20261222-owner-shelf-followup/IMG_6547(1).webp",
+      "sha256": "fa214f0d32c8ef534614fafe20f62b86dd3b521bf4e1d586d745f8d181a22a48",
+      "dimensions": [
+        1152,
+        1536
+      ],
+      "observedNames": [
+        "KidiLact Zinc",
+        "KidiLact",
+        "GeriLact (ناقص)"
+      ],
+      "status": "review_only",
+      "identityEvidence": "owner_supplied_photo_visual_reading",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "originalPath": "docs/review/source-originals/20261222-owner-shelf-followup/IMG_6556(1).webp",
+      "sha256": "9f29d339393f32858c343da8bf26fc9cf355fa9ca54dc57947404ec39d3988d6",
+      "dimensions": [
+        1152,
+        1536
+      ],
+      "observedNames": [
+        "مولوتی مولتی ویتامین ماه ایران دارو شربت پرتقال 120 mL (نام نیازمند تأیید)"
+      ],
+      "status": "review_only",
+      "identityEvidence": "owner_supplied_photo_visual_reading",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "originalPath": "docs/review/source-originals/20261222-owner-shelf-followup/IMG_6557(1).webp",
+      "sha256": "7f2ce52e42023a2e99bf0bcc1c34f3f53892d8113d7bfe1ffaffa0dc4952eec3",
+      "dimensions": [
+        1152,
+        1536
+      ],
+      "observedNames": [
+        "Thymex Plus 140 mL",
+        "Coughstop Barij 60 mL",
+        "LaxaPlus Barij 120 mL",
+        "کاف استاپ (ناقص)"
+      ],
+      "status": "review_only",
+      "identityEvidence": "owner_supplied_photo_visual_reading",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "originalPath": "docs/review/source-originals/20261222-owner-shelf-followup/IMG_6610(3).webp",
+      "sha256": "79fb2990c5c68d4a5703d4aa49b6adfe0ff152a4da58d72543941c5a6d73ba11",
+      "dimensions": [
+        1152,
+        1536
+      ],
+      "observedNames": [
+        "Pelarcough Kids 120 mL",
+        "Pelargin Kids 120 mL",
+        "Pelargin Adult (ناقص)"
+      ],
+      "status": "review_only",
+      "identityEvidence": "owner_supplied_photo_visual_reading",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "originalPath": "docs/review/source-originals/20261222-owner-shelf-followup/IMG_6611(2).webp",
+      "sha256": "4647aa585dc19dbc0f40bb8b414aad94e6aadea242bea938baf6eda9162c13e4",
+      "dimensions": [
+        1152,
+        1536
+      ],
+      "observedNames": [
+        "Pelarcough Adult 120 mL",
+        "Pelargin Adult (ناقص)",
+        "Zingavis (ناقص)"
+      ],
+      "status": "review_only",
+      "identityEvidence": "owner_supplied_photo_visual_reading",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6616.webp",
+      "sha256": "707ed40827ab867666ac6c5a3c919110f764bee60d54cd192e1ec3e0c5c4cc64",
+      "dimensions": [
+        1152,
+        1536
+      ],
+      "observedNames": [
+        "Papazym lactase drops (خوانش نیازمند تأیید)",
+        "AND vitamins infants 30 mL",
+        "EuRho Vital MultiVit Eisen & Zink 30 mL",
+        "Adokid A+D",
+        "Folimax 30 mL",
+        "قطره استامینوفن (نام مبهم)",
+        "شربت سرفه آیورا (نام نیازمند تأیید)",
+        "Pedia Best (ناقص)",
+        "KetoCheat MCT oil (ناقص)"
+      ],
+      "status": "review_only",
+      "identityEvidence": "owner_supplied_photo_visual_reading",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6620.webp",
+      "sha256": "301cb7e1c849bbf0d53481646835622f478d39443b1e2cb368a076fde629353a",
+      "dimensions": [
+        1152,
+        1536
+      ],
+      "observedNames": [
+        "Frice liquid gel toothpaste watermelon"
+      ],
+      "status": "review_only",
+      "identityEvidence": "owner_supplied_photo_visual_reading",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    }
+  ]
+}
