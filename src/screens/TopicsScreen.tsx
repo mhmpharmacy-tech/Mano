@@ -53,6 +53,21 @@ export const TopicsScreen: React.FC = () => {
         <MagazineLead title={spotlight.titleFa} category={spotlight.categoryFa}
           onOpen={() => navigate({ name: 'topic-detail', slug: spotlight.slug })} />
       )}
+      {!query && selectedCategory === 'همه' && !matchChildAge && !savedOnly && spotlight?.keyTakeawaysFa[1] && (
+        <aside className="flex items-start gap-3 rounded-[18px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-4 text-[var(--mano-ink)]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-surface)] text-[var(--mano-gold)]">
+            <BookOpen size={20} aria-hidden="true" />
+          </span>
+          <div className="space-y-2">
+            <h2 className="text-sm font-extrabold">دانستنی کوتاه والدین</h2>
+            <p className="text-sm leading-7">{spotlight.keyTakeawaysFa[1]}</p>
+            <button type="button" onClick={() => navigate({ name: 'topic-detail', slug: spotlight.slug })}
+              className="min-h-[44px] text-xs font-bold text-[var(--mano-primary)] underline">
+              ادامه مطلب و منابع
+            </button>
+          </div>
+        </aside>
+      )}
       <div className="mano-sheet-section space-y-2"><MagazineGuide /></div>
 
       <div className="mano-sheet-section mano-sheet-band-warm flex flex-wrap items-center justify-between gap-3">
