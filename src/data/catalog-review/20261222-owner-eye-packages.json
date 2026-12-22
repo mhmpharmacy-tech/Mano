@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "scope": "owner_package_visual_only",
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "key": "pack:owner-eye-ketrofal",
+      "name": "کتروفال (Ketrofal) — ۵ میلی‌لیتر",
+      "company": "رها",
+      "identity": {
+        "active": "کتورولاک ترومتامول",
+        "form": "قطره چشمی",
+        "strength": "0.5%",
+        "pack": "۵ میلی‌لیتر"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-owner-eye/IMG_6696.jpeg",
+      "sourceSha256": "653e2d61296b34125711239324532633b5060a54c5fe2a1642c92dee50108ec9",
+      "identityReference": "https://pillix.ir/medicine/med-ugqj",
+      "path": "/assets/images/regional-pack-references/164b01dc890d2bf18c96b8a1dd942792466f55ed7c23ed81ae3be7ebd14e27ec.webp",
+      "sha256": "164b01dc890d2bf18c96b8a1dd942792466f55ed7c23ed81ae3be7ebd14e27ec",
+      "origin": "owner_supplied_photograph",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر ارسالی مالک برای شناسایی ظاهری؛ متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-eye-rabet",
+      "name": "رابت (Rabet) — ۵ میلی‌لیتر",
+      "company": "رها",
+      "identity": {
+        "active": "بتامتازون دی‌سدیم فسفات",
+        "form": "قطره چشمی",
+        "strength": "0.1%",
+        "pack": "۵ میلی‌لیتر"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-owner-eye/IMG_6694.png",
+      "sourceSha256": "f565e2c4faaedcc15d0be3af66fd40cf82d497d7e474f5bee6c9d6aa8674e34d",
+      "identityReference": "https://www.rahapharm.com/",
+      "path": "/assets/images/regional-pack-references/d560405e365221b5856707c0b15723e9034a85202c13c7a3209d3489df2c4b33.webp",
+      "sha256": "d560405e365221b5856707c0b15723e9034a85202c13c7a3209d3489df2c4b33",
+      "origin": "owner_supplied_photograph",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر ارسالی مالک برای شناسایی ظاهری؛ متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-eye-tear-i",
+      "name": "تیرآی (Tear-I) — ۱۰ میلی‌لیتر",
+      "company": "نوآوری زیستی گویا",
+      "identity": {
+        "active": "پلی‌وینیل الکل",
+        "form": "قطره چشمی",
+        "strength": "1.4%",
+        "pack": "۱۰ میلی‌لیتر"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-owner-eye/IMG_6692.jpeg",
+      "sourceSha256": "e86fd2e193e199d2a020c64fce64eea33b1bae5b607f3dfbad1988d8e3ad1431",
+      "identityReference": "https://inoclon.com/our-products/%D8%AA%DB%8C%D8%B1-%D8%A2%DB%8C/",
+      "path": "/assets/images/regional-pack-references/b131b4c0387d2139753d9069d6b481b601ada78b36cd5bb4a66baec57f0e1f5f.webp",
+      "sha256": "b131b4c0387d2139753d9069d6b481b601ada78b36cd5bb4a66baec57f0e1f5f",
+      "origin": "owner_supplied_photograph",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر ارسالی مالک برای شناسایی ظاهری؛ متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-eye-eyeawet",
+      "name": "آیاوت (Eyeawet) — ۱۰ میلی‌لیتر",
+      "company": "رها",
+      "identity": {
+        "active": "هیدروکسی‌پروپیل متیل‌سلولز + دکستران ۷۰",
+        "form": "قطره چشمی",
+        "strength": "0.3% + 0.1%",
+        "pack": "۱۰ میلی‌لیتر"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-owner-eye/IMG_6691.jpeg",
+      "sourceSha256": "0fd8e6dd0f59938256e795ef5fb50efdea397ca796ce70a28ae42a377de22c14",
+      "identityReference": "https://www.rahapharm.com/",
+      "path": "/assets/images/regional-pack-references/91e2c0fe9544db49811c0161a9b4bdcb41431ee0a1390a86a2ded47e49e30410.webp",
+      "sha256": "91e2c0fe9544db49811c0161a9b4bdcb41431ee0a1390a86a2ded47e49e30410",
+      "origin": "owner_supplied_photograph",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر ارسالی مالک برای شناسایی ظاهری؛ متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-eye-hye",
+      "name": "های (Hye) — ۱۰ میلی‌لیتر",
+      "company": "تدبیر کالای جم",
+      "identity": {
+        "active": "سدیم هیالورونات",
+        "form": "قطره چشمی",
+        "strength": "0.4%",
+        "pack": "۱۰ میلی‌لیتر"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-owner-eye/IMG_6689.jpeg",
+      "sourceSha256": "e1ea61fd7c5477fff990919ca3407c88d4798082949e02492d8d2fde2cc1e90f",
+      "identityReference": "https://pillix.ir/medicine/med-e40a",
+      "path": "/assets/images/regional-pack-references/5b90d9d465671d0cf7ab7ac292f20ee97f53ae9ee1d39727e807e2166db889e0.webp",
+      "sha256": "5b90d9d465671d0cf7ab7ac292f20ee97f53ae9ee1d39727e807e2166db889e0",
+      "origin": "owner_supplied_photograph",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر ارسالی مالک برای شناسایی ظاهری؛ متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-eye-fluocort",
+      "name": "فلوکورت (Fluocort) — ۵ میلی‌لیتر",
+      "company": "سینا دارو",
+      "identity": {
+        "active": "فلورومتولون",
+        "form": "قطره چشمی",
+        "strength": "0.1%",
+        "pack": "۵ میلی‌لیتر"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-owner-eye/IMG_6688.jpeg",
+      "sourceSha256": "f416b90504a8c955e204dbdc9e63be90484b0838440f74de3adfd10a0e2a06c0",
+      "identityReference": "https://pillix.ir/medicine/med-ejx6",
+      "path": "/assets/images/regional-pack-references/7e3cacb5d2a49df8b083ea88c5093863159345f76bd9c323e63619d44247e90a.webp",
+      "sha256": "7e3cacb5d2a49df8b083ea88c5093863159345f76bd9c323e63619d44247e90a",
+      "origin": "owner_supplied_photograph",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر ارسالی مالک برای شناسایی ظاهری؛ متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-eye-xiloial",
+      "name": "زیلوایال (Xiloial) — ۱۰ میلی‌لیتر",
+      "company": "Farmigea",
+      "identity": {
+        "active": "TSP + sodium hyaluronate",
+        "form": "قطره چشمی",
+        "strength": null,
+        "pack": "۱۰ میلی‌لیتر"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-owner-eye/IMG_6687.jpeg",
+      "sourceSha256": "71e042afbd623ac471fe5eb1364e671b1fbe7076543551efe0cb909948493ecd",
+      "identityReference": "https://www.farmigea.it/en/licensing/",
+      "path": "/assets/images/regional-pack-references/9c020469488422e1c2b75c4a40f8fba3607bf55f33d46730c361c754a8b6593e.webp",
+      "sha256": "9c020469488422e1c2b75c4a40f8fba3607bf55f33d46730c361c754a8b6593e",
+      "origin": "owner_supplied_photograph",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر ارسالی مالک برای شناسایی ظاهری؛ متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
+    }
+  ]
+}
