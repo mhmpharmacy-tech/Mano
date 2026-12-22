@@ -388,6 +388,68 @@
       "ownerVisualApproval": false,
       "clinicalApproval": false,
       "notes": "تصویر ارسالی مالک؛ نام روی بسته Pelarcough Kids است. مستقل از Pelargin ثبت شود. ترکیب و سازنده نیازمند بررسی برچسب است."
+    },
+    {
+      "key": "pack:iran-daru-multivitamin-120",
+      "sourcePage": "https://darunet.com/product/شربت-مولتی-ویتامین-ایران-دارو/",
+      "sourceImage": "https://darunet.com/wp-content/uploads/2024/03/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-1.jpg",
+      "original": "docs/review/source-originals/20261222-pediatric-five/iran-daru.jpg",
+      "originalSha256": "4623379f7238c1aa24039a0bfd73b116f1ec5883a45466826c84bcd32e3751e9",
+      "display": "public/assets/images/products/mano-intake-iran-daru-multivitamin-120.webp",
+      "displaySha256": "44766c63fe6f3c50593542d936ffa0e77fde8e40e3bed1d4d0bc47f4e0d853b2",
+      "origin": "retailer_photograph_normalized",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "Visual identification only; label and clinical review remain independent."
+    },
+    {
+      "key": "pack:kharazmi-vita-zinc-plus-iron-30",
+      "sourcePage": "https://asamdaroo.com/product/kharazmi-vita-zinc-plus-iron-30-ml/",
+      "sourceImage": "https://asamdaroo.com/wp-content/uploads/2024/10/Kharazmi-Vita-Zinc-Plus-Iron-30.jpg",
+      "original": "docs/review/source-originals/20261222-pediatric-five/kharazmi.jpg",
+      "originalSha256": "1587b0a8c1c5d1b52ac881a027a184106009d577e8e901a3883a3ae20bd9e448",
+      "display": "public/assets/images/products/mano-intake-kharazmi-vita-zinc-plus-iron-30.webp",
+      "displaySha256": "3e9973a3f67571ab8379bac25cf36f404b828ef3c9c09222b2fb1b3b863a6520",
+      "origin": "retailer_photograph_normalized",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "Visual identification only; label and clinical review remain independent."
+    },
+    {
+      "key": "pack:beezmax-honey-multi-zinc-145",
+      "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/0310df7f93dd53068e0fdddb694dfd25c2a490f7/docs/review/owner-batch-6658-6663-20261222/IMG_6659.jpeg",
+      "original": "docs/review/source-originals/20261222-pediatric-five/6659.jpeg",
+      "originalSha256": "d534c02af5292a657b3a1d25aa7fac47529cd99eada52dea1a1d915f3f31197a",
+      "display": "public/assets/images/products/mano-intake-beezmax-honey-multi-zinc-145.webp",
+      "displaySha256": "d80f879c7dc0c6dfd45dcec48b57fd959a274cc933afdf8e840c9beba5215034",
+      "origin": "owner_supplied_photograph_normalized",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "Visual identification only; label and clinical review remain independent."
+    },
+    {
+      "key": "pack:vita-pedia-omega-plus-120",
+      "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/0310df7f93dd53068e0fdddb694dfd25c2a490f7/docs/review/owner-batch-6658-6663-20261222/IMG_6661.jpeg",
+      "original": "docs/review/source-originals/20261222-pediatric-five/6661.jpeg",
+      "originalSha256": "80ed20cc4119d3ba17ee37092daf5b0fe76e7f817c3c9dc419179c7969139d35",
+      "display": "public/assets/images/products/mano-intake-vita-pedia-omega-plus-120.webp",
+      "displaySha256": "c5c2d8bb939b73e08deef083e6c8e768d955afc0a3ba68194d7a6ccdae6fac18",
+      "origin": "owner_supplied_photograph_normalized",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "Visual identification only; label and clinical review remain independent."
+    },
+    {
+      "key": "pack:vita-pedia-vitamin-ad-30",
+      "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/0310df7f93dd53068e0fdddb694dfd25c2a490f7/docs/review/owner-batch-6658-6663-20261222/IMG_6663.jpeg",
+      "original": "docs/review/source-originals/20261222-pediatric-five/6663.jpeg",
+      "originalSha256": "273601f15acb12fe77f9b1311dde2d3c63dc600a2054cb13a6506d14f10b1664",
+      "display": "public/assets/images/products/mano-intake-vita-pedia-vitamin-ad-30.webp",
+      "displaySha256": "304ed6316f6ef1fd7b66b2e546175e5bbf71291fbbd3f65d4249bcf81c605959",
+      "origin": "owner_supplied_photograph_normalized",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "Visual identification only; label and clinical review remain independent."
     }
   ]
 }
