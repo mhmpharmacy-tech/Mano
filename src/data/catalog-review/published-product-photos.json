@@ -4009,6 +4009,20 @@
       "publicationAuthorizedOn": "2026-12-22",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "pack:shelf-mucolin-toliddaru-8-tablet",
+      "name": "موکولین تولید دارو (Mucolin) — قرص خوراکی، ۱۰۰ قرص در ۱۰ بلیستر (گزارش پیلیکس؛ بسته فعلی تأیید نشده)",
+      "category": "medicine",
+      "path": "/assets/images/published-products/0c541b14314b5455702a4ea1cc13606917d1065d85918e42dfddd4e1e7180e3d.webp",
+      "sha256": "0c541b14314b5455702a4ea1cc13606917d1065d85918e42dfddd4e1e7180e3d",
+      "visualKind": "photographic_reference",
+      "sourcePage": null,
+      "sourceManifest": "20261222-owner-mucolin-8-photo.json",
+      "publicationAuthorizedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر ارسالی مالک؛ متن برچسب و وضعیت عرضه فعلی مستقلاً تأیید نشده است."
     }
   ]
 }
