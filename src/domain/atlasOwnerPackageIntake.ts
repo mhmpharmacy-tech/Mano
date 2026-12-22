@@ -36,6 +36,13 @@ const pinnedRetailCdnPhotos = new Map<string, { listing: string; image: string; 
 ]);
 
 function matchesReviewedRetailPhoto(row: OwnerPackageValidationInput): boolean {
+  if (row.key === 'pack:sam-health-vanilla-30') {
+    return row.evidenceType === 'owner_supplied' && row.market === 'iran-pack'
+      && row.sourceUrl === 'https://digionlinepharmacy.com/product/sam-health-4/' && row.photo?.sourceImageUrl === 'https://digionlinepharmacy.com/wp-content/uploads/2026/02/Sam-Health.jpg'
+      && row.photo.rights === 'owner_authorized_reference_reconstruction'
+      && row.photo.originalSha256 === '0dc84f0a903b2f55288bab90f7f7de3b1f51308f02104e73b651a2e0d151e3f7'
+      && row.photo.sha256 === '90d8931734023c656eb70f955d8041c70568dac31e1abc267c3614db3bad416b';
+  }
   // The owner-supplied Firooz package is pinned to its original and display bytes.
   if (row.key === 'pack:shelf-firooz-nasal-cleaner' || row.photo?.rights === 'owner_supplied_image') {
     return row.key === 'pack:shelf-firooz-nasal-cleaner' && row.evidenceType === 'owner_supplied'
