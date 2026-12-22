@@ -197,6 +197,25 @@
       "ownerVisualApproval": true,
       "clinicalApproval": false,
       "notes": "Source photograph visually reviewed and normalized for package identification. Collage does not establish exact variant; label text and clinical approval remain unverified."
+    },
+    {
+      "key": "pack:laminin-soft-baby-shampoo-200",
+      "sourcePage": "https://asamdaroo.com/product/laminin-soft-shampoo-for-baby-200-ml/",
+      "sourceImage": "https://asamdaroo.com/wp-content/uploads/2024/07/h5nfffwSEO8ugN7piAEiljwa4kKcIBP6YXf5HmuaD98t9daSED.jpg_800X800X70.webp",
+      "original": "docs/review/source-originals/20261222-ziline/laminin.webp",
+      "originalSha256": "19b5a466253b08fb2750cc239bb44710693d796bb3bda323967a16167c924535",
+      "display": "public/assets/images/products/mano-intake-laminin-soft-baby-shampoo-200.webp",
+      "displaySha256": "32cf545a6d74882024716a5d4038ca65d81768da3fe1b2d9af11f4204f586d96",
+      "origin": "retailer_photograph_normalized",
+      "crop": [
+        223,
+        71,
+        578,
+        731
+      ],
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Source photograph visually reviewed for shampoo identity. Separate from baby cleanser. Exact collage variant and clinical label unverified."
     }
   ]
 }

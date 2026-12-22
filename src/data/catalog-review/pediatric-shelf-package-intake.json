@@ -819,6 +819,27 @@
         "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/07/Mama-Baby-Hair-and-Body-Soft-Wash-200-ml.jpg",
         "rights": "retailer_published_source"
       }
+    },
+    {
+      "key": "pack:laminin-soft-baby-shampoo-200",
+      "group": "baby_cleanser",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شامپو ملایم کودک لامینین ۲۰۰ میلی‌لیتر",
+      "nameEn": "Laminin Soft Shampoo for Babies",
+      "brand": "لامینین",
+      "form": "شامپو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/laminin-soft-shampoo-for-baby-200-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-laminin-soft-baby-shampoo-200.webp",
+        "sha256": "32cf545a6d74882024716a5d4038ca65d81768da3fe1b2d9af11f4204f586d96",
+        "originalSha256": "19b5a466253b08fb2750cc239bb44710693d796bb3bda323967a16167c924535",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/07/h5nfffwSEO8ugN7piAEiljwa4kKcIBP6YXf5HmuaD98t9daSED.jpg_800X800X70.webp",
+        "rights": "retailer_published_source"
+      }
     }
   ]
 }
