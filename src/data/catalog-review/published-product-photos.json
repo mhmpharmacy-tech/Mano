@@ -3996,6 +3996,19 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "limitation": "مرجع ظاهری از داروخانه؛ اصالت و متن برچسب مستقل تأیید نشده است."
+    },
+    {
+      "productKey": "family:actolukast-4-gran",
+      "name": "اکتولوکاست — مونته لوکاست (به صورت سدیم) گرانول خوراکی 4 mg، 30 ساشه",
+      "category": "medicine",
+      "path": "/assets/images/published-products/7cc22c36dc27c394c39a862bcb430f570fe2f65d7e19705288532feb2736c00d.webp",
+      "sha256": "7cc22c36dc27c394c39a862bcb430f570fe2f65d7e19705288532feb2736c00d",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "20261222-owner-actolukast-4-granules.json",
+      "publicationAuthorizedOn": "2026-12-22",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }
