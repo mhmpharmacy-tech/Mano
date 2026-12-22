@@ -1193,12 +1193,13 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     assert.match(await rebuilt325.locator("img").getAttribute("src"), rebuiltImage);
     assert.match(await existing125.getByTestId("atlas-result-photo-status").innerText(), /تصویر نماینده/);
     assert.equal(await existing125.locator('img[src*="6408f6f6359f61c2"]').count(), 0);
-    await search.fill("استامینوفن داروپخش");
-    const daroupakhsh325 = resultFor("family:acetaminophen-daroupakhsh-rectal-325");
-    await daroupakhsh325.waitFor();
-    assert.equal(await daroupakhsh325.locator('img[src*="6408f6f6359f61c2"]').count(), 0);
-    assert.equal(await daroupakhsh325.locator('img[src*="atlas-identification-only"]').count(), 1);
-    assert.match(await daroupakhsh325.textContent(), /راهنمای مصرف کودک نیست/);
+    for (const [query,key] of [
+      ["استامینوفن داروپخش","family:acetaminophen-daroupakhsh-rectal-325"],
+      ["سالبوتامول داروپخش","family:salbutamol-daroupakhsh-120"],
+    ]) {
+      await search.fill(query);
+      assert.equal(await section.locator('[data-atlas-product-link="'+key+'"]').count(),0);
+    }
     await page.setViewportSize({ width: 320, height: 800 });
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     const status = section.getByTestId("atlas-search-status");
