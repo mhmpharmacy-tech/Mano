@@ -1,3 +1,4 @@
+import { correctedPackageVisualFor } from './correctedPackageVisuals.ts';
 import shelfFollowup from '../data/catalog-review/20261221-shelf-followup.json';
 import shelfReconstructions from '../data/catalog-review/shelf-reference-reconstructions.json';
 import babylandGuide from '../data/catalog-review/babyland-guide-packages.json';
@@ -238,6 +239,15 @@ if (manufacturerRenders.schemaVersion === 1 &&
       labelTextVerified:false, limitation:row.limitation
     }});
   }
+}
+
+// Explicitly reviewed replacement photographs take precedence over older pins.
+for (const key of ['family:nystatin-emad', 'base:alhavi-vitokid']) {
+  const product = products.get(key);
+  const visual = correctedPackageVisualFor(key);
+  if (!product || !visual) continue;
+  photos.set(key, {representative:false, visual:{...visual, category:product.group,
+    limitation:'عکس مرجع بسته؛ متن برچسب و مصرف بالینی مستقلاً تأیید نشده است.'}});
 }
 
 export function findPublicAtlasProduct(key: string) {

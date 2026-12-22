@@ -830,7 +830,25 @@ for (const [k,h] of Object.entries({"family:plamid-gut-kharazmi-15":"a4d726da249
 for (const [key,[hash]] of Object.entries(daanaPins)) assert(registry.entries.some(p => p.productKey === key && p.sha256 === hash && p.sourceManifest === daanaManifest), 'Missing authorized Daana photo: ' + key);
 assert(registry.entries.some(p => p.productKey === 'family:dex-debet-alhavi-120' && p.sourceManifest === dexManifest), 'Missing exact Dex DiBet 120 mL visual');
 assert(registry.entries.some(p => p.productKey === 'family:salbutamol-emad-120' && p.sourceManifest === emadManifest && p.visualKind === 'manufacturer_visual'), 'Missing manufacturer image for the Emad package');
-const publishedPaths = new Set(registry.entries.map(p => p.path));
+// Only independently sourced, checksum-bound correction images may be listed here.
+const corrections = read('src/data/catalog-review/20261222-image-corrections.json');
+assert.equal(corrections.scope, 'corrected_package_visual_only');
+assert.deepEqual(corrections.entries.map(p=>p.productKey).sort(), ['base:alhavi-vitokid','family:nystatin-emad']);
+for (const p of corrections.entries) {
+  assert.equal(p.clinicalApprovalGranted, false);
+  assert.equal(p.labelTextVerified, false);
+  assert.equal(p.visualReviewed, true);
+  assert.equal(new URL(p.sourcePage).protocol, 'https:');
+  assert.equal(new URL(p.sourceImageUrl).protocol, 'https:');
+  assert.equal(createHash('sha256').update(readFileSync(resolve(root, p.originalPath))).digest('hex'), p.originalSha256);
+  assert.equal(p.path, '/assets/images/published-products/' + p.sha256 + '.webp');
+  const bytes = readFileSync(resolve(root, 'public' + p.path));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), p.sha256);
+  assert.equal(bytes.toString('ascii', 12, 16), 'VP8L');
+  const dimensions = bytes.readUInt32LE(21);
+  assert.deepEqual([1 + (dimensions & 0x3fff), 1 + ((dimensions >>> 14) & 0x3fff)], [1600,1600]);
+}
+const publishedPaths = new Set([...registry.entries.map(p => p.path), ...corrections.entries.map(p => p.path)]);
 for (const name of readdirSync(resolve(root, 'public/assets/images/published-products'))) {
   assert(publishedPaths.has('/assets/images/published-products/' + name), 'Unlisted public image');
 }

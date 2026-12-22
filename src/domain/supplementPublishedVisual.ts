@@ -1,3 +1,4 @@
+import { correctedPackageVisualFor } from './correctedPackageVisuals.ts';
 import registry from '../data/catalog-review/published-product-photos.json';
 import { publishedPackageVisualCaption, type PublishedPackageVisual } from './publishedPackageVisual.ts';
 
@@ -302,6 +303,10 @@ const pins: Record<string,{productKey:string;sha256:string;path:string}> = {
   }
 };
 export function supplementPublishedVisualFor(variantId:string) {
+  if (variantId === 'var_multi_vitokid_drops') {
+    const visual = correctedPackageVisualFor('base:alhavi-vitokid');
+    if (visual) return {visual, caption: publishedPackageVisualCaption(visual) + ' · متن برچسب و مصرف بالینی تأیید نشده است.'};
+  }
   if (!Object.hasOwn(pins, variantId)) return undefined;
   const pin=pins[variantId];
   const matches=registry.entries.filter(row=>row.productKey===pin.productKey);

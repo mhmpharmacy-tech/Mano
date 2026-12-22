@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "scope": "corrected_package_visual_only",
+  "entries": [
+    {
+      "productKey": "family:nystatin-emad",
+      "name": "نیستاتین عماد — پودر تهیه سوسپانسیون خوراکی 100000 IU/mL، حجم نهایی ۱۲ میلی‌لیتر",
+      "sourcePage": "https://www.darooyab.ir/B-1228209703/NYSTATIN-EMAD-100000U-ML-12ML-FOR-SUSP",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/05c67639-87dd-4413-93c8-f0d22970cf20_nistatin_34_11zon.webp",
+      "originalSha256": "ff50d5e29c7e4679cb498167d387b5ba85b7f5e7877868e038f963d28be35dd9",
+      "originalDimensions": [
+        1278,
+        977
+      ],
+      "sha256": "f8bd97a9d6ced07c94e32295f2545ade58c3cf892ebba8f4077b4841b9d81dc5",
+      "sourceMaskPolygons": [
+        [
+          [
+            89,
+            87
+          ],
+          [
+            112,
+            76
+          ],
+          [
+            667,
+            60
+          ],
+          [
+            720,
+            76
+          ],
+          [
+            724,
+            99
+          ],
+          [
+            715,
+            823
+          ],
+          [
+            147,
+            892
+          ],
+          [
+            88,
+            850
+          ]
+        ],
+        [
+          [
+            928,
+            325
+          ],
+          [
+            932,
+            309
+          ],
+          [
+            950,
+            299
+          ],
+          [
+            985,
+            290
+          ],
+          [
+            1033,
+            286
+          ],
+          [
+            1082,
+            290
+          ],
+          [
+            1123,
+            300
+          ],
+          [
+            1151,
+            315
+          ],
+          [
+            1161,
+            332
+          ],
+          [
+            1160,
+            423
+          ],
+          [
+            1152,
+            452
+          ],
+          [
+            1145,
+            465
+          ],
+          [
+            1150,
+            482
+          ],
+          [
+            1174,
+            534
+          ],
+          [
+            1187,
+            592
+          ],
+          [
+            1191,
+            738
+          ],
+          [
+            1180,
+            849
+          ],
+          [
+            1166,
+            886
+          ],
+          [
+            1122,
+            906
+          ],
+          [
+            1055,
+            915
+          ],
+          [
+            985,
+            909
+          ],
+          [
+            928,
+            895
+          ],
+          [
+            902,
+            873
+          ],
+          [
+            885,
+            821
+          ],
+          [
+            877,
+            712
+          ],
+          [
+            881,
+            583
+          ],
+          [
+            894,
+            534
+          ],
+          [
+            921,
+            480
+          ],
+          [
+            937,
+            461
+          ],
+          [
+            930,
+            438
+          ]
+        ]
+      ],
+      "identityEvidence": "نام عماد، ۱۰۰۰۰۰ واحد در میلی‌لیتر و حجم نهایی ۱۲ میلی‌لیتر روی بسته دیده می‌شود.",
+      "path": "/assets/images/published-products/f8bd97a9d6ced07c94e32295f2545ade58c3cf892ebba8f4077b4841b9d81dc5.webp",
+      "originalPath": "docs/review/source-originals/20261222-image-corrections/ff50d5e29c7e4679cb498167d387b5ba85b7f5e7877868e038f963d28be35dd9.webp",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-22",
+      "visualReviewed": true,
+      "ownerVisualApproved": false,
+      "ownerReuseAttested": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct"
+    },
+    {
+      "productKey": "base:alhavi-vitokid",
+      "name": "قطره مولتی ویتامین ویتوکید الحاوی",
+      "sourcePage": "https://asamdaroo.com/product/zahravi-vito-kid-multivitamin-drop/",
+      "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Zahravi-Vito-kid-Multivitamin.jpg",
+      "originalSha256": "c7bfa971efb0632f57ecddadf7abb7848dcb67cdf43b8db681f4fadb734c553e",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "sha256": "eb2b58738a53b6ca14371e9215a4cff09dda7ecf28dde798cbc7f20c57a2f45d",
+      "sourceMaskPolygons": [
+        [
+          [
+            346,
+            99
+          ],
+          [
+            357,
+            90
+          ],
+          [
+            800,
+            83
+          ],
+          [
+            834,
+            92
+          ],
+          [
+            834,
+            865
+          ],
+          [
+            807,
+            874
+          ],
+          [
+            430,
+            902
+          ],
+          [
+            413,
+            900
+          ],
+          [
+            413,
+            550
+          ],
+          [
+            390,
+            523
+          ],
+          [
+            348,
+            510
+          ]
+        ],
+        [
+          [
+            216,
+            384
+          ],
+          [
+            222,
+            372
+          ],
+          [
+            249,
+            363
+          ],
+          [
+            313,
+            360
+          ],
+          [
+            377,
+            367
+          ],
+          [
+            392,
+            381
+          ],
+          [
+            394,
+            518
+          ],
+          [
+            407,
+            549
+          ],
+          [
+            420,
+            592
+          ],
+          [
+            421,
+            848
+          ],
+          [
+            410,
+            890
+          ],
+          [
+            391,
+            918
+          ],
+          [
+            354,
+            933
+          ],
+          [
+            251,
+            932
+          ],
+          [
+            210,
+            912
+          ],
+          [
+            190,
+            877
+          ],
+          [
+            185,
+            614
+          ],
+          [
+            191,
+            580
+          ],
+          [
+            210,
+            548
+          ],
+          [
+            216,
+            532
+          ]
+        ]
+      ],
+      "identityEvidence": "نام ویتوکید، الحاوی و ۱۵ میلی‌لیتر روی بسته دیده می‌شود.",
+      "path": "/assets/images/published-products/eb2b58738a53b6ca14371e9215a4cff09dda7ecf28dde798cbc7f20c57a2f45d.webp",
+      "originalPath": "docs/review/source-originals/20261222-image-corrections/c7bfa971efb0632f57ecddadf7abb7848dcb67cdf43b8db681f4fadb734c553e.jpg",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-22",
+      "visualReviewed": true,
+      "ownerVisualApproved": false,
+      "ownerReuseAttested": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct"
+    }
+  ]
+}
