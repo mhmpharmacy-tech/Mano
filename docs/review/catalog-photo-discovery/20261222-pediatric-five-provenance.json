@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "key": "pack:iran-daru-multivitamin-120",
+      "sourcePage": "https://darunet.com/product/شربت-مولتی-ویتامین-ایران-دارو/",
+      "sourceImage": "https://darunet.com/wp-content/uploads/2024/03/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-1.jpg",
+      "sourceSha256": "83171e7880aa1d0bf70513f27d7d11f356bf3b88d26be857180e0b74f677b689",
+      "archivedSha256": "58b18aa5eee51b2c48518e1cc54538ca352da71348541e33d0876fdbcf2dbb27",
+      "displaySha256": "48a193a605f16df04d5a6c229978cb0187058e769d19ba00ee845d7a5d1ae201",
+      "origin": "retailer_photograph",
+      "normalization": "white_canvas_1600_center_82pct_lossless_webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "retrievedOn": "2026-12-22",
+      "rightsStatus": "owner_attestation_not_independently_verified"
+    },
+    {
+      "key": "pack:kharazmi-vita-zinc-plus-iron-30",
+      "sourcePage": "https://asamdaroo.com/product/kharazmi-vita-zinc-plus-iron-30-ml/",
+      "sourceImage": "https://asamdaroo.com/wp-content/uploads/2024/10/Kharazmi-Vita-Zinc-Plus-Iron-30.jpg",
+      "sourceSha256": "570eaaf09ee4edeeae58f464742f92a3b0569083ad45c03e6a6af5b564537547",
+      "archivedSha256": "6a7d1f48f97d5f83bc356d69e77b324981eb47826285c79d9dbc3df95eedc706",
+      "displaySha256": "2a76468e974903cdd69ae46010a1621a0f5d927c5eb67d419f67dd739f635497",
+      "origin": "retailer_photograph",
+      "normalization": "white_canvas_1600_center_82pct_lossless_webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "retrievedOn": "2026-12-22",
+      "rightsStatus": "owner_attestation_not_independently_verified"
+    },
+    {
+      "key": "pack:beezmax-honey-multi-zinc-145",
+      "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/0310df7f93dd53068e0fdddb694dfd25c2a490f7/docs/review/owner-batch-6658-6663-20261222/IMG_6659.jpeg",
+      "sourceImage": null,
+      "sourceSha256": "d534c02af5292a657b3a1d25aa7fac47529cd99eada52dea1a1d915f3f31197a",
+      "archivedSha256": "d534c02af5292a657b3a1d25aa7fac47529cd99eada52dea1a1d915f3f31197a",
+      "displaySha256": "d80f879c7dc0c6dfd45dcec48b57fd959a274cc933afdf8e840c9beba5215034",
+      "origin": "owner_supplied_photograph",
+      "normalization": "white_canvas_1600_center_82pct_lossless_webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "retrievedOn": "2026-12-22",
+      "rightsStatus": "owner_attestation_not_independently_verified"
+    },
+    {
+      "key": "pack:vita-pedia-omega-plus-120",
+      "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/0310df7f93dd53068e0fdddb694dfd25c2a490f7/docs/review/owner-batch-6658-6663-20261222/IMG_6661.jpeg",
+      "sourceImage": null,
+      "sourceSha256": "80ed20cc4119d3ba17ee37092daf5b0fe76e7f817c3c9dc419179c7969139d35",
+      "archivedSha256": "80ed20cc4119d3ba17ee37092daf5b0fe76e7f817c3c9dc419179c7969139d35",
+      "displaySha256": "c5c2d8bb939b73e08deef083e6c8e768d955afc0a3ba68194d7a6ccdae6fac18",
+      "origin": "owner_supplied_photograph",
+      "normalization": "white_canvas_1600_center_82pct_lossless_webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "retrievedOn": "2026-12-22",
+      "rightsStatus": "owner_attestation_not_independently_verified"
+    },
+    {
+      "key": "pack:vita-pedia-vitamin-ad-30",
+      "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/0310df7f93dd53068e0fdddb694dfd25c2a490f7/docs/review/owner-batch-6658-6663-20261222/IMG_6663.jpeg",
+      "sourceImage": null,
+      "sourceSha256": "273601f15acb12fe77f9b1311dde2d3c63dc600a2054cb13a6506d14f10b1664",
+      "archivedSha256": "273601f15acb12fe77f9b1311dde2d3c63dc600a2054cb13a6506d14f10b1664",
+      "displaySha256": "304ed6316f6ef1fd7b66b2e546175e5bbf71291fbbd3f65d4249bcf81c605959",
+      "origin": "owner_supplied_photograph",
+      "normalization": "white_canvas_1600_center_82pct_lossless_webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "retrievedOn": "2026-12-22",
+      "rightsStatus": "owner_attestation_not_independently_verified"
+    }
+  ]
+}
