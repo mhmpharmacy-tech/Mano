@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "scope": "foreign_manufacturer_reference_only",
+  "entries": [
+    {
+      "productKey": "base:eurhovital-kinder-multivitamin",
+      "market": "مرجع اروپایی سازنده",
+      "name": "EuRho Vital Kinder-Multivitaminsaft",
+      "form": "مایع خوراکی",
+      "pack": "200 mL",
+      "basis": "5 mL",
+      "facts": ["ویتامین C: 40 mg", "ویتامین A: 450 µg RE", "ویتامین D: 10 µg", "زینک: 5 mg", "ویتامین E: 4.6 mg a-TE"],
+      "note": "فرمول بسته ایران تأیید نشده است. مقدار ویتامین E با گزارش قبلی کاتالوگ متفاوت است؛ برچسب بسته بررسی شود.",
+      "source": "https://www.eurho-vital.com/produkte/eurho-vital-kinder-multivitaminsaft/"
+    },
+    {
+      "productKey": "base:vitabiotics-osteocare",
+      "market": "مرجع بریتانیا",
+      "name": "Osteocare Liquid",
+      "form": "مایع خوراکی",
+      "pack": null,
+      "basis": "10 mL",
+      "facts": ["کلسیم: 300 mg", "منیزیم: 150 mg", "زینک: 6 mg", "ویتامین D3: 10 µg"],
+      "note": "سازنده فرمول به‌روزشده را معرفی می‌کند. گزارش 500 mg کلسیم در برخی منابع ایرانی با این مرجع متفاوت است؛ فرمول بسته ایران حل‌نشده است.",
+      "source": "https://www.vitabiotics.com/products/osteocare-liquid"
+    },
+    {
+      "productKey": "base:aptamil-pepti-1",
+      "market": "بریتانیا",
+      "name": "Aptamil Pepti 1",
+      "form": "پودر شیرخشک تخصصی",
+      "pack": "400 g",
+      "basis": "100 mL شیر آماده‌شده طبق مرجع بریتانیا",
+      "facts": ["پروتئین آب پنیر هیدرولیزشده", "پری‌بیوتیک‌های GOS و FOS", "انرژی: 66 kcal", "پروتئین: 1.6 g"],
+      "note": "فرمول و دستور آماده‌سازی بسته ایران تأیید نشده است. انتخاب شیرخشک تخصصی نیازمند نظارت پزشک است.",
+      "source": "https://www.aptaclub.co.uk/products/milk-formulas/allergy-and-intolerance-milks/aptamil-pepti-400-grams.html"
+    },
+    {
+      "productKey": "base:aptamil-pepti-2",
+      "market": "بریتانیا",
+      "name": "Aptamil Pepti 2",
+      "form": "پودر شیرخشک تخصصی",
+      "pack": "400 g",
+      "basis": "فهرست مواد مرجع بریتانیا",
+      "facts": ["پروتئین آب پنیر هیدرولیزشده", "مالتودکسترین", "پری‌بیوتیک‌های GOS و FOS"],
+      "note": "وزن و فرمول بسته ایران نیازمند بررسی است. استفاده از شیرخشک تخصصی تحت نظر پزشک انجام شود.",
+      "source": "https://www.aptaclub.co.uk/products/milk-formulas/allergy-and-intolerance-milks/aptamil-pepti-2-400-grams.html"
+    },
+    {
+      "productKey": "base:mustela-vitamin-barrier-123",
+      "market": "مرجع چندبازاری سازنده",
+      "name": "Mustela 1 2 3 Vitamin Barrier Cream",
+      "form": "کرم محافظ پوست",
+      "pack": null,
+      "basis": "مواد اعلام‌شده در مرجع",
+      "facts": ["زینک اکساید", "گلیسیرین", "موم زنبور", "روغن آووکادو"],
+      "note": "درصد مواد و تطابق فرمول بسته عرضه‌شده در ایران تأیید نشده است.",
+      "source": "https://www.mustela.com/en/products/1-2-3-vitamin-barrier-cream-mustela"
+    }
+  ]
+}
