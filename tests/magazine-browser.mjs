@@ -16,7 +16,7 @@ export async function verifyMagazine(browser, origin) {
     const search = magazine.getByRole('searchbox');
     await search.fill('خواب');
     await magazine.getByRole('heading', { name: /خواب ایمن/ }).waitFor();
-    await search.fill('عبارت_بدون_نتیجه_مانو');
+    await search.fill('zzqxv93751');
     await magazine.getByRole('button', { name: 'پاک کردن فیلترها' }).click();
     assert.equal(await search.inputValue(), '');
     const age = magazine.getByTestId('topics-match-child-age-chip');
