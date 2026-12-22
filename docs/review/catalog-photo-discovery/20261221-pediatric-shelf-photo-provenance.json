@@ -370,6 +370,21 @@
       "ownerVisualApproval": false,
       "clinicalApproval": false,
       "notes": "طعم هندوانه روی بسته دیده می‌شود. حجم ۱۰۰ میلی‌لیتر از صفحه داروخانه است. ترکیبات و تأیید بالینی بررسی نشده‌اند."
+    },
+    {
+      "key": "pack:sam-health-vanilla-30",
+      "sourcePage": "https://digionlinepharmacy.com/product/sam-health-4/",
+      "sourceImage": "https://digionlinepharmacy.com/wp-content/uploads/2026/02/Sam-Health.jpg",
+      "original": "docs/review/source-originals/20261222-sam-health-vanilla/source.jpg",
+      "originalSha256": "0dc84f0a903b2f55288bab90f7f7de3b1f51308f02104e73b651a2e0d151e3f7",
+      "generated": "docs/review/source-originals/20261222-sam-health-vanilla/generated.png",
+      "generatedSha256": "d63c57c8481c741909bb85b0057c5eb048105d4d8b404fe0c060454120cb6758",
+      "display": "public/assets/images/products/mano-intake-sam-health-vanilla-30.webp",
+      "displaySha256": "90d8931734023c656eb70f955d8041c70568dac31e1abc267c3614db3bad416b",
+      "origin": "owner_authorized_reference_reconstruction",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "بازسازی با هوش مصنوعی از تصویر داروخانه. جزئیات گرافیکی و ریزنوشته‌ها با بسته اصلی تفاوت دارند؛ برای تأیید بالینی یا خواندن برچسب معتبر نیست."
     }
   ]
 }
