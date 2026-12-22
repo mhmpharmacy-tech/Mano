@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "mode": "retired_unlisted_archive_only",
+  "scope": "Historical unlisted source preserved for audit; excluded from runtime and clinical display.",
+  "entries": [
+    {
+      "file": "a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194.webp",
+      "sha256": "a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194",
+      "width": 600,
+      "height": 600,
+      "productKey": null,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "sourcePath": "docs/review/source-originals/20261219-unregistered-main-image/a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194.webp",
+      "historicalProductKey": "family:seagull-babyfirst-moisture-100",
+      "provenanceAudit": "docs/review/catalog-photo-discovery/20261220-unlisted-babyfirst-image-provenance-audit.json",
+      "retirementReason": "Superseded historical unlisted image; preserved for audit only."
+    }
+  ]
+}
