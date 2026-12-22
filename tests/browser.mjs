@@ -994,7 +994,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await assessment.waitFor();
   await page.getByTestId("growth-value-input").fill("85");
   assert.equal(await method.isChecked(), false, "Changing height invalidates the previous method confirmation");
-  await page.getByRole("button", { name: "وزن برای سن (kg)", exact: true }).click();
+  await page.getByRole("button", { name: "وزن (kg)", exact: true }).click();
   assert.equal(await page.getByTestId("growth-value-input").inputValue(), "", "Height must never be reused as weight");
   assert.equal(await assessment.count(), 0);
 
