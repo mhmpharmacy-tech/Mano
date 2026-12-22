@@ -262,6 +262,18 @@ try {
           assert.match(expected,/^[a-f0-9]{64}$/,'Missing evidence hash for '+path);
           assert.equal(createHash('sha256').update(await readFile(path)).digest('hex'),expected,'Evidence checksum mismatch '+path);
         };
+        if(folder==='20261220-retired-unlisted-babyfirst'){
+          // Retired public bytes have a dedicated provenance audit.
+          const audit=JSON.parse(await readFile('docs/review/catalog-photo-discovery/20261220-unlisted-babyfirst-image-provenance-audit.json','utf8'));
+          assert.equal(audit.actionTaken,'MOVED_TO_RETIRED_PUBLIC_ARCHIVE');
+          assert.ok(audit.archivedPath.startsWith(folderPath+'/'));
+          assert.deepEqual((await readdir(folderPath)).sort(),[audit.archivedPath.slice(folderPath.length+1)]);
+          const bytes=await readFile(audit.archivedPath);
+          assert.equal(bytes.length,audit.byteLength);
+          assert.equal(audit.sha256,audit.matchedArchiveCopy.sha256);
+          await verifyBytes(audit.archivedPath,audit.sha256);
+          continue;
+        }
         // These directories have dedicated provenance records, not legacy viewer manifests.
         // Verify their source bytes without treating them as archived viewer entries.
         if(folder==='20261221-three-source-candidates'){
