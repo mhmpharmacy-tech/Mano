@@ -1,5 +1,6 @@
 import ownerEyePacks from '../data/catalog-review/20261222-owner-eye-packs.json';
 import ownerBiliStop from '../data/catalog-review/20261222-owner-bili-stop-15.json';
+import ownerEye from '../data/catalog-review/20261222-owner-eye-packages.json';
 import ownerFlixotide from '../data/catalog-review/20261222-owner-flixotide-50.json';
 import { correctedPackageVisualFor } from './correctedPackageVisuals.ts';
 import shelfFollowup from '../data/catalog-review/20261221-shelf-followup.json';
@@ -103,6 +104,24 @@ if (ownerFlixotide.schemaVersion === 1 && ownerFlixotide.ownerVisualApproved &&
     name:ownerFlixotide.name, path:ownerFlixotide.path, sha256:ownerFlixotide.sha256,
     visualKind:'photographic_reference', regionalPhotographicReference:true,
     clinicalApprovalGranted:false, labelTextVerified:false, limitation:ownerFlixotide.limitation}});
+}
+
+// Owner-supplied ophthalmic packaging, for visual identification only.
+if (ownerEye.schemaVersion === 1 && ownerEye.scope === 'owner_package_visual_only' &&
+    ownerEye.clinicalApprovalGranted === false) {
+  for (const row of ownerEye.entries) {
+    if (!row.visualReviewed || row.clinicalApprovalGranted !== false || row.labelTextVerified !== false ||
+        row.iranianRetailPackVerified !== false || !/^pack:owner-eye-[a-z0-9-]+$/.test(row.key) ||
+        !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp' ||
+        products.has(row.key) || excluded.has(row.key) || retiredFromPublicAtlas.has(row.key)) continue;
+    products.set(row.key, {key:row.key, name:row.name, group:'medicine', company:row.company,
+      sourceStatus:row.origin, packageIdentificationOnly:true, reportedIdentity:row.identity});
+    photos.set(row.key, {representative:false, visual:{productKey:row.key, name:row.name,
+      path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
+      regionalPhotographicReference:true, clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:row.limitation}});
+  }
 }
 
 // Retail product photographs are retained as identification references only.
