@@ -12,27 +12,33 @@
       "referenceUrl": "https://pillix.ir/medicine/med-ejx6",
       "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/flucort.webp",
       "reviewStatus": "normalized_candidate_identity_match_pending",
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "sourceSha256": "f416b90504a8c955e204dbdc9e63be90484b0838440f74de3adfd10a0e2a06c0",
+      "derivativeSha256": "f7793dd253cb05eacd2ab6a540d8e4555df8c42704162a01c34b6c4cee755b63"
     },
     {
       "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6687(1).jpeg",
       "sourceFilename": "IMG_6687(1).jpeg",
       "name": "Xiloial",
       "description": "محلول چشمی ۱۰ میلی‌لیتر",
-      "referenceUrl": null,
+      "referenceUrl": "https://www.farmigea.it/prodotti/",
       "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/xiloial.webp",
       "reviewStatus": "normalized_candidate_identity_match_pending",
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "sourceSha256": "71e042afbd623ac471fe5eb1364e671b1fbe7076543551efe0cb909948493ecd",
+      "derivativeSha256": "0244c6cae258b226cc661beafcd5b7dbd59f08002a337375b10c85f3170e96a1"
     },
     {
       "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6686.jpeg",
       "sourceFilename": "IMG_6686.jpeg",
       "name": "Betadine Soothing Relief",
       "description": "قطره آلرژی چشم اکتوئین ۲٪، ۱۰ میلی‌لیتر؛ با بتادین پوویدون ید اشتباه نشود",
-      "referenceUrl": null,
+      "referenceUrl": "https://kimiara.com/wp-content/uploads/2024/01/Kimiara-product-list.pdf#page=13",
       "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/betadine-soothing-relief.webp",
       "reviewStatus": "normalized_candidate_identity_match_pending",
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "sourceSha256": "8c1124901ee1f50b674be88096d3f12e25cc659fe4b0846ec1580ca0bb5a3ae5",
+      "derivativeSha256": "70235b5ea07fa7d7dcf2db929b1b64fcf90c35fbbba81cf42573ee3af7c3e792"
     },
     {
       "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6685.jpeg",
@@ -42,7 +48,9 @@
       "referenceUrl": "https://pillix.ir/medicine/med-un63",
       "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/natrisalt.webp",
       "reviewStatus": "normalized_candidate_identity_match_pending",
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "sourceSha256": "726c2fcf11dbcc7855911f66cf3514095a5c747a0e9c3ad2f735c2aa7673217c",
+      "derivativeSha256": "bfa5c0a9a209a828793ce2a6ec9acafa41d7ff89fce6d55bdbf947d459d699bd"
     },
     {
       "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6684.jpeg",
@@ -52,47 +60,55 @@
       "referenceUrl": "https://www.daroosazi.com/drug-brands/virolyse-3-oint-oph/",
       "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/viroliz.webp",
       "reviewStatus": "normalized_candidate_identity_match_pending",
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "sourceSha256": "f1eb7d6e80250b105c19fbb274737c9847fdc556de6e085a214385586adf1bde",
+      "derivativeSha256": "645d4e538afbd57809e9b3353f8c814b5450cd13c6909e1dcf6fdbac3fbd5d06"
     },
     {
       "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6683.jpeg",
       "sourceFilename": "IMG_6683.jpeg",
       "name": "Lubratex",
       "description": "پماد ساده چشمی ۳٫۵ گرم، سینا دارو",
-      "referenceUrl": null,
+      "referenceUrl": "https://www.daroosazi.com/drug-brands/lubratex-3-5-gram-oph/",
       "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/lubratex.webp",
       "reviewStatus": "normalized_candidate_identity_match_pending",
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "sourceSha256": "5b8dc4741de67909a9cb4c2ebf57cc092e620f029c2d40a058f1ead3348dc97b",
+      "derivativeSha256": "8f161d593d91cfa209b8c32f58c3ff9a11230c85859503c86ba8f5f26472c964"
     },
     {
       "sourceOriginal": null,
       "sourceFilename": "IMG_6679.webp",
       "name": "Calcipotriol",
-      "description": "پماد موضعی ۵۰ میکروگرم، ۱۵ گرم، جابر ابن حیان؛ مبنای غلظت نیازمند تأیید",
-      "referenceUrl": null,
+      "description": "پماد موضعی کلسیپوتریول جابر ابن حیان، ۵۰ میکروگرم در گرم، ۱۵ گرم؛ فایل اصلی دریافت نشد",
+      "referenceUrl": "https://www.daroosazi.com/drugs/calcipotriol/",
       "derivative": null,
       "reviewStatus": "original_materialization_failed_hold",
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "sourceSha256": null
     },
     {
       "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6678.jpeg",
       "sourceFilename": "IMG_6678.jpeg",
       "name": "Barivital Kids",
       "description": "شربت ۲۰۰ میلی‌لیتر؛ واترمارک روی بسته",
-      "referenceUrl": null,
+      "referenceUrl": "https://digionlinepharmacy.com/product/kids-barivital-syrup/",
       "derivative": null,
       "reviewStatus": "watermark_on_package_hold",
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "sourceSha256": "6f589e27c67485e70c1453ec1724621a87eb262ceb8de668ae446e96d4c05489"
     },
     {
       "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6676.jpeg",
       "sourceFilename": "IMG_6676.jpeg",
       "name": "مول‌ویت",
       "description": "شربت مولتی‌ویتامین، مینرال و ال‌لایزین ۲۰۰ میلی‌لیتر",
-      "referenceUrl": null,
+      "referenceUrl": "https://mer30daru.com/product/432612/kharazmi-mulvit-syrup-200ml/",
       "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/mulvit.webp",
       "reviewStatus": "normalized_candidate_identity_match_pending",
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "sourceSha256": "e9fd152578a00281f965d3c82f476e425ac3250bd7360d426e657e0d45928f54",
+      "derivativeSha256": "9dc44f553e786226bdba43c96a92de884e8479331022aa8ccb41e11c4e332ae7"
     },
     {
       "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6675.jpeg",
@@ -102,7 +118,9 @@
       "referenceUrl": "https://asamdaroo.com/product/apovital-multivitamin-syrup-for-kids-200-ml/",
       "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/apovital-kids.webp",
       "reviewStatus": "normalized_candidate_identity_match_pending",
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "sourceSha256": "df5f2181e1269ec822e834f86cdb1565682d73b66f1e7c6a010df900db54508d",
+      "derivativeSha256": "5646bd09e41f09d9f9720a08f980edaa7c46b9446904b98191c2616fd6af3839"
     }
   ]
 }
