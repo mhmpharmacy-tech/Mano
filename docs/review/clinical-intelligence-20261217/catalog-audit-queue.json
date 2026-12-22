@@ -3837,27 +3837,6 @@
       ]
     },
     {
-      "key": "family:famotidine-shayegan",
-      "name": "فاموتیدین — پودر تهیه سوسپانسیون خوراکی 40 mg/5 mL، ۵۰ میلی‌لیتر",
-      "group": "medicine",
-      "sourceCategory": "medicine",
-      "priority": "P0",
-      "reportedIdentityPresent": true,
-      "ingredientProfileIds": [
-        "famotidine-oral-suspension"
-      ],
-      "dossierIds": [],
-      "sourceLabelVerified": false,
-      "sourceClinicalApproved": false,
-      "reviewStatus": "pending_claim_level_review",
-      "nextActions": [
-        "revalidate_existing_reference_claims",
-        "check_local_label_and_formulation",
-        "assess_age_use_evidence_safety_and_faq",
-        "pharmacist_review"
-      ]
-    },
-    {
       "key": "family:metronidazole-emad",
       "name": "مترونیدازول عماد — مترونیدازول (بنزوات)، سوسپانسیون خوراکی 125 mg/5 mL، ۱۲۰ میلی‌لیتر",
       "group": "medicine",

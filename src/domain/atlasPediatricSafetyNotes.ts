@@ -11,11 +11,6 @@ const notes: Record<string, PediatricSafetyNote> = {
     source: 'https://www.nice.org.uk/guidance/cg99/chapter/Recommendations',
     license: 'تاریخ اعتبار درج‌شده در پیلیکس ۱۴۰۲/۰۷/۰۳ است. اعتبار فعلی پروانه نیازمند استعلام تی‌تک است.',
   },
-  'family:famotidine-shayegan': {
-    age: 'برچسب آمریکایی سوسپانسیون فاموتیدین، رفلاکس را از بدو تولد و زخم پپتیک را از یک‌سالگی پوشش می‌دهد. فاصله مصرف در زیر ۳ ماه متفاوت است. برای فاموکید برچسب ایران و عملکرد کلیه باید بررسی شوند. رفلاکس معمول شیرخوار به‌تنهایی نیاز به داروی کاهنده اسید ندارد.',
-    source: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c013654e-9cad-4c59-8fea-b00ae1567c18',
-    license: 'اعتبار فعلی پروانه فاموکید شایگان نیازمند استعلام تی‌تک است.',
-  },
   'family:loratadine-tehranchemie-60': {
     age: 'در برچسب مرجع آمریکایی لوراتادین ۵ mg/5 mL، برای زیر ۲ سال نظر پزشک لازم است و گروه‌های ۲ تا کمتر از ۶ سال و ۶ سال به بالا دستور جداگانه دارند. برچسب تهران شیمی باید جداگانه تطبیق داده شود.',
     source: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b86a9fe-db7e-470a-a8fa-d7d4373116ba',

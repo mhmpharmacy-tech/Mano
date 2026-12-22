@@ -262,16 +262,6 @@
       "bytesAcquired": false
     },
     {
-      "productKey": "family:famotidine-shayegan",
-      "page": "https://pillix.ir/medicine/med-eq9s",
-      "scope": "فاموتیدین — پودر تهیه سوسپانسیون خوراکی 40 mg/5 mL، ۵۰ میلی‌لیتر",
-      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
-      "photoApproved": false,
-      "labelVerified": false,
-      "clinicalApproved": false,
-      "bytesAcquired": false
-    },
-    {
       "productKey": "family:fexofenadine-shayegan-120",
       "page": "https://pillix.ir/medicine/med-atys",
       "scope": "فکسوفنادین شایگان — فکسوفنادین هیدروکلراید سوسپانسیون خوراکی 30 mg/5 mL، 120 میلی‌لیتر",

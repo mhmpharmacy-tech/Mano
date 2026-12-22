@@ -42,7 +42,6 @@
     "family:dextromethorphan-exir-60",
     "family:domperidone-sinapishgam-120",
     "family:exidel-aburaihan-cream-30",
-    "family:famotidine-shayegan",
     "family:flixotide-armad-mdi-125",
     "family:fluticomax-nasal-200",
     "family:flutizox-jaber-mdi-50",
@@ -84,7 +83,7 @@
     "family:zimexir-exir",
     "family:zoviramin-amin-120"
   ],
-  "expectedGroups": 80,
+  "expectedGroups": 79,
   "mode": "metadata_discovery_only",
   "photoApproved": false,
   "clinicalApproved": false,

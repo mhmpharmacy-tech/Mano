@@ -56,9 +56,6 @@ class IngredientClinicalReviewTest {
   val m=ref("family:actolukast-4-gran")!!
   assertTrue(m.getJSONArray("warnings").toString().contains("Boxed Warning"))
   assertEquals(m.getString("id"),ref("family:actolukast-5-chew")!!.getString("id"))
-  val f=ref("family:famotidine-shayegan")!!
-  assertTrue(f.getJSONArray("warnings").toString().contains("QT"))
-  assertTrue(f.isNull("dose"));assertFalse(f.getBoolean("clinicalApproved"))
   assertEquals("desloratadine-oral",ref("family:dezokid-alhavi-120")!!.getString("id"))
   val expected = mapOf("family:lactulose-kimazi-120" to "lactulose-syrup",
     "family:neotadine-abidi-120" to "desloratadine-oral",
@@ -118,7 +115,7 @@ class IngredientClinicalReviewTest {
   val registry=load("ingredient-clinical-review.json")
   val rows=load("unified-product-review.json").getJSONArray("items")
   val items=(0 until rows.length()).map{rows.getJSONObject(it)}
-  val checks=mapOf("family:ondansetron-exir" to "راهنمای CPS برای گاستروانتریت حاد در اورژانس: از ۶ ماهگی، کم‌آبی خفیف تا متوسط یا شکست ORS، یک نوبت؛ در اسهال متوسط تا شدید غالب، مصرف روتین توصیه نمی‌شود. رژیم خارج بیمارستان یا تکرار خودکار دوز از این مرجع استنباط نشود.","family:famotidine-shayegan" to "برچسب آمریکا برای GERD در زیر ۳ ماه و ۳ تا کمتر از ۱۲ ماه فاصله مصرف متفاوت دارد. دوز ایمن و مؤثر در کودکان مبتلا به اختلال کلیوی تثبیت نشده است؛ جدول بزرگسالان استفاده نشود.","family:asflu-dorna-75" to "در CDC، درمان و پیشگیری آنفلوانزا فاصله و مدت متفاوت دارند؛ دوز شیرخوار نارس براساس سن پس از قاعدگی نیازمند مرجع جداگانه است. پیشگیری زیر ۳ ماه جز وضعیت بحرانی توصیه نمی‌شود.","family:oseltamivir-mahhakim-60" to "در CDC، درمان و پیشگیری آنفلوانزا فاصله و مدت متفاوت دارند؛ دوز شیرخوار نارس براساس سن پس از قاعدگی نیازمند مرجع جداگانه است. پیشگیری زیر ۳ ماه جز وضعیت بحرانی توصیه نمی‌شود.","family:lactulose-exir" to "اثر ملین فوری نیست؛ در صورت عدم بهبود پس از ۲ تا ۳ روز با پزشک مشورت شود. افزایش دوز خودکار در سامانه مجاز نیست.","family:nystat-jaber" to "دوره تجویزشده کامل شود؛ بهبود علائم به تنهایی معیار قطع نیست. دستور بازسازی پودر، غلظت پس از بازسازی و محل مصرف باید از برچسب همان فرآورده تأیید شود.")
+  val checks=mapOf("family:ondansetron-exir" to "راهنمای CPS برای گاستروانتریت حاد در اورژانس: از ۶ ماهگی، کم‌آبی خفیف تا متوسط یا شکست ORS، یک نوبت؛ در اسهال متوسط تا شدید غالب، مصرف روتین توصیه نمی‌شود. رژیم خارج بیمارستان یا تکرار خودکار دوز از این مرجع استنباط نشود.","family:asflu-dorna-75" to "در CDC، درمان و پیشگیری آنفلوانزا فاصله و مدت متفاوت دارند؛ دوز شیرخوار نارس براساس سن پس از قاعدگی نیازمند مرجع جداگانه است. پیشگیری زیر ۳ ماه جز وضعیت بحرانی توصیه نمی‌شود.","family:oseltamivir-mahhakim-60" to "در CDC، درمان و پیشگیری آنفلوانزا فاصله و مدت متفاوت دارند؛ دوز شیرخوار نارس براساس سن پس از قاعدگی نیازمند مرجع جداگانه است. پیشگیری زیر ۳ ماه جز وضعیت بحرانی توصیه نمی‌شود.","family:lactulose-exir" to "اثر ملین فوری نیست؛ در صورت عدم بهبود پس از ۲ تا ۳ روز با پزشک مشورت شود. افزایش دوز خودکار در سامانه مجاز نیست.","family:nystat-jaber" to "دوره تجویزشده کامل شود؛ بهبود علائم به تنهایی معیار قطع نیست. دستور بازسازی پودر، غلظت پس از بازسازی و محل مصرف باید از برچسب همان فرآورده تأیید شود.")
   for((key,warning) in checks){
    val r=ingredientReviewFor(registry,items.single{it.getString("key")==key})!!
    val warnings=r.getJSONArray("warnings")
@@ -254,7 +251,7 @@ class IngredientClinicalReviewTest {
   val family=load("family-care-intake.json")
   val catalog=load("unified-product-review.json")
   val validated=validatedNativeProductRows(catalog,base,family)
-  assertEquals(550,validated.size)
+  assertEquals(549,validated.size)
   val p=validated.single{it.getString("key")=="base:bsk-liposofer"}
   assertTrue(p.getJSONObject("reportedIdentity").isNull("strength"))
   val r=ingredientReviewFor(load("ingredient-clinical-review.json"),p)!!
@@ -273,7 +270,7 @@ class IngredientClinicalReviewTest {
  @Test fun ironForteAndMultiRemainDistinctReviewOnly(){
   val catalog=load("unified-product-review.json")
   val rows=validatedNativeProductRows(catalog,load("iran-product-evidence.json"),load("family-care-intake.json"))
-  assertEquals(550,rows.size)
+  assertEquals(549,rows.size)
   val registry=load("ingredient-clinical-review.json")
   val forte=rows.single{it.getString("key")=="base:kimiakala-lipiferr-forte"}
   val multi=rows.single{it.getString("key")=="family:liposofer-multi"}
@@ -289,7 +286,7 @@ class IngredientClinicalReviewTest {
 
  @Test fun speciesOnlyProbioticAndHoneySyrupRemainReviewOnly(){
   val rows=validatedNativeProductRows(load("unified-product-review.json"),load("iran-product-evidence.json"),load("family-care-intake.json"))
-  assertEquals(550,rows.size)
+  assertEquals(549,rows.size)
   val registry=load("ingredient-clinical-review.json")
   fun p(key:String)=rows.single{it.getString("key")==key}
   assertEquals("supplement-reuteri-unidentified-strain-sachet",ingredientReviewFor(registry,p("base:parsilact-kidiflora"))?.getString("id"))
@@ -312,7 +309,7 @@ class IngredientClinicalReviewTest {
   @Test fun nativeClinicalGapFiltersSeparateMissingStrengthAndMissingReference(){
   val registry=load("ingredient-clinical-review.json")
   val rows=validatedNativeProductRows(load("unified-product-review.json"),load("iran-product-evidence.json"),load("family-care-intake.json"))
-  assertEquals(550,rows.size)
+  assertEquals(549,rows.size)
   val gaps=nativeClinicalReviewGaps(rows,registry)!!
   val unlinked=gaps.getValue("clinical_unlinked")
   val missing=gaps.getValue("linked_missing_strength")

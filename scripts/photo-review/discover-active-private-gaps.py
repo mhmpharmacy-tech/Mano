@@ -70,7 +70,7 @@ RETIRED_REASON = "owner_excluded_no_active_group"
 
 def active_targets(queue, targets, scope):
     keys = targets["groupRepresentativeKeys"]
-    assert len(keys) == targets["expectedGroups"] == len(set(keys)) == 80
+    assert len(keys) == targets["expectedGroups"] == len(set(keys)) == 79
     by_key = {}
     for unit in queue["units"]:
         for member in unit["members"]:
@@ -78,7 +78,9 @@ def active_targets(queue, targets, scope):
             assert key not in by_key, "duplicate catalog membership"
             by_key[key] = unit
     missing = [key for key in keys if key not in by_key or key not in by_key[key]["activeReviewKeys"]]
-    assert set(missing) == set(RETIRED_TARGETS), f"unexpected inactive targets: {missing}"
+    assert set(RETIRED_TARGETS) <= set(missing)
+    assert all(key in scope["excludedKeys"] and key in by_key and key in by_key[key]["ownerExcludedKeys"]
+               for key in missing), f"unexpected inactive targets: {missing}"
     for key, decision_key in RETIRED_TARGETS.items():
         unit = by_key.get(key)
         assert unit is not None, "excluded source record must still exist"
@@ -94,7 +96,7 @@ def active_targets(queue, targets, scope):
     assert nan_decision["clinicalEquivalenceEstablished"] is False
     assert kept not in scope["excludedKeys"]
     assert kept in by_key and kept in by_key[kept]["activeReviewKeys"]
-    active_keys = [key for key in keys if key not in RETIRED_TARGETS]
+    active_keys = [key for key in keys if key not in missing]
     assert len({tuple(by_key[k]["group"]) for k in active_keys}) == len(active_keys), "duplicate image groups"
     return active_keys, by_key
 
@@ -165,7 +167,7 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("--plan-only", action="store_true")
     p.add_argument("--offset", type=int, default=0)
-    p.add_argument("--limit", type=int, default=80)
+    p.add_argument("--limit", type=int, default=79)
     a=p.parse_args()
     targets = load(TARGETS)
     active_rows = plan(load(a.queue), targets, load(OWNER_SCOPE))
@@ -178,7 +180,10 @@ def main():
             rows=list(pool.map(discover_one, rows))
     report=dict(schemaVersion=1, mode="metadata_only", planOnly=a.plan_only, offset=a.offset,
                 historicalTargetTotal=targets["expectedGroups"], expectedTotal=len(active_rows),
-                excludedTargets=[dict(targetKey=k, reason=RETIRED_REASON) for k in RETIRED_TARGETS],
+                excludedTargets=[dict(targetKey=k, reason=RETIRED_REASON)
+                                 for k in list(RETIRED_TARGETS) + [
+                                     k for k in targets["groupRepresentativeKeys"]
+                                     if k not in RETIRED_TARGETS and k not in {r["targetKey"] for r in active_rows}]],
                 coveredGroups=len(rows), bytesAcquired=0, newPhotoApprovals=0,
                 groupsWithCandidateLinks=sum(r.get("outcome")=="metadata_candidate" for r in rows),
                 rows=rows)

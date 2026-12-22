@@ -43,7 +43,10 @@ def run(out):
     doc=json.loads((ROOT/"docs/review/catalog-photo-discovery/20261207-v16-finalization-batch.json").read_text(encoding="utf-8"))
     catalog={x["key"]:x for x in json.loads((ROOT/"src/data/clinical-rules/unified-product-review.json").read_text(encoding="utf-8"))["items"]}
     rows=doc["ircRows"]
-    if len(rows)!=20 or len({r["productKey"] for r in rows})!=len(rows):raise ValueError("unexpected scope")
+    if len(rows)!=19 or len({r["productKey"] for r in rows})!=len(rows):raise ValueError("unexpected scope")
+    scope=json.loads((ROOT/"src/data/clinical-rules/owner-catalog-scope-v71.json").read_text())
+    excluded=set(scope["excludedKeys"])
+    rows=[r for r in rows if r["productKey"] not in excluded]
     out.mkdir(parents=True,exist_ok=False);(out/"originals").mkdir()
     Image.MAX_IMAGE_PIXELS=20_000_000
     results=[]
