@@ -76,6 +76,45 @@
       "ownerVisualApproval": true,
       "clinicalApproval": false,
       "notes": "Owner-authorized visual publication after image and checksum review. Clinical label and third-party rights remain independently unverified."
+    },
+    {
+      "key": "pack:sam-health-coconut-30",
+      "sourcePage": "https://asamdaroo.com/product/barsam-pharmed-sam-health-30-sachets/",
+      "sourceImage": "user-upload:IMG_6649.jpeg",
+      "original": "docs/review/source-originals/20261222-owner-sam-health/IMG_6649.jpeg",
+      "originalSha256": "7d50924cb36e173945c9fbd7c925cccf64b982710d800efbe9bc88e894656e28",
+      "display": "public/assets/images/products/mano-intake-sam-health-coconut-30.webp",
+      "displaySha256": "f475b00b50cb17d65eb423b763c409b9804bc74486764121560f4fc62d37680a",
+      "origin": "owner_supplied_photo_normalized",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Owner supplied image and authorized publication. Flavor identified from visible box. Source listing is a family reference. Original low resolution; normalized display is upscaled. Clinical label unverified."
+    },
+    {
+      "key": "pack:sam-health-strawberry-30",
+      "sourcePage": "https://asamdaroo.com/product/barsam-pharmed-sam-health-30-sachets/",
+      "sourceImage": "user-upload:IMG_6648.jpeg",
+      "original": "docs/review/source-originals/20261222-owner-sam-health/IMG_6648.jpeg",
+      "originalSha256": "d8ad225e920196d6c757a99e7f4d7fe8d0ba3ebbef9413a1ae3d58bddd974ea7",
+      "display": "public/assets/images/products/mano-intake-sam-health-strawberry-30.webp",
+      "displaySha256": "f52be2bdd719056df199417f0728ad1ca6f23948a012bb8a76ec4d3a039216d3",
+      "origin": "owner_supplied_photo_normalized",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Owner supplied image and authorized publication. Flavor identified from visible box. Source listing is a family reference. Original low resolution; normalized display is upscaled. Clinical label unverified."
+    },
+    {
+      "key": "pack:sam-health-banana-30",
+      "sourcePage": "https://asamdaroo.com/product/barsam-pharmed-sam-health-30-sachets/",
+      "sourceImage": "user-upload:IMG_6646.jpeg",
+      "original": "docs/review/source-originals/20261222-owner-sam-health/IMG_6646.jpeg",
+      "originalSha256": "3f38d96c8c8bc7b23781af5da8d61c63124eca501d741031a1100e14a0d15da6",
+      "display": "public/assets/images/products/mano-intake-sam-health-banana-30.webp",
+      "displaySha256": "db1d5b09a9c955bded0be11a7899f5b49ed7309b08d6b64e9c290b000cf7a746",
+      "origin": "owner_supplied_photo_normalized",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Owner supplied image and authorized publication. Flavor identified from visible box. Source listing is a family reference. Original low resolution; normalized display is upscaled. Clinical label unverified."
     }
   ]
 }
