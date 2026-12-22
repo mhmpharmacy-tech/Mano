@@ -388,6 +388,28 @@
         "sourceImageUrl": "https://pastadelcapitano.it/media/cache/09/3d/093d552bd0c481828d6f95f1a21029a3.jpg",
         "rights": "manufacturer_published_source"
       }
+    },
+    {
+      "key": "pack:bilasta-syrup-120",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شربت بیلاستا ۲٫۵",
+      "nameEn": "Bilasta 2.5 Oral Solution",
+      "brand": "بیلاستا",
+      "form": "محلول خوراکی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "بیلاستین",
+      "strengthReferenceFa": "۲٫۵ میلی‌گرم در میلی‌لیتر",
+      "market": "iran-pack",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://ofoghdarou.com/medical/allergy/bilasta-syrup/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bilasta-syrup-120.webp",
+        "sha256": "6b73bda01ca3d82ceda319e7f092610a2b879f79c88b94543f68c5c4916b3445",
+        "originalSha256": "775e386e169e3ead53e6dd5fe1b9036ba2e9c1eb82db3aee84098003371fcdd4",
+        "sourceImageUrl": "https://ofoghdarou.com/_m/75a1b01c4560192c-1091.jpg",
+        "rights": "manufacturer_published_source"
+      }
     }
   ]
 }

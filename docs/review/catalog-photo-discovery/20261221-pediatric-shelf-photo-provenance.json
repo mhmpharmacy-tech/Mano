@@ -330,6 +330,19 @@
       "ownerVisualApproval": false,
       "clinicalApproval": false,
       "notes": "تصویر مرجع سازنده برای بسته ۷۵ میلی‌لیتر نعنا ملایم ۶+؛ تطابق بسته وارداتی ایران و متن برچسب مستقل تأیید نشده است."
+    },
+    {
+      "key": "pack:bilasta-syrup-120",
+      "sourcePage": "https://ofoghdarou.com/medical/allergy/bilasta-syrup/",
+      "sourceImage": "https://ofoghdarou.com/_m/75a1b01c4560192c-1091.jpg",
+      "original": "docs/review/care-packshot-originals/20261222-bilasta-syrup/original.jpg",
+      "originalSha256": "775e386e169e3ead53e6dd5fe1b9036ba2e9c1eb82db3aee84098003371fcdd4",
+      "display": "public/assets/images/products/mano-intake-bilasta-syrup-120.webp",
+      "displaySha256": "6b73bda01ca3d82ceda319e7f092610a2b879f79c88b94543f68c5c4916b3445",
+      "origin": "manufacturer_pack_render",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "تصویر بسته ۱۲۰ میلی‌لیتری بیلاستا از سایت افق دارو؛ متن برچسب و تأیید بالینی مستقل بررسی نشده است. زمینه سیاه منبع سفید و تصویر در بوم مانو قرار گرفت."
     }
   ]
 }
