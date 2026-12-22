@@ -270,6 +270,71 @@
         "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Pars-Gita-Darou-Plargin.jpg",
         "rights": "retailer_published_source"
       }
+    },
+    {
+      "key": "pack:shelf-adkim-hakim-15",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "قطره آدکیم حکیم",
+      "nameEn": "ADkim Vitamin A+D",
+      "brand": "حکیم",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "ویتامین A و D",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/adkim-vitamin-a-d-drop/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-adkim-hakim-15.webp",
+        "sha256": "bc4a8d032963adca8a40afd68a07039f94e4e30394e1fdb55b602d29b6112d7e",
+        "originalSha256": "12c74bec8dec1a2ab5ed1a383a2f7e73140b896977cccf15a8cb2cc2b7aca371",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2025/09/adkim2.jpeg",
+        "rights": "retailer_published_source"
+      },
+      "strengthReferenceFa": "۱۵۰۰ و ۴۰۰ واحد در میلی‌لیتر"
+    },
+    {
+      "key": "pack:shelf-baby-first-urea-6-100",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم اگزمای کودک بیبی فرست اوره ۶٪",
+      "nameEn": "Baby First Baby Eczema Relief Urea 6%",
+      "brand": "بیبی فرست",
+      "form": "کرم موضعی",
+      "pack": "۱۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/84613",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-baby-first-urea-6-100.webp",
+        "sha256": "f6c81ec938540515a4ffba07f115c43835653fd707aac411e9fe64b7a59063c3",
+        "originalSha256": "b174c02cda1295afbb09eae46aa3e23e264a3e9b919a3e1e505a50fd970b3806",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/09/8e028d78-f5ea-426f-b0d1-97a479ca2b87.webp",
+        "rights": "retailer_published_source"
+      },
+      "strengthReferenceFa": "اوره ۶٪"
+    },
+    {
+      "key": "pack:shelf-jute-baby-nappy-70",
+      "group": "diaper_care",
+      "subcategory": "other",
+      "nameFa": "کرم محافظ پای کودک ژوت",
+      "nameEn": "Jute Baby Nappy Cream",
+      "brand": "ژوت",
+      "form": "کرم موضعی",
+      "pack": "۷۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/jute-baby-nappy-cream/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-jute-baby-nappy-70.webp",
+        "sha256": "d0affee6010136d146f1e536182d4f765cd2a305dc22c3decdbc2b56cd7a1cb1",
+        "originalSha256": "b1ab2c7ab69afb11d980cefc30d2d15f7fe84d83fa851516a2f78d8d76c6adea",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2022/04/Jute-Baby-Nappy-Cream.jpg",
+        "rights": "retailer_published_source"
+      }
     }
   ],
   "visuals": [
@@ -440,6 +505,48 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "limitation": "تصویر مرجع داروخانه؛ اطلاعات بالینی و متن برچسب جداگانه بررسی شوند."
+    },
+    {
+      "productKey": "pack:shelf-adkim-hakim-15",
+      "sourcePage": "https://asamdaroo.com/product/adkim-vitamin-a-d-drop/",
+      "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2025/09/adkim2.jpeg",
+      "originalPath": "docs/review/source-originals/20261222-shelf-batch/shelf-adkim-hakim-15.jpeg",
+      "originalSha256": "12c74bec8dec1a2ab5ed1a383a2f7e73140b896977cccf15a8cb2cc2b7aca371",
+      "displayPath": "/assets/images/products/mano-intake-shelf-adkim-hakim-15.webp",
+      "displaySha256": "bc4a8d032963adca8a40afd68a07039f94e4e30394e1fdb55b602d29b6112d7e",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر مرجع داروخانه برای شناسایی بسته؛ متن برچسب و تأیید بالینی مستقلاً بررسی نشده است."
+    },
+    {
+      "productKey": "pack:shelf-baby-first-urea-6-100",
+      "sourcePage": "https://www.ramin24.com/products/84613",
+      "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/09/8e028d78-f5ea-426f-b0d1-97a479ca2b87.webp",
+      "originalPath": "docs/review/source-originals/20261222-shelf-batch/shelf-baby-first-urea-6-100.webp",
+      "originalSha256": "b174c02cda1295afbb09eae46aa3e23e264a3e9b919a3e1e505a50fd970b3806",
+      "displayPath": "/assets/images/products/mano-intake-shelf-baby-first-urea-6-100.webp",
+      "displaySha256": "f6c81ec938540515a4ffba07f115c43835653fd707aac411e9fe64b7a59063c3",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر مرجع داروخانه برای شناسایی بسته؛ متن برچسب و تأیید بالینی مستقلاً بررسی نشده است."
+    },
+    {
+      "productKey": "pack:shelf-jute-baby-nappy-70",
+      "sourcePage": "https://mosbatesabz.com/product/jute-baby-nappy-cream/",
+      "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2022/04/Jute-Baby-Nappy-Cream.jpg",
+      "originalPath": "docs/review/source-originals/20261222-shelf-batch/shelf-jute-baby-nappy-70.jpg",
+      "originalSha256": "b1ab2c7ab69afb11d980cefc30d2d15f7fe84d83fa851516a2f78d8d76c6adea",
+      "displayPath": "/assets/images/products/mano-intake-shelf-jute-baby-nappy-70.webp",
+      "displaySha256": "d0affee6010136d146f1e536182d4f765cd2a305dc22c3decdbc2b56cd7a1cb1",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر مرجع داروخانه برای شناسایی بسته؛ متن برچسب و تأیید بالینی مستقلاً بررسی نشده است."
     }
   ],
   "excludedFromPediatricIntake": [
