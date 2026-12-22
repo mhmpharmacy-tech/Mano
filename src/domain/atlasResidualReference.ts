@@ -3,7 +3,6 @@ import ownerDecisions from '../data/catalog-review/owner-product-reference-decis
 import aspiratorDevice from '../data/catalog-review/20261221-fteco-aspirator-device-reference.json';
 import flixotideTurkey from '../data/catalog-review/20261220-flixotide-turkey-reference.json';
 import adultPack from '../data/catalog-review/20261220-owner-authorized-daroupakhsh-acetaminophen-325-photo.json';
-import iramox from '../data/catalog-review/20261220-iramox-250-export-reference.json';
 import regional from '../data/catalog-review/atlas-regional-pack-references.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 import { atlasProductPhotoState, findActiveAtlasProduct, findPublicAtlasProduct } from './publicAtlasProduct.ts';
@@ -104,13 +103,7 @@ export function atlasResidualReference(key:string):ResidualReference|undefined {
     return {kind:'adult_pack',path:adultPack.displayPath,title:'عکس بستهٔ بزرگسالان داروپخش، فقط برای شناسایی',
       warning:'روی این بسته «بزرگسالان» درج شده است. این عکس راهنمای مصرف کودک نیست و برای تعیین دوز یا جایگزینی استفاده نمی‌شود.'};
   }
-  if(key===iramox.productKey&&iramox.displayScope==='atlas_detail_regional_reference_only'&&
-    iramox.iranianRetailPackVerified===false&&iramox.clinicalApprovalGranted===false&&
-    product.reportedIdentity?.active==='آموکسی‌سیلین'&&product.reportedIdentity?.strength==='250 mg/5 mL'){
-    return {kind:'regional_pack',path:iramox.displayPath,
-      title:'ایراموکس کوثر ۲۵۰ mg/5 mL · عکس بستهٔ صادراتی',
-      warning:'عکس واقعی ایراموکس ساخت کوثر با همان ماده، شکل و غلظت است؛ بستهٔ صادراتی است و ظاهر بستهٔ عرضه‌شده در ایران تأیید نشده. عکس دقیق محصول کوثر در ایران یا راهنمای تعیین دوز نیست.'};
-  }
+
   if(key===flixotideTurkey.productKey && flixotideTurkey.displayScope==='atlas_detail_regional_reference_only' &&
     flixotideTurkey.ownerApprovedReconstruction===true && flixotideTurkey.iranianRetailPackVerified===false &&
     flixotideTurkey.labelTextVerified===false && flixotideTurkey.clinicalApprovalGranted===false &&

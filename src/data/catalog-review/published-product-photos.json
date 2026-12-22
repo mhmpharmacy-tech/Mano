@@ -4023,6 +4023,20 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "limitation": "تصویر ارسالی مالک؛ متن برچسب و وضعیت عرضه فعلی مستقلاً تأیید نشده است."
+    },
+    {
+      "productKey": "family:amoxicillin-kowsar",
+      "name": "آموکسی سیلین — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/673e0af223b3a2732d66408d691ecf2ae48e4f1013952aa1eaad5947ade5607e.webp",
+      "sha256": "673e0af223b3a2732d66408d691ecf2ae48e4f1013952aa1eaad5947ade5607e",
+      "visualKind": "photographic_reference",
+      "sourcePage": null,
+      "sourceManifest": "20261222-owner-amoxicillin-250-photo.json",
+      "publicationAuthorizedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر ارسالی مالک از بسته آموکسی‌سیلین کوثر؛ متن برچسب مستقلاً تأیید نشده است."
     }
   ]
 }

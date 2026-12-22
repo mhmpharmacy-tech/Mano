@@ -266,24 +266,13 @@ test('Picovi and Liposic retain different source-brand identities in representat
   }
 });
 
-test('amoxicillin and co-amoxiclav reuse published package bytes only as strength-disclaimed gallery representatives', () => {
-  const representatives = JSON.parse(readFileSync(new URL('../data/catalog-review/family-representative-visuals.json', import.meta.url), 'utf8'));
-  for (const [key, source, strength] of [
-    ['family:amoxicillin-kowsar','family:faramox-bd-200','200 mg/5 mL'],
-  ] as const) {
-    const row = representatives.entries.find((x: {productKey: string}) => x.productKey === key);
-    const original = registry.entries.find((x: {productKey: string}) => x.productKey === source);
-    assert.ok(row && original);
-    assert.equal(row.path, original.path);
-    assert.equal(row.sha256, original.sha256);
-    assert.equal(row.sourceProductKey, source);
-    assert.ok(row.sourceName.includes(strength));
-    assert.ok(row.otherBrandNames.length);
-    assert.match(row.limitation,/دوز|قدرت/);
-    assert.equal(row.clinicalApprovalGranted,false);
-    assert.equal(row.labelTextVerified,false);
-    assert.equal(publishedPackageVisualFor('family',key.slice(7)),undefined);
-  }
+test('Kosar 250 has its own exact published package photo', () => {
+  const row=registry.entries.find((x: {productKey: string}) => x.productKey==='family:amoxicillin-kowsar');
+  assert.ok(row);
+  assert.equal(row.visualKind,'photographic_reference');
+  assert.equal(row.clinicalApprovalGranted,false);
+  assert.equal(row.labelTextVerified,false);
+  assert.ok(publishedPackageVisualFor('family','amoxicillin-kowsar'));
 });
 
 test('one medicine representative can list different package brands without clinical aliasing', () => {

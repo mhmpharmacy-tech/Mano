@@ -66,8 +66,13 @@
   },
   "pack:vita-pedia-vitamin-ad-30": {
     "original": "273601f15acb12fe77f9b1311dde2d3c63dc600a2054cb13a6506d14f10b1664",
-    "display": "304ed6316f6ef1fd7b66b2e546175e5bbf71291fbbd3f65d4249bcf81c605959",
+    "display": "d3bac75cfa1136983b786eb6757a03f763323041ee68896096eda08830b19c86",
     "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/0310df7f93dd53068e0fdddb694dfd25c2a490f7/docs/review/owner-batch-6658-6663-20261222/IMG_6663.jpeg",
     "rights": "owner_supplied_normalized_reference"
+  },
+  "pack:iramox-kosar-125": {
+    "original": "1a393742f08a7efbdfdc40c0c46f6588c2f536ffc0fad12c1fbdeb83f75e890d",
+    "display": "376404e169a8dff90d1036e96aaa288d51ced13e9eceb1db6c89e99bd00424f7",
+    "sourcePage": "https://pillix.ir/medicine/med-4915"
   }
 }

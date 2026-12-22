@@ -102,20 +102,11 @@ test('owner-retired Darou Pakhsh 325 is not publicly identifiable', async()=>{
   assert.ok(!findLensLabelCandidates('استامینوفن داروپخش').candidates.some(x=>x.product.key===key));
 });
 
-test('Cosar 250 export photo stays a labeled detail reference with intact provenance', async()=>{
+test('Kosar 250 uses its own owner-supplied photo',()=>{
   const key='family:amoxicillin-kowsar';
-  const manifest=JSON.parse(readFileSync(new URL('../data/catalog-review/20261220-iramox-250-export-reference.json',import.meta.url),'utf8'));
-  const ref=atlasResidualReference(key);
-  assert.equal(ref?.kind,'regional_pack');
-  assert.match(ref?.warning??'',/صادراتی.*ایران تأیید نشده/);
-  assert.equal(ref?.path,manifest.displayPath);
-  const source=readFileSync(new URL('../..'+'/'+manifest.sourceOriginalPath,import.meta.url));
-  const display=readFileSync(new URL('../..'+'/public'+manifest.displayPath,import.meta.url));
-  assert.equal(createHash('sha256').update(source).digest('hex'),manifest.sourceSha256);
-  assert.equal(createHash('sha256').update(display).digest('hex'),manifest.displaySha256);
-  assert.equal(display.toString('ascii',12,16),'VP8L');
-  const {atlasProductPhotoState}=await import('./publicAtlasProduct.ts');
-  assert.equal(atlasProductPhotoState(key).kind,'different-strength');
+  assert.equal(atlasResidualReference(key),undefined);
+  assert.equal(atlasProductPhotoState(key).kind,'available');
+  assert.equal(findPublicAtlasProduct(key)?.representative,false);
 });
 
 test('detail-only photo references have explicit search notices without exact-photo promotion',()=>{
@@ -166,15 +157,9 @@ test('Folimax uses its own labeled photographic reference',()=>{
   assert.equal(photo.visual.clinicalApprovalGranted,false);
 });
 
-test('identification thumbnails retain explicit regional and adult restrictions',()=>{
-  for(const [key,kind,warning] of [
-    ['family:amoxicillin-kowsar','regional_pack',/صادراتی.*ایران تأیید نشده/],
-  ] as const){
-    const ref=atlasDisplayableIdentificationReference(key);
-    assert.equal(ref?.kind,kind);
-    assert.match(ref?.warning??'',warning);
-    assert.equal(atlasProductPhotoState(key).kind,'different-strength');
-  }
+test('exact Kosar photo supersedes the older detail reference',()=>{
+  assert.equal(atlasDisplayableIdentificationReference('family:amoxicillin-kowsar'),undefined);
+  assert.equal(atlasDisplayableIdentificationReference('family:acetaminophen-daroupakhsh-rectal-325'),undefined);
   assert.equal(atlasDisplayableIdentificationReference('family:alfamino-400-recall-review'),undefined);
   assert.equal(atlasDisplayableIdentificationReference('family:amorax-dana'),undefined);
 });

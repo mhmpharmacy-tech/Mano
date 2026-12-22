@@ -3276,6 +3276,59 @@
         "rights": "manufacturer_published_source",
         "imageOrigin": "manufacturer_pack_render"
       }
+    },
+    {
+      "group": "medicine",
+      "subcategory": "other",
+      "brand": "داروسازی کوثر",
+      "form": "پودر تهیه سوسپانسیون خوراکی",
+      "ingredients": "آموکسی‌سیلین",
+      "market": "iran-pack",
+      "key": "pack:iramox-kosar-125",
+      "nameFa": "ایراموکس کوثر ۱۲۵",
+      "nameEn": "Iramox 125",
+      "pack": "۱۰۰ میلی‌لیتر",
+      "strengthReferenceFa": "۱۲۵ mg/5 mL",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://pillix.ir/medicine/med-4915",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-iramox-kosar-125.webp",
+        "sha256": "376404e169a8dff90d1036e96aaa288d51ced13e9eceb1db6c89e99bd00424f7",
+        "originalSha256": "1a393742f08a7efbdfdc40c0c46f6588c2f536ffc0fad12c1fbdeb83f75e890d",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "group": "medicine",
+      "subcategory": "other",
+      "brand": "داروسازی کوثر",
+      "form": "پودر تهیه سوسپانسیون خوراکی",
+      "ingredients": "آموکسی‌سیلین",
+      "market": "iran-pack",
+      "key": "pack:iramox-bd-kosar-200",
+      "nameFa": "ایراموکس بی دی کوثر ۲۰۰",
+      "nameEn": "Iramox BD 200",
+      "pack": "۷۰ میلی‌لیتر",
+      "strengthReferenceFa": "200 mg/5 mL",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://pillix.ir/medicine/med-lthx",
+      "photo": null
+    },
+    {
+      "group": "medicine",
+      "subcategory": "other",
+      "brand": "داروسازی کوثر",
+      "form": "پودر تهیه سوسپانسیون خوراکی",
+      "ingredients": "آموکسی‌سیلین",
+      "market": "iran-pack",
+      "key": "pack:iramox-bd-kosar-400",
+      "nameFa": "ایراموکس بی دی کوثر ۴۰۰",
+      "nameEn": "Iramox BD 400",
+      "pack": "۷۰ میلی‌لیتر",
+      "strengthReferenceFa": "400 mg/5 mL",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://pillix.ir/medicine/med-jgqc",
+      "photo": null
     }
   ]
 }

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "sourceOrigin": "owner_supplied_photographs",
+  "processing": "background_normalization_crop_resize_lossless_webp",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "independentThirdPartyRightsVerified": false,
+  "ownerReuseAttested": true,
+  "entries": [
+    {
+      "productKey": "pack:iramox-kosar-125",
+      "sourceOriginal": "docs/review/source-originals/20261222-amoxicillin/IMG_6711.webp",
+      "sourceSha256": "1a393742f08a7efbdfdc40c0c46f6588c2f536ffc0fad12c1fbdeb83f75e890d",
+      "display": "public/assets/images/products/mano-intake-iramox-kosar-125.webp",
+      "displaySha256": "376404e169a8dff90d1036e96aaa288d51ced13e9eceb1db6c89e99bd00424f7",
+      "disposition": "published_package_reference"
+    },
+    {
+      "productKey": "family:amoxicillin-kowsar",
+      "sourceOriginal": "docs/review/source-originals/20261222-amoxicillin/IMG_6709.jpeg",
+      "sourceSha256": "0ab1193602ab6dc103e63e9010ce0829385e6118261f31f6d7f5116dd1432364",
+      "display": "public/assets/images/published-products/673e0af223b3a2732d66408d691ecf2ae48e4f1013952aa1eaad5947ade5607e.webp",
+      "displaySha256": "673e0af223b3a2732d66408d691ecf2ae48e4f1013952aa1eaad5947ade5607e",
+      "disposition": "published_package_reference"
+    },
+    {
+      "productKey": "family:amorax-dana-125",
+      "sourceOriginal": "docs/review/source-originals/20261222-amoxicillin/IMG_6708.webp",
+      "sourceSha256": "5608b67dc938fc9e8884c3a53384933bce7916402c31b628f91575ddbe9fac71",
+      "display": "docs/review/visual-derivatives/20261222-amoxicillin/amorax-dana-125.webp",
+      "displaySha256": "e261d8efaf4ee52d3026e0e9ce676b89ac83994649f878df261505a72869b4d0",
+      "disposition": "alternate_existing_manufacturer_visual_retained",
+      "crop": [
+        400,
+        330,
+        1700,
+        1900
+      ]
+    },
+    {
+      "productKey": "pack:iramox-bd-kosar-200",
+      "sourceOriginal": "docs/review/source-originals/20261222-amoxicillin/IMG_6710.webp",
+      "sourceSha256": "09eaf8ae2b4532ebfcdfb6890da4b0b7f89eca0d9eb0adcc0e3c265975598eac",
+      "display": "docs/review/visual-derivatives/20261222-amoxicillin/iramox-bd-200-review.webp",
+      "displaySha256": "78ccb1af22713d6534ca00bf22948ab3a461d8002664cf1f0f9f26d75a6d1a43",
+      "disposition": "review_only_watermark_over_package"
+    },
+    {
+      "productKey": "pack:iramox-bd-kosar-400",
+      "sourceOriginal": "docs/review/source-originals/20261222-amoxicillin/IMG_6707.jpeg",
+      "sourceSha256": "19ad4239f6ddc58c566379e0114232cec2afc925bab145f5efac5f3eda066b3c",
+      "display": "docs/review/visual-derivatives/20261222-amoxicillin/iramox-bd-400-review.webp",
+      "displaySha256": "fc3df93239e0637216382e29076252e21f01714ffcc2e65110283679a8bd0068",
+      "disposition": "review_only_watermark_over_package"
+    }
+  ]
+}
