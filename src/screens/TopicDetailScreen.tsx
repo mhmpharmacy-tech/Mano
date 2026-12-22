@@ -5,6 +5,7 @@ import type { Article } from '../domain/models.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import type { AppRoute } from '../navigation/routes.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { EditorialArt } from '../components/MagazineEditorial.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { DisclosureSection } from '../components/DisclosureSection.tsx';
@@ -64,8 +65,9 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
 
   return (
     <article className="mano-sheet" data-testid="topic-detail-screen">
-      <header className="mano-sheet-section mano-sheet-band-warm flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0 flex-1">
+      <header className="mano-sheet-section mano-sheet-band-warm space-y-4">
+        <EditorialArt kind={article.categoryFa.includes('تغذیه') ? 'food' : article.categoryFa.includes('دارو') ? 'medicine' : 'care'} />
+        <div className="min-w-0 space-y-2">
           <div className="text-xs font-semibold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
             {article.categoryFa} · {article.ageRelevanceFa} · {toPersianDigits(article.readingTimeMin)} دقیقه
           </div>
@@ -73,9 +75,10 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
             {article.titleFa}
           </h1>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
+            aria-pressed={bookmarked}
             onClick={() => toggleBookmark(article.slug)}
             className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition-colors ${
               bookmarked
@@ -97,6 +100,9 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
         </div>
       </header>
 
+      {article.reviewStatus !== 'VERIFIED' && (
+        <div className="mano-sheet-section"><SeverityAlert severity="caution" title="در انتظار بازبینی بالینی" body="این مطلب هنوز تأیید نهایی بالینی ندارد. برای تصمیم درمانی با پزشک یا داروساز مشورت کنید." /></div>
+      )}
       <div className="mano-sheet-section">
         <SeverityAlert
           severity="success"
