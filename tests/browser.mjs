@@ -5,6 +5,7 @@ import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 import assert from "node:assert/strict";
+import { verifyMagazine } from "./magazine-browser.mjs";
 
 const browserName = process.env.MANO_BROWSER || "chromium";
 const browserType = new Map([["chromium", chromium], ["firefox", firefox], ["webkit", webkit]]).get(browserName);
@@ -1185,20 +1186,18 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     }
     await search.fill("استامینوفن فارماشیمی");
     const resultFor = (key) => catalog.locator("ul > li").filter({ has: page.locator('[data-atlas-product-link="'+key+'"]') });
-    const rebuilt325 = resultFor("family:acetaminophen-pharmachemi-rectal-325");
     const existing125 = resultFor("family:acetaminophen-pharmachemi-rectal-125");
-    await rebuilt325.waitFor();
-    assert.match(await rebuilt325.getByTestId("atlas-result-photo-status").innerText(), /بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست/);
-    const rebuiltImage = /6408f6f6359f61c2/;
-    assert.match(await rebuilt325.locator("img").getAttribute("src"), rebuiltImage);
+    await existing125.waitFor();
     assert.match(await existing125.getByTestId("atlas-result-photo-status").innerText(), /تصویر نماینده/);
+    assert.equal(await resultFor("family:acetaminophen-pharmachemi-rectal-325").count(), 0);
     assert.equal(await existing125.locator('img[src*="6408f6f6359f61c2"]').count(), 0);
-    await search.fill("استامینوفن داروپخش");
-    const daroupakhsh325 = resultFor("family:acetaminophen-daroupakhsh-rectal-325");
-    await daroupakhsh325.waitFor();
-    assert.equal(await daroupakhsh325.locator('img[src*="6408f6f6359f61c2"]').count(), 0);
-    assert.equal(await daroupakhsh325.locator('img[src*="atlas-identification-only"]').count(), 1);
-    assert.match(await daroupakhsh325.textContent(), /راهنمای مصرف کودک نیست/);
+    for (const [query,key] of [
+      ["استامینوفن داروپخش","family:acetaminophen-daroupakhsh-rectal-325"],
+      ["سالبوتامول داروپخش","family:salbutamol-daroupakhsh-120"],
+    ]) {
+      await search.fill(query);
+      assert.equal(await section.locator('[data-atlas-product-link="'+key+'"]').count(),0);
+    }
     await page.setViewportSize({ width: 320, height: 800 });
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     const status = section.getByTestId("atlas-search-status");
@@ -1755,6 +1754,7 @@ try {
   assert.ok(!(await (await fetch(`${origin}/api/health`)).text()).includes(serverOnlyToken), "Health response must not disclose server credentials");
 
   browser = await browserType.launch({ headless: true });
+  await verifyMagazine(browser, origin);
   await verifyLazyRouteFailureRecovery(browser);
   const context = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, locale: "fa-IR" });
   const page = await context.newPage();

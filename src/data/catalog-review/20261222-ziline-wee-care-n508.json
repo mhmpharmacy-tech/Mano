@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "scope": "package_identification_only",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "items": [
+    {
+      "key": "pack:wee-care-orthodontic-nipple-n508",
+      "group": "care_device",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "سرشیشه ارتودنسی سیلیکونی وی‌کر N508 سایز ۱",
+      "nameEn": "Wee Care Orthodontic Silicone Nipple N508",
+      "brand": "وی‌کر",
+      "form": "سرشیشه",
+      "pack": "سایز ۱، ۰ تا ۶ ماه",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mer30daru.com/product/98603/wee-care-orthodontic-silicone-nipple-n508/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-wee-care-orthodontic-nipple-n508.webp",
+        "sha256": "b4aca38f4eac39306dd1f0bba19f5adcd6cced5b37a25218583f6b8c9fa90eb8",
+        "originalSha256": "1e2adf609b229937a9c49e5e47b9b11656b7491ca4e2ab9194c7abfa671f4fbd",
+        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2023/09/Mer30daru-سر-شیشه-ارتودنسی-وی-کر.jpg",
+        "rights": "retailer_published_source"
+      }
+    }
+  ]
+}

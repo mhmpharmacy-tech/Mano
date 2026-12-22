@@ -5,7 +5,7 @@ import intakeCatalog from '../data/catalog-review/pediatric-products.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
-test('unified review preserves 550 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,550);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,453);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
+test('unified review preserves 548 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,548);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,451);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
 test('unknowns and source conflicts remain explicit',()=>{assert.deepEqual(search('','all','conflict','all').map(p=>p.key).sort(),['base:eurhovital-ferrokids','base:eurhovital-kinder-multivitamin','base:irox-sweet-sleep-shampoo']);assert.equal(search('','all','pending','all').length,0);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
 test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo']),null);assert.equal(compare(['family:minophen-minoo','family:acetaminophen-shafa'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:volotil-kharazmi']),null);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
 
@@ -32,7 +32,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":464,"missing_pack":34,"missing_manufacturer":216,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":462,"missing_pack":34,"missing_manufacturer":216,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -390,7 +390,7 @@ test('legacy reported identity cannot be fabricated or promoted in the unified c
 test('clinical review gaps separate absent references from missing reported strengths',()=>{
  const unlinked=search('','all','all','all','clinical_unlinked');
  const missing=search('','all','all','all','linked_missing_strength');
- assert.equal(unlinked.length,84);
+ assert.equal(unlinked.length,83);
  assert.equal(missing.length,65);
  assert.equal(search('','supplement','all','all','linked_missing_strength').length,59);
  assert.equal(search('','cough','all','all','linked_missing_strength').length,6);
@@ -446,7 +446,7 @@ test('four additional reported antibiotic identities remain unapproved',()=>{
 });
 
 test('eight antipyretic catalog entries remain identity-only with exact strength and route',()=>{
- const expected=[['acetagrophen-drops-100','100 mg/mL','قطره خوراکی'],['ibuprofen-kharazmi-40','40 mg/mL','سوسپانسیون خوراکی'],['ibuprofen-daroupakhsh-40','40 mg/mL','سوسپانسیون خوراکی'],['bropain-amin-40','40 mg/mL','سوسپانسیون خوراکی'],['ibuprofen-pharmachemi-100','100 mg/5 mL','سوسپانسیون خوراکی'],['acetaminophen-pharmachemi-rectal-125','125 mg','شیاف مقعدی'],['acetaminophen-pharmachemi-rectal-325','325 mg','شیاف مقعدی'],['acetaminophen-daroupakhsh-rectal-325','325 mg','شیاف مقعدی']];
+ const expected=[['acetagrophen-drops-100','100 mg/mL','قطره خوراکی'],['ibuprofen-kharazmi-40','40 mg/mL','سوسپانسیون خوراکی'],['ibuprofen-daroupakhsh-40','40 mg/mL','سوسپانسیون خوراکی'],['bropain-amin-40','40 mg/mL','سوسپانسیون خوراکی'],['ibuprofen-pharmachemi-100','100 mg/5 mL','سوسپانسیون خوراکی'],['acetaminophen-pharmachemi-rectal-125','125 mg','شیاف مقعدی'],['acetaminophen-daroupakhsh-rectal-325','325 mg','شیاف مقعدی']];
  for(const [id,strength,form] of expected){const p=d.items.find(x=>x.key==='family:'+id);assert.ok(p);assert.equal(p.reportedIdentity?.strength,strength);assert.equal(p.reportedIdentity?.form,form);assert.ok(p.reportedIdentity?.manufacturer);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);assert.equal(p.photoReference,null);assert.equal(p.irc,null);assert.equal(p.stock,'unknown');assert.equal(ingredientReviewFor(p),null);}
  assert.equal(compare(['family:acetagrophen-drops-100','family:acetaminophen-pharmachemi-rectal-125']),null);assert.equal(validate(),true);
 });
@@ -483,7 +483,7 @@ test('representative grouping ledger matches conflict-aware runtime and preserve
  const registry=JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-storage-brand-review.json',import.meta.url),'utf8'));
  const conflicts=new Set<string>(registry.identityConflicts.map((c:{key:string})=>c.key));
  const groups=medicineFormulationGroups(d.items,conflicts);
- assert.equal(groups.length,101);
+ assert.equal(groups.length,99);
  assert.equal(ledger.counts.groups,groups.length);
  assert.equal(ledger.counts.medicineRecords,groups.flatMap(g=>g.members).length);
  assert.equal(ledger.counts.multiRecordGroups,groups.filter(g=>g.members.length>1).length);
@@ -508,7 +508,7 @@ test('four cetirizine manufacturers retain exact reported identities and indepen
 
 test('prepared-liquid manufacturer and holder evidence never implies label or storage approval',()=>{
  const ledger=JSON.parse(readFileSync(new URL('../../docs/review/preparation-manufacturer-identities-20261205.json',import.meta.url),'utf8'));
- assert.equal(ledger.records.length,5);
+ assert.equal(ledger.records.length,4);
  for(const row of ledger.records){const p=d.items.find(x=>x.key===row.productKey);assert.ok(p);assert.ok(p.sources.includes(row.source));assert.equal(p.reportedIdentity?.manufacturer,row.reportedManufacturer);assert.equal(p.reportedIdentity?.authorizationHolder,row.reportedAuthorizationHolder);assert.equal(p.reportedIdentity?.strength,row.reportedStrength);assert.equal(p.reportedIdentity?.pack,row.reportedPack);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);assert.equal(row.storageVerified,false);assert.equal(row.currentLicenseVerified,false);}
  assert.ok(d.items.filter(p=>p.reportedIdentity?.manufacturer).length>=96);
  assert.equal(validate(),true);
@@ -557,11 +557,11 @@ test('identity conflict registry rejects absent, empty, duplicate, malformed and
  for(const bad of [null,{}, {...registry,identityConflicts:[]}, {...registry,identityConflicts:[...registry.identityConflicts,registry.identityConflicts[0]]}, {...registry,identityConflicts:[{...registry.identityConflicts[0],clinicalApproved:true}]}, {...registry,identityConflicts:[{...registry.identityConflicts[0],key:'unknown'}]}, {...registry,identityConflicts:[{...registry.identityConflicts[0],sources:['https://user:pass@example.com/']}] }])assert.equal(readIdentityConflictKeys(d.items,bad),null);
 });
 test('direct comparison and brand grouping cannot bypass recorded identity conflicts',()=>{
- const adult='family:acetaminophen-daroupakhsh-rectal-325',child='family:acetaminophen-pharmachemi-rectal-325';
- assert.equal(compare([adult,child]),null);assert.equal(compare([child,adult]),null);
- const p=d.items.find(x=>x.key===adult)!,q=d.items.find(x=>x.key===child)!;
+ const adult='family:acetaminophen-daroupakhsh-rectal-325',removed='family:acetaminophen-pharmachemi-rectal-325';
+ assert.equal(compare([adult,removed]),null);assert.equal(compare([removed,adult]),null);
+ const p=d.items.find(x=>x.key===adult)!;
+ assert.ok(p);assert.equal(d.items.some(x=>x.key===removed),false);
  assert.deepEqual(relatedReportedMedicineBrands(p),[]);
- assert.ok(!relatedReportedMedicineBrands(q).some(x=>x.key===adult));
  const groups=medicineFormulationGroups(d.items);
  assert.equal(groups.find(g=>g.members.some(x=>x.key===adult))?.members.length,1);
  assert.equal(compare(['family:minophen-minoo','family:acetaminophen-shafa'])?.length,2);
@@ -570,10 +570,9 @@ test('direct comparison and brand grouping cannot bypass recorded identity confl
 import {ownerCatalogVisibleProducts} from './unifiedProductReview.ts';
 test('owner catalog scope hides only requested records without modifying source evidence',()=>{
  const visible=ownerCatalogVisibleProducts(d.items);
- assert.equal(d.items.length,550);
- assert.equal(visible.length,528);
+ assert.equal(d.items.length,548);
+ assert.equal(visible.length,527);
  for(const key of ['family:flutizox-jaber-mdi-50','family:carbomer-sina-gel-10','family:picolaxin-behsa-15','family:picodrop-nona-15','family:oseltamivir-mahhakim-60','family:acetaminophen-daroupakhsh-rectal-325','family:salbutamol-daroupakhsh-120']) assert.ok(!visible.some(p=>p.key===key));
- assert.ok(!visible.some(p=>p.key==='family:famotidine-shayegan'));
  assert.ok(!visible.some(p=>p.key==='base:nan-al110'));
  assert.ok(visible.some(p=>p.key==='family:nan-expertpro-lf'));
  assert.ok(d.items.some(p=>p.key==='base:nan-al110'));

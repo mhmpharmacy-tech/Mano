@@ -1150,17 +1150,7 @@
         "40 mg/5 mL"
       ],
       "status": "no_local_reference",
-      "members": [
-        {
-          "key": "family:famotidine-shayegan",
-          "name": "فاموتیدین — پودر تهیه سوسپانسیون خوراکی 40 mg/5 mL، ۵۰ میلی‌لیتر",
-          "category": "medicine",
-          "sourcePages": [
-            "https://pillix.ir/medicine/med-eq9s"
-          ],
-          "state": "no_local_reference"
-        }
-      ]
+      "members": []
     },
     {
       "group": [

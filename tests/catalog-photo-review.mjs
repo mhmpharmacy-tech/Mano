@@ -151,7 +151,7 @@ try {
       await textGuideDesk.getByRole('button', { name: 'راهنمای نوشتاری داروها و سرفه', exact: true }).click();
       assert.equal(await guideSearch.inputValue(), '', 'Changing guide resets the previous search');
       assert.equal(await textGuideDesk.getByTestId('unified-detail-base:biogaia-drops').count(), 0);
-      assert.match(await textGuideDesk.getByTestId('text-guide-scope-note').textContent(), /۶۳ گروه/);
+      assert.match(await textGuideDesk.getByTestId('text-guide-scope-note').textContent(), /۶۱ گروه/);
       await textGuideDesk.getByRole('button', { name: 'بازگشت به بانک کامل', exact: true }).click();
       assert.equal(await otherGuide.getAttribute('aria-pressed'), 'false');
       assert.equal(await textGuideDesk.getByTestId('medicine-formulation-review').count(), 1);

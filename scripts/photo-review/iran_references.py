@@ -1,4 +1,4 @@
-"""Check the 80-group review and optionally install only the pinned private images."""
+"""Check the 79-group review and optionally install only the pinned private images."""
 import argparse
 import hashlib
 import io
@@ -53,22 +53,23 @@ def closed(record):
 
 def validate_review(report, pins, queue):
     targets = read(REPORTS / "20261212-active-private-gap-targets.json")["groupRepresentativeKeys"]
-    # The frozen 80-group review predates a subsequent owner scope exclusion.
+    # The frozen 79-group review predates a subsequent owner scope exclusion.
     # Preserve the historical record without restoring an excluded catalog item.
     by_key = {m["key"]: u for u in queue["units"] for m in u["members"]}
     owner_excluded = set(read(ROOT / "src/data/clinical-rules/owner-catalog-scope-v71.json")["excludedKeys"])
     historical_excluded = owner_excluded.intersection(targets)
     historical_decisions = {"family:tobradex-reza-5": "source_required", "base:nan-al110": "identity_conflict",
-                            "family:famotidine-shayegan": "source_required",
                             "family:flutizox-jaber-mdi-50": "verification_hold",
                             "family:carbomer-sina-gel-10": "source_required",
-                            "family:picolaxin-behsa-15": "verification_hold"}
+                            "family:picolaxin-behsa-15": "verification_hold",
+                            "family:oseltamivir-mahhakim-60": "source_required",
+                            "family:salbutamol-daroupakhsh-120": "verification_hold"}
     require(historical_excluded == set(historical_decisions), "unexpected historical scope drift")
     rows = report["rows"]
     require(report["schemaVersion"] == pins["schemaVersion"] == 1 and closed(report), "review gates")
-    require(len(set(targets)) == len(rows) == 80 and [r["targetKey"] for r in rows] == targets,
+    require(len(set(targets)) == len(rows) == 79 and [r["targetKey"] for r in rows] == targets,
             "missing, extra or reordered review group")
-    require(len({tuple(by_key[k]["group"]) for k in targets}) == 80, "duplicate group")
+    require(len({tuple(by_key[k]["group"]) for k in targets}) == 79, "duplicate group")
     require(report["counts"] == Counter(r["decision"] for r in rows), "inconsistent review totals")
     rules = ROOT / "src/data/clinical-rules"
     conflicts = {r["key"] for r in read(rules / "catalog-storage-brand-review.json")["identityConflicts"]
@@ -84,10 +85,13 @@ def validate_review(report, pins, queue):
         active = set(by_key[key]["activeReviewKeys"])
         require(status in DISPOSITIONS and closed(r) and r["reason"].strip(), f"invalid review: {key}")
         if key in historical_excluded:
+            historical_members = {
+                "family:picolaxin-behsa-15": ["family:picodrop-nona-15", "family:picolaxin-behsa-15"],
+                "family:salbutamol-daroupakhsh-120": ["family:salbudic-caspian-120", "family:salbutamol-daroupakhsh-120", "family:salbutamol-emad-120", "family:salbutamol-kharazmi-120"],
+            }.get(key, [key])
             require(key not in active and status == historical_decisions[key] and r["group"] == by_key[key]["group"]
                     and key in r["activeKeys"] and len(set(r["activeKeys"])) == len(r["activeKeys"])
-                    and set(r["activeKeys"]) == ({key, "family:picodrop-nona-15"}
-                        if key == "family:picolaxin-behsa-15" else {key}) and r["productKey"] == key
+                    and set(r["activeKeys"]) == set(historical_members) and r["productKey"] == key
                     and all(p["productKey"] in r["activeKeys"] for p in r["probes"])
                     and not any(k in r for k in ("sourceImage", "sourcePage", "sha256", "file", "pixelSha256")),
                     "excluded historical reference must not supply image bytes")
