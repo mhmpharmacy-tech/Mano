@@ -410,6 +410,26 @@
         "sourceImageUrl": "https://ofoghdarou.com/_m/75a1b01c4560192c-1091.jpg",
         "rights": "manufacturer_published_source"
       }
+    },
+    {
+      "key": "pack:culic-pediatric-120",
+      "group": "cough",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شربت کالیک اطفال نوتک فار ۱۲۰ میلی‌لیتر",
+      "nameEn": "Culic Pediatric Syrup",
+      "brand": "نوتک فار",
+      "form": "شربت خوراکی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://darumika.com/product/کالیک-اطفال-culic-pediatric/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-culic-pediatric-120.webp",
+        "sha256": "2a1a8f82401e181447196f8132419f66e12a1ff8ef03eb6a71b5c2467b0ebcdb",
+        "originalSha256": "cc8af1b64f1d462e32edbb4200a6972f615fed6c09f5a1bd0cf90be04b6601cc",
+        "sourceImageUrl": "https://darumika.com/wp-content/uploads/2024/01/11-99.webp",
+        "rights": "retailer_published_source"
+      }
     }
   ]
 }
