@@ -17,7 +17,21 @@
       "normalized": null,
       "limitation": "Shelf photo; labels partially occluded",
       "state": "source_received_pending_clean_match",
-      "origin": "owner_supplied_image"
+      "origin": "owner_supplied_image",
+      "catalogMatches": [
+        {
+          "observed": "Baby First Urea 3%",
+          "key": "pack:baby-first-eczema-urea-3-100",
+          "match": "product_name_strength",
+          "note": "Existing tube reference; exact photographed carton not verified."
+        },
+        {
+          "observed": "Baby First Urea 6%",
+          "key": "family:seagull-babyfirst-urea-6-100",
+          "match": "candidate_only",
+          "note": "Existing image displays Seagull branding; do not substitute for Baby First packaging."
+        }
+      ]
     },
     {
       "original": "docs/review/source-originals/20261222-owner-shelf/IMG_6714.webp",
@@ -57,7 +71,15 @@
       "normalized": null,
       "limitation": "Bottom cropped; existing Irox reference may differ in form",
       "state": "source_received_pending_clean_match",
-      "origin": "owner_supplied_image"
+      "origin": "owner_supplied_image",
+      "catalogMatches": [
+        {
+          "observed": "Irox Sweet Sleep Hair & Body",
+          "key": "base:irox-sweet-sleep-hair-body",
+          "match": "product_name",
+          "note": "Existing published reference; exact shelf pack not independently verified."
+        }
+      ]
     },
     {
       "original": "docs/review/source-originals/20261222-owner-shelf/IMG_6717.webp",
@@ -81,7 +103,15 @@
       "normalized": null,
       "limitation": "Existing device reference does not verify this exact package",
       "state": "source_received_pending_clean_match",
-      "origin": "owner_supplied_image"
+      "origin": "owner_supplied_image",
+      "catalogMatches": [
+        {
+          "observed": "FTECO nasal aspirator",
+          "key": "pack:fteco-nasal-aspirator",
+          "match": "product_name",
+          "note": "Exact 50 cc package image remains unverified."
+        }
+      ]
     }
   ]
 }
