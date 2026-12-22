@@ -378,9 +378,9 @@ if (ownerDec23.schemaVersion === 1 && ownerDec23.scope === 'owner_package_visual
       if (existing && (key === 'family:flixotide-armad-mdi-125' || key === 'family:pulmicort-cobel-neb-025')) {
         if (existing.reportedIdentity?.strength !== row.identity.strength) continue;
         photos.set(key, {representative:true, visual:{productKey:key, name:row.name,
-          sourceName:row.name, category:row.group, path:row.path, sha256:row.sha256,
+          sourceName:key === 'family:pulmicort-cobel-neb-025' ? 'Pulmicort 0.25 mg/mL · بسته مرجع خارجی' : row.name, category:row.group, path:row.path, sha256:row.sha256,
           visualKind:'photographic_reference', regionalPhotographicReference:true,
-          clinicalApprovalGranted:false, labelTextVerified:false, limitation:row.limitation}});
+          clinicalApprovalGranted:false, labelTextVerified:false, limitation:row.limitation+' تطابق دقیق بسته بازار ایران و متن برچسب مستقل تأیید نشده است.'}});
         continue;
       }
       if (!existing || key !== 'family:acetaminophen-emad' ||
