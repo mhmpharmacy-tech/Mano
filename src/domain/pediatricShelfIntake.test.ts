@@ -8,7 +8,7 @@ import provenance from '../../docs/review/catalog-photo-discovery/20261221-pedia
 
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 test('shelf identities are searchable identification-only records', () => {
-  assert.equal(atlasShelfPackageEntries.length, 27);
+  assert.equal(atlasShelfPackageEntries.length, 28);
   for (const row of atlasShelfPackageEntries) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
@@ -17,7 +17,7 @@ test('shelf identities are searchable identification-only records', () => {
   }
 });
 test('shelf photographs retain original bytes, normalized geometry and provenance', () => {
-  assert.equal(provenance.entries.length, 21);
+  assert.equal(provenance.entries.length, 22);
   for (const receipt of provenance.entries) {
     const row = atlasShelfPackageEntries.find(p => p.key === receipt.key);
     assert.ok(row?.photo);
