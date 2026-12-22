@@ -43,7 +43,7 @@ export function renderArticle(article, sources, origin) {
     (section.bulletsFa?.length ? list(section.bulletsFa) : '') +
     (section.warningBoxFa ? '<p class="warning">' + escape(section.warningBoxFa) + '</p>' : '') + '</section>').join('');
   return page(article.titleFa + ' | مجله مانو کید', article.subtitleFa.slice(0, 160), url,
-    '<nav><a href="/magazine/">مجله مانو کید</a></nav><article><p>' + escape(article.categoryFa) + '</p><h1>' + escape(article.titleFa) +
+    '<nav><a href="/">خانه مانو</a> · <a href="/magazine/">مجله مانو کید</a></nav><article><p>' + escape(article.categoryFa) + '</p><h1>' + escape(article.titleFa) +
     '</h1><p>' + escape(article.subtitleFa) + '</p><p>' + escape(article.ageRelevanceFa) + '</p><h2>نکات مهم</h2>' + list(article.keyTakeawaysFa) +
     sections + '<h2>خطاهای رایج</h2>' + list(article.caregiverMistakesFa) + '<h2>نشانه‌های هشدار</h2>' + list(article.redFlagsBoxFa) +
     '<h2>منابع</h2><ul>' + links + '</ul><p>' + escape(article.lastReviewedFa) + '</p></article>');
@@ -60,7 +60,7 @@ export async function buildArticlePages({ articles, sources, outputDir, origin }
     await writeFile(path.join(dir, 'index.html'), renderArticle(article, sources, origin));
   }
   const index = page('مجله مانو کید', 'راهنماهای سلامت کودک برای والدین', origin + '/magazine/',
-    '<h1>مجله مانو کید</h1><ul>' + published.map(article =>
+    '<nav><a href="/">خانه مانو</a></nav><h1>مجله مانو کید</h1><ul>' + published.map(article =>
       '<li><a href="/magazine/' + article.slug + '/">' + escape(article.titleFa) + '</a></li>').join('') + '</ul>');
   await writeFile(path.join(directory, 'index.html'), index);
   const urls = ['/magazine/', ...published.map(article => '/magazine/' + article.slug + '/')];
