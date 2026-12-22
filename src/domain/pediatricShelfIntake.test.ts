@@ -8,7 +8,7 @@ import provenance from '../../docs/review/catalog-photo-discovery/20261221-pedia
 
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 test('shelf identities are searchable identification-only records', () => {
-  assert.equal(atlasShelfPackageEntries.length, 20);
+  assert.equal(atlasShelfPackageEntries.length, 21);
   for (const row of atlasShelfPackageEntries) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
@@ -17,7 +17,7 @@ test('shelf identities are searchable identification-only records', () => {
   }
 });
 test('shelf photographs retain original bytes, normalized geometry and provenance', () => {
-  assert.equal(provenance.entries.length, 20);
+  assert.equal(provenance.entries.length, 21);
   for (const receipt of provenance.entries) {
     const row = atlasShelfPackageEntries.find(p => p.key === receipt.key);
     assert.ok(row?.photo);
@@ -106,6 +106,15 @@ test('Capitano Junior mint manufacturer visual remains a foreign package referen
 
 test('Bilasta oral solution has its own manufacturer visual and no clinical approval', () => {
   const key = 'pack:bilasta-syrup-120';
+  const row = atlasShelfPackageEntries.find(p => p.key === key);
+  assert.ok(row?.photo);
+  assert.equal(row.pack, '۱۲۰ میلی‌لیتر');
+  assert.equal(atlasProductPhotoState(key).kind, 'available');
+  assert.equal(provenance.entries.find(p => p.key === key)?.clinicalApproval, false);
+});
+
+test('Culic Pediatric retains a distinct visual-only package', () => {
+  const key = 'pack:culic-pediatric-120';
   const row = atlasShelfPackageEntries.find(p => p.key === key);
   assert.ok(row?.photo);
   assert.equal(row.pack, '۱۲۰ میلی‌لیتر');
