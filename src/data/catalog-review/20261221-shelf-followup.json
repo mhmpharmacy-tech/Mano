@@ -251,27 +251,6 @@
       }
     },
     {
-      "key": "pack:shelf-pelargin-adult-120",
-      "group": "cough",
-      "subcategory": "other",
-      "nameFa": "شربت پلارژین بزرگسال",
-      "nameEn": "Pelargin Adult Syrup",
-      "brand": "پارس گیتا دارو",
-      "form": "شربت خوراکی",
-      "pack": "۱۲۰ میلی‌لیتر",
-      "ingredients": "عصاره پلارگونیوم",
-      "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://asamdaroo.com/product/pars-gita-darou-plargin-syrup-120-ml/",
-      "photo": {
-        "path": "/assets/images/products/mano-intake-shelf-pelargin-adult-120.webp",
-        "sha256": "00ac80df7b121c0cbacc05010a8d22e666542ea67fcbf3d859f1ddfc25543997",
-        "originalSha256": "ac3d0054b7f759729b7956c8b112be80782ea932ba695e6f2190cb0b9da42f9d",
-        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Pars-Gita-Darou-Plargin.jpg",
-        "rights": "retailer_published_source"
-      }
-    },
-    {
       "key": "pack:shelf-adkim-hakim-15",
       "group": "supplement",
       "subcategory": "other",
@@ -577,20 +556,6 @@
       "limitation": "تصویر مرجع داروخانه؛ اطلاعات بالینی و متن برچسب جداگانه بررسی شوند."
     },
     {
-      "productKey": "pack:shelf-pelargin-adult-120",
-      "sourcePage": "https://asamdaroo.com/product/pars-gita-darou-plargin-syrup-120-ml/",
-      "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Pars-Gita-Darou-Plargin.jpg",
-      "originalPath": "docs/review/source-originals/20261222-missing-packages/shelf-pelargin-adult-120.jpg",
-      "originalSha256": "ac3d0054b7f759729b7956c8b112be80782ea932ba695e6f2190cb0b9da42f9d",
-      "displayPath": "/assets/images/products/mano-intake-shelf-pelargin-adult-120.webp",
-      "displaySha256": "00ac80df7b121c0cbacc05010a8d22e666542ea67fcbf3d859f1ddfc25543997",
-      "imageOrigin": "retailer_product_image",
-      "retrievedOn": "2026-12-22",
-      "clinicalApprovalGranted": false,
-      "labelTextVerified": false,
-      "limitation": "تصویر مرجع داروخانه؛ اطلاعات بالینی و متن برچسب جداگانه بررسی شوند."
-    },
-    {
       "productKey": "pack:shelf-adkim-hakim-15",
       "sourcePage": "https://asamdaroo.com/product/adkim-vitamin-a-d-drop/",
       "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2025/09/adkim2.jpeg",
@@ -701,6 +666,10 @@
     {
       "key": "pack:shelf-shirafza-goldaru-30",
       "reason": "owner_excluded_non_pediatric"
+    },
+    {
+      "key": "pack:shelf-pelargin-adult-120",
+      "reason": "owner_excluded_product"
     }
   ]
 }
