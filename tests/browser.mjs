@@ -907,7 +907,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     ["supplements-hygiene", "supplements-hygiene-screen"], ["skin", "skin-screen"],
     ["devices", "devices-screen"], ["growth", "growth-screen"],
     ["vaccines", "vaccines-screen"], ["treatment-plan", "treatment-plan-screen"],
-    ["care-cards", "care-cards-screen"], ["visit-sheet", "visit-sheet-screen"], ["nutrition", "nutrition-screen"], ["labs", "labs-screen"],
+    ["care-cards", "care-cards-screen"], ["visit-sheet", "clinical-visit-sheet-screen"], ["nutrition", "nutrition-screen"], ["labs", "labs-screen"],
     ["topics", "topics-screen"], ["faq", "faq-screen"],
     ["ask-pharmacist", "ask-pharmacist-screen"], ["my-child", "my-child-screen"],
   ];
