@@ -224,9 +224,7 @@
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c013654e-9cad-4c59-8fea-b00ae1567c18",
       "sourceSection": "Indications; Pediatric dosage table; Renal impairment; July 2026 US label; NASPGHAN/ESPGHAN 2018 recommendations 5.2–5.5: https://pmc.ncbi.nlm.nih.gov/articles/PMC5958910/; Direct core safety review 2026-12-03: DailyMed, July 2026 label, sections 2.3, 5.1, 7.1–7.2, 8.4–8.6, 17: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c013654e-9cad-4c59-8fea-b00ae1567c18; NASPGHAN/ESPGHAN, 2018 guideline, recommendations 5.2–5.9: https://pmc.ncbi.nlm.nih.gov/articles/PMC5958910/",
       "dose": null,
-      "productKeys": [
-        "family:famotidine-shayegan"
-      ],
+      "productKeys": [],
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false

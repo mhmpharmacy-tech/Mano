@@ -24,8 +24,10 @@ export function buildReviewPackets(catalog,scope,batches){
   if(!reg||typeof reg!=='object'||!Object.values(reg).every(s=>safeUrl(s.url)))fail('invalid source registry');
   const classes=b.claimClasses??b.claimRegister??{};
   for(const row of arr(b.rows,'bad batch rows')){
-   if(!active.has(row.key))fail('inactive key: '+row.key);
+   if(!allKeys.has(row.key))fail('inactive key: '+row.key);
    if(row.labelVerified!==false||row.clinicalApproved!==false||row.publishAllowed!==false||('doseCalculationEligible' in row&&row.doseCalculationEligible!==false))fail('unsafe review flags: '+row.key);
+   // Frozen review batches may contain owner-excluded records. Never emit them.
+   if(excluded.has(row.key))continue;
    const ids=arr(row.claimClassIds??row.claimIds??[],'bad claim ids');
    const claims=ids.map(id=>{const c=classes[id];if(!c)fail('missing claim: '+id);return {id,text:asText(c.claimFa??c.benefit),limit:asText(c.limitsFa??c.limit),faq:c.faq??[],verify:asText(c.verify),sourceIds:arr(c.sourceIds??c.refs,'bad claim sources')}});
    if(!ids.length&&index!==3)claims.push({id:'product-review-draft',text:asText(row.claimFa??row.benefitDraftFa??row.benefitFa),limit:asText(row.limitationsFa??row.limitFa),faq:row.faqDraftFa??row.faqFa??[],verify:asText(row.localVerificationRequiredFa??row.holdFa),sourceIds:arr(row.sourceIds??[],'bad row sources')});

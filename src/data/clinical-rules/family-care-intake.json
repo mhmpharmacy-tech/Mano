@@ -1988,29 +1988,6 @@
       }
     },
     {
-      "id": "famotidine-shayegan",
-      "category": "medicine",
-      "name": "فاموتیدین — پودر تهیه سوسپانسیون خوراکی 40 mg/5 mL، ۵۰ میلی‌لیتر",
-      "brand": "دارو افشان شایگان (صاحب پروانه) / درسا دارو (تولیدکننده)",
-      "source": "https://pillix.ir/medicine/med-eq9s",
-      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
-      "irc": null,
-      "verifiedLabel": null,
-      "clinicalApproval": null,
-      "stock": "unknown",
-      "photoApproval": null,
-      "photoReference": null,
-      "drugGroup": "gastrointestinal",
-      "reportedIdentity": {
-        "active": "فاموتیدین",
-        "form": "پودر تهیه سوسپانسیون خوراکی",
-        "strength": "40 mg/5 mL",
-        "pack": "50 میلی‌لیتر",
-        "manufacturer": "تولید مواد داروئی درسا دارو",
-        "authorizationHolder": "دارو افشان شایگان"
-      }
-    },
-    {
       "id": "metronidazole-emad",
       "category": "medicine",
       "name": "مترونیدازول عماد — مترونیدازول (بنزوات)، سوسپانسیون خوراکی 125 mg/5 mL، ۱۲۰ میلی‌لیتر",

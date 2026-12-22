@@ -405,24 +405,6 @@
       "evidence": null
     },
     {
-      "key": "family:famotidine-shayegan",
-      "kind": "medicine",
-      "group": [
-        "فاموتیدین",
-        "پودر تهیه سوسپانسیون خوراکی",
-        "40 mg/5 mL"
-      ],
-      "memberKeys": [
-        "family:famotidine-shayegan"
-      ],
-      "name": "فاموتیدین — پودر تهیه سوسپانسیون خوراکی 40 mg/5 mL، ۵۰ میلی‌لیتر",
-      "state": "no_file",
-      "sourcePages": [
-        "https://pillix.ir/medicine/med-eq9s"
-      ],
-      "evidence": null
-    },
-    {
       "key": "family:metronidazole-emad",
       "kind": "medicine",
       "group": [
