@@ -634,6 +634,26 @@
         "sourceImageUrl": "user-upload:IMG_6646.jpeg",
         "rights": "owner_authorized_photograph"
       }
+    },
+    {
+      "key": "pack:pelarcough-kids-120",
+      "group": "cough",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شربت پلاروکاف کیدز ۱۲۰ میلی‌لیتر",
+      "nameEn": "Pelarcough Kids",
+      "brand": "Pelarcough",
+      "form": "شربت خوراکی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "نیازمند تطبیق برچسب",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261222-owner-shelf-followup/IMG_6654.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-pelarcough-kids-120.webp",
+        "sha256": "84d8e8b2ce794424c12fb306d1e890d138818738b3a8f083ef090c79c41964d9",
+        "originalSha256": "3b14585c16ba064c5da558315dd06998e879f4135b4f7e33cfd1906f0ee46401",
+        "rights": "owner_supplied_original"
+      }
     }
   ]
 }

@@ -370,6 +370,24 @@
       "ownerVisualApproval": false,
       "clinicalApproval": false,
       "notes": "طعم هندوانه روی بسته دیده می‌شود. حجم ۱۰۰ میلی‌لیتر از صفحه داروخانه است. ترکیبات و تأیید بالینی بررسی نشده‌اند."
+    },
+    {
+      "key": "pack:pelarcough-kids-120",
+      "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261222-owner-shelf-followup/IMG_6654.webp",
+      "original": "docs/review/source-originals/20261222-owner-shelf-followup/IMG_6654.webp",
+      "originalSha256": "3b14585c16ba064c5da558315dd06998e879f4135b4f7e33cfd1906f0ee46401",
+      "display": "public/assets/images/products/mano-intake-pelarcough-kids-120.webp",
+      "displaySha256": "84d8e8b2ce794424c12fb306d1e890d138818738b3a8f083ef090c79c41964d9",
+      "origin": "owner_supplied_photograph_normalized",
+      "crop": [
+        114,
+        13,
+        787,
+        886
+      ],
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "تصویر ارسالی مالک؛ نام روی بسته Pelarcough Kids است. مستقل از Pelargin ثبت شود. ترکیب و سازنده نیازمند بررسی برچسب است."
     }
   ]
 }
