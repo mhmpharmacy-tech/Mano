@@ -31,6 +31,6 @@ test('public reference photos preserve original bytes and lossless display geome
     assert.equal(display.readUInt32LE(21) & 0x3fff, 1599);
     assert.equal((display.readUInt32LE(21) >>> 14) & 0x3fff, 1599);
     assert.equal(receipt.clinicalApproval, false);
-    assert.equal(receipt.ownerVisualApproval, true);
+    assert.equal(receipt.ownerVisualApproval, false);
   }
 });
