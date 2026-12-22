@@ -58,10 +58,6 @@ export const HighFeverUrgentAlertDialog: React.FC = () => {
           )}
         </div>
 
-        <a href="tel:115" className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[var(--mano-danger)] px-4 text-sm font-bold text-white">
-          تماس با اورژانس ۱۱۵
-        </a>
-
         <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <button
             type="button"
