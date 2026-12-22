@@ -356,6 +356,20 @@
       "ownerVisualApproval": false,
       "clinicalApproval": false,
       "notes": "نام کالیک اطفال و نشان KTP روی بسته دیده می‌شود؛ حجم ۱۲۰ میلی‌لیتر از صفحه فروشنده است. متن برچسب و مجوز مستقل بازنشر تأیید نشده‌اند. تصویر مرجع شناسایی بسته است."
+    },
+    {
+      "key": "pack:frice-watermelon-100",
+      "sourcePage": "https://www.ramin24.com/products/87253",
+      "sourceImage": "https://www.ramin24.com/storage/media/transfer-rosheh/c237089c-7b0d-4558-b3df-ea33f5a10237.webp",
+      "original": "docs/review/packshots/20261222-frice-watermelon-original/source.webp",
+      "originalSha256": "c22dd6171e3e2e74b4e79d8e5216ed6f5a187b5925bc65c2485db1fadb3e37f2",
+      "display": "public/assets/images/products/mano-intake-frice-watermelon-100.webp",
+      "displaySha256": "3b262573d3fe9e78c73c8ce69388ce30d3a9486d7a547ad9ba5e24eea3804825",
+      "origin": "retailer_photograph_normalized",
+      "normalization": "floodfill_background_white_canvas_1600_lossless_webp_82pct",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "طعم هندوانه روی بسته دیده می‌شود. حجم ۱۰۰ میلی‌لیتر از صفحه داروخانه است. ترکیبات و تأیید بالینی بررسی نشده‌اند."
     }
   ]
 }
