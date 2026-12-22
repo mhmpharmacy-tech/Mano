@@ -16,17 +16,6 @@
       ]
     },
     {
-      "targetKey": "family:acetaminophen-emad",
-      "sourceKey": "family:tylofen-exir",
-      "sourcePath": "/assets/images/published-products/d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd.webp",
-      "sourceSha256": "d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd",
-      "identity": [
-        "استامینوفن",
-        "سوسپانسیون خوراکی",
-        "120 mg/5ml"
-      ]
-    },
-    {
       "targetKey": "family:acetaminophen-kharazmi-susp",
       "sourceKey": "family:tylofen-exir",
       "sourcePath": "/assets/images/published-products/d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd.webp",
