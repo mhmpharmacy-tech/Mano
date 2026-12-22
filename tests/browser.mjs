@@ -907,7 +907,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     ["supplements-hygiene", "supplements-hygiene-screen"], ["skin", "skin-screen"],
     ["devices", "devices-screen"], ["growth", "growth-screen"],
     ["vaccines", "vaccines-screen"], ["treatment-plan", "treatment-plan-screen"],
-    ["care-cards", "care-cards-screen"], ["nutrition", "nutrition-screen"], ["labs", "labs-screen"],
+    ["care-cards", "care-cards-screen"], ["visit-sheet", "visit-sheet-screen"], ["nutrition", "nutrition-screen"], ["labs", "labs-screen"],
     ["topics", "topics-screen"], ["faq", "faq-screen"],
     ["ask-pharmacist", "ask-pharmacist-screen"], ["my-child", "my-child-screen"],
   ];
@@ -1129,7 +1129,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await assertNoPageOverflow(onboardingPage, "320px short-screen home");
   await onboardingPage.screenshot({ path: "web-artifacts/react-home-short-screen.png", fullPage: true });
   await onboardingContext.close();
-  console.log("UX browser checks passed: first-viewport tasks, 17 grouped routes, modal keyboard/inert/focus contracts, reduced motion, 200% text reflow and optional short-screen onboarding.");
+  console.log("UX browser checks passed: first-viewport tasks, 18 grouped routes, modal keyboard/inert/focus contracts, reduced motion, 200% text reflow and optional short-screen onboarding.");
 }
 
 async function verifyRetiredAtlasSearch(browser, errors) {
