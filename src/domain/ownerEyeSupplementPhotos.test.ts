@@ -6,8 +6,8 @@ import manifest from '../data/catalog-review/20261222-owner-eye-supplement-packs
 import { findActiveAtlasProduct, findPublicAtlasProduct } from './publicAtlasProduct.ts';
 
 const digest = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex');
-test('owner eye and supplement photographs remain identity-only and match their sources', () => {
-  assert.equal(new Set(manifest.entries.map(row => row.key)).size, 6);
+test('eye and supplement photographs remain identity-only and match their sources', () => {
+  assert.equal(new Set(manifest.entries.map(row => row.key)).size, 7);
   for (const row of manifest.entries) {
     assert.equal(digest(row.sourceOriginal), row.sourceSha256);
     assert.equal(digest('public' + row.path), row.sha256);

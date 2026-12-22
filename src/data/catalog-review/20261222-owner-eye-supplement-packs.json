@@ -147,6 +147,31 @@
       "labelTextVerified": false,
       "iranianRetailPackVerified": false,
       "limitation": "تصویر مرجع شناسایی ظاهری بسته است. متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-photo-barivital",
+      "name": "باری‌ویتال (Barivital) — شربت کودکان ۲۰۰ میلی‌لیتر",
+      "company": "باریج اسانس",
+      "group": "supplement",
+      "identity": {
+        "active": "مولتی‌ویتامین و مواد معدنی",
+        "form": "شربت",
+        "strength": "",
+        "pack": "۲۰۰ میلی‌لیتر"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/barivital-retailer.jpg",
+      "sourceSha256": "ce53339a09cab870fdb7bb82be0ab83c924052f8ddaa65189e23bcad109e6671",
+      "sourcePage": "https://asamdaroo.com/product/barivital-barivital-syrup-200-ml/",
+      "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Barivital-Barivital-Syrup-200.jpg",
+      "path": "/assets/images/regional-pack-references/6948e98ac48355163b9ed99f24f158cba549e9e875461f70696d819b45fe8aca.webp",
+      "sha256": "6948e98ac48355163b9ed99f24f158cba549e9e875461f70696d819b45fe8aca",
+      "origin": "retailer_photograph",
+      "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "عکس داروخانه آسام دارو برای شناسایی ظاهری؛ تطابق مستقل متن برچسب و بسته بازار ایران تأیید نشده است."
     }
   ]
 }
