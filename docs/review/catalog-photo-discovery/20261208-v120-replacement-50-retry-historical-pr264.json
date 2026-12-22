@@ -180,26 +180,6 @@
       "nonPillix": true
     },
     {
-      "number": 10,
-      "key": "family:famotidine-shayegan",
-      "name": "فاموتیدین — پودر تهیه سوسپانسیون خوراکی 40 mg/5 mL، ۵۰ میلی‌لیتر",
-      "identity": {
-        "active": "فاموتیدین",
-        "form": "پودر تهیه سوسپانسیون خوراکی",
-        "strength": "40 mg/5 mL",
-        "pack": "50 میلی‌لیتر",
-        "manufacturer": "تولید مواد داروئی درسا دارو",
-        "authorizationHolder": "دارو افشان شایگان"
-      },
-      "sourcePages": [
-        "https://daroomaroo.com/product/پودر-برای-تهیه-سوسپانسیون-فاموکید-40میل/",
-        "https://pillix.ir/medicine/med-eq9s"
-      ],
-      "newSourceCount": 1,
-      "conditional": false,
-      "nonPillix": true
-    },
-    {
       "number": 11,
       "key": "family:salbutamol-daroupakhsh-120",
       "name": "سالبوتامول داروپخش — سالبوتامول (به صورت سولفات) شربت خوراکی 2 mg/5 mL، 120 میلی‌لیتر",

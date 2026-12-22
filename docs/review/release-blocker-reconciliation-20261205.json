@@ -5,12 +5,12 @@
   "catalogBase": "72d6daaee6d718fa1d185085a97c7165d33efb1f",
   "scope": "Clinical catalog review readiness only. Not a complete product release, clinical sign-off, real-device or privacy audit.",
   "counts": {
-    "catalog": 550,
+    "catalog": 549,
     "ingredientProfiles": 138,
-    "ingredientLinked": 327,
+    "ingredientLinked": 326,
     "internationalDossiers": 34,
     "dossierOnly": 84,
-    "clinicalReferenceCoverage": 411,
+    "clinicalReferenceCoverage": 410,
     "outsideIngredientDossierScope": 139,
     "pendingByStatus": {
       "SOURCE_CONFLICT": 3,
@@ -24,14 +24,14 @@
     },
     "unresolvedIdentity": 20,
     "storageRecords": 59,
-    "oralPreparationScoped": 42,
-    "storageNoExactRecord": 28,
+    "oralPreparationScoped": 41,
+    "storageNoExactRecord": 27,
     "storageComparatorOnly": 11,
     "storagePhysicalPackPending": 3,
-    "priorityQueueUnique": 131,
+    "priorityQueueUnique": 130,
     "priorityByLevel": {
       "P1_RECONCILE_EVIDENCE": 83,
-      "P0_EXACT_IDENTITY_OR_STORAGE": 48
+      "P0_EXACT_IDENTITY_OR_STORAGE": 47
     },
     "catalogLabelVerified": 0,
     "catalogClinicalApproved": 0,
@@ -1146,17 +1146,6 @@
         "NEEDS_FORMULATION_RECONCILIATION"
       ],
       "priority": "P1_RECONCILE_EVIDENCE",
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false
-    },
-    {
-      "productKey": "family:famotidine-shayegan",
-      "group": "medicine",
-      "reasons": [
-        "NO_EXACT_STORAGE_RECORD"
-      ],
-      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
       "clinicalApproved": false,
       "labelVerified": false,
       "doseCalculationEligible": false

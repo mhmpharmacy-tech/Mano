@@ -425,22 +425,6 @@
       ]
     },
     {
-      "number": 28,
-      "key": "family:famotidine-shayegan",
-      "name": "فاموتیدین — پودر تهیه سوسپانسیون خوراکی 40 mg/5 mL، ۵۰ میلی‌لیتر",
-      "identity": {
-        "active": "فاموتیدین",
-        "form": "پودر تهیه سوسپانسیون خوراکی",
-        "strength": "40 mg/5 mL",
-        "pack": "50 میلی‌لیتر",
-        "manufacturer": "تولید مواد داروئی درسا دارو",
-        "authorizationHolder": "دارو افشان شایگان"
-      },
-      "sourcePages": [
-        "https://pillix.ir/medicine/med-eq9s"
-      ]
-    },
-    {
       "number": 29,
       "key": "family:loratadine-tehranchemie-60",
       "name": "لوراتادین تهران شیمی — لوراتادین شربت خوراکی 5 mg/5 mL، 60 میلی‌لیتر",

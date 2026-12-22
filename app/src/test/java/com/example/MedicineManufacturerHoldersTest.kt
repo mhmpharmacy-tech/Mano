@@ -84,8 +84,8 @@ class MedicineManufacturerHoldersTest {
 
         // Verify global medicine counts match ledger
         val meds = rows.filter { it.getString("group") == "medicine" }
-        assertEquals(252, meds.size)
-        assertEquals(232, meds.count { !it.getJSONObject("reportedIdentity").isNull("manufacturer") })
+        assertEquals(251, meds.size)
+        assertEquals(231, meds.count { !it.getJSONObject("reportedIdentity").isNull("manufacturer") })
         assertEquals(216, rows.count { it.optJSONObject("reportedIdentity")?.isNull("manufacturer") != false })
     }
 }
