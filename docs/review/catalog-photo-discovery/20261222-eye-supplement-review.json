@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "baseline": "f5a3d535bc0a139a01ac062df89c479ac476e795",
+  "scope": "visual evidence review only; no clinical approval or active catalog changes",
+  "normalization": "polygon mask, white canvas 1600x1600, 1312px longest side, lossless WebP",
+  "items": [
+    {
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6688(1).jpeg",
+      "sourceFilename": "IMG_6688(1).jpeg",
+      "name": "فلوکورت",
+      "description": "قطره چشمی فلورومتولون ۰٫۱٪",
+      "referenceUrl": "https://pillix.ir/medicine/med-ejx6",
+      "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/flucort.webp",
+      "reviewStatus": "normalized_candidate_identity_match_pending",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6687(1).jpeg",
+      "sourceFilename": "IMG_6687(1).jpeg",
+      "name": "Xiloial",
+      "description": "محلول چشمی ۱۰ میلی‌لیتر",
+      "referenceUrl": null,
+      "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/xiloial.webp",
+      "reviewStatus": "normalized_candidate_identity_match_pending",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6686.jpeg",
+      "sourceFilename": "IMG_6686.jpeg",
+      "name": "Betadine Soothing Relief",
+      "description": "قطره آلرژی چشم اکتوئین ۲٪، ۱۰ میلی‌لیتر؛ با بتادین پوویدون ید اشتباه نشود",
+      "referenceUrl": null,
+      "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/betadine-soothing-relief.webp",
+      "reviewStatus": "normalized_candidate_identity_match_pending",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6685.jpeg",
+      "sourceFilename": "IMG_6685.jpeg",
+      "name": "ناتریسالت",
+      "description": "پماد استریل چشمی سدیم کلراید ۵٪، ۵ گرم، سینا دارو",
+      "referenceUrl": "https://pillix.ir/medicine/med-un63",
+      "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/natrisalt.webp",
+      "reviewStatus": "normalized_candidate_identity_match_pending",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6684.jpeg",
+      "sourceFilename": "IMG_6684.jpeg",
+      "name": "ویرولیز",
+      "description": "پماد چشمی آسیکلوویر ۳٪، سینا دارو",
+      "referenceUrl": "https://www.daroosazi.com/drug-brands/virolyse-3-oint-oph/",
+      "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/viroliz.webp",
+      "reviewStatus": "normalized_candidate_identity_match_pending",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6683.jpeg",
+      "sourceFilename": "IMG_6683.jpeg",
+      "name": "Lubratex",
+      "description": "پماد ساده چشمی ۳٫۵ گرم، سینا دارو",
+      "referenceUrl": null,
+      "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/lubratex.webp",
+      "reviewStatus": "normalized_candidate_identity_match_pending",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourceOriginal": null,
+      "sourceFilename": "IMG_6679.webp",
+      "name": "Calcipotriol",
+      "description": "پماد موضعی ۵۰ میکروگرم، ۱۵ گرم، جابر ابن حیان؛ مبنای غلظت نیازمند تأیید",
+      "referenceUrl": null,
+      "derivative": null,
+      "reviewStatus": "original_materialization_failed_hold",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6678.jpeg",
+      "sourceFilename": "IMG_6678.jpeg",
+      "name": "Barivital Kids",
+      "description": "شربت ۲۰۰ میلی‌لیتر؛ واترمارک روی بسته",
+      "referenceUrl": null,
+      "derivative": null,
+      "reviewStatus": "watermark_on_package_hold",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6676.jpeg",
+      "sourceFilename": "IMG_6676.jpeg",
+      "name": "مول‌ویت",
+      "description": "شربت مولتی‌ویتامین، مینرال و ال‌لایزین ۲۰۰ میلی‌لیتر",
+      "referenceUrl": null,
+      "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/mulvit.webp",
+      "reviewStatus": "normalized_candidate_identity_match_pending",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6675.jpeg",
+      "sourceFilename": "IMG_6675.jpeg",
+      "name": "ApoVital",
+      "description": "شربت مولتی‌ویتامین کودکان ۲۰۰ میلی‌لیتر",
+      "referenceUrl": "https://asamdaroo.com/product/apovital-multivitamin-syrup-for-kids-200-ml/",
+      "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/apovital-kids.webp",
+      "reviewStatus": "normalized_candidate_identity_match_pending",
+      "clinicalApprovalGranted": false
+    }
+  ]
+}
