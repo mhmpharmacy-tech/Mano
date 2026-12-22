@@ -3,6 +3,7 @@ import { BookOpen, Bookmark, ChevronLeft, Clock, Search } from 'lucide-react';
 import { ALL_ARTICLES } from '../data/contentRepository.ts';
 import { scoreMatch, toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { selectMagazineSpotlight } from '../domain/magazineEditorial.ts';
 import { EditorialArt, MagazineGuide, MagazineLead } from '../components/MagazineEditorial.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { resolveClinicalAge } from '../domain/clinicalAge.ts';
@@ -14,6 +15,7 @@ export const TopicsScreen: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState('همه');
   const [matchChildAge, setMatchChildAge] = useState(false);
   const [savedOnly, setSavedOnly] = useState(false);
+  const spotlight = selectMagazineSpotlight(ALL_ARTICLES);
 
   const profileAge = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
   const childAgeMonths = profileAge.status === 'known' ? profileAge.ageMonths : null;
@@ -47,9 +49,9 @@ export const TopicsScreen: React.FC = () => {
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      {!query && selectedCategory === 'همه' && !matchChildAge && !savedOnly && ALL_ARTICLES[0] && (
-        <MagazineLead title={ALL_ARTICLES[0].titleFa} category={ALL_ARTICLES[0].categoryFa}
-          onOpen={() => navigate({ name: 'topic-detail', slug: ALL_ARTICLES[0].slug })} />
+      {!query && selectedCategory === 'همه' && !matchChildAge && !savedOnly && spotlight && (
+        <MagazineLead title={spotlight.titleFa} category={spotlight.categoryFa}
+          onOpen={() => navigate({ name: 'topic-detail', slug: spotlight.slug })} />
       )}
       <div className="mano-sheet-section space-y-2"><MagazineGuide /></div>
 
