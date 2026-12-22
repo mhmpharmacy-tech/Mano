@@ -7357,7 +7357,7 @@
       "sourcePath": "/assets/images/published-products/0c541b14314b5455702a4ea1cc13606917d1065d85918e42dfddd4e1e7180e3d.webp",
       "sourceSha256": "0c541b14314b5455702a4ea1cc13606917d1065d85918e42dfddd4e1e7180e3d",
       "displayPath": "/assets/images/normalized-display/0c541b14314b5455702a4ea1cc13606917d1065d85918e42dfddd4e1e7180e3d.webp",
-      "displaySha256": "0c541b14314b5455702a4ea1cc13606917d1065d85918e42dfddd4e1e7180e3d",
+      "displaySha256": "5bd18c75a3e0d3f192e26c1aac14fd0cc425c471dfccd3cb49076ce3fc3c9454",
       "productKeys": [
         "pack:shelf-mucolin-toliddaru-8-tablet"
       ],
@@ -7367,15 +7367,16 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "visualReviewNote": "Owner authorized visual display on 2026-12-22. Source and identity limitations remain unchanged."
     },
     {
       "sourcePath": "/assets/images/published-products/0de46c123e9c2dd511ca6b70e35f7f4dcff09f0f112bad4972bde17de2ea8263.webp",
       "sourceSha256": "0de46c123e9c2dd511ca6b70e35f7f4dcff09f0f112bad4972bde17de2ea8263",
       "displayPath": "/assets/images/normalized-display/0de46c123e9c2dd511ca6b70e35f7f4dcff09f0f112bad4972bde17de2ea8263.webp",
-      "displaySha256": "0de46c123e9c2dd511ca6b70e35f7f4dcff09f0f112bad4972bde17de2ea8263",
+      "displaySha256": "f95312fe04247779233c7ab0fc6a601b3e8891b79158dfa4bf21c23d2b16d034",
       "productKeys": [
         "family:cephalexin-loghman-250"
       ],
@@ -7385,15 +7386,16 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "visualReviewNote": "Owner authorized visual display on 2026-12-22. Source and identity limitations remain unchanged."
     },
     {
       "sourcePath": "/assets/images/published-products/18dc5371f089302811057f778c4fac8c28efee7011ea3ef249ac719b910eeedf.webp",
       "sourceSha256": "18dc5371f089302811057f778c4fac8c28efee7011ea3ef249ac719b910eeedf",
       "displayPath": "/assets/images/normalized-display/18dc5371f089302811057f778c4fac8c28efee7011ea3ef249ac719b910eeedf.webp",
-      "displaySha256": "18dc5371f089302811057f778c4fac8c28efee7011ea3ef249ac719b910eeedf",
+      "displaySha256": "b91f040fda9b48bf8ff4e50f2d011832ce289856b5b3040495d7a69cc868a1e3",
       "productKeys": [
         "family:cephalexin-kowsar-250"
       ],
@@ -7403,15 +7405,16 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "visualReviewNote": "Owner authorized visual display on 2026-12-22. Source and identity limitations remain unchanged."
     },
     {
       "sourcePath": "/assets/images/published-products/6926d9313a857e71fdffd4ecf3cbe15ef2a315cc83d2c14272866a381358f174.webp",
       "sourceSha256": "6926d9313a857e71fdffd4ecf3cbe15ef2a315cc83d2c14272866a381358f174",
       "displayPath": "/assets/images/normalized-display/6926d9313a857e71fdffd4ecf3cbe15ef2a315cc83d2c14272866a381358f174.webp",
-      "displaySha256": "6926d9313a857e71fdffd4ecf3cbe15ef2a315cc83d2c14272866a381358f174",
+      "displaySha256": "3d732b6a09f924a6103c32ac399e8fae1c9163c27d7f6a571acb2fb9f6fa040d",
       "productKeys": [
         "family:triamcinolone-irandarou-oint-15"
       ],
@@ -7421,15 +7424,16 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "visualReviewNote": "Owner authorized visual display on 2026-12-22. Source and identity limitations remain unchanged."
     },
     {
       "sourcePath": "/assets/images/published-products/7cc22c36dc27c394c39a862bcb430f570fe2f65d7e19705288532feb2736c00d.webp",
       "sourceSha256": "7cc22c36dc27c394c39a862bcb430f570fe2f65d7e19705288532feb2736c00d",
       "displayPath": "/assets/images/normalized-display/7cc22c36dc27c394c39a862bcb430f570fe2f65d7e19705288532feb2736c00d.webp",
-      "displaySha256": "7cc22c36dc27c394c39a862bcb430f570fe2f65d7e19705288532feb2736c00d",
+      "displaySha256": "89031b17c3275ba91c907744a8460b47a9a0821adc593f2e05ae0112508cb89d",
       "productKeys": [
         "family:actolukast-4-gran"
       ],
@@ -7439,15 +7443,16 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "visualReviewNote": "Owner authorized visual display on 2026-12-22. Source and identity limitations remain unchanged."
     },
     {
       "sourcePath": "/assets/images/published-products/80a6e229c39f9ee73788420147fc62836d36d873a56aa99a5d11cc04d6d46c8e.webp",
       "sourceSha256": "80a6e229c39f9ee73788420147fc62836d36d873a56aa99a5d11cc04d6d46c8e",
       "displayPath": "/assets/images/normalized-display/80a6e229c39f9ee73788420147fc62836d36d873a56aa99a5d11cc04d6d46c8e.webp",
-      "displaySha256": "2defe13d09e74e3d1ce9983e8626ca68c5dac81d060281c2af22c726fd7b484a",
+      "displaySha256": "8bccff0b7e214c5eeb0398da39a862ea2968628f7a737779a31f94d30772f03b",
       "productKeys": [
         "family:cephalexin-jaber-250"
       ],
@@ -7457,15 +7462,16 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "visualReviewNote": "Owner authorized visual display on 2026-12-22. Source and identity limitations remain unchanged."
     },
     {
       "sourcePath": "/assets/images/published-products/d4f89660089e09ac8cc9b2d69431cb13901e33402c863dd80ba41b889e16591c.webp",
       "sourceSha256": "d4f89660089e09ac8cc9b2d69431cb13901e33402c863dd80ba41b889e16591c",
       "displayPath": "/assets/images/normalized-display/d4f89660089e09ac8cc9b2d69431cb13901e33402c863dd80ba41b889e16591c.webp",
-      "displaySha256": "d4f89660089e09ac8cc9b2d69431cb13901e33402c863dd80ba41b889e16591c",
+      "displaySha256": "f1859092e7930505ea29e39aafb5a115ba863c8003149a67d450a965d0b6182a",
       "productKeys": [
         "family:flubaan-tehrandaru-30"
       ],
@@ -7475,15 +7481,16 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "visualReviewNote": "Owner authorized visual display on 2026-12-22. Source and identity limitations remain unchanged."
     },
     {
       "sourcePath": "/assets/images/published-products/ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8.webp",
       "sourceSha256": "ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8",
       "displayPath": "/assets/images/normalized-display/ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8.webp",
-      "displaySha256": "ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8",
+      "displaySha256": "e65d2db9447b7c8d2a672ef20789a68c49453bec9d451476b5a2647102a2f731",
       "productKeys": [
         "family:coamoxiclav-tehranchemie-125"
       ],
@@ -7493,15 +7500,16 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "visualReviewNote": "Owner authorized visual display on 2026-12-22. Source and identity limitations remain unchanged."
     },
     {
       "sourcePath": "/assets/images/related-form-references/7c21ee5ffaa084a5cab5d543a7c0fbc8981a08c25743d4219a6c94e83a291dde.webp",
       "sourceSha256": "7c21ee5ffaa084a5cab5d543a7c0fbc8981a08c25743d4219a6c94e83a291dde",
       "displayPath": "/assets/images/normalized-display/7c21ee5ffaa084a5cab5d543a7c0fbc8981a08c25743d4219a6c94e83a291dde.webp",
-      "displaySha256": "7c21ee5ffaa084a5cab5d543a7c0fbc8981a08c25743d4219a6c94e83a291dde",
+      "displaySha256": "47b5d9d45fe3b014ce00d6b36270b05263f0b860b293b98005f9b124a9b07925",
       "productKeys": [],
       "width": 1600,
       "height": 1600,
@@ -7509,9 +7517,10 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "visualReviewNote": "Owner authorized visual display on 2026-12-22. Source and identity limitations remain unchanged."
     },
     {
       "sourcePath": "/assets/images/published-products/673e0af223b3a2732d66408d691ecf2ae48e4f1013952aa1eaad5947ade5607e.webp",
