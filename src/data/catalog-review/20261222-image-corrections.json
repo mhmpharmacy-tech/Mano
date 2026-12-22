@@ -499,6 +499,31 @@
       "labelTextVerified": false,
       "iranianRetailPackVerified": false,
       "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct"
+    },
+    {
+      "productKey": "pack:picodrop-nona-30",
+      "name": "پیکودراپ نونا دارو پارس ۷٫۵ میلی‌گرم در میلی‌لیتر، ۳۰ میلی‌لیتر",
+      "sourcePage": "https://poostmootan.ir/nona-daro-pars-pico-drop-7-5-mg-volume-30-ml/",
+      "sourceImageUrl": "https://dkstatics-public.digikala.com/digikala-products/702fdd1eaddb262650b2a393695ed9efb5cdd8df_1762161180.jpg",
+      "originalSha256": "523b9b5c97bec3a8e11a652be3c6a2c09be16a41bcc9d977b93eef4c030f687e",
+      "originalDimensions": [
+        900,
+        900
+      ],
+      "sha256": "923c698df48ea8eab8f9fed73e46ef02923ce920e37393abe818567fd95b2804",
+      "path": "/assets/images/family-representatives/923c698df48ea8eab8f9fed73e46ef02923ce920e37393abe818567fd95b2804.webp",
+      "originalPath": "docs/review/assets/picodrop-nona-30-representative/source.jpg",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-22",
+      "visualReviewed": true,
+      "ownerVisualApproved": false,
+      "ownerReuseAttested": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "normalization": "existing_lossless_1600_white_canvas",
+      "identityEvidence": "روی جعبه Picodrop، سدیم پیکوسولفات ۷٫۵ میلی‌گرم در میلی‌لیتر و ۳۰ میلی‌لیتر دیده می‌شود. فایل آرشیوی با SHA-256 یکسان از پیش موجود است.",
+      "reuseRightsStatus": "unverified"
     }
   ]
 }

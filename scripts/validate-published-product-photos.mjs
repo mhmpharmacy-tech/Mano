@@ -833,7 +833,7 @@ assert(registry.entries.some(p => p.productKey === 'family:salbutamol-emad-120' 
 // Only independently sourced, checksum-bound correction images may be listed here.
 const corrections = read('src/data/catalog-review/20261222-image-corrections.json');
 assert.equal(corrections.scope, 'corrected_package_visual_only');
-assert.deepEqual(corrections.entries.map(p=>p.productKey).sort(), ['base:alhavi-vitokid','family:nystatin-emad','pack:velotyl-kharazmi-15']);
+assert.deepEqual(corrections.entries.map(p=>p.productKey).sort(), ['base:alhavi-vitokid','family:nystatin-emad','pack:picodrop-nona-30','pack:velotyl-kharazmi-15']);
 for (const p of corrections.entries) {
   assert.equal(p.clinicalApprovalGranted, false);
   assert.equal(p.labelTextVerified, false);
@@ -841,7 +841,10 @@ for (const p of corrections.entries) {
   assert.equal(new URL(p.sourcePage).protocol, 'https:');
   assert.equal(new URL(p.sourceImageUrl).protocol, 'https:');
   assert.equal(createHash('sha256').update(readFileSync(resolve(root, p.originalPath))).digest('hex'), p.originalSha256);
-  assert.equal(p.path, '/assets/images/published-products/' + p.sha256 + '.webp');
+  if (p.productKey === 'pack:picodrop-nona-30') {
+    assert.equal(p.sha256, '923c698df48ea8eab8f9fed73e46ef02923ce920e37393abe818567fd95b2804');
+    assert.equal(p.path, '/assets/images/family-representatives/' + p.sha256 + '.webp');
+  } else assert.equal(p.path, '/assets/images/published-products/' + p.sha256 + '.webp');
   const bytes = readFileSync(resolve(root, 'public' + p.path));
   assert.equal(createHash('sha256').update(bytes).digest('hex'), p.sha256);
   assert.equal(bytes.toString('ascii', 12, 16), 'VP8L');
