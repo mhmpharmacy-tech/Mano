@@ -1,3 +1,4 @@
+import ownerFlixotide from '../data/catalog-review/20261222-owner-flixotide-50.json';
 import { correctedPackageVisualFor } from './correctedPackageVisuals.ts';
 import shelfFollowup from '../data/catalog-review/20261221-shelf-followup.json';
 import shelfReconstructions from '../data/catalog-review/shelf-reference-reconstructions.json';
@@ -85,6 +86,21 @@ if (babylandGuide.schemaVersion === 1 && babylandGuide.scope === 'package_identi
       clinicalApprovalGranted:false, labelTextVerified:false,
       limitation:('visualLimitation' in row && typeof row.visualLimitation === 'string') ? row.visualLimitation : 'تصویر مرجع همین کد از کاتالوگ یا داروخانه است. تطابق بسته موجود در بازار ایران و تأیید بالینی مستقل بررسی نشده است.'}});
   }
+}
+
+// The supplied 50 µg package is independent of the 125 µg regional reference.
+if (ownerFlixotide.schemaVersion === 1 && ownerFlixotide.ownerVisualApproved &&
+    ownerFlixotide.clinicalApprovalGranted === false && ownerFlixotide.labelTextVerified === false &&
+    ownerFlixotide.iranianRetailPackVerified === false &&
+    ownerFlixotide.path === '/assets/images/regional-pack-references/' + ownerFlixotide.sha256 + '.webp' &&
+    /^[a-f0-9]{64}$/.test(ownerFlixotide.sha256) && !products.has(ownerFlixotide.key) && !excluded.has(ownerFlixotide.key)) {
+  products.set(ownerFlixotide.key, {key:ownerFlixotide.key, name:ownerFlixotide.name, group:'medicine',
+    company:ownerFlixotide.company, sourceStatus:'owner_supplied_photograph',
+    packageIdentificationOnly:true, reportedIdentity:ownerFlixotide.identity});
+  photos.set(ownerFlixotide.key, {representative:false, visual:{productKey:ownerFlixotide.key,
+    name:ownerFlixotide.name, path:ownerFlixotide.path, sha256:ownerFlixotide.sha256,
+    visualKind:'photographic_reference', regionalPhotographicReference:true,
+    clinicalApprovalGranted:false, labelTextVerified:false, limitation:ownerFlixotide.limitation}});
 }
 
 // Retail product photographs are retained as identification references only.
