@@ -1,17 +1,19 @@
 import React, { useMemo, useState } from 'react';
-import { BookOpen, ChevronLeft, Clock, Search } from 'lucide-react';
+import { BookOpen, Bookmark, ChevronLeft, Clock, Search } from 'lucide-react';
 import { ALL_ARTICLES } from '../data/contentRepository.ts';
 import { scoreMatch, toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { EditorialArt, MagazineGuide, MagazineLead } from '../components/MagazineEditorial.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { resolveClinicalAge } from '../domain/clinicalAge.ts';
 import { ageBandFromExactMonths } from '../domain/homePriority.ts';
 
 export const TopicsScreen: React.FC = () => {
-  const { navigate, childProfile, vaccineBirthDateEpochMs } = useMano();
+  const { navigate, childProfile, vaccineBirthDateEpochMs, bookmarkedSlugs } = useMano();
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('همه');
   const [matchChildAge, setMatchChildAge] = useState(false);
+  const [savedOnly, setSavedOnly] = useState(false);
 
   const profileAge = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
   const childAgeMonths = profileAge.status === 'known' ? profileAge.ageMonths : null;
@@ -29,21 +31,27 @@ export const TopicsScreen: React.FC = () => {
       const queryOk =
         !query.trim() ||
         scoreMatch(query, [a.titleFa, a.subtitleFa, a.categoryFa, ...a.keyTakeawaysFa]) > 0;
-      return catOk && ageOk && queryOk;
+      return catOk && ageOk && queryOk && (!savedOnly || bookmarkedSlugs.includes(a.slug));
     });
-  }, [query, selectedCategory, matchChildAge, childAgeBand]);
+  }, [query, selectedCategory, matchChildAge, childAgeBand, savedOnly, bookmarkedSlugs]);
 
   return (
     <div className="mano-sheet" data-testid="topics-screen">
       <ManoPageHeader
-        eyebrowFa="کتابخانه علمی مانو کید"
-        titleFa="کتابخانه مقالات و راهنماهای علمی کودک"
-        descriptionFa="مطالب مستند با خلاصه نکات کلیدی، اشتباهات رایج والدین و نشانه‌های مراجعه به پزشک"
+        eyebrowFa="مجله مانو کید"
+        titleFa="مجله و دانستنی‌های والدین"
+        descriptionFa="راهنماهای کوتاه و تصویری برای پرسش‌های روزمره سلامت کودک"
         accentTone="gold"
         variant="sheet"
         className="mano-page-intro"
         onBackHome={() => navigate({ name: 'home' })}
       />
+
+      {!query && selectedCategory === 'همه' && !matchChildAge && !savedOnly && ALL_ARTICLES[0] && (
+        <MagazineLead title={ALL_ARTICLES[0].titleFa} category={ALL_ARTICLES[0].categoryFa}
+          onOpen={() => navigate({ name: 'topic-detail', slug: ALL_ARTICLES[0].slug })} />
+      )}
+      <div className="mano-sheet-section space-y-2"><MagazineGuide /></div>
 
       <div className="mano-sheet-section mano-sheet-band-warm flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
@@ -76,6 +84,10 @@ export const TopicsScreen: React.FC = () => {
           />
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <button type="button" aria-pressed={savedOnly} onClick={() => setSavedOnly(v => !v)}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold text-[var(--mano-primary)] aria-pressed:bg-[var(--mano-primary-soft)]">
+            <Bookmark size={16} aria-hidden="true" /> ذخیره‌شده‌ها
+          </button>
           <button
             type="button"
             data-testid="topics-match-child-age-chip"
@@ -113,7 +125,8 @@ export const TopicsScreen: React.FC = () => {
               idx % 2 === 1 ? 'md:border-s md:border-[var(--mano-hairline)]' : ''
             } ${idx >= 2 ? 'md:border-t md:border-[var(--mano-hairline)]' : ''}`}
           >
-            <div className="space-y-2">
+            <div className="space-y-3">
+              <EditorialArt kind={article.categoryFa.includes('تغذیه') ? 'food' : article.categoryFa.includes('دارو') ? 'medicine' : 'care'} />
               <div className="flex items-center gap-2 text-xs text-[var(--mano-muted)]">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--mano-gold-soft)] text-[var(--mano-gold)]">
                   <BookOpen className="h-4 w-4 shrink-0" />
