@@ -665,17 +665,6 @@
       ]
     },
     {
-      "targetKey": "family:actolukast-4-gran",
-      "sourceKey": "family:loterix-kimazi-4-gran",
-      "sourcePath": "/assets/images/published-products/a148ffe858f9cb6d39b181ebf749e5236a28ea8ca240c1b0b12b0645a2da4f03.jpg",
-      "sourceSha256": "a148ffe858f9cb6d39b181ebf749e5236a28ea8ca240c1b0b12b0645a2da4f03",
-      "identity": [
-        "مونته لوکاست (به صورت سدیم)",
-        "گرانول خوراکی",
-        "4 mg"
-      ]
-    },
-    {
       "targetKey": "family:momenix-jaber-nasal-15",
       "sourceKey": "family:restanex-sina-nasal-20",
       "sourcePath": "/assets/images/published-products/5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0.webp",
