@@ -26,7 +26,7 @@ import { compareAtlasField, compareAtlasIdentities, type AtlasIdentity } from '.
 import { readIdentityConflictKeys } from './identityConflictGate.ts';
 
 type Visual = { sha256?: string; productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean; imageOrigin?: string; ownerVisualApproved?: boolean; regionalPhotographicReference?: true };
-export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null; packageIdentificationOnly?: boolean };
+export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; pack?: string | null; ingredients?: string[]; sources?: string[]; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null; packageIdentificationOnly?: boolean };
 type Entry = { visual: Visual; representative: boolean; familyIdentityReference?: true };
 const NAN_LF_KEY = 'family:nan-expertpro-lf';
 export function atlasVisibleProductName(key: string, name: string) {
