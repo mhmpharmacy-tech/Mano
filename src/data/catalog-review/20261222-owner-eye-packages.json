@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "owner_package_visual_only",
+  "scope": "ophthalmic_package_visual_only",
   "clinicalApprovalGranted": false,
   "entries": [
     {
@@ -156,6 +156,52 @@
       "labelTextVerified": false,
       "iranianRetailPackVerified": false,
       "limitation": "تصویر ارسالی مالک برای شناسایی ظاهری؛ متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-eye-naprivin",
+      "name": "ناپریوین (Naprivin) — ۱۰ میلی‌لیتر",
+      "company": "سینا دارو",
+      "identity": {
+        "active": "نفازولین هیدروکلراید",
+        "form": "قطره چشمی",
+        "strength": "0.1%",
+        "pack": "۱۰ میلی‌لیتر"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-owner-eye/darunet-naprivin.jpg",
+      "sourceSha256": "2f46672fb5070992721f11ad43b7c8c7932a179e18a8a52eff923592780d30f1",
+      "identityReference": "https://darunet.com/drugs/%D9%82%D8%B7%D8%B1%D9%87-%D8%A7%D8%B3%D8%AA%D8%B1%DB%8C%D9%84-%DA%86%D8%B4%D9%85%DB%8C-%D9%86%D8%A7%D9%BE%D8%B1%DB%8C%D9%88%DB%8C%D9%86-%D8%B3%DB%8C%D9%86%D8%A7%D8%AF%D8%A7%D8%B1%D9%88-10-%D9%85%DB%8C/",
+      "sourceImageUrl": "https://darunet.com/wp-content/uploads/2024/04/%D9%82%D8%B7%D8%B1%D9%87-%D8%A7%D8%B3%D8%AA%D8%B1%DB%8C%D9%84-%DA%86%D8%B4%D9%85%DB%8C-%D9%86%D8%A7%D9%BE%D8%B1%DB%8C%D9%88%DB%8C%D9%86-%D8%B3%DB%8C%D9%86%D8%A7%D8%AF%D8%A7%D8%B1%D9%88-10-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1.jpg",
+      "path": "/assets/images/regional-pack-references/6d8bfeb8926ec6d5f494a3941789d7cb36bcefb9ed33a16b58a4b7a9a493b50c.webp",
+      "sha256": "6d8bfeb8926ec6d5f494a3941789d7cb36bcefb9ed33a16b58a4b7a9a493b50c",
+      "origin": "retailer_photograph",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "عکس مرجع دارونت برای شناسایی ظاهری بسته؛ متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-eye-eyosept",
+      "name": "آیوسپت (Eyosept) — ۲۰ میلی‌لیتر",
+      "company": "سینا دارو",
+      "identity": {
+        "active": "اسید بوریک",
+        "form": "محلول شستشوی چشم",
+        "strength": "1.61%",
+        "pack": "۲۰ میلی‌لیتر"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-owner-eye/darunet-eyosept.jpg",
+      "sourceSha256": "7f29dafc6bcb6b6b96bff02a2d3363f14203834e9daa3b85969432bc26e0eda1",
+      "identityReference": "https://darunet.com/drugs/%D9%85%D8%AD%D9%84%D9%88%D9%84-%D8%A7%D8%B3%D8%AA%D8%B1%DB%8C%D9%84-%DA%86%D8%B4%D9%85%DB%8C-%D8%A2%DB%8C%D9%88%D8%B3%D9%BE%D8%AA-%D8%B3%DB%8C%D9%86%D8%A7-%D8%AF%D8%A7%D8%B1%D9%88/",
+      "sourceImageUrl": "https://darunet.com/wp-content/uploads/2024/04/%D9%85%D8%AD%D9%84%D9%88%D9%84-%D8%A7%D8%B3%D8%AA%D8%B1%DB%8C%D9%84-%DA%86%D8%B4%D9%85%DB%8C-%D8%A2%DB%8C%D9%88%D8%B3%D9%BE%D8%AA-%D8%B3%DB%8C%D9%86%D8%A7-%D8%AF%D8%A7%D8%B1%D9%88-1.jpg",
+      "path": "/assets/images/regional-pack-references/42e8f097709e77437b92c70bd9ce36ab19588c45150fffceada6159bfee1f120.webp",
+      "sha256": "42e8f097709e77437b92c70bd9ce36ab19588c45150fffceada6159bfee1f120",
+      "origin": "retailer_photograph",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "عکس مرجع دارونت برای شناسایی ظاهری بسته؛ متن برچسب و تطابق مستقل با بسته بازار ایران تأیید نشده است."
     }
   ]
 }
