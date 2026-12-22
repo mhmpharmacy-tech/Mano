@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "decisions": [
+    {
+      "productKey": "family:ivoramy-kids-ahura",
+      "name": "شربت آیورا / آیورامی اهورا دارو",
+      "status": "existing_record_retained",
+      "historicalRecallSource": "https://www.pezeshkanoghanoon.ir/print/98032116134444",
+      "currentLicenseVerified": false,
+      "clinicalApproval": false,
+      "notes": "نامه تاریخی جمع‌آوری برای بسته‌های ۶۰ و ۱۲۰ میلی‌لیتر؛ ثبت هویتی مجوز عرضه نیست."
+    },
+    {
+      "productKey": "pack:pelarcough-kids-120",
+      "status": "separate_identity",
+      "original": "docs/review/source-originals/20261222-owner-shelf-followup/IMG_6654.webp"
+    },
+    {
+      "productKey": "pack:simorgh-mct-oil-120",
+      "status": "single_display_variant",
+      "alternateRetainedInArchive": true
+    },
+    {
+      "productKey": "pack:shelf-pelargin-adult-120",
+      "status": "owner_excluded",
+      "notes": "پلارژین ادالت حذف شد؛ پلارژین کیدز و قطره حفظ شدند."
+    },
+    {
+      "name": "GeriLact",
+      "status": "owner_excluded",
+      "notes": "فقط خوانش ناقص در آرشیو بررسی؛ رکورد فعال شناسایی نشد. وارد کاتالوگ نشود."
+    }
+  ],
+  "clinicalApprovalGranted": false
+}
