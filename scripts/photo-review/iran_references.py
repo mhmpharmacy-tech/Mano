@@ -59,7 +59,11 @@ def validate_review(report, pins, queue):
     owner_excluded = set(read(ROOT / "src/data/clinical-rules/owner-catalog-scope-v71.json")["excludedKeys"])
     historical_excluded = owner_excluded.intersection(targets)
     historical_decisions = {"family:tobradex-reza-5": "source_required", "base:nan-al110": "identity_conflict",
-                            "family:famotidine-shayegan": "source_required"}
+                            "family:famotidine-shayegan": "source_required",
+                            "family:flutizox-jaber-mdi-50": "verification_hold",
+                            "family:carbomer-sina-gel-10": "source_required",
+                            "family:picolaxin-behsa-15": "verification_hold",
+                            "family:salbutamol-daroupakhsh-120": "verification_hold"}
     require(historical_excluded == set(historical_decisions), "unexpected historical scope drift")
     rows = report["rows"]
     require(report["schemaVersion"] == pins["schemaVersion"] == 1 and closed(report), "review gates")
@@ -81,9 +85,14 @@ def validate_review(report, pins, queue):
         active = set(by_key[key]["activeReviewKeys"])
         require(status in DISPOSITIONS and closed(r) and r["reason"].strip(), f"invalid review: {key}")
         if key in historical_excluded:
+            historical_members = {
+                "family:picolaxin-behsa-15": ["family:picodrop-nona-15", "family:picolaxin-behsa-15"],
+                "family:salbutamol-daroupakhsh-120": ["family:salbudic-caspian-120", "family:salbutamol-daroupakhsh-120", "family:salbutamol-emad-120", "family:salbutamol-kharazmi-120"],
+            }.get(key, [key])
             require(key not in active and status == historical_decisions[key] and r["group"] == by_key[key]["group"]
-                    and r["activeKeys"] == [key] and r["productKey"] == key
-                    and all(p["productKey"] == key for p in r["probes"])
+                    and r["activeKeys"] == historical_members and r["productKey"] == key
+                    and all(k in by_key and by_key[k] is by_key[key] for k in historical_members)
+                    and all(p["productKey"] in historical_members for p in r["probes"])
                     and not any(k in r for k in ("sourceImage", "sourcePage", "sha256", "file", "pixelSha256")),
                     "excluded historical reference must not supply image bytes")
             continue
