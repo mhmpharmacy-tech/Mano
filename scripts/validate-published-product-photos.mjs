@@ -833,7 +833,7 @@ assert(registry.entries.some(p => p.productKey === 'family:salbutamol-emad-120' 
 // Only independently sourced, checksum-bound correction images may be listed here.
 const corrections = read('src/data/catalog-review/20261222-image-corrections.json');
 assert.equal(corrections.scope, 'corrected_package_visual_only');
-assert.deepEqual(corrections.entries.map(p=>p.productKey).sort(), ['base:alhavi-vitokid','family:nystatin-emad']);
+assert.deepEqual(corrections.entries.map(p=>p.productKey).sort(), ['base:alhavi-vitokid','family:nystatin-emad','pack:velotyl-kharazmi-15']);
 for (const p of corrections.entries) {
   assert.equal(p.clinicalApprovalGranted, false);
   assert.equal(p.labelTextVerified, false);

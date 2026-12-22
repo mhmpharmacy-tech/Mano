@@ -4,7 +4,7 @@ import corrections from '../data/catalog-review/20261222-image-corrections.json'
 // These records never grant label verification or clinical approval.
 export function correctedPackageVisualFor(key: string) {
   if (corrections.schemaVersion !== 1 || corrections.scope !== 'corrected_package_visual_only' ||
-      !['family:nystatin-emad','base:alhavi-vitokid'].includes(key)) return undefined;
+      !['family:nystatin-emad','base:alhavi-vitokid','pack:velotyl-kharazmi-15'].includes(key)) return undefined;
   const matches = corrections.entries.filter(row => row.productKey === key);
   if (matches.length !== 1) return undefined;
   const row = matches[0];
