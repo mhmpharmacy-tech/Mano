@@ -288,4 +288,31 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "summaryFa": "مرجع پیش‌نویس تحریریه",
     "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Choosing-Over-the-Counter-Medicines-for-Your-Child.aspx"
   },
+  {
+    "id": "cdc_flu_signs",
+    "titleFa": "نشانه‌ها و علائم هشدار آنفلوآنزا",
+    "organization": "CDC",
+    "url": "https://www.cdc.gov/flu/signs-symptoms/index.html",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "who_diarrheal_disease",
+    "titleFa": "بیماری اسهالی و جبران مایعات",
+    "organization": "WHO",
+    "url": "https://www.who.int/en/news-room/fact-sheets/detail/diarrhoeal-disease",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "cdc_after_vaccines",
+    "titleFa": "مراقبت پیش و پس از واکسیناسیون کودک",
+    "organization": "CDC",
+    "url": "https://www.cdc.gov/vaccines-children/before-during-after-shots/",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
 ];
