@@ -94,23 +94,12 @@ test('each Pulmicort concentration uses only its own clearly labeled regional de
   assert.equal(atlasResidualReference(keys[0]),undefined);
 });
 
-test('Darou Pakhsh 325 adult pack is detail identification only, preserving ordinary safety holds', async()=>{
+test('owner-retired Darou Pakhsh 325 is not publicly identifiable', async()=>{
   const key='family:acetaminophen-daroupakhsh-rectal-325';
-  const ref=atlasResidualReference(key);
-  assert.equal(ref?.kind,'adult_pack');
-  assert.match(ref?.warning??'',/بزرگسالان.*راهنمای مصرف کودک نیست/);
-  const {atlasProductPhotoState,findLensLabelCandidates}=await import('./publicAtlasProduct.ts');
-  assert.equal(atlasProductPhotoState(key).kind,'different-strength');
-  const match=findLensLabelCandidates('استامینوفن داروپخش').candidates.find(x=>x.product.key===key);
-  assert.equal(match?.conflict,true);
-  assert.equal(match?.referenceKind,'different_strength');
-  assert.equal(atlasResidualReference('family:acetaminophen-pharmachemi-rectal-325'),undefined);
-  const {createHash}=await import('node:crypto');
-  const {readFileSync}=await import('node:fs');
-  const img=readFileSync(new URL('../..'+ '/public'+ref!.path,import.meta.url));
-  assert.equal(img.length,791936);
-  assert.equal(createHash('sha256').update(img).digest('hex'),'0f2504bd7163fcf35ca9b826f331768d4327453f6acffc4bbd68a75892520e68');
-  assert.equal(img.toString('ascii',12,16),'VP8L');
+  assert.equal(atlasResidualReference(key),undefined);
+  assert.equal(atlasProductPhotoState(key).kind,'missing');
+  const {findLensLabelCandidates}=await import('./publicAtlasProduct.ts');
+  assert.ok(!findLensLabelCandidates('استامینوفن داروپخش').candidates.some(x=>x.product.key===key));
 });
 
 test('Cosar 250 export photo stays a labeled detail reference with intact provenance', async()=>{
@@ -134,7 +123,6 @@ test('detail-only photo references have explicit search notices without exact-ph
     ['family:vitabiotics-feroglobin-plus-liquid-200',/مرجع تصویری عمومی.*توصیه مصرف کودک نیست/],
     ['family:alfamino-400-recall-review',/فراخوان.*تأیید ایمنی/],
     ['family:pulmicort-cobel-neb-05',/منطقه‌ای.*ایران تأیید نشده/],
-    ['family:acetaminophen-daroupakhsh-rectal-325',/بزرگسالان.*راهنمای مصرف کودک نیست/],
   ] as const;
   for(const [key,pattern] of cases)assert.match(atlasResidualSearchNotice(key)??'',pattern,key);
   assert.equal(atlasResidualSearchNotice('base:kharazmi-adsol'),undefined);
@@ -157,7 +145,6 @@ test('Flixotide now uses a labeled regional photographic reference',()=>{
 test('reviewed alternate images remain separate from selected-product identity', async () => {
   const keys = [
     'family:loratadine-tehranchemie-60',
-    'family:salbutamol-daroupakhsh-120',
   ];
   const {atlasProductPhotoState, findActiveAtlasProduct}=await import('./publicAtlasProduct.ts');
   for(const key of keys){
@@ -182,7 +169,6 @@ test('Folimax uses its own labeled photographic reference',()=>{
 test('identification thumbnails retain explicit regional and adult restrictions',()=>{
   for(const [key,kind,warning] of [
     ['family:amoxicillin-kowsar','regional_pack',/صادراتی.*ایران تأیید نشده/],
-    ['family:acetaminophen-daroupakhsh-rectal-325','adult_pack',/راهنمای مصرف کودک نیست/],
   ] as const){
     const ref=atlasDisplayableIdentificationReference(key);
     assert.equal(ref?.kind,kind);

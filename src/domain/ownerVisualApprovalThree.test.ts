@@ -8,7 +8,6 @@ import registry from '../data/catalog-review/owner-visual-reference-three.json';
 test('owner-approved references remain representative and preserve independent safety gates', () => {
   const cases = [
     ['family:clobiotic-sina-5', 'real_photograph'],
-    ['family:picodrop-nona-15', 'real_photograph'],
     ['family:mahbaflu-30', 'reference_artwork'],
     ['family:dex-debet-alhavi-120', 'reference_artwork'],
   ];
@@ -34,9 +33,22 @@ test('owner-approved references remain representative and preserve independent s
       assert.equal(state.entry.visual.path, '/assets/images/published-products/98d950db4769fd376f44a3ab576c9910003b3196edfd5528c87e58e8dff25d67.jpg');
     }
   }
+  assert.equal(atlasProductPhotoState('family:picodrop-nona-15').kind,'missing');
   const pico = registry.entries.find(row => row.productKey === 'family:picodrop-nona-15');
   assert.ok(pico);
   assert.match(pico.limitation, /۳۰ میلی‌لیتری.*۱۵ میلی‌لیتر/);
   const pulmicort=atlasProductPhotoState('family:pulmicort-cobel-neb-025');
   assert.ok(pulmicort.kind==='available' && pulmicort.entry.visual.regionalPhotographicReference);
+});
+
+test('owner confirms the two general references without pediatric or clinical approval',()=>{
+  for (const key of ['family:alltone-folimax-30','family:vitabiotics-feroglobin-plus-liquid-200']) {
+    const row=JSON.parse(readFileSync(new URL('../data/catalog-review/family-representative-visuals.json',import.meta.url),'utf8')).entries.find((r:{productKey:string})=>r.productKey===key);
+    assert.ok(row);
+    assert.equal(row.ownerVisualApproved,true);
+    assert.equal(row.displayScope,'general_reference');
+    assert.equal(row.ownerGeneralGalleryAuthorized,true);
+    assert.equal(row.clinicalApprovalGranted,false);
+    assert.equal(row.labelTextVerified,false);
+  }
 });
