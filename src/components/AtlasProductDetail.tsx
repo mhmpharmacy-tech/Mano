@@ -36,7 +36,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
   const {navigate}=useMano();
   const product=findActiveAtlasProduct(productKey);
   const compositionEvidence=iranCompositionEvidence.entries.find(row=>row.productKey===productKey);
-  const facts=atlasReportedFacts(product?.reportedIdentity,compositionEvidence);
+  const facts=atlasReportedFacts(product?.reportedIdentity,compositionEvidence,product);
   const pediatricNote=atlasPediatricSafetyNote(productKey);
   const packageReference=atlasOwnerPackageEntry(productKey);
   const photo=atlasProductPhotoState(productKey);
@@ -168,12 +168,13 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
           facts.ingredients.length ? <>
             <p className="text-xs text-[var(--mano-muted)]">ترکیبات گزارش‌شده در منابع؛ برچسب و دوز تأیید نشده‌اند.</p>
             <ul className="list-disc space-y-1 pr-5 text-sm leading-7">{facts.ingredients.map((ingredient,index)=><li key={index} dir="auto">{ingredient}</li>)}</ul>
-            <a className="inline-flex min-h-[44px] items-center text-sm underline" href="#atlas-composition-sources" onClick={event=>{event.preventDefault(); const details=document.getElementById('atlas-composition-sources') as HTMLDetailsElement|null; if(details){details.open=true;details.scrollIntoView({block:'nearest'});}}}>مشاهده توضیح و منابع ترکیبات</a>
+            {facts.ingredientOrigin==='composition' ? <a className="inline-flex min-h-[44px] items-center text-sm underline" href="#atlas-composition-sources" onClick={event=>{event.preventDefault(); const details=document.getElementById('atlas-composition-sources') as HTMLDetailsElement|null; if(details){details.open=true;details.scrollIntoView({block:'nearest'});}}}>مشاهده توضیح و منابع ترکیبات</a> :
+            facts.sources.length>0 && <div className="flex flex-wrap gap-3">{facts.sources.map((url,index)=><a key={url} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-sm underline">منبع کاتالوگ {index+1}</a>)}</div>}
           </> : <p className="text-sm">اطلاعات کافی نیست</p>}
       </div>
       <AtlasDisclosure title="مشخصات تکمیلی فرآورده" tone="identity">
       <h2 id="atlas-detail-identity-heading" className="font-bold leading-7">مشخصات ثبت‌شده در کاتالوگ (تأیید برچسب نیست)</h2>
-      <dl className="grid min-w-0 gap-2 sm:grid-cols-2">{ATLAS_IDENTITY_FIELDS.filter(({key})=>key!=='strength'&&key!=='form'&&key!=='active').map(({key,label})=><div key={key} className="min-w-0 rounded-xl border border-[var(--mano-border)] p-3"><dt className="text-xs text-[var(--mano-muted)]">{label}</dt><dd className="text-sm font-medium break-words" dir="auto">{product.reportedIdentity?.[key]||'اطلاعات کافی نیست'}</dd></div>)}</dl>
+      <dl className="grid min-w-0 gap-2 sm:grid-cols-2">{ATLAS_IDENTITY_FIELDS.filter(({key})=>key!=='strength'&&key!=='form'&&key!=='active').map(({key,label})=><div key={key} className="min-w-0 rounded-xl border border-[var(--mano-border)] p-3"><dt className="text-xs text-[var(--mano-muted)]">{label}</dt><dd className="text-sm font-medium break-words" dir="auto">{product.reportedIdentity?.[key] || (key==='pack'?facts.pack:key==='manufacturer'?facts.company:null) || 'اطلاعات کافی نیست'}</dd></div>)}</dl>
       </AtlasDisclosure>
       <p className="text-xs leading-6">این صفحه توصیه مصرف، تأیید موجودی یا مجوز جایگزینی نیست. نام و غلظت بسته واقعی را با داروساز بررسی کنید.</p>
       </section>
