@@ -156,9 +156,8 @@ test('Flixotide now uses a labeled regional photographic reference',()=>{
 
 test('reviewed alternate images remain separate from selected-product identity', async () => {
   const keys = [
-    'family:flutizox-jaber-mdi-50', 'family:loratadine-tehranchemie-60',
-    'family:salbutamol-daroupakhsh-120', 'family:carbomer-sina-gel-10',
-    'family:picolaxin-behsa-15',
+    'family:loratadine-tehranchemie-60',
+    'family:salbutamol-daroupakhsh-120',
   ];
   const {atlasProductPhotoState, findActiveAtlasProduct}=await import('./publicAtlasProduct.ts');
   for(const key of keys){
@@ -245,4 +244,13 @@ test('Tamavir archived reference stays bound to confirmed 60 mg/5 mL and preserv
   assert.equal(atlasDisplayableIdentificationReference(row.productKey)?.path,row.displayPath);
   assert.equal(findPublicAtlasProduct(row.productKey),undefined);
   assert.equal(atlasResidualReference('family:oseltamivir-mahhakim-60'),undefined);
+});
+
+test('owner-retired packages have no active atlas reference',async()=>{
+ const {findActiveAtlasProduct}=await import('./publicAtlasProduct.ts');
+ for(const key of ['family:flutizox-jaber-mdi-50','family:carbomer-sina-gel-10','family:picolaxin-behsa-15']){
+   assert.equal(findActiveAtlasProduct(key),undefined);
+   assert.equal(atlasResidualReference(key),undefined);
+   assert.equal(atlasProductPhotoState(key).kind,'missing');
+ }
 });
