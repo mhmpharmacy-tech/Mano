@@ -234,4 +234,58 @@ export const ALL_SOURCES: EvidenceSource[] = [
     categoryFa: 'آبرسانی کودکان',
     summaryFa: 'تأکید بر تهیه دقیق ORS طبق حجم آب بسته‌بندی.',
   },
+  {
+    "id": "cdc_antibiotic_use",
+    "titleFa": "مصرف درست آنتی‌بیوتیک",
+    "organization": "CDC",
+    "year": "۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه",
+    "url": "https://www.cdc.gov/antibiotic-use/about/index.html"
+  },
+  {
+    "id": "cdc_common_cold",
+    "titleFa": "مراقبت سرماخوردگی",
+    "organization": "CDC",
+    "year": "۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه",
+    "url": "https://www.cdc.gov/common-cold/treatment/"
+  },
+  {
+    "id": "cdc_formula_prep",
+    "titleFa": "آماده‌سازی و نگهداری شیرخشک",
+    "organization": "CDC",
+    "year": "۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه",
+    "url": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html"
+  },
+  {
+    "id": "cdc_cronobacter",
+    "titleFa": "ایمنی شیرخشک و کرونوباکتر",
+    "organization": "CDC",
+    "year": "۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه",
+    "url": "https://www.cdc.gov/cronobacter/about/"
+  },
+  {
+    "id": "who_air_exposure",
+    "titleFa": "کاهش مواجهه با آلودگی هوا",
+    "organization": "WHO",
+    "year": "۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه",
+    "url": "https://www.who.int/news-room/questions-and-answers/item/air-pollution-personal-interventions-and-risk-communication"
+  },
+  {
+    "id": "aap_otc_children",
+    "titleFa": "راهنمای داروهای بدون نسخه کودک",
+    "organization": "AAP / HealthyChildren",
+    "year": "۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه",
+    "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Choosing-Over-the-Counter-Medicines-for-Your-Child.aspx"
+  },
 ];
