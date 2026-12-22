@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "scope": "visual_comparison_only",
+  "source": "Owner supplied Ziline promotional collage B91BE27E-025E-4867-8119-8BC92E79B629.webp",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "limitations": "Promotional composite; lettering, package sizes and variants may be inaccurate. No image crops promoted as product photographs.",
+  "batches": [
+    {
+      "batch": 1,
+      "items": [
+        {
+          "observed": "Fulica Baby Shampoo",
+          "nameFa": "شامپو بچه فولیکا",
+          "candidateKey": null,
+          "match": "unmatched",
+          "sourcePage": "https://mosbatesabz.com/product/fulica-baby-shampoo-200-ml/"
+        },
+        {
+          "observed": "Matilda Baby Gentle Shampoo",
+          "nameFa": "شامپو ملایم ماتیلدا",
+          "candidateKey": "hyg_matilda_gentle_shampoo",
+          "match": "name_candidate",
+          "sourcePage": null
+        },
+        {
+          "observed": "Nini Love Kidsy Daily Care Shampoo",
+          "nameFa": "شامپو روزانه کیدزی نی‌نی‌لاو",
+          "candidateKey": "pack:shelf-nini-love-kidsy-cream-rich-body-wash-300",
+          "match": "different_form_hold",
+          "sourcePage": null
+        },
+        {
+          "observed": "Laminin Soft Shampoo for Babies",
+          "nameFa": "شامپو ملایم لامینین",
+          "candidateKey": "pack:laminin-baby-cleanser-200",
+          "match": "different_form_hold",
+          "sourcePage": "https://asamdaroo.com/product/laminin-soft-shampoo-for-baby-200-ml/"
+        },
+        {
+          "observed": "Baby Skin Foam Shampoo for Newborns",
+          "nameFa": "شامپو فوم نوزاد بیبی اسکین",
+          "candidateKey": null,
+          "match": "unmatched",
+          "sourcePage": "https://asamdaroo.com/product/cradle-cap-foam-shampoo-for-newborns/"
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "items": [
+        {
+          "observed": "Noprit Baby Shampoo",
+          "nameFa": "شامپو کودک نوپریت",
+          "candidateKey": null,
+          "match": "unmatched",
+          "sourcePage": "https://shafacenter.com/product/noprit-baby-shampoo-200ml/"
+        },
+        {
+          "observed": "Irox Baby Moisturizer",
+          "nameFa": "کرم مرطوب‌کننده کودک ایروکس",
+          "candidateKey": "pack:irox-baby-moisturizer-50",
+          "match": "name_candidate",
+          "sourcePage": null
+        },
+        {
+          "observed": "Baby First Kids Shampoo",
+          "nameFa": "شامپو کودک بیبی فرست",
+          "candidateKey": "pack:baby-first-daily-wash-300",
+          "match": "family_candidate",
+          "sourcePage": null
+        },
+        {
+          "observed": "Hydroderm Baby Diaper Rash Cream",
+          "nameFa": "کرم سوختگی پوشک هیدرودرم",
+          "candidateKey": "hyg_hydroderm_diaper",
+          "match": "name_candidate",
+          "sourcePage": null
+        },
+        {
+          "observed": "Babyland Hair & Body Shampoo",
+          "nameFa": "شامپو سر و بدن بیبی‌لند",
+          "candidateKey": null,
+          "match": "variant_unverified",
+          "sourcePage": null
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
+        {
+          "observed": "Mama Baby Hair & Body Wash",
+          "nameFa": "شوینده سر و بدن ماما بیبی",
+          "candidateKey": null,
+          "match": "unmatched",
+          "sourcePage": null
+        },
+        {
+          "observed": "Kids Sunscreen SPF 50+",
+          "nameFa": "ضدآفتاب کودک با برند ناخوانا",
+          "candidateKey": null,
+          "match": "identity_uncertain",
+          "sourcePage": null
+        },
+        {
+          "observed": "Wee Care Orthodontic Silicone Nipple 0–6",
+          "nameFa": "سرشیشه ارتودنسی وی‌کر",
+          "candidateKey": null,
+          "match": "variant_unverified",
+          "sourcePage": null
+        },
+        {
+          "observed": "Dafi I Love My Skin Marigold Aloe Vera",
+          "nameFa": "دستمال مرطوب دافی",
+          "candidateKey": null,
+          "match": "variant_unverified",
+          "sourcePage": "https://darooshafa.com/product/دستمال-مرطوب-پاک-کننده-دست-و-صورت-دافی/"
+        },
+        {
+          "observed": "Evikids Baby Shampoo",
+          "nameFa": "شامپو کودک اویکیدز اویدرم",
+          "candidateKey": "pack:eviderm-evikids-head-body-200",
+          "match": "family_candidate",
+          "sourcePage": null
+        }
+      ]
+    }
+  ]
+}
