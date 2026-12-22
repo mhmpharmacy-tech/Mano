@@ -68,3 +68,13 @@ test('owner-approved mapped family images remain labeled and checksum-bound', ()
   assert.ok(albendazole.kind === 'available' && albendazole.entry.visual.regionalPhotographicReference);
   assert.match(albendazole.entry.visual.sourceName ?? '', /Bendex-400 Cipla/);
 });
+
+test('Actolukast granules never display the Loterix brand package', () => {
+  const key = 'family:actolukast-4-gran';
+  assert.ok(!crosswalk.entries.some(row => row.targetKey === key && row.sourceKey === 'family:loterix-kimazi-4-gran'));
+  const state = atlasProductPhotoState(key);
+  if (state.kind === 'available') {
+    assert.notEqual(state.entry.visual.sourceProductKey, 'family:loterix-kimazi-4-gran');
+    assert.notEqual(state.entry.visual.productKey, 'family:loterix-kimazi-4-gran');
+  }
+});
