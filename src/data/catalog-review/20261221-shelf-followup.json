@@ -356,6 +356,69 @@
         "sourceImageUrl": "https://api.sabads.com/api/v1/media/01KXWHSHXK07JN3SAKCFBTEF04/variants/product_main",
         "rights": "retailer_published_source"
       }
+    },
+    {
+      "key": "pack:shelf-attentin-3-jahan-24",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "ساشه اتنتین ۳ جهان فارمد آریا",
+      "nameEn": "Attentin-3 Brain Sachet",
+      "brand": "جهان فارمد آریا",
+      "form": "ساشه خوراکی",
+      "pack": "۲۴ ساشه",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/jahan-pharmed-aria-attentin-3-24-sachets/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-attentin-3-jahan-24.webp",
+        "sha256": "af10a0817e5727baa968cdeaa930cf805d1372cf0b55ab488411c0aae0cfccd2",
+        "originalSha256": "f2bebc90d8574f79d50dfabe3699f0859cfaadb50b59a428c9ee728932e427ff",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2025/09/Attentin-3-Brain-Sachet1.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-bili-stop-jahan-15",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "قطره بیلی استاپ جهان فارمد آریا",
+      "nameEn": "Bili-Stop Oral Drop",
+      "brand": "جهان فارمد آریا",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://witalife.com/product/%D8%A8%DB%8C%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%D8%A7%D9%BE/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-bili-stop-jahan-15.webp",
+        "sha256": "4931e4221c9caa1cd984186a4e333e13a9720b9f6aebea29c5c9a631fc0a4c57",
+        "originalSha256": "d51b5e22fb4a8d18af2b8a296b0d65455497e6bf38da72a2aaf185ddfaa5b93a",
+        "sourceImageUrl": "https://witalife.com/wp-content/uploads/2023/08/1525192070220215112.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-babyland-toothbrush-378",
+      "group": "oral_care",
+      "subcategory": "other",
+      "nameFa": "مسواک آموزشی کودک بیبی لند کد ۳۷۸",
+      "nameEn": "Babyland Kids Learning Toothbrush 378",
+      "brand": "بیبی لند",
+      "form": "مسواک آموزشی",
+      "pack": "یک عدد، کد ۳۷۸",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://darumika.com/product/%D9%85%D8%B3%D9%88%D8%A7%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-%DA%A9%D8%AF-378-kids-learning-toothbrush-code-378/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-babyland-toothbrush-378.webp",
+        "sha256": "d609a7436fd9aabce8e61d97b2347d85354bd4f311936cf991bd9f7560aa0084",
+        "originalSha256": "09733734c942cd491c11f8c55d2887df0ff287135340d58d0592b40e404cc193",
+        "sourceImageUrl": "https://darumika.com/wp-content/uploads/2024/02/11-27.webp",
+        "rights": "retailer_published_source"
+      }
     }
   ],
   "visuals": [
@@ -582,6 +645,48 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "limitation": "تصویر مرجع فروشگاه برای شناسایی بسته؛ متن برچسب مستقلاً تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-attentin-3-jahan-24",
+      "sourcePage": "https://asamdaroo.com/product/jahan-pharmed-aria-attentin-3-24-sachets/",
+      "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2025/09/Attentin-3-Brain-Sachet1.webp",
+      "originalPath": "docs/review/source-originals/20261222-shelf-next/shelf-attentin-3-jahan-24.webp",
+      "originalSha256": "f2bebc90d8574f79d50dfabe3699f0859cfaadb50b59a428c9ee728932e427ff",
+      "displayPath": "/assets/images/products/mano-intake-shelf-attentin-3-jahan-24.webp",
+      "displaySha256": "af10a0817e5727baa968cdeaa930cf805d1372cf0b55ab488411c0aae0cfccd2",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر مرجع داروخانه برای شناسایی بسته؛ متن برچسب و تأیید بالینی مستقلاً بررسی نشده است."
+    },
+    {
+      "productKey": "pack:shelf-bili-stop-jahan-15",
+      "sourcePage": "https://witalife.com/product/%D8%A8%DB%8C%D9%84%DB%8C-%D8%A7%D8%B3%D8%AA%D8%A7%D9%BE/",
+      "sourceImageUrl": "https://witalife.com/wp-content/uploads/2023/08/1525192070220215112.jpg",
+      "originalPath": "docs/review/source-originals/20261222-shelf-next/shelf-bili-stop-jahan-15.jpg",
+      "originalSha256": "d51b5e22fb4a8d18af2b8a296b0d65455497e6bf38da72a2aaf185ddfaa5b93a",
+      "displayPath": "/assets/images/products/mano-intake-shelf-bili-stop-jahan-15.webp",
+      "displaySha256": "4931e4221c9caa1cd984186a4e333e13a9720b9f6aebea29c5c9a631fc0a4c57",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر مرجع داروخانه برای شناسایی بسته؛ متن برچسب و تأیید بالینی مستقلاً بررسی نشده است. تصویر مرجع ۲۵۰ پیکسل است و جزئیات آن محدود است."
+    },
+    {
+      "productKey": "pack:shelf-babyland-toothbrush-378",
+      "sourcePage": "https://darumika.com/product/%D9%85%D8%B3%D9%88%D8%A7%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-%DA%A9%D8%AF-378-kids-learning-toothbrush-code-378/",
+      "sourceImageUrl": "https://darumika.com/wp-content/uploads/2024/02/11-27.webp",
+      "originalPath": "docs/review/source-originals/20261222-shelf-next/shelf-babyland-toothbrush-378.webp",
+      "originalSha256": "09733734c942cd491c11f8c55d2887df0ff287135340d58d0592b40e404cc193",
+      "displayPath": "/assets/images/products/mano-intake-shelf-babyland-toothbrush-378.webp",
+      "displaySha256": "d609a7436fd9aabce8e61d97b2347d85354bd4f311936cf991bd9f7560aa0084",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر مرجع داروخانه برای شناسایی بسته؛ متن برچسب و تأیید بالینی مستقلاً بررسی نشده است. رنگ نمونه تصویری آبی است؛ رنگ بسته ارسالی متفاوت است."
     }
   ],
   "excludedFromPediatricIntake": [
