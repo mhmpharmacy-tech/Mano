@@ -9,7 +9,6 @@ const digest = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex
 test('new shelf packages retain distinct identities and source-bound photographs', () => {
   for (const [key, pack, group] of [
     ['pack:shelf-firooz-aloe-vera-cream-50', '۵۰ گرم', 'skin_care'],
-    ['pack:shelf-pelargin-adult-120', '۱۲۰ میلی‌لیتر', 'cough'],
   ]) {
     const row = followup.items.find(x => x.key === key);
     const visual = followup.visuals.find(x => x.productKey === key);
@@ -27,4 +26,14 @@ test('new shelf packages retain distinct identities and source-bound photographs
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
     assert.equal(atlasProductPhotoState(key).kind, 'available');
   }
+});
+
+test('owner-excluded adult Pelargin is absent while Kids remains', () => {
+  const key = 'pack:shelf-pelargin-adult-120';
+  assert.ok(!followup.items.some(row => row.key === key));
+  assert.ok(!followup.visuals.some(row => row.productKey === key));
+  assert.equal(findActiveAtlasProduct(key), undefined);
+  assert.equal(atlasProductPhotoState(key).kind, 'missing');
+  assert.ok(findActiveAtlasProduct('family:pelargin-kids'));
+  assert.ok(findActiveAtlasProduct('family:pelargin-drops'));
 });

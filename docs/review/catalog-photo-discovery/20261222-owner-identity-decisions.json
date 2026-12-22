@@ -20,6 +20,16 @@
       "productKey": "pack:simorgh-mct-oil-120",
       "status": "single_display_variant",
       "alternateRetainedInArchive": true
+    },
+    {
+      "productKey": "pack:shelf-pelargin-adult-120",
+      "status": "owner_excluded",
+      "notes": "پلارژین ادالت حذف شد؛ پلارژین کیدز و قطره حفظ شدند."
+    },
+    {
+      "name": "GeriLact",
+      "status": "owner_excluded",
+      "notes": "فقط خوانش ناقص در آرشیو بررسی؛ رکورد فعال شناسایی نشد. وارد کاتالوگ نشود."
     }
   ],
   "clinicalApprovalGranted": false
