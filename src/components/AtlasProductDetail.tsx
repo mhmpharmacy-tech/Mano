@@ -19,6 +19,7 @@ import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useMano } from '../state/ManoStore.tsx';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, findActiveAtlasProduct } from '../domain/publicAtlasProduct.ts';
 import { atlasResidualReference } from '../domain/atlasResidualReference.ts';
+import manufacturerReferences from '../data/catalog-review/atlas-manufacturer-reference-review.json';
 import { atlasReportedFacts } from '../domain/atlasReportedFacts.ts';
 import { ATLAS_IDENTITY_FIELDS } from '../domain/atlasComparison.ts';
 
@@ -35,6 +36,7 @@ function DifferentPackageDisclosure({children,adultPack=false}:{children:ReactNo
 export function AtlasProductDetail({productKey}:{productKey:string}) {
   const {navigate}=useMano();
   const product=findActiveAtlasProduct(productKey);
+  const manufacturerReference=manufacturerReferences.entries.find(row=>row.productKey===productKey);
   const compositionEvidence=iranCompositionEvidence.entries.find(row=>row.productKey===productKey);
   const facts=atlasReportedFacts(product?.reportedIdentity,compositionEvidence,product);
   const pediatricNote=atlasPediatricSafetyNote(productKey);
@@ -73,6 +75,17 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         </dl>
         <p className="text-xs leading-6 text-[var(--mano-ink)]">از روی بستهٔ خودتان تطبیق دهید؛ این اطلاعات تأیید برچسب یا توصیهٔ مصرف نیست.</p>
       </header>
+      {manufacturerReference&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="atlas-manufacturer-reference">
+        <summary className="min-h-[44px] cursor-pointer py-2 font-bold">اطلاعات مرجع خارجی سازنده</summary>
+        <div className="space-y-2">
+          <p className="text-sm font-semibold">{manufacturerReference.name} · {manufacturerReference.market}</p>
+          <p className="text-sm">شکل مرجع {manufacturerReference.form}{manufacturerReference.pack ? ` · بسته مرجع ${manufacturerReference.pack}` : ''}</p>
+          <p className="text-xs text-[var(--mano-muted)]">{manufacturerReference.basis}</p>
+          <ul className="list-disc space-y-1 pr-5 text-sm">{manufacturerReference.facts.map(fact=><li key={fact} dir="auto">{fact}</li>)}</ul>
+          <p className="rounded-lg bg-[var(--mano-surface-soft)] p-2 text-sm leading-7">{manufacturerReference.note}</p>
+          <a href={manufacturerReference.source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-sm underline">صفحه رسمی سازنده</a>
+        </div>
+      </details>}
       {pediatricNote&&<section aria-label="ملاحظات سن و پروانه" className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
         <h2 className="font-bold">ملاحظات سنی کودکان و پروانه</h2>
         <p className="text-sm leading-7">{pediatricNote.age}</p>
