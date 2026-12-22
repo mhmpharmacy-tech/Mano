@@ -1,3 +1,4 @@
+import { updateCare } from "../src/care";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { PharmacyAdminService } from "../src/admin";
@@ -246,6 +247,7 @@ test("Gate 4: Intake requires valid unused non-expired NONURGENT triage pass; ur
         triagePassId: "fake_pass_123",
         categoryName: "OTC",
         ageBandId: "toddler_1_3y",
+        symptomFlowId: "constipation",
         questionSummaryFa: "تلاش برای ارسال بدون گذرنامه واقعی سرور",
         hasUrgentFlag: false,
         consentAccepted: true,
@@ -270,6 +272,7 @@ test("Gate 4: Intake requires valid unused non-expired NONURGENT triage pass; ur
         triagePassId: alicePass.triagePassId!,
         categoryName: "SKIN",
         ageBandId: "preschool_3_6y",
+        symptomFlowId: "rash",
         questionSummaryFa: "استفاده غیرمجاز از گذرنامه کاربر دیگر",
         hasUrgentFlag: false,
         consentAccepted: true,
@@ -279,13 +282,29 @@ test("Gate 4: Intake requires valid unused non-expired NONURGENT triage pass; ur
       err instanceof AppError && err.code === "permission-denied",
   );
 
+  // Single-use pass is tied to the evaluated symptom, not just the child's age.
+  await assert.rejects(
+    () => caseService.submitConsultationCase(alice, {
+      pharmacyId: "pharm_a",
+      triagePassId: alicePass.triagePassId!,
+      categoryName: "SKIN",
+      ageBandId: "preschool_3_6y",
+      symptomFlowId: "constipation",
+      questionSummaryFa: "پرسش درباره مشکل شکمی جدید و متفاوت از تریاژ پوستی",
+      hasUrgentFlag: false,
+      consentAccepted: true,
+      consentVersion: "v1",
+    }),
+    (err: unknown) => err instanceof AppError && err.code === "invalid-argument",
+  );
+
   // First legitimate submission succeeds and consumes the pass
   await caseService.submitConsultationCase(alice, {
     pharmacyId: "pharm_a",
     triagePassId: alicePass.triagePassId!,
     categoryName: "SKIN",
     ageBandId: "preschool_3_6y",
-    symptomFlowId: "rash",
+        symptomFlowId: "rash",
     questionSummaryFa: "قرمزی خفیف پوست پس از تعویض پودر لباسشویی کودک پنج ساله",
     hasUrgentFlag: false,
     consentAccepted: true,
@@ -300,6 +319,7 @@ test("Gate 4: Intake requires valid unused non-expired NONURGENT triage pass; ur
         triagePassId: alicePass.triagePassId!,
         categoryName: "SKIN",
         ageBandId: "preschool_3_6y",
+        symptomFlowId: "rash",
         questionSummaryFa: "تلاش مجدد با گذرنامه مصرف‌شده برای ارسال تکراری",
         hasUrgentFlag: false,
         consentAccepted: true,
@@ -323,6 +343,7 @@ test("Gate 4: Intake requires valid unused non-expired NONURGENT triage pass; ur
         triagePassId: expiringPass.triagePassId!,
         categoryName: "SUPPLEMENT",
         ageBandId: "toddler_1_3y",
+        symptomFlowId: "otc_question",
         questionSummaryFa: "پرسش درباره قطره ویتامین آد پس از انقضای گذرنامه",
         hasUrgentFlag: false,
         consentAccepted: true,
@@ -497,6 +518,7 @@ test("Gate 6: Rate limiting blocks rapid case intake spam and recovers after win
       triagePassId: pass.triagePassId!,
       categoryName: "OTC",
       ageBandId: "toddler_1_3y",
+        symptomFlowId: "constipation",
       questionSummaryFa: `سوال عادی شماره ${i + 1} درباره تغذیه و مصرف آب کودک`,
       hasUrgentFlag: false,
       consentAccepted: true,
@@ -517,6 +539,7 @@ test("Gate 6: Rate limiting blocks rapid case intake spam and recovers after win
         triagePassId: extraPass.triagePassId!,
         categoryName: "OTC",
         ageBandId: "toddler_1_3y",
+        symptomFlowId: "constipation",
         questionSummaryFa: "سوال ششم که باید توسط محدودیت نرخ مسدود شود",
         hasUrgentFlag: false,
         consentAccepted: true,
@@ -538,6 +561,7 @@ test("Gate 6: Rate limiting blocks rapid case intake spam and recovers after win
     triagePassId: recoveredPass.triagePassId!,
     categoryName: "OTC",
     ageBandId: "toddler_1_3y",
+        symptomFlowId: "constipation",
     questionSummaryFa: "سوال جدید پس از سپری شدن زمان محدودیت نرخ ارسال",
     hasUrgentFlag: false,
     consentAccepted: true,
@@ -579,25 +603,194 @@ test("Gate 7: Public pharmacy discovery, out-of-band bootstrap, and expired doc 
 });
 
 
-
-test("Triage pass cannot authorize a different symptom flow and is not consumed by rejection", async () => {
-  const { caseService } = await setupEnv();
+test("case intake re-evaluates structured measurements after a nonurgent screening", async () => {
+  const {caseService} = await setupEnv();
   const parent = makeParent();
-  const pass = await caseService.issueConsultationTriagePass(parent, {
-    ageBandId: "school_6_plus", symptomFlowId: "supplement_question",
-    questionSummaryFa: "پرسش آموزشی درباره مکمل کودک",
-  });
+  const screening = {ageBandId: "newborn", symptomFlowId: "fever", temperatureCelsius: 37.1,
+    durationHours: 2, selectedRedFlagIds: [], questionSummaryFa: "پرسش درباره پیگیری دمای کودک"};
+  const pass = await caseService.issueConsultationTriagePass(parent, screening);
   assert.ok(pass.triagePassId);
-  const request = {
-    pharmacyId: "pharm_a", triagePassId: pass.triagePassId,
-    categoryName: "SUPPLEMENT" as const, ageBandId: "school_6_plus" as const,
-    questionSummaryFa: "پرسش آموزشی درباره مکمل کودک",
-    hasUrgentFlag: false as const, consentAccepted: true as const, consentVersion: "v1" as const,
-  };
-  await assert.rejects(
-    () => caseService.submitConsultationCase(parent, {...request, symptomFlowId: "cough"}),
-    (err: unknown) => err instanceof AppError && err.code === "invalid-argument",
-  );
-  const result = await caseService.submitConsultationCase(parent, {...request, symptomFlowId: "supplement_question"});
-  assert.equal(result.status, "PENDING");
+  const request = {...screening, pharmacyId: "pharm_a", triagePassId: pass.triagePassId,
+    categoryName: "SYMPTOMS", hasUrgentFlag: false, consentAccepted: true, consentVersion: "v1"};
+  await assert.rejects(caseService.submitConsultationCase(parent, {...request, temperatureCelsius: 38}),
+    (error: unknown) => error instanceof AppError && error.code === "failed-precondition");
+  const result = await caseService.submitConsultationCase(parent, request);
+  assert.equal(result.questionSummaryFa, screening.questionSummaryFa);
 });
+
+test("care card spans delivery, family activity, reply and explicit closure", async () => {
+  const {store,caseService} = await setupEnv();
+  const parent = makeParent();
+  const staff = makePharmacistCaller("pharm_uid_1","pharm_a");
+  const pass = await caseService.issueConsultationTriagePass(parent, {
+    ageBandId: "toddler_1_3y",
+    symptomFlowId: "constipation",
+    temperatureCelsius: 36.7,
+    questionSummaryFa: "پرسش غیرفوری درباره یبوست خفیف کودک سه ساله",
+  });
+  assert.equal(pass.eligibleForNonUrgentConsultation, true);
+  assert.ok(pass.triagePassId);
+
+  const createdCase = await caseService.submitConsultationCase(parent, {
+    pharmacyId: "pharm_a",
+    triagePassId: pass.triagePassId,
+    categoryName: "OTC",
+    ageBandId: "toddler_1_3y",
+    symptomFlowId: "constipation",
+    questionSummaryFa: "آیا استفاده از پودر پیدرولاکس در کودک سه ساله مجاز است؟",
+    hasUrgentFlag: false,
+    consentAccepted: true,
+    consentVersion: "v1",
+  });
+
+  const ids = { pharmacyId:"pharm_a",caseId:createdCase.caseId };
+  const issue = {...ids,action:"send",requestId:"send1",confirmed:true,child:"کودک",medicine:"نمونه",strength:"نمونه",instructions:"دستور آزمایشی",followUp:"فردا"};
+  // No medication handoff may precede a clinical review attested by the pharmacist.
+  await assert.rejects(() => updateCare(store, parent, issue),
+    (err: unknown) => err instanceof AppError && err.code === "permission-denied");
+  await assert.rejects(() => updateCare(store, staff, issue),
+    (err: unknown) => err instanceof AppError && err.code === "failed-precondition");
+  await caseService.reviewConsultationCase(staff, {
+    ...ids, nextStatus: "RECEIVED", internalNote: "Received for human review",
+  });
+  await assert.rejects(() => updateCare(store, staff, issue),
+    (err: unknown) => err instanceof AppError && err.code === "failed-precondition");
+  await caseService.reviewConsultationCase(staff, {
+    ...ids, nextStatus: "REVIEWED", parentReply: "Human pharmacist reviewed the demonstration consultation.",
+    pharmacistAttestation: true,
+  });
+  await assert.rejects(() => updateCare(store, staff, {...issue, confirmed:false}),
+    (err: unknown) => err instanceof AppError && err.code === "failed-precondition");
+  await updateCare(store,staff,issue);
+  await updateCare(store,staff,issue); // Same request may be retried without duplicating events.
+  await assert.rejects(() => updateCare(store,staff,{...issue,strength:"different strength"}),
+    (err: unknown) => err instanceof AppError && err.code === "failed-precondition");
+  await assert.rejects(() => updateCare(store,staff,{...issue,instructions:"changed instructions"}),
+    (err: unknown) => err instanceof AppError && err.code === "failed-precondition");
+
+  const transact = (who: CallerContext, action: string) =>
+    updateCare(store, who, {...ids, action, requestId:action, text:"آزمایشی", confirmed:action === "dose" || action === "close"});
+  await assert.rejects(() => transact(makeParent("another"),"open"),
+    (err: unknown) => err instanceof AppError && err.code === "permission-denied");
+  await assert.rejects(() => updateCare(store, parent, {...ids, action:"dose", requestId:"unconfirmed"}),
+    (err: unknown) => err instanceof AppError && err.code === "failed-precondition");
+  for (const action of ["open","dose","dose","question","checkin"]) await transact(parent,action);
+  await assert.rejects(() => updateCare(store,parent,{...ids,action:"checkin",requestId:"question",text:"آزمایشی"}),
+    (err: unknown) => err instanceof AppError && err.code === "failed-precondition");
+  await assert.rejects(() => updateCare(store,parent,{...ids,action:"question",requestId:"question",text:"changed payload"}),
+    (err: unknown) => err instanceof AppError && err.code === "failed-precondition");
+  await transact(staff,"reply");
+  await assert.rejects(() => updateCare(store, staff, {...ids,action:"close",requestId:"unconfirmed_close"}),
+    (err: unknown) => err instanceof AppError && err.code === "failed-precondition");
+  await transact(staff,"close");
+  await assert.rejects(() => updateCare(store,parent,{...ids,action:"dose",requestId:"late",confirmed:true}),
+    (err: unknown) => err instanceof AppError && err.code === "failed-precondition");
+  const family = await caseService.listParentConsultations(parent);
+  const single = await caseService.getParentConsultation(parent,ids);
+  const inbox = await caseService.getPharmacyInbox(staff,{pharmacyId:"pharm_a"});
+  assert.deepEqual(family[0].careCard?.events.map(e=>e.action),["send","open","dose","question","checkin","reply","close"]);
+  assert.equal(family[0].careCard?.events.find(e=>e.action==="dose")?.text.includes("مقدار/زمان واقعی"), true);
+  assert.ok(family[0].careCard?.events.every(e=>!("actor" in e)));
+  assert.ok(single.careCard?.events.every(e=>!("actor" in e)));
+  assert.equal(inbox[0].careCard?.events[0].actor, staff.uid);
+  assert.equal(inbox[0].careCard?.events[1].actor, parent.uid);
+  assert.equal(family[0].careCard?.events.length,inbox[0].careCard?.events.length);
+  assert.equal(family[0].careCard?.version, 1);
+  assert.ok(typeof family[0].careCard?.shareToken === "string" && family[0].careCard!.shareToken!.startsWith("mc_"));
+});
+
+test("structured care card fields and staff revise preserve version, provenance, and UID stripping", async () => {
+  const { store, caseService } = await setupEnv();
+  const parent = makeParent();
+  const staff = makePharmacistCaller("pharm_uid_1", "pharm_a");
+  const pass = await caseService.issueConsultationTriagePass(parent, {
+    ageBandId: "toddler_1_3y",
+    symptomFlowId: "fever",
+    temperatureCelsius: 37.8,
+    questionSummaryFa: "پرسش درباره غلظت شربت استامینوفن کودک دو ساله",
+  });
+  const createdCase = await caseService.submitConsultationCase(parent, {
+    pharmacyId: "pharm_a",
+    triagePassId: pass.triagePassId!,
+    categoryName: "OTC",
+    ageBandId: "toddler_1_3y",
+    symptomFlowId: "fever",
+    questionSummaryFa: "لطفاً دستور مصرف شربت استامینوفن ۱۲۰ میلی‌گرم بر ۵ میلی‌لیتر را یادآوری کنید.",
+    hasUrgentFlag: false,
+    consentAccepted: true,
+    consentVersion: "v1",
+  });
+  const ids = { pharmacyId: "pharm_a", caseId: createdCase.caseId };
+  await caseService.reviewConsultationCase(staff, {
+    ...ids,
+    nextStatus: "RECEIVED",
+    internalNote: "بررسی وزن و غلظت بطری",
+  });
+  await caseService.reviewConsultationCase(staff, {
+    ...ids,
+    nextStatus: "REVIEWED",
+    parentReply: "لطفاً دوز را دقیقاً مطابق سرنگ مدرج و بر اساس وزن فعلی کودک اندازه‌گیری کنید.",
+    pharmacistAttestation: true,
+  });
+
+  const sendPayload = {
+    ...ids,
+    action: "send",
+    requestId: "send_structured_1",
+    confirmed: true,
+    child: "آرتا",
+    medicine: "شربت استامینوفن کودکان",
+    strength: "۱۲۰ میلی‌گرم / ۵ میلی‌لیتر",
+    dosageForm: "شربت خوراکی",
+    route: "خوراکی با سرنگ مدرج",
+    doseAmount: "۴ میلی‌لیتر (مطابق وزن)",
+    frequency: "در صورت تب هر ۶ ساعت",
+    duration: "حداکثر ۴۸ ساعت بدون معاینه مجدد",
+    instructions: "بطری را پیش از کشیدن با سرنگ تکان دهید و از قاشق خانگی استفاده نکنید.",
+    precautions: "در صورت تداوم تب بیش از ۴۸ ساعت یا بی‌حالی شدید فوراً به پزشک مراجعه کنید.",
+    followUp: "۲۴ ساعت آینده",
+    pharmacyNameFa: "داروخانه شبانه‌روزی الف",
+  };
+  await updateCare(store, staff, sendPayload);
+
+  // Parent cannot revise card
+  await assert.rejects(
+    () => updateCare(store, parent, { ...sendPayload, action: "revise", requestId: "parent_revise" }),
+    (err: unknown) => err instanceof AppError && err.code === "permission-denied",
+  );
+
+  // Unconfirmed revise rejected
+  await assert.rejects(
+    () => updateCare(store, staff, { ...sendPayload, action: "revise", requestId: "revise_1", confirmed: false }),
+    (err: unknown) => err instanceof AppError && err.code === "failed-precondition",
+  );
+
+  // Staff revises duration and precautions
+  const revisePayload = {
+    ...sendPayload,
+    action: "revise",
+    requestId: "revise_1",
+    confirmed: true,
+    duration: "۲۴ تا ۴۸ ساعت با پایش دما",
+    precautions: "هرگز هم‌زمان با فرآورده دیگر استامینوفن مصرف نشود.",
+    text: "اصلاح مدت پیگیری و تذکر عدم هم‌پوشانی استامینوفن",
+  };
+  await updateCare(store, staff, revisePayload);
+  // Idempotent retry works
+  await updateCare(store, staff, revisePayload);
+
+  const family = await caseService.listParentConsultations(parent);
+  const card = family[0].careCard!;
+  assert.equal(card.version, 2);
+  assert.equal(card.dosageForm, "شربت خوراکی");
+  assert.equal(card.route, "خوراکی با سرنگ مدرج");
+  assert.equal(card.doseAmount, "۴ میلی‌لیتر (مطابق وزن)");
+  assert.equal(card.frequency, "در صورت تب هر ۶ ساعت");
+  assert.equal(card.duration, "۲۴ تا ۴۸ ساعت با پایش دما");
+  assert.equal(card.precautions, "هرگز هم‌زمان با فرآورده دیگر استامینوفن مصرف نشود.");
+  assert.equal(card.pharmacyNameFa, "داروخانه شبانه‌روزی الف");
+  assert.ok(typeof card.reviewDateMs === "number" && card.reviewDateMs > 0);
+  assert.ok(card.events.every((e) => !("actor" in e)));
+  assert.deepEqual(card.events.map((e) => e.action), ["send", "revise"]);
+});
+

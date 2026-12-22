@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "reportId": "20261211-central-registry-runtime-reconciliation",
+  "reviewedMainSha": "743385594f60719acf3c87ffa4941afe2354aae6",
+  "registryVersionBefore": "2026-12-11.6",
+  "registryVersionAfter": "2026-12-11.7",
+  "scope": "metadata-only fail-closed reconciliation of runtime paths against the complete Git tree",
+  "method": "For every displayAllowed original_packaging entry, resolve webPath under public/ and verify androidAssetPath in the same main tree.",
+  "summary": {
+    "registryAssets": 77,
+    "previouslyDisplayableOriginalPackaging": 60,
+    "verifiedWebAndAndroidPairs": 7,
+    "quarantinedMissingPairs": 53,
+    "educationalAssetsRetained": 14,
+    "preexistingReviewCandidates": 3,
+    "displayableAfter": 21,
+    "pendingAfter": 56
+  },
+  "policy": [
+    "No binary was reconstructed, downloaded, relabeled, or substituted.",
+    "A runtime image is displayable only when both Web and Android binaries exist in the same repository revision and their bytes pass SHA-256 validation.",
+    "Missing binaries have displayAllowed=false, confidenceTier=review_candidate, and null runtime paths/hash.",
+    "Historical path and hash are retained only as audit evidence and are not active approval.",
+    "Clinical approval, product identity, and redistribution permission are separate gates."
+  ],
+  "quarantined": [
+    {
+      "productId": "var_vit_ad_camvit",
+      "webPath": "/assets/images/products/camvit-ad-drops-30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_camvit_ad_drops_30.webp",
+      "sha256": "51cd70b92e440ab59899f1c1a8077c6b306cd80af77481a79231282921dcd6a9"
+    },
+    {
+      "productId": "var_vit_ad_vivakids",
+      "webPath": "/assets/images/products/vivakids-ad-drops-30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_vivakids_ad_drops_30.webp",
+      "sha256": "2e7e7c76fba68237d467eeb0d5744b49a4e58a68c7bd63540237941f8ce3da18"
+    },
+    {
+      "productId": "var_vit_ad_eurhovital",
+      "webPath": "/assets/images/products/eurhovital-ad-drops-30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_eurhovital_ad_drops_30.webp",
+      "sha256": "41a3cda66abee24738c08f39e2a9daa439146a1a2c8dd5d73f480a640980627c"
+    },
+    {
+      "productId": "var_vit_d3_dearbear",
+      "webPath": "/assets/images/products/dearbear-vitd3-gummies-60.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_dearbear_vitd3_gummies_60.webp",
+      "sha256": "2d8c632dc87e59a9868036a75ec761b290e621251680ed334a1c9e552e2f416b"
+    },
+    {
+      "productId": "var_vit_adc_vitane_kidsplus",
+      "webPath": "/assets/images/products/vitane-kids-plus-adc-30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_vitane_kids_plus_adc_30.webp",
+      "sha256": "38cfc847908d5578848ea061857359269d979b124e8cb82d67f841f38fbd351f"
+    },
+    {
+      "productId": "var_iron_felip_fort",
+      "webPath": "/assets/images/products/hihealth-felip-fort-children.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_hihealth_felip_fort_children.webp",
+      "sha256": "2b5e9f36bc9453b8e883a37cfad32cc682c57d80b7de3f24e0c42b4933936eae"
+    },
+    {
+      "productId": "var_iron_adzofer",
+      "webPath": "/assets/images/products/bsk-adzofer-drops-30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_bsk_adzofer_drops_30.webp",
+      "sha256": "2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2"
+    },
+    {
+      "productId": "var_iron_liposofer_multi",
+      "webPath": "/assets/images/products/bsk-liposofer-multi-drops-30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_bsk_liposofer_multi_drops_30.webp",
+      "sha256": "256d3f0e354330287ec61ddd0a15727391e7760d2389500eb3ee87e6db64f495"
+    },
+    {
+      "productId": "var_multi_mim_zinc",
+      "webPath": "/assets/images/products/mimorange-liquid-200.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_mimorange_liquid_200.webp",
+      "sha256": "5297e67293260e05c646a16d49c128b5ff71091e9793b71808fcf4cfe43ea53c"
+    },
+    {
+      "productId": "var_zinc_sulfate_syrup",
+      "webPath": "/assets/images/products/razak-zinc-sulfate-5mg-120.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_razak_zinc_sulfate_5mg_120.webp",
+      "sha256": "40cb40e87270f5407d8821b45f883360edd439a1b525b7040d7a3732a9c458d0"
+    },
+    {
+      "productId": "var_multi_eurhovital_babyjuice",
+      "webPath": "/assets/images/products/eurhovital-babyjuice-drops-30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_eurhovital_babyjuice_drops_30.webp",
+      "sha256": "41641de7e012e7c7ca4cddda36568ef4d96eaa562c8824b956a57cc284c7e7db"
+    },
+    {
+      "productId": "var_multi_pediabest_syrup",
+      "webPath": "/assets/images/products/pediabest-multivitamin-syrup-150.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_pediabest_multivitamin_syrup_150.webp",
+      "sha256": "30d15f9af9f2be7dcaaa407e379e5978d911473607eed5e511cfbeb8c20ac9aa"
+    },
+    {
+      "productId": "var_multi_dearbear_gummies",
+      "webPath": "/assets/images/products/dearbear-multivitamin-gummies-60.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_dearbear_multivitamin_gummies_60.webp",
+      "sha256": "393dec694b541e7595bc7c242affc719915356e4373368302721e2a33f0740a7"
+    },
+    {
+      "productId": "var_zinc_quatrekids_drops",
+      "webPath": "/assets/images/products/quatrekids-folate-zinc-c-drops-30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_quatrekids_folate_zinc_c_drops_30.webp",
+      "sha256": "310f2fdd46bf9e3ea1289e5f6db0c7cd113c86b53878728df94c34244f56b8b1"
+    },
+    {
+      "productId": "var_calc_coral_citrate",
+      "webPath": "/assets/images/products/coral-citrate-calcium-d3-180.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_coral_citrate_calcium_d3_180.webp",
+      "sha256": "35627a3ab73baac835a7ff49463bc31c1bc0dc9f1fdbd233c427f7fe995dd702"
+    },
+    {
+      "productId": "var_calc_osteocare_liquid",
+      "webPath": "/assets/images/products/vitabiotics-osteocare-liquid.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_vitabiotics_osteocare_liquid.webp",
+      "sha256": "5199344e3d9de3682cd7b263204e651566caf8057f538d5ea279fb4aa772813c"
+    },
+    {
+      "productId": "var_growth_argitall_syrup",
+      "webPath": "/assets/images/products/healthaid-argitall-syrup-250.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_healthaid_argitall_syrup_250.webp",
+      "sha256": "3bacbe20ee30a169606fdc2307e8ef82467ad0b3f703b1f4aef2c788727f6108"
+    },
+    {
+      "productId": "var_growth_smartymax_arginine",
+      "webPath": "/assets/images/products/smartymax-arginine-lysine-150.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_smartymax_arginine_lysine_150.webp",
+      "sha256": "2ca2e7acc1394eac337042f41b79e815e2823ddfbe69b7722b06b3d51eda0018"
+    },
+    {
+      "productId": "var_prob_yomogi_caps",
+      "webPath": "/assets/images/products/yomogi-250mg-20-caps.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_yomogi_250mg_20_caps.webp",
+      "sha256": "31808e2503ffa2e3bd7b5ae17754465f70dfdf2d8ba8ce817eb9289059c96296"
+    },
+    {
+      "productId": "var_prob_wellgut_eczema",
+      "webPath": "/assets/images/products/prozist-wellgut-eczema.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_prozist_wellgut_eczema.webp",
+      "sha256": "24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66"
+    },
+    {
+      "productId": "var_prob_wellgut_gg",
+      "webPath": "/assets/images/products/prozist-wellgut-gg.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_prozist_wellgut_gg.webp",
+      "sha256": "4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d"
+    },
+    {
+      "productId": "var_omega3_syrup",
+      "webPath": "/assets/images/products/pediabest-omega3-150.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_pediabest_omega3_150.webp",
+      "sha256": "4aedb3153e0d6ccdce501e75f71500991a742f678f7e40dd922feea6712e6526"
+    },
+    {
+      "productId": "var_omega3_eurhovital_kids_zink",
+      "webPath": "/assets/images/products/eurhovital-omega3-zink-kids-200.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_eurhovital_omega3_zink_kids_200.webp",
+      "sha256": "53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac"
+    },
+    {
+      "productId": "var_omega3_liposomeg",
+      "webPath": "/assets/images/products/novahealth-liposomeg-omega3-120.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_novahealth_liposomeg_omega3_120.webp",
+      "sha256": "4b72f3fd1ba52d3c11632ddee31d85f6e2072f2a6fe5900e041faaba238f902a"
+    },
+    {
+      "productId": "hyg_irox_sweet_sleep",
+      "webPath": "/assets/images/products/irox-sweet-sleep-shampoo.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_irox_sweet_sleep_shampoo.webp",
+      "sha256": "54e6d53069d87ec218ae187cc94c94450fd3c74c64534f4496e0d1e7d2f67a0e"
+    },
+    {
+      "productId": "hyg_irox_body_lotion_100",
+      "webPath": "/assets/images/products/irox-baby-body-lotion-100.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_irox_baby_body_lotion_100.webp",
+      "sha256": "274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50"
+    },
+    {
+      "productId": "hyg_matilda_gentle_shampoo",
+      "webPath": "/assets/images/products/matilda-baby-gentle-shampoo-200.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_matilda_baby_gentle_shampoo_200.webp",
+      "sha256": "302f981ac532ec05ddeafbd5d51c2601d522153707a95f78d0f7a7511f22a4f0"
+    },
+    {
+      "productId": "hyg_misswake_kids_toothpaste",
+      "webPath": "/assets/images/products/misswake-kids-toothpaste-strawberry.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_misswake_kids_toothpaste_strawberry.webp",
+      "sha256": "433104c6f9ac3200fc9ca281ba5d2ad939a63d00f8d0fb4bbf4a2f7e77726611"
+    },
+    {
+      "productId": "hyg_hydroderm_sunblock_cream",
+      "webPath": "/assets/images/products/hydroderm-children-sunblock-spf30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_hydroderm_children_sunblock_spf30.webp",
+      "sha256": "369779206ef8a58bb336a257541b5d721472819f6a7b114d43c8047877bb4da8"
+    },
+    {
+      "productId": "hyg_hydroderm_sunblock_spray",
+      "webPath": "/assets/images/products/hydroderm-baby-sunblock-spray-spf30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_hydroderm_baby_sunblock_spray_spf30.webp",
+      "sha256": "d8bef8706e8632b0826193e06ec3afb087730cec61abefed651c8fb6c049b797"
+    },
+    {
+      "productId": "hyg_matilda_sun_rollon",
+      "webPath": "/assets/images/products/matilda-baby-sun-rollon-spf50.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_matilda_baby_sun_rollon_spf50.webp",
+      "sha256": "418d6a06e4f453087d5a948cd4ca9923c6f3502bb5c3d917db4414678efe2cfb"
+    },
+    {
+      "productId": "hyg_ardene_solaris_kids",
+      "webPath": "/assets/images/products/ardene-solaris-kids-spf50-100.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_ardene_solaris_kids_spf50_100.webp",
+      "sha256": "f707bc1997b93e3e22db8f2ea7a9367f02caa138bec6a5a1896254c04d5b17c3"
+    },
+    {
+      "productId": "hyg_matilda_atopic_cleansing",
+      "webPath": "/assets/images/products/matilda-atopic-cleansing-cream-200.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_matilda_atopic_cleansing_cream_200.webp",
+      "sha256": "474f4e44027cff7bc3e7c530ff0797a3b33c848b5c9f9560f9636a8a12e86330"
+    },
+    {
+      "productId": "biomil-plus-1",
+      "webPath": "/assets/images/products/biomil-plus-1.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_biomil_plus_1.webp",
+      "sha256": "36e2a880ff0a9c34983e9597d7cdae8224ffdcc22bf0b4a2b8ebda5910ca84f2"
+    },
+    {
+      "productId": "aptamil-2",
+      "webPath": "/assets/images/products/aptamil-2.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_aptamil_2.webp",
+      "sha256": "462bbea113d89044d06488bcc90f7ad63ef4f3805141b2d41625738f4266cf7a"
+    },
+    {
+      "productId": "supramil-2",
+      "webPath": "/assets/images/products/supramil-2.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_supramil_2.webp",
+      "sha256": "ef7d4f63c4a9878cfe8ba53c9b763428aa856e3bd9742b4ae3ca59ca4805c74c"
+    },
+    {
+      "productId": "aptakid-3-plus",
+      "webPath": "/assets/images/products/aptakid-3-plus.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_aptakid_3_plus.webp",
+      "sha256": "248947797300713fcc2113bde3d2d6e28ced4820a0502d5da3de23642fa045d6"
+    },
+    {
+      "productId": "truevital-3",
+      "webPath": "/assets/images/products/truevital-3.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_truevital_3.webp",
+      "sha256": "54e400c23da9c399c257d35d93ef5f23eb1de15562ce95fbf2d0c4e873d448aa"
+    },
+    {
+      "productId": "cerelac-rice",
+      "webPath": "/assets/images/products/cerelac-rice.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_rice.webp",
+      "sha256": "2c254544b8a513ef3b4fbc37defa63f24bd0e92266e1fb6ed3ac3d486bd76eac"
+    },
+    {
+      "productId": "cerelac-almond",
+      "webPath": "/assets/images/products/cerelac-almond.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_almond.webp",
+      "sha256": "4c7529d06451e84ed2a76ab320878183a3a7b025b2f15b33a083045f0523b70d"
+    },
+    {
+      "productId": "truevital-cereal-rice-milk",
+      "webPath": "/assets/images/products/truevital-cereal-rice-milk.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_truevital_cereal_rice_milk.webp",
+      "sha256": "d296a493731598567162fa4db9f08205b1b8fc9a4615030c37598c53e6059fe4"
+    },
+    {
+      "productId": "cerelac-wheat",
+      "webPath": "/assets/images/products/cerelac-wheat.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_wheat.webp",
+      "sha256": "c260bbb8ec0f9ae9f9246f2a0e9f4833bc764c685f50fb9e3ce1c5f3de659a69"
+    },
+    {
+      "productId": "cerelac-wheat-apple",
+      "webPath": "/assets/images/products/cerelac-wheat-apple.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_wheat_apple.webp",
+      "sha256": "404be29f9935bfc4d3d72ec9dd4e336cd2d1783404900266ace1ce7c3075e299"
+    },
+    {
+      "productId": "cerelac-wheat-honey",
+      "webPath": "/assets/images/products/cerelac-wheat-honey.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_wheat_honey.webp",
+      "sha256": "48d7c7ef0ee69b95e130446a8ae207bbdb454dedbab44b8eecf75c674d49088a"
+    },
+    {
+      "productId": "cerelac-multigrain-fruits",
+      "webPath": "/assets/images/products/cerelac-multigrain-fruits.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_multigrain_fruits.webp",
+      "sha256": "268c18fbed776cba8014b76782da120c17727d1c2be1fedfedafbd6e44fc2e8c"
+    },
+    {
+      "productId": "cerelac-nutribiscuit-wheat",
+      "webPath": "/assets/images/products/cerelac-nutribiscuit-wheat.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_nutribiscuit_wheat.webp",
+      "sha256": "383a277234f6430b22480109f8a505201da3bceab1421eb8161d8f6274aeb00c"
+    },
+    {
+      "productId": "zingavish-syrup",
+      "webPath": "/assets/images/products/zingavish-syrup-120.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_zingavish_syrup_120.webp",
+      "sha256": "2cee5d54dc08e886262fd3f6da3f6b20cdd7e1d7c711f35985d3a8c72c56480b"
+    },
+    {
+      "productId": "goldaru-tussian-kids",
+      "webPath": "/assets/images/products/goldaru-tussian-kids-60.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_goldaru_tussian_kids_60.webp",
+      "sha256": "30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf"
+    },
+    {
+      "productId": "pediabest-colic-drops",
+      "webPath": "/assets/images/products/pediabest-colic-drops-30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_pediabest_colic_drops_30.webp",
+      "sha256": "3a06a9bbfec07c62d864dcad72ccdda4937d33450cb92aa660b9a00db859a254"
+    },
+    {
+      "productId": "vitaviva-melatonight",
+      "webPath": "/assets/images/products/vitaviva-melatonight-drops-30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_vitaviva_melatonight_drops_30.webp",
+      "sha256": "5625dddb0d9d2f05f93b1cfdb16c1faada89a1a545099e33d4d09e89e639162a"
+    },
+    {
+      "productId": "restanex-mometasone-spray",
+      "webPath": "/assets/images/products/restanex-mometasone-spray-20.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_restanex_mometasone_spray_20.webp",
+      "sha256": "5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0"
+    },
+    {
+      "productId": "hydrocortisone-1-ointment",
+      "webPath": "/assets/images/products/hydrocortisone-1-ointment-15g.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_hydrocortisone_1_ointment_15g.webp",
+      "sha256": "4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f"
+    },
+    {
+      "productId": "cetadin-dc-solution",
+      "webPath": "/assets/images/products/cetadin-dc-solution-200.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cetadin_dc_solution_200.webp",
+      "sha256": "afe2a2e1d01ce8d2ba0abc2f490eae99e2b4e2db9d3558c0671f97787cb46cf9"
+    }
+  ]
+}

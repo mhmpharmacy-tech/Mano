@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "entries": [
+    {
+      "productKey": "family:thymex-plus-irandarouk-140",
+      "file": "thymex-plus-irandarouk-140.webp",
+      "sourceImageUrl": "https://rx1.ir/wp-content/uploads/2026/10/out-7079-in00-hero-600x600.webp",
+      "artifactId": 15976506457,
+      "archiveSha256": "861112cf795e69c2d9135fecb56700d9460322342f78491decdfe68e56c9c23f",
+      "sha256": "2f5bafa7fe66bce500024b41f1f5fcdb6e9e8c56ab648883629e8b34c0bd01aa",
+      "width": 600,
+      "height": 600,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "limitation": "Unmodified retailer-served derivative; watermark retained, no physical label verification or independent rights confirmation."
+    }
+  ]
+}

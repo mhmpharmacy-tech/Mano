@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_unapproved_combined_review_only",
+  "package": {
+    "filename": "MANO-232-unified-static-review.zip",
+    "sha256": "237d09a663c114f790767cd225ba345615d6b36f4c2618ec4402662c64caf53a",
+    "bytes": 7559841
+  },
+  "sourcePackages": [
+    {
+      "filename": "MANO-226-static-webp-review.zip",
+      "sha256": "93a1e80978ac20461494d4da6395cfa0e0f55e877b1559c3f3e270d75f8249ad",
+      "count": 226
+    },
+    {
+      "filename": "MANO-six-nonmedicine-webp-review.zip",
+      "sha256": "86e992f97e7c06182e6d4667b6d1bda0b4e4d2b7ee1deb162e712778e2aae934",
+      "count": 6
+    }
+  ],
+  "summary": {
+    "count": 232,
+    "bytes": 7529912,
+    "uniqueKeys": 232,
+    "uniqueWebPDigests": 232,
+    "uniqueOriginalDigests": 232,
+    "animatedFiles": 0,
+    "previousImagesUnchanged": 226,
+    "newImages": 6
+  },
+  "newKeys": [
+    "base:zisttakhmir-kidilact-zinc",
+    "base:parsilact-kidiflora",
+    "family:magnum-immumax-200",
+    "family:cerelac-rice-milk",
+    "family:majan-wheat-135",
+    "family:majan-almond-135"
+  ],
+  "visualCrossCheck": {
+    "method": "64-bit dHash nearest three per new asset, followed by visual inspection",
+    "result": "No same-product image duplication in nearest comparisons; Cerelac variants and Majan wheat/almond have distinct labels.",
+    "limitations": "Not an exhaustive perceptual audit. Some earlier images show faint diagonal overlay marks; retain historic bytes and queue separate source quality review."
+  },
+  "flags": {
+    "photoApproved": false,
+    "labelVerified": false,
+    "clinicalApproved": false,
+    "runtimeImported": false
+  },
+  "reusePermission": "not_verified",
+  "limitations": "Private archive outside Git; manifest and checksums inside package. No medicine changes, runtime installation or deployment."
+}

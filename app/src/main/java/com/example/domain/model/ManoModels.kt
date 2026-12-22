@@ -27,12 +27,12 @@ enum class TriageOutcome(val labelFa: String) {
 }
 
 enum class MascotPose(val labelFa: String, @param:DrawableRes val drawableRes: Int) {
-  WELCOME("خوشامد", R.drawable.mano_pose_welcome),
-  EXPLAIN("راهنمایی", R.drawable.mano_pose_explain),
-  LISTEN("شنیدن", R.drawable.mano_pose_listen),
-  CAUTION("توجه و هشدار", R.drawable.mano_pose_caution),
-  SAVED("ثبت شد", R.drawable.mano_pose_saved),
-  WAIT("در انتظار بررسی", R.drawable.mano_pose_wait),
+  WELCOME("خوشامد", R.drawable.img_mano_orbit_hero),
+  EXPLAIN("راهنمایی", R.drawable.img_mano_orbit_hero),
+  LISTEN("شنیدن", R.drawable.mano_orbit_attentive),
+  CAUTION("توجه و هشدار", R.drawable.mano_orbit_attentive),
+  SAVED("ثبت شد", R.drawable.mano_orbit_calm),
+  WAIT("در انتظار بررسی", R.drawable.mano_orbit_calm),
 }
 
 data class SourceReference(
@@ -108,6 +108,8 @@ data class SymptomFlow(
   val escalationCriteriaFa: List<String>,
   val review: ClinicalReviewMeta,
   val sources: List<SourceReference>,
+  @param:DrawableRes val guideImageResId: Int? = null,
+  val guideImageCaptionFa: String? = null,
 )
 
 data class TriageRule(
@@ -168,6 +170,9 @@ data class MedicationMonograph(
   val keySafetySummaryFa: String = "",
   val storageAndShelfLifeFa: String = "",
   val isHighRiskWarning: Boolean = false,
+  @param:DrawableRes val photoResId: Int? = null,
+  val isPrescriptionOnly: Boolean = false,
+  val parentPracticalTipFa: String = "",
 )
 
 data class MilestoneItem(
@@ -190,6 +195,7 @@ data class DeviceGuide(
   val sources: List<SourceReference>,
 )
 
+@Serializable
 enum class ConsultationCategory(val labelFa: String) {
   SYMPTOMS("علائم کودک"),
   OTC("داروی بدون نسخه (OTC)"),
@@ -198,6 +204,7 @@ enum class ConsultationCategory(val labelFa: String) {
   SUPPLEMENT("مکمل و ویتامین"),
 }
 
+@Serializable
 enum class ConsultationStatus(val labelFa: String) {
   PENDING("در انتظار دریافت"),
   RECEIVED("دریافت شده"),
@@ -210,11 +217,13 @@ data class ConsentRecord(
   val timestampLabelFa: String,
 )
 
+@Serializable
 data class FollowUpNote(
   val scheduleFa: String,
   val guidanceFa: String,
 )
 
+@Serializable
 data class ConsultationRequestDemo(
   val id: String,
   val category: ConsultationCategory,
@@ -224,6 +233,8 @@ data class ConsultationRequestDemo(
   val status: ConsultationStatus,
   val createdAtLabelFa: String,
   val followUp: FollowUpNote? = null,
+  val pharmacyId: String? = null,
+  val careCard: CareCardDto? = null,
 )
 
 data class PublicPharmacyOption(
@@ -258,6 +269,7 @@ data class ChildProfileDemo(
   val currentMedsFa: String,
   val consentGranted: Boolean,
   val ageMonthsExact: Int? = null,
+  val pastMedicalHistoryFa: String = "",
 )
 
 data class StaffInternalNote(
@@ -282,6 +294,7 @@ data class StaffConsultationCase(
   val parentReplyFa: String? = null,
   val receivedByUid: String? = null,
   val reviewedByUid: String? = null,
+  val careCard: CareCardDto? = null,
 )
 
 data class StaffAccessStatus(
@@ -289,4 +302,101 @@ data class StaffAccessStatus(
   val role: String? = null,
   val pharmacyId: String? = null,
 )
+
+@Serializable
+data class CareCardEventDto(
+  val id: String,
+  val action: String,
+  val text: String,
+  val atMs: Long,
+)
+
+@Serializable
+data class CareCardDto(
+  val child: String,
+  val medicine: String,
+  val strength: String,
+  val instructions: String,
+  val followUp: String,
+  val dosageForm: String = "",
+  val route: String = "",
+  val doseAmount: String = "",
+  val frequency: String = "",
+  val duration: String = "",
+  val precautions: String = "",
+  val pharmacyNameFa: String = "",
+  val version: Int = 1,
+  val reviewDateMs: Long? = null,
+  val shareToken: String = "",
+  val openedAtMs: Long? = null,
+  val closedAtMs: Long? = null,
+  val events: List<CareCardEventDto> = emptyList(),
+  val isEducationalSample: Boolean = false,
+)
+
+enum class ProfileSyncErrorKind {
+  NONE,
+  NETWORK,
+  AUTH,
+  VALIDATION,
+  STORAGE,
+}
+
+enum class ProfileSyncStatus(val labelFa: String) {
+  LOCAL_ONLY("ذخیره محلی (بدون اتصال به حساب)"),
+  SYNCED("همگام‌سازی‌شده با ابر"),
+  PENDING_CLOUD_SYNC("ذخیره روی گوشی • در انتظار همگام‌سازی"),
+  SYNC_ERROR("نیاز به بررسی همگام‌سازی ابری"),
+}
+
+data class ProfileSyncDiagnostic(
+  val status: ProfileSyncStatus = ProfileSyncStatus.LOCAL_ONLY,
+  val errorKind: ProfileSyncErrorKind = ProfileSyncErrorKind.NONE,
+  val messageFa: String? = null,
+  val updatedAtMs: Long? = null,
+)
+
+@Serializable
+data class SavedLabReviewRecord(
+  val id: String,
+  val panelId: String,
+  val panelTitleFa: String,
+  val urgency: String,
+  val headlineFa: String,
+  val childAliasFa: String = "",
+  val labDateFa: String = "",
+  val summaryTextFa: String,
+  val activeRedFlagsFa: List<String> = emptyList(),
+  val createdAtMs: Long,
+  val createdAtLabelFa: String,
+)
+
+@Serializable
+data class SavedCareFollowUpRecord(
+  val id: String,
+  val careCardTitleFa: String,
+  val symptomTrend: String,
+  val adherence: String,
+  val actionLevel: String,
+  val headlineFa: String,
+  val adverseFlagsFa: List<String> = emptyList(),
+  val parentNoteFa: String = "",
+  val handoffSummaryFa: String,
+  val sentToPharmacistQueue: Boolean = false,
+  val createdAtMs: Long,
+  val createdAtLabelFa: String,
+)
+
+@Serializable
+data class ScheduledCareReminder(
+  val id: String,
+  val workName: String,
+  val kind: String,
+  val labelFa: String,
+  val careCardTitleFa: String,
+  val scheduledAtMs: Long,
+  val triggerAtMs: Long,
+  val triggerAtLabelFa: String,
+)
+
 

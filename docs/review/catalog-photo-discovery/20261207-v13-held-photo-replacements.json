@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_source_candidates",
+  "baselineArchive": "MANO-264-triaged-v13-review.zip",
+  "baselineSha256": "dbb6dc6e44a93ae63ba20280abe36614605961364c813411827e025451c5252d",
+  "heldImageAudit": {
+    "total": 26,
+    "retailerMarks": 25,
+    "registryHolds": 2,
+    "overlap": 1,
+    "heldKeysProtected": [
+      "base:bebelac-3",
+      "base:supramil-2"
+    ]
+  },
+  "identityConflict": {
+    "productKey": "family:similac-neosure-400",
+    "expectedPackGrams": 400,
+    "distributorReportedPackGrams": 370,
+    "source": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=2",
+    "disposition": "keep hold and existing ID; no mismatched image mapping"
+  },
+  "rows": [
+    {
+      "productKey": "base:sanostol-plus-iron",
+      "scope": "Multi Sanostol plus iron syrup 155 mL; Iranian pack",
+      "pages": [
+        "https://darunet.com/product/شربت-مولتی-سانستول-آهن-دار-155-میلی-لیتری/",
+        "https://fardamarket.com/product/1005960/multivitamin-plus-iron-syrup-155-ml-sunstol"
+      ],
+      "identityCheck": "Replacement for held archive photo; match actual old product variant, reject retailer marks, generic images, duplicates and mismatched package. Preserve existing holds pending review. No clinical, label, reuse or production approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:vione-bubblegum-60",
+      "scope": "Vi-One bubblegum kids toothpaste 60 g; age variant must match old pack",
+      "pages": [
+        "https://daroozhi.com/product/vi-one-2-plus-toothpaste-for-kids-60-g/",
+        "https://www.davacenter.com/product/vi-one-toothpaste-kids-2-blue-60g/"
+      ],
+      "identityCheck": "Replacement for held archive photo; match actual old product variant, reject retailer marks, generic images, duplicates and mismatched package. Preserve existing holds pending review. No clinical, label, reuse or production approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:cerelac-wheat-milk",
+      "scope": "Iranian Cerelac wheat and milk 400 g, end of 6 months, not wheat and fruit",
+      "pages": [
+        "https://ebneyamin.ir/Store/سرلاک-گندم-با-شیر-6ماهگی-نسله-400گرم/",
+        "https://www.davacenter.com/product/nestle-cerelac-with-milk-400gr/"
+      ],
+      "identityCheck": "Replacement for held archive photo; match actual old product variant, reject retailer marks, generic images, duplicates and mismatched package. Preserve existing holds pending review. No clinical, label, reuse or production approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:biomil-lf-400",
+      "scope": "Biomil LF 400 g; exact Iranian Fasska/Fassbel variant review required",
+      "pages": [
+        "https://rotbe1.ir/shop/شیر-خشک-ال-اف-فاسبل-بیومیل-400-گرم/product_7849787"
+      ],
+      "identityCheck": "Replacement for held archive photo; match actual old product variant, reject retailer marks, generic images, duplicates and mismatched package. Preserve existing holds pending review. No clinical, label, reuse or production approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:kidssi-appetite",
+      "scope": "Kidssi Appetite syrup Dayonix, exact Iran product front",
+      "pages": [
+        "https://daroomaroo.com/product/شربت-کیدزی-اپتایت-دایونیکس-kidssi-appetite-syrup/"
+      ],
+      "identityCheck": "Replacement for held archive photo; match actual old product variant, reject retailer marks, generic images, duplicates and mismatched package. Preserve existing holds pending review. No clinical, label, reuse or production approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "completedAcquisition": {
+    "runId": 47714473349,
+    "artifactId": 16015111238,
+    "attempted": 5,
+    "acquired": 3,
+    "replaced": 1,
+    "archive": "MANO-264-triaged-v14-review.zip",
+    "sha256": "fd370dcad1ff4f2b11c057dc44210bfbec67fe5204ede2673dbe378920155ce7",
+    "bytes": 13725093,
+    "count": 264,
+    "candidateReviewOnly": 239,
+    "held": 25,
+    "imageBytes": 9595620,
+    "replacement": {
+      "productKey": "family:vione-bubblegum-60",
+      "sha256": "76732300be977219bbe59fd1db8de4138bc6acb239314afc612e7e2907989f00",
+      "bytes": 21774,
+      "visualObservation": "Blue +2 tube matches old carton artwork. No obvious retailer mark. 60g and bubblegum reported by source only, not readable on front.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    "excluded": [
+      {
+        "productKey": "base:sanostol-plus-iron",
+        "reason": "Possible 5 mg/5 mL versus 10 mg/5 mL iron discrepancy; preserve hold",
+        "originalSha256": "b27a51406b838aadb273231faf2e6a5468a7e39f0f81546aa20cea4f2a4ce2bb"
+      },
+      {
+        "productKey": "family:cerelac-wheat-milk",
+        "reason": "Visible AseelKala watermark"
+      },
+      {
+        "productKey": "family:biomil-lf-400",
+        "reason": "Cross-host CDN candidate skipped"
+      },
+      {
+        "productKey": "family:kidssi-appetite",
+        "reason": "No candidate link"
+      }
+    ],
+    "coverage": {
+      "candidate": 232,
+      "held": 25,
+      "absent": 138
+    },
+    "limitations": "Archive integrity verified offline; full label/reuse and runtime approval pending."
+  },
+  "offlineImportVerification": {
+    "fixtureArtifactId": 16015157518,
+    "importerSha256": "fc0f374b507b9ef6ebe27546c8307edd0f0fdc037a1e435ddbf55294d46cb923",
+    "staged": 228,
+    "aliases": 30,
+    "vioneStaged": true,
+    "imageBytes": 8152402,
+    "overlayBytes": 8189860,
+    "overlaySha256": "1f676b8a53052f36094fa2f2a9039b3973aa91a95e5c920d7437bff05c56896b",
+    "unitTestsPassed": 6,
+    "gitIgnored": true,
+    "repeatRejected": true,
+    "allHashesVerified": true,
+    "limitation": "Actual pinned archive and locally patched importer on 50 verified tracked inputs, not a full browser or Android test. Prior fixed hold-count assumption rejected V14; now V14 requires exactly 25 held images."
+  }
+}

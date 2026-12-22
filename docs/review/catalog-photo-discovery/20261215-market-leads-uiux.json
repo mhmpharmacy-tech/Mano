@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "5bb1c26877ae2393d52654e9d3e9cde40e25bf2c",
+  "scope": "Additional Iranian-market product-page leads only; no image bytes retrieved, visual approval, publication authorization or clinical verification",
+  "entries": [
+    {
+      "productKey": "family:pediabest-iron",
+      "sourcePages": [
+        "https://sabads.com/product/pedia-best-iron-drop-30-ml/",
+        "https://digionlinepharmacy.com/product/pedia-best-iron/"
+      ],
+      "note": "30 mL iron drops; existing historical image must not be reused without exact visual verification.",
+      "visualApproved": false,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:bebelac-comfort",
+      "sourcePages": [
+        "https://daroosanj.com/formula/bebelac",
+        "https://rotbe1.ir/shop/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%C2%A0%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-400-%DA%AF%D8%B1%D9%85/product_10436328"
+      ],
+      "note": "400 g Comfort product listing; exact current Iranian can artwork remains to be reviewed.",
+      "visualApproved": false,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:thymex-plus-irandarouk-140",
+      "sourcePages": [
+        "https://baladdaroo.com/product/iran-darouk-thymex-plus-syrup/",
+        "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/"
+      ],
+      "note": "140 mL Plus variant; previously watermarked candidate must not be reused.",
+      "visualApproved": false,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    }
+  ]
+}

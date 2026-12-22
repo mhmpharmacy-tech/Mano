@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "mode": "download_originals_for_internal_review_only",
+  "sources": [
+    {
+      "id": "nan-ar-iran-370",
+      "productKeys": [
+        "family:nan-ar-iran-370"
+      ],
+      "url": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-AR.png",
+      "page": "https://www.nestle.ir/fa/brands/nan-ar",
+      "observed": "Manufacturer-rendered front image inspected on 2026-12-05: white NAN EXPERTpro A.R. tin with blue accents, Persian front text and net weight 370 g legible. Manufacturer page identifies production in Iran and thickened starch-containing formula; exact physical label not verified."
+    }
+  ],
+  "scope": "Preserve exact original bytes; do not bypass HTTP 403, do not approve or import assets."
+}

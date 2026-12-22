@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "scope": "visual_reference_only",
+  "approvedOn": "2026-12-20",
+  "items": [
+    {
+      "sourceFile": "IMG_6420.jpeg",
+      "originalSha256": "2648f7cf9ce7e53160917c5c17d4b39316b4b487220950feaab63b8d8e166106",
+      "path": "/assets/images/products/mano-intake-daymond-pediamond-dha-vitamin-d-30.webp",
+      "sha256": "dfbe2ec387afbc1b4af57582b9a3e6f5f753bcab0ff53c4db3a9648a2393e255",
+      "processing": "source_crop_background_normalization",
+      "ownerPublicationApproval": true,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourceFile": "IMG_6421.webp",
+      "originalSha256": "70e3c7152393723f6cf0abbd9c538d6bbeca95ff6c6ccde4b561e50195ecd284",
+      "path": "/assets/images/products/mano-owner-img_6421.webp",
+      "sha256": "07d20101bc94edd43f339d1a8a869aa242594c152204a4e604a4496f1c6a6a57",
+      "processing": "source_crop_background_normalization",
+      "ownerPublicationApproval": true,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourceFile": "IMG_6422.png",
+      "originalSha256": "e7cc324f835be1d712c09ef4edc0c047f6528b04b7c0bd096fab2e8c421a743c",
+      "path": "/assets/images/products/mano-owner-img_6422.webp",
+      "sha256": "9c2ee02b664192285589123711e70c57655889a0babc1a9eaa2cdc03f651fbbf",
+      "processing": "source_crop_background_normalization",
+      "ownerPublicationApproval": true,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourceFile": "IMG_6423.jpeg",
+      "originalSha256": "1636081d190a1d30fb331a3df1dcecf670d9e88e18a3cdee469e4d37e7f6bf31",
+      "path": "/assets/images/products/mano-owner-img_6423.webp",
+      "sha256": "50e6fb20da44865816164fd689428f6c59bcbadbd2de64ad0eaf5f265fdfe743",
+      "processing": "source_crop_background_normalization",
+      "ownerPublicationApproval": true,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourceFile": "IMG_6424.jpeg",
+      "originalSha256": "acc0842707e4f80189ef4aab63cc7e4679b2a443272aa13d0184cd2ff1bcfed5",
+      "path": "/assets/images/products/mano-owner-img_6424.webp",
+      "sha256": "54af82a235d5e0d9b363d9a663204b6e99655ace104f5f354032ab7bd58315b4",
+      "processing": "source_crop_background_normalization",
+      "ownerPublicationApproval": true,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourceFile": "IMG_6425.jpeg",
+      "originalSha256": "6e3015972448bb786da0ff8529ee76f3c87cd26b78d0b72cfc856b9ee6343f34",
+      "path": "/assets/images/products/mano-intake-bioformula-vitamin-d3-babies-15.webp",
+      "sha256": "b95dfdd22ccec9a4cbb64cbdb6c60c96cbeb688bae74312a6a4d7b41380ecaca",
+      "processing": "source_crop_background_normalization",
+      "ownerPublicationApproval": true,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourceFile": "IMG_6426.jpeg",
+      "originalSha256": "ae9c21c21a87aa97c7b25ed65120b5dad831f5065fbe69219a8b013cc2324cff",
+      "path": "/assets/images/products/mano-intake-darou-afshan-pedia-ad-plus-k.webp",
+      "sha256": "f3bd9ee34ccdc82c612b7e448a7a8417aef500b1f47fcf455b43fb547ed09c47",
+      "processing": "source_crop_background_normalization",
+      "ownerPublicationApproval": true,
+      "clinicalApprovalGranted": false
+    }
+  ],
+  "heldFiles": [
+    "IMG_6427(1).jpeg",
+    "IMG_6428(1).webp",
+    "IMG_6429(1).jpeg"
+  ]
+}

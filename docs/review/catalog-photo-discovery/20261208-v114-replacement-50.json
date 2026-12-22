@@ -1,0 +1,810 @@
+{
+  "schemaVersion": 1,
+  "stage": "V114",
+  "batch": 1,
+  "mode": "private_unreviewed_replacement_acquisition",
+  "baseCommit": "fa0048ebde26f8da82bddb55cc31eb6ddf335b45",
+  "rows": [
+    {
+      "number": 1,
+      "key": "base:multi-sanostol",
+      "name": "شربت مولتی سانستول (ساده)",
+      "identity": {
+        "active": "مولتی‌ویتامین",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "155 mL",
+        "manufacturer": "شرکت داروسازی روژین",
+        "authorizationHolder": "شرکت داروسازی روژین"
+      },
+      "sourcePages": [
+        "https://darunex.com/product/sunstol-simple-syrup/",
+        "https://digionlinepharmacy.com/product/multi-sanostol/"
+      ]
+    },
+    {
+      "number": 2,
+      "key": "base:sanostol-plus-zinc",
+      "name": "شربت مولتی ویتامین سانستول پلاس زینک",
+      "identity": {
+        "active": "مولتی‌ویتامین + روی",
+        "form": "شربت خوراکی",
+        "strength": "روی 5 mg / 5 mL",
+        "pack": "155 mL",
+        "manufacturer": null,
+        "authorizationHolder": "شرکت روژین فارمد"
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/sanostol-syrup-155ml/",
+        "https://rx1.ir/product/شربت-مولتی‌ویتامین-سانستول-پلاس-زینک/",
+        "https://sabads.com/product/sanostol-multi-vitamin-plus-zinc-syrup-155ml/"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "base:meyer-mim-drops",
+      "name": "قطره میم مایر، مولتی‌ویتامین و مینرال حاوی آهن (۳۰ میلی‌لیتر)",
+      "identity": null,
+      "sourcePages": [
+        "https://mer30daru.com/product/8382/meyer-vitabiotics-mim-drops/",
+        "https://digionlinepharmacy.com/product/mim-drops/",
+        "https://mer30daru.com/wp-content/uploads/2021/04/Mer30daru-meyer-vitabiotics-mim-drops.jpg"
+      ]
+    },
+    {
+      "number": 4,
+      "key": "base:sandrous-multivitamin-zinc",
+      "name": "شربت مولتی ویتامین پلاس زینک سندروس",
+      "identity": null,
+      "sourcePages": [
+        "https://www.davacenter.com/product/sandrous-zinc-syrup-200ml/"
+      ]
+    },
+    {
+      "number": 5,
+      "key": "base:arsham-baby-sleep",
+      "name": "شربت گیاهی بی بی اسلیپ آرشام دارو (۱۲۰ میلی‌لیتر)",
+      "identity": null,
+      "sourcePages": [
+        "https://digionlinepharmacy.com/product/baby-sleep/",
+        "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%A7%D8%B3%D9%84%DB%8C%D9%BE-%D8%A2%D8%B1%D8%B4%D8%A7%D9%85-%D8%AF%D8%A7%D8%B1%D9%88-%D8%AD%D8%AC%D9%85-120-%D9%85%DB%8C%D9%84-%D9%84%DB%8C/"
+      ]
+    },
+    {
+      "number": 6,
+      "key": "base:amivital-melatonin-25",
+      "name": "قطره ملاتونین ۲.۵ میلی‌گرم امی ویتال",
+      "identity": null,
+      "sourcePages": [
+        "https://mer30daru.com/product/453237/amivital-melatonin-oral-drop/",
+        "https://daroozhi.com/product/amivital-melatonin-2-5-mg-oral-drop/"
+      ]
+    },
+    {
+      "number": 7,
+      "key": "base:vitaviva-melatonight",
+      "name": "قطره ملاتونایت ۱ میلی‌گرم ویتاویوا (۳۰ میلی‌لیتر)",
+      "identity": null,
+      "sourcePages": [
+        "https://asamdaroo.com/product/vitaviva-melatonight-drop-30-ml/",
+        "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%85%D9%84%D8%A7%D8%AA%D9%88%D9%86%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D9%88%DB%8C%D9%88%D8%A7-melatonight-vitaviva-drop/"
+      ]
+    },
+    {
+      "number": 8,
+      "key": "base:sudocrem-125g",
+      "name": "کرم ترمیم‌کننده و سوختگی پای نوزاد سودوکرم (۱۲۵ گرم)",
+      "identity": null,
+      "sourcePages": [
+        "https://digionlinepharmacy.com/product/sudocrem-antiseptic-healing/"
+      ]
+    },
+    {
+      "number": 9,
+      "key": "base:aptamil-1",
+      "name": "شیر خشک آپتامیل ۱ نوتریشیا (۴۰۰ گرم)",
+      "identity": null,
+      "sourcePages": [
+        "https://digionlinepharmacy.com/product/aptamil-1-infant-milk-formula/"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "base:aptamil-pepti-1",
+      "name": "شیر خشک آپتامیل پپتی ۱ نوتریشیا (۴۰۰ گرم)",
+      "identity": null,
+      "sourcePages": [
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D9%BE%D8%AA%DB%8C-1/",
+        "https://payadaroo.com/wp-content/uploads/2022/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D9%BE%D8%AA%DB%8C-1-Nutricia-Aptamil-Pepti-1-Milk-Powder-400g.jpg"
+      ]
+    },
+    {
+      "number": 11,
+      "key": "base:nan-ha-1",
+      "name": "شیر خشک نان اچ آ ۱ نستله (۴۰۰ گرم)",
+      "identity": null,
+      "sourcePages": [
+        "https://www.nestle.ir/fa/brands/nan-ha1",
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%DA%86-%D8%A2-1/"
+      ]
+    },
+    {
+      "number": 12,
+      "key": "base:bebelac-3",
+      "name": "شیر خشک ببلاک ۳ میلوپا (۴۰۰ گرم)",
+      "identity": null,
+      "sourcePages": [
+        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-3-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%DB%B1-%D8%B3%D8%A7%D9%84%DA%AF%DB%8C-%D8%A8/",
+        "https://daroomaroo.com/wp-content/uploads/2023/11/d8b4db8cd8b1-d8aed8b4daa9-d8a8d8a8d984d8a7daa9-3-d985db8cd984d988d9bed8a7-d985d986d8a7d8b3d8a8-d8a7d8b2-dbb1-d8b3d8a7d984daafdb8c-d8a8_655807f1cebac.jpeg"
+      ]
+    },
+    {
+      "number": 13,
+      "key": "base:bebelac-ar",
+      "name": "شیر خشک ببلاک AR (آنتی‌رفلاکس) میلوپا (۴۰۰ گرم)",
+      "identity": null,
+      "sourcePages": [
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DB%8C-%D8%A2%D8%B1/"
+      ]
+    },
+    {
+      "number": 14,
+      "key": "base:bebelac-lf",
+      "name": "شیر خشک ببلاک LF (بدون لاکتوز) میلوپا (۴۰۰ گرم)",
+      "identity": null,
+      "sourcePages": [
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%D9%84-%D8%A7%D9%81/"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "base:supramil-2",
+      "name": "شیر خشک سوپرامیل ۲ فاسکا (۴۰۰ گرم)",
+      "identity": null,
+      "sourcePages": [
+        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-%DB%B2-%D9%81%D8%A7%D8%B3%DA%A9%D8%A7-%D8%A7%D8%B2-%DB%B6-%D8%AA%D8%A7-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87-%DB%B4/",
+        "https://daroomaroo.com/wp-content/uploads/2023/11/d8b4db8cd8b1-d8aed8b4daa9-d8b3d988d9bed8b1d8a7d985db8cd984-dbb2-d981d8a7d8b3daa9d8a7-d8a7d8b2-dbb6-d8aad8a7-dbb1dbb2-d985d8a7d987-dbb4_655175e82b00f.jpeg"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "family:cerelac-wheat-milk",
+      "name": "سرلاک گندم و شیر",
+      "identity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://sabads.com/product/%D8%BA%D8%B0%D8%A7%DB%8C-%D9%85%DA%A9%D9%85%D9%84-%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%DA%AF%D9%86%D8%AF%D9%85-%D9%88-%D8%B4%DB%8C%D8%B1/"
+      ]
+    },
+    {
+      "number": 17,
+      "key": "family:ivoramy-kids-ahura",
+      "name": "شربت آیورامی کودکان ۶۰ میلی‌لیتر",
+      "identity": {
+        "active": "عصاره خشک برگ عشقه",
+        "form": "شربت",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://shafacenter.com/product/syrup-anti-head-fh-kids-ay-and-ra-my-ah-and-ra-dar-and-60-ml/"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "family:pedi-cough-dineh",
+      "name": "شربت پدی کاف ۶۰ میلی‌لیتر",
+      "identity": {
+        "active": "عصاره آویشن + عشقه + ختمی",
+        "form": "شربت",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%B1%D9%81%D9%87-%DA%AF%DB%8C%D8%A7%D9%87%DB%8C-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D9%BE%D8%AF%DB%8C-%DA%A9%D8%A7%D9%81-%D8%AF%DB%8C%D9%86%D9%87-60-%D9%85%DB%8C%D9%84/",
+        "https://sabads.com/product/dineh-pedi-cough-herbal-syrup-60-ml/"
+      ]
+    },
+    {
+      "number": 19,
+      "key": "family:cerelac-wheat-fruit-milk",
+      "name": "سرلاک گندم و میوه همراه شیر ۴۰۰ گرم",
+      "identity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/cerelac-wheat-fruits-with-milk-powder/"
+      ]
+    },
+    {
+      "number": 20,
+      "key": "family:cerelac-nutribiscuit",
+      "name": "نوتری بیسکوئیت سرلاک ۸۰ گرم",
+      "identity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "80 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.nestle.ir/fa/brands/nutribiscuit"
+      ]
+    },
+    {
+      "number": 21,
+      "key": "family:kidssi-appetite",
+      "name": "شربت کیدزی اپتایت",
+      "identity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://digionlinepharmacy.com/product/kidssi-appetite/"
+      ]
+    },
+    {
+      "number": 22,
+      "key": "family:gripe-mixture-nurse-harveyse",
+      "name": "محلول خوراکی گریپ میکسچر ۱۴۵ میلی‌لیتر",
+      "identity": {
+        "active": null,
+        "form": "محلول خوراکی",
+        "strength": null,
+        "pack": "145 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://sabads.com/product/nurse-harveyse-gripe-mixture/"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "family:dentikid-barij",
+      "name": "ژل دنتی کید ۵ گرم",
+      "identity": {
+        "active": null,
+        "form": "ژل",
+        "strength": null,
+        "pack": "5 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/barij-dentikid-gel-5g/"
+      ]
+    },
+    {
+      "number": 24,
+      "key": "family:adt-baby-vanilla",
+      "name": "ژل دهانی بچه ای دی تی وانیل ۱۵ گرم",
+      "identity": {
+        "active": null,
+        "form": "ژل",
+        "strength": null,
+        "pack": "15 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://sabads.com/product/baby-adt-gel/"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "family:vione-bubblegum-60",
+      "name": "خمیردندان کودک وی وان طعم آدامس ۶۰ گرم",
+      "identity": {
+        "active": null,
+        "form": "خمیردندان",
+        "strength": null,
+        "pack": "60 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://digionlinepharmacy.com/product/%D8%AE%D9%85%DB%8C%D8%B1%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D9%88%DB%8C-%D9%88%D8%A7%D9%86-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D8%A2%D8%AF%D8%A7%D9%85%D8%B3-60-%DA%AF%D8%B1%D9%85/"
+      ]
+    },
+    {
+      "number": 26,
+      "key": "family:eczacin-atopy-control-50",
+      "name": "کرم اگزاسین آتوپی کنترل کودک ۵۰ میلی‌لیتر",
+      "identity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://sabads.com/product/eczacin-atopy-control/"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "family:biomil-plus-3-400",
+      "name": "شیر خشک بیومیل پلاس ۳ فاسبل ۴۰۰ گرم",
+      "identity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%DB%B3-%D9%81%D8%A7%D8%B3%D8%A8%D9%84-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DB%B1-%D8%AA%D8%A7-%DB%B3/"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "family:zadiron-30",
+      "name": "قطره خوراکی زادیرون ۳۰ میلی‌لیتر",
+      "identity": {
+        "active": "آهن + روی + ویتامین A + ویتامین D",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://digionlinepharmacy.com/product/zadiron/"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "family:vivakids-ferosis-drops-30",
+      "name": "قطره فروسیس ویواکیدز — 30 میلی‌لیتر",
+      "identity": {
+        "active": "آهن + فولیک اسید + ویتامین C + B12",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/vita-ferosis-drop-30ml/"
+      ]
+    },
+    {
+      "number": 30,
+      "key": "family:vitabiotics-wellbaby-iron-30",
+      "name": "قطره آهن ول بیبی ویتابیوتیکس — 30 میلی‌لیتر",
+      "identity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": "7.5 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "ویتابیوتیکس فارمد",
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%D9%84-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9%D8%B3-%DB%B3%DB%B0-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ]
+    },
+    {
+      "number": 31,
+      "key": "family:vitane-vitaglobin-drops-30",
+      "name": "قطره ویتاگلوبین ویتان — 30 میلی‌لیتر",
+      "identity": {
+        "active": "آهن + ویتامین B12 + فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/vitaglobin-drop-vitane/"
+      ]
+    },
+    {
+      "number": 32,
+      "key": "family:vitane-kids-plus-drops-30",
+      "name": "قطره کیدز پلاس ویتان — 30 میلی‌لیتر",
+      "identity": {
+        "active": "ویتامین A + ویتامین D + ویتامین C",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/vitane-kids-drops-30ml/"
+      ]
+    },
+    {
+      "number": 33,
+      "key": "family:vitabiotics-ultra-d3-30",
+      "name": "قطره اولترا ویتامین D3 ویتابیوتیکس — ۳۰ میلی‌لیتر",
+      "identity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/vitabiotics-d3-drops-30ml/"
+      ]
+    },
+    {
+      "number": 34,
+      "key": "family:vitane-d-trol-30",
+      "name": "قطره دی ترول ویتان — ۳۰ میلی‌لیتر",
+      "identity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": "400 IU/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/vitane-d-trol-oral-drops-30-ml/"
+      ]
+    },
+    {
+      "number": 35,
+      "key": "family:vitane-immusense-30",
+      "name": "قطره ایمیوسنس ویتان — ۳۰ میلی‌لیتر",
+      "identity": {
+        "active": "ویتامین A + D3 + ویتامین‌های گروه B + روی + کروم + سلنیوم",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/immusense-drop-vitane/"
+      ]
+    },
+    {
+      "number": 36,
+      "key": "family:vitane-multi-iron-zinc-30",
+      "name": "قطره مولتی‌ویتامین آهن و زینک ویتان — ۳۰ میلی‌لیتر",
+      "identity": {
+        "active": "مولتی‌ویتامین + آهن + روی",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/vitane-iron-drops-30ml/"
+      ]
+    },
+    {
+      "number": 37,
+      "key": "family:vitalogic-immune-wellchild-200",
+      "name": "شربت ایمیون ول چایلد ویتالوجیک ۲۰۰ میلی‌لیتر",
+      "identity": {
+        "active": "مولتی‌ویتامین و مواد معدنی، بتاکاروتن، کولین و ال‌کارنیتین",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86-%D9%88%D9%84-%DA%86%D8%A7%DB%8C%D9%84%D8%AF-%D9%88%DB%8C%D8%AA%D8%A7%D9%84%D8%A7%D8%AC%DB%8C%DA%A9-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84/"
+      ]
+    },
+    {
+      "number": 38,
+      "key": "family:vitabiotics-wellkid-liposomal-iron-200",
+      "name": "شربت ول کید آهن لیپوزومال ویتابیوتیکس ۲۰۰ میلی‌لیتر",
+      "identity": {
+        "active": "آهن لیپوزومال + فولیک اسید + ویتامین B12",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%88%D9%84-%DA%A9%DB%8C%D8%AF-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%88%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9%D8%B3-200-%D9%85%DB%8C/"
+      ]
+    },
+    {
+      "number": 39,
+      "key": "family:majan-wheat-135",
+      "name": "فرنی گندم ماجان کاله ۱۳۵ گرم",
+      "identity": {
+        "active": "غذای کمکی گندم؛ ترکیب کامل نیازمند برچسب",
+        "form": "فرنی",
+        "strength": null,
+        "pack": "135 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.daromaroo.com/product/%D9%81%D8%B1%D9%86%DB%8C-%DA%AF%D9%86%D8%AF%D9%85-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%B9%D8%AF-%D8%A7/"
+      ]
+    },
+    {
+      "number": 40,
+      "key": "family:majan-almond-135",
+      "name": "حریره بادام ماجان کاله ۱۳۵ گرم",
+      "identity": {
+        "active": "شیر + بادام + برنج؛ آلرژن‌های شیر و بادام نیازمند تطبیق برچسب",
+        "form": "حریره",
+        "strength": null,
+        "pack": "135 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://daroomaroo.com/product/%D8%AD%D8%B1%DB%8C%D8%B1%D9%87-%D8%A8%D8%A7%D8%AF%D8%A7%D9%85-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%B9/"
+      ]
+    },
+    {
+      "number": 41,
+      "key": "family:truvital-1-400",
+      "name": "تروویتال ۱ — ۴۰۰ گرم؛ پودر شیرخشک",
+      "identity": {
+        "active": "فرمول بر پایه شیر گاو؛ مرحله ۱",
+        "form": "پودر شیرخشک",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-1/"
+      ]
+    },
+    {
+      "number": 42,
+      "key": "family:aptamil-pepti-junior-400",
+      "name": "آپتامیل پپتی جونیور — ۴۰۰ گرم؛ پودر فرمول تخصصی",
+      "identity": {
+        "active": "پروتئین وی به‌طور گسترده هیدرولیزشده + MCT؛ مقادیر نیازمند برچسب",
+        "form": "پودر فرمول تخصصی",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": "نوتریشیا",
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D9%BE%D8%AA%DB%8C-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1/"
+      ]
+    },
+    {
+      "number": 43,
+      "key": "family:aptamil-ha2-400",
+      "name": "آپتامیل HA ۲ — ۴۰۰ گرم؛ پودر فرمول تخصصی",
+      "identity": {
+        "active": "پروتئین هیدرولیزشده؛ درجه هیدرولیز و ترکیب دقیق نامشخص",
+        "form": "پودر فرمول تخصصی",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D8%A7%DA%86-%D8%A2-2/"
+      ]
+    },
+    {
+      "number": 44,
+      "key": "family:aptamil-pdf-400",
+      "name": "آپتامیل PDF — ۴۰۰ گرم؛ پودر فرمول تخصصی",
+      "identity": {
+        "active": "فرمول پس از ترخیص نوزاد نارس؛ ترکیب کمی تأیید نشده",
+        "form": "پودر فرمول تخصصی",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": "نوتریشیا",
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%DB%8C-%D8%AF%DB%8C-%D8%A7%D9%81/"
+      ]
+    },
+    {
+      "number": 45,
+      "key": "family:biomil-plus-2-400",
+      "name": "بیومیل پلاس ۲ — ۴۰۰ گرم؛ پودر شیرخشک",
+      "identity": {
+        "active": "فرمول مرحله ۲ پلاس؛ نه بیومیل ساده",
+        "form": "پودر شیرخشک",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-2/"
+      ]
+    },
+    {
+      "number": 46,
+      "key": "family:biomil-lf-400",
+      "name": "بیومیل LF — ۴۰۰ گرم؛ پودر فرمول تخصصی",
+      "identity": {
+        "active": "فرمول LF؛ ترکیب دقیق برچسب نیازمند بررسی",
+        "form": "پودر فرمول تخصصی",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%A7%D9%84-%D8%A7%D9%81/"
+      ]
+    },
+    {
+      "number": 47,
+      "key": "family:bebjunior-400",
+      "name": "ببجونیور — ۴۰۰ گرم؛ پودر شیر کودکان در حال رشد",
+      "identity": {
+        "active": "پودر شیر غنی‌شده کودکان در حال رشد؛ نه شیرخشک نوزاد",
+        "form": "پودر شیر کودکان در حال رشد",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1/"
+      ]
+    },
+    {
+      "number": 48,
+      "key": "family:bebelac-premature-400",
+      "name": "ببلاک پری مچور — ۴۰۰ گرم",
+      "identity": {
+        "active": "فرمول شیرخوار کم‌وزن؛ ترکیبات کمی نیازمند تطبیق",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://khayyampharmacy.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-premature-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA%D9%88%D9%84/"
+      ]
+    },
+    {
+      "number": 49,
+      "key": "family:sma-pro-1-400",
+      "name": "اس ام ای پرو ۱ — ۴۰۰ گرم",
+      "identity": {
+        "active": "فرمول مرحله اول؛ ترکیبات کمی نیازمند برچسب",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B4%DB%8C%D8%B1%D8%AE%D9%88%D8%A7%D8%B1%D8%A7%D9%86-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA%D9%88%D9%84%D8%AF-sma-pro/"
+      ]
+    },
+    {
+      "number": 50,
+      "key": "family:sma-pro-2-400",
+      "name": "اس ام ای پرو ۲ — ۴۰۰ گرم",
+      "identity": {
+        "active": "فرمول تکمیلی؛ DHA و AA گزارش‌شده",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://digionlinepharmacy.com/product/sma-pro-follow-on-milk/"
+      ]
+    }
+  ],
+  "blockedHashes": [
+    "1279aba0a48f6cf7d7d8a29d2dd68cd2ea974a0eb90ab56f13455b49e80e0eef",
+    "e98512ea3d3e91786891f64030eb92f27819458bfebf8f502f1f9a9afd5d1efc",
+    "875d4412153dda4a41d6c8607b6cd5810121214fa77f68d7eac789d570c1d807",
+    "c219f25db190bb4009444fed6293380ddd45ac2b34e16e2aff3a4fe7934d1ce1",
+    "64a3db65a2c6afab8f07ec6fa67364a7d068ec93816242e4f1f53adb194ec87b",
+    "ab7ecd20e151bb822c8b185f37a72be7dce99cb12665b1f82f2bcb809d916811",
+    "43a89ad5794e83b83ad6c47d720f1fb193fd980966d4505c26a036f345ff2b45",
+    "830fff9363a0083fc561d2bb5a17abf74a8afcadf1edf5143efe58cd388ca6c0",
+    "161454f3cb566b9cfaa2dd44b6ebcc9e2387fce87962eff6265aa254e500ef0a",
+    "f4dc06fea9b454089682be8dea4b9c6fce8455573ffeaaede4c6379e4ea4c713",
+    "eac1770d0da8851715fc07a5c5ff652ab0fa90b38a4e8421fbb01b32b9376db2",
+    "43c84a25a827110ff3c7bce6a3a404f296a61615b3d201121095bf01aa33c797",
+    "284ca13281ce1af5a5e0b9a9479b971e4c818974440a320bb5505e6c3521633e",
+    "00387875b8225f04d1fdd9fab21475f8ebbcb21e8071855626d65cda9f368ed5",
+    "335ef34551d6f839295843647083c9602ae720692da9635b83341cf0aec4b9a3",
+    "b68b9f3b005feb21729101cdf63ba3a5ac18bbcce1a71318d5365c2446f82f67",
+    "b7fb31719d7b7baf05cf507bff5bac068bd6c6294cdbb3692710e7fb0bf18aad",
+    "5517fa60c4df08a59b2c932a712dfb3be402d3678a0ee9f91d0e5d253512b81e",
+    "805bd4a9f26fcf42ac7438fc0c15a73967315615e7cb6637df450a0aa0c61b45",
+    "557e554717bc4fda8cd8c2186cac12d220442d0054e50b5dddf080466aee2563",
+    "383a277234f6430b22480109f8a505201da3bceab1421eb8161d8f6274aeb00c",
+    "0508eb10783ea21f54683b50188e2c604d2dd8c16e71092c360ec69152a3468d",
+    "0afdc733712e96aaef95b9ac0426699aaf8fdddae589374b2023bbe0a6311d0b",
+    "14f3cd648c3d05e5d6f4554ec7647525af4913094bccce3df5dccd30f4620a87",
+    "afa6b8394e8ff4a1043199b1d2fe4713e85232764a9984e1b54d9d96610a1cf0",
+    "76732300be977219bbe59fd1db8de4138bc6acb239314afc612e7e2907989f00",
+    "664d84e03cfdcb750195bc28964740f347170937498abb749eca6875b7e69036",
+    "16b529304426d67d8797a65e0f19b3ce0c137d18fe23afbba494461eb1ca72c9",
+    "9ac0876f4316a6e50287dd724f22bf8655caf4846963d4b48218fe8542d60ff4",
+    "38d5605f944f2075fc6387b908fef9e39636ca0729bfd1a48331d44d4f84e67a",
+    "238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250",
+    "ce152a43540de73f754fc2603a7e23d1fe432edc68d10c407d6a03a5425c6122",
+    "0c33da1e981354de811e09b7c874e53a7c7d307861e45c8004902188e973f237",
+    "06c83616bb425dbd1468e9cd10ec6bfeb77bbba254272206432a244822baa29a",
+    "b7bef4bf692446684c6853410953c37f06a198d83b02eed0024bac5efe063a0b",
+    "a9ba3abc42e08a5416d7783e33cc8199f8bd084874bbe08b4ef616d5c0f44864",
+    "7313fd58c2a4279ee0e442ed37ac728c5facec30a3ebaf5e362b8bd1ad4a1a86",
+    "0f0dc79386c19d5a6f9fa02e082a8eb505ffdeccb6fe1cb7436d8dbcb78a0190",
+    "343b726527a82791edc08196f8f48e9f0a013f5d5ffcfc512824aa3d30be79b2",
+    "e72914a0674b67c2c657add0eeaa11e6da8f03f776eea5c806515ec32d30fe9e",
+    "502835f1a8735e975bd884422c8f544c246dc71411d9f9e3b4337386be678c71",
+    "0b36d0b248f6da2b5197c347f0bf6adeda9d105e041752d104f08164cc89dd38",
+    "b3f34fac33de866b746eb918ee60ee5c9e26ea5762f3e7bea054ec7aa052e5ea",
+    "636197ceb0868474bdd8df91e2709e338a32fd87ef520473bd4726ab1605cd4a",
+    "87379713dcc7768aa12c4b4d2a80256effde4b40cf70525a881587ea4d1c5bfa",
+    "b3366417dd9ac394ae16c8da86bdc9c9d72702c667608606bff7ac4d76996dbf",
+    "12d91ad6e2656531ab98918757f9d9394e0217b4ddec04b7664102f28283ced5",
+    "ce276cdfd1786218775120b340516019472ed1332965b056b61b19aaa0e53b74",
+    "d21a8af2083aee3f8b0fd6c60c60d1c1179de0c498976a48baa49915a789a95c",
+    "f8fc45930b8076bd4dca12d4ebd56b8ae3d1910cdd0184e8e3f8db5a3029e610",
+    "a3f54de3f533eba889da976a6e6e635f4179f1b68f71e1f2ef11514be747eec1",
+    "77d4f4c5d85e5d6c91a30b64cb85c866c95b9d6e3930738e2f67429cc128c603"
+  ],
+  "allowedHosts": [
+    "www.davacenter.com",
+    "ebneyamin.ir",
+    "sabads.com",
+    "api.sabads.com",
+    "daroomaroo.com",
+    "payadaroo.com",
+    "digionlinepharmacy.com",
+    "darunex.com",
+    "darunet.com",
+    "hakimanteb.com",
+    "bsk.ir",
+    "daroohome.com",
+    "www.nestle.ir",
+    "asamdaroo.com",
+    "iroxcare.com",
+    "mer30daru.com",
+    "shafacenter.com",
+    "rx1.ir",
+    "daroozhi.com",
+    "www.daromaroo.com",
+    "khayyampharmacy.com",
+    "farabiotic.com"
+  ],
+  "policy": "Reject known held hashes, known rejected URL, duplicate files, non-product metadata; no auto approval. Registered pages may be revisited to discover alternate gallery images. No image upload to repository or deployment."
+}

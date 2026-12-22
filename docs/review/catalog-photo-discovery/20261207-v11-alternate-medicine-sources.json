@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_source_candidates",
+  "baselineArchive": "MANO-261-triaged-v11-review.zip",
+  "baselineSha256": "91cd5c44c3c0d7bb02011fd8198421412dd204faf65975956ca7cc4be019a4f9",
+  "priorFailureArtifact": 16013012305,
+  "sourceConflict": {
+    "productKey": "family:rhinop-spray-09",
+    "reason": "Manufacturer new product page has title 0.9% nasal spray but incorrectly lists permethrin and 20 g; registry lists sodium chloride and 20 mL. No label or clinical approval; use only as potential image source."
+  },
+  "rows": [
+    {
+      "productKey": "family:rhinop-spray-09",
+      "scope": "Rhinop nasal spray 0.9%, 20 mL per registry; manufacturer page conflicting 20 g and permethrin field",
+      "pages": [
+        "https://iranavandfarpharma.com/product/اسپری-بینی-راینوپ-0-9-درصد/",
+        "https://pillix.ir/medicine/med-5vno"
+      ],
+      "identityCheck": "Registry pages may use placeholders and shared images: inspect actual packaging; reject generic icons, retailer mark and mismatched strength. Manufacturer metadata conflict is not clinical evidence.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:dicolic-gut-kharazmi",
+      "scope": "Dicolic Gut oral suspension drops simethicone 40 mg/mL 30mL; distinguish Dicolic",
+      "pages": [
+        "https://pillix.ir/medicine/med-wt20",
+        "https://pillix.ir/medicine/med-ogfc"
+      ],
+      "identityCheck": "Registry pages may use placeholders and shared images: inspect actual packaging; reject generic icons, retailer mark and mismatched strength. Manufacturer metadata conflict is not clinical evidence.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:trimizan-behvazan-oint-15",
+      "scope": "Trimizan triamcinolone acetonide 0.1% ointment 15g Behvazan",
+      "pages": [
+        "https://pillix.ir/medicine/med-vna4"
+      ],
+      "identityCheck": "Registry pages may use placeholders and shared images: inspect actual packaging; reject generic icons, retailer mark and mismatched strength. Manufacturer metadata conflict is not clinical evidence.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:airokast-abidi-5-chew",
+      "scope": "Airokast montelukast 5mg chewable tablets Abidi",
+      "pages": [
+        "https://pillix.ir/medicine/med-bsnw"
+      ],
+      "identityCheck": "Registry pages may use placeholders and shared images: inspect actual packaging; reject generic icons, retailer mark and mismatched strength. Manufacturer metadata conflict is not clinical evidence.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:pimoderm-tehranchemie-cream-30",
+      "scope": "Pimoderm pimecrolimus 1% cream 30g; previous retailer photo rejected for watermark",
+      "pages": [
+        "https://pillix.ir/medicine/med-d6t1"
+      ],
+      "identityCheck": "Registry pages may use placeholders and shared images: inspect actual packaging; reject generic icons, retailer mark and mismatched strength. Manufacturer metadata conflict is not clinical evidence.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "completedAcquisition": {
+    "runId": 47711052006,
+    "artifactId": 16013551568,
+    "attempted": 5,
+    "acquired": 1,
+    "added": 1,
+    "archive": "MANO-262-triaged-v12-review.zip",
+    "sha256": "97bcf17d522f6054190ef201299b3e89053c67dc1dfbf1e316c85a491f56a708",
+    "bytes": 13055296,
+    "imageBytes": 9476286,
+    "count": 262,
+    "candidateReviewOnly": 236,
+    "held": 26,
+    "entry": {
+      "productKey": "family:rhinop-spray-09",
+      "sha256": "0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28",
+      "originalSha256": "923f109d7b86c84100fb0add44b687bc54076e8af6468e547ad18756f98c6d84",
+      "sourceImageUrl": "https://iranavandfarpharma.com/wp-content/uploads/2021/05/Rhnop-0.9-.png",
+      "width": 600,
+      "height": 600,
+      "bytes": 12872,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    "coverage": {
+      "imageUnits": 395,
+      "candidate": 229,
+      "held": 26,
+      "absent": 140,
+      "medicineUnits": 96,
+      "medicineCandidateUnits": 17,
+      "medicineAbsent": 79
+    },
+    "limitations": "Manufacturer bottle front confirms sodium chloride 0.9 g/100 mL, nasal use; volume not readable, manufacturer page metadata conflicts. No clinical/reuse approval or runtime import. Four alternative sources did not yield files."
+  }
+}

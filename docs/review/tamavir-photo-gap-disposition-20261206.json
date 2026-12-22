@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "productKey": "family:tamavir-60-75",
+  "reviewDate": "2026-12-06",
+  "status": "SCHEMATIC_ONLY_NO_EXACT_PACKSHOT",
+  "sources": [
+    "https://www.darooha.com/brands/tamavir-60-mg-5ml",
+    "https://daroomaroo.com/product/پودر-برای-تهیه-سوسپانسیون-تاماویر-60-میل/"
+  ],
+  "reportedIdentity": {
+    "active": "oseltamivir phosphate",
+    "strength": "60 mg/5 mL",
+    "pack": "75 mL",
+    "form": "powder for oral suspension",
+    "marketer": "Sobhan Medicine Trade Development"
+  },
+  "excludedReferences": [
+    {
+      "url": "https://www.farmacia502.com/shop/tamivir-suspension-oral-en-polvo-60mgmcon-diluyente-7926",
+      "reason": "Foreign Tamivir 6 mg/mL, 60 mL, Medpharma; not local Tamavir."
+    },
+    {
+      "url": "https://www.darooha.com/brands/tamavir-75-mg",
+      "reason": "75 mg capsule, not suspension."
+    }
+  ],
+  "decision": "Keep existing explicitly non-photographic dosage-form fallback; no invented branded carton. Concentration and preparation require physical package and pharmacist verification.",
+  "photoApproved": false,
+  "labelVerified": false,
+  "clinicalApproved": false,
+  "reconstructedPackshot": false
+}

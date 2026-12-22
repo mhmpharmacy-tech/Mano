@@ -1,0 +1,45 @@
+{
+  "stage": "V103",
+  "archive": "MANO-V103-identity-corrections.zip",
+  "archiveSha256": "1921d26551d6e0bc27869520d9983c67a4d7e3a3aad3ba01962b02e66d540b4c",
+  "entries": [
+    {
+      "productKey": "base:irox-nappy-cream-20",
+      "sha256": "eda544179986e9e9515bc47ef18ea87e0b16c0bf465619bac1aabbe13b90aafd",
+      "pack": "90 گرم",
+      "sourceStatus": "manufacturer_reference",
+      "sourceReferences": [
+        "https://iroxcare.com/product/کرم-پیش-محافظ-پای-کودک/"
+      ],
+      "decision": "تصویر جعبه و تیوپ Pre Nappy Cream 20% Zinc، وزن 90 g؛ منبع رسمی سازنده SKU 0504011 همین نسخه را تأیید می‌کند. نسخه سبز 10% جداست. مقدار و وزن گزارش‌شده؛ برچسب کامل، IRC، تأیید بالینی و مجوز انتشار عکس همچنان تأیید نشده."
+    },
+    {
+      "productKey": "base:irox-baby-body-lotion",
+      "sha256": "274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50",
+      "pack": "100 گرم",
+      "sourceStatus": "retail_reference",
+      "sourceReferences": [
+        "https://www.davacenter.com/product/irox-baby-body-lotion-100g/",
+        "https://www.ramin24.com/products/83076"
+      ],
+      "decision": "روی تیوپ آرشیوی 100 g ±5% خواناست؛ منابع بازار نسخه 100 گرم را تأیید می‌کنند. گزارش 100 میلی‌لیتر برای نسخه دیگر یا خطای واحد است و در این رکورد استفاده نمی‌شود. ترکیبات اولیه و برچسب کامل همچنان نیازمند بررسی."
+    },
+    {
+      "productKey": "base:firooz-baby-moisturizing-cream",
+      "sha256": "a034c2d28e65df95174da7f0736eaa204807dc3a3edc71c1cf98789f5346947b",
+      "pack": "75 گرم",
+      "sourceStatus": "retail_reference",
+      "sourceReferences": [
+        "https://golshidpharmacy.com/product/کرم-مرطوب-کننده-بدن-فیروز-مناسب-پوست-های-حساس/",
+        "https://sabads.com/product/firooz-moisturizing-face-body/"
+      ],
+      "decision": "روی تیوپ واقعی آرشیوی عبارت 75 گرم و کرم صورت و بدن با دانه‌های رنگی خواناست. منابع مستقل بازار همین وزن را گزارش می‌کنند؛ گزارش 75 میلی‌لیتر به این بسته تعمیم داده نمی‌شود. برچسب کامل، IRC، تأیید بالینی و انتشار عکس همچنان تأیید نشده."
+    }
+  ],
+  "scope": "Original archived images; no edits to labels. Resolve only exact package variant/unit conflicts. Remaining full-label, clinical and publication approvals are false.",
+  "remainingHeld": 112,
+  "missing": 78,
+  "clinicalApproved": 0,
+  "productionApproved": 0,
+  "archiveBytesTransferredToRepository": false
+}

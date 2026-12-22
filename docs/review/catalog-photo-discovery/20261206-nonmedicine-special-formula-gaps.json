@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "mode": "targeted_unverified_image_sources",
+  "reviewedOn": "2026-12-06",
+  "scope": "formula only; no medication changes",
+  "rows": [
+    {
+      "productKey": "base:nan-al110",
+      "pages": [
+        "https://rotbe1.ir/shop/شیر-خشک-نان-آ-ال-110-نستله-400-گرم/product_11434614"
+      ],
+      "identityCheck": "AL 110 400 g; independent of Expertpro LF",
+      "scope": "missing_source",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:aptamil-pepti-2",
+      "pages": [
+        "https://payadaroo.com/product/شیر-خشک-آپتامیل-پپتی-2/"
+      ],
+      "identityCheck": "Pepti 2 only, not Pepti Junior; indexed link inaccessible in search browser, acquisition unverified",
+      "scope": "missing_source",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:pre-aptamil-400",
+      "pages": [
+        "https://payadaroo.com/product/شیر-خشک-آپتامیل-پره/"
+      ],
+      "identityCheck": "Pre Aptamil 400 g, not PDF or German PRE stage",
+      "scope": "missing_source",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:bebelac-ha-400",
+      "pages": [
+        "https://daroohome.com/p/شیر-خشک-ببلاک-اچ-آ-میلوپا/"
+      ],
+      "identityCheck": "HA 400 g; confirm age stage before approval",
+      "scope": "missing_source",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:aptamil-ha1-400",
+      "pages": [
+        "https://daroohome.com/p/شیر-خشک-آپتامیل-اچ-آ-نوتریشیا/",
+        "https://payadaroo.com/product/شیر-خشک-آپتامیل-اچ-آ-1/"
+      ],
+      "identityCheck": "HA 1, 400 g; not HA2",
+      "scope": "missing_source",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:nan-expertpro-lf",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-نان-اکسپرت-پرو-ال-اف-فاقد-لاکتو/"
+      ],
+      "identityCheck": "Expertpro LF, separate from AL110",
+      "scope": "missing_source",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:nan-ar-iran-370",
+      "pages": [
+        "https://www.nestle.ir/fa/brands/nan-ar"
+      ],
+      "identityCheck": "Iran AR 370 g; not 400 g variant",
+      "scope": "missing_source",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:nan-ha-2",
+      "pages": [
+        "https://www.nestle.ir/fa/brands/nan-ha2"
+      ],
+      "identityCheck": "HA2 400 g; do not infer treatment suitability for cow milk protein allergy",
+      "scope": "missing_source",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:nan-comfort",
+      "pages": [
+        "https://www.nestle.ir/fa/brands/nan-comfort"
+      ],
+      "identityCheck": "Iran 400 g; distinct from AR and LF",
+      "scope": "missing_source",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:bebelac-comfort",
+      "pages": [
+        "https://daroohome.com/p/شیر-خشک-ببلاک-کامفورت-میلوپا/"
+      ],
+      "identityCheck": "Comfort 400 g; previous failed sources excluded",
+      "scope": "missing_source",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "holds": [
+    {
+      "keys": [
+        "family:similac-total-comfort-1-400",
+        "family:similac-total-comfort-2-400"
+      ],
+      "reason": "Previous 360 g package mismatch; no substitution"
+    },
+    {
+      "key": "family:alfamino-400-recall-review",
+      "reason": "Keep existing recall-review gate; no current batch or recall clearance inferred"
+    },
+    {
+      "key": "family:pre-nan-400",
+      "reason": "Prior manufacturer and retailer sources already attempted; no redundant run"
+    }
+  ],
+  "limitations": "Product pages, not approved image bytes. Some indexed product links inaccessible in web browser. All candidates require exact label and reuse review; no clinical or runtime approval."
+}

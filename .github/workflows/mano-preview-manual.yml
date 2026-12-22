@@ -1,0 +1,13 @@
+name: MANO internal preview manual verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-selected-ref:
+    # The reusable workflow checks out the ref selected when this workflow runs.
+    # A historical pinned SHA must never stand in for validation of current code.
+    uses: ./.github/workflows/manokid-aistudio-web.yml

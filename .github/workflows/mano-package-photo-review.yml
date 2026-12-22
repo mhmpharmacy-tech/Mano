@@ -1,0 +1,163 @@
+name: MANO shared photo library and review
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main, fix/release-build-recovery-20261202]
+    paths:
+      - 'scripts/photo-review/**'
+      - 'docs/review/packshots/**'
+      - 'docs/product-photo-review.json'
+      - 'scripts/*photo*'
+      - 'src/data/catalog-review/**'
+      - 'src/data/clinical-rules/**'
+      - 'src/components/**'
+      - 'src/domain/**'
+      - 'tests/catalog-photo-review.mjs'
+      - 'tests/iran-packshots.mjs'
+      - 'tests/fixtures/photo-review*'
+      - 'app/**'
+      - 'vite.config.ts'
+      - 'scripts/iran-packshot-review.ts'
+      - 'scripts/iran-visual-review.ts'
+      - '.github/workflows/mano-package-photo-review.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/photo-review/**'
+      - 'docs/review/packshots/**'
+      - 'docs/product-photo-review.json'
+      - 'scripts/*photo*'
+      - 'src/data/catalog-review/**'
+      - 'src/data/clinical-rules/**'
+      - 'src/components/**'
+      - 'src/domain/**'
+      - 'tests/catalog-photo-review.mjs'
+      - 'tests/iran-packshots.mjs'
+      - 'tests/fixtures/photo-review*'
+      - 'app/**'
+      - 'vite.config.ts'
+      - 'scripts/iran-packshot-review.ts'
+      - 'scripts/iran-visual-review.ts'
+      - '.github/workflows/mano-package-photo-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shared-library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate actual persistent photo library and identity rules
+        run: |
+          python3 scripts/test-family-photo-library.py
+          python3 scripts/verify-family-photo-library.py
+          python3 -m pip install Pillow==12.1.1
+          python3 scripts/photo-review/verify-accepted-iran-library.py
+          python3 scripts/photo-review/iran_references.py
+          python3 scripts/photo-review/test_iran_references.py
+          python3 scripts/photo-review/test_family_packshot_coverage.py
+          python3 scripts/photo-review/test_offline_iran_packshot_import.py
+          python3 scripts/photo-review/test_recover_review_archive.py
+          python3 scripts/photo-review/test_selected_private_review.py
+          python3 scripts/photo-review/test_selected_private_overlay.py
+          python3 scripts/photo-review/test_v16_display_archive.py
+          python3 scripts/photo-review/test_nan_reconstruction_import.py
+          python3 scripts/photo-review/verify-preserved-packshots-20261206.py
+          python3 scripts/photo-review/preserve-three-packshots-20261206.py --verify
+          python3 scripts/photo-review/preserve-thymex-plus-20261206.py --verify
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Validate central asset registry against real Web and Android binaries
+        run: |
+          npm run validate:assets
+          node --test --test-name-pattern="central-asset-registry" tests/pharmacotherapyAndRegistry.test.mjs
+      - name: Build web with persistent source assets
+        env:
+          VITE_MANO_CATALOG_REVIEW: 'true'
+        run: npm run build
+      - name: Verify actual photo bytes in web build
+        run: |
+          python3 - <<'PY'
+          import base64,hashlib,json,re
+          from pathlib import Path
+          root=Path('src/data/catalog-review')
+          files=list(Path('dist').rglob('*'))
+          hashes={hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.is_file() and p.suffix=='.webp'}
+          for p in files:
+              if p.is_file() and p.suffix in {'.js','.html','.css'}:
+                  for encoded in re.findall(r'data:image/webp;base64,([A-Za-z0-9+/=]+)',p.read_text(encoding='utf8')):
+                      hashes.add(hashlib.sha256(base64.b64decode(encoded)).hexdigest())
+          manifests=(('family-photo-library.json','entries'),('photo-approvals.json','approved'),
+                     ('photo-candidates.json','candidates'),('family-photo-candidates.json','candidates'),('family-reference-photos.json','entries'))
+          for name,field in manifests:
+              entries=json.loads((root/name).read_text())[field]
+              missing=[r['id'] for r in entries if r['sha256'] not in hashes]
+              if missing: raise SystemExit('Missing images in web build '+name+': '+', '.join(missing))
+              print(name,':',len(entries),'actual registered assets present in web build')
+          if not json.loads((root/'family-photo-library.json').read_text())['entries']:
+              print('COVERAGE: no verified family packshots; no product image has been approved by this check.')
+          PY
+      - name: Verify all review reference image bytes in web build
+        run: python3 scripts/photo-review/verify-web-photo-bundle.py review
+
+  persistent-iran-ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox
+      - name: Decode and verify the actual committed images without optional archives
+        run: node tests/iran-packshots.mjs
+
+  synthetic-review-ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - name: Stage explicitly marked synthetic fixtures (never uploaded)
+        run: python scripts/photo-review/stage-synthetic-fixtures.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Verify regular web build excludes review-only images
+        env:
+          VITE_MANO_CATALOG_REVIEW: 'false'
+        run: |
+          npm run build
+          python3 scripts/photo-review/verify-web-photo-bundle.py production --require-fixtures
+      - name: Verify fixture registries and build review UI
+        env:
+          VITE_MANO_CATALOG_REVIEW: 'true'
+        run: |
+          npm run check
+          npm run build
+          python3 scripts/photo-review/verify-web-photo-bundle.py review --require-fixtures
+      - run: npx playwright install --with-deps chromium firefox
+      - name: Exercise candidate labels, review, representative grouping and schematic fallback
+        run: node tests/catalog-photo-review.mjs
+      # Synthetic fixtures and build outputs are never uploaded, committed or deployed.

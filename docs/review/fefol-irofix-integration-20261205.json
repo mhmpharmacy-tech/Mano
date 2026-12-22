@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "baseCommit": "19116f09b4f43673d88d239beab504dbbaad732e",
+  "integratedPullRequests": [106, 107, 108],
+  "fefol": {
+    "productKey": "family:fefol-kids-immunity-120",
+    "page": "https://ofoghdarou.com/supplements/fefol/fefolkids-immunity-syrup/",
+    "image": "https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp",
+    "archiveSha256": "1a34e570a2c45c0be442fdd5a3924ce1b4ec0eb4f6647df38666cfe24a1e075d",
+    "originalSha256": "a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c",
+    "originalBytes": 136484,
+    "dimensions": [1090, 1438],
+    "independentlyRechecked": "Archive and original hashes match the recorded acquisition. The original strawberry 120 mL rendering was visually inspected, including its Persian storage panel.",
+    "storage": "Below 25 C before opening; protect from heat, light and freezing. Refrigerate after opening; maximum 30 days. Numerical refrigerator range is not stated.",
+    "pageTable": {
+      "basisMl": 5,
+      "elementalIronMg": 15,
+      "zincMg": 3.5,
+      "pageFlavour": "unflavoured",
+      "imageFlavour": "strawberry"
+    },
+    "boundary": "The table is accessible again, but the flavour mismatch and prior iron-free report remain unresolved. Do not promote these quantities to the matched Iranian pack or copy strawberry storage to drops or other flavours."
+  },
+  "irofix": {
+    "sources": [
+      "https://www.dayonixpharma.com/irofix-drops/",
+      "https://dayonixpharma.com/irofix-syrup/"
+    ],
+    "independentlyRechecked": "Both official nutritional tables were retrieved on 2026-12-05. Drops: iron 7 mg and D3 2.5 mcg per 1 mL. Syrup: iron 20 mg, B6 3 mg and B12 2.5 mcg per 5 mL.",
+    "formulationTerminology": "The manufacturer uses microencapsulated. The market description liposomal is not established as equivalent and remains subject to pack matching.",
+    "storageBoundary": "Standard drops: manufacturer specifies refrigeration and use within 30 days after opening. Syrup after-opening instructions remain unresolved; do not transfer the drops instructions or apply them to Forte."
+  },
+  "outcome": {
+    "canonicalStrengthsChanged": false,
+    "identityConflictResolved": false,
+    "physicalLabelVerified": false,
+    "clinicalApproved": false,
+    "doseCalculationActivated": false,
+    "photoImported": false,
+    "deploymentPerformed": false
+  }
+}

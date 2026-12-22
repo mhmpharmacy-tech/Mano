@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "mode": "pharmacist_evidence_review",
+  "defaultProfileStatus": "REVIEW_ONLY",
+  "absentFieldStatus": "NEEDS_REVIEW",
+  "fields": [
+    {
+      "key": "identity",
+      "labelFa": "نام ژنریک و فارسی"
+    },
+    {
+      "key": "drugClass",
+      "labelFa": "رده دارویی"
+    },
+    {
+      "key": "mechanism",
+      "labelFa": "مکانیسم اثر"
+    },
+    {
+      "key": "approvedIndications",
+      "labelFa": "اندیکاسیون‌های مجاز در حوزه مرجع"
+    },
+    {
+      "key": "offLabelEvidence",
+      "labelFa": "کاربرد خارج از برچسب و سطح شواهد"
+    },
+    {
+      "key": "iranFormsStrengths",
+      "labelFa": "شکل و غلظت تأییدشده در ایران"
+    },
+    {
+      "key": "indicationDosing",
+      "labelFa": "دوز اطفال برای اندیکاسیون مشخص"
+    },
+    {
+      "key": "ageWeightDosing",
+      "labelFa": "دوز وابسته به سن و وزن"
+    },
+    {
+      "key": "doseLimits",
+      "labelFa": "حداکثر دوز هر نوبت و روزانه"
+    },
+    {
+      "key": "intervalDuration",
+      "labelFa": "فاصله نوبت‌ها و مدت درمان"
+    },
+    {
+      "key": "minimumAgeWeight",
+      "labelFa": "حداقل سن و وزن"
+    },
+    {
+      "key": "contraindications",
+      "labelFa": "موارد منع مصرف مطلق و نسبی"
+    },
+    {
+      "key": "warnings",
+      "labelFa": "هشدارها و هشدار جعبه‌ای"
+    },
+    {
+      "key": "adverseEffects",
+      "labelFa": "عوارض شایع و جدی"
+    },
+    {
+      "key": "interactions",
+      "labelFa": "تداخلات و شدت آن‌ها"
+    },
+    {
+      "key": "renal",
+      "labelFa": "تنظیم دوز در اختلال کلیه"
+    },
+    {
+      "key": "hepatic",
+      "labelFa": "تنظیم دوز در اختلال کبد"
+    },
+    {
+      "key": "onset",
+      "labelFa": "زمان شروع اثر"
+    },
+    {
+      "key": "halfLife",
+      "labelFa": "نیمه‌عمر"
+    },
+    {
+      "key": "administrationFood",
+      "labelFa": "نحوه مصرف و ارتباط با غذا"
+    },
+    {
+      "key": "reconstitution",
+      "labelFa": "بازسازی فرآورده"
+    },
+    {
+      "key": "storage",
+      "labelFa": "نگهداری"
+    },
+    {
+      "key": "monitoring",
+      "labelFa": "پایش"
+    },
+    {
+      "key": "counseling",
+      "labelFa": "مشاوره داروساز"
+    },
+    {
+      "key": "referral",
+      "labelFa": "علائم خطر و ارجاع"
+    },
+    {
+      "key": "provenance",
+      "labelFa": "منابع و وضعیت اعتبارسنجی"
+    }
+  ]
+}

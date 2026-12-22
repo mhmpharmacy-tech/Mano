@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "scope": "Owner-approved generated gallery recognition reference; not verified package label",
+  "entries": [
+    {
+      "productKey": "family:thymex-irandarouk",
+      "file": "thymex-140.webp",
+      "sha256": "7adb895772969b8c7143136f83f90fcc7dfd63c06cd3c7d306c83018e0d63b5c",
+      "gitBlob": "504b15198052fced460293aa25c99a4add42e14c",
+      "bytes": 56220,
+      "width": 680,
+      "height": 850,
+      "visualKind": "reference_reconstruction",
+      "sourcePage": "https://asamdaroo.com/product/iran-darouk-thymex-140-ml/",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "limitation": "بازسازی تصویری بسته با تأیید مالک؛ نوشته‌ها، حجم و مشخصات بالینی از روی تصویر تأیید نشده‌اند. فقط برای شناخت محصول در گالری مستقل؛ نه تعیین دوز یا جایگزینی."
+    }
+  ]
+}

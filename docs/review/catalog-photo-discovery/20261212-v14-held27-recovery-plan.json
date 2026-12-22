@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "mode": "encrypted_private_candidate_recovery_only",
+  "reviewedGroups": 27,
+  "photoApproved": false,
+  "labelVerified": false,
+  "clinicalApproved": false,
+  "runtimeImported": false,
+  "productionDisplayAllowed": false,
+  "rows": [
+    {
+      "reviewNumber": 1,
+      "productKey": "family:dayonix-irofix-drops-30",
+      "urls": [
+        "https://sabads.com/product/dayonix-pharma-irofix-drops-30ml/"
+      ],
+      "identityRequirements": "30 mL regular, not Forte",
+      "nextAction": "New alternate source or untried gallery panel; review exact product, package, watermark and current holds before any selection"
+    },
+    {
+      "reviewNumber": 2,
+      "productKey": "family:dayonix-irofix-forte-drops-30",
+      "urls": [],
+      "identityRequirements": "Forte only; first URL regular, excluded below; formula conflict remains",
+      "nextAction": "Full exact Iranian Forte composition panel needed; clean front already acquired"
+    },
+    {
+      "reviewNumber": 3,
+      "productKey": "family:dayonix-irofix-syrup-150",
+      "urls": [
+        "https://sabads.com/product/dayonix-pharma-irofix-syrup-150ml/",
+        "https://drugkade.com/product/شربت-آیروفیکس-150ml/"
+      ],
+      "identityRequirements": "150 mL syrup; Phoenix vs Dayonix license must be verified",
+      "nextAction": "New alternate source or untried gallery panel; review exact product, package, watermark and current holds before any selection"
+    },
+    {
+      "reviewNumber": 6,
+      "productKey": "family:peliom-plus-behshad-120",
+      "urls": [
+        "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/"
+      ],
+      "identityRequirements": "120 mL Plus; extract basis unresolved",
+      "nextAction": "New alternate source or untried gallery panel; review exact product, package, watermark and current holds before any selection"
+    },
+    {
+      "reviewNumber": 8,
+      "productKey": "family:thymex-irandarouk",
+      "urls": [
+        "https://baladdaroo.com/product/iran-darouk-thymex-syrup/"
+      ],
+      "identityRequirements": "120 and 140 mL listings conflict; preserve separate evidence",
+      "nextAction": "New alternate source or untried gallery panel; review exact product, package, watermark and current holds before any selection"
+    },
+    {
+      "reviewNumber": 9,
+      "productKey": "family:thymex-plus-irandarouk-140",
+      "urls": [
+        "https://mer30daru.com/product/499439/iran-darouk-thymex-plus-syrup/",
+        "https://digionlinepharmacy.com/product/thymex-plus/"
+      ],
+      "identityRequirements": "140 mL Plus, not 120 mL",
+      "nextAction": "New alternate source or untried gallery panel; review exact product, package, watermark and current holds before any selection"
+    },
+    {
+      "reviewNumber": 10,
+      "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "urls": [
+        "https://asamdaroo.com/product/vitabiotics-feroglobin-b12-200-ml/",
+        "https://ebneyamin.ir/Store/vitabiotics-feroglobin-b۱۲-۲۰۰-ml/"
+      ],
+      "identityRequirements": "Iran 200 mL B12; UK formulation not equivalent",
+      "nextAction": "New alternate source or untried gallery panel; review exact product, package, watermark and current holds before any selection"
+    },
+    {
+      "reviewNumber": 11,
+      "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "urls": [
+        "https://darunex.com/product/ferroglobin-plus-vitabiotics-syrup/",
+        "https://ebneyamin.ir/Store/شربت-فروگلوبین-پلاس-ویتابیوتیکس/"
+      ],
+      "identityRequirements": "Iran Plus 200 mL, clinical hold",
+      "nextAction": "New alternate source or untried gallery panel; review exact product, package, watermark and current holds before any selection"
+    },
+    {
+      "reviewNumber": 12,
+      "productKey": "family:chymublock-kimazi-10",
+      "urls": [
+        "https://daroosanj.com/drug/esomeprazole-granule/kimoblak"
+      ],
+      "identityRequirements": "Official joint artwork, 10 mg 28 sachets; retain joint evidence, not an individual product image",
+      "nextAction": "New alternate source or untried gallery panel; review exact product, package, watermark and current holds before any selection"
+    },
+    {
+      "reviewNumber": 13,
+      "productKey": "family:chymublock-kimazi-5",
+      "urls": [],
+      "identityRequirements": "Official joint artwork, 5 mg 28 sachets; retain joint evidence, not an individual product image",
+      "nextAction": "Separate 5 mg package image required; joint artwork does not meet resolution"
+    },
+    {
+      "reviewNumber": 14,
+      "productKey": "base:abidi-ferro-fort-children",
+      "urls": [
+        "https://asamdaroo.com/product/abidi-ferro-fort-liposomal-iron-drop-30-ml/"
+      ],
+      "identityRequirements": "Quarantine remains; require independent readable package",
+      "nextAction": "New alternate source or untried gallery panel; review exact product, package, watermark and current holds before any selection"
+    },
+    {
+      "reviewNumber": 15,
+      "productKey": "base:eurhovital-kinder-multivitamin",
+      "urls": [
+        "https://begoosib.com/product/eurho-vital-new-kinder-multivitaminsaft/",
+        "https://www.davacenter.com/product/eurho-vital-kinder-multivitaminsaft-200/"
+      ],
+      "identityRequirements": "200 mL exact Iran vitamin count; identity conflict remains",
+      "nextAction": "New alternate source or untried gallery panel; review exact product, package, watermark and current holds before any selection"
+    },
+    {
+      "reviewNumber": 16,
+      "productKey": "base:intrapharm-fefol-kids",
+      "urls": [],
+      "identityRequirements": "Separate strengths 7 and 14 mg; no generic mapping",
+      "nextAction": "Require distinct 7/14 mg exact-member identities; generic record cannot accept either"
+    },
+    {
+      "reviewNumber": 18,
+      "productKey": "base:kharazmi-calcicare",
+      "urls": [],
+      "identityRequirements": "Duplicate-group identity resolution; do not download another image or assign exact-member file to generic record",
+      "nextAction": "Mapping hold; no duplicate acquisition"
+    },
+    {
+      "reviewNumber": 19,
+      "productKey": "base:nan-ha-1",
+      "urls": [
+        "https://payadaroo.com/product/شیر-خشک-نان-اچ-آ-1/"
+      ],
+      "identityRequirements": "Official Iranian 400 g HA1 artwork; not HA2; capture type unverified",
+      "nextAction": "New alternate source or untried gallery panel; review exact product, package, watermark and current holds before any selection"
+    },
+    {
+      "reviewNumber": 20,
+      "productKey": "base:sanostol-omega3",
+      "urls": [
+        "https://daroomaroo.com/product/شربت-سانستول-امگا-3-155-میلی-لیتر-sanostol-omega-3-syrup-155-ml/",
+        "https://ebneyamin.ir/Store/sanostol-omega-۳-syrup-۱۵۵-ml/"
+      ],
+      "identityRequirements": "155 mL; label conflict remains",
+      "nextAction": "New alternate source or untried gallery panel; review exact product, package, watermark and current holds before any selection"
+    },
+    {
+      "reviewNumber": 21,
+      "productKey": "base:vitabiotics-osteocare",
+      "urls": [
+        "https://digionlinepharmacy.com/product/osteocare-200-ml/"
+      ],
+      "identityRequirements": "Iran 200 mL; UK vs Iran calcium basis remains",
+      "nextAction": "New alternate source or untried gallery panel; review exact product, package, watermark and current holds before any selection"
+    },
+    {
+      "reviewNumber": 22,
+      "productKey": "family:aptakid-pronutra-3plus-400",
+      "urls": [],
+      "identityRequirements": "3+ 400 g only; 2+ listing not interchangeable",
+      "nextAction": "Exact 3+ label visible; current listing conflict with 2+ not resolved"
+    },
+    {
+      "reviewNumber": 23,
+      "productKey": "family:arta-baby-synbiotic-30",
+      "urls": [],
+      "identityRequirements": "Exact sachets; rejected image and strain/age conflict remain",
+      "nextAction": "Owner rejection and strain/age conflict; manufacturer clarification required"
+    },
+    {
+      "reviewNumber": 24,
+      "productKey": "family:mahbaflu-75",
+      "urls": [],
+      "identityRequirements": "Original 75 mg 10 capsules; not reconstruction or 30/45 mg",
+      "nextAction": "Independent original 75 mg 10-capsule pack needed; prior HTTP 404"
+    },
+    {
+      "reviewNumber": 28,
+      "productKey": "family:cerelac-nutribiscuit",
+      "urls": [
+        "https://www.davacenter.com/product/سرلاک-نوتری-بیسکوییت-گندمی-نستله-80-گرم/"
+      ],
+      "identityRequirements": "80 g package only; promotional banner not a packshot",
+      "nextAction": "New alternate source or untried gallery panel; review exact product, package, watermark and current holds before any selection"
+    },
+    {
+      "reviewNumber": 31,
+      "productKey": "family:metromax-tehranchemie",
+      "urls": [
+        "https://daroosanj.com/drug/metronidazole/metromax-5ml"
+      ],
+      "identityRequirements": "125 mg/5 mL 120 mL oral suspension only; not vaginal or tablets",
+      "nextAction": "New alternate source or untried gallery panel; review exact product, package, watermark and current holds before any selection"
+    },
+    {
+      "reviewNumber": 33,
+      "productKey": "family:pediabest-iron",
+      "urls": [
+        "https://sabads.com/product/pedia-best-iron-drop-30-ml/"
+      ],
+      "identityRequirements": "Active quarantine; independent composition and size must match",
+      "nextAction": "New alternate source or untried gallery panel; review exact product, package, watermark and current holds before any selection"
+    },
+    {
+      "reviewNumber": 34,
+      "productKey": "family:salbutamol-jaber-mdi-200",
+      "urls": [],
+      "identityRequirements": "100 microgram/dose, 200 doses, Jaber; no reconstruction",
+      "nextAction": "Independent original Jaber 100 mcg/dose 200-dose pack needed; prior HTTP 404"
+    },
+    {
+      "reviewNumber": 42,
+      "productKey": "base:aptamil-pepti-1",
+      "urls": [],
+      "identityRequirements": "400 g original Iranian; Pepti Syneo not assumed equivalent",
+      "nextAction": "Independent Iranian Pepti 1 not Pepti Syneo; previous page watermark"
+    },
+    {
+      "reviewNumber": 44,
+      "productKey": "base:biogaia-drops",
+      "urls": [],
+      "identityRequirements": "Iranian Protectis baby 5 mL; no tube or D3 variant",
+      "nextAction": "Iran bottle 5 mL, not tube or D3 variant; no verified new source"
+    },
+    {
+      "reviewNumber": 46,
+      "productKey": "family:bsk-kid3-fort-15",
+      "urls": [],
+      "identityRequirements": "1200 vs 12000 IU/mL conflict unresolved; no dose approval",
+      "nextAction": "Official label/leaflet confirmation for tenfold concentration conflict; do not calculate dose"
+    }
+  ],
+  "priorCandidateHashes": [
+    "040b12dd8e8b5620b2f1160da0a52990cbc2711a2149ac4243fe58e7e397dc5d",
+    "ad97b6076eb822bf1801c0b18d002220c440049dd723695f2e2ee695672b31ac",
+    "76093ce952a00217a07cbeb0ef7dc0296135afa3130a48e32d6eca32d90affb6",
+    "51b82257953d4e6eb6a4d98b761e54810397105977e944855813dc8f39ff6ecc",
+    "5e520ceda019f4e205b319fbed3f9e7f0d1ff839f065a28d470614c35eda0e2c",
+    "ce70c3a0fcea20236293c1abf7e8e780ff90d10a0893074ebeaafc4f2179c662",
+    "bb8d658debdd4aadf0d70d133dda56cd63442fe4a8b9ac8de2ec0e8ffaeffd7e",
+    "36c1f8f05b5919b0b68d5cdaff6b5b14bf96022ec4f89142b1b00b7ae0904ab2",
+    "2b1264c0d4913eb8475f156630215cdf32aec1fab54d950ea1ba2e45cc118542",
+    "22d7eb5356b19abf0444aef47d81fd63d780a243a8bccdc1fe02553c5ad96c06",
+    "4b96aaa1f00d15dab22e86d49aa9cbe2421a820be040128e291fcee832dd886e",
+    "937fa9382f6d7af9876721570b57a35348f6b4cf6b0902b30e7e1890c3b9e169",
+    "5b98c017b537dc331f72d05712318f528a5930864b995dcc1c8863ffd90f8796",
+    "b5785bab0854758122a4c0fb3783a629e75b2a2004a542f949d3fcec7e1b0cb0",
+    "5654957dd10ea1e3dce6a92943c68d329f608e3dffbb0128cbda0d93c880808e",
+    "8d0695361926c91f3b79c8bbc35545688ad409668df6c6594f7287512286700d",
+    "02c8431ba25b710c24ad96f416f3c088c86743a1197f2e0a266c178dccde468a",
+    "7618a40751c8bb7c173ccf6865363a7337bab6ffc60e1bc75fec3cd7d0c974a4",
+    "24c072116ded6837d4f2739309d845bc25dd605b199da5a4c0a6258604014462",
+    "fce719898873dbbf0af5d2994ede01e6cb26277d7af0d06d059bfcd333a538dd",
+    "c77cdbcd27f472416560bcf957ea1af4f1dcc77dccccb7a74a4953e64515b9a1"
+  ]
+}

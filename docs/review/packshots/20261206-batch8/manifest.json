@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "mode": "historical_review_only",
+  "entries": [
+    {
+      "productKey": "family:peliom-behshad",
+      "file": "peliom-behshad.jpg",
+      "sourceImageUrl": "https://www.jahaneshimi.com/wp-content/uploads/2022/05/%D8%AA%D8%AF%D8%A7%D8%AE%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C-%D8%B4%D8%B1%D8%A8%D8%AA-%D9%BE%D9%84%DB%8C%D9%88%D9%85.jpg",
+      "artifactId": 15977335425,
+      "archiveSha256": "b4462272be9b09bb39feaf8eec8ac04ac9711e3f125a79f73f4c246820d83fa2",
+      "sha256": "a88955b1905678f2a48d4939220ba95f9c91e145df24416a243c6dbff7b6ffd5",
+      "bytes": 32391,
+      "width": 800,
+      "height": 800,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "currentPackVerified": false,
+      "limitation": "Historical 2022 retailer/editorial evidence only, unmodified bytes; current pack and reuse rights not independently confirmed."
+    },
+    {
+      "productKey": "family:dayonix-irofix-forte-drops-30",
+      "file": "dayonix-irofix-forte-drops-30.jpg",
+      "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2022/07/Mer30daru-%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3.jpg",
+      "artifactId": 15977335425,
+      "archiveSha256": "b4462272be9b09bb39feaf8eec8ac04ac9711e3f125a79f73f4c246820d83fa2",
+      "sha256": "0a054d067562f31f94c4901dd3df70d577e8efbc3f747d076d9b132059856344",
+      "bytes": 86072,
+      "width": 555,
+      "height": 700,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "currentPackVerified": false,
+      "limitation": "Historical 2022 retailer/editorial evidence only, unmodified bytes; current pack and reuse rights not independently confirmed."
+    }
+  ]
+}

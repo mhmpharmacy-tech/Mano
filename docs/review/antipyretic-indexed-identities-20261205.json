@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "mode": "identity_evidence_review_only",
+  "reviewDate": "2026-12-05",
+  "policy": "Indexed secondary registry reports previously documented in PR 130 comment 7440059106. Direct page retrieval failed; not proof of current authorization or physical carton. Manufacturer fields not inferred from holder, name, or other registry record.",
+  "priorEvidence": "https://github.com/mhmpharmacy-tech/Mano/pull/130#issuecomment-7440059106",
+  "items": [
+    {
+      "productKey": "family:minophen-minoo",
+      "source": "https://pillix.ir/medicine/med-s020",
+      "sourceType": "indexed secondary registry mirror",
+      "directPageRetrieved": false,
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "محلول خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": "داروئی ارایشی وبهداشتی مینو",
+        "authorizationHolder": "داروئی ارایشی وبهداشتی مینو"
+      },
+      "reportedLicenseExpiryPersian": "1405/12/10",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    },
+    {
+      "productKey": "family:acetaminophen-emad",
+      "source": "https://pillix.ir/medicine/med-c8kf",
+      "sourceType": "indexed secondary registry mirror",
+      "directPageRetrieved": false,
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "عماد درمان پارس",
+        "authorizationHolder": "عماد درمان پارس"
+      },
+      "reportedLicenseExpiryPersian": "1404/08/03",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    },
+    {
+      "productKey": "family:acetaminophen-shafa",
+      "source": "https://pillix.ir/medicine/med-bawh",
+      "sourceType": "indexed secondary registry mirror",
+      "directPageRetrieved": false,
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "محلول خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": "لابراتوار داروسازی و بهداشتی شفا"
+      },
+      "reportedLicenseExpiryPersian": null,
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    },
+    {
+      "productKey": "family:acetaminophen-soha",
+      "source": "https://pillix.ir/medicine/med-quu7",
+      "sourceType": "indexed secondary registry mirror",
+      "directPageRetrieved": false,
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": "دارو سازی سها"
+      },
+      "reportedLicenseExpiryPersian": null,
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    },
+    {
+      "productKey": "family:acetaminophen-kharazmi-susp",
+      "source": "https://pillix.ir/medicine/med-o6o5",
+      "sourceType": "indexed secondary registry mirror",
+      "directPageRetrieved": false,
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": "داروسازی خوارزمی"
+      },
+      "reportedLicenseExpiryPersian": null,
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    },
+    {
+      "productKey": "family:ibuprofen-kharazmi",
+      "source": "https://pillix.ir/medicine/med-amd6",
+      "sourceType": "indexed secondary registry mirror",
+      "directPageRetrieved": false,
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": "داروسازی خوارزمی"
+      },
+      "reportedLicenseExpiryPersian": null,
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    },
+    {
+      "productKey": "family:ibuprofen-daroupakhsh",
+      "source": "https://pillix.ir/medicine/med-rvda",
+      "sourceType": "indexed secondary registry mirror",
+      "directPageRetrieved": false,
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": "کارخانجات دارو پخش"
+      },
+      "reportedLicenseExpiryPersian": null,
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    }
+  ],
+  "unresolved": [
+    {
+      "productKey": "family:adwikid-alhavi",
+      "source": "https://pillix.ir/medicine/med-94u6",
+      "alternativeSource": "https://pillix.ir/medicine/med-26gn",
+      "status": "alternate_record_requires_reconciliation"
+    },
+    {
+      "productKey": "family:acetaminophen-soha",
+      "source": "https://pillix.ir/medicine/med-quu7",
+      "alternativeSource": "https://pillix.ir/medicine/med-r1ha",
+      "status": "alternate_record_not_transferred"
+    }
+  ]
+}

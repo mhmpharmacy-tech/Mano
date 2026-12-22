@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "scope": "Owner-approved private exact reference archive; not runtime or label approval.",
+  "approvalDate": "2026-12-15",
+  "entries": [
+    {
+      "productKey": "base:aptamil-pepti-2",
+      "file": "01-aptamil-pepti-2.jpg",
+      "sha256": "299adb761ac1ae038d7351bb4b9f66a0764820a70cff1638209a81bd6386d391",
+      "bytes": 52108,
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "publicDisplayAllowed": false,
+      "clinicalApprovalGranted": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publicationRightsVerified": false,
+      "reason": "Retailer watermark; retain current runtime reconstruction."
+    },
+    {
+      "productKey": "family:pre-aptamil-400",
+      "file": "02-pre-aptamil-400.jpg",
+      "sha256": "0b36f3b06ba7c0df7a731bc59a2063a09891570597e8454593829e4dc1837001",
+      "bytes": 38689,
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "publicDisplayAllowed": false,
+      "clinicalApprovalGranted": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publicationRightsVerified": false,
+      "reason": "Retailer watermark; retain current runtime reconstruction."
+    },
+    {
+      "productKey": "base:biogaia-drops",
+      "file": "03-biogaia-drops.png",
+      "sha256": "1582bca591d2edac8b28b343ea53042e62747f3a56878c741ee407e607dfd3b1",
+      "bytes": 1477100,
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "publicDisplayAllowed": false,
+      "clinicalApprovalGranted": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publicationRightsVerified": false,
+      "reason": "Bottle vs tube variant; preserve original reference only."
+    },
+    {
+      "productKey": "base:vitabiotics-osteocare",
+      "file": "04-vitabiotics-osteocare.webp",
+      "sha256": "5199344e3d9de3682cd7b263204e651566caf8057f538d5ea279fb4aa772813c",
+      "bytes": 33348,
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "publicDisplayAllowed": false,
+      "clinicalApprovalGranted": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publicationRightsVerified": false,
+      "reason": "Iran/UK formula conflict; no runtime mapping."
+    }
+  ],
+  "encryption": "AES-256-GCM",
+  "aad": "MANO-20261215-four-approved-private-references-v1",
+  "ciphertextSha256": "ec84fe827301dd995ab84f9c8fbb975db883d50efb153d190be5e21a2a458967",
+  "gitBlob": "698af533f99295226de90d929a09662db4164ca7",
+  "bytes": 1424947,
+  "plainZipSha256": "b24c10c0113b04025dbb1aec763bab109b73e4b1e7f80a6e5051cf29b75e73c8"
+}

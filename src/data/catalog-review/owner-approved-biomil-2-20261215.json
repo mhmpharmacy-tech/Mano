@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "scope": "Owner-approved generated packaging visual only",
+  "sourceCommit": "8e5bbc060d376e0ef2eda5f385c5edf6f558275b",
+  "publicationAuthorizedOn": "2026-12-15",
+  "publicationAuthorizedBy": "owner",
+  "thirdPartyPhotographImported": false,
+  "independentThirdPartyRightsVerified": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "base:biomil-2",
+      "name": "شیر خشک بیومیل ۲ فاسکا (۴۰۰ گرم)",
+      "category": "formula",
+      "sha256": "38062eeff1e5d595904feea3c8976fec9e3f23956e3ba1459acec3ce4b58957c",
+      "gitBlob": "00d36717020c18fb1f1b3c3cabf4a0512eeb6b5d",
+      "file": "38062eeff1e5d595904feea3c8976fec9e3f23956e3ba1459acec3ce4b58957c.webp",
+      "visualKind": "reference_reconstruction",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "sourceReferenceHashes": [
+        "dfe3664fa8041ba1603e3e30c03c1d41f0df610cbd0c800fb9070654a952be54"
+      ],
+      "generatedOriginalSha256": "6cfc6f4accf0f28928fac39e81cbe1b28a152f8d1f97499bedcbbf2bc8886510",
+      "width": 600,
+      "height": 550,
+      "bytes": 42424,
+      "limitation": "Owner approved the generated regular BIOMIL 2 visual for recognition. Layout and small label details are not a verified reproduction of the label. Weight and formulation are not verified by this image. Not BIOMIL Plus 2."
+    }
+  ]
+}

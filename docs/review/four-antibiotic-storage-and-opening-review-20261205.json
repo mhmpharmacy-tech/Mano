@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "catalogBase": "e00473520bfb9069b084f64bb994ca1890f6909c",
+  "comparators": [
+    {
+      "active": "amoxicillin",
+      "market": "US",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=992d7829-34d1-4c88-8a5c-1a92d001d194",
+      "section": "16",
+      "dryMinC": 20,
+      "dryMaxC": 25,
+      "afterRefrigeration": "preferred_not_required",
+      "days": 14,
+      "clockStarts": "reconstitution"
+    },
+    {
+      "active": "clarithromycin",
+      "market": "US",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fad1e5a3-59f9-4868-9937-d3b061ab8f00",
+      "section": "2.8",
+      "afterMinC": 15,
+      "afterMaxC": 30,
+      "afterRefrigeration": "prohibited",
+      "days": 14,
+      "clockStarts": "reconstitution"
+    },
+    {
+      "active": "cefpodoxime proxetil",
+      "market": "US",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=edf589b2-f796-4522-a5e6-2bd0a833922f",
+      "section": "How supplied",
+      "dryMinC": 20,
+      "dryMaxC": 25,
+      "afterMinC": 2,
+      "afterMaxC": 8,
+      "afterRefrigeration": "required",
+      "days": 14,
+      "clockStarts": "reconstitution"
+    },
+    {
+      "active": "metronidazole",
+      "brand": "Likmez",
+      "market": "US",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23927a8b-1641-4104-aa85-d7b7bf4ebb9d",
+      "section": "16",
+      "strengthMgPer5Ml": 500,
+      "packMl": 200,
+      "form": "ready-to-use oral suspension",
+      "storageMinC": 20,
+      "storageMaxC": 25,
+      "doNotFreeze": true,
+      "days": 10,
+      "clockStarts": "first_opening"
+    }
+  ],
+  "localReview": [
+    {
+      "brand": "Clarisin",
+      "source": "https://pillix.ir/medicine/med-vct0",
+      "status": "Existing PR candidate; registry listing corroborated, no local manufacturer leaflet."
+    },
+    {
+      "brand": "Metronidazole Alborz Darou",
+      "source": "https://pillix.ir/medicine/med-2kcm",
+      "reportedStrengthMgPer5Ml": 125,
+      "reportedPackMl": 120,
+      "reportedForm": "oral suspension (benzoate)",
+      "status": "Additional candidate absent in checked main unified catalog; current license and local packaging not verified."
+    },
+    {
+      "brand": "Metromax",
+      "source": "https://pillix.ir/medicine/med-4krm",
+      "existingKey": "family:metromax-tehranchemie",
+      "status": "Existing product; secondary registry lists oral suspension, not powder for reconstitution."
+    },
+    {
+      "active": "cefpodoxime proxetil",
+      "status": "No reliable local authorized presentation established in this search. Do not infer Iranian availability from foreign product listings."
+    }
+  ],
+  "sourceQualityIssue": {
+    "source": "https://www.daroosazi.com/drugs/metronidazole/",
+    "note": "Generic text describes water addition and 14-day refrigeration while listed local forms are oral suspensions. Do not transfer generic preparation text to ready-made liquids; confirm exact physical label."
+  },
+  "localLabelVerified": false,
+  "clinicalApproved": false,
+  "photoApproved": false,
+  "doseCalculationEligible": false,
+  "policy": "Foreign comparators are professional review evidence only. No active catalog, dosing or parent-facing instruction changes. Distinguish first-opening and reconstitution clocks; do not set a universal refrigerator default."
+}

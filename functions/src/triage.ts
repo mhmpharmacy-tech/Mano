@@ -8,7 +8,7 @@ const MULTI_SPACE_REGEX = /\s+/g;
 export function normalizePersian(input: string): string {
   if (!input || !input.trim()) return "";
   let out = "";
-  for (const ch of input.normalize("NFKC")) {
+  for (const ch of input) {
     const code = ch.charCodeAt(0);
     if (ch === "ي" || ch === "ى" || ch === "ئ") {
       out += "ی";
@@ -51,6 +51,24 @@ const CRITICAL_RED_FLAG_IDS = new Set<string>([
   "blood_in_stool",
   "poisoning",
   "anaphylaxis",
+  // IDs emitted by the current Android symptom wizard.
+  "breathing", "lips", "lethargy", "dehydration", "rash_nonblanch",
+  "bilious_vomit", "blood_stool", "severe_distension", "breathing_effort",
+  "stridor_rest", "choking_history", "fever_blisters", "severe_dehyd",
+  "mastoid_swelling", "ear_battery", "nasal_battery", "heavy_blood_sputum", "eye_vision", "eye_injury", "eye_chemical", "eye_orbital",
+  "green_vomit", "unable_fluids", "infant_no_meconium",
+  // Match the newly shipped web warning IDs without reducing urgency.
+  "abd_rlq_severe", "abd_bilious_blood_vomit", "abd_intussusception",
+  "abd_rigid_swollen", "abd_groin_scrotum",
+  "rash_glass_nonblanch", "rash_anaphylaxis", "rash_newborn_fever",
+]);
+
+const REVIEW_RED_FLAG_IDS = new Set([
+  "ear_discharge", "ear_hearing", "ear_severe", "ear_risk",
+  "nasal_foreign_body", "poor_feeding", "blood_in_sputum", "eye_contact",
+  "ear_pain_or_crying", "painful_fissure", "prolonged_2w",
+  "spreading_severe", "no_improve_3d", "bloody_diarrhea",
+  "abd_urinary_or_24h", "rash_infected_cellulitis", "rash_eye_mouth",
 ]);
 
 const HIGH_RISK_COMPACT_KEYWORDS = [
@@ -75,6 +93,7 @@ const HIGH_RISK_COMPACT_KEYWORDS = [
 export interface TriageEvaluationInput {
   ageBandId: string;
   symptomFlowId?: string;
+  ageMonthsExact?: number | null;
   temperatureCelsius?: number | null;
   durationHours?: number | null;
   selectedRedFlagIds?: string[];
@@ -83,7 +102,7 @@ export interface TriageEvaluationInput {
 }
 
 export interface TriageEvaluationDecision {
-  outcome: "URGENT_EMERGENCY" | "NONURGENT";
+  outcome: "URGENT_EMERGENCY" | "NEEDS_TIMELY_REVIEW" | "NONURGENT";
   ageBandId: AgeBandId;
   symptomFlowId: SymptomFlowId;
   ruleId: string;
@@ -112,7 +131,7 @@ export function evaluateServerTriage(
     rawInput.temperatureCelsius !== undefined &&
     rawInput.temperatureCelsius !== null &&
     (typeof rawInput.temperatureCelsius !== "number" ||
-      Number.isNaN(rawInput.temperatureCelsius) ||
+      !Number.isFinite(rawInput.temperatureCelsius) ||
       rawInput.temperatureCelsius < 34.0 ||
       rawInput.temperatureCelsius > 43.0)
   ) {
@@ -122,18 +141,17 @@ export function evaluateServerTriage(
     );
   }
 
-  if (rawInput.questionSummaryFa !== undefined &&
-      (typeof rawInput.questionSummaryFa !== "string" || rawInput.questionSummaryFa.length > 600)) {
-    throw new AppError("invalid-argument", "Invalid questionSummaryFa.");
+  if (rawInput.selectedRedFlagIds !== undefined &&
+      (!Array.isArray(rawInput.selectedRedFlagIds) || rawInput.selectedRedFlagIds.some(
+        (id) => typeof id !== "string" || (!CRITICAL_RED_FLAG_IDS.has(id) && !REVIEW_RED_FLAG_IDS.has(id)),
+      ))) {
+    throw new AppError("invalid-argument", "Unknown or malformed red-flag IDs; repeat triage with the current form.");
   }
   if (rawInput.hasUrgentFlag !== undefined && typeof rawInput.hasUrgentFlag !== "boolean") {
-    throw new AppError("invalid-argument", "Invalid hasUrgentFlag.");
+    throw new AppError("invalid-argument", "hasUrgentFlag must be boolean.");
   }
-  if (rawInput.selectedRedFlagIds !== undefined &&
-      (!Array.isArray(rawInput.selectedRedFlagIds) ||
-       rawInput.selectedRedFlagIds.length > 64 ||
-       rawInput.selectedRedFlagIds.some(id => typeof id !== "string" || !CRITICAL_RED_FLAG_IDS.has(id)))) {
-    throw new AppError("invalid-argument", "Unrecognized red flag input; non-urgent intake blocked.");
+  if (rawInput.questionSummaryFa !== undefined && typeof rawInput.questionSummaryFa !== "string") {
+    throw new AppError("invalid-argument", "questionSummaryFa must be text.");
   }
   const redFlags = rawInput.selectedRedFlagIds ?? [];
 
@@ -238,6 +256,39 @@ export function evaluateServerTriage(
     };
   }
 
+  // Duration never changes a confirmed emergency into an input-validation error.
+  const duration = rawInput.durationHours;
+  if (duration !== undefined && duration !== null &&
+      (!Number.isInteger(duration) || duration < 0 || duration > 8760)) {
+    throw new AppError("invalid-argument", "durationHours must be a non-negative whole number up to 8760.");
+  }
+  const months = rawInput.ageMonthsExact;
+  if (months != null && (ageBandId !== "infant_3_12m" || !Number.isInteger(months) || months < 3 || months > 11)) {
+    throw new AppError("invalid-argument", "ageMonthsExact must be 3–11 completed months in the infant band.");
+  }
+  const infantHighFever = ageBandId === "infant_3_12m" && (months == null || months <= 6) &&
+    tempC !== null && tempC >= 39;
+  const prolonged = (symptomFlowId === "fever" && (duration ?? 0) >= 72) ||
+    (["cough", "wet_cough"].includes(symptomFlowId) && (duration ?? 0) >= 336) ||
+    (symptomFlowId === "runny_nose" && (duration ?? 0) >= 240);
+  const youngInfant = ageBandId === "newborn" && ["eye", "runny_nose", "wet_cough"].includes(symptomFlowId);
+  const earReview = symptomFlowId === "ear" &&
+    (ageBandId === "newborn" || ageBandId === "infant_3_12m" || (duration ?? 0) >= 72);
+  // New pathways require clinician review until their server eligibility rules are validated.
+  const newPathwayReview = symptomFlowId === "abdominal_pain" || symptomFlowId === "skin_rash";
+  if (newPathwayReview || earReview || youngInfant || redFlags.some((id) => REVIEW_RED_FLAG_IDS.has(id)) || infantHighFever || prolonged) {
+    return {
+      outcome: "NEEDS_TIMELY_REVIEW",
+      ageBandId, symptomFlowId,
+      ruleId: infantHighFever && months == null ? "rule_infant_high_fever_unknown_exact_age" : "rule_timely_clinical_review",
+      titleFa: "نیاز به ارزیابی پزشک؛ پرسش غیرفوری کافی نیست",
+      summaryFa: infantHighFever
+        ? "دمای ۳۹ درجه یا بیشتر ثبت شده و سن شیرخوار در بازهٔ ۳ تا ۶ ماه است یا سن دقیق مشخص نیست. برای ارزیابی سریع با پزشک تماس بگیرید."
+        : "علامت هشدار یا طول مدت علائم نیازمند ارزیابی به‌موقع پزشک است. گذرنامه مشاوره غیرفوری صادر نمی‌شود.",
+      emergencyActionsFa: ["برای ارزیابی با پزشک تماس بگیرید؛ در صورت تنگی نفس، کبودی، تشنج یا کاهش هوشیاری با ۱۱۵ تماس بگیرید."],
+    };
+  }
+
   return {
     outcome: "NONURGENT",
     ageBandId,
@@ -245,7 +296,7 @@ export function evaluateServerTriage(
     ruleId: "rule_nonurgent_pass_eligible",
     titleFa: "مجاز برای ثبت پرسش غیرفوری داروساز",
     summaryFa:
-      "در غربالگری محدود نرم‌افزاری علامت هشدار شناسایی نشد؛ این نتیجه سلامت کودک یا غیرفوری بودن وضعیت را تأیید نمی‌کند. در صورت نگرانی یا بدتر شدن علائم، منتظر پاسخ آنلاین نمانید.",
+      "علامت اورژانسی فوری شناسایی نشد؛ گذرنامه یک‌بارمصرف NONURGENT برای ثبت پرسش صادر شد.",
     emergencyActionsFa: [],
   };
 }

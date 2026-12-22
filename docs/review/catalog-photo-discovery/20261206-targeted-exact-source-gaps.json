@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "mode": "targeted_unverified_image_sources",
+  "reviewedOn": "2026-12-06",
+  "rows": [
+    {
+      "productKey": "family:matilda-atopic-200",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://www.davacenter.com/product/matilda-baby-atopic-emollient-cream-200ml/",
+        "https://ebneyamin.ir/Store/matilda-baby-atopic-emollient-cream-200-ml/"
+      ],
+      "identityCheck": "200 mL emollient; distinguish from cleansing cream",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:matilda-atopic-cleanser",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://digionlinepharmacy.com/product/baby-atopic-cleansing-cream/",
+        "https://ebneyamin.ir/Store/matilda-baby-atopic-cleansing-cream-200-ml/"
+      ],
+      "identityCheck": "cleansing cream; not emollient",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:biomil-soy",
+      "scope": "missing_source",
+      "pages": [
+        "https://payadaroo.com/product/بیومیل-سوی/"
+      ],
+      "identityCheck": "Fasska Soy 400 g",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:nan-optipro-3",
+      "scope": "missing_source",
+      "pages": [
+        "https://khayyampharmacy.com/product/شیرخشک-نان-یک-سال-به-بالا-نان-۳-نستله-۴۰۰/",
+        "https://www.daromaroo.com/product/شیر-خشک-نان-۳-نستله-مناسب-یک-سالگی-به-بع/"
+      ],
+      "identityCheck": "stage 3 400 g; verify Optipro label",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:aptamil-2",
+      "scope": "missing_source",
+      "pages": [
+        "https://khayyampharmacy.com/product/شیر-خشک-آپتامیل-2-400-گرم/",
+        "https://daroomaroo.com/product/شیر-خشک-آپتامیل-۲-نوتریشیا-مناسب-شیرخو/"
+      ],
+      "identityCheck": "stage 2 400 g",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:bebelac-comfort",
+      "scope": "missing_source",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-ببلاک-کامفورت-bebelac-comfort-milk-powder/"
+      ],
+      "identityCheck": "Comfort 400 g; verify weight",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:zisttakhmir-kidilact",
+      "scope": "missing_source",
+      "pages": [
+        "https://ebneyamin.ir/Store/ساشه-کیدی-لاکت-زیست-تخمیر/"
+      ],
+      "identityCheck": "15 sachets, not zinc",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:irox-kids-dental-banana",
+      "scope": "missing_source",
+      "pages": [
+        "https://mer30daru.com/product/3027/irox-kids-tooth-gel/"
+      ],
+      "identityCheck": "banana variant",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:irox-kids-dental-strawberry",
+      "scope": "missing_source",
+      "pages": [
+        "https://iranavandfar.com/product/ژل-دندان-بچه-توت-فرنگی/",
+        "https://iroxcare.com/product/ژل-دندان-بچه-ایروکس-توت-فرنگی/"
+      ],
+      "identityCheck": "strawberry variant",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "excluded": [
+    {
+      "keys": [
+        "family:similac-total-comfort-1-400",
+        "family:similac-total-comfort-2-400"
+      ],
+      "reason": "Existing pages claim 400 g but previously inspected actual packs read 360 g. Do not replace with same source or infer 400 g from page text."
+    }
+  ]
+}

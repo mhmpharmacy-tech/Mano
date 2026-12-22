@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "reportId": "20261211-watermark-quarantine-path-consistency",
+  "reviewedMainSha": "781610ff3d8016353c67e596516e3c84af0e2ad8",
+  "scope": "metadata-only reconciliation after PR #338",
+  "findings": [
+    {
+      "productId": "var_iron_ferrofort",
+      "decision": "rejected-watermark-quarantined",
+      "watermark": "BABYDAROO.COM",
+      "removedPath": "public/assets/images/products/ferro-fort-children.webp",
+      "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
+      "currentWebPath": null,
+      "currentAndroidPath": null,
+      "displayAllowed": false,
+      "clinicalApproval": false,
+      "redistributionPermission": false,
+      "canonicalProductId": "abidi-ferro-fort-children",
+      "candidateReview": {
+        "status": "source-required",
+        "historicalSha256": "2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423",
+        "dimensions": {
+          "width": 150,
+          "height": 100
+        },
+        "source": "owner-supplied; historical metadata from PR #345 and #346",
+        "visualVerification": "insufficient_resolution_to_reverify_exact_label",
+        "localPath": null,
+        "webPath": null,
+        "androidAssetPath": null,
+        "repositoryReviewPath": null,
+        "photoApproved": false,
+        "productionDisplayAllowed": false,
+        "redistributionPermissionVerified": false
+      }
+    },
+    {
+      "productId": "var_iron_pediabest",
+      "decision": "rejected-watermark-quarantined",
+      "watermark": "DARUTAMIN",
+      "removedPath": "public/assets/images/products/pediabest-iron.webp",
+      "historicalSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
+      "currentWebPath": null,
+      "currentAndroidPath": null,
+      "displayAllowed": false,
+      "clinicalApproval": false,
+      "redistributionPermission": false
+    }
+  ],
+  "visualApproved": [],
+  "rejected": [
+    "var_iron_ferrofort",
+    "var_iron_pediabest"
+  ],
+  "redistributionPermissionMissing": [
+    "var_iron_ferrofort",
+    "var_iron_pediabest"
+  ],
+  "note": "Historical hashes identify removed binaries only; they are not hashes of current files. No replacement asset acquired. Reconciliation after #346: distinct low-resolution candidate remains source-required and is recorded only as historical metadata; no new asset or approval. Original reviewedMainSha and watermark decision are retained.",
+  "reconciledMainSha": "2aa281675e4e49a0135ad4fcd880af10eb59f0df",
+  "reconciledDate": "2026-12-12"
+}

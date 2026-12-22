@@ -1,11 +1,16 @@
 package com.example.ui.screens
 
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.ImageDecoder
 import android.net.Uri
+import android.os.Build
+import android.provider.MediaStore
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -14,131 +19,115 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.CameraAlt
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.LocalPharmacy
-import androidx.compose.material.icons.rounded.MedicalServices
+import androidx.compose.material.icons.rounded.Medication
+import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.QrCodeScanner
-import androidx.compose.material.icons.rounded.Remove
-import androidx.compose.material.icons.rounded.Smartphone
-import androidx.compose.material.icons.rounded.ViewInAr
-import androidx.compose.material.icons.rounded.WarningAmber
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.example.R
+import androidx.core.content.FileProvider
 import com.example.domain.model.ChildProfileDemo
 import com.example.domain.model.SavedSyrupScan
-import com.example.domain.model.SyrupDosageForm
-import com.example.domain.model.SyrupIngredientKey
-import com.example.domain.model.SyrupScanConfidence
+import com.example.domain.util.ClinicalNumberInput
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.LiquidFormulationId
 import com.example.ui.components.AlertSeverity
-import com.example.ui.components.LtrText
-import com.example.ui.components.ManoBannerFrame
-import com.example.ui.components.ManoIconMedallion
-import com.example.ui.components.PediatricIconKind
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoCarePageIntro
+import com.example.ui.components.ManoCircularProgressSize
+import com.example.ui.components.ManoIconButton
+import com.example.ui.components.ManoIconScale
+import com.example.ui.components.ManoInput
+import com.example.ui.components.ManoTurquoiseLoadingRing
 import com.example.ui.components.SectionCard
 import com.example.ui.components.SeverityAlert
-import com.example.ui.theme.AquaSurface
 import com.example.ui.theme.CautionAmber
-import com.example.ui.theme.CautionSurface
-import com.example.ui.theme.CoralCare
-import com.example.ui.theme.DangerCrimson
-import com.example.ui.theme.DangerSurface
-import com.example.ui.theme.DarkCoral
 import com.example.ui.theme.DarkGold
-import com.example.ui.theme.DarkSage
-import com.example.ui.theme.DarkSky
-import com.example.ui.theme.InfoBlue
-import com.example.ui.theme.InfoSurface
-import com.example.ui.theme.SageCare
-import com.example.ui.theme.SkyCare
-import com.example.ui.theme.SuccessEmerald
-import com.example.ui.theme.SuccessSurface
+import com.example.ui.theme.DarkPrimary
+import com.example.ui.theme.DeepTeal
+import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoCardSurface
-import com.example.ui.theme.manoElevatedSurface
 import com.example.ui.theme.manoSemanticAccent
-import com.example.ui.theme.manoTintedSurface
-import com.example.ui.util.SyrupImageHelper
+import com.example.ui.viewmodel.SyrupScannerLabelsFa
 import com.example.ui.viewmodel.SyrupScannerUiState
-import java.util.Locale
+import java.io.File
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SyrupScannerScreen(
   scannerUiState: SyrupScannerUiState,
+  capturedPreview: Bitmap? = null,
   savedScans: List<SavedSyrupScan>,
   childProfile: ChildProfileDemo?,
-  childBirthDateEpochMs: Long? = null,
+  childBirthDateEpochMs: Long?,
   isCloudSignedIn: Boolean,
   onAnalyzeBitmap: (Bitmap) -> Unit,
-  onStartManualFallback: () -> Unit,
+  onCancelAnalysis: () -> Unit = {},
+  onStartManualFallback: (keepPreview: Boolean) -> Unit,
   onEditDrugName: (String) -> Unit,
-  onEditIngredient: (SyrupIngredientKey) -> Unit,
-  onEditDosageForm: (SyrupDosageForm) -> Unit,
-  onAdjustStrength: (mgAmount: Double, perMlAmount: Double) -> Unit,
+  onEditIngredient: (String) -> Unit,
+  onEditDosageForm: (String) -> Unit,
+  onAdjustStrength: (mg: Double?, perMl: Double?) -> Unit,
   onSelectCalibratedPreset: (LiquidFormulationId) -> Unit,
   onSetParentVerified: (Boolean) -> Unit,
   onRefreshChildContext: () -> Unit,
-  onConfirmSaveAndOpen3D: (formulationId: String, drugNameFa: String, targetMl: Float) -> Unit,
+  onConfirmSaveAndOpen3D: (formulationId: String, drugNameFa: String, mgPerMl: Double) -> Unit,
   onConfirmSaveOnly: () -> Unit,
   onLoadSavedScan: (SavedSyrupScan) -> Unit,
   onDeleteSavedScan: (SavedSyrupScan) -> Unit,
@@ -150,789 +139,504 @@ fun SyrupScannerScreen(
 ) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
-  val borderColor = manoBorderColor()
-  val cardSurface = manoCardSurface()
-  val elevatedSurface = manoElevatedSurface()
-  val primaryAccent = MaterialTheme.colorScheme.primary
-  val skyAccent = manoSemanticAccent(SkyCare, DarkSky)
-  val successAccent = manoSemanticAccent(SuccessEmerald, DarkSage)
-  val cautionAccent = manoSemanticAccent(CautionAmber, DarkGold)
-  val coralAccent = manoSemanticAccent(CoralCare, DarkCoral)
+  val colors = ManoTheme.colors
+  val tealAccent = manoSemanticAccent(DeepTeal, DarkPrimary)
+  val goldAccent = manoSemanticAccent(CautionAmber, DarkGold)
 
-  var pendingCameraUri by remember { mutableStateOf<Uri?>(null) }
+  var showManualFallback by rememberSaveable { mutableStateOf(false) }
+  var pendingCameraFile by remember { mutableStateOf<File?>(null) }
 
   LaunchedEffect(childProfile, childBirthDateEpochMs) {
     onRefreshChildContext()
   }
 
-  val takePictureLauncher =
-    rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
-      val uri = pendingCameraUri
-      pendingCameraUri = null
-      if (!saved || uri == null) {
-        if (!saved) {
-          onFeedback("عکسبرداری لغو شد.")
-        }
+  DisposableEffect(Unit) {
+    onDispose {
+      pendingCameraFile?.delete()
+      cleanupScannerCacheDir(context)
+    }
+  }
+
+  // Zero-permission system camera capture via FileProvider cache URI (Play Policy compliant)
+  val cameraCaptureLauncher =
+    rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { captured ->
+      val file = pendingCameraFile
+      pendingCameraFile = null
+      if (!captured || file == null || !file.exists()) {
+        file?.delete()
         return@rememberLauncherForActivityResult
       }
+      val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
       scope.launch {
-        val decoded = SyrupImageHelper.decodeScaledBitmap(context, uri)
-        if (decoded != null) {
-          onAnalyzeBitmap(decoded)
+        val bmp = decodeScaledBitmap(context, uri)
+        withContext(Dispatchers.IO) { file.delete() }
+        if (bmp != null) {
+          showManualFallback = false
+          onAnalyzeBitmap(bmp)
         } else {
-          onFeedback("خواندن تصویر گرفته شده ناموفق بود؛ لطفاً دوباره عکس بگیرید یا از گالری انتخاب کنید.")
+          onFeedback("خواندن عکس گرفته‌شده ممکن نشد؛ می‌توانید دوباره عکس بگیرید یا مقدار را دستی وارد کنید.")
         }
       }
     }
 
-  val pickMediaLauncher =
-    rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+  // Zero-permission Android Photo Picker (Play Policy compliant)
+  val photoPickerLauncher =
+    rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
       if (uri == null) return@rememberLauncherForActivityResult
       scope.launch {
-        val decoded = SyrupImageHelper.decodeScaledBitmap(context, uri)
-        if (decoded != null) {
-          onAnalyzeBitmap(decoded)
+        val bmp = decodeScaledBitmap(context, uri)
+        if (bmp != null) {
+          showManualFallback = false
+          onAnalyzeBitmap(bmp)
         } else {
-          onFeedback("بارگذاری تصویر از گالری ناموفق بود. لطفاً تصویر واضح‌تری انتخاب کنید.")
+          onFeedback("خواندن تصویر انتخاب‌شده ممکن نشد؛ می‌توانید مقادیر را دستی از روی برچسب وارد کنید.")
         }
       }
     }
 
-  fun launchCameraCapture() {
+  fun launchSystemCamera() {
     runCatching {
-      val uri = SyrupImageHelper.createTempScannerImageUri(context)
-      pendingCameraUri = uri
-      takePictureLauncher.launch(uri)
+      val dir = File(context.cacheDir, "scanner_captures").apply { mkdirs() }
+      val file = File(dir, "label_${System.currentTimeMillis()}.jpg")
+      val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+      pendingCameraFile?.delete()
+      pendingCameraFile = file
+      cameraCaptureLauncher.launch(uri)
     }.onFailure { err ->
-      pendingCameraUri = null
+      pendingCameraFile?.delete()
+      pendingCameraFile = null
       val msg =
         if (err is ActivityNotFoundException) {
-          "دوربین در این دستگاه در دسترس نیست؛ لطفاً عکس برچسب را از گالری انتخاب کنید."
+          "دوربین روی این دستگاه در دسترس نیست؛ می‌توانید عکس برچسب را از گالری انتخاب کنید."
         } else {
-          "باز کردن دوربین انجام نشد: ${err.localizedMessage ?: "خطای دستگاه"}"
+          "باز کردن دوربین ممکن نشد؛ می‌توانید عکس برچسب را از گالری انتخاب کنید."
         }
       onFeedback(msg)
     }
   }
 
-  val ageMonths =
-    remember(childProfile, childBirthDateEpochMs) {
-      LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(childProfile, childBirthDateEpochMs)
-    }
-  val weightKg = remember(childProfile) { LiquidDoseVisualizerEngine.initialWeightKgFromProfile(childProfile) }
-  val childContextLine =
-    remember(childProfile, ageMonths, weightKg) {
-      if (childProfile != null) {
-        "${childProfile.aliasFa} • ${LiquidDoseVisualizerEngine.formatAgeFa(ageMonths)} • وزن ${LiquidDoseVisualizerEngine.formatKg(weightKg)}"
-      } else {
-        "پروفایل کودک ثبت نشده • مقادیر محافظه‌کارانه (${LiquidDoseVisualizerEngine.formatAgeFa(ageMonths)}، ${LiquidDoseVisualizerEngine.formatKg(weightKg)})"
-      }
-    }
-
   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     LazyColumn(
-      modifier = Modifier.fillMaxSize().widthIn(max = 840.dp).testTag("syrup_scanner_list"),
-      contentPadding = PaddingValues(16.dp),
-      verticalArrangement = Arrangement.spacedBy(16.dp),
+      modifier = Modifier.fillMaxSize().widthIn(max = 840.dp).imePadding().testTag("syrup_scanner_list"),
+      contentPadding = PaddingValues(horizontal = ManoTheme.spacing.screenHorizontal, vertical = 10.dp),
+      verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-      // HERO BANNER & CHILD CONTEXT CARD
       item {
-        Surface(
-          color = cardSurface,
-          shape = RoundedCornerShape(22.dp),
-          border = BorderStroke(1.dp, borderColor),
-          modifier = Modifier.fillMaxWidth().testTag("syrup_scanner_hero_card"),
-        ) {
-          Column(
+        ManoCarePageIntro(
+          titleFa = "اسکنر برچسب شربت و قطره",
+          descriptionFa = "از قسمت mg و mL روی بطری عکس بگیرید تا پیش‌نویس غلظت استخراج شود. هیچ نتیجهٔ خودکاری جایگزین بررسی مستقیم برچسب توسط والد نیست.",
+          icon = Icons.Rounded.QrCodeScanner,
+          accent = colors.sky.accent,
+        )
+      }
+
+      // Step 1: Focused Camera-First Capture Card (zero library clutter)
+      item {
+        SectionCard(modifier = Modifier.testTag("syrup_scanner_actions_card")) {
+          Box(
             modifier =
               Modifier
-                .background(
-                  Brush.linearGradient(
-                    colors =
-                      listOf(
-                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.42f),
-                        MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.30f),
-                      )
-                  )
-                )
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-          ) {
-            ManoBannerFrame(
-              resId = R.drawable.img_syrup_scanner_banner,
-              contentDescription = "مانو با اسکنر هوشمند برچسب شربت و سرنگ مدرج کودک",
-              aspectRatio = 16f / 9f,
-            )
-
-            Row(
-              verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-              ManoIconMedallion(
-                icon = Icons.Rounded.QrCodeScanner,
-                accentColor = skyAccent,
-                iconKind = PediatricIconKind.MEDICINE,
-                containerSize = 50.dp,
-                iconSize = 26.dp,
-                cornerRadius = 15.dp,
-              )
-              Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Surface(
-                  color = primaryAccent.copy(alpha = 0.14f),
-                  shape = RoundedCornerShape(8.dp),
-                ) {
-                  Text(
-                    text = stringResource(R.string.syrup_scanner_badge),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = primaryAccent,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                  )
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(colors.sky.container.copy(alpha = 0.55f))
+                .drawBehind {
+                  val stroke = 3.dp.toPx()
+                  val corner = 18.dp.toPx()
+                  val inset = 10.dp.toPx()
+                  val c = colors.sky.accent.copy(alpha = 0.65f)
+                  // Top-left
+                  drawLine(c, Offset(inset, inset), Offset(inset + corner, inset), stroke, StrokeCap.Round)
+                  drawLine(c, Offset(inset, inset), Offset(inset, inset + corner), stroke, StrokeCap.Round)
+                  // Top-right
+                  drawLine(c, Offset(size.width - inset, inset), Offset(size.width - inset - corner, inset), stroke, StrokeCap.Round)
+                  drawLine(c, Offset(size.width - inset, inset), Offset(size.width - inset, inset + corner), stroke, StrokeCap.Round)
+                  // Bottom-left
+                  drawLine(c, Offset(inset, size.height - inset), Offset(inset + corner, size.height - inset), stroke, StrokeCap.Round)
+                  drawLine(c, Offset(inset, size.height - inset), Offset(inset, size.height - inset - corner), stroke, StrokeCap.Round)
+                  // Bottom-right
+                  drawLine(c, Offset(size.width - inset, size.height - inset), Offset(size.width - inset - corner, size.height - inset), stroke, StrokeCap.Round)
+                  drawLine(c, Offset(size.width - inset, size.height - inset), Offset(size.width - inset, size.height - inset - corner), stroke, StrokeCap.Round)
                 }
-                Text(
-                  text = stringResource(R.string.syrup_scanner_title),
-                  style = MaterialTheme.typography.titleLarge,
-                  fontWeight = FontWeight.Bold,
-                )
-                Text(
-                  text = stringResource(R.string.syrup_scanner_subtitle),
-                  style = MaterialTheme.typography.bodySmall,
-                  color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-              }
-            }
-
-            Surface(
-              color = elevatedSurface,
-              shape = RoundedCornerShape(14.dp),
-              border = BorderStroke(1.dp, borderColor),
+                .padding(horizontal = 18.dp, vertical = 18.dp),
+          ) {
+            Column(
               modifier = Modifier.fillMaxWidth(),
+              horizontalAlignment = Alignment.CenterHorizontally,
+              verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-              Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+              Box(
+                modifier =
+                  Modifier
+                    .size(ManoIconScale.MedallionXl)
+                    .clip(CircleShape)
+                    .background(colors.sky.container),
+                contentAlignment = Alignment.Center,
               ) {
-                Text(
-                  text = childContextLine,
-                  style = MaterialTheme.typography.labelMedium,
-                  color = MaterialTheme.colorScheme.onSurface,
-                  modifier = Modifier.weight(1f),
+                Icon(
+                  imageVector = Icons.Rounded.PhotoCamera,
+                  contentDescription = null,
+                  tint = colors.sky.accent,
+                  modifier = Modifier.size(ManoIconScale.Xl),
                 )
-                TextButton(
-                  onClick = onOpenMyChildProfile,
-                  modifier = Modifier.minimumInteractiveComponentSize().testTag("scanner_open_child_profile_btn"),
-                ) {
-                  Text("تنظیم پروفایل", style = MaterialTheme.typography.labelMedium)
-                }
+              }
+              Text(
+                text = "۱. عکاسی از برچسب بطری دارو",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = colors.ink,
+              )
+              Text(
+                text = "دوربین را نزدیک بخش نوشتهٔ mg و mL روی بطری یا جعبه نگه دارید تا خوانش دقیق‌تر باشد.",
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.muted,
+              )
+              Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+              ) {
+                ManoButton(
+                  text = "عکس با دوربین",
+                  onClick = ::launchSystemCamera,
+                  leadingIcon = Icons.Rounded.PhotoCamera,
+                  contentPadding = PaddingValues(horizontal = 10.dp, vertical = 12.dp),
+                  modifier = Modifier.weight(1f),
+                  testTag = "scanner_camera_capture_btn",
+                )
+                ManoButton(
+                  text = "انتخاب از گالری",
+                  onClick = {
+                    photoPickerLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                  },
+                  variant = ManoButtonVariant.Secondary,
+                  leadingIcon = Icons.Rounded.PhotoLibrary,
+                  contentPadding = PaddingValues(horizontal = 10.dp, vertical = 12.dp),
+                  modifier = Modifier.weight(1f),
+                  testTag = "scanner_pick_photo_btn",
+                )
               }
             }
+          }
 
-            if (childProfile == null) {
-              SeverityAlert(
-                severity = AlertSeverity.CAUTION,
-                title = "ثبت سن و وزن برای دقت دوز",
-                body = "برای جلوگیری از محاسبه بر پایه مقادیر پیش‌فرض، پیش از تایید دوز، پروفایل سن و وزن کودک را تکمیل کنید.",
-                modifier = Modifier.testTag("scanner_missing_profile_caution"),
+          // Secondary collapsible manual fallback (keeps scanner distinct from Drug Guide)
+          Surface(
+            shape = RoundedCornerShape(14.dp),
+            color = colors.elevated,
+            modifier =
+              Modifier
+                .fillMaxWidth()
+                .minimumInteractiveComponentSize()
+                .clip(RoundedCornerShape(12.dp))
+                .clickable { showManualFallback = !showManualFallback }
+                .testTag("scanner_manual_fallback_toggle"),
+          ) {
+            Row(
+              modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+              horizontalArrangement = Arrangement.SpaceBetween,
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              Text(
+                text = "دوربین ندارید؟ ورود دستی یا انتخاب غلظت استاندارد",
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.muted,
+                modifier = Modifier.weight(1f),
+              )
+              Icon(
+                imageVector = if (showManualFallback) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                contentDescription = if (showManualFallback) "بستن بخش ورود دستی" else "باز کردن بخش ورود دستی",
+                tint = colors.muted,
               )
             }
           }
-        }
-      }
 
-      // CAPTURE / PICKER ACTION CARD
-      item {
-        SectionCard {
-          Text(
-            text = "۱. تصویر برچسب یا جعبه دارو را بگیرید",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-          )
-          Text(
-            text = "نور کافی روی قسمت غلظت (مثلاً 120 mg / 5 mL یا 100 mg / mL) بتابانید؛ در محیط کم‌نور، فلش دوربین را روشن کنید و زاویه بطری را برای حذف بازتاب نور کمی کج نگه دارید تا برچسب فارسی دقیق‌تر خوانده شود.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-          )
-
-          Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-          ) {
-            Button(
-              onClick = { launchCameraCapture() },
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("scanner_camera_btn"),
-            ) {
-              Icon(Icons.Rounded.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
-              Spacer(Modifier.width(6.dp))
-              Text("عکس با دوربین", maxLines = 2, textAlign = TextAlign.Center)
-            }
-            OutlinedButton(
-              onClick = {
-                pickMediaLauncher.launch(
-                  PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                )
-              },
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("scanner_gallery_btn"),
-            ) {
-              Icon(Icons.Rounded.PhotoLibrary, contentDescription = null, modifier = Modifier.size(18.dp))
-              Spacer(Modifier.width(6.dp))
-              Text("انتخاب از گالری", maxLines = 2, textAlign = TextAlign.Center)
-            }
-          }
-
-          Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-          ) {
-            TextButton(
-              onClick = onStartManualFallback,
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("scanner_manual_fallback_btn"),
-            ) {
-              Icon(Icons.Rounded.EditNote, contentDescription = null, modifier = Modifier.size(18.dp))
-              Spacer(Modifier.width(4.dp))
-              Text("انتخاب/ورود دستی غلظت بطری")
-            }
-            if (scannerUiState !is SyrupScannerUiState.Idle) {
-              TextButton(
-                onClick = onResetScanner,
-                modifier = Modifier.minimumInteractiveComponentSize().testTag("scanner_reset_btn"),
-              ) {
-                Text("اسکن جدید")
+          AnimatedVisibility(visible = showManualFallback) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+              ManoButton(
+                text = "ورود دستی عدد mg و mL",
+                onClick = { onStartManualFallback(false) },
+                variant = ManoButtonVariant.Outlined,
+                leadingIcon = Icons.Rounded.Edit,
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                modifier = Modifier.fillMaxWidth(),
+                testTag = "scanner_manual_btn",
+              )
+              Text(
+                text = "انتخاب سریع غلظت‌های کالیبرهٔ تب‌بر و آلرژی:",
+                style = MaterialTheme.typography.labelMedium,
+                color = colors.muted,
+              )
+              FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                LiquidFormulationId.entries.forEach { preset ->
+                  FilterChip(
+                    selected = (scannerUiState as? SyrupScannerUiState.Review)?.analysis?.matchedFormulationId == preset.id,
+                    onClick = { onSelectCalibratedPreset(preset) },
+                    label = { Text(preset.shortTagFa) },
+                    modifier = Modifier.minimumInteractiveComponentSize(),
+                  )
+                }
               }
             }
           }
         }
       }
 
-      // ANALYZING / ERROR / VERIFICATION WORKBENCH
       when (scannerUiState) {
-        is SyrupScannerUiState.Idle -> {
+        SyrupScannerUiState.Idle -> {
           item {
             SeverityAlert(
               severity = AlertSeverity.INFO,
-              title = "تطبیق اجباری توسط والد پیش از پر شدن سرنگ",
-              body = "تشخیص تصویری فقط کمک‌آموزشی است. قبل از انتقال خودکار عدد mL به سرنگ سه‌بعدی، می‌توانید نام دارو و غلظت (mg و mL) را مستقیماً ویرایش و تایید کنید.",
-              showCautionMascot = false,
+              title = "آمادهٔ اسکن برچسب بطری",
+              body = "برای جلوگیری از اشتباه بین قطرهٔ غلیظ و شربت، کافی است عکس برچسب بطری را بگیرید و پیش‌نویس استخراج‌شده را با چشم خودتان تطبیق دهید.",
             )
           }
         }
 
-        is SyrupScannerUiState.Analyzing -> {
+        SyrupScannerUiState.Analyzing -> {
           item {
-            SectionCard(modifier = Modifier.testTag("scanner_loading_card")) {
+            SectionCard(modifier = Modifier.testTag("scanner_analyzing_card")) {
+              capturedPreview?.let { bmp ->
+                LabelPhotoPreview(bitmap = bmp)
+              }
               Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().padding(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
               ) {
-                CircularProgressIndicator(modifier = Modifier.size(32.dp))
-                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                  Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = primaryAccent, modifier = Modifier.size(18.dp))
-                    Text("در حال خواندن برچسب با تصویرخوان هوشمند...", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                  }
-                  Text(
-                    text = "در حال تفکیک قطره ۱۰۰ mg/mL، شربت ۱۲۰/۵ و سوسپانسیون‌های ۱۶۰/۵ یا ایبوپروفن...",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                  )
+                ManoTurquoiseLoadingRing(size = ManoCircularProgressSize.MEDIUM, contentDescriptionFa = "در حال استخراج اطلاعات برچسب")
+                Column(modifier = Modifier.weight(1f)) {
+                  Text("در حال خواندن برچسب بطری از طریق درگاه امن...", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                  Text("نتیجه فقط پیش‌نویس است و باید با برچسب واقعی تطبیق داده شود.", style = MaterialTheme.typography.bodySmall, color = colors.muted)
                 }
               }
-              Surface(
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-                shape = RoundedCornerShape(14.dp),
-                border = BorderStroke(1.dp, borderColor),
-                modifier = Modifier.fillMaxWidth().aspectRatio(16f / 10f),
-              ) {
-                Image(
-                  bitmap = scannerUiState.previewBitmap.asImageBitmap(),
-                  contentDescription = "پیش‌نمایش تصویر در حال تحلیل",
-                  contentScale = ContentScale.Fit,
-                  modifier = Modifier.fillMaxSize().padding(4.dp).clip(RoundedCornerShape(10.dp)),
-                )
-              }
+              ManoButton(
+                text = "لغو تحلیل",
+                onClick = onCancelAnalysis,
+                variant = ManoButtonVariant.Outlined,
+                leadingIcon = Icons.Rounded.Cancel,
+                modifier = Modifier.fillMaxWidth(),
+                testTag = "scanner_cancel_btn",
+              )
             }
           }
         }
 
         is SyrupScannerUiState.Error -> {
           item {
-            Column(
-              verticalArrangement = Arrangement.spacedBy(10.dp),
-              modifier = Modifier.fillMaxWidth().testTag("scanner_error_card"),
-            ) {
+            SectionCard(modifier = Modifier.testTag("scanner_error_card")) {
+              capturedPreview?.let { bmp ->
+                LabelPhotoPreview(bitmap = bmp)
+              }
               SeverityAlert(
-                severity = AlertSeverity.DANGER,
-                title = "خطا در تحلیل تصویر برچسب",
+                severity = AlertSeverity.CAUTION,
+                title = "استخراج خودکار کامل نشد",
                 body = scannerUiState.messageFa,
-                showCautionMascot = true,
-                actionLabel = "انتخاب دستی غلظت بطری",
-                onAction = onStartManualFallback,
               )
-              if (scannerUiState.previewBitmap != null) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                  Button(
-                    onClick = { onAnalyzeBitmap(scannerUiState.previewBitmap) },
-                    modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("scanner_retry_btn"),
-                  ) {
-                    Text("تلاش مجدد با همین تصویر")
-                  }
-                }
+              Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ManoButton(
+                  text = "عکس مجدد",
+                  onClick = ::launchSystemCamera,
+                  leadingIcon = Icons.Rounded.PhotoCamera,
+                  modifier = Modifier.weight(1f),
+                  testTag = "scanner_retry_camera_btn",
+                )
+                ManoButton(
+                  text = "ورود دستی از روی عکس",
+                  onClick = { onStartManualFallback(true) },
+                  variant = ManoButtonVariant.Secondary,
+                  leadingIcon = Icons.Rounded.Edit,
+                  modifier = Modifier.weight(1f),
+                  testTag = "scanner_error_manual_btn",
+                )
               }
             }
           }
         }
 
         is SyrupScannerUiState.Review -> {
-          val ext = scannerUiState.extraction
+          val analysis = scannerUiState.analysis
           item {
-            SectionCard(modifier = Modifier.testTag("scanner_review_card")) {
-              Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-              ) {
-                Text(
-                  text = "۲. بازبینی و ویرایش غلظت خوانده‌شده",
-                  style = MaterialTheme.typography.titleMedium,
-                  fontWeight = FontWeight.Bold,
-                  modifier = Modifier.weight(1f),
-                )
-                val (badgeBg, badgeTint) =
-                  when (ext.confidence) {
-                    SyrupScanConfidence.HIGH ->
-                      manoTintedSurface(SuccessSurface, DarkSage) to successAccent
-                    SyrupScanConfidence.MEDIUM ->
-                      manoTintedSurface(InfoSurface, DarkSky) to manoSemanticAccent(InfoBlue, DarkSky)
-                    SyrupScanConfidence.LOW ->
-                      manoTintedSurface(CautionSurface, DarkGold) to cautionAccent
-                  }
-                Surface(color = badgeBg, shape = RoundedCornerShape(8.dp)) {
-                  Text(
-                    text = ext.confidence.labelFa,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = badgeTint,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                  )
-                }
-              }
-
-              if (scannerUiState.previewBitmap != null) {
-                Surface(
-                  color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-                  shape = RoundedCornerShape(14.dp),
-                  border = BorderStroke(1.dp, borderColor),
-                  modifier = Modifier.fillMaxWidth().aspectRatio(16f / 10f),
-                ) {
-                  Image(
-                    bitmap = scannerUiState.previewBitmap.asImageBitmap(),
-                    contentDescription = "تصویر برچسب بطری دارو",
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize().padding(4.dp).clip(RoundedCornerShape(10.dp)),
-                  )
-                }
-              }
-
-              OutlinedTextField(
-                value = ext.drugNameFa,
-                onValueChange = onEditDrugName,
-                label = { Text("نام دارو (قابل ویرایش توسط والد)") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth().testTag("scanner_drug_name_input"),
-              )
-
-              Text(
-                text = "فرمولاسیون‌های استاندارد کالیبره‌شده مانو:",
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.Bold,
-              )
-              FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-                modifier = Modifier.fillMaxWidth(),
-              ) {
-                LiquidFormulationId.entries.forEach { preset ->
-                  FilterChip(
-                    selected = ext.matchedFormulation == preset,
-                    onClick = { onSelectCalibratedPreset(preset) },
-                    label = { Text(preset.shortLabelFa, style = MaterialTheme.typography.labelSmall) },
-                    colors =
-                      FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                        selectedLabelColor = MaterialTheme.colorScheme.primary,
-                      ),
-                    modifier =
-                      Modifier
-                        .minimumInteractiveComponentSize()
-                        .testTag("scanner_preset_${preset.id}"),
-                  )
-                }
-              }
-
-              Text(
-                text = "ماده موثره و شکل دارو:",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-              )
-              FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-              ) {
-                SyrupIngredientKey.entries.forEach { key ->
-                  FilterChip(
-                    selected = ext.ingredientKey == key,
-                    onClick = { onEditIngredient(key) },
-                    label = { Text(key.labelFa, style = MaterialTheme.typography.labelSmall) },
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("scanner_ing_${key.name.lowercase()}"),
-                  )
-                }
-              }
-              FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-              ) {
-                SyrupDosageForm.entries.forEach { form ->
-                  FilterChip(
-                    selected = ext.dosageForm == form,
-                    onClick = { onEditDosageForm(form) },
-                    label = { Text(form.labelFa, style = MaterialTheme.typography.labelSmall) },
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("scanner_form_${form.name.lowercase()}"),
-                  )
-                }
-              }
-
-              // Strength Adjuster Card
-              Surface(
-                color = elevatedSurface,
-                shape = RoundedCornerShape(16.dp),
-                border = BorderStroke(1.dp, borderColor),
-                modifier = Modifier.fillMaxWidth(),
-              ) {
-                Column(
-                  modifier = Modifier.padding(12.dp),
-                  verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                  Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                  ) {
-                    Text(
-                      text = "غلظت خوانده‌شده روی بطری:",
-                      style = MaterialTheme.typography.labelMedium,
-                      color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    LtrText(
-                      text = ext.concentrationDisplayFa,
-                      color = MaterialTheme.colorScheme.primary,
-                      modifier = Modifier.testTag("scanner_concentration_label"),
-                    )
-                  }
-
-                  Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                  ) {
-                    StrengthStepperBox(
-                      label = "صورت (mg)",
-                      valueText = "${ext.mgAmount.toInt()} mg",
-                      onMinus = {
-                        val next = (ext.mgAmount - 5.0).coerceAtLeast(1.0)
-                        onAdjustStrength(next, ext.perMlAmount)
-                      },
-                      onPlus = {
-                        val next = (ext.mgAmount + 5.0).coerceAtMost(1000.0)
-                        onAdjustStrength(next, ext.perMlAmount)
-                      },
-                      testTagPrefix = "scanner_mg",
-                      modifier = Modifier.weight(1f),
-                    )
-                    StrengthStepperBox(
-                      label = "مخرج (mL)",
-                      valueText = "${String.format(Locale.US, "%.1f", ext.perMlAmount)} mL",
-                      onMinus = {
-                        val step = if (ext.perMlAmount <= 1.0) 0.5 else 1.0
-                        val next = (ext.perMlAmount - step).coerceAtLeast(0.5)
-                        onAdjustStrength(ext.mgAmount, next)
-                      },
-                      onPlus = {
-                        val step = if (ext.perMlAmount < 1.0) 0.5 else 1.0
-                        val next = (ext.perMlAmount + step).coerceAtMost(50.0)
-                        onAdjustStrength(ext.mgAmount, next)
-                      },
-                      testTagPrefix = "scanner_per_ml",
-                      modifier = Modifier.weight(1f),
-                    )
-                  }
-                }
-              }
-
-              // Mix-up or Unverified Guardrail Banner
-              if (ext.mixUpWarningFa != null || ext.dosePreview?.isBlocked == true) {
-                val warnTitle =
-                  when {
-                    ext.dosePreview?.isBlocked == true -> ext.dosePreview.alertTitleFa
-                    ext.warningSeverity == AlertSeverity.DANGER -> "هشدار حیاتی تطبیق غلظت!"
-                    else -> "نکته ایمنی بطری دارو"
-                  }
-                val warnBody =
-                  if (ext.dosePreview?.isBlocked == true) {
-                    ext.dosePreview.alertBodyFa
-                  } else {
-                    ext.mixUpWarningFa ?: ext.safetyNoteFa
-                  }
-                SeverityAlert(
-                  severity = ext.warningSeverity,
-                  title = warnTitle,
-                  body = warnBody,
-                  showCautionMascot = ext.warningSeverity == AlertSeverity.DANGER,
-                  modifier = Modifier.testTag("scanner_mixup_alert"),
-                )
-              }
-
-              // Calculated Pediatric Syringe Target Preview
-              val preview = ext.dosePreview
-              if (preview != null) {
-                val previewSurface =
-                  if (preview.isBlocked) manoTintedSurface(DangerSurface, DarkCoral, darkAlpha = 0.20f)
-                  else manoTintedSurface(SuccessSurface, DarkSage, darkAlpha = 0.20f)
-                val previewTint =
-                  if (preview.isBlocked) DangerCrimson else successAccent
-                Surface(
-                  color = previewSurface,
-                  shape = RoundedCornerShape(16.dp),
-                  border = BorderStroke(1.dp, previewTint.copy(alpha = 0.35f)),
-                  modifier = Modifier.fillMaxWidth().testTag("scanner_dose_preview_card"),
-                ) {
-                  Column(
-                    modifier = Modifier.padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                  ) {
-                    Row(
-                      modifier = Modifier.fillMaxWidth(),
-                      horizontalArrangement = Arrangement.SpaceBetween,
-                      verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                      Text(
-                        text = if (preview.isBlocked) "دوز خانگی قفل‌شده:" else "مقدار هدف پیشنهادی سرنگ:",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = previewTint,
-                        fontWeight = FontWeight.Bold,
-                      )
-                      LtrText(
-                        text = LiquidDoseVisualizerEngine.formatMl(preview.recommendedMl),
-                        color = previewTint,
-                        modifier = Modifier.testTag("scanner_calculated_ml_label"),
-                      )
-                    }
-                    Text(
-                      text =
-                        if (preview.isBlocked) preview.alertBodyFa
-                        else "${preview.formulation.titleFa} • محدوده ایمن هر نوبت: ${LiquidDoseVisualizerEngine.formatMl(preview.minSafeMl)} تا ${LiquidDoseVisualizerEngine.formatMl(preview.maxSafeMl)} (${preview.recommendedMg} mg)",
-                      style = MaterialTheme.typography.bodySmall,
-                      color = MaterialTheme.colorScheme.onSurface,
-                    )
-                  }
-                }
-              }
-
-              // Mandatory Parent Verification Checkbox
-              Surface(
-                color = manoTintedSurface(AquaSurface, DarkSky, lightAlpha = 0.55f, darkAlpha = 0.16f),
-                shape = RoundedCornerShape(14.dp),
-                border = BorderStroke(1.dp, borderColor),
-                modifier =
-                  Modifier
-                    .fillMaxWidth()
-                    .clickable { onSetParentVerified(!scannerUiState.parentVerified) }
-                    .minimumInteractiveComponentSize()
-                    .testTag("scanner_parent_confirm_row"),
-              ) {
-                Row(
-                  modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
-                  verticalAlignment = Alignment.CenterVertically,
-                ) {
-                  Checkbox(
-                    checked = scannerUiState.parentVerified,
-                    onCheckedChange = onSetParentVerified,
-                    modifier = Modifier.testTag("scanner_parent_confirm_checkbox"),
-                  )
-                  Spacer(Modifier.width(6.dp))
-                  Text(
-                    text = "نام دارو و اعداد غلظت (${ext.concentrationDisplayFa}) را با برچسب واقعی بطری تطبیق داده و تایید می‌کنم.",
-                    style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.weight(1f),
-                  )
-                }
-              }
-
-              // Primary Confirm & 3D Studio Auto-Fill CTAs
-              if (ext.matchedFormulation == null) {
-                Button(
-                  onClick = onOpenAskPharmacist,
-                  modifier =
-                    Modifier
-                      .fillMaxWidth()
-                      .minimumInteractiveComponentSize()
-                      .testTag("scanner_ask_pharmacist_btn"),
-                ) {
-                  Icon(Icons.Rounded.LocalPharmacy, contentDescription = null, modifier = Modifier.size(18.dp))
-                  Spacer(Modifier.width(8.dp))
-                  Text("پرسش از داروساز درباره این بطری")
-                }
-              } else {
-                Button(
-                  onClick = {
-                    val ml = preview?.recommendedMl ?: 0f
-                    onConfirmSaveAndOpen3D(
-                      ext.matchedFormulation.id,
-                      ext.drugNameFa,
-                      ml,
-                    )
-                  },
-                  enabled = scannerUiState.parentVerified && ext.canAutoFillSyringe,
-                  modifier =
-                    Modifier
-                      .fillMaxWidth()
-                      .minimumInteractiveComponentSize()
-                      .testTag("scanner_autofill_3d_btn"),
-                ) {
-                  Icon(Icons.Rounded.ViewInAr, contentDescription = null, modifier = Modifier.size(18.dp))
-                  Spacer(Modifier.width(8.dp))
-                  val labelMl = preview?.recommendedMl ?: 0f
-                  Text(
-                    text =
-                      if (ext.canAutoFillSyringe) {
-                        "تایید و پر کردن سرنگ سه‌بعدی (${LiquidDoseVisualizerEngine.formatMl(labelMl)})"
-                      } else {
-                        "پر کردن خودکار سرنگ برای این سن قفل است"
-                      },
-                    fontWeight = FontWeight.Bold,
-                  )
-                }
-              }
-
-              Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-              ) {
-                OutlinedButton(
-                  onClick = onConfirmSaveOnly,
-                  enabled = scannerUiState.parentVerified,
-                  modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("scanner_save_only_btn"),
-                ) {
-                  Icon(Icons.Rounded.CheckCircle, contentDescription = null, modifier = Modifier.size(16.dp))
-                  Spacer(Modifier.width(4.dp))
-                  Text("ذخیره در لیست")
-                }
-                OutlinedButton(
-                  onClick = onOpenMedicinesSyringe,
-                  modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("scanner_open_medicines_btn"),
-                ) {
-                  Icon(Icons.Rounded.MedicalServices, contentDescription = null, modifier = Modifier.size(16.dp))
-                  Spacer(Modifier.width(4.dp))
-                  Text("آزمایشگاه سرنگ")
-                }
-              }
-            }
-          }
-        }
-      }
-
-      // SAVED / SYNCED SYRUP SHELF
-      item {
-        Row(
-          modifier = Modifier.fillMaxWidth(),
-          horizontalArrangement = Arrangement.SpaceBetween,
-          verticalAlignment = Alignment.CenterVertically,
-        ) {
-          Text(
-            text = "بطری‌های تایید و ذخیره‌شده (${savedScans.size})",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-          )
-          Text(
-            text = if (isCloudSignedIn) "همگام با ابر مانو" else "ذخیره آفلاین روی دستگاه",
-            style = MaterialTheme.typography.labelSmall,
-            color = if (isCloudSignedIn) successAccent else MaterialTheme.colorScheme.onSurfaceVariant,
-          )
-        }
-      }
-
-      if (savedScans.isEmpty()) {
-        item {
-          SectionCard(modifier = Modifier.testTag("scanner_saved_empty_card")) {
-            Text(
-              text = "هنوز اسکن تاییدشده‌ای ذخیره نشده است. پس از عکسبرداری و تایید والد، بطری‌ها برای استفاده سریع بعدی اینجا ذخیره می‌شوند.",
-              style = MaterialTheme.typography.bodySmall,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            val needsReview = analysis.confidenceLevel != "HIGH" || analysis.mgPerMl == null || analysis.drugNameFa == "UNKNOWN"
+            SeverityAlert(
+              severity = if (needsReview) AlertSeverity.CAUTION else AlertSeverity.INFO,
+              title = if (needsReview) "نیازمند بررسی دقیق والد" else "پیش‌نویس برچسب آمادهٔ تطبیق",
+              body = analysis.safetyNoteFa,
+              modifier = Modifier.testTag("scanner_review_banner"),
             )
           }
-        }
-      } else {
-        items(savedScans, key = { it.id }) { scan ->
-          Surface(
-            color = cardSurface,
-            shape = RoundedCornerShape(18.dp),
-            border = BorderStroke(1.dp, borderColor),
-            modifier =
-              Modifier
-                .fillMaxWidth()
-                .clickable { onLoadSavedScan(scan) }
-                .testTag("saved_scan_open_${scan.id}"),
-          ) {
-            Row(
-              modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
-              verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-              ManoIconMedallion(
-                icon = Icons.Rounded.MedicalServices,
-                accentColor = if (scan.mgPerMl >= 80.0) coralAccent else primaryAccent,
-                iconKind = PediatricIconKind.MEDICINE,
-                containerSize = 42.dp,
-                iconSize = 20.dp,
-                cornerRadius = 12.dp,
+
+          if (!analysis.mixUpWarningFa.isNullOrBlank()) {
+            item {
+              SeverityAlert(
+                severity = if (analysis.isHighRiskMixUp) AlertSeverity.DANGER else AlertSeverity.CAUTION,
+                title = "هشدار ایمنی غلظت",
+                body = analysis.mixUpWarningFa,
+                modifier = Modifier.testTag("scanner_mixup_warning"),
               )
-              Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(
-                  text = scan.drugNameFa,
-                  style = MaterialTheme.typography.titleSmall,
-                  fontWeight = FontWeight.Bold,
+            }
+          }
+
+          item {
+            var mgInput by remember(analysis.mgAmount) { mutableStateOf(analysis.mgAmount?.let(::formatInputNumber) ?: "") }
+            var perMlInput by remember(analysis.perMlAmount) { mutableStateOf(analysis.perMlAmount?.let(::formatInputNumber) ?: "") }
+
+            SectionCard(modifier = Modifier.testTag("scanner_review_form_card")) {
+              Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+              ) {
+                Text("۲. تطبیق و ویرایش مقادیر برچسب", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                ManoButton(
+                  text = "اسکن جدید",
+                  onClick = onResetScanner,
+                  variant = ManoButtonVariant.Outlined,
+                  leadingIcon = Icons.Rounded.Refresh,
+                  contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+                  testTag = "scanner_reset_btn",
                 )
-                Row(
-                  verticalAlignment = Alignment.CenterVertically,
-                  horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                  LtrText(
-                    text = scan.concentrationDisplayFa.ifBlank { "${scan.mgAmount.toInt()} mg / ${scan.perMlAmount} mL" },
-                    color = primaryAccent,
-                  )
-                  Icon(
-                    imageVector = if (scan.isSyncedCloud) Icons.Rounded.CloudDone else Icons.Rounded.Smartphone,
-                    contentDescription = null,
-                    tint = if (scan.isSyncedCloud) successAccent else MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(14.dp),
-                  )
-                  Text(
-                    text = if (scan.isSyncedCloud) "همگام‌سازی ابری" else "ذخیره محلی",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (scan.isSyncedCloud) successAccent else MaterialTheme.colorScheme.onSurfaceVariant,
+              }
+
+              // Side-by-side reference photo of the scanned bottle
+              capturedPreview?.let { bmp ->
+                LabelPhotoPreview(bitmap = bmp)
+              }
+
+              ManoInput(
+                value = if (analysis.drugNameFa == "UNKNOWN") "" else analysis.drugNameFa,
+                onValueChange = onEditDrugName,
+                label = "نام دارو روی بطری",
+                singleLine = true,
+                testTag = "scanner_drug_name_input",
+              )
+
+              Text("مادهٔ مؤثره:", style = MaterialTheme.typography.labelLarge)
+              FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("ACETAMINOPHEN", "IBUPROFEN", "CETIRIZINE", "UNKNOWN").forEach { ing ->
+                  FilterChip(
+                    selected = analysis.activeIngredientKey == ing,
+                    onClick = { onEditIngredient(ing) },
+                    label = { Text(SyrupScannerLabelsFa.ingredientLabel(ing)) },
+                    modifier = Modifier.minimumInteractiveComponentSize(),
                   )
                 }
               }
-              IconButton(
-                onClick = { onDeleteSavedScan(scan) },
-                modifier = Modifier.minimumInteractiveComponentSize().testTag("saved_scan_delete_${scan.id}"),
+
+              Text("شکل دارویی:", style = MaterialTheme.typography.labelLarge)
+              FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("DROPS", "SYRUP", "SUSPENSION", "UNKNOWN").forEach { form ->
+                  FilterChip(
+                    selected = analysis.dosageForm == form,
+                    onClick = { onEditDosageForm(form) },
+                    label = { Text(SyrupScannerLabelsFa.dosageFormLabel(form)) },
+                    modifier = Modifier.minimumInteractiveComponentSize(),
+                  )
+                }
+              }
+
+              Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                ManoInput(
+                  value = mgInput,
+                  onValueChange = { raw ->
+                    mgInput = raw
+                    val parsedMg = ClinicalNumberInput.decimal(raw)
+                    val parsedPerMl = ClinicalNumberInput.decimal(perMlInput)
+                    onAdjustStrength(parsedMg, parsedPerMl)
+                  },
+                  label = "مقدار mg (مثلاً 120)",
+                  singleLine = true,
+                  forceLtrValue = true,
+                  keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                  modifier = Modifier.weight(1f),
+                  testTag = "scanner_mg_input",
+                )
+                ManoInput(
+                  value = perMlInput,
+                  onValueChange = { raw ->
+                    perMlInput = raw
+                    val parsedMg = ClinicalNumberInput.decimal(mgInput)
+                    val parsedPerMl = ClinicalNumberInput.decimal(raw)
+                    onAdjustStrength(parsedMg, parsedPerMl)
+                  },
+                  label = "در هر mL (مثلاً 5)",
+                  singleLine = true,
+                  forceLtrValue = true,
+                  keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                  modifier = Modifier.weight(1f),
+                  testTag = "scanner_perml_input",
+                )
+              }
+
+              Text(
+                text = "غلظت تطبیق‌یافته: ${analysis.concentrationDisplayFa} • وضعیت خوانش: ${SyrupScannerLabelsFa.confidenceLabel(analysis.confidenceLevel)}",
+                style = MaterialTheme.typography.labelMedium,
+                color = tealAccent,
+              )
+
+              analysis.dosePreview?.let { preview ->
+                Surface(
+                  color = colors.elevated,
+                  shape = RoundedCornerShape(14.dp),
+                  modifier = Modifier.fillMaxWidth(),
+                ) {
+                  Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("وضعیت بررسی آموزشی (نمایش حجم فقط در محاسبه‌گر پس از تأیید):", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                    Text(
+                      text =
+                        if (preview.isBlocked) preview.alertTitleFa
+                        else "برای نمایش حجم، سن، وزن و برچسب را در محاسبه‌گر تأیید کنید.",
+                      style = MaterialTheme.typography.bodySmall,
+                    )
+                  }
+                }
+              }
+
+              // Step 3: Mandatory parent verification gate
+              Surface(
+                color = colors.gold.container.copy(alpha = 0.45f),
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, goldAccent.copy(alpha = 0.55f)),
+                modifier = Modifier.fillMaxWidth(),
               ) {
-                Icon(
-                  imageVector = Icons.Rounded.DeleteOutline,
-                  contentDescription = "حذف اسکن ${scan.drugNameFa}",
-                  tint = coralAccent,
+                Row(
+                  verticalAlignment = Alignment.CenterVertically,
+                  modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
+                ) {
+                  Checkbox(
+                    checked = analysis.parentVerified,
+                    onCheckedChange = onSetParentVerified,
+                    modifier = Modifier.minimumInteractiveComponentSize().testTag("scanner_parent_confirm_checkbox"),
+                  )
+                  Text(
+                    text = "نام دارو، مادهٔ مؤثره و غلظت (${analysis.concentrationDisplayFa}) را مستقیماً با برچسب واقعی بطری تطبیق داده‌ام.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.ink,
+                  )
+                }
+              }
+
+              val canSave = analysis.parentVerified && analysis.mgPerMl != null && analysis.mgPerMl.isFinite() && analysis.mgPerMl > 0.0
+              val canOpenDose = canSave && LiquidFormulationId.entries.any { it.id == analysis.matchedFormulationId }
+              Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ManoButton(
+                  text = if (isCloudSignedIn) "ذخیره ابری" else "ذخیره محلی",
+                  onClick = onConfirmSaveOnly,
+                  variant = ManoButtonVariant.Secondary,
+                  enabled = canSave,
+                  leadingIcon = Icons.Rounded.Save,
+                  contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                  modifier = Modifier.weight(1f),
+                  testTag = "scanner_save_only_btn",
+                )
+                ManoButton(
+                  text = "تأیید و محاسبه سرنگ",
+                  onClick = {
+                    val mgPerMl = analysis.mgPerMl ?: return@ManoButton
+                    if (canOpenDose) onConfirmSaveAndOpen3D(analysis.matchedFormulationId, analysis.drugNameFa, mgPerMl)
+                  },
+                  enabled = canOpenDose,
+                  leadingIcon = Icons.Rounded.Medication,
+                  contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                  modifier = Modifier.weight(1f),
+                  testTag = "scanner_open_dose_btn",
                 )
               }
             }
@@ -940,56 +644,121 @@ fun SyrupScannerScreen(
         }
       }
 
-      item { Spacer(Modifier.height(20.dp)) }
+      if (savedScans.isNotEmpty()) {
+        item {
+          Text("آخرین بطری‌های تأییدشدهٔ کودک:", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+        }
+        items(savedScans.take(5), key = { it.id }) { scan ->
+          Surface(
+            color = manoCardSurface(),
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, manoBorderColor()),
+            modifier = Modifier.fillMaxWidth(),
+          ) {
+            Row(
+              modifier = Modifier.padding(12.dp),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+              Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(scan.drugNameFa, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(
+                  text = "${scan.concentrationDisplayFa} • ${SyrupScannerLabelsFa.dosageFormLabel(scan.dosageForm)}",
+                  style = MaterialTheme.typography.bodySmall,
+                  color = tealAccent,
+                )
+              }
+              ManoButton(
+                text = "بازبینی",
+                onClick = { onLoadSavedScan(scan) },
+                variant = ManoButtonVariant.Outlined,
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+              )
+              ManoIconButton(
+                icon = Icons.Rounded.DeleteOutline,
+                contentDescription = "حذف برچسب ذخیره‌شده",
+                onClick = { onDeleteSavedScan(scan) },
+                tint = MaterialTheme.colorScheme.error,
+              )
+            }
+          }
+        }
+      }
+
+      item {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          ManoButton(
+            text = "محاسبه‌گر سرنگ",
+            onClick = onOpenMedicinesSyringe,
+            variant = ManoButtonVariant.Secondary,
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+            modifier = Modifier.weight(1f),
+          )
+          ManoButton(
+            text = "پرسش از داروساز",
+            onClick = onOpenAskPharmacist,
+            variant = ManoButtonVariant.Secondary,
+            leadingIcon = Icons.Rounded.LocalPharmacy,
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+            modifier = Modifier.weight(1f),
+          )
+        }
+      }
     }
   }
 }
 
 @Composable
-private fun StrengthStepperBox(
-  label: String,
-  valueText: String,
-  onMinus: () -> Unit,
-  onPlus: () -> Unit,
-  testTagPrefix: String,
-  modifier: Modifier = Modifier,
-) {
-  val borderColor = manoBorderColor()
+private fun LabelPhotoPreview(bitmap: Bitmap) {
+  val imageBitmap = remember(bitmap) { bitmap.asImageBitmap() }
   Surface(
+    shape = RoundedCornerShape(14.dp),
+    border = BorderStroke(1.dp, manoBorderColor()),
     color = manoCardSurface(),
-    shape = RoundedCornerShape(12.dp),
-    border = BorderStroke(1.dp, borderColor),
-    modifier = modifier,
+    modifier = Modifier.fillMaxWidth().testTag("scanner_captured_preview"),
   ) {
-    Column(
-      modifier = Modifier.padding(8.dp),
-      horizontalAlignment = Alignment.CenterHorizontally,
-      verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-      Text(
-        text = label,
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-      )
-      Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
-        modifier = Modifier.fillMaxWidth(),
-      ) {
-        IconButton(
-          onClick = onMinus,
-          modifier = Modifier.minimumInteractiveComponentSize().testTag("${testTagPrefix}_minus"),
-        ) {
-          Icon(Icons.Rounded.Remove, contentDescription = "کاهش $label")
+    Image(
+      bitmap = imageBitmap,
+      contentDescription = "تصویر برچسب بطری گرفته‌شده برای مقایسه",
+      contentScale = ContentScale.Fit,
+      modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp, max = 220.dp).padding(6.dp),
+    )
+  }
+}
+
+private fun formatInputNumber(value: Double): String =
+  if (value % 1.0 == 0.0) value.toInt().toString() else value.toString()
+
+private suspend fun decodeScaledBitmap(context: Context, uri: Uri): Bitmap? =
+  withContext(Dispatchers.IO) {
+    runCatching {
+      @Suppress("DEPRECATION")
+      val raw =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+          val source = ImageDecoder.createSource(context.contentResolver, uri)
+          ImageDecoder.decodeBitmap(source) { decoder, _, _ ->
+            decoder.isMutableRequired = false
+          }
+        } else {
+          MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
         }
-        LtrText(text = valueText, color = MaterialTheme.colorScheme.onSurface)
-        IconButton(
-          onClick = onPlus,
-          modifier = Modifier.minimumInteractiveComponentSize().testTag("${testTagPrefix}_plus"),
-        ) {
-          Icon(Icons.Rounded.Add, contentDescription = "افزایش $label")
-        }
+      val maxDim = 1024
+      if (raw.width > maxDim || raw.height > maxDim) {
+        val scale = maxDim.toFloat() / maxOf(raw.width, raw.height).toFloat()
+        Bitmap.createScaledBitmap(
+          raw,
+          (raw.width * scale).toInt().coerceAtLeast(1),
+          (raw.height * scale).toInt().coerceAtLeast(1),
+          true,
+        )
+      } else {
+        raw
       }
-    }
+    }.getOrNull()
+  }
+
+private fun cleanupScannerCacheDir(context: Context) {
+  runCatching {
+    File(context.cacheDir, "scanner_captures").listFiles()?.forEach { it.delete() }
   }
 }

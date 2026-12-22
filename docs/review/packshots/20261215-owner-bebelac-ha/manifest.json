@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "owner_approved_family_representatives",
+  "entries": [
+    {
+      "productKey": "family:bebelac-ha-400",
+      "file": "bebelac-ha-300.webp",
+      "sha256": "302baa26ac7cbdd26ca650b0d2c6f05afe324336d60fc4ed9d1a498e9e1cd4bb",
+      "gitBlob": "434c778b925b3493828b4bc06b71d1bc4b1b3dc2",
+      "width": 300,
+      "height": 300,
+      "format": "WEBP",
+      "originalSha256": "78e1d6e259eacc898b65fe2ff9067c4cdfe24b228fe78d9c738abe1567ca8d75",
+      "processingMethod": "resize_webp_preserve_original_artwork",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ]
+}

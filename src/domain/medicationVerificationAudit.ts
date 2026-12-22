@@ -1,0 +1,182 @@
+export type VerificationAuditStatus =
+  | 'FAMILY_VERIFIED'
+  | 'IRAN_LEAFLET_PENDING'
+  | 'CONFLICT_HOLD'
+  | 'PHOTO_QUARANTINE';
+
+export type VerificationAuditFilter = 'ALL' | VerificationAuditStatus;
+
+export interface VerificationRegisterMetrics {
+  familyMonographsCount: number;
+  pharmacistKbCount: number;
+  iranianDossiersCount: number;
+  provisionalStorageCount: number;
+  reconstitutionLeafletsPending: number;
+  reconstitutionTotalSkus: number;
+  quarantinedWatermarkPhotos: number;
+  blockedFormulaAssets: number;
+}
+
+export interface MedicationVerificationAuditItem {
+  id: string;
+  titleFa: string;
+  status: VerificationAuditStatus;
+  statusBadgeFa: string;
+  scopeNoteFa: string;
+  evidenceRef: string;
+  requiredActionFa: string;
+  publishToFamilyAllowed: boolean;
+}
+
+export const VERIFICATION_AUDIT_STATUS_LABELS_FA: Record<VerificationAuditFilter, string> = {
+  ALL: 'همه موارد',
+  FAMILY_VERIFIED: 'تاییدشده خانواده',
+  IRAN_LEAFLET_PENDING: 'در انتظار بروشور ایران',
+  CONFLICT_HOLD: 'تعارض غلظت / نگهداری',
+  PHOTO_QUARANTINE: 'قرنطینه تصویر',
+};
+
+export const VERIFICATION_REGISTER_METRICS: VerificationRegisterMetrics = {
+  familyMonographsCount: 10,
+  pharmacistKbCount: 30,
+  iranianDossiersCount: 33,
+  provisionalStorageCount: 30,
+  reconstitutionLeafletsPending: 26,
+  reconstitutionTotalSkus: 37,
+  quarantinedWatermarkPhotos: 2,
+  blockedFormulaAssets: 3,
+};
+
+export const MEDICATION_VERIFICATION_AUDIT_ITEMS: readonly MedicationVerificationAuditItem[] = [
+  {
+    id: 'audit_family_ten_monographs',
+    titleFa: '۱۰ گروه دارویی راهنمای خانواده با تصویر آموزشی تأییدشده',
+    status: 'FAMILY_VERIFIED',
+    statusBadgeFa: 'تاییدشده · قفل ایمنی',
+    scopeNoteFa:
+      'تمامی ۱۰ مونوگراف خانواده دارای تصویر آموزشی هم‌سنجی‌شده (SHA-256) روی وب و اندروید هستند و ادعای هم‌ارزی کارتن برند خاص ندارند.',
+    evidenceRef: 'docs/review/MEDICATION_MODULE_VERIFICATION_REGISTER_2026-12-06.md',
+    requiredActionFa: 'حفظ برچسب «تصویر آموزشی کلاس دارویی» و کنترل دوز فقط از روی کارتن فیزیکی.',
+    publishToFamilyAllowed: true,
+  },
+  {
+    id: 'audit_pharmacist_kb_boundary',
+    titleFa: 'مرز ۳۰ داروی فارماکوتراپی (REVIEW_ONLY) و ۳۳ پرونده بازار ایران',
+    status: 'FAMILY_VERIFIED',
+    statusBadgeFa: 'محدود به داروساز',
+    scopeNoteFa:
+      'دوزینگ وزنی، سقف دوز و پرونده‌های بازار ایران (iranLabelVerified: false) کاملاً از DOM خانواده جدا بوده و فقط برای داروساز تأییدشده قابل مشاهده‌اند.',
+    evidenceRef: 'src/data/clinical-rules/pediatric-pharmacotherapy-kb.json',
+    requiredActionFa: 'حفظ قفل نقش سروری و عدم انتقال خودکار داده‌های REVIEW_ONLY به راهنمای خانواده.',
+    publishToFamilyAllowed: false,
+  },
+  {
+    id: 'audit_fefol_kids_iron_conflict',
+    titleFa: 'تعارض غلظت قطره آهن Fefol Kids (۷ در برابر ۱۴ میلی‌گرم)',
+    status: 'CONFLICT_HOLD',
+    statusBadgeFa: 'توقف دوزینگ · تعارض',
+    scopeNoteFa:
+      'روی جعبه تصویربرداری‌شده 7 mg/1 mL دیده می‌شود، اما مراجع ثانویه عدد 14 mg را بدون مخرج حجمی تأییدشده ثبت کرده‌اند (strength: null).',
+    evidenceRef: 'docs/review/RELEASE_HANDOFF_STATUS_2026-12-04.md (#6)',
+    requiredActionFa: 'بازبینی فیزیکی کارتن و بروشور رسمی ایران پیش از فعال‌سازی محاسبه‌گر عددی.',
+    publishToFamilyAllowed: false,
+  },
+  {
+    id: 'audit_asmavit_identity',
+    titleFa: 'تفکیک هویت شربت Asmavit (Vitabiotics) از داروهای آسم',
+    status: 'CONFLICT_HOLD',
+    statusBadgeFa: 'نیازمند ممیزی کارتن',
+    scopeNoteFa:
+      'در ورود بازاری در دسته سرفه آمده اما داروی آسم نیست؛ جدول ترکیبات خرده‌فروشی روی روی (Zinc) و مخرج حجمی تناقض دارد.',
+    evidenceRef: 'docs/review/RELEASE_HANDOFF_STATUS_2026-12-04.md (#6)',
+    requiredActionFa: 'تطبیق جدول ترکیبات هر ۵ میلی‌لیتر از روی برچسب فیزیکی فرآورده.',
+    publishToFamilyAllowed: false,
+  },
+  {
+    id: 'audit_al110_vs_nan_lf',
+    titleFa: 'تفکیک شیرخشک رژیمی AL 110 در برابر NAN Expertpro LF',
+    status: 'CONFLICT_HOLD',
+    statusBadgeFa: 'غیرقابل جایگزینی',
+    scopeNoteFa:
+      'ادغام یا جایگزینی این دو محصول مجاز نیست (mergeOrSubstitutionAuthorized: false)؛ شیرخشک بدون لاکتوز برای آلرژی پروتئین گاوی (CMPA) ایمن نیست.',
+    evidenceRef: 'docs/review/RELEASE_HANDOFF_STATUS_2026-12-04.md (#7)',
+    requiredActionFa: 'مقایسه کنار هم قوطی‌های وارداتی/تولیدی ایران پیش از هرگونه تغییر طبقه‌بندی.',
+    publishToFamilyAllowed: false,
+  },
+  {
+    id: 'audit_cef_coamox_storage',
+    titleFa: 'تعارض شرایط نگهداری سوسپانسیون Cefixime و Co-amoxiclav',
+    status: 'CONFLICT_HOLD',
+    statusBadgeFa: 'موقتی · بروشور الزامی',
+    scopeNoteFa:
+      '۳۰ رکورد نگهداری در وضعیت موقت و ۲۶ از ۳۷ فرآورده نیازمند رقیق‌سازی در انتظار تطبیق بروشور شرکت‌های ایرانی هستند.',
+    evidenceRef: 'docs/review/cefixime-storage-source-conflict-20261205.json',
+    requiredActionFa: 'ارجاع مداوم به تاریخ دورریزی و دمای نگهداری درج‌شده روی کارتن سازنده ایرانی.',
+    publishToFamilyAllowed: false,
+  },
+  {
+    id: 'audit_herbal_cough_leaflets',
+    titleFa: 'شربت‌های گیاهی سرفه کودکان (Peliom / Thymex / Tamavir)',
+    status: 'IRAN_LEAFLET_PENDING',
+    statusBadgeFa: 'REVIEW_ONLY · بروشور',
+    scopeNoteFa:
+      'حداقل سن مجاز و هشدارهای ترکیبی فرآورده‌های گیاهی بازار ایران نیازمند تطبیق با آخرین بروشور سازمان غذا و دارو است.',
+    evidenceRef: 'docs/review/MEDICATION_MODULE_VERIFICATION_REGISTER_2026-12-06.md',
+    requiredActionFa: 'عدم انتشار دوز سنی قطعی پیش از ثبت متن تأییدشده بروشور فارسی.',
+    publishToFamilyAllowed: false,
+  },
+  {
+    id: 'audit_acetaminophen_ibuprofen_cartons',
+    titleFa: 'تطبیق غلظت برندهای ایرانی استامینوفن، ایبوپروفن و ساشه ORS',
+    status: 'IRAN_LEAFLET_PENDING',
+    statusBadgeFa: 'تایید غلظت فیزیکی',
+    scopeNoteFa:
+      'تفکیک قطره ۱۰۰ mg/mL از شربت ۱۲۰ mg/5mL، ایبوپروفن ۱۰۰ از ۲۰۰ mg/5mL و ساشه ORS ۲۵۰ mL از ۱ لیتری باید مستقیماً از روی کارتن فیزیکی خوانده شود.',
+    evidenceRef: 'docs/review/MEDICATION_MODULE_VERIFICATION_REGISTER_2026-12-06.md',
+    requiredActionFa: 'تداوم الزام اسکن یا ورود دستی دقیق غلظت توسط والد هنگام ثبت مصرف.',
+    publishToFamilyAllowed: false,
+  },
+  {
+    id: 'audit_watermark_quarantine_iron',
+    titleFa: 'قرنطینه تصویر واترمارک‌دار FerroFort (BABYDAROO) و PediaBest (DARUTAMIN)',
+    status: 'PHOTO_QUARANTINE',
+    statusBadgeFa: 'قرنطینه تصویر فعال',
+    scopeNoteFa:
+      'هر دو تصویر به‌علت واترمارک فروشگاهی قرنطینه شده و جایگزین کارت تمیز فرم دارویی شده‌اند؛ تصویر SiderAL تمیز و فعال باقی مانده است.',
+    evidenceRef: 'src/data/catalog-review/central-asset-registry.json',
+    requiredActionFa: 'تهیه عکس تمیز رسمی تولیدکننده پیش از بازگردانی نمایش تصویر.',
+    publishToFamilyAllowed: false,
+  },
+  {
+    id: 'audit_blocked_formula_assets',
+    titleFa: 'مسدودسازی نمایش تصاویر Bebelac 3 / Supramil 2 / BioGaia',
+    status: 'PHOTO_QUARANTINE',
+    statusBadgeFa: 'مسدود دائمی',
+    scopeNoteFa:
+      'به‌موجب پروتکل ممیزی بخش ۶، displayAllowed: false برای این ۳ قلم حفظ شده است.',
+    evidenceRef: 'src/data/catalog-review/central-asset-registry.json',
+    requiredActionFa: 'عدم نمایش در رابط کاربری والدین و حفظ کارت متنی غیرجایگزین.',
+    publishToFamilyAllowed: false,
+  },
+];
+
+export function filterMedicationVerificationAudit(
+  filter: VerificationAuditFilter,
+): MedicationVerificationAuditItem[] {
+  if (filter === 'ALL') return [...MEDICATION_VERIFICATION_AUDIT_ITEMS];
+  return MEDICATION_VERIFICATION_AUDIT_ITEMS.filter((item) => item.status === filter);
+}
+
+export function buildVerificationAuditDigestFa(): string {
+  const m = VERIFICATION_REGISTER_METRICS;
+  const lines = [
+    'دفترچه ممیزی بانک دارویی و بروشورهای ایران — مانو کید (محدود به داروساز)',
+    `وضعیت کل: ${m.familyMonographsCount} مونوگراف خانواده | ${m.pharmacistKbCount} داروی REVIEW_ONLY | ${m.iranianDossiersCount} پرونده ایران | ${m.provisionalStorageCount} نگهداری موقت | ${m.reconstitutionLeafletsPending}/${m.reconstitutionTotalSkus} بروشور رقیق‌سازی در انتظار | ${m.quarantinedWatermarkPhotos} تصویر قرنطینه‌شده + ${m.blockedFormulaAssets} تصویر مسدود`,
+    '',
+    ...MEDICATION_VERIFICATION_AUDIT_ITEMS.map(
+      (item, idx) =>
+        `${idx + 1}. [${item.statusBadgeFa}] ${item.titleFa} — ${item.requiredActionFa} (${item.evidenceRef})`,
+    ),
+  ];
+  return lines.join('\n');
+}

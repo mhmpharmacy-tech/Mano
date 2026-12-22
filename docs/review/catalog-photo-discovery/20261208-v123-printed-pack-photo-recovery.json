@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "stage": "V123",
+  "mode": "private_visual_recovery",
+  "baseCommit": "5d25443479abb769766282bda69780dd1a5da812",
+  "policy": {
+    "printedHumanPhotoOnAuthenticPackagingAllowed": true,
+    "externalHumanPhotoAllowed": false,
+    "externalWatermarkAllowed": false,
+    "ownerRejectedVariantReinstatementAllowed": false,
+    "exactIdentityRequired": true,
+    "clinicalGateUnchanged": true
+  },
+  "historicalRecheck": {
+    "V111": {
+      "reportedPrintedHumanPhotoCards": 23,
+      "report": "20261208-v111-complete-held-card-audit.json"
+    },
+    "V121": {
+      "reportedPrintedHumanPhotoOutcomes": 12,
+      "report": "20261208-v121-batch04-result.json"
+    },
+    "note": "Historical counts may overlap; do not sum as unique cards. Item-level archived review required."
+  },
+  "entries": [
+    {
+      "productKey": "family:pedi-cough-dineh",
+      "sourcePage": "https://www.davacenter.com/product/dineh-pedicough-syrup-60ml/",
+      "imageUrl": "https://www.davacenter.com/wp-content/uploads/2020/06/Dineh-Pedi-Cough-Herbal-Pediatric-Cough-Syrup-60-ml-1-600x600.jpg",
+      "observed": "Original image visually inspected 2026-12-08: Dineh Pedicough bottle and carton, 60 mL, white background; infant photograph printed on carton, not external human image. No external watermark visible.",
+      "priorDisposition": "hold_printed_human_photo",
+      "newDisposition": "private_visual_reference_match_bytes_pending",
+      "archiveSha256": null,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ],
+  "notes": "Do not infer clinical indications or dosage from packaging. Fetch private original for checksum; visually compare retrieved bytes before private import."
+}

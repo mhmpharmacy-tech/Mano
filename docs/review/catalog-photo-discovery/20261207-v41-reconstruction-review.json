@@ -1,0 +1,71 @@
+{
+  "stage": "V41",
+  "generationId": "69d9a353-01ac-4fe5-9016-099ae492bc36",
+  "mode": "private_reconstruction_review",
+  "rows": [
+    {
+      "key": "base:arsham-baby-sleep",
+      "sha256": "ac52d1fddcef96f4d709661d370fdbf64772b0d3fb49d8b0344391c1fef02318",
+      "referenceSha256": "e913f21d3235c793b99bd9f27e0f9b37bb61a82226ce88654a160e8e1b175351",
+      "dimensions": [
+        648,
+        724
+      ],
+      "reason": "Logo and panel layout differ; 120 mL not readable.",
+      "origin": "AI_reconstruction",
+      "decision": "hold_reference_mismatch",
+      "photoApproved": false,
+      "runtimeImported": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "base:meyer-mim-drops",
+      "sha256": "0d250820495c74af038a96ff3192221d9212834973d30219594be2a02ed3251f",
+      "referenceSha256": "25b3b1e5d103ab4622f69b2c3a21323fc839ca7e315391d9d686de43ed87f943",
+      "dimensions": [
+        494,
+        724
+      ],
+      "reason": "30 mL visible; artwork and logo differ.",
+      "origin": "AI_reconstruction",
+      "decision": "hold_reference_mismatch",
+      "photoApproved": false,
+      "runtimeImported": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "base:sudocrem-125g",
+      "sha256": "c3bd9e4cc8fbf2e56bb90d70eb04a1351178bf59e5cf988c8adbac126c97e401",
+      "referenceSha256": "159cac13408d4c09ada4be334ed4e03e44b98afab1cbd89bd495eee34446c415",
+      "dimensions": [
+        628,
+        724
+      ],
+      "reason": "125 g visible; typography and lid differ.",
+      "origin": "AI_reconstruction",
+      "decision": "hold_reference_mismatch",
+      "photoApproved": false,
+      "runtimeImported": false,
+      "clinicalApproved": false
+    }
+  ],
+  "identityConflicts": [
+    {
+      "key": "family:similac-total-comfort-1-400",
+      "referenceSha256": "f236d31787dde8ed7f016e4f044ba2c02659adb1f0902f6c50b3ef6ae9b80584",
+      "observedPack": "360 g",
+      "catalogPack": "400 g",
+      "decision": "hold_pack_weight_mismatch",
+      "reconstructed": false
+    },
+    {
+      "key": "family:similac-total-comfort-2-400",
+      "referenceSha256": "2028e4dd1544c2d7b183f970b464f86976976623f9fdf4912459c6ce862622fc",
+      "observedPack": "360 g",
+      "catalogPack": "400 g",
+      "decision": "hold_pack_weight_mismatch",
+      "reconstructed": false
+    }
+  ],
+  "approved": 0
+}

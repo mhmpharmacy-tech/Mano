@@ -64,13 +64,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.ui.theme.CalmAquaCare
+import com.example.ui.theme.CalmAquaInk
+import com.example.ui.theme.CalmAquaSurface
 import com.example.ui.theme.CoralCare
 import com.example.ui.theme.CoralCareInk
 import com.example.ui.theme.CoralSurface
+import com.example.ui.theme.DarkAqua
 import com.example.ui.theme.DarkCoral
 import com.example.ui.theme.DarkJade
 import com.example.ui.theme.DarkOlive
-import com.example.ui.theme.DarkOrange
 import com.example.ui.theme.DarkPlum
 import com.example.ui.theme.DarkSky
 import com.example.ui.theme.DarkSurface
@@ -82,9 +85,6 @@ import com.example.ui.theme.LocalManoDarkTheme
 import com.example.ui.theme.OliveCare
 import com.example.ui.theme.OliveCareInk
 import com.example.ui.theme.OliveSurface
-import com.example.ui.theme.OrangeCare
-import com.example.ui.theme.OrangeCareInk
-import com.example.ui.theme.OrangeSurface
 import com.example.ui.theme.PlumCare
 import com.example.ui.theme.PlumCareInk
 import com.example.ui.theme.PlumSurface
@@ -108,7 +108,7 @@ enum class ManoSquadMember(
     responsibilityFa = "ایمنی دارویی",
     summaryFa = "غلظت دارو، سرنگ mL و تداخل‌ها",
     colorNameFa = "سبز یشمی",
-    characterResId = R.drawable.ic_mano_drug,
+    characterResId = R.drawable.img_mano_orbit_hero,
   ),
   GROWTH(
     id = "growth",
@@ -116,7 +116,7 @@ enum class ManoSquadMember(
     responsibilityFa = "رشد و تکامل",
     summaryFa = "نقاط عطف سنی، قد، وزن و خواب",
     colorNameFa = "آبی",
-    characterResId = R.drawable.ic_mano_growth,
+    characterResId = R.drawable.mano_orbit_calm,
   ),
   SKIN(
     id = "skin",
@@ -124,7 +124,7 @@ enum class ManoSquadMember(
     responsibilityFa = "مراقبت پوست",
     summaryFa = "سوختگی پوشک، خشکی و اگزما",
     colorNameFa = "مرجانی",
-    characterResId = R.drawable.ic_mano_skin,
+    characterResId = R.drawable.mano_orbit_attentive,
   ),
   NUTRITION(
     id = "nutrition",
@@ -132,15 +132,15 @@ enum class ManoSquadMember(
     responsibilityFa = "تغذیه",
     summaryFa = "غذای کمکی، شیرخشک و اشتها",
     colorNameFa = "سبز زیتونی",
-    characterResId = R.drawable.ic_mano_nutrition,
+    characterResId = R.drawable.mano_orbit_calm,
   ),
   CARE(
     id = "care",
     englishName = "Mano Care",
     responsibilityFa = "تب و علائم",
     summaryFa = "تب‌سنجی، سرفه و راهنمای مراقبت",
-    colorNameFa = "نارنجی",
-    characterResId = R.drawable.ic_mano_care,
+    colorNameFa = "فیروزه‌ای",
+    characterResId = R.drawable.mano_orbit_attentive,
   ),
   CONNECT(
     id = "connect",
@@ -148,7 +148,7 @@ enum class ManoSquadMember(
     responsibilityFa = "ارتباط با داروساز",
     summaryFa = "پرسش علمی مستقیم از داروساز",
     colorNameFa = "بنفش",
-    characterResId = R.drawable.ic_mano_connect,
+    characterResId = R.drawable.img_mano_orbit_hero,
   );
 
   fun accentColor(isDark: Boolean): Color =
@@ -157,7 +157,7 @@ enum class ManoSquadMember(
       GROWTH -> if (isDark) DarkSky else SkyCare
       SKIN -> if (isDark) DarkCoral else CoralCare
       NUTRITION -> if (isDark) DarkOlive else OliveCare
-      CARE -> if (isDark) DarkOrange else OrangeCare
+      CARE -> if (isDark) DarkAqua else CalmAquaCare
       CONNECT -> if (isDark) DarkPlum else PlumCare
     }
 
@@ -167,7 +167,7 @@ enum class ManoSquadMember(
       GROWTH -> if (isDark) DarkSky.copy(alpha = 0.17f) else SkySurface
       SKIN -> if (isDark) DarkCoral.copy(alpha = 0.17f) else CoralSurface
       NUTRITION -> if (isDark) DarkOlive.copy(alpha = 0.17f) else OliveSurface
-      CARE -> if (isDark) DarkOrange.copy(alpha = 0.17f) else OrangeSurface
+      CARE -> if (isDark) DarkAqua.copy(alpha = 0.17f) else CalmAquaSurface
       CONNECT -> if (isDark) DarkPlum.copy(alpha = 0.17f) else PlumSurface
     }
 
@@ -177,7 +177,7 @@ enum class ManoSquadMember(
       GROWTH -> if (isDark) DarkSky else SkyCareInk
       SKIN -> if (isDark) DarkCoral else CoralCareInk
       NUTRITION -> if (isDark) DarkOlive else OliveCareInk
-      CARE -> if (isDark) DarkOrange else OrangeCareInk
+      CARE -> if (isDark) DarkAqua else CalmAquaInk
       CONNECT -> if (isDark) DarkPlum else PlumCareInk
     }
 }
@@ -288,9 +288,9 @@ fun ManoSquadCharacterCard(
   val accent = member.accentColor(isDark)
   val textAccent = member.textAccentColor(isDark)
   val tintSurface = member.tintedSurfaceColor(isDark)
-  val cardShape = RoundedCornerShape(24.dp)
-  val cardContainer = if (isDark) DarkSurface else PureWhite
-  val borderColor = accent.copy(alpha = if (isDark) 0.40f else 0.26f)
+  val cardShape = RoundedCornerShape(20.dp)
+  val cardContainer = com.example.ui.theme.manoCardSurface()
+  val borderColor = accent.copy(alpha = if (isDark) 0.40f else 0.28f)
 
   val interactionSource = remember { MutableInteractionSource() }
   val isPressed by interactionSource.collectIsPressedAsState()
@@ -310,12 +310,6 @@ fun ManoSquadCharacterCard(
     modifier =
       modifier
         .scale(pressScale)
-        .shadow(
-          elevation = if (isDark) 10.dp else 9.dp,
-          shape = cardShape,
-          ambientColor = accent.copy(alpha = if (isDark) 0.30f else 0.18f),
-          spotColor = if (isDark) accent.copy(alpha = 0.26f) else ShadowSlate.copy(alpha = 0.14f),
-        )
         .minimumInteractiveComponentSize()
         .semantics {
           role = Role.Button
@@ -328,21 +322,6 @@ fun ManoSquadCharacterCard(
         Modifier
           .fillMaxWidth()
           .fillMaxHeight()
-          .drawBehind {
-            // Soft radial ambient glow behind character showcase
-            drawCircle(
-              brush =
-                Brush.radialGradient(
-                  colors =
-                    listOf(
-                      accent.copy(alpha = if (isDark) 0.20f else 0.12f),
-                      Color.Transparent,
-                    )
-                ),
-              center = Offset(size.width * 0.5f, size.height * 0.27f),
-              radius = size.width * 0.56f,
-            )
-          }
     ) {
       Column(
         modifier = Modifier.fillMaxWidth().fillMaxHeight().padding(13.dp),
@@ -399,12 +378,6 @@ fun ManoSquadCharacterCard(
           modifier =
             Modifier
               .size(88.dp)
-              .shadow(
-                elevation = if (isDark) 10.dp else 8.dp,
-                shape = CircleShape,
-                ambientColor = accent.copy(alpha = if (isDark) 0.42f else 0.24f),
-                spotColor = accent.copy(alpha = if (isDark) 0.40f else 0.22f),
-              )
               .clip(CircleShape)
               .background(
                 Brush.radialGradient(
@@ -442,7 +415,12 @@ fun ManoSquadCharacterCard(
           Image(
             painter = painterResource(id = member.characterResId),
             contentDescription = "کاراکتر ${member.englishName} برای بخش ${member.responsibilityFa}",
-            modifier = Modifier.fillMaxSize().padding(3.dp).clip(CircleShape),
+            contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+            modifier =
+              Modifier
+                .fillMaxSize()
+                .padding(5.dp)
+                .clip(CircleShape),
           )
         }
 

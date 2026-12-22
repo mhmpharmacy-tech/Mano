@@ -1,0 +1,122 @@
+-- Read-only installation audit. Run as database owner in mano_care.
+-- Only names of checks and booleans are returned; no clinical rows are queried.
+WITH base_tables(name) AS (
+  VALUES ('pharmacies'),('accounts'),('invitations'),('credentials'),('challenges'),('sessions'),
+    ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements'),
+    ('lab_records'),('followup_records'),('child_profile_revisions'),('child_tracking_records')
+), family_tables(name) AS (
+  VALUES ('family_email_bindings'),('family_passwords'),('family_auth_limits'),('family_login_challenges')
+), staff_tables(name) AS (
+  VALUES ('staff_email_bindings'),('staff_setup_tokens'),('staff_passwords'),('staff_auth_limits'),('staff_login_challenges')
+), expected_tables(name) AS (
+  SELECT name FROM base_tables
+  UNION ALL SELECT name FROM family_tables WHERE to_regclass('mano_care.family_passwords') IS NOT NULL
+  UNION ALL SELECT name FROM staff_tables WHERE to_regclass('mano_care.staff_email_bindings') IS NOT NULL
+  UNION ALL SELECT 'owner_audit' WHERE to_regclass('mano_care.owner_audit') IS NOT NULL
+  UNION ALL SELECT 'handover_consent_events' WHERE to_regclass('mano_care.handover_consent_events') IS NOT NULL
+  UNION ALL SELECT 'followup_review_receipts' WHERE to_regclass('mano_care.followup_review_receipts') IS NOT NULL
+), expected_rls(name) AS (
+  VALUES ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements'),
+    ('lab_records'),('followup_records'),('child_profile_revisions'),('child_tracking_records')
+  UNION ALL SELECT 'handover_consent_events' WHERE to_regclass('mano_care.handover_consent_events') IS NOT NULL
+  UNION ALL SELECT 'followup_review_receipts' WHERE to_regclass('mano_care.followup_review_receipts') IS NOT NULL
+), required_table_grants(rel,priv) AS (
+  VALUES ('eligible_accounts','SELECT'),('pharmacies','SELECT'),('credentials','SELECT'),
+    ('invitations','SELECT'),('challenges','SELECT'),('challenges','INSERT'),
+    ('challenges','DELETE'),('invitations','DELETE'),('credentials','INSERT'),
+    ('children','SELECT'),('cases','SELECT'),('cards','SELECT'),('messages','SELECT'),
+    ('card_recalls','SELECT'),('recall_receipts','SELECT'),('case_replacements','SELECT'),
+    ('lab_records','SELECT'),('followup_records','SELECT'),('child_profile_revisions','SELECT'),('child_tracking_records','SELECT')
+), required_columns(rel,col,priv) AS (
+  VALUES ('credentials','counter','UPDATE'),('sessions','digest','INSERT'),('sessions','account_id','INSERT'),
+    ('children','id','INSERT'),('children','family_id','INSERT'),('children','alias','INSERT'),('children','age_months','INSERT'),
+    ('cases','id','INSERT'),('cases','child_id','INSERT'),('cases','family_id','INSERT'),('cases','pharmacy_id','INSERT'),
+    ('cases','question','INSERT'),('cases','consent_version','INSERT'),('cases','withdrawn_at','UPDATE'),
+    ('cards','case_id','INSERT'),('cards','author_id','INSERT'),('cards','medicine','INSERT'),('cards','strength','INSERT'),
+    ('cards','instructions','INSERT'),('cards','follow_up','INSERT'),('cards','attested','INSERT'),('cards','review','INSERT'),
+    ('messages','id','INSERT'),('messages','case_id','INSERT'),('messages','author_id','INSERT'),('messages','author_role','INSERT'),
+    ('messages','body','INSERT'),('card_recalls','case_id','INSERT'),('card_recalls','author_id','INSERT'),('card_recalls','reason','INSERT'),
+    ('recall_receipts','case_id','INSERT'),('recall_receipts','family_id','INSERT'),
+    ('case_replacements','previous_case_id','INSERT'),('case_replacements','next_case_id','INSERT'),
+    ('lab_records','id','INSERT'),('lab_records','child_id','INSERT'),('lab_records','family_id','INSERT'),
+    ('lab_records','panel_id','INSERT'),('lab_records','panel_label','INSERT'),('lab_records','summary_text','INSERT'),
+    ('lab_records','urgency','INSERT'),('lab_records','measured_date','INSERT'),
+    ('followup_records','id','INSERT'),('followup_records','child_id','INSERT'),('followup_records','family_id','INSERT'),
+    ('followup_records','case_id','INSERT'),('followup_records','symptom_trend','INSERT'),('followup_records','adherence','INSERT'),
+    ('followup_records','action_level','INSERT'),('followup_records','note_text','INSERT'),('followup_records','share_consent_version','INSERT'),
+    ('child_profile_revisions','id','INSERT'),('child_profile_revisions','child_id','INSERT'),('child_profile_revisions','family_id','INSERT'),
+    ('child_profile_revisions','profile_alias','INSERT'),('child_profile_revisions','birth_date','INSERT'),('child_profile_revisions','exact_age_months','INSERT'),
+    ('child_profile_revisions','weight_grams','INSERT'),('child_profile_revisions','weight_date','INSERT'),
+    ('child_profile_revisions','allergy_status','INSERT'),('child_profile_revisions','allergen','INSERT'),('child_profile_revisions','reaction','INSERT'),('child_profile_revisions','allergies','INSERT'),
+    ('child_profile_revisions','past_history_status','INSERT'),('child_profile_revisions','past_medical_history','INSERT'),
+    ('child_tracking_records','id','INSERT'),('child_tracking_records','child_id','INSERT'),('child_tracking_records','family_id','INSERT'),('child_tracking_records','kind','INSERT'),('child_tracking_records','event_date','INSERT'),('child_tracking_records','value_units','INSERT'),('child_tracking_records','vaccine_label','INSERT')
+), actual_tables AS (
+  SELECT c.relname::text AS name,c.relrowsecurity,c.relforcerowsecurity,c.relowner
+  FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+  WHERE n.nspname='mano_care' AND c.relkind='r'
+), runtime_role AS (
+  SELECT * FROM pg_roles WHERE rolname='mano_care_app'
+)
+SELECT check_name,passed FROM (
+  SELECT '01_correct_database' AS check_name,current_database()='mano_care' AS passed
+  UNION ALL SELECT '02_limited_role',EXISTS(SELECT 1 FROM runtime_role
+    WHERE NOT(rolsuper OR rolcreatedb OR rolcreaterole OR rolreplication OR rolbypassrls)
+    AND NOT EXISTS(SELECT 1 FROM pg_auth_members WHERE member=runtime_role.oid))
+  UNION ALL SELECT '03_exact_tables', (SELECT count(*) FROM actual_tables)=(SELECT count(*) FROM expected_tables)
+    AND NOT EXISTS(SELECT name FROM expected_tables EXCEPT SELECT name FROM actual_tables)
+  UNION ALL SELECT '04_rls_tables', (SELECT count(*) FROM actual_tables WHERE relrowsecurity)=(SELECT count(*) FROM expected_rls)
+    AND NOT EXISTS(SELECT name FROM expected_rls EXCEPT SELECT name FROM actual_tables WHERE relrowsecurity)
+    AND (SELECT count(*) FROM actual_tables WHERE name IN ('lab_records','followup_records','child_profile_revisions','child_tracking_records') AND relforcerowsecurity)=4
+    AND NOT EXISTS(SELECT 1 FROM actual_tables WHERE name IN ('handover_consent_events','followup_review_receipts') AND NOT relforcerowsecurity)
+  UNION ALL SELECT '05_nonruntime_table_owners',NOT EXISTS(SELECT 1 FROM actual_tables t JOIN runtime_role r ON r.oid=t.relowner)
+  UNION ALL SELECT '06_schema_usage',has_schema_privilege('mano_care_app','mano_care','USAGE')
+  UNION ALL SELECT '07_no_schema_create',NOT has_schema_privilege('mano_care_app','mano_care','CREATE')
+  UNION ALL SELECT '08_no_database_create',NOT has_database_privilege('mano_care_app',current_database(),'CREATE')
+  UNION ALL SELECT '09_required_table_grants',NOT EXISTS(SELECT 1 FROM required_table_grants
+    WHERE NOT has_table_privilege('mano_care_app',format('mano_care.%I',rel),priv))
+  UNION ALL SELECT '10_required_column_grants',NOT EXISTS(SELECT 1 FROM required_columns
+    WHERE NOT has_column_privilege('mano_care_app',format('mano_care.%I',rel),col,priv))
+  UNION ALL SELECT '11_no_account_updates',NOT has_any_column_privilege('mano_care_app','mano_care.accounts','UPDATE')
+  UNION ALL SELECT '12_no_session_reads',NOT has_any_column_privilege('mano_care_app','mano_care.sessions','SELECT')
+  UNION ALL SELECT '13_immutable_cards',NOT has_any_column_privilege('mano_care_app','mano_care.cards','UPDATE')
+    AND NOT has_table_privilege('mano_care_app','mano_care.cards','DELETE')
+    AND NOT has_any_column_privilege('mano_care_app','mano_care.lab_records','UPDATE')
+    AND NOT has_any_column_privilege('mano_care_app','mano_care.followup_records','UPDATE')
+    AND NOT has_column_privilege('mano_care_app','mano_care.followup_records','created_at','INSERT')
+    AND NOT has_any_column_privilege('mano_care_app','mano_care.child_profile_revisions','UPDATE')
+    AND NOT has_any_column_privilege('mano_care_app','mano_care.child_tracking_records','UPDATE')
+    AND CASE WHEN to_regclass('mano_care.handover_consent_events') IS NULL THEN true ELSE (
+      has_table_privilege('mano_care_app','mano_care.handover_consent_events','SELECT')
+      AND NOT has_any_column_privilege('mano_care_app','mano_care.handover_consent_events','UPDATE')
+      AND NOT has_column_privilege('mano_care_app','mano_care.handover_consent_events','created_at','INSERT')
+      AND NOT EXISTS(SELECT 1 FROM unnest(ARRAY['id','case_id','actor_id','source','decision','version']) AS col(name)
+        WHERE NOT has_column_privilege('mano_care_app','mano_care.handover_consent_events',col.name,'INSERT'))
+    ) END
+    AND CASE WHEN to_regclass('mano_care.followup_review_receipts') IS NULL THEN true ELSE (
+      has_table_privilege('mano_care_app','mano_care.followup_review_receipts','SELECT')
+      AND NOT has_any_column_privilege('mano_care_app','mano_care.followup_review_receipts','UPDATE')
+      AND NOT has_column_privilege('mano_care_app','mano_care.followup_review_receipts','created_at','INSERT')
+      AND has_column_privilege('mano_care_app','mano_care.followup_review_receipts','followup_id','INSERT')
+      AND has_column_privilege('mano_care_app','mano_care.followup_review_receipts','reviewer_id','INSERT')
+    ) END
+    AND NOT has_any_column_privilege('mano_care_app','mano_care.messages','UPDATE')
+    AND CASE WHEN EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='messages' AND column_name='followup_id') THEN (
+      has_column_privilege('mano_care_app','mano_care.messages','followup_id','INSERT')
+      AND EXISTS(SELECT 1 FROM pg_policies WHERE schemaname='mano_care' AND tablename='messages' AND policyname='message_followup_scope' AND permissive='RESTRICTIVE' AND cmd='INSERT')
+    ) ELSE true END
+  UNION ALL SELECT '14_required_functions',NOT EXISTS (
+    SELECT 1 FROM (VALUES ('actor'),('touch_session'),('logout'),('prune_expired')) f(name)
+    WHERE NOT has_function_privilege('mano_care_app',format('mano_care.%I()',f.name),'EXECUTE'))
+  UNION ALL SELECT '15_no_clinical_table_delete',NOT EXISTS(SELECT 1 FROM expected_rls
+    WHERE has_table_privilege('mano_care_app',format('mano_care.%I',name),'DELETE'))
+  UNION ALL SELECT '16_no_public_clinical_grants',NOT EXISTS(
+    SELECT 1 FROM information_schema.table_privileges
+    WHERE table_schema='mano_care' AND grantee='PUBLIC')
+  UNION ALL SELECT '17_no_direct_account_access',NOT has_any_column_privilege('mano_care_app','mano_care.accounts','SELECT')
+    AND NOT has_any_column_privilege('mano_care_app','mano_care.accounts','INSERT')
+    AND NOT has_table_privilege('mano_care_app','mano_care.accounts','DELETE,TRUNCATE')
+  UNION ALL SELECT '18_no_direct_session_mutation',NOT has_any_column_privilege('mano_care_app','mano_care.sessions','UPDATE')
+    AND NOT has_table_privilege('mano_care_app','mano_care.sessions','DELETE,TRUNCATE')
+  UNION ALL SELECT '19_no_clinical_truncate',NOT EXISTS(SELECT 1 FROM expected_rls
+    WHERE has_table_privilege('mano_care_app',format('mano_care.%I',name),'TRUNCATE'))
+) checks ORDER BY check_name;

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_visual_triage_only",
+  "sourceRun": 47718429770,
+  "artifactId": 16016955034,
+  "archiveSha256": "9586d3e756470cb61180c09f0e4950c180dcf0b800e4a1fb62f92912ff6ad248",
+  "catalogCommit": "f4b9532f786dd85920d6abaa9b0dd0e34fa394e7",
+  "archiveDigestVerified": true,
+  "allSevenFileDigestsVerified": true,
+  "withinBatchUniqueDigests": 7,
+  "fullLibraryDuplicateCheckPerformed": false,
+  "coverageChangeClaimed": false,
+  "rows": [
+    {
+      "productKey": "base:kharazmi-meldox",
+      "sha256": "03473d1fa176b883fae25054b7f0b3812b9aa43ba6bda777b2bb3b50be608eee",
+      "disposition": "candidate",
+      "observation": "Front shows Meledax oral drops, melatonin + B6; exact volume and full label require confirmation; no pediatric-use claim.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productKey": "family:pediabest-appetite",
+      "sha256": "01c59dc44e4d37e7a0006502e7a36df36a1a9902df3b640c04ec603987c244ee",
+      "disposition": "candidate",
+      "observation": "Front shows PediaBest Appetite 150 mL; retain only as candidate, do not infer dosing or age authorization.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productKey": "family:matilda-atopic-cleanser",
+      "sha256": "3d3bdba6f06b95efc3b20a48a4653a0e2ba005826b23f1c448610f8a2f0aaa91",
+      "disposition": "candidate",
+      "observation": "Front shows Baby Atopic Cleansing Cream, not moisturizer; confirm 200 mL and label.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productKey": "family:cerelac-almond-puree",
+      "sha256": "28453201011a80e3590aa29e18e49cf79606510ed7cb7ef8a5b53d256eee9770",
+      "disposition": "candidate",
+      "observation": "Iranian front, almond, 6 month marking; reconcile weight and package, catalog pack null.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productKey": "family:cerelac-wheat-date-pieces",
+      "sha256": "161ec7bf7fa050f49b986c1dda65ce29a16709feb5ad850ad78d6592f90a5411",
+      "disposition": "hold",
+      "observation": "Diagonal marks over pack; 8-month wheat/date pieces identity visible; seek clean original, do not substitute 7-month variant.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productKey": "family:behestan-prospan-cherry-100",
+      "sha256": "b5694bcde22e26eeb9d53f378dc57a23aa8b0b16451924a7421f1e5805694a25",
+      "disposition": "hold",
+      "observation": "Retailer green mark outside pack; 100 mL visible; cherry variant not established by front alone.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productKey": "base:biogaia-drops",
+      "sha256": "f1f7f8ce553b717961ce8804368026ea955d947a349ee64deec833aad02fcd3f",
+      "disposition": "hold",
+      "observation": "Protectis Baby 0.17 fl oz tube/English market pack; Iran presentation unresolved; existing manufacturer reference must not be overwritten.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "stage": "V119",
+  "archive": "MANO-V119-batch03-accepted.zip",
+  "sha256": "6bc38c2c161b0a4dab610ba82aadbcdeb2ddcaaefda362dbb8b1c80de6f33df9",
+  "sourceArtifact": 16146576892,
+  "sourcePR": 261,
+  "attempted": 50,
+  "received": 10,
+  "accepted": 3,
+  "held": 7,
+  "failed": 40,
+  "entries": [
+    {
+      "productKey": "base:razak-zinc-sulfate-10",
+      "sha256": "8caa10bb4895ac48befba108ade77bcb0259fdffab9973a17861bfc11b89790d",
+      "source": "https://ebneyamin.ir/Store/razak-zinc-sulfate-10mg-120-ml/",
+      "observation": "10 variant and 120 mL visible; quantitative elemental zinc verification unchanged."
+    },
+    {
+      "productKey": "family:pediabest-d3-30",
+      "sha256": "19655006c61d6789f80f98e2d51217d2480e3da02263ee3f0bdd7e6c504655ec",
+      "source": "https://www.davacenter.com/product/pedia-best-vitamin-d3-drop-30-ml/",
+      "observation": "30 mL caramel D3 pack; source-reported strength, no verified full label."
+    },
+    {
+      "productKey": "family:bsk-colief-30",
+      "sha256": "6e5d11fb32598588d97e67469e1e8f5e33dff1781d42a10a0be7341fae291df5",
+      "source": "https://bsk.ir/products/کولیف/",
+      "observation": "Manufacturer 30 mL pediatric oral suspension, compound product, no standalone simethicone reinstatement."
+    }
+  ],
+  "clinicalApproved": 0,
+  "publicationApproved": 0,
+  "runtimeImported": 0
+}

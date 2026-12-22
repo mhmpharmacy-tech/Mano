@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-04",
+  "productKeys": [
+    "base:pharmanutra-sideral-gocce",
+    "base:eurhovital-ferrokids",
+    "base:freshmorning-lipoferrous",
+    "base:vivakids-ferosis-liposomal",
+    "family:pediabest-iron"
+  ],
+  "sources": [
+    {
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+      "access": "Direct guideline HTML",
+      "scope": "Urgent assessment for unknown quantity or symptomatic exposure; latent period; elemental iron basis"
+    },
+    {
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_deficiency/",
+      "access": "Direct guideline HTML",
+      "scope": "Ferritin and inflammation, CBC, follow-up and formulation-dependent administration"
+    },
+    {
+      "url": "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
+      "access": "Search-indexed publisher excerpts; full article access failed",
+      "scope": "2026 AAP initial ferrous sulfate once daily recommendation; not transferable to local liposomal products"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42324084/",
+      "access": "Indexed PubMed record",
+      "scope": "Confirm publication and date"
+    }
+  ],
+  "limitations": [
+    "Full UpToDate and Medscape topics not independently accessed in this batch.",
+    "Local formulations and approvals not independently verified; no calculation or clinical activation."
+  ],
+  "clinicalApproved": false,
+  "iranLabelVerified": false,
+  "doseCalculationEligible": false
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-04",
+  "productKey": "family:nan-althera",
+  "issue": "Iran retailer title says free of bovine protein; manufacturer describes Althéra HMO as extensively hydrolysed whey-based formula for CMPA. Local variant is not confirmed.",
+  "sources": [
+    "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%84%D8%AA%D8%B1%D8%A7-%D9%81%D8%A7%D9%82%D8%AF-%D9%BE%D8%B1%D9%88%D8%AA%D8%A6%DB%8C%D9%86-%DA%AF%D8%A7%D9%88%DB%8C-althera-by-nan-milk-powder/",
+    "https://mastercorporate.nestlehealthscience.com/brands/althera-alfare-alfamino/althera?page=3"
+  ],
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "photoApproved": false,
+  "substitutionAllowed": false,
+  "storageTransferAllowed": false,
+  "dose": null,
+  "action": "Resolve exact Iranian tin and composition; distinguish hydrolysed milk protein from amino-acid formula and lactose-free formula. Do not use foreign packshot or infer HMO content for local product."
+}

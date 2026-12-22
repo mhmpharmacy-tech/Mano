@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "sourceHead": "b004aef7e231ee7600d3e71acc0f9ffb664e9c81",
+  "artifactId": 16604259140,
+  "attemptedGroups": 11,
+  "acquired": 9,
+  "watermarkRejected": 8,
+  "identityHeld": 1,
+  "notAcquired": 2,
+  "photoApproved": false,
+  "clinicalApproved": false,
+  "runtimeImported": false,
+  "productionDisplayAllowed": false,
+  "rows": [
+    {
+      "productKey": "base:bebelac-lf",
+      "sha256": "3a43ff1a1cf0ba1c806d13d60f356ac3632717d32f96753df60a36650096fcb8",
+      "decision": "watermark_rejected",
+      "note": "Retailer watermark across image; exact current pack not approved."
+    },
+    {
+      "productKey": "family:aptamil-ha2-400",
+      "sha256": "a254b0bb849b26e9916ed491913c0bd55fdad4e9ec5e28d7f6fdd79e3daef00f",
+      "decision": "watermark_rejected",
+      "note": "Retailer watermark across image; exact current pack not approved."
+    },
+    {
+      "productKey": "family:bebjunior-400",
+      "sha256": "67126ed3b71d544dc7e307b2eb65a1ce4aac4ee70f640f0ab0c875e3513f8c56",
+      "decision": "watermark_rejected",
+      "note": "Retailer watermark across image; exact current pack not approved."
+    },
+    {
+      "productKey": "family:biomil-lf-400",
+      "sha256": "d1f9f1ed0a64a6602fb9626a0237a6d08490c6353505021ad320ad43d26e56f3",
+      "decision": "watermark_rejected",
+      "note": "Retailer watermark across image; exact current pack not approved."
+    },
+    {
+      "productKey": "family:similac-neosure-400",
+      "sha256": "0a17e1d0fb326ee5c5100e9c156629d180d1a7f53332a35a6f2da156c993e1df",
+      "decision": "watermark_rejected",
+      "note": "Retailer watermark across image; exact current pack not approved."
+    },
+    {
+      "productKey": "family:similac-total-comfort-1-400",
+      "sha256": "f236d31787dde8ed7f016e4f044ba2c02659adb1f0902f6c50b3ef6ae9b80584",
+      "decision": "watermark_rejected",
+      "note": "Front explicitly shows 360 g, not 400 g; retailer watermark across image."
+    },
+    {
+      "productKey": "family:similac-total-comfort-2-400",
+      "sha256": "2028e4dd1544c2d7b183f970b464f86976976623f9fdf4912459c6ce862622fc",
+      "decision": "watermark_rejected",
+      "note": "Front explicitly shows 360 g, not 400 g; retailer watermark across image."
+    },
+    {
+      "productKey": "family:sma-pro-1-400",
+      "sha256": "b981f4aeeebc8bad33be79330cf1704b24deddd658e3839339236c73d8f120ee",
+      "decision": "watermark_rejected",
+      "note": "Retailer watermark across image; exact current pack not approved."
+    },
+    {
+      "productKey": "family:aptamil-fms",
+      "sha256": "f8a69ac1dd6d49509b60407a803c6f25bfe49bd7ba240ef4f1c5a8683ca2aa10",
+      "decision": "identity_hold",
+      "note": "No visible watermark; FMS front matches brand, but 200 g not readable; German/French artwork, Iranian pack not independently established."
+    },
+    {
+      "productKey": "family:nan-ar-iran-370",
+      "decision": "not_acquired",
+      "note": "Manufacturer image HTTP 403"
+    },
+    {
+      "productKey": "base:bebelac-ar",
+      "decision": "not_acquired",
+      "note": "Candidate CDN outside allowlist"
+    }
+  ],
+  "alternativeSourcePages": [
+    {
+      "productKey": "base:bebelac-ar",
+      "page": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7-%D8%A2%D8%B1-bebelac-ar-milk-powder/"
+    },
+    {
+      "productKey": "base:bebelac-lf",
+      "page": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%D9%84-%D8%A7%D9%81-bebelac-lf-milk-powder/"
+    },
+    {
+      "productKey": "family:bebjunior-400",
+      "page": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A8%D8%A8%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-bebelac-bebejunior-milk-powder/"
+    }
+  ]
+}

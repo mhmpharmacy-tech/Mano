@@ -1,0 +1,98 @@
+{
+  "stage": "V42",
+  "generationId": "5506d551-a65a-4e5a-b162-1625d4dfb96e",
+  "rows": [
+    {
+      "key": "base:aptamil-pepti-1",
+      "sha256": "3cdc7cc8d7595992e4c821087c926de252c4816d9387c3983b44dd964d54a4b0",
+      "referenceSha256": "24c072116ded6837d4f2739309d845bc25dd605b199da5a4c0a6258604014462",
+      "dimensions": [
+        512,
+        512
+      ],
+      "origin": "AI_reconstruction",
+      "decision": "hold_reference_mismatch",
+      "reason": "Missing Persian Aptamil branding and birth-to-6-month text; shield and bear graphics altered.",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:aptamil-ha2-400",
+      "sha256": "2156442516e2a48bcd326b2cc74606eeb35829dd73f0c0258c2c39b71a47973b",
+      "referenceSha256": "a254b0bb849b26e9916ed491913c0bd55fdad4e9ec5e28d7f6fdd79e3daef00f",
+      "dimensions": [
+        512,
+        512
+      ],
+      "origin": "AI_reconstruction",
+      "decision": "hold_reference_mismatch",
+      "reason": "Missing Persian Aptamil branding and from-6-months wording; bear and shield differ.",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:aptamil-pdf-400",
+      "sha256": "d01bf379d9d214c2336f58ce9ee842a9fa6dfd82d411251674a2fe25d5eab548",
+      "referenceSha256": "1db16dbe99b6d8ba57dc354738db313333c7210f6227852f55fa0d8477a60768",
+      "dimensions": [
+        512,
+        512
+      ],
+      "origin": "AI_reconstruction",
+      "decision": "hold_reference_mismatch",
+      "reason": "Missing Persian Aptamil branding and Post Discharge Formula wording; added bear absent from reference.",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:aptamil-pepti-junior-400",
+      "sha256": "acf108069e3364ee4ff373db4ed38559c1c2193d29e39837c57d0a1e771845e9",
+      "referenceSha256": "3851e32622312a3bb6228bea5c7d01939dda18e9375ace4889f4d0cd85842886",
+      "dimensions": [
+        512,
+        512
+      ],
+      "origin": "AI_reconstruction",
+      "decision": "hold_reference_mismatch",
+      "reason": "Missing Persian Aptamil branding and reference clinical label text; added bear absent from reference.",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:aptamil-1",
+      "sha256": "34eedae708dd15b74dc639756a2fab57b3251b0db6310e61f0f401f6b3435937",
+      "referenceSha256": "b9f63568251b83a1027763b8046720a6a4cf25662ce3001199dbcaebace84e27",
+      "dimensions": [
+        512,
+        512
+      ],
+      "origin": "AI_reconstruction",
+      "decision": "hold_reference_mismatch",
+      "reason": "Missing Persian Aptamil branding and birth onwards text; shield and bear layout altered.",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:bebelac-3",
+      "sha256": "e60bff0f7e6e3cae286ad4808668d313f396773c1680fca73d3fb10df289a084",
+      "referenceSha256": "8c67140411ec1cba1bdd266befc6b12deb50191be74ab406d5aaee770dcbec24",
+      "dimensions": [
+        512,
+        512
+      ],
+      "origin": "AI_reconstruction",
+      "decision": "hold_reference_mismatch",
+      "reason": "Missing from-1-year and follow-on formula wording; invented bear/toy art; exact stage not established.",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ],
+  "approved": 0,
+  "limitations": "Six generated review images, not verified pack photographs. No weight visible on references. Original references retained. No runtime use."
+}

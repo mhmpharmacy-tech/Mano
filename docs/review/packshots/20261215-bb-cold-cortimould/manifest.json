@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "mode": "owner_matrix_recovered_reference",
+  "entries": [
+    {
+      "productKey": "family:bb-cold-goldaru",
+      "file": "bb-cold.webp",
+      "sha256": "ae6fc68a7cc0fc0b6a2351dea99408f63ca16ce2fa1ff3604c595462dc227826",
+      "gitBlob": "ec5a884ff28e0f4995e3e16e6f7289b1e546b9c9",
+      "originalSha256": "76ef6facaed3722724b6d61cfeb87387bdc995e9109efb9348d8815d16b960fa",
+      "width": 600,
+      "height": 600,
+      "sourceImageUrl": "https://rx1.ir/wp-content/uploads/2021/10/ب-ب-کلد.jpg",
+      "sourceName": "ب‌ب‌کلد گل دارو — بسته ۲۸ گرمی",
+      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "ownerVisualApproved": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:clotrimazole-hydrocortisone-tolid-15",
+      "file": "cortimould.webp",
+      "sha256": "77f2469a211009d4967d05ca9d93263d5a3813ec96ec654f5c5594d491d326ef",
+      "gitBlob": "6bf831dbc9bdc4c25a28cbd780a97123c7d82d4d",
+      "originalSha256": "49edf7ca90386e1b1e360ad14afaed4be1512f3e552c38aaf12c62673c6c176c",
+      "width": 600,
+      "height": 543,
+      "sourceImageUrl": "https://ebneyamin.ir/wp-content/uploads/2026/12/638db2fc-5c05-4f7b-9eae-2f113d53902f.jpg",
+      "sourceName": "کورتی مولد ایران ناژو — کرم ۳۰ گرم",
+      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "ownerVisualApproved": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ]
+}

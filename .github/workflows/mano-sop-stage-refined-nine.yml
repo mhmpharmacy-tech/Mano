@@ -1,0 +1,90 @@
+name: MANO stage nine refined display corrections
+on:
+  push:
+    branches: [fix/mano-sop-1600-display-20261216]
+    paths: ['.github/workflows/mano-sop-stage-refined-nine.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    if: github.ref_name == 'fix/mano-sop-1600-display-20261216'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0
+      - name: Retrieve exact prior correction artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api repos/mhmpharmacy-tech/Mano/actions/artifacts/16995073524/zip > "$RUNNER_TEMP/held.zip"
+      - name: Reproduce locally reviewed silhouettes and verify exact RGB pixels
+        run: |
+          python - <<'PY'
+          import hashlib,io,json,os,zipfile
+          from pathlib import Path
+          from PIL import Image,ImageDraw,ImageChops
+          masks=json.loads('{"0881c4515bf2":[[[1248,180],[1140,145],[710,159],[710,602],[682,590],[660,551],[645,500],[667,480],[667,325],[410,325],[397,447],[398,495],[410,512],[350,620],[332,721],[332,1368],[373,1408],[679,1408],[714,1376],[716,1401],[1248,1368]]],"088da745a68a":[[[1311,187],[1240,175],[1258,165],[1182,146],[1128,144],[958,171],[884,169],[637,181],[290,191],[288,1369],[1060,1420],[1278,1360],[1309,1336]]],"0c769e0744ee":[[[1216,191],[1051,146],[907,156],[728,171],[621,179],[625,469],[627,766],[613,763],[606,689],[606,609],[576,588],[578,481],[580,344],[569,329],[549,302],[481,306],[469,317],[467,582],[434,607],[448,613],[448,687],[436,693],[434,702],[436,761],[417,846],[417,936],[434,951],[432,971],[411,978],[394,1025],[386,1100],[384,1381],[433,1420],[615,1420],[668,1387],[672,1402],[1039,1420],[1201,1404],[1218,1385]]],"0e1adb64fa1b":[[[1062,163],[1023,157],[736,148],[654,150],[512,165],[525,1298],[643,1369],[969,1336],[1062,1323]]],"16920e942294":[[[1356,173],[1237,154],[1136,144],[667,146],[659,169],[661,631],[649,668],[624,623],[585,538],[632,534],[639,526],[635,353],[639,279],[614,230],[345,236],[312,269],[302,487],[289,524],[273,547],[240,596],[189,699],[182,725],[182,1048],[172,1180],[172,1344],[184,1365],[234,1420],[622,1420],[663,1379],[665,1408],[1161,1420],[1356,1375]]],"246f78af592e":[[[1286,178],[1181,151],[948,155],[719,157],[714,415],[715,607],[706,605],[683,578],[651,549],[667,541],[655,335],[644,331],[424,326],[413,380],[409,494],[393,525],[364,574],[306,671],[275,801],[281,1362],[347,1418],[378,1420],[704,1408],[739,1379],[1133,1395],[1286,1339]]],"4a4f846df647":[[[1041,169],[986,155],[922,157],[708,161],[549,165],[553,500],[557,1402],[929,1439],[1047,1359],[1047,174]]],"56561cf33e70":[[[358,186],[358,669],[360,1183],[689,1247],[803,1199],[807,1293],[851,1371],[950,1407],[1085,1413],[1178,1388],[1228,1318],[1232,1003],[1234,775],[1216,696],[1187,613],[1166,570],[1126,520],[1124,495],[1131,479],[1135,443],[1135,352],[1118,342],[955,340],[934,344],[925,356],[919,402],[917,437],[928,454],[930,481],[934,508],[923,535],[905,549],[897,530],[897,238],[894,162],[776,149],[700,147]]],"61f8546611f5":[[[1356,183],[1272,162],[1167,144],[770,164],[692,164],[682,173],[678,639],[667,631],[633,592],[602,545],[630,532],[639,520],[639,325],[608,294],[363,300],[347,497],[341,532],[345,545],[320,580],[281,649],[250,707],[242,734],[242,1363],[304,1420],[661,1420],[682,1395],[684,1408],[1159,1420],[1185,1408],[1282,1389],[1352,1367],[1356,982]]]}')
+          pixels=json.loads('{"0881c4515bf2":"599e7ea9439a32f8061646d64565c530eb9d5124c963697f86373fbcecd91f97","088da745a68a":"21f07b65ce41baff31cf49d1cb3d988cd57ca4b4271477861e398d29b6960c51","0c769e0744ee":"90de4913c948418aa5e705f920b1e9b262ec11e067d48ea275ed94b61a84498b","0e1adb64fa1b":"240243b5fea376f6387ae7e19b3d51b399f0197392b9016a8391332adc930138","16920e942294":"9787c7e0daa8ce8e531b8709237a4f598e7c8acc7fd5d236e050a11937009e1a","246f78af592e":"ba5517170a8dcf6c9d76aea6ef8377a73ddc4c5660853fc1cabc690f397facf3","4a4f846df647":"0228cc59d648468c1d707a589c35c3212feeafde5091e3a290569f1dc3a1da00","56561cf33e70":"1eb1adad7dbcadb469a93e1d56a0dd9d61ac60c344c3114017c7cf9e6cb036bc","61f8546611f5":"c8ba092154ec06652b810cbda95108c71934b63e0facc112f73ceb95a22adf67"}')
+          candidates=json.loads('{"0c769e0744ee":"1258f101da9d1b9605775676c96aef456fd91e90495665965ad78aff7f7ed78e","0e1adb64fa1b":"430330e739828d0a8acb00b0c0ccc365f9f4310e3f8c8bf554577dc961c54a69","0881c4515bf2":"ad0502c1cf8973fe439bbd9c3f72065ce793128827d95d0f4701ac995da7f1b2","088da745a68a":"ff60bbd7bb19780517483784b4038599165a73d87b7264a99f7a23d8d73a7655","16920e942294":"578ccc157473cbc602da26c164799e5877457474174883eeb5939654cdb06c36","246f78af592e":"8b0f7bda0cf7e9522dc3d87f7579cec4b21f00a7c4b32187e38ddb7e67023ad4","4a4f846df647":"be44a5b42c5a3992c0028d3f9f4e46c90ec91e80fc62b89d02058826cad3b9b5","56561cf33e70":"f62f223126bf109afed8e3694626f1d065457e0be6b01455e44b3835c6babc3b","61f8546611f5":"c2d303c79093dea12e09b940539d0fd43921262b5333a696b05753b11aed57b1"}')
+          path=Path('src/data/catalog-review/normalized-display-photos.json')
+          m=json.loads(path.read_text())
+          assert m['purpose']=='display_derivative_only' and m['clinicalApprovalGranted'] is False
+          held=[r for r in m['entries'] if not r['displayAllowed']]
+          assert len(held)==10 and {r['sourceSha256'][:12] for r in held}==set(masks)|{'72eed0dcf9a2'}
+          z=zipfile.ZipFile(Path(os.environ['RUNNER_TEMP'])/'held.zip')
+          by_hash={r['sourceSha256']:r for r in json.loads(z.read('manifest.json'))['entries']}
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          staged=[]
+          for r in held:
+              k=r['sourceSha256'][:12]
+              if k not in masks: continue
+              c=by_hash[r['sourceSha256']]
+              assert c['sourcePath']==r['sourcePath'] and c['productKeys']==r['productKeys']
+              assert c['previousDisplaySha256']==r['displaySha256'] and c['clinicalApprovalGranted'] is False
+              assert c['file']==r['sourceSha256']+'.webp'
+              src=Path('public')/r['sourcePath'].lstrip('/')
+              dst=Path('public')/r['displayPath'].lstrip('/')
+              assert sha(src.read_bytes())==r['sourceSha256'] and sha(dst.read_bytes())==r['displaySha256']
+              raw=z.read(c['file'])
+              assert sha(raw)==candidates[k]==c['candidateSha256']
+              im=Image.open(io.BytesIO(raw)).convert('RGB')
+              assert im.size==(1600,1600)
+              mask=Image.new('L',im.size)
+              d=ImageDraw.Draw(mask)
+              for pts in masks[k]: d.polygon([tuple(p) for p in pts],fill=255)
+              iso=Image.composite(im,Image.new('RGB',im.size,'white'),mask)
+              box=ImageChops.difference(iso,Image.new('RGB',iso.size,'white')).getbbox()
+              assert box
+              crop=iso.crop(box)
+              scale=1312/max(crop.size)
+              w,h=[max(1,round(v*scale)) for v in crop.size]
+              canvas=Image.new('RGB',(1600,1600),'white')
+              canvas.paste(crop.resize((w,h),Image.Resampling.LANCZOS),((1600-w)//2,(1600-h)//2))
+              assert sha(canvas.tobytes())==pixels[k], f'local review pixel mismatch: {k}'
+              canvas.save(dst,'WEBP',lossless=True,method=3)
+              with Image.open(dst) as check:
+                  assert check.size==(1600,1600) and check.format=='WEBP' and check.mode=='RGB' and check.n_frames==1
+                  assert sha(check.tobytes())==pixels[k]
+                  bb=ImageChops.difference(check,Image.new('RGB',check.size,'white')).getbbox()
+                  assert bb and bb[0]>=144 and bb[1]>=144 and bb[2]<=1456 and bb[3]<=1456
+              r['displayCorrectionReview']={'artifactId':16995073524,'previousDisplaySha256':r['displaySha256'],'candidateSha256':candidates[k],'reviewedRgbSha256':pixels[k],'scope':'presentation only; exact product identity not independently verified'}
+              r['displaySha256']=sha(dst.read_bytes())
+              r['backgroundMethod']='source_pinned_mask'
+              r['displayAllowed']=True
+              staged.append(k)
+          assert set(staged)==set(masks)
+          assert sum(not r['displayAllowed'] for r in m['entries'])==1
+          path.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps({'staged':len(staged),'allowed':379,'held':1}))
+          PY
+      - name: Commit to dedicated review branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/images/normalized-display src/data/catalog-review/normalized-display-photos.json
+          git commit -m "Stage nine pixel-verified refined MANO display packshots"
+          git push origin HEAD:refs/heads/fix/mano-sop-1600-display-20261216

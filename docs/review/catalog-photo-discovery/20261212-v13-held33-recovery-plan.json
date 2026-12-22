@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "mode": "public_source_candidate_recovery_only",
+  "reviewedGroups": 33,
+  "photoApproved": false,
+  "labelVerified": false,
+  "clinicalApproved": false,
+  "runtimeImported": false,
+  "productionDisplayAllowed": false,
+  "rows": [
+    {
+      "reviewNumber": 1,
+      "productKey": "family:dayonix-irofix-drops-30",
+      "urls": [
+        "https://www.davacenter.com/product/dayonix-fe-drop-30ml/",
+        "https://shafacenter.com/product/iron-drops-ayr-and-fyks-irofix-drops-dayonix-pharma/"
+      ],
+      "identityRequirements": "30 mL regular, not Forte"
+    },
+    {
+      "reviewNumber": 2,
+      "productKey": "family:dayonix-irofix-forte-drops-30",
+      "urls": [
+        "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/"
+      ],
+      "identityRequirements": "Forte only; first URL regular, excluded below; formula conflict remains"
+    },
+    {
+      "reviewNumber": 3,
+      "productKey": "family:dayonix-irofix-syrup-150",
+      "urls": [
+        "https://shafacenter.com/product/dionyx-aerofix-syrup/",
+        "https://dayonixpharma.com/irofix-syrup/"
+      ],
+      "identityRequirements": "150 mL syrup; Phoenix vs Dayonix license must be verified"
+    },
+    {
+      "reviewNumber": 5,
+      "productKey": "family:peliom-behshad",
+      "urls": [
+        "https://shafacenter.com/product/behshad-daru-plyum-anti-cough-syrup-120ml/",
+        "https://darunex.com/product/polyum-behshad-daro-syrup/"
+      ],
+      "identityRequirements": "120 mL standard; not Plus"
+    },
+    {
+      "reviewNumber": 6,
+      "productKey": "family:peliom-plus-behshad-120",
+      "urls": [
+        "https://asamdaroo.com/product/behshad-darou-syrup-peliom-plus-120-ml/",
+        "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/"
+      ],
+      "identityRequirements": "120 mL Plus; extract basis unresolved"
+    },
+    {
+      "reviewNumber": 7,
+      "productKey": "family:sam-health-colostrum-lysine-30",
+      "urls": [
+        "https://darunex.com/product/sachet-sam-hales-barsam-farmed/",
+        "https://digionlinepharmacy.com/product/sam-health-2/"
+      ],
+      "identityRequirements": "chocolate, 30 x 2 g; other flavor not accepted"
+    },
+    {
+      "reviewNumber": 8,
+      "productKey": "family:thymex-irandarouk",
+      "urls": [
+        "https://www.davacenter.com/product/iran-thymex-syrup-120ml/",
+        "https://www.medicib.com/product/717/شربت-تیمکس-140-میلی-لیتری"
+      ],
+      "identityRequirements": "120 and 140 mL listings conflict; preserve separate evidence"
+    },
+    {
+      "reviewNumber": 9,
+      "productKey": "family:thymex-plus-irandarouk-140",
+      "urls": [
+        "https://baladdaroo.com/product/iran-darouk-thymex-plus-syrup/",
+        "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/"
+      ],
+      "identityRequirements": "140 mL Plus, not 120 mL"
+    },
+    {
+      "reviewNumber": 10,
+      "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "urls": [
+        "https://www.medicib.com/product/2711/فروگلوبین-ب12-شربت",
+        "https://digionlinepharmacy.com/product/feroglobin-b12-syrup/"
+      ],
+      "identityRequirements": "Iran 200 mL B12; UK formulation not equivalent"
+    },
+    {
+      "reviewNumber": 11,
+      "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "urls": [
+        "https://www.medicib.com/product/2710/فروگلوبین-پلاس",
+        "https://digionlinepharmacy.com/product/feroglobin-plus-syrup/"
+      ],
+      "identityRequirements": "Iran Plus 200 mL, clinical hold"
+    },
+    {
+      "reviewNumber": 12,
+      "productKey": "family:chymublock-kimazi-10",
+      "urls": [
+        "https://kimiakalarazi.com/wp-content/uploads/2022/10/7.png"
+      ],
+      "identityRequirements": "Official joint artwork, 10 mg 28 sachets; retain joint evidence, not an individual product image"
+    },
+    {
+      "reviewNumber": 13,
+      "productKey": "family:chymublock-kimazi-5",
+      "urls": [
+        "https://kimiakalarazi.com/wp-content/uploads/2022/10/7.png"
+      ],
+      "identityRequirements": "Official joint artwork, 5 mg 28 sachets; retain joint evidence, not an individual product image"
+    },
+    {
+      "reviewNumber": 14,
+      "productKey": "base:abidi-ferro-fort-children",
+      "urls": [
+        "https://abidipharma.com/new-children-ferro-fort-iron-drop/"
+      ],
+      "identityRequirements": "Quarantine remains; require independent readable package"
+    },
+    {
+      "reviewNumber": 15,
+      "productKey": "base:eurhovital-kinder-multivitamin",
+      "urls": [
+        "https://sabads.com/product/eurho-vital-kinder-multivitaminsaft/",
+        "https://hakimanteb.com/products/شربت-کیندر-مولتی-ویتامین-new-kinder-multivitaminsaft/"
+      ],
+      "identityRequirements": "200 mL exact Iran vitamin count; identity conflict remains"
+    },
+    {
+      "reviewNumber": 16,
+      "productKey": "base:intrapharm-fefol-kids",
+      "urls": [
+        "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/"
+      ],
+      "identityRequirements": "Separate strengths 7 and 14 mg; no generic mapping"
+    },
+    {
+      "reviewNumber": 17,
+      "productKey": "base:irox-sweet-sleep-shampoo",
+      "urls": [
+        "https://www.ramin24.com/products/83080",
+        "https://daroomaroo.com/product/شامپو-بچه-سوئیت-اسلیپ-ایروکس-200-گرم/",
+        "https://sabads.com/product/شامپو-مو-کودک-ایروکس-مدل-سوییت-اسلیپ/"
+      ],
+      "identityRequirements": "Hair-only 200 g, exclude head-and-body 2-in-1"
+    },
+    {
+      "reviewNumber": 18,
+      "productKey": "base:kharazmi-calcicare",
+      "urls": [],
+      "identityRequirements": "Duplicate-group identity resolution; do not download another image or assign exact-member file to generic record"
+    },
+    {
+      "reviewNumber": 19,
+      "productKey": "base:nan-ha-1",
+      "urls": [
+        "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-h1.png",
+        "https://daroomaroo.com/product/شیر-خشک-نان-اچ-آ-1-nan-ha1-nestle-milk-powder/"
+      ],
+      "identityRequirements": "Official Iranian 400 g HA1 artwork; not HA2; capture type unverified"
+    },
+    {
+      "reviewNumber": 20,
+      "productKey": "base:sanostol-omega3",
+      "urls": [
+        "https://shafacenter.com/product/syrup-amga-3-sanostol/",
+        "https://darunex.com/product/sunstol-omega3-syrup/"
+      ],
+      "identityRequirements": "155 mL; label conflict remains"
+    },
+    {
+      "reviewNumber": 21,
+      "productKey": "base:vitabiotics-osteocare",
+      "urls": [
+        "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/"
+      ],
+      "identityRequirements": "Iran 200 mL; UK vs Iran calcium basis remains"
+    },
+    {
+      "reviewNumber": 22,
+      "productKey": "family:aptakid-pronutra-3plus-400",
+      "urls": [
+        "https://daroomaroo.com/product/شیر-خشک-آپتاکید-پرونوترا-نوتریشیا-منا/"
+      ],
+      "identityRequirements": "3+ 400 g only; 2+ listing not interchangeable"
+    },
+    {
+      "reviewNumber": 23,
+      "productKey": "family:arta-baby-synbiotic-30",
+      "urls": [
+        "https://artabiotic.com/products/artabiotic-baby-sachets/"
+      ],
+      "identityRequirements": "Exact sachets; rejected image and strain/age conflict remain"
+    },
+    {
+      "reviewNumber": 24,
+      "productKey": "family:mahbaflu-75",
+      "urls": [
+        "https://pillix.ir/medicine/med-erxq"
+      ],
+      "identityRequirements": "Original 75 mg 10 capsules; not reconstruction or 30/45 mg"
+    },
+    {
+      "reviewNumber": 26,
+      "productKey": "family:biomil-plus-2-400",
+      "urls": [
+        "https://khayyampharmacy.com/product/شیر-خشک-بیومیل-پلاس-۲-۴۰۰-گرم/"
+      ],
+      "identityRequirements": "400 g plus stage 2"
+    },
+    {
+      "reviewNumber": 28,
+      "productKey": "family:cerelac-nutribiscuit",
+      "urls": [
+        "https://www.nestle.ir/fa/brands/nutribiscuit"
+      ],
+      "identityRequirements": "80 g package only; promotional banner not a packshot"
+    },
+    {
+      "reviewNumber": 31,
+      "productKey": "family:metromax-tehranchemie",
+      "urls": [
+        "https://daroosanj.com/drug/metronidazole/metromax-5ml",
+        "https://pillix.ir/medicine/med-4krm"
+      ],
+      "identityRequirements": "125 mg/5 mL 120 mL oral suspension only; not vaginal or tablets"
+    },
+    {
+      "reviewNumber": 33,
+      "productKey": "family:pediabest-iron",
+      "urls": [
+        "https://hivaj.com/product/pediabest-iron-drops/"
+      ],
+      "identityRequirements": "Active quarantine; independent composition and size must match"
+    },
+    {
+      "reviewNumber": 34,
+      "productKey": "family:salbutamol-jaber-mdi-200",
+      "urls": [
+        "https://pillix.ir/medicine/med-hrf3"
+      ],
+      "identityRequirements": "100 microgram/dose, 200 doses, Jaber; no reconstruction"
+    },
+    {
+      "reviewNumber": 42,
+      "productKey": "base:aptamil-pepti-1",
+      "urls": [
+        "https://payadaroo.com/product/شیر-خشک-آپتامیل-پپتی-1/"
+      ],
+      "identityRequirements": "400 g original Iranian; Pepti Syneo not assumed equivalent"
+    },
+    {
+      "reviewNumber": 43,
+      "productKey": "base:bebelac-3",
+      "urls": [
+        "https://daroomaroo.com/product/شیر-خشک-ببلاک-3-میلوپا-مناسب-از-۱-سالگی-ب/"
+      ],
+      "identityRequirements": "400 g can, not sachet"
+    },
+    {
+      "reviewNumber": 44,
+      "productKey": "base:biogaia-drops",
+      "urls": [
+        "https://nidomarket.com/product/biogaia-protectis-drops/"
+      ],
+      "identityRequirements": "Iranian Protectis baby 5 mL; no tube or D3 variant"
+    },
+    {
+      "reviewNumber": 45,
+      "productKey": "base:supramil-2",
+      "urls": [
+        "https://rotbe1.ir/shop/شیر-خشک-سوپرامیل-2-فاسکا-از-6-تا-12-ماه-400-گرم/product_7565878",
+        "https://daroomaroo.com/product/شیر-خشک-سوپرامیل-۲-فاسکا-از-۶-تا-۱۲-ماه-۴/"
+      ],
+      "identityRequirements": "400 g stage 2; verify exact artwork"
+    },
+    {
+      "reviewNumber": 46,
+      "productKey": "family:bsk-kid3-fort-15",
+      "urls": [
+        "https://bsk.ir/products/کید3-فورت/"
+      ],
+      "identityRequirements": "1200 vs 12000 IU/mL conflict unresolved; no dose approval"
+    }
+  ]
+}

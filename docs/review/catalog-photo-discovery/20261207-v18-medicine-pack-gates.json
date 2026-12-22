@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_review_only",
+  "baselineArchive": "MANO-V17-complete-review-library.zip",
+  "baselineSha256": "99edc49e58361976868c98499410121577095bce62a4d9b1ff31010a328fc9ab",
+  "groupCount": 10,
+  "memberCount": 57,
+  "packPartitionCount": 16,
+  "coverageChangeClaimed": false,
+  "policy": "Match active/form/strength/route; do not infer exact pack, authorization, interchangeability, age or clinical approval from representative art. Preserve all variant identities. No generic icons or cross-strength substitution. Verify source bytes and full-library duplicates before private staging.",
+  "rows": [
+    {
+      "canonicalKey": "family:tylofen-exir",
+      "strength": "120 mg/5 mL",
+      "form": "oral suspension",
+      "packPartitions": [
+        {
+          "volumeMl": 120,
+          "memberKeys": [
+            "family:tylofen-exir",
+            "family:acetaminophen-soha",
+            "family:acetaminophen-emad",
+            "family:acetaminophen-kharazmi-susp",
+            "family:sasfen-pharmachemi",
+            "family:novafen-children-alhavi",
+            "family:acetaminophen-hakim"
+          ]
+        }
+      ],
+      "additionalSourceCandidates": [
+        {
+          "productKey": "family:tylofen-exir",
+          "url": "https://pillix.ir/medicine/med-o3cq",
+          "bytesAcquired": false,
+          "photoApproved": false
+        }
+      ],
+      "representativeOnly": true,
+      "exactPackMappingAllowed": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false
+    },
+    {
+      "canonicalKey": "family:amoxicillin-kowsar",
+      "strength": "250 mg/5 mL",
+      "form": "oral powder for suspension",
+      "packPartitions": [
+        {
+          "volumeMl": 100,
+          "memberKeys": [
+            "family:amoxicillin-kowsar",
+            "family:amoxicillin-farabi",
+            "family:amoxicillin-loghman",
+            "family:amorax-dana",
+            "family:afamox-afachemi",
+            "family:amoxil-jaber"
+          ]
+        }
+      ],
+      "additionalSourceCandidates": [
+        {
+          "productKey": "family:amoxicillin-kowsar",
+          "url": "https://daroomaroo.com/product/سوسپانسیون-کوثر-آموکسی-سیلین-250-میلی-گر/",
+          "bytesAcquired": false,
+          "photoApproved": false
+        }
+      ],
+      "representativeOnly": true,
+      "exactPackMappingAllowed": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false
+    },
+    {
+      "canonicalKey": "family:fexofenadine-shayegan-120",
+      "strength": "30 mg/5 mL",
+      "form": "oral suspension",
+      "packPartitions": [
+        {
+          "volumeMl": 120,
+          "memberKeys": [
+            "family:fexofenadine-shayegan-120",
+            "family:fexofenadine-kharazmi-120",
+            "family:fexofenadine-amin-120",
+            "family:kidofast-alhavi-120",
+            "family:allerband-darudarman-120"
+          ]
+        },
+        {
+          "volumeMl": 100,
+          "memberKeys": [
+            "family:allegrax-omid-100"
+          ]
+        }
+      ],
+      "additionalSourceCandidates": [
+        {
+          "productKey": "family:kidofast-alhavi-120",
+          "url": "https://pillix.ir/medicine/med-t6fx",
+          "bytesAcquired": false,
+          "photoApproved": false
+        }
+      ],
+      "representativeOnly": true,
+      "exactPackMappingAllowed": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false
+    },
+    {
+      "canonicalKey": "family:ketotifen-alborz",
+      "strength": "1 mg/5 mL",
+      "form": "oral syrup",
+      "packPartitions": [
+        {
+          "volumeMl": 120,
+          "memberKeys": [
+            "family:ketotifen-alborz",
+            "family:ketotifen-abidi",
+            "family:zadikid-alhavi"
+          ]
+        },
+        {
+          "volumeMl": 60,
+          "memberKeys": [
+            "family:amiten-amin",
+            "family:ketotifen-kharazmi-60"
+          ]
+        },
+        {
+          "volumeMl": 100,
+          "memberKeys": [
+            "family:ketof-behestan"
+          ]
+        }
+      ],
+      "additionalSourceCandidates": [],
+      "representativeOnly": true,
+      "exactPackMappingAllowed": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false
+    },
+    {
+      "canonicalKey": "family:metoclopramide-daroupakhsh-15",
+      "strength": "4 mg/mL",
+      "form": "oral drops",
+      "packPartitions": [
+        {
+          "volumeMl": 15,
+          "memberKeys": [
+            "family:metoclopramide-daroupakhsh-15",
+            "family:metoclopramide-amin-15",
+            "family:metoclopramide-behsa-15",
+            "family:metoclopramide-hakim-15",
+            "family:plamid-gut-kharazmi-15",
+            "family:plazilin-zahravi-15"
+          ]
+        }
+      ],
+      "additionalSourceCandidates": [
+        {
+          "productKey": "family:metoclopramide-daroupakhsh-15",
+          "url": "https://pillix.ir/medicine/med-xmnj",
+          "bytesAcquired": false,
+          "photoApproved": false
+        },
+        {
+          "productKey": "family:plamid-gut-kharazmi-15",
+          "url": "https://daroomaroo.com/product/قطره-پلامیدگات-4-میلی-گرم-میلی-لیتر-15-میل/",
+          "bytesAcquired": false,
+          "photoApproved": false
+        }
+      ],
+      "representativeOnly": true,
+      "exactPackMappingAllowed": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false
+    },
+    {
+      "canonicalKey": "family:simethicone-amin",
+      "strength": "40 mg/mL",
+      "form": "oral suspension drops",
+      "packPartitions": [
+        {
+          "volumeMl": 30,
+          "memberKeys": [
+            "family:simethicone-amin",
+            "family:dimetin-toliddaru",
+            "family:dimetimax-shahrdaru",
+            "family:dicolic-kharazmi",
+            "family:dicolic-gut-kharazmi",
+            "family:salinal-sehat"
+          ]
+        }
+      ],
+      "additionalSourceCandidates": [
+        {
+          "productKey": "family:dicolic-gut-kharazmi",
+          "url": "https://pillix.ir/medicine/med-ogfc",
+          "bytesAcquired": false,
+          "photoApproved": false
+        },
+        {
+          "productKey": "family:dicolic-gut-kharazmi",
+          "url": "https://daroomaroo.com/product/قطره-خوراکی-دای-کولیک-گات-40-میلی-گرم-میل/",
+          "bytesAcquired": false,
+          "photoApproved": false
+        }
+      ],
+      "representativeOnly": true,
+      "exactPackMappingAllowed": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false
+    },
+    {
+      "canonicalKey": "family:adwikid-alhavi",
+      "strength": "100 mg/5 mL",
+      "form": "oral suspension",
+      "packPartitions": [
+        {
+          "volumeMl": 120,
+          "memberKeys": [
+            "family:adwikid-alhavi",
+            "family:ibukim-hakim",
+            "family:ibuprofen-kharazmi",
+            "family:ibuprofen-daroupakhsh",
+            "family:ibuprofen-pharmachemi-100"
+          ]
+        }
+      ],
+      "additionalSourceCandidates": [
+        {
+          "productKey": "family:adwikid-alhavi",
+          "url": "https://www.darooha.com/brands/advikid-100-mg-5ml",
+          "bytesAcquired": false,
+          "photoApproved": false
+        }
+      ],
+      "representativeOnly": true,
+      "exactPackMappingAllowed": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false
+    },
+    {
+      "canonicalKey": "family:bromhexine-kharazmi-60",
+      "strength": "4 mg/5 mL",
+      "form": "oral solution",
+      "packPartitions": [
+        {
+          "volumeMl": 60,
+          "memberKeys": [
+            "family:bromhexine-kharazmi-60",
+            "family:bromhexine-ramo-60",
+            "family:mucolin-toliddaru-60",
+            "family:bromosil-daroupakhsh-60"
+          ]
+        },
+        {
+          "volumeMl": 120,
+          "memberKeys": [
+            "family:bromhexine-kharazmi-120"
+          ]
+        }
+      ],
+      "additionalSourceCandidates": [],
+      "representativeOnly": true,
+      "exactPackMappingAllowed": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false
+    },
+    {
+      "canonicalKey": "family:dextromethorphan-exir-60",
+      "strength": "15 mg/5 mL",
+      "form": "oral syrup",
+      "packPartitions": [
+        {
+          "volumeMl": 60,
+          "memberKeys": [
+            "family:dextromethorphan-exir-60",
+            "family:dextromethorphan-amin-60",
+            "family:dex-debet-alhavi-60"
+          ]
+        },
+        {
+          "volumeMl": 120,
+          "memberKeys": [
+            "family:dextromethorphan-exir-120",
+            "family:dex-debet-alhavi-120"
+          ]
+        }
+      ],
+      "additionalSourceCandidates": [
+        {
+          "productKey": "family:dextromethorphan-exir-60",
+          "url": "https://pillix.ir/medicine/med-pwgv",
+          "bytesAcquired": false,
+          "photoApproved": false
+        },
+        {
+          "productKey": "family:dextromethorphan-exir-120",
+          "url": "https://daroomaroo.com/product/شربت-دکسترومتورفان-اکسیر-15-میلی-گرم-5-می/",
+          "bytesAcquired": false,
+          "photoApproved": false
+        }
+      ],
+      "representativeOnly": true,
+      "exactPackMappingAllowed": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false
+    },
+    {
+      "canonicalKey": "family:momenix-jaber-nasal-15",
+      "strength": "0.05%",
+      "form": "nasal suspension spray",
+      "packPartitions": [
+        {
+          "volumeMl": 15,
+          "memberKeys": [
+            "family:momenix-jaber-nasal-15",
+            "family:megacort-nasal-15"
+          ]
+        },
+        {
+          "volumeMl": 20,
+          "memberKeys": [
+            "family:mometomax-nasal-20",
+            "family:ravizone-raha-nasal-20",
+            "family:restanex-sina-nasal-20"
+          ]
+        }
+      ],
+      "additionalSourceCandidates": [
+        {
+          "productKey": "family:momenix-jaber-nasal-15",
+          "url": "https://daroomaroo.com/product/اسپری-بینی-مومنیکس-0-05-momenix-0-05-nasal-spray/",
+          "bytesAcquired": false,
+          "photoApproved": false
+        }
+      ],
+      "representativeOnly": true,
+      "exactPackMappingAllowed": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false
+    }
+  ]
+}

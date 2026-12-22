@@ -1,0 +1,73 @@
+name: MANO next three public reference recovery
+on:
+  push:
+    branches: [review/next-three-public-reference-recovery-20261215]
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image decoder
+        run: python -m pip install --disable-pip-version-check Pillow==12.1.1
+      - name: Retrieve public candidates without publication
+        run: |
+          python - <<'PY'
+          import json, pathlib, urllib.request, urllib.parse, hashlib, concurrent.futures
+          from PIL import Image
+          out=pathlib.Path("reference-candidates")
+          out.mkdir()
+          rows=json.loads(pathlib.Path("docs/review/catalog-photo-discovery/20261215-next-three-public-reference-recovery.json").read_text())["rows"]
+          def retrieve(row):
+              result=dict(row,visualApproved=False,clinicalApproved=False,productionDisplayAllowed=False)
+              try:
+                  req=urllib.request.Request(row["url"],headers={"User-Agent":"MANO catalog reference review"})
+                  with urllib.request.urlopen(req,timeout=20) as response:
+                      if urllib.parse.urlparse(response.geturl()).hostname != urllib.parse.urlparse(row["url"]).hostname:
+                          raise ValueError("Unexpected redirect host")
+                      raw=response.read(4_000_001)
+                  if len(raw)>4_000_000:
+                      raise ValueError("Image too large")
+                  import io
+                  with Image.open(io.BytesIO(raw)) as im:
+                      w,h=im.size
+                      if im.format not in {"WEBP","JPEG","PNG"} or w*h>16_000_000 or min(w,h)<100:
+                          raise ValueError("Invalid image")
+                      ext={"WEBP":"webp","JPEG":"jpg","PNG":"png"}[im.format]
+                      im.verify()
+                  name=row["key"].replace(":","-")+"."+ext
+                  (out/name).write_bytes(raw)
+                  result.update(file=name,sha256=hashlib.sha256(raw).hexdigest(),width=w,height=h,status="retrieved")
+              except Exception as e:
+                  result.update(status="unavailable",error=str(e))
+              return result
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              results=list(pool.map(retrieve,rows))
+          (out/"manifest.json").write_text(json.dumps(results,ensure_ascii=False,indent=2))
+          print(json.dumps(results,ensure_ascii=False,indent=2))
+          # These are already public package images. Emit exact pinned bytes for
+          # the repository connector, with no credentials or private data.
+          import base64
+          pins={"family-arta-baby-synbiotic-30.webp":"07332d4fef84baf468aef3ecf57c3f02a98bb5ec12272e27ba11ea248afe24a4","family-asmavit-vitabiotics.jpg":"f245184fbd9785d35e6b0caae9d8624da07a1043bf9e45f77dc39e8eec97c416","family-thymex-plus-irandarouk-140.jpg":"1e41681a24eaf620b94ad6cbd01157faa6b661b4ff1afe7974f074ea5bc74758"}
+          for name,digest in pins.items():
+              p=out/name
+              if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=digest:
+                  print("PIN_MISMATCH "+name)
+                  continue
+              payload=base64.b64encode(p.read_bytes()).decode()
+              for index in range(0,len(payload),768):
+                  print("MANO_PUBLIC_BYTES "+name+" "+str(index//768)+" "+payload[index:index+768])
+
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mano-next-three-public-reference-candidates
+          path: reference-candidates/
+          retention-days: 1

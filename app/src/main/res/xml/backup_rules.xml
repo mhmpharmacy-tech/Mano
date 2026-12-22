@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<full-backup-content>
-    <include domain="file" path="datastore" />
-    <include domain="sharedpref" path="mano_fever_timeline_widget.xml" />
-</full-backup-content>

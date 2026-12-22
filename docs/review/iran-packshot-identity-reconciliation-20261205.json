@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "baseMain": "86b79f41af6fc7ee2087294a838f7638e968d128",
+  "items": [
+    {
+      "productKey": "family:peliom-plus-behshad-120",
+      "status": "LOW_RESOLUTION_RETAIL_REFERENCE_INSPECTED",
+      "sources": [
+        "https://asamdaroo.com/product/behshad-darou-syrup-peliom-plus-120-ml/",
+        "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/"
+      ],
+      "referenceImages": [
+        "https://asamdaroo.com/wp-content/uploads/2024/06/Behshad-Darou-Syrup-Peliom-Plus-120-ml-1-150x150.jpg",
+        "https://asamdaroo.com/wp-content/uploads/2024/06/Behshad-Darou-Syrup-Peliom-Plus-1-150x150.jpg"
+      ],
+      "observed": "150x150 rendered images show dark bottle, white cap and white carton with green/blue panels; retailer identifies 120 mL Plus. Fine print cannot be verified; no reconstruction from illegible text. Full-size inferred URL could not be opened; seek authorized high-resolution original.",
+      "referenceImageInspected": true,
+      "originalAcquired": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:thymex-plus-irandarouk-140",
+      "status": "EXACT_PACK_FRONT_INSPECTED_WATERMARKED_REFERENCE_ONLY",
+      "sources": [
+        "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88%DA%A9-%D8%B6%D8%AF-%D8%B3%D8%B1%D9%81%D9%87-%D9%88-%D8%AE%D9%84/",
+        "https://www.medicib.com/product/699/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-%D9%BE%D9%84%D8%A7%D8%B3-140-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C"
+      ],
+      "referenceImages": [
+        "https://rx1.ir/wp-content/uploads/2026/10/out-7079-in00-hero-600x600.webp"
+      ],
+      "observed": "600x600 rendered image: white/gold Thymex Plus carton and amber bottle; Iran Darouk, honey and 140 mL legible. Repeated retailer watermark: reference only; do not strip watermark or import as runtime photo.",
+      "referenceImageInspected": true,
+      "identityConflict": "Two retailer pages list different authorization identifiers and different administration schedules. Physical carton and leaflet required; neither schedule accepted.",
+      "originalAcquired": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "status": "IRAN_RETAIL_IDENTITY_CONFLICT_EXACT_IMAGE_UNRESOLVED",
+      "sources": [
+        "https://digionlinepharmacy.com/product/feroglobin-b12-syrup/",
+        "https://drahmadipharmacy.com/product/sharbat-feroglobin-b12-vitabiotics-200-ml/"
+      ],
+      "referenceImages": [],
+      "observed": "Iranian retailer sources identify 200 mL B12 syrup, but country of manufacture and age-specific schedules differ. One page contradicts itself about production origin. No exact local image visually verified.",
+      "referenceImageInspected": false,
+      "originalAcquired": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:tamavir-60-75",
+      "status": "EXACT_CARTON_STILL_UNRESOLVED",
+      "sources": [
+        "https://www.darooha.com/brands/tamavir-60-mg-5ml",
+        "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D8%AA%D8%A7%D9%85%D8%A7%D9%88%DB%8C%D8%B1-60-%D9%85%DB%8C%D9%84/"
+      ],
+      "referenceImages": [],
+      "observed": "Product listings corroborate oseltamivir powder for suspension 60 mg/5 mL, 75 mL, Iran; exact packaging and reconstitution leaflet unavailable. Do not substitute image of 75 mg capsules or 6 mg/mL Tamiflu.",
+      "referenceImageInspected": false,
+      "originalAcquired": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ],
+  "policy": "Supplemental review record, not an approval or replacement for prior acquisition queue. No third-party image bytes or clinical dosing changes."
+}

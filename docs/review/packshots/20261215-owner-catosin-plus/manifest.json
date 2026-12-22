@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "owner_approved_family_representatives",
+  "entries": [
+    {
+      "productKey": "family:catosin-plus-sina-mdi-25-125",
+      "file": "catosin-plus-320.webp",
+      "sha256": "c3a888f48865ee03fb985bba245d991265d8cbe7bf2286327fd18ebc9cb8b0c5",
+      "gitBlob": "3515814e0d7ebdc906243116abebf032cf1ce393",
+      "originalSha256": "45ff35cb05fe7cb95232c78fb22b29635c1705a4a81d3af89785615f546f2f9b",
+      "width": 320,
+      "height": 213,
+      "sourceName": "Owner-supplied Catosin Plus reference",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "processingMethod": "resize_and_webp_encode"
+    }
+  ]
+}

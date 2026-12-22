@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "stage": "V100",
+  "mode": "private_review_evidence_only",
+  "archive": "MANO-V100-recovered-evidence.zip",
+  "archiveSha256": "2b71017f3066dd01b5fba4ce9f6922555f22a32bf422351b816902d2a3534024",
+  "entries": [
+    {
+      "key": "base:alhavi-neo-zinc",
+      "sha256": "dd442c8d8fb2c7670e6adf7e57aacb47a4c814872773cef8e6f58be440af5bb3",
+      "status": "internal_visual_match_only",
+      "source": "https://asamdaroo.com/product/alhavi-neozink-120-ml/",
+      "corroboratingSources": [
+        "https://digionlinepharmacy.com/product/neo-zinc/",
+        "https://rx1.ir/product/شربت-نئوزینک-120-میلی-لیتری/"
+      ],
+      "note": "Blue NeoZinc Alhavi bottle and carton; source reports 120 mL. Reported elemental zinc 5mg/5mL; gluconate salt amount differs across sources, not label verified."
+    },
+    {
+      "key": "family:ketoconazole-behvazan-shampoo-100",
+      "sha256": "b5d7515489e25b9b53361cb926747096773bc34d33f098be6bf65f22e621b0dd",
+      "status": "hold_exact_trade_name",
+      "sources": [
+        "https://pillix.ir/medicine/med-oxfs",
+        "https://www.daroosazi.com/drug-brands/ketoconazole-behvazan-2-100ml-shampoo/"
+      ],
+      "note": "Bottle labeled Ketoconazole Behvazan 2%, 100mL; registry calls Ketozanol. Do not equate exact commercial variants without confirmation."
+    },
+    {
+      "key": "family:tylofen-exir",
+      "sha256": "9e75893591cddf5a983d3791f3ee88866fe771939665dfb4d9a2c8947f7e2f39",
+      "status": "rejected_mapping",
+      "source": "https://www.alhavipharma.com/wp-content/uploads/2025/06/Parakid-syr-final-cover-1.png",
+      "proposedUnboundKey": "family:parakid-alhavi-susp-120",
+      "note": "Actual ParaKID pack, never assign to Tylofen Exir. No new runtime record, pending valid authorization."
+    }
+  ],
+  "photoApproved": false,
+  "labelVerified": false,
+  "clinicalApproved": false,
+  "runtimeImported": false,
+  "productionDisplayAllowed": false,
+  "archiveBytesTransferredToRepository": false,
+  "unifiedPrivateImport": {
+    "archive": "MANO-V101-private-library.zip",
+    "sha256": "e2f170a35cc76f60810bed12accff3015be7d800fc5ad7bedb6ac58a34fc7cde",
+    "bytes": 8492617,
+    "validatedImages": 176,
+    "mappedImages": 175,
+    "unboundEvidenceExcluded": 1,
+    "privateFolders": 6,
+    "sourceBaseCommit": "d6a3e3191df63d2a311453772d1f88b9bc64ee83",
+    "localFixtureValidated": true,
+    "archiveBytesTransferredToRepository": false,
+    "clinicalApproved": 0,
+    "publicationApproved": 0,
+    "installer": "scripts/photo-review/install-unified-private-library.py"
+  }
+}

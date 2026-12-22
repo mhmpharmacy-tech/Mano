@@ -1,0 +1,1458 @@
+{
+  "schemaVersion": 1,
+  "repository": "mhmpharmacy-tech/Mano",
+  "ledger": 650,
+  "stage": "RG-014",
+  "candidates": [
+    {
+      "branch": "audit/photo-path-hash-reconciliation-20261210",
+      "sha": "16540e09fe4b290e1794d29ef21002b1ef6b3726",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "audit/remaining-112-image-groups-20261213",
+      "sha": "ebb245775aa750c4a10aaacb7d465cf83a465f88",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "codex/mano-v4-package-review",
+      "sha": "875b0f5e64fc39796926b60767892216d0cf7d4c",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "codex/mano-visual-acceptance",
+      "sha": "7af7bbf66980dce6bac84838f6b82092c0ce8cf0",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "codex/verify-ui-ux-pro-max",
+      "sha": "5bb1c26877ae2393d52654e9d3e9cde40e25bf2c",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "design/mano-product-photo-catalog-20261201",
+      "sha": "69f863a9ed0a936a2ac6a0c5b42cfa74c1af57b1",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "design/shared-supplement-category-glyphs-20261202",
+      "sha": "652dd3162446304dbb2474a2ed6fdbd7efeb9a85",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "docs/iran-market-reconstruction-policy-20261213",
+      "sha": "ab4dec5d4c06b96e58315c813746d5433e1386ad",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feat/irofix-exact-market-pack-alias",
+      "sha": "7e0ca6fe427cbba888e75eea002ab56984372257",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feat/manokid-pharmacy-qr-fallback-2026-11-21",
+      "sha": "a7b8c0d3ebda614d778b95f65cc2ce22136e2dcc",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feat/manokid-pharmacy-referrals-mvp-2026-11-21",
+      "sha": "6b17d93eaf9780d53e26c3734c5ff438f7ee31d7",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feat/v127-approved-aptamil-visuals",
+      "sha": "9d92e55567136892c6f56d44e953f93bd9501905",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/care-email-enrollment-20261213",
+      "sha": "10752b0806c0f812c7970a13d8c0155d9f06183e",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/catalog-storage-brand-review-20261204",
+      "sha": "8a6a5aa9d70335c1af93840ffcc30565d2b539f0",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/complete-catalog-photo-library-20261206",
+      "sha": "86c738424e658296e6d7b51c1a446fea0cd916aa",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/exact-packshot-review-display-20261206",
+      "sha": "924d81d6069bbb7c7bf57234159c2f2aed813af6",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/extract-who-growth-engine-parity-20261208",
+      "sha": "12b252fe4aea718d9f51a04815afe59827990e5e",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/extract-who-native-chart-ui-20261208",
+      "sha": "e88f8593ce4b886234616f72543381aed605541f",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/fefol-packshot-reference-20261205",
+      "sha": "a117ed44e0220aea2c1232464b03a17ddc305145",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/internal-packshot-evidence-viewer-20261206",
+      "sha": "c4f35c36b196bf4830b4cf3a05730c89c5ccef56",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/iran-packshot-reference-batch2-20261204",
+      "sha": "61365ad80053a38274684db8288362d78fc4e696",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/iran-packshot-reference-batch4-20261205",
+      "sha": "e18ab6c46ee55890ffd06314e3d77c3761a7f575",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/iran-packshot-storage-evidence-batch3-20261204",
+      "sha": "b7601366c1121166858b9f4bbcaccd2e76e2ab75",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/iran-storage-pack-evidence-20261204",
+      "sha": "868fe3e9153127cc992718f891234e6653e5d54c",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/local-private-photo-library-import-20261206",
+      "sha": "3b47ca10014d892d706da23c14cf327f23c66c2d",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/manokid-shared-care-20261121",
+      "sha": "408d08f3160b5e16677ef2420fe9e6c65c5afeea",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/medicine-text-first-review-guide-20261214",
+      "sha": "27e36ef5db8fd4465017a5c025dc6cf592c8915b",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/nan-ar-iran-catalog-20261204",
+      "sha": "f9614e976442435951e6416278b071932de2b7de",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/nan-ar-iran-packshot-20261205",
+      "sha": "c49774301fa02857db62bb44e1d25c29512fc4b0",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/nonmedicine-text-review-guide-20261214",
+      "sha": "c10b093d9a012d9eddca402c27bf1e2f8cf4bb17",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/offline-iran-packshot-import-20261204",
+      "sha": "97102450220bfc35224e2dbf44b966d7fd66a47b",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/owner-care-account-panel-20261213",
+      "sha": "b8c49981db0ee668108bda05cd8ee86172fb9886",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/owner-staff-approval-20261213",
+      "sha": "844dc5ad80282571b367b43d02aaf4c68109713c",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/premium-family-care-20261202",
+      "sha": "1e61d7a5f668c64922fc692d901189526a0a6200",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/reuse-owner-packshot-20261204",
+      "sha": "5acdfdb48af8ee697dc6ce089cb57c7f1783bf2c",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/shelf-catalog-reconciliation-20261204",
+      "sha": "cc3396f350869050919da6bbb3286548527828a8",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/simple-separate-care-entry-20261213",
+      "sha": "f4dc67016b4d61d22e9de8254978d3a660bf14cc",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/staff-email-mfa-20261213",
+      "sha": "c7f74627d19cd2c717b419186b734742da52e213",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/static-compact-packshot-standard-20261206",
+      "sha": "24efdbbbc626794518e4f67fe6246ae5a3f5eed8",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/v112-seven-owner-approved-visuals-20261214",
+      "sha": "8bf788b8b44272175f05f8c06d978a11a816370d",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "feature/v16-private-approved-display-20261212",
+      "sha": "d9fbe229a21d8cc6dbe01d984316922603d28119",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/active-medicine-gallery-recovery-20261212",
+      "sha": "67c8853d2b69bef916fa94c3fd69c9c274251372",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/android-emulator-readiness-diagnostics-20261205",
+      "sha": "4a0041ae26c15a04f3b949b718675428059643d1",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/baby-sleep-historical-lot-recall-20261206",
+      "sha": "4fcf1e94a410d3c2d09e87ef0b5851ccf239efe7",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/babyland-firooz-exact-image-units-20261206",
+      "sha": "bc7454519a84d1e61e705bc1cade69d4b9ef32b6",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/calcicare-exact-visual-alias-20261214",
+      "sha": "c8eecf453ddac70e6fd8c0416d215c282dbc7638",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/catalog-dose-authorization-and-cabinet-20261206",
+      "sha": "45f6b98a2ff3503193ee5d6b38bc5ca854ee954b",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/catalog-overlap-evidence-boundary-20261206",
+      "sha": "dfb3f63dfb17453bffc766571196ca1eaf1dc51a",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/catalog-published-visual-inventory-20261213",
+      "sha": "0cd162100c49561e649540de6e7ecb0008c6b778",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/central-packshot-registry-reconcile-20261211",
+      "sha": "0c957646f7989e78a39d6f65a5bc4dc660534b0f",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/clinical-dossier-inventory-metadata-20261209",
+      "sha": "46a520625ecdefbe5d2f3dd81f1808164ea09d64",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/clinical-dossier-unified-20261205",
+      "sha": "55dba799e73ddb99579dbcffc5fc68c3883f7b56",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/clinical-review-owner-scope-counts-20261209",
+      "sha": "ba399f013ff8ea0730c4068285e81baa3ab5749c",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/dashboard-safety-regression-20261205",
+      "sha": "f22a03ca4b2cd6ae19e89d42f7e6b2f1bb929af9",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/dose-profile-context-and-fractional-mass-20261209",
+      "sha": "12433f64f003d59f24568bddb16719c44b663919",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/dose-volume-consistency-and-label-safety-20261209",
+      "sha": "2b6e2e8cd743210f340c3a4c5c2065b3bf6a11b3",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/extract-clinical-number-safety-20261208",
+      "sha": "a212950ca229270c51e54c8306af5475f826685c",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/extract-exact-age-growth-safety-20261208",
+      "sha": "375e10711c18d5d2cc7285edde3c3a2d4800b0d9",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/extract-notification-privacy-20261208",
+      "sha": "2f789b70dbe7ee9618601ec25fd48ebca24017b4",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/extract-offline-privacy-safety-20261208",
+      "sha": "dca83b4b160bd9a058e39d35a52cfb3f972b2796",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/family-otp-safe-diagnostics-20261213",
+      "sha": "98f080509aa0df0a1ec3fdb17f82fafb6e866358",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/fefol-immunity-storage-label-20261205",
+      "sha": "83c752f9a22a6bb48ca2e8bdc799824f69cf80e3",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/ferrofort-main-registry-fail-closed-20261212",
+      "sha": "191ccde9071dc891455bdb045d90c9ae828e47e9",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/folimax-label-evidence-20261204",
+      "sha": "eadf56789fc3433412271e7322c045879799e275",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/google-ai-recovery-parity-20261205",
+      "sha": "985ba7e43532fbea515d0a6a11285140c78f1172",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/google-ai-safety-review-20261204",
+      "sha": "e4a378ec0061ad5baf2c7756ea33a9f872e26b1b",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/hygiene-exact-units-v8-20261207",
+      "sha": "8817cff72d8d1123857c72867526f22f9e3d4b8f",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/hygiene-photo-identity-hold-20261206",
+      "sha": "282a642eae08c785570ebe7e3bfe8d7d46f17d08",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/image-inventory-private-evidence-scope-20261209",
+      "sha": "5053ff8ba21ccb81c40eee8a7bc41ab1b8426fef",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/irofix-manufacturer-composition-20261205",
+      "sha": "d5395b5310f8f0782ff0240a458c8d3cb32488a6",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/iron-pediatric-evidence-20261204",
+      "sha": "4d4158e29935287356d639aaf5a05d9bdca407b0",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/kid3-arta-source-reconciliation-20261204",
+      "sha": "a63f5d87d99c525405b4d591dcb8648aef53c8e8",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/liara-care-build-isolation-20261212",
+      "sha": "cb91935dbb3e8f3aa7badc13b71943ebd2da905c",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/liara-care-root-dependencies-20261212",
+      "sha": "72b0967ad3f1e6e97e633c15346a3c438cdd2033",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/liara-shared-care-availability-20261212",
+      "sha": "d2b2af3cedccc13139931d737c648af46c7b7bad",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/liara-web-node24-lockfile",
+      "sha": "ede959b97edfce32ee54e84ad9b270664905a333",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/mano-orbit-mascot-parity-20261201",
+      "sha": "3ea53b1e61b4b6d2c0fb6831638f2800fe28127a",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/mano-web-safety-20261127",
+      "sha": "2771273e040cc5794456f06be66de5423f68f349",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/manokid-care-card-release-privacy-20261121",
+      "sha": "05c936001c8bd393758e214e2583a900fba6c374",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/manokid-clinical-hardening-2026-11-21",
+      "sha": "7e0b1a022540d53c032efb03dc7aace2f6c0ee47",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/manokid-comparator-react-check-20261201",
+      "sha": "2ca56793ddcc8b977b5da7f5bceb756fb1de74b4",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/manokid-integrated-main-20261130",
+      "sha": "b208ab45b0efd8dfedf9f329ebf01095370cd2aa",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/manokid-nonclinical-privacy-resilience-20261121",
+      "sha": "b5d5755a9ad62fa684002118d781335975568665",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/manokid-privacy-device-qa-2026-11-21",
+      "sha": "ac8d34f61c18ed0b6cdd678152c2eb9e295c64c7",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/manokid-run-46307657452",
+      "sha": "f8f2e569aee5bd7854aa9d136f75a0ddffa66f59",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/manokid-triage-referral-20261121",
+      "sha": "7ae8e7ff603ee7c1a676516e9764cc3e3c23fc4e",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/manokid-verified-postgres-ci-20261130",
+      "sha": "2c6939ed346d69eb38fe0dfa7118e4e880d9fa41",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/manokid-verified-web-main-20261130",
+      "sha": "08b44ddeceb308c7f6e17fdfdaadb2963ad71885",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/manokid-withdrawn-card-safety-20261130",
+      "sha": "3ef5528d8b1ae8cd4cde12ff1e428c0aff431df4",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/medication-ai-web-import-20261206",
+      "sha": "d794a853d8eaf4d8248d088eeb8d0c2fe77b97c8",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/melatonin-pediatric-evidence-20261204",
+      "sha": "ba366f7b1a79a76f88e60d611a43a31af6a000a1",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/native-identity-registry-fail-closed-20261206",
+      "sha": "2efb01859c884f1078e4ee1ddc9cf2208be95443",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/native-scanner-exact-label-gate-20261209",
+      "sha": "63dbe2cfece8327d43557bad4f890283d54ef19e",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/neosure-iran-370-20261212",
+      "sha": "001bdfa83540899a2e29e478125e1944aacb9c60",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/offline-packshot-provenance-20261206",
+      "sha": "96e27981b34fe45466f67957fbf0db0ba9a3acf3",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/offline-packshot-source-integrity-20261205",
+      "sha": "8946c315aeb565eb7155c8ef8fe721ba24d73d06",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/owner-account-management-20261213",
+      "sha": "4b6ccdf089a8dd667cfba3811274dc262fafe199",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/owner-scope-image-acquisition-20261212",
+      "sha": "9a00230a6bb29b621115987865f2c01c8edaf23c",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/packshot-binary-recovery-20261212",
+      "sha": "a8587c1a03c905aea79b616cf0a949e1eab8131a",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/pharmacist-only-login-20261213",
+      "sha": "afef57d0462d47df23dd6e26fb476f02e34f5927",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/photo-review-manifest-sync-20261210",
+      "sha": "3fde4efbcf520d6c58a774f5008ead931adc170c",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/private-display-archive-install-20261213",
+      "sha": "51e8827ff80d794b3d614a31829da87e1cc4ebf5",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/private-review-overlay-transfer-20261209",
+      "sha": "ade33d7a1c9d8a2f7f7a0068f8d9ee9759affd9b",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/private-selected-archive-reconciliation-20261209",
+      "sha": "3d72dce7500e91fbcdb3eada2893055e9a89826c",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/private-selection-install-regression-20261209",
+      "sha": "53e24db58a58dc5e07ccedfb036b02f65f5ef164",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/private-transfer-rebuilt-checksum-20261209",
+      "sha": "1126ff8c5e6a6e349b3e97257eeace1ca8243c09",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/probiotic-pediatric-evidence-20261204",
+      "sha": "5c0d1b55ba65b1b71c19e668c402af19a0541009",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/release-build-recovery-20261202",
+      "sha": "8871bb484bfa93a64ebade581be15237a08de455",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/restore-care-lockfiles-20261213",
+      "sha": "36868f33d38a90857f79b595707a46d7329efa1a",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/separate-adzir-adzofer-manufacturer-records-20261211",
+      "sha": "cbcd4b51f8a5f388c935134d3c4ebd37da6c8961",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/sideral-parity-current-main-20261207",
+      "sha": "343e4cb7274098c6c2f8e0c06439f64e03b18263",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/similac-total-comfort-360g-20261212",
+      "sha": "223fd24b5dcf69debee757e41594620446a5fdaa",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/staff-deletion-lock-recheck-20261209",
+      "sha": "20ac8dc91688c1f87558ca291e771cac43a4d957",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/text-first-exact-package-visuals-20261214",
+      "sha": "2efe27f6eecd3e3630bf5d95f8f177bb714fbe47",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/text-first-neutral-package-guide-20261214",
+      "sha": "c041c095eba22d1343113f3c10bfb370d73de446",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/urgent-public-notification-no-delay-20261209",
+      "sha": "18247d9120c785bb85fae7adf2db30b2db0d93db",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/v122-existing-supplement-visuals-batch",
+      "sha": "51f3710901ae0deedcbe686154319b9aded62fc1",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/v124-six-pack-identity-reconciliation",
+      "sha": "9bdcbaf32b95cf386714317d71e71136b8706ff7",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/v125-android-private-packshot-detail-parity",
+      "sha": "8660a5459a86c2fba37d7ca8bf6d40369d8a435f",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/v126-final-two-pack-identity",
+      "sha": "c95f48323c7642a435f94d3ed6c1ef8b392e1bfc",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/v8-private-review-overlay-20261207",
+      "sha": "8d065570aed13cc3a6d3cd4e0ef5bec82afa859d",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/vitamin-ad-clinical-evidence-20261204",
+      "sha": "a815e990690cc8a64b4caa7e6156b176e857b8c1",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/web-actual-administered-dose-time-20261209",
+      "sha": "018ad647fbb6db12a1c09aa549c971ec8f302b7e",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/web-growth-measurement-context-20261209",
+      "sha": "425407d586493cb1ed835929af1e3d90a0ba2da4",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/web-identity-comparison-boundary-20261206",
+      "sha": "460dad3b8b313f6327280ea64493bfa2477d4076",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/web-scanner-exact-label-context-20261209",
+      "sha": "95eacacfa4312104cce0f8b16e2e7369ea0aeeda",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "fix/who-zinc-diarrhoea-evidence-20261204",
+      "sha": "7eaad4ddae940f32e55f85c1ed3cba57a153d35e",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "mano/fix-v133-private-inventory-flags-20261215",
+      "sha": "be62e82bf5be207314c6b951aa896de3127e1c83",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/241-packshots-medicine-gap-queue-20261206",
+      "sha": "6374272822e32c7c4db628f0d0d5d0624c33ee02",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/acetaminophen-drop-dedup-20261205",
+      "sha": "ce2de0834682e9270436afef1394dfb9bc494e30",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/acetaminophen-drop-formulations-20261205",
+      "sha": "08755dff124231930ee8a9a618ad5bb4f2c4e762",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/acetaminophen-rectal-20261205",
+      "sha": "ab0d67200a19ac5e32b2a9739fc8dc1d05c03804",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/acquire-all-existing-catalog-image-links-20261206",
+      "sha": "8f470175fb9f70b78e8fb56a5430559f418a04c4",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/acquire-discovered-image-batch0-20261206",
+      "sha": "539b20a29bf674470f6617ee8a5b87c00777311e",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/acquire-discovered-image-batch1-20261206",
+      "sha": "fab1ecc61f4d0765a22fe5eb394d9ada4b5863b5",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/aficetamol-manufacturer-candidate-20261205",
+      "sha": "d81088d20ab89f9e549872facae3b694447d403d",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/alternate-exact-packshots-round2-20261206",
+      "sha": "a263136187f9518c4fc24ec48329c776022d6274",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/althera-iran-launch-packshot-20261206",
+      "sha": "5159006864db21d17495973a2dbc5afe559586d1",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/antibiotic-identity-four-20261205",
+      "sha": "2d7c488a69c7bf242961bff3c0590bb6bb753c71",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/antibiotic-manufacturer-identity-20261205",
+      "sha": "cd5f0931700b9867090bc9ad7f57b2f6a5c26e48",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/antipyretic-admission-evidence-20261205",
+      "sha": "e3672373f4993fa7a8dbdd3847340907c8c81de2",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/antipyretic-brand-groups-20261205",
+      "sha": "4c2195a0270aaa1525a04ad2b9e28877334d0ba3",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/antipyretic-concentration-coverage-20261205",
+      "sha": "28373617b24085e421ef076df6ffb26298ef5e50",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/antipyretic-eight-catalog-20261205",
+      "sha": "ba22c6c98052e9d5118f8d49c314dff205d2effa",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/antipyretic-indexed-identities-20261205",
+      "sha": "78a6fffc5081efd7ce449e64a558654aade72f1e",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/antipyretic-manufacturers-six-20261205",
+      "sha": "6ee7eacfd9b4753e47addb8a081a913d506641e3",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/antipyretic-safety-refinement-20261205",
+      "sha": "86330e4a43dda337dd044650fb8c93e859cfc786",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/audited-240-static-215-packshots-20261206",
+      "sha": "a41000633b486399a0e26dd02d24df2c7e8e8a9d",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/authorized-packshot-preservation-20261206",
+      "sha": "d8ebeaa4086993243c1d283a4876b043f25c00fd",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/branch-google-ai-evidence-20261212",
+      "sha": "956d4b11d5cbe10f1185d587bdfe47385f36d871",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/calcium-liquid-products-20261204",
+      "sha": "a727c15f075cdf7c5bdb56e83333effdc43dd17f",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/catalog-package-photos-20261201",
+      "sha": "553ec61ed2b97ae69981a26d7fc249356cc2d1b3",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/catalog-release-integration-20261202",
+      "sha": "06f3236be8e503962305a1dbf1ae3e14466a58c3",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/cefixime-source-resolution-20261205",
+      "sha": "19d21d138fd5623cd9e192cdcbc009deec46cb42",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/cephalexin-coamoxiclav-identity-20261205",
+      "sha": "24d1fadae84de71d6d5156b6d41a89de69aca90e",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/cetirizine-identity-dedup-20261205",
+      "sha": "3f41a77c3a05c48c2c136a44870d3d9cbaf3fff3",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/cetirizine-manufacturer-identities-20261205",
+      "sha": "6394d2e18083a2627c5d27947a899b1fada26c5a",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/chymublock-iran-leaflet-tamavir-20261205",
+      "sha": "7476bba83259db5ee0032fe0f8973d0a113f40e2",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/chymublock-nystatin-evidence-20261206",
+      "sha": "c6e31ee20e2a144f87695b21cb024832df1bfdce",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/compact-219-packshot-library-20261206",
+      "sha": "29a6d253f8f7ffca090f0ec442a1bd05abe7da20",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/compact-225-packshot-library-20261206",
+      "sha": "cd6924b2514e2cfd0eaf9b7de8f799f3c78eaa95",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/compact-226-packshot-library-20261206",
+      "sha": "c387c3ba53f24a1fc104b4f5f12419a72e96660f",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/consolidated-image-evidence-current-main-20261207",
+      "sha": "a35bfda10bbfe58c449d2d3a84985040571cd02d",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/cough-cold-formulations-20261204",
+      "sha": "f4bfe09e3845cec543922f50b8fd1c8d5372e91f",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/daroupakhsh-rectal-storage-20261205",
+      "sha": "5e89b410165e2b1a355f99e0dd55c1b32c327f33",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/darukade-photo-acquisition-20261201",
+      "sha": "db90884c44c81d8ca93a9e12a5b1d03349f6fc7e",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/enfluvir-historical-identity-20261205",
+      "sha": "610fb56fa3eb10f74b1efa41ec349ed162570615",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/exact-image-coverage-inventory-20261206",
+      "sha": "bcd21da100928eefd82755410db004df5ef8a705",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/exact-packshot-source-gaps-20261206",
+      "sha": "375c102cc2180d00a3e782d31cd1840064eb644d",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/expand-private-photo-library-232-20261206",
+      "sha": "9d3a7932e3cab0b04861761e8f0c32fa8ff498ab",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/fefol-front-reference-display-20261206",
+      "sha": "0df8d019ce61d7d5441bbcb5e5544a22a2437e9b",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/fefol-packshot-storage-20261205",
+      "sha": "7d4f80b418402fdb0c0b78bfd51c3ec6d840f5f8",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/feroglobin-iran-packshots-20261206",
+      "sha": "b767c386b7ec5b47cce6f811e2b1dea4e746e736",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/feroglobin-vitaglobin-market-evidence-20261205",
+      "sha": "bf7ab58670fca543f9a94aa0956e1393e6aea45a",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/finalization-20261204-rehearsal",
+      "sha": "6b027673d00bfaa86a009bcb58a8d4968aa09b32",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/formula-food-packshot-replacements-v5-20261207",
+      "sha": "d1204f22f1bbd350fe54e808d11730159c1574e5",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/held-clean-product-source-round4-20261206",
+      "sha": "b2ed1887c812318cd2db7a58e0257569bbde7440",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/held-packshots-independent-sources-20261206",
+      "sha": "9388d5b59bbe8092db7c11376781e9c120eb3c84",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/integrate-v61-v70-preview-ledgers-20261210",
+      "sha": "4a2f012ad0be57b77bc13985589fd11528d456d5",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/iran-cough-oseltamivir-evidence-20261204",
+      "sha": "99ab81b07fba35cc09616ed2888b89f14dd35a95",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/iran-packshot-identity-reconciliation-20261205",
+      "sha": "b4fce43110c7c38af26327ed3abe2c06f26a4d70",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/irofix-forte-exact-identity-20261205",
+      "sha": "eeba450391bd4c7129dffa0cbf884a28b74f2f4a",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/mano-photo-visual-decisions-20261210",
+      "sha": "bd84a70884be555185f18b49ad6c87eb388f5415",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-android-image-parity-20261130",
+      "sha": "befdfdff169545a4805d8e39115e368bb6ba73b0",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-care-browser-flow-20261130",
+      "sha": "8b6c8c147abf1aabf9c747528f2c5cb640a620fa",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-care-contract-recovery-20261130",
+      "sha": "4589410e90ab5c4b9bb95c4820ecf73bf798a8b9",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-care-restore-drill-20261130",
+      "sha": "10f65c5ca0f438606c70ff58f38b53c4959e1e7c",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-family-recovery-20261130",
+      "sha": "71fffa0de6f297f1d862d1ed936aa8e3e35537f2",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-hardening-validation-2026-11-21",
+      "sha": "c5b41bb63b0276d6fbd1041038bde40aad454068",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-installation-audit-20261130",
+      "sha": "468ac8e0e4d6f0668da2055bf0d4c731a15465a8",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-integrated-safety-2026-11-21",
+      "sha": "c7ff9b6b40dcc5cff64dbe85a2ad9a3a782ca439",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-liara-startup-20261130",
+      "sha": "47a2c5eff191b4a701ed6e8753b823854ff24f44",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-offline-emulator-20261130",
+      "sha": "22b27445adde1ff11c9d1279b4f684b1ec7b2e27",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-operational-integration-20261130",
+      "sha": "d016724f295710b5caea617826eb6b1dae0beae0",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-pharmacy-referral-validation-2026-11-21",
+      "sha": "6b17d93eaf9780d53e26c3734c5ff438f7ee31d7",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-private-connection-preflight-20261130",
+      "sha": "4a0251f8cb93ece1ee0aad7ba2fa312362424093",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-private-db-transport-20261130",
+      "sha": "ce08f4e7e6365e3dc1bca2ea26de428ed96a40e3",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-private-passkey-recovery-20261130",
+      "sha": "3ed7cc299c79c5f240735906b84a1607e5f82758",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-save-reliability-20261130",
+      "sha": "05c0a1955a66503222b5e7b90257e38aa4e948b2",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/manokid-web-recovery-validation",
+      "sha": "714667302e1b9d99501c94a96abce2c0e3cf8554",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/medicine-packshots-exact-batch-20261207",
+      "sha": "14b5af44e0d9fdef28735982fa6199889f043d09",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/medicine-packshots-v8-20261207",
+      "sha": "fd38e0bf3fcefabc25f637898ebc969eabf7dab0",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/medicine-representative-policy-20261205",
+      "sha": "bed7a809fe3d9c4863a311e6596c1d8acfcb6d87",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/nan-official-banner-references-20261206",
+      "sha": "0be87dd9440348090db56e4d0cc1027162e73c2a",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/nestle-iran-formula-label-evidence-20261206",
+      "sha": "72043e12de083dd50a82c991df37bdc24c7cf1c0",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/nonmedicine-food-formula-gap-recovery-20261206",
+      "sha": "43a4771263775143030ae7f413343889bdea18bd",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/nonmedicine-six-static-review-20261206",
+      "sha": "141eeb901e24883704bedc80d8b9581401e291f6",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/nonmedicine-supplement-gaps-20261206",
+      "sha": "122e9663c790253897a95d186c10487f99152e0d",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/omega3-formulations-20261204",
+      "sha": "57dfdc036f42b0904acb8d01e2edd0745236ce3b",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/packshot-crop-refinement-20261206",
+      "sha": "2b5133210f3f914b087693fa70dff22abeedba27",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/packshot-evidence-peliom-age-conflict-20261205",
+      "sha": "15620bdbfeac896c5000df6ac68fb3e1f2a1826e",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/pediatric-catalog-intake-20261201",
+      "sha": "21ab1bc59b7c5e28e180f10f09dbec4b15a64516",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/peliom-extract-basis-conflict-20261206",
+      "sha": "8a28dbd03a28a197bf0606e71e95af89b43d37b8",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/peliom-irofix-forte-reference-20261206",
+      "sha": "3faeaa4a22f0d00e456ac7d31276e147506eeeaa",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/peliom-plus-irofix-front-evidence-20261206",
+      "sha": "68368fb815734d7b6e5102debfcbe0b697cdb428",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/preparation-manufacturer-identities-20261205",
+      "sha": "6b1c462ff6a61dc0e228fee9737b70e93045294a",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/preparation-storage-safety-20261205",
+      "sha": "3c4e3007d65caa22d18d6e6652f4d65f8dd17b03",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/preserve-earlier-packshot-evidence-20261210",
+      "sha": "873aa0553eb08ae013fe1172db55128323160882",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/preserve-final-early-photo-ledgers-20261210",
+      "sha": "cb742be296a66d5db32ba365af9f1de939f2ba33",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/preserve-folimax-identification-20261206",
+      "sha": "e0cd178fda1aaf381b82bb7b46bc6acbd22cea66",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/preserve-three-packshots-20261206",
+      "sha": "e39405863665329105b13707ffc27e9e2ffe9757",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/preserve-v114-v122-acquisition-history-20261210",
+      "sha": "5b3b559d775e8ab95213ad2eabe10fd900a53da0",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/preserve-v26-v36-acquisition-history-20261210",
+      "sha": "fdbf090f2cae3f1c1596e37972ce3c80126d8c14",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/preserve-v4-v12-packshot-source-history-20261210",
+      "sha": "8e7176577d6a9a2192f881dab0a7e49d59b54425",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/preserve-v60-and-batch3-evidence-20261210",
+      "sha": "21513413bcd57518f5b13c8185914803104e6234",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/recover-failed-photo-media-20261206",
+      "sha": "9b2a07cc12dbe30cce7797137f11edd659171ad6",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/release-blocker-reconciliation-20261205",
+      "sha": "05ae221050bf25a660ebc3d0a4a075cc77a8c0e3",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/sam-health-sachet-denominator-20261205",
+      "sha": "c0244b3954762ba398740f66b47182fe12ecb5c7",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/sam-health-thymex-reference-20261206",
+      "sha": "8b6649397d1066301249919f89c10dbaac5a8f7d",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/six-actual-archive-packshot-decisions-20261210",
+      "sha": "49a751a03f7dd8ce373768a854cc220644afb7e9",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/suspension-catalog-candidates-20261205",
+      "sha": "5cea5f2cc00ec9eefb828210cfd670b16b8f9882",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/three-packshot-visual-acceptance-20261209",
+      "sha": "aa5de44887ec64e1789dd7050b517274944ea069",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/thymex-plus-exact-packshot-evidence-20261206",
+      "sha": "b5af35e29021318b6be748ac453cb737dede8dcd",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/unified-232-static-library-20261206",
+      "sha": "0a0f834f5fd8badd7b7bf90c91c852002d4b3ef0",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/unified-250-static-image-library-20261206",
+      "sha": "b9141ddfa8a993a7cc9cb24c8be941ac3ebb5353",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/v10-exact-medicine-six-20261207",
+      "sha": "144eb74dcd0b9211eba2e17cb12cfdd2c35e3bde",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v100-recovered-source-evidence-20261207",
+      "sha": "2484cc36a978330ba07ac9c393c42de3cc8aa316",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v102-background-corrections-20261207",
+      "sha": "5233491b781d05bef684d1c2685f593f4bcb4716",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v105-vitokid-recovery-20261208",
+      "sha": "de29cffe48f236edb69184c70d5afd3f32bbe3cc",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v106-calcicare-compact-dedup-20261208",
+      "sha": "f39f9ae809c234646ecb52766b6f64eb08466f64",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v108-source-rejection-and-cold-chain",
+      "sha": "0f2d449aefadebd3c5716f96983559b9281ee8ec",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v109-farabiotic-white-backgrounds",
+      "sha": "0f39a27e7534898a6dd70c1f73aea329ba07114f",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v110-bonesom-klevikids",
+      "sha": "7c8cc2234b920d87ef0a5815302c217680facb7a",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v111-complete-held-card-audit",
+      "sha": "0af17b3655313564d5a522d8f6b65397462c208e",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/v112-private-visual-reconciliation-20261214",
+      "sha": "dbe1bfd78b6987259f9e6cc8797175b959e0a680",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v113-sabular-exact-reference",
+      "sha": "cb78493dce5bebb686acb96aa997b3c839cd24d7",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v115-melatonight-private-reference",
+      "sha": "7891fe95176ce87aa0ecd773e795a4c5b729799e",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v119-batch03-private-matches",
+      "sha": "704502ae8460205f2f52c7d67d0b21f0ecd57b42",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v12-nutrition-hygiene-sources-20261207",
+      "sha": "d0c7eb4f9e0ef6d3fbbef2ef4c5f53083a44e27c",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v121-batch04-private-matches",
+      "sha": "69c5be2326214a5c3aec56a421de8c3e1c1e388f",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v123-printed-pack-photo-recovery",
+      "sha": "f2d8c516933eb17a3a11c0b6c0640a288c706085",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v128-unified-image-reconciliation-20261214",
+      "sha": "28549dc243f0a17c0dc2a790032c3aa3e884d698",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/v13-held-photo-replacements-20261207",
+      "sha": "0b5a44b237ceaddf6095b98884b59decde02709b",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v130-fms-recovered-visual-formulation-20261214",
+      "sha": "56a4d22d008217675cadac6439b9f784a1a68980",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/v14-cough-supplement-coverage-20261207",
+      "sha": "72aeda7ba331e312664ac00134b2da1257b81c1e",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v15-four-missing-cough-supplements-20261207",
+      "sha": "136fe06a1d6f43a945e02a1306a03306e1048eee",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v16-231-private-library",
+      "sha": "c568e0c63e2d48661986d361f72df414d1df25f5",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v16-medicine-packshots-20261207",
+      "sha": "10b903d6fa1b398fc7335e9bd17646a4956440fb",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v17-catalog-reconciliation",
+      "sha": "bb06b41caabae9572efc4ede8f08425342c989d6",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v18-medicine-identity-gates-20261207",
+      "sha": "61e26625af5cf2bd775b48d0551c1de59698d1b5",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v19-alhavi-manufacturer-cards-20261207",
+      "sha": "e88523c9929fc27fbf82045cca162b634d4d3da2",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v20-final-hold-evidence",
+      "sha": "23ff68e77709988d9989609e5e01f729fb8152c4",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v20-next-ten-exact-reference-20261212",
+      "sha": "23b8989b60a1707faa5b2b13367cc3c66454524b",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v21-batch20-packshots-20261207",
+      "sha": "07de87c16babc2446072d01e954200f4ccf76808",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v21b-direct-source-recovery-20261207",
+      "sha": "ec154098bc0492897f78a75d03f06219e5c42991",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v22-final-photo-safety-20261207",
+      "sha": "11f41ece399c9c1ba3f841c85d0b523f9ca3ac59",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v22-sanostol-label-evidence",
+      "sha": "948338bd166f51004bad36aba821a90567641226",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v24-analgesic-packshots-20261207",
+      "sha": "1e27788b80260ac84008d2ccb3dce055dd4b4484",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v24-calcium-labels-and-arta-rejection",
+      "sha": "8db676b1889a546746b67b9534c6206764b77845",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v25-analgesic-source-completion-20261207",
+      "sha": "4867ed9cc4ff868aae5c767a69d6120feceb55d7",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v25-arta-iranian-label",
+      "sha": "36463089ad090e54ca15bfb497e71342104d6326",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v25-sanostol-rebased",
+      "sha": "5d25443479abb769766282bda69780dd1a5da812",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v32-private-hygiene-reconciliation-20261209",
+      "sha": "d4a246af88384a9e795c1f065737f3c8ff66cf71",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v58-approved-visual-overlay-20261207",
+      "sha": "041d34e5c76934fa3865353ea3b02cbba4d7c6a6",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v59-supplement-visual-decisions-20261207",
+      "sha": "726b0d9200ebf6f37f86d289720576c73a533edf",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v61-hold-official-source-20261207",
+      "sha": "2111f2d8e7c03a898c01b737a4c28fed14f0923b",
+      "kind": "equivalent"
+    },
+    {
+      "branch": "review/v71-owner-catalog-scope-20261207",
+      "sha": "bb49326b33e2019caf6111f278ff494ac94fd007",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v9-medicine-food-coverage-20261207",
+      "sha": "9a2cf1fe2a0dcca8e66a65e67fedd493b0977bd7",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v93-private-reviewed-packshots-20261207",
+      "sha": "a13377349afb4d52fc18b8262d8edfda72a007d3",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v94-private-packshots-20261207",
+      "sha": "868389c86c3f62183f7472d9efc24a4fb7df59c3",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v95-private-packshots-20261207",
+      "sha": "dea0c8358b8c97321628d297f85129a494c04325",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v96-held-corrections-20261207",
+      "sha": "1d7830281101ea9cb0655da4b4c6003d82658e29",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/v97-remaining-candidate-packshots-20261207",
+      "sha": "860f4f82f962ec25dc00314e7ff9326e8da58cc8",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "review/verify-integrated-care-20261204",
+      "sha": "d35bf855c516c981511d9bfb01a24f77b4bd5a45",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "test/exact-packshot-browser-regression-20261206",
+      "sha": "c9aa66a68986f8a1e2dd546d5fb71633d4e40b60",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "test/priority-packshot-coverage-audit-20261206",
+      "sha": "42b2c7a833ec0983e9f0a5e8bdd27d83821f8559",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "test/standard-apk-packshot-exclusion-20261206",
+      "sha": "32007464e02fd2b15ce4a43606d4159bc4acee7c",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "test/tamavir-no-wrong-strength-photo-20261206",
+      "sha": "1214e0c68d2c95e88da434501c53cd3993eb44ca",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "ux/manokid-calm-continue-20261121",
+      "sha": "d76eb87510e6c0275a2a441ac7d9c6b980eb8387",
+      "kind": "ancestor"
+    },
+    {
+      "branch": "ux/manokid-parent-actions-20261121",
+      "sha": "d053945e6f859e5cca1dc573128f24292cf7d276",
+      "kind": "ancestor"
+    }
+  ]
+}

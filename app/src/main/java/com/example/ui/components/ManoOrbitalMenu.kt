@@ -16,7 +16,9 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
+import com.example.ui.theme.ManoMotion
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -48,12 +50,9 @@ import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -71,7 +70,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -99,9 +97,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.example.R
 import com.example.domain.model.ReviewStatus
-import com.example.ui.theme.AccentGold
 import com.example.ui.theme.AquaSurface
-import com.example.ui.theme.DarkGold
 import com.example.ui.theme.DarkOnPrimary
 import com.example.ui.theme.DarkSky
 import com.example.ui.theme.DarkSurface
@@ -109,8 +105,8 @@ import com.example.ui.theme.DarkSurfaceHigh
 import com.example.ui.theme.DeepTeal
 import com.example.ui.theme.LightMint
 import com.example.ui.theme.LocalManoDarkTheme
+import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.PureWhite
-import com.example.ui.theme.ShadowSlate
 import com.example.ui.theme.TealGlow
 import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoCardSurface
@@ -162,9 +158,9 @@ fun ManoOrbitalHeroStage(
   val hasDualRings = outerList.isNotEmpty()
 
   val isDark = LocalManoDarkTheme.current
-  val heroShape = RoundedCornerShape(28.dp)
+  val heroShape = RoundedCornerShape(20.dp)
   val primaryGlow = MaterialTheme.colorScheme.primary
-  val goldAccent = manoSemanticAccent(AccentGold, DarkGold)
+  val goldAccent = ManoTheme.colors.gold.accent
   val skyAccent = manoSemanticAccent(DeepTeal, DarkSky)
 
   val innerCount = innerList.size
@@ -464,12 +460,6 @@ fun ManoOrbitalHeroStage(
     modifier =
       modifier
         .fillMaxWidth()
-        .shadow(
-          elevation = 12.dp,
-          shape = heroShape,
-          ambientColor = if (isDark) animatedAccent.copy(alpha = 0.22f) else ShadowSlate.copy(alpha = 0.14f),
-          spotColor = if (isDark) animatedAccent.copy(alpha = 0.18f) else ShadowSlate.copy(alpha = 0.12f),
-        )
         .testTag("home_hero_card"),
   ) {
     Column(
@@ -561,7 +551,7 @@ fun ManoOrbitalHeroStage(
         modifier =
           Modifier
             .fillMaxWidth()
-            .height(if (hasDualRings) 280.dp else 244.dp)
+            .height(if (hasDualRings) 316.dp else 276.dp)
             .pointerInput(innerCount, outerCount, hasDualRings) {
               val dragPxPerStep = 104f
               val velocityTracker = VelocityTracker()
@@ -612,33 +602,38 @@ fun ManoOrbitalHeroStage(
         val maxRadiusY = min(orbitCenterY - safeTopPad, heightPx - orbitCenterY - safeBottomPad)
           .coerceAtLeast(with(density) { 64.dp.toPx() })
 
-        val radiusXOuter = min(maxRadiusX, with(density) { 164.dp.toPx() })
-        val radiusYOuter = min(maxRadiusY, with(density) { 102.dp.toPx() })
+        val radiusXOuter = min(maxRadiusX, with(density) { 172.dp.toPx() })
+        val radiusYOuter = min(maxRadiusY, with(density) { 114.dp.toPx() })
         val radiusXInner =
-          if (hasDualRings) radiusXOuter * 0.67f
-          else min(maxRadiusX, with(density) { 118.dp.toPx() })
+          if (hasDualRings) radiusXOuter * 0.69f
+          else min(maxRadiusX, with(density) { 126.dp.toPx() })
         val radiusYInner =
-          if (hasDualRings) radiusYOuter * 0.67f
-          else min(maxRadiusY, with(density) { 74.dp.toPx() })
+          if (hasDualRings) radiusYOuter * 0.69f
+          else min(maxRadiusY, with(density) { 82.dp.toPx() })
 
         // Galactic Dual-Ring Tracks + Crown Zenith Spotlight Glow + Star Dust
         Canvas(modifier = Modifier.fillMaxSize()) {
           val orbitCenter = Offset(centerX, orbitCenterY)
           val trackAlpha = orbitTrackAlpha.value
           val exp = orbitExpand.value
+          val mascotCenter = Offset(centerX, orbitCenterY + with(density) { (if (hasDualRings) 16.dp else 14.dp).toPx() })
 
-          // Nebula radial aura behind MANO & galactic wheel
+          // Wide Light-Blue & Soft-Green radial aura behind MANO & galactic wheel
           drawCircle(
             brush =
               Brush.radialGradient(
                 colors =
                   listOf(
-                    animatedAccent.copy(alpha = (if (isDark) 0.16f else 0.10f) * mascotAlpha.value),
-                    skyAccent.copy(alpha = (if (isDark) 0.08f else 0.04f) * mascotAlpha.value),
+                    (if (isDark) DarkSky else com.example.ui.theme.SoftSkyHalo).copy(
+                      alpha = (if (isDark) 0.18f else 0.78f) * mascotAlpha.value
+                    ),
+                    (if (isDark) TealGlow else com.example.ui.theme.SoftMintHalo).copy(
+                      alpha = (if (isDark) 0.12f else 0.58f) * mascotAlpha.value
+                    ),
                     Color.Transparent,
                   ),
                 center = orbitCenter,
-                radius = radiusXOuter * 1.12f * exp.coerceAtLeast(0.45f),
+                radius = radiusXOuter * 1.16f * exp.coerceAtLeast(0.45f),
               )
           )
 
@@ -648,7 +643,8 @@ fun ManoOrbitalHeroStage(
               Brush.radialGradient(
                 colors =
                   listOf(
-                    (if (isDark) DarkSurfaceHigh else AquaSurface).copy(alpha = (if (isDark) 0.28f else 0.22f) * trackAlpha),
+                    (if (isDark) DarkSurfaceHigh else PureWhite).copy(alpha = (if (isDark) 0.30f else 0.88f) * trackAlpha),
+                    (if (isDark) DarkSurface else AquaSurface).copy(alpha = (if (isDark) 0.18f else 0.42f) * trackAlpha),
                     Color.Transparent,
                   ),
                 center = orbitCenter,
@@ -658,17 +654,57 @@ fun ManoOrbitalHeroStage(
             size = Size(radiusXOuter * 2f * exp, radiusYOuter * 2f * exp),
           )
 
+          // Luminous outer energy halo ring directly around the 132dp MANO centerpiece
+          val haloRingRadius = with(density) { 75.dp.toPx() }
+          drawCircle(
+            brush =
+              Brush.radialGradient(
+                colors =
+                  listOf(
+                    PureWhite.copy(alpha = (if (isDark) 0.16f else 0.92f) * mascotAlpha.value),
+                    animatedAccent.copy(alpha = (if (isDark) 0.28f else 0.22f) * mascotAlpha.value),
+                    com.example.ui.theme.SkyCare.copy(alpha = (if (isDark) 0.18f else 0.16f) * mascotAlpha.value),
+                    Color.Transparent,
+                  ),
+                center = mascotCenter,
+                radius = haloRingRadius * 1.24f,
+              ),
+            center = mascotCenter,
+            radius = haloRingRadius * 1.24f,
+          )
+          drawCircle(
+            brush =
+              Brush.sweepGradient(
+                colors =
+                  listOf(
+                    animatedAccent.copy(alpha = 0.72f * mascotAlpha.value),
+                    com.example.ui.theme.SkyCare.copy(alpha = 0.75f * mascotAlpha.value),
+                    TealGlow.copy(alpha = 0.80f * mascotAlpha.value),
+                    goldAccent.copy(alpha = 0.68f * mascotAlpha.value),
+                    animatedAccent.copy(alpha = 0.72f * mascotAlpha.value),
+                  ),
+                center = mascotCenter,
+              ),
+            center = mascotCenter,
+            radius = haloRingRadius,
+            style =
+              Stroke(
+                width = with(density) { 2.4.dp.toPx() },
+                pathEffect = PathEffect.dashPathEffect(floatArrayOf(22f, 10f), innerContinuous * 18f),
+              ),
+          )
+
           if (hasDualRings) {
             val outerStrokeColor =
-              (if (activeRing == GalacticRing.OUTER) animatedAccent else skyAccent)
-                .copy(alpha = (if (activeRing == GalacticRing.OUTER) 0.45f else if (isDark) 0.24f else 0.16f) * trackAlpha)
+              (if (activeRing == GalacticRing.OUTER) animatedAccent else com.example.ui.theme.SkyCare)
+                .copy(alpha = (if (activeRing == GalacticRing.OUTER) 0.50f else if (isDark) 0.26f else 0.28f) * trackAlpha)
             drawOval(
               color = outerStrokeColor,
               topLeft = Offset(centerX - radiusXOuter * exp, orbitCenterY - radiusYOuter * exp),
               size = Size(radiusXOuter * 2f * exp, radiusYOuter * 2f * exp),
               style =
                 Stroke(
-                  width = if (activeRing == GalacticRing.OUTER) 4f else 2.5f,
+                  width = if (activeRing == GalacticRing.OUTER) 4f else 2.6f,
                   pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f), 0f),
                 ),
             )
@@ -680,8 +716,8 @@ fun ManoOrbitalHeroStage(
               val sx = centerX + (radiusXOuter * exp) * cos(rad).toFloat()
               val sy = orbitCenterY + (radiusYOuter * exp) * sin(rad).toFloat()
               drawCircle(
-                color = (if (i % 2 == 0) goldAccent else primaryGlow).copy(alpha = 0.55f * trackAlpha),
-                radius = if (i % 2 == 0) 4.2f else 3f,
+                color = (if (i % 2 == 0) com.example.ui.theme.SkyCare else primaryGlow).copy(alpha = 0.62f * trackAlpha),
+                radius = if (i % 2 == 0) 4.4f else 3.2f,
                 center = Offset(sx, sy),
               )
             }
@@ -689,14 +725,14 @@ fun ManoOrbitalHeroStage(
 
           val innerStrokeColor =
             (if (activeRing == GalacticRing.INNER || !hasDualRings) animatedAccent else primaryGlow)
-              .copy(alpha = (if (activeRing == GalacticRing.INNER || !hasDualRings) 0.48f else if (isDark) 0.24f else 0.18f) * trackAlpha)
+              .copy(alpha = (if (activeRing == GalacticRing.INNER || !hasDualRings) 0.54f else if (isDark) 0.26f else 0.30f) * trackAlpha)
           drawOval(
             color = innerStrokeColor,
             topLeft = Offset(centerX - radiusXInner * exp, orbitCenterY - radiusYInner * exp),
             size = Size(radiusXInner * 2f * exp, radiusYInner * 2f * exp),
             style =
               Stroke(
-                width = if (activeRing == GalacticRing.INNER || !hasDualRings) 4f else 2.5f,
+                width = if (activeRing == GalacticRing.INNER || !hasDualRings) 4f else 2.6f,
                 pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f),
               ),
           )
@@ -710,30 +746,30 @@ fun ManoOrbitalHeroStage(
               Brush.radialGradient(
                 colors =
                   listOf(
-                    goldAccent.copy(alpha = (if (isDark) 0.34f else 0.24f) * trackAlpha),
-                    animatedAccent.copy(alpha = (if (isDark) 0.18f else 0.10f) * trackAlpha),
+                    com.example.ui.theme.SkyCare.copy(alpha = (if (isDark) 0.34f else 0.26f) * trackAlpha),
+                    animatedAccent.copy(alpha = (if (isDark) 0.20f else 0.14f) * trackAlpha),
                     Color.Transparent,
                   ),
                 center = crownCenter,
-                radius = with(density) { 46.dp.toPx() },
+                radius = with(density) { 48.dp.toPx() },
               ),
-            radius = with(density) { 46.dp.toPx() },
+            radius = with(density) { 48.dp.toPx() },
             center = crownCenter,
           )
 
           if (tapHaloPulse.value > 0.01f) {
             val pulseProgress = 1f - tapHaloPulse.value
             drawCircle(
-              color = animatedAccent.copy(alpha = 0.32f * tapHaloPulse.value),
-              radius = with(density) { (56.dp + 38.dp * pulseProgress).toPx() },
-              center = Offset(centerX, orbitCenterY + with(density) { 10.dp.toPx() }),
-              style = Stroke(width = 4.5f),
+              color = animatedAccent.copy(alpha = 0.36f * tapHaloPulse.value),
+              radius = with(density) { (68.dp + 42.dp * pulseProgress).toPx() },
+              center = mascotCenter,
+              style = Stroke(width = 4.8f),
             )
           }
         }
 
-        // Prominent Centerpiece MANO Mascot (Spring Entrance + Idle Breathing + Interactive Tap Bounce)
-        val mascotSize = if (hasDualRings) 98.dp else 108.dp
+        // Prominent 132dp 3D Studio Centerpiece MANO Mascot with Luminous Ring
+        val mascotSize = if (maxWidth < 280.dp) 116.dp else 132.dp
         val activeBreatheScale = if (animatorsEnabled) 1f + (breatheScale - 1f) * mascotAlpha.value else 1f
         val activeBreatheFloatDp = if (animatorsEnabled) breatheFloatDp * mascotAlpha.value else 0f
         val combinedScale = mascotScale.value * activeBreatheScale * tapBounceScale.value
@@ -745,8 +781,8 @@ fun ManoOrbitalHeroStage(
           modifier =
             Modifier
               .align(Alignment.Center)
-              .offset(y = if (hasDualRings) 18.dp else 16.dp)
-              .size(mascotSize + 10.dp)
+              .offset(y = if (hasDualRings) 16.dp else 14.dp)
+              .size(mascotSize + 14.dp)
               .zIndex(10f)
               .graphicsLayer {
                 alpha = mascotAlpha.value
@@ -780,55 +816,102 @@ fun ManoOrbitalHeroStage(
               .semantics { contentDescription = "شخصیت مانو، برای پرش شاد ضربه بزنید" }
               .testTag("mano_mascot_touch"),
         ) {
+          // Outer luminous glass halo ring with calm Seafoam-Aqua & Sky-Mint glow
           Box(
             contentAlignment = Alignment.Center,
             modifier =
               Modifier
-                .size(mascotSize + 10.dp)
-                .shadow(
-                  elevation = 12.dp,
+                .fillMaxSize()
+                .background(
+                  Brush.radialGradient(
+                    colors =
+                      listOf(
+                        PureWhite.copy(alpha = if (isDark) 0.26f else 0.98f),
+                        com.example.ui.theme.CalmAquaSurface.copy(alpha = if (isDark) 0.24f else 0.78f),
+                        com.example.ui.theme.SoftSkyHalo.copy(alpha = if (isDark) 0.22f else 0.72f),
+                      )
+                  ),
                   shape = CircleShape,
-                  ambientColor = animatedAccent.copy(alpha = 0.28f),
-                  spotColor = goldAccent.copy(alpha = 0.28f),
                 )
-                .clip(CircleShape)
-                .background(Color(0xFFF0F8F7)),
+                .border(
+                  width = 2.0.dp,
+                  brush =
+                    Brush.linearGradient(
+                      colors =
+                        listOf(
+                          com.example.ui.theme.SeaGreen.copy(alpha = 0.85f),
+                          com.example.ui.theme.CalmAquaCare.copy(alpha = 0.82f),
+                          com.example.ui.theme.SkyCare.copy(alpha = 0.70f),
+                          TealGlow.copy(alpha = 0.75f),
+                        )
+                    ),
+                  shape = CircleShape,
+                )
+                .padding(5.dp),
           ) {
-            Image(
-              painter = painterResource(id = R.drawable.img_mano_hero_clean),
-              contentDescription = "شخصیت رسمی مانو، ربات سفید با چهره سبز و برگ سبز روی سر",
-              contentScale = ContentScale.Crop,
-              alignment = Alignment.Center,
-              modifier = Modifier.fillMaxSize().clip(CircleShape),
-            )
-            // Soft perimeter glow + glowing metallic ring on top so MANO fits edge-to-edge inside the circle
             Box(
+              contentAlignment = Alignment.Center,
               modifier =
                 Modifier
-                  .fillMaxSize()
+                  .size(mascotSize)
+                  .clip(CircleShape)
                   .background(
+                    Brush.radialGradient(
+                      colors = com.example.ui.theme.ManoTheme.colors.illustration.orbHaloGradient
+                    )
+                  ),
+            ) {
+              Image(
+                painter = painterResource(id = R.drawable.img_mano_orbit_hero),
+                contentDescription = "شخصیت آرام و مهربان مانو کید با طراحی کروی فیروزه‌ای",
+                contentScale = ContentScale.Fit,
+                alignment = Alignment.Center,
+                modifier = Modifier.fillMaxSize().padding(6.dp),
+              )
+              // Subtle studio rim lighting + calm seafoam-sky ring
+              Canvas(modifier = Modifier.fillMaxSize()) {
+                drawCircle(
+                  brush =
                     Brush.radialGradient(
                       colors =
                         listOf(
                           Color.Transparent,
                           Color.Transparent,
-                          animatedAccent.copy(alpha = if (isDark) 0.26f else 0.14f),
+                          com.example.ui.theme.SeaGreen.copy(alpha = if (isDark) 0.20f else 0.12f),
+                          com.example.ui.theme.SkyCare.copy(alpha = if (isDark) 0.24f else 0.16f),
                         )
                     )
-                  )
-                  .border(
-                    width = 2.6.dp,
-                    brush =
-                      Brush.linearGradient(
-                        listOf(
-                          animatedAccent.copy(alpha = 0.88f),
-                          goldAccent.copy(alpha = 0.88f),
-                          TealGlow.copy(alpha = 0.82f),
-                        )
-                      ),
-                    shape = CircleShape,
-                  )
-            )
+                )
+                drawArc(
+                  color = PureWhite.copy(alpha = 0.90f),
+                  startAngle = 200f,
+                  sweepAngle = 105f,
+                  useCenter = false,
+                  topLeft = Offset(size.width * 0.07f, size.height * 0.06f),
+                  size = Size(size.width * 0.86f, size.height * 0.52f),
+                  style = Stroke(width = 3.2.dp.toPx()),
+                )
+              }
+              Box(
+                modifier =
+                  Modifier
+                    .fillMaxSize()
+                    .border(
+                      width = 3.4.dp,
+                      brush =
+                        Brush.sweepGradient(
+                          listOf(
+                            com.example.ui.theme.SeaGreen.copy(alpha = 0.94f),
+                            TealGlow.copy(alpha = 0.92f),
+                            com.example.ui.theme.SkyCare.copy(alpha = 0.90f),
+                            com.example.ui.theme.CalmAquaCare.copy(alpha = 0.92f),
+                            com.example.ui.theme.SeaGreen.copy(alpha = 0.94f),
+                          )
+                        ),
+                      shape = CircleShape,
+                    )
+              )
+            }
           }
         }
 
@@ -992,45 +1075,34 @@ fun ManoOrbitalHeroStage(
       // Active Crown Focus Preview Bar + Accessible Magnetic Step Controls
       Surface(
         color = elevatedSurface,
-        shape = RoundedCornerShape(20.dp),
+        shape = ManoComponentDefaults.CardShape,
         border = BorderStroke(1.dp, if (isDark) animatedAccent.copy(alpha = 0.42f) else borderColor),
-        modifier =
-          Modifier
-            .fillMaxWidth()
-            .shadow(4.dp, RoundedCornerShape(20.dp), ambientColor = ShadowSlate.copy(alpha = 0.10f)),
+        modifier = Modifier.fillMaxWidth(),
       ) {
         Row(
           modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
           verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-          IconButton(
+          ManoIconButton(
+            icon = Icons.Rounded.ChevronRight,
+            contentDescription = "چرخش مدار به بخش قبلی",
             onClick = { stepActiveRingBy(-1) },
-            modifier =
-              Modifier
-                .minimumInteractiveComponentSize()
-                .semantics { contentDescription = "چرخش مدار به بخش قبلی" }
-                .testTag("orbital_rotate_prev"),
-          ) {
-            Surface(
-              color = animatedAccent.copy(alpha = 0.14f),
-              shape = CircleShape,
-              modifier = Modifier.size(36.dp),
-            ) {
-              Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = animatedAccent)
-              }
-            }
-          }
+            tint = animatedAccent,
+            testTag = "orbital_rotate_prev",
+          )
 
           AnimatedContent(
             targetState = activeTopic to activeRing,
-            transitionSpec = { fadeIn() togetherWith fadeOut() },
+            transitionSpec = {
+              (fadeIn(animationSpec = ManoMotion.fadeEnterSpec(240)) +
+                scaleIn(animationSpec = ManoMotion.scaleEnterSpec(260), initialScale = 0.974f)) togetherWith
+                fadeOut(animationSpec = ManoMotion.fadeExitSpec(150))
+            },
             label = "orbitalFocusTopic",
             modifier = Modifier.weight(1f).testTag("orbital_active_topic"),
           ) { (focused, ring) ->
             val focusedAccent = focused.accentRole.resolveAccentColor()
-            val focusedButtonText = if (isDark) DarkOnPrimary else PureWhite
             Row(
               verticalAlignment = Alignment.CenterVertically,
               horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1069,42 +1141,28 @@ fun ManoOrbitalHeroStage(
                   overflow = TextOverflow.Ellipsis,
                 )
               }
-              Button(
+              ManoButton(
+                text = "ورود",
                 onClick = {
                   userInteracted = true
                   onPersistSelection(ring, focused.id)
                   onSelectTopic(focused)
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = focusedAccent, contentColor = focusedButtonText),
-                shape = RoundedCornerShape(14.dp),
+                variant = ManoButtonVariant.Primary,
+                trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward,
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                modifier = Modifier.minimumInteractiveComponentSize().testTag("orbital_focus_cta"),
-              ) {
-                Text("ورود", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, maxLines = 1)
-                Spacer(Modifier.width(2.dp))
-                Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
-              }
+                testTag = "orbital_focus_cta",
+              )
             }
           }
 
-          IconButton(
+          ManoIconButton(
+            icon = Icons.Rounded.ChevronLeft,
+            contentDescription = "چرخش مدار به بخش بعدی",
             onClick = { stepActiveRingBy(1) },
-            modifier =
-              Modifier
-                .minimumInteractiveComponentSize()
-                .semantics { contentDescription = "چرخش مدار به بخش بعدی" }
-                .testTag("orbital_rotate_next"),
-          ) {
-            Surface(
-              color = animatedAccent.copy(alpha = 0.14f),
-              shape = CircleShape,
-              modifier = Modifier.size(36.dp),
-            ) {
-              Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.ChevronLeft, contentDescription = null, tint = animatedAccent)
-              }
-            }
-          }
+            tint = animatedAccent,
+            testTag = "orbital_rotate_next",
+          )
         }
       }
 
@@ -1171,18 +1229,12 @@ private fun GalacticSatelliteNode(
           Modifier.then(
             if (isCrownLocked) {
               Modifier
-                .shadow(
-                  elevation = 8.dp,
-                  shape = RoundedCornerShape(20.dp),
-                  ambientColor = goldAccent.copy(alpha = 0.35f),
-                  spotColor = itemAccent.copy(alpha = 0.35f),
-                )
                 .border(
-                  width = 2.2.dp,
-                  brush = Brush.linearGradient(listOf(goldAccent, itemAccent)),
-                  shape = RoundedCornerShape(20.dp),
+                  width = 1.4.dp,
+                  brush = Brush.linearGradient(listOf(goldAccent.copy(alpha = 0.7f), itemAccent)),
+                  shape = RoundedCornerShape(18.dp),
                 )
-                .padding(3.dp)
+                .padding(2.5.dp)
             } else {
               Modifier
             }
@@ -1194,19 +1246,19 @@ private fun GalacticSatelliteNode(
           iconKind = item.iconKind,
           containerSize = medallionSize,
           iconSize = iconSize,
-          cornerRadius = if (isCrownLocked) 16.dp else 14.dp,
+          cornerRadius = if (isCrownLocked) 15.dp else 13.dp,
         )
       }
       if (showLabel) {
         Surface(
           color = if (isCrownLocked) itemAccent else pillSurface,
           shape = RoundedCornerShape(50),
-          border = BorderStroke(if (isCrownLocked) 1.dp else 0.8.dp, itemAccent.copy(alpha = if (isCrownLocked) 0.9f else 0.45f)),
+          border = BorderStroke(if (isCrownLocked) 0.9.dp else 0.7.dp, itemAccent.copy(alpha = if (isCrownLocked) 0.85f else 0.25f)),
         ) {
           Text(
             text = item.titleFa,
             style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             color = if (isCrownLocked) crownTextColor else MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

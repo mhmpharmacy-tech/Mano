@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "public_source_reference_only",
+  "entries": [
+    {
+      "productKey": "family:fluticomax-nasal-200",
+      "file": "fluticomax.jpg",
+      "sha256": "0c769e0744ee62fee1ddaa9c34701fef17591220a1c186218406c3bc7a31a8c3",
+      "gitBlob": "032339f9a673527d6023cc2f28261a8b88e2dc2f",
+      "width": 700,
+      "height": 700,
+      "sourcePage": "https://darunet.com/drugs/اسپری-بینی-فلوتیکومکس-2/",
+      "sourceImageUrl": "https://darunet.com/wp-content/uploads/2024/08/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%A8%DB%8C%D9%86%DB%8C-%D9%81%D9%84%D9%88%D8%AA%DB%8C%DA%A9%D9%88%D9%85%DA%A9%D8%B3.jpg",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "ownerVisualApproved": false,
+      "productionDisplayAllowed": false,
+      "visualApprovalBasis": "owner_matrix_recovered_reference"
+    }
+  ]
+}

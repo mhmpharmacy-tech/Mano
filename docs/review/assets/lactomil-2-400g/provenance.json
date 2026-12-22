@@ -1,0 +1,26 @@
+{
+  "product": "Lactomil 2 400 g",
+  "canonicalProductKey": "darooyab-lactomil-2",
+  "sourcePage": "https://rotbe1.ir/shop/شیر-خشک-2-مناسب-از-6-تا-12-ماه-لاکتومیل-400-گرم/product_9593859",
+  "sourceImage": "https://dkstatics-public.digikala.com/digikala-products/3cfc5611df250f412bf69def8825c465bfb8572e_1664998409.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90",
+  "retrievedDate": "2026-12-19",
+  "sourceDimensions": [
+    800,
+    800
+  ],
+  "sourceFile": "source.webp",
+  "derivative": "normalized-candidate.webp",
+  "sourceSha256": "befea75cca206f7a2808708df6ff8d3bc6fdaddf9ad35e3a93ddb57536ecc920",
+  "normalizedSha256": "32f9e9c2be9a3e20e00879bb871567362dc8e42f4e0aac526a96894e4bfc97b6",
+  "imageOrigin": "retailer_photograph",
+  "reconstruction": false,
+  "transform": "Cropped package bounds with 4 px margin, aspect preserved, centered on 1600x1600 pure white RGB canvas, 82% long side, lossless WebP.",
+  "status": "published_gallery_reference",
+  "ownerVisualDecision": "approved_for_gallery_only",
+  "rightsStatus": "not_reviewed",
+  "note": "Retailer page names matching stage and size. Independent label and clinical approval remain pending.",
+  "ownerDecisionDate": "2026-12-19",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "publicationScope": "standalone_visual_reference"
+}

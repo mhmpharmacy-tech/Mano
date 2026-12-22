@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "ownerDecisionDate": "2026-12-19",
+  "decision": "publish_visual_reference_only",
+  "referenceKey": "reference:bebevit-1-400g",
+  "sourceSha256": "92e0cd74dc34bccdd27e3a680b6b616ce7482db2fe54de2f1292d415c09b0f7e",
+  "displaySha256": "aa6bea6491d2f7ff285c0a6258ea055860f3994161d2528219d71a502e65ed26",
+  "sourcePage": "https://www.iyikapsul.com.tr/urun/bebevit-bebek-devam-sutu-0-6-ay-no-1",
+  "rightsStatus": "owner_visual_approved; independent retailer rights terms not recorded",
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "iranImportLabelVerified": false,
+  "publicationScope": "general gallery reference; no exact-product lookup or feeding advice"
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "scope": "Owner-approved MANO-generated package recognition reconstructions; not verified labels or clinical evidence",
+  "sourceCommit": "f3600588bff7c9965d5c70a9e7df878ea5119ec9",
+  "sourceArchive": "MANO-V127-private-approved.zip",
+  "sourceArchiveSha256": "6884d158a4a8ae40406bc52118991bf90dd3336eefc083689c1b82c8f167aca0",
+  "publicationAuthorizedOn": "2026-12-14",
+  "publicationAuthorizedBy": "owner",
+  "thirdPartyPhotographImported": false,
+  "independentThirdPartyRightsVerified": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "base:aptamil-1",
+      "name": "شیر خشک آپتامیل ۱ نوتریشیا (۴۰۰ گرم)",
+      "category": "formula",
+      "sha256": "1fd986814fd5cbe72c43520a0a7929d345cd77df06b48063cbb24c322f2ce30e",
+      "gitBlob": "29efe6cd0f46cbd80ec6a57ef445061f5ad942c4",
+      "sourceReferenceHashes": [
+        "b9f63568251b83a1027763b8046720a6a4cf25662ce3001199dbcaebace84e27",
+        "161454f3cb566b9cfaa2dd44b6ebcc9e2387fce87962eff6265aa254e500ef0a"
+      ],
+      "limitation": "Lower label layout differs from the reference; accepted as a visual recognition aid only.",
+      "file": "1fd986814fd5cbe72c43520a0a7929d345cd77df06b48063cbb24c322f2ce30e.png",
+      "visualKind": "reference_reconstruction",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:aptamil-ha1-400",
+      "name": "آپتامیل HA ۱ — ۴۰۰ گرم",
+      "category": "special_formula",
+      "sha256": "7b7d9a1eb4e007bcdb8506279ae83159987aed29c10b44bd916bb46ce8930a4b",
+      "gitBlob": "7a6c17cdd6195035a50be1f9ff3f531638e31339",
+      "sourceReferenceHashes": [
+        "5a10c7761b796ca94f14773ca5b460040b19ca6f25078bab7c12e39cc847b294"
+      ],
+      "limitation": "Small lower label text, including contextual statements, is omitted; not a verified label or indication.",
+      "file": "7b7d9a1eb4e007bcdb8506279ae83159987aed29c10b44bd916bb46ce8930a4b.png",
+      "visualKind": "reference_reconstruction",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    }
+  ]
+}

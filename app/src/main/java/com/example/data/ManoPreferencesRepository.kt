@@ -3,540 +3,559 @@ package com.example.data
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.domain.model.AgeBand
 import com.example.domain.model.ChildProfileDemo
+import com.example.domain.model.ConsultationCategory
+import com.example.domain.model.ConsultationRequestDemo
+import com.example.domain.model.ConsultationStatus
 import com.example.domain.model.DoctorVisitDraft
+import com.example.domain.model.GrowthMeasurement
 import com.example.domain.model.NutritionPlanResult
+import com.example.domain.model.PediatricTreatmentPlan
+import com.example.domain.model.SavedCareFollowUpRecord
+import com.example.domain.model.SavedLabReviewRecord
 import com.example.domain.model.SavedSyrupScan
+import com.example.domain.model.ScheduledCareReminder
 import com.example.domain.model.VaccineRecord
 import com.example.domain.model.VaccineReminderSettings
+import com.example.domain.util.ClinicalSignOffRecord
 import com.example.domain.util.TimelineDosePoint
 import com.example.domain.util.TimelineTempPoint
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
-private val Context.manoDataStore: DataStore<Preferences> by preferencesDataStore(name = "mano_ui_prefs")
+private val Context.manoDataStore: DataStore<Preferences> by preferencesDataStore(name = "mano_kid_prefs")
 
-data class GalacticOrbitSelection(
-  val ringName: String,
-  val topicId: String,
-)
-
-enum class ManoThemeMode(val id: String, val labelFa: String) {
-  SYSTEM("system", "هماهنگ با سیستم"),
-  LIGHT("light", "حالت روز"),
-  DARK("dark", "حالت شب"),
+// Device-wide offline purge includes every previously used account and guest scope.
+// Keep unrelated settings and clinical reference sign-offs intact.
+internal fun clearScopedOfflineHealthData(prefs: MutablePreferences) {
+  val healthPrefixes = listOf("growth_history_", "scoped_profile_", "scoped_consultations_", "scoped_doses_")
+  prefs.asMap().keys.filter { key -> healthPrefixes.any { key.name.startsWith(it) } }
+    .forEach { key -> prefs.remove(key) }
 }
 
-/**
- * Stores UI preferences, optional growth height, doctor visit drafts, and saved Gemini nutrition plans.
- */
+
 class ManoPreferencesRepository(private val context: Context) {
-
-  private val json = Json { ignoreUnknownKeys = true }
-
-  private object Keys {
-    val BOOKMARKED_SLUGS = stringSetPreferencesKey("bookmarked_article_slugs")
-    val SELECTED_AGE_BAND = stringPreferencesKey("selected_age_band")
-    val SAVED_VISIT_DRAFTS_JSON = stringPreferencesKey("saved_doctor_visit_drafts_json")
-    val SAVED_NUTRITION_PLANS_JSON = stringPreferencesKey("saved_nutrition_plans_json")
-    val CHILD_HEIGHT_CM = stringPreferencesKey("child_height_cm")
-    val CHECKED_MED_SAFETY_IDS = stringSetPreferencesKey("checked_med_safety_checklist_ids")
-    val CHILD_BIRTH_DATE_EPOCH_MS = longPreferencesKey("child_birth_date_epoch_ms")
-    val VACCINE_RECORDS_JSON = stringPreferencesKey("vaccine_records_json")
-    val VACCINE_REMINDER_ENABLED = booleanPreferencesKey("vaccine_reminder_enabled")
-    val VACCINE_REMINDER_LEAD_DAYS = intPreferencesKey("vaccine_reminder_lead_days")
-    val NOTIFIED_VACCINE_REMINDER_KEYS = stringSetPreferencesKey("notified_vaccine_reminder_keys")
-    val CHILD_ALIAS_FA = stringPreferencesKey("child_alias_fa")
-    val GALACTIC_RING = stringPreferencesKey("galactic_orbit_active_ring")
-    val GALACTIC_TOPIC_ID = stringPreferencesKey("galactic_orbit_active_topic_id")
-    val SAVED_SYRUP_SCANS_JSON = stringPreferencesKey("saved_syrup_scans_json")
-    val THEME_MODE = stringPreferencesKey("mano_theme_mode")
-    val LOCAL_CHILD_PROFILE_JSON = stringPreferencesKey("local_child_profile_json")
-    val LOCAL_FEVER_LOGS_JSON = stringPreferencesKey("local_fever_logs_json")
-    val LOCAL_DOSE_LOGS_JSON = stringPreferencesKey("local_dose_logs_json")
-    val CHECKED_MILESTONE_IDS = stringSetPreferencesKey("checked_milestone_ids")
+  private val json = Json {
+    ignoreUnknownKeys = true
+    encodeDefaults = true
   }
 
-  val bookmarkedSlugs: Flow<Set<String>> =
-    context.manoDataStore.data.map { prefs -> prefs[Keys.BOOKMARKED_SLUGS] ?: emptySet() }
+  private val keyThemeMode = stringPreferencesKey("theme_mode")
+  private val keyHapticIntensity = stringPreferencesKey("haptic_intensity")
+  private val keyWebGlQuality = stringPreferencesKey("webgl_quality")
+  private val keyOnboardingDone = booleanPreferencesKey("onboarding_done")
+  private val keySelectedAgeBand = stringPreferencesKey("selected_age_band")
+  private val keyChildProfile = stringPreferencesKey("child_profile_demo")
+  private val keyChildG6pdStatus = stringPreferencesKey("child_g6pd_status")
+  private val keyChildHeightCm = doublePreferencesKey("child_height_cm")
+  private val keyChildBirthDateEpochMs = longPreferencesKey("child_birth_date_epoch_ms")
+  private val keyBookmarks = stringSetPreferencesKey("bookmarked_slugs")
+  private val keyCheckedMilestones = stringSetPreferencesKey("checked_milestones")
+  private val keyCheckedMedSafety = stringSetPreferencesKey("checked_med_safety")
+  private val keyNotifiedVaccines = stringSetPreferencesKey("notified_vaccine_keys")
+  private val keyOfflineQuestions = stringPreferencesKey("offline_consultations")
+  private val keyLocalFeverLogs = stringPreferencesKey("local_fever_logs")
+  private val keyLocalDoseLogs = stringPreferencesKey("local_dose_logs")
+  private val keyLocalVisitDrafts = stringPreferencesKey("local_visit_drafts")
+  private val keySavedNutritionPlans = stringPreferencesKey("saved_nutrition_plans")
+  private val keyLocalVaccineRecords = stringPreferencesKey("local_vaccine_records")
+  private val keyVaccineReminderSettings = stringPreferencesKey("vaccine_reminder_settings")
+  private val keySavedSyrupScans = stringPreferencesKey("saved_syrup_scans")
+  private val keyTreatmentPlan = stringPreferencesKey("treatment_plan")
+  private val keyGalacticSelection = stringPreferencesKey("galactic_selection")
+  private val keySavedLabReviews = stringPreferencesKey("saved_lab_reviews")
+  private val keySavedCareFollowUps = stringPreferencesKey("saved_care_follow_ups")
+  private val keyClinicalSignOffs = stringPreferencesKey("clinical_sign_offs")
+  private val keyScheduledCareReminders = stringPreferencesKey("scheduled_care_reminders")
 
-  val selectedAgeBand: Flow<AgeBand?> =
-    context.manoDataStore.data.map { prefs ->
-      val id = prefs[Keys.SELECTED_AGE_BAND]
-      AgeBand.entries.firstOrNull { it.id == id }
-    }
-
-  val childHeightCm: Flow<String> =
-    context.manoDataStore.data.map { prefs -> prefs[Keys.CHILD_HEIGHT_CM].orEmpty() }
-
-  val checkedMedSafetyIds: Flow<Set<String>> =
-    context.manoDataStore.data.map { prefs -> prefs[Keys.CHECKED_MED_SAFETY_IDS] ?: emptySet() }
-
-  val savedVisitDrafts: Flow<List<DoctorVisitDraft>> =
-    context.manoDataStore.data.map { prefs ->
-      val raw = prefs[Keys.SAVED_VISIT_DRAFTS_JSON].orEmpty()
-      if (raw.isBlank()) {
-        emptyList()
-      } else {
-        runCatching {
-          json.decodeFromString<List<DoctorVisitDraft>>(raw)
-            .sortedByDescending { it.createdAtMs }
-        }.getOrDefault(emptyList())
-      }
-    }
-
-  val savedNutritionPlans: Flow<List<NutritionPlanResult>> =
-    context.manoDataStore.data.map { prefs ->
-      val raw = prefs[Keys.SAVED_NUTRITION_PLANS_JSON].orEmpty()
-      if (raw.isBlank()) {
-        emptyList()
-      } else {
-        runCatching {
-          json.decodeFromString<List<NutritionPlanResult>>(raw)
-            .sortedByDescending { it.createdAtMs }
-        }.getOrDefault(emptyList())
-      }
-    }
-
-  val childBirthDateEpochMs: Flow<Long?> =
-    context.manoDataStore.data.map { prefs -> prefs[Keys.CHILD_BIRTH_DATE_EPOCH_MS] }
-
-  val vaccineRecords: Flow<List<VaccineRecord>> =
-    context.manoDataStore.data.map { prefs ->
-      val raw = prefs[Keys.VACCINE_RECORDS_JSON].orEmpty()
-      if (raw.isBlank()) {
-        emptyList()
-      } else {
-        runCatching { json.decodeFromString<List<VaccineRecord>>(raw) }.getOrDefault(emptyList())
-      }
-    }
-
-  val vaccineReminderSettings: Flow<VaccineReminderSettings> =
-    context.manoDataStore.data.map { prefs ->
-      VaccineReminderSettings(
-        enabled = prefs[Keys.VACCINE_REMINDER_ENABLED] ?: true,
-        leadDaysBefore = (prefs[Keys.VACCINE_REMINDER_LEAD_DAYS] ?: 3).coerceIn(1, 30),
-      )
-    }
-
-  val notifiedVaccineReminderKeys: Flow<Set<String>> =
-    context.manoDataStore.data.map { prefs -> prefs[Keys.NOTIFIED_VACCINE_REMINDER_KEYS] ?: emptySet() }
-
-  val childAliasFa: Flow<String?> =
-    context.manoDataStore.data.map { prefs -> prefs[Keys.CHILD_ALIAS_FA] }
-
-  val galacticOrbitSelection: Flow<GalacticOrbitSelection?> =
-    context.manoDataStore.data.map { prefs ->
-      val topicId = prefs[Keys.GALACTIC_TOPIC_ID]?.takeIf { it.isNotBlank() } ?: return@map null
-      val ringName = prefs[Keys.GALACTIC_RING]?.takeIf { it.isNotBlank() } ?: "INNER"
-      GalacticOrbitSelection(ringName = ringName, topicId = topicId)
-    }
-
-  val savedSyrupScans: Flow<List<SavedSyrupScan>> =
-    context.manoDataStore.data.map { prefs ->
-      val raw = prefs[Keys.SAVED_SYRUP_SCANS_JSON].orEmpty()
-      if (raw.isBlank()) {
-        emptyList()
-      } else {
-        runCatching {
-          json.decodeFromString<List<SavedSyrupScan>>(raw)
-            .sortedByDescending { it.updatedAtMs }
-        }.getOrDefault(emptyList())
-      }
-    }
+  private fun scopedKey(prefix: String, uid: String): Preferences.Key<String> =
+    stringPreferencesKey("${prefix}_${uid.trim().ifBlank { "guest" }}")
 
   val themeMode: Flow<ManoThemeMode> =
     context.manoDataStore.data.map { prefs ->
-      val id = prefs[Keys.THEME_MODE]
+      val id = prefs[keyThemeMode]
       ManoThemeMode.entries.firstOrNull { it.id == id } ?: ManoThemeMode.SYSTEM
     }
 
-  val localChildProfile: Flow<ChildProfileDemo?> =
+  val hapticIntensity: Flow<ManoHapticIntensity> =
     context.manoDataStore.data.map { prefs ->
-      val raw = prefs[Keys.LOCAL_CHILD_PROFILE_JSON].orEmpty()
-      if (raw.isBlank()) null
-      else runCatching { json.decodeFromString<ChildProfileDemo>(raw) }.getOrNull()
+      val id = prefs[keyHapticIntensity]
+      ManoHapticIntensity.entries.firstOrNull { it.id == id } ?: ManoHapticIntensity.MEDIUM
+    }
+
+  val webGlQuality: Flow<ManoWebGlQuality> =
+    context.manoDataStore.data.map { prefs ->
+      val id = prefs[keyWebGlQuality]
+      ManoWebGlQuality.entries.firstOrNull { it.id == id } ?: ManoWebGlQuality.AUTO
+    }
+
+  val onboardingCompleted: Flow<Boolean> =
+    context.manoDataStore.data.map { prefs -> prefs[keyOnboardingDone] ?: false }
+
+  val selectedAgeBand: Flow<AgeBand?> =
+    context.manoDataStore.data.map { prefs ->
+      val id = prefs[keySelectedAgeBand]
+      AgeBand.entries.firstOrNull { it.id == id }
+    }
+
+  val childProfile: Flow<ChildProfileDemo?> =
+    context.manoDataStore.data.map { prefs ->
+      prefs[keyChildProfile]?.let { raw ->
+        runCatching { json.decodeFromString<ChildProfileDemo>(raw) }.getOrNull()
+      }
+    }
+
+  val childG6pdStatusId: Flow<String?> =
+    context.manoDataStore.data.map { prefs -> prefs[keyChildG6pdStatus] }
+
+  val childHeightCm: Flow<Double?> =
+    context.manoDataStore.data.map { prefs -> prefs[keyChildHeightCm] }
+
+  val childBirthDateEpochMs: Flow<Long?> =
+    context.manoDataStore.data.map { prefs -> prefs[keyChildBirthDateEpochMs] }
+
+  val bookmarkedSlugs: Flow<Set<String>> =
+    context.manoDataStore.data.map { prefs -> prefs[keyBookmarks] ?: emptySet() }
+
+  val checkedMilestoneIds: Flow<Set<String>> =
+    context.manoDataStore.data.map { prefs -> prefs[keyCheckedMilestones] ?: emptySet() }
+
+  val checkedMedSafetyIds: Flow<Set<String>> =
+    context.manoDataStore.data.map { prefs -> prefs[keyCheckedMedSafety] ?: emptySet() }
+
+  val notifiedVaccineReminderKeys: Flow<Set<String>> =
+    context.manoDataStore.data.map { prefs -> prefs[keyNotifiedVaccines] ?: emptySet() }
+
+  val offlineQuestions: Flow<List<ConsultationRequestDemo>> =
+    context.manoDataStore.data.map { prefs ->
+      decodeList(prefs[keyOfflineQuestions])
     }
 
   val localFeverLogs: Flow<List<TimelineTempPoint>> =
-    context.manoDataStore.data.map { prefs ->
-      val raw = prefs[Keys.LOCAL_FEVER_LOGS_JSON].orEmpty()
-      if (raw.isBlank()) emptyList()
-      else runCatching {
-        json.decodeFromString<List<TimelineTempPoint>>(raw).sortedByDescending { it.timestampMs }
-      }.getOrDefault(emptyList())
-    }
+    context.manoDataStore.data.map { prefs -> decodeList(prefs[keyLocalFeverLogs]) }
 
   val localDoseLogs: Flow<List<TimelineDosePoint>> =
+    context.manoDataStore.data.map { prefs -> decodeList(prefs[keyLocalDoseLogs]) }
+
+  val localVisitDrafts: Flow<List<DoctorVisitDraft>> =
+    context.manoDataStore.data.map { prefs -> decodeList(prefs[keyLocalVisitDrafts]) }
+
+  val savedNutritionPlans: Flow<List<NutritionPlanResult>> =
+    context.manoDataStore.data.map { prefs -> decodeList(prefs[keySavedNutritionPlans]) }
+
+  val localVaccineRecords: Flow<List<VaccineRecord>> =
+    context.manoDataStore.data.map { prefs -> decodeList(prefs[keyLocalVaccineRecords]) }
+
+  val vaccineReminderSettings: Flow<VaccineReminderSettings> =
     context.manoDataStore.data.map { prefs ->
-      val raw = prefs[Keys.LOCAL_DOSE_LOGS_JSON].orEmpty()
-      if (raw.isBlank()) emptyList()
-      else runCatching {
-        json.decodeFromString<List<TimelineDosePoint>>(raw).sortedByDescending { it.timestampMs }
-      }.getOrDefault(emptyList())
+      prefs[keyVaccineReminderSettings]?.let { raw ->
+        runCatching { json.decodeFromString<VaccineReminderSettings>(raw) }.getOrNull()
+      } ?: VaccineReminderSettings()
     }
 
-  val checkedMilestoneIds: Flow<Set<String>> =
-    context.manoDataStore.data.map { prefs -> prefs[Keys.CHECKED_MILESTONE_IDS] ?: emptySet() }
+  val savedSyrupScans: Flow<List<SavedSyrupScan>> =
+    context.manoDataStore.data.map { prefs -> decodeList(prefs[keySavedSyrupScans]) }
 
-  suspend fun toggleBookmark(slug: String) {
-    context.manoDataStore.edit { prefs ->
-      val current = prefs[Keys.BOOKMARKED_SLUGS]?.toMutableSet() ?: mutableSetOf()
-      if (!current.add(slug)) {
-        current.remove(slug)
-      }
-      prefs[Keys.BOOKMARKED_SLUGS] = current
+  val treatmentPlan: Flow<PediatricTreatmentPlan> =
+    context.manoDataStore.data.map { prefs ->
+      prefs[keyTreatmentPlan]?.let { raw ->
+        runCatching { json.decodeFromString<PediatricTreatmentPlan>(raw) }.getOrNull()
+      } ?: PediatricTreatmentPlan()
     }
-  }
 
-  suspend fun setSelectedAgeBand(ageBand: AgeBand?) {
-    context.manoDataStore.edit { prefs ->
-      if (ageBand == null) {
-        prefs.remove(Keys.SELECTED_AGE_BAND)
-      } else {
-        prefs[Keys.SELECTED_AGE_BAND] = ageBand.id
+  val galacticSelection: Flow<GalacticSelection?> =
+    context.manoDataStore.data.map { prefs ->
+      prefs[keyGalacticSelection]?.let { raw ->
+        runCatching { json.decodeFromString<GalacticSelection>(raw) }.getOrNull()
       }
     }
-  }
 
-  suspend fun setChildHeightCm(heightCmText: String) {
-    context.manoDataStore.edit { prefs ->
-      val cleaned = heightCmText.trim().take(12)
-      if (cleaned.isEmpty()) {
-        prefs.remove(Keys.CHILD_HEIGHT_CM)
-      } else {
-        prefs[Keys.CHILD_HEIGHT_CM] = cleaned
+  val savedLabReviews: Flow<List<SavedLabReviewRecord>> =
+    context.manoDataStore.data.map { prefs -> decodeList(prefs[keySavedLabReviews]) }
+
+  val savedCareFollowUps: Flow<List<SavedCareFollowUpRecord>> =
+    context.manoDataStore.data.map { prefs -> decodeList(prefs[keySavedCareFollowUps]) }
+
+  val clinicalSignOffs: Flow<List<ClinicalSignOffRecord>> =
+    context.manoDataStore.data.map { prefs -> decodeList(prefs[keyClinicalSignOffs]) }
+
+  val scheduledCareReminders: Flow<List<ScheduledCareReminder>> =
+    context.manoDataStore.data.map { prefs -> decodeList(prefs[keyScheduledCareReminders]) }
+
+  fun growthHistory(uid: String?): Flow<List<GrowthMeasurement>> =
+    context.manoDataStore.data.map { prefs ->
+      decodeList(prefs[scopedKey("growth_history", uid ?: "local")])
+    }
+
+  fun scopedChildProfile(uid: String): Flow<ScopedPendingChildProfile?> =
+    context.manoDataStore.data.map { prefs ->
+      prefs[scopedKey("scoped_profile", uid)]?.let { raw ->
+        runCatching { json.decodeFromString<ScopedPendingChildProfile>(raw) }.getOrNull()
       }
     }
+
+  fun scopedPendingConsultations(uid: String): Flow<List<PendingOfflineConsultation>> =
+    context.manoDataStore.data.map { prefs ->
+      decodeList(prefs[scopedKey("scoped_consultations", uid)])
+    }
+
+  fun scopedPendingDoseLogs(uid: String): Flow<List<TimelineDosePoint>> =
+    context.manoDataStore.data.map { prefs ->
+      decodeList(prefs[scopedKey("scoped_doses", uid)])
+    }
+
+  suspend fun setThemeMode(mode: ManoThemeMode) {
+    context.manoDataStore.edit { it[keyThemeMode] = mode.id }
   }
 
-  suspend fun upsertVisitDraft(draft: DoctorVisitDraft) {
-    context.manoDataStore.edit { prefs ->
-      val current =
-        prefs[Keys.SAVED_VISIT_DRAFTS_JSON]
-          ?.takeIf { it.isNotBlank() }
-          ?.let { runCatching { json.decodeFromString<List<DoctorVisitDraft>>(it) }.getOrNull() }
-          .orEmpty()
-          .filterNot { it.id == draft.id }
-      val updated = (listOf(draft) + current).sortedByDescending { it.createdAtMs }.take(25)
-      prefs[Keys.SAVED_VISIT_DRAFTS_JSON] = json.encodeToString(updated)
+  suspend fun setHapticIntensity(intensity: ManoHapticIntensity) {
+    context.manoDataStore.edit { it[keyHapticIntensity] = intensity.id }
+  }
+
+  suspend fun setWebGlQuality(quality: ManoWebGlQuality) {
+    context.manoDataStore.edit { it[keyWebGlQuality] = quality.id }
+  }
+
+  suspend fun setOnboardingCompleted(completed: Boolean) {
+    context.manoDataStore.edit { it[keyOnboardingDone] = completed }
+  }
+
+  suspend fun setSelectedAgeBand(band: AgeBand?) {
+    context.manoDataStore.edit {
+      if (band == null) it.remove(keySelectedAgeBand) else it[keySelectedAgeBand] = band.id
     }
   }
 
-  suspend fun deleteVisitDraft(draftId: String) {
-    context.manoDataStore.edit { prefs ->
-      val current =
-        prefs[Keys.SAVED_VISIT_DRAFTS_JSON]
-          ?.takeIf { it.isNotBlank() }
-          ?.let { runCatching { json.decodeFromString<List<DoctorVisitDraft>>(it) }.getOrNull() }
-          .orEmpty()
-      val updated = current.filterNot { it.id == draftId }
-      prefs[Keys.SAVED_VISIT_DRAFTS_JSON] = json.encodeToString(updated)
+  suspend fun saveChildProfile(profile: ChildProfileDemo?) {
+    context.manoDataStore.edit {
+      if (profile == null) it.remove(keyChildProfile)
+      else it[keyChildProfile] = json.encodeToString(ChildProfileDemo.serializer(), profile)
     }
   }
 
-  suspend fun upsertNutritionPlan(plan: NutritionPlanResult) {
-    context.manoDataStore.edit { prefs ->
-      val current =
-        prefs[Keys.SAVED_NUTRITION_PLANS_JSON]
-          ?.takeIf { it.isNotBlank() }
-          ?.let { runCatching { json.decodeFromString<List<NutritionPlanResult>>(it) }.getOrNull() }
-          .orEmpty()
-          .filterNot { it.id == plan.id }
-      val updated = (listOf(plan) + current).sortedByDescending { it.createdAtMs }.take(15)
-      prefs[Keys.SAVED_NUTRITION_PLANS_JSON] = json.encodeToString(updated)
-    }
-  }
-
-  suspend fun deleteNutritionPlan(planId: String) {
-    context.manoDataStore.edit { prefs ->
-      val current =
-        prefs[Keys.SAVED_NUTRITION_PLANS_JSON]
-          ?.takeIf { it.isNotBlank() }
-          ?.let { runCatching { json.decodeFromString<List<NutritionPlanResult>>(it) }.getOrNull() }
-          .orEmpty()
-      val updated = current.filterNot { it.id == planId }
-      prefs[Keys.SAVED_NUTRITION_PLANS_JSON] = json.encodeToString(updated)
-    }
-  }
-
-  suspend fun toggleMedSafetyCheck(itemId: String) {
-    context.manoDataStore.edit { prefs ->
-      val current = prefs[Keys.CHECKED_MED_SAFETY_IDS]?.toMutableSet() ?: mutableSetOf()
-      if (!current.add(itemId)) {
-        current.remove(itemId)
-      }
-      prefs[Keys.CHECKED_MED_SAFETY_IDS] = current
-    }
-  }
-
-  suspend fun resetMedSafetyChecklist() {
-    context.manoDataStore.edit { prefs ->
-      prefs.remove(Keys.CHECKED_MED_SAFETY_IDS)
+  suspend fun setChildHeightCm(heightCm: Double?) {
+    context.manoDataStore.edit {
+      if (heightCm == null) it.remove(keyChildHeightCm) else it[keyChildHeightCm] = heightCm
     }
   }
 
   suspend fun setChildBirthDateEpochMs(epochMs: Long?) {
-    context.manoDataStore.edit { prefs ->
-      if (epochMs == null || epochMs <= 0L) {
-        prefs.remove(Keys.CHILD_BIRTH_DATE_EPOCH_MS)
-      } else {
-        prefs[Keys.CHILD_BIRTH_DATE_EPOCH_MS] = epochMs
-      }
-      prefs.remove(Keys.NOTIFIED_VACCINE_REMINDER_KEYS)
+    context.manoDataStore.edit {
+      if (epochMs == null) it.remove(keyChildBirthDateEpochMs) else it[keyChildBirthDateEpochMs] = epochMs
     }
   }
 
-  suspend fun upsertVaccineRecord(record: VaccineRecord) {
+  suspend fun toggleBookmark(slug: String) {
     context.manoDataStore.edit { prefs ->
-      val current =
-        prefs[Keys.VACCINE_RECORDS_JSON]
-          ?.takeIf { it.isNotBlank() }
-          ?.let { runCatching { json.decodeFromString<List<VaccineRecord>>(it) }.getOrNull() }
-          .orEmpty()
-          .filterNot { it.vaccineId == record.vaccineId }
-      val updated = listOf(record) + current
-      prefs[Keys.VACCINE_RECORDS_JSON] = json.encodeToString(updated)
-      val cleanedKeys =
-        (prefs[Keys.NOTIFIED_VACCINE_REMINDER_KEYS] ?: emptySet())
-          .filterNot { it.startsWith("${record.vaccineId}_") }
-          .toSet()
-      prefs[Keys.NOTIFIED_VACCINE_REMINDER_KEYS] = cleanedKeys
+      val current = prefs[keyBookmarks] ?: emptySet()
+      prefs[keyBookmarks] = if (slug in current) current - slug else current + slug
     }
   }
 
-  suspend fun deleteVaccineRecord(vaccineId: String) {
+  suspend fun toggleMilestone(id: String) {
     context.manoDataStore.edit { prefs ->
-      val current =
-        prefs[Keys.VACCINE_RECORDS_JSON]
-          ?.takeIf { it.isNotBlank() }
-          ?.let { runCatching { json.decodeFromString<List<VaccineRecord>>(it) }.getOrNull() }
-          .orEmpty()
-      val updated = current.filterNot { it.vaccineId == vaccineId }
-      prefs[Keys.VACCINE_RECORDS_JSON] = json.encodeToString(updated)
-      val cleanedKeys =
-        (prefs[Keys.NOTIFIED_VACCINE_REMINDER_KEYS] ?: emptySet())
-          .filterNot { it.startsWith("${vaccineId}_") }
-          .toSet()
-      prefs[Keys.NOTIFIED_VACCINE_REMINDER_KEYS] = cleanedKeys
+      val current = prefs[keyCheckedMilestones] ?: emptySet()
+      prefs[keyCheckedMilestones] = if (id in current) current - id else current + id
     }
   }
 
-  suspend fun setChildAliasFa(aliasFa: String?) {
+  suspend fun toggleMedSafetyCheck(id: String) {
     context.manoDataStore.edit { prefs ->
-      val cleaned = aliasFa?.trim().orEmpty()
-      if (cleaned.isEmpty()) {
-        prefs.remove(Keys.CHILD_ALIAS_FA)
-      } else {
-        prefs[Keys.CHILD_ALIAS_FA] = cleaned.take(40)
-      }
+      val current = prefs[keyCheckedMedSafety] ?: emptySet()
+      prefs[keyCheckedMedSafety] = if (id in current) current - id else current + id
     }
   }
 
-  suspend fun mirrorCloudVaccineRecords(cloudRecords: List<VaccineRecord>) {
-    context.manoDataStore.edit { prefs ->
-      val local =
-        prefs[Keys.VACCINE_RECORDS_JSON]
-          ?.takeIf { it.isNotBlank() }
-          ?.let { runCatching { json.decodeFromString<List<VaccineRecord>>(it) }.getOrNull() }
-          .orEmpty()
-      val cloudIds = cloudRecords.map { it.vaccineId }.toSet()
-      val preservedLocal = local.filter { !it.isSyncedCloud || it.vaccineId in cloudIds }
-      val merged = linkedMapOf<String, VaccineRecord>()
-      (preservedLocal + cloudRecords).forEach { rec ->
-        val existing = merged[rec.vaccineId]
-        if (
-          existing == null ||
-            rec.updatedAtMs > existing.updatedAtMs ||
-            (rec.updatedAtMs == existing.updatedAtMs && rec.isSyncedCloud)
-        ) {
-          merged[rec.vaccineId] = rec
-        }
-      }
-      prefs[Keys.VACCINE_RECORDS_JSON] = json.encodeToString(merged.values.toList())
-    }
-  }
-
-  suspend fun setVaccineReminderSettings(enabled: Boolean, leadDaysBefore: Int) {
-    context.manoDataStore.edit { prefs ->
-      prefs[Keys.VACCINE_REMINDER_ENABLED] = enabled
-      prefs[Keys.VACCINE_REMINDER_LEAD_DAYS] = leadDaysBefore.coerceIn(1, 30)
-      prefs.remove(Keys.NOTIFIED_VACCINE_REMINDER_KEYS)
-    }
+  suspend fun resetMedSafetyChecklist() {
+    context.manoDataStore.edit { it[keyCheckedMedSafety] = emptySet() }
   }
 
   suspend fun markVaccineReminderKeysNotified(keys: Set<String>) {
     if (keys.isEmpty()) return
     context.manoDataStore.edit { prefs ->
-      val current = prefs[Keys.NOTIFIED_VACCINE_REMINDER_KEYS]?.toMutableSet() ?: mutableSetOf()
-      current.addAll(keys)
-      prefs[Keys.NOTIFIED_VACCINE_REMINDER_KEYS] = current
+      prefs[keyNotifiedVaccines] = (prefs[keyNotifiedVaccines] ?: emptySet()) + keys
     }
   }
 
-  suspend fun setGalacticOrbitSelection(ringName: String, topicId: String) {
+  suspend fun saveOfflineQuestion(item: ConsultationRequestDemo) {
     context.manoDataStore.edit { prefs ->
-      val cleanedTopic = topicId.trim()
-      if (cleanedTopic.isEmpty()) {
-        prefs.remove(Keys.GALACTIC_RING)
-        prefs.remove(Keys.GALACTIC_TOPIC_ID)
-      } else {
-        prefs[Keys.GALACTIC_RING] = ringName.trim().ifEmpty { "INNER" }
-        prefs[Keys.GALACTIC_TOPIC_ID] = cleanedTopic
-      }
+      val current: List<ConsultationRequestDemo> = decodeList(prefs[keyOfflineQuestions])
+      val updated = listOf(item) + current.filterNot { it.id == item.id }
+      prefs[keyOfflineQuestions] = json.encodeToString(updated.take(40))
     }
   }
 
-  suspend fun upsertSyrupScan(scan: SavedSyrupScan) {
+  suspend fun saveLocalFeverLog(item: TimelineTempPoint) {
     context.manoDataStore.edit { prefs ->
-      val current =
-        prefs[Keys.SAVED_SYRUP_SCANS_JSON]
-          ?.takeIf { it.isNotBlank() }
-          ?.let { runCatching { json.decodeFromString<List<SavedSyrupScan>>(it) }.getOrNull() }
-          .orEmpty()
-          .filterNot { it.id == scan.id }
-      val updated = (listOf(scan) + current).sortedByDescending { it.updatedAtMs }.take(25)
-      prefs[Keys.SAVED_SYRUP_SCANS_JSON] = json.encodeToString(updated)
-    }
-  }
-
-  suspend fun deleteSyrupScan(scanId: String) {
-    context.manoDataStore.edit { prefs ->
-      val current =
-        prefs[Keys.SAVED_SYRUP_SCANS_JSON]
-          ?.takeIf { it.isNotBlank() }
-          ?.let { runCatching { json.decodeFromString<List<SavedSyrupScan>>(it) }.getOrNull() }
-          .orEmpty()
-      val updated = current.filterNot { it.id == scanId }
-      prefs[Keys.SAVED_SYRUP_SCANS_JSON] = json.encodeToString(updated)
-    }
-  }
-
-  suspend fun mirrorCloudSyrupScans(cloudScans: List<SavedSyrupScan>) {
-    context.manoDataStore.edit { prefs ->
-      val local =
-        prefs[Keys.SAVED_SYRUP_SCANS_JSON]
-          ?.takeIf { it.isNotBlank() }
-          ?.let { runCatching { json.decodeFromString<List<SavedSyrupScan>>(it) }.getOrNull() }
-          .orEmpty()
-      val cloudIds = cloudScans.map { it.id }.toSet()
-      val preservedLocal = local.filter { !it.isSyncedCloud || it.id in cloudIds }
-      val merged = linkedMapOf<String, SavedSyrupScan>()
-      (preservedLocal + cloudScans).forEach { scan ->
-        val existing = merged[scan.id]
-        if (
-          existing == null ||
-            scan.updatedAtMs > existing.updatedAtMs ||
-            (scan.updatedAtMs == existing.updatedAtMs && scan.isSyncedCloud)
-        ) {
-          merged[scan.id] = scan
-        }
-      }
-      prefs[Keys.SAVED_SYRUP_SCANS_JSON] =
-        json.encodeToString(merged.values.sortedByDescending { it.updatedAtMs }.take(25))
-    }
-  }
-
-  suspend fun setThemeMode(mode: ManoThemeMode) {
-    context.manoDataStore.edit { prefs ->
-      prefs[Keys.THEME_MODE] = mode.id
-    }
-  }
-
-  suspend fun setLocalChildProfile(profile: ChildProfileDemo?) {
-    context.manoDataStore.edit { prefs ->
-      if (profile == null) {
-        prefs.remove(Keys.LOCAL_CHILD_PROFILE_JSON)
-        prefs.remove(Keys.CHILD_ALIAS_FA)
-      } else {
-        prefs[Keys.LOCAL_CHILD_PROFILE_JSON] = json.encodeToString(profile)
-        val cleanAlias = profile.aliasFa.trim().take(40)
-        if (cleanAlias.isNotEmpty()) {
-          prefs[Keys.CHILD_ALIAS_FA] = cleanAlias
-        }
-      }
-    }
-  }
-
-  suspend fun addLocalFeverLog(point: TimelineTempPoint) {
-    context.manoDataStore.edit { prefs ->
-      val current =
-        prefs[Keys.LOCAL_FEVER_LOGS_JSON]
-          ?.takeIf { it.isNotBlank() }
-          ?.let { runCatching { json.decodeFromString<List<TimelineTempPoint>>(it) }.getOrNull() }
-          .orEmpty()
-          .filterNot { it.id == point.id }
-      val updated = (listOf(point) + current).sortedByDescending { it.timestampMs }.take(40)
-      prefs[Keys.LOCAL_FEVER_LOGS_JSON] = json.encodeToString(updated)
+      val current: List<TimelineTempPoint> = decodeList(prefs[keyLocalFeverLogs])
+      val updated = (listOf(item) + current.filterNot { it.id == item.id }).take(60)
+      prefs[keyLocalFeverLogs] = json.encodeToString(updated)
     }
   }
 
   suspend fun deleteLocalFeverLog(id: String) {
     context.manoDataStore.edit { prefs ->
-      val current =
-        prefs[Keys.LOCAL_FEVER_LOGS_JSON]
-          ?.takeIf { it.isNotBlank() }
-          ?.let { runCatching { json.decodeFromString<List<TimelineTempPoint>>(it) }.getOrNull() }
-          .orEmpty()
-      val updated = current.filterNot { it.id == id }
-      prefs[Keys.LOCAL_FEVER_LOGS_JSON] = json.encodeToString(updated)
+      val current: List<TimelineTempPoint> = decodeList(prefs[keyLocalFeverLogs])
+      prefs[keyLocalFeverLogs] = json.encodeToString(current.filterNot { it.id == id })
     }
   }
 
-  suspend fun clearLocalFeverLogs() {
+  suspend fun saveLocalDoseLog(item: TimelineDosePoint) {
     context.manoDataStore.edit { prefs ->
-      prefs.remove(Keys.LOCAL_FEVER_LOGS_JSON)
-    }
-  }
-
-  suspend fun addLocalDoseLog(point: TimelineDosePoint) {
-    context.manoDataStore.edit { prefs ->
-      val current =
-        prefs[Keys.LOCAL_DOSE_LOGS_JSON]
-          ?.takeIf { it.isNotBlank() }
-          ?.let { runCatching { json.decodeFromString<List<TimelineDosePoint>>(it) }.getOrNull() }
-          .orEmpty()
-          .filterNot { it.id == point.id }
-      val updated = (listOf(point) + current).sortedByDescending { it.timestampMs }.take(40)
-      prefs[Keys.LOCAL_DOSE_LOGS_JSON] = json.encodeToString(updated)
+      val current: List<TimelineDosePoint> = decodeList(prefs[keyLocalDoseLogs])
+      val updated = (listOf(item) + current.filterNot { it.id == item.id }).take(60)
+      prefs[keyLocalDoseLogs] = json.encodeToString(updated)
     }
   }
 
   suspend fun deleteLocalDoseLog(id: String) {
     context.manoDataStore.edit { prefs ->
-      val current =
-        prefs[Keys.LOCAL_DOSE_LOGS_JSON]
-          ?.takeIf { it.isNotBlank() }
-          ?.let { runCatching { json.decodeFromString<List<TimelineDosePoint>>(it) }.getOrNull() }
-          .orEmpty()
+      val current: List<TimelineDosePoint> = decodeList(prefs[keyLocalDoseLogs])
+      prefs[keyLocalDoseLogs] = json.encodeToString(current.filterNot { it.id == id })
+    }
+  }
+
+  suspend fun saveLocalVisitDraft(draft: DoctorVisitDraft) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<DoctorVisitDraft> = decodeList(prefs[keyLocalVisitDrafts])
+      val updated = (listOf(draft) + current.filterNot { it.id == draft.id }).take(25)
+      prefs[keyLocalVisitDrafts] = json.encodeToString(updated)
+    }
+  }
+
+  suspend fun deleteLocalVisitDraft(id: String) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<DoctorVisitDraft> = decodeList(prefs[keyLocalVisitDrafts])
+      prefs[keyLocalVisitDrafts] = json.encodeToString(current.filterNot { it.id == id })
+    }
+  }
+
+  suspend fun saveNutritionPlan(plan: NutritionPlanResult) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<NutritionPlanResult> = decodeList(prefs[keySavedNutritionPlans])
+      val updated = (listOf(plan) + current.filterNot { it.id == plan.id }).take(20)
+      prefs[keySavedNutritionPlans] = json.encodeToString(updated)
+    }
+  }
+
+  suspend fun deleteNutritionPlan(id: String) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<NutritionPlanResult> = decodeList(prefs[keySavedNutritionPlans])
+      prefs[keySavedNutritionPlans] = json.encodeToString(current.filterNot { it.id == id })
+    }
+  }
+
+  suspend fun upsertLocalVaccineRecord(record: VaccineRecord) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<VaccineRecord> = decodeList(prefs[keyLocalVaccineRecords])
+      val updated = listOf(record) + current.filterNot { it.vaccineId == record.vaccineId }
+      prefs[keyLocalVaccineRecords] = json.encodeToString(updated)
+    }
+  }
+
+  suspend fun deleteLocalVaccineRecord(vaccineId: String) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<VaccineRecord> = decodeList(prefs[keyLocalVaccineRecords])
+      prefs[keyLocalVaccineRecords] = json.encodeToString(current.filterNot { it.vaccineId == vaccineId })
+    }
+  }
+
+  suspend fun updateVaccineReminderSettings(settings: VaccineReminderSettings) {
+    context.manoDataStore.edit {
+      it[keyVaccineReminderSettings] = json.encodeToString(VaccineReminderSettings.serializer(), settings)
+    }
+  }
+
+  suspend fun upsertSavedSyrupScan(scan: SavedSyrupScan) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<SavedSyrupScan> = decodeList(prefs[keySavedSyrupScans])
+      val updated = (listOf(scan) + current.filterNot { it.id == scan.id }).take(25)
+      prefs[keySavedSyrupScans] = json.encodeToString(updated)
+    }
+  }
+
+  suspend fun deleteSavedSyrupScan(id: String) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<SavedSyrupScan> = decodeList(prefs[keySavedSyrupScans])
+      prefs[keySavedSyrupScans] = json.encodeToString(current.filterNot { it.id == id })
+    }
+  }
+
+  suspend fun saveTreatmentPlan(plan: PediatricTreatmentPlan) {
+    context.manoDataStore.edit {
+      it[keyTreatmentPlan] = json.encodeToString(PediatricTreatmentPlan.serializer(), plan)
+    }
+  }
+
+  suspend fun saveGalacticSelection(selection: GalacticSelection?) {
+    context.manoDataStore.edit {
+      if (selection == null) it.remove(keyGalacticSelection)
+      else it[keyGalacticSelection] = json.encodeToString(GalacticSelection.serializer(), selection)
+    }
+  }
+
+  suspend fun addGrowthMeasurement(uid: String?, item: GrowthMeasurement) {
+    val key = scopedKey("growth_history", uid ?: "local")
+    context.manoDataStore.edit { prefs ->
+      val current: List<GrowthMeasurement> = decodeList(prefs[key])
+      val updated = (listOf(item) + current.filterNot { it.id == item.id }).take(60)
+      prefs[key] = json.encodeToString(updated)
+    }
+  }
+
+  suspend fun deleteGrowthMeasurement(uid: String?, id: String) {
+    val key = scopedKey("growth_history", uid ?: "local")
+    context.manoDataStore.edit { prefs ->
+      val current: List<GrowthMeasurement> = decodeList(prefs[key])
       val updated = current.filterNot { it.id == id }
-      prefs[Keys.LOCAL_DOSE_LOGS_JSON] = json.encodeToString(updated)
+      prefs[key] = json.encodeToString(updated)
     }
   }
 
-  suspend fun clearLocalDoseLogs() {
-    context.manoDataStore.edit { prefs ->
-      prefs.remove(Keys.LOCAL_DOSE_LOGS_JSON)
+  suspend fun saveScopedChildProfile(uid: String, profile: ChildProfileDemo, pendingCloudSync: Boolean) {
+    val key = scopedKey("scoped_profile", uid)
+    val wrapped = ScopedPendingChildProfile(profile = profile, pendingCloudSync = pendingCloudSync)
+    context.manoDataStore.edit {
+      it[key] = json.encodeToString(ScopedPendingChildProfile.serializer(), wrapped)
     }
   }
 
-  suspend fun toggleMilestoneCheck(id: String) {
+  suspend fun clearScopedChildProfile(uid: String) {
+    val key = scopedKey("scoped_profile", uid)
+    context.manoDataStore.edit { it.remove(key) }
+  }
+
+  suspend fun addScopedPendingConsultation(uid: String, item: PendingOfflineConsultation) {
+    val key = scopedKey("scoped_consultations", uid)
     context.manoDataStore.edit { prefs ->
-      val current = prefs[Keys.CHECKED_MILESTONE_IDS]?.toMutableSet() ?: mutableSetOf()
-      if (!current.add(id)) {
-        current.remove(id)
-      }
-      prefs[Keys.CHECKED_MILESTONE_IDS] = current
+      val current: List<PendingOfflineConsultation> = decodeList(prefs[key])
+      val updated = (listOf(item) + current.filterNot { it.id == item.id }).take(40)
+      prefs[key] = json.encodeToString(updated)
     }
+  }
+
+  suspend fun removeScopedPendingConsultation(uid: String, id: String) {
+    val key = scopedKey("scoped_consultations", uid)
+    context.manoDataStore.edit { prefs ->
+      val current: List<PendingOfflineConsultation> = decodeList(prefs[key])
+      prefs[key] = json.encodeToString(current.filterNot { it.id == id })
+    }
+  }
+
+  suspend fun addScopedPendingDoseLog(uid: String, item: TimelineDosePoint) {
+    val key = scopedKey("scoped_doses", uid)
+    context.manoDataStore.edit { prefs ->
+      val current: List<TimelineDosePoint> = decodeList(prefs[key])
+      val updated = (listOf(item) + current.filterNot { it.id == item.id }).take(60)
+      prefs[key] = json.encodeToString(updated)
+    }
+  }
+
+  suspend fun removeScopedPendingDoseLog(uid: String, id: String) {
+    val key = scopedKey("scoped_doses", uid)
+    context.manoDataStore.edit { prefs ->
+      val current: List<TimelineDosePoint> = decodeList(prefs[key])
+      prefs[key] = json.encodeToString(current.filterNot { it.id == id })
+    }
+  }
+
+  suspend fun addSavedLabReview(record: SavedLabReviewRecord) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<SavedLabReviewRecord> = decodeList(prefs[keySavedLabReviews])
+      val updated = (listOf(record) + current.filterNot { it.id == record.id }).take(60)
+      prefs[keySavedLabReviews] = json.encodeToString(updated)
+    }
+  }
+
+  suspend fun deleteSavedLabReview(id: String) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<SavedLabReviewRecord> = decodeList(prefs[keySavedLabReviews])
+      prefs[keySavedLabReviews] = json.encodeToString(current.filterNot { it.id == id })
+    }
+  }
+
+  suspend fun addSavedCareFollowUp(record: SavedCareFollowUpRecord) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<SavedCareFollowUpRecord> = decodeList(prefs[keySavedCareFollowUps])
+      val updated = (listOf(record) + current.filterNot { it.id == record.id }).take(60)
+      prefs[keySavedCareFollowUps] = json.encodeToString(updated)
+    }
+  }
+
+  suspend fun deleteSavedCareFollowUp(id: String) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<SavedCareFollowUpRecord> = decodeList(prefs[keySavedCareFollowUps])
+      prefs[keySavedCareFollowUps] = json.encodeToString(current.filterNot { it.id == id })
+    }
+  }
+
+  suspend fun upsertClinicalSignOff(record: ClinicalSignOffRecord) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<ClinicalSignOffRecord> = decodeList(prefs[keyClinicalSignOffs])
+      val updated = (listOf(record) + current.filterNot { it.drugId == record.drugId }).take(100)
+      prefs[keyClinicalSignOffs] = json.encodeToString(updated)
+    }
+  }
+
+  suspend fun upsertScheduledCareReminder(reminder: ScheduledCareReminder) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<ScheduledCareReminder> = decodeList(prefs[keyScheduledCareReminders])
+      val updated = (listOf(reminder) + current.filterNot { it.workName == reminder.workName }).take(25)
+      prefs[keyScheduledCareReminders] = json.encodeToString(updated)
+    }
+  }
+
+  suspend fun removeScheduledCareReminder(workName: String) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<ScheduledCareReminder> = decodeList(prefs[keyScheduledCareReminders])
+      prefs[keyScheduledCareReminders] = json.encodeToString(current.filterNot { it.workName == workName })
+    }
+  }
+
+  suspend fun setChildG6pdStatusId(statusId: String) {
+    context.manoDataStore.edit { prefs ->
+      prefs[keyChildG6pdStatus] = statusId
+    }
+  }
+
+  suspend fun eraseAllLocalHealthData() {
+    context.manoDataStore.edit { prefs ->
+      clearScopedOfflineHealthData(prefs)
+      prefs.remove(keySelectedAgeBand)
+      prefs[keyVaccineReminderSettings] = json.encodeToString(VaccineReminderSettings.serializer(), VaccineReminderSettings(enabled = false))
+      prefs.remove(keyChildProfile)
+      prefs.remove(keyChildG6pdStatus)
+      prefs.remove(keyChildHeightCm)
+      prefs.remove(keyChildBirthDateEpochMs)
+      prefs.remove(keyOfflineQuestions)
+      prefs.remove(keyLocalFeverLogs)
+      prefs.remove(keyLocalDoseLogs)
+      prefs.remove(keyLocalVisitDrafts)
+      prefs.remove(keySavedNutritionPlans)
+      prefs.remove(keyLocalVaccineRecords)
+      prefs.remove(keySavedSyrupScans)
+      prefs.remove(keyTreatmentPlan)
+      prefs.remove(keyCheckedMilestones)
+      prefs.remove(keyCheckedMedSafety)
+      prefs.remove(keyNotifiedVaccines)
+      prefs.remove(keySavedLabReviews)
+      prefs.remove(keySavedCareFollowUps)
+      prefs.remove(keyScheduledCareReminders)
+    }
+  }
+
+  private inline fun <reified T> decodeList(raw: String?): List<T> {
+    if (raw.isNullOrBlank()) return emptyList()
+    return runCatching { json.decodeFromString<List<T>>(raw) }.getOrDefault(emptyList())
   }
 }

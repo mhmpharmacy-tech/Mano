@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only_unapproved",
+  "baseCommit": "04ad4c4d527e69459319fd4329fdb38bc013275d",
+  "archive": {
+    "name": "MANO-250-unified-static-review.zip",
+    "sha256": "69b56a90558aea502f88e0d666e4097cffa7d02edd3f8c66d8d20b71835e9680",
+    "bytes": 8982474,
+    "count": 250,
+    "imageBytes": 8592950,
+    "medianBytes": 27864,
+    "uniqueKeys": 250,
+    "uniqueFileSha256": 250,
+    "uniqueOriginalSha256": 250,
+    "decodedStaticWebp": 250,
+    "approvedPhotos": 0,
+    "priorVisualHolds": 44
+  },
+  "sources": [
+    {
+      "name": "MANO-243-static-review.zip",
+      "sha256": "a90127f5351274cbeb58f4bb6e3af584fbdb8372f2e2c9d54f6148ae4621ba6c"
+    },
+    {
+      "name": "MANO-hygiene-medicine-ten-review.zip",
+      "sha256": "02d3b3c30977198bd1d880644cb3daaf6e3ae437c753552fac5481cf703d7fd3"
+    }
+  ],
+  "sameSourceDuplicatesReconciled": [
+    "family:nystatin-kimazi",
+    "family:neotadine-abidi-120",
+    "family:cetirizine-abidi-60"
+  ],
+  "newKeys": [
+    "hyg_sivand_cz_cream",
+    "hyg_sivand_syndet",
+    "hyg_irox_vaseline_zinc",
+    "hyg_irox_atopix",
+    "hyg_firooz_plain_oil_200",
+    "hyg_babyland_bottle_cleanser_500",
+    "hyg_babyland_toy_cleanser_500"
+  ],
+  "limitations": "External review ZIP only. No binary upload, runtime import, clinical or label approval, or reuse permission granted. Candidate hygiene keys require explicit mapping. 44 prior visual holds remain and exact hash uniqueness is not semantic uniqueness.",
+  "followupVisualTriage": {
+    "archive": "MANO-250-triaged-review.zip",
+    "sha256": "3a445eb2163c793cfd11e8af14d5392a65ca3cfa38e563811b57d228d19361a3",
+    "bytes": 9048726,
+    "images": 250,
+    "candidateReviewOnly": 209,
+    "held": 41,
+    "retailerMarkSuspectedOrVisible": 37,
+    "registryHolds": 2,
+    "designHolds": 3,
+    "overlapRegistryAndMark": 1,
+    "framingHoldsResolved": [
+      "family:farabiotic-sabular-sachet-10",
+      "family:pediabest-arginine",
+      "family:vitane-immusense-30"
+    ],
+    "newlyObservedMarksAfterCrop": [
+      "base:nan-optipro-1",
+      "family:cerelac-wheat-milk"
+    ],
+    "registryHoldKeys": [
+      "base:bebelac-3",
+      "base:supramil-2"
+    ],
+    "designHoldKeys": [
+      "family:alhavi-zitokid-15",
+      "family:farabiotic-atoflor-drops-5",
+      "family:farabiotic-ramnoflor-sachet-10"
+    ],
+    "coverageSnapshot": {
+      "catalogProducts": 550,
+      "directCandidateKeys": 202,
+      "directHeldKeys": 41,
+      "notInUnifiedArchive": 307,
+      "additionalHygieneKeys": 7,
+      "medicineDirectKeys": 8,
+      "limitations": "Matches exact IDs against previous 550-row catalog coverage CSV, not total runtime or grouped representative coverage."
+    },
+    "boundary": "Candidate and held bytes physically separated; all 250 remain review only, productionDisplayAllowed=false. No file removal or image approval."
+  }
+}

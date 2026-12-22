@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "scope": "Visual recognition only; no label or clinical approval",
+  "publicationAuthorizedOn": "2026-12-15",
+  "publicationAuthorizedBy": "owner",
+  "thirdPartyPhotographImported": false,
+  "independentThirdPartyRightsVerified": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "family:dayonix-irofix-drops-30",
+      "name": "قطره آیروفیکس معمولی دایونیکس — ۳۰ میلی‌لیتر",
+      "category": "supplement",
+      "sha256": "0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2",
+      "gitBlob": "6054350ef8972afd6e016958047123d0b214cfdb",
+      "file": "0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2.webp",
+      "visualKind": "reference_reconstruction",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "sourcePage": "https://medicib.com/product/2644/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3",
+      "sourceReferenceHash": "bd1133e7de7f45689d61ff97426a0de72330fc3997ec4cca873da9155b1b324a",
+      "limitation": "Owner-approved generated recognition illustration from Iranian regular Irofix Drops 30 mL red carton references; graphic layout, logo placement, typography and side text differ from actual pack. Not a verified label, formulation, Forte or syrup. No reference photograph bytes imported."
+    }
+  ]
+}

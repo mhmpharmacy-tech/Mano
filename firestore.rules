@@ -25,7 +25,8 @@ service cloud.firestore {
     }
 
     function isOwner(userId) {
-      return isSignedIn() && request.auth.uid == userId;
+      return isSignedIn() && request.auth.uid == userId &&
+             !exists(/databases/$(database)/documents/accountDeletionLocks/$(userId));
     }
 
     function isValidAgeBand(ageBandId) {
@@ -49,7 +50,21 @@ service cloud.firestore {
              data.weightDateFa is string && data.weightDateFa.size() <= 40 &&
              data.allergiesFa is string && data.allergiesFa.size() <= 300 &&
              data.currentMedsFa is string && data.currentMedsFa.size() <= 300 &&
+             (!('pastMedicalHistoryFa' in data) || (data.pastMedicalHistoryFa is string && data.pastMedicalHistoryFa.size() <= 400)) &&
              data.consentGranted is bool && data.consentGranted == true;
+    }
+
+    // This is caregiver transcription only, never clinical approval.
+    function isValidReportedLiquidLabel(label) {
+      return label is map &&
+        ((label.keys().hasOnly(['provenance']) && label.provenance == 'unknown') ||
+         (label.keys().hasAll(['provenance','ingredient','strengthMg','perMl']) &&
+          label.keys().hasOnly(['provenance','ingredient','strengthMg','perMl','weightAtDoseKg']) &&
+          label.provenance == 'caregiver-reported' &&
+          label.ingredient in ['acetaminophen','ibuprofen'] &&
+          label.strengthMg is number && label.strengthMg > 0 && label.strengthMg <= 9007199254740991 &&
+          label.perMl is number && label.perMl > 0 && label.perMl <= 9007199254740991 &&
+          (!('weightAtDoseKg' in label) || (label.weightAtDoseKg is number && label.weightAtDoseKg >= 3 && label.weightAtDoseKg <= 40))));
     }
 
     function isValidDoseLog(data) {
@@ -59,7 +74,10 @@ service cloud.firestore {
              data.dosageFormFa is string && data.dosageFormFa.size() >= 1 && data.dosageFormFa.size() <= 80 &&
              data.volumeMlText is string && data.volumeMlText.size() >= 1 && data.volumeMlText.size() <= 30 &&
              data.givenAtLabelFa is string && data.givenAtLabelFa.size() >= 1 && data.givenAtLabelFa.size() <= 60 &&
-             data.noteFa is string && data.noteFa.size() <= 300;
+             data.noteFa is string && data.noteFa.size() <= 300 &&
+             (!('reportedLiquidLabel' in data) || isValidReportedLiquidLabel(data.reportedLiquidLabel)) &&
+             (!('administeredAtMs' in data) ||
+              (data.administeredAtMs is int && data.administeredAtMs > 0 && data.administeredAtMs <= 4102444800000));
     }
 
     function isValidConsultation(data) {
@@ -145,7 +163,7 @@ service cloud.firestore {
                        incoming().keys().hasOnly([
                          'userId', 'aliasFa', 'birthDateOrAgeFa', 'ageBandId',
                          'weightKgText', 'weightDateFa', 'allergiesFa', 'currentMedsFa',
-                         'consentGranted', 'createdAt', 'updatedAt'
+                         'pastMedicalHistoryFa', 'consentGranted', 'createdAt', 'updatedAt'
                        ]) &&
                        incoming().createdAt is timestamp &&
                        incoming().createdAt <= request.time &&
@@ -163,7 +181,7 @@ service cloud.firestore {
                        incoming().diff(existing()).affectedKeys().hasOnly([
                          'aliasFa', 'birthDateOrAgeFa', 'ageBandId',
                          'weightKgText', 'weightDateFa', 'allergiesFa', 'currentMedsFa',
-                         'consentGranted', 'updatedAt'
+                         'pastMedicalHistoryFa', 'consentGranted', 'updatedAt'
                        ]);
 
       allow delete: if isOwner(userId) && isValidId(profileId);
@@ -182,7 +200,7 @@ service cloud.firestore {
                        ]) &&
                        incoming().keys().hasOnly([
                          'userId', 'medicationSlug', 'medicationNameFa', 'dosageFormFa',
-                         'volumeMlText', 'givenAtLabelFa', 'noteFa', 'createdAt', 'updatedAt'
+                         'volumeMlText', 'givenAtLabelFa', 'noteFa', 'administeredAtMs', 'createdAt', 'updatedAt', 'reportedLiquidLabel'
                        ]) &&
                        incoming().createdAt is timestamp &&
                        incoming().createdAt <= request.time &&
@@ -198,49 +216,19 @@ service cloud.firestore {
                        incoming().updatedAt is timestamp &&
                        incoming().updatedAt <= request.time &&
                        incoming().diff(existing()).affectedKeys().hasOnly([
-                         'dosageFormFa', 'volumeMlText', 'givenAtLabelFa', 'noteFa', 'updatedAt'
-                       ]);
+                         'dosageFormFa', 'volumeMlText', 'givenAtLabelFa', 'administeredAtMs', 'noteFa', 'updatedAt'
+                       ]) &&
+                       (!('reportedLiquidLabel' in existing()) || !incoming().diff(existing()).affectedKeys().hasAny(['dosageFormFa', 'volumeMlText']));
 
       allow delete: if isOwner(userId) && isValidId(logId);
     }
 
     match /users/{userId}/consultations/{consultationId} {
+      // Legacy direct-to-client consultation state is read-only. Only verified
+      // pharmacist Cloud Functions may transition the separate authoritative case.
       allow list: if isOwner(userId);
       allow get: if isOwner(userId) && isValidId(consultationId);
-
-      allow create: if isOwner(userId) &&
-                       isValidId(consultationId) &&
-                       incoming().userId == request.auth.uid &&
-                       incoming().status == 'PENDING' &&
-                       incoming().keys().hasAll([
-                         'userId', 'categoryName', 'ageBandId', 'questionSummaryFa',
-                         'hasUrgentFlag', 'consentAccepted', 'status', 'createdAt', 'updatedAt'
-                       ]) &&
-                       incoming().keys().hasOnly([
-                         'userId', 'categoryName', 'ageBandId', 'questionSummaryFa',
-                         'hasUrgentFlag', 'consentAccepted', 'status', 'createdAt', 'updatedAt'
-                       ]) &&
-                       incoming().createdAt is timestamp &&
-                       incoming().createdAt <= request.time &&
-                       incoming().updatedAt is timestamp &&
-                       incoming().updatedAt <= request.time &&
-                       isValidConsultation(incoming());
-
-      allow update: if isOwner(userId) &&
-                       isValidId(consultationId) &&
-                       isValidConsultation(incoming()) &&
-                       incoming().userId == existing().userId &&
-                       incoming().createdAt == existing().createdAt &&
-                       existing().status != 'REVIEWED' &&
-                       (
-                         (existing().status == 'PENDING' && incoming().status == 'RECEIVED') ||
-                         (existing().status == 'RECEIVED' && incoming().status == 'REVIEWED')
-                       ) &&
-                       incoming().updatedAt is timestamp &&
-                       incoming().updatedAt <= request.time &&
-                       incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
-
-      allow delete: if isOwner(userId) && isValidId(consultationId);
+      allow create, update, delete: if false;
     }
 
     match /users/{userId}/bookmarks/{bookmarkId} {

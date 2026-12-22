@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "sourceRun": 47376848817,
+  "sourceArtifact": 15862282213,
+  "archiveSha256": "51021b5073e1de3c3a76ac15976bb7dc57ca17589aebc8788d280ea1dc1608b9",
+  "archiveHashComputed": true,
+  "acquired": 1,
+  "failed": 2,
+  "approved": 0,
+  "runtimeImported": 0,
+  "items": [
+    {
+      "productKey": "family:alltone-folimax-30",
+      "file": "alltone-folimax-30-readable.webp",
+      "sha256": "3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95",
+      "width": 720,
+      "height": 720,
+      "source": "https://sabads.com/product/alltone-asid-folic-folimax-drop/",
+      "originalBytesVisuallyInspected": true,
+      "observed": "Persian Folimax carton and 30 ml bottle, lemon flavor, folic acid (vitamin B9); front explicitly reads FOR PRE CONCEPTION, PREGNANCY AND BREASTFEEDING. Concentration and pediatric indication not verified. Retail sources disagree on intended population; preserve as identification-only, no pediatric recommendations or dose activation.",
+      "secondarySources": [
+        "https://darunet.com/product/alltone-folimax/",
+        "https://digionlinepharmacy.com/product/folimax/"
+      ],
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false
+    },
+    {
+      "productKey": "family:nan-comfort",
+      "status": "HTTP_403_DIRECT_ORIGINAL_UNAVAILABLE",
+      "source": "https://www.nestle.ir/fa/brands/nan-comfort",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "alternativeIdentityEvidence": {
+        "url": "https://rotbe1.ir/shop/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-%D9%86%D8%A7%D9%86%C2%A0%D9%86%D8%B3%D8%AA%D9%84%D9%87-400-%DA%AF%D8%B1%D9%85/product_10437439",
+        "scope": "Secondary listing corroborates 400 g powder; inconsistent volume field; no exact photo bytes acquired."
+      }
+    },
+    {
+      "productKeys": [
+        "base:nan-al110",
+        "family:nan-expertpro-lf"
+      ],
+      "status": "HTTP_403_DIRECT_ORIGINAL_UNAVAILABLE",
+      "source": "https://www.nestle.ir/fa/brands/nan-lf",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "mergeOrSubstitutionAuthorized": false,
+      "sourceReconciliation": {
+        "officialPage": "https://www.nestle.ir/fa/brands/nan-lf",
+        "officialCountry": "Netherlands",
+        "secondaryListing": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%DA%A9%D8%B3%D9%BE%D8%B1%D8%AA-%D9%BE%D8%B1%D9%88-%D8%A7%D9%84-%D8%A7%D9%81-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A7%DA%A9%D8%AA%D9%88/",
+        "secondaryCountry": "Switzerland",
+        "legacyListing": "https://rotbe1.ir/shop/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A2-%D8%A7%D9%84-110-%D9%86%D8%B3%D8%AA%D9%84%D9%87-400-%DA%AF%D8%B1%D9%85/product_11434614",
+        "notes": "Official and secondary AL110 ingredient lists closely agree, but official LF and retailer LF differ in reported country of manufacture. Official transition image visually shows old and new names on different cans. Residual lactose and full nutrient composition are not verified by image; compare exact tins and retain separate keys. No clinical or photo approval.",
+        "officialTransitionImage": "https://www.nestle.ir/sites/g/files/pydnoa236/files/styles/webp_image/public/2024-08/NAN-LF_0.jpg.webp?itok=Lk1O8QnC",
+        "transitionViewedViaPublicPage": true,
+        "originalAcquired": false
+      }
+    }
+  ],
+  "notes": "Acquisition workflow correctly failed for two blocked URLs. Do not bypass the access restriction or mark acquisition successful. Archive is review-only and temporary.",
+  "archiveRecheck": {
+    "date": "2026-12-04",
+    "archiveBytes": 28081,
+    "sha256Matches": true,
+    "folimaxBytes": 26910,
+    "folimaxSha256Matches": true,
+    "decodedImageDimensionsMatch": true,
+    "frontVisuallyRechecked": true,
+    "originalAssetCommitted": false
+  }
+}

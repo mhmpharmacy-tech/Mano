@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "mode": "targeted_unverified_image_sources",
+  "reviewedOn": "2026-12-06",
+  "rows": [
+    {
+      "productKey": "base:pediabest-sleep",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://sabads.com/product/شربت-پدیابست-اسلیپ-150-میلی-لیتر/",
+        "https://hivaj.com/product/pediabest-sleep-syrup/"
+      ],
+      "identityCheck": "150 mL",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cerelac-multigrain-fruit",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://daroomaroo.com/product/سرلاک-چند-غله-چند-میوه-به-همراه-شیر-نستل/",
+        "https://daroocheh.com/Product/nestle-cerelac-wheat-and-fruit-with-milk-400-g/"
+      ],
+      "identityCheck": "400 g multi grains multi fruits",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:farabiotic-sabular-sachet-10",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://farabiotic.com/fa_ir/ساشه-سابولار/",
+        "https://darunet.com/product/ساشه-سابولار-فرابیوتیک-10-عددی/"
+      ],
+      "identityCheck": "10 sachets, not capsules",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:pediabest-cough",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://daroomaroo.com/product/شربت-پدیابست-کاف-pedia-best-cough-syrup/"
+      ],
+      "identityCheck": "Cough syrup",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ]
+}

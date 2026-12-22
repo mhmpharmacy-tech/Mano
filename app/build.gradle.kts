@@ -1,159 +1,181 @@
-import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
-import java.time.Duration
+import java.security.MessageDigest
 
 plugins {
-  alias(libs.plugins.android.application)
-  alias(libs.plugins.kotlin.compose)
-  alias(libs.plugins.google.devtools.ksp)
-  alias(libs.plugins.secrets)
-  alias(libs.plugins.google.services)
-  alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.google.services)
+}
+
+
+// Build an isolated public-only manifest. The APK privacy gate takes precedence
+// even when a byte-identical image is listed in the Web publication registry.
+val publicVisualRoot = rootProject.projectDir
+val publicVisualRegistry = rootProject.file("src/data/catalog-review/published-product-photos.json")
+val privateReferenceRegistry = rootProject.file("src/data/catalog-review/family-reference-photos.json")
+val excludedPhotoRegistry = rootProject.file("src/data/catalog-review/photo-exclusions.json")
+val archivedReviewPackshots = rootProject.file("docs/review/packshots")
+val generatedPublicVisuals = layout.buildDirectory.dir("generated/manoPublishedPackageAssets")
+val publishedPackageAssets = tasks.register("preparePublishedPackageAssets") {
+    inputs.files(publicVisualRegistry, privateReferenceRegistry, excludedPhotoRegistry)
+    inputs.dir(archivedReviewPackshots)
+    inputs.dir(rootProject.file("public/assets/images/published-products"))
+    inputs.files(listOf("sideral-gocce.webp", "irofix-syrup-150.webp").map {
+        publicVisualRoot.resolve("public/assets/images/products/$it")
+    })
+    outputs.dir(generatedPublicVisuals)
+    doLast {
+        fun sha(file: java.io.File): String = MessageDigest.getInstance("SHA-256")
+            .digest(file.readBytes()).joinToString("") { "%02x".format(it.toInt() and 255) }
+        fun read(file: java.io.File) = groovy.json.JsonSlurper().parse(file) as Map<*, *>
+        fun rows(registry: Map<*, *>, field: String) = (registry[field] as List<*>).map { it as Map<*, *> }
+        val review = read(privateReferenceRegistry)
+        require(review["status"] == "exact_product_reference_review_only")
+        val blocked = rows(review, "entries").map { it["sha256"] as String }.toMutableSet()
+        archivedReviewPackshots.listFiles().orEmpty().filter { it.isDirectory }.forEach { dir ->
+            dir.listFiles().orEmpty().filter { it.isFile }.forEach { blocked.add(sha(it)) }
+        }
+        require(blocked.isNotEmpty())
+        val exclusions = read(excludedPhotoRegistry)
+        require(exclusions["schemaVersion"] == 1)
+        blocked.addAll(rows(exclusions, "blocked").map { it["sha256"] as String })
+        val registry = read(publicVisualRegistry)
+        require(registry["schemaVersion"] == 1 && registry["publicationScope"] == "package_visual_only")
+        val aliases = mapOf(
+            "variant:var_iron_sideral" to "/assets/images/products/sideral-gocce.webp",
+            "variant:var_iron_irofix_syrup" to "/assets/images/products/irofix-syrup-150.webp"
+        )
+        val out = generatedPublicVisuals.get().asFile
+        check(!out.exists() || out.deleteRecursively())
+        val dest = out.resolve("published-package-visuals")
+        check(dest.mkdirs())
+        val selected = rows(registry, "entries").filter { row ->
+            val key = row["productKey"] as String
+            val path = row["path"] as String
+            val hash = row["sha256"] as String
+            require(Regex("[a-f0-9]{64}").matches(hash))
+            val canonical = (key.startsWith("base:") || key.startsWith("family:")) &&
+                Regex("/assets/images/published-products/$hash[.](webp|jpg|png)").matches(path)
+            val alias = aliases[key] == path
+            if ((!canonical && !alias) || hash in blocked) false
+            else {
+                val source = publicVisualRoot.resolve("public" + path)
+                require(source.isFile && sha(source) == hash) { "Public image checksum mismatch: $path" }
+                source.copyTo(dest.resolve(path.removePrefix("/assets/images/")).also { it.parentFile.mkdirs() }, overwrite = false)
+                true
+            }
+        }
+        require(selected.map { it["productKey"] }.distinct().size == selected.size)
+        dest.resolve("registry.json").writeText(groovy.json.JsonOutput.toJson(registry + ("entries" to selected)))
+    }
+}
+tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
+    dependsOn(publishedPackageAssets)
 }
 
 android {
-  namespace = "com.example"
-  compileSdk { version = release(36) { minorApiLevel = 1 } }
+    namespace = "com.example"
+    compileSdk = 36
 
-  defaultConfig {
-    applicationId = "com.aistudio.manokids.rnkvpx"
-    minSdk = 24
-    targetSdk = 36
-    versionCode = 8
-    versionName = "8.0"
+    defaultConfig {
+        applicationId = "com.aistudio.manokids.rnkvpx"
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 18
+        versionName = "18.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "CARE_REVIEW_ORIGIN", "\"\"")
+        buildConfigField("boolean", "CARE_REVIEW_BUILD", "false")
+    }
 
-    testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-  }
+    buildTypes {
+        create("internalReview") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".review"
+            versionNameSuffix = "-review"
+            matchingFallbacks += listOf("debug")
+            val origin = providers.gradleProperty("manoCareOrigin").orNull.orEmpty()
+            val pattern = Regex("https://(?:care-review[.]invalid|[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?[.]manokid[.](?:ir|com))(?::[0-9]{1,5})?")
+            require(origin.isEmpty() || (pattern.matches(origin) &&
+                (origin.substringAfterLast(':').toIntOrNull()?.let { it in 1..65535 } ?: true))) {
+                "Private care origin must be an approved HTTPS subdomain or synthetic review host"
+            }
+            buildConfigField("String", "CARE_REVIEW_ORIGIN", "\"$origin\"")
+            buildConfigField("boolean", "CARE_REVIEW_BUILD", "true")
+        }
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
 
-  // Do not remove or modify these signingConfigs. They are necessary for building, installing,
-  // and updating Android apps in AI Studio.
-  signingConfigs {
-    create("release") {
-      val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
-      storeFile = file(keystorePath)
-      storePassword = System.getenv("STORE_PASSWORD")
-      keyAlias = "upload"
-      keyPassword = System.getenv("KEY_PASSWORD")
-    }
-    create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
-    }
-  }
+    sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/manoPublishedPackageAssets").get().asFile)
+    sourceSets.getByName("main").assets.srcDir(rootProject.file("src/data/feature-glyphs"))
+    sourceSets.getByName("main").assets.srcDir(rootProject.file("src/data/clinical-rules"))
+    sourceSets.getByName("internalReview").assets.srcDir(rootProject.file("src/data/catalog-review"))
+    // Archived sources are isolated from regular builds, not registered as product photos.
+    sourceSets.getByName("internalReview").assets.srcDir(rootProject.file("docs/review/packshots"))
 
-  buildTypes {
-    release {
-      isCrunchPngs = false
-      isMinifyEnabled = false
-      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-      // AI Studio.
-      signingConfig = signingConfigs.getByName("release")
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
-    debug {
-      // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-      // AI Studio.
-      signingConfig = signingConfigs.getByName("debugConfig")
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
     }
-  }
-  compileOptions {
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
-  }
-  buildFeatures {
-    compose = true
-    buildConfig = true
-  }
-  testOptions { unitTests { isIncludeAndroidResources = true } }
-  dependenciesInfo {
-    includeInApk = false
-    includeInBundle = true
-  }
+
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            // Robolectric decodes the expanded catalog's drawable resources in the test JVM.
+            // Bound memory and isolate test classes without excluding any safety tests.
+            all {
+                it.maxHeapSize = "2048m"
+                it.maxParallelForks = 1
+                it.forkEvery = 1
+            }
+        }
+    }
 }
 
-// Configure the Secrets Gradle Plugin to use .env and .env.example files
-// to match the convention used in Web projects.
-secrets {
-  propertiesFileName = ".env"
-  defaultPropertiesFileName = ".env.example"
-  ignoreList.add("FIREBASE_APPCHECK_DEBUG_TOKEN")
-}
-
-googleServices { missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN }
-
-// Some unused dependencies are commented out below instead of being removed.
-// This makes it easy to add them back in the future if needed.
 dependencies {
-  implementation(platform(libs.androidx.compose.bom))
-  implementation(platform(libs.firebase.bom))
-  // implementation(libs.accompanist.permissions)
-  implementation(libs.androidx.activity.compose)
-  // implementation(libs.androidx.camera.camera2)
-  // implementation(libs.androidx.camera.core)
-  // implementation(libs.androidx.camera.lifecycle)
-  // implementation(libs.androidx.camera.view)
-  implementation(libs.androidx.compose.material.icons.core)
-  implementation(libs.androidx.compose.material.icons.extended)
-  implementation(libs.androidx.compose.material3)
-  implementation(libs.androidx.compose.ui)
-  implementation(libs.androidx.compose.ui.graphics)
-  implementation(libs.androidx.compose.ui.tooling.preview)
-  implementation(libs.androidx.core.ktx)
-  implementation(libs.androidx.datastore.preferences)
-  implementation(libs.androidx.lifecycle.runtime.compose)
-  implementation(libs.androidx.lifecycle.runtime.ktx)
-  implementation(libs.androidx.lifecycle.viewmodel.compose)
-  implementation(libs.androidx.navigation.compose)
-  implementation(libs.androidx.work.runtime.ktx)
-  // implementation(libs.androidx.room.ktx)
-  // implementation(libs.androidx.room.runtime)
-  // implementation(libs.coil.compose)
-  // implementation(libs.converter.moshi)
-  implementation(libs.firebase.ai)
-  // Uncomment to use Firestore:
-  implementation(libs.firebase.firestore)
-  implementation(libs.firebase.functions)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.ui.graphics)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.material.icons.extended)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.kotlinx.serialization.json)
 
-  // Uncomment ALL FOUR of the following dependencies together to use Firebase Auth and Google
-  // Sign-In via Credential Manager:
-  implementation(libs.firebase.auth)
-  implementation(libs.androidx.credentials)
-  implementation(libs.androidx.credentials.play.services)
-  implementation(libs.googleid)
-  implementation(libs.firebase.appcheck.recaptcha)
-  implementation(libs.firebase.appcheck.debug)
-  implementation(libs.kotlinx.coroutines.android)
-  implementation(libs.kotlinx.coroutines.core)
-  implementation(libs.kotlinx.serialization.json)
-  // implementation(libs.logging.interceptor)
-  // implementation(libs.moshi.kotlin)
-  // implementation(libs.okhttp)
-  // implementation(libs.play.services.location)
-  // implementation(libs.retrofit)
-  testImplementation(libs.androidx.compose.ui.test.junit4)
-  testImplementation(libs.androidx.core)
-  testImplementation(libs.androidx.junit)
-  testImplementation(libs.junit)
-  testImplementation(libs.kotlinx.coroutines.test)
-  testImplementation(libs.robolectric)
-  testImplementation(libs.androidx.work.testing)
-  androidTestImplementation(platform(libs.androidx.compose.bom))
-  androidTestImplementation(libs.androidx.compose.ui.test.junit4)
-  androidTestImplementation(libs.androidx.espresso.core)
-  androidTestImplementation(libs.androidx.junit)
-  androidTestImplementation(libs.androidx.runner)
-  debugImplementation(libs.androidx.compose.ui.test.manifest)
-  debugImplementation(libs.androidx.compose.ui.tooling)
-  // "ksp"(libs.androidx.room.compiler)
-  // "ksp"(libs.moshi.kotlin.codegen)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.ai)
+    implementation(libs.firebase.firestore)
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.functions)
+    implementation(libs.firebase.appcheck.debug)
+    implementation(libs.firebase.appcheck.recaptcha)
+
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services.auth)
+    implementation(libs.googleid)
+
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.zxing.core)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
-
-tasks.withType<Test> {
-  failFast = true
-  timeout.set(Duration.ofMinutes(2))
-  testLogging {
-    events("passed", "failed", "skipped")
-  }
-}
-

@@ -1,8 +1,18 @@
 package com.example.ui.screens
 
 import android.annotation.SuppressLint
+import android.content.Context
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
 import android.net.Uri
 import android.os.Build
+import android.os.SystemClock
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
+import android.view.HapticFeedbackConstants
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -36,17 +46,15 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Thermostat
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.ViewInAr
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -56,24 +64,37 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.example.R
+import com.example.data.ManoHapticIntensity
+import com.example.data.ManoWebGlQuality
 import com.example.domain.model.AgeBand
 import com.example.domain.model.ChildProfileDemo
 import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.LiquidFormulationId
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoComponentDefaults
+import com.example.ui.components.ManoIconButton
+import com.example.ui.components.manoFloatingGlass
+import com.example.ui.util.ManoHaptics
 import com.example.ui.theme.CautionAmber
 import com.example.ui.theme.CautionSurface
 import com.example.ui.theme.CoralCare
@@ -81,7 +102,10 @@ import com.example.ui.theme.DarkCoral
 import com.example.ui.theme.DarkGold
 import com.example.ui.theme.DarkSage
 import com.example.ui.theme.DarkSurface
+import com.example.ui.theme.GlassLightDock
+import com.example.ui.theme.GlassLightOverlay
 import com.example.ui.theme.LocalManoDarkTheme
+import com.example.ui.theme.ManoIdentityPalette
 import com.example.ui.theme.SuccessEmerald
 import com.example.ui.theme.SuccessSurface
 import com.example.ui.theme.manoBorderColor
@@ -159,6 +183,8 @@ fun Pediatric3DStudioScreen(
   childProfile: ChildProfileDemo? = null,
   childBirthDateEpochMs: Long? = null,
   latestTempCelsius: Float? = null,
+  hapticIntensity: ManoHapticIntensity = ManoHapticIntensity.MEDIUM,
+  webGlQuality: ManoWebGlQuality = ManoWebGlQuality.AUTO,
   onBack: () -> Unit = {},
 ) {
   val lifecycleOwner = LocalLifecycleOwner.current
@@ -199,8 +225,7 @@ fun Pediatric3DStudioScreen(
 
   val childWeightKg =
     remember(childProfile) {
-      val raw = childProfile?.let { LiquidDoseVisualizerEngine.initialWeightKgFromProfile(it) } ?: 11.5f
-      raw.coerceIn(2.5f, 40.0f)
+      LiquidDoseVisualizerEngine.initialWeightKgFromProfile(childProfile)
     }
 
   val defaultWeighingPosture =
@@ -256,6 +281,7 @@ fun Pediatric3DStudioScreen(
     )
   }
   var pageLoaded by remember { mutableStateOf(false) }
+  var eyeTrackingEnabled by remember { mutableStateOf(true) }
 
   val isTargetMatched =
     syncedTargetMl != null && abs(syringeMl - syncedTargetMl) <= 0.25f
@@ -268,6 +294,10 @@ fun Pediatric3DStudioScreen(
     wasMatched = isTargetMatched
   }
 
+  val latestIsDark by rememberUpdatedState(isDark)
+  val latestActiveScene by rememberUpdatedState(activeScene)
+  val latestHapticIntensity by rememberUpdatedState(hapticIntensity)
+  val latestWebGlQuality by rememberUpdatedState(webGlQuality)
   val webViewRef = remember { mutableStateOf<WebView?>(null) }
 
   fun runJs(script: String) {
@@ -285,6 +315,12 @@ fun Pediatric3DStudioScreen(
   LaunchedEffect(pageLoaded, isDark) {
     if (pageLoaded) {
       runJs("window.Mano3D && window.Mano3D.setThemeMode($isDark);")
+    }
+  }
+
+  LaunchedEffect(pageLoaded, webGlQuality) {
+    if (pageLoaded) {
+      runJs("window.Mano3D && window.Mano3D.setPerformanceProfile('${webGlQuality.id}');")
     }
   }
 
@@ -317,7 +353,7 @@ fun Pediatric3DStudioScreen(
 
   LaunchedEffect(pageLoaded, childWeightKg) {
     if (pageLoaded) {
-      val weightStr = String.format(Locale.US, "%.1f", childWeightKg)
+      val weightStr = String.format(Locale.US, "%.1f", childWeightKg ?: 11.5f)
       runJs("window.Mano3D && window.Mano3D.setChildWeightKg($weightStr);")
     }
   }
@@ -331,6 +367,96 @@ fun Pediatric3DStudioScreen(
   LaunchedEffect(pageLoaded, activeScene, weighingStep) {
     if (pageLoaded && activeScene == "weighing") {
       runJs("window.Mano3D && window.Mano3D.setWeighingStep($weighingStep);")
+    }
+  }
+
+  LaunchedEffect(pageLoaded, eyeTrackingEnabled) {
+    if (pageLoaded) {
+      runJs("window.Mano3D && window.Mano3D.setEyeTrackingEnabled($eyeTrackingEnabled);")
+    }
+  }
+
+  val appContext = LocalContext.current
+
+  DisposableEffect(pageLoaded, activeScene, eyeTrackingEnabled, lifecycleOwner) {
+    if (!pageLoaded || activeScene != "mano" || !eyeTrackingEnabled) {
+      onDispose { }
+    } else {
+      val sensorManager = appContext.getSystemService(Context.SENSOR_SERVICE) as? SensorManager
+      val tiltSensor =
+        sensorManager?.getDefaultSensor(Sensor.TYPE_GRAVITY)
+          ?: sensorManager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+
+      if (sensorManager == null || tiltSensor == null) {
+        onDispose { }
+      } else {
+        var baseX: Float? = null
+        var baseY: Float? = null
+        var smoothX = 0f
+        var smoothY = 0f
+        var lastSentX = 0f
+        var lastSentY = 0f
+        var lastSentMs = 0L
+
+        val listener = object : SensorEventListener {
+          override fun onSensorChanged(event: SensorEvent) {
+            val rawX = event.values.getOrNull(0) ?: return
+            val rawY = event.values.getOrNull(1) ?: return
+            if (baseX == null || baseY == null) {
+              baseX = rawX
+              baseY = rawY
+            } else {
+              baseX = baseX!! + (rawX - baseX!!) * 0.015f
+              baseY = baseY!! + (rawY - baseY!!) * 0.015f
+            }
+            val normX = (-(rawX - baseX!!) / 4.2f).coerceIn(-1f, 1f)
+            val normY = (-(rawY - baseY!!) / 4.2f).coerceIn(-1f, 1f)
+            smoothX += (normX - smoothX) * 0.22f
+            smoothY += (normY - smoothY) * 0.22f
+
+            val now = SystemClock.elapsedRealtime()
+            val delta = abs(smoothX - lastSentX) + abs(smoothY - lastSentY)
+            if (now - lastSentMs >= 55L && delta >= 0.012f) {
+              lastSentMs = now
+              lastSentX = smoothX
+              lastSentY = smoothY
+              val gx = String.format(Locale.US, "%.3f", smoothX)
+              val gy = String.format(Locale.US, "%.3f", smoothY)
+              runJs("window.Mano3D && window.Mano3D.setGazeTilt($gx, $gy);")
+            }
+          }
+
+          override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
+        }
+
+        var registered = false
+        fun registerSensor() {
+          if (!registered) {
+            sensorManager.registerListener(listener, tiltSensor, SensorManager.SENSOR_DELAY_UI)
+            registered = true
+          }
+        }
+        fun unregisterSensor() {
+          if (registered) {
+            sensorManager.unregisterListener(listener)
+            registered = false
+          }
+        }
+
+        registerSensor()
+        val sensorLifecycleObserver = LifecycleEventObserver { _, event ->
+          when (event) {
+            Lifecycle.Event.ON_RESUME -> registerSensor()
+            Lifecycle.Event.ON_PAUSE -> unregisterSensor()
+            else -> Unit
+          }
+        }
+        lifecycleOwner.lifecycle.addObserver(sensorLifecycleObserver)
+        onDispose {
+          lifecycleOwner.lifecycle.removeObserver(sensorLifecycleObserver)
+          unregisterSensor()
+        }
+      }
     }
   }
 
@@ -368,7 +494,8 @@ fun Pediatric3DStudioScreen(
       modifier = Modifier.fillMaxSize().testTag("pediatric_3d_webview"),
       factory = { ctx ->
         WebView(ctx).apply {
-          setBackgroundColor(if (isDark) 0xFF08191F.toInt() else 0xFFF0F7F8.toInt())
+          isHapticFeedbackEnabled = true
+          setBackgroundColor((if (isDark) ManoIdentityPalette.DarkBackground else ManoIdentityPalette.Background).toArgb())
           settings.javaScriptEnabled = true
           settings.domStorageEnabled = true
           settings.allowFileAccess = false
@@ -387,6 +514,23 @@ fun Pediatric3DStudioScreen(
               fun onPartSelected(partId: String) {
                 post {
                   selectedPartLabelFa = partDescriptionFa(partId)
+                  if (partId == "mano") {
+                    selectedManoSquadId = "default"
+                  } else if (partId.startsWith("mano_")) {
+                    selectedManoSquadId = partId
+                  }
+                }
+              }
+
+              @JavascriptInterface
+              fun onCharacterTapped(partId: String) {
+                post {
+                  ManoHaptics.perform(
+                    context = context,
+                    view = this@apply,
+                    intensity = latestHapticIntensity,
+                    isPrimaryInteraction = partId == "mano",
+                  )
                 }
               }
             },
@@ -409,6 +553,22 @@ fun Pediatric3DStudioScreen(
                 val uri: Uri = request?.url ?: return null
                 if (uri.host != ASSET_VIRTUAL_HOST) return null
                 val rawPath = uri.path ?: return null
+                if (rawPath.startsWith("/res/font/")) {
+                  val fontResId =
+                    when (rawPath) {
+                      "/res/font/vazirmatn.ttf" -> R.font.vazirmatn
+                      "/res/font/vazirmatn_medium.ttf" -> R.font.vazirmatn_medium
+                      "/res/font/vazirmatn_semibold.ttf" -> R.font.vazirmatn_semibold
+                      "/res/font/vazirmatn_bold.ttf" -> R.font.vazirmatn_bold
+                      "/res/font/vazirmatn_extrabold.ttf" -> R.font.vazirmatn_extrabold
+                      else -> return null
+                    }
+                  return runCatching {
+                    val stream = ctx.resources.openRawResource(fontResId)
+                    val headers = mapOf("Access-Control-Allow-Origin" to "*")
+                    WebResourceResponse("font/ttf", null, 200, "OK", headers, stream)
+                  }.getOrNull()
+                }
                 if (!rawPath.startsWith("/assets/")) return null
                 val assetPath = rawPath.removePrefix("/assets/")
                 return runCatching {
@@ -427,8 +587,9 @@ fun Pediatric3DStudioScreen(
 
               override fun onPageFinished(view: WebView?, url: String?) {
                 pageLoaded = true
-                runJs("window.Mano3D && window.Mano3D.setThemeMode($isDark);")
-                runJs("window.Mano3D && window.Mano3D.setScene('$activeScene');")
+                runJs("window.Mano3D && window.Mano3D.setPerformanceProfile('${latestWebGlQuality.id}');")
+                runJs("window.Mano3D && window.Mano3D.setThemeMode($latestIsDark);")
+                runJs("window.Mano3D && window.Mano3D.setScene('$latestActiveScene');")
               }
             }
 
@@ -448,12 +609,14 @@ fun Pediatric3DStudioScreen(
           .padding(horizontal = 14.dp, vertical = 10.dp),
     ) {
       Surface(
-        color = if (isDark) DarkSurface.copy(alpha = 0.94f) else Color(0xECFFFFFF),
-        shape = RoundedCornerShape(18.dp),
+        color = if (isDark) DarkSurface.copy(alpha = 0.94f) else GlassLightOverlay,
+        shape = ManoComponentDefaults.CardShape,
         border = BorderStroke(1.dp, borderColor),
+        shadowElevation = 0.dp,
+        modifier = Modifier.manoFloatingGlass(intensity = 0.55f, enableSheen = true),
       ) {
         Row(
-          modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+          modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
           verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -467,6 +630,8 @@ fun Pediatric3DStudioScreen(
             text = selectedPartLabelFa,
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
           )
         }
       }
@@ -482,7 +647,10 @@ fun Pediatric3DStudioScreen(
               1.dp,
               if (isTargetMatched) successAccent.copy(alpha = 0.4f) else cautionAccent.copy(alpha = 0.4f),
             ),
-          modifier = Modifier.testTag("studio_3d_target_sync_banner"),
+          modifier =
+            Modifier
+              .manoFloatingGlass(intensity = 0.45f, enableSheen = true)
+              .testTag("studio_3d_target_sync_banner"),
         ) {
           Row(
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
@@ -490,7 +658,7 @@ fun Pediatric3DStudioScreen(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
           ) {
             if (isTargetMatched) {
-              Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = successAccent, modifier = Modifier.size(15.dp))
+              Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = successAccent, modifier = Modifier.size(com.example.ui.components.ManoIconScale.Xs))
             }
             val doseSummary =
               syncedTargetMl?.let {
@@ -517,7 +685,10 @@ fun Pediatric3DStudioScreen(
           color = manoTintedSurface(SuccessSurface, DarkSage, lightAlpha = 0.94f, darkAlpha = 0.24f),
           shape = RoundedCornerShape(14.dp),
           border = BorderStroke(1.dp, successAccent.copy(alpha = 0.45f)),
-          modifier = Modifier.testTag("studio_3d_scanned_bottle_banner"),
+          modifier =
+            Modifier
+              .manoFloatingGlass(intensity = 0.45f, enableSheen = true)
+              .testTag("studio_3d_scanned_bottle_banner"),
         ) {
           val concText = matchedFormulation?.concentrationLabelFa?.let { " • $it" }.orEmpty()
           Text(
@@ -533,14 +704,14 @@ fun Pediatric3DStudioScreen(
 
     // Collapsible floating RGBA control dock (compact <= 15% collapsed height)
     Surface(
-      color = if (isDark) DarkSurface.copy(alpha = 0.94f) else Color(0xEBFFFFFF),
-      shape = RoundedCornerShape(22.dp),
+      color = if (isDark) DarkSurface.copy(alpha = 0.95f) else GlassLightDock,
+      shape = ManoComponentDefaults.CardShape,
       border = BorderStroke(1.dp, borderColor),
+      shadowElevation = 0.dp,
       modifier =
         Modifier
           .align(Alignment.BottomCenter)
-          .navigationBarsPadding()
-          .padding(horizontal = 12.dp, vertical = 10.dp)
+          .padding(horizontal = 12.dp, vertical = 8.dp)
           .fillMaxWidth()
           .testTag("studio_3d_control_dock"),
     ) {
@@ -604,29 +775,22 @@ fun Pediatric3DStudioScreen(
             }
           }
 
-          Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(
+          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            ManoIconButton(
+              icon = Icons.Rounded.Refresh,
+              contentDescription = "بازنشانی زاویه دوربین سه‌بعدی",
               onClick = {
                 guidedStep = 0
                 runJs("window.Mano3D && window.Mano3D.resetCamera();")
               },
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("studio_3d_reset_camera"),
-            ) {
-              Icon(
-                imageVector = Icons.Rounded.Refresh,
-                contentDescription = "بازنشانی زاویه دوربین سه‌بعدی",
-                tint = MaterialTheme.colorScheme.primary,
-              )
-            }
-            IconButton(
+              testTag = "studio_3d_reset_camera",
+            )
+            ManoIconButton(
+              icon = if (dockExpanded) Icons.Rounded.ExpandMore else Icons.Rounded.ExpandLess,
+              contentDescription = if (dockExpanded) "بستن تنظیمات ابزار" else "باز کردن تنظیمات ابزار",
               onClick = { dockExpanded = !dockExpanded },
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("studio_3d_expand_dock"),
-            ) {
-              Icon(
-                imageVector = if (dockExpanded) Icons.Rounded.ExpandMore else Icons.Rounded.ExpandLess,
-                contentDescription = if (dockExpanded) "بستن تنظیمات ابزار" else "باز کردن تنظیمات ابزار",
-              )
-            }
+              testTag = "studio_3d_expand_dock",
+            )
           }
         }
 
@@ -691,20 +855,28 @@ fun Pediatric3DStudioScreen(
                   color = if (isTargetMatched) successAccent else MaterialTheme.colorScheme.primary,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                  OutlinedButton(
+                  ManoButton(
+                    text = "تکان بطری",
                     onClick = { runJs("window.Mano3D && window.Mano3D.triggerBottleShake();") },
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("studio_3d_shake_bottle_btn"),
-                  ) {
-                    Icon(Icons.Rounded.Vibration, contentDescription = null, modifier = Modifier.size(15.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text("تکان بطری", style = MaterialTheme.typography.labelSmall)
-                  }
-                  TextButton(onClick = { runJs("window.Mano3D && window.Mano3D.focusTarget('syringe');") }) {
-                    Text("سرنگ", style = MaterialTheme.typography.labelSmall)
-                  }
-                  TextButton(onClick = { runJs("window.Mano3D && window.Mano3D.focusTarget('thermometer');") }) {
-                    Text("تب‌سنج", style = MaterialTheme.typography.labelSmall)
-                  }
+                    variant = ManoButtonVariant.Outlined,
+                    leadingIcon = Icons.Rounded.Vibration,
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+                    testTag = "studio_3d_shake_bottle_btn",
+                  )
+                  ManoButton(
+                    text = "سرنگ",
+                    onClick = { runJs("window.Mano3D && window.Mano3D.focusTarget('syringe');") },
+                    variant = ManoButtonVariant.Tonal,
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+                    testTag = "studio_3d_focus_syringe_btn",
+                  )
+                  ManoButton(
+                    text = "تب‌سنج",
+                    onClick = { runJs("window.Mano3D && window.Mano3D.focusTarget('thermometer');") },
+                    variant = ManoButtonVariant.Tonal,
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+                    testTag = "studio_3d_focus_thermometer_btn",
+                  )
                 }
               }
               Slider(
@@ -761,7 +933,7 @@ fun Pediatric3DStudioScreen(
                     fontWeight = FontWeight.Bold,
                   )
                   Text(
-                    text = "وزن ثبت‌شده: ${String.format(Locale.US, "%.1f", childWeightKg)} kg",
+                    text = if (childWeightKg == null) "وزن مانکن تمرینی: ۱۱٫۵ کیلوگرم" else "وزن ثبت‌شده: ${String.format(Locale.US, "%.1f", childWeightKg)} kg",
                     style = MaterialTheme.typography.labelSmall,
                     color = successAccent,
                     fontWeight = FontWeight.Bold,
@@ -826,21 +998,20 @@ fun Pediatric3DStudioScreen(
                   horizontalArrangement = Arrangement.SpaceBetween,
                   verticalAlignment = Alignment.CenterVertically,
                 ) {
-                  OutlinedButton(
+                  ManoButton(
+                    text = "مرحله قبل",
                     onClick = { weighingStep = if (weighingStep <= 1) 4 else weighingStep - 1 },
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("weighing_prev_step_btn"),
-                  ) {
-                    Text("مرحله قبل", style = MaterialTheme.typography.labelMedium)
-                  }
-                  TextButton(
+                    variant = ManoButtonVariant.Outlined,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    testTag = "weighing_prev_step_btn",
+                  )
+                  ManoButton(
+                    text = if (weighingStep < 4) "مرحله بعد (${weighingStep + 1}/4)" else "شروع مجدد از مرحله ۱",
                     onClick = { weighingStep = if (weighingStep >= 4) 1 else weighingStep + 1 },
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("weighing_next_step_btn"),
-                  ) {
-                    Text(
-                      text = if (weighingStep < 4) "مرحله بعد (${weighingStep + 1}/4)" else "شروع مجدد از مرحله ۱",
-                      style = MaterialTheme.typography.labelMedium,
-                    )
-                  }
+                    variant = ManoButtonVariant.Secondary,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    testTag = "weighing_next_step_btn",
+                  )
                 }
               }
             } else {
@@ -875,17 +1046,32 @@ fun Pediatric3DStudioScreen(
                 Row(
                   modifier = Modifier.fillMaxWidth(),
                   verticalAlignment = Alignment.CenterVertically,
-                  horizontalArrangement = Arrangement.SpaceBetween,
+                  horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
+                  FilterChip(
+                    selected = eyeTrackingEnabled,
+                    onClick = { eyeTrackingEnabled = !eyeTrackingEnabled },
+                    label = {
+                      Text(
+                        text = if (eyeTrackingEnabled) "تعقیب نگاه فعال" else "تعقیب نگاه خاموش",
+                        style = MaterialTheme.typography.labelSmall,
+                      )
+                    },
+                    modifier = Modifier.minimumInteractiveComponentSize().testTag("studio_3d_eye_tracking_chip"),
+                  )
                   Text(
-                    text = "روی مانو یا کاراکترهای رنگی مدار ضربه بزنید تا با متریال PBR برجسته شوند.",
+                    text = "با لمس یا حرکت گوشی، نگاه مانو شما را دنبال می‌کند.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                   )
-                  TextButton(onClick = onBack) {
-                    Text("بستن")
-                  }
+                  ManoButton(
+                    text = "بستن",
+                    onClick = onBack,
+                    variant = ManoButtonVariant.Outlined,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    testTag = "studio_3d_close_btn",
+                  )
                 }
               }
             }
@@ -905,17 +1091,17 @@ private fun partDescriptionFa(partId: String): String {
     "scale_lcd" -> "نمایشگر ترازو: پیش از گذاشتن کودک عدد را روی 0.00 kg صفر (Tare) کنید"
     "blanket" -> "زیرانداز سبک و نرم: قبل از صفر کردن ترازو روی کفه قرار دهید"
     "mannequin" -> "مانکن سه‌بعدی کودک: با لباس سبک و در مرکز حلقه ترازو قرار می‌گیرد"
-    "mano" -> "مانو اصلی (پرسلن براق و طلا): لمس شما پرش نرم و بازتاب نوری ایجاد می‌کند"
+    "mano" -> "مانو کید (همراه بالینی کودک با برگ سبز و نشان سلامت): لمس یا حرکت گوشی نگاه و لبخند او را همراه می‌کند"
     "mano_drug" -> "Mano Drug (سبز یشمی): پایش ایمنی دارو و دوز دقیق mL"
     "mano_growth" -> "Mano Growth (آبی): پایش رشد، قد و وزن بر اساس منحنی WHO"
     "mano_skin" -> "Mano Skin (مرجانی): مراقبت ملایم پوست و پیشگیری از سوختگی پوشک"
     "mano_nutrition" -> "Mano Nutrition (سبز زیتونی): تغذیه تکمیلی و سلامت گوارشی کودک"
-    "mano_care" -> "Mano Care (نارنجی): پایش تب، علائم هشدار و خط زمانی مراقبت"
+    "mano_care" -> "Mano Care (سبز آرام‌بخش): پایش تب، علائم هشدار و خط زمانی مراقبت"
     "mano_connect" -> "Mano Connect (بنفش): ارتباط مستقیم و تایید علمی داروساز"
     "station_fever" -> "ایستگاه پایش تب و علائم هشدار"
     "station_syringe" -> "ایستگاه آموزش دوز دقیق سرنگ mL"
     "station_hydration" -> "ایستگاه آبرسانی و مایعات حمایتی"
     "station_sleep" -> "ایستگاه آرامش و روتین خواب کودک"
-    else -> "نمای سه‌بعدی مانو کیدز"
+    else -> "نمای سه‌بعدی مانو کید"
   }
 }

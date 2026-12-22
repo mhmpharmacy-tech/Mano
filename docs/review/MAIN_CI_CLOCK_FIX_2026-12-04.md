@@ -1,0 +1,3 @@
+# Main CI clock fix — 2026-12-04
+
+Input f786402d2a8c0cee808057baf3e13a70f80705ad. Run 47329951890 passed TypeScript and failed ESLint react-hooks/purity in HomeActiveSafetyDigestCard and SuspensionDiscardTrackerCard. Introduced a shared clock hook with a lazy state initializer, interval, focus/storage/visibility refresh and cleanup. Removed render-time Date.now in both components without disabling lint or removing any tests. Empty alert list no longer implies safety. No change to clinical algorithms, product approval, data isolation or deployment; these remain independent gates. CI on the new commit must be verified.

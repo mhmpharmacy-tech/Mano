@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "stage": "V105",
+  "archive": "MANO-V105-recovered-vitokid.zip",
+  "sha256": "c1e47da8422e80a9683df9a7eb6e514a1233ffcff1dd8b2e79ac443c77fbf3c6",
+  "entries": [
+    {
+      "productKey": "base:alhavi-vitokid",
+      "sha256": "9207c7a8e43d37c957d7c58ed43d71dbad2c11bae8e10f2654b71d5ccbb6ff87",
+      "sources": [
+        "https://sabads.com/product/alhavi-vitokid/",
+        "https://www.davacenter.com/product/alhavi-vitokid-drop-15ml/"
+      ],
+      "decision": "Private visual match of original VitoKid orange multivitamin carton and oral-drop bottle. Reported 15mL supported by label and both retailer pages. Full label, current authorization and reuse permission not verified."
+    }
+  ],
+  "held": [
+    {
+      "productKey": "base:osteo-quinone-syrup",
+      "reason": "Original 300mL pack visually readable; existing unresolved quantitative conflict retained."
+    },
+    {
+      "productKey": "base:sanostol-omega3",
+      "reason": "Original orange-flavor Omega 3 pack visually matches market reference; existing unresolved quantitative conflict retained."
+    }
+  ],
+  "clinicalApproved": 0,
+  "productionApproved": 0,
+  "archiveBytesTransferredToRepository": false,
+  "localPendingCards": 189
+}

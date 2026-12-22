@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scope": "Owner-authorized generated package recognition; review only, no clinical, label or runtime approval",
+  "ownerVisualApprovedOn": "2026-12-15",
+  "publicationAuthorizedBy": "owner",
+  "publicationAuthorizedOn": "2026-12-15",
+  "thirdPartyPhotographImported": false,
+  "independentThirdPartyRightsVerified": false,
+  "entries": [
+    {
+      "productKey": "family:alltone-folimax-30",
+      "file": "folimax-30.webp",
+      "sha256": "096581afcaf6207aec824bfec20d85ee833655026ccddd8214a9387ba9ae190e",
+      "gitBlob": "f5522d1e89387e1667e79d392cde75bfd01dfc4a",
+      "bytes": 39006,
+      "visualKind": "reference_reconstruction",
+      "sourcePage": "https://sabads.com/product/alltone-asid-folic-folimax-drop/",
+      "sourceImage": "https://api.sabads.com/api/v1/media/01M6AR7Q8FH738ZWW2VXFDKJ7T/variants/product_main/3df25610b97cf93001fa31f6240e5027",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "reason": "Source pack states preconception, pregnancy and breastfeeding; generated visual omits this statement. Pediatric indication and concentration remain unresolved in catalog-storage-brand-review.json. Owner authorizes this generated illustration, not any third-party source photo. No clinical or label evidence.",
+      "width": 600,
+      "height": 600
+    }
+  ],
+  "mode": "owner_authorized_reconstruction_review_only"
+}

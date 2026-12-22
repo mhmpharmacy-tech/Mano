@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_candidate_acquisition",
+  "baseline": "V20 private archive: 260/395 covered, 110 missing",
+  "targetUnits": 20,
+  "rows": [
+    {
+      "productKey": "base:aptamil-pepti-2",
+      "name": "شیر خشک آپتامیل پپتی ۲ نوتریشیا",
+      "page": "https://daroomaroo.com/product/شیر-خشک-آپتامیل-پپتی-2-aptamil-pepti-2-milk-powder/",
+      "otherPages": [],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "base:bebelac-comfort",
+      "name": "شیر خشک ببلاک کامفورت میلوپا (۴۰۰ گرم)",
+      "page": "https://daroomaroo.com/product/شیر-خشک-ببلاک-کامفورت-bebelac-comfort-milk-powder/",
+      "otherPages": [
+        "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/",
+        "https://www.daroosazi.com/drug-brands/bebelac-comfort-milk-powder/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "base:gmp-protect-pouya",
+      "name": "قطره پروبیوتیک پروتکت پویا گسترش میلاد فارمد",
+      "page": "https://daroomaroo.com/product/قطره-پروتکت-پویا-15-میلی-لیتر-protect-pouya-15-ml-drop/",
+      "otherPages": [
+        "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%B1%D9%88%D8%AA%DA%A9%D8%AA-%D9%BE%D9%88%DB%8C%D8%A7-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-protect-pouya-15-ml-drop/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "base:irox-nappy-cream-20",
+      "name": "کرم محافظ پای بچه ایروکس ۲۰٪ زینک اکساید (۹۰ گرم)",
+      "page": "https://iroxcare.com/product/کرم-پیش-محافظ-پای-کودک/",
+      "otherPages": [
+        "https://www.davacenter.com/product/کرم-محافظ-پای-بچه-ایروکس-حاوی-10-درصد-زین/",
+        "https://iroxcare.com/product/کرم-محافظ-پای-بچه-ایروکس-سبز/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "base:kharazmi-adsol",
+      "name": "قطره ویتامین آ د آدسول خوارزمی (۳۰ میلی‌لیتر)",
+      "page": "https://witalife.com/product/ویتامین-آ-د-آدسول-30-میلی-لیتری/",
+      "otherPages": [
+        "https://witalife.com/product/%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2-%D8%AF-%D8%A2%D8%AF%D8%B3%D9%88%D9%84-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/",
+        "https://daroomaroo.com/product/%D8%A2%D8%AF-%D9%88%D9%8A%D8%AA%D8%A7%D9%85%D9%8A%D9%86-%D8%A2%D8%AF%D8%B3%D9%88%D9%84-%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85%D9%8A/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "base:kinder-l-arginine-plus",
+      "name": "شربت ال آرژنین پلاس کیندر",
+      "page": "https://darunex.com/product/l-arginine-plus-syrup/",
+      "otherPages": [
+        "https://www.ramin24.com/products/77530"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:aptamil-ha1-400",
+      "name": "آپتامیل HA ۱ — ۴۰۰ گرم",
+      "page": "https://daroomaroo.com/product/شیر-خشک-آپتامیل-اچ-آ-1-aptamil-ha-1-milk-powder/",
+      "otherPages": [
+        "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D8%A7%DA%86-%D8%A2-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:asmavit-vitabiotics",
+      "name": "سوسپانسیون آسماویت ۲۰۰ میلی‌لیتر",
+      "page": "https://sabads.com/product/vitabiotics-asmavit-suspension/",
+      "directImage": "https://api.sabads.com/api/v1/media/01KXWHRW034VK07ZEDC5QXRV50/variants/product_main",
+      "otherPages": [],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:bebelac-ha-400",
+      "name": "ببلاک HA — ۴۰۰ گرم",
+      "page": "https://daroohome.com/p/شیر-خشک-ببلاک-اچ-آ-میلوپا/",
+      "otherPages": [
+        "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DA%86-%D8%A2-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:irox-kids-dental-banana",
+      "name": "ژل دندان بچه ایروکس — موز",
+      "page": "https://mer30daru.com/product/3027/irox-kids-tooth-gel/",
+      "otherPages": [],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:ivoramy-kids-ahura",
+      "name": "شربت آیورامی کودکان ۶۰ میلی‌لیتر",
+      "page": "https://sabads.com/product/ahura-darou-aivoramy-kids-cough/",
+      "directImage": "https://api.sabads.com/api/v1/media/01KXWN1XYEKQWRADS6K8TKV8J5/variants/product_main",
+      "otherPages": [
+        "https://shafacenter.com/product/syrup-anti-head-fh-kids-ay-and-ra-my-ah-and-ra-dar-and-60-ml/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:lovesea-kids-hairbody-pink-300",
+      "name": "شامپو سر و بدن کودک لاوسی دخترانه — 300 میلی‌لیتر",
+      "page": "https://www.davacenter.com/product/love-sea-kids-hair-body-wash-pink-300ml/",
+      "directImage": "https://www.davacenter.com/wp-content/uploads/2025/02/Love-Sea-Kids-Hair-Body-Wash-Pink-300ml-600x600.webp",
+      "otherPages": [
+        "https://www.davacenter.com/product/love-sea-kids-hair-body-pink/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:majan-grains-date",
+      "name": "پوره چندغله با خرما ماجان",
+      "page": "https://www.highshop.ir/index.aspx?act=view&catid=1&fid=7730&subcatid=2&tabid=1",
+      "otherPages": [
+        "https://www.highshop.ir/index.aspx?act=view&catid=&fid=7730&subcatid=&tabid=1"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:nan-ar-iran-370",
+      "name": "شیرخشک نان AR نستله — ۳۷۰ گرم",
+      "page": "https://www.nestle.ir/fa/brands/nan-ar",
+      "directImage": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-AR.png",
+      "otherPages": [],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:nan-expertpro-lf",
+      "name": "شیرخشک NAN Expertpro LF بدون لاکتوز — مستقل از AL 110",
+      "page": "https://daroomaroo.com/product/شیر-خشک-نان-اکسپرت-پرو-ال-اف-فاقد-لاکتو/",
+      "otherPages": [
+        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%DA%A9%D8%B3%D9%BE%D8%B1%D8%AA-%D9%BE%D8%B1%D9%88-%D8%A7%D9%84-%D8%A7%D9%81-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A7%DA%A9%D8%AA%D9%88/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:pre-aptamil-400",
+      "name": "پره آپتامیل — ۴۰۰ گرم",
+      "page": "https://daroohome.com/p/شیر-خشک-پره-آپتامیل-نوتریشیا/",
+      "otherPages": [
+        "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D8%B1%D9%87-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:similac-total-comfort-1-400",
+      "name": "شیر خشک سیمیلاک توتال کامفورت ۱، ۴۰۰ گرم",
+      "page": "https://payadaroo.com/product/سیمیلاک-توتال-کامفورت-1/",
+      "otherPages": [
+        "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-1/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:similac-total-comfort-2-400",
+      "name": "شیر خشک سیمیلاک توتال کامفورت ۲، ۴۰۰ گرم",
+      "page": "https://payadaroo.com/product/سیمیلاک-توتال-کامفورت-2/",
+      "otherPages": [
+        "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-2/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:pre-nan-400",
+      "name": "پری نان نستله — ۴۰۰ گرم",
+      "page": "https://www.nestle.ir/fa/brands/pre-nan",
+      "directImage": "https://www.nestle.ir/sites/g/files/pydnoa236/files/pre-nan.png",
+      "otherPages": [],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:simorgh-ferrosomal-30",
+      "name": "قطره فروزومال سیمرغ داروی عطار — 30 میلی‌لیتر",
+      "page": "https://www.davacenter.com/product/ferrosomal-drop-30ml/",
+      "directImage": "https://www.davacenter.com/wp-content/uploads/2021/06/فروزومال.jpg",
+      "otherPages": [],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ],
+  "excluded": [
+    "BB Cold: 28g retail vs 30g catalog; resolve label first",
+    "Restanex already staged; do not repeat",
+    "V19 manufacturer references pending; do not count as new"
+  ],
+  "policy": "One acquired candidate per unit maximum; actual bytes, hash, visual label, full-library duplicate checks and reuse review needed before promotion. Reject humans outside product packaging; printed package artwork requires private review. No automatic clinical or public approval."
+}

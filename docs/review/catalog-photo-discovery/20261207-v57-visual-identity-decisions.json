@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "stage": "V57",
+  "mode": "private_visual_identity_review_only",
+  "scope": "28 previously selected V56 groups; not a bulk approval of V28 or release authorization",
+  "sourceArchive": "MANO-V56-unified-review.zip",
+  "counts": {
+    "visual_pass_keep_existing": 14,
+    "visual_pass_new_reference": 4,
+    "hold": 10
+  },
+  "policy": "One reference per verified group, retain existing group representative, no automatic cross-brand mapping. Reuse and release approvals remain separate. Adult 325 mg suppository label is not evidence of pediatric dosing.",
+  "rows": [
+    {
+      "key": "family:chymublock-kimazi-10",
+      "reviewedSha256": "c736ad69b83982181a8517820d54e23287d6cd927aeab389fd6b651d6d08014a",
+      "existingSha256": "680769a759d55bceb5bffa07199b236d0fb206d7c86ea8ea910290b144e77c35",
+      "decision": "visual_pass_keep_existing",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:acetaminophen-daroupakhsh-rectal-325",
+      "reviewedSha256": "9d7d9ec9ca80cc9b6ff6e2a7ddb01ee6ee8b6ffb1991c7ab84392dc8b1147a61",
+      "existingSha256": "c16c0a8c12fbf49abac34d3ca21cc5615c144fa310b7bd5abf0728774f427363",
+      "decision": "visual_pass_keep_existing",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:loterix-kimazi-4-gran",
+      "reviewedSha256": "a148ffe858f9cb6d39b181ebf749e5236a28ea8ca240c1b0b12b0645a2da4f03",
+      "existingSha256": "f52b5715dcc2bd28758fa08563ca104b3e7e9e530e09ff3e4c2a156f949a9a82",
+      "decision": "visual_pass_keep_existing",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:restanex-sina-nasal-20",
+      "reviewedSha256": "e918fdc6eeffd9d243ded3131f740485a8e5bd5aa62da1d78923694228d734ee",
+      "existingSha256": "5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0",
+      "decision": "visual_pass_keep_existing",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:tacril-tehranchemie-003-30",
+      "reviewedSha256": "bd903a34819635ed7188d8667dbd8aa8575579dec02faaba91f283e136b95829",
+      "existingSha256": "b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30",
+      "decision": "visual_pass_keep_existing",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:tacril-tehranchemie-01-30",
+      "reviewedSha256": "91802d1012e6034036da64c2d54a0a28d6a2509243bed10500df4d07b3ccf79d",
+      "existingSha256": "d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3",
+      "decision": "visual_pass_keep_existing",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:behzinc-behvazan-oint-30",
+      "reviewedSha256": "65587cd3f6fcf700c4750451249eab252f8b023b6bfca0057f9c831b35315cba",
+      "existingSha256": "68e10645e55c3423237c8399bce294947b1b9a24772ae7220f163ba39c1191f0",
+      "decision": "visual_pass_keep_existing",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:mupirocin-najo-oint-15",
+      "reviewedSha256": "1d493fedc471a3fe6af409f638fe84b87c320e27d5dd4f1d19132144e4f08d47",
+      "existingSha256": "b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16",
+      "decision": "visual_pass_keep_existing",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:loprax-exir",
+      "reviewedSha256": "40f3c52ace77df321f6d7ca4e7676c3f3eb4c1779809ec5bf5605a21b1191ce7",
+      "existingSha256": "0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743",
+      "decision": "visual_pass_keep_existing",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:cetirizine-abidi-60",
+      "reviewedSha256": "ab16666a9760199cb81062f3cb2f107d527a99c1aca7d1b956bc83a5dd7a1506",
+      "existingSha256": "16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead",
+      "decision": "visual_pass_keep_existing",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:neotadine-abidi-120",
+      "reviewedSha256": "ef3a005dc5cb889d65823a3eda87cc52d8687b5048cc37f8ef2da77ab5248a76",
+      "existingSha256": "61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6",
+      "decision": "visual_pass_keep_existing",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:hydrocortisone-irandarou-oint-15",
+      "reviewedSha256": "73b6283703525b18deb76993744a1152d3dc39501591f7b4a05ae467d47f6402",
+      "existingSha256": "4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f",
+      "decision": "visual_pass_keep_existing",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:lactulose-kimazi-120",
+      "reviewedSha256": "777784ebed93f517d519d5778868f7e81abeda20dc7bf15f9ce91c6e83502d7f",
+      "existingSha256": "bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7",
+      "decision": "visual_pass_keep_existing",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:rhinop-spray-065",
+      "reviewedSha256": "802e9a88fe50c94170b9dd92f90e95e4dc232957bbc68d1a5a41d8920ece8e5b",
+      "existingSha256": "90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166",
+      "decision": "visual_pass_keep_existing",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:ketoconazole-daroupakhsh-cream-30",
+      "reviewedSha256": "ef5fa04baffb4ecd96c82f61fcb292c68ab359e2398153bbc42a2949bb0fb32c",
+      "note": "Darou Pakhsh 2% topical cream, 30 g",
+      "decision": "visual_pass_new_reference",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:rinosaltin-sina",
+      "reviewedSha256": "97dc630dc839a94e9de8a2ad5ff24da30f85ab07d5fafc6efed23dff11fd903e",
+      "note": "Sina Darou 0.65% nasal drops 20 mL, not spray",
+      "decision": "visual_pass_new_reference",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "base:guigoz-1",
+      "reviewedSha256": "9e238201e5a86fff82b33a6346e7dee6d29a6ccca8796fd0a1ce58f0eb9c418e",
+      "note": "Clean alternative, stage 1, 400 g",
+      "decision": "visual_pass_new_reference",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "base:sanostol-plus-iron",
+      "reviewedSha256": "a54fcb8616a3b3268541b5d02d72b23eb749f63e8c203b59f376fdbe9dcea748",
+      "note": "Persian carton, 155 mL; human imagery is printed on original carton",
+      "decision": "visual_pass_new_reference",
+      "visualMatchApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:chymublock-kimazi-5",
+      "reason": "Low resolution; retain existing reference without reapproval",
+      "decision": "hold",
+      "visualMatchApproved": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:adwikid-alhavi",
+      "reason": "Strength not legible",
+      "decision": "hold",
+      "visualMatchApproved": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:kidofast-alhavi-120",
+      "reason": "Strength not legible",
+      "decision": "hold",
+      "visualMatchApproved": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:ketoconazole-behvazan-shampoo-100",
+      "reason": "Concentration not sufficiently legible",
+      "decision": "hold",
+      "visualMatchApproved": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:zadikid-alhavi",
+      "reason": "Strength not legible",
+      "decision": "hold",
+      "visualMatchApproved": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:rhinop-spray-09",
+      "reason": "Volume not visible",
+      "decision": "hold",
+      "visualMatchApproved": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:stadex-raha-200",
+      "reason": "Combination strengths not legible",
+      "decision": "hold",
+      "visualMatchApproved": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:stadin-dc-raha-200",
+      "reason": "Combination strengths not legible",
+      "decision": "hold",
+      "visualMatchApproved": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:nystatin-kimazi",
+      "reason": "Exact manufacturer/pack volume uncertain",
+      "decision": "hold",
+      "visualMatchApproved": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:supramil-3-400",
+      "reason": "Clean alternate weight not legible",
+      "decision": "hold",
+      "visualMatchApproved": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ]
+}

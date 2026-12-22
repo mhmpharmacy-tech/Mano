@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-16",
+  "source": "Explicit product-owner confirmation of the five references listed after PR #559: «5 تصویر تاییدن»",
+  "reviewedMain": "0a2450149ad72d4f3453c40e0f168551728bd9fb",
+  "scope": "visual_gallery_only",
+  "entries": [
+    {
+      "name": "triamcinolone",
+      "displayScope": "related_form_reference",
+      "path": "/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp",
+      "sha256": "0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8",
+      "productKeys": [
+        "family:triamcinolone-irandarou-oint-15",
+        "family:trimizan-behvazan-oint-15"
+      ],
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "exactPackageMatchClaimed": false
+    },
+    {
+      "name": "oseltamivir",
+      "displayScope": "related_strength_reference",
+      "path": "/assets/images/related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp",
+      "sha256": "77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7",
+      "productKeys": [
+        "family:oseltamivir-mahhakim-60"
+      ],
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "exactPackageMatchClaimed": false
+    },
+    {
+      "name": "alfamino",
+      "displayScope": "recall_identification_only",
+      "path": "/assets/images/recall-identification/98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae.png",
+      "sha256": "98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae",
+      "productKeys": [
+        "family:alfamino-400-recall-review"
+      ],
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "exactPackageMatchClaimed": false
+    },
+    {
+      "name": "folimax",
+      "displayScope": "general_reference",
+      "path": "/assets/images/family-representatives/3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95.webp",
+      "sha256": "3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95",
+      "productKeys": [
+        "family:alltone-folimax-30"
+      ],
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "exactPackageMatchClaimed": false
+    },
+    {
+      "name": "feroglobin-plus",
+      "displayScope": "general_reference",
+      "path": "/assets/images/family-representatives/e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f.webp",
+      "sha256": "e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f",
+      "productKeys": [
+        "family:vitabiotics-feroglobin-plus-liquid-200"
+      ],
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "exactPackageMatchClaimed": false
+    }
+  ],
+  "notes": "Retain existing distinct form/strength warnings, recall identification only, and general reference restrictions. No new clinical authorization or exact-product coverage."
+}

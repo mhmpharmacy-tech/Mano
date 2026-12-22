@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "mode": "identification_only",
+  "entries": [
+    {
+      "productKey": "family:alltone-folimax-30",
+      "file": "alltone-folimax-30.webp",
+      "originalMember": "alltone-folimax-30-readable.webp",
+      "sourceImageUrl": "https://api.sabads.com/api/v1/media/01M6AR7Q8FH738ZWW2VXFDKJ7T/variants/product_main/3df25610b97cf93001fa31f6240e5027",
+      "artifactId": 15862282213,
+      "archiveSha256": "51021b5073e1de3c3a76ac15976bb7dc57ca17589aebc8788d280ea1dc1608b9",
+      "sha256": "3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95",
+      "width": 720,
+      "height": 720,
+      "reusePermission": "owner_attested",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "pediatricEligibilityVerified": false,
+      "limitation": "Prior front review reported preconception, pregnancy and breastfeeding. Not verified for pediatric use; no dose or recommendation."
+    }
+  ]
+}

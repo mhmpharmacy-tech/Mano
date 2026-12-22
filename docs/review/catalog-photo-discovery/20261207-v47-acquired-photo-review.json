@@ -1,0 +1,41 @@
+{
+  "stage": "V47",
+  "run": 47816081712,
+  "artifact": 16058600921,
+  "rows": [
+    {
+      "key": "family:ketoconazole-daroupakhsh-cream-30",
+      "sha256": "ef5fa04baffb4ecd96c82f61fcb292c68ab359e2398153bbc42a2949bb0fb32c",
+      "width": 507,
+      "height": 436,
+      "sourceImageUrl": "https://dppharma.com/content/uploads/images/%DA%A9%D8%B1%D9%85%20%DA%A9%D8%AA%D9%88%DA%A9%D9%86%D8%A7%D8%B2%D9%88%D9%84.jpg",
+      "observed": "Darou Pakhsh, topical cream 2%, 30 grams visible",
+      "decision": "selected_private",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:sanostol-plus-iron",
+      "sha256": "a54fcb8616a3b3268541b5d02d72b23eb749f63e8c203b59f376fdbe9dcea748",
+      "width": 720,
+      "height": 720,
+      "sourceImageUrl": "https://api.sabads.com/api/v1/media/01KXWHWKMVGAQKWP5XNA490FXJ/variants/product_main",
+      "observed": "Persian Sanostol Plus Iron 155 mL carton, no external watermark; human figures are printed carton artwork only",
+      "decision": "selected_private",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ],
+  "counts": {
+    "selected_private": 27,
+    "no_file": 85,
+    "identity_hold": 5,
+    "watermark_hold": 26
+  },
+  "groupsWithFiles": 58,
+  "uniqueFiles": 64,
+  "crossGroupExactDuplicates": 0,
+  "limitations": "Exact SHA-256 comparison of archived references only. Reuse and runtime approval pending; old watermarked Sanostol evidence retained. Archive delivered in chat, not stored in repository."
+}

@@ -1,0 +1,2032 @@
+{
+  "schemaVersion": 1,
+  "mode": "selected_product_overlap_review_only",
+  "generatedFromCommit": "1e57549e84b4b7f182aa3e38b1da3d0e90745943",
+  "policy": "Limited positive flags from explicit linked ingredient identities and photographed-carton transcriptions only. Vitamin D and D3 share exposure-review marker, not equivalent dose. Iron forms share a presence marker, not elemental equivalence. No inference from generic multivitamin names, topical zinc oxide, unlinked or retail-only composition. Missing marker is unknown, not absence. Not interaction screening, not patient medication reconciliation or dose calculation.",
+  "labels": {
+    "acetaminophen": "استامینوفن",
+    "ibuprofen": "ایبوپروفن",
+    "dextromethorphan": "دکسترومتورفان",
+    "guaifenesin": "گایافنزین",
+    "phenylephrine": "فنیل‌افرین",
+    "chlorpheniramine": "کلرفنیرآمین",
+    "diphenhydramine": "دیفن‌هیدرامین",
+    "iron": "آهن",
+    "zinc": "روی",
+    "vitamin_a": "ویتامین A",
+    "vitamin_d": "ویتامین D (شامل D3)"
+  },
+  "profileMarkers": {
+    "acetaminophen-oral": [
+      "acetaminophen"
+    ],
+    "ibuprofen-oral": [
+      "ibuprofen"
+    ],
+    "dextromethorphan-syrup": [
+      "dextromethorphan"
+    ],
+    "guaifenesin-syrup": [
+      "guaifenesin"
+    ],
+    "guaifenesin-chlorpheniramine-phenylephrine": [
+      "guaifenesin",
+      "chlorpheniramine",
+      "phenylephrine"
+    ],
+    "acetaminophen-guaifenesin-phenylephrine": [
+      "acetaminophen",
+      "guaifenesin",
+      "phenylephrine"
+    ],
+    "acetaminophen-chlorpheniramine-dextromethorphan-phenylephrine": [
+      "acetaminophen",
+      "chlorpheniramine",
+      "dextromethorphan",
+      "phenylephrine"
+    ],
+    "acetaminophen-diphenhydramine-phenylephrine": [
+      "acetaminophen",
+      "diphenhydramine",
+      "phenylephrine"
+    ],
+    "dextromethorphan-guaifenesin-phenylephrine": [
+      "dextromethorphan",
+      "guaifenesin",
+      "phenylephrine"
+    ],
+    "supplement-iron-1": [
+      "iron"
+    ],
+    "supplement-iron-2": [
+      "iron"
+    ],
+    "supplement-iron-3": [
+      "iron"
+    ],
+    "supplement-iron-4": [
+      "iron"
+    ],
+    "supplement-iron-5": [
+      "iron"
+    ],
+    "supplement-iron-6": [
+      "iron"
+    ],
+    "supplement-d3-1": [
+      "vitamin_d"
+    ],
+    "supplement-probiotic-8": [
+      "vitamin_d"
+    ],
+    "supplement-bone-1": [
+      "vitamin_d"
+    ],
+    "supplement-bone-2": [
+      "zinc",
+      "vitamin_d"
+    ],
+    "supplement-bone-3": [
+      "zinc",
+      "vitamin_d"
+    ],
+    "supplement-bone-4": [
+      "zinc",
+      "vitamin_d"
+    ],
+    "supplement-bone-5": [
+      "vitamin_d"
+    ],
+    "supplement-bone-6": [
+      "zinc",
+      "vitamin_d"
+    ],
+    "supplement-bone-7": [
+      "vitamin_d"
+    ],
+    "supplement-multi-2": [
+      "zinc"
+    ],
+    "supplement-multi-3": [
+      "zinc"
+    ],
+    "supplement-multi-4": [
+      "iron",
+      "zinc"
+    ],
+    "supplement-multi-6": [
+      "iron",
+      "zinc"
+    ],
+    "supplement-omega-1": [
+      "vitamin_a",
+      "vitamin_d"
+    ],
+    "supplement-omega-2": [
+      "vitamin_a",
+      "vitamin_d"
+    ],
+    "supplement-amino-growth-1": [
+      "zinc",
+      "vitamin_a",
+      "vitamin_d"
+    ],
+    "supplement-amino-growth-5": [
+      "zinc",
+      "vitamin_a",
+      "vitamin_d"
+    ],
+    "supplement-immune-nutrients-1": [
+      "zinc"
+    ],
+    "supplement-immune-nutrients-2": [
+      "vitamin_a",
+      "vitamin_d",
+      "zinc",
+      "iron"
+    ],
+    "supplement-immune-nutrients-3": [
+      "vitamin_a",
+      "vitamin_d"
+    ],
+    "supplement-immune-nutrients-4": [
+      "vitamin_a",
+      "vitamin_d",
+      "zinc"
+    ],
+    "supplement-omega-extra-1": [
+      "vitamin_d"
+    ],
+    "supplement-dha-ade-drops-review": [
+      "vitamin_a",
+      "vitamin_d"
+    ],
+    "supplement-multivitamin-gummy-review": [
+      "vitamin_a",
+      "vitamin_d"
+    ],
+    "supplement-d3-gummy-review": [
+      "vitamin_d"
+    ],
+    "supplement-iron-multivitamin-drops-review": [
+      "iron",
+      "vitamin_a",
+      "vitamin_d"
+    ],
+    "supplement-vitamin-ad-drops-review": [
+      "vitamin_a",
+      "vitamin_d"
+    ],
+    "sanostol-iron-carton-review": [
+      "iron"
+    ],
+    "sanostol-zinc-carton-review": [
+      "zinc"
+    ],
+    "eurhovital-zinc-plus-oral-review": [
+      "zinc"
+    ],
+    "eurhovital-omega3-plus-oral-review": [
+      "vitamin_a",
+      "vitamin_d"
+    ],
+    "eurhovital-osteo-juice-oral-review": [
+      "zinc",
+      "vitamin_d"
+    ],
+    "zadiron-iron-zinc-ad-review": [
+      "iron",
+      "zinc",
+      "vitamin_a",
+      "vitamin_d"
+    ]
+  },
+  "cartonComponentMarkers": {
+    "A": "vitamin_a",
+    "D3": "vitamin_d",
+    "iron": "iron",
+    "zinc": "zinc",
+    "liposomal iron": "iron"
+  },
+  "counts": {
+    "products": 87,
+    "markers": 11,
+    "links": 144
+  },
+  "rows": [
+    {
+      "productKey": "base:abidi-ferro-fort-children",
+      "markers": [
+        "iron"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-iron-3",
+          "reportedActive": "آهن لیپوزومال",
+          "markers": [
+            "iron"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:bsk-liposofer",
+      "markers": [
+        "iron"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-iron-3",
+          "reportedActive": "آهن لیپوزومال",
+          "markers": [
+            "iron"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:dayonix-kidssi-ad",
+      "markers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-vitamin-ad-drops-review",
+          "reportedActive": "ویتامین A + ویتامین D3",
+          "markers": [
+            "vitamin_a",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:eurhovital-omega3-plus",
+      "markers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "eurhovital-omega3-plus-oral-review",
+          "reportedActive": "روغن ماهی (EPA و DHA) + ویتامین‌های A، D و E",
+          "markers": [
+            "vitamin_a",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:eurhovital-osteo-juice",
+      "markers": [
+        "vitamin_d",
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "eurhovital-osteo-juice-oral-review",
+          "reportedActive": "کلسیم + منیزیم + روی + ویتامین D",
+          "markers": [
+            "zinc",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:eurhovital-zinc-plus",
+      "markers": [
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "eurhovital-zinc-plus-oral-review",
+          "reportedActive": "روی + ویتامین C + ویتامین‌های گروه B",
+          "markers": [
+            "zinc"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:intrapharm-fefol-kids",
+      "markers": [
+        "iron"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-iron-3",
+          "reportedActive": "آهن لیپوزومال",
+          "markers": [
+            "iron"
+          ]
+        }
+      ],
+      "cartonEvidence": [
+        {
+          "sourceId": "panel:31",
+          "components": [
+            {
+              "component": "liposomal iron",
+              "marker": "iron"
+            }
+          ]
+        }
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:kimiakala-lipiferr-forte",
+      "markers": [
+        "iron"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-iron-2",
+          "reportedActive": "آهن نانولیپوزومال + ویتامین B12 + فولیک اسید",
+          "markers": [
+            "iron"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:multi-sanostol",
+      "markers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "identityEvidence": [],
+      "cartonEvidence": [
+        {
+          "sourceId": "panel:28",
+          "components": [
+            {
+              "component": "A",
+              "marker": "vitamin_a"
+            },
+            {
+              "component": "D3",
+              "marker": "vitamin_d"
+            }
+          ]
+        }
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:sanostol-plus-iron",
+      "markers": [
+        "iron",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "sanostol-iron-carton-review",
+          "reportedActive": "مولتی‌ویتامین + کلسیم + آهن",
+          "markers": [
+            "iron"
+          ]
+        }
+      ],
+      "cartonEvidence": [
+        {
+          "sourceId": "panel:29",
+          "components": [
+            {
+              "component": "A",
+              "marker": "vitamin_a"
+            },
+            {
+              "component": "D3",
+              "marker": "vitamin_d"
+            },
+            {
+              "component": "iron",
+              "marker": "iron"
+            }
+          ]
+        }
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:sanostol-plus-zinc",
+      "markers": [
+        "vitamin_a",
+        "vitamin_d",
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "sanostol-zinc-carton-review",
+          "reportedActive": "مولتی‌ویتامین + روی",
+          "markers": [
+            "zinc"
+          ]
+        }
+      ],
+      "cartonEvidence": [
+        {
+          "sourceId": "panel:30",
+          "components": [
+            {
+              "component": "A",
+              "marker": "vitamin_a"
+            },
+            {
+              "component": "D3",
+              "marker": "vitamin_d"
+            },
+            {
+              "component": "zinc",
+              "marker": "zinc"
+            }
+          ]
+        }
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:vitalogic-osteo-wellchild",
+      "markers": [
+        "vitamin_d",
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-bone-2",
+          "reportedActive": "کلسیم + منیزیم + زینک + ویتامین D3",
+          "markers": [
+            "zinc",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:vivakids-ad-drops",
+      "markers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-vitamin-ad-drops-review",
+          "reportedActive": "ویتامین A + ویتامین D3",
+          "markers": [
+            "vitamin_a",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:acetaminophen-emad",
+      "markers": [
+        "acetaminophen"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "acetaminophen-oral",
+          "reportedActive": "استامینوفن",
+          "markers": [
+            "acetaminophen"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:acetaminophen-hakim",
+      "markers": [
+        "acetaminophen"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "acetaminophen-oral",
+          "reportedActive": "استامینوفن",
+          "markers": [
+            "acetaminophen"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:acetaminophen-kharazmi-susp",
+      "markers": [
+        "acetaminophen"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "acetaminophen-oral",
+          "reportedActive": "استامینوفن",
+          "markers": [
+            "acetaminophen"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:acetaminophen-shafa",
+      "markers": [
+        "acetaminophen"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "acetaminophen-oral",
+          "reportedActive": "استامینوفن",
+          "markers": [
+            "acetaminophen"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:acetaminophen-soha",
+      "markers": [
+        "acetaminophen"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "acetaminophen-oral",
+          "reportedActive": "استامینوفن",
+          "markers": [
+            "acetaminophen"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:adwikid-alhavi",
+      "markers": [
+        "ibuprofen"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "ibuprofen-oral",
+          "reportedActive": "ایبوپروفن",
+          "markers": [
+            "ibuprofen"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:alhavi-zitokid-15",
+      "markers": [
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-multi-2",
+          "reportedActive": "مولتی‌ویتامین + روی",
+          "markers": [
+            "zinc"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:alltone-albone-150",
+      "markers": [
+        "vitamin_d",
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-bone-2",
+          "reportedActive": "کلسیم + منیزیم + زینک + ویتامین D3",
+          "markers": [
+            "zinc",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:apovital-calcium-saft-150",
+      "markers": [
+        "vitamin_d",
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-bone-6",
+          "reportedActive": "کلسیم + منیزیم + زینک + ویتامین D",
+          "markers": [
+            "zinc",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:apovital-omega3-150",
+      "markers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-omega-1",
+          "reportedActive": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+          "markers": [
+            "vitamin_a",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:arian-calcipower-300",
+      "markers": [
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-bone-5",
+          "reportedActive": "کلسیم + ویتامین D3؛ سایر مواد معدنی نیازمند تطبیق",
+          "markers": [
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:bioformula-megakid-200",
+      "markers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-omega-1",
+          "reportedActive": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+          "markers": [
+            "vitamin_a",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:bsk-adzofer-30",
+      "markers": [
+        "iron",
+        "vitamin_a",
+        "vitamin_d",
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-immune-nutrients-2",
+          "reportedActive": "ویتامین A + ویتامین D + روی + آهن لیپوزومال",
+          "markers": [
+            "vitamin_a",
+            "vitamin_d",
+            "zinc",
+            "iron"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:bsk-dear-bear-d3-60",
+      "markers": [
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-d3-gummy-review",
+          "reportedActive": "ویتامین D3",
+          "markers": [
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:bsk-dear-bear-multi-60",
+      "markers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-multivitamin-gummy-review",
+          "reportedActive": "ویتامین‌های D3، A، E، B1، B3، B6، B9، B7 و B12",
+          "markers": [
+            "vitamin_a",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:bsk-kid3-15",
+      "markers": [
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-d3-1",
+          "reportedActive": "ویتامین D3",
+          "markers": [
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:bsk-kid3-fort-15",
+      "markers": [
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-d3-1",
+          "reportedActive": "ویتامین D3",
+          "markers": [
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:bsk-klevikids-30",
+      "markers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-dha-ade-drops-review",
+          "reportedActive": "DHA + ویتامین A + D3 + E",
+          "markers": [
+            "vitamin_a",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:cofex-toliddaru-60",
+      "markers": [
+        "chlorpheniramine",
+        "guaifenesin",
+        "phenylephrine"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "guaifenesin-chlorpheniramine-phenylephrine",
+          "reportedActive": "گایافنزین + کلرفنیرآمین + فنیل افرین",
+          "markers": [
+            "guaifenesin",
+            "chlorpheniramine",
+            "phenylephrine"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:coral-calcium-d-citrate-180",
+      "markers": [
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-bone-7",
+          "reportedActive": "کلسیم سیترات + ویتامین D؛ مقدار کلسیم عنصری نیازمند تطبیق",
+          "markers": [
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:dana-omega3-plus-kids-100",
+      "markers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-omega-2",
+          "reportedActive": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+          "markers": [
+            "vitamin_a",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:dex-debet-alhavi-120",
+      "markers": [
+        "dextromethorphan"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "dextromethorphan-syrup",
+          "reportedActive": "دکسترومتورفان هیدروبروماید",
+          "markers": [
+            "dextromethorphan"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:dex-debet-alhavi-60",
+      "markers": [
+        "dextromethorphan"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "dextromethorphan-syrup",
+          "reportedActive": "دکسترومتورفان هیدروبروماید",
+          "markers": [
+            "dextromethorphan"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:dextacold-c-amin-60",
+      "markers": [
+        "acetaminophen",
+        "chlorpheniramine",
+        "dextromethorphan",
+        "phenylephrine"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "acetaminophen-chlorpheniramine-dextromethorphan-phenylephrine",
+          "reportedActive": "استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین",
+          "markers": [
+            "acetaminophen",
+            "chlorpheniramine",
+            "dextromethorphan",
+            "phenylephrine"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:dextromethorphan-amin-60",
+      "markers": [
+        "dextromethorphan"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "dextromethorphan-syrup",
+          "reportedActive": "دکسترومتورفان هیدروبروماید",
+          "markers": [
+            "dextromethorphan"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:dextromethorphan-exir-120",
+      "markers": [
+        "dextromethorphan"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "dextromethorphan-syrup",
+          "reportedActive": "دکسترومتورفان هیدروبروماید",
+          "markers": [
+            "dextromethorphan"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:dextromethorphan-exir-60",
+      "markers": [
+        "dextromethorphan"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "dextromethorphan-syrup",
+          "reportedActive": "دکسترومتورفان هیدروبروماید",
+          "markers": [
+            "dextromethorphan"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:eadeh-sunactin-forte-30",
+      "markers": [
+        "iron"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-iron-5",
+          "reportedActive": "آهن میکروکپسوله",
+          "markers": [
+            "iron"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:eurhovital-argi-plus-200",
+      "markers": [
+        "vitamin_a",
+        "vitamin_d",
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-amino-growth-5",
+          "reportedActive": "ال آرژینین + کلسیم + فسفر + زینک + ید + ویتامین‌های A، B2، D3 و K",
+          "markers": [
+            "zinc",
+            "vitamin_a",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:eurhovital-calcikid-200",
+      "markers": [
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-bone-1",
+          "reportedActive": "کلسیم + ویتامین D3 + ویتامین K2",
+          "markers": [
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:eurhovital-omega3-max-200",
+      "markers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-omega-1",
+          "reportedActive": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+          "markers": [
+            "vitamin_a",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:fourcold-tidi-120",
+      "markers": [
+        "acetaminophen",
+        "chlorpheniramine",
+        "dextromethorphan",
+        "phenylephrine"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "acetaminophen-chlorpheniramine-dextromethorphan-phenylephrine",
+          "reportedActive": "استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین",
+          "markers": [
+            "acetaminophen",
+            "chlorpheniramine",
+            "dextromethorphan",
+            "phenylephrine"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:guaiaphax-kharazmi-60",
+      "markers": [
+        "guaifenesin"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "guaifenesin-syrup",
+          "reportedActive": "گایافنزین",
+          "markers": [
+            "guaifenesin"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:guaifenesin-amin-60",
+      "markers": [
+        "guaifenesin"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "guaifenesin-syrup",
+          "reportedActive": "گایافنزین",
+          "markers": [
+            "guaifenesin"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:guaifenesin-ramo-60",
+      "markers": [
+        "guaifenesin"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "guaifenesin-syrup",
+          "reportedActive": "گایافنزین",
+          "markers": [
+            "guaifenesin"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:guaifenesin-shahrdaru-60",
+      "markers": [
+        "guaifenesin"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "guaifenesin-syrup",
+          "reportedActive": "گایافنزین",
+          "markers": [
+            "guaifenesin"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:hihealth-felip-30",
+      "markers": [
+        "iron"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-iron-3",
+          "reportedActive": "آهن لیپوزومال",
+          "markers": [
+            "iron"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:hihealth-felip-fort-30",
+      "markers": [
+        "iron"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-iron-3",
+          "reportedActive": "آهن لیپوزومال",
+          "markers": [
+            "iron"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:ibukim-hakim",
+      "markers": [
+        "ibuprofen"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "ibuprofen-oral",
+          "reportedActive": "ایبوپروفن",
+          "markers": [
+            "ibuprofen"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:ibuprofen-daroupakhsh",
+      "markers": [
+        "ibuprofen"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "ibuprofen-oral",
+          "reportedActive": "ایبوپروفن",
+          "markers": [
+            "ibuprofen"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:ibuprofen-kharazmi",
+      "markers": [
+        "ibuprofen"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "ibuprofen-oral",
+          "reportedActive": "ایبوپروفن",
+          "markers": [
+            "ibuprofen"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:kasra-vitargin-200",
+      "markers": [
+        "vitamin_a",
+        "vitamin_d",
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-amino-growth-1",
+          "reportedActive": "ال-آرژینین + لیزین + زینک + ویتامین‌های A، D3 و گروه B",
+          "markers": [
+            "zinc",
+            "vitamin_a",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:kharazmi-calcicare-200",
+      "markers": [
+        "vitamin_d",
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-bone-4",
+          "reportedActive": "کلسیم + منیزیم + زینک + ویتامین D3",
+          "markers": [
+            "zinc",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:kimazi-lipiferr-drops-30",
+      "markers": [
+        "iron"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-iron-2",
+          "reportedActive": "آهن نانولیپوزومال + ویتامین B12 + فولیک اسید",
+          "markers": [
+            "iron"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:liposofer-multi",
+      "markers": [
+        "iron",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-iron-multivitamin-drops-review",
+          "reportedActive": "آهن لیپوزومال + ویتامین A + D3 + E + B1 + B2 + B3 + B6 + B12 + فولیک اسید",
+          "markers": [
+            "iron",
+            "vitamin_a",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:meyer-kidicare-200",
+      "markers": [
+        "iron",
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-multi-6",
+          "reportedActive": "مولتی‌ویتامین + آهن + روی + منیزیم؛ مقادیر نیازمند تطبیق",
+          "markers": [
+            "iron",
+            "zinc"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:minophen-minoo",
+      "markers": [
+        "acetaminophen"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "acetaminophen-oral",
+          "reportedActive": "استامینوفن",
+          "markers": [
+            "acetaminophen"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:novafen-children-alhavi",
+      "markers": [
+        "acetaminophen"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "acetaminophen-oral",
+          "reportedActive": "استامینوفن",
+          "markers": [
+            "acetaminophen"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:pediabest-d3-30",
+      "markers": [
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-d3-1",
+          "reportedActive": "ویتامین D3",
+          "markers": [
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:pediabest-zinc-plus-multi-150",
+      "markers": [
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-multi-3",
+          "reportedActive": "روی + مولتی‌ویتامین",
+          "markers": [
+            "zinc"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:sasfen-pharmachemi",
+      "markers": [
+        "acetaminophen"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "acetaminophen-oral",
+          "reportedActive": "استامینوفن",
+          "markers": [
+            "acetaminophen"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:shayegan-quatrekids-zinc-30",
+      "markers": [
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-immune-nutrients-1",
+          "reportedActive": "فولات + روی + ویتامین C",
+          "markers": [
+            "zinc"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:simorgh-ferrosomal-30",
+      "markers": [
+        "iron"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-iron-3",
+          "reportedActive": "آهن لیپوزومال",
+          "markers": [
+            "iron"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:stadex-raha-200",
+      "markers": [
+        "dextromethorphan",
+        "guaifenesin",
+        "phenylephrine"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "dextromethorphan-guaifenesin-phenylephrine",
+          "reportedActive": "دکسترومتورفان + گایافنزین + فنیل افرین",
+          "markers": [
+            "dextromethorphan",
+            "guaifenesin",
+            "phenylephrine"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:stadin-d-raha-200",
+      "markers": [
+        "acetaminophen",
+        "diphenhydramine",
+        "phenylephrine"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "acetaminophen-diphenhydramine-phenylephrine",
+          "reportedActive": "استامینوفن + دیفن هیدرامین + فنیل افرین",
+          "markers": [
+            "acetaminophen",
+            "diphenhydramine",
+            "phenylephrine"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:stadin-dc-raha-200",
+      "markers": [
+        "acetaminophen",
+        "chlorpheniramine",
+        "dextromethorphan",
+        "phenylephrine"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "acetaminophen-chlorpheniramine-dextromethorphan-phenylephrine",
+          "reportedActive": "استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین",
+          "markers": [
+            "acetaminophen",
+            "chlorpheniramine",
+            "dextromethorphan",
+            "phenylephrine"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:stadin-g-raha-200",
+      "markers": [
+        "acetaminophen",
+        "guaifenesin",
+        "phenylephrine"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "acetaminophen-guaifenesin-phenylephrine",
+          "reportedActive": "استامینوفن + گایافنزین + فنیل افرین",
+          "markers": [
+            "acetaminophen",
+            "guaifenesin",
+            "phenylephrine"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:tidiflu-toliddaru-120",
+      "markers": [
+        "acetaminophen",
+        "guaifenesin",
+        "phenylephrine"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "acetaminophen-guaifenesin-phenylephrine",
+          "reportedActive": "استامینوفن + گایافنزین + فنیل افرین",
+          "markers": [
+            "acetaminophen",
+            "guaifenesin",
+            "phenylephrine"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:tylofen-exir",
+      "markers": [
+        "acetaminophen"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "acetaminophen-oral",
+          "reportedActive": "استامینوفن",
+          "markers": [
+            "acetaminophen"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:vanda-bonizom-plus-150",
+      "markers": [
+        "vitamin_d",
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-bone-2",
+          "reportedActive": "کلسیم + منیزیم + زینک + ویتامین D3",
+          "markers": [
+            "zinc",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:vitabiotics-ultra-d3-30",
+      "markers": [
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-d3-1",
+          "reportedActive": "ویتامین D3",
+          "markers": [
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:vitabiotics-ultra-omega-d-250",
+      "markers": [
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-omega-extra-1",
+          "reportedActive": "EPA + DHA + ویتامین D و E",
+          "markers": [
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:vitabiotics-wellbaby-iron-30",
+      "markers": [
+        "iron"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-iron-3",
+          "reportedActive": "آهن لیپوزومال",
+          "markers": [
+            "iron"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:vitabiotics-wellkid-liposomal-iron-200",
+      "markers": [
+        "iron"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-iron-6",
+          "reportedActive": "آهن لیپوزومال + فولیک اسید + ویتامین B12",
+          "markers": [
+            "iron"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:vitane-calcisure-200",
+      "markers": [
+        "vitamin_d",
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-bone-3",
+          "reportedActive": "کلسیم + منیزیم + زینک + ویتامین D3",
+          "markers": [
+            "zinc",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:vitane-d-trol-30",
+      "markers": [
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-d3-1",
+          "reportedActive": "ویتامین D3",
+          "markers": [
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:vitane-immusense-30",
+      "markers": [
+        "vitamin_a",
+        "vitamin_d",
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-immune-nutrients-4",
+          "reportedActive": "ویتامین A + D3 + ویتامین‌های گروه B + روی + کروم + سلنیوم",
+          "markers": [
+            "vitamin_a",
+            "vitamin_d",
+            "zinc"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:vitane-kids-plus-drops-30",
+      "markers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-immune-nutrients-3",
+          "reportedActive": "ویتامین A + ویتامین D + ویتامین C",
+          "markers": [
+            "vitamin_a",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:vitane-multi-iron-zinc-30",
+      "markers": [
+        "iron",
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-multi-4",
+          "reportedActive": "مولتی‌ویتامین + آهن + روی",
+          "markers": [
+            "iron",
+            "zinc"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:vitane-vitaglobin-drops-30",
+      "markers": [
+        "iron"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-iron-4",
+          "reportedActive": "آهن + ویتامین B12 + فولیک اسید",
+          "markers": [
+            "iron"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:vivakids-ferosis-drops-30",
+      "markers": [
+        "iron"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-iron-1",
+          "reportedActive": "آهن + فولیک اسید + ویتامین C + B12",
+          "markers": [
+            "iron"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:volotil-kharazmi",
+      "markers": [
+        "acetaminophen"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "acetaminophen-oral",
+          "reportedActive": "استامینوفن",
+          "markers": [
+            "acetaminophen"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:zadiron-30",
+      "markers": [
+        "iron",
+        "vitamin_a",
+        "vitamin_d",
+        "zinc"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "zadiron-iron-zinc-ad-review",
+          "reportedActive": "آهن + روی + ویتامین A + ویتامین D",
+          "markers": [
+            "iron",
+            "zinc",
+            "vitamin_a",
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:zist-wellgut-d3-15",
+      "markers": [
+        "vitamin_d"
+      ],
+      "identityEvidence": [
+        {
+          "profileId": "supplement-probiotic-8",
+          "reportedActive": "Lactobacillus reuteri + vitamin D3؛ مقدار و شناسه سویه نیازمند تطبیق",
+          "markers": [
+            "vitamin_d"
+          ]
+        }
+      ],
+      "cartonEvidence": [],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    }
+  ]
+}

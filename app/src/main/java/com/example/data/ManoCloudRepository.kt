@@ -3,6 +3,7 @@ package com.example.data
 import android.content.Context
 import com.example.R
 import com.example.domain.model.AgeBand
+import com.example.domain.model.SymptomReferral
 import com.example.domain.model.ChildProfileDemo
 import com.example.domain.model.ConsultationCategory
 import com.example.domain.model.ConsultationRequestDemo
@@ -16,7 +17,9 @@ import com.example.domain.model.StaffConsultationCase
 import com.example.domain.model.VaccineRecord
 import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.domain.util.LiquidDoseVisualizerEngine
+import com.example.domain.util.VaccinationScheduleEngine
 import com.example.domain.util.TimelineDosePoint
+import com.example.domain.util.RecordedLiquidLabel
 import com.example.domain.util.TimelineTempPoint
 import com.google.firebase.Firebase
 import com.google.firebase.Timestamp
@@ -35,6 +38,7 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withTimeout
 
 class ManoCloudRepository(
   private val db: FirebaseFirestore,
@@ -75,7 +79,11 @@ class ManoCloudRepository(
               allergiesFa = cloud.allergiesFa,
               currentMedsFa = cloud.currentMedsFa,
               consentGranted = cloud.consentGranted,
-              ageMonthsExact = LiquidDoseVisualizerEngine.parseAgeMonthsFromText(cloud.birthDateOrAgeFa),
+              ageMonthsExact = LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(
+                profile = null,
+                birthDateEpochMs = VaccinationScheduleEngine.parseFlexibleDateToEpochMs(cloud.birthDateOrAgeFa),
+              ) ?: LiquidDoseVisualizerEngine.parseAgeMonthsFromText(cloud.birthDateOrAgeFa),
+              pastMedicalHistoryFa = cloud.pastMedicalHistoryFa,
             )
           }
         }
@@ -95,45 +103,68 @@ class ManoCloudRepository(
     val uid = requireUserId()
     val docRef = db.collection("users").document(uid).collection("profiles").document(PRIMARY_PROFILE_DOC_ID)
     return try {
-      val existingSnapshot = docRef.get().await()
-      if (existingSnapshot.exists()) {
-        val updates =
-          mapOf(
-            "aliasFa" to profile.aliasFa.take(60),
-            "birthDateOrAgeFa" to profile.birthDateOrAgeFa.take(60),
-            "ageBandId" to profile.ageBand.id,
-            "weightKgText" to profile.weightKgText.take(20),
-            "weightDateFa" to profile.weightDateFa.take(40),
-            "allergiesFa" to profile.allergiesFa.take(300),
-            "currentMedsFa" to profile.currentMedsFa.take(300),
-            "consentGranted" to profile.consentGranted,
-            "updatedAt" to FieldValue.serverTimestamp(),
-          )
-        docRef.update(updates).await()
-      } else {
-        val payload =
-          mapOf(
-            "userId" to uid,
-            "aliasFa" to profile.aliasFa.take(60),
-            "birthDateOrAgeFa" to profile.birthDateOrAgeFa.take(60),
-            "ageBandId" to profile.ageBand.id,
-            "weightKgText" to profile.weightKgText.take(20),
-            "weightDateFa" to profile.weightDateFa.take(40),
-            "allergiesFa" to profile.allergiesFa.take(300),
-            "currentMedsFa" to profile.currentMedsFa.take(300),
-            "consentGranted" to profile.consentGranted,
-            "createdAt" to FieldValue.serverTimestamp(),
-            "updatedAt" to FieldValue.serverTimestamp(),
-          )
-        docRef.set(payload).await()
+      withTimeout(6_000L) {
+        val existingSnapshot = docRef.get().await()
+        val includeHistory = profile.pastMedicalHistoryFa.isNotBlank()
+        suspend fun writeProfile(withPastHistory: Boolean) {
+          if (existingSnapshot.exists()) {
+            val updates =
+              buildMap<String, Any> {
+                put("aliasFa", profile.aliasFa.take(60))
+                put("birthDateOrAgeFa", profile.birthDateOrAgeFa.take(60))
+                put("ageBandId", profile.ageBand.id)
+                put("weightKgText", profile.weightKgText.take(20))
+                put("weightDateFa", profile.weightDateFa.take(40))
+                put("allergiesFa", profile.allergiesFa.take(300))
+                put("currentMedsFa", profile.currentMedsFa.take(300))
+                if (withPastHistory) put("pastMedicalHistoryFa", profile.pastMedicalHistoryFa.take(400))
+                put("consentGranted", profile.consentGranted)
+                put("updatedAt", FieldValue.serverTimestamp())
+              }
+            docRef.update(updates).await()
+          } else {
+            val payload =
+              buildMap<String, Any> {
+                put("userId", uid)
+                put("aliasFa", profile.aliasFa.take(60))
+                put("birthDateOrAgeFa", profile.birthDateOrAgeFa.take(60))
+                put("ageBandId", profile.ageBand.id)
+                put("weightKgText", profile.weightKgText.take(20))
+                put("weightDateFa", profile.weightDateFa.take(40))
+                put("allergiesFa", profile.allergiesFa.take(300))
+                put("currentMedsFa", profile.currentMedsFa.take(300))
+                if (withPastHistory) put("pastMedicalHistoryFa", profile.pastMedicalHistoryFa.take(400))
+                put("consentGranted", profile.consentGranted)
+                put("createdAt", FieldValue.serverTimestamp())
+                put("updatedAt", FieldValue.serverTimestamp())
+              }
+            docRef.set(payload).await()
+          }
+        }
+        try {
+          writeProfile(withPastHistory = includeHistory)
+        } catch (permErr: FirebaseFirestoreException) {
+          if (includeHistory && permErr.code == FirebaseFirestoreException.Code.PERMISSION_DENIED) {
+            writeProfile(withPastHistory = false)
+          } else {
+            throw permErr
+          }
+        }
       }
       Result.success(Unit)
+    } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
+      Result.failure(e)
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
       handleFirestoreError(e, OperationType.WRITE, docRef.path)
       Result.failure(e)
     }
+  }
+
+  suspend fun updateCareCard(payload: Map<String, Any>): Result<Unit> {
+    requireUserId()
+    return requireFunctionsGateway().updateCareCard(payload)
   }
 
   suspend fun deleteChildProfile(): Result<Unit> {
@@ -181,6 +212,8 @@ class ManoCloudRepository(
     volumeMlText: String,
     givenAtLabelFa: String,
     noteFa: String,
+    administeredAtMs: Long? = null,
+    reportedLiquidLabel: RecordedLiquidLabel? = null,
   ): Result<String> {
     val uid = requireUserId()
     val docRef = db.collection("users").document(uid).collection("doseLogs").document()
@@ -193,12 +226,19 @@ class ManoCloudRepository(
         "volumeMlText" to volumeMlText.take(30),
         "givenAtLabelFa" to givenAtLabelFa.take(60),
         "noteFa" to noteFa.take(300),
+        "administeredAtMs" to (administeredAtMs?.takeIf { it > 0 && it <= System.currentTimeMillis() + 60_000L }
+          ?: FeverDoseTimelineEngine.resolveDoseTimeMs(givenAtLabelFa)
+          ?: System.currentTimeMillis()),
         "createdAt" to FieldValue.serverTimestamp(),
         "updatedAt" to FieldValue.serverTimestamp(),
-      )
+      ) + (reportedLiquidLabel?.let { mapOf("reportedLiquidLabel" to it.toCloudMap()) } ?: emptyMap())
     return try {
-      docRef.set(payload).await()
+      withTimeout(6_000L) {
+        docRef.set(payload).await()
+      }
       Result.success(docRef.id)
+    } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
+      Result.failure(IllegalStateException("اتصال به سرور در زمان مناسب برقرار نشد (حالت آفلاین)."))
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
@@ -365,6 +405,7 @@ class ManoCloudRepository(
     questionSummaryFa: String,
     hasUrgentFlag: Boolean,
     consentAccepted: Boolean,
+    referral: SymptomReferral? = null,
   ): Result<ConsultationRequestDemo> {
     requireUserId()
     val gateway = requireFunctionsGateway()
@@ -389,6 +430,7 @@ class ManoCloudRepository(
       questionSummaryFa = questionSummaryFa,
       hasUrgentFlag = hasUrgentFlag,
       consentAccepted = consentAccepted,
+      referral = referral,
     )
   }
 
@@ -937,6 +979,8 @@ class ManoCloudRepository(
           volumeMlText = dose.volumeMlText.ifBlank { "-" },
           givenAtLabelFa = dose.givenAtLabelFa.ifBlank { "هم‌اکنون" },
           noteFa = dose.noteFa,
+          administeredAtMs = dose.timestampMs,
+          reportedLiquidLabel = dose.reportedLiquidLabel,
         ).isFailure
       ) {
         allSucceeded = false

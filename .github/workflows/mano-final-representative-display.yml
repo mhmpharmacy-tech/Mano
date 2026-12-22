@@ -1,0 +1,70 @@
+name: MANO final representative display import
+on:
+  push:
+    branches: [fix/final-famotidine-display-20261216]
+    paths: ['.github/workflows/mano-final-representative-display.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  finalize:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: mhmpharmacy-tech/Mano
+          run-id: '49790009610'
+          artifact-ids: '16995073524'
+          path: ${{ runner.temp }}/held
+      - run: python -m pip install Pillow==12.1.1
+      - name: Activate reviewed Lusidamin family representative, not exact Famokid
+        env:
+          ARTIFACT_DIR: ${{ runner.temp }}/held
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,shutil
+          from pathlib import Path
+          from PIL import Image,ImageChops
+          sha='72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b'
+          target='768fe9e15776b21cd2d73e5aa1b6321f7e717451b73dd85befd2d60a750e24b2'
+          artifact_dir=Path(os.environ['ARTIFACT_DIR'])
+          manifests=list(artifact_dir.rglob('manifest.json'))
+          assert len(manifests)==1, f'Expected one artifact manifest, found {len(manifests)}'
+          root=manifests[0].parent
+          manifest=Path('src/data/catalog-review/normalized-display-photos.json')
+          data=json.loads(manifest.read_text())
+          r=next(x for x in data['entries'] if x['sourceSha256']==sha)
+          assert r['productKeys']==['family:famotidine-shayegan'] and not r['displayAllowed']
+          ref=next(x for x in json.loads(Path('src/data/catalog-review/family-representative-visuals.json').read_text())['entries'] if x['productKey']=='family:famotidine-shayegan')
+          assert ref['sourceProductKey']=='unassigned:lusidamin-120' and ref['ownerVisualApproved'] is True and ref['clinicalApprovalGranted'] is False
+          assert 'لوسیدامین' in ref['sourceName'] and 'نه فاموکید' in ref['limitation']
+          x=next(x for x in json.loads((root/'manifest.json').read_text())['entries'] if x['sourceSha256']==sha)
+          assert x['candidateSha256']==target and x['previousDisplaySha256']==r['displaySha256']
+          def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          src=root/x['file'];dst=Path('public')/r['displayPath'].lstrip('/')
+          assert digest(src)==target and digest(dst)==r['displaySha256']
+          assert digest(Path('public')/r['sourcePath'].lstrip('/'))==sha
+          with Image.open(src) as im:
+              assert im.size==(1600,1600) and im.format=='WEBP' and im.mode=='RGB'
+              box=ImageChops.difference(im,Image.new('RGB',im.size,'white')).getbbox()
+              assert box and box[0]>=144 and box[1]>=144 and box[2]<=1456 and box[3]<=1456
+          assert b'VP8L' in src.read_bytes()[:40]
+          shutil.copyfile(src,dst)
+          r.update(displaySha256=target,backgroundMethod='source_pinned_mask',displayAllowed=True,visualReviewNote='Lusidamin 120 mL family representative only; not exact Famokid packaging or clinical approval')
+          assert all(x['displayAllowed'] for x in data['entries'])
+          manifest.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps({'total':len(data['entries']),'displayAllowed':len(data['entries']),'exactFamokidImageAdded':False,'clinicalApprovalGranted':False}))
+          PY
+      - name: Stage final derivative
+        run: |
+          test "$GITHUB_REF_NAME" = "fix/final-famotidine-display-20261216"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/images/normalized-display/72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b.webp src/data/catalog-review/normalized-display-photos.json
+          git commit -m "Activate standardized Lusidamin family representative with explicit identity limitation"
+          git push origin HEAD:refs/heads/fix/final-famotidine-display-20261216

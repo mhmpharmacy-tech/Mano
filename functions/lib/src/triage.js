@@ -59,6 +59,18 @@ const CRITICAL_RED_FLAG_IDS = new Set([
     "blood_in_stool",
     "poisoning",
     "anaphylaxis",
+    // IDs emitted by the current Android symptom wizard.
+    "breathing", "lips", "lethargy", "dehydration", "rash_nonblanch",
+    "bilious_vomit", "blood_stool", "severe_distension", "breathing_effort",
+    "stridor_rest", "choking_history", "fever_blisters", "severe_dehyd",
+    "mastoid_swelling", "ear_battery", "nasal_battery", "heavy_blood_sputum", "eye_vision", "eye_injury", "eye_chemical", "eye_orbital",
+    "green_vomit", "unable_fluids", "infant_no_meconium",
+]);
+const REVIEW_RED_FLAG_IDS = new Set([
+    "ear_discharge", "ear_hearing", "ear_severe", "ear_risk",
+    "nasal_foreign_body", "poor_feeding", "blood_in_sputum", "eye_contact",
+    "ear_pain_or_crying", "painful_fissure", "prolonged_2w",
+    "spreading_severe", "no_improve_3d", "bloody_diarrhea",
 ]);
 const HIGH_RISK_COMPACT_KEYWORDS = [
     "تشنج",
@@ -91,14 +103,22 @@ function evaluateServerTriage(rawInput) {
     if (rawInput.temperatureCelsius !== undefined &&
         rawInput.temperatureCelsius !== null &&
         (typeof rawInput.temperatureCelsius !== "number" ||
-            Number.isNaN(rawInput.temperatureCelsius) ||
+            !Number.isFinite(rawInput.temperatureCelsius) ||
             rawInput.temperatureCelsius < 34.0 ||
             rawInput.temperatureCelsius > 43.0)) {
         throw new config_1.AppError("invalid-argument", "temperatureCelsius must be a physiological reading between 34.0 and 43.0 °C.");
     }
-    const redFlags = Array.isArray(rawInput.selectedRedFlagIds)
-        ? rawInput.selectedRedFlagIds.filter((x) => typeof x === "string")
-        : [];
+    if (rawInput.selectedRedFlagIds !== undefined &&
+        (!Array.isArray(rawInput.selectedRedFlagIds) || rawInput.selectedRedFlagIds.some((id) => typeof id !== "string" || (!CRITICAL_RED_FLAG_IDS.has(id) && !REVIEW_RED_FLAG_IDS.has(id))))) {
+        throw new config_1.AppError("invalid-argument", "Unknown or malformed red-flag IDs; repeat triage with the current form.");
+    }
+    if (rawInput.hasUrgentFlag !== undefined && typeof rawInput.hasUrgentFlag !== "boolean") {
+        throw new config_1.AppError("invalid-argument", "hasUrgentFlag must be boolean.");
+    }
+    if (rawInput.questionSummaryFa !== undefined && typeof rawInput.questionSummaryFa !== "string") {
+        throw new config_1.AppError("invalid-argument", "questionSummaryFa must be text.");
+    }
+    const redFlags = rawInput.selectedRedFlagIds ?? [];
     if (rawInput.hasUrgentFlag === true) {
         return {
             outcome: "URGENT_EMERGENCY",
@@ -180,6 +200,36 @@ function evaluateServerTriage(rawInput) {
                 "در صورت تنگی نفس، تشنج، کبودی، خونریزی یا بی‌حالی شدید با ۱۱۵ تماس بگیرید.",
                 "برای علائم فوری به جای ثبت پیام آنلاین، به پزشک یا اورژانس مراجعه کنید.",
             ],
+        };
+    }
+    // Duration never changes a confirmed emergency into an input-validation error.
+    const duration = rawInput.durationHours;
+    if (duration !== undefined && duration !== null &&
+        (!Number.isInteger(duration) || duration < 0 || duration > 8760)) {
+        throw new config_1.AppError("invalid-argument", "durationHours must be a non-negative whole number up to 8760.");
+    }
+    const months = rawInput.ageMonthsExact;
+    if (months != null && (ageBandId !== "infant_3_12m" || !Number.isInteger(months) || months < 3 || months > 11)) {
+        throw new config_1.AppError("invalid-argument", "ageMonthsExact must be 3–11 completed months in the infant band.");
+    }
+    const infantHighFever = ageBandId === "infant_3_12m" && (months == null || months <= 6) &&
+        tempC !== null && tempC >= 39;
+    const prolonged = (symptomFlowId === "fever" && (duration ?? 0) >= 72) ||
+        (["cough", "wet_cough"].includes(symptomFlowId) && (duration ?? 0) >= 336) ||
+        (symptomFlowId === "runny_nose" && (duration ?? 0) >= 240);
+    const youngInfant = ageBandId === "newborn" && ["eye", "runny_nose", "wet_cough"].includes(symptomFlowId);
+    const earReview = symptomFlowId === "ear" &&
+        (ageBandId === "newborn" || ageBandId === "infant_3_12m" || (duration ?? 0) >= 72);
+    if (earReview || youngInfant || redFlags.some((id) => REVIEW_RED_FLAG_IDS.has(id)) || infantHighFever || prolonged) {
+        return {
+            outcome: "NEEDS_TIMELY_REVIEW",
+            ageBandId, symptomFlowId,
+            ruleId: infantHighFever && months == null ? "rule_infant_high_fever_unknown_exact_age" : "rule_timely_clinical_review",
+            titleFa: "نیاز به ارزیابی پزشک؛ پرسش غیرفوری کافی نیست",
+            summaryFa: infantHighFever
+                ? "دمای ۳۹ درجه یا بیشتر ثبت شده و سن شیرخوار در بازهٔ ۳ تا ۶ ماه است یا سن دقیق مشخص نیست. برای ارزیابی سریع با پزشک تماس بگیرید."
+                : "علامت هشدار یا طول مدت علائم نیازمند ارزیابی به‌موقع پزشک است. گذرنامه مشاوره غیرفوری صادر نمی‌شود.",
+            emergencyActionsFa: ["برای ارزیابی با پزشک تماس بگیرید؛ در صورت تنگی نفس، کبودی، تشنج یا کاهش هوشیاری با ۱۱۵ تماس بگیرید."],
         };
     }
     return {

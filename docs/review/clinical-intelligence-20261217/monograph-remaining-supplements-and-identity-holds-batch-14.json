@@ -1,0 +1,1237 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-19",
+  "baseMain": "4fd8a97fbbdf6e887c9f004738d6242fa68380d7",
+  "mode": "PROFESSIONAL_REVIEW_ONLY",
+  "sourceRegister": [
+    {
+      "id": "calcium",
+      "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "scope": "Ingredient-level reference"
+    },
+    {
+      "id": "multi",
+      "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+      "scope": "Ingredient-level reference"
+    },
+    {
+      "id": "omega",
+      "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+      "scope": "Ingredient-level reference"
+    },
+    {
+      "id": "vitA",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+      "scope": "Ingredient-level reference"
+    },
+    {
+      "id": "vitD",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+      "scope": "Ingredient-level reference"
+    },
+    {
+      "id": "iron",
+      "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "scope": "Ingredient-level reference"
+    },
+    {
+      "id": "tob_ir",
+      "url": "https://pillix.ir/medicine/med-1j71",
+      "scope": "Historical Iranian listing, secondary reproduction",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "ph_k",
+      "url": "https://pillix.ir/medicine/med-ih96",
+      "scope": "Local registration data reproduction, Kimiagar Toos",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "ph_h",
+      "url": "https://rasanika.com/posts/learn/49i/1yat/%DA%AF%D9%84%DB%8C%D8%B3%DB%8C%D8%B1%DB%8C%D9%86-%D9%81%D9%86%DB%8C%DA%A9%D9%87",
+      "scope": "Local listing, Hannan Borujen",
+      "accessedOn": "2026-12-19"
+    }
+  ],
+  "coverageAudit": {
+    "registryProfiles": 138,
+    "previousProfiles": 103,
+    "newEvidenceReviews": 32,
+    "totalDispositioned": 138,
+    "ownerExcludedProfiles": 1,
+    "historicalIdentityProfiles": 1,
+    "localListingIdentityProfiles": 1
+  },
+  "rows": [
+    {
+      "id": "guaifenesin-chlorpheniramine-phenylephrine",
+      "active": "گایافنزین + کلرفنیرآمین + فنیل افرین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:cofex-toliddaru-60"
+      ],
+      "reviewStatus": "owner_excluded",
+      "priorEvidenceRows": [],
+      "refs": [],
+      "mechanismFa": null,
+      "pkFa": null,
+      "identityReviewFa": "کوفکس طبق دستور قبلی مالک از دامنه خارج است. کلید فقط برای ردیابی نگهداری شده است.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "excludedProductKeys": [
+        "family:cofex-toliddaru-60"
+      ]
+    },
+    {
+      "id": "tobramycin-dexamethasone-eye",
+      "active": "توبرامایسین + دگزامتازون",
+      "forms": [
+        "سوسپانسیون قطره چشمی"
+      ],
+      "productKeys": [
+        "family:combistil-sinapishgam-5",
+        "family:tobradex-reza-5"
+      ],
+      "reviewStatus": "historical_identity_documented",
+      "priorEvidenceRows": [],
+      "refs": [
+        "tob_ir"
+      ],
+      "mechanismFa": null,
+      "pkFa": null,
+      "identityReviewFa": "کامبیستیل طبق دستور قبلی مالک خارج است. توبرادکس: سوسپانسیون قطره چشمی توبرامایسین ۰٫۳٪ + دگزامتازون ۰٫۱٪، ۵ میلی‌لیتر. رضا دارو پارس صاحب پروانه در رکورد تاریخی و Alcon-Couvreur سازندهٔ بلژیکی است. اعتبار فعلی و بستهٔ بازار همچنان نیازمند بررسی است.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "excludedProductKeys": [
+        "family:combistil-sinapishgam-5"
+      ]
+    },
+    {
+      "id": "supplement-bone-1",
+      "active": "کلسیم + ویتامین D3 + ویتامین K2",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:eurhovital-calcikid-200"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "bone-calcium-evidence-reconciliation-batch-07.json",
+          "key": "family:eurhovital-calcikid-200"
+        }
+      ],
+      "refs": [
+        "calcium",
+        "vitD"
+      ],
+      "mechanismFa": "کلسیم در ساختار استخوان نقش دارد و ویتامین D به جذب کلسیم کمک می‌کند.",
+      "pkFa": "جذب به نمک و مقدار کلسیم عنصری وابسته است. سیترات وابستگی کمتری به اسید معده دارد.",
+      "identityReviewFa": "نمک و مقدار عنصری کلسیم و سایر املاح، شکل ویتامین D یا K و واحد مصرف ثبت شوند. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-bone-2",
+      "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:alltone-albone-150",
+        "family:vanda-bonizom-plus-150",
+        "base:vitalogic-osteo-wellchild"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "bone-calcium-evidence-reconciliation-batch-07.json",
+          "key": "base:vitalogic-osteo-wellchild"
+        },
+        {
+          "file": "bone-calcium-evidence-reconciliation-batch-07.json",
+          "key": "family:alltone-albone-150"
+        },
+        {
+          "file": "bone-calcium-evidence-reconciliation-batch-07.json",
+          "key": "family:vanda-bonizom-plus-150"
+        }
+      ],
+      "refs": [
+        "calcium",
+        "vitD"
+      ],
+      "mechanismFa": "کلسیم در ساختار استخوان نقش دارد و ویتامین D به جذب کلسیم کمک می‌کند.",
+      "pkFa": "جذب به نمک و مقدار کلسیم عنصری وابسته است. سیترات وابستگی کمتری به اسید معده دارد.",
+      "identityReviewFa": "نمک و مقدار عنصری کلسیم و سایر املاح، شکل ویتامین D یا K و واحد مصرف ثبت شوند. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-bone-3",
+      "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+      "forms": [
+        "محلول خوراکی"
+      ],
+      "productKeys": [
+        "family:vitane-calcisure-200"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "bone-calcium-evidence-reconciliation-batch-07.json",
+          "key": "family:vitane-calcisure-200"
+        }
+      ],
+      "refs": [
+        "calcium",
+        "vitD"
+      ],
+      "mechanismFa": "کلسیم در ساختار استخوان نقش دارد و ویتامین D به جذب کلسیم کمک می‌کند.",
+      "pkFa": "جذب به نمک و مقدار کلسیم عنصری وابسته است. سیترات وابستگی کمتری به اسید معده دارد.",
+      "identityReviewFa": "نمک و مقدار عنصری کلسیم و سایر املاح، شکل ویتامین D یا K و واحد مصرف ثبت شوند. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-bone-4",
+      "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+      "forms": [
+        "سوسپانسیون خوراکی"
+      ],
+      "productKeys": [
+        "family:kharazmi-calcicare-200"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "bone-calcium-evidence-reconciliation-batch-07.json",
+          "key": "family:kharazmi-calcicare-200"
+        }
+      ],
+      "refs": [
+        "calcium",
+        "vitD"
+      ],
+      "mechanismFa": "کلسیم در ساختار استخوان نقش دارد و ویتامین D به جذب کلسیم کمک می‌کند.",
+      "pkFa": "جذب به نمک و مقدار کلسیم عنصری وابسته است. سیترات وابستگی کمتری به اسید معده دارد.",
+      "identityReviewFa": "نمک و مقدار عنصری کلسیم و سایر املاح، شکل ویتامین D یا K و واحد مصرف ثبت شوند. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-bone-5",
+      "active": "کلسیم + ویتامین D3؛ سایر مواد معدنی نیازمند تطبیق",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:arian-calcipower-300"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "bone-calcium-evidence-reconciliation-batch-07.json",
+          "key": "family:arian-calcipower-300"
+        }
+      ],
+      "refs": [
+        "calcium",
+        "vitD"
+      ],
+      "mechanismFa": "کلسیم در ساختار استخوان نقش دارد و ویتامین D به جذب کلسیم کمک می‌کند.",
+      "pkFa": "جذب به نمک و مقدار کلسیم عنصری وابسته است. سیترات وابستگی کمتری به اسید معده دارد.",
+      "identityReviewFa": "نمک و مقدار عنصری کلسیم و سایر املاح، شکل ویتامین D یا K و واحد مصرف ثبت شوند. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-bone-6",
+      "active": "کلسیم + منیزیم + زینک + ویتامین D",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:apovital-calcium-saft-150"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "bone-calcium-evidence-reconciliation-batch-07.json",
+          "key": "family:apovital-calcium-saft-150"
+        }
+      ],
+      "refs": [
+        "calcium",
+        "vitD"
+      ],
+      "mechanismFa": "کلسیم در ساختار استخوان نقش دارد و ویتامین D به جذب کلسیم کمک می‌کند.",
+      "pkFa": "جذب به نمک و مقدار کلسیم عنصری وابسته است. سیترات وابستگی کمتری به اسید معده دارد.",
+      "identityReviewFa": "نمک و مقدار عنصری کلسیم و سایر املاح، شکل ویتامین D یا K و واحد مصرف ثبت شوند. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-bone-7",
+      "active": "کلسیم سیترات + ویتامین D؛ مقدار کلسیم عنصری نیازمند تطبیق",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:coral-calcium-d-citrate-180"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "bone-calcium-evidence-reconciliation-batch-07.json",
+          "key": "family:coral-calcium-d-citrate-180"
+        }
+      ],
+      "refs": [
+        "calcium",
+        "vitD"
+      ],
+      "mechanismFa": "کلسیم در ساختار استخوان نقش دارد و ویتامین D به جذب کلسیم کمک می‌کند.",
+      "pkFa": "جذب به نمک و مقدار کلسیم عنصری وابسته است. سیترات وابستگی کمتری به اسید معده دارد.",
+      "identityReviewFa": "نمک و مقدار عنصری کلسیم و سایر املاح، شکل ویتامین D یا K و واحد مصرف ثبت شوند. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-multi-1",
+      "active": "مولتی‌ویتامین",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:pediabest-multivitamin-drops-30",
+        "family:apovital-multivitamin-tropfen-30"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "family:pediabest-multivitamin-drops-30"
+        },
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "family:apovital-multivitamin-tropfen-30"
+        }
+      ],
+      "refs": [
+        "multi"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-multi-2",
+      "active": "مولتی‌ویتامین + روی",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:alhavi-zitokid-15"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "family:alhavi-zitokid-15"
+        }
+      ],
+      "refs": [
+        "multi"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-multi-3",
+      "active": "روی + مولتی‌ویتامین",
+      "forms": [
+        "شربت"
+      ],
+      "productKeys": [
+        "family:pediabest-zinc-plus-multi-150"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "family:pediabest-zinc-plus-multi-150"
+        }
+      ],
+      "refs": [
+        "multi"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-multi-4",
+      "active": "مولتی‌ویتامین + آهن + روی",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:vitane-multi-iron-zinc-30"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "family:vitane-multi-iron-zinc-30"
+        }
+      ],
+      "refs": [
+        "multi",
+        "iron"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. آهن عنصری و خطر دریافت تکراری یا بلع ناخواسته بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-multi-5",
+      "active": "مولتی‌ویتامین و مواد معدنی، بتاکاروتن، کولین و ال‌کارنیتین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:magnum-immumax-200",
+        "family:vitalogic-immune-wellchild-200"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "family:magnum-immumax-200"
+        },
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "family:vitalogic-immune-wellchild-200"
+        }
+      ],
+      "refs": [
+        "multi"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-multi-6",
+      "active": "مولتی‌ویتامین + آهن + روی + منیزیم؛ مقادیر نیازمند تطبیق",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:meyer-kidicare-200"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "family:meyer-kidicare-200"
+        }
+      ],
+      "refs": [
+        "multi",
+        "iron"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. آهن عنصری و خطر دریافت تکراری یا بلع ناخواسته بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-multi-7",
+      "active": "مولتی‌ویتامین و مواد معدنی؛ جدول کامل نیازمند تطبیق",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:supplex-multivitamin-mineral-300"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "family:supplex-multivitamin-mineral-300"
+        }
+      ],
+      "refs": [
+        "multi"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-omega-1",
+      "active": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:apovital-omega3-150",
+        "family:bioformula-megakid-200",
+        "family:eurhovital-omega3-max-200"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "omega3-evidence-reconciliation-batch-06.json",
+          "key": "family:apovital-omega3-150"
+        },
+        {
+          "file": "omega3-evidence-reconciliation-batch-06.json",
+          "key": "family:bioformula-megakid-200"
+        },
+        {
+          "file": "omega3-evidence-reconciliation-batch-06.json",
+          "key": "family:eurhovital-omega3-max-200"
+        }
+      ],
+      "refs": [
+        "omega",
+        "vitA",
+        "vitD"
+      ],
+      "mechanismFa": "EPA و DHA اجزای متمایز اسید چرب امگا۳ هستند و مقادیرشان جداگانه ارزیابی می‌شود.",
+      "pkFa": "وزن کل روغن معادل مقدار EPA و DHA نیست. دادهٔ جذب شکل یا محصول دیگر برای این بسته قابل تعمیم نیست.",
+      "identityReviewFa": "EPA و DHA در واحد مصرف، منشأ روغن، آلرژن و مقدار جداگانه ویتامین‌های همراه ثبت شوند. هم‌پوشانی با مکمل‌های مصرفی بررسی شود. رتینول از کاروتنوئید پیش‌ساز تفکیک شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-omega-2",
+      "active": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+      "forms": [
+        "کپسول خوراکی"
+      ],
+      "productKeys": [
+        "family:dana-omega3-plus-kids-100"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "omega3-evidence-reconciliation-batch-06.json",
+          "key": "family:dana-omega3-plus-kids-100"
+        }
+      ],
+      "refs": [
+        "omega",
+        "vitA",
+        "vitD"
+      ],
+      "mechanismFa": "EPA و DHA اجزای متمایز اسید چرب امگا۳ هستند و مقادیرشان جداگانه ارزیابی می‌شود.",
+      "pkFa": "وزن کل روغن معادل مقدار EPA و DHA نیست. دادهٔ جذب شکل یا محصول دیگر برای این بسته قابل تعمیم نیست.",
+      "identityReviewFa": "EPA و DHA در واحد مصرف، منشأ روغن، آلرژن و مقدار جداگانه ویتامین‌های همراه ثبت شوند. هم‌پوشانی با مکمل‌های مصرفی بررسی شود. رتینول از کاروتنوئید پیش‌ساز تفکیک شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-omega-3",
+      "active": "امگا ۳ لیپوزومال؛ EPA و DHA",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:nova-liposomag-omega3-120"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "omega3-evidence-reconciliation-batch-06.json",
+          "key": "family:nova-liposomag-omega3-120"
+        }
+      ],
+      "refs": [
+        "omega"
+      ],
+      "mechanismFa": "EPA و DHA اجزای متمایز اسید چرب امگا۳ هستند و مقادیرشان جداگانه ارزیابی می‌شود.",
+      "pkFa": "وزن کل روغن معادل مقدار EPA و DHA نیست. دادهٔ جذب شکل یا محصول دیگر برای این بسته قابل تعمیم نیست.",
+      "identityReviewFa": "EPA و DHA در واحد مصرف، منشأ روغن، آلرژن و مقدار جداگانه ویتامین‌های همراه ثبت شوند. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-immune-nutrients-1",
+      "active": "فولات + روی + ویتامین C",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:shayegan-quatrekids-zinc-30"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "family:shayegan-quatrekids-zinc-30"
+        }
+      ],
+      "refs": [
+        "multi"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-immune-nutrients-2",
+      "active": "ویتامین A + ویتامین D + روی + آهن لیپوزومال",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:bsk-adzofer-30"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "family:bsk-adzofer-30"
+        }
+      ],
+      "refs": [
+        "multi",
+        "iron",
+        "vitA",
+        "vitD"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. آهن عنصری و خطر دریافت تکراری یا بلع ناخواسته بررسی شود. رتینول از کاروتنوئید پیش‌ساز تفکیک شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-immune-nutrients-3",
+      "active": "ویتامین A + ویتامین D + ویتامین C",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:vitane-kids-plus-drops-30"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "family:vitane-kids-plus-drops-30"
+        }
+      ],
+      "refs": [
+        "multi",
+        "vitA",
+        "vitD"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. هم‌پوشانی با مکمل‌های مصرفی بررسی شود. رتینول از کاروتنوئید پیش‌ساز تفکیک شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-immune-nutrients-4",
+      "active": "ویتامین A + D3 + ویتامین‌های گروه B + روی + کروم + سلنیوم",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:vitane-immusense-30"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "family:vitane-immusense-30"
+        }
+      ],
+      "refs": [
+        "multi",
+        "vitA",
+        "vitD"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. هم‌پوشانی با مکمل‌های مصرفی بررسی شود. رتینول از کاروتنوئید پیش‌ساز تفکیک شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-omega-extra-1",
+      "active": "EPA + DHA + ویتامین D و E",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:vitabiotics-ultra-omega-d-250"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "omega3-evidence-reconciliation-batch-06.json",
+          "key": "family:vitabiotics-ultra-omega-d-250"
+        }
+      ],
+      "refs": [
+        "omega",
+        "vitD"
+      ],
+      "mechanismFa": "EPA و DHA اجزای متمایز اسید چرب امگا۳ هستند و مقادیرشان جداگانه ارزیابی می‌شود.",
+      "pkFa": "وزن کل روغن معادل مقدار EPA و DHA نیست. دادهٔ جذب شکل یا محصول دیگر برای این بسته قابل تعمیم نیست.",
+      "identityReviewFa": "EPA و DHA در واحد مصرف، منشأ روغن، آلرژن و مقدار جداگانه ویتامین‌های همراه ثبت شوند. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "phenol-glycerin-otic-review",
+      "active": "فنل + گلیسرین",
+      "forms": [
+        "محلول قطره گوشی"
+      ],
+      "productKeys": [
+        "family:phenolglycerin-kimiagar-10",
+        "family:phenolglycerin-hannan-10"
+      ],
+      "reviewStatus": "local_listing_identity_documented",
+      "priorEvidenceRows": [],
+      "refs": [
+        "ph_k",
+        "ph_h"
+      ],
+      "mechanismFa": null,
+      "pkFa": null,
+      "identityReviewFa": "برای کیمیاگر طوس و حنان بروجن، محلول قطره گوشی ۱۰ میلی‌لیتر با نسبت جرمی فنل ۶٫۴ گرم به گلیسرین ۹۳٫۶ گرم گزارش شده است. حجم بطری مبنای تبدیل نسبت جرمی به غلظت حجمی نیست. احراز بروشور و بستهٔ فعلی باقی است.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-dha-ade-drops-review",
+      "active": "DHA + ویتامین A + D3 + E",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:bsk-klevikids-30"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [],
+      "refs": [
+        "omega",
+        "vitA",
+        "vitD"
+      ],
+      "mechanismFa": "EPA و DHA اجزای متمایز اسید چرب امگا۳ هستند و مقادیرشان جداگانه ارزیابی می‌شود.",
+      "pkFa": "وزن کل روغن معادل مقدار EPA و DHA نیست. دادهٔ جذب شکل یا محصول دیگر برای این بسته قابل تعمیم نیست.",
+      "identityReviewFa": "EPA و DHA در واحد مصرف، منشأ روغن، آلرژن و مقدار جداگانه ویتامین‌های همراه ثبت شوند. هم‌پوشانی با مکمل‌های مصرفی بررسی شود. رتینول از کاروتنوئید پیش‌ساز تفکیک شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-multivitamin-gummy-review",
+      "active": "ویتامین‌های D3، A، E، B1، B3، B6، B9، B7 و B12",
+      "forms": [
+        "پاستیل"
+      ],
+      "productKeys": [
+        "family:bsk-dear-bear-multi-60"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "family:bsk-dear-bear-multi-60"
+        }
+      ],
+      "refs": [
+        "multi",
+        "vitD"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-vitamin-ad-drops-review",
+      "active": "ویتامین A + ویتامین D3",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "base:dayonix-kidssi-ad",
+        "base:vivakids-ad-drops"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "vitamin-ad-evidence-reconciliation-batch-04.json",
+          "key": "base:vivakids-ad-drops"
+        },
+        {
+          "file": "vitamin-ad-evidence-reconciliation-batch-04.json",
+          "key": "base:dayonix-kidssi-ad"
+        }
+      ],
+      "refs": [
+        "multi",
+        "vitA",
+        "vitD"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. هم‌پوشانی با مکمل‌های مصرفی بررسی شود. رتینول از کاروتنوئید پیش‌ساز تفکیک شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-vivakids-multivitamin-mineral-review",
+      "active": "مولتی‌ویتامین + مواد معدنی + عصاره انگور",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "base:vivakids-multivitamin-liquid"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "base:vivakids-multivitamin-liquid"
+        }
+      ],
+      "refs": [
+        "multi"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-pediabest-multivitamin-syrup-review",
+      "active": "مولتی‌ویتامین",
+      "forms": [
+        "شربت"
+      ],
+      "productKeys": [
+        "family:pediabest-multivitamin"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "family:pediabest-multivitamin"
+        }
+      ],
+      "refs": [
+        "multi"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "sanostol-multivitamin-carton-review",
+      "active": "مولتی‌ویتامین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "base:multi-sanostol"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "base:multi-sanostol"
+        }
+      ],
+      "refs": [
+        "multi"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "sanostol-iron-carton-review",
+      "active": "مولتی‌ویتامین + کلسیم + آهن",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "base:sanostol-plus-iron"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "multivitamin-overlap-batch-04.json",
+          "key": "base:sanostol-plus-iron"
+        }
+      ],
+      "refs": [
+        "multi",
+        "iron"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. آهن عنصری و خطر دریافت تکراری یا بلع ناخواسته بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "eurhovital-omega3-plus-oral-review",
+      "active": "روغن ماهی (EPA و DHA) + ویتامین‌های A، D و E",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "base:eurhovital-omega3-plus"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "omega3-evidence-reconciliation-batch-06.json",
+          "key": "base:eurhovital-omega3-plus"
+        }
+      ],
+      "refs": [
+        "omega",
+        "vitA",
+        "vitD"
+      ],
+      "mechanismFa": "EPA و DHA اجزای متمایز اسید چرب امگا۳ هستند و مقادیرشان جداگانه ارزیابی می‌شود.",
+      "pkFa": "وزن کل روغن معادل مقدار EPA و DHA نیست. دادهٔ جذب شکل یا محصول دیگر برای این بسته قابل تعمیم نیست.",
+      "identityReviewFa": "EPA و DHA در واحد مصرف، منشأ روغن، آلرژن و مقدار جداگانه ویتامین‌های همراه ثبت شوند. هم‌پوشانی با مکمل‌های مصرفی بررسی شود. رتینول از کاروتنوئید پیش‌ساز تفکیک شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "eurhovital-osteo-juice-oral-review",
+      "active": "کلسیم + منیزیم + روی + ویتامین D",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "base:eurhovital-osteo-juice"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [
+        {
+          "file": "bone-calcium-evidence-reconciliation-batch-07.json",
+          "key": "base:eurhovital-osteo-juice"
+        }
+      ],
+      "refs": [
+        "calcium",
+        "vitD"
+      ],
+      "mechanismFa": "کلسیم در ساختار استخوان نقش دارد و ویتامین D به جذب کلسیم کمک می‌کند.",
+      "pkFa": "جذب به نمک و مقدار کلسیم عنصری وابسته است. سیترات وابستگی کمتری به اسید معده دارد.",
+      "identityReviewFa": "نمک و مقدار عنصری کلسیم و سایر املاح، شکل ویتامین D یا K و واحد مصرف ثبت شوند. هم‌پوشانی با مکمل‌های مصرفی بررسی شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "zadiron-iron-zinc-ad-review",
+      "active": "آهن + روی + ویتامین A + ویتامین D",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:zadiron-30"
+      ],
+      "reviewStatus": "professional_evidence_review",
+      "priorEvidenceRows": [],
+      "refs": [
+        "multi",
+        "iron",
+        "vitA",
+        "vitD"
+      ],
+      "mechanismFa": "نقش تغذیه‌ای و شواهد هر ماده بر اساس ترکیب و مقدار آن ارزیابی می‌شود.",
+      "pkFa": "نیمه‌عمر حذف واحد برای مخلوط چند ریزمغذی ثبت نمی‌شود.",
+      "identityReviewFa": "جدول کامل ریزمغذی‌ها، شکل شیمیایی، مقدار در واحد مصرف و نسخهٔ بسته ایرانی ثبت شود. آهن عنصری و خطر دریافت تکراری یا بلع ناخواسته بررسی شود. رتینول از کاروتنوئید پیش‌ساز تفکیک شود.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ]
+}

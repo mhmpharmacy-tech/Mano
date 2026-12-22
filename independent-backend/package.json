@@ -1,0 +1,21 @@
+{
+  "name": "mano-independent-staging",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0 <25"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test unit.test.mjs",
+    "test:integration": "node --test integration.test.mjs",
+    "start:care": "node care/host.mjs",
+    "owner:accounts": "node care/owner-panel.mjs"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "14.1.0",
+    "nodemailer": "10.6.6",
+    "pg": "8.16.3"
+  }
+}

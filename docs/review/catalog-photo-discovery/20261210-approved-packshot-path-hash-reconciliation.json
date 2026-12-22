@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "mode": "repository_path_and_sha256_reconciliation",
+  "baseCommit": "63b8c55eb5006fd707368ee4ff83eeae8eff9ad7",
+  "sourceManifest": "docs/product-photo-review.json",
+  "sourceRegistry": "src/data/catalog-review/central-asset-registry.json",
+  "pathMapping": "Manifest web localPath /assets/... maps to repository public/assets/...",
+  "verifiedApprovedAssets": [
+    {
+      "productId": "var_iron_irofix_syrup",
+      "repositoryPath": "public/assets/images/products/irofix-syrup-150.webp",
+      "webPath": "/assets/images/products/irofix-syrup-150.webp",
+      "sha256": "b3ef359b7c016d757a543b97723871e80945249ab01ad633f0edd098afaecd19",
+      "binarySha256Verified": true
+    },
+    {
+      "productId": "var_iron_liposofer_forte",
+      "repositoryPath": "public/assets/images/products/liposofer-forte.webp",
+      "webPath": "/assets/images/products/liposofer-forte.webp",
+      "sha256": "9b5832b77c219cac7153fa57bce74eed5dc6885c4cbe4e1cab35b6ac22c5a7a1",
+      "binarySha256Verified": true
+    },
+    {
+      "productId": "var_iron_sideral",
+      "repositoryPath": "public/assets/images/products/sideral-gocce.webp",
+      "webPath": "/assets/images/products/sideral-gocce.webp",
+      "sha256": "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324",
+      "binarySha256Verified": true
+    },
+    {
+      "productId": "var_iron_vitaglobin_tonic",
+      "repositoryPath": "public/assets/images/products/vitaglobin-tonic-200.webp",
+      "webPath": "/assets/images/products/vitaglobin-tonic-200.webp",
+      "sha256": "49d7e0999c9844ca11196e2594db785fdae627063e04eebb8f184cd56178f740",
+      "binarySha256Verified": true
+    },
+    {
+      "productId": "var_multi_fefol_kids_immunity",
+      "repositoryPath": "public/assets/images/products/fefol-kids-immunity-120.webp",
+      "webPath": "/assets/images/products/fefol-kids-immunity-120.webp",
+      "sha256": "a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c",
+      "binarySha256Verified": true
+    },
+    {
+      "productId": "var_multi_vivakids_drops",
+      "repositoryPath": "public/assets/images/products/vivakids-multivitamin-drops-30.webp",
+      "webPath": "/assets/images/products/vivakids-multivitamin-drops-30.webp",
+      "sha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
+      "binarySha256Verified": true
+    }
+  ],
+  "summary": {
+    "approvedRecords": 6,
+    "binaryFilesPresent": 6,
+    "sha256Matches": 6,
+    "missingApprovedBinaries": 0
+  },
+  "quarantinedRecords": {
+    "count": 2,
+    "ids": [
+      "var_iron_ferrofort",
+      "var_iron_pediabest"
+    ],
+    "rule": "Retain as rejected-watermark-quarantined; displayAllowed=false; prior hashes are audit-only and are not approved."
+  },
+  "permissions": "Binary/path/hash verification is not a redistribution license grant.",
+  "clinicalApproval": "Not assessed or changed.",
+  "visualApproval": "This reconciliation verifies bytes against already-recorded approved hashes; it is not a new independent packaging review.",
+  "productionDisplay": "No runtime or publication status change.",
+  "correction": "Earlier PR #334 review comment incorrectly interpreted /assets/... as a repository-root path. The correct repository path is public/assets/.... The six files exist and their SHA-256 values match the manifest and central registry.",
+  "ciEvidence": {
+    "prHead": "186f88d90caf0948122d37b365cf7a8247ff193c",
+    "checks": [
+      "MANO shared photo library and review",
+      "MANO private passkey pilot (disposable)",
+      "MANO independent PostgreSQL staging",
+      "MANO Persian care browser flow (synthetic)",
+      "MANO Android recovery build and tests",
+      "MANO web validation"
+    ],
+    "allCompletedSuccessfully": true
+  }
+}

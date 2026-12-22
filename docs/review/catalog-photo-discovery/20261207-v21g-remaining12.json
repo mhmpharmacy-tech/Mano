@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_remaining_12_review",
+  "date": "2026-12-07",
+  "batchTotal": 20,
+  "completedBefore": 8,
+  "remaining": 12,
+  "newAccepted": 0,
+  "rows": [
+    {
+      "key": "base:aptamil-pepti-2",
+      "state": "exact_iranian_photo_missing",
+      "source": "https://daroomaroo.com/product/شیر-خشک-آپتامیل-پپتی-2-aptamil-pepti-2-milk-powder/",
+      "notes": "Iranian distributor listing verified, UK 400/800g photo not proof of Iranian packaging.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:bebelac-comfort",
+      "state": "new_metadata_source",
+      "source": "https://rotbe1.ir/shop/شیرخشک- کامفورت-ببلاک-400-گرم/product_10436328",
+      "notes": "400g listing. Foreign Arabic-only photo rejected.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:gmp-protect-pouya",
+      "state": "new_metadata_source",
+      "source": "https://asamdaroo.com/product/protect-gostaresh-milad-farmed-15-ml/",
+      "reference": "https://asamdaroo.com/wp-content/uploads/2025/09/protectpouya-150x150.jpg",
+      "notes": "Correct Protect Pouya front, 15mL page; thumbnail only 150px. Try original product metadata, not inferred file path.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:kharazmi-adsol",
+      "state": "new_metadata_source",
+      "source": "https://daroohome.com/p/قطره-ویتامین-آ-د-آدسول-خوارزمی/",
+      "notes": "30mL listing; 15mL not assignable.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:aptamil-ha1-400",
+      "state": "held_existing_original",
+      "source": "https://daroubank.com/product/aptamil-ha-1/",
+      "reference": "https://daroubank.com/wp-content/uploads/2023/10/APTAMIL-HA-1.png",
+      "notes": "Original SHA256 4db8b3db2236195ae47b2bcf38bd7332ed2b3d0a8857a0b79be31eabbae9fa69. Prosyneo HA1 bilingual can; 400g not visible and source page lacks weight.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:bebelac-ha-400",
+      "state": "new_metadata_source",
+      "source": "https://daroomaroo.com/product/شیر-خشک-ببلاک-اچ-آ-1-bebelac-ha-1-milk-powder/",
+      "notes": "HA1 Iranian manufacturer listing; do not confuse HA2 or infer stage of broad record.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:nan-ar-iran-370",
+      "state": "official_exact_reference_download_blocked",
+      "source": "https://www.nestle.ir/fa/brands/nan-ar",
+      "reference": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-AR.png",
+      "notes": "Official bilingual can, 370g visibly printed. Previous 403, do not bypass.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:nan-expertpro-lf",
+      "state": "official_composite_reference_identity_review",
+      "source": "https://www.nestle.ir/fa/brands/nan-lf",
+      "reference": "https://www.nestle.ir/sites/g/files/pydnoa236/files/styles/webp_image/public/2024-08/NAN-LF_0.jpg.webp?itok=Lk1O8QnC",
+      "notes": "Official page visually shows AL110 -> Expertpro LF new packaging; page lists 400g while new pack appears 370g. Do not equate formulations, or use composite packshot automatically.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:pre-aptamil-400",
+      "state": "new_metadata_source",
+      "source": "https://daroohome.com/p/شیر-خشک-آپتامیل-پره-نوتریشیا/",
+      "notes": "Correct Pre Aptamil 400g page, not PDF or ordinary Aptamil.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:similac-total-comfort-1-400",
+      "state": "weight_conflict_held",
+      "source": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf",
+      "notes": "Official page 3 original 360g, SHA256 bccad53e3858eccd54ed30b00d2e19972124ca10bdbb410c7cc51e501e6f1ce8; do not assign to 400g.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:similac-total-comfort-2-400",
+      "state": "weight_conflict_held",
+      "source": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf",
+      "notes": "Official page 4 original 360g, SHA256 a3d810751f1d3c56741641c928b55416eacee9317bde5ede035627a16b4ebd48; do not assign to 400g.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:pre-nan-400",
+      "state": "official_exact_reference_download_blocked",
+      "source": "https://www.nestle.ir/fa/brands/pre-nan",
+      "reference": "https://www.nestle.ir/sites/g/files/pydnoa236/files/pre-nan.png",
+      "notes": "Official bilingual can, 400g visibly printed, page corroborates. Previous 403, do not bypass.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ]
+}

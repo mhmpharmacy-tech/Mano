@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "scope": "Archive of exact previously owner-approved generated illustrations, not public app runtime assets",
+  "authorization": "Owner requested all confirmed generated visuals be integrated",
+  "thirdPartyPhotographImported": false,
+  "independentThirdPartyRightsVerified": false,
+  "entries": [
+    {
+      "productKey": "family:aptamil-fms",
+      "file": "aptamil-fms.png",
+      "sha256": "6cc7411df52d1ddd5013cdba30db84796ccdd8eb464e39fe4b3b88d0fc9f9ae6",
+      "gitBlob": "8ec7626b1cd597019e44fa7651edfd29cbdc42cb",
+      "bytes": 193505,
+      "archive": "MANO-V128-unified-99-private-review.zip",
+      "archiveMember": "assets/6cc7411df52d1ddd5013cdba30db84796ccdd8eb464e39fe4b3b88d0fc9f9ae6.png",
+      "reason": "Historical owner-approved generated recognition visual matches Austrian updated 200 g packaging; Iranian formula version differs in reported composition. Archive only; not a verified Iranian-market pack. See docs/review/catalog-photo-discovery/20261214-aptamil-fms-market-pack-evidence.json.",
+      "visualKind": "reference_reconstruction",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:vitabiotics-osteocare",
+      "file": "osteocare-liquid.png",
+      "sha256": "461fcca9e51ce1ce3fa1d3544dedf86708664f558629f29db62c57f753c2dfcc",
+      "gitBlob": "9d4f24e2c9ebcb65db4eda9b1ccd901ae3afb73f",
+      "bytes": 353831,
+      "archive": "MANO-approved-four.zip",
+      "archiveMember": "osteocare-liquid.png",
+      "reason": "Owner-approved generated recognition visual preserved exactly; existing Osteocare formulation hold remains. Not a verified label.",
+      "visualKind": "reference_reconstruction",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ]
+}

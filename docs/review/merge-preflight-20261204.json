@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "mode": "merge_preflight_review_only",
+  "reviewDate": "2026-12-04",
+  "pullRequest": 69,
+  "featureHead": "d44f7e9921b366bf48ce672fc93ccafcc115b3e3",
+  "mainHead": "1196176d2f2c38641c31f1778b2a7ababef9c77d",
+  "mergeBase": "544f0517ed65d2cdc80e152e5ab3036aa53c43d8",
+  "comparison": {
+    "status": "diverged",
+    "ahead": 629,
+    "behind": 7,
+    "mainChangedPaths": 171,
+    "featureChangedPaths": 139,
+    "sharedChangedPaths": 22,
+    "sharedPathsWithIntersectingEdits": 9,
+    "otherSharedPaths": 13
+  },
+  "method": "GitHub exact-ref compare plus manual/line-oriented LCS comparisons of all 22 overlapping paths. Intersecting edit intervals and same-position insertions are review candidates, not an actual git merge-tree result. Non-intersecting hunks do not prove semantic compatibility.",
+  "sharedPaths": [
+    {
+      "path": "app/src/main/java/com/example/ui/components/ApprovedPackagePhoto.kt",
+      "classification": "NO_INTERSECTING_EDITS_DETECTED_REVIEW_REQUIRED",
+      "resolution": "Preserve both branches' non-intersecting changes; verify semantic compatibility, imports and tests."
+    },
+    {
+      "path": "app/src/main/java/com/example/ui/screens/ClinicalRuleReviewDeskNative.kt",
+      "classification": "INTERSECTING_EDITS_MANUAL_RECONCILIATION",
+      "resolution": "Preserve main pharmacotherapy desk with sign-off gate AND feature FamilyCareProductIntakeNative and UnifiedProductReviewDeskNative. Audit role authorization and ordering."
+    },
+    {
+      "path": "app/src/main/java/com/example/ui/screens/CounselingReviewDeskNative.kt",
+      "classification": "INTERSECTING_EDITS_MANUAL_RECONCILIATION",
+      "resolution": "Retain product-specific draft reset and main UI controls; verify reset does not carry prior patient or product context."
+    },
+    {
+      "path": "app/src/main/java/com/example/ui/screens/ManoCareHomeScreen.kt",
+      "classification": "INTERSECTING_EDITS_MANUAL_RECONCILIATION",
+      "resolution": "Keep visible, accessible emergency guidance and contact 115; reconcile styling without removing entry point."
+    },
+    {
+      "path": "app/src/main/java/com/example/ui/screens/NutritionAdvisorScreen.kt",
+      "classification": "NO_INTERSECTING_EDITS_DETECTED_REVIEW_REQUIRED",
+      "resolution": "Preserve both branches' non-intersecting changes; verify semantic compatibility, imports and tests."
+    },
+    {
+      "path": "app/src/main/java/com/example/ui/screens/PharmacistAndChildScreens.kt",
+      "classification": "NO_INTERSECTING_EDITS_DETECTED_REVIEW_REQUIRED",
+      "resolution": "Preserve both branches' non-intersecting changes; verify semantic compatibility, imports and tests."
+    },
+    {
+      "path": "app/src/main/java/com/example/ui/screens/PharmacistStaffPanel.kt",
+      "classification": "INTERSECTING_EDITS_MANUAL_RECONCILIATION",
+      "resolution": "Preserve LabRangeWorksheetNative and invalidate attestation on edit while retaining main input fields; confirm clinical authorization and no stale attestation."
+    },
+    {
+      "path": "independent-backend/care/database.mjs",
+      "classification": "NO_INTERSECTING_EDITS_DETECTED_REVIEW_REQUIRED",
+      "resolution": "Preserve both branches' non-intersecting changes; verify semantic compatibility, imports and tests."
+    },
+    {
+      "path": "independent-backend/care/host.mjs",
+      "classification": "NO_INTERSECTING_EDITS_DETECTED_REVIEW_REQUIRED",
+      "resolution": "Preserve both branches' non-intersecting changes; verify semantic compatibility, imports and tests."
+    },
+    {
+      "path": "independent-backend/care/installation-audit.sql",
+      "classification": "NO_INTERSECTING_EDITS_DETECTED_REVIEW_REQUIRED",
+      "resolution": "Preserve both branches' non-intersecting changes; verify semantic compatibility, imports and tests."
+    },
+    {
+      "path": "independent-backend/care/records.mjs",
+      "classification": "NO_INTERSECTING_EDITS_DETECTED_REVIEW_REQUIRED",
+      "resolution": "Preserve both branches' non-intersecting changes; verify semantic compatibility, imports and tests."
+    },
+    {
+      "path": "package.json",
+      "classification": "NO_INTERSECTING_EDITS_DETECTED_REVIEW_REQUIRED",
+      "resolution": "Preserve both branches' non-intersecting changes; verify semantic compatibility, imports and tests."
+    },
+    {
+      "path": "src/components/AppShell.tsx",
+      "classification": "INTERSECTING_EDITS_MANUAL_RECONCILIATION",
+      "resolution": "Reconcile shared danger theme tokens with less intrusive emergency styling; preserve contrast, accessible name, tap target and emergency action."
+    },
+    {
+      "path": "src/components/ApprovedPackagePhoto.tsx",
+      "classification": "INTERSECTING_EDITS_MANUAL_RECONCILIATION",
+      "resolution": "Preserve exact photo-origin/approval distinctions, representative warning, reconstructed label restriction and identity-only fallback; integrate main theme tokens."
+    },
+    {
+      "path": "src/components/ClinicalRuleReviewDesk.tsx",
+      "classification": "INTERSECTING_EDITS_MANUAL_RECONCILIATION",
+      "resolution": "Retain PharmacotherapyKbDesk and FamilyCareProductIntake plus unified review; verify staff-only route and independent clinical approval boundaries."
+    },
+    {
+      "path": "src/components/CounselingReviewDesk.tsx",
+      "classification": "NO_INTERSECTING_EDITS_DETECTED_REVIEW_REQUIRED",
+      "resolution": "Preserve both branches' non-intersecting changes; verify semantic compatibility, imports and tests."
+    },
+    {
+      "path": "src/components/OnlineConsultationPanel.tsx",
+      "classification": "NO_INTERSECTING_EDITS_DETECTED_REVIEW_REQUIRED",
+      "resolution": "Preserve both branches' non-intersecting changes; verify semantic compatibility, imports and tests."
+    },
+    {
+      "path": "src/navigation/featureCatalog.ts",
+      "classification": "NO_INTERSECTING_EDITS_DETECTED_REVIEW_REQUIRED",
+      "resolution": "Preserve both branches' non-intersecting changes; verify semantic compatibility, imports and tests."
+    },
+    {
+      "path": "src/screens/HomeScreen.tsx",
+      "classification": "INTERSECTING_EDITS_MANUAL_RECONCILIATION",
+      "resolution": "Reconcile hero styling and emergency control; retain existing user-approved identity and all actions."
+    },
+    {
+      "path": "src/screens/IndependentAccount.tsx",
+      "classification": "INTERSECTING_EDITS_MANUAL_RECONCILIATION",
+      "resolution": "Retain main no-print privacy control plus feature revocation confirmation and retained-history explanation; verify access is denied after revocation."
+    },
+    {
+      "path": "src/screens/MyChildScreen.tsx",
+      "classification": "NO_INTERSECTING_EDITS_DETECTED_REVIEW_REQUIRED",
+      "resolution": "Preserve both branches' non-intersecting changes; verify semantic compatibility, imports and tests."
+    },
+    {
+      "path": "src/screens/NutritionAdvisorScreen.tsx",
+      "classification": "NO_INTERSECTING_EDITS_DETECTED_REVIEW_REQUIRED",
+      "resolution": "Preserve both branches' non-intersecting changes; verify semantic compatibility, imports and tests."
+    }
+  ],
+  "releaseGates": [
+    "Rehearse integration on isolated branch at pinned refs; no main change, force push or deploy.",
+    "Inspect new main-only pharmacotherapy data, pediatric lab logic, local backup/privacy, and database history/schema changes before acceptance.",
+    "Retain feature clinical non-executable flags, photo provenance and tenant authorization checks; review both new and existing endpoints.",
+    "Check actual SQL schema vs installation audit and new records queries; verify synthetic migration, RLS and tenant isolation.",
+    "Run full exact-candidate Web typecheck/lint/tests/build/browser and Android unit/APK/emulator/shared-asset checks, PostgreSQL integration and independent clinical review.",
+    "Do not mark ready, merge or release on this preflight alone."
+  ],
+  "result": "NO_GO",
+  "limitations": "No actual Git merge rehearsal or CI execution performed in this review. PR metadata base_sha differed from live main ref; compare uses exact live refs. This documentation commit changes feature HEAD, so rerun comparison before integration."
+}

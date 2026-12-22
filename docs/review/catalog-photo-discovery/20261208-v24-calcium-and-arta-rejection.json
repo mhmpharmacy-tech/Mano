@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_review_evidence_metadata_only",
+  "sourceArtifactId": 16183853490,
+  "sourceRunId": 48099202588,
+  "entries": [
+    {
+      "productKey": "family:arta-baby-synbiotic-30",
+      "decision": "owner_rejected_reference",
+      "rejectedReference": {
+        "file": "artabiotic-baby-30-0-0.webp",
+        "sha256": "8f889944a7826600a432fa550657c978e517287f9c1a63126ec45145dcf27988"
+      },
+      "relatedCandidateHeld": {
+        "file": "artabiotic-baby-30-0-1.webp",
+        "sha256": "8d0695361926c91f3b79c8bbc35545688ad409668df6c6594f7287512286700d",
+        "reason": "same alternate design; not owner-approved"
+      },
+      "sources": [
+        "https://daroozhi.com/product/behyan-teb-arta-artabiotic-baby-sachets/",
+        "https://ebneyamin.ir/Store/ساشه-پروبیوتیک-آرتا-بیوتیک-بی-بی-سین/"
+      ],
+      "holdReason": "Conflicting formulations; exact Iranian pack not yet matched.",
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:vitabiotics-osteocare",
+      "file": "osteocare-200-0-2.webp",
+      "sha256": "13a05845d02273bb42e786e5bc0ed853f5aa3246d36240e5949cc141db6d3926",
+      "source": "https://www.fereshtesafaei.com/product/vitabiotics-osteocare-syrup",
+      "observedOnSpecificPersianLabelPack": {
+        "basisMl": 10,
+        "calciumMg": 500,
+        "magnesiumMg": 150,
+        "zincMg": 6,
+        "vitaminD3IU": 400,
+        "packMl": 200
+      },
+      "holdReason": "Specific photographed pack only; newer or other market composition may differ.",
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:osteo-quinone-syrup",
+      "file": "osteoquinone-300-0-2.jpg",
+      "sha256": "3d8ec9e7cfe03d712fa12f51724c637c88d17fbc06ccf343daba73cc3412cd1c",
+      "source": "https://darunet.com/product/شربت-استئوکینون/",
+      "observedOnSpecificPersianLabelPack": {
+        "basisMl": 5,
+        "calciumMg": 125,
+        "vitaminD3IU": 200,
+        "vitaminK2Mcg": 22.5
+      },
+      "holdReason": "Label evidence for the photographed pack; no clinical approval or dose change.",
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ],
+  "privateCatalogMatched": 225,
+  "holdsReleased": 0,
+  "productionDisplayAllowed": false
+}

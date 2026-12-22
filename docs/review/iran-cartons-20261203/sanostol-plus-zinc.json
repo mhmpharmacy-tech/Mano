@@ -1,0 +1,132 @@
+{
+  "productKey": "base:sanostol-plus-zinc",
+  "sourceType": "photographed_carton",
+  "reviewDate": "2026-12-03",
+  "evidenceScope": "Transcription of the nutrient panel on the pictured presentation. Compound and nutrient amounts are separate printed quantities. No administration regimen or clinical authorization.",
+  "photosSha256": {
+    "front": "b430e5c30746362b9a9b33e7efb3d1245003bea9cd1c3ba817a3ecbc58f79ac6",
+    "compositionPanel": "7d16b12edd4be7d3b7e55727cdcebc6dcb83a91ba6ff3b9ad2fc7861e8b9ca17"
+  },
+  "nameOnCarton": "مولتی سانستول پلاس زینک",
+  "form": "oral syrup",
+  "pack": {
+    "value": 155,
+    "unit": "mL"
+  },
+  "countryOfManufacture": "Iran",
+  "authorizationHolder": "شرکت روژین فارمد",
+  "manufacturer": null,
+  "compositionBasis": {
+    "value": 5,
+    "unit": "mL"
+  },
+  "composition": [
+    {
+      "nutrient": "A",
+      "amount": 1000,
+      "unit": "IU",
+      "labelForm": {
+        "name": "retinyl palmitate",
+        "amount": 0.5,
+        "unit": "mg"
+      }
+    },
+    {
+      "nutrient": "C",
+      "amount": 50,
+      "unit": "mg",
+      "labelForm": {
+        "name": "ascorbic acid"
+      }
+    },
+    {
+      "nutrient": "E",
+      "amount": 1.5,
+      "unit": "IU",
+      "labelForm": {
+        "name": "alpha tocopheryl acetate",
+        "amount": 1.5,
+        "unit": "mg"
+      }
+    },
+    {
+      "nutrient": "D3",
+      "amount": 400,
+      "unit": "IU",
+      "labelForm": {
+        "name": "cholecalciferol",
+        "amount": 10,
+        "unit": "mcg"
+      }
+    },
+    {
+      "nutrient": "B1",
+      "amount": 0.8,
+      "unit": "mg",
+      "labelForm": {
+        "name": "thiamine hydrochloride",
+        "amount": 1,
+        "unit": "mg"
+      }
+    },
+    {
+      "nutrient": "B2",
+      "amount": 0.8,
+      "unit": "mg",
+      "labelForm": {
+        "name": "riboflavin sodium phosphate",
+        "amount": 1,
+        "unit": "mg"
+      }
+    },
+    {
+      "nutrient": "niacin",
+      "amount": 5,
+      "unit": "mg",
+      "labelForm": {
+        "name": "nicotinamide"
+      }
+    },
+    {
+      "nutrient": "B5",
+      "amount": 2,
+      "unit": "mg",
+      "labelForm": {
+        "name": "panthenol"
+      }
+    },
+    {
+      "nutrient": "B6",
+      "amount": 0.4,
+      "unit": "mg",
+      "labelForm": {
+        "name": "pyridoxine hydrochloride",
+        "amount": 0.5,
+        "unit": "mg"
+      }
+    },
+    {
+      "nutrient": "folic acid",
+      "amount": 150,
+      "unit": "mcg"
+    },
+    {
+      "nutrient": "B12",
+      "amount": 0.5,
+      "unit": "mcg",
+      "labelForm": {
+        "name": "cobalamin"
+      }
+    },
+    {
+      "nutrient": "zinc",
+      "amount": 5,
+      "unit": "mg",
+      "labelForm": {
+        "name": "zinc gluconate",
+        "amount": 35,
+        "unit": "mg"
+      }
+    }
+  ]
+}

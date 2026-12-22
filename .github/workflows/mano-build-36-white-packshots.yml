@@ -1,0 +1,211 @@
+name: MANO Build 36 White Packshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-and-whiten:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check Pillow==12.1.1
+      - name: Fetch 36 Iranian packshots and whiten backgrounds (#FFFFFF)
+        run: |
+          python - <<'PY'
+          import hashlib, io, json, re, urllib.parse, urllib.request
+          from collections import deque
+          from pathlib import Path
+          from PIL import Image
+          Image.MAX_IMAGE_PIXELS = 16_000_000
+
+          UNITS = [
+              # Batch 1: Specialty Formulas (4)
+              ("base:nan-al110", ["https://daroohome.com/c/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-6-%D9%85%D8%A7%D9%87-%D8%AA%D8%A7-1-%D8%B3%D8%A7%D9%84/"]),
+              # Batch 2: Drops & Suppositories (6)
+              ("family:clobiotic-sina-5", ["https://pillix.ir/medicine/med-31kb", "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%DA%86%D8%B4%D9%85%DB%8C-%DA%A9%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-chlobiotic-0-5-oph-drop/", "https://pillix.ir/medicine/med-b54k"]),
+              # Batch 3: Topicals (11)
+              ("family:hydrocortisone-irandarou-cream-15", ["https://pillix.ir/medicine/med-e6fp", "https://pillix.ir/medicine/med-nucc", "https://pillix.ir/medicine/med-kr8z"]),
+              ("family:betamethasone-aburaihan-cream-15", ["https://pillix.ir/medicine/med-ovcd", "https://pillix.ir/medicine/med-f760"]),
+              ("family:betazone-caspian-oint-15", ["https://pillix.ir/medicine/med-6b6o", "https://pillix.ir/medicine/med-yy4s"]),
+              ("family:triamcinolone-irandarou-oint-15", ["https://pillix.ir/medicine/med-hsfq", "https://pillix.ir/medicine/med-3ilw"]),
+              ("family:clotrimazole-tehranchemie-cream-15", ["https://pillix.ir/medicine/med-8s95", "https://pillix.ir/medicine/med-p6jp"]),
+              ("family:clotrimazole-pakdaru-sol-20", ["https://pillix.ir/medicine/med-do9i"]),
+              ("family:clotrimazole-betamethasone-caspian-15", ["https://pillix.ir/medicine/med-iikw"]),
+              ("family:ketoconazole-daroupakhsh-lotion-20", ["https://pillix.ir/medicine/med-3u5i"]),
+              # Batch 4: Respiratory (5)
+              ("family:salbutamol-ghazi-neb-2p5", ["https://pillix.ir/medicine/med-zj13", "https://pillix.ir/medicine/med-tzcb"]),
+              ("family:combiprasal-pars-neb-2p5", ["https://pillix.ir/medicine/med-xuit"]),
+              # Batch 5: Oral Medicines (10)
+              ("family:ondansetron-exir", ["https://pillix.ir/medicine/med-1qy5", "https://pillix.ir/medicine/med-0mij", "https://pillix.ir/medicine/med-ur14"]),
+              ("family:albendazole-cipla-400", ["https://pillix.ir/medicine/med-vc0m", "https://pillix.ir/medicine/med-giof", "https://pillix.ir/medicine/med-r30p"]),
+              ("family:oseltamivir-mahhakim-60", ["https://pillix.ir/medicine/med-yo77"]),
+              ("family:stadin-d-raha-200", ["https://pillix.ir/medicine/med-sf57"]),
+          ]
+
+          HEADERS = {
+              "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+              "Accept-Language": "fa-IR,fa;q=0.9,en;q=0.8",
+          }
+
+          def fetch_bytes(url: str, timeout: int = 20) -> bytes:
+              req = urllib.request.Request(url, headers=HEADERS)
+              with urllib.request.urlopen(req, timeout=timeout) as resp:
+                  raw = resp.read(5_000_001)
+                  if len(raw) > 5_000_000:
+                      raise ValueError('response too large')
+                  return raw
+
+          def extract_image_urls(html: str, base_url: str) -> list[str]:
+              candidates = []
+              patterns = [
+                  r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+                  r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+                  r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
+                  r'"image"\s*:\s*"(https?://[^"]+\.(?:webp|png|jpe?g)[^"]*)"',
+                  r'<img[^>]+src=["\']([^"\']+\.(?:webp|png|jpe?g)(?:\?[^"\']*)?)["\']',
+              ]
+              for pat in patterns:
+                  for m in re.findall(pat, html, flags=re.IGNORECASE):
+                      u = urllib.parse.urljoin(base_url, m.replace("\\/", "/"))
+                      low = u.lower()
+                      if any(skip in low for skip in ("logo", "icon", "avatar", "banner", "placeholder", "favicon", ".svg", "molecule.jpg", "no-images", "no-image", "noimage", "default-image", "no_image")):
+                          continue
+                      if u not in candidates:
+                          candidates.append(u)
+              return candidates
+
+          def whiten_to_webp(raw: bytes, tolerance: int = 28, pad_ratio: float = 0.06) -> tuple[bytes, tuple[int, int]]:
+              with Image.open(io.BytesIO(raw)) as im:
+                  im.load()
+                  rgba = im.convert("RGBA")
+              white_bg = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+              rgb = Image.alpha_composite(white_bg, rgba).convert("RGB")
+              w, h = rgb.size
+              px = rgb.load()
+
+              border = [px[x, 0] for x in range(w)] + [px[x, h - 1] for x in range(w)] + [px[0, y] for y in range(h)] + [px[w - 1, y] for y in range(h)]
+              mid = len(border) // 2
+              ref_r = sorted(c[0] for c in border)[mid]
+              ref_g = sorted(c[1] for c in border)[mid]
+              ref_b = sorted(c[2] for c in border)[mid]
+
+              if min(ref_r, ref_g, ref_b) >= 175 and (max(ref_r, ref_g, ref_b) - min(ref_r, ref_g, ref_b)) <= 35:
+                  visited = bytearray(w * h)
+                  q = deque()
+                  def close(r, g, b):
+                      return abs(r - ref_r) <= tolerance and abs(g - ref_g) <= tolerance and abs(b - ref_b) <= tolerance and (max(r, g, b) - min(r, g, b)) <= 35
+                  for x in range(w):
+                      for y in (0, h - 1):
+                          idx = y * w + x
+                          if not visited[idx] and close(*px[x, y]):
+                              visited[idx] = 1; q.append((x, y))
+                  for y in range(h):
+                      for x in (0, w - 1):
+                          idx = y * w + x
+                          if not visited[idx] and close(*px[x, y]):
+                              visited[idx] = 1; q.append((x, y))
+                  while q:
+                      cx, cy = q.popleft()
+                      px[cx, cy] = (255, 255, 255)
+                      for nx, ny in ((cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)):
+                          if 0 <= nx < w and 0 <= ny < h:
+                              nidx = ny * w + nx
+                              if not visited[nidx] and close(*px[nx, ny]):
+                                  visited[nidx] = 1; q.append((nx, ny))
+
+              min_x, min_y, max_x, max_y = w, h, -1, -1
+              for y in range(h):
+                  for x in range(w):
+                      r, g, b = px[x, y]
+                      if r < 248 or g < 248 or b < 248:
+                          if x < min_x: min_x = x
+                          if y < min_y: min_y = y
+                          if x > max_x: max_x = x
+                          if y > max_y: max_y = y
+
+              if max_x >= min_x and max_y >= min_y:
+                  cropped = rgb.crop((min_x, min_y, max_x + 1, max_y + 1))
+                  cw, ch = cropped.size
+                  pad = max(16, int(max(cw, ch) * pad_ratio))
+                  side = max(cw, ch) + 2 * pad
+                  canvas = Image.new("RGB", (side, side), (255, 255, 255))
+                  canvas.paste(cropped, ((side - cw) // 2, (side - ch) // 2))
+                  final_img = canvas
+              else:
+                  final_img = rgb
+
+              out = io.BytesIO()
+              final_img.save(out, format="WEBP", lossless=True, method=4)
+              return out.getvalue(), final_img.size
+
+          out_white = Path("mano-36-output/white")
+          out_raw = Path("mano-36-output/raw")
+          out_white.mkdir(parents=True, exist_ok=True)
+          out_raw.mkdir(parents=True, exist_ok=True)
+
+          report = {"ok": [], "failed": [], "status": "unreviewed_candidates_only"}
+          seen_raw_hashes = set()
+
+          for key, urls in UNITS:
+              slug = key.replace(":", "--")
+              saved = False
+              errors = []
+              for page_url in urls:
+                  try:
+                      html = fetch_bytes(page_url).decode("utf-8", errors="ignore")
+                      img_urls = extract_image_urls(html, page_url)
+                      for img_url in img_urls[:5]:
+                          try:
+                              raw = fetch_bytes(img_url)
+                              with Image.open(io.BytesIO(raw)) as test_im:
+                                  if min(test_im.size) < 150 or test_im.width * test_im.height > 16_000_000 or getattr(test_im, 'n_frames', 1) != 1:
+                                      continue
+                                  ext = (test_im.format or "jpg").lower()
+                              raw_hash = hashlib.sha256(raw).hexdigest()
+                              if raw_hash in seen_raw_hashes:
+                                  continue
+                              webp_bytes, (w, h) = whiten_to_webp(raw)
+                              seen_raw_hashes.add(raw_hash)
+                              (out_raw / f"{slug}.{ext}").write_bytes(raw)
+                              (out_white / f"{slug}.webp").write_bytes(webp_bytes)
+                              report["ok"].append({
+                                  "visualApproved": False,
+                                  "clinicalApproved": False,
+                                  "originalSha256": raw_hash,
+                                  "productKey": key,
+                                  "file": f"white/{slug}.webp",
+                                  "sha256": hashlib.sha256(webp_bytes).hexdigest(),
+                                  "width": w,
+                                  "height": h,
+                                  "sourcePage": page_url,
+                                  "sourceImage": img_url,
+                              })
+                              print(f"[CANDIDATE] {key} <- {img_url} ({w}x{h})")
+                              saved = True
+                              break
+                          except Exception as e:
+                              errors.append(f"{img_url}: {e}")
+                      if saved:
+                          break
+                  except Exception as e:
+                      errors.append(f"{page_url}: {e}")
+              if not saved:
+                  print(f"[FAIL] {key}: {errors[:2]}")
+                  report["failed"].append({"productKey": key, "errors": errors[:3]})
+
+          (Path("mano-36-output/report.json")).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+          print(f"\nDone: {len(report['ok'])}/{len(UNITS)} candidate downloads (not approved), {len(report['failed'])} failed.")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mano-36-white-packshots
+          path: mano-36-output/
+          retention-days: 7

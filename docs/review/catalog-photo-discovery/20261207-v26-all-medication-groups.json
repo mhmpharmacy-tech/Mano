@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_recovery_all_unresolved_medication_groups",
+  "baseline": "V25",
+  "expectedCatalogRecords": 251,
+  "expectedGroups": 96,
+  "keep": [
+    "family:chymublock-kimazi-10",
+    "family:chymublock-kimazi-5",
+    "family:acetaminophen-pharmachemi-rectal-325",
+    "family:ketoconazole-behvazan-shampoo-100",
+    "family:momenix-jaber-nasal-15",
+    "family:saline-ani-spray-09",
+    "family:stadex-raha-200",
+    "family:stadin-dc-raha-200",
+    "family:tacril-tehranchemie-003-30",
+    "family:tacril-tehranchemie-01-30",
+    "family:zinc-irandarou-oint-30",
+    "family:afirocin-oint-15",
+    "family:cefixime-tehranchemie",
+    "family:cetirizine-amin",
+    "family:dezokid-alhavi-120",
+    "family:hydrocortisone-jaber-oint-15",
+    "family:lactulose-exir",
+    "family:nystat-jaber",
+    "family:saline-ani-spray-065"
+  ],
+  "hold": [
+    "family:acetaminophen-pharmachemi-rectal-125",
+    "family:adwikid-alhavi",
+    "family:fexofenadine-shayegan-120",
+    "family:ibuprofen-kharazmi-40",
+    "family:ketotifen-alborz",
+    "family:tylofen-exir"
+  ],
+  "explicitSources": [
+    {
+      "key": "family:loterix-kimazi-4-gran",
+      "page": "https://kimiakalarazi.com/en/loterix-oral-granules-4-mg/",
+      "url": "https://kimiakalarazi.com/en/wp-content/uploads/2021/06/loterix.jpg",
+      "brand": "Loterix Kimia Kala Razi",
+      "scope": "catalog_member"
+    },
+    {
+      "key": "family:metronidazole-emad",
+      "page": "https://www.dppharma.com/products/detail/metronidazole-bottle-120ml/",
+      "url": "https://www.dppharma.com/content/uploads/images/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%2F%D8%B6%D8%AF%20%D8%B9%D9%81%D9%88%D9%86%D8%AA%20%D9%88%20%D8%A7%D9%86%DA%AF%D9%84%2FMetronidazole%20Oral%20Sus%20copy.png",
+      "brand": "Darou Pakhsh",
+      "scope": "unlisted_group_member_hold"
+    },
+    {
+      "key": "family:afamox-afachemi",
+      "page": "https://daroomaroo.com/product/سوسپانسیون-آفاموکس-250میلی-گرم-5-میلی-لیتر/",
+      "brand": "Afamox",
+      "scope": "catalog_member"
+    },
+    {
+      "key": "family:amorax-dana-125",
+      "page": "https://daroomaroo.com/product/سوسپانسیون-آموکسی-سیلین-آفا-شیمی-125میلی/",
+      "brand": "Afa Chemie",
+      "scope": "unlisted_group_member_hold"
+    },
+    {
+      "key": "family:faramox-bd-200",
+      "page": "https://daroomaroo.com/product/سوسپانسیون-آفاموکس-200میلی-گرم-5-میلی-لیتر/",
+      "brand": "Afamox",
+      "scope": "unlisted_group_member_hold"
+    },
+    {
+      "key": "family:actolukast-5-chew",
+      "page": "https://daroomaroo.com/product/قرص-جویدنی-اکتولوکاست-5-میلی-گرم-actolukast-5mg/",
+      "brand": "Actolukast",
+      "scope": "catalog_member"
+    },
+    {
+      "key": "family:stadin-g-raha-200",
+      "page": "https://daroomaroo.com/product/شربت-ستادین-جی-200-میلی-لیتر-cetadin-g-200-ml-syrup/",
+      "brand": "Cetadin G",
+      "scope": "catalog_member"
+    }
+  ],
+  "policy": "One representative per exact active, form and strength. No automatic import, no synthetic photos, no generic icons, unlisted brands remain held."
+}

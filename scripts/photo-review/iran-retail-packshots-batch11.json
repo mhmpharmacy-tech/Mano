@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "mode": "download_originals_for_internal_review_only",
+  "sources": [
+    {
+      "id": "sam-health-front",
+      "productKeys": [
+        "family:sam-health-colostrum-lysine-30"
+      ],
+      "url": "https://darunex.com/wp-content/uploads/2024/12/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B3%D8%A7%D9%85-%D9%87%D9%84%D8%AB-150x148.jpg",
+      "page": "https://darunex.com/product/sachet-sam-hales-barsam-farmed/",
+      "observed": "Blue SamHealth carton, illustrated children; exact flavor and weight not legible."
+    },
+    {
+      "id": "sam-health-side",
+      "productKeys": [
+        "family:sam-health-colostrum-lysine-30"
+      ],
+      "url": "https://darunex.com/wp-content/uploads/2024/12/%D8%AE%D8%B1%DB%8C%D8%AF-%D8%B3%D8%A7%D8%B4%D9%87-%D8%B3%D8%A7%D9%85-%D9%87%D9%84%D8%AB-150x133.jpg",
+      "page": "https://darunex.com/product/sachet-sam-hales-barsam-farmed/",
+      "observed": "Blue side panel; text too small for quantitative claims."
+    },
+    {
+      "id": "sam-health-back",
+      "productKeys": [
+        "family:sam-health-colostrum-lysine-30"
+      ],
+      "url": "https://darunex.com/wp-content/uploads/2024/12/%D8%AA%D8%B1%DA%A9%DB%8C%D8%A8%D8%A7%D8%AA-%D8%B3%D8%A7%D8%B4%D9%87-%D8%B3%D8%A7%D9%85-%D9%87%D9%84%D8%AB-150x136.jpg",
+      "page": "https://darunex.com/product/sachet-sam-hales-barsam-farmed/",
+      "observed": "Blue back panel; quantitative ingredient text unreadable."
+    },
+    {
+      "id": "thymex-standard-bottle",
+      "productKeys": [
+        "family:thymex-irandarouk"
+      ],
+      "url": "https://asamdaroo.com/wp-content/uploads/2024/06/Iran-Darouk-Thymex-120-ml-150x150.jpg",
+      "page": "https://asamdaroo.com/product/iran-darouk-thymex-140-ml/",
+      "observed": "Dark bottle white cap and blue/white label, ordinary Thymex. Filename 120 mL; listing 140 mL."
+    },
+    {
+      "id": "thymex-standard-carton",
+      "productKeys": [
+        "family:thymex-irandarouk"
+      ],
+      "url": "https://asamdaroo.com/wp-content/uploads/2024/06/Iran-Darouk-Thymex-120-ml-1-150x150.jpg",
+      "page": "https://asamdaroo.com/product/iran-darouk-thymex-140-ml/",
+      "observed": "White/blue carton, dark bottle, thyme illustration. Volume and sugar status not verified from image."
+    }
+  ],
+  "scope": "Visually inspected thumbnail references only. Sam Health retailer pages disagree 2 g vs approximately 10 g per sachet. Thymex filename 120 mL conflicts with listing 140 mL. Do not invent text or activate current-pack identity.",
+  "additionalSources": [
+    "https://ebneyamin.ir/Store/sam-health-colostrum-lysine-chocolate-sachets-30-count/",
+    "https://www.medicib.com/product/717/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-140-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C"
+  ]
+}

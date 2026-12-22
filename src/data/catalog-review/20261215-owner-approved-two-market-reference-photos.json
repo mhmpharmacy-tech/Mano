@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "scope": "Three explicitly pinned front-package recognition photographs; unresolved clinical identity conflicts remain active",
+  "publicationAuthorizedOn": "2026-12-15",
+  "publicationAuthorizedBy": "owner",
+  "sourceArchive": "V133",
+  "thirdPartyPhotographImported": true,
+  "independentThirdPartyRightsVerified": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "base:osteo-quinone-syrup",
+      "sha256": "95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660",
+      "gitBlob": "680ed1b424a2ddea8c57a2d3cab8ded5f521128a",
+      "extension": "webp",
+      "bytes": 25886,
+      "pack": "300 mL",
+      "sourcePage": "https://darunet.com/product/استئوکینون/",
+      "corroboration": "https://asamdaroo.com/product/holistica-osteo-quinone-syrup-300-ml/",
+      "priorEvidence": "docs/review/catalog-photo-discovery/20261208-v24-calcium-and-arta-rejection.json",
+      "limitation": "Original front photograph identifies Osteo Quinone liquid 300 mL, caramel vanilla. Product reference only: serving basis and composition conflict remains; no confirmed same formulation, dose, label or clinical approval.",
+      "name": "شربت استئوکینون آرین سلامت سینا",
+      "category": "supplement",
+      "file": "95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660.webp",
+      "visualKind": "photographic_reference",
+      "ownerVisualApproved": true,
+      "identityConflictReferenceOnly": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "base:sanostol-omega3",
+      "sha256": "da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812",
+      "gitBlob": "0b0e9bf309fe9633128c4802119dd7bb078d7c2c",
+      "extension": "jpg",
+      "bytes": 102930,
+      "pack": "155 mL",
+      "sourcePage": "https://darunet.com/product/شربت-سانستول-امگا-3-روژین-فارمد/",
+      "corroboration": "https://daroohome.com/p/شربت-امگا-3-سانستول-155-میلی-لیتر/",
+      "priorEvidence": "docs/review/catalog-photo-discovery/20261208-v22-sanostol-label-evidence.json",
+      "limitation": "Original front photograph identifies Sanostol Omega-3 syrup with orange flavor; 155 mL market sources. Prior separately photographed label evidence is not this photograph and cannot establish same formulation, strength, dose, label or clinical approval.",
+      "name": "شربت سانستول امگا ۳",
+      "category": "supplement",
+      "file": "da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812.jpg",
+      "visualKind": "photographic_reference",
+      "ownerVisualApproved": true,
+      "identityConflictReferenceOnly": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "base:eurhovital-omega3-zinc-kids",
+      "sha256": "53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac",
+      "gitBlob": "dbd921dee3440332b3f31cc74a3f4bfb8ceef065",
+      "extension": "webp",
+      "bytes": 29024,
+      "pack": "200 mL",
+      "sourcePage": "https://hakimanteb.com/products/بهبود-عملکرد-شناختی/",
+      "corroboration": "https://darunex.com/product/omega-3-plus-zinc-kids-syrup/",
+      "priorEvidence": "docs/review/packshots/20261215-v133-five-owner-approved-originals/manifest.json",
+      "limitation": "Original owner-approved V133 photograph visibly identifies EuRho Vital Omega-3 plus Zink Kids, 200 mL. Orange versus lemon flavor and quantitative formulation are unresolved. Exact photo only, not a verified label, formula, dose, or interchangeability. Owner attested retail-photo redistribution permission; independent documentation not inspected.",
+      "name": "شربت امگا ۳ پلاس زینک کیدز یوروویتال",
+      "category": "supplement",
+      "file": "53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac.webp",
+      "visualKind": "photographic_reference",
+      "ownerVisualApproved": true,
+      "identityConflictReferenceOnly": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    }
+  ],
+  "heldProductKeys": [
+    "base:eurhovital-ferrokids",
+    "base:eurhovital-kinder-multivitamin",
+    "base:intrapharm-fefol-kids",
+    "base:sanostol-plus-iron"
+  ],
+  "ownerRightsAttestation": {
+    "date": "2026-12-15",
+    "statement": "مجوز مستقل عکس‌های فروشگاهی هم داریم",
+    "independentDocumentationInspected": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "productKey": "base:arsham-baby-sleep",
+  "historicalNoticeDate": "2025-09-17",
+  "market": "IR",
+  "lot": "248503",
+  "manufacturerReported": "Arsham Darou Arya",
+  "reason": "Reported ethanol percentage nonconformity",
+  "sources": [
+    "https://www.pezeshkanoghanoon.ir/040626103141844/%DB%B2-%D9%81%D8%B1%D8%A2%D9%88%D8%B1%D8%AF%D9%87-%D8%BA%DB%8C%D8%B1%D9%85%D8%AC%D8%A7%D8%B2-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C-%D8%AC%D9%85%D8%B9-%D8%A2%D9%88%D8%B1%DB%8C-%D9%85%DB%8C-%D8%B4%D9%88%D9%86%D8%AF",
+    "https://purson.ir/fa/content/1046391/%D9%81%D8%B1%D8%A7%D8%AE%D9%88%D8%A7%D9%86-%D9%81%D9%88%D8%B1%DB%8C-%D8%B3%D8%A7%D8%B2%D9%85%D8%A7%D9%86-%D8%BA%D8%B0%D8%A7-%D9%88-%D8%AF%D8%A7%D8%B1%D9%88-%D8%AC%D9%85%D8%B9-%D8%A2%D9%88%D8%B1%DB%8C-%D8%AF%D9%88"
+  ],
+  "evidenceLevel": "two secondary reports quoting Iranian FDA, not independent laboratory verification",
+  "currentStatus": "unknown",
+  "policy": "Lot-specific historical review only; confirm current official notice before supply. No claim of whole-brand recall, clearance, clinical approval, or recommendation for pediatric sleep.",
+  "photoDisposition": "hold; do not promote held product image"
+}

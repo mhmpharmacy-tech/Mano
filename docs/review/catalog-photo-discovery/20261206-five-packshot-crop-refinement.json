@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_crop_review_not_approval",
+  "date": "2026-12-06",
+  "archive": {
+    "filename": "MANO-239-crop-refinement-review.zip",
+    "sha256": "18a447558d1b41f8719908f7eea15f432702b22418843f4c97b9795df2f86c2f",
+    "imageCount": 239,
+    "imageBytes": 8145838
+  },
+  "checks": {
+    "validatedImages": 239,
+    "uniqueImageHashes": 239,
+    "staticWebP": 239
+  },
+  "entries": [
+    {
+      "productKey": "base:nan-optipro-1",
+      "beforeSha256": "b91962136e14caee148e59179acf3c12a5a01d91006e7d43a62df37eaa0fd5b9",
+      "afterSha256": "68fb62f06f8cc26a7a4837a9bc390b5a8a975440edf125e3aeec0f17f1451ae1",
+      "crop": [
+        152,
+        159,
+        834,
+        841
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:cerelac-wheat-milk",
+      "beforeSha256": "fa74fd1dcb648e069a465f586bd75e9f0b80ddf8b44d48b2a80432d640d255d3",
+      "afterSha256": "b68b9f3b005feb21729101cdf63ba3a5ac18bbcce1a71318d5365c2446f82f67",
+      "crop": [
+        133,
+        133,
+        588,
+        588
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:farabiotic-sabular-sachet-10",
+      "beforeSha256": "a4865de22e551833f60e69b507667c4f9e5aa82ea09a35aed243b1e1bc173aaf",
+      "afterSha256": "06d6e5963a18db8dcb93c8c8ced3d6579625a5906d596ada3583ba2d77930514",
+      "crop": [
+        109,
+        116,
+        608,
+        615
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:pediabest-arginine",
+      "beforeSha256": "b467df0288d522659296c001b9ab5cca169f9b0a97242ce01e0124e2e5d97a66",
+      "afterSha256": "0a398d1d252e3e081d6a0c04c565fa88c4bc44c93e09d9d93f90f26c3c882704",
+      "crop": [
+        128,
+        127,
+        833,
+        832
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:vitane-immusense-30",
+      "beforeSha256": "a5de28ea922682538bfc7eab0e1bf7ddc0b4d875baa8b7c68a1e5284b84eeec0",
+      "afterSha256": "a9ba3abc42e08a5416d7783e33cc8199f8bd084874bbe08b4ef616d5c0f44864",
+      "crop": [
+        107,
+        106,
+        493,
+        492
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ],
+  "limitations": "External private review archive only; no runtime binary import, no clinical or reuse approval. Crops remove white margins only and use lossless re-encoding; no new products or synthetic label changes. Remaining watermark/identity issues and missing image units still open."
+}

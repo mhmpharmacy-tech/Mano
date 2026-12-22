@@ -1,0 +1,28 @@
+name: MANO V12 nutrition and hygiene source acquisition
+on:
+  pull_request:
+    paths:
+      - 'docs/review/catalog-photo-discovery/20261207-v12-nutrition-hygiene-sources.json'
+      - 'scripts/photo-review/acquire-v12-nutrition-hygiene-sources.py'
+      - '.github/workflows/mano-v12-nutrition-hygiene-sources.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: python scripts/photo-review/acquire-v12-nutrition-hygiene-sources.py "$RUNNER_TEMP/v12-nutrition"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v12-nutrition-unverified
+          path: ${{ runner.temp }}/v12-nutrition/
+          retention-days: 7
+          if-no-files-found: error

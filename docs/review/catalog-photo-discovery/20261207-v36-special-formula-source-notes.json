@@ -1,0 +1,38 @@
+{
+  "stage": "V36",
+  "status": "source_discovery_only",
+  "rows": [
+    {
+      "key": "family:aptamil-fms",
+      "sources": [
+        "https://daroomaroo.com/product/milk-aptamil-fms-200g-powder/",
+        "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/"
+      ],
+      "note": "200 g product listing describes human milk fortifier, not complete infant formula. Exact Iranian pack requires visual confirmation; do not merge with PDF or Pre."
+    },
+    {
+      "key": "family:nan-expertpro-lf",
+      "sources": [
+        "https://daroomaroo.com/product/شیر-خشک-نان-اکسپرت-پرو-ال-اف-فاقد-لاکتو/"
+      ],
+      "note": "Exact name source; manufacturer legacy NAN LF page not proof of Expertpro packaging or equivalence to AL110."
+    },
+    {
+      "key": "base:biogaia-drops",
+      "sources": [
+        "https://nidomarket.com/product/biogaia-protectis-drops/"
+      ],
+      "note": "Candidate retail reference only; confirm 5 mL, without added vitamin D, exact marketed package."
+    },
+    {
+      "key": "family:alfamino-400-recall-review",
+      "sources": [
+        "https://www.pezeshkanoghanoon.ir/041101143043223/توقف-فروش-و-جمع-آوری-فوری-شیرخشک-آلفامینو-با-دستور-وزارت-بهداشت"
+      ],
+      "note": "Reported lot-specific recall; retain existing recall review hold. Verify official notice and exact affected lot before any release, not a blanket claim about all lots."
+    }
+  ],
+  "photoApproved": false,
+  "clinicalApproved": false,
+  "runtimeImported": false
+}

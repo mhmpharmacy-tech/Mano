@@ -1,0 +1,56 @@
+name: MANO owner packshot candidate retrieval
+on:
+  push:
+    branches: [review/owner-final-packshots-nan-lf-20261215]
+permissions:
+  contents: read
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import urllib.request,urllib.parse,hashlib,io,base64,json,concurrent.futures
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          pages=json.loads("[[\"bb\",\"https://rx1.ir/product/پماد-ب-ب-کلد-گل-دارو/\"],[\"corti\",\"https://ebneyamin.ir/Store/cortimould-iran-najo-30g/\"],[\"beta\",\"https://daroomaroo.com/product/پماد-بتامتازون-بهوزان-0-1-betamethasone-behvazan-0-1-oint/\"],[\"keto\",\"https://pillix.ir/medicine/med-n2rg\"],[\"combi\",\"https://daroomaroo.com/product/نبولایز-کامبی-پراسال-0-5-2-5-میلی-گرم-combiprsal-0-5-2-5mg-nebulisation/\"],[\"alenda\",\"https://daroomaroo.com/product/قرص-جویدنی-آلندا-400-میلی-گرم-alenda-400-mg-chewable-tablet/\"],[\"clot\",\"https://daroomaroo.com/product/کرم-موضعی-کلوتریمازول-بهوزان-1-clotrimazole-behvazan-1-top-cream/\"],[\"hydro\",\"https://pillix.ir/medicine/med-kr8z\"],[\"nan\",\"https://www.nestle.ir/fa/brands/nan-lf\"]]")
+          def get(url):
+              url=urllib.parse.quote(url,safe=":/?&=%#")
+              with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=15) as r: return r.read(6000001)
+          def work(row):
+              key,page=row
+              try:
+                  soup=BeautifulSoup(get(page),"html.parser")
+                  urls=[]
+                  for x in soup.select('meta[property="og:image"],meta[name="twitter:image"],.woocommerce-product-gallery img,.product-gallery img'):
+                      u=x.get("content") or x.get("data-src") or x.get("src")
+                      if u: urls.append(urllib.parse.urljoin(page,u))
+                  for x in soup.find_all("img"):
+                      alt=(x.get("alt") or "").lower()
+                      if any(t in alt for t in ["کتوکونازول","بتامتازون","ب ب کلد","کورتی مولد","آلندا","کامبی پراسال","کلوتریمازول","درمید","نان ال اف","lactose free"]):
+                          u=x.get("data-src") or x.get("src")
+                          if u: urls.append(urllib.parse.urljoin(page,u))
+                  results=[]
+                  for u in list(dict.fromkeys(urls))[:3]:
+                      try:
+                          raw=get(u); im=Image.open(io.BytesIO(raw)); im.load()
+                          if min(im.size)<130: continue
+                          canvas=Image.new("RGBA",im.size,"white");canvas.alpha_composite(im.convert("RGBA"))
+                          im=canvas.convert("RGB");im.thumbnail((600,600));buf=io.BytesIO();im.save(buf,"WEBP",quality=83);data=buf.getvalue()
+                          h=hashlib.sha256(data).hexdigest();meta=dict(key=key,url=u,page=page,sha256=h,originalSha256=hashlib.sha256(raw).hexdigest(),width=im.width,height=im.height,gitBlob=hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest())
+                          results.append((meta,base64.b64encode(data).decode()))
+                      except Exception: pass
+                  return key,results
+              except Exception as e: return key,[str(e)]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              for key,results in pool.map(work,pages):
+                  for n,item in enumerate(results):
+                      if isinstance(item,str): print("ERROR",key,item); continue
+                      meta,enc=item; meta["id"]=key+str(n); print("MANO_META "+json.dumps(meta))
+                      for j in range(0,len(enc),760): print("MANO_BYTES",meta["id"],j//760,enc[j:j+760])
+          PY

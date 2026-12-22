@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "scope": "Package recognition aid only; selected original archive bytes, artwork origin and full label not independently verified",
+  "publicationAuthorizedOn": "2026-12-15",
+  "publicationAuthorizedBy": "owner",
+  "independentThirdPartyRightsVerified": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "family:salbutamol-jaber-mdi-200",
+      "name": "سالبوتامول جابر — سالبوتامول (به صورت سولفات) اسپری استنشاقی با دوز اندازه‌گیری‌شده 100 µg/dose، 200 دوز",
+      "category": "medicine",
+      "sha256": "e04ef904a17a461b2e036979fde28005f22688ba17027e27f2cb448cdb9702d4",
+      "gitBlob": "8025b75dd49355b554b35c1ee12598798a290e03",
+      "bytes": 450581,
+      "file": "e04ef904a17a461b2e036979fde28005f22688ba17027e27f2cb448cdb9702d4.png",
+      "visualKind": "package_reference",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "sourcePage": "https://pillix.ir/medicine/med-g131",
+      "corroboration": [
+        "https://pillix.ir/medicine/med-hrf3",
+        "https://www.daroosazi.com/drugs/salbutamol/"
+      ],
+      "archiveManifest": "docs/review/packshots/20261215-owner-selected-ten/manifest.json",
+      "limitation": "Owner-selected archived package recognition reference; product name, strength and dose count corroborated by Iranian market listings. Artwork provenance and full physical label not independently verified."
+    }
+  ]
+}

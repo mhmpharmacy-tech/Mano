@@ -1,0 +1,39 @@
+{
+  "stage": "V40",
+  "referenceArtifact": 16054748568,
+  "generationId": "d6e1734d-0a90-4323-a2ee-6969136af52d",
+  "rows": [
+    {
+      "key": "family:biomil-lf-400",
+      "sha256": "90f262f3901ddcb16f6ca01f74faa07e3d19a50b6f45d9de2b82f1469663e10f",
+      "origin": "AI_reconstruction",
+      "state": "hold_reference_mismatch",
+      "reason": "Colors and layout diverge from original, weight and exact label not verified.",
+      "photoApproved": false,
+      "runtimeImported": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:cerelac-wheat-date-pieces",
+      "sha256": "32432836b7124761b03d1a2be853bcac44e8a01ce1fd332d412a802e01017ef5",
+      "origin": "AI_reconstruction",
+      "state": "hold_reference_mismatch",
+      "reason": "Label layout and illustrations differ; age and weight not verified.",
+      "photoApproved": false,
+      "runtimeImported": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:cerelac-wheat-milk",
+      "sha256": "798465ddeca33e86d14daa28bd76e5021f8f6997528017a1a1e7e6f147cf2f8a",
+      "origin": "AI_reconstruction",
+      "state": "hold_reference_mismatch",
+      "reason": "Packaging graphics and language differ; exact Iranian variant unresolved.",
+      "photoApproved": false,
+      "runtimeImported": false,
+      "clinicalApproved": false
+    }
+  ],
+  "policy": "Reconstructed product visuals must remain separately identified in provenance. No inference of strength, weight, age, or composition; require exact observed pack and independent verification. Never substitute generated image for an actual verified photograph. No changes to original reference library.",
+  "approved": 0
+}

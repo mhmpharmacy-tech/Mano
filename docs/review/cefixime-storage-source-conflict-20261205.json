@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "scope": "Cefixime oral suspension storage evidence and source conflict",
+  "existingReview": "docs/review/oral-preparation-coverage-20261205.json",
+  "findings": [
+    {
+      "type": "foreign_regulatory_comparator",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec",
+      "market": "United States",
+      "section": "2.4",
+      "reportedStrengthsMgPer5Ml": [
+        100,
+        200
+      ],
+      "reportedAfterPreparation": {
+        "roomTemperatureDays": 14,
+        "refrigeratedDays": 14
+      },
+      "applicability": "Only the labeled US presentations; not Iranian SKU validation."
+    },
+    {
+      "type": "existing_provisional_evidence",
+      "productKey": "family:loprax-exir",
+      "sources": [
+        "https://mozdocs.kiev.ua/likiview.php?id=46470",
+        "https://darunet.com/drugs/%D9%82%D8%B1%D8%B5-%D9%84%D9%88%D9%BE%D8%B1%D8%A7%DA%A9%D8%B3/"
+      ],
+      "reportedAfterPreparation": {
+        "roomTemperatureDays": 7,
+        "refrigeratedDays": 14
+      },
+      "note": "Already documented in main catalog-storage-brand-review.json; do not duplicate or replace with US comparator."
+    },
+    {
+      "type": "identity_conflict",
+      "productKey": "family:cefixigen-behestan",
+      "sources": [
+        "https://pillix.ir/medicine/med-wxp4",
+        "https://www.daroosazi.com/drugs/cefixime/"
+      ],
+      "reportedHolder": "بهستان فارمد",
+      "otherDirectoryCompany": "داروسازی ژنیان فارمد",
+      "manufacturer": null,
+      "note": "Registry mirror leaves manufacturer, country and authorization date blank; secondary directory company attribution does not establish manufacturing role."
+    },
+    {
+      "type": "identity_only",
+      "brand": "Afaxim",
+      "sources": [
+        "https://pillix.ir/medicine/med-5auk",
+        "https://pillix.ir/medicine/med-etsb"
+      ],
+      "reportedVolumesMl": [
+        50,
+        100
+      ],
+      "reportedManufacturer": "آفا شیمی",
+      "reportedAuthorizationHolder": "آفا شیمی",
+      "reportedLicenseExpiryPersian": "1404/01/21",
+      "note": "Neither record provides SKU-specific preparation/storage data."
+    }
+  ],
+  "unresolvedLocalLeaflets": [
+    "Afaxim",
+    "Zaxime",
+    "Cefixigen"
+  ],
+  "localLabelVerified": false,
+  "clinicalApproved": false,
+  "photoApproved": false,
+  "doseCalculationEligible": false,
+  "policy": "No changes to active catalog, parent instructions, expiry calculation or local storage until exact product leaflet or equivalent primary evidence is verified."
+}

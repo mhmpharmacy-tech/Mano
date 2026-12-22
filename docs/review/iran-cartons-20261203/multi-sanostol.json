@@ -1,0 +1,80 @@
+{
+  "productKey": "base:multi-sanostol",
+  "sourceType": "photographed_carton",
+  "reviewDate": "2026-12-03",
+  "evidenceScope": "Transcription of the nutrient panel on the pictured presentation. Compound and nutrient amounts are separate printed quantities. No administration regimen or clinical authorization.",
+  "photosSha256": {
+    "front": "01b0e3c42f405b6fdc75a07aeea3f29cbf7f592aea6243d782662ad57cccef38",
+    "compositionPanel": "b551949e7ad643b6f06b47fad94b1363e5205773a45eb999b6199b631dfd34d7"
+  },
+  "nameOnCarton": "مولتی سانستول",
+  "form": "oral syrup",
+  "pack": {
+    "value": 155,
+    "unit": "mL"
+  },
+  "countryOfManufacture": "Iran",
+  "authorizationHolder": "شرکت داروسازی روژین",
+  "manufacturer": "شرکت داروسازی روژین",
+  "compositionBasis": {
+    "value": 5,
+    "unit": "mL"
+  },
+  "composition": [
+    {
+      "nutrient": "A",
+      "amount": 1200,
+      "unit": "IU"
+    },
+    {
+      "nutrient": "C",
+      "amount": 100,
+      "unit": "mg"
+    },
+    {
+      "nutrient": "E",
+      "amount": 14,
+      "unit": "IU"
+    },
+    {
+      "nutrient": "D3",
+      "amount": 800,
+      "unit": "IU"
+    },
+    {
+      "nutrient": "B1",
+      "amount": 0.8,
+      "unit": "mg"
+    },
+    {
+      "nutrient": "B2",
+      "amount": 0.8,
+      "unit": "mg"
+    },
+    {
+      "nutrient": "niacin",
+      "amount": 5,
+      "unit": "mg"
+    },
+    {
+      "nutrient": "B5",
+      "amount": 2,
+      "unit": "mg"
+    },
+    {
+      "nutrient": "B6",
+      "amount": 0.4,
+      "unit": "mg"
+    },
+    {
+      "nutrient": "folic acid",
+      "amount": 150,
+      "unit": "mcg"
+    },
+    {
+      "nutrient": "B12",
+      "amount": 5,
+      "unit": "mcg"
+    }
+  ]
+}

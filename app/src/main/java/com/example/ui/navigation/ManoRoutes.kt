@@ -2,43 +2,102 @@ package com.example.ui.navigation
 
 import kotlinx.serialization.Serializable
 
-@Serializable data object HomeRoute
+@Serializable
+data object HomeRoute
 
-@Serializable data class TopicsRoute(val categoryId: String? = null, val query: String = "")
+@Serializable
+data object ProductAtlasRoute
 
-@Serializable data class TopicDetailRoute(val slug: String)
+@Serializable
+data object CareCardsRoute
 
-@Serializable data class SymptomsRoute(val symptomId: String = "fever")
+@Serializable
+data object LabsRoute
 
-@Serializable data object MedicinesRoute
+@Serializable
+data object SupplementsHygieneRoute
 
-@Serializable data class MedicineDetailRoute(val slug: String)
+@Serializable
+data object MedicinesRoute
 
-@Serializable data object GrowthRoute
+@Serializable
+data object GrowthRoute
 
-@Serializable data object NutritionRoute
+@Serializable
+data object VaccinesRoute
 
-@Serializable data object VaccinesRoute
+@Serializable
+data object NutritionRoute
 
-@Serializable data object SkinRoute
+@Serializable
+data object SkinRoute
 
-@Serializable data object DevicesRoute
+@Serializable
+data object DevicesRoute
+
+@Serializable
+data object SyrupScannerRoute
+
+@Serializable
+data object MyChildRoute
+
+@Serializable
+data object TreatmentPlanRoute
+
+@Serializable
+data object ClinicalVisitSheetRoute
+
+@Serializable
+data class TopicsRoute(
+  val categoryId: String? = null,
+  val query: String = "",
+)
+
+@Serializable
+data class TopicDetailRoute(
+  val slug: String,
+)
+
+@Serializable
+data class SymptomsRoute(
+  val symptomId: String = "",
+)
+
+@Serializable
+data class MedicineDetailRoute(
+  val slug: String,
+)
+
+@Serializable
+data class FeverDoseCalculatorRoute(
+  val prefillFormulationId: String? = null,
+  val prefillScannedDrugFa: String? = null,
+)
 
 @Serializable
 data class Pediatric3DStudioRoute(
-  val initialScene: String = "workbench",
-  val prefillMl: Float = 0f,
-  val prefillFever: Boolean = false,
-  val prefillFormulationId: String = "",
-  val prefillScannedDrugFa: String = "",
+  val prefillFormulationId: String? = null,
+  val prefillScannedDrugFa: String? = null,
 )
 
-@Serializable data object SyrupScannerRoute
+@Serializable
+data class FaqRoute(
+  val query: String = "",
+)
 
-@Serializable data class FaqRoute(val query: String = "")
+@Serializable
+data class AskPharmacistRoute(
+  val categoryId: String? = null,
+  val referralId: String? = null,
+  val initialMode: String = "parent",
+  val invitedPharmacyId: String? = null,
+  val atlasProductKey: String? = null,
+)
 
-@Serializable data class AskPharmacistRoute(val categoryId: String? = null)
+@Serializable
+data object PharmacistPortalRoute
 
-@Serializable data object MyChildRoute
-
-@Serializable data class InfoRoute(val initialSection: String = "about")
+@Serializable
+data class InfoRoute(
+  val initialSection: String = "about",
+)

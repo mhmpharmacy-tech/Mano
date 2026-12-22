@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "mode": "download_originals_for_internal_review_only",
+  "sources": [
+    {
+      "id": "thymex-plus-irandarouk-140",
+      "productKeys": [
+        "family:thymex-plus-irandarouk-140"
+      ],
+      "url": "https://rx1.ir/wp-content/uploads/2026/10/out-7079-in00-hero-600x600.webp",
+      "page": "https://rx1.ir/product/شربت-تیمکس-پلاس-ایران-داروک-ضد-سرفه-و-خل/",
+      "observed": "Retailer-served 600 px reference; Thymex Plus, honey, 140 mL and Iran Darouk visible. Watermark must remain intact. Not an original camera file or approved label."
+    }
+  ],
+  "scope": "Unmodified retailer-served bytes for internal review only; no automatic import or approval."
+}

@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "scope": "V128 parallel review queue",
+  "sourceGroups": {
+    "pr354": 8,
+    "pr356": 33,
+    "pr359": 27,
+    "unique": 41
+  },
+  "note": "Source candidates only; overlaps deduplicated; no image mapping or production approval implied.",
+  "rows": [
+    {
+      "productKey": "base:abidi-ferro-fort-children",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/090bcf63bc51f5e4b0240d12aba53038c8e8dd5622ef2f336fa7e28c56a76cd4.jpg"
+    },
+    {
+      "productKey": "base:aptamil-pepti-1",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://payadaroo.com/product/شیر-خشک-آپتامیل-پپتی-1/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "base:bebelac-3",
+      "sourcePRs": [
+        356
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/8c67140411ec1cba1bdd266befc6b12deb50191be74ab406d5aaee770dcbec24.jpg"
+    },
+    {
+      "productKey": "base:biogaia-drops",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://nidomarket.com/product/biogaia-protectis-drops/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "base:eurhovital-kinder-multivitamin",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://sabads.com/product/eurho-vital-kinder-multivitaminsaft/",
+        "https://hakimanteb.com/products/شربت-کیندر-مولتی-ویتامین-new-kinder-multivitaminsaft/",
+        "https://begoosib.com/product/eurho-vital-new-kinder-multivitaminsaft/",
+        "https://www.davacenter.com/product/eurho-vital-kinder-multivitaminsaft-200/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "base:intrapharm-fefol-kids",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "base:irox-sweet-sleep-shampoo",
+      "sourcePRs": [
+        356
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://www.ramin24.com/products/83080",
+        "https://daroomaroo.com/product/شامپو-بچه-سوئیت-اسلیپ-ایروکس-200-گرم/",
+        "https://sabads.com/product/شامپو-مو-کودک-ایروکس-مدل-سوییت-اسلیپ/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "base:kharazmi-adsol",
+      "sourcePRs": [
+        354
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/1f3eb2806f4537f6e8010b4a16254928fb1d03e8f2140effc5aa0fb283345594.jpg"
+    },
+    {
+      "productKey": "base:kharazmi-calcicare",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "base:nan-ha-1",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/84a5a489225bfa4dcf478b948e0036acdb370e4c75142dcace02d329e204bc4e.png"
+    },
+    {
+      "productKey": "base:sanostol-omega3",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://shafacenter.com/product/syrup-amga-3-sanostol/",
+        "https://darunex.com/product/sunstol-omega3-syrup/",
+        "https://daroomaroo.com/product/شربت-سانستول-امگا-3-155-میلی-لیتر-sanostol-omega-3-syrup-155-ml/",
+        "https://ebneyamin.ir/Store/sanostol-omega-۳-syrup-۱۵۵-ml/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "base:supramil-2",
+      "sourcePRs": [
+        356
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7.jpg"
+    },
+    {
+      "productKey": "base:vitabiotics-osteocare",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/",
+        "https://digionlinepharmacy.com/product/osteocare-200-ml/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "family:actolukast-5-chew",
+      "sourcePRs": [
+        354
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4.webp"
+    },
+    {
+      "productKey": "family:aptakid-pronutra-3plus-400",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://daroomaroo.com/product/شیر-خشک-آپتاکید-پرونوترا-نوتریشیا-منا/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "family:arta-baby-synbiotic-30",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://artabiotic.com/products/artabiotic-baby-sachets/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "family:biomil-plus-2-400",
+      "sourcePRs": [
+        356
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/9020c964a1eb912e06491666e84ce182faebb1d4ee3604942a8adaa19d4122f7.jpg"
+    },
+    {
+      "productKey": "family:bsk-kid3-fort-15",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://bsk.ir/products/کید3-فورت/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "family:cerelac-nutribiscuit",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://www.nestle.ir/fa/brands/nutribiscuit",
+        "https://www.davacenter.com/product/سرلاک-نوتری-بیسکوییت-گندمی-نستله-80-گرم/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "family:chymublock-kimazi-10",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/e3e0d75053242155bebb9142e4b95654dbc5a9ac7149e55fa07233f7235c7f29.png"
+    },
+    {
+      "productKey": "family:chymublock-kimazi-5",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/58fa30fd4b0edac3f7ab9bba96f86be55f3fb47e7a8063da358c5ec2e070fcee.png"
+    },
+    {
+      "productKey": "family:ciplex-sina-10",
+      "sourcePRs": [
+        354
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114.webp"
+    },
+    {
+      "productKey": "family:clavicillin-kowsar",
+      "sourcePRs": [
+        354
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp"
+    },
+    {
+      "productKey": "family:dayonix-irofix-drops-30",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://www.davacenter.com/product/dayonix-fe-drop-30ml/",
+        "https://shafacenter.com/product/iron-drops-ayr-and-fyks-irofix-drops-dayonix-pharma/",
+        "https://sabads.com/product/dayonix-pharma-irofix-drops-30ml/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "family:dayonix-irofix-forte-drops-30",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "family:dayonix-irofix-syrup-150",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://shafacenter.com/product/dionyx-aerofix-syrup/",
+        "https://dayonixpharma.com/irofix-syrup/",
+        "https://sabads.com/product/dayonix-pharma-irofix-syrup-150ml/",
+        "https://drugkade.com/product/شربت-آیروفیکس-150ml/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "family:mahbaflu-75",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/3623ccea679b2ee2a2eb52773ff19d1d6dae46c325c3b231d459a8fd06365f93.png"
+    },
+    {
+      "productKey": "family:metromax-tehranchemie",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/f78a9755de7a9fb1c939b0c4574dd925749fa15e43ca74f79e55a1bd7276d054.png"
+    },
+    {
+      "productKey": "family:mixacort-sina-5",
+      "sourcePRs": [
+        354
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5.webp"
+    },
+    {
+      "productKey": "family:nan-ar-iran-370",
+      "sourcePRs": [
+        354
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/7678b077c312a263e25747b9a1f38defd8c76d99e4aa7f5199cd06d67e6eff6b.png"
+    },
+    {
+      "productKey": "family:nan-ha-2",
+      "sourcePRs": [
+        354
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/f4957d5c4f00684d0ec0639715ed5c86820560ef4c1a18244afddb550d59404d.png"
+    },
+    {
+      "productKey": "family:otisept-sina-10",
+      "sourcePRs": [
+        354
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/1c9d39bc8499b7a4a718e9723e15f8cc7dcdeec7ba91935e8d8f58f1d9ee5732.webp"
+    },
+    {
+      "productKey": "family:pediabest-iron",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://hivaj.com/product/pediabest-iron-drops/",
+        "https://sabads.com/product/pedia-best-iron-drop-30-ml/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "family:peliom-behshad",
+      "sourcePRs": [
+        356
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/e4810077eeca6c9e988fb47491981973bf31592c992a9a64f0cb9813f77d99df.webp"
+    },
+    {
+      "productKey": "family:peliom-plus-behshad-120",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://asamdaroo.com/product/behshad-darou-syrup-peliom-plus-120-ml/",
+        "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "family:salbutamol-jaber-mdi-200",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://pillix.ir/medicine/med-hrf3"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "family:sam-health-colostrum-lysine-30",
+      "sourcePRs": [
+        356
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/3479d5e7046c30fe80f99b117e2d3631f347ad05b536d90a9cf340fc250cac87.jpg"
+    },
+    {
+      "productKey": "family:thymex-irandarouk",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://www.davacenter.com/product/iran-thymex-syrup-120ml/",
+        "https://www.medicib.com/product/717/شربت-تیمکس-140-میلی-لیتری",
+        "https://baladdaroo.com/product/iran-darouk-thymex-syrup/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "family:thymex-plus-irandarouk-140",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://baladdaroo.com/product/iran-darouk-thymex-plus-syrup/",
+        "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/",
+        "https://mer30daru.com/product/499439/iran-darouk-thymex-plus-syrup/",
+        "https://digionlinepharmacy.com/product/thymex-plus/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "already-published-on-main",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/be491304201a244bcb909bef1e62a9c3f9dd1ba099968e6f3794d408f7eb0226.jpg"
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://www.medicib.com/product/2710/فروگلوبین-پلاس",
+        "https://digionlinepharmacy.com/product/feroglobin-plus-syrup/",
+        "https://darunex.com/product/ferroglobin-plus-vitabiotics-syrup/",
+        "https://ebneyamin.ir/Store/شربت-فروگلوبین-پلاس-ویتابیوتیکس/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
+    }
+  ],
+  "reconciledAgainst": "main published-product-photos.json",
+  "reconciliationDate": "2026-12-14",
+  "summary": {
+    "alreadyPublishedOnMain": 20,
+    "remainingCandidates": 21,
+    "sourceLinksRecovered": 45,
+    "remainingWithoutPriorSource": 1
+  }
+}

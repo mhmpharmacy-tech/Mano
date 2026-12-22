@@ -1,0 +1,44 @@
+name: Consultation notification delivery
+on:
+  pull_request:
+    paths:
+      - 'independent-backend/care/**'
+      - 'src/components/ConsultationNotifications.tsx'
+      - 'src/screens/IndependentAccount.tsx'
+      - '.github/workflows/mano-consultation-notifications.yml'
+      - 'package*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notifications:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: synthetic-notifications-only
+          POSTGRES_DB: mano_care
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test independent-backend/care/consultation-notifications.test.mjs
+      - run: node independent-backend/care/consultation-notifications.integration.mjs
+        env:
+          MANO_CARE_TEST_DISPOSABLE: 'true'
+          MANO_NOTIFICATION_TEST_DATABASE_URL: postgresql://postgres:synthetic-notifications-only@127.0.0.1:5432/mano_care

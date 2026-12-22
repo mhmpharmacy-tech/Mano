@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "mode": "public_source_reference_only",
+  "recoveryRunId": 49556115417,
+  "entries": [
+    {
+      "productKey": "family:clobiotic-sina-10",
+      "file": "chlobiotic10.jpg",
+      "sha256": "c40370bf7c5f736cb5d5773e96f0111b94ed054ebd9339cf9fd8e4b2b4a76b2f",
+      "gitBlob": "e75f95947fccc550fe63d383accbf79847eead1b",
+      "width": 400,
+      "height": 550,
+      "sourceImageUrl": "https://setare.com/files/fa/news/1397/1/14/139465_621.jpg",
+      "sourceName": "Chlobiotic 0.5% — Sina Darou 10 mL",
+      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "limitation": "تصویر اصلی سینادارو ۱۰ میلی‌لیتر؛ زمینه داخل عکس خاکستری است و در قاب سفید نمایش داده می‌شود. مرجع موقت؛ متن برچسب و حجم نسخه انتخابی جداگانه بررسی شوند.",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "ownerVisualApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:pulmicort-cobel-neb-05",
+      "file": "pulmicort05.png",
+      "sha256": "12bc9b336b117f96ed403def21c2ea8727cf856ababa7863cc0e9430689b2e31",
+      "gitBlob": "315e149edfe5c6142c9839be2adde5ce4a343ef3",
+      "width": 1000,
+      "height": 1000,
+      "sourceImageUrl": "https://cdn.salla.sa/YOmDa/jmx0pEwRS5mtfs4dDylLF6HGEl8u2G9DvshwTZ4o.png",
+      "limitation": "Regional Arabic packaging; Iranian market appearance unverified.",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "ownerVisualApproved": true,
+      "productionDisplayAllowed": false,
+      "visualApprovalBasis": "owner_explicit_gallery_publication",
+      "ownerVisualPublicationAuthorizedOn": "2026-12-15",
+      "ownerVisualPublicationScope": "standalone_gallery_only"
+    },
+    {
+      "productKey": "base:nan-al110",
+      "file": "nan-al110.jpg",
+      "sha256": "648e0f6f216824dcfe27a8fd7e3e6307447ad8cd4aca4fe39f5d4b4d7bd62183",
+      "gitBlob": "a7f9debe214cb639fabf8d01a402f0bad1b9d6ac",
+      "width": 1000,
+      "height": 1000,
+      "sourceImageUrl": "https://wholesaler.pk/image/catalog/Nestle-NAN-AL-110-Lactose-Free-400g.jpg",
+      "limitation": "Pakistan market Urdu packaging; Iranian market appearance unverified.",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "ownerVisualApproved": false,
+      "productionDisplayAllowed": false
+    }
+  ]
+}

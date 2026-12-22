@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_analgesic_review",
+  "date": "2026-12-07",
+  "groupCount": 6,
+  "rows": [
+    {
+      "key": "family:acetaminophen-pharmachemi-rectal-125",
+      "brand": "Darou Pakhsh",
+      "scope": "group_reference_only_unlisted_brand",
+      "page": "https://dppharma.com/products/detail/acetaminophen-rectal-suppository-125mg/",
+      "url": "https://dppharma.com/content/uploads/images/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%2F%D9%85%D8%B3%DA%A9%D9%86%20%D9%88%20%D8%B6%D8%AF%20%D8%AA%D8%A8%2FAcetaminophen%20Supp%20125%20copy.png",
+      "identity": "acetaminophen rectal 125 mg, 5 suppositories; manufacturer carton confirmed, not Pharmachemi",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "sourcePackVisualCheck": "Original acquired image inspected; strength and packaging count/volume readable.",
+      "originalSha256": "fba4582f4f3d30dcbd9e6b29279a07c797391d730a6a93377a52bd9a8eb7e74f"
+    },
+    {
+      "key": "family:acetaminophen-pharmachemi-rectal-325",
+      "sourceKey": "family:acetaminophen-daroupakhsh-rectal-325",
+      "brand": "Darou Pakhsh",
+      "scope": "existing_group_member",
+      "page": "https://dppharma.com/products/detail/acetaminophen-rectal-suppository-125mg/",
+      "url": "https://dppharma.com/content/uploads/images/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%2F%D9%85%D8%B3%DA%A9%D9%86%20%D9%88%20%D8%B6%D8%AF%20%D8%AA%D8%A8%2FAcetaminophen%20Supp%20325%20copy.png",
+      "identity": "acetaminophen rectal 325 mg, 5 suppositories; adult marking on pack; no pediatric indication inferred",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "sourcePackVisualCheck": "Original acquired image inspected; strength and packaging count/volume readable.",
+      "originalSha256": "78e6abdc781dddbc47f5e8560fa97b3423a5200c55005936c5fe5dea11e1b5b2"
+    },
+    {
+      "key": "family:ibuprofen-kharazmi-40",
+      "brand": "Kimaprin 40 / Kimia Kala Razi",
+      "scope": "group_reference_only_unlisted_brand",
+      "page": "https://kimiakalarazi.com/kimaprin-40/",
+      "url": "https://kimiakalarazi.com/wp-content/uploads/2024/01/kimaprin-40.webp",
+      "identity": "ibuprofen oral drop suspension 40 mg/mL 30 mL; no substitution for 100 mg/5mL",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "sourcePackVisualCheck": "Original acquired image inspected; strength and packaging count/volume readable.",
+      "originalSha256": "35311e1f44b66cedb249d46b8734253e4501b595cdc8a8170e67c92cfc0c0c87"
+    },
+    {
+      "key": "family:acetagrophen-drops-100",
+      "brand": "Acetagrophen",
+      "scope": "identity_only",
+      "page": "https://pillix.ir/medicine/med-ecmh",
+      "identity": "acetaminophen oral drops 100 mg/mL 15 mL; no exact actual image verified",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:minophen-minoo",
+      "brand": "Minophen",
+      "scope": "identity_only",
+      "page": "https://pillix.ir/medicine/med-s020",
+      "identity": "acetaminophen oral solution 120 mg/5mL 60 mL; not suspension",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:tylofen-exir",
+      "brand": "Tylophen",
+      "scope": "identity_only",
+      "page": "https://pillix.ir/medicine/med-b161",
+      "identity": "acetaminophen oral suspension 120 mg/5mL 120 mL; foreign Tylofen rejected",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ],
+  "policy": "Exactly one reference image per active ingredient, route, dosage form and strength/concentration. Preserve source brand and pack count; no brand-specific image attribution to other manufacturers. Unlisted brands are held as group-only references pending identity mapping, not imported. 125 mg and 325 mg are distinct groups. Do not equate oral solution and suspension.",
+  "excludedDuplicateGroupReference": {
+    "brand": "Aficetamol 125",
+    "reason": "Same active, route, dosage form and strength as selected 125 mg reference; no additional display image.",
+    "originalSha256": "4fc3bc6e6c4c157a7d0837720851411a1a70ecf5fb5b97fb77677070e209b4e2"
+  }
+}

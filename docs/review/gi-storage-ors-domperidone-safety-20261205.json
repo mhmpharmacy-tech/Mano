@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "catalogBase": "e00473520bfb9069b084f64bb994ca1890f6909c",
+  "comparators": [
+    {
+      "active": "famotidine",
+      "market": "US",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a88e7069-230c-4105-ade0-a98968e18671",
+      "labelRevision": "2025-11",
+      "sections": [
+        "2.4",
+        "16"
+      ],
+      "strengthMgPer5Ml": 40,
+      "finalVolumeMl": 50,
+      "dryStorageC": [
+        20,
+        25
+      ],
+      "constitutedStorageC": [
+        20,
+        25
+      ],
+      "excursionsC": [
+        15,
+        30
+      ],
+      "protectFromFreezing": true,
+      "discardDaysAfterReconstitution": 30,
+      "localApplicability": false
+    },
+    {
+      "active": "ondansetron",
+      "market": "US",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04800a86-2391-44e6-8763-d65e8a916c26",
+      "section": "16",
+      "form": "oral solution, unit-dose cups",
+      "strengthMgPer5Ml": 4,
+      "storageC": [
+        20,
+        25
+      ],
+      "protectFromLight": true,
+      "localMultidoseOpeningExpiry": null,
+      "localApplicability": false
+    },
+    {
+      "active": "omeprazole magnesium",
+      "brand": "Prilosec",
+      "market": "US",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=b6761f84-53ac-4745-a8c8-1e5427d7e179&type=display",
+      "form": "delayed-release oral suspension single-dose packet",
+      "useWithinMinutes": 30,
+      "localApplicability": false,
+      "note": "Not interchangeable with omeprazole/sodium bicarbonate or esomeprazole packets."
+    }
+  ],
+  "safetyReview": {
+    "active": "domperidone",
+    "sources": [
+      "https://www.gov.uk/drug-safety-update/domperidone-for-nausea-and-vomiting-lack-of-efficacy-in-children-reminder-of-contraindications-in-adults-and-adolescents",
+      "https://www.gov.uk/drug-safety-update/domperidone-new-contraindication-in-patients-with-phaeochromocytoma-due-to-the-risk-of-severe-hypertension"
+    ],
+    "latestReviewedNotice": "2026-07",
+    "newContraindication": "confirmed or suspected phaeochromocytoma, risk of severe hypertension",
+    "existingUKLicensedNauseaVomitingCriteria": {
+      "minimumAgeYears": 12,
+      "minimumWeightKg": 35,
+      "operator": "AND"
+    },
+    "contraindicatedConcurrentQTProlongingDrugs": true,
+    "contraindicatedPotentCYP3A4Inhibitors": true,
+    "affectedCatalogKeys": [
+      "family:domperidone-sinapishgam-120",
+      "family:domperidone-nona-100",
+      "family:motilomid-omid-100",
+      "family:domperidone-ofogh-200"
+    ],
+    "note": "Professional safety review required for all four records; UK authorization is not evidence of Iranian license. No automated treatment or dosing changes."
+  },
+  "ors": {
+    "sources": [
+      "https://www.unicef.org/supply/market-update-oral-rehydration-salts-ors-and-zinc",
+      "https://medicalguidelines.msf.org/en/viewport/EssDr/english/oral-rehydration-salts-ors-16684387.html"
+    ],
+    "UNICEFReportedSachetFinalVolumesMl": [
+      200,
+      500,
+      750,
+      1000
+    ],
+    "standardPreparedSolutionMaximumHours": 24,
+    "localProductSpecificWaterVolume": null,
+    "note": "Exact sachet label determines dilution. Do not assume one litre for every sachet. No named local SKU or universal water amount promoted."
+  },
+  "localFamotidineCandidates": [
+    {
+      "brand": "Pepsomid",
+      "source": "https://pillix.ir/medicine/med-6dsk",
+      "evidence": "direct secondary registry",
+      "reportedManufacturer": "داروسازی تهران شیمی",
+      "reportedAuthorizationHolder": "داروئی امید بهبود",
+      "reportedLicenseExpiryPersian": "1405/07/10",
+      "reportedVolumeMl": 50,
+      "reportedStrengthMgPer5Ml": 40,
+      "reportedForm": "powder for oral suspension",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "localStorage": null
+    },
+    {
+      "brand": "Famotidine Emad",
+      "source": "https://pillix.ir/medicine/med-valu",
+      "evidence": "indexed product page, direct retrieval failed",
+      "reportedAuthorizationHolder": "عماد درمان پارس",
+      "reportedVolumeMl": 50,
+      "reportedStrengthMgPer5Ml": 40,
+      "reportedForm": "powder for oral suspension",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "localStorage": null
+    },
+    {
+      "brand": "Lucidamin",
+      "source": "https://pillix.ir/medicine/med-u3hn",
+      "evidence": "related-product listing on med-6dsk; direct retrieval failed",
+      "reportedAuthorizationHolder": "داروسازی امین",
+      "reportedVolumeMl": 120,
+      "reportedStrengthMgPer5Ml": 40,
+      "reportedForm": "powder for oral suspension",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "localStorage": null
+    }
+  ],
+  "policy": "Review-only evidence. No local instructions inferred from foreign labels. No runtime changes, no clinical approval, no new active catalog products."
+}

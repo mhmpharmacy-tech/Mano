@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "mode": "source_visual_screen_only",
+  "checkedOn": "2026-12-02",
+  "entries": [
+    {
+      "id": "cerelac-rice-milk",
+      "image": "https://www.nestle.ir/sites/g/files/pydnoa236/files/6month.png",
+      "status": "single_product_packshot_candidate",
+      "note": "نمای مستقل قوطی سرلاک فرنی برنج؛ وزن دقیق از تصویر تأیید نشده."
+    },
+    {
+      "id": "pre-nan-400",
+      "image": "https://www.nestle.ir/sites/g/files/pydnoa236/files/pre-nan.png",
+      "status": "single_product_packshot_candidate",
+      "note": "نمای مستقل قوطی PreNAN با وزن خالص ۴۰۰ گرم."
+    },
+    {
+      "id": "farabiotic-ramnoflor-drops-5",
+      "image": "https://api.sabads.com/api/v1/media/01KXWNHDY2WB1B1SHF0Q83PB19/variants/product_main",
+      "status": "single_product_packshot_candidate",
+      "note": "نمای مستقل جعبه و بطری رامنوفلور قطره ۵ میلی‌لیتر."
+    },
+    {
+      "id": "bsk-kid3-15",
+      "image": "https://bsk.ir/wp-content/uploads/2025/10/kid3.png",
+      "status": "single_product_packshot_candidate",
+      "note": "نمای مستقل جعبه و بطری Kid3، 400 IU/mL، 15 mL."
+    },
+    {
+      "id": "rhinop-spray-065",
+      "image": "https://dkstatics-public.digikala.com/digikala-products/585a82296837f6548677dc8e2e5fec99861cabc2_1708179268.jpg?x-oss-process=image%2Fresize%2Cm_lfit%2Ch_800%2Cw_800%2Fquality%2Cq_90",
+      "status": "single_product_packshot_candidate",
+      "note": "فقط جعبه محصول؛ نام راینوپ، سدیم کلراید، اسپری بینی، ۰٫۶۵٪ و ۲۰ میلی‌لیتر روی تصویر خوانا است."
+    },
+    {
+      "id": "lactulose-kimazi-120",
+      "image": "https://kimiakalarazi.com/wp-content/uploads/2026/05/Lactulose-11.jpg",
+      "status": "single_product_packshot_candidate",
+      "note": "تصویر رسمی مستقل جعبه و بطری؛ Lactulose Syrup, 10 g/15 mL, 120 mL خوانا است."
+    },
+    {
+      "id": "mupirocin-najo-oint-15",
+      "image": "https://darunet.com/wp-content/uploads/2024/06/%D9%BE%D9%85%D8%A7%D8%AF-%D9%85%D9%88%D8%B6%D8%B9%DB%8C-%D9%85%D9%88%D9%BE%DB%8C%D8%B1%D9%88%D8%B3%DB%8C%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%86%D8%A7%DA%98%D9%88.jpg",
+      "status": "single_product_packshot_candidate",
+      "note": "نمای مستقل جعبه موپیروسین ناژو ۲ درصد پماد موضعی ۱۵ گرم؛ از تصویر خوانا است. فقط مرجع تصویری برای بازبینی؛ فایل محلی و مجوز بازنشر تأیید نشده‌اند."
+    },
+    {
+      "id": "hydrocortisone-irandarou-oint-15",
+      "image": "https://darunet.com/wp-content/uploads/2024/06/%D9%BE%D9%85%D8%A7%D8%AF-%D9%85%D9%88%D8%B6%D8%B9%DB%8C-%D9%87%DB%8C%D8%AF%D8%B1%D9%88%DA%A9%D9%88%D8%B1%D8%AA%DB%8C%D8%B2%D9%88%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88.jpg",
+      "status": "single_product_packshot_candidate",
+      "note": "نمای مستقل جعبه هیدروکورتیزون ایران دارو ۱ درصد پماد موضعی ۱۵ گرم؛ استات در مرجع هویت پیلیکس med-7kog آمده است؛ متن توضیحی فروشگاه درباره بوتیرات متعارض است و به عنوان مرجع بالینی استفاده نمی‌شود. فقط مرجع تصویری برای بازبینی؛ فایل محلی و مجوز بازنشر تأیید نشده‌اند."
+    },
+    {
+      "id": "loprax-exir",
+      "image": "https://darunet.com/wp-content/uploads/2024/09/%D9%84%D9%88%D9%BE%D8%B1%D8%A7%DA%A9%D8%B3-%D8%B4%D8%B1%D8%A8%D8%AA.jpg",
+      "status": "single_product_packshot_candidate",
+      "note": "تصویر مستقل جعبه و بطری LopraX 100 اکسیر؛ روی برچسب Cefixime 100 mg/5 mL پس از بازسازی و حجم 50 mL خوانا است. متن صفحه درباره قرص متعارض است و برای اطلاعات بالینی استفاده نمی‌شود. عکس نمونه قدیمی است؛ مجوز بازنشر و فایل محلی تأیید نشده‌اند."
+    },
+    {
+      "id": "neotadine-abidi-120",
+      "image": "https://darunet.com/wp-content/uploads/2024/07/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%86%D8%A6%D9%88%D8%AA%D8%A7%D8%AF%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C.jpg",
+      "status": "single_product_packshot_candidate",
+      "note": "تصویر مستقل جعبه و بطری شربت نئوتادین عبیدی؛ دس لوراتادین 2.5 mg/5 mL و 120 mL از تصویر خوانا است. تصویر آموزشی انسان حذف شد. فایل محلی، مجوز بازنشر و برچسب کامل تأیید نشده‌اند."
+    },
+    {
+      "id": "cetirizine-abidi-60",
+      "image": "https://darunet.com/wp-content/uploads/2024/07/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%AA%DB%8C%D8%B1%DB%8C%D8%B2%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C.jpg",
+      "status": "single_product_packshot_candidate",
+      "note": "نمای مستقل جعبه و بطری؛ ستیریزین هیدروکلراید ۵ میلی‌گرم در ۵ میلی‌لیتر و حجم ۶۰ میلی‌لیتر روی بسته خوانا است. فایل محلی، مجوز بازنشر و برچسب کامل تأیید نشده‌اند."
+    },
+    {
+      "id": "nystatin-kimazi",
+      "image": "https://kimiakalarazi.com/wp-content/uploads/2025/05/nistatin-image.webp",
+      "status": "single_product_packshot_candidate",
+      "note": "تصویر رسمی مستقل جعبه، بطری و قطره‌چکان همان بسته؛ نیستاتین ۱۰۰۰۰۰ واحد در میلی‌لیتر و پودر تهیه سوسپانسیون خوراکی خوانا است؛ حجم بسته از تصویر تأیید نشده. فایل محلی، مجوز بازنشر و برچسب کامل تأیید نشده‌اند."
+    },
+    {
+      "id": "pelargin-kids",
+      "image": "https://pharmindo.com/wp-content/uploads/2024/11/pelargin-kid-1.jpg",
+      "status": "single_product_packshot_candidate",
+      "note": "نمای مستقل جعبه و بطری Pelargin Kids؛ نام محصول و حجم 120 mL روی هر دو خوانا است. فایل محلی، مجوز بازنشر و اطلاعات کامل برچسب تأیید نشده‌اند."
+    }
+  ]
+}

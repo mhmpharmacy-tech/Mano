@@ -1,0 +1,84 @@
+name: MANO SOP derivative byte verification
+on:
+  push:
+    branches: [fix/mano-sop-1600-display-20261216, main]
+    paths:
+      - '.github/workflows/mano-sop-verify-derivatives.yml'
+      - 'public/assets/images/normalized-display/**'
+      - 'src/data/catalog-review/normalized-display-photos.json'
+  pull_request:
+    paths:
+      - '.github/workflows/mano-sop-verify-derivatives.yml'
+      - 'public/assets/images/normalized-display/**'
+      - 'src/data/catalog-review/normalized-display-photos.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - name: Verify every derivative and its unchanged source
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          from PIL import Image, ImageChops
+          root = Path('public').resolve()
+          data = Path('src/data/catalog-review')
+          m = json.loads((data/'normalized-display-photos.json').read_text())
+          assert m['purpose'] == 'display_derivative_only'
+          assert m['clinicalApprovalGranted'] is False
+          rows = m['entries']
+          assert rows, 'empty derivative registry'
+          expected = {}
+          for name in ('published-product-photos.json','family-representative-visuals.json'):
+              for r in json.loads((data/name).read_text())['entries']:
+                  expected.setdefault(r['path'], set()).add(r['productKey'])
+          for folder in ('related-form-references','recall-identification'):
+              for p in (root/'assets/images'/folder).glob('*'):
+                  if p.suffix.lower() in ('.jpg','.jpeg','.png','.webp'):
+                      expected.setdefault('/'+p.relative_to(root).as_posix(),set())
+          def read_file(url):
+              p = (root/url.lstrip('/')).resolve()
+              assert p.is_relative_to(root) and p.is_file(), url
+              return p, p.read_bytes()
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def lossless(raw):
+              pos=12
+              while pos+8 <= len(raw):
+                  tag=raw[pos:pos+4]
+                  n=int.from_bytes(raw[pos+4:pos+8],'little')
+                  if tag == b'VP8L': return True
+                  pos+=8+n+(n&1)
+              return False
+          paths=set()
+          held=[]
+          for row in rows:
+              source=row['sourcePath']
+              assert source not in paths and source in expected, source
+              paths.add(source)
+              assert set(row['productKeys']) == expected[source], source
+              _, raw=read_file(source)
+              assert sha(raw)==row['sourceSha256'], source
+              assert row['displayPath']=='/assets/images/normalized-display/'+row['sourceSha256']+'.webp'
+              dst, raw=read_file(row['displayPath'])
+              assert sha(raw)==row['displaySha256'] and lossless(raw), dst
+              assert row['width']==row['height']==1600 and row['longSide']==1312
+              assert row['clinicalApprovalGranted'] is False
+              with Image.open(dst) as im:
+                  assert im.format=='WEBP' and im.size==(1600,1600) and im.n_frames==1 and im.mode=='RGB', dst
+                  diff=ImageChops.difference(im,Image.new('RGB',im.size,'white'))
+                  box=diff.getbbox()
+                  assert box and box[0]>=144 and box[1]>=144 and box[2]<=1456 and box[3]<=1456, dst
+              if not row['displayAllowed']: held.append(source)
+              if 'inspect_nonwhite_edge_or_tight_crop' in row['sourceFlags'] and row['backgroundMethod']!='source_pinned_mask':
+                  assert not row['displayAllowed'], source
+          assert paths==set(expected), 'registry coverage mismatch'
+          print(json.dumps({'verified_derivatives':len(rows),'display_allowed':len(rows)-len(held),'held':len(held),'scope':'technical_only_not_identity_or_visual_approval'},indent=2))
+          PY

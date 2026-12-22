@@ -1,0 +1,23 @@
+name: MANO unified private image importer
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/photo-review/import-unified-private-packshots.py'
+      - 'scripts/photo-review/test-unified-private-packshots.py'
+      - '.github/workflows/mano-unified-private-packshots.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - run: python scripts/photo-review/test-unified-private-packshots.py

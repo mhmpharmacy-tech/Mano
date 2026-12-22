@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "owner_approved_family_representatives",
+  "entries": [
+    {
+      "productKey": "family:simethicone-amin",
+      "file": "amin-dimethicone-300.webp",
+      "sha256": "aa8eefba375113ebc19e1ab3b1ee349b20c8f148aa2f94f1b932817722737812",
+      "gitBlob": "e7d46905e0f3a1cb9dd1c91b2665b6236a1bc91e",
+      "width": 300,
+      "height": 300,
+      "format": "WEBP",
+      "originalSha256": "57b931c232367bbb589e8718073de8e4178ccf74dabd863235670d20509a61d3",
+      "processingMethod": "white_alpha_composite_resize_webp",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ]
+}

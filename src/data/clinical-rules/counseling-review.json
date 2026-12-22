@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "revision": "2026-12-02.1",
+  "fields": [
+    {
+      "id": "administration",
+      "title": "روش مصرف و وسیله اندازه‌گیری"
+    },
+    {
+      "id": "food",
+      "title": "ارتباط با غذا و نوشیدنی"
+    },
+    {
+      "id": "missed",
+      "title": "نوبت فراموش‌شده"
+    },
+    {
+      "id": "interactions",
+      "title": "تداخلات دارویی و غذایی"
+    },
+    {
+      "id": "adverse",
+      "title": "عوارض شایع"
+    },
+    {
+      "id": "urgent",
+      "title": "هشدارهای جدی و معیار ارجاع"
+    },
+    {
+      "id": "storage",
+      "title": "نگهداری و پایداری"
+    },
+    {
+      "id": "followup",
+      "title": "پیگیری و معیار ارزیابی"
+    }
+  ]
+}

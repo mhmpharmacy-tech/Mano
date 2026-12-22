@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_exact_medicine_candidates",
+  "baseCommit": "a849b2f91c3515efe051d7a72112f8b8ec5e4a3f",
+  "rows": [
+    {
+      "productKey": "family:nystatin-kimazi",
+      "scope": "Nystatin 100000 IU/mL powder for oral suspension",
+      "pages": [
+        "https://kimiakalarazi.com/nistatin/"
+      ],
+      "directImage": "https://kimiakalarazi.com/wp-content/uploads/2025/05/nistatin-image.webp",
+      "identityCheck": "Manufacturer page identifies strength and form; verify front label and pack volume separately.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true,
+      "reviewStatus": "packshot_candidate_original_verified",
+      "latestVisualNote": "Official manufacturer packshot. 100000 IU/mL powder for oral suspension (drops). Final pack volume not visible."
+    },
+    {
+      "productKey": "family:lactulose-kimazi-120",
+      "scope": "Lactulose syrup 10 g/15 mL 120 mL",
+      "pages": [
+        "https://kimiakalarazi.com/لاکتولوز/"
+      ],
+      "identityCheck": "Check 120 mL and strength on packaging; reject other sizes.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false,
+      "reviewStatus": "not_acquired"
+    },
+    {
+      "productKey": "family:neotadine-abidi-120",
+      "scope": "Neotadin desloratadine syrup 2.5 mg/5 mL 120 mL",
+      "pages": [
+        "https://darunet.com/drugs/شربت-نئوتادین-عبیدی/",
+        "https://daroomaroo.com/product/شربت-نئوتادین-2-5-میلی-گرم-5-میلی-لیتر-neotadin-2-5mg-5ml-syrup/"
+      ],
+      "identityCheck": "Not tablets or other antihistamine. Verify 120 mL.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true,
+      "reviewStatus": "packshot_candidate_original_verified",
+      "latestVisualNote": "Front desloratadine 2.5 mg/5 mL syrup, 120 mL, fruit flavor."
+    },
+    {
+      "productKey": "family:cetirizine-abidi-60",
+      "scope": "Cetirizine Abidi 1 mg/mL syrup 60 mL",
+      "pages": [
+        "https://darunet.com/drugs/شربت-ستیریزین-عبیدی/",
+        "https://daroomaroo.com/product/شربت-ستریزین-عبیدی-5میلی-گرم-5میلی-لیتر/"
+      ],
+      "identityCheck": "1 mg/mL equals 5 mg/5 mL; no substitution for drops or tablets.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true,
+      "reviewStatus": "packshot_candidate_original_verified",
+      "latestVisualNote": "Front cetirizine hydrochloride 5 mg/5 mL syrup 60 mL."
+    },
+    {
+      "productKey": "family:tamavir-60-75",
+      "scope": "Tamavir oseltamivir powder for suspension 60 mg/5 mL 75 mL",
+      "pages": [
+        "https://daroomaroo.com/product/پودر-برای-تهیه-سوسپانسیون-تاماویر-60-میل/"
+      ],
+      "identityCheck": "Distinguish 60 mg/5 mL from 30 mg/5 mL and capsules; final volume 75 mL.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false,
+      "reviewStatus": "not_acquired"
+    }
+  ],
+  "policy": "One representative for exact active ingredient/form/strength after label and photo review. Never infer package identity from a product page alone; no automatic publication.",
+  "completedAcquisition": {
+    "artifactId": 16006856428,
+    "runId": 47695553988,
+    "sourceArtifactSha256": "94c919c0aa0f798a21ee2e54611b45fe27fd8f69f087db081e7505f3db874a42",
+    "reviewArchive": "MANO-hygiene-medicine-ten-review.zip",
+    "reviewArchiveSha256": "02d3b3c30977198bd1d880644cb3daaf6e3ae437c753552fac5481cf703d7fd3",
+    "validated": 10,
+    "imageBytes": 1132036,
+    "entries": [
+      {
+        "productKey": "family:nystatin-kimazi",
+        "originalSha256": "9be28d296572c513497762d98aab0b3bfc5721d080cfebf803f5feb40ccf51e3",
+        "reviewWebpSha256": "b5451b45c47aad2d295b9364afa26dfc9fc6562b4bb96a2ee31cf2d8fc847a38",
+        "note": "Official manufacturer packshot. 100000 IU/mL powder for oral suspension (drops). Final pack volume not visible.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "family:neotadine-abidi-120",
+        "originalSha256": "c510a13728b6c6e79c79f7823c57d5ba9d81e513dee743de5fd1d7d44132c243",
+        "reviewWebpSha256": "62fd87a79c25a3ef1fd441697d1e79ccd00d98b944c9f012fe1a4f0a5d7678e7",
+        "note": "Front desloratadine 2.5 mg/5 mL syrup, 120 mL, fruit flavor.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "family:cetirizine-abidi-60",
+        "originalSha256": "d64d63e10e9a47fe0fbb18e37e3c9b8c175c15130c3962d885288c727f6ddeb6",
+        "reviewWebpSha256": "c720c3087795c017438a9333abf36dcc8d3789d981e5e1bc0b84f944f842fee2",
+        "note": "Front cetirizine hydrochloride 5 mg/5 mL syrup 60 mL.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      }
+    ],
+    "missing": [
+      "family:lactulose-kimazi-120",
+      "family:tamavir-60-75"
+    ],
+    "limitations": "Prior 243-image archive unavailable for cross-library checks; no full label/reuse approval or runtime import."
+  },
+  "followupIdentityReview": {
+    "checkedDate": "2026-12-06",
+    "findings": [
+      {
+        "productKey": "family:lactulose-kimazi-120",
+        "catalogPack": "120 mL",
+        "manufacturerReportedPack": "240 mL",
+        "source": "https://kimiakalarazi.com/%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%84%D9%88%D8%B2/",
+        "status": "pack_volume_conflict_hold",
+        "action": "Do not change existing pack or attach 240 mL photo to exact 120 mL SKU without direct label or independent product evidence. A different brand may be used for a separately identified group representative."
+      },
+      {
+        "productKey": "family:tamavir-60-75",
+        "catalogPack": "75 mL",
+        "strength": "60 mg/5 mL",
+        "source": "https://www.darooha.com/brands/tamavir-60-mg-5ml",
+        "additionalSource": "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D8%AA%D8%A7%D9%85%D8%A7%D9%88%DB%8C%D8%B1-60-%D9%85%DB%8C%D9%84/",
+        "status": "identity_source_only_no_packshot",
+        "action": "Do not substitute 75 mg capsule or 30 mg/5 mL package."
+      },
+      {
+        "group": [
+          "اندانسترون",
+          "محلول خوراکی",
+          "4 mg/5 mL"
+        ],
+        "candidateBrand": "Ramopharmin",
+        "source": "https://ramopharmin.org/fa/products/gastrointestinal/ondansetron-4-mg-5-ml-oral-solution/",
+        "status": "representative_source_candidate_not_catalog_sku",
+        "action": "Verify package and manufacturer independently before group mapping; do not associate Ramopharmin image with Exir, Asa or Daroupakhsh individual brand."
+      }
+    ],
+    "previousFailedAcquisition": {
+      "artifact": 16006856428,
+      "reason": "Exact source pages loaded but parser found no eligible image candidates for lactulose and tamavir."
+    }
+  }
+}

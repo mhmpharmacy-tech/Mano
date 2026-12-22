@@ -1,0 +1,36 @@
+{
+  "stage": "V44",
+  "mode": "private_reconstruction_review",
+  "generationId": "5b49bbc9-6359-4cd0-b588-471efbadd524",
+  "rows": [
+    {
+      "key": "base:bebelac-ar",
+      "sha256": "0a1076587a43e790e824df8eb3b39703350cb89b7c8d05b642ebd45733fdb43d",
+      "referenceSha256": "e9d8f0765bb0c8a719e056aab9301a6296072fef5384d0769d88920c7399d64c",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "origin": "AI_reconstruction",
+      "decision": "hold_reference_mismatch",
+      "reason": "AR and bilingual reflux identity readable; Complete Care badge position, lid proportions and small-print content differ from reference; exact weight not visible.",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ],
+  "rejectedGenerations": [
+    "1ce32af8-67aa-46e8-82c5-c0f7d8553e95",
+    "a5f5cb8d-faa9-4b90-9c3e-6182b10d0195"
+  ],
+  "rejectionReason": "Unrequested collages with unsupported product identities and strengths; never use as references or runtime assets.",
+  "consolidatedLocalArchive": {
+    "name": "MANO-V44-unified-review.zip",
+    "sourceGroups": 143,
+    "originalFiles": 62,
+    "uniqueReconstructionGroups": 13,
+    "approvedReconstructions": 0,
+    "storedInRepository": false
+  },
+  "approved": 0
+}

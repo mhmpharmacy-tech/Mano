@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "date": "2026-12-05",
+  "sourceRun": 47494985507,
+  "sourceArtifact": 15922585445,
+  "archiveSha256": "1a34e570a2c45c0be442fdd5a3924ce1b4ec0eb4f6647df38666cfe24a1e075d",
+  "archiveBytes": 137216,
+  "originalSha256": "a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c",
+  "originalBytes": 136484,
+  "width": 1090,
+  "height": 1438,
+  "productKey": "family:fefol-kids-immunity-120",
+  "source": "https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp",
+  "observedStorage": {
+    "before": "dry and cool below 25 C; away from heat and light; protect from freezing",
+    "after": "refrigerate after opening",
+    "maximumDays": 30,
+    "scope": "strawberry 120 mL packaging only"
+  },
+  "photoApproved": false,
+  "labelVerified": false,
+  "clinicalApproved": false,
+  "runtimeImported": false,
+  "limitations": [
+    "Rendered manufacturer carton, not a physical pack inspection.",
+    "No complete nutrient table verified; identity conflict and dosing locks preserved.",
+    "No reuse permission established."
+  ]
+}

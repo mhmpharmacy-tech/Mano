@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Record user's 21 visual reference selections from 2026-12-15 40-item chat gallery without misrepresenting external image-search thumbnails as downloadable, approved final product image files.",
+  "source": "Owner confirmation in ChatGPT 2026-12-15",
+  "sourceGallerySize": 40,
+  "ownerConfirmedNumbers": [
+    1,
+    2,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    19,
+    20,
+    21,
+    22,
+    23,
+    26,
+    27,
+    29,
+    33,
+    39
+  ],
+  "ownerRequestedPublishToMain": true,
+  "baseMainAtReview": "26b66e35661e31d84dbe0f1ee5c0822f9dfa9e7f",
+  "registrySnapshot": "src/data/catalog-review/published-product-photos.json",
+  "safetyGate": "User reference selection is not publication of a verified file. No new product image or label is authorized for runtime until correct Iranian pack matching, file identity, license/provenance and existing validation gates are satisfied.",
+  "counts": {
+    "selected": 21,
+    "alreadyPublished": 13,
+    "pending": 8,
+    "privateGeneratedHeld": 2
+  },
+  "entries": [
+    {
+      "selectionNumber": 1,
+      "productKey": "base:sanostol-plus-iron",
+      "productName": "شربت مولتی ویتامین سانستول پلاس آهن",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": false,
+      "publishedAssetPath": null,
+      "privateGeneratedReview": {
+        "sha256": "aad16e4025b44703d0a14669419b68fa3ac9fc7077ae34984a126148a0cfb756",
+        "blocker": "Iron concentration conflict and generated text differs from Iranian reference"
+      },
+      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+    },
+    {
+      "selectionNumber": 2,
+      "productKey": "base:eurhovital-kinder-multivitamin",
+      "productName": "شربت کیندر مولتی ویتامین یوروویتال",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": false,
+      "publishedAssetPath": null,
+      "privateGeneratedReview": {
+        "sha256": "d2b005f0db528c0c6546ba3e859f5bf27eeb92eed86a0a9682fcbc8ffa8bd035",
+        "blocker": "Nutrient labeling and vitamin K conflict"
+      },
+      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+    },
+    {
+      "selectionNumber": 5,
+      "productKey": "base:biogaia-drops",
+      "productName": "قطره پروبیوتیک بیوگایا پروتکتیس بیبی (۵ میلی‌لیتر)",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/2eff22dcbb85e8240611593074273add8c680d874d64cd4c1c0990f40d70496e.png",
+      "privateGeneratedReview": null,
+      "neededAction": "No duplicate: existing asset in main"
+    },
+    {
+      "selectionNumber": 6,
+      "productKey": "base:eurhovital-omega3-zinc-kids",
+      "productName": "شربت امگا ۳ پلاس زینک کیدز یوروویتال",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac.webp",
+      "privateGeneratedReview": {
+        "sha256": "c3d03e034514be38c6a650657ff7dc80e5e7d285f2cf01c1ca3e32beac8844c1",
+        "blocker": "Generated 150 mL vs 200 mL catalog and flavor conflict"
+      },
+      "neededAction": "Owner-approved original V133 photo registered as exact recognition reference; flavor and clinical formulation conflict retained."
+    },
+    {
+      "selectionNumber": 7,
+      "productKey": "base:sanostol-omega3",
+      "productName": "شربت سانستول امگا ۳",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812.jpg",
+      "privateGeneratedReview": {
+        "sha256": "57de5acd7ae8ae1f80db99fe07c53bce06de9e69c9a3007c2708b32c1a8c06be",
+        "blocker": "Omega-3 serving/formulation unresolved"
+      },
+      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+    },
+    {
+      "selectionNumber": 8,
+      "productKey": "base:vitabiotics-osteocare",
+      "productName": "شربت استئوکر ۲۰۰ میلی‌لیتر ویتابیوتیکس",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": false,
+      "publishedAssetPath": null,
+      "privateGeneratedReview": null,
+      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+    },
+    {
+      "selectionNumber": 9,
+      "productKey": "base:osteo-quinone-syrup",
+      "productName": "شربت استئوکینون آرین سلامت سینا",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660.webp",
+      "privateGeneratedReview": {
+        "sha256": "7b893e14250f0625279a80ca0b56a4761240be76b632d29ccf2430084ce4f73d",
+        "blocker": "Unresolved calcium-per-serving and generated wording differs from reference"
+      },
+      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+    },
+    {
+      "selectionNumber": 10,
+      "productKey": "base:irox-sweet-sleep-shampoo",
+      "productName": "شامپو موی کودک سوییت اسلیپ ایروکس (۲۰۰ گرم)",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69.jpg",
+      "privateGeneratedReview": {
+        "sha256": "33c46bf62dc013ca98964174bf35cda40f790b76c5ed13d1cb6a044bf6c565c1",
+        "blocker": "Hair-only vs hair/body and package size conflict"
+      },
+      "neededAction": "Original image registered per renewed explicit owner instruction; independent rights and complete label remain unverified.",
+      "ownerConfirmedFinalReferencePhoto": true,
+      "privateOriginalReference": {
+        "sha256": "472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69",
+        "bytes": 22026,
+        "dimensions": [
+          600,
+          600
+        ],
+        "sourceArchive": "MANO-V128-unified-99-private-review.zip",
+        "archiveMember": "assets/472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69.jpg",
+        "ownerVisualApproved": true,
+        "thirdPartyPublicationRightsVerified": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "publicDisplayAllowed": true,
+        "observedIdentity": "IROX BABY SHAMPOO SWEET SLEEP / Hair & Scalp, not the 2-in-1 or creamy body wash",
+        "reportedPack": "200 g (two Iranian retail sources; not readable on front photograph)",
+        "sources": [
+          "https://www.davacenter.com/product/irox-shampoo-sleep-200g/",
+          "https://ebneyamin.ir/Store/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D8%AE%D9%88%D8%A7%D8%A8-%D8%B4%DB%8C%D8%B1%DB%8C%D9%86-200%DA%AF%D8%B1%D9%85-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+          "https://witalife.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D8%B3%D9%88%D8%A6%DB%8C%D8%AA-%D8%A7%D8%B3%D9%84%DB%8C%D9%BE-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3-%DB%B2%DB%B0%DB%B0-%DA%AF%D8%B1%D9%85/"
+        ],
+        "publicationAuthorizedByOwner": true
+      }
+    },
+    {
+      "selectionNumber": 11,
+      "productKey": "base:aptamil-1",
+      "productName": "شیر خشک آپتامیل ۱ نوتریشیا (۴۰۰ گرم)",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/1fd986814fd5cbe72c43520a0a7929d345cd77df06b48063cbb24c322f2ce30e.png",
+      "privateGeneratedReview": null,
+      "neededAction": "No duplicate: existing asset in main"
+    },
+    {
+      "selectionNumber": 12,
+      "productKey": "base:aptamil-pepti-2",
+      "productName": "شیر خشک آپتامیل پپتی ۲ نوتریشیا",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/7017fd4d8f22d21aa0180779984bf1d2e36110d69603ea04ec2a39fa8215816c.png",
+      "privateGeneratedReview": null,
+      "neededAction": "No duplicate: existing asset in main"
+    },
+    {
+      "selectionNumber": 14,
+      "productKey": "base:nan-al110",
+      "productName": "شیر خشک نان AL 110 نستله (بدون لاکتوز)",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": false,
+      "publishedAssetPath": null,
+      "privateGeneratedReview": null,
+      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+    },
+    {
+      "selectionNumber": 19,
+      "productKey": "family:cerelac-wheat-fruit-milk",
+      "productName": "سرلاک گندم و میوه همراه شیر ۴۰۰ گرم",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/771155bd269a96ea44469e02105c378c249327df626ddc7fc54208de932c2383.webp",
+      "privateGeneratedReview": null,
+      "neededAction": "No duplicate: existing asset in main"
+    },
+    {
+      "selectionNumber": 20,
+      "productKey": "family:cerelac-nutribiscuit",
+      "productName": "نوتری بیسکوئیت سرلاک ۸۰ گرم",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/46fd9ca9a1a17a2eb055303ab918070e11387d982699b5e4ff80d7c0aba411c3.webp",
+      "privateGeneratedReview": null,
+      "neededAction": "No duplicate: existing asset in main"
+    },
+    {
+      "selectionNumber": 21,
+      "productKey": "family:similac-neosure-400",
+      "productName": "شیر خشک سیمیلاک نئوشور ۳۷۰ گرم؛ بازار و بسته نیازمند تطبیق",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": false,
+      "publishedAssetPath": null,
+      "privateGeneratedReview": null,
+      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+    },
+    {
+      "selectionNumber": 22,
+      "productKey": "family:similac-total-comfort-1-400",
+      "productName": "شیر خشک سیمیلاک توتال کامفورت ۱، ۳۶۰ گرم",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": false,
+      "publishedAssetPath": null,
+      "privateGeneratedReview": null,
+      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+    },
+    {
+      "selectionNumber": 23,
+      "productKey": "family:similac-total-comfort-2-400",
+      "productName": "شیر خشک سیمیلاک توتال کامفورت ۲، ۳۶۰ گرم",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": false,
+      "publishedAssetPath": null,
+      "privateGeneratedReview": null,
+      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+    },
+    {
+      "selectionNumber": 26,
+      "productKey": "family:biomil-lf-400",
+      "productName": "بیومیل LF — ۴۰۰ گرم؛ پودر فرمول تخصصی",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/2595ac8cb16c7ad743b08c11312f5b4a431601943fb2fe55b5b54067a4992fe9.png",
+      "privateGeneratedReview": null,
+      "neededAction": "No duplicate: existing asset in main"
+    },
+    {
+      "selectionNumber": 27,
+      "productKey": "family:bebjunior-400",
+      "productName": "ببجونیور — ۴۰۰ گرم؛ پودر شیر کودکان در حال رشد",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/3d022dd287e7816983dc90fdf253c40099146ebbd7ae4bf1f12fad48dcb120fd.png",
+      "privateGeneratedReview": null,
+      "neededAction": "No duplicate: existing asset in main"
+    },
+    {
+      "selectionNumber": 29,
+      "productKey": "family:pre-aptamil-400",
+      "productName": "پره آپتامیل — ۴۰۰ گرم",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/62380a2bdaae2e17082efae9a4ef5b2aeeaeebf1499e746a518ffc7a8c4d8080.png",
+      "privateGeneratedReview": null,
+      "neededAction": "No duplicate: existing asset in main"
+    },
+    {
+      "selectionNumber": 33,
+      "productKey": "family:truvital-ar",
+      "productName": "تروویتال AR — بسته نامشخص",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": false,
+      "publishedAssetPath": null,
+      "privateGeneratedReview": null,
+      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+    },
+    {
+      "selectionNumber": 39,
+      "productKey": "family:dayonix-irofix-drops-30",
+      "productName": "قطره آیروفیکس معمولی دایونیکس — ۳۰ میلی‌لیتر",
+      "ownerSelectedVisualReference": true,
+      "confirmedFinalPackPhoto": false,
+      "clinicalApproved": false,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2.webp",
+      "privateGeneratedReview": null,
+      "neededAction": "No duplicate: existing asset in main"
+    }
+  ],
+  "lastRegistryReconciliationCommit": "1c11631b28a1ee8513ef8b4b27c04aa6557212eb"
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "stage": "V108",
+  "scope": "private source evidence only",
+  "baseCommit": "b1884ba8dba0b0d6580b9650a8fab28badc81ca3",
+  "remainingCards": 188,
+  "held": 111,
+  "missing": 77,
+  "acceptedOrRegistered": 193,
+  "compactCards": 381,
+  "newVisualApprovals": 0,
+  "duplicateDisplayResolved": {
+    "sourceKeys": [
+      "base:kharazmi-calcicare",
+      "family:kharazmi-calcicare-200"
+    ],
+    "representative": "family:kharazmi-calcicare-200",
+    "mergedPR": 252
+  },
+  "rejectedSources": [
+    {
+      "productKey": "family:bb-cold-goldaru",
+      "url": "https://api.sabads.com/api/v1/media/01M5W54CS720KMFVQV95S80TFX/variants/product_main/988c2121162499d5358c6c4bcabf3bda",
+      "decision": "do_not_acquire_or_display",
+      "ownerRejected": true,
+      "weightConflict": "28g vs 30g",
+      "provenancePR": 241
+    }
+  ],
+  "manufacturerEvidence": [
+    {
+      "productKey": "family:farabiotic-ramnoflor-sachet-10",
+      "source": "https://farabiotic.com/fa_ir/ساشه-رامنوفلور/",
+      "pack": "10 sachets",
+      "reportedStorage": "2–8 °C",
+      "reportedAfterPreparation": "consume within less than 35 minutes",
+      "visualHold": "colored background",
+      "note": "CFU typography unclear; no quantitative approval."
+    },
+    {
+      "productKey": "family:farabiotic-atoflor-drops-5",
+      "source": "https://farabiotic.com/fa_ir/قطره-پروبیوتیک/atoflor-drops/",
+      "pack": "5 mL",
+      "reportedStorage": "2–8 °C; below 25 °C for up to one week",
+      "reportedAfterOpening": "up to one month",
+      "visualHold": "colored background"
+    }
+  ],
+  "clinicalApproved": false,
+  "photoApproved": false,
+  "labelVerified": false,
+  "productionDisplayAllowed": false,
+  "runtimeImported": false
+}

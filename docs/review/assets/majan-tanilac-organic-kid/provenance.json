@@ -1,0 +1,25 @@
+{
+  "product": "Majan tanilac-organic-kid",
+  "proposedIdentity": "majan-tanilac-organic-kid",
+  "sourcePage": "https://solico-group.com/brand/ماجان/",
+  "sourceImage": "https://solico-group.com/media/4d6a539287a8d6c4cb52806273b0b77b58dcc61aee89413404a28c9a1932d12e.png",
+  "retrievedDate": "2026-12-19",
+  "sourceDimensions": [
+    600,
+    600
+  ],
+  "sourceFile": "source.png",
+  "derivative": "normalized-candidate.webp",
+  "sourceSha256": "4d6a539287a8d6c4cb52806273b0b77b58dcc61aee89413404a28c9a1932d12e",
+  "normalizedSha256": "793d8249eb0b9001dbfd39085b1a67f06424cf2ef7be59090b33d26281e23f14",
+  "imageOrigin": "manufacturer_pack_render",
+  "reconstruction": false,
+  "status": "published_gallery_reference",
+  "ownerVisualDecision": "approved_for_gallery_only",
+  "rightsStatus": "not_reviewed",
+  "note": "Identity based on visible manufacturer package artwork. Exact weight, current market authorization and canonical catalog mapping are unverified.",
+  "ownerDecisionDate": "2026-12-19",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "publicationScope": "standalone_visual_reference"
+}

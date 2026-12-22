@@ -1,0 +1,88 @@
+{
+  "stage": "V32",
+  "sourceArtifact": 16054065538,
+  "sourceRun": 47805966083,
+  "counts": {
+    "decoded": 9,
+    "hashVerified": 9,
+    "unique": 9,
+    "watermarkHold": 7,
+    "cleanCandidates": 2,
+    "runtimeApproved": 0
+  },
+  "rows": [
+    {
+      "key": "base:aptamil-pepti-1",
+      "sha256": "24c072116ded6837d4f2739309d845bc25dd605b199da5a4c0a6258604014462",
+      "decision": "watermark",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:bebelac-lf",
+      "sha256": "3a43ff1a1cf0ba1c806d13d60f356ac3632717d32f96753df60a36650096fcb8",
+      "decision": "watermark",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:guigoz-1",
+      "sha256": "9e238201e5a86fff82b33a6346e7dee6d29a6ccca8796fd0a1ce58f0eb9c418e",
+      "decision": "clean_front_400g",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:nan-ha-1",
+      "sha256": "44c6bfe8387f2748ad3b4187b928e7aed721d01def6decc9c3cd6e93421b0b93",
+      "decision": "watermark",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:sma-pro-1-400",
+      "sha256": "b981f4aeeebc8bad33be79330cf1704b24deddd658e3839339236c73d8f120ee",
+      "decision": "watermark",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:truvital-1-400",
+      "sha256": "dee8767b7fd43b83117266620776896113504a3eae481f06a95598b2eef8f6ec",
+      "decision": "watermark",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:meyer-mim-drops",
+      "sha256": "4e929062551c66ebe9054421523ae26035e42ddffba9ed07b3b7a81f637f1901",
+      "decision": "watermark",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:cerelac-wheat-fruit-milk",
+      "sha256": "9d2c41a5a26bdf69cbe56762b387b39666b37f96eb8dd5a28ccbccabf435646e",
+      "decision": "watermark",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:supramil-3-400",
+      "sha256": "dd243ad55198fb51022bb61e0796f4f4b4c6224bda7b3c272aef36a7a926db61",
+      "decision": "clean_front_weight_pending",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ],
+  "limitations": "Clean candidates require global deduplication, exact catalog identity and reuse review. Supramil weight not readable. No runtime import."
+}

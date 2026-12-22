@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "items": [
+    {
+      "key": "family:peliom-plus-behshad-120",
+      "sources": [
+        {
+          "url": "https://baladdaroo.com/product/peliom-plus-syrup-behshad-darou/",
+          "reportedMinimumAgeBoundary": "under one year contraindicated",
+          "reportedExtractAmountsPer100Ml": {
+            "pelargoniumDryExtractG": 0.244,
+            "ivyDryExtractG": 0.7
+          },
+          "reportedStorage": "below 30 C, away from direct sun"
+        },
+        {
+          "url": "https://ebneyamin.ir/Store/behshad-peliom-syrup-120-ml/",
+          "reportedMinimumAgeBoundary": "under two years not suitable",
+          "compositionNote": "Online amounts inconsistent; exact pack required.",
+          "reportedStorage": "below 30 C, away from light and moisture"
+        }
+      ],
+      "resolution": "Unresolved local label; keep EMA age gates and all approval locks. No numerical active strength or dose activated."
+    },
+    {
+      "key": "family:nan-ar-iran-370",
+      "source": "docs/review/nan-ar-source-conflict-20261205.json",
+      "resolution": "Recorded prior 403 in priority queue; no acquisition repeated."
+    },
+    {
+      "key": "family:dayonix-irofix-forte-drops-30",
+      "source": "https://github.com/mhmpharmacy-tech/Mano/pull/109#issuecomment-7435106522",
+      "resolution": "Recorded prior retailer reference, not current pack confirmation."
+    }
+  ],
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "photoApproved": false
+}

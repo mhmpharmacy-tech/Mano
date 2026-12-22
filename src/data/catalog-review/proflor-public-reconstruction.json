@@ -1,0 +1,11 @@
+{
+  "productKey": "pack:gmp-proflor-pouya-10",
+  "path": "/assets/images/reference-reconstructions/ff95ed3435843f4c4561add08a760322d8d27cfeeb16995b87f0a75511eb8df3.webp",
+  "sha256": "ff95ed3435843f4c4561add08a760322d8d27cfeeb16995b87f0a75511eb8df3",
+  "visualKind": "reference_reconstruction",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "sourceManifest": "docs/review/proflor-reconstruction-20261221/manifest.json",
+  "publicationAuthorizedOn": "2026-12-21",
+  "scope": "front_panel_only"
+}

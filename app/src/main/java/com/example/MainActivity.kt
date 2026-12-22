@@ -1,75 +1,53 @@
 package com.example
 
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.data.ManoThemeMode
-import com.example.domain.util.ManoDomainLinks
-import com.example.notifications.VaccineNotificationHelper
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import com.example.domain.util.configureAppCheck
 import com.example.ui.ManoApp
-import com.example.ui.auth.configureAppCheck
 import com.example.ui.theme.ManoKidsTheme
-import com.example.ui.viewmodel.ManoViewModel
-import com.example.widget.FeverTimelineWidgetStore
 
 class MainActivity : ComponentActivity() {
-  private val manoViewModel: ManoViewModel by viewModels()
-  private var openTimelineState by mutableStateOf(false)
-  private var openVaccinesState by mutableStateOf(false)
-  private var pendingDeepLinkUriState by mutableStateOf<String?>(null)
+  private var openTimelineOnLaunch by mutableStateOf(false)
+  private var openVaccinesOnLaunch by mutableStateOf(false)
+  private var openTreatmentPlanOnLaunch by mutableStateOf(false)
+  private var openMedicationAcademyOnLaunch by mutableStateOf(false)
+  private var pendingDeepLinkUri by mutableStateOf<String?>(null)
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+
+    // Mandatory App Check initialization BEFORE any Compose UI, ViewModel, or Firebase call
     configureAppCheck(this, intent)
-    openTimelineState = intent?.getBooleanExtra(FeverTimelineWidgetStore.EXTRA_OPEN_TIMELINE, false) == true
-    openVaccinesState = intent?.getBooleanExtra(VaccineNotificationHelper.EXTRA_OPEN_VACCINES, false) == true
-    pendingDeepLinkUriState = extractDeepLinkUri(intent)
-    enableEdgeToEdge(
-      statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
-      navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
-    )
+
+    handleIncomingIntent(intent)
+    enableEdgeToEdge()
+
     setContent {
-      val themeMode by manoViewModel.themeMode.collectAsStateWithLifecycle()
-      val systemDark = isSystemInDarkTheme()
-      val isDarkTheme =
-        when (themeMode) {
-          ManoThemeMode.SYSTEM -> systemDark
-          ManoThemeMode.LIGHT -> false
-          ManoThemeMode.DARK -> true
+      ManoKidsTheme(darkTheme = isSystemInDarkTheme()) {
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+          ManoApp(
+            openTimelineOnLaunch = openTimelineOnLaunch,
+            onConsumedTimelineLaunch = { openTimelineOnLaunch = false },
+            openVaccinesOnLaunch = openVaccinesOnLaunch,
+            onConsumedVaccinesLaunch = { openVaccinesOnLaunch = false },
+            openTreatmentPlanOnLaunch = openTreatmentPlanOnLaunch,
+            onConsumedTreatmentPlanLaunch = { openTreatmentPlanOnLaunch = false },
+            openMedicationAcademyOnLaunch = openMedicationAcademyOnLaunch,
+            onConsumedMedicationAcademyLaunch = { openMedicationAcademyOnLaunch = false },
+            pendingDeepLinkUri = pendingDeepLinkUri,
+            onConsumedDeepLinkUri = { pendingDeepLinkUri = null },
+          )
         }
-
-      LaunchedEffect(isDarkTheme) {
-        enableEdgeToEdge(
-          statusBarStyle =
-            if (isDarkTheme) SystemBarStyle.dark(Color.TRANSPARENT)
-            else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
-          navigationBarStyle =
-            if (isDarkTheme) SystemBarStyle.dark(Color.TRANSPARENT)
-            else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
-        )
-      }
-
-      ManoKidsTheme(darkTheme = isDarkTheme) {
-        ManoApp(
-          viewModel = manoViewModel,
-          openTimelineOnLaunch = openTimelineState,
-          onConsumedTimelineLaunch = { openTimelineState = false },
-          openVaccinesOnLaunch = openVaccinesState,
-          onConsumedVaccinesLaunch = { openVaccinesState = false },
-          pendingDeepLinkUri = pendingDeepLinkUriState,
-          onConsumedDeepLinkUri = { pendingDeepLinkUriState = null },
-        )
       }
     }
   }
@@ -77,20 +55,28 @@ class MainActivity : ComponentActivity() {
   override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
     setIntent(intent)
-    if (intent.getBooleanExtra(FeverTimelineWidgetStore.EXTRA_OPEN_TIMELINE, false)) {
-      openTimelineState = true
+    handleIncomingIntent(intent)
+  }
+
+  private fun handleIncomingIntent(intent: Intent?) {
+    if (intent == null) return
+    val target = intent.getStringExtra(EXTRA_MANO_LAUNCH_TARGET)
+    when (target) {
+      LAUNCH_TARGET_TIMELINE -> openTimelineOnLaunch = true
+      LAUNCH_TARGET_VACCINES -> openVaccinesOnLaunch = true
+      LAUNCH_TARGET_TREATMENT_PLAN -> openTreatmentPlanOnLaunch = true
+      LAUNCH_TARGET_MEDICATION_ACADEMY -> openMedicationAcademyOnLaunch = true
     }
-    if (intent.getBooleanExtra(VaccineNotificationHelper.EXTRA_OPEN_VACCINES, false)) {
-      openVaccinesState = true
-    }
-    extractDeepLinkUri(intent)?.let { uri ->
-      pendingDeepLinkUriState = uri
+    intent.dataString?.takeIf { it.isNotBlank() }?.let { uri ->
+      pendingDeepLinkUri = uri
     }
   }
 
-  private fun extractDeepLinkUri(intent: Intent?): String? {
-    if (intent?.action != Intent.ACTION_VIEW) return null
-    val uri = intent.data ?: return null
-    return if (ManoDomainLinks.isSupportedHost(uri.host)) uri.toString() else null
+  companion object {
+    const val EXTRA_MANO_LAUNCH_TARGET = "mano_launch_target"
+    const val LAUNCH_TARGET_TIMELINE = "timeline"
+    const val LAUNCH_TARGET_VACCINES = "vaccines"
+    const val LAUNCH_TARGET_TREATMENT_PLAN = "treatment_plan"
+    const val LAUNCH_TARGET_MEDICATION_ACADEMY = "medication_academy"
   }
 }

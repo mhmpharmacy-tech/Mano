@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "mode": "targeted_unverified_image_sources",
+  "reviewedOn": "2026-12-06",
+  "scope": "food and specialty formula only; no medication changes",
+  "rows": [
+    {
+      "productKey": "family:cerelac-rice-milk",
+      "scope": "missing_source",
+      "pages": [
+        "https://www.davacenter.com/product/nestle-cerelac-rice-with-milk-400-g/",
+        "https://ebneyamin.ir/Store/سرلاک-فرنی-برنج-به-همراه-شیر-نستله-400-گرم/",
+        "https://daroomaroo.com/product/سرلاک-فرنی-برنج-همراه-با-شیر-نستله-400-گرم/"
+      ],
+      "identityCheck": "Rice with milk 400 g; inspect actual pack age and allergens; rice does not prove gluten-free",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cerelac-wheat-date-milk",
+      "scope": "missing_source",
+      "pages": [
+        "https://www.davacenter.com/product/nestle-cerelac-wheat-powder-400gr/",
+        "https://digionlinepharmacy.com/product/cerelac-wheat-and-date/"
+      ],
+      "identityCheck": "Wheat and date with milk, not date pieces; retailer age claims conflict; verify label before setting age",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cerelac-wheat-date-pieces",
+      "scope": "missing_source",
+      "pages": [
+        "https://digionlinepharmacy.com/product/cerelac-wheat-and-date-pieces-with-milk/",
+        "https://www.davacenter.com/product/سرلاک-گندم-و-تکه-های-خرما-با-شیر-از-پایا/"
+      ],
+      "identityCheck": "Date pieces 400 g; do not share image with smooth date variant; age from exact label",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:majan-wheat-135",
+      "scope": "missing_source",
+      "pages": [
+        "https://www.davacenter.com/product/گندم-ماجان-کاله-مناسب-کودکان-بعد-از-6-ما/"
+      ],
+      "identityCheck": "Plain wheat 135 g; not wheat-honey",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:majan-almond-135",
+      "scope": "missing_source",
+      "pages": [
+        "https://www.davacenter.com/product/majan-almond-puree-with-milk-over-6-months-135g/",
+        "https://ebneyamin.ir/Store/غذای-کودک-استریلیزه-آماده-مصرف-حریره-ب-2/"
+      ],
+      "identityCheck": "Almond puree 135 g; contains milk and almond per retail listing; verify actual pack",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:pre-nan-400",
+      "scope": "missing_source",
+      "pages": [
+        "https://www.nestle.ir/fa/brands/pre-nan",
+        "https://rotbe1.ir/shop/شیر-خشک-پری-نان-نستله-400-گرم/product_10544961"
+      ],
+      "identityCheck": "Pre-NAN 400 g premature infant formula; manufacturer source states dry/cool storage and use within three weeks after opening; no autonomous selection or use instructions",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "reviewNotes": [
+    {
+      "keys": [
+        "family:cerelac-wheat-date-milk",
+        "family:cerelac-wheat-date-pieces"
+      ],
+      "status": "label_verification_required",
+      "reason": "Different textures and conflicting retailer age claims. Do not copy age or formulation between them.",
+      "sources": [
+        "https://www.davacenter.com/product/nestle-cerelac-wheat-powder-400gr/",
+        "https://digionlinepharmacy.com/product/cerelac-wheat-and-date-pieces-with-milk/"
+      ]
+    },
+    {
+      "key": "family:pre-nan-400",
+      "status": "manufacturer_source_identified",
+      "source": "https://www.nestle.ir/fa/brands/pre-nan",
+      "note": "Official Iranian manufacturer page identifies 400 g and three-week use period after opening, dry/cool storage, and contraindications. Record as evidence for specialist review, not new parent instructions or verified current batch label."
+    }
+  ],
+  "limitations": "Pages identified; image bytes, exact label, reuse permission and current batch status not approved."
+}

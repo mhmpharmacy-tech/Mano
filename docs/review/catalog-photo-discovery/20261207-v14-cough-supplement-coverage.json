@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_source_candidates",
+  "baselineArchive": "MANO-264-triaged-v14-review.zip",
+  "baselineSha256": "fd370dcad1ff4f2b11c057dc44210bfbec67fe5204ede2673dbe378920155ce7",
+  "rows": [
+    {
+      "productKey": "family:bronchotidi-toliddaru",
+      "scope": "Broncho T.D. Tolidaru 120 mL syrup",
+      "pages": [
+        "https://ebneyamin.ir/Store/tolidaru-broncho-t-d-syrup-120-ml/",
+        "https://www.davacenter.com/product/toliddaru-t-d-syrup-120ml/",
+        "https://sabads.com/product/tolidaru-broncho-t-d-syrup/"
+      ],
+      "identityCheck": "Verify actual Iranian pack front, strength/form and net content where applicable, no retailer watermark, no generic images, no public import. Source page content is not clinical evidence.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:respovit-vitane",
+      "scope": "Respovit Vitane oral liquid 200 mL, not ordinary Vitane multivitamin",
+      "pages": [
+        "https://darunex.com/product/respovit-vitan-syrup/",
+        "https://asamdaroo.com/product/vitane-respovit-oral-liquid-200-ml/"
+      ],
+      "identityCheck": "Verify actual Iranian pack front, strength/form and net content where applicable, no retailer watermark, no generic images, no public import. Source page content is not clinical evidence.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:zingavish-artiman",
+      "scope": "Zingavish Artiman 120 mL; not Zingaman",
+      "pages": [
+        "https://www.davacenter.com/product/artiman-zingavish-syrup-120ml/",
+        "https://sabads.com/product/artiman-zingavish/"
+      ],
+      "identityCheck": "Verify actual Iranian pack front, strength/form and net content where applicable, no retailer watermark, no generic images, no public import. Source page content is not clinical evidence.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:pelargin-drops",
+      "scope": "Pelargin Pars Gita Darou 30 mL drops, not syrup",
+      "pages": [
+        "https://www.davacenter.com/product/pelargin-cold-cough-drop-30-ml/"
+      ],
+      "identityCheck": "Verify actual Iranian pack front, strength/form and net content where applicable, no retailer watermark, no generic images, no public import. Source page content is not clinical evidence.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "base:gmp-prokid-sachet",
+      "scope": "Prokid Gostaresh Milad Pharmed 10 sachets; reject capsule pack",
+      "pages": [
+        "https://daroozhi.com/product/prokid-sachet-milad-pharmed-probiotic-10/"
+      ],
+      "directImage": "https://daroozhi.com/wp-content/uploads/2026/02/d8b3d8a7d8b4d987-d9bed8b1d988daa9db8cd8af-daafd8b3d8aad8b1d8b4-d985db8cd984d8a7d8af-d981d8a7d8b1d985d8af-10-d8b9d8afd8af.webp",
+      "identityCheck": "Verify actual Iranian pack front, strength/form and net content where applicable, no retailer watermark, no generic images, no public import. Source page content is not clinical evidence.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:bb-cold-goldaru",
+      "scope": "B.B. Cold Goldaru 30 g per existing record; other retailers report 28 g, reject any mismatched or unreadable net weight",
+      "pages": [
+        "https://sabads.com/product/%D9%BE%D9%85%D8%A7%D8%AF-%D8%A8-%D8%A8-%DA%A9%D9%84%D8%AF-%DA%AF%D9%84-%D8%AF%D8%A7%D8%B1%D9%88-30-%DA%AF%D8%B1%D9%85/"
+      ],
+      "identityCheck": "Verify actual Iranian pack front, strength/form and net content where applicable, no retailer watermark, no generic images, no public import. Source page content is not clinical evidence.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "excludedFromAcquisition": [
+    {
+      "productKey": "family:ivoramy-kids-ahura",
+      "reason": "Historical 1398 withdrawal notice for both 60 and 120 mL; contemporary authorization not established. No assertion of ongoing recall; independent current authorization review required before recommending or displaying a new candidate.",
+      "sources": [
+        "https://ipharm.ir/?p=9677",
+        "https://www.pezeshkanoghanoon.ir/98032116134444/"
+      ]
+    }
+  ],
+  "unresolvedPackDiscrepancies": [
+    {
+      "productKey": "family:bb-cold-goldaru",
+      "registryGrams": 30,
+      "alternativeReportedGrams": 28,
+      "sources": [
+        "https://rx1.ir/product/%D9%BE%D9%85%D8%A7%D8%AF-%D8%A8-%D8%A8-%DA%A9%D9%84%D8%AF-%DA%AF%D9%84-%D8%AF%D8%A7%D8%B1%D9%88/"
+      ],
+      "disposition": "Do not map 28g image to 30g; no clinical approval."
+    }
+  ],
+  "completedAcquisition": {
+    "runId": 47716061977,
+    "artifactId": 16015561335,
+    "attempted": 6,
+    "acquired": 5,
+    "added": 5,
+    "archive": "MANO-269-triaged-v15-review.zip",
+    "sha256": "eeda2cbc8a21af7773e9d0aa0de9dfaa19e37047a2cbc9fd4e0fa715f6b15c51",
+    "bytes": 14088951,
+    "count": 269,
+    "candidateReviewOnly": 244,
+    "held": 25,
+    "imageBytes": 9767608,
+    "entries": [
+      {
+        "productKey": "family:bronchotidi-toliddaru",
+        "sha256": "73dd33fbe13162c7ae99350c51ae443fe93a510810add90aa146ac03b6bc05f4",
+        "bytes": 27484,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "productionDisplayAllowed": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "family:respovit-vitane",
+        "sha256": "d444e5aaf1e837aec82197e75b56b3f7af63b6b5d4015f96d2ae89fc72dc903d",
+        "bytes": 52458,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "productionDisplayAllowed": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "family:zingavish-artiman",
+        "sha256": "2cee5d54dc08e886262fd3f6da3f6b20cdd7e1d7c711f35985d3a8c72c56480b",
+        "bytes": 24792,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "productionDisplayAllowed": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "family:pelargin-drops",
+        "sha256": "c9023dd18d8452f676f06d0e15bd47c1a060caeb2500a2c62a3002153c2fee0f",
+        "bytes": 36474,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "productionDisplayAllowed": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "base:gmp-prokid-sachet",
+        "sha256": "d48abc0c31b4314d0999e2062a09bf0ba1bd2c13cac4f98e3a582b9f865a4e55",
+        "bytes": 30780,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "productionDisplayAllowed": false,
+        "reusePermission": "not_verified"
+      }
+    ],
+    "coverage": {
+      "candidate": 237,
+      "held": 25,
+      "absent": 133
+    },
+    "limitations": "Five actual product packshots; Respovit and ProKid contain human photographs printed on their original packaging, preserved without modification, private review only. Broncho T.D. 120mL reported by source; full labels and reuse permission pending. BB Cold not acquired. All 269 images decoded and hashes verified. Actual importer execution pending."
+  }
+}

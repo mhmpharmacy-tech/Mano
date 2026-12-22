@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_replacement_candidates",
+  "baseCommit": "40432a20dedc1c2b73735812f835a049b5244ae4",
+  "baseline": {
+    "archive": "MANO-250-triaged-v5-review.zip",
+    "sha256": "d84c2eeec537b02d4ef323a608be9c929fb991efb6d7bc9ca4d17da35a3430e6",
+    "count": 250,
+    "candidateReviewOnly": 222,
+    "held": 28
+  },
+  "rows": [
+    {
+      "productKey": "base:aptamil-1",
+      "scope": "Aptamil 1, 400 g; Iranian market stage 1",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-آپتامیل-1-aptamil-1-milk-powder/"
+      ],
+      "identityCheck": "Match held original front pack, exact Iranian market formulation, size and age/stage. Reject retailer marks, wrong variants and unverified age conflicts; no clinical recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:aptamil-pepti-1",
+      "scope": "Aptamil Pepti 1, exact stage; not Pepti 2 or Junior",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-آپتامیل-پپتی-1-aptamil-pepti-1-milk-powder/"
+      ],
+      "identityCheck": "Match held original front pack, exact Iranian market formulation, size and age/stage. Reject retailer marks, wrong variants and unverified age conflicts; no clinical recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:aptamil-pepti-junior-400",
+      "scope": "Aptamil Pepti Junior 400 g; not ordinary Pepti 1",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-آپتامیل-پپتی-جونیور-aptamil-pepti-junior-milk-powder/"
+      ],
+      "identityCheck": "Match held original front pack, exact Iranian market formulation, size and age/stage. Reject retailer marks, wrong variants and unverified age conflicts; no clinical recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:bebelac-ar",
+      "scope": "Bebelac AR, exact formula and pack",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-ببلاک-ا-آر-bebelac-ar-milk-powder/"
+      ],
+      "identityCheck": "Match held original front pack, exact Iranian market formulation, size and age/stage. Reject retailer marks, wrong variants and unverified age conflicts; no clinical recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:bebelac-lf",
+      "scope": "Bebelac LF, exact formula and pack",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-ببلاک-ال-اف-bebelac-lf-milk-powder/"
+      ],
+      "identityCheck": "Match held original front pack, exact Iranian market formulation, size and age/stage. Reject retailer marks, wrong variants and unverified age conflicts; no clinical recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cerelac-wheat-banana-milk",
+      "scope": "Cerelac wheat banana with milk 400 g; check minimum age on pack, not website alone",
+      "pages": [
+        "https://daroomaroo.com/product/سرلاک-گندم-و-موز-به-همراه-شیر-نستله-از-پ/"
+      ],
+      "identityCheck": "Match held original front pack, exact Iranian market formulation, size and age/stage. Reject retailer marks, wrong variants and unverified age conflicts; no clinical recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:cerelac-wheat-honey-milk",
+      "scope": "Cerelac wheat honey with milk 400 g; 12 months or older; reject younger age/honey discrepancies",
+      "pages": [
+        "https://ebneyamin.ir/Store/سرلاک-گندم-و-عسل-به-همراه-شیر-نستله-400-گرم/",
+        "https://daroomaroo.com/product/سرلاک-گندم-و-عسل-به-همراه-شیر-نستله-مناس/"
+      ],
+      "identityCheck": "Match held original front pack, exact Iranian market formulation, size and age/stage. Reject retailer marks, wrong variants and unverified age conflicts; no clinical recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    }
+  ],
+  "completedAcquisition": {
+    "artifactId": 16009299136,
+    "runId": 47702035034,
+    "attempted": 7,
+    "acquired": 2,
+    "replaced": 2,
+    "notAcquired": 5,
+    "reviewArchive": "MANO-250-triaged-v6-review.zip",
+    "sha256": "38320c1afbccc918c5f089692c5c3f7e201dc939fef1365f19dfbc7550b7779c",
+    "bytes": 10304055,
+    "imageBytes": 8585788,
+    "count": 250,
+    "candidateReviewOnly": 224,
+    "held": 26,
+    "replacements": [
+      {
+        "key": "family:cerelac-wheat-banana-milk",
+        "sha256": "fd77eda4ccc8dbfa6b487c2ad52bb981a8d7a117fabf2111b1b27cd2700dc8ca",
+        "frontPackAgeMonths": 7,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "key": "family:cerelac-wheat-honey-milk",
+        "sha256": "48d7c7ef0ee69b95e130446a8ae207bbdb454dedbab44b8eecf75c674d49088a",
+        "frontPackAgeMonths": 12,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      }
+    ],
+    "notAcquiredKeys": [
+      "base:aptamil-1",
+      "base:aptamil-pepti-1",
+      "family:aptamil-pepti-junior-400",
+      "base:bebelac-ar",
+      "base:bebelac-lf"
+    ],
+    "groupCoverage": {
+      "sourceArtifactId": 16007179934,
+      "catalogProducts": 550,
+      "imageUnits": 395,
+      "candidateReviewOnly": 217,
+      "held": 26,
+      "absentFromArchive": 152,
+      "additionalUnmappedHygieneKeys": 7,
+      "medicineUnits": 96,
+      "medicineCandidateUnits": 8,
+      "medicineAbsentFromArchive": 88
+    },
+    "limitations": "Review only. Age markings match prior front pack; not a clinical feeding recommendation. Different artwork; full formulation, weight, label and reuse permission pending. Archive coverage is not runtime coverage. Old bytes preserved."
+  },
+  "followupArchiveRecovery": {
+    "archive": "MANO-253-triaged-v7-review.zip",
+    "sha256": "a50d45a87faa807cfac9023720133384b7c888a5c38547b6158d059814a388ac",
+    "bytes": 10982423,
+    "imageBytes": 8775256,
+    "count": 253,
+    "uniqueFileHashes": 253,
+    "uniqueOriginalHashes": 252,
+    "candidateReviewOnly": 227,
+    "held": 26,
+    "sourceArtifactId": 15845813965,
+    "sourceRunId": 47344069785,
+    "recovered": [
+      {
+        "key": "family:bsk-liposofer-forte-30",
+        "sha256": "4b3c8fa30fe6064c5e99b043a9876d9ec3597998df1514f6b3d669fd6157a963",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "key": "family:chymublock-kimazi-5",
+        "sha256": "bb95ac32edffb3403bf7c4853621f1cf23c6cc88f7db236fca2e961060f86741",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "key": "family:chymublock-kimazi-10",
+        "sha256": "680769a759d55bceb5bffa07199b236d0fb206d7c86ea8ea910290b144e77c35",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      }
+    ],
+    "groupCoverage": {
+      "catalogProducts": 550,
+      "imageUnits": 395,
+      "candidateReviewOnly": 220,
+      "held": 26,
+      "absentFromArchive": 149,
+      "additionalUnmappedHygieneKeys": 7,
+      "medicineUnits": 96,
+      "medicineCandidateUnits": 10,
+      "medicineAbsentFromArchive": 86
+    },
+    "limitations": "Three prior review derivatives recovered, not newly acquired original photographs. Chymublock 5 and 10 are distinct strength-specific crops of one shared original; original bytes were not independently reverified in this stage. No reuse permission, full label approval, clinical approval or runtime import."
+  },
+  "followupV8": {
+    "archive": "MANO-254-triaged-v8-review.zip",
+    "sha256": "1dc542c2a60028288951173db40b3c70768f8b059aa0f95aed0c21394d9778fe",
+    "bytes": 11630700,
+    "imageBytes": 8790738,
+    "count": 254,
+    "uniqueFileHashes": 254,
+    "uniqueOriginalHashes": 253,
+    "candidateReviewOnly": 228,
+    "held": 26,
+    "added": {
+      "key": "family:vivakids-multivitamin-drops-30",
+      "sha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
+      "sourceArtifactId": 15851304403,
+      "sourceOriginalBytesVerified": true,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    "reverifiedOriginalKeys": [
+      "family:bsk-liposofer-forte-30",
+      "family:chymublock-kimazi-10",
+      "family:chymublock-kimazi-5"
+    ],
+    "heldReferenceOnly": [
+      "family:alltone-folimax-30",
+      "family:dayonix-irofix-syrup-150",
+      "family:vitane-vitaglobin-tonic-200",
+      "family:fefol-kids-immunity-120",
+      "family:nan-comfort"
+    ],
+    "groupCoverage": {
+      "catalogProducts": 550,
+      "imageUnits": 395,
+      "candidateReviewOnly": 221,
+      "held": 26,
+      "absentFromArchive": 148,
+      "medicineUnits": 96,
+      "medicineCandidateUnits": 10,
+      "medicineAbsentFromArchive": 86
+    },
+    "limitations": "Recovered original archive bytes; five held references excluded from primary counts. No production import, label or clinical approval, reuse permission unverified. Archive coverage is not runtime coverage."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_review_only",
+  "archiveSha256": "1dc542c2a60028288951173db40b3c70768f8b059aa0f95aed0c21394d9778fe",
+  "entries": [
+    {
+      "productId": "hyg_sivand_cz_cream",
+      "archiveKey": "hyg_sivand_cz_cream",
+      "sha256": "901d69b2a522d8ffe430e5b03fbaed66181afdf83be9ee41e74d0b19b6a6fcd4",
+      "identityMapping": "existing_exact_id",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productId": "hyg_sivand_syndet",
+      "archiveKey": "hyg_sivand_syndet",
+      "sha256": "c2dc2b7eafa58fe3bd33455559c478d1a56dba310480be80d9973a60a4fb9d7b",
+      "identityMapping": "existing_exact_id",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productId": "hyg_irox_vaseline_zinc",
+      "archiveKey": "hyg_irox_vaseline_zinc",
+      "sha256": "106d54d120a915230ee02941f531fdd4143b0fa2a4d16b7a14a9786aee439803",
+      "identityMapping": "existing_exact_id",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productId": "hyg_irox_atopix",
+      "archiveKey": "hyg_irox_atopix",
+      "sha256": "55906ed8b0252ae77078ccd5c14c7060719406250b58c37df825d1f11b1e0f11",
+      "identityMapping": "existing_exact_id",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productId": "hyg_firooz_plain_oil_200",
+      "archiveKey": "hyg_firooz_plain_oil_200",
+      "sha256": "f436c228dff18a5b182c5ad8c2df20cb709903c97ab694e40f5b904a8f785f70",
+      "identityMapping": "new_exact_id",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productId": "hyg_babyland_bottle_cleanser_500",
+      "archiveKey": "hyg_babyland_bottle_cleanser_500",
+      "sha256": "de69f05714ef103eac579ed108d76233fc9a3c6aa8820b3b8fba38b89787118b",
+      "identityMapping": "new_exact_id",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productId": "hyg_babyland_toy_cleanser_500",
+      "archiveKey": "hyg_babyland_toy_cleanser_500",
+      "sha256": "8f345585c966d49292ab8f7d07fa35322fabaceadd3a47aeec2ae71a2ff663f2",
+      "identityMapping": "new_exact_id",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    }
+  ],
+  "genericGuideIds": [
+    "hyg_firooz_lotion_oil",
+    "hyg_babyland_nipple_toy_care"
+  ],
+  "notes": "Three exact units added in Web and Android; broad guides retained but photos cleared. Atopix old shelf image also held. No formula assumptions or new public image imports."
+}

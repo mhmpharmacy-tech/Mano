@@ -1,15 +1,38 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -18,83 +41,246 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Air
-import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.automirrored.rounded.CompareArrows
+import androidx.compose.material.icons.automirrored.rounded.FactCheck
+import androidx.compose.material.icons.automirrored.rounded.Help
 import androidx.compose.material.icons.rounded.ChildCare
 import androidx.compose.material.icons.rounded.DeviceThermostat
-import androidx.compose.material.icons.rounded.HealthAndSafety
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.LocalDrink
+import androidx.compose.material.icons.rounded.LocalPharmacy
 import androidx.compose.material.icons.rounded.MedicalServices
-import androidx.compose.material.icons.rounded.MonitorHeart
-import androidx.compose.material.icons.rounded.Policy
 import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.Restaurant
-import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Spa
+import androidx.compose.material.icons.rounded.SupportAgent
 import androidx.compose.material.icons.rounded.Vaccines
-import androidx.compose.material.icons.rounded.ViewInAr
-import androidx.compose.material.icons.rounded.WaterDrop
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import com.example.R
+import com.example.data.ManoHapticIntensity
 import com.example.domain.model.AgeBand
+import com.example.domain.model.ChildProfileDemo
+import com.example.domain.model.PreviousCare
 import com.example.domain.model.Article
 import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.domain.util.FeverDoseTimelineSnapshot
-import com.example.domain.util.ManoDomainLinks
-import com.example.ui.components.AgeSelectorRow
-import com.example.ui.components.AlertSeverity
-import com.example.ui.components.ArticleCard
-import com.example.ui.components.CoreNavigationCard
-import com.example.ui.components.GalacticRing
-import com.example.ui.components.HomeFeverTimelineWidget
-import com.example.ui.components.LtrText
-import com.example.ui.components.ManoBannerFrame
-import com.example.ui.components.ManoOrbitalHeroStage
-import com.example.ui.components.ManoSquadMember
-import com.example.ui.components.ManoSquadSection
+import com.example.ui.util.ManoHaptics
+import com.example.ui.components.DashboardHealthSummaryState
+import com.example.ui.components.GoldenOrbitalGeometry
+import com.example.ui.components.Mano3DIconArtwork
+import com.example.ui.components.ManoBrandCrest
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoComponentDefaults
+import com.example.ui.components.ManoDashboardHealthSummaryCard
+import com.example.ui.components.ManoEcosystemPillar
+import com.example.ui.components.ManoIconMedallion
+import com.example.ui.components.ManoKidWordmark
+import com.example.ui.components.OrbitalMenuItem
 import com.example.ui.components.PediatricIconKind
-import com.example.ui.components.PharmacistCtaCard
-import com.example.ui.components.RadialTopicItem
-import com.example.ui.components.SectionCard
-import com.example.ui.components.SeverityAlert
 import com.example.ui.components.TopicAccentRole
-import com.example.ui.util.ManoLinkShareHelper
-import com.example.ui.theme.AquaSurface
-import com.example.ui.theme.DarkJade
-import com.example.ui.theme.DarkOrange
-import com.example.ui.theme.DarkSky
+import com.example.ui.components.manoFloatingGlass
+import com.example.ui.components.manoSmoothEntrance
+import com.example.ui.components.resolveAccentColor
+import com.example.ui.theme.CalmAquaSurface
+import com.example.ui.theme.ConciergeDarkMid
+import com.example.ui.theme.ConciergeDarkStart
+import com.example.ui.theme.ConciergeLightMid
+import com.example.ui.theme.DarkAqua
+import com.example.ui.theme.DarkBackground
+import com.example.ui.theme.DarkBorder
+import com.example.ui.theme.DarkInk
 import com.example.ui.theme.DarkSurface
-import com.example.ui.theme.JadeCareInk
+import com.example.ui.theme.DarkSurfaceHigh
+import com.example.ui.theme.HairlineBorder
+import com.example.ui.theme.HeroDarkMid
+import com.example.ui.theme.HeroWarmCream
+import com.example.ui.theme.MascotOrbDarkEdge
+import com.example.ui.theme.MascotOrbDarkMid
+import com.example.ui.theme.MascotOrbLightMid
+import com.example.ui.theme.MascotOrbLightEdge
+import com.example.ui.theme.MascotOrbLightRim
+import com.example.ui.theme.MascotOrbLightAqua
+import com.example.ui.theme.MascotOrbLightLavender
+import com.example.ui.theme.MutedSlate
+import com.example.ui.theme.ParticleTealTint
+import com.example.ui.theme.WarmIvory
+import com.example.ui.theme.DarkTextMuted
+import com.example.ui.theme.DarkTextPrimary
+import com.example.ui.theme.DeepScreen
+import com.example.ui.theme.DeepTeal
+import com.example.ui.theme.DeepTealGlass
+import com.example.ui.theme.KidLime
 import com.example.ui.theme.LocalManoDarkTheme
-import com.example.ui.theme.OrangeCareInk
+import com.example.ui.components.ManoIconScale
+import com.example.ui.theme.ManoTheme
+import com.example.ui.theme.MetallicSilver
 import com.example.ui.theme.PureWhite
-import com.example.ui.theme.SkyCareInk
-import com.example.ui.theme.manoBorderColor
-import com.example.ui.theme.manoCardSurface
-import com.example.ui.theme.manoTintedSurface
+import com.example.ui.theme.SeaGreen
+import com.example.ui.theme.SkyCare
+import com.example.ui.theme.SkySurface
+import com.example.ui.theme.SoftMintHalo
+import com.example.ui.theme.SoftSkyHalo
+import com.example.ui.theme.TealGlow
+import kotlin.math.PI
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.roundToInt
+import kotlin.math.sin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 
+private data class SpecializedQuickLink(
+  val tag: String,
+  val labelFa: String,
+  val icon: ImageVector,
+  val iconKind: PediatricIconKind,
+  val accentRole: TopicAccentRole,
+  val onClick: () -> Unit,
+)
+
+private enum class ParticleDepthLayer {
+  INNER_BREATH,
+  ORBITAL_CORRIDOR,
+  OUTER_BOKEH,
+}
+
+private data class AmbientOrbitalParticle(
+  val baseAngleDeg: Float,
+  val radiusFactor: Float,
+  val coreRadiusDp: Float,
+  val haloRadiusDp: Float,
+  val baseAlphaLight: Float,
+  val baseAlphaDark: Float,
+  val phaseOffsetRad: Float,
+  val floatAmplitudeDp: Float,
+  val parallaxFactor: Float,
+  val breathCoupling: Float,
+  val isStarGlint: Boolean,
+  val colorIndex: Int,
+  val layer: ParticleDepthLayer,
+)
+
+private fun buildAmbientOrbitalParticles(): List<AmbientOrbitalParticle> {
+  val goldenAngle = 137.50777f
+  return buildList {
+    // 6 inner sanctuary breathing motes drifting around MANO's aura
+    for (i in 0 until 6) {
+      add(
+        AmbientOrbitalParticle(
+          baseAngleDeg = (i * goldenAngle + 18f) % 360f,
+          radiusFactor = 0.46f + (i % 3) * 0.055f,
+          coreRadiusDp = 1.4f + (i % 2) * 0.6f,
+          haloRadiusDp = 5.5f + (i % 3) * 1.8f,
+          baseAlphaLight = 0.34f + (i % 2) * 0.12f,
+          baseAlphaDark = 0.44f + (i % 2) * 0.14f,
+          phaseOffsetRad = i * 1.05f,
+          floatAmplitudeDp = 2.8f + (i % 3) * 0.9f,
+          parallaxFactor = 0.16f,
+          breathCoupling = 1.0f,
+          isStarGlint = i % 3 == 0,
+          colorIndex = i % 3,
+          layer = ParticleDepthLayer.INNER_BREATH,
+        )
+      )
+    }
+    // 7 mid-corridor luminous dust & gentle starlight motes floating between MANO and the 6 care icons
+    for (i in 0 until 7) {
+      add(
+        AmbientOrbitalParticle(
+          baseAngleDeg = ((i + 6) * goldenAngle + 34f) % 360f,
+          radiusFactor = 0.69f + (i % 4) * 0.07f,
+          coreRadiusDp = 1.5f + (i % 3) * 0.45f,
+          haloRadiusDp = 6.5f + (i % 3) * 2.2f,
+          baseAlphaLight = 0.28f + (i % 2) * 0.11f,
+          baseAlphaDark = 0.38f + (i % 2) * 0.13f,
+          phaseOffsetRad = (i + 2) * 0.92f,
+          floatAmplitudeDp = 3.4f + (i % 2) * 1.2f,
+          parallaxFactor = 0.34f,
+          breathCoupling = 0.55f,
+          isStarGlint = i == 1 || i == 5,
+          colorIndex = (i + 1) % 3,
+          layer = ParticleDepthLayer.ORBITAL_CORRIDOR,
+        )
+      )
+    }
+    // 5 soft outer bokeh particles giving atmospheric depth around the orbital ring perimeter
+    for (i in 0 until 5) {
+      add(
+        AmbientOrbitalParticle(
+          baseAngleDeg = ((i + 13) * goldenAngle + 11f) % 360f,
+          radiusFactor = 1.06f + (i % 3) * 0.045f,
+          coreRadiusDp = 2.0f + (i % 2) * 0.8f,
+          haloRadiusDp = 10.5f + (i % 3) * 2.8f,
+          baseAlphaLight = 0.22f + (i % 2) * 0.08f,
+          baseAlphaDark = 0.28f + (i % 2) * 0.10f,
+          phaseOffsetRad = (i + 4) * 1.28f,
+          floatAmplitudeDp = 4.2f + (i % 2) * 1.0f,
+          parallaxFactor = -0.22f,
+          breathCoupling = 0.30f,
+          isStarGlint = false,
+          colorIndex = (i + 2) % 3,
+          layer = ParticleDepthLayer.OUTER_BOKEH,
+        )
+      )
+    }
+  }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HomeScreen(
   selectedAgeBand: AgeBand?,
@@ -110,540 +296,1112 @@ fun HomeScreen(
   onNavigateSkin: () -> Unit,
   onNavigateDevices: () -> Unit,
   onNavigateAskPharmacist: () -> Unit,
+  onNavigateAskPharmacistCategory: (String) -> Unit = { onNavigateAskPharmacist() },
+  onNavigateSupplementsHygiene: () -> Unit = {},
   onNavigateMyChild: () -> Unit,
   onNavigateInfo: (String) -> Unit,
   onOpenGlobalSearch: () -> Unit = {},
   hasPlayedHeroIntro: Boolean = false,
   onHeroIntroPlayed: () -> Unit = {},
   onNavigate3DStudio: (String) -> Unit = {},
+  onNavigateFeverCalculator: () -> Unit = {},
   timelineSnapshot: FeverDoseTimelineSnapshot =
     FeverDoseTimelineEngine.buildSnapshot(emptyList(), emptyList(), emptyList(), emptyList()),
   onQuickSaveFever: (tempCelsius: Float, caregiverFa: String) -> Unit = { _, _ -> },
   onOpenFeverTimeline: () -> Unit = {},
   onNavigateNutrition: () -> Unit = {},
   checkedMedSafetyCount: Int = 0,
+  totalMedSafetyCount: Int = 8,
+  isMedSafetyCriticalReady: Boolean = false,
   onOpenMedicationChecklist: () -> Unit = {},
   vaccineBadgeLabelFa: String = "",
+  vaccineAdministeredCount: Int = 0,
+  vaccineTotalCoreCount: Int = 0,
   onNavigateVaccines: () -> Unit = {},
+  milestonesCheckedCount: Int = 0,
+  milestonesTotalCount: Int = 0,
   savedGalacticRingName: String? = null,
   savedGalacticTopicId: String? = null,
   onSaveGalacticSelection: (ringName: String, topicId: String) -> Unit = { _, _ -> },
   onNavigateSyrupScanner: () -> Unit = {},
   savedSyrupScansCount: Int = 0,
+  onNavigateEcosystemPillar: (ManoEcosystemPillar) -> Unit = {},
+  onCareCards: (() -> Unit)? = null,
+  previousCare: PreviousCare? = null,
+  onContinueCare: (PreviousCare) -> Unit = {},
+  onNavigateTreatmentPlan: () -> Unit = {},
+  treatmentPlanMedCount: Int = 0,
+  onNavigateFaq: () -> Unit = { onNavigateEcosystemPillar(ManoEcosystemPillar.DOCUMENTED_QA) },
+  scrollToTopTrigger: Int = 0,
+  hapticIntensity: ManoHapticIntensity = ManoHapticIntensity.MEDIUM,
+  // Opt-in from ManoApp; legacy home remains available for regression tests.
+  useCareHomeDesign: Boolean = false,
+  childProfile: ChildProfileDemo? = null,
+  g6pdShieldEnabled: Boolean? = null,
+  treatmentPlanMedNamesFa: List<String> = emptyList(),
+  onToggleG6pdShield: ((Boolean) -> Unit)? = null,
+  onNavigateProductAtlas: (() -> Unit)? = null,
 ) {
-  val filteredByAge =
-    remember(articles, selectedAgeBand) {
-      if (selectedAgeBand == null) articles.take(3)
-      else articles.filter { selectedAgeBand in it.ageBands }.take(3)
-    }
+  if (useCareHomeDesign) {
+    ManoCareHomeScreen(
+      childProfile = childProfile,
+      vaccineBadgeLabelFa = vaccineBadgeLabelFa,
+      previousCare = previousCare,
+      timelineSnapshot = timelineSnapshot,
+      treatmentPlanMedCount = treatmentPlanMedCount,
+      onContinueCare = onContinueCare,
+      onOpenCareCards = onCareCards,
+      onOpenChild = onNavigateMyChild,
+      onCheckSymptoms = { onNavigateSymptoms("fever") },
+      onAskPharmacist = onNavigateAskPharmacist,
+      onAskPharmacistCategory = onNavigateAskPharmacistCategory,
+      onOpenSupplementsHygiene = onNavigateSupplementsHygiene,
+      onMedicines = onNavigateMedicines,
+      onOpenProductAtlas = onNavigateProductAtlas,
+      onSyrupScanner = onNavigateSyrupScanner,
+      onVaccines = onNavigateVaccines,
+      onGrowth = onNavigateGrowth,
+      onSkin = onNavigateSkin,
+      onNutrition = onNavigateNutrition,
+      onFeverCalculator = onNavigateFeverCalculator,
+      onOpenFeverTimeline = onOpenFeverTimeline,
+      onTreatmentPlan = onNavigateTreatmentPlan,
+      onFaq = onNavigateFaq,
+      onOpenGlobalSearch = onOpenGlobalSearch,
+      g6pdShieldEnabled = g6pdShieldEnabled,
+      treatmentPlanMedNamesFa = treatmentPlanMedNamesFa,
+      onToggleG6pdShield = onToggleG6pdShield,
+      scrollToTopTrigger = scrollToTopTrigger,
+    )
+    return
+  }
+  val isDark = LocalManoDarkTheme.current
+  val listState = rememberLazyListState()
 
-  val galacticInnerTopics =
-    remember {
-      listOf(
-        RadialTopicItem("fever", "تب کودک", "تب‌سنجی و علائم هشدار", Icons.Rounded.DeviceThermostat, TopicAccentRole.CORAL, PediatricIconKind.FEVER),
-        RadialTopicItem("medicines", "ایمنی دارو و سرنگ", "اندازه‌گیری mL و غلظت", Icons.Rounded.MedicalServices, TopicAccentRole.TEAL, PediatricIconKind.MEDICINE),
-        RadialTopicItem("vaccines", "تقویم واکسن", "نوبت‌های شمسی و یادآور", Icons.Rounded.Vaccines, TopicAccentRole.PLUM, PediatricIconKind.MEDICINE),
-        RadialTopicItem("growth", "رشد و تکامل", "نقاط عطف سنی و خواب", Icons.Rounded.ChildCare, TopicAccentRole.SAGE, PediatricIconKind.GROWTH),
-        RadialTopicItem("nutrition", "مشاور تغذیه", "برنامه غذایی متناسب با سن", Icons.Rounded.Restaurant, TopicAccentRole.MANGO, PediatricIconKind.FORMULA),
-        RadialTopicItem("urgent", "علائم خطر فوری", "چه زمانی به اورژانس برویم؟", Icons.Rounded.HealthAndSafety, TopicAccentRole.STRAWBERRY, PediatricIconKind.URGENT),
-      )
-    }
-
-  val galacticOuterTopics =
-    remember {
-      listOf(
-        RadialTopicItem("cough", "سرفه و خس‌خس", "تنفس و سرفه طولانی", Icons.Rounded.Air, TopicAccentRole.SKY, PediatricIconKind.COUGH),
-        RadialTopicItem("scanner", "اسکنر شربت و قطره", "خواندن غلظت با دوربین هوشمند", Icons.Rounded.QrCodeScanner, TopicAccentRole.TEAL, PediatricIconKind.MEDICINE),
-        RadialTopicItem("formula", "شیرخشک و تغذیه", "راهنمای علمی بدون تبلیغ", Icons.Rounded.LocalDrink, TopicAccentRole.MANGO, PediatricIconKind.FORMULA),
-        RadialTopicItem("diaper", "سوختگی پوشک", "مراقبت پوست و تعویض", Icons.Rounded.Spa, TopicAccentRole.PLUM, PediatricIconKind.DIAPER),
-        RadialTopicItem("diarrhea", "اسهال و استفراغ", "پیشگیری از کم‌آبی", Icons.Rounded.WaterDrop, TopicAccentRole.AQUA, PediatricIconKind.HYDRATION),
-        RadialTopicItem("constipation", "یبوست و دل‌درد", "دفع و نفخ کودک", Icons.Rounded.MonitorHeart, TopicAccentRole.GOLD, PediatricIconKind.STOMACH),
-        RadialTopicItem("studio3d", "استودیو سه‌بعدی", "تمرین سرنگ، تب‌سنج و توزین", Icons.Rounded.ViewInAr, TopicAccentRole.AQUA, PediatricIconKind.DEVICE),
-      )
-    }
-
-  val openConcernTile: (RadialTopicItem) -> Unit = { item ->
-    when (item.id) {
-      "fever" -> onNavigateSymptoms("fever")
-      "cough" -> onNavigateSymptoms("cough")
-      "constipation" -> onNavigateSymptoms("constipation")
-      "diaper" -> onNavigateSkin()
-      "diarrhea" -> onNavigateSymptoms("diarrhea_vomiting")
-      "medicines" -> onNavigateMedicines()
-      "scanner" -> onNavigateSyrupScanner()
-      "vaccines" -> onNavigateVaccines()
-      "nutrition" -> onNavigateNutrition()
-      "studio3d" -> onNavigate3DStudio("workbench")
-      "formula" -> onNavigateTopicDetail("formula-selection-guide")
-      "devices" -> onNavigateDevices()
-      "growth" -> onNavigateGrowth()
-      "urgent" -> onNavigateTopicDetail("when-to-see-doctor")
+  LaunchedEffect(scrollToTopTrigger) {
+    if (scrollToTopTrigger > 0) {
+      listState.scrollToItem(0)
     }
   }
 
+  val orbitalPrimaryItems =
+    remember(
+      onNavigateSymptoms,
+      onNavigateMedicines,
+      onNavigateSyrupScanner,
+      onNavigateGrowth,
+      onNavigateSkin,
+      onNavigateEcosystemPillar,
+    ) {
+      listOf(
+        OrbitalMenuItem(
+          id = "fever",
+          testTag = "home_menu_fever",
+          titleFa = "تب و علائم",
+          contentDescriptionFa = "تب و علائم کودک، ارزیابی علائم و هشدارهای فوری",
+          icon = Icons.Rounded.DeviceThermostat,
+          accentRole = TopicAccentRole.CORAL,
+          iconKind = PediatricIconKind.FEVER,
+          onClick = { onNavigateSymptoms("fever") },
+        ),
+        OrbitalMenuItem(
+          id = "medicines",
+          testTag = "home_menu_medicines",
+          titleFa = "ایمنی دارو",
+          contentDescriptionFa = "ایمنی دارو و مصرف، محاسبه سرنگ و تداخل داروها",
+          icon = Icons.Rounded.MedicalServices,
+          accentRole = TopicAccentRole.TEAL,
+          iconKind = PediatricIconKind.MEDICINE,
+          onClick = onNavigateMedicines,
+        ),
+        OrbitalMenuItem(
+          id = "scanner",
+          testTag = "home_menu_scanner",
+          titleFa = "اسکنر شربت",
+          contentDescriptionFa = "اسکنر شربت و قطره برای تشخیص غلظت دارو با دوربین",
+          icon = Icons.Rounded.QrCodeScanner,
+          accentRole = TopicAccentRole.MANGO,
+          iconKind = PediatricIconKind.SCANNER,
+          onClick = onNavigateSyrupScanner,
+        ),
+        OrbitalMenuItem(
+          id = "growth",
+          testTag = "home_menu_growth",
+          titleFa = "رشد کودک",
+          contentDescriptionFa = "رشد و تغذیه کودک، نمودار WHO و نقاط عطف سنی",
+          icon = Icons.Rounded.ChildCare,
+          accentRole = TopicAccentRole.SKY,
+          iconKind = PediatricIconKind.GROWTH,
+          onClick = onNavigateGrowth,
+        ),
+        OrbitalMenuItem(
+          id = "skin",
+          testTag = "home_menu_skin",
+          titleFa = "پوست و مراقبت",
+          contentDescriptionFa = "پوست و مراقبت منزل، پوست نوزاد و پوشک",
+          icon = Icons.Rounded.Spa,
+          accentRole = TopicAccentRole.SAGE,
+          iconKind = PediatricIconKind.DIAPER,
+          onClick = onNavigateSkin,
+        ),
+        OrbitalMenuItem(
+          id = "qa",
+          testTag = "home_menu_qa",
+          titleFa = "پرسش‌وپاسخ",
+          contentDescriptionFa = "پرسش و پاسخ علمی و مستند با منابع معتبر",
+          icon = Icons.AutoMirrored.Rounded.Help,
+          accentRole = TopicAccentRole.PLUM,
+          iconKind = PediatricIconKind.FAQ,
+          onClick = { onNavigateEcosystemPillar(ManoEcosystemPillar.DOCUMENTED_QA) },
+        ),
+      )
+    }
+
+  val specializedQuickLinks =
+    remember(
+      onNavigateVaccines,
+      onNavigateNutrition,
+      onNavigateEcosystemPillar,
+      onNavigateDevices,
+    ) {
+      listOf(
+        SpecializedQuickLink("home_tool_safety", "هشدارهای دارویی", Icons.Rounded.Shield, PediatricIconKind.SAFETY_SHIELD, TopicAccentRole.CORAL) {
+          onNavigateEcosystemPillar(ManoEcosystemPillar.MANO_SAFETY)
+        },
+        SpecializedQuickLink("home_tool_comparison", "مقایسه علمی محصولات", Icons.AutoMirrored.Rounded.CompareArrows, PediatricIconKind.COMPARE_LAB, TopicAccentRole.AQUA) {
+          onNavigateEcosystemPillar(ManoEcosystemPillar.PRODUCT_COMPARISON)
+        },
+        SpecializedQuickLink("home_tool_vaccines", "تقویم واکسن", Icons.Rounded.Vaccines, PediatricIconKind.VACCINE, TopicAccentRole.SAGE, onNavigateVaccines),
+        SpecializedQuickLink("home_tool_nutrition", "مشاور تغذیه", Icons.Rounded.Restaurant, PediatricIconKind.SUPPLEMENTS, TopicAccentRole.GOLD, onNavigateNutrition),
+        SpecializedQuickLink("home_tool_devices", "تمرین سرنگ و دماسنج", Icons.Rounded.MedicalServices, PediatricIconKind.REMINDERS, TopicAccentRole.TEAL, onNavigateDevices),
+        SpecializedQuickLink("home_tool_pharmacy", "پنل داروخانه", Icons.Rounded.LocalPharmacy, PediatricIconKind.PHARMACY, TopicAccentRole.PLUM) {
+          onNavigateEcosystemPillar(ManoEcosystemPillar.MANO_PHARMACY)
+        },
+      )
+    }
+
+  val spacing = ManoTheme.spacing
   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     LazyColumn(
-      modifier = Modifier.fillMaxSize().widthIn(max = 840.dp).testTag("home_list"),
-      contentPadding = PaddingValues(16.dp),
-      verticalArrangement = Arrangement.spacedBy(16.dp),
+      state = listState,
+      modifier =
+        Modifier
+          .fillMaxSize()
+          .widthIn(max = 820.dp)
+          .testTag("home_list"),
+      contentPadding = PaddingValues(top = 0.dp, bottom = spacing.screenBottomClearance),
+      verticalArrangement = Arrangement.spacedBy(0.dp),
+      horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-      // WELCOMING DUAL-RING GALACTIC ORBITAL CENTERPIECE AROUND PROMINENT MANO MASCOT
+      // 1. Unified Edge-to-Edge Hero: Official MANO Kid Brand Lockup + Golden-Ratio OrbitalMenu around Spring-Breathing MANO Robot
       item {
-        val restoredRing =
-          savedGalacticRingName?.let { name -> GalacticRing.entries.firstOrNull { it.name == name } }
-        ManoOrbitalHeroStage(
-          topics = galacticInnerTopics,
-          outerTopics = galacticOuterTopics,
-          onSelectTopic = openConcernTile,
-          hasPlayedIntro = hasPlayedHeroIntro,
-          onIntroPlayed = onHeroIntroPlayed,
-          savedRing = restoredRing,
-          savedTopicId = savedGalacticTopicId,
-          onPersistSelection = { ring, topicId ->
-            onSaveGalacticSelection(ring.name, topicId)
-          },
-        )
-      }
+        val secondaryInk = if (isDark) DarkTextMuted else MutedSlate
+        val sanctuaryAtmosphere =
+          if (isDark) {
+            Brush.verticalGradient(listOf(DarkBackground, HeroDarkMid, DarkBackground))
+          } else {
+            Brush.verticalGradient(listOf(ManoTheme.colors.card, HeroWarmCream, ManoTheme.colors.background))
+          }
 
-      // UNIFIED QUICK SEARCH ENTRY BAR
-      item {
-        val searchAccent = MaterialTheme.colorScheme.primary
-        Surface(
-          onClick = onOpenGlobalSearch,
-          color = manoCardSurface(),
-          shape = RoundedCornerShape(20.dp),
-          border = BorderStroke(1.2.dp, searchAccent.copy(alpha = 0.24f)),
+        Column(
           modifier =
             Modifier
               .fillMaxWidth()
-              .shadow(
-                elevation = 7.dp,
-                shape = RoundedCornerShape(20.dp),
-                ambientColor = searchAccent.copy(alpha = 0.14f),
-                spotColor = com.example.ui.theme.ShadowSlate.copy(alpha = 0.10f),
-              )
-              .minimumInteractiveComponentSize()
-              .testTag("home_quick_search_bar"),
+              .background(sanctuaryAtmosphere)
+              .testTag("home_hero_card"),
+          horizontalAlignment = Alignment.CenterHorizontally,
         ) {
           Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing.inlineGap),
+            modifier =
+              Modifier
+                .padding(top = spacing.xs, bottom = spacing.xxs, start = spacing.screenHorizontal, end = spacing.screenHorizontal)
+                .testTag("home_brand_crest"),
           ) {
-            Surface(
-              color = searchAccent.copy(alpha = 0.12f),
-              shape = RoundedCornerShape(12.dp),
-              modifier = Modifier.size(34.dp),
-            ) {
-              Box(contentAlignment = Alignment.Center) {
-                Icon(
-                  imageVector = Icons.Rounded.Search,
-                  contentDescription = null,
-                  tint = searchAccent,
-                  modifier = Modifier.size(19.dp),
-                )
-              }
-            }
-            Text(
-              text = "جست‌وجوی سریع دارو، تب نوزاد، سرفه، شیرخشک...",
-              style = MaterialTheme.typography.bodyMedium,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-              modifier = Modifier.weight(1f),
-            )
-          }
-        }
-      }
-
-      // URGENT EMERGENCY & RED-FLAG ACTION CARD (High-priority above-the-scroll safety)
-      item {
-        SeverityAlert(
-          severity = AlertSeverity.DANGER,
-          title = "هشدار فوری: چه زمانی باید فوراً به اورژانس ۱۱۵ مراجعه کنیم؟",
-          body =
-            "تب ۳۸.۰ درجه یا بیشتر در نوزاد زیر ۳ ماه، تنفس سخت یا تند، کبودی لب‌ها، تشنج، بی‌حالی شدید یا کم‌آبی جدی نیازمند مراجعه فوری بدون انتظار است.",
-          showCautionMascot = true,
-          actionLabel = "بررسی علائم هشدار و اقدام فوری",
-          onAction = { onNavigateTopicDetail("when-to-see-doctor") },
-          modifier = Modifier.testTag("home_urgent_red_flag_card"),
-        )
-      }
-
-      // SIX BESPOKE MANO VECTOR CHARACTERS (Color-coded interactive squad connecting to each section)
-      item {
-        ManoSquadSection(
-          onSelectMember = { member ->
-            when (member) {
-              ManoSquadMember.DRUG -> onNavigateMedicines()
-              ManoSquadMember.GROWTH -> onNavigateGrowth()
-              ManoSquadMember.SKIN -> onNavigateSkin()
-              ManoSquadMember.NUTRITION -> onNavigateNutrition()
-              ManoSquadMember.CARE -> onNavigateSymptoms("fever")
-              ManoSquadMember.CONNECT -> onNavigateAskPharmacist()
-            }
-          }
-        )
-      }
-
-      // THREE STACKED FULL-WIDTH CORE NAVIGATION CARDS
-      item {
-        val isDark = LocalManoDarkTheme.current
-        val cardSurface = if (isDark) DarkSurface else PureWhite
-        val triageAccent = if (isDark) DarkOrange else OrangeCareInk
-        val medAccent = if (isDark) DarkJade else JadeCareInk
-        val growthAccent = if (isDark) DarkSky else SkyCareInk
-
-        Column(
-          modifier = Modifier.fillMaxWidth().testTag("core_navigation_stack"),
-          verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-          Text(
-            text = stringResource(R.string.core_sections_title),
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.testTag("core_sections_header"),
-          )
-
-          CoreNavigationCard(
-            title = stringResource(R.string.nav_emergency_triage_title),
-            subtitle = stringResource(R.string.nav_emergency_triage_subtitle),
-            badgeText = stringResource(R.string.nav_emergency_triage_badge),
-            icon = Icons.Rounded.HealthAndSafety,
-            iconKind = PediatricIconKind.URGENT,
-            accentColor = triageAccent,
-            containerColor = cardSurface,
-            iconContainerColor = triageAccent.copy(alpha = 0.10f),
-            onClick = { onNavigateSymptoms("fever") },
-            testTag = "core_nav_emergency_triage",
-          )
-
-          CoreNavigationCard(
-            title = stringResource(R.string.nav_medication_safety_title),
-            subtitle = stringResource(R.string.nav_medication_safety_subtitle),
-            badgeText = stringResource(R.string.nav_medication_safety_badge),
-            icon = Icons.Rounded.MedicalServices,
-            iconKind = PediatricIconKind.MEDICINE,
-            accentColor = medAccent,
-            containerColor = cardSurface,
-            iconContainerColor = medAccent.copy(alpha = 0.10f),
-            onClick = onNavigateMedicines,
-            testTag = "core_nav_medication_safety",
-          )
-
-          CoreNavigationCard(
-            title = stringResource(R.string.nav_growth_tracker_title),
-            subtitle = stringResource(R.string.nav_growth_tracker_subtitle),
-            badgeText = stringResource(R.string.nav_growth_tracker_badge),
-            icon = Icons.Rounded.ChildCare,
-            iconKind = PediatricIconKind.GROWTH,
-            accentColor = growthAccent,
-            containerColor = cardSurface,
-            iconContainerColor = growthAccent.copy(alpha = 0.10f),
-            onClick = onNavigateGrowth,
-            testTag = "core_nav_growth_tracker",
-          )
-        }
-      }
-
-      // LIVE 24H FEVER & DOSE TIMELINE DASHBOARD WIDGET
-      item {
-        HomeFeverTimelineWidget(
-          snapshot = timelineSnapshot,
-          onQuickSaveTemp = onQuickSaveFever,
-          onOpenFullTimeline = onOpenFeverTimeline,
-        )
-      }
-
-      // SMART SYRUP LABEL CAMERA SCANNER QUICK-LAUNCH CARD
-      item {
-        SectionCard(modifier = Modifier.testTag("home_syrup_scanner_card")) {
-          ManoBannerFrame(
-            resId = R.drawable.img_syrup_scanner_banner,
-            contentDescription = "اسکنر هوشمند برچسب شربت و قطره با دوربین",
-            aspectRatio = 16f / 9f,
-          )
-          Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(
-              verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-              Surface(
-                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
-                shape = RoundedCornerShape(8.dp),
-              ) {
-                Text(
-                  text = stringResource(R.string.syrup_scanner_badge),
-                  style = MaterialTheme.typography.labelSmall,
-                  color = MaterialTheme.colorScheme.primary,
-                  fontWeight = FontWeight.Bold,
-                  modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                )
-              }
-              if (savedSyrupScansCount > 0) {
-                Text(
-                  text = "$savedSyrupScansCount اسکن ذخیره‌شده",
-                  style = MaterialTheme.typography.labelSmall,
-                  color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-              }
-            }
-            Text(
-              text = stringResource(R.string.syrup_scanner_title),
-              style = MaterialTheme.typography.titleMedium,
-              fontWeight = FontWeight.Bold,
-            )
-            Text(
-              text = stringResource(R.string.syrup_scanner_subtitle),
-              style = MaterialTheme.typography.bodySmall,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-          }
-          Button(
-            onClick = onNavigateSyrupScanner,
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("home_syrup_scanner_btn"),
-          ) {
-            Icon(Icons.Rounded.QrCodeScanner, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text("اسکن برچسب دارو و تنظیم سرنگ سه‌بعدی")
-          }
-        }
-      }
-
-      // راهنمای مناسب سن کودک
-      item {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-          Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-          ) {
-            Text(
-              text = "راهنمای مناسب سن کودک",
-              style = MaterialTheme.typography.titleLarge,
-              color = MaterialTheme.colorScheme.onBackground,
-            )
-            TextButton(onClick = onNavigateMyChild, modifier = Modifier.minimumInteractiveComponentSize()) {
-              Text("فرزند من")
-            }
-          }
-          AgeSelectorRow(
-            selectedAgeBand = selectedAgeBand,
-            onSelect = onSelectAgeBand,
-            includeAllOption = true,
-          )
-          Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            filteredByAge.forEach { article ->
-              ArticleCard(
-                article = article,
-                isBookmarked = article.slug in bookmarkedSlugs,
-                onToggleBookmark = { onToggleBookmark(article.slug) },
-                onOpen = { onNavigateTopicDetail(article.slug) },
-              )
-            }
-          }
-          OutlinedButton(
-            onClick = { onNavigateTopics(null, "") },
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("see_all_topics_button"),
-          ) {
-            Text("مشاهده همه موضوعات سلامت")
-          }
-        }
-      }
-
-      // UNIFIED SPECIALIZED PEDIATRIC TOOLS & 3D STUDIO HUB (replaces repetitive dual illustrated cards)
-      item {
-        SectionCard(modifier = Modifier.testTag("home_unified_tools_card")) {
-          Text(
-            text = "ابزارهای تخصصی، ۳بعدی و واکسیناسیون",
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.primary,
-          )
-          Text(
-            text = "دسترسی یکپارچه به آزمایشگاه سرنگ mL، راهنمای سه‌بعدی مانو، مشاور تغذیه و تقویم واکسن.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-          )
-          Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            Button(
-              onClick = onNavigateMedicines,
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("home_medicines_btn"),
-            ) {
-              Text("داروهای کودک")
-            }
-            OutlinedButton(
-              onClick = { onNavigateTopicDetail("safe-liquid-medicine") },
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
-            ) {
-              Text("آموزش سرنگ mL")
-            }
-          }
-          FilledTonalButton(
-            onClick = onOpenMedicationChecklist,
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("home_med_checklist_btn"),
-          ) {
-            Icon(Icons.Rounded.Checklist, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(
-              text =
-                if (checkedMedSafetyCount > 0) "چک‌لیست ایمنی پیش از دارو ($checkedMedSafetyCount/8 بررسی‌شده)"
-                else "چک‌لیست تعاملی ایمنی مصرف دارو",
-              fontWeight = FontWeight.SemiBold,
-            )
-          }
-          HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
-          Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            Button(
-              onClick = onNavigateGrowth,
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("home_growth_btn"),
-            ) {
-              Text("رشد و صدک WHO")
-            }
-            OutlinedButton(
-              onClick = onNavigateDevices,
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("home_devices_btn"),
-            ) {
-              Text("وسایل مراقبتی")
-            }
-          }
-          Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            OutlinedButton(
-              onClick = { onNavigate3DStudio("workbench") },
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("home_3d_workbench_btn"),
-            ) {
-              Text("آزمایشگاه سه‌بعدی ابزار (3D)")
-            }
-            OutlinedButton(
-              onClick = { onNavigate3DStudio("mano") },
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("home_3d_mano_btn"),
-            ) {
-              Text("مانو سه‌بعدی (3D)")
-            }
-          }
-          OutlinedButton(
-            onClick = { onNavigate3DStudio("weighing") },
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("home_3d_weighing_btn"),
-          ) {
-            Text("راهنمای سه‌بعدی وزن‌کشی با مانکن کودک (3D)")
-          }
-          OutlinedButton(
-            onClick = onNavigateNutrition,
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("home_nutrition_btn"),
-          ) {
-            Text("پیشنهاد غذای سالم و مقوی کودک (هوشمند)")
-          }
-          FilledTonalButton(
-            onClick = onNavigateVaccines,
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("home_vaccines_btn"),
-          ) {
-            Icon(Icons.Rounded.Vaccines, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(
-              text =
-                if (vaccineBadgeLabelFa.isNotBlank()) "برنامه واکسیناسیون کودک ($vaccineBadgeLabelFa)"
-                else "برنامه واکسیناسیون و یادآوری نوبت واکسن",
-              fontWeight = FontWeight.SemiBold,
-            )
-          }
-        }
-      }
-
-      // ارتباط با داروساز
-      item {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-          Text("ارتباط با داروساز", style = MaterialTheme.typography.titleLarge)
-          PharmacistCtaCard(onClick = onNavigateAskPharmacist)
-        }
-      }
-
-      // منابع علمی، حریم خصوصی و هویت پروژه
-      item {
-        SectionCard {
-          ManoBannerFrame(
-            resId = R.drawable.family_support,
-            contentDescription = "خانواده در حال گفت‌وگو و یادداشت‌برداری همراه با مانو",
-            aspectRatio = 1.48f,
-          )
-          Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("منابع علمی، شفافیت و حریم خصوصی", style = MaterialTheme.typography.titleMedium)
-            Text(
-              text = "مانو جایگزین پزشک یا تشخیص‌دهنده خودکار نیست. محتوای بالینی این راهنما دارای برچسب شفافیت علمی است.",
-              style = MaterialTheme.typography.bodySmall,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-          }
-          HorizontalDivider(color = MaterialTheme.colorScheme.outline)
-          Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-          ) {
-            OutlinedButton(
-              onClick = { onNavigateInfo("sources") },
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
-            ) {
-              Text("منابع علمی")
-            }
-            OutlinedButton(
-              onClick = { onNavigateInfo("privacy") },
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
-            ) {
-              Icon(Icons.Rounded.Policy, contentDescription = null, modifier = Modifier.size(16.dp))
-              Spacer(Modifier.width(4.dp))
-              Text("حریم خصوصی")
-            }
-          }
-          Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            val context = LocalContext.current
-            Row(
-              verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.SpaceBetween,
-              modifier = Modifier.fillMaxWidth(),
-            ) {
+            ManoBrandCrest(size = 42.dp, isDark = isDark)
+            Column(verticalArrangement = Arrangement.spacedBy(spacing.textPairGap)) {
+              ManoKidWordmark(isDark = isDark, fontSize = 20.sp)
               Text(
-                text = "دامنه‌های متصل به اپلیکیشن (App Links):",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.weight(1f),
+                text = "دستیار هوشمند سلامت کودک و خانواده",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Medium,
+                color = secondaryInk,
               )
-              TextButton(
-                onClick = { onNavigateInfo("domain") },
-                modifier = Modifier.minimumInteractiveComponentSize().testTag("home_domain_settings_btn"),
-              ) {
-                Text("تنظیمات اتصال")
-              }
             }
-            @OptIn(ExperimentalLayoutApi::class)
-            FlowRow(
-              horizontalArrangement = Arrangement.spacedBy(8.dp),
-              verticalArrangement = Arrangement.spacedBy(8.dp),
+          }
+
+          onCareCards?.let { open ->
+            ManoButton(
+              text = "ادامهٔ مراقبت داروخانه",
+              onClick = open,
+              variant = ManoButtonVariant.Tonal,
+              contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+              testTag = "home_care_card_btn",
+            )
+          }
+          if (previousCare != null) {
+            ContinueCareRow(previousCare, onClick = { onContinueCare(previousCare) })
+          }
+
+          OrbitalMenu(
+            items = orbitalPrimaryItems,
+            modifier = Modifier.fillMaxWidth(),
+            hapticIntensity = hapticIntensity,
+          )
+        }
+      }
+
+      // 2. Flagship Pharmacist Consultation Concierge Card docked flush directly under the orbit (0.dp separation)
+      item {
+        PharmacistConciergeDock(
+          isDark = isDark,
+          onNavigateAskPharmacist = onNavigateAskPharmacist,
+          onNavigateFollowUp = { onNavigateEcosystemPillar(ManoEcosystemPillar.MANO_FOLLOW_UP) },
+        )
+      }
+
+      // 2.5 One-Tap 2 AM Pediatric Fever Dose Calculator Entry Card
+      item {
+        FeverDoseQuickEntryCard(
+          isDark = isDark,
+          onClick = onNavigateFeverCalculator,
+        )
+      }
+
+      // 3. Soft Pastel Turquoise Circular Health Summary Status Indicators
+      item {
+        val summaryState =
+          remember(
+            vaccineAdministeredCount,
+            vaccineTotalCoreCount,
+            vaccineBadgeLabelFa,
+            milestonesCheckedCount,
+            milestonesTotalCount,
+            selectedAgeBand,
+            checkedMedSafetyCount,
+            totalMedSafetyCount,
+            isMedSafetyCriticalReady,
+            timelineSnapshot.latestTempCelsius,
+          ) {
+            DashboardHealthSummaryState(
+              vaccineAdministeredCount = vaccineAdministeredCount,
+              vaccineTotalCoreCount = vaccineTotalCoreCount,
+              vaccineCaptionFa = vaccineBadgeLabelFa,
+              milestonesCheckedCount = milestonesCheckedCount,
+              milestonesTotalCount = milestonesTotalCount,
+              ageBandLabelFa = selectedAgeBand?.labelFa ?: "همه رده‌های سنی",
+              medSafetyCheckedCount = checkedMedSafetyCount,
+              medSafetyTotalCount = totalMedSafetyCount,
+              medSafetyAllCriticalReady = isMedSafetyCriticalReady,
+              latestTempCelsius = timelineSnapshot.latestTempCelsius,
+            )
+          }
+        ManoDashboardHealthSummaryCard(
+          state = summaryState,
+          onOpenVaccines = onNavigateVaccines,
+          onOpenGrowth = onNavigateGrowth,
+          onOpenMedicationSafety = onOpenMedicationChecklist,
+          onOpenFeverTimeline = onOpenFeverTimeline,
+          modifier = Modifier.manoSmoothEntrance(staggerIndex = 3),
+        )
+      }
+
+      // 3. Clean Soft-Glass Tray for Supplementary Care Tools neatly tucked below the core actions
+      item {
+        val trayBg = if (isDark) DarkSurface.copy(alpha = 0.86f) else PureWhite.copy(alpha = 0.82f)
+        val trayRim =
+          Brush.verticalGradient(
+            colors =
+              if (isDark) listOf(PureWhite.copy(alpha = 0.12f), DarkBorder.copy(alpha = 0.65f))
+              else listOf(PureWhite.copy(alpha = 0.95f), HairlineBorder.copy(alpha = 0.72f)),
+          )
+        Surface(
+          color = trayBg,
+          shape = RoundedCornerShape(22.dp),
+          border = BorderStroke(1.dp, trayRim),
+          shadowElevation = if (isDark) 2.dp else 4.dp,
+          modifier =
+            Modifier
+              .fillMaxWidth()
+              .padding(horizontal = spacing.screenHorizontal, vertical = spacing.sm)
+              .manoSmoothEntrance(staggerIndex = 4)
+              .testTag("home_specialized_strip"),
+        ) {
+          Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = spacing.cardPadding, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing.cardItemGap),
+          ) {
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(spacing.xs),
             ) {
-              ManoDomainLinks.PRIMARY_DOMAINS.forEach { domain ->
-                val url = ManoDomainLinks.homeUrl(domain)
+              Box(
+                modifier =
+                  Modifier
+                    .width(3.5.dp)
+                    .height(16.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.82f))
+              )
+              Text(
+                text = "ابزارهای تکمیلی مراقبت",
+                style = ManoTheme.typeScale.sectionHeader,
+                color = if (isDark) DarkTextPrimary else DarkInk,
+              )
+              HorizontalDivider(
+                modifier = Modifier.weight(1f).padding(start = spacing.xs),
+                thickness = 0.75.dp,
+                color = (if (isDark) DarkBorder else HairlineBorder).copy(alpha = 0.65f),
+              )
+            }
+            FlowRow(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.spacedBy(spacing.chipGap),
+              verticalArrangement = Arrangement.spacedBy(spacing.chipGap),
+            ) {
+              specializedQuickLinks.forEach { tool ->
+                val accent = tool.accentRole.resolveAccentColor()
+                val iconChipBg =
+                  lerp(
+                    start = if (isDark) DarkSurfaceHigh else PureWhite,
+                    stop = accent,
+                    fraction = if (isDark) 0.16f else 0.10f,
+                  )
                 Surface(
-                  color = manoTintedSurface(AquaSurface, DarkSky, lightAlpha = 0.7f, darkAlpha = 0.16f),
-                  shape = RoundedCornerShape(10.dp),
-                  border = BorderStroke(1.dp, manoBorderColor()),
-                  modifier =
-                    Modifier
-                      .clickable {
-                        ManoLinkShareHelper.openExternalBrowserUrl(context, url)
-                          .onFailure { ManoLinkShareHelper.copyToClipboard(context, domain, url) }
-                      }
-                      .minimumInteractiveComponentSize()
-                      .testTag("home_domain_chip_$domain"),
+                  onClick = tool.onClick,
+                  color = if (isDark) DarkSurfaceHigh.copy(alpha = 0.82f) else PureWhite.copy(alpha = 0.90f),
+                  shape = RoundedCornerShape(16.dp),
+                  border =
+                    BorderStroke(
+                      0.9.dp,
+                      if (isDark) DarkBorder.copy(alpha = 0.75f) else accent.copy(alpha = 0.18f),
+                    ),
+                  shadowElevation = if (isDark) 1.dp else 2.dp,
+                  modifier = Modifier.minimumInteractiveComponentSize().testTag(tool.tag),
                 ) {
                   Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                    modifier = Modifier.padding(horizontal = spacing.sm, vertical = spacing.xs),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing.xs),
                   ) {
-                    Icon(Icons.Rounded.Language, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
-                    LtrText(text = domain, color = MaterialTheme.colorScheme.primary)
+                    Box(
+                      contentAlignment = Alignment.Center,
+                      modifier =
+                        Modifier
+                          .size(28.dp)
+                          .clip(RoundedCornerShape(9.dp))
+                          .background(iconChipBg)
+                          .border(0.75.dp, accent.copy(alpha = if (isDark) 0.28f else 0.18f), RoundedCornerShape(9.dp)),
+                    ) {
+                      Icon(
+                        imageVector = tool.icon,
+                        contentDescription = null,
+                        tint = accent,
+                        modifier = Modifier.size(16.dp),
+                      )
+                    }
+                    Text(
+                      text = tool.labelFa,
+                      style = MaterialTheme.typography.labelLarge,
+                      fontWeight = FontWeight.SemiBold,
+                      color = if (isDark) DarkTextPrimary else DarkInk,
+                      maxLines = 1,
+                      overflow = TextOverflow.Ellipsis,
+                    )
                   }
                 }
               }
             }
           }
         }
-        Spacer(Modifier.height(12.dp))
+      }
+
+      item { Spacer(modifier = Modifier.height(spacing.xs)) }
+    }
+  }
+}
+
+@Composable
+private fun FeverDoseQuickEntryCard(
+  isDark: Boolean,
+  onClick: () -> Unit,
+) {
+  val spacing = ManoTheme.spacing
+  val rimBrush =
+    Brush.verticalGradient(
+      colors =
+        if (isDark) {
+          listOf(TealGlow.copy(alpha = 0.45f), DarkBorder.copy(alpha = 0.72f))
+        } else {
+          listOf(PureWhite.copy(alpha = 0.96f), SeaGreen.copy(alpha = 0.28f))
+        },
+    )
+  val cardBg =
+    if (isDark) DarkSurfaceHigh.copy(alpha = 0.90f)
+    else CalmAquaSurface.copy(alpha = 0.82f)
+  Surface(
+    onClick = onClick,
+    color = cardBg,
+    shape = ManoComponentDefaults.CardShape,
+    border = BorderStroke(1.1.dp, rimBrush),
+    shadowElevation = if (isDark) 3.dp else 6.dp,
+    modifier =
+      Modifier
+        .fillMaxWidth()
+        .padding(horizontal = spacing.screenHorizontal, vertical = spacing.xs)
+        .manoSmoothEntrance(staggerIndex = 2)
+        .minimumInteractiveComponentSize()
+        .testTag("home_fever_dose_quick_card"),
+  ) {
+    Row(
+      modifier = Modifier.fillMaxWidth().padding(horizontal = spacing.cardPadding, vertical = 14.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+      Box(
+        contentAlignment = Alignment.Center,
+        modifier =
+          Modifier
+            .size(48.dp)
+            .clip(RoundedCornerShape(15.dp))
+            .background(MaterialTheme.colorScheme.primary.copy(alpha = if (isDark) 0.24f else 0.14f)),
+      ) {
+        Icon(
+          imageVector = Icons.Rounded.DeviceThermostat,
+          contentDescription = null,
+          tint = MaterialTheme.colorScheme.primary,
+          modifier = Modifier.size(ManoIconScale.Xl),
+        )
+      }
+      Column(
+        modifier = Modifier.weight(1f),
+        verticalArrangement = Arrangement.spacedBy(3.dp),
+      ) {
+        Text(
+          text = "محاسبه سریع دوز تب‌بر کودک",
+          style = ManoTheme.typeScale.cardTitle.copy(fontWeight = FontWeight.ExtraBold),
+          color = if (isDark) DarkTextPrimary else DarkInk,
+        )
+        Text(
+          text = "دوز دقیق با سرنگ، در کمتر از ۱۵ ثانیه",
+          style = ManoTheme.typeScale.cardSubtitle,
+          color = if (isDark) DarkTextMuted else MutedSlate,
+        )
+      }
+      Surface(
+        color = MaterialTheme.colorScheme.primary,
+        shape = RoundedCornerShape(12.dp),
+      ) {
+        Text(
+          text = "شروع",
+          style = ManoTheme.typeScale.actionLabel.copy(fontWeight = FontWeight.Bold),
+          color = MaterialTheme.colorScheme.onPrimary,
+          modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+        )
+      }
+    }
+  }
+}
+
+@Composable
+private fun ContinueCareRow(care: PreviousCare, onClick: () -> Unit) {
+  val spacing = ManoTheme.spacing
+  val date = remember(care.recordedAtMs) { measurementTimeFa(care.recordedAtMs) }
+  val summary = remember(care) {
+    when (care) {
+      is PreviousCare.Temperature -> "آخرین دما: ${measurementNumberFa(care.celsius)} درجه"
+      is PreviousCare.Growth -> care.measurement.summaryFa()
+    }
+  }
+  Surface(
+    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.44f),
+    shape = RoundedCornerShape(18.dp),
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)),
+    modifier =
+      Modifier
+        .fillMaxWidth()
+        .padding(horizontal = spacing.screenHorizontal, vertical = spacing.xs),
+  ) {
+    Column(modifier = Modifier.clickable(role = Role.Button, onClick = onClick)
+      .testTag("home_continue_care").padding(horizontal = spacing.cardPadding, vertical = spacing.cardPaddingCompact),
+      verticalArrangement = Arrangement.spacedBy(spacing.textPairGap)) {
+      Text(
+        text = "ادامهٔ مراقبت قبلی",
+        style = ManoTheme.typeScale.cardTitle,
+        color = MaterialTheme.colorScheme.onSurface,
+      )
+      Text(
+        text = summary,
+        style = ManoTheme.typeScale.clinicalBodyCompact.copy(fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum"),
+        color = MaterialTheme.colorScheme.onSurface,
+      )
+      Text(
+        text = "زمان ثبت: $date",
+        style = ManoTheme.typeScale.microCaption,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+      )
+      Text(
+        text = if (care is PreviousCare.Temperature) "ثبت دمای جدید" else "دیدن سابقهٔ رشد",
+        style = ManoTheme.typeScale.actionLabel,
+        color = MaterialTheme.colorScheme.primary,
+      )
+    }
+  }
+}
+
+/**
+ * Golden Ratio ($\varphi = 1.6180339$) circular [OrbitalMenu] implemented directly in [HomeScreen]:
+ * - Positions the 6 primary care medallions symmetrically (`60°` spacing) along the exact Golden Section orbit
+ *   where `R_orbit / (R_orbit - R_mascot) == (R_orbit - R_mascot) / R_mascot == φ`.
+ * - Drives MANO's central breathing, buoyant vertical levitation, and subtle organic sway using coupled
+ *   Compose **Spring** animations for a calm, weightless living presence.
+ */
+@Composable
+fun OrbitalMenu(
+  items: List<OrbitalMenuItem>,
+  modifier: Modifier = Modifier,
+  onMascotTap: () -> Unit = {},
+  hapticIntensity: ManoHapticIntensity = ManoHapticIntensity.MEDIUM,
+) {
+  if (items.isEmpty()) return
+
+  val isDark = LocalManoDarkTheme.current
+  val context = LocalContext.current
+  val hostView = LocalView.current
+  val scope = rememberCoroutineScope()
+  val mascotGreetings =
+    remember {
+      listOf(
+        "سلام! من مانو هستم، همراه سلامت کودک شما",
+        "برای چرخاندن مدار، آیکون‌ها را آرام بکشید",
+        "هر سؤالی داشتید از داروساز مانو بپرسید",
+      )
+    }
+  var greetingTapCount by remember { mutableIntStateOf(0) }
+  var showGreetingBubble by remember { mutableStateOf(false) }
+
+  LaunchedEffect(greetingTapCount) {
+    if (greetingTapCount > 0) {
+      showGreetingBubble = true
+      delay(2600L)
+      showGreetingBubble = false
+    }
+  }
+
+  // Smooth spring radial blossom when entering the Golden Ratio orbit
+  val entranceProgress = remember { Animatable(0.25f) }
+  LaunchedEffect(Unit) {
+    entranceProgress.animateTo(
+      targetValue = 1f,
+      animationSpec = spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessLow),
+    )
+  }
+
+  val reduceMotion = remember(context) {
+    runCatching {
+      android.provider.Settings.Global.getFloat(
+        context.contentResolver,
+        android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
+        1f,
+      ) == 0f
+    }.getOrDefault(false)
+  }
+
+  // Gentle Spring cycle for MANO's calm presence (disabled under reduced motion)
+  var isInhalePhase by remember { mutableStateOf(false) }
+  LaunchedEffect(reduceMotion) {
+    if (reduceMotion) return@LaunchedEffect
+    delay(900L)
+    while (isActive) {
+      isInhalePhase = !isInhalePhase
+      delay(2400L)
+    }
+  }
+
+  val mascotBreathScale by
+    animateFloatAsState(
+      targetValue = if (!reduceMotion && isInhalePhase) 1.032f else 1.0f,
+      animationSpec = spring(dampingRatio = 0.72f, stiffness = 48f, visibilityThreshold = 0.002f),
+      label = "manoSpringBreathScale",
+    )
+  val mascotFloatY by
+    animateDpAsState(
+      targetValue = if (!reduceMotion && isInhalePhase) (-3.0).dp else 2.0.dp,
+      animationSpec = spring(dampingRatio = 0.70f, stiffness = 44f, visibilityThreshold = 0.1.dp),
+      label = "manoSpringBuoyantFloatY",
+    )
+  val mascotGentleTiltDeg = 0f
+  val breathLuminescence = ((mascotBreathScale - 1.0f) / 0.032f).coerceIn(0f, 1f)
+
+  val mascotTapScale = remember { Animatable(1f) }
+  // Interactive 360° circular drag rotation offset with smooth Spring 60° harmonic snap on release
+  val userDragRotationDeg = remember { Animatable(0f) }
+  val ambientOrbitRotationDeg =
+    if (reduceMotion) {
+      0f
+    } else {
+      val infiniteTransition = rememberInfiniteTransition(label = "orbitalRingPhase")
+      val angle by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec =
+          infiniteRepeatable(
+            animation = tween(durationMillis = 56000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+          ),
+        label = "ambientOrbitRotationDeg",
+      )
+      angle
+    }
+  val totalRotationDeg = ambientOrbitRotationDeg + userDragRotationDeg.value
+
+  val resolvedAccents = items.map { it.accentRole.resolveAccentColor() }
+  val density = LocalDensity.current
+
+  BoxWithConstraints(
+    modifier = modifier.fillMaxWidth().testTag("orbital_menu_stage"),
+    contentAlignment = Alignment.Center,
+  ) {
+    val maxNodeFloatDp = 2.2f
+    val maxMascotFloatDp = 5.0f
+    val metrics =
+      remember(maxWidth, maxNodeFloatDp, maxMascotFloatDp) {
+        GoldenOrbitalGeometry.calculate(
+          availableWidthDp = maxWidth.value,
+          maxNodeFloatDp = maxNodeFloatDp,
+          maxMascotFloatDp = maxMascotFloatDp,
+        )
+      }
+
+    // Explicit LTR polar frame prevents RTL mirroring of absoluteOffset(x, y)
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+      val centerPxX = with(density) { (metrics.stageWidthDp / 2f).dp.toPx() }
+      val centerPxY = with(density) { (metrics.stageHeightDp / 2f).dp.toPx() }
+      Box(
+        modifier =
+          Modifier
+            .width(metrics.stageWidthDp.dp)
+            .height(metrics.stageHeightDp.dp)
+            .pointerInput(centerPxX, centerPxY) {
+              detectDragGestures(
+                onDragEnd = {
+                  scope.launch {
+                    val snapped = (userDragRotationDeg.value / 60f).roundToInt() * 60f
+                    userDragRotationDeg.animateTo(
+                      targetValue = snapped,
+                      animationSpec = spring(dampingRatio = 0.60f, stiffness = 170f),
+                    )
+                  }
+                },
+                onDrag = { change, dragAmount ->
+                  val curr = change.position
+                  val prev = Offset(curr.x - dragAmount.x, curr.y - dragAmount.y)
+                  val prevAngle = atan2(prev.y - centerPxY, prev.x - centerPxX)
+                  val currAngle = atan2(curr.y - centerPxY, curr.x - centerPxX)
+                  var deltaDeg = Math.toDegrees((currAngle - prevAngle).toDouble()).toFloat()
+                  if (deltaDeg > 180f) deltaDeg -= 360f
+                  if (deltaDeg < -180f) deltaDeg += 360f
+                  if (deltaDeg != 0f) {
+                    change.consume()
+                    scope.launch {
+                      userDragRotationDeg.snapTo(userDragRotationDeg.value + deltaDeg)
+                    }
+                  }
+                },
+              )
+            },
+      ) {
+        val centerX = metrics.stageWidthDp / 2f
+        val centerY = metrics.stageHeightDp / 2f
+        val angleStepDeg = 360.0 / items.size
+
+        // 1. Lightweight Golden Ratio Concentric Constellation Canvas (zero per-frame gradient allocations)
+        Canvas(modifier = Modifier.fillMaxSize()) {
+          val cx = size.width / 2f
+          val cy = size.height / 2f
+          val entranceScale = 0.76f + 0.24f * entranceProgress.value
+          val orbitRadiusPx = metrics.orbitRadiusDp.dp.toPx() * entranceScale
+          val goldenInnerPx = metrics.goldenInnerRingRadiusDp.dp.toPx() * entranceScale
+          val outerHaloPx = metrics.outerHaloRingRadiusDp.dp.toPx() * entranceScale
+          val mascotRadiusPx = metrics.mascotRadiusDp.dp.toPx() * mascotBreathScale
+          val mascotCenterY = cy + mascotFloatY.toPx()
+
+          // Calm flat concentric tint disc behind MANO
+          drawCircle(
+            color = (if (isDark) TealGlow else SoftMintHalo).copy(alpha = if (isDark) 0.08f else 0.26f),
+            radius = orbitRadiusPx * 0.96f,
+            center = Offset(cx, mascotCenterY),
+          )
+
+          // Outer Golden Ratio subtle ring
+          drawCircle(
+            color = (if (isDark) DarkAqua else SeaGreen).copy(alpha = if (isDark) 0.16f else 0.12f),
+            radius = outerHaloPx,
+            center = Offset(cx, cy),
+            style = Stroke(width = 0.9.dp.toPx()),
+          )
+
+          // Primary Golden Ratio orbital track (R_orbit)
+          drawCircle(
+            color = (if (isDark) TealGlow else SeaGreen).copy(alpha = if (isDark) 0.36f else 0.26f),
+            radius = orbitRadiusPx,
+            center = Offset(cx, cy),
+            style = Stroke(width = 1.4.dp.toPx()),
+          )
+
+          // Inner Golden Section harmonic circle: R_orbit / φ
+          drawCircle(
+            color = (if (isDark) TealGlow else SeaGreen).copy(alpha = if (isDark) 0.16f else 0.12f),
+            radius = goldenInnerPx,
+            center = Offset(cx, cy),
+            style = Stroke(width = 0.95.dp.toPx()),
+          )
+
+          // Subtle ring framing MANO mascot
+          drawCircle(
+            color = (if (isDark) TealGlow else SeaGreen).copy(alpha = if (isDark) 0.22f else 0.18f),
+            radius = mascotRadiusPx + 6.5.dp.toPx(),
+            center = Offset(cx, mascotCenterY),
+            style = Stroke(width = 1.1.dp.toPx()),
+          )
+
+          // Lightweight radial spokes & anchor markers
+          items.indices.forEach { index ->
+            val angleRad = Math.toRadians(-90.0 + index * angleStepDeg + totalRotationDeg)
+            val accent = resolvedAccents[index]
+            val endR = orbitRadiusPx - (metrics.medallionDiameterDp.dp.toPx() * 0.48f)
+            if (endR > goldenInnerPx + 3.dp.toPx()) {
+              val sx = cx + goldenInnerPx * cos(angleRad).toFloat()
+              val sy = cy + goldenInnerPx * sin(angleRad).toFloat()
+              val ex = cx + endR * cos(angleRad).toFloat()
+              val ey = cy + endR * sin(angleRad).toFloat()
+              drawLine(
+                color = accent.copy(alpha = if (isDark) 0.22f else 0.16f),
+                start = Offset(sx, sy),
+                end = Offset(ex, ey),
+                strokeWidth = 1.0.dp.toPx(),
+                cap = StrokeCap.Round,
+              )
+            }
+
+            val midAngleRad = Math.toRadians(-90.0 + (index + 0.5) * angleStepDeg + totalRotationDeg)
+            val dotX = cx + orbitRadiusPx * cos(midAngleRad).toFloat()
+            val dotY = cy + orbitRadiusPx * sin(midAngleRad).toFloat()
+            drawCircle(
+              color = (if (isDark) DarkAqua else SeaGreen).copy(alpha = if (isDark) 0.48f else 0.34f),
+              radius = 2.1.dp.toPx(),
+              center = Offset(dotX, dotY),
+            )
+          }
+        }
+
+        // 2. Central MANO Mascot Hub (new 3D MANO portrait) with natural Spring Breathing, Buoyancy & Subtle Sway
+        val mascotLeft = (centerX - metrics.mascotRadiusDp).dp
+        val mascotTop = (centerY - metrics.mascotRadiusDp).dp + mascotFloatY
+        Box(
+          contentAlignment = Alignment.Center,
+          modifier =
+            Modifier
+              .absoluteOffset(x = mascotLeft, y = mascotTop)
+              .size(metrics.mascotDiameterDp.dp)
+              .zIndex(2f)
+              .scale(mascotBreathScale * mascotTapScale.value)
+              .rotate(mascotGentleTiltDeg)
+              .clip(CircleShape)
+              .background(
+                Brush.radialGradient(
+                  listOf(
+                    PureWhite,
+                    if (isDark) MascotOrbDarkMid else MascotOrbLightMid,
+                    if (isDark) MascotOrbDarkEdge else MascotOrbLightEdge,
+                  )
+                )
+              )
+              .border(
+                width = 3.dp,
+                brush = Brush.linearGradient(
+                  listOf(
+                    PureWhite.copy(alpha = if (isDark) 0.55f else 0.92f),
+                    if (isDark) SeaGreen.copy(alpha = 0.84f) else MascotOrbLightRim,
+                    if (isDark) TealGlow.copy(alpha = 0.88f) else MascotOrbLightAqua,
+                    if (isDark) SkyCare.copy(alpha = 0.78f) else MascotOrbLightLavender,
+                  )
+                ),
+                shape = CircleShape,
+              )
+              .clickable(onClickLabel = "احوالپرسی با مانو", role = Role.Button) {
+                ManoHaptics.perform(
+                  context = context,
+                  view = hostView,
+                  intensity = hapticIntensity,
+                  isPrimaryInteraction = true,
+                )
+                greetingTapCount++
+                onMascotTap()
+                scope.launch {
+                  mascotTapScale.animateTo(1.09f, spring(dampingRatio = 0.40f, stiffness = 360f))
+                  mascotTapScale.animateTo(1.0f, spring(dampingRatio = 0.52f, stiffness = 260f))
+                }
+              }
+              .minimumInteractiveComponentSize()
+              .semantics { contentDescription = "شخصیت مهربان مانو کید در مرکز مدار، برای لبخند زدن ضربه بزنید" }
+              .testTag("mano_mascot_touch"),
+        ) {
+          Box(
+            modifier =
+              Modifier
+                .fillMaxSize()
+                .padding(3.dp)
+                .clip(CircleShape)
+                .border(1.2.dp, PureWhite.copy(alpha = if (isDark) 0.36f else 0.84f), CircleShape),
+          ) {
+            Image(
+              painter = painterResource(id = R.drawable.img_mano_orbit_hero),
+              contentDescription = "مانو کید، همراه مهربان و علمی سلامت کودک و خانواده",
+              contentScale = ContentScale.Fit,
+              alignment = Alignment.Center,
+              modifier = Modifier.fillMaxSize().padding(6.dp),
+            )
+          }
+        }
+
+        // 3. 6 Symmetric Direct-Tap Care Medallions rotating smoothly along the Golden Ratio Orbit
+        val activeRadius = metrics.orbitRadiusDp * (0.82f + 0.18f * entranceProgress.value)
+        val nodeAlpha = (0.72f + 0.28f * entranceProgress.value).coerceIn(0f, 1f)
+
+        items.forEachIndexed { index, item ->
+          val angleRad = Math.toRadians(-90.0 + index * angleStepDeg + totalRotationDeg)
+          val nodeLeft = (centerX + activeRadius * cos(angleRad).toFloat() - metrics.nodeWidthDp / 2f).dp
+          val nodeTop = (centerY + activeRadius * sin(angleRad).toFloat() - metrics.nodeHeightDp / 2f).dp
+
+          OrbitalCareNode(
+            item = item,
+            accentColor = resolvedAccents[index],
+            isDark = isDark,
+            nodeWidth = metrics.nodeWidthDp.dp,
+            nodeHeight = metrics.nodeHeightDp.dp,
+            medallionSize = metrics.medallionDiameterDp.dp,
+            modifier =
+              Modifier
+                .absoluteOffset(x = nodeLeft, y = nodeTop)
+                .alpha(nodeAlpha)
+                .zIndex(3f),
+          )
+        }
+      }
+    }
+
+    AnimatedVisibility(
+      visible = showGreetingBubble,
+      enter = fadeIn(tween(220)),
+      exit = fadeOut(tween(300)),
+      modifier = Modifier.align(Alignment.TopCenter).padding(top = 4.dp).zIndex(4f),
+    ) {
+      Surface(
+        color = if (isDark) DarkSurfaceHigh.copy(alpha = 0.94f) else PureWhite.copy(alpha = 0.95f),
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, TealGlow.copy(alpha = 0.55f)),
+        shadowElevation = 0.dp,
+        modifier = Modifier.testTag("mano_mascot_greeting_bubble"),
+      ) {
+        Text(
+          text = mascotGreetings[(greetingTapCount - 1).coerceAtLeast(0) % mascotGreetings.size],
+          style = MaterialTheme.typography.labelMedium,
+          fontWeight = FontWeight.SemiBold,
+          color = if (isDark) DarkTextPrimary else DarkInk,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
+          modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+        )
+      }
+    }
+  }
+}
+
+@Composable
+private fun OrbitalCareNode(
+  item: OrbitalMenuItem,
+  accentColor: Color,
+  isDark: Boolean,
+  nodeWidth: Dp,
+  nodeHeight: Dp,
+  medallionSize: Dp,
+  modifier: Modifier = Modifier,
+) {
+  val haptics = LocalHapticFeedback.current
+  val interactionSource = remember { MutableInteractionSource() }
+  val isPressed by interactionSource.collectIsPressedAsState()
+  val pressScale by
+    animateFloatAsState(
+      targetValue = if (isPressed) 0.92f else 1f,
+      animationSpec = spring(dampingRatio = 0.50f, stiffness = 460f),
+      label = "orbitalNodePressSpring",
+    )
+  val iconSize = (medallionSize.value * 0.44f).coerceIn(22f, 26f).dp
+  val orbSurface =
+    lerp(
+      start = if (isDark) DarkSurfaceHigh else PureWhite,
+      stop = accentColor,
+      fraction = if (isDark) 0.15f else 0.07f,
+    )
+  val orbBorderColor = accentColor.copy(alpha = if (isDark) 0.34f else 0.22f)
+  val innerHaloColor = accentColor.copy(alpha = if (isDark) 0.12f else 0.07f)
+  val labelPillBg = if (isDark) DarkSurface.copy(alpha = 0.84f) else PureWhite.copy(alpha = 0.90f)
+  val labelPillBorder = accentColor.copy(alpha = if (isDark) 0.24f else 0.16f)
+
+  CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+    Column(
+      horizontalAlignment = Alignment.CenterHorizontally,
+      verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterVertically),
+      modifier =
+        modifier
+          .width(nodeWidth)
+          .height(nodeHeight)
+          .scale(pressScale)
+          .clip(RoundedCornerShape(20.dp))
+          .clickable(
+            interactionSource = interactionSource,
+            indication = androidx.compose.material3.ripple(bounded = true, color = accentColor),
+            onClickLabel = item.titleFa,
+            role = Role.Button,
+            onClick = {
+              haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+              item.onClick()
+            },
+          )
+          .minimumInteractiveComponentSize()
+          .semantics { contentDescription = item.contentDescriptionFa }
+          .testTag(item.testTag),
+    ) {
+      val orbRimBrush =
+        Brush.verticalGradient(
+          colors =
+            if (isDark) listOf(PureWhite.copy(alpha = 0.28f), orbBorderColor)
+            else listOf(PureWhite.copy(alpha = 0.96f), orbBorderColor),
+        )
+      Surface(
+        color = orbSurface.copy(alpha = if (isDark) 0.92f else 0.90f),
+        shape = CircleShape,
+        border = BorderStroke(1.2.dp, orbRimBrush),
+        shadowElevation = if (isDark) 2.dp else 6.dp,
+        modifier = Modifier.size(medallionSize),
+      ) {
+        Box(
+          contentAlignment = Alignment.Center,
+          modifier = Modifier.fillMaxSize(),
+        ) {
+          Box(
+            contentAlignment = Alignment.Center,
+            modifier =
+              Modifier
+                .size(medallionSize * 0.72f)
+                .clip(CircleShape)
+                .background(innerHaloColor),
+          ) {
+            Icon(
+              imageVector = item.icon,
+              contentDescription = null,
+              tint = accentColor,
+              modifier = Modifier.size(iconSize),
+            )
+          }
+        }
+      }
+
+      Text(
+        text = item.titleFa,
+        style = MaterialTheme.typography.labelSmall,
+        fontWeight = FontWeight.SemiBold,
+        color = if (isDark) DarkTextPrimary else DarkInk,
+        textAlign = TextAlign.Center,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier =
+          Modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(labelPillBg)
+            .border(0.6.dp, labelPillBorder, RoundedCornerShape(10.dp))
+            .padding(horizontal = 7.dp, vertical = 2.5.dp),
+      )
+    }
+  }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PharmacistConciergeDock(
+  isDark: Boolean,
+  onNavigateAskPharmacist: () -> Unit,
+  onNavigateFollowUp: () -> Unit,
+) {
+  val scheme = MaterialTheme.colorScheme
+  val colors = ManoTheme.colors
+  val spacing = ManoTheme.spacing
+  val dockBg = colors.card.copy(alpha = if (isDark) 0.90f else 0.86f)
+  val dockRimBrush =
+    Brush.verticalGradient(
+      colors =
+        if (isDark) listOf(PureWhite.copy(alpha = 0.16f), DarkBorder.copy(alpha = 0.74f))
+        else listOf(PureWhite.copy(alpha = 0.96f), colors.sage.border.copy(alpha = 0.80f)),
+    )
+
+  Surface(
+    color = dockBg,
+    shape = RoundedCornerShape(22.dp),
+    border = BorderStroke(1.dp, dockRimBrush),
+    shadowElevation = if (isDark) 3.dp else 7.dp,
+    modifier =
+      Modifier
+        .fillMaxWidth()
+        .padding(start = spacing.screenHorizontal, end = spacing.screenHorizontal, top = 0.dp, bottom = spacing.xs)
+        .manoSmoothEntrance(staggerIndex = 1)
+        .testTag("home_pharmacist_hero_card"),
+  ) {
+    Column(
+      modifier = Modifier.padding(spacing.cardPadding),
+      verticalArrangement = Arrangement.spacedBy(spacing.cardItemGap),
+    ) {
+      Surface(
+        color = colors.sage.container,
+        shape = RoundedCornerShape(10.dp),
+      ) {
+        Text(
+          text = "مشاوره تخصصی و مستند",
+          style = ManoTheme.typeScale.sectionKicker,
+          color = colors.sage.accentInk,
+          modifier = Modifier.padding(horizontal = spacing.sm, vertical = spacing.xxs),
+        )
+      }
+      Column(verticalArrangement = Arrangement.spacedBy(spacing.textPairGap)) {
+        Text(
+          text = "داروساز کودک",
+          style = ManoTheme.typeScale.sectionHeader,
+          color = scheme.onSurface,
+        )
+        Text(
+          text = "دربارهٔ مصرف دارو بپرسید یا پاسخ پرسش قبلی را ببینید.",
+          style = ManoTheme.typeScale.clinicalBodyCompact,
+          color = scheme.onSurfaceVariant,
+        )
+      }
+      androidx.compose.foundation.layout.FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(spacing.chipGap),
+        verticalArrangement = Arrangement.spacedBy(spacing.chipGap),
+      ) {
+        ManoButton(
+          text = "پرسش از داروساز",
+          onClick = onNavigateAskPharmacist,
+          variant = ManoButtonVariant.Primary,
+          testTag = "home_pharmacist_cta",
+        )
+        ManoButton(
+          text = "پیگیری پاسخ",
+          onClick = onNavigateFollowUp,
+          variant = ManoButtonVariant.Tonal,
+          testTag = "home_followup_chip",
+        )
       }
     }
   }

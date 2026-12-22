@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "revision": "2026-12-02.draft.1",
+  "releaseMode": "REVIEW_ONLY",
+  "sources": {
+    "aapAcet": {
+      "publisher": "AAP HealthyChildren",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Acetaminophen-for-Fever-and-Pain.aspx",
+      "locator": "Acetaminophen dosing tables; label and measuring guidance",
+      "retrievedOn": "2026-12-02"
+    },
+    "aapIbu": {
+      "publisher": "AAP HealthyChildren",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx",
+      "locator": "Ibuprofen dosing table; age and measuring guidance",
+      "retrievedOn": "2026-12-02"
+    },
+    "nice": {
+      "publisher": "NICE",
+      "url": "https://www.nice.org.uk/guidance/ng143/chapter/Recommendations",
+      "locator": "NG143, sections 1.2 and 1.6; risk assessment and antipyretic interventions",
+      "retrievedOn": "2026-12-02"
+    },
+    "fda": {
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/drugs/safe-use-over-counter-pain-relievers-and-fever-reducers/acetaminophen",
+      "locator": "Acetaminophen safe use; combination product warnings",
+      "retrievedOn": "2026-12-02"
+    }
+  },
+  "rules": [
+    {
+      "id": "acet-single",
+      "ingredient": "acetaminophen",
+      "titleFa": "سقف تک‌دوز استامینوفن",
+      "requiredInputs": [
+        "ageAtDose",
+        "weightAtDose",
+        "actualIngredient",
+        "productLabel",
+        "recordedMass",
+        "clinicalExceptions"
+      ],
+      "sourceIds": [
+        "aapAcet",
+        "fda"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "thresholds": null,
+      "localIranLabel": null,
+      "frozenEvidenceHash": null,
+      "reviewers": [],
+      "reviewDue": null
+    },
+    {
+      "id": "acet-24h",
+      "ingredient": "acetaminophen",
+      "titleFa": "سقف تجمعی استامینوفن",
+      "requiredInputs": [
+        "ageAtDose",
+        "weightAtDose",
+        "actualIngredient",
+        "productLabel",
+        "allProducts24h",
+        "completeExposureHistory",
+        "clinicalExceptions"
+      ],
+      "sourceIds": [
+        "aapAcet",
+        "fda"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "thresholds": null,
+      "localIranLabel": null,
+      "frozenEvidenceHash": null,
+      "reviewers": [],
+      "reviewDue": null
+    },
+    {
+      "id": "ibu-single",
+      "ingredient": "ibuprofen",
+      "titleFa": "سقف تک‌دوز ایبوپروفن",
+      "requiredInputs": [
+        "ageAtDose",
+        "weightAtDose",
+        "actualIngredient",
+        "productLabel",
+        "recordedMass",
+        "clinicalExceptions"
+      ],
+      "sourceIds": [
+        "aapIbu"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "thresholds": null,
+      "localIranLabel": null,
+      "frozenEvidenceHash": null,
+      "reviewers": [],
+      "reviewDue": null
+    },
+    {
+      "id": "ibu-24h",
+      "ingredient": "ibuprofen",
+      "titleFa": "سقف تجمعی ایبوپروفن",
+      "requiredInputs": [
+        "ageAtDose",
+        "weightAtDose",
+        "actualIngredient",
+        "productLabel",
+        "allProducts24h",
+        "completeExposureHistory",
+        "clinicalExceptions"
+      ],
+      "sourceIds": [
+        "aapIbu"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "thresholds": null,
+      "localIranLabel": null,
+      "frozenEvidenceHash": null,
+      "reviewers": [],
+      "reviewDue": null
+    },
+    {
+      "id": "age-indication",
+      "ingredient": "both",
+      "titleFa": "محدودیت سنی و اندیکاسیون",
+      "requiredInputs": [
+        "ageAtDose",
+        "indication",
+        "productLabel",
+        "clinicalExceptions"
+      ],
+      "sourceIds": [
+        "aapAcet",
+        "aapIbu",
+        "nice"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "thresholds": null,
+      "localIranLabel": null,
+      "frozenEvidenceHash": null,
+      "reviewers": [],
+      "reviewDue": null
+    },
+    {
+      "id": "duplicate-ingredient",
+      "ingredient": "both",
+      "titleFa": "هم‌پوشانی مواد مؤثره فرآورده‌ها",
+      "requiredInputs": [
+        "allProducts24h",
+        "verifiedIngredientLists",
+        "completeExposureHistory"
+      ],
+      "sourceIds": [
+        "fda",
+        "aapAcet",
+        "aapIbu"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "thresholds": null,
+      "localIranLabel": null,
+      "frozenEvidenceHash": null,
+      "reviewers": [],
+      "reviewDue": null
+    },
+    {
+      "id": "alternation",
+      "ingredient": "both",
+      "titleFa": "مصرف هم‌زمان یا تناوبی تب‌برها",
+      "requiredInputs": [
+        "actualIngredient",
+        "completeExposureHistory",
+        "indication",
+        "clinicianInstruction"
+      ],
+      "sourceIds": [
+        "nice"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "thresholds": null,
+      "localIranLabel": null,
+      "frozenEvidenceHash": null,
+      "reviewers": [],
+      "reviewDue": null
+    },
+    {
+      "id": "contraindications",
+      "ingredient": "both",
+      "titleFa": "موارد منع مصرف و احتیاط فردی",
+      "requiredInputs": [
+        "ageAtDose",
+        "productLabel",
+        "allergies",
+        "comorbidities",
+        "concurrentMedications",
+        "hydration",
+        "clinicalExceptions"
+      ],
+      "sourceIds": [
+        "fda",
+        "aapIbu",
+        "nice"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "thresholds": null,
+      "localIranLabel": null,
+      "frozenEvidenceHash": null,
+      "reviewers": [],
+      "reviewDue": null
+    }
+  ]
+}

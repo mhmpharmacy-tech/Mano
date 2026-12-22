@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "stage": "V29",
+  "mode": "private_visual_evidence_only",
+  "baseReview": "V28 embedded gallery",
+  "counts": {
+    "scientificGroups": 96,
+    "medicineRecords": 251,
+    "embeddedImages": 27,
+    "previousSelectedReferences": 23,
+    "verifiedGroupReferencePendingBrandMapping": 2,
+    "identityHold": 2,
+    "noImage": 69,
+    "newImageFiles": 0,
+    "exactDuplicateEmbeddedImages": 0
+  },
+  "reviews": [
+    {
+      "group": [
+        "استامینوفن",
+        "شیاف مقعدی",
+        "125 mg"
+      ],
+      "sha256": "6c4a50eba6e710123790d38fb2ffb27ceaa1ff3011e22ea48387140168966d39",
+      "decision": "private_group_reference_brand_mapping_hold",
+      "sourceBrand": "Darou Pakhsh",
+      "observed": "125 mg, 5 pediatric rectal suppositories",
+      "sources": [
+        "https://dppharma.com/products/detail/acetaminophen-rectal-suppository-125mg/",
+        "https://pillix.ir/medicine/med-1a1r"
+      ],
+      "note": "Do not attribute the Darou Pakhsh photo to Pharmachemi; catalog membership requires separate verification."
+    },
+    {
+      "group": [
+        "استامینوفن",
+        "سوسپانسیون خوراکی",
+        "120 mg/5mL"
+      ],
+      "sha256": "9e75893591cddf5a983d3791f3ee88866fe771939665dfb4d9a2c8947f7e2f39",
+      "decision": "private_group_reference_brand_mapping_hold",
+      "sourceBrand": "Parakid Alhavi",
+      "sources": [
+        "https://www.alhavipharma.com/wp-content/uploads/2025/06/Parakid-syr-final-cover-1.png",
+        "https://pillix.ir/medicine/med-hx2g",
+        "https://pillix.ir/medicine/med-dl8m"
+      ],
+      "note": "Identity corroborated by product listing; small pack text not fully readable. Parakid and Novafen Children must remain distinct until catalog verification."
+    },
+    {
+      "group": [
+        "ایبوپروفن",
+        "سوسپانسیون خوراکی",
+        "40 mg/mL"
+      ],
+      "sha256": "e012b904b6e7cbe2f13c97d43025786cd25b47d561d717498364993362623b01",
+      "decision": "hold",
+      "sources": [
+        "https://kimiakalarazi.com/kimaprin-40/",
+        "https://pillix.ir/medicine/med-ipou",
+        "https://pillix.ir/medicine/med-kcx1"
+      ],
+      "note": "Manufacturer describes oral drops; registry describes suspension. Confirm formulation and brand membership."
+    },
+    {
+      "group": [
+        "مترونیدازول",
+        "سوسپانسیون خوراکی",
+        "125 mg/5 mL"
+      ],
+      "sha256": "3d455e1b017351188e4afa4d1870c71aadd5f3d676cb11e16845645bfb048de3",
+      "decision": "hold",
+      "sources": [
+        "https://www.dppharma.com/products/detail/metronidazole-bottle-120ml/",
+        "https://pillix.ir/medicine/med-vsrn",
+        "https://pillix.ir/medicine/med-4ase"
+      ],
+      "note": "Official image matches exactly visually; 120 mL; manufacturer leaflet does not resolve benzoate identity. Do not assign to a different manufacturer."
+    }
+  ],
+  "additionalSourcePages": [
+    {
+      "key": "family:bromhexine-kharazmi-60",
+      "page": "https://pillix.ir/medicine/med-6tna",
+      "note": "120 mL variant only"
+    },
+    {
+      "key": "family:catosin-plus-sina-mdi-25-125",
+      "page": "https://daroomaroo.com/product/اسپری-کاتوسین-پلاس-25-125-میکروگرم-دوز-catosin-plus-25-125-mcg/"
+    },
+    {
+      "key": "family:clobiotic-sina-5",
+      "page": "https://daroomaroo.com/product/قطره-چشمی-کلوبیوتیک-chlobiotic-0-5-oph-drop/",
+      "note": "volume unresolved"
+    },
+    {
+      "key": "family:clotrimazole-tehranchemie-cream-15",
+      "page": "https://pillix.ir/medicine/med-s12g",
+      "note": "Clomazol 15g; verify exact brand before mapping"
+    },
+    {
+      "key": "family:exidel-aburaihan-cream-30",
+      "page": "https://pillix.ir/medicine/med-5tq6",
+      "note": "Previously identified V27 reference; do not reuse rejected Pimoderm photo."
+    },
+    {
+      "key": "family:guaiaphax-kharazmi-60",
+      "pages": [
+        "https://pillix.ir/medicine/med-56pr",
+        "https://pillix.ir/medicine/med-7ieu"
+      ],
+      "note": "Keep 60mL and 120mL pack identity distinct."
+    },
+    {
+      "key": "family:stadin-d-raha-200",
+      "page": "https://pillix.ir/medicine/med-ghq1"
+    },
+    {
+      "key": "family:stadin-g-raha-200",
+      "page": "https://pillix.ir/medicine/med-s5qv"
+    }
+  ],
+  "limitations": [
+    "Source pages are not acquired photos.",
+    "Embedded hash comparison limited to private gallery, not entire library.",
+    "No source reuse permission, final label, brand mapping, clinical or runtime approval.",
+    "No new image downloads: direct network access failed in current review environment."
+  ],
+  "photoApproved": false,
+  "clinicalApproved": false,
+  "runtimeImported": false
+}

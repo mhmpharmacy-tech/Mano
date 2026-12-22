@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "key": "pack:laxaplus-barij-120",
+      "sourcePage": "https://www.ramin24.com/products/56333",
+      "sourceImage": "https://www.ramin24.com/storage/media/2025/07/Barij-Essence-Laxa-Plus-Syrup-120-ml.jpg",
+      "original": "docs/review/packshots/20261221-pediatric-shelf-originals/laxaplus-barij-120.jpg",
+      "originalSha256": "9ce9559b761455308dd676f4bfb0148b4c69e78bc0ba880dda9103c7eafbc567",
+      "display": "public/assets/images/products/mano-intake-laxaplus-barij-120.webp",
+      "displaySha256": "fb6d1e77e45e37d3917b9e0fa07735563b2cf80953dffb123ccc48929f6dde7b",
+      "origin": "retailer_photograph_normalized",
+      "crop": [
+        332,
+        116,
+        691,
+        919
+      ],
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "تصویر مرجع بطری و/یا جعبه؛ تطبیق بسته فیزیکی و مجوز بازنشر مستقل بررسی نشده است."
+    },
+    {
+      "key": "pack:recolic-knowtechphar-120",
+      "sourcePage": "https://asamdaroo.com/product/know-tech-phar-recolic-syrup-120-ml/",
+      "sourceImage": "https://asamdaroo.com/wp-content/uploads/2024/10/0028470_0.png",
+      "original": "docs/review/packshots/20261221-pediatric-shelf-originals/recolic-knowtechphar-120.png",
+      "originalSha256": "3fff05feb836ff9f0020a78f194b96701f3ee38e22c74cbaa45d220baa523e3e",
+      "display": "public/assets/images/products/mano-intake-recolic-knowtechphar-120.webp",
+      "displaySha256": "22fe34a6ab733aea651aa286fedfc0ad2547dce488e3c230599f19f988c4c22e",
+      "origin": "retailer_photograph_normalized",
+      "crop": [
+        344,
+        114,
+        678,
+        909
+      ],
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "تصویر مرجع بطری و/یا جعبه؛ تطبیق بسته فیزیکی و مجوز بازنشر مستقل بررسی نشده است."
+    },
+    {
+      "key": "pack:topvit-kharazmi-15",
+      "sourcePage": "https://darunet.com/product/kharazmi-top-vit-multivitamin-drops/",
+      "sourceImage": "https://darunet.com/wp-content/uploads/2026/08/قطره-مولتی-ویتامین-تاپ-ویت-خوارزمی-3.webp",
+      "original": "docs/review/packshots/20261221-pediatric-shelf-originals/topvit-kharazmi-15.webp",
+      "originalSha256": "a3ffa31d6f3b96dbe1deca07c0d63346b446dab9f54aecc7c809a1246501c198",
+      "display": "public/assets/images/products/mano-intake-topvit-kharazmi-15.webp",
+      "displaySha256": "a1e7bf462b71648190634052bab8176d8844f55ae97ddb2caa6a51e60e4699e9",
+      "origin": "retailer_photograph_normalized",
+      "crop": [
+        87,
+        25,
+        925,
+        1000
+      ],
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "تصویر مرجع بطری و/یا جعبه؛ تطبیق بسته فیزیکی و مجوز بازنشر مستقل بررسی نشده است."
+    },
+    {
+      "key": "pack:coughstop-barij-60",
+      "sourcePage": "https://www.ramin24.com/products/30131",
+      "sourceImage": "https://www.ramin24.com/storage/media/2025/07/Barij-Essence-Coughstop-Syrup-60-ml.jpg",
+      "original": "docs/review/packshots/20261221-pediatric-shelf-originals/coughstop-barij-60.jpg",
+      "originalSha256": "242381c79363b3050ba4da1ee6cbc126112ac161b874862630a4e7357c8d76e8",
+      "display": "public/assets/images/products/mano-intake-coughstop-barij-60.webp",
+      "displaySha256": "379e65059a3adbec6112d9402579280d4aea0493ef2b93b8512f2453cca856bb",
+      "origin": "retailer_photograph_normalized",
+      "crop": [
+        310,
+        87,
+        714,
+        941
+      ],
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "تصویر مرجع بطری؛ تطبیق بسته فیزیکی و مجوز بازنشر مستقل بررسی نشده است."
+    },
+    {
+      "key": "pack:neoneaster-aras-15",
+      "sourcePage": "https://asamdaroo.com/product/aras-neoneaster-oral-suspension-15-ml/",
+      "sourceImage": "https://asamdaroo.com/wp-content/uploads/2024/06/Aras-Neoneaster-Oral-Suspension-15-ml.jpg",
+      "original": "docs/review/packshots/20261221-pediatric-shelf-originals/neoneaster-aras-15.jpg",
+      "originalSha256": "6417ac996b19abbd486e1b6d90d384808c4173d18363d9811fb475b25112e083",
+      "display": "public/assets/images/products/mano-intake-neoneaster-aras-15.webp",
+      "displaySha256": "3a817bb026fd3a46bbbf689f5ccdd43499a57a2e374a32063f8e4c0c012825fa",
+      "origin": "retailer_photograph_normalized",
+      "crop": [
+        336,
+        73,
+        686,
+        937
+      ],
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "تصویر مرجع بطری؛ تطبیق بسته فیزیکی و مجوز بازنشر مستقل بررسی نشده است."
+    },
+    {
+      "key": "pack:bili-cut-150-15",
+      "sourcePage": "https://www.daruland.shop/products/d-33350",
+      "sourceImage": "https://api.daruland.shop/storage/products/d66129f9b63c4c2ebcc3ce66560a8910.webp",
+      "original": "docs/review/packshots/20261221-pediatric-shelf-originals/bili-cut-150-15.webp",
+      "originalSha256": "60111fac8b401fe47ad2d88f342b2ef9637629596540e7c0fb88eb6db9d1d287",
+      "display": "public/assets/images/products/mano-intake-bili-cut-150-15.webp",
+      "displaySha256": "83f4d1e140ef2dd0fe0897877c7b28bfe096218a83b2bd2d6c7cfc07a0b24f9b",
+      "origin": "retailer_photograph_normalized",
+      "crop": [
+        32,
+        18,
+        869,
+        883
+      ],
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "تصویر مرجع جعبه و بطری؛ مجوز بازنشر مستقل بررسی نشده است."
+    },
+    {
+      "key": "pack:farmentin-bd-farabi-457",
+      "sourcePage": "https://www.beytoote.com/health/dictionary-drug/formentin03-syrup.html",
+      "sourceImage": "https://www.beytoote.com/images/stories/health/formentin-syrup03-2.jpg",
+      "original": "docs/review/packshots/20261221-pediatric-shelf-originals/farmentin-bd-farabi-457.jpg",
+      "originalSha256": "450537926e5e4047262d90cad37cd8fc821d5596316f44f6fb633e4d5185b34b",
+      "display": "public/assets/images/products/mano-intake-farmentin-bd-farabi-457.webp",
+      "displaySha256": "0bb1ad62040bf7cd3c6799b7a102c69fac11a8d2fb90d143f75e73ac6c5a3f0d",
+      "origin": "published_pack_render_normalized",
+      "crop": [
+        187,
+        25,
+        402,
+        426
+      ],
+      "maskPolygon": [
+        [
+          187,
+          44
+        ],
+        [
+          281,
+          25
+        ],
+        [
+          401,
+          40
+        ],
+        [
+          394,
+          379
+        ],
+        [
+          289,
+          425
+        ],
+        [
+          195,
+          384
+        ]
+      ],
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "تصویر رندر بسته منتشرشده؛ پس‌زمینه بیرون جعبه سفید شده است. تصویر اصلی حفظ شده است."
+    },
+    {
+      "key": "pack:ibugun-rougin-120",
+      "sourcePage": "https://pillix.ir/medicine/med-1sl9",
+      "original": "docs/review/packshots/20261221-pediatric-shelf-originals/ibugun-rougin-120.jpeg",
+      "originalSha256": "61ca827f5b1148ec3a9bb6c077960834bc56c546d27902436ef3465ea9dfda6d",
+      "display": "public/assets/images/products/mano-intake-ibugun-rougin-120.webp",
+      "displaySha256": "9a4435692b4fbfe19d7fe8784bcdd2c42f16106983f982cbbb3218da76408a89",
+      "origin": "owner_supplied_photograph_normalized",
+      "crop": [
+        17,
+        17,
+        367,
+        358
+      ],
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "عکس ارسالی مالک پروژه از جعبه و بطری ایبوگان روژین؛ صفحه مرجع برای هویت محصول است. نوشته تبلیغاتی خارج از بسته حذف شد. تأیید بالینی و برچسب انجام نشده است."
+    },
+    {
+      "key": "pack:behsa-acetaminophen-15",
+      "sourcePage": "https://pillix.ir/medicine/med-u8dd",
+      "original": "docs/review/packshots/20261221-pediatric-owner-acetaminophen/IMG_6598.webp",
+      "originalSha256": "da05d4e8b8aaa0bd724319ebcf42d0d3ae3567ecd6f42959b41ca1e730d22540",
+      "display": "public/assets/images/products/mano-intake-behsa-acetaminophen-15.webp",
+      "displaySha256": "b551065a0a93d210d5b868440d77528c0ff9af2a3f5fe88993c0f10fa53a152d",
+      "origin": "published_pack_render_normalized",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "فایل ارسالی مالک؛ تصویر رندر بسته است. نشانی صرفاً مرجع هویت است. تصویر جایگزین تأیید برچسب یا بالینی نیست."
+    },
+    {
+      "key": "pack:tylanol-kimidarou-15",
+      "sourcePage": "https://pillix.ir/medicine/med-8uol",
+      "original": "docs/review/packshots/20261221-pediatric-owner-acetaminophen/IMG_6596.png",
+      "originalSha256": "3bf74f4b25c5e8fa98d51fca04b6a9ac8cd423d931057b8e9314066650246afa",
+      "display": "public/assets/images/products/mano-intake-tylanol-kimidarou-15.webp",
+      "displaySha256": "65d9600c2dea96ecac694911249c835eadf0f70422f664a9589bd63768e02235",
+      "origin": "published_pack_render_normalized",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "فایل ارسالی مالک؛ تصویر رندر بسته است. نشانی صرفاً مرجع هویت است. تصویر جایگزین تأیید برچسب یا بالینی نیست."
+    },
+    {
+      "key": "pack:velotyl-kharazmi-15",
+      "sourcePage": "https://pillix.ir/medicine/med-o1tz",
+      "original": "docs/review/packshots/20261221-pediatric-owner-acetaminophen/IMG_6593.jpeg",
+      "originalSha256": "261917a580110ffe8c821c32b4b5bec0902ae4541373a8045b6c674b2c208e83",
+      "display": "public/assets/images/products/mano-intake-velotyl-kharazmi-15.webp",
+      "displaySha256": "bce63483731cf4366e2b8686e166de07315f2ce476e91d7114fdee5bf9b8aef2",
+      "origin": "published_pack_render_normalized",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "فایل ارسالی مالک؛ تصویر رندر بسته است. نشانی صرفاً مرجع هویت است. تصویر جایگزین تأیید برچسب یا بالینی نیست."
+    },
+    {
+      "key": "pack:amiphen-amin-15",
+      "sourcePage": "https://pillix.ir/medicine/med-jt6g",
+      "original": "docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/amiphen-amin-15-generated.png",
+      "originalSha256": "b235ab87d3186ea0e01cc9da7d803c2ce612b220f9b356322b30f327c1eddba6",
+      "display": "public/assets/images/products/mano-intake-amiphen-amin-15.webp",
+      "displaySha256": "9b8f43ca108cf3b78d148cb36d6443a2089223a1de2e9a12dde28ad6e0d0dff3",
+      "origin": "owner_authorized_reference_reconstruction",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "بازسازی تصویری از مرجع ارسالی مالک؛ ریزنوشته‌ها و جزئیات گرافیکی ممکن است تفاوت داشته باشند. اصل مرجع در manifest بازسازی محفوظ است؛ متن برچسب تأیید نشده است."
+    },
+    {
+      "key": "pack:acetaminophen-daroupakhsh-drops-15",
+      "sourcePage": "https://dppharma.com/products/detail/acetaminophen-oral-15mg/",
+      "original": "docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/acetaminophen-daroupakhsh-drops-15-generated.png",
+      "originalSha256": "dfcf60d27c8edfaed8a8f0df7da06dfc3c3d727d2c20e22f18c9d0328e552890",
+      "display": "public/assets/images/products/mano-intake-acetaminophen-daroupakhsh-drops-15.webp",
+      "displaySha256": "1a1c38d115e4d24b8ad87bca571a2c7287157656707dc31ae247e0d8769a2b8a",
+      "origin": "owner_authorized_reference_reconstruction",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "بازسازی تصویری از مرجع ارسالی مالک؛ ریزنوشته‌ها و جزئیات گرافیکی ممکن است تفاوت داشته باشند. اصل مرجع در manifest بازسازی محفوظ است؛ متن برچسب تأیید نشده است."
+    },
+    {
+      "key": "pack:baby-first-daily-wash-300",
+      "sourcePage": "https://mer30daru.com/product/452503/baby-first-baby-daily-wash-shampoo/",
+      "original": "docs/review/care-packshot-originals/20261222-shelf-6529/IMG_6529.webp",
+      "originalSha256": "4d58eee576edb19c8984d5021e5cd1ed2c257637503f440c9a36f5ee6ef894dd",
+      "display": "public/assets/images/products/mano-intake-baby-first-daily-wash-300.webp",
+      "displaySha256": "542b61e3f8125492de40d8c0d40eaf77428567838b8631e81e1190e8b299e2b8",
+      "origin": "owner_supplied_photograph_crop",
+      "crop": [
+        532,
+        156,
+        837,
+        941
+      ],
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "نام و وزن از نمای جلوی بسته خوانده شد."
+    },
+    {
+      "key": "pack:nini-love-kidsy-sunblock-35-50",
+      "sourcePage": "https://ebneyamin.ir/Store/%DA%A9%D8%B1%D9%85-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%81%D8%A7%D9%82%D8%AF-%D8%AC%D8%A7%D8%B0%D8%A8-%D9%87%D8%A7%DB%8C-%D8%B4%DB%8C%D9%85%DB%8C%D8%A7/",
+      "original": "docs/review/care-packshot-originals/20261222-shelf-6529/IMG_6529.webp",
+      "originalSha256": "4d58eee576edb19c8984d5021e5cd1ed2c257637503f440c9a36f5ee6ef894dd",
+      "display": "public/assets/images/products/mano-intake-nini-love-kidsy-sunblock-35-50.webp",
+      "displaySha256": "beacd453f78b7bd125fc11417a39810ab9f2936a6e978afbecc7e7cd7996e1f4",
+      "origin": "owner_supplied_photograph_crop",
+      "crop": [
+        840,
+        335,
+        1035,
+        933
+      ],
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "SPF35 و ۵۰ گرم بر اساس بسته ارسالی؛ متن صفحه فروشگاه در برخی قسمت‌ها SPF30 دارد."
+    },
+    {
+      "key": "pack:ardene-kids-sunscreen-spf30-75",
+      "sourcePage": "https://www.ramin24.com/products/87278",
+      "original": "docs/review/care-packshot-originals/20261222-shelf-6529/IMG_6529.webp",
+      "originalSha256": "4d58eee576edb19c8984d5021e5cd1ed2c257637503f440c9a36f5ee6ef894dd",
+      "display": "public/assets/images/products/mano-intake-ardene-kids-sunscreen-spf30-75.webp",
+      "displaySha256": "c87c5a9ce6baaf5078716e3e794cc92d6f28a606bfb83b4bbcef46614603ead9",
+      "origin": "owner_supplied_photograph_crop",
+      "crop": [
+        1168,
+        235,
+        1495,
+        930
+      ],
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "تصویر از بسته قفسه برش خورده است؛ برچسب اصالت روی ضلع جانبی دیده می‌شود."
+    },
+    {
+      "key": "pack:eurhovital-multivit-eisen-zink-30",
+      "sourcePage": "https://asamdaroo.com/product/eurhovital-multivit-eisen-and-zink-drop-30-ml/",
+      "sourceImage": "https://asamdaroo.com/wp-content/uploads/2024/06/Eurhovital-Multivit-Eisen-And-Zink-Drop.jpg",
+      "original": "docs/review/care-packshot-originals/20261222-eurhovital-multivit-eisen-zink/original.jpg",
+      "originalSha256": "26baf0a83ec9b7da276310ce21db2f0aee85e8097c0592ecc0fda685ff70ac5d",
+      "display": "public/assets/images/products/mano-intake-eurhovital-multivit-eisen-zink-30.webp",
+      "displaySha256": "bdfda28c4a810f86e278410107ba76cc0bdb88bdf2ec952aaa34c8e6d5eefd22",
+      "origin": "retailer_photograph_normalized",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "نام، برند و حجم از تصویر مرجع خوانده شد. متن ترکیبات و مجوز مستقل بازنشر تأیید نشده است."
+    },
+    {
+      "key": "pack:capitano-baby-strawberry-75",
+      "sourcePage": "https://pastadelcapitano.it/en/baby-junior",
+      "sourceImage": "https://pastadelcapitano.it/media/cache/35/31/35318becb78d92bbf4bbeb2c995eb3fb.jpg",
+      "original": "docs/review/care-packshot-originals/20261222-capitano-baby-strawberry/original.jpg",
+      "originalSha256": "086493353097ed8ddb56d61f19fbc28117750f8c66862f157c26f5501c423a90",
+      "display": "public/assets/images/products/mano-intake-capitano-baby-strawberry-75.webp",
+      "displaySha256": "1de154f033b97bd91bfa2cbeec6a85db6ee31f1691a54ca4debb09ab430b22d6",
+      "origin": "manufacturer_pack_render",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "تصویر مرجع سازنده برای بسته ۷۵ میلی‌لیتر توت‌فرنگی ۳+؛ تطابق بسته وارداتی ایران و متن برچسب مستقل تأیید نشده است."
+    },
+    {
+      "key": "pack:capitano-junior-soft-mint-75",
+      "sourcePage": "https://pastadelcapitano.it/en/baby-junior",
+      "sourceImage": "https://pastadelcapitano.it/media/cache/09/3d/093d552bd0c481828d6f95f1a21029a3.jpg",
+      "original": "docs/review/care-packshot-originals/20261222-capitano-junior-soft-mint/original.jpg",
+      "originalSha256": "ed3f9171dcba5106cb771f474cab780913ece587e1e669f625e206fb5389e7e2",
+      "display": "public/assets/images/products/mano-intake-capitano-junior-soft-mint-75.webp",
+      "displaySha256": "64bc2e9d797532f160ba58d4bfc61a60256cc91050025881ed8be47211c92c71",
+      "origin": "manufacturer_pack_render",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "تصویر مرجع سازنده برای بسته ۷۵ میلی‌لیتر نعنا ملایم ۶+؛ تطابق بسته وارداتی ایران و متن برچسب مستقل تأیید نشده است."
+    }
+  ]
+}

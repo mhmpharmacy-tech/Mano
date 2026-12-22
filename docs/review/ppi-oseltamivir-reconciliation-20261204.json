@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-04",
+  "productKeys": [
+    "family:chymublock-kimazi-5",
+    "family:chymublock-kimazi-10",
+    "family:tamavir-60-75"
+  ],
+  "sources": [
+    {
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f4853677-1622-4037-688b-fdf533a11d96",
+      "access": "Direct HTML, sections 1 and 8.4; revised December 2025",
+      "scope": "Nexium indication and symptomatic GERD trial boundary"
+    },
+    {
+      "url": "https://doi.org/10.1097/MPG.0000000000001889",
+      "access": "Indexed guideline recommendations 5.4 and 5.5",
+      "scope": "No acid suppression for crying or visible regurgitation in otherwise healthy infants"
+    },
+    {
+      "url": "https://publications.aap.org/pediatrics/article/158/5/e2026078778/208572/Recommendations-for-Prevention-and-Control-of",
+      "access": "Indexed policy text, 2026–2027",
+      "scope": "Neonatal treatment and prevention distinctions"
+    },
+    {
+      "url": "https://publications.aap.org/pediatrics/article/158/5/e2026078779/208571/Recommendations-for-Prevention-and-Control-of",
+      "access": "Indexed technical report excerpt",
+      "scope": "Treatment regimen not interchangeable with prophylaxis"
+    },
+    {
+      "url": "https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html",
+      "access": "Direct HTML CDC clinician summary",
+      "scope": "FDA versus guideline age, early treatment and prophylaxis"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=247fb507-b3a1-4005-abb9-d17774fa2996",
+      "access": "Indexed DailyMed label text",
+      "scope": "6 mg/mL commercial suspension storage 17 days refrigerated or 10 days at 25 C; not local evidence"
+    }
+  ],
+  "limitations": [
+    "Current Iranian leaflets not independently verified; reported concentrations remain provisional.",
+    "Full UpToDate and Medscape topics not reviewed.",
+    "No clinical approval, volume conversion, or local storage activation."
+  ],
+  "clinicalApproved": false,
+  "iranLabelVerified": false,
+  "doseCalculationEligible": false
+}

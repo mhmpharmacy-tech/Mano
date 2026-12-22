@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "bridgeVersion": "2026-12-06.1",
+  "policy": {
+    "singleSourceOfTruth": true,
+    "pharmacistReferenceRequiresVerifiedStaff": true,
+    "publishUnapprovedDossiersToFamilyAllowed": false,
+    "threeTierCalmSafetyHierarchy": ["INFO", "CAUTION", "CRITICAL"]
+  },
+  "entries": [
+    {
+      "canonicalId": "med_acetaminophen_pediatric",
+      "slug": "acetaminophen-pediatric",
+      "assetProductId": "acetaminophen-pediatric",
+      "safetyTier": "CAUTION",
+      "safetyTierLabelFa": "نیازمند دقت در غلظت و وزن",
+      "safetyRationaleFa": "قطره (۱۰۰ mg/mL) و شربت (۱۲۰ mg/5mL) غلظت متفاوت دارند؛ در نوزاد زیر ۳ ماه فقط با دستور پزشک.",
+      "dosageFormAlertSeverity": "caution",
+      "avoidanceAlertSeverity": "danger",
+      "linkedPharmacotherapyIds": ["acetaminophen"],
+      "linkedDossierIds": [
+        "iran_acetaminophen_concentrated_drops_review",
+        "iran_acetaminophen_rectal_review"
+      ],
+      "searchableKeywordsFa": [
+        "شیاف استامینوفن",
+        "پاراکید",
+        "کوریزان",
+        "قطره ۱۰۰ میلی گرم",
+        "شربت ۱۲۰",
+        "مسمومیت کبدی",
+        "paracetamol drops",
+        "rectal acetaminophen"
+      ],
+      "pendingCartonAudit": true,
+      "verificationNoteFa": "تصویر آموزشی تاییدشده با SHA-256؛ بسته‌بندی تک‌تک برندهای قطره و شیاف ایران در انتظار تایید کارتن فیزیکی."
+    },
+    {
+      "canonicalId": "med_ibuprofen_pediatric",
+      "slug": "ibuprofen-pediatric",
+      "assetProductId": "ibuprofen-pediatric",
+      "safetyTier": "CAUTION",
+      "safetyTierLabelFa": "احتیاط سن و وضعیت آب بدن",
+      "safetyRationaleFa": "در زیر ۶ ماه و کودک دچار کم‌آبی/استفراغ بدون ارزیابی پزشک مصرف نشود؛ غلظت ۱۰۰ و ۲۰۰ mg/5mL با هم اشتباه نشود.",
+      "dosageFormAlertSeverity": "caution",
+      "avoidanceAlertSeverity": "danger",
+      "linkedPharmacotherapyIds": ["ibuprofen"],
+      "linkedDossierIds": ["iran_ibuprofen_suspension_concentrations_review"],
+      "searchableKeywordsFa": [
+        "ایبوپروفن ۱۰۰",
+        "ایبوپروفن ۲۰۰",
+        "بروفن کودکان",
+        "پروفن سوسپانسیون",
+        "کم آبی کلیه",
+        "ibuprofen suspension"
+      ],
+      "pendingCartonAudit": true,
+      "verificationNoteFa": "تصویر آموزشی تاییدشده با SHA-256؛ تمایز بسته‌بندی سوسپانسیون ۱۰۰ و ۲۰۰ mg/5mL بازار ایران در انتظار بازبینی نهایی."
+    },
+    {
+      "canonicalId": "med_ors_oral_rehydration",
+      "slug": "ors-oral-rehydration",
+      "aliasSlugs": ["ors-pediatric"],
+      "assetProductId": "ors-oral-rehydration",
+      "safetyTier": "INFO",
+      "safetyTierLabelFa": "راهنمای حمایتی و آماده‌سازی دقیق",
+      "safetyRationaleFa": "پایه ایمن جبران آب بدن در اسهال؛ دقت در حجم دقیق آب حل‌کردن و دورریز پس از ۲۴ ساعت کافی است.",
+      "dosageFormAlertSeverity": "caution",
+      "avoidanceAlertSeverity": "caution",
+      "linkedPharmacotherapyIds": ["ors-low-osmolarity", "zinc-sulfate-oral"],
+      "linkedDossierIds": [],
+      "searchableKeywordsFa": [
+        "پودر او آر اس",
+        "سرم خوراکی کم اسمولاریته",
+        "سولفات روی اسهال",
+        "جبران آب بدن",
+        "zinc sulfate",
+        "low osmolarity ors"
+      ],
+      "pendingCartonAudit": true,
+      "verificationNoteFa": "تصویر آموزشی تاییدشده با SHA-256؛ ساشه‌های ۲۵۰ میلی‌لیتری و ۱ لیتری ایران باید روی بسته تطبیق شوند."
+    },
+    {
+      "canonicalId": "med_otc_cough_cold_caution",
+      "slug": "otc-cough-cold-caution",
+      "assetProductId": "otc-cough-cold-caution",
+      "safetyTier": "CRITICAL",
+      "safetyTierLabelFa": "محدودیت سنی حساس اطفال",
+      "safetyRationaleFa": "شربت‌های ترکیبی سرماخوردگی و سرفه بدون نسخه در خردسالان (زیر ۴ تا ۶ سال) خطر عارضه جدی دارند و عسل زیر ۱ سال ممنوع است.",
+      "dosageFormAlertSeverity": "danger",
+      "avoidanceAlertSeverity": "danger",
+      "linkedPharmacotherapyIds": ["diphenhydramine", "ketotifen"],
+      "linkedDossierIds": [
+        "pediatric_cough_herbal_and_cold",
+        "pediatric_topical_menthol_camphor_balm",
+        "iran_peliom_pelargonium_review",
+        "iran_peliom_plus_pelargonium_ivy_review",
+        "iran_thymex_thyme_review",
+        "iran_thymex_plus_thyme_honey_review"
+      ],
+      "searchableKeywordsFa": [
+        "دیفن هیدرامین",
+        "کتوتیفن",
+        "تایمکس",
+        "پلیوم",
+        "آویشن و عسل",
+        "دکسترومتورفان",
+        "کلد استاپ",
+        "پماد منتول کافور",
+        "cough cold honey botulism"
+      ],
+      "pendingCartonAudit": true,
+      "verificationNoteFa": "تصویر آموزشی تاییدشده با SHA-256؛ پرونده‌های شربت‌های گیاهی ایران (تایمکس، پلیوم) در حالت REVIEW_ONLY قرار دارند."
+    },
+    {
+      "canonicalId": "med_antibiotic_suspensions_pediatric",
+      "slug": "antibiotic-suspensions-pediatric",
+      "aliasSlugs": ["amoxicillin-suspension"],
+      "assetProductId": "antibiotic-suspensions-pediatric",
+      "safetyTier": "CRITICAL",
+      "safetyTierLabelFa": "نسخه‌ای و نیازمند تکمیل دوره",
+      "safetyRationaleFa": "آنتی‌بیوتیک‌های کودکان فقط با نسخه پزشک مجازند؛ دقت در افزودن آب جوشیده سردشده، یخچال/دمای اتاق و دورریز پس از دوره حیاتی است.",
+      "dosageFormAlertSeverity": "caution",
+      "avoidanceAlertSeverity": "danger",
+      "linkedPharmacotherapyIds": [
+        "amoxicillin",
+        "amoxicillin-clavulanate",
+        "azithromycin",
+        "cefixime",
+        "cephalexin"
+      ],
+      "linkedDossierIds": [],
+      "searchableKeywordsFa": [
+        "آموکسی سیلین",
+        "کوآموکسی کلاو",
+        "آزیترومایسین",
+        "سفیکسیم",
+        "سفالکسین",
+        "پودر سوسپانسیون",
+        "تکمیل دوره",
+        "amoxicillin clavulanate cefixime"
+      ],
+      "pendingCartonAudit": true,
+      "verificationNoteFa": "تصویر آموزشی تاییدشده با SHA-256؛ شرایط نگهداری پس از رقیق‌سازی برخی برندهای سفیکسیم و کوآموکسی‌کلاو ایران در پرونده بررسی است."
+    },
+    {
+      "canonicalId": "med_cetirizine_antihistamine_pediatric",
+      "slug": "cetirizine-antihistamine-pediatric",
+      "aliasSlugs": ["cetirizine-pediatric"],
+      "assetProductId": "cetirizine-antihistamine-pediatric",
+      "safetyTier": "CAUTION",
+      "safetyTierLabelFa": "احتیاط سن و منع تکرار هم‌گروه",
+      "safetyRationaleFa": "مصرف در زیر ۲ سال فقط با نظر پزشک؛ هم‌زمان با سایر آنتی‌هیستامین‌ها (لوراتادین، دسلوراتادین، دیفن‌هیدرامین) داده نشود.",
+      "dosageFormAlertSeverity": "caution",
+      "avoidanceAlertSeverity": "caution",
+      "linkedPharmacotherapyIds": ["cetirizine", "loratadine", "desloratadine"],
+      "linkedDossierIds": [],
+      "searchableKeywordsFa": [
+        "سیتیریزین",
+        "لوراتادین",
+        "دسلوراتادین",
+        "حساسیت و کهیر",
+        "شربت آلرژی کودک",
+        "cetirizine loratadine desloratadine"
+      ],
+      "pendingCartonAudit": true,
+      "verificationNoteFa": "تصویر آموزشی تاییدشده با SHA-256؛ تطبیق غلظت ۱ mg/mL شربت و قطره برندهای ایرانی با برچسب فیزیکی الزامی است."
+    },
+    {
+      "canonicalId": "med_saline_nasal_drops_spray",
+      "slug": "saline-nasal-drops-spray",
+      "assetProductId": "saline-nasal-drops-spray",
+      "safetyTier": "INFO",
+      "safetyTierLabelFa": "مراقبت ایمن غیر‌دارویی",
+      "safetyRationaleFa": "سرم شست‌وشوی سدیم کلراید ۰٫۹٪ انتخاب اول ایمن برای گرفتگی بینی شیرخواران است؛ با قطره‌های ضداحتقان دارویی اشتباه نشود.",
+      "dosageFormAlertSeverity": "info",
+      "avoidanceAlertSeverity": "caution",
+      "linkedPharmacotherapyIds": [],
+      "linkedDossierIds": [],
+      "searchableKeywordsFa": [
+        "کلرور سدیم بینی",
+        "اسپری بینی نوزاد",
+        "قطره بینی رینو سالتین",
+        "شستشوی بینی",
+        "normal saline nasal"
+      ],
+      "pendingCartonAudit": true,
+      "verificationNoteFa": "تصویر آموزشی تاییدشده با SHA-256؛ صرفاً جهت آشنایی با گروه سرم بینی غیر‌دارویی."
+    },
+    {
+      "canonicalId": "med_simethicone_dimethicone_drops",
+      "slug": "simethicone-dimethicone-drops",
+      "assetProductId": "simethicone-dimethicone-drops",
+      "safetyTier": "INFO",
+      "safetyTierLabelFa": "حمایتی نفخ (تفکیک از ضداسپاسم ممنوع)",
+      "safetyRationaleFa": "سایمتیکون جذب سیستمیک ندارد؛ اما هرگز نباید با قطره‌های ضداسپاسم ممنوع زیر ۶ ماه مانند دی‌سیکلومین اشتباه گرفته شود.",
+      "dosageFormAlertSeverity": "info",
+      "avoidanceAlertSeverity": "caution",
+      "linkedPharmacotherapyIds": ["dicyclomine"],
+      "linkedDossierIds": [],
+      "searchableKeywordsFa": [
+        "دایمتیکون",
+        "سایمتیکون",
+        "پدی لاکت نفخ",
+        "کولیک نوزاد",
+        "دی سیکلومین ممنوع",
+        "simethicone colic dicyclomine"
+      ],
+      "pendingCartonAudit": true,
+      "verificationNoteFa": "تصویر آموزشی تاییدشده با SHA-256؛ لینک داروساز صرفاً برای یادآوری منع مطلق دی‌سیکلومین زیر ۶ ماه متصل شده است."
+    },
+    {
+      "canonicalId": "med_vitamin_d3_iron_drops",
+      "slug": "vitamin-d3-iron-drops",
+      "aliasSlugs": ["iron-vitamin-d-drops"],
+      "assetProductId": "vitamin-d3-iron-drops",
+      "safetyTier": "CAUTION",
+      "safetyTierLabelFa": "دقت در قطره‌چکان و ایمنی نگهداری آهن",
+      "safetyRationaleFa": "غلظت IU در هر قطره ویتامین D3 و mg آهن المنتال بین برندهای ایرانی متفاوت است؛ بطری آهن باید دور از دسترس کودک قفل شود.",
+      "dosageFormAlertSeverity": "caution",
+      "avoidanceAlertSeverity": "caution",
+      "linkedPharmacotherapyIds": [],
+      "linkedDossierIds": [
+        "pediatric_iron_drops_and_liposomal",
+        "pediatric_vitamin_ad_drops",
+        "iran_liposofer_forte_review",
+        "iran_irofix_drops_iron_d3_review",
+        "iran_irofix_syrup_review",
+        "iran_irofix_forte_iron_review",
+        "iran_feroglobin_liquid_b12_review",
+        "iran_feroglobin_liquid_plus_review"
+      ],
+      "searchableKeywordsFa": [
+        "قطره آ د",
+        "ویتامین دی ۳",
+        "سیدرال",
+        "لیپوزوفر",
+        "آیروفیکس",
+        "فروگلوبین",
+        "فروفورت",
+        "پدیابست آهن",
+        "vitamin d3 iron drops"
+      ],
+      "pendingCartonAudit": true,
+      "verificationNoteFa": "تصویر نمونه گروه آهن/ویتامین با SHA-256 ثبت شده؛ بسته‌بندی اصلی برخی برندهای مکمل (سیدرال، فروفورت، پدیابست) در کاتالوگ مکمل‌ها جداگانه تایید شده است."
+    },
+    {
+      "canonicalId": "med_topical_zinc_vs_steroid_cream",
+      "slug": "topical-zinc-vs-steroid-cream",
+      "assetProductId": "topical-zinc-vs-steroid-cream",
+      "safetyTier": "CAUTION",
+      "safetyTierLabelFa": "تفکیک کرم محافظ از پماد کورتونی",
+      "safetyRationaleFa": "کرم زینک اکساید محافظ روزمره است؛ اما پماد هیدروکورتیزون، کلوتریمازول و موپیروسین به‌ویژه زیر پوشک فقط با نظر پزشک یا داروساز مصرف شوند.",
+      "dosageFormAlertSeverity": "caution",
+      "avoidanceAlertSeverity": "caution",
+      "linkedPharmacotherapyIds": [
+        "hydrocortisone-topical",
+        "clotrimazole-topical",
+        "mupirocin-topical"
+      ],
+      "linkedDossierIds": [],
+      "searchableKeywordsFa": [
+        "زینک اکساید",
+        "هیدروکورتیزون ۱ درصد",
+        "کلوتریمازول موضعی",
+        "موپیروسین پماد",
+        "ادرار سوختگی پوشک",
+        "hydrocortisone clotrimazole mupirocin"
+      ],
+      "pendingCartonAudit": true,
+      "verificationNoteFa": "تصویر آموزشی محافظ پوست با SHA-256 ثبت شده؛ پمادهای نسخه‌ای پوستی در مرجع داروساز جداگانه مستند شده‌اند."
+    }
+  ]
+}

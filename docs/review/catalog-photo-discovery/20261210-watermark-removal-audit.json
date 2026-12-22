@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "purpose": "Remove known retail-watermarked packshots from public product-image distribution.",
+  "changes": [
+    {
+      "productId": "var_iron_ferrofort",
+      "removedPath": "public/assets/images/products/ferro-fort-children.webp",
+      "watermark": "BABYDAROO.COM",
+      "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
+      "replacement": "none",
+      "reason": "No verified clean exact manufacturer binary and reuse permission."
+    },
+    {
+      "productId": "var_iron_pediabest",
+      "removedPath": "public/assets/images/products/pediabest-iron.webp",
+      "watermark": "DARUTAMIN",
+      "historicalSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
+      "replacementCandidate": "https://www.pediabest.com/wp-content/uploads/2019/09/Iron-drop-4-min.jpg",
+      "reason": "Manufacturer-hosted clean packshot identified; binary import, SHA-256 and reuse permission not verified, so not copied."
+    }
+  ],
+  "safeguards": [
+    "No watermark removal or alteration of third-party image.",
+    "No external image hotlinking.",
+    "Both products remain non-displayable until exact clean asset and reuse permission are verified.",
+    "Historical hashes retained for audit only.",
+    "No clinical, catalog dosage, runtime, Android or deployment changes."
+  ]
+}

@@ -1,0 +1,130 @@
+name: MANO web validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "index.html"
+      - "preview/**"
+      - "public/**"
+      - "package*.json"
+      - "server.ts"
+      - "server/**"
+      - "functions/**"
+      - "firestore.rules"
+      - "firestore.indexes.json"
+      - "firebase.web*.json"
+      - "scripts/*web*"
+      - "scripts/*care*"
+      - "scripts/liara-shared-review.mjs"
+      - "liara_post_build.sh"
+      - "independent-backend/care/liara-host.mjs"
+      - "scripts/iran-packshot-review.ts"
+      - "scripts/iran-visual-review.ts"
+      - "src/**"
+      - "tests/**"
+      - "tsconfig.json"
+      - "vite.config.ts"
+      - "eslint.config.js"
+      - ".env.example"
+      - ".github/workflows/**"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  static-and-security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+        env:
+          MANO_GATEWAY_ACCESS_TOKEN: ci-server-only-token-must-never-reach-browser-8d85a1d0
+      - run: npm run verify:web-build
+        env:
+          MANO_GATEWAY_ACCESS_TOKEN: ci-server-only-token-must-never-reach-browser-8d85a1d0
+      - name: Reproduce Liara post-build without runtime panel variables
+        env:
+          MANO_GATEWAY_ACCESS_TOKEN: ci-server-only-token-must-never-reach-browser-8d85a1d0
+        run: |
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/mano-public.sha256
+          env -u MANO_CARE_LIARA_REVIEW -u VITE_MANO_PRIVATE_CARE -u VITE_MANO_ONLINE_ENABLED sh liara_post_build.sh
+          sha256sum --quiet -c /tmp/mano-public.sha256
+          test ! -f dist/.mano-care-review.json
+          node --input-type=module -e 'import {resolveReviewBuild} from "./scripts/care-review-build.mjs"; import assert from "node:assert/strict"; assert.ok(resolveReviewBuild().endsWith("/dist-care-review"))'
+          npm run verify:web-build -- dist-care-review
+      - name: Upload internal review build
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-web-internal-review
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  chromium-ui:
+    name: Browser safety (${{ matrix.browser }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    needs: static-and-security
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Install locked browser
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run build
+        env:
+          MANO_GATEWAY_ACCESS_TOKEN: ci-server-only-token-must-never-reach-browser-8d85a1d0
+      - name: Exercise the production server and browser safety flows
+        run: node tests/browser.mjs
+        env:
+          MANO_BROWSER: ${{ matrix.browser }}
+      - name: Upload mobile browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-web-mobile-screenshots-${{ matrix.browser }}
+          path: web-artifacts/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  firebase-functions:
+    name: Firebase access and deletion contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: functions
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test

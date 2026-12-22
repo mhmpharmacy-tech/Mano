@@ -1,0 +1,26 @@
+name: MANO catalog image exceptional source discovery
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/photo-review/discover-catalog-image-exceptions.py'
+      - '.github/workflows/mano-catalog-image-exceptions.yml'
+permissions:
+  contents: read
+jobs:
+  discover:
+    if: github.head_ref == 'feature/complete-catalog-photo-library-20261206'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/photo-review/build-complete-image-queue.py --out "$RUNNER_TEMP/queue.json"
+      - run: python3 scripts/photo-review/discover-catalog-image-exceptions.py "$RUNNER_TEMP/queue.json" "$RUNNER_TEMP/exceptions.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog-image-exception-candidates
+          path: ${{ runner.temp }}/exceptions.json
+          retention-days: 7
+          if-no-files-found: error

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "productKey": "family:clavonate-arad",
+  "iranHistoricalIdentity": {
+    "source": "https://pillix.ir/medicine/med-f53m",
+    "manufacturer": "Atabay Kimya Sanayi Ve Ticaret As",
+    "holder": "سلامت سازان آراد دارو",
+    "strength": "400 mg + 57 mg/5 mL",
+    "volumeMl": 100,
+    "reportedLicenseExpiryPersian": "1402/03/18",
+    "currentLicenseVerified": false
+  },
+  "foreignManufacturerEvidence": {
+    "source": "https://www.atabay.com/wp-content/uploads/2022/02/Klavunat-400-57-K%C3%9CB.pdf",
+    "document": "KLAVUNAT BID 400/57 mg forte oral suspension SmPC",
+    "market": "Turkey",
+    "revision": "2020-01-03",
+    "sections": [
+      "4.2",
+      "6.4",
+      "6.5",
+      "6.6"
+    ],
+    "page3VisuallyInspected": true,
+    "reportedPresentations": [
+      {
+        "finalVolumeMl": 70,
+        "powderGrams": 12,
+        "waterToAddMl": 64
+      },
+      {
+        "finalVolumeMl": 100,
+        "powderGrams": 17.14,
+        "waterToAddMl": 88
+      }
+    ],
+    "dryStorage": {
+      "belowC": 25,
+      "dry": true
+    },
+    "afterPreparation": {
+      "minC": 2,
+      "maxC": 8,
+      "reportedUseWithinDaysRange": [
+        7,
+        10
+      ],
+      "doNotFreeze": true
+    },
+    "preparationNotes": "Two stages with five-minute rest between stages; see exact manufacturer SmPC. Reported range is retained rather than selecting a universal discard day."
+  },
+  "iranLabelVerified": false,
+  "clinicalApproved": false,
+  "doseCalculationEligible": false,
+  "photoApproved": false,
+  "localWaterToAddMl": null,
+  "localDiscardDays": null,
+  "policy": "Foreign manufacturer evidence only. Same name, strength, volume and manufacturer are promising identity matches but do not establish equivalence with the current Iranian pack. No transfer to other co-amoxiclav brands. No parent-facing executable instructions."
+}

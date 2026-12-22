@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "owner_approved_family_representatives",
+  "entries": [
+    {
+      "productKey": "family:acetaminophen-pharmachemi-rectal-125",
+      "file": "acetaminophen-125-340.webp",
+      "sha256": "e444bfc17f6c6ec5f87aedf12f79bed62ddb07fa7360ec97e7485fd44b7b6ae2",
+      "gitBlob": "3cb84b85de7faa3bc67d33be3ed212838e11e296",
+      "width": 340,
+      "height": 340,
+      "format": "WEBP",
+      "originalSha256": "6fa5e2090ee65fa249b901203c2c56ced2bc3df8036f1960a042ae9c59fde94f",
+      "processingMethod": "white_background_centered_resize_webp",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ]
+}

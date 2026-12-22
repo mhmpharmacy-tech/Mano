@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "mode": "owner_supplied_visual_references",
+  "entries": [
+    {
+      "productKey": "family:hydrocortisone-irandarou-cream-15",
+      "file": "hydrocortisone-emad-cream-15.webp",
+      "sha256": "fe090b3a0a1d164b337c0c788238c1e972e9cd4d317d49ad49ba1b6189c206e6",
+      "gitBlob": "cab0dd6f7ddc192a15b4b99a68092164ee77a1f9",
+      "originalSha256": "188a0f1ba3dc49c98a1170115b951451c4f1136939aabf2759d59676398ce743",
+      "bytes": 2714,
+      "width": 350,
+      "height": 350,
+      "sourceName": "هیدروکورتیزون ۱٪ عماد — کرم موضعی ۱۵ گرم",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "processingMethod": "original_photo_white_background_resized_webp"
+    },
+    {
+      "productKey": "family:tamavir-60-75",
+      "file": "tamavir-60-75.webp",
+      "sha256": "77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7",
+      "gitBlob": "dbf168b5ae5ba1735f104026774feac753edf8d6",
+      "originalSha256": "7b0f9377b204f1c1506db4d3720afeaff5914c576bfb21fa04dd6ae1a2af9141",
+      "bytes": 1794,
+      "width": 260,
+      "height": 260,
+      "sourceName": "تاماویر ۶۰ — ۷۵ میلی‌لیتر",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "disposition": "excluded_catalog_reference_only",
+      "limitation": "Owner scope exclusion retained; not equivalent to 30 mg/5 mL."
+    },
+    {
+      "productKey": null,
+      "file": "triamcinolone-emad-cream.webp",
+      "sha256": "0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8",
+      "gitBlob": "702924d40d381031efe9c02fbb7e4672b243b3b7",
+      "originalSha256": "56ace23da4c94e8ab20d56743ec3e31d2457a515e27511ae1294e82aa4963198",
+      "bytes": 3220,
+      "width": 260,
+      "height": 260,
+      "referenceName": "triamcinolone-emad-cream",
+      "sourceName": "تریامسینولون عماد — کرم موضعی",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "disposition": "unassigned_reference_only",
+      "limitation": "Cream is not ointment. No active matching catalog record."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+name: MANO DevOps connection
+on:
+  workflow_dispatch:
+    inputs:
+      analyze:
+        description: 'Also test AI with one bounded API request (may incur cost)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  connection:
+    if: github.ref == 'refs/heads/main'
+    environment: mano-devops
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node scripts/mano-devops-agent.mjs --self-test
+      - name: Verify read-only connection without publishing diagnostics
+        env:
+          MANO_DEVOPS_LIARA_APP: ${{ vars.MANO_DEVOPS_LIARA_APP }}
+          MANO_DEVOPS_LIARA_TEAM: ${{ vars.MANO_DEVOPS_LIARA_TEAM }}
+          MANO_DEVOPS_LIARA_TOKEN: ${{ secrets.MANO_DEVOPS_LIARA_TOKEN }}
+        run: |
+          node scripts/mano-devops-agent.mjs --dry-run >/dev/null
+          echo "Read-only connection succeeded."
+      - name: Verify optional AI connection without publishing analysis
+        if: inputs.analyze
+        env:
+          MANO_DEVOPS_LIARA_APP: ${{ vars.MANO_DEVOPS_LIARA_APP }}
+          MANO_DEVOPS_LIARA_TEAM: ${{ vars.MANO_DEVOPS_LIARA_TEAM }}
+          MANO_DEVOPS_LIARA_TOKEN: ${{ secrets.MANO_DEVOPS_LIARA_TOKEN }}
+          MANO_DEVOPS_AI_BASE_URL: ${{ vars.MANO_DEVOPS_AI_BASE_URL }}
+          MANO_DEVOPS_AI_KEY: ${{ secrets.MANO_DEVOPS_AI_KEY }}
+          MANO_DEVOPS_AI_ENABLED: 'true'
+        run: |
+          node scripts/mano-devops-agent.mjs --analyze >/dev/null
+          echo "AI connection succeeded."

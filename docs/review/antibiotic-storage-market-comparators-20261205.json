@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "existingReview": "docs/review/oral-preparation-coverage-20261205.json",
+  "comparators": [
+    {
+      "active": "cephalexin",
+      "market": "US",
+      "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb28751c-bd1b-4e7f-8271-a14c1b4314e3",
+      "strengthsMgPer5Ml": [
+        125,
+        250
+      ],
+      "refrigeration": true,
+      "daysAfterPreparation": 14
+    },
+    {
+      "active": "azithromycin",
+      "brand": "Zithromax",
+      "market": "US",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+      "section": "2.4",
+      "strengthsMgPer5Ml": [
+        100,
+        200
+      ],
+      "afterMinC": 5,
+      "afterMaxC": 30,
+      "daysAfterPreparation": 10
+    },
+    {
+      "active": "azithromycin",
+      "brand": "Zithromax",
+      "market": "UK",
+      "source": "https://www.medicines.org.uk/emc/product/3006/smpc",
+      "section": "6.3",
+      "strengthsMgPer5Ml": [
+        200
+      ],
+      "daysAfterPreparation": 5
+    },
+    {
+      "active": "amoxicillin/clavulanate",
+      "market": "US",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3ae0c95f-7ffa-4317-9fea-4d07b86bee72",
+      "section": "2.7",
+      "strengthsMgPer5Ml": [
+        "125/31.25",
+        "250/62.5"
+      ],
+      "refrigeration": true,
+      "daysAfterPreparation": 10
+    },
+    {
+      "active": "amoxicillin/clavulanate",
+      "market": "UK",
+      "source": "https://www.medicines.org.uk/emc/medicine/21660/spc",
+      "section": "6.3",
+      "strengthsMgPer5Ml": [
+        "400/57"
+      ],
+      "afterMinC": 2,
+      "afterMaxC": 8,
+      "daysAfterPreparation": 7
+    },
+    {
+      "active": "amoxicillin/clavulanate",
+      "market": "US",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7d4dfd6f-bd1a-4acc-8506-07fca08f8a38",
+      "section": "2.5",
+      "strengthsMgPer5Ml": [
+        "600/42.9"
+      ],
+      "refrigeration": true,
+      "daysAfterPreparation": 10
+    }
+  ],
+  "conflicts": [
+    {
+      "type": "market_specific_shelf_life",
+      "active": "azithromycin",
+      "brand": "Zithromax",
+      "USDays": 10,
+      "UKDays": 5
+    },
+    {
+      "type": "product_specific_reconstitution",
+      "active": "amoxicillin/clavulanate",
+      "strengthMgPer5Ml": "600/42.9",
+      "finalVolumeMl": 75,
+      "sourceA": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7d4dfd6f-bd1a-4acc-8506-07fca08f8a38",
+      "sourceB": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6339bcdb-060f-4558-9f42-6bf7f935e138",
+      "note": "Two US labels specify different water volumes for the same final volume and strength; do not infer local mixing quantities."
+    }
+  ],
+  "iranIdentityReview": [
+    {
+      "key": "family:cephalexin-kowsar-125",
+      "source": "https://pillix.ir/medicine/med-mksd",
+      "reportedManufacturer": "داروسازی کوثر",
+      "reportedAuthorizationHolder": "داروسازی کوثر",
+      "reportedLicenseExpiryPersian": "1397/12/16",
+      "alternativeSource": "https://pillix.ir/medicine/med-98o4",
+      "alternativeSourceStatus": "Search index reports Dana manufacturer for Kowsar holder; full page inaccessible; separate historical record or contract manufacture unresolved."
+    },
+    {
+      "key": "family:cephalexin-kowsar-250",
+      "source": "https://pillix.ir/medicine/med-nt4u",
+      "reportedManufacturer": "داروسازی کوثر",
+      "reportedAuthorizationHolder": "داروسازی کوثر",
+      "reportedLicenseExpiryPersian": "1403/08/10",
+      "alternativeSource": "https://www.daroosazi.com/drugs/cephalexin/",
+      "alternativeSourceStatus": "Directory also lists Kowsar 250 under Dana; identity match not established."
+    }
+  ],
+  "localLabelVerified": false,
+  "currentLicenseVerified": false,
+  "clinicalApproved": false,
+  "photoApproved": false,
+  "doseCalculationEligible": false,
+  "policy": "Foreign label values are comparison evidence only, not executable instructions for Iranian products. No new active catalog entries or clinical rule changes."
+}

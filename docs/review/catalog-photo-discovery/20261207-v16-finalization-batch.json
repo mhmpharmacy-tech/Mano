@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_source_candidates",
+  "baselineArchive": "MANO-271-triaged-v16-review.zip",
+  "baselineSha256": "6b4b0986c227d5a2c0c5e61e39f385acc3ad40eadc1276111755842313882269",
+  "combinedCoverage": {
+    "units": 395,
+    "archiveOrRegisteredReferenceUnits": 255,
+    "held": 25,
+    "absent": 115,
+    "absentMedicine": 79
+  },
+  "rows": [
+    {
+      "productKey": "base:kharazmi-adsol",
+      "scope": "ADSol Kharazmi A+D 30 mL, not 15 mL",
+      "pages": [
+        "https://witalife.com/product/%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2-%D8%AF-%D8%A2%D8%AF%D8%B3%D9%88%D9%84-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/"
+      ],
+      "identityCheck": "Actual pack only. Compare all labels and prior image hashes. Reject watermark, non-product and wrong variants. No public display or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:kharazmi-meldox",
+      "scope": "Meldox Kharazmi melatonin/B6 drops 30 mL; no child-use claim",
+      "pages": [
+        "https://ebneyamin.ir/Store/قطره-ملداکس-ملاتونین-و-ویتامین-b6-خوارزم/"
+      ],
+      "identityCheck": "Actual pack only. Compare all labels and prior image hashes. Reject watermark, non-product and wrong variants. No public display or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:pediabest-appetite",
+      "scope": "PediaBest Appetite 150 mL exact local pack",
+      "pages": [
+        "https://ebneyamin.ir/Store/pedia-best-appetite-syrup-150-ml/",
+        "https://darooshafa.com/product/شربت-اپتایت-150-میل-پدیابست/"
+      ],
+      "identityCheck": "Actual pack only. Compare all labels and prior image hashes. Reject watermark, non-product and wrong variants. No public display or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:matilda-atopic-cleanser",
+      "scope": "Matilda atopic cleansing cream 200 mL, not emollient moisturizer",
+      "pages": [
+        "https://ebneyamin.ir/Store/matilda-baby-atopic-cleansing-cream-200-ml/",
+        "https://daroozhi.com/product/matilda-baby-atopic-cleansing-cream/",
+        "https://www.davacenter.com/product/matilda-baby-atopic-cleansing/"
+      ],
+      "identityCheck": "Actual pack only. Compare all labels and prior image hashes. Reject watermark, non-product and wrong variants. No public display or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:lovesea-kids-hairbody-pink-300",
+      "scope": "Love Sea pink hair and body wash 300 mL, not blue variant",
+      "pages": [
+        "https://www.davacenter.com/product/love-sea-kids-hair-body-pink/"
+      ],
+      "identityCheck": "Actual pack only. Compare all labels and prior image hashes. Reject watermark, non-product and wrong variants. No public display or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cerelac-almond-puree",
+      "scope": "Iranian Cerelac almond with milk; weight and pack still to reconcile",
+      "pages": [
+        "https://ebneyamin.ir/Store/سرلاک-حریره-بادام-به-همراه-شیر-6-ماهگی-ن/",
+        "https://www.davacenter.com/product/nestle-cerelac-almond-powder-400gr/"
+      ],
+      "identityCheck": "Actual pack only. Compare all labels and prior image hashes. Reject watermark, non-product and wrong variants. No public display or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cerelac-wheat-date-pieces",
+      "scope": "Wheat with date pieces 8-month label, not wheat-date 7-month version; avoid prior marked source",
+      "pages": [
+        "https://ebneyamin.ir/Store/سرلاک-گندم-و-خرما-با-شیر-8-ماهگی-نستله-400-گ/"
+      ],
+      "identityCheck": "Actual pack only. Compare all labels and prior image hashes. Reject watermark, non-product and wrong variants. No public display or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:simorgh-ferrosomal-30",
+      "scope": "Ferrosomal Simorgh 30 mL oral drops; exact product source image",
+      "pages": [
+        "https://www.davacenter.com/product/ferrosomal-drop-30ml/"
+      ],
+      "directImage": "https://www.davacenter.com/wp-content/uploads/2021/06/%D9%81%D8%B1%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84.jpg",
+      "identityCheck": "Actual pack only. Compare all labels and prior image hashes. Reject watermark, non-product and wrong variants. No public display or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:kinder-l-arginine-plus",
+      "scope": "Fischer Kinder L-arginine plus 200 mL; distinguish Eurhovital",
+      "pages": [
+        "https://www.ramin24.com/products/77530"
+      ],
+      "identityCheck": "Actual pack only. Compare all labels and prior image hashes. Reject watermark, non-product and wrong variants. No public display or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:behestan-prospan-cherry-100",
+      "scope": "Prospan cherry 100 mL; not other flavor",
+      "pages": [
+        "https://mer30daru.com/product/115833/behestan-behdasht-prospan-cough-syrup/"
+      ],
+      "identityCheck": "Actual pack only. Compare all labels and prior image hashes. Reject watermark, non-product and wrong variants. No public display or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:biogaia-drops",
+      "scope": "BioGaia Protectis Baby regular 5 mL, not +D3; official candidate, local import package pending",
+      "pages": [
+        "https://www.biogaia.com/products/protectis-baby-drops"
+      ],
+      "directImage": "https://www.biogaia.com/cdn/shop/files/Protectis5mLB_7-251.png?v=1759773248",
+      "identityCheck": "Actual pack only. Compare all labels and prior image hashes. Reject watermark, non-product and wrong variants. No public display or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "ircRows": [
+    {
+      "productKey": "family:ciplex-sina-5",
+      "page": "https://pillix.ir/medicine/med-ldf7",
+      "scope": "سیپلکس — سیپروفلوکساسین (به صورت هیدروکلراید) محلول قطره چشمی 0.3%، 5 میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:clobiotic-sina-5",
+      "page": "https://pillix.ir/medicine/med-2isl",
+      "scope": "کلوبیوتیک — کلرامفنیکل محلول قطره چشمی 0.5%، 5 میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:ketoftalmic-sina-5",
+      "page": "https://pillix.ir/medicine/med-z20e",
+      "scope": "کتوفتالمیک — کتوتیفن (به صورت فومارات) محلول قطره چشمی 0.025%، 5 میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:olantin-sina-5",
+      "page": "https://pillix.ir/medicine/med-ewd1",
+      "scope": "اولانتین — اولوپاتادین (به صورت هیدروکلراید) محلول قطره چشمی 0.1%، 5 میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:exidel-aburaihan-cream-30",
+      "page": "https://pillix.ir/medicine/med-5tq6",
+      "scope": "اگزیدل — پیمکرولیموس کرم موضعی 1%، 30 گرم",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:betamethasone-aburaihan-cream-15",
+      "page": "https://pillix.ir/medicine/med-ovcd",
+      "scope": "بتامتازون ابوریحان — بتامتازون والرات کرم موضعی 0.1%، 15 گرم",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:acetagrophen-drops-100",
+      "page": "https://pillix.ir/medicine/med-ecmh",
+      "scope": "استاگروفن — استامینوفن قطره خوراکی 100 mg/mL، 15 میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:adwikid-alhavi",
+      "page": "https://pillix.ir/medicine/med-94u6",
+      "scope": "ادوی کید — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cephalexin-dana-125",
+      "page": "https://pillix.ir/medicine/med-r99p",
+      "scope": "سفال-ایکس دانا — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cephalexin-dana-250",
+      "page": "https://pillix.ir/medicine/med-8z3x",
+      "scope": "سفال-ایکس دانا — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:clavicillin-kowsar",
+      "page": "https://pillix.ir/medicine/med-g30o",
+      "scope": "کلاویسیلین — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 400 mg + 57 mg/5 mL، 100 میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:famotidine-shayegan",
+      "page": "https://pillix.ir/medicine/med-eq9s",
+      "scope": "فاموتیدین — پودر تهیه سوسپانسیون خوراکی 40 mg/5 mL، ۵۰ میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:fexofenadine-shayegan-120",
+      "page": "https://pillix.ir/medicine/med-atys",
+      "scope": "فکسوفنادین شایگان — فکسوفنادین هیدروکلراید سوسپانسیون خوراکی 30 mg/5 mL، 120 میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:ketotifen-alborz",
+      "page": "https://pillix.ir/medicine/med-p3e6",
+      "scope": "کتوتیفن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:ondansetron-exir",
+      "page": "https://pillix.ir/medicine/med-1qy5",
+      "scope": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:metoclopramide-daroupakhsh-15",
+      "page": "https://pillix.ir/medicine/med-yhfw",
+      "scope": "متوکلوپرامید داروپخش — متوکلوپرامید هیدروکلراید قطره خوراکی 4 mg/mL، 15 میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:tylofen-exir",
+      "page": "https://pillix.ir/medicine/med-b161",
+      "scope": "تایلوفن، استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:salbutamol-daroupakhsh-120",
+      "page": "https://pillix.ir/medicine/med-c72l",
+      "scope": "سالبوتامول داروپخش — سالبوتامول (به صورت سولفات) شربت خوراکی 2 mg/5 mL، 120 میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:amorax-dana-125",
+      "page": "https://pillix.ir/medicine/med-wk0f",
+      "scope": "آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:amoxicillin-kowsar",
+      "page": "https://pillix.ir/medicine/med-oo0p",
+      "scope": "آموکسی سیلین — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+      "identityCheck": "Only package-gallery attachment endpoint of the exact product page; no loose molecule image, no related-product image. Unverified until visual comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "ircNoExactPage": [],
+  "excludedFromBatch": [
+    {
+      "productKey": "base:irox-nappy-cream-20",
+      "reason": "Recorded 20% versus manufacturer 10% unresolved; no picture substitution."
+    }
+  ],
+  "ircRouteEvidence": {
+    "page": "https://pillix.ir/medicine/med-2isl",
+    "observedPackageAttachmentUrls": [
+      "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=96e11ece-4bcf-411c-8159-1018265c51ca",
+      "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f4327e89-956f-4c8e-bd70-6067b307b24c",
+      "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=928240e2-5f17-4895-a25e-f8c35882a774"
+    ],
+    "disposition": "Links observed in package gallery only. Actual endpoint could not be fetched by web viewer; CI access not established. Use bounded gallery parser; no claim of current license or verified photo."
+  }
+}

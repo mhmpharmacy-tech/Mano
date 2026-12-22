@@ -1,0 +1,136 @@
+[
+  {
+    "id": "candidate_folimax",
+    "name": "Folimax / فولیمکس",
+    "category": "folic-acid",
+    "file": "folimax.webp",
+    "source": "https://digionlinepharmacy.com/product/folimax/",
+    "note": "Folic acid oral drops, not iron. Verify exact Al(t)tone product and concentration.",
+    "status": "clinical-review-required",
+    "publicCatalogEnabled": false,
+    "approvedSha256": null,
+    "requiredEvidence": [
+      "exact product identity and IRC",
+      "current original packaging and manufacturer leaflet",
+      "elemental amount per serving and serving size",
+      "age eligibility, storage and contraindications",
+      "photo reuse authorization",
+      "pharmacist approval"
+    ]
+  },
+  {
+    "id": "candidate_ferrokids",
+    "name": "EuRho Vital FerroKids Drops",
+    "category": "iron",
+    "file": "ferrokids.webp",
+    "source": "https://hakimanteb.com/en/products/ferrokids-drops/",
+    "note": "Manufacturer/distributor page found; reconcile actual label and current Iranian package.",
+    "status": "clinical-review-required",
+    "publicCatalogEnabled": false,
+    "approvedSha256": null,
+    "requiredEvidence": [
+      "exact product identity and IRC",
+      "current original packaging and manufacturer leaflet",
+      "elemental amount per serving and serving size",
+      "age eligibility, storage and contraindications",
+      "photo reuse authorization",
+      "pharmacist approval"
+    ]
+  },
+  {
+    "id": "candidate_irovit_lipo_forte",
+    "name": "Vitane IroVit Lipo Forte",
+    "category": "iron",
+    "file": "irovit-lipo-forte.webp",
+    "source": "https://darunet.com/brand/%D9%88%DB%8C%D8%AA%D8%A7%D9%86-vitane/",
+    "note": "Uploaded package is 30 mL and reads 15 mg/mL; other 15 mL variant exists. Do not substitute.",
+    "status": "clinical-review-required",
+    "publicCatalogEnabled": false,
+    "approvedSha256": null,
+    "requiredEvidence": [
+      "exact product identity and IRC",
+      "current original packaging and manufacturer leaflet",
+      "elemental amount per serving and serving size",
+      "age eligibility, storage and contraindications",
+      "photo reuse authorization",
+      "pharmacist approval"
+    ]
+  },
+  {
+    "id": "candidate_sunactin",
+    "name": "SunActin oral drops",
+    "category": "iron",
+    "file": "sunactin.webp",
+    "source": "https://digionlinepharmacy.com/product/sun-actin-oral-drop/",
+    "note": "Uploaded label and current sources require reconciliation of exact iron technology and concentration.",
+    "status": "clinical-review-required",
+    "publicCatalogEnabled": false,
+    "approvedSha256": null,
+    "requiredEvidence": [
+      "exact product identity and IRC",
+      "current original packaging and manufacturer leaflet",
+      "elemental amount per serving and serving size",
+      "age eligibility, storage and contraindications",
+      "photo reuse authorization",
+      "pharmacist approval"
+    ]
+  },
+  {
+    "id": "candidate_irofix_forte",
+    "name": "Dayonix Irofix Forte Drops",
+    "category": "iron",
+    "file": "irofix-forte.webp",
+    "source": "https://www.dayonixpharma.com/irofix/",
+    "secondarySource": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-%D9%85%DB%8C/",
+    "note": "Forte is distinct from standard Irofix Drops (iron plus vitamin D3).",
+    "status": "clinical-review-required",
+    "publicCatalogEnabled": false,
+    "approvedSha256": null,
+    "requiredEvidence": [
+      "exact product identity and IRC",
+      "current original packaging and manufacturer leaflet",
+      "elemental amount per serving and serving size",
+      "age eligibility, storage and contraindications",
+      "photo reuse authorization",
+      "pharmacist approval"
+    ]
+  },
+  {
+    "id": "candidate_felip_fort",
+    "name": "Hi Health Felip Fort",
+    "category": "iron",
+    "file": "felip-fort.webp",
+    "source": "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%81%D9%84%DB%8C%D9%BE-%D9%81%D9%88%D8%B1%D8%AA-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB/",
+    "note": "Check exact spelling, preparation instructions and strength with original label.",
+    "status": "clinical-review-required",
+    "publicCatalogEnabled": false,
+    "approvedSha256": null,
+    "requiredEvidence": [
+      "exact product identity and IRC",
+      "current original packaging and manufacturer leaflet",
+      "elemental amount per serving and serving size",
+      "age eligibility, storage and contraindications",
+      "photo reuse authorization",
+      "pharmacist approval"
+    ]
+  },
+  {
+    "id": "candidate_multi_avifer",
+    "name": "Avival Multi Avifer",
+    "category": "multivitamin-iron-zinc",
+    "file": "multi-avifer.webp",
+    "source": "https://sabads.com/product/avival-multi-avifer-drops/",
+    "note": "Combination supplement, not interchangeable with iron-only drops. Verify all ingredients and overlap.",
+    "status": "clinical-review-required",
+    "publicCatalogEnabled": false,
+    "approvedSha256": null,
+    "requiredEvidence": [
+      "exact product identity and IRC",
+      "current original packaging and manufacturer leaflet",
+      "elemental amount per serving and serving size",
+      "age eligibility, storage and contraindications",
+      "photo reuse authorization",
+      "pharmacist approval"
+    ]
+  }
+]

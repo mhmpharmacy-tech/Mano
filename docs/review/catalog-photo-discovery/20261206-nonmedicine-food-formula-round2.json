@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "mode": "targeted_unverified_image_sources",
+  "reviewedOn": "2026-12-06",
+  "scope": "food and formula only",
+  "rows": [
+    {
+      "productKey": "base:biomil-2",
+      "scope": "missing_source",
+      "pages": [
+        "https://payadaroo.com/product/شیر-خشک-بیومیل-2-قوطی-400-گرمی/"
+      ],
+      "identityCheck": "Biomil 2, 400 g; not Biomil Plus 2",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cerelac-nutribiscuit",
+      "scope": "missing_source",
+      "pages": [
+        "https://www.davacenter.com/product/سرلاک-نوتری-بیسکوییت-گندمی-نستله-80-گرم/",
+        "https://daroozhi.com/product/nestle-nutri-biscuit-wheat-cerelac/",
+        "https://www.nestle.ir/fa/brands/nutribiscuit"
+      ],
+      "identityCheck": "80 g wheat biscuit; manufacturer describes age above one year; not porridge",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:majan-grains-date",
+      "scope": "missing_source",
+      "pages": [
+        "https://sabads.com/product/پوره-ماجان-با-طعم-چند-غله-و-خرما/",
+        "https://www.highshop.ir/index.aspx?act=view&catid=1&fid=7730&subcatid=2&tabid=1"
+      ],
+      "identityCheck": "135 g multigrain date puree; verify milk and wheat allergens on label",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:tru-vital-rice-milk",
+      "scope": "missing_source",
+      "pages": [
+        "https://sabads.com/product/غدای-مکمل-تروویتال-سرآل-با-طعم-برنج-به-همراه-شیر/"
+      ],
+      "identityCheck": "Tru-Vital rice with milk; distinguish from wheat and Trulac; exact weight pending",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:trulac-wheat-milk",
+      "scope": "missing_source",
+      "pages": [
+        "https://daroomaroo.com/product/غذای-کودک-گندم-و-شیر-ترولاک-400-گرم/",
+        "https://www.daromaroo.com/product/غذای-کودک-گندم-و-شیر-ترولاک-400-گرم/"
+      ],
+      "identityCheck": "Trulac wheat with milk 400 g; distinct from rice and Tru-Vital; verify age and allergens",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "reviewNotes": [
+    {
+      "key": "family:cerelac-nutribiscuit",
+      "source": "https://www.nestle.ir/fa/brands/nutribiscuit",
+      "evidence": "Manufacturer lists 80 g and age above 12 months. Do not classify as cereal porridge or imply nutritional completeness."
+    },
+    {
+      "key": "family:majan-grains-date",
+      "source": "https://www.highshop.ir/index.aspx?act=view&catid=1&fid=7730&subcatid=2&tabid=1",
+      "evidence": "Retail listing reports 135 g, milk and wheat; label and allergen verification pending."
+    },
+    {
+      "key": "family:nan-expertpro-lf",
+      "source": "https://www.nestle.ir/fa/brands/nan-lf",
+      "evidence": "Iran manufacturer identifies NAN LF as lactose-free; listed whey protein and casein mean not milk-protein-free. Exact Expertpro label and equivalence to AL110 not established; no image assignment or new clinical instructions."
+    }
+  ],
+  "limitations": "Product page candidates only, not acquired/approved images. No clinical approval, medication changes or deployment."
+}

@@ -1,0 +1,472 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.window.Dialog
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.example.ui.components.PublishedNativePackagePhoto
+import com.example.ui.components.readPublishedNativeVisual
+import com.example.ui.components.PublishedNativeVisual
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import androidx.compose.ui.platform.LocalUriHandler
+import com.example.ui.components.publicNativePackageName
+import java.text.Normalizer
+import java.util.Locale
+
+internal fun normalizeAtlasSearch(value: String): String =
+    Normalizer.normalize(value, Normalizer.Form.NFKC)
+        .replace('ي', 'ی').replace('ى', 'ی').replace('ك', 'ک')
+        .replace(Regex("[\\u064B-\\u065F\\u0670\\u0640]"), "")
+        .map { c -> when (c) {
+            in '۰'..'۹' -> '0' + (c - '۰')
+            in '٠'..'٩' -> '0' + (c - '٠')
+            else -> c
+        }}.joinToString("").replace(Regex("[\\s\\u200c\\u200d]+"), " ")
+        .trim().lowercase(Locale.ROOT)
+
+internal fun matchesAtlasSearch(name: String, query: String): Boolean {
+    val needle = normalizeAtlasSearch(query)
+    if (needle.isBlank()) return true
+    val normalized = normalizeAtlasSearch(name)
+    val numbers = Regex("[0-9]+").findAll(normalized).map { it.value }.toSet()
+    val compact = normalized.replace(" ", "")
+    return needle.split(" ").all { token ->
+        if (token.all { it in '0'..'9' }) token in numbers else compact.contains(token)
+    }
+}
+
+internal enum class AtlasTextDifference { SAME_TEXT, DIFFERENT_TEXT, UNKNOWN }
+internal fun compareAtlasText(a: String, b: String): AtlasTextDifference {
+    val left = normalizeAtlasSearch(a)
+    val right = normalizeAtlasSearch(b)
+    val unknown = setOf("", "unknown", "نامشخص", "نامعلوم", "تأیید نشده", "تایید نشده", "-", "–", "—")
+    return when {
+        left in unknown || right in unknown -> AtlasTextDifference.UNKNOWN
+        left == right -> AtlasTextDifference.SAME_TEXT
+        else -> AtlasTextDifference.DIFFERENT_TEXT
+    }
+}
+private fun differenceLabel(status: AtlasTextDifference) = when(status) {
+    AtlasTextDifference.SAME_TEXT -> "متن یکسان؛ تأیید نشده"
+    AtlasTextDifference.DIFFERENT_TEXT -> "متفاوت؛ نیازمند بررسی"
+    AtlasTextDifference.UNKNOWN -> "اطلاعات کافی نیست"
+}
+private val categoryLabels = linkedMapOf(
+    "" to "همه محصولات", "medicine" to "داروها", "supplement" to "مکمل‌ها",
+    "formula" to "شیر خشک معمولی", "special_formula" to "شیر خشک تخصصی",
+    "food" to "غذای کمکی", "cough" to "سرفه", "skin_care" to "پوست",
+    "appetite_growth" to "رشد و اشتها", "baby_cleanser" to "شوینده کودک",
+    "teething" to "دندان درآوردن", "diaper_care" to "مراقبت پوشک",
+    "sun_care" to "ضدآفتاب", "oral_care" to "دهان و دندان",
+    "colic_support" to "کولیک", "special_nutrition" to "تغذیه تخصصی"
+)
+private const val RETIRED_NAN_AL110 = "base:nan-al110"
+private const val ACTIVE_NAN_LF = "family:nan-expertpro-lf"
+private val atlasNameSeparators = Regex("[\\s\\-‐‑–]")
+private val retiredNanAl110Names = Regex("(?:(?:شیرخشک)?(?:نان|nan))?(?:al|ال)110(?:نستله|nestle)?")
+private val exactNanLfNames = Regex("(?:nan(?:expertpro)?lf|نان(?:اکسپرتپرو)?(?:lf|الاف))")
+private val nanLfComparisonSuffix = Regex("\\s*—\\s*مستقل از AL\\s*110\\s*$", RegexOption.IGNORE_CASE)
+
+private enum class AtlasLookup { GENERAL, RETIRED_NAN, EXACT_NAN_LF }
+private fun atlasLookup(query: String, retiredNan: Boolean): AtlasLookup {
+    val compact = normalizeAtlasSearch(query).replace(atlasNameSeparators, "")
+    return when {
+        retiredNan && retiredNanAl110Names.matches(compact) -> AtlasLookup.RETIRED_NAN
+        exactNanLfNames.matches(compact) -> AtlasLookup.EXACT_NAN_LF
+        else -> AtlasLookup.GENERAL
+    }
+}
+
+private data class AtlasRow(val key: String, val name: String, val category: String, val active: String, val form: String, val strength: String, val pack: String, val manufacturer: String) {
+    // Keep the caution visible on cards without indexing the retired name as an alias.
+    val searchText: String get() {
+        val searchableName = if (key == ACTIVE_NAN_LF) name.replace(nanLfComparisonSuffix, "") + " نان ال اف NAN LF" else name
+        return listOf(searchableName, key.replace(Regex("[:_0-9-]"), " "), active, form, strength, pack, manufacturer).joinToString(" ")
+    }
+}
+internal data class IranianCompositionEvidence(
+    val productKey: String,
+    val ingredients: List<String>,
+    val reportedStrength: String?,
+    val pack: String?,
+    val sources: List<String>,
+    val note: String,
+    val retrievedOn: String?,
+)
+
+internal fun parseCompositionEvidence(raw: String): Map<String, IranianCompositionEvidence> {
+    val root = JSONObject(raw)
+    if (root.optInt("schemaVersion") != 1 || root.optBoolean("clinicalApprovalGranted", true)) return emptyMap()
+    val entries = root.optJSONArray("entries") ?: return emptyMap()
+    val result = linkedMapOf<String, IranianCompositionEvidence>()
+    for (i in 0 until entries.length()) {
+        val obj = entries.optJSONObject(i) ?: continue
+        if (obj.optBoolean("labelVerified", true)) continue
+        val key = obj.optString("productKey").takeIf { it.isNotBlank() } ?: continue
+        val ingArr = obj.optJSONArray("ingredients") ?: continue
+        val ingredients = (0 until ingArr.length()).mapNotNull { ingArr.optString(it).takeIf(String::isNotBlank) }
+        val srcArr = obj.optJSONArray("sources")
+        val sources = if (srcArr == null) emptyList() else (0 until srcArr.length())
+            .mapNotNull { srcArr.optString(it).takeIf { u -> u.startsWith("https://") } }
+        result[key] = IranianCompositionEvidence(
+            productKey = key,
+            ingredients = ingredients,
+            reportedStrength = if (obj.isNull("reportedStrength")) null else obj.optString("reportedStrength").takeIf(String::isNotBlank),
+            pack = if (obj.isNull("pack")) null else obj.optString("pack").takeIf(String::isNotBlank),
+            sources = sources,
+            note = obj.optString("note"),
+            retrievedOn = if (obj.isNull("retrievedOn")) null else obj.optString("retrievedOn").takeIf(String::isNotBlank),
+        )
+    }
+    return result
+}
+
+private data class AtlasData(
+    val registry: JSONObject,
+    val rows: List<AtlasRow>,
+    val retiredNan: Boolean,
+    val compositionByKey: Map<String, IranianCompositionEvidence> = emptyMap(),
+) {
+    fun search(query: String, category: String, lookup: AtlasLookup = atlasLookup(query, retiredNan)): List<AtlasRow> {
+        if (lookup == AtlasLookup.RETIRED_NAN) return emptyList()
+        return rows.filter {
+            (category.isEmpty() || it.category == category) &&
+                (if (lookup == AtlasLookup.EXACT_NAN_LF) it.key == ACTIVE_NAN_LF else matchesAtlasSearch(it.searchText, query))
+        }
+    }
+}
+
+internal fun searchNativeAtlasKeys(query: String, category: String = "", read: (String) -> String): List<String> =
+    loadAtlasData(read).search(query, category).map { it.key }
+
+private fun loadAtlasData(read: (String) -> String): AtlasData {
+    val registry = JSONObject(read("published-package-visuals/registry.json"))
+    require(registry.optInt("schemaVersion") == 1 && registry.optString("publicationScope") == "package_visual_only")
+    val products = JSONObject(read("unified-product-review.json")).getJSONArray("items")
+    val byKey = (0 until products.length()).mapNotNull { products.optJSONObject(it) }.associateBy { it.optString("key") }
+    val exclusions = JSONObject(read("owner-catalog-scope-v71.json")).getJSONArray("excludedKeys")
+    val excluded = (0 until exclusions.length()).map { exclusions.getString(it) }.toSet()
+    val rows = byKey.values.mapNotNull { product ->
+        val key = product.optString("key")
+        val name = publicNativePackageName(key, product.optString("name"))
+        if (key in excluded || name.isBlank() || !(key.startsWith("base:") || key.startsWith("family:"))) return@mapNotNull null
+        val identity = product.optJSONObject("reportedIdentity")
+        fun field(name: String): String = if (identity == null || identity.isNull(name)) "" else identity.optString(name)
+        AtlasRow(key, name, product.optString("group"), field("active"), field("form"), field("strength"), field("pack"), field("manufacturer"))
+    }.sortedBy { it.name }
+    val compositionByKey = runCatching { parseCompositionEvidence(read("iranian-composition-evidence.json")) }
+        .getOrDefault(emptyMap())
+    return AtlasData(registry, rows, RETIRED_NAN_AL110 in excluded, compositionByKey)
+}
+
+@Composable
+fun ProductAtlasNativeScreen(
+    onBack: () -> Unit,
+    onAskPharmacist: () -> Unit,
+    onCareCards: () -> Unit,
+    onAskAboutProduct: (String) -> Unit,
+    childAgeMonths: Int? = null,
+    onOpenChildProfile: () -> Unit = {},
+) {
+    val assets = LocalContext.current.assets
+    val data by produceState<AtlasData?>(null, assets) {
+        value = withContext(Dispatchers.IO) {
+            runCatching { loadAtlasData { path -> assets.open(path).bufferedReader().use { it.readText() } } }.getOrNull()
+        }
+    }
+    var query by remember { mutableStateOf("") }
+    var category by remember { mutableStateOf("") }
+    var matchChildAge by remember { mutableStateOf(false) }
+    var expanded by remember { mutableStateOf(false) }
+    var selected by remember { mutableStateOf<List<String>>(emptyList()) }
+    var compareOpen by remember { mutableStateOf(false) }
+    var detailKey by remember { mutableStateOf<String?>(null) }
+    val picked = selected.mapNotNull { key -> data?.rows?.find { it.key == key } }
+    val detail = data?.rows?.find { it.key == detailKey }
+    val lookup = remember(data, query) { atlasLookup(query, data?.retiredNan == true) }
+    val results = remember(data, query, category, lookup, matchChildAge, childAgeMonths) {
+        data?.search(query, category, lookup).orEmpty().filter { row ->
+            !matchChildAge || childAgeMonths == null ||
+                com.example.domain.util.HomePriorityEngine.matchesConservativeAtlasAgeCue(row.searchText, childAgeMonths)
+        }
+    }
+    if (compareOpen && picked.size == 2) {
+        AtlasCompareDialog(picked[0], picked[1], data?.registry, onClose = { compareOpen = false })
+    }
+    if (detail != null) {
+        AtlasDetailDialog(detail, data?.registry, data?.compositionByKey?.get(detail.key), onClose = { detailKey = null }, onAskPharmacist = { detailKey = null; onAskAboutProduct(detail.key) }, onCareCards = { detailKey = null; onCareCards() })
+    }
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().testTag("native_product_atlas"),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        item {
+            OutlinedButton(onClick = onBack) { Text("بازگشت") }
+            Text("MANO ATLAS", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            Text("اطلس شناسایی محصولات", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("تصویر برای شناخت بسته است؛ مبنای انتخاب، جایگزینی یا تعیین دوز نیست.", style = MaterialTheme.typography.bodySmall)
+            Text("همه محصولات فعال قابل جست‌وجو هستند؛ فقط تصاویر مجاز در APK نمایش داده می‌شوند. اطلاعات کاتالوگ و موجودی تأیید نشده‌اند.", style = MaterialTheme.typography.bodySmall)
+            OutlinedTextField(
+                value = query, onValueChange = { query = it.take(100) },
+                label = { Text("نام، برند یا غلظت") }, singleLine = true,
+                modifier = Modifier.fillMaxWidth().testTag("native_atlas_search")
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box {
+                    OutlinedButton(onClick = { expanded = true }) { Text(categoryLabels[category] ?: category) }
+                    DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                        categoryLabels.forEach { (key, label) ->
+                            DropdownMenuItem(text = { Text(label) }, onClick = { category = key; expanded = false })
+                        }
+                    }
+                }
+                FilterChip(
+                    selected = matchChildAge,
+                    onClick = { matchChildAge = !matchChildAge },
+                    label = {
+                        val suffix = childAgeMonths?.let { " (${com.example.domain.util.PersianNormalizer.toPersianDigits(it.toString())} ماه)" }.orEmpty()
+                        Text("متناسب با سن کودک من$suffix")
+                    },
+                    modifier = Modifier.minimumInteractiveComponentSize().testTag("native_atlas_match_child_age_chip"),
+                )
+            }
+            if (matchChildAge) {
+                if (childAgeMonths == null) {
+                    TextButton(onClick = onOpenChildProfile) {
+                        Text("برای فیلتر دقیق، ابتدا سن کودک را در پرونده ثبت کنید.")
+                    }
+                } else {
+                    Text(
+                        "فیلتر مروری فقط بر پایه برچسب‌های سنی صریح روی نام/مرحله محصول است؛ تأیید ایمنی بالینی نیست.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
+            TextButton(onClick = { query = ""; category = ""; matchChildAge = false }) { Text("پاک کردن فیلتر") }
+            if (lookup == AtlasLookup.RETIRED_NAN) {
+                Text(
+                    "این محصول در فهرست فعال اطلس نیست. اطلس محصول دیگری را به‌عنوان جایگزین نشان نمی‌دهد.",
+                    modifier = Modifier.testTag("native_atlas_retired_search").semantics { liveRegion = LiveRegionMode.Polite },
+                )
+            } else {
+                Text(if (data == null) "فهرست عمومی هنوز در دسترس نیست." else "${results.size} محصول در کاتالوگ مرور")
+            }
+            Text("برای مقایسه، دو محصول را انتخاب کنید؛ انتخاب‌ها هنگام تغییر فیلتر باقی می‌مانند.", style = MaterialTheme.typography.bodySmall)
+            picked.forEach { Text(it.name, style = MaterialTheme.typography.bodySmall) }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { compareOpen = true }, enabled = picked.size == 2, modifier = Modifier.weight(1f).testTag("native_atlas_compare")) { Text("مقایسه دو محصول") }
+                TextButton(onClick = { selected = emptyList() }, enabled = selected.isNotEmpty()) { Text("پاک کردن انتخاب") }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = onCareCards, modifier = Modifier.weight(1f)) { Text("کارت مراقبت") }
+                OutlinedButton(onClick = onAskPharmacist, modifier = Modifier.weight(1f)) { Text("پرسش از داروساز") }
+            }
+        }
+        items(results, key = { it.key }) { row ->
+            val registry = data?.registry
+            val visual by produceState<PublishedNativeVisual?>(null, row.key, registry) {
+                value = withContext(Dispatchers.IO) {
+                    registry?.let { readAtlasVisual(it, row.key) { path -> assets.open(path).use { input -> input.readBytes() } } }
+                }
+            }
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(row.name, fontWeight = FontWeight.Bold)
+                    Text(categoryLabels[row.category] ?: row.category, style = MaterialTheme.typography.labelSmall)
+                    val photo = visual
+                    if (photo == null) Text("مرجع تصویری در این نسخه در دسترس نیست", style = MaterialTheme.typography.bodySmall)
+                    else {
+                        if (!PublishedNativePackagePhoto(photo)) Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
+                        if (photo.productKey != row.key) Text("مرجع تصویری مرتبط: " + photo.name + "؛ عکس دقیق محصول انتخابی نیست.", style = MaterialTheme.typography.bodySmall)
+                    }
+                    if (row.strength.isNotBlank()) {
+                        Text("غلظت ثبت‌شده (تأیید برچسب نیست)", style = MaterialTheme.typography.labelSmall)
+                        Text(row.strength, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    }
+                    listOf("ترکیب" to row.active, "شکل" to row.form, "حجم" to row.pack, "شرکت" to row.manufacturer).forEach { (label, value) ->
+                        if (value.isNotBlank()) Text("$label: $value", style = MaterialTheme.typography.bodySmall)
+                    }
+                    if (data?.compositionByKey?.containsKey(row.key) == true) {
+                        Text(
+                            "ترکیبات گزارش‌شده بسته ایرانی در دسترس است (تأیید برچسب نیست)",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                    Text("نام و غلظت روی بسته واقعی را مستقل بررسی کنید.", style = MaterialTheme.typography.bodySmall)
+                    OutlinedButton(onClick = { detailKey = row.key }, modifier = Modifier.fillMaxWidth()) { Text("مشخصات محصول") }
+                    OutlinedButton(onClick = { selected = if (row.key in selected) selected - row.key else selected + row.key }, enabled = row.key in selected || selected.size < 2, modifier = Modifier.fillMaxWidth()) { Text(if (row.key in selected) "حذف از مقایسه" else "انتخاب برای مقایسه") }
+                }
+            }
+        }
+    }
+}
+
+private fun AtlasRow.fields() = listOf("ترکیب ثبت‌شده" to active, "شکل" to form, "غلظت" to strength, "حجم" to pack, "شرکت" to manufacturer)
+
+@Composable
+private fun AtlasCompareDialog(a: AtlasRow, b: AtlasRow, registry: JSONObject?, onClose: () -> Unit) {
+    Dialog(onDismissRequest = onClose) {
+        Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface) {
+            Column(Modifier.fillMaxWidth().heightIn(max = 560.dp).verticalScroll(rememberScrollState()).padding(16.dp).testTag("native_atlas_comparison_result"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("مقایسه مشخصات ثبت‌شده", style = MaterialTheme.typography.titleLarge)
+                Text("متن یکسان به معنی معادل‌بودن یا مجوز جایگزینی نیست.", style = MaterialTheme.typography.bodySmall)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(a.name, modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold)
+                    Text(b.name, modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold)
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(Modifier.weight(1f)) { AtlasComparePreview(a, registry) }
+                    Column(Modifier.weight(1f)) { AtlasComparePreview(b, registry) }
+                }
+                a.fields().zip(b.fields()).forEach { (left, right) ->
+                    val status = compareAtlasText(left.second, right.second)
+                    HorizontalDivider()
+                    Text(left.first, fontWeight = FontWeight.Bold)
+                    Text(differenceLabel(status), color = if (status == AtlasTextDifference.DIFFERENT_TEXT) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(left.second.ifBlank { "نامشخص" }, modifier = Modifier.weight(1f))
+                        Text(right.second.ifBlank { "نامشخص" }, modifier = Modifier.weight(1f))
+                    }
+                }
+                OutlinedButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) { Text("بستن مقایسه") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AtlasDetailDialog(
+    row: AtlasRow,
+    registry: JSONObject?,
+    composition: IranianCompositionEvidence?,
+    onClose: () -> Unit,
+    onAskPharmacist: () -> Unit,
+    onCareCards: () -> Unit,
+) {
+    val assets = LocalContext.current.assets
+    val uriHandler = LocalUriHandler.current
+    var compositionExpanded by remember(row.key) { mutableStateOf(false) }
+    val visual by produceState<PublishedNativeVisual?>(null, row.key, registry) {
+        value = withContext(Dispatchers.IO) {
+            registry?.let { readAtlasVisual(it, row.key) { path -> assets.open(path).use { input -> input.readBytes() } } }
+        }
+    }
+    Dialog(onDismissRequest = onClose) {
+        Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface) {
+            Column(Modifier.fillMaxWidth().heightIn(max = 560.dp).verticalScroll(rememberScrollState()).padding(16.dp).testTag("native_atlas_product_detail"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(row.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                val photo = visual
+                if (photo == null) Text("مرجع تصویری در این نسخه در دسترس نیست")
+                else {
+                    if (!PublishedNativePackagePhoto(photo)) Text("تصویر در دسترس نیست")
+                    if (photo.productKey != row.key) Text("مرجع تصویری مرتبط: " + photo.name + "؛ عکس دقیق محصول انتخابی نیست.", style = MaterialTheme.typography.bodySmall)
+                }
+                Text("اطلاعات ثبت‌شده؛ متن برچسب تأیید نشده است.", style = MaterialTheme.typography.bodySmall)
+                row.fields().forEach { (label, value) ->
+                    Text(label, style = MaterialTheme.typography.labelMedium)
+                    Text(value.ifBlank { "نامشخص" }, fontWeight = FontWeight.Bold)
+                }
+                if (composition != null) {
+                    HorizontalDivider()
+                    OutlinedButton(
+                        onClick = { compositionExpanded = !compositionExpanded },
+                        modifier = Modifier.fillMaxWidth().testTag("native_atlas_composition_toggle"),
+                    ) {
+                        Text(if (compositionExpanded) "پنهان‌کردن ترکیبات گزارش‌شده بسته ایرانی" else "مشاهده ترکیبات گزارش‌شده بسته ایرانی")
+                    }
+                    if (compositionExpanded) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            composition.reportedStrength?.let {
+                                Text("غلظت گزارش‌شده: $it", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
+                            }
+                            composition.pack?.let {
+                                Text("حجم / بسته گزارش‌شده: $it", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
+                            }
+                            if (composition.note.isNotBlank()) {
+                                Text(composition.note, style = MaterialTheme.typography.bodySmall)
+                            }
+                            composition.ingredients.forEach { ingredient ->
+                                Text("• $ingredient", style = MaterialTheme.typography.bodySmall)
+                            }
+                            Text(
+                                "اطلاعات منبع برای شناسایی است. تأیید بالینی و تأیید کامل برچسب انجام نشده است." +
+                                    (composition.retrievedOn?.let { " (تاریخ بررسی: $it)" } ?: ""),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            composition.sources.forEachIndexed { index, url ->
+                                TextButton(
+                                    onClick = { runCatching { uriHandler.openUri(url) } },
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Text("مشاهده منبع ${index + 1}")
+                                }
+                            }
+                        }
+                    }
+                }
+                Text("تصویر و اطلاعات کاتالوگ مجوز مصرف یا جایگزینی نیستند.", style = MaterialTheme.typography.bodySmall)
+                OutlinedButton(onClick = onAskPharmacist, modifier = Modifier.fillMaxWidth()) { Text("پرسش از داروساز") }
+                OutlinedButton(onClick = onCareCards, modifier = Modifier.fillMaxWidth()) { Text("کارت مراقبت") }
+                TextButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) { Text("بستن") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AtlasComparePreview(row: AtlasRow, registry: JSONObject?) {
+    val assets = LocalContext.current.assets
+    val visual by produceState<PublishedNativeVisual?>(null, row.key, registry) {
+        value = withContext(Dispatchers.IO) {
+            registry?.let { readAtlasVisual(it, row.key) { path -> assets.open(path).use { input -> input.readBytes() } } }
+        }
+    }
+    val photo = visual
+    if (photo == null) Text("مرجع تصویری در این نسخه در دسترس نیست", style = MaterialTheme.typography.bodySmall)
+    else {
+                        if (!PublishedNativePackagePhoto(photo)) Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
+                        if (photo.productKey != row.key) Text("مرجع تصویری مرتبط: " + photo.name + "؛ عکس دقیق محصول انتخابی نیست.", style = MaterialTheme.typography.bodySmall)
+                    }
+}
+
+internal fun resolveNativeAtlasName(key: String?, read: (String) -> String): String? {
+    if (key == null || key.length > 160) return null
+    return runCatching { loadAtlasData(read).rows.singleOrNull { it.key == key }?.name?.takeIf { it.isNotBlank() } }.getOrNull()
+}
+internal fun nativeAtlasQuestion(name: String): String = ("پرسش درباره محصول اطلس: " + name.take(120) + "\nغلظت و شکل روی بسته واقعی: \nپرسش من: ")
+
+/** Only explicitly pinned family references already present in the filtered APK.
+ * The existing resolver verifies the source bytes; no private registry is loaded.
+ */
+internal fun readAtlasVisual(registry: JSONObject, key: String, read: (String) -> ByteArray): PublishedNativeVisual? {
+    val direct = readPublishedNativeVisual(registry, key.substringBefore(':'), key.substringAfter(':'), read)
+    if (direct != null) return direct
+    if (key !in setOf("family:amoxicillin-kowsar", "family:amorax-dana-125")) return null
+    val entries = registry.optJSONArray("entries") ?: return null
+    // A direct record, even if unreadable, must not silently fall back.
+    if ((0 until entries.length()).any { entries.optJSONObject(it)?.optString("productKey") == key }) return null
+    val source = readPublishedNativeVisual(registry, "family", "faramox-bd-200", read) ?: return null
+    return source.takeIf {
+        it.productKey == "family:faramox-bd-200" && it.sha256 == "4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9" && it.kind == "package_reference"
+    }
+}

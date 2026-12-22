@@ -1,0 +1,21 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {groupPharmacistQueue,pharmacistQueueGroup,type PharmacistQueueCase} from './pharmacistCareQueue.ts';
+test('followup operational queue is exclusive and respects recall and withdrawal',()=>{
+ const active=(status:string):PharmacistQueueCase=>({withdrawn:false,recall:null,card:{followupSchedule:{status}}});
+ const due=active('due'),late=active('overdue'),reported=active('reported'),upcoming=active('upcoming');
+ const ordinary={withdrawn:false,recall:null,card:{}};
+ const noCard={withdrawn:false,recall:null,card:null};
+ const withdrawn={...late,withdrawn:true};
+ const recalled={...late,recall:{acknowledgedAt:null}};
+ const acknowledged={...due,recall:{acknowledgedAt:'synthetic'}};
+ const all=[due,late,reported,upcoming,ordinary,noCard,withdrawn,recalled,acknowledged];
+ const groups=groupPharmacistQueue(all);
+ assert.deepEqual(groups['followup-due'],[due,late]);
+ assert.deepEqual(groups.issued,[reported,upcoming,ordinary]);
+ assert.deepEqual(groups['awaiting-card'],[noCard]);
+ assert.deepEqual(groups['recall-unacknowledged'],[recalled]);
+ assert.deepEqual(groups.history,[withdrawn,acknowledged]);
+ assert.equal(Object.values(groups).flat().length,all.length);
+ assert.equal(pharmacistQueueGroup(active('unknown')),'issued');
+});

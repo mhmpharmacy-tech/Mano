@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "catalogBase": "68296dc85362b3f223a9842a4680eb429a618004",
+  "existingCatalogKeys": [
+    "family:influvir-fakhr-75",
+    "family:oseltamivir-mahhakim-60",
+    "family:tamavir-60-75"
+  ],
+  "candidates": [
+    {
+      "brand": "ENFLUVIR",
+      "reportedActive": "oseltamivir (as phosphate)",
+      "reportedForm": "powder for oral suspension",
+      "reportedStrength": "60 mg/5 mL",
+      "reportedPack": "75 mL; one bottle",
+      "reportedManufacturer": "Atabay Kimya Sanayi Ticaret A.S",
+      "reportedCountry": "Turkey",
+      "reportedAuthorizationHolder": "نوآوران فخر دارو",
+      "reportedLicenseExpiryPersian": "1398/12/04",
+      "source": "https://pillix.ir/medicine/med-gum3",
+      "sourceType": "secondary historical registry mirror",
+      "currentMarketAvailability": null,
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "waterToAddMl": null,
+      "storageBefore": null,
+      "storageAfter": null,
+      "discardDays": null
+    },
+    {
+      "brand": "ENFLUVIR",
+      "reportedActive": "oseltamivir (as phosphate)",
+      "reportedForm": "powder for oral suspension",
+      "reportedStrength": "60 mg/5 mL",
+      "reportedPack": "75 mL; one bottle",
+      "reportedManufacturer": "Atabay Kimya Sanayi Ve Ticaret As",
+      "reportedCountry": "Turkey",
+      "reportedAuthorizationHolder": "یارا طب خاورمیانه",
+      "reportedLicenseExpiryPersian": "1400/07/14",
+      "source": "https://pillix.ir/medicine/med-9l7h",
+      "sourceType": "secondary historical registry mirror",
+      "currentMarketAvailability": null,
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "waterToAddMl": null,
+      "storageBefore": null,
+      "storageAfter": null,
+      "discardDays": null
+    }
+  ],
+  "comparator": {
+    "source": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=ee3c9555-60f2-4f82-a760-11983c86e97b",
+    "reportedStrength": "6 mg/mL",
+    "rule": "Do not reuse volume-based instructions or stability of US Tamiflu for historical 60 mg/5 mL candidates."
+  },
+  "decision": "Historical records only. Both reported authorization dates have passed; no evidence of current renewal or availability. Preserve separate authorization holder provenance; do not create live catalog entries, infer duplicate equivalence or approve packaging/clinical use. Existing capsule record is not a substitute for oral suspension. Manufacturer Turkish leaflet now recorded separately as product-specific foreign evidence. No promotion of Iranian storage values or market availability.",
+  "manufacturerTurkeyLeaflet": {
+    "source": "https://www.atabay.com/wp-content/uploads/2022/02/ENFLUV%C4%B0R-12-SUSP-KT.pdf",
+    "scope": "Turkish market leaflet approved 2019-05-16; pages 1, 11 and 13 visually inspected in the manufacturer's PDF. Not a verified current Iranian pack.",
+    "strengthMgMl": 12,
+    "oseltamivirBaseMgPerBottle": 900,
+    "oseltamivirPhosphateMgPerBottle": 1182,
+    "powderGrams": 30,
+    "calculatedFinalVolumeMl": 75,
+    "dryStorageBelowC": 25,
+    "afterPreparation": [
+      {
+        "belowC": 25,
+        "days": 10
+      },
+      {
+        "minC": 2,
+        "maxC": 8,
+        "days": 17
+      }
+    ],
+    "preparationMethod": "Add drinking water in two stages to marked bottle line; shake after each addition. No explicit fixed water volume in inspected instructions.",
+    "waterToAddMl": null,
+    "shakeBeforeEachDose": true,
+    "ageLabelConflict": "Section 1 describes treatment over two weeks of age, excludes premature infants and those below two weeks. Other sections contain inconsistent wording for use below one year; no age rule promoted.",
+    "iranLabelVerified": false,
+    "clinicalApproved": false,
+    "doseCalculationEligible": false,
+    "photoApproved": false
+  },
+  "additionalMarketSource": "https://www.darooha.com/brands/enfluvir"
+}

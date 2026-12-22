@@ -1,0 +1,9 @@
+# Simplified MANO Care entry — synthetic pilot only
+
+Separate URL entry points: #/family-login and #/professional-login. The existing workspace and role authorization remain unchanged. The professional page is exclusively for authorized pharmacists; no physician login or role is planned in this scope. The existing URL is retained for compatibility.
+
+Email-only login is opt-in for a prebound synthetic family without an existing password or passkey, not a bypass for established accounts. No public registration, staff email-only access, or real clinical record approval. Existing password policy remains for accounts using passwords. Selecting a password is not required for the explicitly enabled demo account. No change to public registration or existing family password account security.
+
+Operator prerequisites: back up and review the deployed database; run family-email-only-setup in authorized owner environment (new additive SQL), then family-email-only-enable with JSON email and identityRechecked:true. Only prebound demo accounts without credentials qualify; previous sessions, invitations and challenges are revoked. Set MANO_CARE_FAMILY_EMAIL_ONLY_REVIEW_ENABLED=true only after migration and verification. Existing email service and encryption key remain. Default off. Disabling the feature blocks email-only flows; existing sessions must be explicitly revoked when withdrawing access. Existing owner credentials must never be in the public service. The UI offers email/code and existing password routes. No real patient information until security/privacy gates including DB transport are satisfied.
+
+Follow-up: secure operator account management screen with separate authorization and audit; pharmacist authentication, independent security review and real-device delivery tests. No production changes or email delivery claimed by this PR.

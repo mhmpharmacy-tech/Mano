@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "mode": "download_originals_for_internal_review_only",
+  "sources": [
+    {
+      "id": "nan-ar-iran-banner",
+      "productKeys": [
+        "family:nan-ar-iran-370"
+      ],
+      "url": "https://www.nestle.ir/sites/g/files/pydnoa236/files/styles/banner_image_dekstop_1440_x_382_/public/NAN-AR_1.jpg.webp?itok=H99x0Di6",
+      "page": "https://www.nestle.ir/fa/brands/nan-ar",
+      "observed": "Official banner shows white/silver NAN EXPERTpro AR tin, dark blue band and Persian branding; manufacturer product table states 370 g Iran."
+    },
+    {
+      "id": "nan-comfort-iran-banner",
+      "productKeys": [
+        "family:nan-comfort"
+      ],
+      "url": "https://www.nestle.ir/sites/g/files/pydnoa236/files/styles/banner_image_dekstop_1440_x_382_/public/NAN-Comfort.jpg.webp?itok=FQeAva76",
+      "page": "https://www.nestle.ir/fa/brands/nan-comfort",
+      "observed": "Official banner shows white/silver NAN EXPERTpro Comfort tin, green band and Persian branding; manufacturer table states 400 g Iran."
+    },
+    {
+      "id": "nan-lf-banner",
+      "productKeys": [
+        "family:nan-expertpro-lf"
+      ],
+      "url": "https://www.nestle.ir/sites/g/files/pydnoa236/files/styles/banner_image_dekstop_1440_x_382_/public/NAN-LF.jpg.webp?itok=Jh7xWU3r",
+      "page": "https://www.nestle.ir/fa/brands/nan-lf",
+      "observed": "Official banner shows white/silver NAN EXPERTpro Lactose Free tin, light blue band and Persian branding; manufacturer table states 400 g Netherlands. Distinct from AL 110."
+    }
+  ],
+  "scope": "Three visually inspected official Nestle Iran banner derivatives. Distinct URLs from prior failed direct packshot downloads. No crop, generated artwork, physical label verification or approval yet."
+}

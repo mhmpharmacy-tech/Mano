@@ -1,3 +1,5 @@
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
 const {
   initializeTestEnvironment,
   assertFails,
@@ -168,50 +170,47 @@ test("Owner can create, list, update, and delete dose logs; cross-user and inval
 
 // --- PHARMACIST CONSULTATIONS ---
 
-test("Consultation enforces PENDING start, sequential status progression, and terminal REVIEWED lock", async () => {
+test("Legacy consultations are read-only, including for owners and claimed staff", async () => {
   const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
-  const ts = validPastDate();
-  const docRef = aliceDb.collection(`users/${ALICE_UID}/consultations`).doc("cons_1");
+  const bobDb = testEnv.authenticatedContext(BOB_UID, { role: "pharmacist", admin: true }).firestore();
+  const path = `users/${ALICE_UID}/consultations`;
+  const fixture = {
+    userId: ALICE_UID, categoryName: "OTC", ageBandId: "toddler_1_3y",
+    questionSummaryFa: "پرسش آزمایشی", hasUrgentFlag: false,
+    consentAccepted: true, status: "PENDING",
+    createdAt: validPastDate(), updatedAt: validPastDate(),
+  };
+  await testEnv.withSecurityRulesDisabled(async context => {
+    await context.firestore().collection(path).doc("cons_1").set(fixture);
+  });
+  const docRef = aliceDb.collection(path).doc("cons_1");
+  await assertSucceeds(docRef.get());
+  await assertSucceeds(aliceDb.collection(path).get());
+  for (const status of ["PENDING", "RECEIVED", "REVIEWED"]) {
+    await assertFails(aliceDb.collection(path).doc("new_case").set({ ...fixture, status }));
+    await assertFails(docRef.update({ status, updatedAt: validPastDate() }));
+  }
+  await assertFails(docRef.delete());
+  await assertFails(bobDb.collection(path).doc("cons_1").get());
+  await assertFails(bobDb.collection(path).doc("cons_1").update({ status: "REVIEWED" }));
+  await assertFails(bobDb.doc("pharmacies/demo/cases/case1").set(fixture));
+});
 
-  // Cannot skip directly to REVIEWED on create
-  await assertFails(
-    aliceDb.collection(`users/${ALICE_UID}/consultations`).doc("cons_bad").set({
-      userId: ALICE_UID,
-      categoryName: "OTC",
-      ageBandId: "toddler_1_3y",
-      questionSummaryFa: "آیا مصرف قطره هم‌زمان مجاز است؟",
-      hasUrgentFlag: false,
-      consentAccepted: true,
-      status: "REVIEWED",
-      createdAt: ts,
-      updatedAt: ts,
-    })
-  );
-
-  // Valid PENDING create succeeds
-  await assertSucceeds(
-    docRef.set({
-      userId: ALICE_UID,
-      categoryName: "OTC",
-      ageBandId: "toddler_1_3y",
-      questionSummaryFa: "آیا مصرف هم‌زمان شربت و قطره آهن تداخل دارد؟",
-      hasUrgentFlag: false,
-      consentAccepted: true,
-      status: "PENDING",
-      createdAt: ts,
-      updatedAt: ts,
-    })
-  );
-
-  // Cannot jump PENDING -> REVIEWED directly
-  await assertFails(docRef.update({ status: "REVIEWED", updatedAt: validPastDate() }));
-
-  // PENDING -> RECEIVED -> REVIEWED succeeds
-  await assertSucceeds(docRef.update({ status: "RECEIVED", updatedAt: validPastDate() }));
-  await assertSucceeds(docRef.update({ status: "REVIEWED", updatedAt: validPastDate() }));
-
-  // Once REVIEWED, further updates locked
-  await assertFails(docRef.update({ status: "PENDING", updatedAt: validPastDate() }));
+test("Account deletion lock denies owner access and cannot be removed by the client", async () => {
+  const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
+  const bobDb = testEnv.authenticatedContext(BOB_UID).firestore();
+  const lock = `accountDeletionLocks/${ALICE_UID}`;
+  const path = `users/${ALICE_UID}/bookmarks/fever-care`;
+  await testEnv.withSecurityRulesDisabled(async context => {
+    await context.firestore().doc(path).set({userId:ALICE_UID,articleSlug:"fever-care",createdAt:validPastDate()});
+    await context.firestore().doc(lock).set({synthetic:true});
+  });
+  await assertFails(aliceDb.doc(path).get());
+  await assertFails(aliceDb.collection(`users/${ALICE_UID}/bookmarks`).get());
+  await assertFails(aliceDb.doc(path).delete());
+  await assertFails(aliceDb.doc(lock).delete());
+  await assertFails(bobDb.doc(lock).get());
+  await assertSucceeds(bobDb.doc(`users/${BOB_UID}/bookmarks/fever-care`).set({userId:BOB_UID,articleSlug:"fever-care",createdAt:validPastDate()}));
 });
 
 // --- ARTICLE BOOKMARKS ---
@@ -470,3 +469,19 @@ test("Owner can create, read, update, and delete confirmed syrupScans; unconfirm
 });
 
 
+
+test("Dose label evidence is caregiver-only, unknown is explicit and cross-user writes remain denied", async () => {
+  const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
+  const bobDb = testEnv.authenticatedContext(BOB_UID).firestore();
+  const ts = validPastDate();
+  const data = {userId:ALICE_UID, medicationSlug:"acetaminophen-pediatric", medicationNameFa:"استامینوفن", dosageFormFa:"شربت", volumeMlText:"2.5 mL", givenAtLabelFa:"2026-12-02 08:30", noteFa:"", createdAt:ts, updatedAt:ts};
+  const label = {provenance:"caregiver-reported",ingredient:"acetaminophen",strengthMg:120,perMl:5};
+  const coll = aliceDb.collection(`users/${ALICE_UID}/doseLogs`);
+  await assertSucceeds(coll.doc("label_unknown").set({...data,reportedLiquidLabel:{provenance:"unknown"}}));
+  await assertSucceeds(coll.doc("label_reported").set({...data,reportedLiquidLabel:label}));
+  await assertSucceeds(coll.doc("label_weight").set({...data,reportedLiquidLabel:{...label,weightAtDoseKg:10}}));
+  for (const [i,weightAtDoseKg] of [0,2.9,40.1,"10",null].entries()) await assertFails(coll.doc("bad_weight_"+i).set({...data,reportedLiquidLabel:{...label,weightAtDoseKg}}));
+  for (const [i,bad] of [{...label,provenance:"pharmacist-approved"},{...label,perMl:0},{...label,strengthMg:-1},{...label,extra:true},{provenance:"unknown",strengthMg:120}].entries()) await assertFails(coll.doc("bad_label_"+i).set({...data,reportedLiquidLabel:bad}));
+  await assertFails(coll.doc("label_reported").update({dosageFormFa:"قطره",updatedAt:ts}));
+  await assertFails(bobDb.collection(`users/${ALICE_UID}/doseLogs`).doc("label_spoof").set({...data,reportedLiquidLabel:label}));
+});

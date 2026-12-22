@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "catalogBase": "9eaf5adcae466a343d23d1efde0dab4ffcbc9891",
+  "items": [
+    {
+      "productKey": "family:cefixime-tehranchemie",
+      "source": "https://pillix.ir/medicine/med-csf6",
+      "sourceType": "secondary registry mirror",
+      "reportedManufacturer": "آفا شیمی",
+      "reportedAuthorizationHolder": "داروسازی تهران شیمی",
+      "identityMatchedToCurrentCatalog": true,
+      "storageBefore": null,
+      "storageAfter": null,
+      "discardDays": null,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false
+    },
+    {
+      "productKey": "family:afaxim-afachemi",
+      "source": "https://pillix.ir/medicine/med-5auk",
+      "sourceType": "secondary registry mirror",
+      "reportedManufacturer": "آفا شیمی",
+      "reportedAuthorizationHolder": "آفا شیمی",
+      "identityMatchedToCurrentCatalog": true,
+      "storageBefore": null,
+      "storageAfter": null,
+      "discardDays": null,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false
+    },
+    {
+      "productKey": "family:amorax-dana",
+      "source": "https://pillix.ir/medicine/med-xlhx",
+      "sourceType": "secondary registry mirror",
+      "reportedManufacturer": "داروسازی دانا",
+      "reportedAuthorizationHolder": "داروسازی دانا",
+      "identityMatchedToCurrentCatalog": true,
+      "storageBefore": null,
+      "storageAfter": null,
+      "discardDays": null,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false
+    }
+  ],
+  "additionalSourceSearches": [
+    {
+      "source": "https://www.daroosazi.com/drugs/azithromycin/",
+      "result": "Brand list confirms Zimexir 200 mg/5 mL 30 mL; no exact Exir leaflet."
+    },
+    {
+      "source": "https://pillix.ir/medicine/med-bvdj",
+      "result": "Search index reports Tolid Darou manufacturer and holder, but direct open failed; no data promotion."
+    },
+    {
+      "source": "https://www.daroosazi.com/drugs/amoxicillin/",
+      "result": "Generic source explicitly refers to leaflet; no product-specific storage time."
+    },
+    {
+      "source": "https://daroosanj.com/drug/co-amoxiclav",
+      "result": "Generic refrigeration guidance, not a local SKU leaflet."
+    },
+    {
+      "source": "https://www.darooha.com/brands/zoviramin",
+      "result": "Amin marketed acyclovir powder 200 mg/5 mL; no verified storage."
+    },
+    {
+      "source": "https://pillix.ir/medicine/med-oude",
+      "result": "Actolukast 4 mg granule identity; no product-specific storage."
+    }
+  ],
+  "amoraxAttachmentAttempts": [
+    {
+      "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=2cf71895-8ceb-452f-a552-4f13920e9fa4",
+      "status": "web retrieval unavailable",
+      "originalAcquired": false,
+      "visualInspection": false
+    },
+    {
+      "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=cd0ad453-4145-4a55-b00f-94f2479791c4",
+      "status": "web retrieval unavailable",
+      "originalAcquired": false,
+      "visualInspection": false
+    },
+    {
+      "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=593f067c-4710-48a1-878b-acf0f6a2f182",
+      "status": "web retrieval unavailable",
+      "originalAcquired": false,
+      "visualInspection": false
+    }
+  ],
+  "policy": "Reported manufacturer and authorization holder are distinct. Same manufacturer, strength and volume do not prove same excipients, reconstitution instructions, or stability. No exact local storage record introduced; no physical-label approval, photo approval, or clinical activation."
+}

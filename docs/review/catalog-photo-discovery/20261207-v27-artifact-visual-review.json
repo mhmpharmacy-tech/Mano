@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "sourceRun": 47799382673,
+  "sourceArtifact": 16049484161,
+  "reviewedHead": "4bf299da7c51a8a6ef402e8e83028032e70c3e7d",
+  "counts": {
+    "targetGroups": 70,
+    "filesAcquired": 2,
+    "visualIdentityMatch": 1,
+    "rejected": 1,
+    "notAcquired": 68,
+    "runtimeImported": 0
+  },
+  "review": [
+    {
+      "key": "family:loterix-kimazi-4-gran",
+      "sha256": "a148ffe858f9cb6d39b181ebf749e5236a28ea8ca240c1b0b12b0645a2da4f03",
+      "decision": "visual_identity_match_pending_full_library_dedup_and_reuse_review",
+      "observed": "Loterix 4 mg, montelukast, 14 sachets oral granules; clean white background; no visible watermark",
+      "source": "https://kimiakalarazi.com/en/loterix-oral-granules-4-mg/",
+      "runtimeImported": false
+    },
+    {
+      "key": "family:exidel-aburaihan-cream-30",
+      "sha256": "041f15d0a506615b0bb29671e05f94e420598d3c68d49c6427074a0fe8d3618e",
+      "decision": "reject_for_current_mapping",
+      "observed": "Pimoderm, not Exidel; repeated retail watermark",
+      "source": "https://digionlinepharmacy.com/wp-content/uploads/2024/03/PIMODERM-1-TOPICAL-CREAM.jpg",
+      "runtimeImported": false
+    }
+  ],
+  "newPageReferences": [
+    {
+      "key": "family:exidel-aburaihan-cream-30",
+      "page": "https://pillix.ir/medicine/med-5tq6"
+    },
+    {
+      "key": "family:minophen-minoo",
+      "page": "https://pillix.ir/medicine/med-dkju"
+    },
+    {
+      "key": "family:clavicillin-kowsar",
+      "page": "https://pillix.ir/medicine/med-g30o"
+    },
+    {
+      "key": "family:zimexir-exir",
+      "page": "https://pillix.ir/medicine/med-0lic"
+    },
+    {
+      "key": "family:amoxicillin-kowsar",
+      "page": "https://pillix.ir/medicine/med-mys7",
+      "note": "related product listing includes Kowsar suspension; not the main page product"
+    }
+  ],
+  "referencePolicy": "Page references only; image bytes and packaging not verified. Do not count as acquired photos. All 70 report rows have empty attempts arrays; failure reasons cannot be established from artifact. Preserve one image per scientific identity group; retain source brand and package volume. No runtime or clinical approval."
+}

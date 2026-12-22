@@ -1,0 +1,37 @@
+"""V21f: acquire inspected Ferrosomal direct source, no repeated failed metadata discovery."""
+import hashlib, importlib.util, json, sys
+from pathlib import Path
+from urllib.parse import urlsplit
+from collections import Counter
+ROOT=Path(__file__).resolve().parents[2]
+ROWS=[
+ ("family:simorgh-ferrosomal-30","https://sabads.com/product/قطره-فروزومال-11-میلی-گرم-سیمرغ-دارو-عطار-30-میلی-لیتر/","https://api.sabads.com/api/v1/media/01KXWNHFMSCFV62PQ3Q7KAZES6/variants/product_main","Visually inspected 720x720 packshot, Ferrosomal drops 30 mL clearly visible, no external watermark. Do not infer strength from listing.")
+]
+def run(out):
+    spec=importlib.util.spec_from_file_location("acquire",Path(__file__).with_name("acquire-discovered-catalog-batch0.py"))
+    a=importlib.util.module_from_spec(spec);spec.loader.exec_module(a)
+    a.HOSTS.update({"sabads.com","api.sabads.com"})
+    catalog={r["key"]:r for r in json.loads((ROOT/"src/data/clinical-rules/unified-product-review.json").read_text(encoding="utf-8"))["items"]}
+    if out==ROOT or ROOT in out.parents:raise ValueError("external output required")
+    (out/"originals").mkdir(parents=True,exist_ok=False)
+    rows=[]
+    for key,page,url,notes in ROWS:
+        if key not in catalog:raise ValueError("unknown key")
+        r=dict(productKey=key,sourcePage=page,sourceImageUrl=url,sourceVisualReview=notes,status="not_acquired",photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,reusePermission="not_verified")
+        try:
+            raw,fmt,w,h,final=a.acquire(url,urlsplit(page).hostname)
+            digest=hashlib.sha256(raw).hexdigest()
+            if digest in {"c022200a5fe680f728f363e3897232c38ff4f087be26d7f330eda8549b708c00","90366ab60cc5494989a82bb1ddeac97c264e806058739e7b97469044d50156fa"}:raise ValueError("generic image")
+            if min(w,h)<300:raise ValueError("insufficient resolution")
+            file="originals/"+key.replace(":","--")+"."+a.FORMATS[fmt]
+            (out/file).write_bytes(raw)
+            r.update(status="candidate_unreviewed",finalUrl=final,file=file,sha256=digest,width=w,height=h)
+        except (OSError,ValueError) as e:r["error"]=str(e)[:200]
+        rows.append(r)
+    counts=Counter(r["sha256"] for r in rows if "sha256" in r)
+    for r in rows:
+        if counts.get(r.get("sha256"),0)>1:r["status"]="duplicate_needs_identity_review"
+    report=dict(mode="private_unverified_candidates",attemptedUnits=len(rows),originalFilesAcquired=sum("file" in r for r in rows),approvedPhotos=0,rows=rows)
+    (out/"acquisition-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({k:v for k,v in report.items() if k!="rows"}))
+if __name__=="__main__":run(Path(sys.argv[1]).resolve())

@@ -1,6 +1,7 @@
 package com.example.data
 
 import com.example.domain.model.AgeBand
+import com.example.domain.model.SymptomReferral
 import com.example.domain.model.ConsultationCategory
 import com.example.domain.model.ConsultationRequestDemo
 import com.example.domain.model.ConsultationStatus
@@ -30,6 +31,7 @@ interface ConsultationBackendGateway {
     questionSummaryFa: String,
     hasUrgentFlag: Boolean,
     consentAccepted: Boolean,
+    referral: SymptomReferral? = null,
   ): Result<ConsultationRequestDemo>
 
   suspend fun listParentConsultations(limit: Int = 25): Result<List<ConsultationRequestDemo>>
@@ -48,6 +50,9 @@ interface ConsultationBackendGateway {
     parentReply: String? = null,
     pharmacistAttestation: Boolean = false,
   ): Result<StaffConsultationCase>
+
+  suspend fun updateCareCard(payload: Map<String, Any>): Result<Unit> =
+    Result.failure(UnsupportedOperationException("updateCareCard is not implemented"))
 }
 
 class FirebaseFunctionsConsultationGateway(
@@ -72,16 +77,11 @@ class FirebaseFunctionsConsultationGateway(
     questionSummaryFa: String,
     hasUrgentFlag: Boolean,
     consentAccepted: Boolean,
+    referral: SymptomReferral?,
   ): Result<ConsultationRequestDemo> {
     return try {
-      val flowId = mapCategoryToSymptomFlow(category)
-      val passPayload =
-        hashMapOf<String, Any>(
-          "ageBandId" to ageBand.id,
-          "symptomFlowId" to flowId,
-          "questionSummaryFa" to questionSummaryFa,
-          "hasUrgentFlag" to hasUrgentFlag,
-        )
+      require(consentAccepted) { "برای ارسال پرسش، تأیید رضایت لازم است." }
+      val passPayload = ConsultationPayloadMapper.triagePayload(category, ageBand, questionSummaryFa, hasUrgentFlag, referral)
       val passResult = functions.getHttpsCallable("issueConsultationTriagePass").call(passPayload).await()
       val passMap = (passResult.data as? Map<*, *>)
         ?: return Result.failure(IllegalStateException("پاسخ نامعتبر از سرویس تریاژ سرور دریافت شد."))
@@ -102,13 +102,10 @@ class FirebaseFunctionsConsultationGateway(
           "pharmacyId" to pharmacyId,
           "triagePassId" to passId,
           "categoryName" to category.name,
-          "ageBandId" to ageBand.id,
-          "symptomFlowId" to flowId,
-          "questionSummaryFa" to questionSummaryFa,
-          "hasUrgentFlag" to false,
           "consentAccepted" to consentAccepted,
           "consentVersion" to "v1",
         )
+      submitPayload.putAll(passPayload)
       val submitResult = functions.getHttpsCallable("submitConsultationCase").call(submitPayload).await()
       val caseMap = (submitResult.data as? Map<*, *>)
         ?: return Result.failure(IllegalStateException("پاسخ نامعتبر از سرویس ثبت پرونده دریافت شد."))
@@ -189,6 +186,16 @@ class FirebaseFunctionsConsultationGateway(
       Result.failure(wrapFunctionsException(e, "ثبت بررسی و پاسخ داروساز"))
     }
 
+  override suspend fun updateCareCard(payload: Map<String, Any>): Result<Unit> =
+    try {
+      functions.getHttpsCallable("updateCareCard").call(payload).await()
+      Result.success(Unit)
+    } catch (e: CancellationException) {
+      throw e
+    } catch (e: Exception) {
+      Result.failure(wrapFunctionsException(e, "به‌روزرسانی کارت مراقبت داروخانه"))
+    }
+
   companion object {
     fun mapCategoryToSymptomFlow(category: ConsultationCategory): String =
       ConsultationPayloadMapper.mapCategoryToSymptomFlow(category)
@@ -222,6 +229,28 @@ class FirebaseFunctionsConsultationGateway(
 }
 
 object ConsultationPayloadMapper {
+  fun triagePayload(
+    category: ConsultationCategory,
+    ageBand: AgeBand,
+    question: String,
+    urgent: Boolean,
+    referral: SymptomReferral?,
+  ): Map<String, Any> {
+    require(referral == null || (referral.ageBand == ageBand && category == ConsultationCategory.SYMPTOMS))
+    return buildMap {
+      put("ageBandId", ageBand.id)
+      put("symptomFlowId", referral?.flowId ?: mapCategoryToSymptomFlow(category))
+      put("questionSummaryFa", question)
+      put("hasUrgentFlag", urgent)
+      if (referral != null) {
+        referral.temperatureCelsius?.let { put("temperatureCelsius", it) }
+        referral.durationHours?.let { put("durationHours", it) }
+        referral.ageMonthsExact?.let { put("ageMonthsExact", it) }
+        put("selectedRedFlagIds", referral.selectedRedFlagIds.toList())
+      }
+    }
+  }
+
   const val MIN_PARENT_REPLY_LENGTH = 10
 
   fun mapCategoryToSymptomFlow(category: ConsultationCategory): String =
@@ -286,6 +315,8 @@ object ConsultationPayloadMapper {
           )
       }
 
+    val careCard = parseCareCard(map["careCard"] as? Map<*, *>)
+
     return ConsultationRequestDemo(
       id = caseId,
       category = category,
@@ -295,6 +326,8 @@ object ConsultationPayloadMapper {
       status = status,
       createdAtLabelFa = "ساعت $timeLabel",
       followUp = followUp,
+      pharmacyId = (map["pharmacyId"] as? String)?.trim()?.takeIf { it.isNotEmpty() },
+      careCard = careCard,
     )
   }
 
@@ -341,6 +374,7 @@ object ConsultationPayloadMapper {
 
     val parentRespMap = map["parentResponse"] as? Map<*, *>
     val parentReply = (parentRespMap?.get("replyTextFa") as? String)?.trim()?.takeIf { it.isNotEmpty() }
+    val careCard = parseCareCard(map["careCard"] as? Map<*, *>)
 
     return StaffConsultationCase(
       caseId = caseId,
@@ -355,6 +389,49 @@ object ConsultationPayloadMapper {
       parentReplyFa = parentReply,
       receivedByUid = (map["receivedByUid"] as? String)?.takeIf { it.isNotBlank() },
       reviewedByUid = (map["reviewedByUid"] as? String)?.takeIf { it.isNotBlank() },
+      careCard = careCard,
+    )
+  }
+
+  fun parseCareCard(map: Map<*, *>?): com.example.domain.model.CareCardDto? {
+    if (map == null) return null
+    val child = (map["child"] as? String)?.trim().orEmpty()
+    val medicine = (map["medicine"] as? String)?.trim().orEmpty()
+    if (child.isBlank() || medicine.isBlank()) return null
+    val rawEvents = (map["events"] as? List<*>).orEmpty()
+    val events =
+      rawEvents.mapNotNull { item ->
+        val ev = item as? Map<*, *> ?: return@mapNotNull null
+        val id = (ev["id"] as? String)?.trim().orEmpty()
+        val action = (ev["action"] as? String)?.trim().orEmpty()
+        if (id.isBlank() || action.isBlank()) return@mapNotNull null
+        com.example.domain.model.CareCardEventDto(
+          id = id,
+          action = action,
+          text = (ev["text"] as? String)?.trim().orEmpty(),
+          atMs = (ev["at"] as? Number)?.toLong() ?: 0L,
+        )
+      }
+    return com.example.domain.model.CareCardDto(
+      child = child,
+      medicine = medicine,
+      strength = (map["strength"] as? String)?.trim().orEmpty(),
+      instructions = (map["instructions"] as? String)?.trim().orEmpty(),
+      followUp = (map["followUp"] as? String)?.trim().orEmpty(),
+      dosageForm = (map["dosageForm"] as? String)?.trim().orEmpty(),
+      route = (map["route"] as? String)?.trim().orEmpty(),
+      doseAmount = (map["doseAmount"] as? String)?.trim().orEmpty(),
+      frequency = (map["frequency"] as? String)?.trim().orEmpty(),
+      duration = (map["duration"] as? String)?.trim().orEmpty(),
+      precautions = (map["precautions"] as? String)?.trim().orEmpty(),
+      pharmacyNameFa = (map["pharmacyNameFa"] as? String)?.trim().orEmpty(),
+      version = (map["version"] as? Number)?.toInt()?.coerceAtLeast(1) ?: 1,
+      reviewDateMs = (map["reviewDateMs"] as? Number)?.toLong(),
+      shareToken = (map["shareToken"] as? String)?.trim().orEmpty(),
+      openedAtMs = (map["openedAt"] as? Number)?.toLong(),
+      closedAtMs = (map["closedAt"] as? Number)?.toLong(),
+      events = events,
+      isEducationalSample = false,
     )
   }
 
@@ -412,4 +489,46 @@ object ConsultationPayloadMapper {
     }
     return Result.success(payload)
   }
+
+  fun buildCareCardPayload(
+    pharmacyId: String,
+    caseId: String,
+    action: String,
+    requestId: String,
+    confirmed: Boolean,
+    child: String? = null,
+    medicine: String? = null,
+    strength: String? = null,
+    instructions: String? = null,
+    followUp: String? = null,
+    dosageForm: String? = null,
+    route: String? = null,
+    doseAmount: String? = null,
+    frequency: String? = null,
+    duration: String? = null,
+    precautions: String? = null,
+    pharmacyNameFa: String? = null,
+    text: String? = null,
+  ): HashMap<String, Any> =
+    hashMapOf<String, Any>(
+      "pharmacyId" to pharmacyId.trim(),
+      "caseId" to caseId.trim(),
+      "action" to action.trim(),
+      "requestId" to requestId.trim(),
+      "confirmed" to confirmed,
+    ).apply {
+      child?.trim()?.takeIf { it.isNotEmpty() }?.let { put("child", it) }
+      medicine?.trim()?.takeIf { it.isNotEmpty() }?.let { put("medicine", it) }
+      strength?.trim()?.takeIf { it.isNotEmpty() }?.let { put("strength", it) }
+      instructions?.trim()?.takeIf { it.isNotEmpty() }?.let { put("instructions", it) }
+      followUp?.trim()?.takeIf { it.isNotEmpty() }?.let { put("followUp", it) }
+      dosageForm?.trim()?.takeIf { it.isNotEmpty() }?.let { put("dosageForm", it) }
+      route?.trim()?.takeIf { it.isNotEmpty() }?.let { put("route", it) }
+      doseAmount?.trim()?.takeIf { it.isNotEmpty() }?.let { put("doseAmount", it) }
+      frequency?.trim()?.takeIf { it.isNotEmpty() }?.let { put("frequency", it) }
+      duration?.trim()?.takeIf { it.isNotEmpty() }?.let { put("duration", it) }
+      precautions?.trim()?.takeIf { it.isNotEmpty() }?.let { put("precautions", it) }
+      pharmacyNameFa?.trim()?.takeIf { it.isNotEmpty() }?.let { put("pharmacyNameFa", it) }
+      text?.trim()?.takeIf { it.isNotEmpty() }?.let { put("text", it) }
+    }
 }

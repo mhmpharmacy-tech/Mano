@@ -1,0 +1,33 @@
+{
+  "stage": "V77",
+  "status": "local_files_verified_pending_repository_binary_import",
+  "entries": [
+    {
+      "key": "family:adwikid-alhavi",
+      "filename": "family--adwikid-alhavi.png",
+      "sha256": "978d51ac7a8db0d5f25b721c8747917f005a6b2817382da6c7935a014a0860da",
+      "originalSha256": "294f9d7ea9e4dcdfd21310fba18ef5522c8f5450ff3297ef0dbcb28d0d855bf0",
+      "bytes": 36392,
+      "width": 320,
+      "height": 320,
+      "background": "white",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "repositoryImagePath": null
+    },
+    {
+      "key": "family:kidofast-alhavi-120",
+      "filename": "family--kidofast-alhavi-120.png",
+      "sha256": "8e7e9d217fd7db78832824251cea3fa0e00709497fb1b47506d7a4a951b4d1ee",
+      "originalSha256": "9401fab527445033913913b5bc7498e758779decd07a2f8320d04dfc0e1b244e",
+      "bytes": 41995,
+      "width": 320,
+      "height": 320,
+      "background": "white",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "repositoryImagePath": null
+    }
+  ],
+  "note": "Owner accepted white theme; processed candidates inspected locally; original packaging retained. Exact label and source provenance still require verification. No binary files included in this commit."
+}

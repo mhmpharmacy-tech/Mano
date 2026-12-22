@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "removedUnusedCopies": 24,
+  "removedBytes": 3461800,
+  "packageImageCrossProductDuplicates": 0,
+  "webAndroidParityCopiesRetained": true,
+  "duplicateDirectImageLinksRemoved": 1,
+  "duplicateHttpPageRequestsRemoved": 3,
+  "rows": [
+    {
+      "removed": "app/src/main/res/drawable/img_symptom_care_banner.jpg",
+      "retained": "app/src/main/res/drawable/img_devices_kit.jpg",
+      "sha256": "2c5c216d982eca154c1e14aab51d49f60db76008dd16570cd31c62317c16772f"
+    },
+    {
+      "removed": "public/assets/images/img_symptom_care_banner.jpg",
+      "retained": "public/assets/images/img_devices_kit.jpg",
+      "sha256": "2c5c216d982eca154c1e14aab51d49f60db76008dd16570cd31c62317c16772f"
+    },
+    {
+      "removed": "app/src/main/res/drawable/img_topics_library_banner.jpg",
+      "retained": "app/src/main/res/drawable/img_faq_banner.jpg",
+      "sha256": "947a3f7df08b620b3ab4f9ffffe6c34e8928ced2704ed02507427a3279c8ce48"
+    },
+    {
+      "removed": "public/assets/images/img_topics_library_banner.jpg",
+      "retained": "public/assets/images/img_faq_banner.jpg",
+      "sha256": "947a3f7df08b620b3ab4f9ffffe6c34e8928ced2704ed02507427a3279c8ce48"
+    },
+    {
+      "removed": "public/assets/aistudio/410C1F8A-A4C5-4075-9BF5-75D0CE44C274_1782ceec_1782ceec.png",
+      "retained": "public/assets/aistudio/410C1F8A-A4C5-4075-9BF5-75D0CE44C274_1782ceec.png",
+      "sha256": "1782ceec64cf50e9156259827b415b7b2e01b0b7a52584e415b1b2a6ee0b3927"
+    },
+    {
+      "removed": "public/assets/aistudio/ic_brand_child_health_ce9583fc.png",
+      "retained": "public/assets/images/ic_brand_child_health.png",
+      "sha256": "ce9583fc360d5a85a49a82508d44e5dfb142f4803a8e39cdee6e1109ef4bac8b"
+    },
+    {
+      "removed": "public/assets/aistudio/ic_brand_family_health_f855e648.png",
+      "retained": "public/assets/images/ic_brand_family_health.png",
+      "sha256": "f855e648bf4ee7852446166caeda843b61177eec6cfb4ce28ba7630fb0f9a70b"
+    },
+    {
+      "removed": "public/assets/aistudio/ic_brand_faq_2a788448.png",
+      "retained": "public/assets/images/ic_brand_faq.png",
+      "sha256": "2a7884486d7ed77a83125aa89f14cc884c90b2f430c5a3691165bb7678f4ec1c"
+    },
+    {
+      "removed": "public/assets/aistudio/ic_brand_fever_b2c0ea7e.png",
+      "retained": "public/assets/images/ic_brand_fever.png",
+      "sha256": "b2c0ea7e4d42778fdd342858904663f60699e2fa91a0a21de919036741135f1a"
+    },
+    {
+      "removed": "public/assets/aistudio/ic_brand_followup_5787a97c.png",
+      "retained": "public/assets/images/ic_brand_followup.png",
+      "sha256": "5787a97cf7cbf6ac10bcdb4573e980148ffaf524137a2195a1ee6f397399f3aa"
+    },
+    {
+      "removed": "public/assets/aistudio/ic_brand_hair_2b37eed9.png",
+      "retained": "public/assets/images/ic_brand_hair.png",
+      "sha256": "2b37eed9957a5e53d1982068bbe21f97f7dc9fcb906c8311d72c44eb22dc929e"
+    },
+    {
+      "removed": "public/assets/aistudio/ic_brand_illness_e35ab1ac.png",
+      "retained": "public/assets/images/ic_brand_illness.png",
+      "sha256": "e35ab1ac0a4e172d72c31b526da2cb6528b3a5c2a7b718962827d1b9aadb62e8"
+    },
+    {
+      "removed": "public/assets/aistudio/ic_brand_labs_aceb140e.png",
+      "retained": "public/assets/images/ic_brand_labs.png",
+      "sha256": "aceb140edcc4689d1ea6ab02ca052b3f4524ac8c5d492b430c9feeb7e6e698b1"
+    },
+    {
+      "removed": "public/assets/aistudio/ic_brand_medicines_ecd30df3.png",
+      "retained": "public/assets/images/ic_brand_medicines.png",
+      "sha256": "ecd30df3ae5ad14e47943e9477c91f398e5ccef935e272ab72a5b6da02ebfc58"
+    },
+    {
+      "removed": "public/assets/aistudio/ic_brand_reminders_40eac7cc.png",
+      "retained": "public/assets/images/ic_brand_reminders.png",
+      "sha256": "40eac7ccabf77921ce74c6afb97c524a982fa578012c8cfdcb013cb481b88ce9"
+    },
+    {
+      "removed": "public/assets/aistudio/ic_brand_safety_7088c11a.png",
+      "retained": "public/assets/images/ic_brand_safety.png",
+      "sha256": "7088c11a41fa3bde596ec4a5ecc04a859fb2335faaeb4c15dddafdd9559f9ab2"
+    },
+    {
+      "removed": "public/assets/aistudio/ic_brand_scanner_20bb0dc1.png",
+      "retained": "public/assets/images/ic_brand_scanner.png",
+      "sha256": "20bb0dc1683b920c557d777983011baaedc6a3357b873e240abc01401e518af9"
+    },
+    {
+      "removed": "public/assets/aistudio/ic_brand_skin_9f8da357.png",
+      "retained": "public/assets/images/ic_brand_skin.png",
+      "sha256": "9f8da3570b757c9d8bcfaa59392a2d83201a1b3163ecedf07503994ceff680b7"
+    },
+    {
+      "removed": "public/assets/aistudio/ic_brand_supplements_241345d5.png",
+      "retained": "public/assets/images/ic_brand_supplements.png",
+      "sha256": "241345d5f58a6ff4b07d82eb2306ac4fa807cc24696955a83c09e29bb20c311d"
+    },
+    {
+      "removed": "public/assets/aistudio/ic_brand_vaccines_67574830.png",
+      "retained": "public/assets/images/ic_brand_vaccines.png",
+      "sha256": "675748309e41f0b68013d5a429eb683d4ef274c8704ce05926a03c7a7e2ac44d"
+    },
+    {
+      "removed": "public/assets/aistudio/img_mano_calm_hero_1ddb77b9.jpg",
+      "retained": "public/assets/images/img_mano_calm_hero.jpg",
+      "sha256": "1ddb77b98513854cdf906e7f3be761e3a57a26793f2db19dc52a6346130a184a"
+    },
+    {
+      "removed": "public/assets/images/mano_pose_saved.png",
+      "retained": "public/assets/images/mano_pose_caution.png",
+      "sha256": "cf99dc2529f71f84954662f31db8221a7699fc43202a5cbe70e5706b9d09f075"
+    },
+    {
+      "removed": "public/assets/images/mano_pose_listen.png",
+      "retained": "public/assets/images/mano_pose_explain.png",
+      "sha256": "c5cb283e263c922ecbb2c6965d1b1f18903a6534c6ac4883cb454156bd84f8b4"
+    },
+    {
+      "removed": "public/assets/images/mano_pose_pharmacist.png",
+      "retained": "public/assets/images/mano_pose_welcome.png",
+      "sha256": "401a29eb0b26c0f5d57271efd4811854aaf6a1a14f27a1aea8a71e866cadf07f"
+    }
+  ]
+}

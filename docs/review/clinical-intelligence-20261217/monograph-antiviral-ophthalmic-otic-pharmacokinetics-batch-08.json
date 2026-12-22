@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "baseMain": "48c90333e1ddbd0f265f117a8101db7060893f0d",
+  "mode": "PROFESSIONAL_REVIEW_ONLY",
+  "policy": "Exact reported identity only. International references do not establish local labels or drug equivalence. No clinical publication, dosage engine, or treatment selection. Route-specific PK and population retained; unidentified values are null, not zero.",
+  "remainingReviewFa": "شروع اثر بالینی، دوز، حداکثر، تعدیل کلیوی/کبدی، بارداری/شیردهی، مدت مصرف و موارد خارج از برچسب پس از تطبیق بروشور ایران و بازبینی مستقل تکمیل شوند.",
+  "sourceRegister": [
+    {
+      "id": "ose",
+      "title": "DailyMed TAMIFLU capsule and powder for suspension",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee3c9555-60f2-4f82-a760-11983c86e97b",
+      "sections": "12.3, 12.4",
+      "scope": "US capsule and suspension; no local concentration assumption",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label sections or indexed extracts reviewed; independent review and Iranian label verification pending."
+    },
+    {
+      "id": "cdc",
+      "title": "CDC Influenza Antiviral Medications: Summary for Clinicians",
+      "url": "https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html",
+      "sections": "Priority groups; antiviral options; updated 2026-03-10",
+      "scope": "US guideline; treatment timing not onset of drug action",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label sections or indexed extracts reviewed; independent review and Iranian label verification pending."
+    },
+    {
+      "id": "acy",
+      "title": "DailyMed Acyclovir Suspension",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2757bb30-3374-4e1b-b496-14874f7ec623",
+      "sections": "Virology, clinical pharmacology, pediatrics",
+      "scope": "US oral suspension; general and reported pediatric oral PK",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label sections or indexed extracts reviewed; independent review and Iranian label verification pending."
+    },
+    {
+      "id": "acyrenal",
+      "title": "DailyMed Acyclovir Oral Suspension USP",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=3efa1e5e-5a14-4724-a2ca-25702f10faed&type=display",
+      "sections": "Precautions; renal impairment",
+      "scope": "US oral formulation; no extrapolated pediatric renal algorithm",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label sections or indexed extracts reviewed; independent review and Iranian label verification pending."
+    },
+    {
+      "id": "neo",
+      "title": "DailyMed Neomycin Polymyxin B Hydrocortisone Otic Suspension",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f17fae0-c6ea-452e-b84f-066caf2a95fc",
+      "sections": "Warnings",
+      "scope": "US otic suspension; perforation and ototoxicity",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label sections or indexed extracts reviewed; independent review and Iranian label verification pending."
+    },
+    {
+      "id": "acet",
+      "title": "DailyMed Hydrocortisone and Acetic Acid Otic Solution",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=6383c722-84e2-4719-a13d-19c54e3eefff",
+      "sections": "Clinical pharmacology, contraindications, pediatric use",
+      "scope": "US otic solution; PDF indexed section",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label sections or indexed extracts reviewed; independent review and Iranian label verification pending."
+    },
+    {
+      "id": "cipot",
+      "title": "DailyMed Ciprofloxacin and Dexamethasone Otic Suspension",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9c5994d1-01d1-493c-a6ae-94754cd59389",
+      "sections": "1, 2.1, 8.4, 12.1–12.4",
+      "scope": "US otic suspension, specific pediatric indications and PK study",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label sections or indexed extracts reviewed; independent review and Iranian label verification pending."
+    },
+    {
+      "id": "cipoph",
+      "title": "DailyMed Ciprofloxacin Hydrochloride Ophthalmic Solution",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab52b14d-345b-47ff-a832-465caddd3801",
+      "sections": "Clinical pharmacology; systemic absorption; microbiology",
+      "scope": "US eye drops; observed solution systemic exposure",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label sections or indexed extracts reviewed; independent review and Iranian label verification pending."
+    },
+    {
+      "id": "cipoint",
+      "title": "DailyMed CILOXAN Ophthalmic Ointment",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=09ca5374-2a16-4a95-91b3-70591d78254e",
+      "sections": "Clinical pharmacology; systemic absorption",
+      "scope": "US eye ointment; exposure estimated from solution studies, not measured",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label sections or indexed extracts reviewed; independent review and Iranian label verification pending."
+    },
+    {
+      "id": "olo",
+      "title": "DailyMed Olopatadine Hydrochloride Ophthalmic Solution 0.1%",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13c546ed-8f8c-4888-bcd7-7efc9e39e411",
+      "sections": "Clinical pharmacology",
+      "scope": "0.1% label; PK study used 0.15% in normal volunteers",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label sections or indexed extracts reviewed; independent review and Iranian label verification pending."
+    },
+    {
+      "id": "olo2",
+      "title": "DailyMed Olopatadine Hydrochloride Ophthalmic Solution 0.2%",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dbcdf10c-5adb-4d48-97ce-f4b82c6bc77d",
+      "sections": "12.1, 12.3",
+      "scope": "Oral half-life referenced, not topical 0.2% PK",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label sections or indexed extracts reviewed; independent review and Iranian label verification pending."
+    },
+    {
+      "id": "chl",
+      "title": "Chloramphenicol Antibiotic 0.5% Eye Drops SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/9662/smpc",
+      "sections": "4.5, 4.8, 5.1–5.2",
+      "scope": "UK eye drops; route-specific absorption and blood dyscrasia warnings",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label sections or indexed extracts reviewed; independent review and Iranian label verification pending."
+    }
+  ],
+  "rows": [
+    {
+      "id": "oseltamivir-oral-capsule",
+      "active": "اسلتامیویر (به صورت فسفات)",
+      "forms": [
+        "کپسول خوراکی"
+      ],
+      "productKeys": [
+        "family:asflu-dorna-75",
+        "family:influvir-fakhr-75",
+        "family:tamiflu-roche-75",
+        "family:mahbaflu-75",
+        "family:tamiflu-rojin-30",
+        "family:flubaan-tehrandaru-30",
+        "family:mahbaflu-30"
+      ],
+      "mechanismFa": "پیش‌دارو؛ متابولیت فعال اسلتامیویر کربوکسیلات نورآمینیداز ویروس آنفلوانزا را مهار می‌کند.",
+      "pkFa": "تبدیل توسط استرازها عمدتاً در کبد؛ متابولیت فعال عمدتاً بدون تغییر از کلیه دفع می‌شود. در اختلال کلیه مواجهه ممکن است تغییر کند.",
+      "halfLife": [
+        {
+          "analyte": "oseltamivir",
+          "valueText": "1–3 h",
+          "route": "oral",
+          "population": "most subjects in reference label; not pediatric-specific",
+          "ref": "ose"
+        },
+        {
+          "analyte": "oseltamivir carboxylate",
+          "valueText": "6–10 h",
+          "route": "oral",
+          "population": "most subjects in reference label; not pediatric-specific",
+          "ref": "ose"
+        }
+      ],
+      "safetyFa": "راهنمای CDC بر شروع سریع درمان در بیماران بستری، شدید یا پرخطر تأکید دارد؛ زمان آغاز درمان با onset فارماکولوژیک یکی نیست. اندیکاسیون و عملکرد کلیه باید جداگانه بررسی شوند.",
+      "refs": [
+        "ose",
+        "cdc"
+      ],
+      "limitsFa": "قدرت کپسول‌ها را یکی فرض نکنید؛ تهیه مایع از کپسول نیازمند روش معتبر و تأیید اختصاصی است.",
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "oseltamivir-oral-liquid",
+      "active": "اسلتامیویر (به صورت فسفات)",
+      "forms": [
+        "پودر تهیه محلول خوراکی"
+      ],
+      "productKeys": [
+        "family:oseltamivir-mahhakim-60"
+      ],
+      "mechanismFa": "پیش‌دارو؛ متابولیت فعال اسلتامیویر کربوکسیلات نورآمینیداز ویروس آنفلوانزا را مهار می‌کند.",
+      "pkFa": "تبدیل توسط استرازها عمدتاً در کبد؛ متابولیت فعال عمدتاً بدون تغییر از کلیه دفع می‌شود. در اختلال کلیه مواجهه ممکن است تغییر کند.",
+      "halfLife": [
+        {
+          "analyte": "oseltamivir",
+          "valueText": "1–3 h",
+          "route": "oral",
+          "population": "most subjects in reference label; not pediatric-specific",
+          "ref": "ose"
+        },
+        {
+          "analyte": "oseltamivir carboxylate",
+          "valueText": "6–10 h",
+          "route": "oral",
+          "population": "most subjects in reference label; not pediatric-specific",
+          "ref": "ose"
+        }
+      ],
+      "safetyFa": "راهنمای CDC بر شروع سریع درمان در بیماران بستری، شدید یا پرخطر تأکید دارد؛ زمان آغاز درمان با onset فارماکولوژیک یکی نیست. اندیکاسیون و عملکرد کلیه باید جداگانه بررسی شوند.",
+      "refs": [
+        "ose",
+        "cdc"
+      ],
+      "limitsFa": "محصول ایرانی در کاتالوگ پودر تهیه محلول گزارش شده؛ مرجع آمریکایی پودر سوسپانسیون است. غلظت، حجم آب و مدت نگهداری از مرجع خارجی منتقل نمی‌شود.",
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "acyclovir-oral-suspension",
+      "active": "آسیکلوویر",
+      "forms": [
+        "سوسپانسیون خوراکی",
+        "پودر تهیه سوسپانسیون خوراکی"
+      ],
+      "productKeys": [
+        "family:cloviraz-razan-120",
+        "family:zoviramin-amin-120"
+      ],
+      "mechanismFa": "آنالوگ نوکلئوزیدی؛ فعال‌سازی اولیه توسط تیمیدین کیناز HSV/VZV و مهار پلی‌مراز DNA ویروس همراه با توقف زنجیره.",
+      "pkFa": "فراهمی زیستی خوراکی در مرجع محدود است و با دوز تغییر می‌کند؛ نیمه‌عمر به عملکرد کلیه وابسته است.",
+      "halfLife": [
+        {
+          "valueText": "2.5–3.3 h",
+          "population": "general oral PK reference",
+          "route": "oral",
+          "ref": "acy"
+        },
+        {
+          "valueText": "mean 2.6 h; range 1.59–3.74 h",
+          "population": "children aged 7 months–7 years in reference study",
+          "route": "oral",
+          "ref": "acy"
+        }
+      ],
+      "safetyFa": "در اختلال کلیه یا همراهی با داروهای نفروتوکسیک، خطر عوارض کلیوی و عصبی مطرح است. هیدراتاسیون و ارزیابی عملکرد کلیه اهمیت دارند؛ ارقام به نوزاد یا رژیم‌های تزریقی انتقال داده نمی‌شوند. پودر و سوسپانسیون آماده به بروشور اختصاصی نیاز دارند.",
+      "refs": [
+        "acy",
+        "acyrenal"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "neomycin-combination-ear",
+      "active": "پلی‌میکسین B + نئومایسین سولفات + هیدروکورتیزون",
+      "forms": [
+        "سوسپانسیون قطره گوشی"
+      ],
+      "productKeys": [
+        "family:mixacort-sina-5"
+      ],
+      "mechanismFa": "ترکیب دو آنتی‌بیوتیک و کورتیکواستروئید؛ اثر ضدباکتری و ضدالتهاب مستقل هستند.",
+      "pkFa": "داده فارماکوکینتیک گوشیِ معتبر برای برند ایرانی در این مرور یافت نشده؛ جذب سیستمیک یا موضعی از مسیرهای دیگر قابل استنتاج نیست.",
+      "halfLife": null,
+      "halfLifeReason": "No verified route-specific half-life",
+      "safetyFa": "نئومایسین خطر آسیب شنوایی دائمی دارد؛ برچسب مرجع مصرف در سوراخ پرده صماخ را منع می‌کند. وضعیت پرده و مدت درمان باید بررسی شود؛ در گوش با لوله یا پرده نامشخص انتخاب خودکار انجام نشود.",
+      "refs": [
+        "neo"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "acetic-hydrocortisone-ear",
+      "active": "هیدروکورتیزون + استیک اسید",
+      "forms": [
+        "محلول قطره گوشی"
+      ],
+      "productKeys": [
+        "family:otisept-sina-10"
+      ],
+      "mechanismFa": "اسید استیک اثر ضدباکتری و ضدقارچی موضعی دارد؛ هیدروکورتیزون التهاب و خارش را کاهش می‌دهد.",
+      "pkFa": "اثر موضعی در مجرای گوش خارجی؛ داده عددی معتبر برای نیمه‌عمر گوشی محصول ایرانی در این مرور موجود نیست.",
+      "halfLife": null,
+      "halfLifeReason": "No aggregate formulation-specific otic half-life",
+      "safetyFa": "در مرجع آمریکایی سوراخ پرده صماخ منع مصرف این فرآورده است و ایمنی و اثربخشی زیر سه سال اثبات نشده؛ این محدودیت به عنوان مرجع خارجی ثبت می‌شود، نه مجوز ایران.",
+      "refs": [
+        "acet"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "ciprofloxacin-dexamethasone-ear",
+      "active": "سیپروفلوکساسین + دگزامتازون",
+      "forms": [
+        "سوسپانسیون قطره گوشی"
+      ],
+      "productKeys": [
+        "family:ciprosonate-sina-otic"
+      ],
+      "mechanismFa": "سیپروفلوکساسین فلوروکینولون، مهار DNA ژیراز باکتری؛ دگزامتازون ضدالتهاب.",
+      "pkFa": "در مطالعه کوچک کودکان پس از گذاشتن لوله تهویه، مواجهه پلاسمایی هر دو جزء پس از مصرف گوشی اندازه‌گیری شد. این مشاهده محدود به سناریوی مطالعه است.",
+      "halfLife": null,
+      "halfLifeReason": "No aggregate or validated pediatric otic elimination half-life; plasma sampling time is not onset.",
+      "safetyFa": "برچسب مرجع برای عفونت گوش خارجی و در کودک دارای لوله تهویه برای موارد مشخص عفونت گوش میانی از ۶ ماهگی است؛ مسیر چشمی مجاز نیست. وضعیت پرده، علت علائم، حساسیت و برچسب محلی باید بررسی شوند.",
+      "refs": [
+        "cipot"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "ciprofloxacin-eye",
+      "active": "سیپروفلوکساسین (به صورت هیدروکلراید)",
+      "forms": [
+        "محلول قطره چشمی",
+        "پماد چشمی"
+      ],
+      "productKeys": [
+        "family:ciplex-sina-5",
+        "family:ciplex-sina-10",
+        "family:ciprofloxacin-dana-unitdose-05",
+        "family:ciprofloxacin-irandarou-ointment-5"
+      ],
+      "mechanismFa": "فلوروکینولون ضدباکتری؛ تداخل با DNA ژیراز و تکثیر DNA باکتری.",
+      "pkFa": "برای محلول چشم مرجع مواجهه سیستمیک پایین اندازه‌گیری شد. برچسب پماد تصریح می‌کند مطالعه جذب انسانی خود پماد انجام نشده و ارقام تخمینی از محلول گرفته شده‌اند.",
+      "halfLife": null,
+      "halfLifeReason": "No verified pediatric ophthalmic elimination half-life; measured solution and estimated ointment exposure are separate.",
+      "safetyFa": "قطره، تک‌دوز و پماد به لحاظ حامل، استریلیتی، دستور مصرف و نگهداری بعد از باز شدن جدا بررسی شوند؛ داده چشم به گوش منتقل نشود.",
+      "refs": [
+        "cipoph",
+        "cipoint"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "olopatadine-eye",
+      "active": "اولوپاتادین (به صورت هیدروکلراید)",
+      "forms": [
+        "محلول قطره چشمی"
+      ],
+      "productKeys": [
+        "family:olantin-sina-5"
+      ],
+      "mechanismFa": "مهار آزادسازی هیستامین از ماست‌سل و آنتاگونیسم نسبتاً انتخابی گیرنده H1.",
+      "pkFa": "مطالعه محلول چشمی ۰٫۱۵٪ در افراد سالم مواجهه سیستمیک کم نشان داد. نیمه‌عمر مرجع خوراکی با برآورد پلاسمایی پس از مسیر چشمی هم‌معنی نیست.",
+      "halfLife": null,
+      "halfLifeReason": "No verified local pediatric ocular half-life; do not reconcile different route values into a single number.",
+      "referenceOnlySystemicHalfLife": [
+        {
+          "valueText": "about 3 h",
+          "population": "normal volunteers in 0.15% ocular study reported by 0.1% label",
+          "route": "ophthalmic",
+          "ref": "olo"
+        },
+        {
+          "valueText": "8–12 h",
+          "population": "oral reference in 0.2% ophthalmic label",
+          "route": "oral",
+          "ref": "olo2"
+        }
+      ],
+      "safetyFa": "غلظت‌ها و نگهدارنده‌ها و گروه سنی تأییدشده ممکن است متفاوت باشند؛ غلظت دقیق و علائم نیازمند ارزیابی مستقل‌اند.",
+      "refs": [
+        "olo",
+        "olo2"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "chloramphenicol-eye",
+      "active": "کلرامفنیکل",
+      "forms": [
+        "محلول قطره چشمی"
+      ],
+      "productKeys": [
+        "family:clobiotic-sina-5",
+        "family:clobiotic-sina-10"
+      ],
+      "mechanismFa": "آنتی‌بیوتیک مهارکننده سنتز پروتئین باکتری از طریق اتصال به ریبوزوم.",
+      "pkFa": "کلرامفنیکل پس از مصرف چشمی می‌تواند به زلالیه و گردش خون برسد؛ مرجع مورد استفاده مقدار اختصاصی جذب سیستمیک این فرآورده را گزارش نکرده است.",
+      "halfLife": null,
+      "halfLifeReason": "No verified pediatric ophthalmic half-life; oral values cannot be transferred.",
+      "safetyFa": "در مرجع SmPC سرکوب مغز استخوان از جمله آنمی آپلاستیک در ارتباط با مصرف موضعی گزارش شده است؛ داروهای سرکوب‌کننده مغز استخوان و سابقه بیماری خونی باید بررسی شوند. داده مربوط به محلول مرجع جایگزین برچسب ایران نیست.",
+      "refs": [
+        "chl"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ]
+}

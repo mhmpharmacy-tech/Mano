@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "publicationAuthorizedBy": "owner",
+  "publicationAuthorizedOn": "2026-12-18",
+  "rightsEvidence": "Owner attested public reuse permission for these two specific manufacturer photos; no independent third-party grant checked.",
+  "thirdPartyPhotographImported": true,
+  "independentThirdPartyRightsVerified": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "family:amorax-dana-125",
+      "sourcePage": "https://www.daanapharma.com/ProductsDetails.php?id=403",
+      "sourceImageURL": "https://www.daanapharma.com/files/menu/2024-12-03-01-03-24-2024-10-12-02-08-52-Untitled-1.jpg",
+      "marketRecord": "https://pillix.ir/medicine/med-0xwb",
+      "originalSha256": "e186a2d5f4d3c6f2fd94722e784ec34ead46904b911683c918f0f302e7cac712",
+      "originalEncoding": "JPEG",
+      "publishedSourceEncoding": "lossless WebP (same decoded RGB pixels)",
+      "sourceSha256": "5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0",
+      "displaySha256": "60210694fe401eccd7b62ee5da268348e4f704dfd925a7f4f5e31e7adc707e5c",
+      "sourceBytes": 214618,
+      "displayBytes": 464498,
+      "sourcePath": "/assets/images/published-products/5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0.webp",
+      "displayPath": "/assets/images/normalized-display/5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0.webp",
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1312,
+      "backgroundMethod": "source_pinned_mask",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:cephalexin-dana-250",
+      "sourcePage": "https://www.daanapharma.com/ProductsDetails.php?id=407",
+      "sourceImageURL": "https://www.daanapharma.com/files/menu/2024-12-03-01-12-36-2024-10-12-02-21-01-%D8%B3%D9%81%D8%A7%D9%84%DB%8C%DA%A9%D8%B3-250.jpg",
+      "marketRecord": "https://pillix.ir/medicine/med-8z3x",
+      "originalSha256": "52f3e290ab227806007f20df2bcba6e3160a02973e0a2e07055b567f064d1594",
+      "originalEncoding": "JPEG",
+      "publishedSourceEncoding": "lossless WebP (same decoded RGB pixels)",
+      "sourceSha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+      "displaySha256": "88805a72257c58f74c27cb9bb28a2c7c697ee3686c1e210f589c58b098967d02",
+      "sourceBytes": 239900,
+      "displayBytes": 531156,
+      "sourcePath": "/assets/images/published-products/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp",
+      "displayPath": "/assets/images/normalized-display/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp",
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1312,
+      "backgroundMethod": "source_pinned_mask",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    }
+  ]
+}

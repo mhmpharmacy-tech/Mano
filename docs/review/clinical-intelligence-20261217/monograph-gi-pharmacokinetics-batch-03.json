@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "9923d8ca9a4ab8485f8937ae1986e38d308b4cf1",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "Professional supplemental drafts; preserve existing warnings. Sources scoped by country, formulation and route. No dosing, label verification, independent signoff or public release. Null is not zero; local drug effect and plasma half-life are distinct.",
+  "sourceRegister": {
+    "domPK": {
+      "url": "https://www.medicines.org.uk/emc/product/101741/smpc",
+      "section": "5.1–5.2, 4.3–4.5",
+      "access": "indexed substantive SmPC text",
+      "scope": "UK orodispersible tablet; general PK not pediatric suspension"
+    },
+    "dom2019": {
+      "url": "https://www.gov.uk/drug-safety-update/domperidone-for-nausea-and-vomiting-lack-of-efficacy-in-children-reminder-of-contraindications-in-adults-and-adolescents",
+      "section": "Change of indication, pediatric trial, cardiac risks",
+      "access": "direct HTML",
+      "scope": "UK 2019"
+    },
+    "dom2026": {
+      "url": "https://www.gov.uk/drug-safety-update/domperidone-new-contraindication-in-patients-with-phaeochromocytoma-due-to-the-risk-of-severe-hypertension",
+      "section": "New contraindication; reminder",
+      "access": "direct HTML",
+      "scope": "UK July 2026"
+    },
+    "metPK": {
+      "url": "https://www.medicines.org.uk/emc/product/2471/smpc",
+      "section": "5.1–5.2",
+      "access": "indexed substantive SmPC text and opened HTML",
+      "scope": "UK 1 mg/mL oral solution"
+    },
+    "metEMA": {
+      "url": "https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines",
+      "section": "CHMP recommendation and European Commission decision",
+      "access": "indexed substantive text; direct open failed",
+      "scope": "EU 2013 restrictions"
+    },
+    "fam": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c013654e-9cad-4c59-8fea-b00ae1567c18",
+      "section": "2.2–2.3, 5.1, 8.4–8.6, 12.1–12.3",
+      "access": "direct HTML and section excerpts",
+      "scope": "US oral suspension July 2026; infant IV PK explicitly distinguished"
+    },
+    "gerd": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5958910/",
+      "section": "Recommendations 5.2–5.12 and infant diagnostic approach",
+      "access": "indexed substantive guideline text",
+      "scope": "NASPGHAN/ESPGHAN 2018"
+    },
+    "lact": {
+      "url": "https://www.medicines.org.uk/emc/product/5525/smpc",
+      "section": "4.2, 5.1–5.2",
+      "access": "direct HTML and section excerpts",
+      "scope": "UK Duphalac oral solution"
+    },
+    "lactChild": {
+      "url": "https://www.medicinesforchildren.org.uk/medicines/lactulose-for-constipation/",
+      "section": "Pediatric counseling",
+      "access": "direct HTML",
+      "scope": "UK pediatric leaflet"
+    },
+    "pico": {
+      "url": "https://www.medicines.org.uk/emc/product/11634/smpc",
+      "section": "5.1–5.2",
+      "access": "indexed substantive SmPC text",
+      "scope": "UK adult single-agent oral liquid; mechanism only, not pediatric dose"
+    },
+    "picoChild": {
+      "url": "https://www.medicinesforchildren.org.uk/medicines/sodium-picosulfate-for-constipation/",
+      "section": "Pediatric counseling and time to effect",
+      "access": "direct HTML",
+      "scope": "UK pediatric leaflet"
+    },
+    "sim": {
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK555997/",
+      "section": "Mechanism of action",
+      "access": "indexed substantive text",
+      "scope": "Secondary pharmacology reference"
+    },
+    "colic": {
+      "url": "https://www.cochrane.org/evidence/CD009999_pain-relieving-agents-infantile-colic",
+      "section": "Results and authors' conclusions",
+      "access": "direct HTML",
+      "scope": "Cochrane 2016, infantile colic"
+    },
+    "colicRCT": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8008533/",
+      "section": "Abstract",
+      "access": "indexed abstract",
+      "scope": "83 infants, crossover trial"
+    }
+  },
+  "rows": [
+    {
+      "id": "domperidone-suspension",
+      "mechanismFa": "آنتاگونیست دوپامین عمدتاً محیطی با اثر ضدتهوع و پروکینتیک؛ افزایش پرولاکتین ممکن است.",
+      "pkFa": "جذب خوراکی نسبتاً سریع و متابولیسم گسترده کبدی با مشارکت مهم CYP3A4. نیمه‌عمر در نارسایی شدید کلیه طولانی می‌شود.",
+      "halfLife": [
+        {
+          "valueText": "7–9 h",
+          "population": "healthy subjects; not pediatric",
+          "route": "oral; UK tablet SmPC",
+          "sourceId": "domPK"
+        }
+      ],
+      "clinicalOnset": null,
+      "refs": [
+        "domPK",
+        "dom2019",
+        "dom2026"
+      ],
+      "safetyFa": "MHRA 2019 مجوز بریتانیا را به تهوع و استفراغ در افراد حداقل ۱۲ سال و حداقل ۳۵ کیلوگرم محدود کرد. در مطالعه ۲۹۲ کودک ۶ ماه تا ۱۲ سال مبتلا به گاستروانتریت، افزودن دومپریدون به ORT برتری معنی‌دار در پیامد اصلی نشان نداد. QT طولانی، اختلال الکترولیت، بیماری قلبی، مهارکننده قوی CYP3A4 و داروهای طولانی‌کننده QT نیازمند بررسی منع مصرف‌اند. اطلاعیه ژوئیه ۲۰۲۶ فئوکروموسیتوم قطعی یا مشکوک را منع مصرف اعلام کرد.",
+      "sourceConflictFa": "اطلاعیه ژوئیه ۲۰۲۶ در یک بند یادآوری واژه or دارد ولی در بند مقدار مصرف همان اطلاعیه و اطلاعیه دسامبر ۲۰۱۹ شرط and آمده است. از این اختلاف، توسعه مجوز سنی یا وزنی نتیجه‌گیری نشود؛ برای هر نسخه مجوز جاری و برچسب بررسی شود.",
+      "renalHepaticFa": "اختلال متوسط/شدید کبدی در SmPC مرجع منع مصرف است؛ نارسایی شدید کلیوی مستلزم بازبینی برنامه مصرف تکراری است. هیچ مقدار اختصاصی کودک از داده بزرگسال استنباط نشود.",
+      "active": "دومپریدون",
+      "forms": [
+        "سوسپانسیون خوراکی"
+      ],
+      "productKeys": [
+        "family:domperidone-sinapishgam-120",
+        "family:domperidone-nona-100",
+        "family:motilomid-omid-100",
+        "family:domperidone-ofogh-200"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "metoclopramide-drops",
+      "mechanismFa": "آنتاگونیسم دوپامین D2 و اثر پروکینتیک گوارشی؛ عوارض حرکتی از اثر مرکزی قابل انتظارند.",
+      "pkFa": "اوج پلاسمایی پس از مصرف خوراکی حدود ۰٫۵ تا ۲ ساعت؛ دفع عمدتاً کلیوی به صورت داروی تغییرنیافته و کونژوگه. در نارسایی کلیه و سیروز کلیرانس کاهش می‌یابد.",
+      "halfLife": [
+        {
+          "valueText": "5–6 h",
+          "population": "general SmPC population; no pediatric attribution",
+          "route": "oral solution / general routes",
+          "sourceId": "metPK"
+        }
+      ],
+      "clinicalOnset": null,
+      "refs": [
+        "metPK",
+        "metEMA"
+      ],
+      "safetyFa": "EMA مصرف زیر یک سال را منع و در بالای یک سال کاربرد کودکان را به گزینه دوم برای پیشگیری تهوع و استفراغ تأخیری شیمی‌درمانی یا درمان استفراغ پس از عمل، حداکثر پنج روز، محدود کرد. محلول‌های خوراکی بالاتر از ۱ mg/mL در تصمیم اتحادیه اروپا به دلیل خطای دوز حذف شدند. این محدودیت حوزه اروپا است؛ تأیید قطره ایران نیست. دیستونی و EPS حتی در شروع مصرف نیازمند ارزیابی فوری‌اند.",
+      "renalHepaticFa": "کاهش کلیرانس در اختلال کلیوی و سیروز مستند است؛ مقدار تنظیم کودک در این بسته تعیین نشده.",
+      "active": "متوکلوپرامید هیدروکلراید",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:metoclopramide-daroupakhsh-15",
+        "family:metoclopramide-amin-15",
+        "family:metoclopramide-behsa-15",
+        "family:metoclopramide-hakim-15",
+        "family:plamid-gut-kharazmi-15",
+        "family:plazilin-zahravi-15"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "famotidine-oral-suspension",
+      "mechanismFa": "آنتاگونیست گیرنده H2 سلول جداری معده، با کاهش ترشح اسید.",
+      "pkFa": "کلیرانس در اوایل شیرخوارگی پایین‌تر است. نیمه‌عمرهای سنی زیر از داده تزریقی در بخش فارماکوکینتیک برچسب خوراکی آمریکا هستند؛ نه آزمون سوسپانسیون ایرانی.",
+      "halfLife": [
+        {
+          "valueText": "10.5 h",
+          "population": "infants <1 month; subgroup reported in label",
+          "route": "IV reference",
+          "sourceId": "fam"
+        },
+        {
+          "valueText": "8.1 h",
+          "population": "infants <3 months; overlapping age description in label",
+          "route": "IV reference",
+          "sourceId": "fam"
+        },
+        {
+          "valueText": "4.5 h",
+          "population": "infants >3 to 12 months as reported",
+          "route": "IV reference",
+          "sourceId": "fam"
+        }
+      ],
+      "clinicalOnset": null,
+      "refs": [
+        "fam",
+        "gerd"
+      ],
+      "safetyFa": "دوز مناسب کودک با اختلال کلیوی در برچسب آمریکا تثبیت نشده است. H2RA/PPI برای گریه یا برگشت قابل مشاهده شیر در شیرخوار سالم به طور روتین توصیه نمی‌شود. طول دوره و تشخیص GERD مستقل ارزیابی شوند.",
+      "renalHepaticFa": "دفع کلیوی اهمیت دارد؛ جدول تنظیم بزرگسال به کودک منتقل نشود.",
+      "active": "فاموتیدین",
+      "forms": [
+        "پودر تهیه سوسپانسیون خوراکی"
+      ],
+      "productKeys": [
+        "family:famotidine-shayegan"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "lactulose-syrup",
+      "mechanismFa": "دی‌ساکارید کم‌جذب که پس از تخمیر باکتریایی کولون، با اثر اسمزی به نرم‌شدن مدفوع کمک می‌کند.",
+      "pkFa": "عمدتاً بدون تغییر به کولون می‌رسد و توسط فلور روده متابولیزه می‌شود.",
+      "halfLife": null,
+      "halfLifeReason": "Systemic half-life not clinically applicable to intended local laxative effect; not zero.",
+      "clinicalOnset": {
+        "valueText": "2–3 days",
+        "population": "constipation, UK reference",
+        "sourceId": "lact"
+      },
+      "refs": [
+        "lact",
+        "lactChild"
+      ],
+      "safetyFa": "شروع اثر فوری نیست؛ نفخ و اسهال و در مصرف زیاد اختلال مایعات ممکن است رخ دهد. در علائم هشدار یبوست، ارزیابی علت مقدم است؛ مقدار و مدت درمان کودک با پزشک تعیین شود.",
+      "renalHepaticFa": "در این بسته تنظیم دوز اختصاصی کودک بررسی نشده؛ یبوست و انسفالوپاتی کبدی اندیکاسیون یکسان نیستند.",
+      "active": "لاکتولوز",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:lactulose-exir",
+        "family:lactulose-shahrdaru",
+        "family:lactulose-yarateb",
+        "family:lactulose-razak",
+        "family:lactulose-asa",
+        "family:lactulose-alborz",
+        "family:lactulose-ramo",
+        "family:lactulose-kimazi-120"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "sodium-picosulfate-drops",
+      "mechanismFa": "پیش‌داروی ملین محرک که با فعالیت باکتری‌های کولون به BHPM تبدیل می‌شود و اثر موضعی دارد.",
+      "pkFa": "جذب پیش‌دارو ناچیز است؛ قسمت اندکی از متابولیت جذب و کونژوگه می‌شود. غلظت پلاسمایی شاخص مستقیم اثر ملینی نیست.",
+      "halfLife": null,
+      "halfLifeReason": "No validated systemic half-life for this pediatric drop indication; do not import bowel-preparation PK.",
+      "clinicalOnset": {
+        "valueText": "6–12 h",
+        "population": "reference single-agent laxative; not local drop dosing",
+        "sourceId": "pico"
+      },
+      "refs": [
+        "pico",
+        "picoChild"
+      ],
+      "safetyFa": "مصرف بیش از حد می‌تواند اسهال، کرامپ و کاهش آب و الکترولیت ایجاد کند. ملین تک‌ماده‌ای با ترکیبات پاکسازی روده یکسان نیست؛ غلظت قطره ایران و سن مجاز باید جدا بررسی شود.",
+      "renalHepaticFa": "تنظیم دوز کودک در این بسته بررسی نشده؛ ارزیابی کم‌آبی و الکترولیت‌ها مقدم است.",
+      "active": "سدیم پیکوسولفات",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:picolaxin-behsa-15",
+        "family:picodrop-nona-15"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "simethicone-drops",
+      "mechanismFa": "عامل ضدکف موضعی که کشش سطحی حباب‌های گاز را کاهش می‌دهد؛ تولید گاز را متوقف نمی‌کند.",
+      "pkFa": "به طور سیستمیک جذب نمی‌شود و از مدفوع دفع می‌شود.",
+      "halfLife": null,
+      "halfLifeReason": "No clinically meaningful systemic elimination half-life for nonabsorbed agent.",
+      "clinicalOnset": null,
+      "refs": [
+        "sim",
+        "colic",
+        "colicRCT"
+      ],
+      "safetyFa": "مرور کاکرین ۲۰۱۶ شواهد حمایتی برای تسکین درد کولیک شیرخوار با سایمتیکون نیافت. کارآزمایی متقاطع ۸۳ شیرخوار نیز برتری نسبت به دارونما نشان نداد. این نتیجه به معنی اثبات عدم اثر بر تمام علائم گاز نیست. گریه، بدحالی یا اختلال تغذیه باید مستقل ارزیابی شود.",
+      "renalHepaticFa": "به دلیل جذب سیستمیک ناچیز، PK سیستمیک مبنای تنظیم دوز نیست؛ ترکیبات همراه و نسخه دقیق باید بررسی شوند.",
+      "active": "سایمتیکون",
+      "forms": [
+        "سوسپانسیون قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:simethicone-amin",
+        "family:dimetin-toliddaru",
+        "family:dimetimax-shahrdaru",
+        "family:dicolic-kharazmi",
+        "family:dicolic-gut-kharazmi",
+        "family:salinal-sehat"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ]
+}

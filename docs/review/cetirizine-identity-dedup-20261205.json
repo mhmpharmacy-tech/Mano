@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "catalogBase": "9a0faa4f4f67d789b9a1255414bccfc00a9132fe",
+  "records": [
+    {
+      "existingCatalogKey": "family:cetirizine-amin",
+      "disposition": "existing_identity_evidence",
+      "active": "cetirizine hydrochloride",
+      "reportedForm": "oral syrup",
+      "reportedMgPerMl": 1,
+      "reportedVolumeMl": 60,
+      "reportedManufacturer": "داروسازی امین",
+      "reportedAuthorizationHolder": "داروسازی امین",
+      "reportedCountry": "Iran",
+      "reportedLicenseExpiryPersian": "1406/04/21",
+      "source": "https://pillix.ir/medicine/med-wmoz",
+      "sourceType": "secondary registry mirror",
+      "directPageRetrieved": true,
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "currentAvailabilityVerified": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    },
+    {
+      "existingCatalogKey": "family:cetirizine-daroupakhsh",
+      "disposition": "existing_identity_evidence",
+      "active": "cetirizine hydrochloride",
+      "reportedForm": "oral syrup",
+      "reportedMgPerMl": 1,
+      "reportedVolumeMl": 60,
+      "reportedManufacturer": "کارخانجات دارو پخش",
+      "reportedAuthorizationHolder": "کارخانجات دارو پخش",
+      "reportedCountry": "Iran",
+      "reportedLicenseExpiryPersian": "1404/06/20",
+      "source": "https://pillix.ir/medicine/med-uv2l",
+      "sourceType": "secondary registry mirror",
+      "directPageRetrieved": true,
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "currentAvailabilityVerified": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    },
+    {
+      "existingCatalogKey": "family:cetirizine-nixada",
+      "disposition": "existing_identity_evidence",
+      "active": "cetirizine hydrochloride",
+      "reportedForm": "oral syrup",
+      "reportedMgPerMl": 1,
+      "reportedVolumeMl": 60,
+      "reportedManufacturer": "نیک سامان دارو",
+      "reportedAuthorizationHolder": "نیک سامان دارو",
+      "reportedCountry": "Iran",
+      "reportedLicenseExpiryPersian": "1405/04/29",
+      "source": "https://pillix.ir/medicine/med-i31r",
+      "sourceType": "secondary registry mirror",
+      "directPageRetrieved": true,
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "currentAvailabilityVerified": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    },
+    {
+      "existingCatalogKey": "family:cetirizine-abidi-60",
+      "disposition": "existing_identity_evidence",
+      "active": "cetirizine hydrochloride",
+      "reportedForm": "oral syrup",
+      "reportedMgPerMl": 1,
+      "reportedVolumeMl": 60,
+      "reportedManufacturer": "داروسازی دکتر عبیدی",
+      "reportedAuthorizationHolder": "داروسازی دکتر عبیدی",
+      "reportedCountry": "Iran",
+      "reportedLicenseExpiryPersian": "1406/04/21",
+      "source": "https://pillix.ir/medicine/med-hy50",
+      "sourceType": "secondary registry mirror",
+      "directPageRetrieved": true,
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "currentAvailabilityVerified": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    },
+    {
+      "existingCatalogKey": null,
+      "disposition": "candidate_only",
+      "active": "cetirizine hydrochloride",
+      "reportedForm": "oral syrup",
+      "reportedMgPerMl": 1,
+      "reportedVolumeMl": 60,
+      "reportedManufacturer": "البرز دارو",
+      "reportedAuthorizationHolder": "البرز دارو",
+      "reportedCountry": "Iran",
+      "reportedLicenseExpiryPersian": "1403/09/18",
+      "source": "https://pillix.ir/medicine/med-wz2m",
+      "sourceType": "secondary registry mirror",
+      "directPageRetrieved": true,
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "currentAvailabilityVerified": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    },
+    {
+      "existingCatalogKey": null,
+      "disposition": "candidate_only",
+      "active": "cetirizine hydrochloride",
+      "reportedForm": "oral syrup",
+      "reportedMgPerMl": 1,
+      "reportedVolumeMl": 60,
+      "reportedManufacturer": "داروسازی کاسپین تأمین",
+      "reportedAuthorizationHolder": "داروسازی کاسپین تأمین",
+      "reportedCountry": "Iran",
+      "reportedLicenseExpiryPersian": "1404/03/29",
+      "source": "https://pillix.ir/medicine/med-c9w9",
+      "sourceType": "secondary registry mirror",
+      "directPageRetrieved": true,
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "currentAvailabilityVerified": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    }
+  ],
+  "possibleDuplicates": [
+    {
+      "existingCatalogKey": "family:cetirizine-amin",
+      "sources": [
+        "https://pillix.ir/medicine/med-wmoz",
+        "https://pillix.ir/medicine/med-ts2x"
+      ],
+      "reason": "same reported brand, manufacturer, holder, strength, volume and license expiry; do not create extra candidate"
+    },
+    {
+      "existingCatalogKey": "family:cetirizine-daroupakhsh",
+      "sources": [
+        "https://pillix.ir/medicine/med-uv2l",
+        "https://pillix.ir/medicine/med-87lz"
+      ],
+      "reason": "same reported brand, manufacturer, holder, strength, volume and license expiry; do not create extra candidate"
+    }
+  ],
+  "unavailableDirectPages": [
+    {
+      "reportedCompany": "حکیم",
+      "source": "https://pillix.ir/medicine/med-1ure",
+      "directPageRetrieved": false
+    },
+    {
+      "reportedCompany": "دنیای بهداشت",
+      "source": "https://pillix.ir/medicine/med-sqq1",
+      "directPageRetrieved": false
+    },
+    {
+      "reportedCompany": "رازک",
+      "source": "https://pillix.ir/medicine/med-8yk7",
+      "directPageRetrieved": false
+    },
+    {
+      "reportedCompany": "خوارزمی",
+      "source": "https://pillix.ir/medicine/med-57u0",
+      "directPageRetrieved": false
+    },
+    {
+      "reportedCompany": "رامو فارمین",
+      "source": "https://pillix.ir/medicine/med-3y5s",
+      "directPageRetrieved": false
+    }
+  ],
+  "limitations": [
+    "Alborz record pack field uses a length unit instead of volume; title specifies 60 mL, physical packaging must be checked.",
+    "No Iranian oral cetirizine or dimetindene drop product established in this search. Oral syrup not interchangeable with drops.",
+    "Secondary registry disclaims accuracy. No verified current market availability or official authorization. No runtime changes."
+  ],
+  "catalogApplication": {
+    "baseCommit": "081c2aef5e147ac04e8b9f7ce6364693f03dc105",
+    "mode": "reported_identity_only",
+    "updatedKeys": [
+      "family:cetirizine-amin",
+      "family:cetirizine-daroupakhsh",
+      "family:cetirizine-nixada",
+      "family:cetirizine-abidi-60"
+    ],
+    "manufacturerCountBefore": 87,
+    "manufacturerCountAfter": 91,
+    "policy": "Existing product source and photo reference preserved. The Abidi additional manufacturer/holder source is med-hy50 as recorded above; this ledger is the supplemental provenance. No new SKU, approval, stock, license or dosing inference."
+  }
+}

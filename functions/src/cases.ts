@@ -1,6 +1,7 @@
 import {
   assertActivePharmacy,
-  assertAuthenticated,
+  assertAccountActive,
+  assertAccountActiveInTransaction,
   assertValidId,
   verifyLivePharmacistAccess,
   verifyPharmacistAccessInTransaction,
@@ -17,7 +18,7 @@ import {
   VALID_SYMPTOM_FLOWS,
 } from "./config";
 import { consumeRateLimit } from "./rateLimit";
-import { evaluateServerTriage } from "./triage";
+import { evaluateServerTriage, TriageEvaluationInput } from "./triage";
 import {
   AgeBandId,
   AuditEventDoc,
@@ -36,18 +37,10 @@ import {
   TriagePassDoc,
 } from "./types";
 
-export interface IssueTriagePassRequest {
-  ageBandId: string;
-  symptomFlowId?: string;
-  temperatureCelsius?: number | null;
-  durationHours?: number | null;
-  selectedRedFlagIds?: string[];
-  questionSummaryFa?: string;
-  hasUrgentFlag?: boolean;
-}
+export type IssueTriagePassRequest = TriageEvaluationInput;
 
 export interface IssueTriagePassResponse {
-  outcome: "URGENT_EMERGENCY" | "NONURGENT";
+  outcome: "URGENT_EMERGENCY" | "NEEDS_TIMELY_REVIEW" | "NONURGENT";
   eligibleForNonUrgentConsultation: boolean;
   triagePassId: string | null;
   expiresAt: number | null;
@@ -57,12 +50,10 @@ export interface IssueTriagePassResponse {
   emergencyActionsFa: string[];
 }
 
-export interface SubmitConsultationCaseRequest {
+export interface SubmitConsultationCaseRequest extends TriageEvaluationInput {
   pharmacyId: string;
   triagePassId: string;
   categoryName: string;
-  ageBandId: string;
-  symptomFlowId?: string;
   questionSummaryFa: string;
   hasUrgentFlag: boolean;
   consentAccepted: boolean;
@@ -96,7 +87,13 @@ export interface ReviewConsultationCaseRequest {
 export function toParentConsultationView(
   doc: ConsultationCaseDoc,
 ): ParentConsultationView {
+  const publicCareCard = doc.careCard && {
+    ...doc.careCard,
+    // Staff Firebase UIDs are internal audit data and must never reach families.
+    events: doc.careCard.events.map(({ actor: _actor, ...publicEvent }) => publicEvent),
+  };
   return {
+    ...(publicCareCard ? { careCard: publicCareCard } : {}),
     caseId: doc.caseId,
     pharmacyId: doc.pharmacyId,
     categoryName: doc.categoryName,
@@ -118,6 +115,7 @@ export function toPharmacyInboxCaseView(
   doc: ConsultationCaseDoc,
 ): PharmacyInboxCaseView {
   return {
+    ...(doc.careCard ? { careCard: doc.careCard } : {}),
     caseId: doc.caseId,
     pharmacyId: doc.pharmacyId,
     categoryName: doc.categoryName,
@@ -145,7 +143,7 @@ export class ConsultationCaseService {
   async listAcceptingPharmacies(
     caller: CallerContext | null | undefined,
   ): Promise<PublicPharmacyOption[]> {
-    assertAuthenticated(caller);
+    await assertAccountActive(this.store, caller);
     const pharmacies = await this.store.queryCollection<PharmacyRegistryDoc>(
       "pharmacies",
       [
@@ -169,7 +167,7 @@ export class ConsultationCaseService {
     caller: CallerContext | null | undefined,
     req: IssueTriagePassRequest,
   ): Promise<IssueTriagePassResponse> {
-    const authed = assertAuthenticated(caller);
+    const authed = await assertAccountActive(this.store, caller);
     await consumeRateLimit(
       this.store,
       authed.uid,
@@ -181,7 +179,7 @@ export class ConsultationCaseService {
     const decision = evaluateServerTriage(req);
     if (decision.outcome !== "NONURGENT") {
       return {
-        outcome: "URGENT_EMERGENCY",
+        outcome: decision.outcome,
         eligibleForNonUrgentConsultation: false,
         triagePassId: null,
         expiresAt: null,
@@ -211,6 +209,7 @@ export class ConsultationCaseService {
     };
 
     await this.store.runTransaction(async (tx) => {
+      await assertAccountActiveInTransaction(tx, authed.uid);
       tx.create<TriagePassDoc>(`triagePasses/${passId}`, passDoc);
     });
 
@@ -230,7 +229,7 @@ export class ConsultationCaseService {
     caller: CallerContext | null | undefined,
     req: SubmitConsultationCaseRequest,
   ): Promise<ParentConsultationView> {
-    const authed = assertAuthenticated(caller);
+    const authed = await assertAccountActive(this.store, caller);
 
     const pharmacyId = assertValidId(req.pharmacyId, "pharmacyId");
     const triagePassId = assertValidId(req.triagePassId, "triagePassId");
@@ -281,6 +280,7 @@ export class ConsultationCaseService {
 
     // Re-evaluate submitted question text so unsafe keywords cannot bypass triage pass issuance
     const textTriageCheck = evaluateServerTriage({
+      ...req,
       ageBandId,
       symptomFlowId,
       questionSummaryFa,
@@ -304,6 +304,7 @@ export class ConsultationCaseService {
 
     const caseId = this.store.generateId("case");
     const createdCase = await this.store.runTransaction(async (tx) => {
+      await assertAccountActiveInTransaction(tx, authed.uid);
       const now = this.store.nowMs();
       const pharmacy = await tx.get<PharmacyRegistryDoc>(
         `pharmacies/${pharmacyId}`,
@@ -348,9 +349,11 @@ export class ConsultationCaseService {
           "Triage pass ageBandId does not match submitted consultation.",
         );
       }
-
       if (passDoc.symptomFlowId !== symptomFlowId) {
-        throw new AppError("invalid-argument", "Triage pass symptom flow does not match submitted consultation.");
+        throw new AppError(
+          "invalid-argument",
+          "Triage pass symptomFlowId does not match submitted consultation. Repeat triage for the new concern.",
+        );
       }
 
       const newCase: ConsultationCaseDoc = {
@@ -419,7 +422,7 @@ export class ConsultationCaseService {
     caller: CallerContext | null | undefined,
     req: GetParentConsultationRequest,
   ): Promise<ParentConsultationView> {
-    const authed = assertAuthenticated(caller);
+    const authed = await assertAccountActive(this.store, caller);
     const pharmacyId = assertValidId(req.pharmacyId, "pharmacyId");
     const caseId = assertValidId(req.caseId, "caseId");
 
@@ -443,7 +446,7 @@ export class ConsultationCaseService {
     caller: CallerContext | null | undefined,
     req: ListParentConsultationsRequest = {},
   ): Promise<ParentConsultationView[]> {
-    const authed = assertAuthenticated(caller);
+    const authed = await assertAccountActive(this.store, caller);
     const limit = Math.min(Math.max(Number(req.limit ?? 25), 1), 50);
 
     const cases = await this.store.queryCollectionGroup<ConsultationCaseDoc>(

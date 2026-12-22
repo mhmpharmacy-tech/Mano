@@ -1,0 +1,1217 @@
+{
+  "schemaVersion": 1,
+  "scope": "published-product-photos sourcePage field audit",
+  "mainCommit": "504adadef1af9f0fe36bcf7e0166b973632022f8",
+  "totalPublishedEntries": 322,
+  "entriesWithDirectSourcePage": 21,
+  "entriesWithoutDirectSourcePage": 301,
+  "interpretation": "A blank direct sourcePage is a provenance lookup task, not proof that the photo has no source or that its product identity is incorrect. Resolve sourceManifest and original archives, then compare the selected Iranian variant with the information source before replacing product details.",
+  "reviewState": "inventory_only",
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "variant:var_iron_sideral",
+      "sourceManifest": null
+    },
+    {
+      "productKey": "variant:var_iron_liposofer_forte",
+      "sourceManifest": null
+    },
+    {
+      "productKey": "variant:var_iron_irofix_syrup",
+      "sourceManifest": null
+    },
+    {
+      "productKey": "variant:var_iron_vitaglobin_tonic",
+      "sourceManifest": null
+    },
+    {
+      "productKey": "variant:var_multi_vivakids_drops",
+      "sourceManifest": null
+    },
+    {
+      "productKey": "variant:var_multi_fefol_kids_immunity",
+      "sourceManifest": null
+    },
+    {
+      "productKey": "family:nan-althera",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:peliom-behshad",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:sam-health-colostrum-lysine-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vitane-vitaglobin-tonic-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:bsk-liposofer-forte-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:abidi-ferro-fort-children",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:abyan-liqo-zinc",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:alborzdarou-zinc-sulfate",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:alhavi-adokid",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:alhavi-neo-zinc",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:alhavi-vitokid",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:amivital-melatonin-25",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:aptamil-2",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:aptamil-3",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:arsham-baby-sleep",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:bebelac-1",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:bebelac-2",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:biomil-plus-1",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:biomil-soy",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:bsk-liposofer",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:dayonix-kidssi-ad",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:eternivit-omega3",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:eurhovital-ad-drops",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:eurhovital-baby-juice",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:eurhovital-omega3-plus",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:eurhovital-osteo-juice",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:eurhovital-zinc-plus",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:firooz-baby-lotion",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:firooz-baby-moisturizing-cream",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:firooz-nappy-cream-calendula",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:freshmorning-lipoferrous",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:gmp-prokid-drops",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:gmp-prokid-sachet",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:gmp-protect-pouya",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:guigoz-1",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:healthaid-argitall",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:hegmatan-ad-drops",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:hihealth-camvit-ad",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:hihealth-zinc-sulfate-drops",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:irox-baby-body-lotion",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:irox-nappy-cream-20",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:irox-sweet-sleep-hair-body",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:kharazmi-meldox",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:kimiakala-lipiferr-forte",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:kinder-l-arginine-plus",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:meyer-mim-syrup",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:multi-sanostol",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:mustela-vitamin-barrier-123",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:nan-optipro-1",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:nan-optipro-2",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:nan-optipro-3",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:parsilact-kidiflora",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:pediabest-ad-drops",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:pediabest-omega3",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:pediabest-sleep",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:razak-zinc-sulfate-10",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:razak-zinc-sulfate-5",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:sandrous-multivitamin-zinc",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:sanostol-plus-zinc",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:seagull-kids-sunscreen-spf30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:seagull-kids-sunscreen-spray-spf50",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:sudocrem-125g",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:supramil-1",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:takgene-biokid",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:takgene-biolact",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:vitalogic-osteo-wellchild",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:vitaviva-melatonight",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:vivakids-ad-drops",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:vivakids-ferosis-liposomal",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:vivakids-multivitamin-liquid",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:vivakids-zinc-plus",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:yomogi-capsule",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:zisttakhmir-kidiguard",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:zisttakhmir-kidilact",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:zisttakhmir-kidilact-zinc",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:zisttakhmir-pedilact",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:abian-liquo-up-250",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:adra-baby-gel-250",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:adt-baby-vanilla",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:adwikid-alhavi",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:alltone-albone-150",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:apovital-calcium-saft-150",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:apovital-omega3-150",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:aptamil-pdf-400",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:aptamil-pepti-junior-400",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:aras-co-night-60",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:ardene-nappy",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:ardene-solaris-newgen-kids-100",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:argibest-nutribest",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:arian-calcipower-300",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:artiman-thyme-120",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:babyline-hair-body-shampoo",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:babyskin-kids-sun-35-50",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:bebelac-premature-400",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:behestan-prospan-cherry-100",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:behestan-prospan-menthol-100",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:bioformula-megakid-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:biomil-ar-400",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:biomil-plus-2-400",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:biomil-plus-junior-400",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:bronchotidi-toliddaru",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:bsk-dear-bear-d3-60",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:buddy-baby-arginine-multi-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:cerelac-almond-puree",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:cerelac-wheat-date-milk",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:cerelac-wheat-date-pieces",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:cerelac-wheat-milk",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:dana-omega3-plus-kids-100",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:dineh-avipact-120",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:elvina-baby-hairbody-250",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:elvina-kids-sun-spray-150",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:eurhovital-calcikid-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:eurhovital-omega3-max-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:farabiotic-atoflor-drops-5",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:farabiotic-ramnoflor-sachet-10",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:farabiotic-reuteflor-sachet-10",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:kidofast-alhavi-120",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:hydroderm-baby-sun-spray-100",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:hydroderm-diaper-75",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:hydroderm-kids-spf30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:irox-kids-dental-banana",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:irox-kids-dental-strawberry",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:ivoramy-kids-ahura",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:kasra-vitargin-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:ketoconazole-behvazan-shampoo-100",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:ketoconazole-daroupakhsh-cream-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:zadikid-alhavi",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:kharazmi-calcicare-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:kidowit-junior-vitap-500",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:loterix-kimazi-4-gran",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:lovesea-kids-hairbody-pink-300",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:magnum-immumax-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:majan-almond-135",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:majan-grains-date",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:majan-kid-350",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:majan-wheat-135",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:majan-wheat-honey-135",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:matilda-atopic-cleanser",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:matilda-cradle-cap-50",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:matilda-nappy-3in1",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:medipain-baby-syndet-100",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:misswake-kitty-50",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:misswake-labubu-50",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:restanex-sina-nasal-20",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:actolukast-5-chew",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:nan-comfort",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:nova-liposomag-omega3-120",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:olantin-sina-5",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:pediabest-colic-mint-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:pediabest-multivitamin",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:pediabest-multivitamin-drops-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:pediabest-zinc-plus-multi-150",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:pediasure-fsmp-400",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:pelargin-drops",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:proderma-cicavest",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:respovit-vitane",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:rhinop-spray-09",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:seagull-babyfirst-moisture-lotion-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:seagull-babyfirst-nappy",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:seagull-babyfirst-nappy-lotion-125",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:seagull-babyfirst-shampoo-250g",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:seagull-babyfirst-urea-6-100",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:sina-icough-kids-60",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:sma-pro-2-400",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:smartymax-arginine-lysine-150",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:stadex-raha-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:stadin-dc-raha-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:stemcell-kids-hairbody-250",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:sunsafe-kids-spf30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:supramil-3-400",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:tacril-tehranchemie-003-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:tacril-tehranchemie-01-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:tru-vital-rice-milk",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:trulac-wheat-milk",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:truvital-1-400",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:truvital-2-400",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:truvital-3-400",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vanda-bonizom-plus-150",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vitabiotics-ultra-omega-d-250",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vitabiotics-wellbaby-iron-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vitabiotics-wellkid-liposomal-iron-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vitalogic-immune-wellchild-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vitamediq-tallfactor-240",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vitane-calcisure-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vitane-d-trol-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vitane-immusense-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vitane-multi-iron-zinc-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:behzinc-behvazan-oint-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:zingavish-artiman",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:zist-wellgut-d3-15",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:zist-wellgut-eczema-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:zist-wellgut-gum-gut-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:zist-wellgut-multi-kids-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:zist-wellgut-one-15",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:mupirocin-najo-oint-15",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:bsk-kid3-15",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:loprax-exir",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:cerelac-rice-milk",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:cetirizine-abidi-60",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:neotadine-abidi-120",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:farabiotic-ramnoflor-drops-5",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:hydrocortisone-irandarou-oint-15",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:lactulose-kimazi-120",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:nystatin-kimazi",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:pelargin-kids",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:rhinop-spray-065",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:bebelac-3",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:irox-nappy-cream-10",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:meyer-mim-drops",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:supramil-2",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:alhavi-zitokid-15",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:apovital-multivitamin-tropfen-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:biomil-plus-3-400",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:bsk-adzofer-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:bsk-colief-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:bsk-dear-bear-multi-60",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:bsk-klevikids-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:cerelac-multigrain-fruit",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:cerelac-wheat-apple-milk",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:cerelac-wheat-banana-milk",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:cerelac-wheat-honey-milk",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:colicez-vitane",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:coral-calcium-d-citrate-180",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:dentikid-barij",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:eadeh-sunactin-forte-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:eczacin-atopy-control-50",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:eurhovital-argi-plus-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:farabiotic-sabular-sachet-10",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:firooz-shampoo-tropical",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:firooz-soap-aloe",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:firooz-soap-blueberry",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:firooz-zinc-10-50",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:gripe-mixture-nurse-harveyse",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:guigoz-2-400",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:guigoz-3-400",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:hihealth-felip-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:hihealth-felip-fort-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:kidssi-appetite",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:kimazi-lipiferr-drops-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:liposofer-multi",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:majan-rice-135",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:matilda-atopic-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:matilda-gentle-shampoo",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:matilda-kids-roll-spf50plus",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:meyer-kidicare-200",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:my-kids-roll-spf50plus",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:pedi-cough-dineh",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:pediabest-appetite",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:pediabest-arginine",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:pediabest-cough",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:pediabest-d3-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:rasip-raha",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:rinosaltin-sina",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:shayegan-quatrekids-zinc-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:simorgh-ferrosomal-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:supplex-multivitamin-mineral-300",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:tussiyan-kids-goldaru",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vione-bubblegum-60",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vitabiotics-ultra-d3-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vitane-kids-plus-drops-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vitane-vitaglobin-drops-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:vivakids-ferosis-drops-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:zadiron-30",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:zist-bbcare-15",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:chymublock-kimazi-5",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:chymublock-kimazi-10",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:mahbaflu-75",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "family:metromax-tehranchemie",
+      "sourceManifest": "published-v16-source.json"
+    },
+    {
+      "productKey": "base:bebelac-lf",
+      "sourceManifest": "v112-owner-approved-reconstructions.json"
+    },
+    {
+      "productKey": "base:nan-ha-1",
+      "sourceManifest": "v112-owner-approved-reconstructions.json"
+    },
+    {
+      "productKey": "family:aptamil-ha2-400",
+      "sourceManifest": "v112-owner-approved-reconstructions.json"
+    },
+    {
+      "productKey": "family:bebjunior-400",
+      "sourceManifest": "v112-owner-approved-reconstructions.json"
+    },
+    {
+      "productKey": "family:biomil-lf-400",
+      "sourceManifest": "v112-owner-approved-reconstructions.json"
+    },
+    {
+      "productKey": "family:nan-expertpro-lf",
+      "sourceManifest": "v112-owner-approved-reconstructions.json"
+    },
+    {
+      "productKey": "family:sma-pro-1-400",
+      "sourceManifest": "v112-owner-approved-reconstructions.json"
+    },
+    {
+      "productKey": "base:aptamil-1",
+      "sourceManifest": "v127-owner-approved-reconstructions.json"
+    },
+    {
+      "productKey": "family:aptamil-ha1-400",
+      "sourceManifest": "v127-owner-approved-reconstructions.json"
+    },
+    {
+      "productKey": "family:cloviraz-razan-120",
+      "sourceManifest": "v128-owner-approved-reconstructions.json"
+    },
+    {
+      "productKey": "family:aptakid-pronutra-3plus-400",
+      "sourceManifest": "v130-owner-approved-package-reference.json"
+    },
+    {
+      "productKey": "base:aptamil-pepti-2",
+      "sourceManifest": "20261215-owner-approved-three-reconstructions.json"
+    },
+    {
+      "productKey": "family:pre-aptamil-400",
+      "sourceManifest": "20261215-owner-approved-three-reconstructions.json"
+    },
+    {
+      "productKey": "base:biogaia-drops",
+      "sourceManifest": "20261215-owner-approved-three-reconstructions.json"
+    },
+    {
+      "productKey": "family:cerelac-nutribiscuit",
+      "sourceManifest": "20261215-owner-approved-nutribiscuit-reconstruction.json"
+    },
+    {
+      "productKey": "base:biomil-2",
+      "sourceManifest": "owner-approved-biomil-2-20261215.json"
+    },
+    {
+      "productKey": "family:dayonix-irofix-drops-30",
+      "sourceManifest": "20261215-owner-approved-irofix-reconstruction.json"
+    },
+    {
+      "productKey": "base:aptamil-pepti-1",
+      "sourceManifest": "20261215-owner-approved-pepti-prenan-reconstructions.json"
+    },
+    {
+      "productKey": "family:pre-nan-400",
+      "sourceManifest": "20261215-owner-approved-pepti-prenan-reconstructions.json"
+    },
+    {
+      "productKey": "base:bebelac-ar",
+      "sourceManifest": "20261215-owner-approved-bebelac-cerelac-reconstructions.json"
+    },
+    {
+      "productKey": "family:cerelac-wheat-fruit-milk",
+      "sourceManifest": "20261215-owner-approved-bebelac-cerelac-reconstructions.json"
+    },
+    {
+      "productKey": "family:plamid-gut-kharazmi-15",
+      "sourceManifest": "20261215-owner-cetadin-eight-references.json"
+    },
+    {
+      "productKey": "family:bromhexine-kharazmi-60",
+      "sourceManifest": "20261215-owner-cetadin-eight-references.json"
+    },
+    {
+      "productKey": "family:ketoftalmic-sina-5",
+      "sourceManifest": "20261215-owner-cetadin-eight-references.json"
+    },
+    {
+      "productKey": "family:guaiaphax-kharazmi-60",
+      "sourceManifest": "20261215-owner-cetadin-eight-references.json"
+    },
+    {
+      "productKey": "family:stadin-g-raha-200",
+      "sourceManifest": "20261215-owner-cetadin-eight-references.json"
+    }
+  ]
+}

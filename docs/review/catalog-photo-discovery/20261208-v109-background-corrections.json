@@ -1,0 +1,34 @@
+{
+  "stage": "V109",
+  "schemaVersion": 1,
+  "archive": "MANO-V109-background-corrections.zip",
+  "sha256": "49dd2d68b923785cc059a7743a86e928df49ac197b753a2ba24bc293e7ac6590",
+  "entries": [
+    {
+      "productKey": "family:farabiotic-ramnoflor-sachet-10",
+      "sha256": "7a42e7f3a380f51399dde43773b4a4c4d5db4496bafff960223cbf6c8703a9b1",
+      "originalSha256": "93d2b2dc7c71bd90544e5bda728fcf14f5c577d163671f24451f19da9c1b26f0",
+      "source": "https://farabiotic.com/fa_ir/ساشه-رامنوفلور/",
+      "dimensions": [
+        810,
+        810
+      ]
+    },
+    {
+      "productKey": "family:farabiotic-atoflor-drops-5",
+      "sha256": "088b6c60abffe9bd159c666f1290d2a4fa07f25fc6c8876cf997e8c8077d9318",
+      "originalSha256": "7473590b63fb316ffc0b324660cccd59dd487e7fd11345d50d03b91795cb01f9",
+      "source": "https://farabiotic.com/fa_ir/قطره-پروبیوتیک/atoflor-drops/",
+      "dimensions": [
+        670,
+        670
+      ]
+    }
+  ],
+  "processingMethod": "background_isolation_only",
+  "scope": "private visual match only, original artwork and bytes retained separately",
+  "remainingCards": 186,
+  "clinicalApproved": 0,
+  "publicationApproved": 0,
+  "archiveBytesTransferredToRepository": false
+}

@@ -1,0 +1,58 @@
+name: MANO V123 private packshot recovery
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mano-v123-private-packshot.yml'
+      - 'docs/review/catalog-photo-discovery/20261208-v123-printed-pack-photo-recovery.json'
+permissions:
+  contents: read
+jobs:
+  recover-private-original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Retrieve and validate exact original
+        run: |
+          python - <<'PY'
+          import hashlib, io, json, os, urllib.request, urllib.parse
+          from pathlib import Path
+          from PIL import Image
+          Image.MAX_IMAGE_PIXELS = 20000000
+          m = json.loads(Path('docs/review/catalog-photo-discovery/20261208-v123-printed-pack-photo-recovery.json').read_text())
+          entry, = m['entries']
+          assert entry['productKey'] == 'family:pedi-cough-dineh'
+          u = entry['imageUrl']
+          assert urllib.parse.urlsplit(u).scheme == 'https'
+          assert urllib.parse.urlsplit(u).hostname == 'www.davacenter.com'
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect)
+          with opener.open(urllib.request.Request(u, headers={'User-Agent':'MANO private packshot review'}), timeout=30) as response:
+              assert response.headers.get_content_type() == 'image/jpeg'
+              raw = response.read(5000001)
+          assert 0 < len(raw) <= 5000000
+          with Image.open(io.BytesIO(raw)) as im:
+              assert im.format == 'JPEG'
+              w, h = im.size
+              assert w >= 400 and h >= 400
+              im.verify()
+          out = Path(os.environ['RUNNER_TEMP']) / 'mano-v123'
+          out.mkdir()
+          (out/'pedicough-original.jpg').write_bytes(raw)
+          digest = hashlib.sha256(raw).hexdigest()
+          (out/'receipt.json').write_text(json.dumps({'productKey':entry['productKey'],'source':u,'sha256':digest,'width':w,'height':h,'status':'downloaded_pending_visual_byte_comparison','photoApproved':False,'clinicalApproved':False,'runtimeImported':False},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mano-v123-pedicough-private-original
+          path: ${{ runner.temp }}/mano-v123/
+          retention-days: 7
+          if-no-files-found: error

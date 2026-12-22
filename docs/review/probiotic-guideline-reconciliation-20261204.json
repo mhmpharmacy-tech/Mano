@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-04",
+  "productKeys": [
+    "base:zisttakhmir-pedilact",
+    "base:zisttakhmir-kidilact",
+    "base:zisttakhmir-kidilact-zinc",
+    "base:zisttakhmir-kidiguard",
+    "base:takgene-biolact",
+    "base:takgene-biokid",
+    "base:gmp-prokid-drops",
+    "base:gmp-prokid-sachet",
+    "base:gmp-protect-pouya",
+    "base:yomogi-capsule"
+  ],
+  "sources": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+      "access": "Public indexed abstract or guideline excerpt; not full-text independent review",
+      "scope": "Probiotics for the management of pediatric gastrointestinal disorders: position paper"
+    },
+    {
+      "url": "https://doi.org/10.1097/mpg.0000000000003633",
+      "access": "Public indexed abstract or guideline excerpt; not full-text independent review",
+      "scope": "Strain-specific recommendations and evidence certainty"
+    },
+    {
+      "url": "https://gastro.org/clinical-guidance/role-of-probiotics-in-the-management-of-gastrointestinal-disorders/",
+      "access": "Public indexed abstract or guideline excerpt; not full-text independent review",
+      "scope": "Role of probiotics in management of gastrointestinal disorders"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35286041/",
+      "access": "Public indexed abstract or guideline excerpt; not full-text independent review",
+      "scope": "Saccharomyces cerevisiae fungemia due to an unexpected source in the pediatric intensive care unit"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+      "access": "Public indexed abstract or guideline excerpt; not full-text independent review",
+      "scope": "An update on probiotics in paediatrics"
+    },
+    {
+      "url": "https://www.fda.gov/safety/medical-product-safety-information/risk-invasive-disease-preterm-infants-given-probiotics-formulated-contain-live-bacteria-or-yeast",
+      "access": "Public indexed FDA safety notice",
+      "scope": "Preterm invasive disease risk"
+    },
+    {
+      "url": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+      "access": "Public indexed NIH ODS excerpt",
+      "scope": "Strain and population-specific evidence"
+    }
+  ],
+  "limitations": [
+    "AGA guideline direct access blocked by robots.txt; indexed recommendation available.",
+    "UpToDate and Medscape full topics not independently reviewed.",
+    "No exact Iranian strain, CFU or label verification; no clinical approval or dose activation."
+  ],
+  "clinicalApproved": false,
+  "iranLabelVerified": false,
+  "doseCalculationEligible": false
+}

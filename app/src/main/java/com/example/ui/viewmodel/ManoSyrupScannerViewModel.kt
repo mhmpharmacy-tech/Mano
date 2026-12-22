@@ -1,403 +1,462 @@
 package com.example.ui.viewmodel
 
 import android.graphics.Bitmap
-import android.util.Log
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.data.ai.FirebaseAiLogicGatewayTransport
+import com.example.domain.ai.ManoRestrictedAiGateway
+import com.example.domain.ai.ModelCatalog
+import com.example.domain.ai.SyrupLabelOcrRequest
 import com.example.domain.model.ChildProfileDemo
-import com.example.domain.model.GeminiSyrupScanPayload
 import com.example.domain.model.SavedSyrupScan
-import com.example.domain.model.SyrupDosageForm
-import com.example.domain.model.SyrupIngredientKey
-import com.example.domain.model.SyrupScanConfidence
+import com.example.domain.util.ClinicalDoseCalculationResult
+import com.example.domain.util.ClinicalNumberInput
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.LiquidFormulationId
-import com.example.domain.util.ReconciledSyrupExtraction
-import com.example.domain.util.SyrupConcentrationMatcher
-import com.google.firebase.Firebase
-import com.google.firebase.ai.ai
-import com.google.firebase.ai.type.QuotaExceededException
-import com.google.firebase.ai.type.Schema
-import com.google.firebase.ai.type.content
-import com.google.firebase.ai.type.generationConfig
+import java.io.ByteArrayOutputStream
+import java.util.UUID
+import kotlin.math.abs
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeout
-import kotlinx.serialization.json.Json
+import kotlinx.coroutines.withContext
 
-private const val TAG = "ManoSyrupScannerVM"
-const val SYRUP_SCANNER_GEMINI_MODEL = "gemini-3.8-flash"
-private const val SYRUP_SCAN_TIMEOUT_MS = 60_000L
-
-interface SyrupScannerAiEngine {
-  suspend fun extractSyrupLabelJson(bitmap: Bitmap, childContextSummaryFa: String): String
-}
-
-class FirebaseSyrupScannerAiEngine : SyrupScannerAiEngine {
-  private val labelSchema =
-    Schema.obj(
-      properties =
-        mapOf(
-          "detectedDrugNameFa" to Schema.string(description = "نام دارو به فارسی همراه با نام ژنریک کوتاه در صورت وجود"),
-          "activeIngredientKey" to
-            Schema.enumeration(
-              values = listOf("ACETAMINOPHEN", "IBUPROFEN", "CETIRIZINE", "UNKNOWN"),
-              description = "ماده موثره اصلی دارو؛ اگر قطعی نیست UNKNOWN بگذارید",
-            ),
-          "dosageForm" to
-            Schema.enumeration(
-              values = listOf("DROPS", "SYRUP", "SUSPENSION", "UNKNOWN"),
-              description = "شکل دارویی مایع روی جعبه یا بطری",
-            ),
-          "mgAmount" to Schema.double(description = "میزان میلی‌گرم در کسر غلظت برچسب، مثلاً 120 یا 160 یا 100 یا 5"),
-          "perMlAmount" to Schema.double(description = "مخرج میلی‌لیتر روی برچسب، معمولاً 5 برای شربت یا 1 برای قطره"),
-          "mgPerMl" to Schema.double(description = "میلی‌گرم خالص در هر ۱ میلی‌لیتر (mgAmount / perMlAmount)"),
-          "matchedFormulationId" to
-            Schema.enumeration(
-              values =
-                listOf(
-                  "acetaminophen_drops_100",
-                  "acetaminophen_syrup_120_5",
-                  "acetaminophen_syrup_160_5",
-                  "ibuprofen_syrup_100_5",
-                  "cetirizine_syrup_5_5",
-                  "CUSTOM_UNVERIFIED",
-                ),
-              description = "شناسه دقیق فرمولاسیون استاندارد مانو در صورت تطابق قطعی، وگرنه CUSTOM_UNVERIFIED",
-            ),
-          "confidenceLevel" to
-            Schema.enumeration(
-              values = listOf("HIGH", "MEDIUM", "LOW"),
-              description = "سطح خوانایی و اطمینان استخراج برچسب از تصویر",
-            ),
-          "concentrationDisplayFa" to Schema.string(description = "نمایش خوانای غلظت مثلاً 120 mg / 5 mL"),
-          "safetyNoteFa" to Schema.string(description = "یادداشت ایمنی ۱ تا ۲ جمله‌ای فارسی فقط درباره تطبیق برچسب و عدم خلط قطره و شربت"),
-          "isPediatricFeverOrAllergyLiquid" to Schema.boolean(description = "آیا تصویر واقعاً برچسب داروی مایع کودک (تب‌بر/آلرژی) است؟"),
-        ),
-    )
-
-  private val model by lazy {
-    Firebase.ai.generativeModel(
-      modelName = SYRUP_SCANNER_GEMINI_MODEL,
-      generationConfig =
-        generationConfig {
-          responseMimeType = "application/json"
-          responseSchema = labelSchema
-        },
-    )
-  }
-
-  override suspend fun extractSyrupLabelJson(bitmap: Bitmap, childContextSummaryFa: String): String {
-    val prompt =
-      """
-      شما دستیار دقیق استخراج متن و غلظت برچسب داروهای مایع کودک هستید (غیرتشخیصی).
-      تصویر برچسب یا جعبه دارو را به دقت بخوانید و فقط ساختار JSON تعریف‌شده را برگردانید.
-      قوانین ایمنی:
-      1) تفاوت بین قطره استامینوفن (100 mg/mL = acetaminophen_drops_100)، شربت 120 mg/5mL (acetaminophen_syrup_120_5) و سوسپانسیون 160 mg/5mL (acetaminophen_syrup_160_5) را با دقت حیاتی تفکیک کنید.
-      2) اگر تصویر تار است، دارو نیست، یا غلظت به‌وضوح خوانده نمی‌شود، confidenceLevel را LOW و matchedFormulationId را CUSTOM_UNVERIFIED بگذارید و هرگز حدس خطرناک نزنید.
-      3) اگر نام ماده موثره ایبوپروفن (100 mg/5mL) بود -> ibuprofen_syrup_100_5 و سیتیریزین (5 mg/5mL) -> cetirizine_syrup_5_5.
-      زمینه کودک جهت یادداشت ایمنی: $childContextSummaryFa
-      """.trimIndent()
-
-    val response =
-      model.generateContent(
-        content {
-          image(bitmap)
-          text(prompt)
-        }
-      )
-    return response.text?.takeIf { it.isNotBlank() }
-      ?: throw IllegalStateException("سرویس هوش مصنوعی پاسخ خالی برای تصویر برگرداند.")
-  }
-}
+data class SyrupScannerAnalysis(
+  val drugNameFa: String,
+  val activeIngredientKey: String,
+  val dosageForm: String,
+  val mgAmount: Double?,
+  val perMlAmount: Double?,
+  val mgPerMl: Double?,
+  val matchedFormulationId: String,
+  val confidenceLevel: String,
+  val concentrationDisplayFa: String,
+  val safetyNoteFa: String,
+  val parentVerified: Boolean = false,
+  val dosePreview: ClinicalDoseCalculationResult? = null,
+  val mixUpWarningFa: String? = null,
+  val isHighRiskMixUp: Boolean = false,
+)
 
 sealed interface SyrupScannerUiState {
   data object Idle : SyrupScannerUiState
+  data object Analyzing : SyrupScannerUiState
+  data class Review(val analysis: SyrupScannerAnalysis) : SyrupScannerUiState
+  data class Error(val messageFa: String) : SyrupScannerUiState
+}
 
-  data class Analyzing(val previewBitmap: Bitmap) : SyrupScannerUiState
+object SyrupScannerLabelsFa {
+  fun ingredientLabel(key: String): String =
+    when (key) {
+      "ACETAMINOPHEN" -> "استامینوفن"
+      "IBUPROFEN" -> "ایبوپروفن"
+      "CETIRIZINE" -> "ستیریزین"
+      else -> "نامشخص"
+    }
 
-  data class Review(
-    val previewBitmap: Bitmap?,
-    val extraction: ReconciledSyrupExtraction,
-    val parentVerified: Boolean = false,
-    val activeSavedId: String? = null,
-  ) : SyrupScannerUiState
+  fun dosageFormLabel(form: String): String =
+    when (form) {
+      "DROPS" -> "قطره"
+      "SYRUP" -> "شربت"
+      "SUSPENSION" -> "سوسپانسیون"
+      else -> "نامشخص"
+    }
 
-  data class Error(
-    val messageFa: String,
-    val previewBitmap: Bitmap? = null,
-  ) : SyrupScannerUiState
+  fun confidenceLabel(level: String): String =
+    when (level) {
+      "HIGH" -> "خوانش واضح"
+      "MEDIUM" -> "خوانش متوسط"
+      "LOW" -> "خوانش ضعیف"
+      "REQUIRE_REVIEW" -> "نیازمند بررسی دقیق"
+      else -> "نامشخص"
+    }
 }
 
 class ManoSyrupScannerViewModel(
-  private val engine: SyrupScannerAiEngine = FirebaseSyrupScannerAiEngine(),
+  private val gateway: ManoRestrictedAiGateway =
+    ManoRestrictedAiGateway(transport = FirebaseAiLogicGatewayTransport()),
 ) : ViewModel() {
-
-  private val json = Json {
-    ignoreUnknownKeys = true
-    coerceInputValues = true
-  }
-
   private val _uiState = MutableStateFlow<SyrupScannerUiState>(SyrupScannerUiState.Idle)
   val uiState: StateFlow<SyrupScannerUiState> = _uiState.asStateFlow()
 
-  private var scanJob: Job? = null
+  private val _capturedPreview = MutableStateFlow<Bitmap?>(null)
+  val capturedPreview: StateFlow<Bitmap?> = _capturedPreview.asStateFlow()
 
-  fun reset() {
-    scanJob?.cancel()
-    scanJob = null
-    _uiState.value = SyrupScannerUiState.Idle
-  }
+  private var activeAnalysisJob: Job? = null
 
   fun analyzeBitmap(
     bitmap: Bitmap,
     childProfile: ChildProfileDemo?,
-    birthDateEpochMs: Long? = null,
+    birthDateEpochMs: Long?,
   ) {
-    val ageM = LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(childProfile, birthDateEpochMs)
-    val weightKg = LiquidDoseVisualizerEngine.initialWeightKgFromProfile(childProfile)
-    val childCtx =
-      if (childProfile != null) {
-        "${childProfile.aliasFa} • ${LiquidDoseVisualizerEngine.formatAgeFa(ageM)} • ${LiquidDoseVisualizerEngine.formatKg(weightKg)}"
-      } else {
-        "سن تقریبی ${LiquidDoseVisualizerEngine.formatAgeFa(ageM)} • وزن تقریبی ${LiquidDoseVisualizerEngine.formatKg(weightKg)}"
-      }
-
-    scanJob?.cancel()
-    scanJob =
+    activeAnalysisJob?.cancel()
+    _capturedPreview.value = bitmap
+    activeAnalysisJob =
       viewModelScope.launch {
-        _uiState.value = SyrupScannerUiState.Analyzing(bitmap)
+        _uiState.value = SyrupScannerUiState.Analyzing
         try {
-          val rawJson =
-            withTimeout(SYRUP_SCAN_TIMEOUT_MS) {
-              engine.extractSyrupLabelJson(bitmap, childCtx)
+          val jpegBytes =
+            withContext(Dispatchers.Default) {
+              ByteArrayOutputStream().use { out ->
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 86, out)
+                out.toByteArray()
+              }
             }
-          val payload = json.decodeFromString<GeminiSyrupScanPayload>(rawJson)
-          val reconciled = SyrupConcentrationMatcher.reconcileFromAi(payload, childProfile, birthDateEpochMs)
+          val res =
+            gateway.extractMedicationLabel(
+              SyrupLabelOcrRequest(
+                jpegBytes = jpegBytes,
+                modelId = ModelCatalog.DEFAULT_VISION_MODEL,
+              ),
+            )
+          val extracted = res.data
+          val mg = extracted.mgAmount
+          val perMl = extracted.perMlAmount
+          val mgPerMl = verifiedLabelRatio(mg, perMl, extracted.mgPerMl)
+          val matched = matchCalibratedFormulation(extracted.activeIngredientKey, extracted.dosageForm, mgPerMl)
+          val dosePreview =
+            computeDosePreview(
+              formulation = matched,
+              childProfile = childProfile,
+              birthDateEpochMs = birthDateEpochMs,
+            )
+          val (mixUpWarning, highRisk) = buildMixUpWarning(extracted.activeIngredientKey, extracted.dosageForm, mgPerMl, matched)
+          val note =
+            listOfNotNull(extracted.safetyNoteFa.takeIf { it.isNotBlank() }, res.userNoticeFa)
+              .distinct()
+              .joinToString("\n")
+              .ifBlank { "پیش‌نویس استخراج‌شده باید قبل از ذخیره توسط والد یا داروساز با برچسب واقعی بطری تطبیق داده شود." }
+
           _uiState.value =
             SyrupScannerUiState.Review(
-              previewBitmap = bitmap,
-              extraction = reconciled,
-              parentVerified = false,
-              activeSavedId = null,
-            )
-        } catch (e: TimeoutCancellationException) {
-          Log.e(TAG, "Gemini syrup scan timed out", e)
-          _uiState.value =
-            SyrupScannerUiState.Error(
-              messageFa = "زمان پردازش تصویر برچسب به پایان رسید (بیش از ۶۰ ثانیه). لطفاً با نور بهتر دوباره امتحان کنید.",
-              previewBitmap = bitmap,
-            )
-        } catch (e: QuotaExceededException) {
-          Log.e(TAG, "Gemini AI quota exceeded", e)
-          _uiState.value =
-            SyrupScannerUiState.Error(
-              messageFa = "سهمیه درخواست هوش مصنوعی موقتاً تکمیل شده است؛ می‌توانید غلظت بطری را به‌صورت دستی انتخاب کنید.",
-              previewBitmap = bitmap,
+              SyrupScannerAnalysis(
+                drugNameFa = extracted.drugNameFa.ifBlank { "UNKNOWN" },
+                activeIngredientKey = extracted.activeIngredientKey,
+                dosageForm = extracted.dosageForm,
+                mgAmount = mg,
+                perMlAmount = perMl,
+                mgPerMl = mgPerMl,
+                matchedFormulationId = matched?.id ?: "CUSTOM_UNVERIFIED",
+                confidenceLevel = extracted.confidenceLevel,
+                concentrationDisplayFa = formatConcentration(mg, perMl),
+                safetyNoteFa = note,
+                parentVerified = false,
+                dosePreview = dosePreview,
+                mixUpWarningFa = mixUpWarning,
+                isHighRiskMixUp = highRisk,
+              ),
             )
         } catch (e: CancellationException) {
           throw e
         } catch (e: Exception) {
-          Log.e(TAG, "Syrup label scan failed", e)
-          val detail = e.localizedMessage?.takeIf { it.isNotBlank() } ?: "خطا در خواندن یا تحلیل تصویر برچسب"
           _uiState.value =
-            SyrupScannerUiState.Error(
-              messageFa = "تحلیل تصویر بطری انجام نشد: $detail",
-              previewBitmap = bitmap,
-            )
+            SyrupScannerUiState.Error(e.localizedMessage ?: "خطا در تحلیل تصویر برچسب دارو.")
         }
       }
   }
 
+  fun cancelAnalysis() {
+    activeAnalysisJob?.cancel()
+    activeAnalysisJob = null
+    if (_uiState.value is SyrupScannerUiState.Analyzing) {
+      _uiState.value =
+        SyrupScannerUiState.Error(
+          "تحلیل تصویر لغو شد. می‌توانید دوباره عکس بگیرید یا عدد mg و mL را مستقیماً از روی بطری وارد کنید.",
+        )
+    }
+  }
+
   fun startManualFallback(
     childProfile: ChildProfileDemo?,
-    previewBitmap: Bitmap? = null,
-    birthDateEpochMs: Long? = null,
+    birthDateEpochMs: Long?,
+    keepPreview: Boolean = false,
   ) {
-    scanJob?.cancel()
-    val extraction =
-      SyrupConcentrationMatcher.reconcileEditable(
-        drugNameFa = "شربت استامینوفن ۱۲۰/۵ (ورود دستی والد)",
-        ingredientKey = SyrupIngredientKey.ACETAMINOPHEN,
-        dosageForm = SyrupDosageForm.SYRUP,
-        mgAmount = 120.0,
-        perMlAmount = 5.0,
-        confidence = SyrupScanConfidence.MEDIUM,
-        presetOverride = LiquidFormulationId.ACETAMINOPHEN_SYRUP_120_5,
-        childProfile = childProfile,
-        birthDateEpochMs = birthDateEpochMs,
-      )
+    activeAnalysisJob?.cancel()
+    activeAnalysisJob = null
+    if (!keepPreview) {
+      _capturedPreview.value = null
+    }
     _uiState.value =
       SyrupScannerUiState.Review(
-        previewBitmap = previewBitmap,
-        extraction = extraction,
-        parentVerified = false,
-        activeSavedId = null,
+        SyrupScannerAnalysis(
+          drugNameFa = "",
+          activeIngredientKey = "UNKNOWN",
+          dosageForm = "UNKNOWN",
+          mgAmount = null,
+          perMlAmount = null,
+          mgPerMl = null,
+          matchedFormulationId = "CUSTOM_UNVERIFIED",
+          confidenceLevel = "REQUIRE_REVIEW",
+          concentrationDisplayFa = "نامشخص",
+          safetyNoteFa = "مقادیر نام دارو و غلظت (mg در mL) را مستقیماً از روی بطری وارد و تأیید کنید.",
+          parentVerified = false,
+          dosePreview = computeDosePreview(null, childProfile, birthDateEpochMs),
+          mixUpWarningFa = null,
+          isHighRiskMixUp = false,
+        ),
       )
   }
 
   fun editExtraction(
     drugNameFa: String? = null,
-    ingredientKey: SyrupIngredientKey? = null,
-    dosageForm: SyrupDosageForm? = null,
+    ingredientKey: String? = null,
+    dosageForm: String? = null,
     mgAmount: Double? = null,
     perMlAmount: Double? = null,
     childProfile: ChildProfileDemo? = null,
     birthDateEpochMs: Long? = null,
   ) {
-    val current = _uiState.value as? SyrupScannerUiState.Review ?: return
-    val prev = current.extraction
-    val updated =
-      SyrupConcentrationMatcher.reconcileEditable(
-        drugNameFa = drugNameFa ?: prev.drugNameFa,
-        ingredientKey = ingredientKey ?: prev.ingredientKey,
-        dosageForm = dosageForm ?: prev.dosageForm,
-        mgAmount = mgAmount ?: prev.mgAmount,
-        perMlAmount = perMlAmount ?: prev.perMlAmount,
-        confidence = prev.confidence,
-        aiSafetyNoteFa = prev.safetyNoteFa,
-        presetOverride = null,
-        isPediatricFeverOrAllergyLiquid = true,
-        childProfile = childProfile,
-        birthDateEpochMs = birthDateEpochMs,
-      )
+    val current = (_uiState.value as? SyrupScannerUiState.Review)?.analysis ?: return
+    applyReviewUpdate(
+      current = current,
+      newName = drugNameFa ?: current.drugNameFa,
+      newIng = ingredientKey ?: current.activeIngredientKey,
+      newForm = dosageForm ?: current.dosageForm,
+      newMg = mgAmount ?: current.mgAmount,
+      newPerMl = perMlAmount ?: current.perMlAmount,
+      childProfile = childProfile,
+      birthDateEpochMs = birthDateEpochMs,
+    )
+  }
+
+  fun updateStrength(
+    mgAmount: Double?,
+    perMlAmount: Double?,
+    childProfile: ChildProfileDemo? = null,
+    birthDateEpochMs: Long? = null,
+  ) {
+    val current = (_uiState.value as? SyrupScannerUiState.Review)?.analysis ?: return
+    applyReviewUpdate(
+      current = current,
+      newName = current.drugNameFa,
+      newIng = current.activeIngredientKey,
+      newForm = current.dosageForm,
+      newMg = mgAmount,
+      newPerMl = perMlAmount,
+      childProfile = childProfile,
+      birthDateEpochMs = birthDateEpochMs,
+    )
+  }
+
+  private fun applyReviewUpdate(
+    current: SyrupScannerAnalysis,
+    newName: String,
+    newIng: String,
+    newForm: String,
+    newMg: Double?,
+    newPerMl: Double?,
+    childProfile: ChildProfileDemo?,
+    birthDateEpochMs: Long?,
+  ) {
+    val newMgPerMl = verifiedLabelRatio(newMg, newPerMl)
+    val matched = matchCalibratedFormulation(newIng, newForm, newMgPerMl)
+    val (mixUpWarning, highRisk) = buildMixUpWarning(newIng, newForm, newMgPerMl, matched)
     _uiState.value =
-      current.copy(
-        extraction = updated,
-        parentVerified = false,
+      SyrupScannerUiState.Review(
+        current.copy(
+          drugNameFa = newName,
+          activeIngredientKey = newIng,
+          dosageForm = newForm,
+          mgAmount = newMg,
+          perMlAmount = newPerMl,
+          mgPerMl = newMgPerMl,
+          matchedFormulationId = matched?.id ?: "CUSTOM_UNVERIFIED",
+          concentrationDisplayFa = formatConcentration(newMg, newPerMl),
+          parentVerified = false,
+          dosePreview = computeDosePreview(matched, childProfile, birthDateEpochMs),
+          mixUpWarningFa = mixUpWarning,
+          isHighRiskMixUp = highRisk,
+        ),
       )
   }
 
   fun selectCalibratedPreset(
-    formulation: LiquidFormulationId,
+    preset: LiquidFormulationId,
     childProfile: ChildProfileDemo?,
-    birthDateEpochMs: Long? = null,
+    birthDateEpochMs: Long?,
   ) {
-    val current = _uiState.value as? SyrupScannerUiState.Review
-    val (ingredient, form) =
-      when (formulation) {
-        LiquidFormulationId.ACETAMINOPHEN_DROPS_100 -> SyrupIngredientKey.ACETAMINOPHEN to SyrupDosageForm.DROPS
-        LiquidFormulationId.ACETAMINOPHEN_SYRUP_120_5 -> SyrupIngredientKey.ACETAMINOPHEN to SyrupDosageForm.SYRUP
-        LiquidFormulationId.ACETAMINOPHEN_SYRUP_160_5 -> SyrupIngredientKey.ACETAMINOPHEN to SyrupDosageForm.SUSPENSION
-        LiquidFormulationId.IBUPROFEN_SYRUP_100_5 -> SyrupIngredientKey.IBUPROFEN to SyrupDosageForm.SUSPENSION
-        LiquidFormulationId.CETIRIZINE_SYRUP_5_5 -> SyrupIngredientKey.CETIRIZINE to SyrupDosageForm.SYRUP
+    activeAnalysisJob?.cancel()
+    activeAnalysisJob = null
+    val form =
+      when (preset) {
+        LiquidFormulationId.ACETAMINOPHEN_DROPS_100 -> "DROPS"
+        LiquidFormulationId.IBUPROFEN_SYRUP_100_5,
+        LiquidFormulationId.ACETAMINOPHEN_SYRUP_160_5 -> "SUSPENSION"
+        else -> "SYRUP"
       }
-    val updated =
-      SyrupConcentrationMatcher.reconcileEditable(
-        drugNameFa = formulation.titleFa,
-        ingredientKey = ingredient,
-        dosageForm = form,
-        mgAmount = SyrupConcentrationMatcher.defaultNumeratorMg(formulation),
-        perMlAmount = SyrupConcentrationMatcher.defaultDenominatorMl(formulation),
-        confidence = SyrupScanConfidence.HIGH,
-        aiSafetyNoteFa = formulation.safetyTipFa,
-        presetOverride = formulation,
-        isPediatricFeverOrAllergyLiquid = true,
-        childProfile = childProfile,
-        birthDateEpochMs = birthDateEpochMs,
-      )
+    val (mixUpWarning, highRisk) = buildMixUpWarning(preset.ingredientKey, form, preset.mgPerMl.toDouble(), preset)
     _uiState.value =
       SyrupScannerUiState.Review(
-        previewBitmap = current?.previewBitmap,
-        extraction = updated,
-        parentVerified = false,
-        activeSavedId = current?.activeSavedId,
+        SyrupScannerAnalysis(
+          drugNameFa = preset.titleFa,
+          activeIngredientKey = preset.ingredientKey,
+          dosageForm = form,
+          mgAmount = preset.mgAmount,
+          perMlAmount = preset.perMlAmount,
+          mgPerMl = preset.mgPerMl.toDouble(),
+          matchedFormulationId = preset.id,
+          confidenceLevel = "HIGH",
+          concentrationDisplayFa = preset.shortTagFa,
+          safetyNoteFa = "فرآورده استاندارد انتخاب شد؛ پیش از مصرف برچسب بطری واقعی کودک را تطبیق دهید.",
+          parentVerified = false,
+          dosePreview = computeDosePreview(preset, childProfile, birthDateEpochMs),
+          mixUpWarningFa = mixUpWarning,
+          isHighRiskMixUp = highRisk,
+        ),
       )
   }
 
   fun setParentVerified(verified: Boolean) {
-    val current = _uiState.value as? SyrupScannerUiState.Review ?: return
-    _uiState.value = current.copy(parentVerified = verified)
+    val current = (_uiState.value as? SyrupScannerUiState.Review)?.analysis ?: return
+    _uiState.value = SyrupScannerUiState.Review(current.copy(parentVerified = verified))
   }
 
-  fun refreshChildContext(childProfile: ChildProfileDemo?, birthDateEpochMs: Long? = null) {
-    val current = _uiState.value as? SyrupScannerUiState.Review ?: return
-    val prev = current.extraction
-    val refreshed =
-      SyrupConcentrationMatcher.reconcileEditable(
-        drugNameFa = prev.drugNameFa,
-        ingredientKey = prev.ingredientKey,
-        dosageForm = prev.dosageForm,
-        mgAmount = prev.mgAmount,
-        perMlAmount = prev.perMlAmount,
-        confidence = prev.confidence,
-        aiSafetyNoteFa = prev.safetyNoteFa,
-        presetOverride = prev.matchedFormulation,
-        isPediatricFeverOrAllergyLiquid = prev.matchedFormulation != null,
-        childProfile = childProfile,
-        birthDateEpochMs = birthDateEpochMs,
-      )
-    _uiState.value = current.copy(extraction = refreshed)
-  }
-
-  fun loadSavedScan(scan: SavedSyrupScan, childProfile: ChildProfileDemo?, birthDateEpochMs: Long? = null) {
-    scanJob?.cancel()
-    val ingredient =
-      SyrupIngredientKey.entries.firstOrNull { it.name == scan.activeIngredientKey } ?: SyrupIngredientKey.UNKNOWN
-    val form = SyrupDosageForm.entries.firstOrNull { it.name == scan.dosageForm } ?: SyrupDosageForm.UNKNOWN
-    val conf = SyrupScanConfidence.entries.firstOrNull { it.name == scan.confidenceLevel } ?: SyrupScanConfidence.MEDIUM
-    val preset = LiquidFormulationId.entries.firstOrNull { it.id == scan.matchedFormulationId }
-
-    val reconciled =
-      SyrupConcentrationMatcher.reconcileEditable(
-        drugNameFa = scan.drugNameFa,
-        ingredientKey = ingredient,
-        dosageForm = form,
-        mgAmount = scan.mgAmount,
-        perMlAmount = scan.perMlAmount,
-        confidence = conf,
-        aiSafetyNoteFa = scan.safetyNoteFa,
-        presetOverride = preset,
-        isPediatricFeverOrAllergyLiquid = preset != null,
-        childProfile = childProfile,
-        birthDateEpochMs = birthDateEpochMs,
-      )
+  fun refreshChildContext(
+    childProfile: ChildProfileDemo?,
+    birthDateEpochMs: Long?,
+  ) {
+    val current = (_uiState.value as? SyrupScannerUiState.Review)?.analysis ?: return
+    val matched = LiquidFormulationId.entries.firstOrNull { it.id == current.matchedFormulationId }
     _uiState.value =
       SyrupScannerUiState.Review(
-        previewBitmap = null,
-        extraction = reconciled,
-        parentVerified = true,
-        activeSavedId = scan.id,
+        current.copy(parentVerified = false, dosePreview = computeDosePreview(matched, childProfile, birthDateEpochMs)),
       )
   }
 
   fun buildConfirmedSavedScan(): SavedSyrupScan? {
-    val current = _uiState.value as? SyrupScannerUiState.Review ?: return null
-    if (!current.parentVerified) return null
-    val ext = current.extraction
-    val now = System.currentTimeMillis()
-    val id = current.activeSavedId?.takeIf { it.isNotBlank() } ?: "scan_$now"
+    val current = (_uiState.value as? SyrupScannerUiState.Review)?.analysis ?: return null
+    val mg = current.mgAmount ?: return null
+    val perMl = current.perMlAmount ?: return null
+    val mgPerMl = current.mgPerMl ?: return null
+    if (!current.parentVerified || verifiedLabelRatio(mg, perMl, mgPerMl) == null) return null
+    val cleanConfidence =
+      if (current.confidenceLevel in setOf("HIGH", "MEDIUM", "LOW")) current.confidenceLevel else "LOW"
     return SavedSyrupScan(
-      id = id,
-      drugNameFa = ext.drugNameFa,
-      activeIngredientKey = ext.ingredientKey.name,
-      dosageForm = ext.dosageForm.name,
-      mgAmount = ext.mgAmount,
-      perMlAmount = ext.perMlAmount,
-      mgPerMl = ext.mgPerMl,
-      matchedFormulationId = ext.matchedFormulationIdRaw,
-      confidenceLevel = ext.confidence.name,
-      concentrationDisplayFa = ext.concentrationDisplayFa,
-      safetyNoteFa = ext.safetyNoteFa,
+      id = "scan_${UUID.randomUUID().toString().take(8)}",
+      drugNameFa = current.drugNameFa.ifBlank { "داروی مایع بررسی‌شده" },
+      activeIngredientKey = current.activeIngredientKey,
+      dosageForm = current.dosageForm,
+      mgAmount = mg,
+      perMlAmount = perMl,
+      mgPerMl = mgPerMl,
+      matchedFormulationId = current.matchedFormulationId,
+      confidenceLevel = cleanConfidence,
+      concentrationDisplayFa = current.concentrationDisplayFa,
+      safetyNoteFa = current.safetyNoteFa,
       confirmedByParent = true,
-      createdAtMs = now,
-      updatedAtMs = now,
-      isSyncedCloud = false,
     )
   }
 
-  companion object {
-    fun provideFactory(engine: SyrupScannerAiEngine = FirebaseSyrupScannerAiEngine()): ViewModelProvider.Factory =
-      viewModelFactory {
-        initializer { ManoSyrupScannerViewModel(engine) }
+  fun loadSavedScan(
+    scan: SavedSyrupScan,
+    childProfile: ChildProfileDemo?,
+    birthDateEpochMs: Long?,
+  ) {
+    activeAnalysisJob?.cancel()
+    activeAnalysisJob = null
+    _capturedPreview.value = null
+    val ratio = verifiedLabelRatio(scan.mgAmount, scan.perMlAmount, scan.mgPerMl)
+    val matched = matchCalibratedFormulation(scan.activeIngredientKey, scan.dosageForm, ratio)
+    val (mixUpWarning, highRisk) = buildMixUpWarning(scan.activeIngredientKey, scan.dosageForm, ratio, matched)
+    _uiState.value =
+      SyrupScannerUiState.Review(
+        SyrupScannerAnalysis(
+          drugNameFa = scan.drugNameFa,
+          activeIngredientKey = scan.activeIngredientKey,
+          dosageForm = scan.dosageForm,
+          mgAmount = scan.mgAmount,
+          perMlAmount = scan.perMlAmount,
+          mgPerMl = ratio,
+          matchedFormulationId = matched?.id ?: "CUSTOM_UNVERIFIED",
+          confidenceLevel = scan.confidenceLevel,
+          concentrationDisplayFa = formatConcentration(scan.mgAmount, scan.perMlAmount),
+          safetyNoteFa = scan.safetyNoteFa,
+          parentVerified = false,
+          dosePreview = computeDosePreview(matched, childProfile, birthDateEpochMs),
+          mixUpWarningFa = mixUpWarning,
+          isHighRiskMixUp = highRisk,
+        ),
+      )
+  }
+
+  fun reset() {
+    activeAnalysisJob?.cancel()
+    activeAnalysisJob = null
+    _capturedPreview.value = null
+    _uiState.value = SyrupScannerUiState.Idle
+  }
+
+  private fun formatConcentration(mg: Double?, perMl: Double?): String =
+    if (mg != null && perMl != null && verifiedLabelRatio(mg, perMl) != null) {
+      "${java.math.BigDecimal.valueOf(mg).stripTrailingZeros().toPlainString()} mg / ${java.math.BigDecimal.valueOf(perMl).stripTrailingZeros().toPlainString()} mL"
+    } else {
+      "نامشخص"
+    }
+
+  private fun buildMixUpWarning(
+    ingredientKey: String,
+    dosageForm: String,
+    mgPerMl: Double?,
+    matched: LiquidFormulationId?,
+  ): Pair<String?, Boolean> {
+    if (ingredientKey == "ACETAMINOPHEN" && (dosageForm == "DROPS" || matched == LiquidFormulationId.ACETAMINOPHEN_DROPS_100 || (mgPerMl != null && mgPerMl >= 80.0))) {
+      return "هشدار تفاوت غلظت قطره و شربت استامینوفن: حجم مصرف یک فرآورده را به فرآورده دیگر تعمیم ندهید. غلظت دقیق و وسیله اندازه‌گیری همان محصول را با داروساز بررسی کنید." to true
+    }
+    if (ingredientKey == "ACETAMINOPHEN" && matched == LiquidFormulationId.ACETAMINOPHEN_SYRUP_160_5) {
+      return "غلظت فرآورده‌های استامینوفن ممکن است متفاوت باشد؛ عدد و واحد روی بسته را بررسی کنید و حجم مصرف فرآورده‌ای دیگر را به آن تعمیم ندهید." to true
+    }
+    if (ingredientKey == "IBUPROFEN") {
+      return "ایبوپروفن در نوزادان زیر ۶ ماه یا در صورت کم‌آبی شدید مجاز نیست و باید با نظر پزشک/داروساز بررسی شود." to true
+    }
+    if (mgPerMl != null && matched == null) {
+      return "این غلظت با جدول فرمولاسیون‌های استاندارد تطبیق قطعی ندارد؛ پیش از هر مصرف برچسب را با داروساز چک کنید." to false
+    }
+    return null to false
+  }
+
+  // Require finite positive numerator and denominator; a separately read ratio must agree.
+  private fun verifiedLabelRatio(mg: Double?, ml: Double?, reported: Double? = null): Double? {
+    if (mg == null || ml == null || !mg.isFinite() || !ml.isFinite() || mg <= 0.0 || mg > 2000.0 || ml <= 0.0 || ml > 100.0) return null
+    val ratio = mg / ml
+    if (!ratio.isFinite() || ratio <= 0.0) return null
+    if (reported != null && (!reported.isFinite() || reported <= 0.0 || abs(reported - ratio) > 1e-9)) return null
+    return ratio
+  }
+
+  private fun matchCalibratedFormulation(
+    ingredientKey: String,
+    dosageForm: String,
+    mgPerMl: Double?,
+  ): LiquidFormulationId? {
+    if (mgPerMl == null || !mgPerMl.isFinite() || mgPerMl <= 0.0) return null
+    return LiquidFormulationId.entries.firstOrNull { f ->
+      val matchingForm = when (f) {
+        LiquidFormulationId.ACETAMINOPHEN_DROPS_100 -> dosageForm == "DROPS"
+        LiquidFormulationId.CETIRIZINE_SYRUP_5_5 -> dosageForm == "SYRUP"
+        else -> dosageForm == "SYRUP" || dosageForm == "SUSPENSION"
       }
+      f.ingredientKey == ingredientKey && matchingForm &&
+        abs(f.mgPerMl.toDouble() - mgPerMl) <= 1e-9
+    }
+  }
+
+  private fun computeDosePreview(
+    formulation: LiquidFormulationId?,
+    childProfile: ChildProfileDemo?,
+    birthDateEpochMs: Long?,
+  ): ClinicalDoseCalculationResult? {
+    if (formulation == null || childProfile == null) return null
+    val weightKg = ClinicalNumberInput.decimal(childProfile.weightKgText)?.toFloat() ?: return null
+    val ageMonths = LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(childProfile, birthDateEpochMs)
+    if (weightKg <= 0f) return null
+    return LiquidDoseVisualizerEngine.evaluate(
+      formulation = formulation,
+      ageMonths = ageMonths,
+      weightKg = weightKg,
+    )
   }
 }

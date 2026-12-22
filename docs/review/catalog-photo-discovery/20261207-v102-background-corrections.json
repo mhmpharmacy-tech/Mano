@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "stage": "V102",
+  "archive": "MANO-V102-corrected-packshots.zip",
+  "sha256": "1e7a054d372c7c8ad28a27455c2c9d6f4331fc0740100ea6001808b6475e638b",
+  "sourceArchive": "MANO-V56-unified-review.zip",
+  "sourceArchiveSha256": "7d752129366ed343cb0727a102d3bfd8b220a24d38a754b9502a4b9eef53b675",
+  "entries": [
+    {
+      "productKey": "family:rinosaltin-sina",
+      "sha256": "6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904",
+      "originalSha256": "97dc630dc839a94e9de8a2ad5ff24da30f85ab07d5fafc6efed23dff11fd903e",
+      "source": "https://darunet.com/drugs/قطره-بینی-رینوسالتین-سینادارو-20-میلی-لی/"
+    },
+    {
+      "productKey": "family:ketoconazole-daroupakhsh-cream-30",
+      "sha256": "78563940e97e238404a8aa2a93aa68408bcb5eaea61732ed93237efa95faf984",
+      "originalSha256": "ef5fa04baffb4ecd96c82f61fcb292c68ab359e2398153bbc42a2949bb0fb32c",
+      "source": "https://dppharma.com/products/detail/ketoconazole-cream2-/"
+    }
+  ],
+  "processingMethod": "background_isolation_only",
+  "notes": "Manual contour masking on archived source files; exact opaque interior pixels retained; originals kept in private archive; no label generation or watermark removal. Both processed files visually accepted for private review only.",
+  "clinicalApproved": 0,
+  "productionApproved": 0,
+  "archiveBytesTransferredToRepository": false
+}

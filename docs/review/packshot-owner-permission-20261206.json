@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-06",
+  "catalogBase": "51bbfe1ce6f246c432a1b55fd2b6a098c3811298",
+  "permission": {
+    "status": "owner_attested",
+    "statement": "مجوز داره",
+    "scope": "Reuse of the recovered product packaging images for MANO Kid, including the review-source library. Owner attestation; underlying rights documentation not independently inspected."
+  },
+  "publication": {
+    "photoApproved": false,
+    "labelVerified": false,
+    "clinicalApproved": false,
+    "runtimeImported": false,
+    "publicDeployment": false
+  },
+  "archiveIds": [
+    15845813965,
+    15851304403,
+    15862282213,
+    15918590709,
+    15922585445
+  ],
+  "initialPreservation": [
+    {
+      "productKey": "family:bsk-liposofer-forte-30",
+      "artifactId": 15845813965,
+      "originalMember": "liposofer-forte.png",
+      "sha256": "2602312ec6cffc82a27481f45dfdf4cc4667c0eab40803413ac9695479572ad2",
+      "crop": null,
+      "remaining": "Reported manufacturer and authorization holder absent."
+    },
+    {
+      "productKey": "family:chymublock-kimazi-5",
+      "artifactId": 15845813965,
+      "originalMember": "chymublock-5-10-shared-source.png",
+      "sha256": "2b1264c0d4913eb8475f156630215cdf32aec1fab54d950ea1ba2e45cc118542",
+      "crop": [
+        375,
+        225,
+        610,
+        420
+      ],
+      "remaining": "Current exact package count not verified; historical manufacturer record only."
+    },
+    {
+      "productKey": "family:chymublock-kimazi-10",
+      "artifactId": 15845813965,
+      "originalMember": "chymublock-5-10-shared-source.png",
+      "sha256": "2b1264c0d4913eb8475f156630215cdf32aec1fab54d950ea1ba2e45cc118542",
+      "crop": [
+        8,
+        205,
+        375,
+        448
+      ],
+      "remaining": "Current manufacturer, holder and package count not verified."
+    },
+    {
+      "productKey": "family:vivakids-multivitamin-drops-30",
+      "artifactId": 15851304403,
+      "originalMember": "vivakids-multivitamin-drops-30.webp",
+      "sha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
+      "crop": null,
+      "remaining": "Quantitative formula and manufacturer not established."
+    }
+  ],
+  "policy": "No rights attestation is a clinical or identity verification. Preserve four reference candidates outside the runtime asset namespace. Never share Chymublock crops across strengths. Do not copy remaining conflict-bearing images into the runtime library."
+}

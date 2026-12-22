@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_source_candidates",
+  "baselineArchive": "MANO-262-triaged-v12-review.zip",
+  "baselineSha256": "97bcf17d522f6054190ef201299b3e89053c67dc1dfbf1e316c85a491f56a708",
+  "sourceVisualReview": "Three official Nestle Iran pack renders inspected: AR 370 g, PreNAN 400 g, Comfort 400 g. Bytes not acquired locally due to DNS. Similac and Irox pages identified only. Cerelac 8-month official page has a promotional group image, excluded from packshot acquisition.",
+  "rows": [
+    {
+      "productKey": "family:nan-ar-iran-370",
+      "scope": "NAN Expertpro AR Iranian front, 370 g visible",
+      "pages": [
+        "https://www.nestle.ir/fa/brands/nan-ar"
+      ],
+      "directImage": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-AR.png",
+      "sourceVisualReviewed": true,
+      "identityCheck": "Actual file bytes, exact variant and size, independent label and reuse review required. Do not import to runtime; no clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false,
+      "acquisitionDisposition": "not_acquired"
+    },
+    {
+      "productKey": "family:pre-nan-400",
+      "scope": "PreNAN Iranian front, 400 g visible",
+      "pages": [
+        "https://www.nestle.ir/fa/brands/pre-nan"
+      ],
+      "directImage": "https://www.nestle.ir/sites/g/files/pydnoa236/files/pre-nan.png",
+      "sourceVisualReviewed": true,
+      "identityCheck": "Actual file bytes, exact variant and size, independent label and reuse review required. Do not import to runtime; no clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false,
+      "acquisitionDisposition": "not_acquired"
+    },
+    {
+      "productKey": "family:nan-comfort",
+      "scope": "NAN Expertpro Comfort Iranian front, 400 g visible; check variant against exact canonical identity",
+      "pages": [
+        "https://www.nestle.ir/fa/brands/nan-comfort"
+      ],
+      "directImage": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-comfort.png",
+      "sourceVisualReviewed": true,
+      "identityCheck": "Actual file bytes, exact variant and size, independent label and reuse review required. Do not import to runtime; no clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false,
+      "acquisitionDisposition": "not_acquired"
+    },
+    {
+      "productKey": "family:similac-total-comfort-1-400",
+      "scope": "Similac Total Comfort stage 1, 400 g; Iranian market pack",
+      "pages": [
+        "https://payadaroo.com/product/سیمیلاک-توتال-کامفورت-1/"
+      ],
+      "sourceVisualReviewed": false,
+      "identityCheck": "Actual file bytes, exact variant and size, independent label and reuse review required. Do not import to runtime; no clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true,
+      "acquisitionDisposition": "rejected_weight_conflict_and_watermark"
+    },
+    {
+      "productKey": "family:similac-total-comfort-2-400",
+      "scope": "Similac Total Comfort stage 2, 400 g; Iranian market pack",
+      "pages": [
+        "https://payadaroo.com/product/سیمیلاک-توتال-کامفورت-2/"
+      ],
+      "sourceVisualReviewed": false,
+      "identityCheck": "Actual file bytes, exact variant and size, independent label and reuse review required. Do not import to runtime; no clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true,
+      "acquisitionDisposition": "rejected_weight_conflict_and_watermark"
+    },
+    {
+      "productKey": "base:irox-sweet-sleep-shampoo",
+      "scope": "Irox Sweet Sleep head/body shampoo; confirm product identity and 200 g before accepting",
+      "pages": [
+        "https://iroxcare.com/product/شامپو-سر-و-بدن-بچه-سوییت-اسلیپ-ایروکس/"
+      ],
+      "sourceVisualReviewed": false,
+      "identityCheck": "Actual file bytes, exact variant and size, independent label and reuse review required. Do not import to runtime; no clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false,
+      "acquisitionDisposition": "not_acquired"
+    }
+  ],
+  "completedAcquisition": {
+    "runId": 47712635507,
+    "artifactId": 16014182453,
+    "attempted": 6,
+    "acquired": 2,
+    "addedToLibrary": 0,
+    "baselineUnchanged": true,
+    "excluded": [
+      {
+        "productKey": "family:similac-total-comfort-1-400",
+        "originalSha256": "f236d31787dde8ed7f016e4f044ba2c02659adb1f0902f6c50b3ef6ae9b80584",
+        "observedNetWeightGrams": 360,
+        "expectedNetWeightGrams": 400,
+        "reason": "visible retailer watermark and exact net-weight mismatch",
+        "corroboratingDistributorCatalog": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=3",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "productKey": "family:similac-total-comfort-2-400",
+        "originalSha256": "2028e4dd1544c2d7b183f970b464f86976976623f9fdf4912459c6ce862622fc",
+        "observedNetWeightGrams": 360,
+        "expectedNetWeightGrams": 400,
+        "reason": "visible retailer watermark and exact net-weight mismatch",
+        "corroboratingDistributorCatalog": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=4",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      }
+    ],
+    "failures": [
+      {
+        "productKey": "family:nan-ar-iran-370",
+        "httpStatus": 403
+      },
+      {
+        "productKey": "family:pre-nan-400",
+        "httpStatus": 403
+      },
+      {
+        "productKey": "family:nan-comfort",
+        "httpStatus": 403
+      },
+      {
+        "productKey": "base:irox-sweet-sleep-shampoo",
+        "httpStatus": 404
+      }
+    ],
+    "limitations": "The distributor catalog confirms 360g packs, not the absence of all 400g variants. Preserve existing IDs pending exact variant reconciliation. No new approved photos."
+  }
+}

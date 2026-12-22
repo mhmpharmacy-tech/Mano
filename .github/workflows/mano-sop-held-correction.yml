@@ -1,0 +1,101 @@
+name: MANO SOP held packshot correction
+on:
+  push:
+    branches: [fix/mano-sop-1600-display-20261216]
+    paths: ['.github/workflows/mano-sop-held-correction.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  correct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0 numpy==2.2.6 opencv-python-headless==4.12.0.88
+      - name: Correct held backgrounds with source-pinned manually outlined product masks
+        run: |
+          python - <<'PY'
+          import hashlib, json, math, os
+          from pathlib import Path
+          import cv2, numpy as np
+          from PIL import Image, ImageChops, ImageDraw
+          cv2.setNumThreads(1)
+          cv2.setRNGSeed(20261216)
+          masks=json.loads('{"0c769e0744ee":[[[43,37],[65,35],[66,104],[73,113],[75,160],[41,160]],[[64,21],[113,19],[135,24],[135,157],[73,160],[65,153]]],"0e1adb64fa1b":[[[63,18],[119,16],[127,20],[127,143],[91,160],[64,146]]],"72eed0dcf9a2":[[[43,20],[125,18],[136,23],[136,153],[101,165],[43,160]]],"b69e44266227":[[[17,17],[98,17],[98,165],[17,165]],[[111,28],[156,28],[158,62],[166,77],[166,159],[109,164],[105,154],[105,79],[112,62]]],"c3a888f48865":[[[48,67],[64,65],[70,70],[76,122],[66,134],[51,133],[47,126]],[[72,64],[125,55],[128,126],[112,134],[73,130]]],"c65950b7b5ce":[[[42,19],[99,19],[99,159],[42,159]],[[112,33],[138,33],[141,59],[144,72],[153,89],[153,156],[113,162],[100,156],[99,91],[109,71]]],"a6b41bdb9f5e":[[[32,17],[101,17],[105,155],[82,166],[32,161]],[[112,51],[141,51],[144,79],[150,89],[151,161],[107,164],[102,157],[102,89],[111,77]]],"0881c4515bf2":[[[76,20],[130,18],[145,25],[145,158],[78,159]],[[45,39],[76,39],[77,59],[84,74],[85,155],[76,162],[39,162],[36,152],[36,76],[44,58]]],"088da745a68a":[[[31,22],[106,22],[123,18],[149,23],[149,151],[118,163],[31,159]]],"0b19d5acb40b":[[[17,17],[98,17],[98,165],[17,165]],[[111,29],[157,29],[157,64],[165,79],[165,160],[109,164],[105,154],[105,79],[111,64]]],"0be10882de4d":[[[75,18],[130,17],[163,29],[163,154],[143,163],[75,153]],[[27,29],[59,29],[61,65],[69,77],[73,94],[72,158],[19,163],[17,154],[17,92],[22,79],[27,65]]],"16920e942294":[[[74,18],[150,18],[163,22],[163,159],[76,164]],[[38,29],[77,29],[78,63],[87,78],[87,157],[28,162],[23,155],[23,79],[37,63]]],"246f78af592e":[[[78,18],[128,18],[148,26],[148,154],[86,161],[75,149]],[[46,37],[76,37],[79,61],[87,80],[87,153],[75,163],[34,163],[29,154],[28,82],[36,68],[45,61]]],"256d3f0e3543":[[[17,17],[98,17],[98,165],[17,165]],[[110,31],[155,31],[158,65],[166,80],[166,160],[110,164],[104,155],[104,80],[110,65]]],"393dec694b54":[[[56,17],[110,17],[113,38],[120,49],[123,61],[124,153],[115,162],[57,162],[46,154],[46,62],[49,50],[55,38]]],"40cb40e87270":[[[26,20],[87,17],[113,22],[113,151],[80,164],[26,160]],[[111,28],[146,28],[147,53],[155,72],[162,91],[162,154],[153,163],[101,163],[92,154],[91,90],[98,72],[110,53]]],"4a4f846df647":[[[65,20],[103,19],[119,24],[119,160],[64,160]]],"56561cf33e70":[[[43,18],[91,18],[105,23],[105,133],[76,143],[43,132]],[[105,37],[133,37],[135,63],[143,80],[145,148],[135,159],[98,159],[92,149],[92,84],[102,63]]],"61f8546611f5":[[[70,20],[130,17],[149,22],[149,154],[121,162],[70,155]],[[38,34],[72,34],[74,60],[83,76],[83,153],[72,162],[35,162],[29,154],[29,76],[36,60]]],"72231eed3abe":[[[49,23],[111,17],[123,23],[123,155],[104,163],[49,160]]],"95d46fc004f9":[[[82,20],[134,18],[150,25],[150,154],[80,160]],[[44,24],[72,24],[75,53],[84,68],[87,153],[78,161],[36,161],[32,153],[32,71],[42,53]]],"986a46de242e":[[[17,17],[98,17],[98,165],[17,165]],[[111,30],[157,30],[158,64],[166,78],[166,159],[109,165],[105,155],[105,79],[111,64]]],"a4d726da2492":[[[74,25],[150,25],[154,32],[154,153],[75,153]],[[38,40],[56,40],[58,59],[66,72],[67,145],[58,153],[35,153],[26,146],[26,73],[35,60]]],"b3d53b22cd3b":[[[69,19],[109,19],[120,22],[120,161],[69,162]]],"b787c3b1a3cb":[[[74,18],[122,16],[138,23],[138,154],[74,161]],[[39,35],[65,35],[67,60],[76,74],[76,154],[66,162],[32,162],[26,153],[26,76],[37,60]]],"c726f3991c17":[[[51,17],[111,16],[116,21],[116,161],[51,164]]],"d2c72c67d831":[[[60,23],[82,25],[112,23],[110,34],[94,50],[93,60],[102,75],[113,94],[113,124],[107,146],[96,156],[75,156],[64,145],[58,125],[58,95],[66,74],[77,60],[77,51],[62,37]]],"e57f617015f8":[[[49,44],[99,44],[101,139],[48,143]],[[111,46],[127,46],[128,64],[135,78],[135,140],[111,146],[104,140],[104,80],[111,64]]],"f8fc45930b80":[[[60,46],[121,46],[123,52],[123,123],[117,128],[65,128],[60,123]]]}')
+          data=Path('src/data/catalog-review/normalized-display-photos.json')
+          manifest=json.loads(data.read_text())
+          held=[r for r in manifest['entries'] if not r['displayAllowed']]
+          assert len(held)==len(masks)==29, 'held set changed; review annotations again'
+          out=Path(os.environ['RUNNER_TEMP'])/'mano-held-corrections'
+          out.mkdir()
+          rows=[]
+          pairs=[]
+          def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          for r in held:
+              sha=r['sourceSha256']
+              assert sha[:12] in masks
+              original=Path('public')/r['sourcePath'].lstrip('/')
+              src=Path('public')/r['displayPath'].lstrip('/')
+              assert digest(original)==sha and digest(src)==r['displaySha256']
+              with Image.open(src) as im:
+                  image=im.convert('RGB')
+              assert image.size==(1600,1600)
+              # Annotations are in the exact 180x180 contact-sheet coordinate system.
+              # Lock the interior of each pack as foreground, segment only the edge band.
+              poly=np.zeros((1600,1600),np.uint8)
+              for points in masks[sha[:12]]:
+                  p=np.rint(np.array(points)*1600/180).astype(np.int32)
+                  cv2.fillPoly(poly,[p],255)
+              inner=cv2.erode(poly,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(45,45)))
+              outer=cv2.dilate(poly,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(45,45)))
+              gc=np.full(poly.shape,cv2.GC_BGD,np.uint8)
+              gc[outer>0]=cv2.GC_PR_BGD
+              gc[poly>0]=cv2.GC_PR_FGD
+              gc[inner>0]=cv2.GC_FGD
+              a=np.array(image)
+              cv2.grabCut(a,gc,None,np.zeros((1,65),np.float64),np.zeros((1,65),np.float64),3,cv2.GC_INIT_WITH_MASK)
+              fg=np.where((gc==cv2.GC_FGD)|(gc==cv2.GC_PR_FGD),255,0).astype(np.uint8)
+              # Fill enclosed holes, preserving white package printing and labels.
+              contours,_=cv2.findContours(fg,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+              fg[:]=0
+              for c in contours:
+                  if cv2.contourArea(c)>1500: cv2.drawContours(fg,[c],-1,255,-1)
+              assert np.count_nonzero(fg)>10000, sha
+              isolated=Image.composite(image,Image.new('RGB',image.size,'white'),Image.fromarray(fg))
+              box=ImageChops.difference(isolated,Image.new('RGB',isolated.size,'white')).getbbox()
+              assert box, sha
+              crop=isolated.crop(box)
+              scale=1312/max(crop.size)
+              w,h=(max(1,round(x*scale)) for x in crop.size)
+              canvas=Image.new('RGB',(1600,1600),'white')
+              canvas.paste(crop.resize((w,h),Image.Resampling.LANCZOS),((1600-w)//2,(1600-h)//2))
+              dst=out/(sha+'.webp')
+              canvas.save(dst,'WEBP',lossless=True,method=3)
+              with Image.open(dst) as check:
+                  assert check.format=='WEBP' and check.size==(1600,1600) and check.mode=='RGB'
+                  bb=ImageChops.difference(check,Image.new('RGB',check.size,'white')).getbbox()
+                  assert bb and bb[0]>=144 and bb[1]>=144 and bb[2]<=1456 and bb[3]<=1456
+              assert digest(original)==sha and digest(src)==r['displaySha256']
+              rows.append({'productKeys':r['productKeys'],'sourcePath':r['sourcePath'],'sourceSha256':sha,'previousDisplaySha256':r['displaySha256'],'candidateSha256':digest(dst),'file':dst.name,'method':'manually_outlined_source_pinned_edge_segmentation','status':'candidate_visual_review_required','displayAllowed':False,'clinicalApprovalGranted':False})
+              image.thumbnail((190,190)); canvas.thumbnail((190,190))
+              pairs.append((image,canvas,sha[:12]))
+          (out/'manifest.json').write_text(json.dumps({'scope':'29 held display derivatives only; no publication or identity change','entries':rows},indent=2))
+          for start in range(0,len(pairs),10):
+              part=pairs[start:start+10]
+              sheet=Image.new('RGB',(840,math.ceil(len(part)/2)*220),'white')
+              draw=ImageDraw.Draw(sheet)
+              for j,(before,after,key) in enumerate(part):
+                  x=(j%2)*420;y=(j//2)*220
+                  sheet.paste(before,(x,y));sheet.paste(after,(x+200,y));draw.text((x+5,y+192),key+'  BEFORE / AFTER',fill='black')
+              sheet.save(out/f'comparison-{start//10+1}.jpg',quality=95)
+          print(json.dumps({'corrected_candidates':len(rows),'publish_approved':0,'originals_changed':0}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mano-held-29-corrections
+          path: ${{ runner.temp }}/mano-held-corrections
+          if-no-files-found: error

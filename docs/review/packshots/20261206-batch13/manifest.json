@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "launch_press_review_only",
+  "entries": [
+    {
+      "productKey": "family:nan-althera",
+      "file": "althera-iran-launch-400.jpg",
+      "sourceImageUrl": "https://behdasht.news/images/news/287752/thumbs/287752.jpg",
+      "artifactId": 15979594546,
+      "archiveSha256": "21d0df306926497a27639e488b287ad113e56c507f6e7074c814d9088fbcc3fa",
+      "sha256": "cbfabebe625c3f8be393b0890619299df42c5816469045c9a00ae2755a5f9c2b",
+      "bytes": 46819,
+      "width": 1280,
+      "height": 720,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "currentPackVerified": false,
+      "limitation": "Iran launch press image; exact current package, quantitative composition and rights not independently confirmed."
+    }
+  ]
+}

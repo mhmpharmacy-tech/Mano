@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "scope": "package_identification_only",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "items": [
+    {
+      "key": "pack:shelf-peponen-zardband-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "پپونن",
+      "nameEn": "Peponen",
+      "brand": "زردبند",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "روغن دانه کدو طبی",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/zardband-peponen-pumpkin-seed-oil-herbal-oral-drop-30-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-peponen-zardband-30.webp",
+        "sha256": "703a949e38a1dd2c63e96e0b9a962fc4053f745209b14a7e6b050a87ab83db5c",
+        "originalSha256": "e08eb9a3830c97ec33560634686803e6ac3c7fa12fa903286b31e67f835282ee",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Zardband-Peponen-Pumpkin-Seed-Oil-Herbal-Oral-Drop-30-ml.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-mucolin-toliddaru-8-tablet",
+      "group": "medicine",
+      "subcategory": "respiratory",
+      "nameFa": "موکولین تولید دارو",
+      "nameEn": "Mucolin",
+      "brand": "تولید دارو",
+      "form": "قرص خوراکی",
+      "pack": "۱۰۰ قرص در ۱۰ بلیستر (گزارش پیلیکس؛ بسته فعلی تأیید نشده)",
+      "ingredients": "برم‌هگزین هیدروکلراید",
+      "market": "iran-pack",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://pillix.ir/medicine/med-9ifg",
+      "photo": null,
+      "strengthReferenceFa": "۸ میلی‌گرم"
+    },
+    {
+      "key": "pack:shelf-firooz-nappy-liners-50",
+      "group": "diaper_care",
+      "subcategory": "other",
+      "nameFa": "محافظ کهنه کودک فیروز",
+      "nameEn": "Firooz Nappy Liners",
+      "brand": "فیروز",
+      "form": "محافظ کهنه",
+      "pack": "۵۰ عددی",
+      "ingredients": "نامشخص",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mm7kala.ir/p/2910/محافظ-کهنه-کودک-فیروز-مدل-nappy-liners-بسته-50-عددی",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-firooz-nappy-liners-50.webp",
+        "sha256": "725967373f094792f980a7f360a945008579ff818c7cdfbf35fd2bb0735220ba",
+        "originalSha256": "cb77f49f28200dc6dc37795fee4db1a807f2cf55a2edac369cb21bff1d5c378c",
+        "sourceImageUrl": "https://mm7kala.ir/img/p/30/4834930.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-firooz-lilium-breast-pump",
+      "group": "care_device",
+      "subcategory": "other",
+      "nameFa": "شیردوش لیلیوم فیروز",
+      "nameEn": "Firooz Lilium Breast Pump",
+      "brand": "Firooz",
+      "form": "شیردوش",
+      "pack": "بسته تک‌محصولی",
+      "ingredients": "نامشخص",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/firooz-breast-pump-lilium-model/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-firooz-lilium-breast-pump.webp",
+        "sha256": "d9bb288a3d7c5f6b92775c89f815af3b7f4260674705cbef25d84317b381ecdb",
+        "originalSha256": "430ca22d508a8ff32a24c4193b07e047916e8054261de964ddb2ec4c4342c934",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Firooz-Breast-Pump-Lilium-Model.jpg.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-wee-care-u201-spoon-fork",
+      "group": "feeding_device",
+      "subcategory": "other",
+      "nameFa": "ست قاشق و چنگال وی‌کر",
+      "nameEn": "Wee Care Spoon and Fork U201",
+      "brand": "Wee Care",
+      "form": "قاشق و چنگال",
+      "pack": "بسته تک‌محصولی",
+      "ingredients": "نامشخص",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/78704",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-wee-care-u201-spoon-fork.webp",
+        "sha256": "9959da65fb28b6270d1a4fb942b7aeabceaf7b68a6885ada37499602896c81a9",
+        "originalSha256": "9c9811e039e47fd7893729ea41e4448f9969be9b54bdbeecdad4bbf9eb451b56",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/11/3d16a452-f51a-4f7d-bafe-3d14d5238247.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-wee-care-p110-pacifier-holder",
+      "group": "oral_care",
+      "subcategory": "other",
+      "nameFa": "پستانک ارتودنسی همراه بند وی‌کر",
+      "nameEn": "Wee Care P110 Pacifier with Holder",
+      "brand": "Wee Care",
+      "form": "پستانک و بند",
+      "pack": "بسته تک‌محصولی",
+      "ingredients": "نامشخص",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/78491",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-wee-care-p110-pacifier-holder.webp",
+        "sha256": "f3f35a8d2eda094be9244ede809a8970b579cbedceb8c20c94673074e0a3da03",
+        "originalSha256": "334f5094c6d88ee835e32a296b58b9bb4dda9f224ea4b054330b047306830d53",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/11/74466236-9796-4d06-a784-2aac1a95cd84.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-wee-care-807-scissors-nail-file",
+      "group": "care_device",
+      "subcategory": "other",
+      "nameFa": "ست قیچی و سوهان وی‌کر",
+      "nameEn": "Wee Care Scissors and Nail File 807",
+      "brand": "Wee Care",
+      "form": "ست قیچی و سوهان",
+      "pack": "بسته تک‌محصولی",
+      "ingredients": "نامشخص",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/wee-care-nail-clipper-offers-code-807/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-wee-care-807-scissors-nail-file.webp",
+        "sha256": "791db9bec57bca98c1e2ada69effa36cfac23d5540c972aa03a3315e93a40785",
+        "originalSha256": "4c54871bd0980028aef818d4cb90952cb44ea070c211878287651ad38e281d49",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2020/09/Wee-Care-Nail-Clipper-Offers-Code-807.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-firooz-nasal-cleaner",
+      "group": "care_device",
+      "subcategory": "other",
+      "nameFa": "بینی‌پاک‌کن فیروز",
+      "nameEn": "Firooz Nasal Cleaner",
+      "brand": "فیروز",
+      "form": "پوآر بینی دستی",
+      "pack": "تعداد بسته نامشخص",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mosbatesabz.com/product/firooz-nasal-aspirator/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-firooz-nasal-cleaner.webp",
+        "sha256": "41416d9c8c5c070c8eeb63ce4bc60b373a29802c89ae25e5f157f42ffb5b43fd",
+        "originalSha256": "c900faeea7f7537a3bd56909a0eca38e658aed633686b0af08ca1745a44cc3c1",
+        "rights": "owner_supplied_image"
+      }
+    },
+    {
+      "key": "pack:shelf-matilda-baby-cold-cream-50",
+      "group": "skin_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "کلد کرم کودک ماتیلدا",
+      "nameEn": "Matilda Baby Cold Cream",
+      "brand": "ماتیلدا",
+      "form": "کرم موضعی",
+      "pack": "۵۰ میلی‌لیتر",
+      "ingredients": "نیازمند بررسی برچسب",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://daroozhi.com/product/matilda-baby-cold-cream/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-matilda-baby-cold-cream-50.webp",
+        "sha256": "7ebb97d41b799732f09da9ad8b111b0b7212b07c55e2672b60077b049de803f8",
+        "originalSha256": "93986d3df3659f7ee75b6426cf8e9b3166dd93e1643055e0e7ac374a986b755c",
+        "sourceImageUrl": "https://daroozhi.com/wp-content/uploads/2026/04/daa9d984d8af-daa9d8b1d985-daa9d988d8afdaa9-d985d8a7d8aadb8cd984d8afd8a7-50-d985db8cd984db8c-d984db8cd8aad8b1.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-eczacin-nipple-fissures-30",
+      "group": "skin_care",
+      "subcategory": "maternal_care",
+      "nameFa": "بالم رفع شقاق سینه اگزاسین",
+      "nameEn": "Eczacin Nipple Fissures Repairing Balm",
+      "brand": "اگزاسین",
+      "form": "بالم موضعی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "نیازمند بررسی برچسب",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/eczacin-nipple-fissures-repairing-balm/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-eczacin-nipple-fissures-30.webp",
+        "sha256": "da971e0104cc56538d68ea0bbd52486069d0ce8b6b111c503f15bcbcb50c12be",
+        "originalSha256": "f43c18343125d711f1a5f75f35a01b98c7133a39e58edf1c75cae2c90eb38535",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2025/02/Eczacin-Nipple-Fissures-Repairing-Balm-30-ml.jpg.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-matilda-baby-moisturizing-face-50",
+      "group": "skin_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "کرم مرطوب‌کننده صورت کودک ماتیلدا",
+      "nameEn": "Matilda Baby Moisturizing Face Cream",
+      "brand": "ماتیلدا",
+      "form": "کرم موضعی",
+      "pack": "۵۰ میلی‌لیتر",
+      "ingredients": "نیازمند بررسی برچسب",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/matilda-baby-moisturizing-face-cream/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-matilda-baby-moisturizing-face-50.webp",
+        "sha256": "11318a59335c8ff7e5d4f942761ccd21640176fff7473e693ac4ff36bb9a80c0",
+        "originalSha256": "033f3ecbfe2696b4761b2c49a411c5fbbebdf1507ce25dd5ba4683097612572a",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2022/01/Matilda-Baby-Moisturizing-Face-Cream-50-ml.jpg",
+        "rights": "retailer_published_source"
+      }
+    }
+  ],
+  "visuals": [
+    {
+      "productKey": "pack:shelf-peponen-zardband-30",
+      "sourcePage": "https://asamdaroo.com/product/zardband-peponen-pumpkin-seed-oil-herbal-oral-drop-30-ml/",
+      "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Zardband-Peponen-Pumpkin-Seed-Oil-Herbal-Oral-Drop-30-ml.jpg",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/peponen.jpg",
+      "originalSha256": "e08eb9a3830c97ec33560634686803e6ac3c7fa12fa903286b31e67f835282ee",
+      "displayPath": "/assets/images/products/mano-intake-shelf-peponen-zardband-30.webp",
+      "displaySha256": "703a949e38a1dd2c63e96e0b9a962fc4053f745209b14a7e6b050a87ab83db5c",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "نمای بطری محصول؛ جعبه در تصویر نیست."
+    },
+    {
+      "productKey": "pack:shelf-firooz-nappy-liners-50",
+      "sourcePage": "https://mm7kala.ir/p/2910/محافظ-کهنه-کودک-فیروز-مدل-nappy-liners-بسته-50-عددی",
+      "sourceImageUrl": "https://mm7kala.ir/img/p/30/4834930.webp",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/firooz-nappy.webp",
+      "originalSha256": "cb77f49f28200dc6dc37795fee4db1a807f2cf55a2edac369cb21bff1d5c378c",
+      "displayPath": "/assets/images/products/mano-intake-shelf-firooz-nappy-liners-50.webp",
+      "displaySha256": "725967373f094792f980a7f360a945008579ff818c7cdfbf35fd2bb0735220ba",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "بسته ۵۰ عددی مرجع فروشگاهی با طرح متفاوت از عکس قفسه؛ تعداد بسته قفسه تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-firooz-lilium-breast-pump",
+      "sourcePage": "https://mosbatesabz.com/product/firooz-breast-pump-lilium-model/",
+      "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Firooz-Breast-Pump-Lilium-Model.jpg.webp",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/pump-wee-original.webp",
+      "originalSha256": "430ca22d508a8ff32a24c4193b07e047916e8054261de964ddb2ec4c4342c934",
+      "displayPath": "/assets/images/products/mano-intake-shelf-firooz-lilium-breast-pump.webp",
+      "displaySha256": "d9bb288a3d7c5f6b92775c89f815af3b7f4260674705cbef25d84317b381ecdb",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "عکس نماینده از صفحه فروش؛ کد و طرح دقیق بسته قفسه تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-wee-care-u201-spoon-fork",
+      "sourcePage": "https://www.ramin24.com/products/78704",
+      "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/11/3d16a452-f51a-4f7d-bafe-3d14d5238247.webp",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/spoon-wee-original.webp",
+      "originalSha256": "9c9811e039e47fd7893729ea41e4448f9969be9b54bdbeecdad4bbf9eb451b56",
+      "displayPath": "/assets/images/products/mano-intake-shelf-wee-care-u201-spoon-fork.webp",
+      "displaySha256": "9959da65fb28b6270d1a4fb942b7aeabceaf7b68a6885ada37499602896c81a9",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "عکس نماینده از صفحه فروش؛ کد و طرح دقیق بسته قفسه تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-wee-care-p110-pacifier-holder",
+      "sourcePage": "https://www.ramin24.com/products/78491",
+      "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/11/74466236-9796-4d06-a784-2aac1a95cd84.webp",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/pacifier-wee-original.webp",
+      "originalSha256": "334f5094c6d88ee835e32a296b58b9bb4dda9f224ea4b054330b047306830d53",
+      "displayPath": "/assets/images/products/mano-intake-shelf-wee-care-p110-pacifier-holder.webp",
+      "displaySha256": "f3f35a8d2eda094be9244ede809a8970b579cbedceb8c20c94673074e0a3da03",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "عکس نماینده از صفحه فروش؛ کد و طرح دقیق بسته قفسه تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-wee-care-807-scissors-nail-file",
+      "sourcePage": "https://mosbatesabz.com/product/wee-care-nail-clipper-offers-code-807/",
+      "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2020/09/Wee-Care-Nail-Clipper-Offers-Code-807.jpg",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/scissors-wee-original.jpg",
+      "originalSha256": "4c54871bd0980028aef818d4cb90952cb44ea070c211878287651ad38e281d49",
+      "displayPath": "/assets/images/products/mano-intake-shelf-wee-care-807-scissors-nail-file.webp",
+      "displaySha256": "791db9bec57bca98c1e2ada69effa36cfac23d5540c972aa03a3315e93a40785",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "عکس نماینده از صفحه فروش؛ کد و طرح دقیق بسته قفسه تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-firooz-nasal-cleaner",
+      "sourcePage": "https://mosbatesabz.com/product/firooz-nasal-aspirator/",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/firooz-nasal-owner.webp",
+      "originalSha256": "c900faeea7f7537a3bd56909a0eca38e658aed633686b0af08ca1745a44cc3c1",
+      "displayPath": "/assets/images/products/mano-intake-shelf-firooz-nasal-cleaner.webp",
+      "displaySha256": "41416d9c8c5c070c8eeb63ce4bc60b373a29802c89ae25e5f157f42ffb5b43fd",
+      "imageOrigin": "owner_supplied_photograph",
+      "sourceReference": "User-supplied IMG_6599.webp",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر بسته ارسالی کاربر؛ متن برچسب و مشخصات بالینی مستقلاً تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-matilda-baby-cold-cream-50",
+      "sourcePage": "https://daroozhi.com/product/matilda-baby-cold-cream/",
+      "sourceImageUrl": "https://daroozhi.com/wp-content/uploads/2026/04/daa9d984d8af-daa9d8b1d985-daa9d988d8afdaa9-d985d8a7d8aadb8cd984d8afd8a7-50-d985db8cd984db8c-d984db8cd8aad8b1.webp",
+      "originalPath": "docs/review/source-originals/20261222-clean-replacements/shelf-matilda-baby-cold-cream-50.webp",
+      "originalSha256": "93986d3df3659f7ee75b6426cf8e9b3166dd93e1643055e0e7ac374a986b755c",
+      "displayPath": "/assets/images/products/mano-intake-shelf-matilda-baby-cold-cream-50.webp",
+      "displaySha256": "7ebb97d41b799732f09da9ad8b111b0b7212b07c55e2672b60077b049de803f8",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر مرجع فروشگاهی همین محصول؛ تطابق با بسته فیزیکی فعلی و متن برچسب مستقلاً تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-eczacin-nipple-fissures-30",
+      "sourcePage": "https://mosbatesabz.com/product/eczacin-nipple-fissures-repairing-balm/",
+      "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2025/02/Eczacin-Nipple-Fissures-Repairing-Balm-30-ml.jpg.webp",
+      "originalPath": "docs/review/source-originals/20261222-clean-replacements/shelf-eczacin-nipple-fissures-30.webp",
+      "originalSha256": "f43c18343125d711f1a5f75f35a01b98c7133a39e58edf1c75cae2c90eb38535",
+      "displayPath": "/assets/images/products/mano-intake-shelf-eczacin-nipple-fissures-30.webp",
+      "displaySha256": "da971e0104cc56538d68ea0bbd52486069d0ce8b6b111c503f15bcbcb50c12be",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر مرجع فروشگاهی همین محصول؛ تطابق با بسته فیزیکی فعلی و متن برچسب مستقلاً تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-matilda-baby-moisturizing-face-50",
+      "sourcePage": "https://mosbatesabz.com/product/matilda-baby-moisturizing-face-cream/",
+      "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2022/01/Matilda-Baby-Moisturizing-Face-Cream-50-ml.jpg",
+      "originalPath": "docs/review/source-originals/20261222-clean-replacements/shelf-matilda-baby-moisturizing-face-50.jpg",
+      "originalSha256": "033f3ecbfe2696b4761b2c49a411c5fbbebdf1507ce25dd5ba4683097612572a",
+      "displayPath": "/assets/images/products/mano-intake-shelf-matilda-baby-moisturizing-face-50.webp",
+      "displaySha256": "11318a59335c8ff7e5d4f942761ccd21640176fff7473e693ac4ff36bb9a80c0",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر مرجع فروشگاهی همین محصول؛ تطابق با بسته فیزیکی فعلی و متن برچسب مستقلاً تأیید نشده است."
+    }
+  ],
+  "excludedFromPediatricIntake": [
+    {
+      "key": "pack:shelf-urtica-zb-250",
+      "reason": "owner_excluded_non_pediatric"
+    },
+    {
+      "key": "pack:shelf-vitagnus-pursina-30",
+      "reason": "owner_excluded_non_pediatric"
+    },
+    {
+      "key": "pack:shelf-shirafza-goldaru-30",
+      "reason": "owner_excluded_non_pediatric"
+    }
+  ]
+}

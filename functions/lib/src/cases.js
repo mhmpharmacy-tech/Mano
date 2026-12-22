@@ -41,7 +41,13 @@ const config_1 = require("./config");
 const rateLimit_1 = require("./rateLimit");
 const triage_1 = require("./triage");
 function toParentConsultationView(doc) {
+    const publicCareCard = doc.careCard && {
+        ...doc.careCard,
+        // Staff Firebase UIDs are internal audit data and must never reach families.
+        events: doc.careCard.events.map(({ actor: _actor, ...publicEvent }) => publicEvent),
+    };
     return {
+        ...(publicCareCard ? { careCard: publicCareCard } : {}),
         caseId: doc.caseId,
         pharmacyId: doc.pharmacyId,
         categoryName: doc.categoryName,
@@ -60,6 +66,7 @@ function toParentConsultationView(doc) {
 }
 function toPharmacyInboxCaseView(doc) {
     return {
+        ...(doc.careCard ? { careCard: doc.careCard } : {}),
         caseId: doc.caseId,
         pharmacyId: doc.pharmacyId,
         categoryName: doc.categoryName,
@@ -86,7 +93,7 @@ class ConsultationCaseService {
         this.store = store;
     }
     async listAcceptingPharmacies(caller) {
-        (0, auth_1.assertAuthenticated)(caller);
+        await (0, auth_1.assertAccountActive)(this.store, caller);
         const pharmacies = await this.store.queryCollection("pharmacies", [
             { field: "active", op: "==", value: true },
             { field: "acceptingCases", op: "==", value: true },
@@ -100,12 +107,12 @@ class ConsultationCaseService {
         }));
     }
     async issueConsultationTriagePass(caller, req) {
-        const authed = (0, auth_1.assertAuthenticated)(caller);
+        const authed = await (0, auth_1.assertAccountActive)(this.store, caller);
         await (0, rateLimit_1.consumeRateLimit)(this.store, authed.uid, "triage_pass", config_1.RATE_LIMITS.triagePass.maxRequests, config_1.RATE_LIMITS.triagePass.windowMs);
         const decision = (0, triage_1.evaluateServerTriage)(req);
         if (decision.outcome !== "NONURGENT") {
             return {
-                outcome: "URGENT_EMERGENCY",
+                outcome: decision.outcome,
                 eligibleForNonUrgentConsultation: false,
                 triagePassId: null,
                 expiresAt: null,
@@ -132,6 +139,7 @@ class ConsultationCaseService {
             createdAt: now,
         };
         await this.store.runTransaction(async (tx) => {
+            await (0, auth_1.assertAccountActiveInTransaction)(tx, authed.uid);
             tx.create(`triagePasses/${passId}`, passDoc);
         });
         return {
@@ -146,7 +154,7 @@ class ConsultationCaseService {
         };
     }
     async submitConsultationCase(caller, req) {
-        const authed = (0, auth_1.assertAuthenticated)(caller);
+        const authed = await (0, auth_1.assertAccountActive)(this.store, caller);
         const pharmacyId = (0, auth_1.assertValidId)(req.pharmacyId, "pharmacyId");
         const triagePassId = (0, auth_1.assertValidId)(req.triagePassId, "triagePassId");
         if (!config_1.VALID_CATEGORIES.includes(req.categoryName)) {
@@ -178,6 +186,7 @@ class ConsultationCaseService {
         }
         // Re-evaluate submitted question text so unsafe keywords cannot bypass triage pass issuance
         const textTriageCheck = (0, triage_1.evaluateServerTriage)({
+            ...req,
             ageBandId,
             symptomFlowId,
             questionSummaryFa,
@@ -189,6 +198,7 @@ class ConsultationCaseService {
         await (0, rateLimit_1.consumeRateLimit)(this.store, authed.uid, "case_submit", config_1.RATE_LIMITS.caseSubmit.maxRequests, config_1.RATE_LIMITS.caseSubmit.windowMs);
         const caseId = this.store.generateId("case");
         const createdCase = await this.store.runTransaction(async (tx) => {
+            await (0, auth_1.assertAccountActiveInTransaction)(tx, authed.uid);
             const now = this.store.nowMs();
             const pharmacy = await tx.get(`pharmacies/${pharmacyId}`);
             (0, auth_1.assertActivePharmacy)(pharmacy, true);
@@ -211,6 +221,9 @@ class ConsultationCaseService {
             }
             if (passDoc.ageBandId !== ageBandId) {
                 throw new config_1.AppError("invalid-argument", "Triage pass ageBandId does not match submitted consultation.");
+            }
+            if (passDoc.symptomFlowId !== symptomFlowId) {
+                throw new config_1.AppError("invalid-argument", "Triage pass symptomFlowId does not match submitted consultation. Repeat triage for the new concern.");
             }
             const newCase = {
                 caseId,
@@ -263,7 +276,7 @@ class ConsultationCaseService {
         return toParentConsultationView(createdCase);
     }
     async getParentConsultation(caller, req) {
-        const authed = (0, auth_1.assertAuthenticated)(caller);
+        const authed = await (0, auth_1.assertAccountActive)(this.store, caller);
         const pharmacyId = (0, auth_1.assertValidId)(req.pharmacyId, "pharmacyId");
         const caseId = (0, auth_1.assertValidId)(req.caseId, "caseId");
         const caseDoc = await this.store.get(`pharmacies/${pharmacyId}/cases/${caseId}`);
@@ -276,7 +289,7 @@ class ConsultationCaseService {
         return toParentConsultationView(caseDoc);
     }
     async listParentConsultations(caller, req = {}) {
-        const authed = (0, auth_1.assertAuthenticated)(caller);
+        const authed = await (0, auth_1.assertAccountActive)(this.store, caller);
         const limit = Math.min(Math.max(Number(req.limit ?? 25), 1), 50);
         const cases = await this.store.queryCollectionGroup("cases", [{ field: "parentUid", op: "==", value: authed.uid }], "createdAt", "desc", limit);
         return cases

@@ -1,0 +1,136 @@
+{
+  "stage": "V68",
+  "scope": "Owner decisions on batch 03 displayed previews, identified by original display numbers and product names; not file hash approvals",
+  "interpretation": "Aptamil 1 refers to displayed Aptamil Pepti 1 (25) in this batch, not previously accepted standard Aptamil 1 (3). All Bebelac products displayed in this batch rejected.",
+  "rows": [
+    {
+      "displayNumber": 21,
+      "product": "SMA PRO 1",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 22,
+      "product": "SMA PRO 2",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 23,
+      "product": "Supramil 3",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 24,
+      "product": "Truevital 1",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 25,
+      "product": "Aptamil Pepti 1",
+      "ownerPreviewDecision": "replacement_requested",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 26,
+      "product": "Bebelac 3",
+      "ownerPreviewDecision": "replacement_requested",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 27,
+      "product": "MIM Mayer drops",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 28,
+      "product": "Supramil 2",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 29,
+      "product": "Cerelac wheat and fruit",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 30,
+      "product": "Kidssi Appetite",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 5,
+      "product": "Bebelac AR",
+      "ownerPreviewDecision": "replacement_requested",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 6,
+      "product": "Bebelac LF",
+      "ownerPreviewDecision": "replacement_requested",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 8,
+      "product": "Fefol Kids",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 19,
+      "product": "Cerelac wheat and milk",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    }
+  ],
+  "totalOwnerApprovedPreviews": 26,
+  "totalReplacementRequested": 4,
+  "clearedHolds": 0
+}

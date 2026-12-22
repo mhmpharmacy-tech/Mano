@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "scope": "package_identification_only",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "items": [
+    {
+      "key": "pack:coughstop-barij-60",
+      "group": "cough",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شربت کاف استاپ باریج ۶۰ میلی‌لیتر",
+      "nameEn": "Coughstop",
+      "brand": "باریج اسانس",
+      "form": "شربت خوراکی",
+      "pack": "۶۰ میلی‌لیتر",
+      "ingredients": "آویشن + عشقه",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/30131",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-coughstop-barij-60.webp",
+        "sha256": "379e65059a3adbec6112d9402579280d4aea0493ef2b93b8512f2453cca856bb",
+        "originalSha256": "242381c79363b3050ba4da1ee6cbc126112ac161b874862630a4e7357c8d76e8",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/2025/07/Barij-Essence-Coughstop-Syrup-60-ml.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:laxaplus-barij-120",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شربت لاکساپلاس باریج ۱۲۰ میلی‌لیتر",
+      "nameEn": "LaxaPlus",
+      "brand": "باریج اسانس",
+      "form": "شربت خوراکی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "نیازمند تطبیق برچسب",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/56333",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-laxaplus-barij-120.webp",
+        "sha256": "fb6d1e77e45e37d3917b9e0fa07735563b2cf80953dffb123ccc48929f6dde7b",
+        "originalSha256": "9ce9559b761455308dd676f4bfb0148b4c69e78bc0ba880dda9103c7eafbc567",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/2025/07/Barij-Essence-Laxa-Plus-Syrup-120-ml.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:ibugun-rougin-120",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "سوسپانسیون ایبوگان روژین ۱۰۰ میلی‌گرم در ۵ میلی‌لیتر",
+      "nameEn": "Ibugun",
+      "brand": "روژین",
+      "form": "سوسپانسیون خوراکی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "ایبوپروفن",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://pillix.ir/medicine/med-1sl9",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ibugun-rougin-120.webp",
+        "sha256": "9a4435692b4fbfe19d7fe8784bcdd2c42f16106983f982cbbb3218da76408a89",
+        "originalSha256": "61ca827f5b1148ec3a9bb6c077960834bc56c546d27902436ef3465ea9dfda6d",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:farmentin-bd-farabi-457",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "فارمنتین BD فارابی ۴۵۷، ۱۰۰ میلی‌لیتر",
+      "nameEn": "Farmentin BD",
+      "brand": "فارابی",
+      "form": "پودر تهیه سوسپانسیون خوراکی",
+      "pack": "۱۰۰ میلی‌لیتر",
+      "ingredients": "آموکسی‌سیلین + اسید کلاوولانیک",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://www.beytoote.com/health/dictionary-drug/formentin03-syrup.html",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-farmentin-bd-farabi-457.webp",
+        "sha256": "0bb1ad62040bf7cd3c6799b7a102c69fac11a8d2fb90d143f75e73ac6c5a3f0d",
+        "originalSha256": "450537926e5e4047262d90cad37cd8fc821d5596316f44f6fb633e4d5185b34b",
+        "sourceImageUrl": "https://www.beytoote.com/images/stories/health/formentin-syrup03-2.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:recolic-knowtechphar-120",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شربت رکولیک نوتک فار ۱۲۰ میلی‌لیتر",
+      "nameEn": "Recolic",
+      "brand": "نوتک فار",
+      "form": "شربت خوراکی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "نیازمند تطبیق برچسب",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/know-tech-phar-recolic-syrup-120-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-recolic-knowtechphar-120.webp",
+        "sha256": "22fe34a6ab733aea651aa286fedfc0ad2547dce488e3c230599f19f988c4c22e",
+        "originalSha256": "3fff05feb836ff9f0020a78f194b96701f3ee38e22c74cbaa45d220baa523e3e",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/0028470_0.png",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:velotyl-kharazmi-15",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره ولوتیل خوارزمی ۱۰۰ میلی‌گرم در میلی‌لیتر",
+      "nameEn": "Velotyl",
+      "brand": "خوارزمی",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "استامینوفن",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://pillix.ir/medicine/med-o1tz",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-velotyl-kharazmi-15.webp",
+        "sha256": "bce63483731cf4366e2b8686e166de07315f2ce476e91d7114fdee5bf9b8aef2",
+        "originalSha256": "261917a580110ffe8c821c32b4b5bec0902ae4541373a8045b6c674b2c208e83",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:topvit-kharazmi-15",
+      "group": "supplement",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره مولتی‌ویتامین تاپ‌ویت خوارزمی",
+      "nameEn": "Topvit",
+      "brand": "خوارزمی",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر در منبع؛ حجم تصویر نامشخص",
+      "ingredients": "مولتی‌ویتامین",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://darunet.com/product/kharazmi-top-vit-multivitamin-drops/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-topvit-kharazmi-15.webp",
+        "sha256": "a1e7bf462b71648190634052bab8176d8844f55ae97ddb2caa6a51e60e4699e9",
+        "originalSha256": "a3ffa31d6f3b96dbe1deca07c0d63346b446dab9f54aecc7c809a1246501c198",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2026/08/قطره-مولتی-ویتامین-تاپ-ویت-خوارزمی-3.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:neoneaster-aras-15",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره نئوناستر ارس ۱۵ میلی‌لیتر",
+      "nameEn": "Neo Neaster",
+      "brand": "ارس",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "مانیتول",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/aras-neoneaster-oral-suspension-15-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-neoneaster-aras-15.webp",
+        "sha256": "3a817bb026fd3a46bbbf689f5ccdd43499a57a2e374a32063f8e4c0c012825fa",
+        "originalSha256": "6417ac996b19abbd486e1b6d90d384808c4173d18363d9811fb475b25112e083",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Aras-Neoneaster-Oral-Suspension-15-ml.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:bili-cut-150-15",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره بیلی کات مانیتول ۱۵ میلی‌لیتر",
+      "nameEn": "Bili Cut",
+      "brand": "رز فارمد پارسیان",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر در منبع",
+      "ingredients": "مانیتول",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://www.daruland.shop/products/d-33350",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bili-cut-150-15.webp",
+        "sha256": "83f4d1e140ef2dd0fe0897877c7b28bfe096218a83b2bd2d6c7cfc07a0b24f9b",
+        "originalSha256": "60111fac8b401fe47ad2d88f342b2ef9637629596540e7c0fb88eb6db9d1d287",
+        "sourceImageUrl": "https://api.daruland.shop/storage/products/d66129f9b63c4c2ebcc3ce66560a8910.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:acetaminophen-daroupakhsh-drops-15",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره استامینوفن داروپخش ۱۰۰ میلی‌گرم در میلی‌لیتر",
+      "nameEn": "Acetaminophen",
+      "brand": "داروپخش",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "استامینوفن",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://dppharma.com/products/detail/acetaminophen-oral-15mg/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-acetaminophen-daroupakhsh-drops-15.webp",
+        "sha256": "1a1c38d115e4d24b8ad87bca571a2c7287157656707dc31ae247e0d8769a2b8a",
+        "originalSha256": "dfcf60d27c8edfaed8a8f0df7da06dfc3c3d727d2c20e22f18c9d0328e552890",
+        "rights": "owner_authorized_reference_reconstruction"
+      }
+    },
+    {
+      "key": "pack:behsa-acetaminophen-15",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره استامینوفن بهسا ۱۰۰ میلی‌گرم در میلی‌لیتر",
+      "nameEn": "Acetaminophen Behsa",
+      "brand": "بهسا",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "استامینوفن",
+      "market": "iran-pack",
+      "sourceUrl": "https://pillix.ir/medicine/med-u8dd",
+      "evidenceType": "owner_supplied",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-behsa-acetaminophen-15.webp",
+        "sha256": "b551065a0a93d210d5b868440d77528c0ff9af2a3f5fe88993c0f10fa53a152d",
+        "originalSha256": "da05d4e8b8aaa0bd724319ebcf42d0d3ae3567ecd6f42959b41ca1e730d22540",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:tylanol-kimidarou-15",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره تایلانول کیمیدارو ۱۰۰ میلی‌گرم در میلی‌لیتر",
+      "nameEn": "Tylanol",
+      "brand": "کیمیدارو",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "استامینوفن",
+      "market": "iran-pack",
+      "sourceUrl": "https://pillix.ir/medicine/med-8uol",
+      "evidenceType": "owner_supplied",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-tylanol-kimidarou-15.webp",
+        "sha256": "65d9600c2dea96ecac694911249c835eadf0f70422f664a9589bd63768e02235",
+        "originalSha256": "3bf74f4b25c5e8fa98d51fca04b6a9ac8cd423d931057b8e9314066650246afa",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:amiphen-amin-15",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره آمیفن ۱۰۰ میلی‌گرم در میلی‌لیتر",
+      "nameEn": "Amiphen",
+      "brand": "امین",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "استامینوفن",
+      "market": "iran-pack",
+      "sourceUrl": "https://pillix.ir/medicine/med-jt6g",
+      "evidenceType": "owner_supplied",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-amiphen-amin-15.webp",
+        "sha256": "9b8f43ca108cf3b78d148cb36d6443a2089223a1de2e9a12dde28ad6e0d0dff3",
+        "originalSha256": "b235ab87d3186ea0e01cc9da7d803c2ce612b220f9b356322b30f327c1eddba6",
+        "rights": "owner_authorized_reference_reconstruction"
+      }
+    },
+    {
+      "key": "pack:baby-first-daily-wash-300",
+      "group": "baby_cleanser",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شامپو روزانه سر و بدن بیبی فرست ۳۰۰ گرم",
+      "nameEn": "Baby First Baby Daily Wash & Shampoo",
+      "brand": "Baby First",
+      "form": "شامپو سر و بدن",
+      "pack": "۳۰۰ گرم",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mer30daru.com/product/452503/baby-first-baby-daily-wash-shampoo/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-baby-first-daily-wash-300.webp",
+        "sha256": "542b61e3f8125492de40d8c0d40eaf77428567838b8631e81e1190e8b299e2b8",
+        "originalSha256": "4d58eee576edb19c8984d5021e5cd1ed2c257637503f440c9a36f5ee6ef894dd",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:nini-love-kidsy-sunblock-35-50",
+      "group": "sun_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "کرم ضد آفتاب فیزیکال کیدزی نی‌نی‌لاو SPF35",
+      "nameEn": "Nini Love Kidsy Physical Sunblock Cream SPF35",
+      "brand": "Nini Love",
+      "form": "کرم",
+      "pack": "۵۰ گرم",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://ebneyamin.ir/Store/%DA%A9%D8%B1%D9%85-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%81%D8%A7%D9%82%D8%AF-%D8%AC%D8%A7%D8%B0%D8%A8-%D9%87%D8%A7%DB%8C-%D8%B4%DB%8C%D9%85%DB%8C%D8%A7/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-nini-love-kidsy-sunblock-35-50.webp",
+        "sha256": "beacd453f78b7bd125fc11417a39810ab9f2936a6e978afbecc7e7cd7996e1f4",
+        "originalSha256": "4d58eee576edb19c8984d5021e5cd1ed2c257637503f440c9a36f5ee6ef894dd",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:ardene-kids-sunscreen-spf30-75",
+      "group": "sun_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "لوسیون ضد آفتاب کودکان و پوست حساس آردن SPF30",
+      "nameEn": "Ardene Baby Care Sunscreen Lotion SPF30",
+      "brand": "Ardene",
+      "form": "لوسیون",
+      "pack": "۷۵ گرم",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://www.ramin24.com/products/87278",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ardene-kids-sunscreen-spf30-75.webp",
+        "sha256": "c87c5a9ce6baaf5078716e3e794cc92d6f28a606bfb83b4bbcef46614603ead9",
+        "originalSha256": "4d58eee576edb19c8984d5021e5cd1ed2c257637503f440c9a36f5ee6ef894dd",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:eurhovital-multivit-eisen-zink-30",
+      "group": "supplement",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره مولتی‌ویت آیزن و زینک یوروویتال",
+      "nameEn": "EuRho Vital MultiVit + Eisen & Zink Drops",
+      "brand": "EuRho Vital",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/eurhovital-multivit-eisen-and-zink-drop-30-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-eurhovital-multivit-eisen-zink-30.webp",
+        "sha256": "bdfda28c4a810f86e278410107ba76cc0bdb88bdf2ec952aaa34c8e6d5eefd22",
+        "originalSha256": "26baf0a83ec9b7da276310ce21db2f0aee85e8097c0592ecc0fda685ff70ac5d",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Eurhovital-Multivit-Eisen-And-Zink-Drop.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:capitano-baby-strawberry-75",
+      "group": "oral_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "خمیردندان کودک پاستا دل کاپیتانو توت‌فرنگی ۳+",
+      "nameEn": "Pasta del Capitano Baby Toothpaste +3 Years Strawberry",
+      "brand": "Pasta del Capitano",
+      "form": "خمیردندان ژلی",
+      "pack": "۷۵ میلی‌لیتر",
+      "market": "foreign",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://pastadelcapitano.it/en/baby-junior",
+      "marketReferenceUrl": "https://achomstore.ir/products/pasta-del-capitano-baby-captain-strawberry-toothpaste-75ml",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-capitano-baby-strawberry-75.webp",
+        "sha256": "1de154f033b97bd91bfa2cbeec6a85db6ee31f1691a54ca4debb09ab430b22d6",
+        "originalSha256": "086493353097ed8ddb56d61f19fbc28117750f8c66862f157c26f5501c423a90",
+        "sourceImageUrl": "https://pastadelcapitano.it/media/cache/35/31/35318becb78d92bbf4bbeb2c995eb3fb.jpg",
+        "rights": "manufacturer_published_source"
+      }
+    },
+    {
+      "key": "pack:capitano-junior-soft-mint-75",
+      "group": "oral_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "خمیردندان کودک پاستا دل کاپیتانو جونیور نعنا ملایم ۶+",
+      "nameEn": "Pasta del Capitano Junior Toothpaste +6 Years Soft Mint",
+      "brand": "Pasta del Capitano",
+      "form": "خمیردندان",
+      "pack": "۷۵ میلی‌لیتر",
+      "market": "foreign",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://pastadelcapitano.it/en/baby-junior",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-capitano-junior-soft-mint-75.webp",
+        "sha256": "64bc2e9d797532f160ba58d4bfc61a60256cc91050025881ed8be47211c92c71",
+        "originalSha256": "ed3f9171dcba5106cb771f474cab780913ece587e1e669f625e206fb5389e7e2",
+        "sourceImageUrl": "https://pastadelcapitano.it/media/cache/09/3d/093d552bd0c481828d6f95f1a21029a3.jpg",
+        "rights": "manufacturer_published_source"
+      }
+    }
+  ]
+}

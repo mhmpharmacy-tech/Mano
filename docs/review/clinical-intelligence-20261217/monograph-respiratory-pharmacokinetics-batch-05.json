@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "f830eb121af7e946ec245e1e6ebd5a7fded5eba7",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "Professional drafts only. Distinguish route, device, indication, population and label jurisdiction. No dose conversion, clinical approval, local label verification, public release or clinical onset inferred from Tmax. Guideline use is not local authorization.",
+  "guidelineNotes": {
+    "sourceId": "gina",
+    "fa": "در آسم کودکان ۶ تا ۱۱ سال GINA 2026 درمان حاوی ICS را توصیه می‌کند و SABA تنها توصیه نمی‌شود. برونکودیلاتور خوراکی و LABA بدون ICS در آسم توصیه نمی‌شوند. در حمله حاد، ارزیابی و بازبینی پاسخ بر تکرار خودکار درمان مقدم است."
+  },
+  "sourceRegister": {
+    "hfa": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=77d34a3c-ccc6-420a-ad31-a1af55f7de76",
+      "section": "1, 5, 12.1–12.3, 14, instructions for use",
+      "access": "direct HTML",
+      "scope": "US HFA metered-dose aerosol, specific device"
+    },
+    "neb": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d4c532be-1f41-60d3-e053-2995a90a98be",
+      "section": "Clinical Pharmacology, Pharmacokinetics, indications",
+      "access": "direct HTML",
+      "scope": "US low-strength nebulizer unit-dose solution, not Iranian 2.5 mg products"
+    },
+    "oral": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=dd47559a-84f6-42a5-a00e-48754505418e",
+      "section": "Clinical Pharmacology, Clinical Trials, Warnings",
+      "access": "direct HTML",
+      "scope": "US oral syrup label"
+    },
+    "bud": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33cd9834-76df-4f26-3fa2-aab6b9eee8f2",
+      "section": "1, 2, 5, 8.4, 12.3",
+      "access": "direct HTML",
+      "scope": "US Pulmicort Respules nebulized suspension"
+    },
+    "nasal": {
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8225d521-f1f7-4d21-9095-9a2e1833d1bf",
+      "section": "1, 5, 7, 12.3",
+      "access": "direct HTML",
+      "scope": "US fluticasone propionate nasal spray; IV PK explicitly distinguished"
+    },
+    "flut": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=6687fa52-900b-457d-a7b1-1188d3133a3e&type=display",
+      "section": "1, 5, 12.3, tables 3–4, instructions for use",
+      "access": "direct HTML",
+      "scope": "US fluticasone propionate HFA oral inhalation"
+    },
+    "adv": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=dfaca6f9-3277-47b2-319d-1377917cb54c&type=display",
+      "section": "1, 5, 12.1, 12.3",
+      "access": "direct HTML",
+      "scope": "US ADVAIR HFA, not Diskus or local brand"
+    },
+    "combo": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3246dfab-61d7-27ba-e063-6294a90ac180",
+      "section": "Pharmacokinetics; indications; Pediatric Use; warnings",
+      "access": "direct HTML",
+      "scope": "US ipratropium/albuterol combination COPD label"
+    },
+    "gina": {
+      "url": "https://academic.oup.com/ajrccm/article/212/12/2919/8885525",
+      "section": "Children 6–11 years; Non-recommended treatments at any age; acute asthma management",
+      "access": "direct HTML",
+      "scope": "2026 GINA executive summary, guideline not a local drug label"
+    }
+  },
+  "rows": [
+    {
+      "id": "salbutamol-mdi",
+      "role": "reliever",
+      "mechanismFa": "آگونیست کوتاه‌اثر گیرنده بتا۲؛ شل شدن عضله صاف راه هوایی از مسیر cAMP.",
+      "pkFa": "نیمه‌عمر ظاهری انتهایی پلاسما در مطالعه HFA حدود ۴٫۶ ساعت بود؛ PK اختصاصی کودکان در این برچسب تعیین نشده است.",
+      "halfLife": [
+        {
+          "valueText": "4.6 h",
+          "population": "reference HFA PK; not pediatric-specific",
+          "route": "oral inhalation HFA",
+          "sourceId": "hfa"
+        }
+      ],
+      "clinicalOnset": {
+        "valueText": "7.8 min",
+        "population": "responders aged 4–11; mean time to ≥15% PEFR increase, not universal onset",
+        "sourceId": "hfa"
+      },
+      "refs": [
+        "hfa",
+        "gina"
+      ],
+      "safetyFa": "تاکی‌کاردی، لرزش، هیپوکالمی و برونکواسپاسم پارادوکسیک؛ در مصرف زیاد خطر اسیدوز لاکتیک نیز مطرح است. افزایش نیاز به داروی نجات نیازمند بازبینی کنترل آسم است.",
+      "techniqueFa": "برای pMDI سازگار، اسپِیسر/ماسک متناسب با توانایی کودک؛ در اسپری سوسپانسیونی قبل از هر پاف تکان داده شود و هر پاف جداگانه وارد اسپِیسر شود. پرایم و تمیزکردن طبق دستور همان دستگاه.",
+      "active": "سالبوتامول (به صورت سولفات)",
+      "forms": [
+        "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
+      ],
+      "productKeys": [
+        "family:salbutamol-jaber-mdi-200",
+        "family:asmasol-arang-mdi-200",
+        "family:starix-pars-mdi-200"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "salbutamol-nebulizer",
+      "role": "reliever",
+      "mechanismFa": "آگونیست کوتاه‌اثر بتا۲ استنشاقی.",
+      "pkFa": "مواجهه سیستمیک به دستگاه و مقدار تحویلی وابسته است؛ برچسب محلول مرجع PK اختصاصی کودکان ۲ تا ۱۲ سال را برای قدرت‌های مطالعه‌شده تعیین نکرده است.",
+      "halfLife": null,
+      "halfLifeReason": "Oral albuterol half-life quoted in nebulizer label is not nebulized pediatric PK.",
+      "clinicalOnset": null,
+      "refs": [
+        "neb",
+        "gina"
+      ],
+      "safetyFa": "نبولایزر و pMDI با تبدیل حدسی حجم یا پاف جایگزین نشوند. در حمله شدید یا عدم پاسخ ارزیابی فوری لازم است.",
+      "techniqueFa": "تطبیق mg/mL و mg/ویال، نوع محلول آماده یا کنسانتره، دستگاه سازگار، ماسک مناسب و دستور تمیزکردن؛ عدم اختلاط خودسرانه.",
+      "active": "سالبوتامول (به صورت سولفات)",
+      "forms": [
+        "محلول استنشاقی نبولایزر"
+      ],
+      "productKeys": [
+        "family:salbutamol-ghazi-neb-2p5",
+        "family:astalin-rayan-neb-2p5"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "salbutamol-syrup",
+      "role": "oral_bronchodilator_not_recommended_for_asthma",
+      "mechanismFa": "آگونیست بتا۲ با مواجهه سیستمیک پس از مصرف خوراکی.",
+      "pkFa": "در داوطلبان عادی نیمه‌عمر حدود ۵ ساعت و Tmax حدود ۲ ساعت در برچسب شربت گزارش شده است.",
+      "halfLife": [
+        {
+          "valueText": "~5 h",
+          "population": "normal volunteers, age not specified in PK paragraph",
+          "route": "oral syrup",
+          "sourceId": "oral"
+        }
+      ],
+      "clinicalOnset": {
+        "valueText": "within 30 min",
+        "population": "asthma trials; improvement in pulmonary function, not pediatric-specific onset",
+        "sourceId": "oral"
+      },
+      "refs": [
+        "oral",
+        "gina"
+      ],
+      "safetyFa": "GINA 2026 برونکودیلاتور خوراکی را برای آسم توصیه نمی‌کند؛ وجود اندیکاسیون در برچسب آمریکا با توصیه راهنمای روز یکسان نیست. خطر تپش قلب، لرزش و عوارض سیستمیک؛ شربت درمان نجات استاندارد حمله نیست.",
+      "techniqueFa": "عدم انتقال دوز یا حجم بین شربت و فرآورده استنشاقی؛ بازبینی ضرورت نسخه با پزشک.",
+      "active": "سالبوتامول (به صورت سولفات)",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:salbutamol-daroupakhsh-120",
+        "family:salbutamol-kharazmi-120",
+        "family:salbudic-caspian-120",
+        "family:salbutamol-emad-120"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "budesonide-nebulizer",
+      "role": "controller_ICS",
+      "mechanismFa": "کورتیکواستروئید استنشاقی با اثر ضدالتهابی وابسته به گیرنده گلوکوکورتیکوئید.",
+      "pkFa": "در کودکان آسمی ۴ تا ۶ سال پس از نبولایزر جت، فراهمی زیستی سیستمیک حدود ۶٪ مقدار اسمی و نیمه‌عمر ۲٫۳ ساعت گزارش شد. متابولیسم عمدتاً CYP3A4 کبدی است.",
+      "halfLife": [
+        {
+          "valueText": "2.3 h",
+          "population": "children aged 4–6 with asthma",
+          "route": "jet nebulized suspension",
+          "sourceId": "bud"
+        }
+      ],
+      "clinicalOnset": null,
+      "refs": [
+        "bud",
+        "gina"
+      ],
+      "safetyFa": "برای کنترل آسم و نه رفع فوری برونکواسپاسم. برچسب آمریکا ۱۲ ماه تا ۸ سال را برای نگهداری آسم پوشش می‌دهد؛ اثربخشی و ایمنی ۶ تا ۱۲ ماه تثبیت نشده است. رشد، کاندیدیاز دهان، اثر آدرنال و مهارکننده‌های قوی CYP3A4 بررسی شوند.",
+      "techniqueFa": "نبولایزر سازگار طبق برچسب؛ شست‌وشوی دهان و بیرون ریختن آب در کودک قادر به این کار، پاک‌کردن صورت پس از ماسک و تمیزکردن دستگاه.",
+      "active": "بودزوناید",
+      "forms": [
+        "سوسپانسیون استنشاقی نبولایزر"
+      ],
+      "productKeys": [
+        "family:pulmicort-cobel-neb-05",
+        "family:pulmicort-cobel-neb-025",
+        "family:budecort-koushan-neb-05"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "fluticasone-nasal",
+      "role": "intranasal_antiinflammatory",
+      "mechanismFa": "کورتیکواستروئید موضعی بینی با اثر ضدالتهابی.",
+      "pkFa": "جذب سیستمیک مسیر بینی کم است؛ نیمه‌عمر ۷٫۸ ساعت مربوط به تزریق وریدی در برچسب است، نه اندازه‌گیری مسیر بینی کودک.",
+      "halfLife": [
+        {
+          "valueText": "~7.8 h",
+          "population": "IV reference; not child-specific",
+          "route": "IV reference only",
+          "sourceId": "nasal"
+        }
+      ],
+      "clinicalOnset": null,
+      "refs": [
+        "nasal"
+      ],
+      "safetyFa": "خون‌دماغ، تحریک مخاط، عوارض موضعی و اثر سیستمیک در مواجهه بالا؛ تداخل مهارکننده‌های قوی CYP3A4 و پایش رشد در مصرف طولانی بررسی شود.",
+      "techniqueFa": "اسپری فقط داخل بینی؛ نشانه‌گیری دور از تیغه بینی و تمیزکردن/پرایم طبق دستگاه؛ با اسپری ریوی جایگزین نشود.",
+      "active": "فلوتیکازون پروپیونات",
+      "forms": [
+        "اسپری بینی"
+      ],
+      "productKeys": [
+        "family:fluticomax-nasal-200",
+        "family:apo-fluticasone-osveh-nasal-120"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "fluticasone-propionate-mdi",
+      "role": "controller_ICS",
+      "mechanismFa": "گلوکوکورتیکوئید استنشاقی ضدالتهابی.",
+      "pkFa": "بخش رسیده به ریه جذب سیستمیک دارد؛ متابولیسم CYP3A4. در مطالعه کودکان ۴ تا ۱۱ سال استفاده از محفظه دریچه‌دار مواجهه سیستمیک را نسبت به بدون محفظه افزایش داد؛ به معنی پرهیز از اسپِیسر نیست.",
+      "halfLife": [
+        {
+          "valueText": "~7.8 h",
+          "population": "IV reference, not pediatric inhaled PK",
+          "route": "IV reference only",
+          "sourceId": "flut"
+        }
+      ],
+      "clinicalOnset": null,
+      "refs": [
+        "flut",
+        "gina"
+      ],
+      "safetyFa": "کنترل‌کننده، نه داروی نجات. پایش رشد و اثر آدرنال در مصرف طولانی، کاندیدیاز و تداخل CYP3A4؛ سن و قدرت محصول محلی مستقل بررسی شود.",
+      "techniqueFa": "تکنیک pMDI و محفظه سازگار آموزش داده شود؛ شست‌وشوی دهان بعد از مصرف و بیرون ریختن آب در کودک قادر؛ دوز بین دستگاه‌ها معادل فرض نشود.",
+      "active": "فلوتیکازون پروپیونات",
+      "forms": [
+        "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
+      ],
+      "productKeys": [
+        "family:flutizox-jaber-mdi-50",
+        "family:flixotide-armad-mdi-125"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "salmeterol-fluticasone-mdi",
+      "role": "maintenance_ICS_LABA_not_rescue",
+      "mechanismFa": "ترکیب LABA طولانی‌اثر و ICS ضدالتهابی.",
+      "pkFa": "در برچسب ADVAIR HFA میانگین نیمه‌عمر فلوتیکازون در مجموعه چند فرمول استنشاقی ۵٫۶ ساعت گزارش شده؛ برای سالمترول پس از ADVAIR HFA نیمه‌عمر تعیین نشده است. عدد خوراکی ۵٫۵ ساعت سالمترول تنها از یک داوطلب به دست آمده و قابل تعمیم نیست.",
+      "halfLife": [
+        {
+          "analyte": "fluticasone propionate",
+          "valueText": "5.6 h",
+          "population": "pooled formulation estimates, not pediatric-specific",
+          "route": "multiple inhaled formulations",
+          "sourceId": "adv"
+        }
+      ],
+      "missingHalfLife": [
+        {
+          "analyte": "salmeterol",
+          "reason": "No terminal estimate following ADVAIR HFA; single adult oral estimate excluded from inhaled PK."
+        }
+      ],
+      "clinicalOnset": null,
+      "refs": [
+        "adv",
+        "gina"
+      ],
+      "safetyFa": "درمان نگهدارنده و نه نجات حاد؛ سالمترول با فورموترول یکسان نیست و رژیم AIR/MART به این ترکیب منتقل نمی‌شود. مصرف هم‌زمان LABA اضافی و تداخل CYP3A4 بررسی شود؛ حد سنی HFA آمریکا با Diskus متفاوت است.",
+      "techniqueFa": "تطبیق دستگاه، دو قدرت و مبنای مقدار هر پاف؛ آموزش تکنیک و شست‌وشوی دهان؛ عدم تبدیل خودکار قدرت‌ها.",
+      "active": "سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات",
+      "forms": [
+        "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
+      ],
+      "productKeys": [
+        "family:catosin-plus-sina-mdi-25-125",
+        "family:seroflo-koushan-mdi-25-125"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "ipratropium-salbutamol-nebulizer",
+      "role": "acute_adjunct_under_professional_supervision",
+      "mechanismFa": "آنتاگونیست موسکارینی کوتاه‌اثر به همراه آگونیست بتا۲ کوتاه‌اثر.",
+      "pkFa": "در مطالعه متقاطع ۱۵ نفر با مقدار مطالعه بالاتر از مقدار معمول، نیمه‌عمر میانگین سالبوتامول در ترکیب ۶٫۷±۱٫۷ ساعت بود. PK ایپراتروپیوم و سالبوتامول کودک برای این بسته تأیید نشده است.",
+      "halfLife": [
+        {
+          "analyte": "salbutamol",
+          "valueText": "6.7 ± 1.7 h",
+          "population": "15 subjects in combination-label crossover study; age not specified in paragraph; not pediatric regimen",
+          "route": "nebulized combination",
+          "sourceId": "combo"
+        }
+      ],
+      "missingHalfLife": [
+        {
+          "analyte": "ipratropium",
+          "reason": "No pediatric nebulized combination half-life established in cited study."
+        }
+      ],
+      "clinicalOnset": null,
+      "refs": [
+        "combo",
+        "gina"
+      ],
+      "safetyFa": "برچسب ترکیب آمریکا برای COPD است و ایمنی/اثربخشی زیر ۱۸ سال تثبیت نشده؛ کاربرد ایپراتروپیوم کمکی در شروع حمله متوسط تا شدید آسم طبق GINA با مجوز این فرآورده یکی نیست. ادامه روتین پس از ۱–۲ ساعت اولیه توصیه نشده است. تماس با چشم، احتباس ادرار، عوارض قلبی و هیپوکالمی بررسی شوند.",
+      "techniqueFa": "ماسک متناسب و جلوگیری از نشت به چشم؛ بررسی نسبت دو ماده، حجم ویال و عدم اختلاط یا جایگزینی خودسرانه.",
+      "active": "ایپراتروپیوم برماید + سالبوتامول (به صورت سولفات)",
+      "forms": [
+        "محلول استنشاقی نبولایزر"
+      ],
+      "productKeys": [
+        "family:combiprasal-pars-neb-2p5"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ]
+}

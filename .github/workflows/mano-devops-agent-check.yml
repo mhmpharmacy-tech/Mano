@@ -1,0 +1,26 @@
+name: MANO DevOps agent self-test
+on:
+  pull_request:
+    paths:
+      - 'scripts/mano-devops-agent.mjs'
+      - '.github/workflows/mano-devops-agent-check.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/mano-devops-agent.mjs'
+      - '.github/workflows/mano-devops-agent-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  self-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --version
+      - run: node --check scripts/mano-devops-agent.mjs
+      - run: node scripts/mano-devops-agent.mjs --self-test

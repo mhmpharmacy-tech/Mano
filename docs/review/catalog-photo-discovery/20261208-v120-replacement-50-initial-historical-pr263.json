@@ -1,0 +1,1179 @@
+{
+  "schemaVersion": 1,
+  "stage": "V120",
+  "batch": 4,
+  "mode": "private_unreviewed_replacement_acquisition",
+  "baseCommit": "300f8c59c7f2ba390662a0f5effaf0d51c8976bc",
+  "rows": [
+    {
+      "key": "base:sanostol-plus-iron",
+      "recordKeys": [
+        "base:sanostol-plus-iron"
+      ],
+      "name": "شربت مولتی ویتامین سانستول پلاس آهن",
+      "identity": {
+        "active": "مولتی‌ویتامین + کلسیم + آهن",
+        "form": "شربت خوراکی",
+        "strength": "آهن 10 mg / 5 mL",
+        "pack": "155 mL",
+        "manufacturer": null,
+        "authorizationHolder": "Rougine Pharmed Co."
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json",
+        "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/",
+        "https://digionlinepharmacy.com/product/multi-sanostol-with-iron/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 1
+    },
+    {
+      "key": "base:eurhovital-kinder-multivitamin",
+      "recordKeys": [
+        "base:eurhovital-kinder-multivitamin"
+      ],
+      "name": "شربت کیندر مولتی ویتامین یوروویتال",
+      "identity": null,
+      "sourcePages": [],
+      "evidencePages": [
+        "https://hakimanteb.com/products/شربت-کیندر-مولتی-ویتامین-new-kinder-multivitaminsaft/",
+        "https://sabads.com/product/eurho-vital-kinder-multivitaminsaft/",
+        "https://darunet.com/product/شربت-کیندر-مولتی-ویتامین-یوروویتال-۲۰/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 2
+    },
+    {
+      "key": "base:eurhovital-ferrokids",
+      "recordKeys": [
+        "base:eurhovital-ferrokids"
+      ],
+      "name": "قطره آهن فروکیدز یوروویتال",
+      "identity": null,
+      "sourcePages": [],
+      "evidencePages": [
+        "https://hakimanteb.com/products/فرو-كيدز/",
+        "https://hivaj.com/product/eurho-vital-ferrokids-drops-30-ml/",
+        "https://hakimanteb.com/products/%D9%81%D8%B1%D9%88-%D9%83%D9%8A%D8%AF%D8%B2/",
+        "https://hakimanteb.com/en/products/ferrokids-drops/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 3
+    },
+    {
+      "key": "base:intrapharm-fefol-kids",
+      "recordKeys": [
+        "base:intrapharm-fefol-kids"
+      ],
+      "name": "قطره آهن ففول کیدز اینترافارم",
+      "identity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://fefolfamily.com/fefol-kids/",
+        "https://ofoghdarou.com/supplements/ففول/fefolkids-liposomal-iron-drops/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Brand lists 7 and 14 mg variants, 15 mL; distinguish exact strength and basis.",
+      "number": 4
+    },
+    {
+      "key": "base:eurhovital-omega3-zinc-kids",
+      "recordKeys": [
+        "base:eurhovital-omega3-zinc-kids"
+      ],
+      "name": "شربت امگا ۳ پلاس زینک کیدز یوروویتال",
+      "identity": null,
+      "sourcePages": [],
+      "evidencePages": [
+        "https://hakimanteb.com/products/بهبود-عملکرد-شناختی/",
+        "https://darunex.com/product/omega-3-plus-zinc-kids-syrup/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 5
+    },
+    {
+      "key": "base:sanostol-omega3",
+      "recordKeys": [
+        "base:sanostol-omega3"
+      ],
+      "name": "شربت سانستول امگا ۳",
+      "identity": null,
+      "sourcePages": [],
+      "evidencePages": [
+        "https://darunex.com/product/sunstol-omega3-syrup/",
+        "https://shafacenter.com/product/syrup-amga-3-sanostol/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 6
+    },
+    {
+      "key": "base:vitabiotics-osteocare",
+      "recordKeys": [
+        "base:vitabiotics-osteocare"
+      ],
+      "name": "شربت استئوکر ۲۰۰ میلی‌لیتر ویتابیوتیکس",
+      "identity": null,
+      "sourcePages": [],
+      "evidencePages": [
+        "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/",
+        "https://drahmadipharmacy.com/product/sharbat-osteocare-vitabiotics-200-ml/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 7
+    },
+    {
+      "key": "base:osteo-quinone-syrup",
+      "recordKeys": [
+        "base:osteo-quinone-syrup"
+      ],
+      "name": "شربت استئوکینون آرین سلامت سینا",
+      "identity": null,
+      "sourcePages": [],
+      "evidencePages": [
+        "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88%DA%A9%DB%8C%D9%86%D9%88%D9%86/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 8
+    },
+    {
+      "key": "base:irox-sweet-sleep-shampoo",
+      "recordKeys": [
+        "base:irox-sweet-sleep-shampoo"
+      ],
+      "name": "شامپو موی کودک سوییت اسلیپ ایروکس (۲۰۰ گرم)",
+      "identity": null,
+      "sourcePages": [],
+      "evidencePages": [
+        "https://iroxcare.com/product/شامپو-سر-و-بدن-بچه-سوییت-اسلیپ-ایروکس/",
+        "https://iroxcare.com/product/شامپو-بدن-کرمی-بچه-سوییت-اسلیپ-ایروکس/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Two distinct manufacturer products 0501005 and 0501006, both 200 g; don't collapse.",
+      "number": 9
+    },
+    {
+      "key": "base:nan-al110",
+      "recordKeys": [
+        "base:nan-al110"
+      ],
+      "name": "شیر خشک نان AL 110 نستله (بدون لاکتوز)",
+      "identity": null,
+      "sourcePages": [],
+      "evidencePages": [
+        "https://daroohome.com/c/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-6-%D9%85%D8%A7%D9%87-%D8%AA%D8%A7-1-%D8%B3%D8%A7%D9%84/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 10
+    },
+    {
+      "key": "family:asmavit-vitabiotics",
+      "recordKeys": [
+        "family:asmavit-vitabiotics"
+      ],
+      "name": "سوسپانسیون آسماویت ۲۰۰ میلی‌لیتر",
+      "identity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 11
+    },
+    {
+      "key": "family:bb-cold-goldaru",
+      "recordKeys": [
+        "family:bb-cold-goldaru"
+      ],
+      "name": "پماد ب ب کلد ۳۰ گرم",
+      "identity": {
+        "active": null,
+        "form": "پماد",
+        "strength": null,
+        "pack": "30 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Owner rejected image; 28/30 g unresolved",
+      "number": 12
+    },
+    {
+      "key": "family:simethicone-amin",
+      "recordKeys": [
+        "family:simethicone-amin",
+        "family:dimetin-toliddaru",
+        "family:dimetimax-shahrdaru",
+        "family:dicolic-kharazmi",
+        "family:salinal-sehat"
+      ],
+      "name": "دایمتیکون امین — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+      "identity": {
+        "active": "سایمتیکون",
+        "form": "سوسپانسیون قطره خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://pillix.ir/medicine/med-tlmr"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Owner exclusion: standalone simethicone; no reinstatement",
+      "number": 13
+    },
+    {
+      "key": "family:similac-neosure-400",
+      "recordKeys": [
+        "family:similac-neosure-400"
+      ],
+      "name": "شیر خشک سیمیلاک نئوشور ۴۰۰ گرم؛ بازار و بسته نیازمند تطبیق",
+      "identity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D9%86%D8%A6%D9%88%D8%B4%D9%88%D8%B1/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 14
+    },
+    {
+      "key": "family:similac-total-comfort-1-400",
+      "recordKeys": [
+        "family:similac-total-comfort-1-400"
+      ],
+      "name": "شیر خشک سیمیلاک توتال کامفورت ۱، ۴۰۰ گرم",
+      "identity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-1/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 15
+    },
+    {
+      "key": "family:similac-total-comfort-2-400",
+      "recordKeys": [
+        "family:similac-total-comfort-2-400"
+      ],
+      "name": "شیر خشک سیمیلاک توتال کامفورت ۲، ۴۰۰ گرم",
+      "identity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-2/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 16
+    },
+    {
+      "key": "family:bsk-kid3-fort-15",
+      "recordKeys": [
+        "family:bsk-kid3-fort-15"
+      ],
+      "name": "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر؛ غلظت بر حسب میلی‌لیتر نیازمند رفع تعارض",
+      "identity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": "400 IU/drop",
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://bsk.ir/products/کید3-فورت/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Manufacturer table, front label and unit basis unresolved; maintain strength lock.",
+      "number": 17
+    },
+    {
+      "key": "family:combiprasal-pars-neb-2p5",
+      "recordKeys": [
+        "family:combiprasal-pars-neb-2p5"
+      ],
+      "name": "کامبی پراسال — ایپراتروپیوم برماید + سالبوتامول (به صورت سولفات) محلول استنشاقی نبولایزر 200 µg + 1 mg/mL، 2.5 میلی‌لیتر در واحد",
+      "identity": {
+        "active": "ایپراتروپیوم برماید + سالبوتامول (به صورت سولفات)",
+        "form": "محلول استنشاقی نبولایزر",
+        "strength": "200 µg + 1 mg/mL",
+        "pack": "2.5 میلی‌لیتر در واحد",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://pillix.ir/medicine/med-xuit"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Owner rejection of related inhalation product; verify scope before any inclusion",
+      "number": 18
+    },
+    {
+      "key": "family:oseltamivir-mahhakim-60",
+      "recordKeys": [
+        "family:oseltamivir-mahhakim-60"
+      ],
+      "name": "اسلتامیویر ماه داروی حکیم — اسلتامیویر (به صورت فسفات) پودر تهیه محلول خوراکی 30 mg/5 mL، 60 میلی‌لیتر",
+      "identity": {
+        "active": "اسلتامیویر (به صورت فسفات)",
+        "form": "پودر تهیه محلول خوراکی",
+        "strength": "30 mg/5 mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": "Mcneil & Argus Pharmaceuticals Ltd.",
+        "authorizationHolder": "ماه داروی حکیم"
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://pillix.ir/medicine/med-yo77"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Distinguish approved oseltamivir syrup from rejected Tamavir; strength and local pack pending",
+      "number": 19
+    },
+    {
+      "key": "family:alfamino-400-recall-review",
+      "recordKeys": [
+        "family:alfamino-400-recall-review"
+      ],
+      "name": "آلفامینو ۴۰۰ گرم — سابقه فراخوان سری ساخت؛ بررسی شماره سری و اطلاعیه جاری الزامی",
+      "identity": {
+        "active": "فرمول آمینواسیدی؛ ترکیب دقیق نیازمند برچسب",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": "Nestrade S.A",
+        "authorizationHolder": "Nestrade S.A"
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://www.tasnimnews.ir/fa/news/1404/11/01/3498124/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D9%87%D8%A7%DB%8C-%D8%A2%D9%84%D9%81%D8%A7%D9%85%DB%8C%D9%86%D9%88-%D8%A7%D8%B2-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%AC%D9%85%D8%B9-%D8%A2%D9%88%D8%B1%DB%8C-%D9%85%DB%8C-%D8%B4%D9%88%D9%86%D8%AF"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Recall review; do not imply sale or current availability",
+      "number": 20
+    },
+    {
+      "key": "family:arta-baby-synbiotic-30",
+      "recordKeys": [
+        "family:arta-baby-synbiotic-30"
+      ],
+      "name": "آرتا بیوتیک بی بی سین‌بیوتیک — 30 ساشه",
+      "identity": {
+        "active": "Bifidobacterium lactis BB-12 + FOS",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": "30 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A2%D8%B1%D8%AA%D8%A7-%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%B3%DB%8C%D9%86/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 21
+    },
+    {
+      "key": "family:alltone-folimax-30",
+      "recordKeys": [
+        "family:alltone-folimax-30"
+      ],
+      "name": "قطره فولیمکس آلتون — ۳۰ میلی‌لیتر",
+      "identity": {
+        "active": "فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://sabads.com/product/alltone-asid-folic-folimax-drop/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 22
+    },
+    {
+      "key": "family:peliom-plus-behshad-120",
+      "recordKeys": [
+        "family:peliom-plus-behshad-120"
+      ],
+      "name": "شربت پلیوم پلاس بهشاد دارو — ۱۲۰ میلی‌لیتر",
+      "identity": {
+        "active": "عصاره ریشه پلارگونیوم سیدوئیدز + عصاره برگ پیچک",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 23
+    },
+    {
+      "key": "family:chymublock-kimazi-5",
+      "recordKeys": [
+        "family:chymublock-kimazi-5",
+        "family:chymublock-kimazi-10"
+      ],
+      "name": "کیموبلاک — اس امپرازول گرانول انتریک کوتد 5 mg",
+      "identity": {
+        "active": "اس امپرازول (بصورت منیزیم)",
+        "form": "گرانول انتریک کوتد خوراکی",
+        "strength": "5 mg",
+        "pack": null,
+        "manufacturer": "کیهان دارو شیمی",
+        "authorizationHolder": "کیمیاکالای رازی"
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://kimiakalarazi.com/ساشه-گرانول-اس-امپرازول-کیموبلاک-10-می/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "5 and 10 mg require separate exact photos.",
+      "number": 24
+    },
+    {
+      "key": "family:fefol-kids-immunity-120",
+      "recordKeys": [
+        "family:fefol-kids-immunity-120"
+      ],
+      "name": "شربت ففول کیدز پلاس ایمیونیتی — ۱۲۰ میلی‌لیتر؛ ترکیب آهن نیازمند تطبیق",
+      "identity": {
+        "active": null,
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://ofoghdarou.com/supplements/ففول/fefolkids-immunity-syrup/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Manufacturer describes iron-containing formula; exact composition remains held.",
+      "number": 25
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "recordKeys": [
+        "family:vitabiotics-feroglobin-plus-liquid-200"
+      ],
+      "name": "فروگلوبین Liquid Plus ویتابیوتیکس — ۲۰۰ میلی‌لیتر؛ مرجع بریتانیا برای کودک مناسب نمی‌داند",
+      "identity": {
+        "active": null,
+        "form": "مایع خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://www.davacenter.com/product/vitabiotics-feroglobin-liquid-200ml/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 26
+    },
+    {
+      "key": "family:nan-ar-iran-370",
+      "recordKeys": [
+        "family:nan-ar-iran-370"
+      ],
+      "name": "شیرخشک نان AR نستله — ۳۷۰ گرم",
+      "identity": {
+        "active": "فرمول غلیظ‌شده حاوی نشاسته، لاکتوز و پروتئین آب پنیر",
+        "form": "پودر",
+        "strength": null,
+        "pack": "370 گرم",
+        "manufacturer": "نستله ایران",
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.nestle.ir/fa/brands/nan-ar"
+      ],
+      "evidencePages": [
+        "https://www.nestle.ir/fa/brands/nan-ar"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Iran manufacturer confirms 370 g. Acquire for visual review only.",
+      "number": 27
+    },
+    {
+      "key": "family:dayonix-irofix-forte-drops-30",
+      "recordKeys": [
+        "family:dayonix-irofix-forte-drops-30"
+      ],
+      "name": "قطره آیروفیکس فورت دایونیکس — ۳۰ میلی‌لیتر",
+      "identity": {
+        "active": "آهن میکروکپسوله (گزارش سازنده)",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "امید دارو سلامت (گزارش داروخانه)",
+        "authorizationHolder": null
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Unresolved exact identity/variant; evidence only, no image substitution.",
+      "number": 28
+    },
+    {
+      "key": "family:acetagrophen-drops-100",
+      "recordKeys": [
+        "family:acetagrophen-drops-100"
+      ],
+      "name": "استاگروفن — استامینوفن قطره خوراکی 100 mg/mL، 15 میلی‌لیتر",
+      "identity": {
+        "active": "استامینوفن",
+        "form": "قطره خوراکی",
+        "strength": "100 mg/mL",
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": "دارویی و نهاده های زاگرس دارو پارسیان",
+        "authorizationHolder": "دارویی و نهاده های زاگرس دارو پارسیان"
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://pillix.ir/medicine/med-ecmh"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Owner rejected prior variant; no reinstatement",
+      "number": 29
+    },
+    {
+      "key": "family:acetaminophen-pharmachemi-rectal-125",
+      "recordKeys": [
+        "family:acetaminophen-pharmachemi-rectal-125",
+        "family:acetaminophen-pharmachemi-rectal-325"
+      ],
+      "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 125 mg، 5 عدد",
+      "identity": {
+        "active": "استامینوفن",
+        "form": "شیاف مقعدی",
+        "strength": "125 mg",
+        "pack": "5 عدد",
+        "manufacturer": "فارماشیمی",
+        "authorizationHolder": "فارماشیمی"
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://pillix.ir/medicine/med-qf07"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Owner rejected suppository image; verify scope and both strengths separately",
+      "number": 30
+    },
+    {
+      "key": "family:acetaminophen-daroupakhsh-rectal-325",
+      "recordKeys": [
+        "family:acetaminophen-daroupakhsh-rectal-325"
+      ],
+      "name": "استامینوفن داروپخش — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
+      "identity": {
+        "active": "استامینوفن",
+        "form": "شیاف مقعدی",
+        "strength": "325 mg",
+        "pack": "5 عدد",
+        "manufacturer": "کارخانجات دارو پخش",
+        "authorizationHolder": "کارخانجات دارو پخش"
+      },
+      "sourcePages": [],
+      "evidencePages": [
+        "https://pillix.ir/medicine/med-9fmd"
+      ],
+      "decision": "hold_for_identity_or_owner_scope",
+      "note": "Adult pack mismatch, owner rejection",
+      "number": 31
+    },
+    {
+      "key": "base:sanostol-plus-zinc",
+      "recordKeys": [
+        "base:sanostol-plus-zinc"
+      ],
+      "name": "شربت مولتی ویتامین سانستول پلاس زینک",
+      "identity": {
+        "active": "مولتی‌ویتامین + روی",
+        "form": "شربت خوراکی",
+        "strength": "روی 5 mg / 5 mL",
+        "pack": "155 mL",
+        "manufacturer": null,
+        "authorizationHolder": "شرکت روژین فارمد"
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/multi-sanostol-plus-zinc-syrup-155-ml/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 32
+    },
+    {
+      "key": "base:kharazmi-adsol",
+      "recordKeys": [
+        "base:kharazmi-adsol"
+      ],
+      "name": "قطره ویتامین آ د آدسول خوارزمی (۳۰ میلی‌لیتر)",
+      "identity": null,
+      "sourcePages": [
+        "https://witalife.com/product/ویتامین-آ-د-آدسول-30-میلی-لیتری/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 33
+    },
+    {
+      "key": "base:arsham-baby-sleep",
+      "recordKeys": [
+        "base:arsham-baby-sleep"
+      ],
+      "name": "شربت گیاهی بی بی اسلیپ آرشام دارو (۱۲۰ میلی‌لیتر)",
+      "identity": null,
+      "sourcePages": [
+        "https://rx1.ir/product/شربت-بی-بی-اسلیپ-آرشام-دارو-حجم-120-میلی-لی/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 34
+    },
+    {
+      "key": "family:pedi-cough-dineh",
+      "recordKeys": [
+        "family:pedi-cough-dineh"
+      ],
+      "name": "شربت پدی کاف ۶۰ میلی‌لیتر",
+      "identity": {
+        "active": "عصاره آویشن + عشقه + ختمی",
+        "form": "شربت",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://sabads.com/product/dineh-pedi-cough-herbal-syrup-60-ml/",
+        "https://baladdaroo.com/product/dineh-pedicough-herbal-syrup/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 35
+    },
+    {
+      "key": "family:vione-bubblegum-60",
+      "recordKeys": [
+        "family:vione-bubblegum-60"
+      ],
+      "name": "خمیردندان کودک وی وان طعم آدامس ۶۰ گرم",
+      "identity": {
+        "active": null,
+        "form": "خمیردندان",
+        "strength": null,
+        "pack": "60 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/vi-one-toothpaste-kids-2-blue-60g/",
+        "https://daroozhi.com/product/vi-one-2-plus-toothpaste-for-kids-60-g/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 36
+    },
+    {
+      "key": "family:vitane-kids-plus-drops-30",
+      "recordKeys": [
+        "family:vitane-kids-plus-drops-30"
+      ],
+      "name": "قطره کیدز پلاس ویتان — 30 میلی‌لیتر",
+      "identity": {
+        "active": "ویتامین A + ویتامین D + ویتامین C",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://darunex.com/product/drop-kids-plus-vitan/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 37
+    },
+    {
+      "key": "family:vitabiotics-wellkid-liposomal-iron-200",
+      "recordKeys": [
+        "family:vitabiotics-wellkid-liposomal-iron-200"
+      ],
+      "name": "شربت ول کید آهن لیپوزومال ویتابیوتیکس ۲۰۰ میلی‌لیتر",
+      "identity": {
+        "active": "آهن لیپوزومال + فولیک اسید + ویتامین B12",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://darunet.com/product/vitabiotics-well-kid/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 38
+    },
+    {
+      "key": "family:vivakids-ferosis-drops-30",
+      "recordKeys": [
+        "family:vivakids-ferosis-drops-30"
+      ],
+      "name": "قطره فروسیس ویواکیدز — 30 میلی‌لیتر",
+      "identity": {
+        "active": "آهن + فولیک اسید + ویتامین C + B12",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://sabads.com/product/vivakids-ferosis-drops-30ml/",
+        "https://darunex.com/product/ferocis-vivakides-drops/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 39
+    },
+    {
+      "key": "family:vitane-d-trol-30",
+      "recordKeys": [
+        "family:vitane-d-trol-30"
+      ],
+      "name": "قطره دی ترول ویتان — ۳۰ میلی‌لیتر",
+      "identity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": "400 IU/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/vitane-d-trol-drops-30ml/",
+        "https://mer30daru.com/product/115283/vitane-d-trol-30ml-drop/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 40
+    },
+    {
+      "key": "family:vitane-vitaglobin-drops-30",
+      "recordKeys": [
+        "family:vitane-vitaglobin-drops-30"
+      ],
+      "name": "قطره ویتاگلوبین ویتان — 30 میلی‌لیتر",
+      "identity": {
+        "active": "آهن + ویتامین B12 + فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/vitane-vita-globin-oral-drops-for-kids-30-ml/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 41
+    },
+    {
+      "key": "family:vitane-multi-iron-zinc-30",
+      "recordKeys": [
+        "family:vitane-multi-iron-zinc-30"
+      ],
+      "name": "قطره مولتی‌ویتامین آهن و زینک ویتان — ۳۰ میلی‌لیتر",
+      "identity": {
+        "active": "مولتی‌ویتامین + آهن + روی",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://digionlinepharmacy.com/product/vitane-drops/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 42
+    },
+    {
+      "key": "family:apovital-omega3-150",
+      "recordKeys": [
+        "family:apovital-omega3-150"
+      ],
+      "name": "امگا ۳ آپوویتال — 150 میلی‌لیتر",
+      "identity": {
+        "active": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+        "form": "شربت خوراکی",
+        "strength": "امگا ۳ کل 1200 mg؛ EPA 450 mg؛ DHA 590 mg؛ A 250 µg؛ D 10 µg؛ E 10 mg / 5 mL",
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/omega-3-lebertran-syrup-apovital-150-ml/",
+        "https://hivaj.com/product/apovital-lubertran-omega-3-syrup/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 43
+    },
+    {
+      "key": "family:abian-liquo-up-250",
+      "recordKeys": [
+        "family:abian-liquo-up-250"
+      ],
+      "name": "لیکو آپ ابیان فارمد — 250 میلی‌لیتر",
+      "identity": {
+        "active": "ال آرژینین + ویتامین‌ها و مواد معدنی؛ ترکیب کمی نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "250 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://genesabz.com/product/26986/abian-pharmed-liqo-up",
+        "https://daroomar.com/shop/abian-pharmed-liqo-up"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 44
+    },
+    {
+      "key": "family:hydroderm-diaper-75",
+      "recordKeys": [
+        "family:hydroderm-diaper-75"
+      ],
+      "name": "کرم سوختگی پای کودک هیدرودرم — 75 میلی‌لیتر",
+      "identity": {
+        "active": "ترکیب دقیق نیازمند برچسب",
+        "form": "کرم موضعی",
+        "strength": null,
+        "pack": "75 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://witalife.com/product/کرم-ضد-سوختگی-پای-کودک-هیدرودرم-۷۵-میلی/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 45
+    },
+    {
+      "key": "family:majan-almond-135",
+      "recordKeys": [
+        "family:majan-almond-135"
+      ],
+      "name": "حریره بادام ماجان کاله ۱۳۵ گرم",
+      "identity": {
+        "active": "شیر + بادام + برنج؛ آلرژن‌های شیر و بادام نیازمند تطبیق برچسب",
+        "form": "حریره",
+        "strength": null,
+        "pack": "135 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.highshop.ir/index.aspx?act=view&catid=&fid=7729&subcatid=&tabid="
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 46
+    },
+    {
+      "key": "family:dentikid-barij",
+      "recordKeys": [
+        "family:dentikid-barij"
+      ],
+      "name": "ژل دنتی کید ۵ گرم",
+      "identity": {
+        "active": null,
+        "form": "ژل",
+        "strength": null,
+        "pack": "5 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/bariessence-dentikid-gingival-gel-5-g/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 47
+    },
+    {
+      "key": "family:eurhovital-omega3-max-200",
+      "recordKeys": [
+        "family:eurhovital-omega3-max-200"
+      ],
+      "name": "امگا ۳ مکس یوروویتال — 200 میلی‌لیتر",
+      "identity": {
+        "active": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+        "form": "شربت خوراکی",
+        "strength": "امگا ۳ کل 2880 mg؛ EPA 1240 mg؛ DHA 1090 mg؛ A 833 IU؛ D 400 IU؛ E 10 mg / 10 mL",
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://hivaj.com/product/eurho-vital-omega-3-max/",
+        "https://daroozhi.com/product/eurhovital-omega-3-max-syrup-200ml/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 48
+    },
+    {
+      "key": "family:apovital-calcium-saft-150",
+      "recordKeys": [
+        "family:apovital-calcium-saft-150"
+      ],
+      "name": "کلسیم سافت آپوویتال — 150 میلی‌لیتر",
+      "identity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/calcium-saft-syrup-apovital/",
+        "https://digionlinepharmacy.com/product/calciumsaft/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 49
+    },
+    {
+      "key": "base:meyer-mim-drops",
+      "recordKeys": [
+        "base:meyer-mim-drops"
+      ],
+      "name": "قطره میم مایر، مولتی‌ویتامین و مینرال حاوی آهن (۳۰ میلی‌لیتر)",
+      "identity": null,
+      "sourcePages": [
+        "https://digionlinepharmacy.com/product/mim-drops/",
+        "https://www.davacenter.com/product/vitabiotics-mim-drop-30ml/"
+      ],
+      "decision": "acquire_candidate",
+      "note": "Alternate product-specific source; verify exact local pack before approval.",
+      "number": 50
+    }
+  ],
+  "blockedHashes": [
+    "1279aba0a48f6cf7d7d8a29d2dd68cd2ea974a0eb90ab56f13455b49e80e0eef",
+    "e98512ea3d3e91786891f64030eb92f27819458bfebf8f502f1f9a9afd5d1efc",
+    "875d4412153dda4a41d6c8607b6cd5810121214fa77f68d7eac789d570c1d807",
+    "c219f25db190bb4009444fed6293380ddd45ac2b34e16e2aff3a4fe7934d1ce1",
+    "64a3db65a2c6afab8f07ec6fa67364a7d068ec93816242e4f1f53adb194ec87b",
+    "ab7ecd20e151bb822c8b185f37a72be7dce99cb12665b1f82f2bcb809d916811",
+    "43a89ad5794e83b83ad6c47d720f1fb193fd980966d4505c26a036f345ff2b45",
+    "830fff9363a0083fc561d2bb5a17abf74a8afcadf1edf5143efe58cd388ca6c0",
+    "161454f3cb566b9cfaa2dd44b6ebcc9e2387fce87962eff6265aa254e500ef0a",
+    "f4dc06fea9b454089682be8dea4b9c6fce8455573ffeaaede4c6379e4ea4c713",
+    "eac1770d0da8851715fc07a5c5ff652ab0fa90b38a4e8421fbb01b32b9376db2",
+    "43c84a25a827110ff3c7bce6a3a404f296a61615b3d201121095bf01aa33c797",
+    "284ca13281ce1af5a5e0b9a9479b971e4c818974440a320bb5505e6c3521633e",
+    "00387875b8225f04d1fdd9fab21475f8ebbcb21e8071855626d65cda9f368ed5",
+    "335ef34551d6f839295843647083c9602ae720692da9635b83341cf0aec4b9a3",
+    "b68b9f3b005feb21729101cdf63ba3a5ac18bbcce1a71318d5365c2446f82f67",
+    "b7fb31719d7b7baf05cf507bff5bac068bd6c6294cdbb3692710e7fb0bf18aad",
+    "5517fa60c4df08a59b2c932a712dfb3be402d3678a0ee9f91d0e5d253512b81e",
+    "805bd4a9f26fcf42ac7438fc0c15a73967315615e7cb6637df450a0aa0c61b45",
+    "557e554717bc4fda8cd8c2186cac12d220442d0054e50b5dddf080466aee2563",
+    "383a277234f6430b22480109f8a505201da3bceab1421eb8161d8f6274aeb00c",
+    "0508eb10783ea21f54683b50188e2c604d2dd8c16e71092c360ec69152a3468d",
+    "0afdc733712e96aaef95b9ac0426699aaf8fdddae589374b2023bbe0a6311d0b",
+    "14f3cd648c3d05e5d6f4554ec7647525af4913094bccce3df5dccd30f4620a87",
+    "afa6b8394e8ff4a1043199b1d2fe4713e85232764a9984e1b54d9d96610a1cf0",
+    "76732300be977219bbe59fd1db8de4138bc6acb239314afc612e7e2907989f00",
+    "664d84e03cfdcb750195bc28964740f347170937498abb749eca6875b7e69036",
+    "16b529304426d67d8797a65e0f19b3ce0c137d18fe23afbba494461eb1ca72c9",
+    "9ac0876f4316a6e50287dd724f22bf8655caf4846963d4b48218fe8542d60ff4",
+    "38d5605f944f2075fc6387b908fef9e39636ca0729bfd1a48331d44d4f84e67a",
+    "238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250",
+    "ce152a43540de73f754fc2603a7e23d1fe432edc68d10c407d6a03a5425c6122",
+    "0c33da1e981354de811e09b7c874e53a7c7d307861e45c8004902188e973f237",
+    "06c83616bb425dbd1468e9cd10ec6bfeb77bbba254272206432a244822baa29a",
+    "b7bef4bf692446684c6853410953c37f06a198d83b02eed0024bac5efe063a0b",
+    "a9ba3abc42e08a5416d7783e33cc8199f8bd084874bbe08b4ef616d5c0f44864",
+    "7313fd58c2a4279ee0e442ed37ac728c5facec30a3ebaf5e362b8bd1ad4a1a86",
+    "0f0dc79386c19d5a6f9fa02e082a8eb505ffdeccb6fe1cb7436d8dbcb78a0190",
+    "343b726527a82791edc08196f8f48e9f0a013f5d5ffcfc512824aa3d30be79b2",
+    "e72914a0674b67c2c657add0eeaa11e6da8f03f776eea5c806515ec32d30fe9e",
+    "502835f1a8735e975bd884422c8f544c246dc71411d9f9e3b4337386be678c71",
+    "0b36d0b248f6da2b5197c347f0bf6adeda9d105e041752d104f08164cc89dd38",
+    "b3f34fac33de866b746eb918ee60ee5c9e26ea5762f3e7bea054ec7aa052e5ea",
+    "636197ceb0868474bdd8df91e2709e338a32fd87ef520473bd4726ab1605cd4a",
+    "87379713dcc7768aa12c4b4d2a80256effde4b40cf70525a881587ea4d1c5bfa",
+    "b3366417dd9ac394ae16c8da86bdc9c9d72702c667608606bff7ac4d76996dbf",
+    "12d91ad6e2656531ab98918757f9d9394e0217b4ddec04b7664102f28283ced5",
+    "ce276cdfd1786218775120b340516019472ed1332965b056b61b19aaa0e53b74",
+    "d21a8af2083aee3f8b0fd6c60c60d1c1179de0c498976a48baa49915a789a95c",
+    "f8fc45930b8076bd4dca12d4ebd56b8ae3d1910cdd0184e8e3f8db5a3029e610",
+    "a3f54de3f533eba889da976a6e6e635f4179f1b68f71e1f2ef11514be747eec1",
+    "77d4f4c5d85e5d6c91a30b64cb85c866c95b9d6e3930738e2f67429cc128c603",
+    "0baa8bf64c662fd5e791621c980e21533088c2f659c2a5da1e4c1774daa28689",
+    "14adc9411b161ec1c81608753c18041b024a706cfe69e5a5e312624b1d2e6f16",
+    "19e5644bddd549fc8886ee9679a5572245505c552e201ff1ac20678d9ddb33c5",
+    "1c1a4f0026a3a0f795250ecfd1e7c20a917078859cc12e26efd6a3bd3d6f53bd",
+    "1fb0dc28fb96a454f9b14f8edcd7360069290e6128f8a17465cad5594b31854d",
+    "248947797300713fcc2113bde3d2d6e28ced4820a0502d5da3de23642fa045d6",
+    "24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66",
+    "3984aff601760fa7522d752dcd1072de14e2b654ac6dcc772fa2d05fe938761d",
+    "4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d",
+    "609d4e6d2bfba4435fd97c54f16191e1ddef819f1c9e316a79831c6f79a31bbf",
+    "680769a759d55bceb5bffa07199b236d0fb206d7c86ea8ea910290b144e77c35",
+    "869f37e020ae8ca42c8b0cf32a0ac404d373cecf78e30208e82ef4b5ddf7b1a6",
+    "88fd114ce2fcfc95812a7ad523ef2d04aa5ab2142159d31b7215a0e857978fbc",
+    "8fee072c94ba8a800b86f3a4d621eff4b8dd452a9560039349bde8a303c0e8bb",
+    "918a6918f2db2caac5b9ab5fe871d9007127c43ea62bac263fd147ccba4d0f13",
+    "926e189465dc2ea6ae18adc7c17fbdaba56e63f89f97073bbf8ce0a1dba0f303",
+    "a89b0c781fae306b35b12f4c1ea53bbacf5386d9722591819667a7c8cbaa4f75",
+    "ac98d51ac0d00797f416208c958c6f3bf5eabe957421f4213caf82044b2be05f",
+    "bb95ac32edffb3403bf7c4853621f1cf23c6cc88f7db236fca2e961060f86741",
+    "c9edbdd1072e067e7ac197d6b2d03534c151f221f54dc3d5f4d5a10d9ccaa1bd",
+    "f771fe640365d04aad2b4db5a7d2a8fd9b3c0ac3c71be5b2f534975ca247f264",
+    "f8dad0513d7e217f2ec871e1bc479b93f2ae1395479814065b4bbcf69734eda4",
+    "5625dddb0d9d2f05f93b1cfdb16c1faada89a1a545099e33d4d09e89e639162a",
+    "c4de7730ad9aafb442afb51d2d347a48c024d94971226f15ba90abf4465a8f49",
+    "5654957dd10ea1e3dce6a92943c68d329f608e3dffbb0128cbda0d93c880808e",
+    "dc0a2f2566225d12762e9664bcfa749dfd83adad6d43ffa521511973128aa75e",
+    "1bb56c60ee38dc198adcfde4b80ab141b0923d4612fa78980447afda8f65e009",
+    "5c6a6970309441e6ae6611beafcee9571fe3e27f72c313b4f3cfea6b6459aece",
+    "265fcfcb5bcb933e95896fa2acac711798e9852c679cbd37f8985680e2cd2abf",
+    "22c5e551c62d523620e95b492409b4ca0ba89bdcdedea3c039ec29b88ccac1f8",
+    "53b0b2b92aec2481a02fbd105ae366472c21015972e9536d669c9dd5edbaa4f6",
+    "d42b75a809f4f3e67088e2fa98c5c785961b1a2ddc90bc92bffdc3a438bcb73a",
+    "ef00352e0d71b60f1b8ad0b8ae025aebbcf74c2a1ccb168ab3f0771a1fad0b53",
+    "7f46906d56a50bffcafd358fc88c8dd1ea232c12dfcd21c8da1e3c0b1f3915da",
+    "fb23d2c1ecb06ce14205903138ea6a426bd0c341e75849d0044162dcfe26755c",
+    "dea1fb4cabb32eb0f27e3bcdc98b53de4c90d9d8df3fbe3092d95a06b7af09d0",
+    "a7be1c337da271a004d550e00960bee2c31687c82ded500d3a4f96457fec2cf3",
+    "8caa10bb4895ac48befba108ade77bcb0259fdffab9973a17861bfc11b89790d",
+    "d93f53fdbdeeabfd3b8f169db7de33a909eb4603ef16f65336cdb39623c8994c",
+    "f1f7f8ce553b717961ce8804368026ea955d947a349ee64deec833aad02fcd3f",
+    "4cea425c12033a4d2cea0d2662abbb61d90548eb863f4fe29637de70d6d550a1",
+    "8ab756ffcdbd82d6f322d8b3da4ec072ed8f5109ad1ac9a2adfe100a8f1d266c",
+    "7b83ac299aa7860efe4f91ff117fce1b353f4ffa0b76a712056951617a685fef",
+    "19655006c61d6789f80f98e2d51217d2480e3da02263ee3f0bdd7e6c504655ec",
+    "bad4cf056cd34281a9dfaabfab5027645c05ce3e97f1c3dd13d4cea500e87b68",
+    "e1c1a4dbf0962b695b2363f9ea2427e589afe59bd0b2a4fe3dfdd14760c5e988",
+    "6e5d11fb32598588d97e67469e1e8f5e33dff1781d42a10a0be7341fae291df5"
+  ],
+  "allowedHosts": [
+    "www.davacenter.com",
+    "ebneyamin.ir",
+    "sabads.com",
+    "api.sabads.com",
+    "daroomaroo.com",
+    "payadaroo.com",
+    "digionlinepharmacy.com",
+    "darunex.com",
+    "darunet.com",
+    "hakimanteb.com",
+    "bsk.ir",
+    "daroohome.com",
+    "www.nestle.ir",
+    "asamdaroo.com",
+    "iroxcare.com",
+    "mer30daru.com",
+    "shafacenter.com",
+    "rx1.ir",
+    "daroozhi.com",
+    "www.daromaroo.com",
+    "khayyampharmacy.com",
+    "farabiotic.com",
+    "pillix.ir",
+    "www.daroosazi.com",
+    "bizdanal.org",
+    "www.biogaia.com",
+    "nidomarket.com",
+    "witalife.com",
+    "baladdaroo.com",
+    "hivaj.com",
+    "genesabz.com",
+    "daroomar.com",
+    "www.highshop.ir"
+  ],
+  "policy": "31 previously untouched compact cards plus 19 source retries; 30 identity/scope holds have no image acquisition, 20 candidate-only fetch targets. No new approval, reinstatement, deployment or public bytes."
+}

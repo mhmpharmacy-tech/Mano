@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09",
+  "mode": "reconstructed_private_review_only",
+  "archive": "MANO_three_packshot_review_20261209.zip",
+  "archiveSha256": "668dbbd599e0e03ac9081bc1283837410c16d9eadedbfda764de77df085dca20",
+  "entries": [
+    {
+      "productKey": "base:supramil-2",
+      "file": "supramil_stage_2_formula_can.png",
+      "sha256": "7292ec413cc05f2f56931290ce1f51539c665ff031acf35b3b3ccc0f966c9a27",
+      "bytes": 1607675,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "generationId": "89cd408a-1e39-4265-8705-dc79c3dcd477",
+      "origin": "AI_reconstruction",
+      "ownerVisualFeedback": "positive",
+      "exactIranianPackageVerified": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:bebelac-3",
+      "file": "bebelac_stage_3_milk_tin.png",
+      "sha256": "7f72f9ca0d9741695def9ee34f49013b9209189b3671534ff3a4176c56af7e75",
+      "bytes": 1443615,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "generationId": "8b16ccbf-2799-4af4-84c9-de392f0731f7",
+      "origin": "AI_reconstruction",
+      "ownerVisualFeedback": "positive",
+      "exactIranianPackageVerified": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:biogaia-drops",
+      "file": "biogaia_baby_drops_product_display.png",
+      "sha256": "1582bca591d2edac8b28b343ea53042e62747f3a56878c741ee407e607dfd3b1",
+      "bytes": 1477100,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "generationId": "fb5f694a-eaf2-4464-86f2-6e87848591f8",
+      "origin": "AI_reconstruction",
+      "ownerVisualFeedback": "positive",
+      "exactIranianPackageVerified": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ],
+  "limitations": "User accepted visual presentation. Current generated labels have not been independently matched to exact Iranian market packs; retain all existing photo registry holds. No label, ingredient, age, nutrition or dose verification inferred. Archive is delivered separately, not stored in the repository."
+}

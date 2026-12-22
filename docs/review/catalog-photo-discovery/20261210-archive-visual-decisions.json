@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_visual_review_decisions_only",
+  "date": "2026-12-10",
+  "reviewedArchives": [
+    16049484161,
+    16054065538,
+    16054748568,
+    16144251879
+  ],
+  "imageFileOccurrences": 51,
+  "duplicateOccurrencesAcrossArchives": 4,
+  "rows": [
+    {
+      "productKey": "family:loterix-kimazi-4-gran",
+      "sha256": "a148ffe858f9cb6d39b181ebf749e5236a28ea8ca240c1b0b12b0645a2da4f03",
+      "artifactId": 16049484161,
+      "observed": "Montelukast 4 mg oral granules, 14 sachets, Persian pack; matches catalog strength/form.",
+      "visualDecision": "pass_front_identity_and_presentation_for_private_review",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "base:guigoz-1",
+      "sha256": "9e238201e5a86fff82b33a6346e7dee6d29a6ccca8796fd0a1ce58f0eb9c418e",
+      "artifactId": 16054065538,
+      "observed": "Nestle Guigoz 1, 400 g, Persian pack.",
+      "visualDecision": "pass_front_identity_and_presentation_for_private_review",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "base:vitaviva-melatonight",
+      "sha256": "5625dddb0d9d2f05f93b1cfdb16c1faada89a1a545099e33d4d09e89e639162a",
+      "artifactId": 16144251879,
+      "observed": "Vitaviva Melatonight drops, 30 mL Persian pack; concentration not verified.",
+      "visualDecision": "pass_front_identity_and_presentation_for_private_review",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:vitane-vitaglobin-drops-30",
+      "sha256": "aed3ba23ff585637d420fac5bab3ad922574ee840bacb710878bcf62bdcd769b",
+      "artifactId": 16144251879,
+      "observed": "Vitaglobin oral drops 30 mL, iron + B12 + folic acid, Persian front; child printed on original pack allowed.",
+      "visualDecision": "pass_front_identity_and_presentation_for_private_review",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false,
+      "runtimeImported": false
+    }
+  ],
+  "holds": [
+    {
+      "productKey": "family:exidel-aburaihan-cream-30",
+      "reason": "wrong brand Pimoderm and retailer watermark"
+    },
+    {
+      "productKey": "family:supramil-3-400",
+      "reason": "weight not legible"
+    },
+    {
+      "productKey": "family:vitane-d-trol-30",
+      "reason": "strength 400 IU/mL not verified on shown pack"
+    },
+    {
+      "productKey": "family:vivakids-ferosis-drops-30",
+      "reason": "front looks consistent, Iranian-market package not independently established"
+    }
+  ],
+  "scope": "Actual archived image bytes decoded and viewed; visual decisions only, not owner approval of clinical labels. Other images remain pending or held for watermarks, legibility, prior owner decisions, exact packaging or identity; no blanket approval. Five current catalog-review indexes checked for four selected product keys; full private library hash/perceptual and scientific-group deduplication, provenance/reuse and local staging remain pending. No new clinical flags, publication or catalog runtime change."
+}

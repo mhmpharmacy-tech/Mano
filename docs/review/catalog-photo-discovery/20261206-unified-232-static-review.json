@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "mode": "unified_private_visual_review",
+  "archive": {
+    "filename": "MANO-232-static-webp-unified-review.zip",
+    "sha256": "8673a9fd270973c51db0185c3908f1fdc5c7f22aa4255cdefedac9d88f9b28bd",
+    "bytes": 7868895
+  },
+  "sourcePackages": [
+    {
+      "filename": "MANO-246-reference-review-v8.zip",
+      "sha256": "dc518a5623122459a6562265d09bb93672eb4994ade8f269411ed1313ef1573f"
+    },
+    {
+      "filename": "MANO-226-static-webp-review.zip",
+      "sha256": "93a1e80978ac20461494d4da6395cfa0e0f55e877b1559c3f3e270d75f8249ad"
+    },
+    {
+      "filename": "MANO-six-nonmedicine-webp-review.zip",
+      "sha256": "86e992f97e7c06182e6d4667b6d1bda0b4e4d2b7ee1deb162e712778e2aae934"
+    }
+  ],
+  "summary": {
+    "count": 232,
+    "imageBytes": 7529912,
+    "medianBytes": 27044,
+    "maxBytes": 117132,
+    "gifFiles": 0,
+    "animatedFiles": 0,
+    "exactDuplicateDigests": 0,
+    "duplicateProductKeys": 0,
+    "verifiedDisplayHashes": 232
+  },
+  "checks": {
+    "original246HashesVerified": true,
+    "newSixOriginalHashesComparedToPriorLedger": true,
+    "newSixOriginalBytesReverified": false,
+    "nearestThreePerNewImageVisuallyReviewed": true,
+    "allOldDisplayBytesPreserved": true
+  },
+  "limitations": "Local unified review archive, not a production-importable pinned schema. New six originals are not included; their source digests were compared with prior source manifest. No runtime import, clinical approval, label or reuse approval, medication edits, or public deployment. Nearest-neighbor check is not exhaustive visual duplication proof."
+}

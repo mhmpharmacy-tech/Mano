@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-22",
+  "scope": "owner_shelf_visual_identification_only",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "added": [
+    {
+      "key": "pack:shelf-ripaxgut-ginger-b6-30",
+      "originalPath": "docs/review/source-originals/20261222-owner-shelf/IMG_6622(1).webp",
+      "originalSha256": "23bef2d4054f997b1c61ec66a35d5f5480e0202206d9b0855623e3d5a987ab85",
+      "displayPath": "/assets/images/shelf-reference-reconstructions/d417232cbbae44a238a2c9d39b085dca5a9c79dca66b4fedba65c10a4d6f7e94.webp"
+    },
+    {
+      "key": "pack:shelf-karen-enterameal-standard-vanilla-1000",
+      "originalPath": "docs/review/source-originals/20261222-owner-shelf/IMG_6619(2).webp",
+      "originalSha256": "bc6f8b83c2b550205ef046d3a47caacfe1be284e5fe69aceedbac86f91e8e70c",
+      "displayPath": "/assets/images/shelf-reference-reconstructions/8200e2807c905b6e9d5b9ce838dce7475ac55bed58497869abce38f7a246beee.webp"
+    },
+    {
+      "key": "pack:shelf-capitano-baby-strawberry-75",
+      "originalPath": "docs/review/source-originals/20261222-owner-shelf/IMG_6617(2).webp",
+      "originalSha256": "6c89303e4526f3005adceff447ca6e844e4682fd80bea8cd4f5213dc2ce3a1f7",
+      "displayPath": "/assets/images/shelf-reference-reconstructions/361236178bb94b2fa30743819e47df2807e6535f5f728e2c2d224a435d594dd9.webp"
+    },
+    {
+      "key": "pack:shelf-capitano-junior-soft-mint-75",
+      "originalPath": "docs/review/source-originals/20261222-owner-shelf/IMG_6617(2).webp",
+      "originalSha256": "6c89303e4526f3005adceff447ca6e844e4682fd80bea8cd4f5213dc2ce3a1f7",
+      "displayPath": "/assets/images/shelf-reference-reconstructions/1a00813a9d83edaf475905196c80737bffba752b3f24ff37e8fe2957ca424c9d.webp"
+    },
+    {
+      "key": "pack:shelf-golden-life-sweet-sleep-spray-30",
+      "originalPath": "docs/review/source-originals/20261222-owner-shelf/IMG_6477.webp",
+      "originalSha256": "bfe46677f2b327e2e5cdc04dd96c6c60982cb953b85dafa606ef8a76e75e4481",
+      "displayPath": "/assets/images/shelf-reference-reconstructions/73c79eb6033990fc52cfc6607f35a079d0850271c90bf157a36fa2eec641a2dc.webp"
+    },
+    {
+      "key": "pack:shelf-firooz-baby-aloe-vera-50",
+      "originalPath": "docs/review/source-originals/20261222-owner-shelf/IMG_6532(1).webp",
+      "originalSha256": "9e967a8c90e5c467b124fdced42fa28f75f58a5d26a23e8e986ec5632944bd18",
+      "displayPath": "/assets/images/shelf-reference-reconstructions/2009560b8352f327624d598f945b2226517967b7d524fe88a0de2e4a5a559064.webp"
+    },
+    {
+      "key": "pack:shelf-firooz-vaseline-cream-50",
+      "originalPath": "docs/review/source-originals/20261222-owner-shelf/IMG_6532(1).webp",
+      "originalSha256": "9e967a8c90e5c467b124fdced42fa28f75f58a5d26a23e8e986ec5632944bd18",
+      "displayPath": "/assets/images/shelf-reference-reconstructions/9e5fa8188f046791d1b3a7f2e2ec08c97f4fdae6278074034dc1b2be22136890.webp"
+    },
+    {
+      "key": "pack:shelf-baby-first-moisturizing-lotion-250",
+      "originalPath": "docs/review/source-originals/20261221-kid-shelf/IMG_6531.webp",
+      "originalSha256": "8fe5309706d1762084c3b12f9598587d143e762285b9c1341beabd876c8abebb",
+      "displayPath": "/assets/images/shelf-reference-reconstructions/002f6192c75934b0cd8512ea1915e812d0086bfa9c19b935784b095f4d768d5b.webp"
+    }
+  ],
+  "excludedByOwner": [
+    "Synskin ACNES 3",
+    "Bolero Vitamin C Power Serum",
+    "Misswake Total 12"
+  ],
+  "existing": [
+    {
+      "name": "PediaBest A+D",
+      "key": "base:pediabest-ad-drops"
+    },
+    {
+      "name": "PediaBest Colic mint 30 mL",
+      "key": "family:pediabest-colic-mint-30"
+    },
+    {
+      "name": "Eczacin Nipple Fissures Repairing Balm",
+      "key": "pack:shelf-eczacin-nipple-fissures-30"
+    },
+    {
+      "name": "Firooz Zinc Oxide 10% 50 g",
+      "key": "family:firooz-zinc-10-50"
+    },
+    {
+      "name": "Firooz moisturizing cream 75 g",
+      "key": "base:firooz-baby-moisturizing-cream"
+    },
+    {
+      "name": "Baby First detangling spray 150 mL",
+      "key": "pack:baby-first-detangling-150"
+    },
+    {
+      "name": "Laminin baby cleanser 200 mL",
+      "key": "pack:laminin-baby-cleanser-200"
+    },
+    {
+      "name": "Nini Love hair and body foam",
+      "key": "pack:nini-love-hair-body-foam-150"
+    }
+  ],
+  "reviewNotes": [
+    "Hydroderm Baby 2-in-1 already has a catalog record; its shared display image still needs a dedicated verified mapping.",
+    "The cropped neighboring packages cannot be reliably identified from these photos.",
+    "All newly added visuals are reconstructions. Original shelf images are retained; labels and clinical use remain unverified."
+  ]
+}

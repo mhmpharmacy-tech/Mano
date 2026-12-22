@@ -8,73 +8,54 @@ import com.example.domain.model.TriageOutcome
 import com.example.domain.model.TriageRule
 
 /**
- * Deterministic, reviewable clinical-safety triage evaluator.
- * Never outputs a medical diagnosis or numeric drug dose.
+ * Deterministic, Gemini-independent pediatric symptom & red-flag triage engine.
+ * Urgent red flags or newborn fever always escalate directly to emergency 115 care.
  */
 object TriageEngine {
-
   fun evaluate(
     flow: SymptomFlow,
     ageBand: AgeBand,
-    temperatureCelsius: Double?,
-    durationHours: Int?,
     selectedRedFlagIds: Set<String>,
+    temperatureCelsius: Float? = null,
+    durationHours: Int? = null,
+    ageMonthsExact: Int? = null,
   ): TriageEvaluationResult {
-    val checkedImmediateFlags =
-      flow.redFlags.filter { it.id in selectedRedFlagIds && it.isImmediateEmergency }
+    val selectedFlags = flow.redFlags.filter { it.id in selectedRedFlagIds }
+    val hasImmediateFlag = selectedFlags.any { it.isImmediateEmergency }
+    val isUnderThreeMonths =
+      ageBand == AgeBand.NEWBORN || (ageMonthsExact != null && ageMonthsExact < 3)
+    val newbornFeverEmergency = isUnderThreeMonths && temperatureCelsius != null && temperatureCelsius >= 38.0f
+    val veryHighFever = temperatureCelsius != null && temperatureCelsius >= 40.0f
 
-    // Rule 1: Critical red flags always bypass self-care immediately
-    if (checkedImmediateFlags.isNotEmpty()) {
-      return TriageEvaluationResult(
-        outcome = TriageOutcome.URGENT_EMERGENCY,
-        titleFa = "نیاز به ارزیابی فوری اورژانس",
-        summaryFa =
-          "به دلیل وجود نشانه هشدار (${checkedImmediateFlags.joinToString("، ") { it.labelFa }})، توصیه‌های مراقبت خانگی نمایش داده نمی‌شود و لازم است کودک بدون تأخیر توسط تیم درمانی یا اورژانس ۱۱۵ ارزیابی شود.",
-        immediateActionsFa =
-          listOf(
-            "در صورت تنگی نفس، کبودی لب‌ها، تشنج یا کاهش هوشیاری، بلافاصله با اورژانس ۱۱۵ تماس بگیرید یا کودک را به نزدیک‌ترین مرکز اورژانس برسانید.",
-            "تا زمان ارزیابی پزشک، از دادن خودسرانه دارو یا خوراندن مایعات در کودک خواب‌آلود خودداری کنید.",
-          ),
-        escalationCriteriaFa = flow.escalationCriteriaFa,
-        relatedArticleSlug = flow.relatedArticleSlug,
-        canShowSelfCare = false,
-        triggeredRule =
-          TriageRule(
-            id = "rule_critical_red_flag_bypass",
-            descriptionFa = "وجود علامت هشدار بحرانی، مسیر مراقبت خانگی را متوقف می‌کند.",
-            outcome = TriageOutcome.URGENT_EMERGENCY,
-            reviewStatus = ReviewStatus.APPROVED,
-          ),
-        showPharmacistOption = false,
-      )
-    }
-
-    // Rule 2: Fever >= 38.0 °C in infant younger than 3 months (NEWBORN band)
-    if (flow.id == "fever" && ageBand == AgeBand.NEWBORN && (temperatureCelsius == null || temperatureCelsius >= 38.0)) {
-      val tempText =
-        if (temperatureCelsius != null) {
-          "دمای ثبت‌شده ${temperatureCelsius} درجه سانتی‌گراد"
-        } else {
-          "احتمال تب در نوزاد زیر ۳ ماه"
+    if (hasImmediateFlag || newbornFeverEmergency || veryHighFever) {
+      val triggeredDescription =
+        when {
+          newbornFeverEmergency ->
+            "تب ۳۸ درجه سانتی‌گراد یا بالاتر در نوزاد زیر ۳ ماه نیازمند ارزیابی فوری اورژانس است."
+          veryHighFever ->
+            "تب ۴۰ درجه سانتی‌گراد یا بالاتر نیازمند بررسی فوری پزشکی است."
+          else ->
+            selectedFlags.firstOrNull { it.isImmediateEmergency }?.labelFa
+              ?: "وجود علامت هشدار فوری در غربالگری علائم."
         }
       return TriageEvaluationResult(
         outcome = TriageOutcome.URGENT_EMERGENCY,
-        titleFa = "ارزیابی فوری پزشکی برای تب نوزاد زیر ۳ ماه",
+        titleFa = "ارجاع فوری به اورژانس (مراجعه به مرکز اورژانس)",
         summaryFa =
-          "در نوزادان کوچک‌تر از ۳ ماه، $tempText یک وضعیت نیازمند ارزیابی فوری حضوری توسط پزشک یا اورژانس است. مانو در این شرایط هیچ دوز دارویی یا اطمینان‌بخشی خانگی ارائه نمی‌کند.",
+          "$triggeredDescription در این وضعیت، نمایش مراقبت خانگی متوقف می‌شود و کودک باید بدون تأخیر توسط پزشک اورژانس معاینه شود.",
         immediateActionsFa =
           listOf(
-            "نوزاد را بلافاصله به اورژانس اطفال یا پزشک برسانید (و در صورت بی‌حالی یا مشکل تنفسی با اورژانس ۱۱۵ تماس بگیرید).",
-            "پیش از معاینه پزشک، خودسرانه تب‌بر به نوزاد ندهید و پوشش نوزاد را بیش از حد ضخیم نکنید.",
-            "زمان شروع تب، عدد دقیق دماسنج و میزان شیر خوردن و پوشک خیس نوزاد را برای پزشک یادداشت کنید.",
+            "هم‌اکنون با اورژانس اطفال تماس بگیرید یا کودک را به نزدیک‌ترین مرکز اورژانس اطفال برسانید.",
+            "عدد دما، ساعت اندازه‌گیری و هر داروی مصرف‌شده را برای ارائه به تیم اورژانس همراه داشته باشید.",
+            "اگر کودک نوزاد زیر ۳ ماه است، پیش از معاینه پزشک خودسرانه تب‌بر ندهید.",
           ),
         escalationCriteriaFa = flow.escalationCriteriaFa,
-        relatedArticleSlug = flow.relatedArticleSlug,
+        relatedArticleSlug = "when-to-see-doctor",
         canShowSelfCare = false,
         triggeredRule =
           TriageRule(
-            id = "rule_infant_under_3m_fever_38",
-            descriptionFa = "تب ۳۸ درجه یا بیشتر در شیرخوار زیر ۳ ماه نیازمند ارزیابی فوری پزشکی است.",
+            id = "rule_${flow.id}_urgent_emergency",
+            descriptionFa = triggeredDescription,
             outcome = TriageOutcome.URGENT_EMERGENCY,
             reviewStatus = ReviewStatus.APPROVED,
           ),
@@ -82,36 +63,37 @@ object TriageEngine {
       )
     }
 
-    // Rule 3: Timely clinician review flags (non-immediate red flags or prolonged duration)
-    val checkedReviewFlags =
-      flow.redFlags.filter { it.id in selectedRedFlagIds && !it.isImmediateEmergency }
-    val prolongedFever = flow.id == "fever" && (durationHours ?: 0) >= 72
-    val prolongedCough = flow.id == "cough" && (durationHours ?: 0) >= 24 * 14
-    val youngInfantHighTemp =
-      flow.id == "fever" && ageBand == AgeBand.INFANT_3_12M && (temperatureCelsius ?: 0.0) >= 39.0
+    val hasNonImmediateFlag = selectedFlags.isNotEmpty()
+    val prolongedAbdominalPain = flow.id == "abdominal_pain" && durationHours != null && durationHours >= 24
+    val prolongedDuration = durationHours != null && durationHours >= 48
+    val highFever = temperatureCelsius != null && temperatureCelsius >= 39.0f
 
-    if (checkedReviewFlags.isNotEmpty() || prolongedFever || prolongedCough || youngInfantHighTemp) {
-      val reasonParts = mutableListOf<String>()
-      if (checkedReviewFlags.isNotEmpty()) {
-        reasonParts += checkedReviewFlags.joinToString("، ") { it.labelFa }
-      }
-      if (prolongedFever) reasonParts += "تداوم تب بیش از ۷۲ ساعت"
-      if (prolongedCough) reasonParts += "تداوم سرفه بیش از ۲ هفته"
-      if (youngInfantHighTemp) reasonParts += "تب ۳۹ درجه یا بالاتر در شیرخوار ۳ تا ۱۲ ماه"
-
+    if (hasNonImmediateFlag || prolongedAbdominalPain || prolongedDuration || highFever || isUnderThreeMonths) {
+      val reasonFa =
+        when {
+          isUnderThreeMonths -> "سن زیر ۳ ماه نیازمند احتیاط و ارزیابی پزشک حتی در علائم خفیف است."
+          highFever -> "دمای ۳۹ درجه یا بالاتر نیازمند پیگیری پزشکی در همان روز است."
+          prolongedAbdominalPain -> "تداوم دل‌درد کودک بیش از ۲۴ ساعت نیازمند معاینه پزشک در همان روز است."
+          prolongedDuration -> "تداوم علائم به مدت ۴۸ ساعت یا بیشتر نیازمند ویزیت پزشک است."
+          else -> selectedFlags.firstOrNull()?.labelFa ?: "علائم انتخاب‌شده نیازمند بررسی پزشک است."
+        }
       return TriageEvaluationResult(
         outcome = TriageOutcome.NEEDS_TIMELY_REVIEW,
-        titleFa = "توصیه به معاینه پزشک در زمان نزدیک",
+        titleFa = "نیاز به معاینه پزشک در همان روز",
         summaryFa =
-          "بر اساس اطلاعات واردشده (${reasonParts.joinToString("، ")})، لازم است کودک در اولین فرصت مناسب توسط پزشک معاینه شود. نکات زیر صرفاً برای مراقبت حمایتی تا زمان ویزیت است و جایگزین تشخیص پزشکی نیست.",
-        immediateActionsFa = flow.educationalStepsFa,
+          "$reasonFa ضمن حفظ آبرسانی و پایش علائم، زمان ویزیت پزشک کودک را هماهنگ کنید.",
+        immediateActionsFa =
+          listOf(
+            "کودک را از نظر هوشیاری، تنفس راحت و تعداد پوشک خیس زیر نظر بگیرید.",
+            "پیش‌نویس خلاصه ویزیت را آماده کنید و برای ارزیابی دقیق به پزشک یا داروساز مراجعه کنید.",
+          ),
         escalationCriteriaFa = flow.escalationCriteriaFa,
         relatedArticleSlug = flow.relatedArticleSlug,
-        canShowSelfCare = true,
+        canShowSelfCare = !isUnderThreeMonths,
         triggeredRule =
           TriageRule(
-            id = "rule_timely_clinician_review",
-            descriptionFa = "وجود عامل خطر غیرفوری یا تداوم علامت نیازمند ویزیت پزشک است.",
+            id = "rule_${flow.id}_timely_review",
+            descriptionFa = reasonFa,
             outcome = TriageOutcome.NEEDS_TIMELY_REVIEW,
             reviewStatus = ReviewStatus.APPROVED,
           ),
@@ -119,20 +101,19 @@ object TriageEngine {
       )
     }
 
-    // Rule 4: General educational support (no red flags checked, non-infant-fever)
     return TriageEvaluationResult(
       outcome = TriageOutcome.GENERAL_EDUCATIONAL,
-      titleFa = "راهنمای آموزشی مراقبت حمایتی",
+      titleFa = "مراقبت حمایتی خانگی با پایش منظم علائم",
       summaryFa =
-        "در حال حاضر علامت هشدار فوری ثبت نشده است. این راهنما برای آگاهی والدین و پایش وضعیت کودک ارائه می‌شود و تشخیص پزشکی محسوب نمی‌شود؛ در صورت تغییر حال عمومی با پزشک مشورت کنید.",
+        "در پاسخ‌های فعلی نشانه اورژانسی علامت‌گذاری نشده است؛ مراقبت‌های حمایتی زیر بر اساس راهنماهای معتبر تدوین شده‌اند و در صورت تغییر حال کودک باید فوراً بازنگری شوند.",
       immediateActionsFa = flow.educationalStepsFa,
       escalationCriteriaFa = flow.escalationCriteriaFa,
       relatedArticleSlug = flow.relatedArticleSlug,
       canShowSelfCare = true,
       triggeredRule =
         TriageRule(
-          id = "rule_general_educational_support",
-          descriptionFa = "نبود علامت هشدار در ارزیابی اولیه؛ نمایش راهنمای آموزشی و معیارهای پیگیری.",
+          id = "rule_${flow.id}_educational",
+          descriptionFa = "عدم علامت‌گذاری نشانه هشدار فوری در پایش اولیه",
           outcome = TriageOutcome.GENERAL_EDUCATIONAL,
           reviewStatus = ReviewStatus.APPROVED,
         ),

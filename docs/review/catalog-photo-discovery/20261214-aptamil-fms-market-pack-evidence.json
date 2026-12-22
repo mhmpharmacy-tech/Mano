@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "productKey": "family:aptamil-fms",
+  "checkedOn": "2026-12-14",
+  "scope": "reported_market_pack_only",
+  "reportedPack": "200 g",
+  "sources": [
+    {
+      "url": "https://daroomaroo.com/product/milk-aptamil-fms-200g-powder/",
+      "finding": "Iranian pharmacy listing names Aptamil FMS 200 g powder"
+    },
+    {
+      "url": "https://payadaroo.com/brand/nutricia/",
+      "finding": "Iranian pharmacy brand listing names Aptamil FMS 200 g"
+    }
+  ],
+  "canonicalSource": "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/",
+  "historicalReconstructionSha256": "6cc7411df52d1ddd5013cdba30db84796ccdd8eb464e39fe4b3b88d0fc9f9ae6",
+  "limitation": "Historical reconstruction bytes recovered and verified against prior owner-approved hash. Manufacturer visual comparison supports recognition of the Austrian 200 g pack, but physical Iranian-market formulation and label still require reconciliation. Canonical source-derived row and clinical gates remain unchanged.",
+  "labelVerified": false,
+  "clinicalApproved": false,
+  "photoApproved": false,
+  "runtimeImported": false,
+  "productionDisplayAllowed": false,
+  "recoveredHistoricalVisual": {
+    "sha256": "6cc7411df52d1ddd5013cdba30db84796ccdd8eb464e39fe4b3b88d0fc9f9ae6",
+    "archive": "MANO-V128-unified-99-private-review.zip",
+    "archiveMember": "assets/6cc7411df52d1ddd5013cdba30db84796ccdd8eb464e39fe4b3b88d0fc9f9ae6.png",
+    "verifiedBytes": true,
+    "visualComparison": "Blue can, FMS green lettering, dark blue updated-recipe badge, bilingual German/French front, green panel and white bear correspond visually to the Austrian manufacturer's 200 g pack shown in the 2024 product sheet. Printed weight not visible on recovered reconstruction. Exact Iranian-market version is not established.",
+    "manufacturerSource": "https://www.nutricia.de/content/dam/sn/local/dach/hc/aptamil-hcp/at-produktdatenbl%C3%A4tter/178273_AM_FMS_200g_0924.pdf",
+    "manufacturerSourcePage": 1,
+    "manufacturerMarket": "Austria",
+    "formulaDiscrepancy": "The manufacturer sheet describes the updated fat-containing formula, while the Iranian retailer listing describes an older zero-fat formulation. Do not infer that the Iranian-market listing and pictured European pack represent the same formulation. No preparation instructions or nutrient values transferred.",
+    "publicDisplayAllowed": false,
+    "clinicalApprovalGranted": false,
+    "labelTextVerified": false
+  }
+}

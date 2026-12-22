@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "stage": "V32-reconciliation",
+  "mode": "private_review_only",
+  "archive": "MANO_V32_pack_review.zip",
+  "archiveSha256": "5cf006f4cd9cd8fa8562d0e89b97283c6e7d7467d2e1b806d7fc5b35e25492ce",
+  "scope": "Seven existing extended hygiene IDs in both Web and Android; distinct from the 550-product unified review dataset. Local archive bytes matched each manifest digest and front images were inspected. No new or replacement runtime records.",
+  "entries": [
+    {
+      "productId": "hyg_babyland_bottle_cleanser_500",
+      "sha256": "d3fdeca2e97d78f368efb35d6ba78c6da571b57c750b8592275948fe6bb8df36",
+      "observed": "Bottle Cleanser, pump bottle; precise 500 mL print not independently readable",
+      "identityMapping": "existing_extended_hygiene_id",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productId": "hyg_babyland_toy_cleanser_500",
+      "sha256": "c6a408a06a7b51deb904040db12cf896a38d3da9812a21963c0ea956da48b8e1",
+      "observed": "Toy & Surface Cleanser, trigger bottle; precise 500 mL print not independently readable",
+      "identityMapping": "existing_extended_hygiene_id",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productId": "hyg_firooz_plain_oil_200",
+      "sha256": "15c44720a0534b7fc30b44fa2e51c38e8703b1548b804eb98860dbf8184eac0d",
+      "observed": "Firooz plain baby oil; precise 200 mL print not independently readable",
+      "identityMapping": "existing_extended_hygiene_id",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productId": "hyg_irox_atopix",
+      "sha256": "d7708ee55ca0b4ffa408fefbda1a32b215daa4416587075c89fdbdeec533d894",
+      "observed": "Atopix tube, 3% urea and Eucerin visible; full label unverified",
+      "identityMapping": "existing_extended_hygiene_id",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productId": "hyg_irox_vaseline_zinc",
+      "sha256": "4d443e6e04fb95e5a05b4bfe4545267766fcbe5f71e787297ffddde3408eac8f",
+      "observed": "Enriched Vaseline, 20% zinc oxide visible; not nappy cream",
+      "identityMapping": "existing_extended_hygiene_id",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productId": "hyg_sivand_cz_cream",
+      "sha256": "42b1689ffd2eab9945f3833e947f48fe4f4f41423b8ffe00492239a6e6d5e4df",
+      "observed": "C-Z Cream, Calendula & Zinc Oxide; exact concentration not independently readable",
+      "identityMapping": "existing_extended_hygiene_id",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productId": "hyg_sivand_syndet",
+      "sha256": "2e490a79883316bfc5b011f2e69a85bc7ba23e6537e508b6914ccd7c6329578e",
+      "observed": "Baby Liquid Syndet, face and body; quantitative label not verified",
+      "identityMapping": "existing_extended_hygiene_id",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ],
+  "holds": [
+    {
+      "productKey": "family:zist-wellgut-one-15",
+      "sha256": "f13ce850836e30aa20cb1dde27d7fc996eb126e05b3fd6e848c90298e1ceff40",
+      "observed": "Wellgut One name visible; retailer pages report 15 mL. Clear volume and strain/CFU label remain missing. Reject AD3 and D3 substitutions.",
+      "sources": [
+        "https://ebneyamin.ir/Store/zist-takhmir-well-gut-one-drops-15-ml/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:aptamil-pepti-1",
+      "sha256": "9674b22c741e52dff61e91f49f3f9fa1266fd8174b1eacd5495b821a7185ca75",
+      "observed": "Iranian bilingual Pepti 1 Allergy Care front visible, but watermark remains. Clean original 400 g reference unverified. Do not substitute SYNEO, Pepti 2 or Junior.",
+      "sources": [
+        "https://payadaroo.com/product/شیر-خشک-آپتامیل-پپتی-1/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ],
+  "archiveBytesTransferredToRepository": false,
+  "reusePermission": "not_verified",
+  "followUpSourceReview": {
+    "date": "2026-12-09",
+    "scope": "Public retail text and international image comparisons; no newly acquired image bytes.",
+    "entries": [
+      {
+        "productKey": "family:zist-wellgut-one-15",
+        "additionalSources": [
+          "https://daroomaroo.com/product/قطره-ول-گات-وان-15-میلی-لیتر-ولگات-well-gut-one-15-ml-drop/",
+          "https://lifepulsepharma.com/product-category/mother-and-child/baby-food-supplements/digestive-supplement-for-children/"
+        ],
+        "observation": "Two additional retail listings agree on product name and 15 mL drops; no primary readable strain/CFU or prebiotic label recovered. Volume is corroborated retail metadata, not label verification.",
+        "disposition": "retain_private_front_reference_hold"
+      },
+      {
+        "productKey": "base:aptamil-pepti-1",
+        "additionalSources": [
+          "https://daroomaroo.com/product/شیر-خشک-آپتامیل-پپتی-1-aptamil-pepti-1-milk-powder/",
+          "https://www.pharmacy2u.co.uk/shop/products/Aptamil-Pepti-1-From-Birth-400g_0099572",
+          "https://iraqaptaadvice.com/product/aptamil-pepti/"
+        ],
+        "observation": "Iranian retailer identifies Nutricia Netherlands and importer Poodre Shir Mashhad, without verifying 400 g artwork. UK English-only 400 g and Iraqi Arabic/English fronts are distinct market references; Iraqi reference has external website mark. Neither clears Iranian front-image hold.",
+        "disposition": "reject_cross_market_image_substitution"
+      }
+    ],
+    "photoApproved": false,
+    "labelVerified": false,
+    "clinicalApproved": false,
+    "runtimeImported": false,
+    "productionDisplayAllowed": false
+  }
+}
