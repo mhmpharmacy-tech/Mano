@@ -10,6 +10,9 @@ import { atlasProductPhotoState, findActiveAtlasProduct, findLensLabelCandidates
 test('Wee Care N508 is a visual reference with preserved source bytes', () => {
   const row = rowFile.items[0], receipt = review.items[0];
   assert.ok(isAtlasOwnerPackageEntry(row));
+  assert.equal(new URL(row.sourceUrl).origin, new URL(row.photo.sourceImageUrl).origin);
+  assert.equal('public' + row.photo.path, receipt.display);
+  assert.equal(review.clinicalApprovalGranted, false);
   assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
   assert.equal(atlasProductPhotoState(row.key).kind, 'available');
   assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key));
