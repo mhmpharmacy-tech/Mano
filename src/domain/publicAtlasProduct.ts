@@ -1,3 +1,4 @@
+import ownerEternivitZitoVitapedia from '../data/catalog-review/20261222-owner-eternivit-zito-vitapedia.json';
 import ownerBiliStop from '../data/catalog-review/20261222-owner-bili-stop-15.json';
 import ownerFlixotide from '../data/catalog-review/20261222-owner-flixotide-50.json';
 import { correctedPackageVisualFor } from './correctedPackageVisuals.ts';
@@ -286,6 +287,27 @@ if (ownerBiliStop.schemaVersion === 1 && ownerBiliStop.ownerVisualApproved &&
     sha256:ownerBiliStop.sha256, category:biliProduct.group, visualKind:'photographic_reference',
     clinicalApprovalGranted:false, labelTextVerified:false, limitation:ownerBiliStop.limitation,
   }});
+}
+
+// Owner-supplied photographs identify these exact packages only.
+if (ownerEternivitZitoVitapedia.schemaVersion === 1 &&
+    ownerEternivitZitoVitapedia.scope === 'visual_identification_only' &&
+    ownerEternivitZitoVitapedia.clinicalApprovalGranted === false &&
+    ownerEternivitZitoVitapedia.labelTextVerified === false) {
+  for (const row of ownerEternivitZitoVitapedia.entries) {
+    if (!row.ownerVisualApproved || row.clinicalApprovalGranted !== false || row.labelTextVerified !== false ||
+        !/^pack:owner-[a-z0-9-]+$/.test(row.productKey) || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/products/mano-' + row.productKey.replace('pack:', '') + '.webp' ||
+        products.has(row.productKey) || excluded.has(row.productKey) || retiredFromPublicAtlas.has(row.productKey)) continue;
+    const name = row.name + ' (' + row.nameEn + ')';
+    products.set(row.productKey, {key:row.productKey, name, group:'supplement', company:row.brand,
+      sourceStatus:'owner_supplied_photograph', packageIdentificationOnly:true,
+      reportedIdentity:{form:row.form, pack:row.pack, strength:null}});
+    photos.set(row.productKey, {representative:false, visual:{productKey:row.productKey, name,
+      category:'supplement', path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
+      imageOrigin:'owner_supplied_photograph', clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:'تصویر برای شناسایی بسته است؛ متن برچسب و مصرف بالینی مستقلاً تأیید نشده است.'}});
+  }
 }
 
 export function findPublicAtlasProduct(key: string) {
