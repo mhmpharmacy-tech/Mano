@@ -571,8 +571,8 @@ import {ownerCatalogVisibleProducts} from './unifiedProductReview.ts';
 test('owner catalog scope hides only requested records without modifying source evidence',()=>{
  const visible=ownerCatalogVisibleProducts(d.items);
  assert.equal(d.items.length,550);
- assert.equal(visible.length,532);
- for(const key of ['family:flutizox-jaber-mdi-50','family:carbomer-sina-gel-10','family:picolaxin-behsa-15']) assert.ok(!visible.some(p=>p.key===key));
+ assert.equal(visible.length,530);
+ for(const key of ['family:acetaminophen-daroupakhsh-rectal-325','family:salbutamol-daroupakhsh-120','family:flutizox-jaber-mdi-50','family:carbomer-sina-gel-10','family:picolaxin-behsa-15']) assert.ok(!visible.some(p=>p.key===key));
  assert.ok(!visible.some(p=>p.key==='family:famotidine-shayegan'));
  assert.ok(!visible.some(p=>p.key==='base:nan-al110'));
  assert.ok(visible.some(p=>p.key==='family:nan-expertpro-lf'));

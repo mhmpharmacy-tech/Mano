@@ -63,14 +63,11 @@ test('text-only active products support direct detail and consultation without c
   assert.equal(findActiveAtlasProduct('family:tamavir-60-75')?.reportedIdentity?.strength,'60 mg/5 mL');
 });
 
-test('a different-strength medicine is discoverable by name but cannot display the alternate pack', () => {
-  const targets = [
-    'family:acetaminophen-daroupakhsh-rectal-325',
-  ];
-  for (const key of targets) {
-    assert.ok(findActiveAtlasProduct(key), key);
-    assert.ok(findPublicAtlasProduct(key)?.representative, key);
-    assert.deepEqual(atlasProductPhotoState(key), { kind: 'different-strength' }, key);
+test('retired Darou Pakhsh packages cannot display alternate packs', () => {
+  for (const key of ['family:acetaminophen-daroupakhsh-rectal-325','family:salbutamol-daroupakhsh-120']) {
+    assert.equal(findActiveAtlasProduct(key),undefined);
+    assert.equal(findPublicAtlasProduct(key),undefined);
+    assert.deepEqual(atlasProductPhotoState(key),{kind:'missing'});
   }
   for (const key of ['family:pulmicort-cobel-neb-05', 'family:cephalexin-loghman-250', 'family:cephalexin-kowsar-250', 'family:coamoxiclav-tehranchemie-125', 'base:kharazmi-adsol']) {
     assert.equal(atlasProductPhotoState(key).kind, 'available', key);
@@ -202,7 +199,7 @@ test('owner-authorized 325 mg Pharma Chemie illustration does not spill into Dar
   assert.equal(image.entry.visual.clinicalApprovalGranted,false);
   assert.equal(image.entry.visual.labelTextVerified,false);
   assert.equal(image.entry.product.reportedIdentity?.strength,'325 mg');
-  assert.equal(atlasProductPhotoState('family:acetaminophen-daroupakhsh-rectal-325').kind,'different-strength');
+  assert.equal(atlasProductPhotoState('family:acetaminophen-daroupakhsh-rectal-325').kind,'missing');
 });
 
 test('reviewed regional family photos retain their actual source brand and nonclinical scope', () => {
