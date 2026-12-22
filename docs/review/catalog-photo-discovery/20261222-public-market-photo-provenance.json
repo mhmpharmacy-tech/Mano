@@ -115,6 +115,19 @@
       "ownerVisualApproval": true,
       "clinicalApproval": false,
       "notes": "Owner supplied image and authorized publication. Flavor identified from visible box. Source listing is a family reference. Original low resolution; normalized display is upscaled. Clinical label unverified."
+    },
+    {
+      "key": "pack:dilakast-4-granules-14",
+      "sourcePage": "https://www.darooha.com/brands/dilakast",
+      "sourceImage": "user-upload:IMG_6637.webp",
+      "original": "docs/review/source-originals/20261222-owner-dilakast/IMG_6637.webp",
+      "originalSha256": "cc8eb46cff518cae142979e75cf244c358413b7b3e04f9d0f6a6b45f609fcddd",
+      "display": "public/assets/images/products/mano-intake-dilakast-4-granules-14.webp",
+      "displaySha256": "d9fd6521bc222ba04e58ff014f638a879d8e5b1f8305bce55e77e2642b3285c9",
+      "origin": "owner_supplied_photo_normalized",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Owner supplied photo of open display carton, Dilakast 4 mg oral granules, 14 sachets. Front panel isolated on white; original retained. Package label and clinical approval remain unverified."
     }
   ]
 }
