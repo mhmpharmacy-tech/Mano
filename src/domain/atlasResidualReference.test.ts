@@ -13,7 +13,7 @@ test('active residual products retain distinct limitations without becoming ordi
     assert.equal(atlasResidualReference(key)?.kind,kind);
     assert.equal(findPublicAtlasProduct(key),undefined);
   }
-  assert.equal(atlasResidualReference('family:tamavir-60-75'),undefined);
+  assert.equal(atlasResidualReference('family:tamavir-60-75')?.kind,'reviewed_alternate');
   assert.equal(atlasResidualReference('unknown'),undefined);
 });
 
@@ -230,4 +230,19 @@ test('owner-retired Shayegan famotidine is absent from the active atlas and refe
   assert.equal(atlasResidualReference(key),undefined);
   assert.equal(findPublicAtlasProduct(key),undefined);
   assert.equal(atlasProductPhotoState(key).kind,'missing');
+});
+
+test('Tamavir archived reference stays bound to confirmed 60 mg/5 mL and preserves bytes',()=>{
+  const row=JSON.parse(readFileSync('src/data/catalog-review/tamavir-60-archived-reference.json','utf8'));
+  const hash=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
+  assert.equal(hash(readFileSync(row.sourceArchive)),row.sourceSha256);
+  const display=readFileSync('public'+row.displayPath);
+  assert.equal(hash(display),row.displaySha256);
+  assert.equal(display.toString('ascii',12,16),'VP8L');
+  assert.equal(row.clinicalApprovalGranted,false);
+  assert.equal(row.labelTextVerified,false);
+  assert.equal(row.exactPackageVerified,false);
+  assert.equal(atlasDisplayableIdentificationReference(row.productKey)?.path,row.displayPath);
+  assert.equal(findPublicAtlasProduct(row.productKey),undefined);
+  assert.equal(atlasResidualReference('family:oseltamivir-mahhakim-60'),undefined);
 });

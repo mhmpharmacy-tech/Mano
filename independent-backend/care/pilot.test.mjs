@@ -166,9 +166,11 @@ try{
   const familyCards=familyGallery.locator('[data-representative-key]');
   const historicalFamilyRows=JSON.parse(readFileSync(new URL('../../src/data/catalog-review/family-representative-visuals.json',import.meta.url),'utf8')).entries;
   const approvedFamilyRows=JSON.parse(readFileSync(new URL('../../src/data/catalog-review/owner-visual-reference-three.json',import.meta.url),'utf8')).entries;
+  const ownerScope=JSON.parse(readFileSync(new URL('../../src/data/clinical-rules/owner-catalog-scope-v71.json',import.meta.url),'utf8'));
+  const excludedFamilyKeys=new Set(ownerScope.excludedKeys);
   const historicalFamilyKeys=new Set(historicalFamilyRows.map(row=>row.productKey));
   const expectedFamilyKeys=[...historicalFamilyRows,...approvedFamilyRows.filter(row=>!historicalFamilyKeys.has(row.productKey))]
-    .filter(row=>row.displayScope!=='general_reference').map(row=>row.productKey);
+    .filter(row=>row.displayScope!=='general_reference'&&!excludedFamilyKeys.has(row.productKey)).map(row=>row.productKey);
   assert.equal(await familyCards.count(),Math.min(12,expectedFamilyKeys.length),'Initial atlas family cards are bounded');
   const moreFamily=familyGallery.getByTestId('atlas-more-family-references');
   for(let i=12;i<expectedFamilyKeys.length;i+=12){

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "scope": "atlas_detail_identification_only",
+  "productKey": "family:tamavir-60-75",
+  "sourceArchive": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp",
+  "sourceSha256": "77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7",
+  "displayPath": "/assets/images/related-form-references/7c21ee5ffaa084a5cab5d543a7c0fbc8981a08c25743d4219a6c94e83a291dde.webp",
+  "displaySha256": "7c21ee5ffaa084a5cab5d543a7c0fbc8981a08c25743d4219a6c94e83a291dde",
+  "sourceDimensions": [260, 260],
+  "reportedStrength": "60 mg/5 mL",
+  "reportedPack": "75 میلی‌لیتر",
+  "ownerDecision": "concentration_confirmed",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "exactPackageVerified": false,
+  "imageOrigin": "archived_owner_visual_reference",
+  "identitySourcePage": "https://daroomaroo.com/product/پودر-برای-تهیه-سوسپانسیون-تاماویر-60-میل/",
+  "limitation": "تصویر آرشیوی کم‌وضوح با عنوان تاماویر ۶۰؛ حجم ۷۵ میلی‌لیتر از فهرست گزارش شده و از تصویر تأیید نمی‌شود. تطابق بسته فعلی و متن برچسب بررسی نشده است."
+}
