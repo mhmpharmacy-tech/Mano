@@ -186,5 +186,77 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false
     }
+  ],
+  "sourceReviewDate": "2026-12-22",
+  "referenceFindings": [
+    {
+      "observed": "Papazym lactase 15 mL",
+      "candidate": "قطره پپازیم لاکتاز",
+      "source": "https://ebneyamin.ir/Store/pepazym-lactase-drops-4500-fcc-15-ml/",
+      "status": "name_supported_strength_from_source_only"
+    },
+    {
+      "observed": "AND Vitamins Infants 30 mL",
+      "candidate": "قطره ای ان دی ویتامینز آلتون",
+      "source": "https://alltone.info/",
+      "additionalSource": "https://ebneyamin.ir/Store/alltone-and-vitamins-drop-%DB%B3%DB%B0-ml/",
+      "status": "name_supported"
+    },
+    {
+      "observed": "Adokid A+D",
+      "candidate": "قطره آدوکید الحاوی",
+      "source": "https://asamdaroo.com/product/alhavi-adokid-oral-drop/",
+      "status": "name_supported_pack_size_unreadable"
+    },
+    {
+      "observed": "Parakid",
+      "candidate": "قطره پاراکید الحاوی",
+      "source": "https://pillix.ir/medicine/med-96n1",
+      "status": "probable_verify_form_and_strength"
+    },
+    {
+      "observed": "Folimax 30 mL",
+      "candidate": "فولیمکس آلتون",
+      "source": "https://alltone.info/index.php/folimax/",
+      "status": "name_supported_existing_asset_check"
+    },
+    {
+      "observed": "Pelargin Kids 120 mL",
+      "candidate": "پلارژین کیدز پارس گیتا دارو",
+      "source": "https://www.davacenter.com/product/pelargin-kids-syrup-120m/",
+      "status": "name_supported"
+    },
+    {
+      "observed": "Pelarcough Adult and Kids 120 mL",
+      "status": "visible_distinct_name_no_independent_match",
+      "note": "Do not map to Pelargin without evidence."
+    },
+    {
+      "observed": "KidiLact Zinc",
+      "candidate": "ساشه کیدی لاکت زینک زیست تخمیر",
+      "source": "https://asamdaroo.com/product/zist-takhmir-kidi-lact-zinc-15-sachets/",
+      "status": "name_supported"
+    },
+    {
+      "observed": "آیورا می 60 mL",
+      "candidate": "شربت سرفه کودکان آیورا اهورا دارو",
+      "source": "https://www.pezeshkanoghanoon.ir/print/98032116134444",
+      "status": "historical_recall_hold",
+      "note": "۱۳۹۸ recall letter cites expired 120 mL registration and no authorization for 60 mL at that time. Current regulatory status unverified; do not activate."
+    },
+    {
+      "observed": "Firooz baby nappy cream with calendula",
+      "source": "https://asamdaroo.com/product/firooz-baby-nappy-cream-65-g/",
+      "status": "name_supported_pack_size_from_source_only"
+    },
+    {
+      "observed": "Instaheal Soducream 15%",
+      "source": "https://www.ramin24.com/products/87273",
+      "status": "name_supported"
+    },
+    {
+      "observed": "Mahr Iran Daru multivitamin orange 120 mL",
+      "status": "brand_name_unresolved"
+    }
   ]
 }
