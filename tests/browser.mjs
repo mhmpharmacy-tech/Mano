@@ -747,7 +747,7 @@ async function verifyShortScreenCareDialogs(browser, errors) {
   await urgent.waitFor();
   assert.equal(await urgent.locator("h2").evaluate(element => element === document.activeElement), true);
   assert.match(await urgent.textContent(), /سن کودک تأیید نشده/);
-  assert.equal(await urgent.getByRole("link", { name: "تماس با اورژانس ۱۱۵", exact: true }).getAttribute("href"), "tel:115");
+  assert.equal(await urgent.locator('a[href^="tel:"]').count(), 0, "The fever alert must not include a direct call link");
   assert.equal(await urgent.getByRole("button", { name: /حجم دارو|محاسبه‌گر.*تب‌بر/ }).count(), 0, "Unknown infant age must not expose a self-treatment action");
   await assertShortScreenModal(page, urgent);
   await page.keyboard.press("Escape");
