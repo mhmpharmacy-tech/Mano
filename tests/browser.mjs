@@ -907,7 +907,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     ["supplements-hygiene", "supplements-hygiene-screen"], ["skin", "skin-screen"],
     ["devices", "devices-screen"], ["growth", "growth-screen"],
     ["vaccines", "vaccines-screen"], ["treatment-plan", "treatment-plan-screen"],
-    ["care-cards", "care-cards-screen"], ["nutrition", "nutrition-screen"], ["labs", "labs-screen"],
+    ["care-cards", "care-cards-screen"], ["visit-sheet", "clinical-visit-sheet-screen"], ["nutrition", "nutrition-screen"], ["labs", "labs-screen"],
     ["topics", "topics-screen"], ["faq", "faq-screen"],
     ["ask-pharmacist", "ask-pharmacist-screen"], ["my-child", "my-child-screen"],
   ];
@@ -977,8 +977,8 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await page.getByTestId("growth-sex-boy").click();
   assert.equal(await page.getByTestId("growth-sex-boy").getAttribute("aria-pressed"), "true");
   assert.equal(await page.getByTestId("growth-sex-girl").getAttribute("aria-pressed"), "false");
-  await page.getByRole("button", { name: "قد برای سن (cm)", exact: true }).click();
-  assert.equal(await page.getByRole("button", { name: "قد برای سن (cm)", exact: true }).getAttribute("aria-pressed"), "true");
+  await page.getByRole("button", { name: "قد (cm)", exact: true }).click();
+  assert.equal(await page.getByRole("button", { name: "قد (cm)", exact: true }).getAttribute("aria-pressed"), "true");
   await page.getByTestId("growth-age-input").fill("23");
   await page.getByTestId("growth-value-input").fill("84");
   const method = page.getByTestId("growth-height-method-confirm");
@@ -994,7 +994,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await assessment.waitFor();
   await page.getByTestId("growth-value-input").fill("85");
   assert.equal(await method.isChecked(), false, "Changing height invalidates the previous method confirmation");
-  await page.getByRole("button", { name: "وزن برای سن (kg)", exact: true }).click();
+  await page.getByRole("button", { name: "وزن (kg)", exact: true }).click();
   assert.equal(await page.getByTestId("growth-value-input").inputValue(), "", "Height must never be reused as weight");
   assert.equal(await assessment.count(), 0);
 
@@ -1129,7 +1129,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await assertNoPageOverflow(onboardingPage, "320px short-screen home");
   await onboardingPage.screenshot({ path: "web-artifacts/react-home-short-screen.png", fullPage: true });
   await onboardingContext.close();
-  console.log("UX browser checks passed: first-viewport tasks, 17 grouped routes, modal keyboard/inert/focus contracts, reduced motion, 200% text reflow and optional short-screen onboarding.");
+  console.log("UX browser checks passed: first-viewport tasks, 18 grouped routes, modal keyboard/inert/focus contracts, reduced motion, 200% text reflow and optional short-screen onboarding.");
 }
 
 async function verifyRetiredAtlasSearch(browser, errors) {
@@ -1283,12 +1283,18 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     await page.route(matchesDerivative, failDerivative);
     try {
       await openRoute(page,'product-atlas/'+encodeURIComponent('base:supramil-2'),'atlas-product-detail');
-      const packageLink = detail.locator('a[href="'+source+'"]');
-      await packageLink.scrollIntoViewIfNeeded();
+      // Force the lazy detail image to load without scrolling a transient link.
+      await detail.locator('img').evaluateAll(images => {
+        for (const image of images) image.loading = 'eager';
+      });
       await page.waitForFunction(src => {
         const image = document.querySelector('img[src="'+src+'"]');
         return image?.complete && image.naturalWidth > 0;
-      },source,{timeout:12_000});
+      },source,{timeout:12_000}).catch(async error => {
+        const images = await detail.locator('img').evaluateAll(nodes => nodes.map(image => ({src:image.getAttribute('src'),complete:image.complete,width:image.naturalWidth})));
+        throw new Error('Fallback image did not recover: '+JSON.stringify({intercepted,images}),{cause:error});
+      });
+      assert.equal(await detail.locator('a[href="'+source+'"]').count(),1,'the recovered source link must be present');
       assert.equal(intercepted,1,'the normalized Supramil asset must fail exactly once');
     } finally {
       await page.unroute(matchesDerivative,failDerivative);

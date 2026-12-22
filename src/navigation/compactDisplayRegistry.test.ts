@@ -17,7 +17,11 @@ test('browser projection preserves every authorized path and hash guard without 
   assert.ok(projected.entries.length>0);
   assert.ok(JSON.stringify(projected).length<before.length);
   assert.equal(JSON.stringify(registry),before);
-  assert.ok(projected.entries.every(row=>Object.keys(row).length===4));
+  for (const row of registry.entries) {
+    const projectedRow=bySource.get(row.sourcePath);
+    if (projectedRow) assert.deepEqual(projectedRow.sourceFlags,row.sourceFlags);
+  }
+  assert.ok(projected.entries.every(row=>Object.keys(row).length===5));
 });
 test('projection retains only permitted normalized WebP paths',()=>{
   const row=registry.entries[0];
