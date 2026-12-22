@@ -65,7 +65,7 @@ const reviewedAlternateKeys = new Set([
   'family:flutizox-jaber-mdi-50', 'family:loratadine-tehranchemie-60',
   'family:salbutamol-daroupakhsh-120', 'family:carbomer-sina-gel-10',
   'family:picolaxin-behsa-15', 'family:dextromethorphan-exir-60',
-  'family:famotidine-shayegan', 'family:minophen-minoo',
+  'family:minophen-minoo',
 ]);
 export function atlasResidualReference(key:string):ResidualReference|undefined {
   const product=findActiveAtlasProduct(key);

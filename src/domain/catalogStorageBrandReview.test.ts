@@ -293,7 +293,7 @@ test('all 42 oral preparation products require exact preparation storage review,
  const scope=JSON.parse(readFileSync(new URL('../../docs/review/oral-preparation-coverage-20261205.json',import.meta.url),'utf8'));
  const expected=scope.items.map((p:{productKey:string})=>p.productKey).sort();
  const actual=data.items.filter(requiresPreparationStorageReview).map(p=>p.key).sort();
- assert.equal(actual.length,42);assert.deepEqual(actual,expected);
+ assert.equal(actual.length,41);assert.deepEqual(actual,expected);
  for(const row of scope.items){if(row.evidenceStatus==='NO_EXACT_STORAGE_RECORD')assert.equal(productStorageEvidence(row.productKey),undefined);}
  assert.equal(requiresPreparationStorageReview(data.items.find(p=>p.key==='family:acetagrophen-drops-100')!),false);
  const web=readFileSync(new URL('../components/UnifiedProductReviewDesk.tsx',import.meta.url),'utf8');

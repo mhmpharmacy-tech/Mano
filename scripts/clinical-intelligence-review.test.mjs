@@ -40,3 +40,10 @@ test('render escapes catalog names and contains offline review warning',()=>{
  const h=renderWorkbench([{key:'test',name:'<img src=x onerror=alert(1)>',group:'test',claims:[],notes:[],sources:[]}]);
  assert.ok(h.includes('&lt;img'));assert.ok(!h.includes('<img src=x'));assert.ok(h.includes('انتشار عمومی ممنوع'));
 });
+test('owner-excluded frozen rows never enter review packets',()=>{
+ const packets=buildReviewPackets(catalog,scope,batches);
+ assert.ok(packets.every(p=>!scope.excludedKeys.includes(p.key)));
+ const excluded=catalog.items.find(p=>scope.excludedKeys.includes(p.key));
+ assert.ok(excluded);
+ assert.throws(()=>buildReviewPackets(catalog,scope,altered(b=>{b[0].rows.push({...b[0].rows[0],key:excluded.key,clinicalApproved:true})})),/unsafe review flags/);
+});

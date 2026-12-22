@@ -313,30 +313,6 @@
       "runtimeImported": false
     },
     {
-      "key": "family:famotidine-shayegan",
-      "group": [
-        "فاموتیدین",
-        "پودر تهیه سوسپانسیون خوراکی",
-        "40 mg/5 mL"
-      ],
-      "members": [
-        {
-          "key": "family:famotidine-shayegan",
-          "name": "فاموتیدین — پودر تهیه سوسپانسیون خوراکی 40 mg/5 mL، ۵۰ میلی‌لیتر",
-          "company": "دارو افشان شایگان (صاحب پروانه) / درسا دارو (تولیدکننده)",
-          "pack": "50 میلی‌لیتر",
-          "pages": [
-            "https://pillix.ir/medicine/med-eq9s"
-          ]
-        }
-      ],
-      "alternatives": [],
-      "photoApproved": false,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "runtimeImported": false
-    },
-    {
       "key": "family:saline-ramo-drop-065",
       "group": [
         "سدیم کلراید",

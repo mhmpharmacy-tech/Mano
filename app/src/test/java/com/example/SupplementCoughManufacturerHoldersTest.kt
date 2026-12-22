@@ -29,7 +29,7 @@ class SupplementCoughManufacturerHoldersTest {
         val records = ledger.getJSONArray("records")
         val held = ledger.getJSONArray("heldRecords")
 
-        assertEquals(550, counts.getInt("totalCatalogItems"))
+        assertEquals(549, counts.getInt("totalCatalogItems"))
         assertEquals(21, counts.getInt("totalCough"))
         assertEquals(20, counts.getInt("coughNewlyPopulated"))
         assertEquals(1, counts.getInt("coughRemainingNull"))
