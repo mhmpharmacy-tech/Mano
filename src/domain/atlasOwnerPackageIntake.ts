@@ -2,6 +2,7 @@ import pediatricOwnerPins from '../data/catalog-review/20261221-pediatric-owner-
 import intake from '../data/catalog-review/owner-intake-package-references.json';
 import shelfIntake from '../data/catalog-review/pediatric-shelf-package-intake.json';
 import shelfProvenance from '../../docs/review/catalog-photo-discovery/20261221-pediatric-shelf-photo-provenance.json';
+import publicMarketProvenance from '../../docs/review/catalog-photo-discovery/20261222-public-market-photo-provenance.json';
 import marketIdentities from '../data/catalog-review/20261221-pediatric-market-identities.json';
 import marketVisuals from '../data/catalog-review/20261221-pediatric-market-visual-provenance.json';
 import { ATLAS_CATEGORIES } from './atlasBrowseTaxonomy.ts';
@@ -136,7 +137,7 @@ export const atlasShelfPackageEntries = shelfIntake.schemaVersion === 1
   && shelfIntake.clinicalApprovalGranted === false && shelfIntake.labelTextVerified === false
   && shelfIntake.items.every(row => {
     if (!isAtlasOwnerPackageEntry(row)) return false;
-    const receipt = shelfProvenance.entries.find(entry => entry.key === row.key);
+    const receipt = [...shelfProvenance.entries, ...publicMarketProvenance.entries].find(entry => entry.key === row.key);
     return row.photo === null ? row.evidenceType === 'market_reference' && !receipt
       : !!receipt && receipt.clinicalApproval === false && receipt.ownerVisualApproval === false
         && receipt.display === 'public' + row.photo.path

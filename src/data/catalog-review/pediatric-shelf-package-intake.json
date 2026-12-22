@@ -430,6 +430,114 @@
         "sourceImageUrl": "https://darumika.com/wp-content/uploads/2024/01/11-99.webp",
         "rights": "retailer_published_source"
       }
+    },
+    {
+      "key": "pack:eyesol-baby-wipes-14",
+      "group": "skin_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "پد پاک‌کننده پلک و مژه کودک آیسول ۱۴ عدد",
+      "nameEn": "Eyesol Baby Eyelid & Eyelash Cleansing Wipes",
+      "brand": "آیسول",
+      "form": "پد پاک‌کننده",
+      "pack": "۱۴ عدد",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/eyesol-eyelid-and-eyelash-cleansing-wipes/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-eyesol-baby-wipes-14.webp",
+        "sha256": "ad062a3f6f3194dd8207f2a684ef73cbb5be6d7473615b66ca753c5357852e1b",
+        "originalSha256": "68266b6460b9df93e420152165ddf7c7aae46302e0b178463bc2e4eeabd94977",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2026/06/Eyesol-Eyelid-And-Eyelash-Cleansing-Wipes-14-Pcs.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:baby-first-eczema-urea-3-100",
+      "group": "skin_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "کرم نرم‌کننده کودک بیبی فرست اوره ۳٪",
+      "nameEn": "Baby First Baby Eczema Relief Cream Urea 3%",
+      "brand": "بیبی فرست",
+      "form": "کرم",
+      "pack": "۱۰۰ میلی‌لیتر",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/baby-first-urea-3-baby-eczema-relief-cream/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-baby-first-eczema-urea-3-100.webp",
+        "sha256": "22d7f8390511c705aaa4fb491e71521ee305db47869c53dabf2c1b08c9675c1f",
+        "originalSha256": "df5a26fdaaff1f8243c913920aebdb89d6c1bb6b4849cdad654c4ffe36af3dd8",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2024/05/Baby-First-Urea-3-Baby-Eczema-Relief-Cream-100-ml.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:goldaru-golgripe-120",
+      "group": "colic_support",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "محلول خوراکی گل گریپ گل دارو",
+      "nameEn": "Goldaru Gol Gripe Oral Solution",
+      "brand": "گل دارو",
+      "form": "محلول خوراکی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/goldaru-golgripe-120-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-goldaru-golgripe-120.webp",
+        "sha256": "0ea3a6f71ea6b962941453cf306b66fffa1477a3d2fa9c9dab4c19cf12057afe",
+        "originalSha256": "9bfa5deff8367dbd6abc12106d37227da081233b30449ed3d77395306f4fed93",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/goldaru-golgripe-4.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:nela-lice-stop-spray",
+      "group": "skin_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "اسپری جلوگیری از انتقال شپش نلا",
+      "nameEn": "Nela Lice Stop Spray",
+      "brand": "نلا",
+      "form": "اسپری موضعی",
+      "pack": "حجم نیازمند بررسی",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/avoid-lice-transmission-spray/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-nela-lice-stop-spray.webp",
+        "sha256": "cf7f37b382cbb0f2528664942fba3f25c2447ac5e5de5d6b90203a1680bd733b",
+        "originalSha256": "5de44d34c40f5e93e6cb643a6c47bb12621e36f1f7c14dab96090eae2e73135c",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2026/07/1223261688420253111-1.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:dilakast-4-granules-14",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "دیلاکاست ۴ گرانول مونته‌لوکاست",
+      "nameEn": "Dilakast 4 Montelukast Oral Granules",
+      "brand": "زیست تخمیر",
+      "form": "گرانول خوراکی",
+      "pack": "۱۴ ساشه",
+      "market": "iran-pack",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://www.darooha.com/brands/dilakast",
+      "photo": null
+    },
+    {
+      "key": "pack:sam-health-vanilla-30",
+      "group": "supplement",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "سام هلس کلستروم و ال‌لایزین وانیلی",
+      "nameEn": "Sam Health Colostrum + Lysine Vanilla",
+      "brand": "برسام فارمد",
+      "form": "پودر ساشه",
+      "pack": "۳۰ ساشه",
+      "market": "iran-pack",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://digionlinepharmacy.com/product/sam-health-4/",
+      "photo": null
     }
   ]
 }
