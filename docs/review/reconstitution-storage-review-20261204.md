@@ -35,7 +35,6 @@ Internal pharmacist evidence review only. The international labels below are com
 | family:zimexir-exir | زیمکسیر — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-0lic) | Exact local storage label not verified |
 | family:azithromycin-toliddaru | آزیترومایسین — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-bvdj) | Exact local storage label not verified |
 | family:azithromycin-farabi | آزیترومایسین — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-wjia) | Exact local storage label not verified |
-| family:famotidine-shayegan | فاموتیدین — پودر تهیه سوسپانسیون خوراکی 40 mg/5 mL، ۵۰ میلی‌لیتر | [Source](https://pillix.ir/medicine/med-eq9s) | Exact local storage label not verified |
 | family:nystat-jaber | نیستات — نیستاتین پودر تهیه سوسپانسیون خوراکی 100000 IU/mL؛ حجم بسته نامعلوم | [Source](https://pillix.ir/medicine/med-yrlx) | Exact local storage label not verified |
 | family:nystatin-emad | نیستاتین عماد — پودر تهیه سوسپانسیون خوراکی 100000 IU/mL؛ حجم بسته نامعلوم | [Source](https://pillix.ir/medicine/med-puis) | Exact local storage label not verified |
 | family:amorax-dana-125 | آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-wk0f) | Exact local storage label not verified |
@@ -82,7 +81,7 @@ The [manufacturer's page](https://artabiotic.com/products/artabiotic-baby-sachet
 
 ## Source reconciliation — 2026-12-04 (second pass)
 
-The remaining 26 products have no confirmed manufacturer-specific storage record. Searches located Iranian market identities, not a sufficient original leaflet. Examples checked: [Kowsar amoxicillin 250](https://pillix.ir/medicine/med-oo0p), [Zimexir 200](https://pillix.ir/medicine/med-6bcx), [Shayegan famotidine](https://pillix.ir/medicine/med-eq9s), [Zoviramin](https://pillix.ir/medicine/med-g8ss), [Mah Hakim oseltamivir](https://pillix.ir/medicine/med-yo77), [Jaber Nystat](https://pillix.ir/medicine/med-yrlx). Market listings alone cannot establish storage. Some listed URLs could not be opened. Do not count the pending products as completed storage profiles.
+The remaining 26 products have no confirmed manufacturer-specific storage record. Searches located Iranian market identities, not a sufficient original leaflet. Examples checked: [Kowsar amoxicillin 250](https://pillix.ir/medicine/med-oo0p), [Zimexir 200](https://pillix.ir/medicine/med-6bcx), [Zoviramin](https://pillix.ir/medicine/med-g8ss), [Mah Hakim oseltamivir](https://pillix.ir/medicine/med-yo77), [Jaber Nystat](https://pillix.ir/medicine/med-yrlx). Market listings alone cannot establish storage. Some listed URLs could not be opened. Do not count the pending products as completed storage profiles.
 
 - For co-amoxiclav, [Iranian general guidance](https://www.sarkhat.com/fa/news/146312828/) reports seven days refrigerated; other references use different periods. Do not choose a number for an Iranian SKU based on ingredient alone.
 - [DailyMed cephalexin reference](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb28751c-bd1b-4e7f-8271-a14c1b4314e3) confirms the 14-day comparator, not the Iranian manufacturer's label.

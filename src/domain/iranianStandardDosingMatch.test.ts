@@ -5,7 +5,7 @@ import { unifiedProductReview } from './unifiedProductReview.ts';
 
 test('reported Iranian formulations cannot authorize product-specific dosing in the review-only catalog', () => {
   const items = unifiedProductReview.items;
-  assert.equal(items.length, 550);
+  assert.equal(items.length, 549);
   for (const p of items) {
     assert.equal(iranianStandardDosingMatch(p), null, p.key);
   }

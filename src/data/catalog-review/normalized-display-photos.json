@@ -428,25 +428,6 @@
       "clinicalApprovalGranted": false
     },
     {
-      "sourcePath": "/assets/images/family-representatives/72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b.webp",
-      "sourceSha256": "72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b",
-      "displayPath": "/assets/images/normalized-display/72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b.webp",
-      "displaySha256": "768fe9e15776b21cd2d73e5aa1b6321f7e717451b73dd85befd2d60a750e24b2",
-      "productKeys": [
-        "family:famotidine-shayegan"
-      ],
-      "width": 1600,
-      "height": 1600,
-      "longSide": 1312,
-      "sourceFlags": [
-        "inspect_nonwhite_edge_or_tight_crop"
-      ],
-      "backgroundMethod": "source_pinned_mask",
-      "displayAllowed": true,
-      "clinicalApprovalGranted": false,
-      "visualReviewNote": "Lusidamin 120 mL family representative only; not exact Famokid packaging or clinical approval"
-    },
-    {
       "sourcePath": "/assets/images/family-representatives/7618a40751c8bb7c173ccf6865363a7337bab6ffc60e1bc75fec3cd7d0c974a4.webp",
       "sourceSha256": "7618a40751c8bb7c173ccf6865363a7337bab6ffc60e1bc75fec3cd7d0c974a4",
       "displayPath": "/assets/images/normalized-display/7618a40751c8bb7c173ccf6865363a7337bab6ffc60e1bc75fec3cd7d0c974a4.webp",
@@ -3701,8 +3682,7 @@
       "displayPath": "/assets/images/normalized-display/56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp",
       "displaySha256": "6f7b8f94fc400255d98b0e569cea1858868732edffeee94cc14f4c337a176d02",
       "productKeys": [
-        "family:clavicillin-kowsar",
-        "family:coamoxiclav-tehranchemie-125"
+        "family:clavicillin-kowsar"
       ],
       "width": 1600,
       "height": 1600,
@@ -7372,6 +7352,184 @@
       "sourceFlags": [],
       "backgroundMethod": "source_pinned_mask",
       "displayAllowed": true,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourcePath": "/assets/images/published-products/0c541b14314b5455702a4ea1cc13606917d1065d85918e42dfddd4e1e7180e3d.webp",
+      "sourceSha256": "0c541b14314b5455702a4ea1cc13606917d1065d85918e42dfddd4e1e7180e3d",
+      "displayPath": "/assets/images/normalized-display/0c541b14314b5455702a4ea1cc13606917d1065d85918e42dfddd4e1e7180e3d.webp",
+      "displaySha256": "0c541b14314b5455702a4ea1cc13606917d1065d85918e42dfddd4e1e7180e3d",
+      "productKeys": [
+        "pack:shelf-mucolin-toliddaru-8-tablet"
+      ],
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1312,
+      "sourceFlags": [
+        "inspect_nonwhite_edge_or_tight_crop"
+      ],
+      "backgroundMethod": "white_canvas_only",
+      "displayAllowed": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourcePath": "/assets/images/published-products/0de46c123e9c2dd511ca6b70e35f7f4dcff09f0f112bad4972bde17de2ea8263.webp",
+      "sourceSha256": "0de46c123e9c2dd511ca6b70e35f7f4dcff09f0f112bad4972bde17de2ea8263",
+      "displayPath": "/assets/images/normalized-display/0de46c123e9c2dd511ca6b70e35f7f4dcff09f0f112bad4972bde17de2ea8263.webp",
+      "displaySha256": "0de46c123e9c2dd511ca6b70e35f7f4dcff09f0f112bad4972bde17de2ea8263",
+      "productKeys": [
+        "family:cephalexin-loghman-250"
+      ],
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1312,
+      "sourceFlags": [
+        "inspect_nonwhite_edge_or_tight_crop"
+      ],
+      "backgroundMethod": "white_canvas_only",
+      "displayAllowed": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourcePath": "/assets/images/published-products/18dc5371f089302811057f778c4fac8c28efee7011ea3ef249ac719b910eeedf.webp",
+      "sourceSha256": "18dc5371f089302811057f778c4fac8c28efee7011ea3ef249ac719b910eeedf",
+      "displayPath": "/assets/images/normalized-display/18dc5371f089302811057f778c4fac8c28efee7011ea3ef249ac719b910eeedf.webp",
+      "displaySha256": "18dc5371f089302811057f778c4fac8c28efee7011ea3ef249ac719b910eeedf",
+      "productKeys": [
+        "family:cephalexin-kowsar-250"
+      ],
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1312,
+      "sourceFlags": [
+        "inspect_nonwhite_edge_or_tight_crop"
+      ],
+      "backgroundMethod": "white_canvas_only",
+      "displayAllowed": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourcePath": "/assets/images/published-products/6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706.webp",
+      "sourceSha256": "6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706",
+      "displayPath": "/assets/images/normalized-display/6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706.webp",
+      "displaySha256": "6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706",
+      "productKeys": [
+        "family:acetaminophen-pharmachemi-rectal-325"
+      ],
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1312,
+      "sourceFlags": [
+        "inspect_nonwhite_edge_or_tight_crop"
+      ],
+      "backgroundMethod": "white_canvas_only",
+      "displayAllowed": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourcePath": "/assets/images/published-products/6926d9313a857e71fdffd4ecf3cbe15ef2a315cc83d2c14272866a381358f174.webp",
+      "sourceSha256": "6926d9313a857e71fdffd4ecf3cbe15ef2a315cc83d2c14272866a381358f174",
+      "displayPath": "/assets/images/normalized-display/6926d9313a857e71fdffd4ecf3cbe15ef2a315cc83d2c14272866a381358f174.webp",
+      "displaySha256": "6926d9313a857e71fdffd4ecf3cbe15ef2a315cc83d2c14272866a381358f174",
+      "productKeys": [
+        "family:triamcinolone-irandarou-oint-15"
+      ],
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1312,
+      "sourceFlags": [
+        "inspect_nonwhite_edge_or_tight_crop"
+      ],
+      "backgroundMethod": "white_canvas_only",
+      "displayAllowed": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourcePath": "/assets/images/published-products/7cc22c36dc27c394c39a862bcb430f570fe2f65d7e19705288532feb2736c00d.webp",
+      "sourceSha256": "7cc22c36dc27c394c39a862bcb430f570fe2f65d7e19705288532feb2736c00d",
+      "displayPath": "/assets/images/normalized-display/7cc22c36dc27c394c39a862bcb430f570fe2f65d7e19705288532feb2736c00d.webp",
+      "displaySha256": "7cc22c36dc27c394c39a862bcb430f570fe2f65d7e19705288532feb2736c00d",
+      "productKeys": [
+        "family:actolukast-4-gran"
+      ],
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1312,
+      "sourceFlags": [
+        "inspect_nonwhite_edge_or_tight_crop"
+      ],
+      "backgroundMethod": "white_canvas_only",
+      "displayAllowed": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourcePath": "/assets/images/published-products/80a6e229c39f9ee73788420147fc62836d36d873a56aa99a5d11cc04d6d46c8e.webp",
+      "sourceSha256": "80a6e229c39f9ee73788420147fc62836d36d873a56aa99a5d11cc04d6d46c8e",
+      "displayPath": "/assets/images/normalized-display/80a6e229c39f9ee73788420147fc62836d36d873a56aa99a5d11cc04d6d46c8e.webp",
+      "displaySha256": "2defe13d09e74e3d1ce9983e8626ca68c5dac81d060281c2af22c726fd7b484a",
+      "productKeys": [
+        "family:cephalexin-jaber-250"
+      ],
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1312,
+      "sourceFlags": [
+        "inspect_nonwhite_edge_or_tight_crop"
+      ],
+      "backgroundMethod": "white_canvas_only",
+      "displayAllowed": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourcePath": "/assets/images/published-products/d4f89660089e09ac8cc9b2d69431cb13901e33402c863dd80ba41b889e16591c.webp",
+      "sourceSha256": "d4f89660089e09ac8cc9b2d69431cb13901e33402c863dd80ba41b889e16591c",
+      "displayPath": "/assets/images/normalized-display/d4f89660089e09ac8cc9b2d69431cb13901e33402c863dd80ba41b889e16591c.webp",
+      "displaySha256": "d4f89660089e09ac8cc9b2d69431cb13901e33402c863dd80ba41b889e16591c",
+      "productKeys": [
+        "family:flubaan-tehrandaru-30"
+      ],
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1312,
+      "sourceFlags": [
+        "inspect_nonwhite_edge_or_tight_crop"
+      ],
+      "backgroundMethod": "white_canvas_only",
+      "displayAllowed": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourcePath": "/assets/images/published-products/ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8.webp",
+      "sourceSha256": "ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8",
+      "displayPath": "/assets/images/normalized-display/ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8.webp",
+      "displaySha256": "ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8",
+      "productKeys": [
+        "family:coamoxiclav-tehranchemie-125"
+      ],
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1312,
+      "sourceFlags": [
+        "inspect_nonwhite_edge_or_tight_crop"
+      ],
+      "backgroundMethod": "white_canvas_only",
+      "displayAllowed": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourcePath": "/assets/images/related-form-references/7c21ee5ffaa084a5cab5d543a7c0fbc8981a08c25743d4219a6c94e83a291dde.webp",
+      "sourceSha256": "7c21ee5ffaa084a5cab5d543a7c0fbc8981a08c25743d4219a6c94e83a291dde",
+      "displayPath": "/assets/images/normalized-display/7c21ee5ffaa084a5cab5d543a7c0fbc8981a08c25743d4219a6c94e83a291dde.webp",
+      "displaySha256": "7c21ee5ffaa084a5cab5d543a7c0fbc8981a08c25743d4219a6c94e83a291dde",
+      "productKeys": [],
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1312,
+      "sourceFlags": [
+        "inspect_nonwhite_edge_or_tight_crop"
+      ],
+      "backgroundMethod": "white_canvas_only",
+      "displayAllowed": false,
       "clinicalApprovalGranted": false
     }
   ]
