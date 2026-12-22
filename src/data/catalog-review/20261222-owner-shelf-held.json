@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "scope": "visual_review_only",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "items": [
+    {
+      "original": "docs/review/source-originals/20261222-owner-shelf/IMG_6713.webp",
+      "originalSha256": "ae2c6ebcd2e9c3bdcf70b0eba25180b476fe2ce9f4c19f133e3e775ed1abd9e6",
+      "names": [
+        "ایروکس لوسیون بدن بچه",
+        "Baby First Urea 3%",
+        "Baby First Urea 6%",
+        "JUTE Baby Nappy Cream",
+        "Novacare Emollient Cream for Children"
+      ],
+      "normalized": null,
+      "limitation": "Shelf photo; labels partially occluded",
+      "state": "source_received_pending_clean_match",
+      "origin": "owner_supplied_image"
+    },
+    {
+      "original": "docs/review/source-originals/20261222-owner-shelf/IMG_6714.webp",
+      "originalSha256": "a4a7dac26d6180015abe574606fb289f73bacfaba0fd658deaeece119e71a612",
+      "names": [
+        "Avior Hello Kitty Hair & Body Shampoo",
+        "Avior Barbie Hair & Body Shampoo",
+        "Avior Kuromi Hair & Body Shampoo",
+        "Avior Jessie Hair & Body Shampoo",
+        "Avior Cinderella Hand & Body Lotion"
+      ],
+      "normalized": null,
+      "limitation": "Shelf photo; variants visually distinct; details pending",
+      "state": "source_received_pending_clean_match",
+      "origin": "owner_supplied_image"
+    },
+    {
+      "original": "docs/review/source-originals/20261222-owner-shelf/IMG_6715.webp",
+      "originalSha256": "792af77eb064780f7e32bf39286da4cbbb33b5dbfcee80171a2e97c6c7578159",
+      "names": [
+        "فیروز فوم دستشویی کودک طرح باب اسفنجی",
+        "فیروز فوم دستشویی کودک طرح دورا",
+        "فیروز اسپری نرم‌کننده مو سبز",
+        "فیروز اسپری نرم‌کننده مو آبی"
+      ],
+      "normalized": null,
+      "limitation": "Shelf photo; exact label and pack pending",
+      "state": "source_received_pending_clean_match",
+      "origin": "owner_supplied_image"
+    },
+    {
+      "original": "docs/review/source-originals/20261222-owner-shelf/IMG_6716.webp",
+      "originalSha256": "2bd14dcf6f6e2e49e76adb6615946752b4722910703cd5af3acb95f67dadb762",
+      "names": [
+        "ایروکس Sweet Sleep Hair & Body Baby Shampoo"
+      ],
+      "normalized": null,
+      "limitation": "Bottom cropped; existing Irox reference may differ in form",
+      "state": "source_received_pending_clean_match",
+      "origin": "owner_supplied_image"
+    },
+    {
+      "original": "docs/review/source-originals/20261222-owner-shelf/IMG_6717.webp",
+      "originalSha256": "8ffd02400681e8c31ce14bbd9f55873343601a375fcf4c008f6e6709acf2292b",
+      "names": [
+        "Misswake Soft Toothbrush yellow blister",
+        "Misswake Soft Toothbrush pink blister",
+        "Super Smile Super Soft toothbrush"
+      ],
+      "normalized": null,
+      "limitation": "Shelf photo; models unverified",
+      "state": "source_received_pending_clean_match",
+      "origin": "owner_supplied_image"
+    },
+    {
+      "original": "docs/review/source-originals/20261222-owner-shelf/IMG_6718.webp",
+      "originalSha256": "0e9472e846bae26d9c74f16666d1c2ab8b72bb43601e6eeb2a10710397637248",
+      "names": [
+        "FTECO nasal aspirator 50 cc"
+      ],
+      "normalized": null,
+      "limitation": "Existing device reference does not verify this exact package",
+      "state": "source_received_pending_clean_match",
+      "origin": "owner_supplied_image"
+    }
+  ]
+}

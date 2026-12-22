@@ -1,3 +1,4 @@
+import ownerEyePacks from '../data/catalog-review/20261222-owner-eye-packs.json';
 import ownerBiliStop from '../data/catalog-review/20261222-owner-bili-stop-15.json';
 import ownerEye from '../data/catalog-review/20261222-owner-eye-packages.json';
 import ownerFlixotide from '../data/catalog-review/20261222-owner-flixotide-50.json';
@@ -163,6 +164,24 @@ if (shelfReconstructions.schemaVersion === 1 && shelfReconstructions.scope === '
       path:row.path, sha256:row.sha256, visualKind:'reference_reconstruction',
       clinicalApprovalGranted:false, labelTextVerified:false,
       limitation:'بازسازی تصویری از عکس قفسه؛ برای تأیید متن برچسب یا مصرف بالینی معتبر نیست.'}});
+  }
+}
+
+// Owner-supplied eye-drop packages are visual identification references only.
+if (ownerEyePacks.schemaVersion === 1 && ownerEyePacks.scope === 'package_identification_only' &&
+    ownerEyePacks.clinicalApprovalGranted === false && ownerEyePacks.labelTextVerified === false) {
+  for (const row of ownerEyePacks.entries) {
+    if (products.has(row.key) || excluded.has(row.key) || retiredFromPublicAtlas.has(row.key) ||
+        !/^pack:owner-(ortelag|sinalone)(-[a-z0-9]+)*$/.test(row.key) ||
+        !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp' ||
+        row.ownerVisualApproved !== true || row.clinicalApprovalGranted !== false ||
+        row.labelTextVerified !== false) continue;
+    products.set(row.key, {key:row.key, name:row.name, company:row.company, group:'medicine',
+      sourceStatus:'owner_supplied_image', packageIdentificationOnly:true, reportedIdentity:row.identity});
+    photos.set(row.key, {representative:false, visual:{productKey:row.key, name:row.name,
+      category:'medicine', path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
+      clinicalApprovalGranted:false, labelTextVerified:false, limitation:row.limitation}});
   }
 }
 
