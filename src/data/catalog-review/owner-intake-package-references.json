@@ -3276,21 +3276,6 @@
         "rights": "manufacturer_published_source",
         "imageOrigin": "manufacturer_pack_render"
       }
-    },
-    {
-      "key": "pack:picodrop-nona-30",
-      "group": "medicine",
-      "subcategory": "other",
-      "nameFa": "قطره پیکودراپ نونا دارو پارس ۷٫۵ میلی‌گرم در میلی‌لیتر",
-      "nameEn": "Picodrop",
-      "brand": "نونا دارو پارس",
-      "form": "قطره خوراکی",
-      "pack": "۳۰ میلی‌لیتر",
-      "ingredients": "سدیم پیکوسولفات",
-      "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://poostmootan.ir/nona-daro-pars-pico-drop-7-5-mg-volume-30-ml/",
-      "photo": null
     }
   ]
 }

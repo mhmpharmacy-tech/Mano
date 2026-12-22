@@ -241,6 +241,13 @@ if (manufacturerRenders.schemaVersion === 1 &&
   }
 }
 
+// The 30 mL package has its own visual-identification record. The 15 mL
+// medicine remains unchanged and the shared photograph is only representative there.
+products.set('pack:picodrop-nona-30', {
+  key:'pack:picodrop-nona-30', name:'قطره پیکودراپ نونا دارو پارس ۷٫۵ میلی‌گرم در میلی‌لیتر، ۳۰ میلی‌لیتر',
+  group:'medicine', company:'نونا دارو پارس', sourceStatus:'retail_reference', packageIdentificationOnly:true,
+  reportedIdentity:{active:'سدیم پیکوسولفات', form:'قطره خوراکی', strength:null, pack:'۳۰ میلی‌لیتر'},
+});
 // Explicitly reviewed replacement photographs take precedence over older pins.
 for (const key of ['family:nystatin-emad', 'base:alhavi-vitokid', 'pack:velotyl-kharazmi-15', 'pack:picodrop-nona-30']) {
   const product = products.get(key);
