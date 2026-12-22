@@ -1,3 +1,4 @@
+import ownerBiliStop from '../data/catalog-review/20261222-owner-bili-stop-15.json';
 import ownerFlixotide from '../data/catalog-review/20261222-owner-flixotide-50.json';
 import { correctedPackageVisualFor } from './correctedPackageVisuals.ts';
 import shelfFollowup from '../data/catalog-review/20261221-shelf-followup.json';
@@ -271,6 +272,20 @@ for (const key of ['family:nystatin-emad', 'base:alhavi-vitokid', 'pack:velotyl-
   if (!product || !visual) continue;
   photos.set(key, {representative:false, visual:{...visual, category:product.group,
     limitation:'عکس مرجع بسته؛ متن برچسب و مصرف بالینی مستقلاً تأیید نشده است.'}});
+}
+
+// Prefer the explicitly approved photo for this exact 15 mL package.
+const biliProduct = products.get(ownerBiliStop.productKey);
+if (ownerBiliStop.schemaVersion === 1 && ownerBiliStop.ownerVisualApproved &&
+    ownerBiliStop.clinicalApprovalGranted === false && ownerBiliStop.labelTextVerified === false &&
+    biliProduct?.reportedIdentity?.pack === '۱۵ میلی‌لیتر' &&
+    ownerBiliStop.path === '/assets/images/products/mano-intake-shelf-bili-stop-jahan-15-owner.webp' &&
+    /^[a-f0-9]{64}$/.test(ownerBiliStop.sha256)) {
+  photos.set(ownerBiliStop.productKey, {representative:false, visual:{
+    productKey:ownerBiliStop.productKey, name:ownerBiliStop.name, path:ownerBiliStop.path,
+    sha256:ownerBiliStop.sha256, category:biliProduct.group, visualKind:'photographic_reference',
+    clinicalApprovalGranted:false, labelTextVerified:false, limitation:ownerBiliStop.limitation,
+  }});
 }
 
 export function findPublicAtlasProduct(key: string) {
