@@ -228,6 +228,48 @@
         "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2022/01/Matilda-Baby-Moisturizing-Face-Cream-50-ml.jpg",
         "rights": "retailer_published_source"
       }
+    },
+    {
+      "key": "pack:shelf-firooz-aloe-vera-cream-50",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم بچه آلوئه‌ورا فیروز",
+      "nameEn": "Firooz Baby Aloe Vera Cream",
+      "brand": "فیروز",
+      "form": "کرم موضعی",
+      "pack": "۵۰ گرم",
+      "ingredients": "عصاره آلوئه‌ورا",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/firooz-aloe-vera-cream-50-g/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-firooz-aloe-vera-cream-50.webp",
+        "sha256": "a6fbecc56eae631e6ca8b3e7118ac9bb5c6b8f47c9accb889edb6c37272c3f26",
+        "originalSha256": "358547c04782c945913cefff934357846f9caf4156bbfac063a44e4af0ba3eb7",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Firooz-AloeVera-Cream-50-g-%DA%A9%D8%B1%D9%85-%D8%A2%D9%84%D9%88%D8%A6%D9%87-%D9%88%D8%B1%D8%A7-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-%DB%B5%DB%B0-%DA%AF%D8%B1%D9%85.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-pelargin-adult-120",
+      "group": "cough",
+      "subcategory": "other",
+      "nameFa": "شربت پلارژین بزرگسال",
+      "nameEn": "Pelargin Adult Syrup",
+      "brand": "پارس گیتا دارو",
+      "form": "شربت خوراکی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "عصاره پلارگونیوم",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/pars-gita-darou-plargin-syrup-120-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-pelargin-adult-120.webp",
+        "sha256": "00ac80df7b121c0cbacc05010a8d22e666542ea67fcbf3d859f1ddfc25543997",
+        "originalSha256": "ac3d0054b7f759729b7956c8b112be80782ea932ba695e6f2190cb0b9da42f9d",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Pars-Gita-Darou-Plargin.jpg",
+        "rights": "retailer_published_source"
+      }
     }
   ],
   "visuals": [
@@ -370,6 +412,34 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "limitation": "تصویر مرجع فروشگاهی همین محصول؛ تطابق با بسته فیزیکی فعلی و متن برچسب مستقلاً تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-firooz-aloe-vera-cream-50",
+      "sourcePage": "https://mosbatesabz.com/product/firooz-aloe-vera-cream-50-g/",
+      "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Firooz-AloeVera-Cream-50-g-%DA%A9%D8%B1%D9%85-%D8%A2%D9%84%D9%88%D8%A6%D9%87-%D9%88%D8%B1%D8%A7-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-%DB%B5%DB%B0-%DA%AF%D8%B1%D9%85.webp",
+      "originalPath": "docs/review/source-originals/20261222-missing-packages/shelf-firooz-aloe-vera-cream-50.webp",
+      "originalSha256": "358547c04782c945913cefff934357846f9caf4156bbfac063a44e4af0ba3eb7",
+      "displayPath": "/assets/images/products/mano-intake-shelf-firooz-aloe-vera-cream-50.webp",
+      "displaySha256": "a6fbecc56eae631e6ca8b3e7118ac9bb5c6b8f47c9accb889edb6c37272c3f26",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر مرجع داروخانه؛ اطلاعات بالینی و متن برچسب جداگانه بررسی شوند."
+    },
+    {
+      "productKey": "pack:shelf-pelargin-adult-120",
+      "sourcePage": "https://asamdaroo.com/product/pars-gita-darou-plargin-syrup-120-ml/",
+      "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Pars-Gita-Darou-Plargin.jpg",
+      "originalPath": "docs/review/source-originals/20261222-missing-packages/shelf-pelargin-adult-120.jpg",
+      "originalSha256": "ac3d0054b7f759729b7956c8b112be80782ea932ba695e6f2190cb0b9da42f9d",
+      "displayPath": "/assets/images/products/mano-intake-shelf-pelargin-adult-120.webp",
+      "displaySha256": "00ac80df7b121c0cbacc05010a8d22e666542ea67fcbf3d859f1ddfc25543997",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر مرجع داروخانه؛ اطلاعات بالینی و متن برچسب جداگانه بررسی شوند."
     }
   ],
   "excludedFromPediatricIntake": [
