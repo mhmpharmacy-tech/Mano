@@ -20,13 +20,21 @@
       "key": "pack:shelf-capitano-baby-strawberry-75",
       "originalPath": "docs/review/source-originals/20261222-owner-shelf/IMG_6617(2).webp",
       "originalSha256": "6c89303e4526f3005adceff447ca6e844e4682fd80bea8cd4f5213dc2ce3a1f7",
-      "displayPath": "/assets/images/shelf-reference-reconstructions/361236178bb94b2fa30743819e47df2807e6535f5f728e2c2d224a435d594dd9.webp"
+      "previousDisplayPath": "/assets/images/shelf-reference-reconstructions/361236178bb94b2fa30743819e47df2807e6535f5f728e2c2d224a435d594dd9.webp",
+      "archivedDisplayPath": "docs/review/owner-shelf-reconstructions/20261222/361236178bb94b2fa30743819e47df2807e6535f5f728e2c2d224a435d594dd9.webp",
+      "supersededBy": "pack:capitano-baby-strawberry-75",
+      "currentDisplayPath": "/assets/images/products/mano-intake-capitano-baby-strawberry-75.webp",
+      "status": "superseded_reference_only"
     },
     {
       "key": "pack:shelf-capitano-junior-soft-mint-75",
       "originalPath": "docs/review/source-originals/20261222-owner-shelf/IMG_6617(2).webp",
       "originalSha256": "6c89303e4526f3005adceff447ca6e844e4682fd80bea8cd4f5213dc2ce3a1f7",
-      "displayPath": "/assets/images/shelf-reference-reconstructions/1a00813a9d83edaf475905196c80737bffba752b3f24ff37e8fe2957ca424c9d.webp"
+      "previousDisplayPath": "/assets/images/shelf-reference-reconstructions/1a00813a9d83edaf475905196c80737bffba752b3f24ff37e8fe2957ca424c9d.webp",
+      "archivedDisplayPath": "docs/review/owner-shelf-reconstructions/20261222/1a00813a9d83edaf475905196c80737bffba752b3f24ff37e8fe2957ca424c9d.webp",
+      "supersededBy": "pack:capitano-junior-soft-mint-75",
+      "currentDisplayPath": "/assets/images/products/mano-intake-capitano-junior-soft-mint-75.webp",
+      "status": "superseded_reference_only"
     },
     {
       "key": "pack:shelf-golden-life-sweet-sleep-spray-30",

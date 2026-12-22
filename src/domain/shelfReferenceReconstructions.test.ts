@@ -30,3 +30,11 @@ test('shelf reconstructions retain provenance and remain visual-only', () => {
     assert.equal(((bits >>> 14) & 0x3fff) + 1, 1600);
   }
 });
+
+test('shelf reconstructions do not duplicate canonical pediatric shelf packages', () => {
+  const intake = JSON.parse(readFileSync(resolve(root, 'src/data/catalog-review/pediatric-shelf-package-intake.json'), 'utf8'));
+  const canonicalSlugs = new Set(intake.items.map((row: {key: string}) => row.key.replace(/^pack:/, '')));
+  for (const row of registry.items) {
+    assert.ok(!canonicalSlugs.has(row.key.replace(/^pack:shelf-/, '')), 'Duplicate package: ' + row.key);
+  }
+});
