@@ -1,3 +1,5 @@
+import tamavirReference from '../data/catalog-review/tamavir-60-archived-reference.json';
+import ownerDecisions from '../data/catalog-review/owner-product-reference-decisions-20261221.json';
 import aspiratorDevice from '../data/catalog-review/20261221-fteco-aspirator-device-reference.json';
 import flixotideTurkey from '../data/catalog-review/20261220-flixotide-turkey-reference.json';
 import adultPack from '../data/catalog-review/20261220-owner-authorized-daroupakhsh-acetaminophen-325-photo.json';
@@ -68,6 +70,19 @@ const reviewedAlternateKeys = new Set([
 export function atlasResidualReference(key:string):ResidualReference|undefined {
   const product=findActiveAtlasProduct(key);
   if(!product)return undefined;
+  // The retired image was unsafe for the 30 mg/5 mL target. It is now a
+  // detail-only reference for the separately confirmed 60 mg/5 mL identity.
+  if(key===tamavirReference.productKey && tamavirReference.scope==='atlas_detail_identification_only' &&
+    tamavirReference.clinicalApprovalGranted===false && tamavirReference.labelTextVerified===false &&
+    tamavirReference.exactPackageVerified===false &&
+    product.reportedIdentity?.strength===tamavirReference.reportedStrength &&
+    product.reportedIdentity?.pack===tamavirReference.reportedPack &&
+    ownerDecisions.decisions.some(d=>d.productKey===key && d.decision===tamavirReference.ownerDecision &&
+      'strength' in d && d.strength===tamavirReference.reportedStrength &&
+      'pack' in d && d.pack==='75 mL')) {
+    return {kind:'reviewed_alternate',path:tamavirReference.displayPath,title:'مرجع آرشیوی تاماویر ۶۰',
+      warning:tamavirReference.limitation+' برای تعیین دوز یا جایگزینی استفاده نشود.'};
+  }
   if(key==='pack:fteco-nasal-aspirator' && key===aspiratorDevice.productKey &&
     product.packageIdentificationOnly===true && !findPublicAtlasProduct(key) &&
     aspiratorDevice.displayScope==='atlas_detail_device_only' &&
@@ -151,6 +166,7 @@ export function atlasResidualReference(key:string):ResidualReference|undefined {
 /** A detail-only reference must never be reported as a missing public reference. */
 export function atlasResidualSearchNotice(key:string):string|undefined {
   const reference=atlasResidualReference(key);
+  if(key===tamavirReference.productKey && reference) return 'مرجع آرشیوی کم‌وضوح تاماویر ۶۰ در صفحه اختصاصی؛ حجم بسته از تصویر تأیید نشده است.';
   switch(reference?.kind){
     case 'device_only':return 'نمای دستگاه در صفحه اختصاصی؛ شمارهٔ مدل در عکس قابل تأیید نیست.';
     case 'reviewed_alternate':return 'مرجع تصویری بستهٔ متفاوت در صفحه اختصاصی؛ مشخصات محصول انتخابی را جداگانه بررسی کنید.';
