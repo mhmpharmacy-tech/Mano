@@ -1,3 +1,4 @@
+import ownerEyeSupplement from '../data/catalog-review/20261222-owner-eye-supplement-packs.json';
 import ownerEye from '../data/catalog-review/20261222-owner-eye-packages.json';
 import ownerEyePacks from '../data/catalog-review/20261222-owner-eye-packs.json';
 import ownerBiliStop from '../data/catalog-review/20261222-owner-bili-stop-15.json';
@@ -134,6 +135,24 @@ if (ownerEye.schemaVersion === 1 && ownerEye.scope === 'ophthalmic_package_visua
         row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp' ||
         products.has(row.key) || excluded.has(row.key) || retiredFromPublicAtlas.has(row.key)) continue;
     products.set(row.key, {key:row.key, name:row.name, group:'medicine', company:row.company,
+      sourceStatus:row.origin, packageIdentificationOnly:true, reportedIdentity:row.identity});
+    photos.set(row.key, {representative:false, visual:{productKey:row.key, name:row.name,
+      path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
+      regionalPhotographicReference:true, clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:row.limitation}});
+  }
+}
+
+// Owner-supplied photographs for visual package identification only.
+if (ownerEyeSupplement.schemaVersion === 1 && ownerEyeSupplement.scope === 'owner_package_visual_only' &&
+    ownerEyeSupplement.clinicalApprovalGranted === false && ownerEyeSupplement.labelTextVerified === false) {
+  for (const row of ownerEyeSupplement.entries) {
+    if (!row.visualReviewed || row.clinicalApprovalGranted !== false || row.labelTextVerified !== false ||
+        row.iranianRetailPackVerified !== false || !/^pack:owner-photo-[a-z0-9-]+$/.test(row.key) ||
+        !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp' ||
+        products.has(row.key) || excluded.has(row.key) || retiredFromPublicAtlas.has(row.key)) continue;
+    products.set(row.key, {key:row.key, name:row.name, group:row.group, company:row.company,
       sourceStatus:row.origin, packageIdentificationOnly:true, reportedIdentity:row.identity});
     photos.set(row.key, {representative:false, visual:{productKey:row.key, name:row.name,
       path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
