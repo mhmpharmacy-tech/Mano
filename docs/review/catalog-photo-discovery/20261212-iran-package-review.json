@@ -3,14 +3,14 @@
   "mode": "iran_market_package_reference_review_only",
   "baselineMain": "5b4b068dec6cb2d716541a04d9818a10f0901c83",
   "reviewedDate": "2026-12-12",
-  "targetGroups": 80,
-  "activeProducts": 147,
+  "targetGroups": 79,
+  "activeProducts": 146,
   "counts": {
     "rejected": 8,
     "verification_hold": 30,
     "private_reference": 8,
     "identity_conflict": 4,
-    "source_required": 29,
+    "source_required": 28,
     "recall_hold": 1
   },
   "privateReferenceImages": 8,
@@ -2054,43 +2054,6 @@
       "productionDisplayAllowed": false,
       "decision": "verification_hold",
       "reason": "Exidel Aburaihan and Pimoderm Tehran Chemie package images are manufacturer renders; no independent package photograph."
-    },
-    {
-      "targetKey": "family:famotidine-shayegan",
-      "group": [
-        "medicine",
-        "فاموتیدین",
-        "پودر تهیه سوسپانسیون خوراکی",
-        "40 mg/5 mL"
-      ],
-      "activeKeys": [
-        "family:famotidine-shayegan"
-      ],
-      "productKey": "family:famotidine-shayegan",
-      "probes": [
-        {
-          "productKey": "family:famotidine-shayegan",
-          "page": "https://pillix.ir/medicine/med-eq9s",
-          "outcome": "metadata_parsed",
-          "httpStatus": null,
-          "candidateUrls": []
-        },
-        {
-          "productKey": "family:famotidine-shayegan",
-          "page": "https://pillix.ir/medicine/med-eq9s",
-          "outcome": "not_acquired",
-          "candidateUrls": [],
-          "errors": [],
-          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
-        }
-      ],
-      "photoApproved": false,
-      "labelVerified": false,
-      "clinicalApproved": false,
-      "runtimeImported": false,
-      "productionDisplayAllowed": false,
-      "decision": "source_required",
-      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
     },
     {
       "targetKey": "family:flixotide-armad-mdi-125",
