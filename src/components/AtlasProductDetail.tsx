@@ -19,6 +19,7 @@ import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useMano } from '../state/ManoStore.tsx';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, findActiveAtlasProduct } from '../domain/publicAtlasProduct.ts';
 import { atlasResidualReference } from '../domain/atlasResidualReference.ts';
+import { atlasReportedFacts } from '../domain/atlasReportedFacts.ts';
 import { ATLAS_IDENTITY_FIELDS } from '../domain/atlasComparison.ts';
 
 function DifferentPackageDisclosure({children,adultPack=false}:{children:ReactNode;adultPack?:boolean}) {
@@ -34,6 +35,8 @@ function DifferentPackageDisclosure({children,adultPack=false}:{children:ReactNo
 export function AtlasProductDetail({productKey}:{productKey:string}) {
   const {navigate}=useMano();
   const product=findActiveAtlasProduct(productKey);
+  const compositionEvidence=iranCompositionEvidence.entries.find(row=>row.productKey===productKey);
+  const facts=atlasReportedFacts(product?.reportedIdentity,compositionEvidence);
   const pediatricNote=atlasPediatricSafetyNote(productKey);
   const packageReference=atlasOwnerPackageEntry(productKey);
   const photo=atlasProductPhotoState(productKey);
@@ -61,11 +64,11 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         <dl className="grid min-w-0 grid-cols-1 gap-2 min-[360px]:grid-cols-2" aria-label="مشخصات برای تطبیق با بسته">
           <div className="min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5">
             <dt className="text-xs text-[var(--mano-muted)]">غلظت ثبت‌شده</dt>
-            <dd data-testid="atlas-detail-key-strength" dir="auto" className="break-words font-extrabold leading-7 tabular-nums text-[var(--mano-primary)]">{product.reportedIdentity?.strength || 'ثبت نشده'}</dd>
+            <dd data-testid="atlas-detail-key-strength" dir="auto" className="break-words font-extrabold leading-7 tabular-nums text-[var(--mano-primary)]">{facts.strength || 'نیازمند بررسی بسته'}</dd>
           </div>
           <div className="min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5">
             <dt className="text-xs text-[var(--mano-muted)]">شکل فرآورده</dt>
-            <dd dir="auto" className="break-words font-bold leading-7">{product.reportedIdentity?.form || 'ثبت نشده'}</dd>
+            <dd dir="auto" className="break-words font-bold leading-7">{facts.form || 'ثبت نشده'}</dd>
           </div>
         </dl>
         <p className="text-xs leading-6 text-[var(--mano-ink)]">از روی بستهٔ خودتان تطبیق دهید؛ این اطلاعات تأیید برچسب یا توصیهٔ مصرف نیست.</p>
@@ -84,7 +87,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         </figure>
       </details>}
       {iranCompositionEvidence.entries.filter(row=>row.productKey===productKey).map(row=>
-        <details key={row.productKey} className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" data-testid="iran-composition-evidence">
+        <details id="atlas-composition-sources" key={row.productKey} className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" data-testid="iran-composition-evidence">
           <summary className="min-h-[44px] cursor-pointer py-1 font-bold">ترکیبات گزارش‌شده بسته ایرانی</summary>
           {(row.reportedStrength || row.pack) && (
             <dl className="grid gap-2 sm:grid-cols-2">
@@ -161,7 +164,12 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       <section id="atlas-identity" tabIndex={-1} className="min-w-0 space-y-3 scroll-mt-20" aria-label="اطلاعات تکمیلی محصول">
       <div className="rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3">
         <h2 className="text-xs font-bold text-[var(--mano-muted)]">ماده مؤثره یا ترکیب ثبت‌شده</h2>
-        <p dir="auto" className="break-words text-sm font-bold leading-7">{product.reportedIdentity?.active || 'اطلاعات کافی نیست'}</p>
+        {facts.active ? <p dir="auto" className="break-words text-sm font-bold leading-7">{facts.active}</p> :
+          facts.ingredients.length ? <>
+            <p className="text-xs text-[var(--mano-muted)]">ترکیبات گزارش‌شده در منابع؛ برچسب و دوز تأیید نشده‌اند.</p>
+            <ul className="list-disc space-y-1 pr-5 text-sm leading-7">{facts.ingredients.map((ingredient,index)=><li key={index} dir="auto">{ingredient}</li>)}</ul>
+            <a className="inline-flex min-h-[44px] items-center text-sm underline" href="#atlas-composition-sources" onClick={event=>{event.preventDefault(); const details=document.getElementById('atlas-composition-sources') as HTMLDetailsElement|null; if(details){details.open=true;details.scrollIntoView({block:'nearest'});}}}>مشاهده توضیح و منابع ترکیبات</a>
+          </> : <p className="text-sm">اطلاعات کافی نیست</p>}
       </div>
       <AtlasDisclosure title="مشخصات تکمیلی فرآورده" tone="identity">
       <h2 id="atlas-detail-identity-heading" className="font-bold leading-7">مشخصات ثبت‌شده در کاتالوگ (تأیید برچسب نیست)</h2>
