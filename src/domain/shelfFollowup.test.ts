@@ -52,3 +52,12 @@ test('shelf follow-up preserves sources and distinguishes missing imagery', () =
   }
 });
 
+
+test('Mucolin reports directory packaging without claiming a verified photograph', () => {
+  const row = registry.items.find((item: { key: string }) => item.key === 'pack:shelf-mucolin-toliddaru-8-tablet');
+  assert.ok(row);
+  assert.equal(row.pack, '۱۰۰ قرص در ۱۰ بلیستر (گزارش پیلیکس؛ بسته فعلی تأیید نشده)');
+  assert.equal(row.sourceUrl, 'https://pillix.ir/medicine/med-9ifg');
+  assert.equal(row.photo, null);
+  assert.equal(atlasProductPhotoState(row.key).kind, 'missing');
+});
