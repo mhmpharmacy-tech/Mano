@@ -58,7 +58,8 @@ def validate_review(report, pins, queue):
     by_key = {m["key"]: u for u in queue["units"] for m in u["members"]}
     owner_excluded = set(read(ROOT / "src/data/clinical-rules/owner-catalog-scope-v71.json")["excludedKeys"])
     historical_excluded = owner_excluded.intersection(targets)
-    historical_decisions = {"family:tobradex-reza-5": "source_required", "base:nan-al110": "identity_conflict"}
+    historical_decisions = {"family:tobradex-reza-5": "source_required", "base:nan-al110": "identity_conflict",
+                            "family:famotidine-shayegan": "source_required"}
     require(historical_excluded == set(historical_decisions), "unexpected historical scope drift")
     rows = report["rows"]
     require(report["schemaVersion"] == pins["schemaVersion"] == 1 and closed(report), "review gates")
