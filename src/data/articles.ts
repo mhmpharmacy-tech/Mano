@@ -386,5 +386,5 @@ export const ARTICLES_CATALOG: Article[] = [
     lastReviewedFa: 'تطبیق منابع علمی: ۲۰۲۶/۱۲/۰۴',
     isHighRisk: true,
   },
-  ...PARENT_HEALTH_ARTICLES,
+  ...PARENT_HEALTH_ARTICLES.filter(article => article.reviewStatus === 'VERIFIED'),
 ];
