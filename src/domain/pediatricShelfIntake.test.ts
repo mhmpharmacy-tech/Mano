@@ -17,7 +17,7 @@ test('shelf identities are searchable identification-only records', () => {
   }
 });
 test('shelf photographs retain original bytes, normalized geometry and provenance', () => {
-  assert.equal(provenance.entries.length, 22);
+  assert.equal(provenance.entries.length, 23);
   for (const receipt of provenance.entries) {
     const row = atlasShelfPackageEntries.find(p => p.key === receipt.key);
     assert.ok(row?.photo);
@@ -120,4 +120,14 @@ test('Culic Pediatric retains a distinct visual-only package', () => {
   assert.equal(row.pack, '۱۲۰ میلی‌لیتر');
   assert.equal(atlasProductPhotoState(key).kind, 'available');
   assert.equal(provenance.entries.find(p => p.key === key)?.clinicalApproval, false);
+});
+
+test('Sam Health vanilla is a pinned nonclinical reconstruction', () => {
+  const key = 'pack:sam-health-vanilla-30';
+  const row = atlasShelfPackageEntries.find(p => p.key === key);
+  assert.ok(row?.photo);
+  assert.ok(isAtlasOwnerPackageEntry(row));
+  assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...row.photo, sha256: '0'.repeat(64) } }), false);
+  assert.equal(provenance.entries.find(p => p.key === key)?.origin, 'owner_authorized_reference_reconstruction');
+  assert.equal(atlasProductPhotoState(key).kind, 'available');
 });
