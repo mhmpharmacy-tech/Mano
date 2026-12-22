@@ -128,6 +128,19 @@
       "ownerVisualApproval": true,
       "clinicalApproval": false,
       "notes": "Owner supplied photo of open display carton, Dilakast 4 mg oral granules, 14 sachets. Front panel isolated on white; original retained. Package label and clinical approval remain unverified."
+    },
+    {
+      "key": "pack:sam-health-vanilla-30",
+      "sourcePage": "https://digionlinepharmacy.com/product/sam-health-4/",
+      "sourceImage": "user-upload:IMG_6650.jpeg",
+      "original": "docs/review/source-originals/20261222-owner-sam-health/IMG_6650.jpeg",
+      "originalSha256": "7188e2865dd93dacfbf7f8ed5d24b96fc8a1aa9268a30b44d0ac9ef21b9251ac",
+      "display": "public/assets/images/products/mano-intake-sam-health-vanilla-30.webp",
+      "displaySha256": "b77b8e50202f1f62b6b6d138501fe20aebe10aad15a3ef2501afca0d5b690e3a",
+      "origin": "owner_supplied_photo_normalized",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Owner supplied vanilla package photograph and requested publication. Perspective corrected and normalized on white; original retained. Clinical label unverified."
     }
   ]
 }

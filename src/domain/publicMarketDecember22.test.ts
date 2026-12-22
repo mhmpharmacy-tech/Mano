@@ -19,7 +19,7 @@ test('public market identities remain separate and identification-only', () => {
   }
 });
 test('public reference photos preserve original bytes and lossless display geometry', () => {
-  assert.equal(provenance.entries.length, 8);
+  assert.equal(provenance.entries.length, 9);
   for (const receipt of provenance.entries) {
     const row = atlasShelfPackageEntries.find(item => item.key === receipt.key);
     assert.ok(row?.photo);
@@ -33,4 +33,13 @@ test('public reference photos preserve original bytes and lossless display geome
     assert.equal(receipt.clinicalApproval, false);
     assert.equal(receipt.ownerVisualApproval, true);
   }
+});
+
+test('Sam Health vanilla uses its own owner-supplied photograph', () => {
+  const key = 'pack:sam-health-vanilla-30';
+  const row = atlasShelfPackageEntries.find(item => item.key === key);
+  assert.ok(row?.photo);
+  assert.equal(row.photo.sourceImageUrl, 'user-upload:IMG_6650.jpeg');
+  assert.equal(atlasProductPhotoState(key).kind, 'available');
+  assert.equal(provenance.entries.find(item => item.key === key)?.clinicalApproval, false);
 });

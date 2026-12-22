@@ -541,9 +541,15 @@
       "form": "پودر ساشه",
       "pack": "۳۰ ساشه",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "owner_supplied",
       "sourceUrl": "https://digionlinepharmacy.com/product/sam-health-4/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-sam-health-vanilla-30.webp",
+        "sha256": "b77b8e50202f1f62b6b6d138501fe20aebe10aad15a3ef2501afca0d5b690e3a",
+        "originalSha256": "7188e2865dd93dacfbf7f8ed5d24b96fc8a1aa9268a30b44d0ac9ef21b9251ac",
+        "sourceImageUrl": "user-upload:IMG_6650.jpeg",
+        "rights": "owner_authorized_photograph"
+      }
     },
     {
       "key": "pack:frice-watermelon-100",
