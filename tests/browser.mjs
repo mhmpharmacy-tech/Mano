@@ -1283,12 +1283,14 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     await page.route(matchesDerivative, failDerivative);
     try {
       await openRoute(page,'product-atlas/'+encodeURIComponent('base:supramil-2'),'atlas-product-detail');
-      const packageLink = detail.locator('a[href="'+source+'"]');
-      await packageLink.scrollIntoViewIfNeeded();
+      // The derivative can fail and replace the link while Playwright is scrolling.
+      // Scroll the stable detail container before checking the recovered source.
+      await detail.scrollIntoViewIfNeeded();
       await page.waitForFunction(src => {
         const image = document.querySelector('img[src="'+src+'"]');
         return image?.complete && image.naturalWidth > 0;
       },source,{timeout:12_000});
+      assert.equal(await detail.locator('a[href="'+source+'"]').count(),1,'the recovered source link must be present');
       assert.equal(intercepted,1,'the normalized Supramil asset must fail exactly once');
     } finally {
       await page.unroute(matchesDerivative,failDerivative);
