@@ -213,20 +213,6 @@
           }
         },
         {
-          "observed": "Dafi I Love My Skin Marigold Aloe Vera",
-          "nameFa": "دستمال مرطوب دافی",
-          "candidateKey": null,
-          "match": "variant_unverified",
-          "sourcePage": "https://darooshafa.com/product/دستمال-مرطوب-پاک-کننده-دست-و-صورت-دافی/",
-          "reconciliation": {
-            "status": "external_source_only",
-            "sources": [
-              "https://darooshafa.com/product/دستمال-مرطوب-پاک-کننده-دست-و-صورت-دافی/"
-            ],
-            "note": "وجود خانواده دستمال پاک‌کننده تأیید منبعی دارد؛ طرح دقیق بسته و تعداد برگ تأیید نشده."
-          }
-        },
-        {
           "observed": "Evikids Baby Shampoo",
           "nameFa": "شامپو کودک اویکیدز اویدرم",
           "candidateKey": "pack:eviderm-evikids-head-body-200",
