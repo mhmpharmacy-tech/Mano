@@ -1290,7 +1290,10 @@ async function verifyRetiredAtlasSearch(browser, errors) {
       await page.waitForFunction(src => {
         const image = document.querySelector('img[src="'+src+'"]');
         return image?.complete && image.naturalWidth > 0;
-      },source,{timeout:12_000});
+      },source,{timeout:12_000}).catch(async error => {
+        const images = await detail.locator('img').evaluateAll(nodes => nodes.map(image => ({src:image.getAttribute('src'),complete:image.complete,width:image.naturalWidth})));
+        throw new Error('Fallback image did not recover: '+JSON.stringify({intercepted,images}),{cause:error});
+      });
       assert.equal(await detail.locator('a[href="'+source+'"]').count(),1,'the recovered source link must be present');
       assert.equal(intercepted,1,'the normalized Supramil asset must fail exactly once');
     } finally {
