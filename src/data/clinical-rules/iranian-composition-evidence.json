@@ -336,9 +336,10 @@
       "pack": "30 mL",
       "sources": [
         "https://www.sideral.it/",
-        "https://www.darukade.com/"
+        "https://www.darukade.com/",
+        "https://www.pharmanutra.it/wp-content/uploads/2025/04/Sideral-Gocce-Int.-Leaflet-Eng_WEB-1.pdf"
       ],
-      "note": "منابع سازنده و داروکده ۷ میلی‌گرم آهن عنصری در هر میلی‌لیتر (۱۰ قطره) گزارش می‌کنند. پیش از مصرف، دستور آماده‌سازی ساشه و بطری از روی برچسب بررسی شود.",
+      "note": "بروشور SiderAL Gocce Int. سازنده برای بسته بطری ۳۰ میلی‌لیتر و ساشه ۱٫۹ گرم، ۷ میلی‌گرم آهن در میلی‌لیتر پس از بازسازی گزارش می‌کند. این مقدار برای فورته نیست. برچسب بسته ایران و دستور آماده‌سازی بررسی شود.",
       "retrievedOn": "2026-12-21",
       "labelVerified": false
     },
@@ -589,14 +590,24 @@
     {
       "productKey": "base:alhavi-vitokid",
       "ingredients": [
-        "ویتامین‌های A، D، C و گروه B (مقادیر دقیق نیازمند تطبیق برچسب)"
+        "ویتامین A — 1500 IU / 1 mL",
+        "ویتامین D3 — 400 IU / 1 mL",
+        "ویتامین E — 5 IU / 1 mL",
+        "ویتامین C — 35 mg / 1 mL",
+        "ویتامین B1 — 0.5 mg / 1 mL",
+        "ویتامین B2 — 0.6 mg / 1 mL",
+        "ویتامین B6 — 0.4 mg / 1 mL",
+        "ویتامین B12 — 1.5 mcg / 1 mL",
+        "اسید فولیک — 100 mcg / 1 mL",
+        "نیکوتینامید — 8 mg / 1 mL"
       ],
       "reportedStrength": null,
       "pack": "15 mL",
       "sources": [
-        "https://drdanyali.com/"
+        "https://drdanyali.com/",
+        "https://darunet.com/product/قطره-ویتوکید-الحاوی-15-میلی-لیتری/"
       ],
-      "note": "بسته ۱۵ میلی‌لیتری گزارش شده است؛ جدول دقیق مقادیر در هر میلی‌لیتر از روی برچسب بسته کنترل شود.",
+      "note": "جدول دارونت برای قطره ۱۵ میلی‌لیتری این مقادیر را در هر میلی‌لیتر گزارش می‌کند. تأیید مستقل برچسب و سری ساخت انجام نشده است.",
       "retrievedOn": "2026-12-21",
       "labelVerified": false
     },
@@ -680,9 +691,10 @@
       "reportedStrength": null,
       "pack": "15 mL",
       "sources": [
-        "https://mofidteb.com/"
+        "https://mofidteb.com/",
+        "https://asamdaroo.com/product/zist-takhmir-pedilact-15-ml-oral-drops/"
       ],
-      "note": "قطره سین‌بیوتیک ۱۵ میلی‌لیتری (بدون گلوتن) گزارش شده است؛ شرایط نگهداری یخچالی/دمایی روی برچسب بررسی شود.",
+      "note": "داروخانه آسام‌دارو سه گونه و FOS را برای قطره ۱۵ میلی‌لیتری گزارش می‌کند. شناسه دقیق سویه و شمارش در هر واحد مصرف از برچسب بررسی شود.",
       "retrievedOn": "2026-12-21",
       "labelVerified": false
     },
@@ -712,9 +724,10 @@
       "pack": "15 ساشه",
       "sources": [
         "https://zisttakhmir.com/",
-        "https://mosbatesabz.com/"
+        "https://mosbatesabz.com/",
+        "https://asamdaroo.com/product/zist-takhmir-kidi-lact-zinc-15-sachets/"
       ],
-      "note": "ساشه حاوی ۵ میلی‌گرم زینک گلوکونات است (نه زینک المنتال)؛ در صورت مصرف هم‌زمان شربت زینک محاسبه شود.",
+      "note": "منابع تعداد سویه متفاوتی گزارش می‌کنند. مقدار ۵ میلی‌گرم زینک گلوکونات در گزارش قبلی نیازمند تطبیق با برچسب و مقدار زینک عنصری است؛ از این داده برای تعیین دوز استفاده نشود.",
       "retrievedOn": "2026-12-21",
       "labelVerified": false
     },
@@ -830,9 +843,10 @@
       "pack": "20 کپسول",
       "sources": [
         "https://www.darooyab.ir/",
-        "https://mosbatesabz.com/"
+        "https://mosbatesabz.com/",
+        "https://www.yomogi.de/produkte/"
       ],
-      "note": "تعداد ۲۰ کپسول گزارش شده است؛ برای کودکان خردسال در صورت نیاز به باز کردن کپسول و احتیاط در نقص ایمنی/کاتتر وریدی مرکزی حتماً با پزشک مشورت شود.",
+      "note": "سازنده شکل‌های کپسولی متفاوت، از جمله یوموگی ۲۵۰ میلی‌گرم، معرفی می‌کند. قدرت و نوع پوسته رکورد ایران هنوز مشخص نیست؛ برچسب همان بسته بررسی شود.",
       "retrievedOn": "2026-12-21",
       "labelVerified": false
     },
