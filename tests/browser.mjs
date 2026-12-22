@@ -5,6 +5,7 @@ import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 import assert from "node:assert/strict";
+import { verifyMagazine } from "./magazine-browser.mjs";
 
 const browserName = process.env.MANO_BROWSER || "chromium";
 const browserType = new Map([["chromium", chromium], ["firefox", firefox], ["webkit", webkit]]).get(browserName);
@@ -1753,6 +1754,7 @@ try {
   assert.ok(!(await (await fetch(`${origin}/api/health`)).text()).includes(serverOnlyToken), "Health response must not disclose server credentials");
 
   browser = await browserType.launch({ headless: true });
+  await verifyMagazine(browser, origin);
   await verifyLazyRouteFailureRecovery(browser);
   const context = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, locale: "fa-IR" });
   const page = await context.newPage();
