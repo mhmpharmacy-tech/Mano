@@ -1,4 +1,3 @@
-import React from 'react';
 import { ArrowLeft, Sparkles, Stethoscope } from 'lucide-react';
 
 /** Decorative artwork. Product identity and clinical information stay in the article. */
