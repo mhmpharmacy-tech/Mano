@@ -62,6 +62,12 @@ function matchesReviewedRetailPhoto(row: OwnerPackageValidationInput): boolean {
   if (row.key === 'pack:fteco-nasal-aspirator' && row.photo) return false;
   if (row.evidenceType === 'retailer_and_reviewed_pack') {
     if (row.market !== 'iran-pack' || row.photo?.rights !== 'retailer_published_source' || !row.photo.sourceImageUrl) return false;
+    // The Saba product page serves this exact photograph from its media API.
+    if (row.key === 'pack:shelf-nini-love-kidsy-cream-rich-body-wash-300'
+      && row.sourceUrl === 'https://sabads.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D8%B1%D9%85%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%86%DB%8C-%D9%86%DB%8C-%D9%84%D8%A7%D9%88-%D9%85%D8%AF%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2%DB%8C/'
+      && row.photo.sourceImageUrl === 'https://api.sabads.com/api/v1/media/01KXWHSHXK07JN3SAKCFBTEF04/variants/product_main'
+      && row.photo.originalSha256 === '1ffaf1d31d8485984e4e652af56640a93921044b6fd5e406e5d7bf1d00fcce42'
+      && row.photo.sha256 === 'e4b125a4de05883c30be2b69815c7f2e7d6d2705a87eec7f7ea6ab4bbcbaaa3a') return true;
     // Exact pinned Daruland listing and original receipt for the Bili Cut package.
     if (row.key === 'pack:bili-cut-150-15'
       && row.sourceUrl === 'https://www.daruland.shop/products/d-33350'
