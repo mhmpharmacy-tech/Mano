@@ -437,6 +437,15 @@ def build(root=ROOT):
         if status is not None:
             residual_counts[status]+=1
     require(sum(residual_counts.values())==publication_coverage["remainingAfterGalleryReferences"],"residual gallery count mismatch")
+    # The legacy source-acquisition count above intentionally excludes only
+    # published package assets. Use this separate count for the gallery queue.
+    for row in rows:
+        row["activeNeedsSourceAfterGalleryReferences"] = row["residualGalleryStatus"] == "unresolved"
+    publication_coverage["activeUnresolvedGalleryUnits"] = sum(
+        r["activeNeedsSourceAfterGalleryReferences"] for r in active_rows)
+    publication_coverage["activeUnresolvedGalleryKeys"] = sorted(
+        k for r in active_rows if r["activeNeedsSourceAfterGalleryReferences"]
+        for k in r["activeReviewKeys"])
     publication_coverage["residualGalleryBreakdown"]=dict(residual_counts)
     publication_coverage["residualGalleryGroups"]=[
         dict(status=r["residualGalleryStatus"], keys=r["activeReviewKeys"])

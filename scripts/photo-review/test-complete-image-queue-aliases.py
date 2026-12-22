@@ -62,6 +62,19 @@ class VisualAliasesTest(unittest.TestCase):
         self.assertIsNone(queue.residual_gallery_status({**row, "activeRegionalRepresentativeKeys": [key]}, set()))
         self.assertEqual(queue.regional_gallery_keys([{"productKey": key}], {key: {}}, Path(".")), set())
 
+    def test_gallery_queue_distinguishes_unresolved_from_reference_only(self):
+        report = queue.build()
+        coverage = report["publishedVisualCoverage"]
+        unresolved = [r for r in report["units"] if r["activeNeedsSourceAfterGalleryReferences"]]
+        self.assertEqual(coverage["activeUnresolvedGalleryUnits"], len(unresolved))
+        self.assertEqual(coverage["activeUnresolvedGalleryKeys"],
+                         sorted(k for r in unresolved for k in r["activeReviewKeys"]))
+        for row in report["units"]:
+            self.assertEqual(row["activeNeedsSourceAfterGalleryReferences"],
+                             row["residualGalleryStatus"] == "unresolved")
+            if row["residualGalleryStatus"] in {"general_reference_only", "recall_identification_only", "retired_from_public_atlas"}:
+                self.assertFalse(row["activeNeedsSourceAfterGalleryReferences"])
+
     def test_residual_references_do_not_inflate_coverage(self):
         keys=frozenset({"family:oseltamivir-mahhakim-60"})
         row={"activeReviewKeys":list(keys)}
