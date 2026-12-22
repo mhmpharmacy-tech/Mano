@@ -521,9 +521,15 @@
       "form": "گرانول خوراکی",
       "pack": "۱۴ ساشه",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "owner_supplied",
       "sourceUrl": "https://www.darooha.com/brands/dilakast",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-dilakast-4-granules-14.webp",
+        "sha256": "d9fd6521bc222ba04e58ff014f638a879d8e5b1f8305bce55e77e2642b3285c9",
+        "originalSha256": "cc8eb46cff518cae142979e75cf244c358413b7b3e04f9d0f6a6b45f609fcddd",
+        "sourceImageUrl": "user-upload:IMG_6637.webp",
+        "rights": "owner_authorized_photograph"
+      }
     },
     {
       "key": "pack:sam-health-vanilla-30",
