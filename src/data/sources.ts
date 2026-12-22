@@ -238,7 +238,7 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "id": "cdc_antibiotic_use",
     "titleFa": "مصرف درست آنتی‌بیوتیک",
     "organization": "CDC",
-    "year": "۲۰۲۶",
+    "year": "بازدید ۲۰۲۶",
     "categoryFa": "سلامت کودک",
     "summaryFa": "مرجع پیش‌نویس تحریریه",
     "url": "https://www.cdc.gov/antibiotic-use/about/index.html"
@@ -247,7 +247,7 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "id": "cdc_common_cold",
     "titleFa": "مراقبت سرماخوردگی",
     "organization": "CDC",
-    "year": "۲۰۲۶",
+    "year": "بازدید ۲۰۲۶",
     "categoryFa": "سلامت کودک",
     "summaryFa": "مرجع پیش‌نویس تحریریه",
     "url": "https://www.cdc.gov/common-cold/treatment/"
@@ -256,7 +256,7 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "id": "cdc_formula_prep",
     "titleFa": "آماده‌سازی و نگهداری شیرخشک",
     "organization": "CDC",
-    "year": "۲۰۲۶",
+    "year": "بازدید ۲۰۲۶",
     "categoryFa": "سلامت کودک",
     "summaryFa": "مرجع پیش‌نویس تحریریه",
     "url": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html"
@@ -265,7 +265,7 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "id": "cdc_cronobacter",
     "titleFa": "ایمنی شیرخشک و کرونوباکتر",
     "organization": "CDC",
-    "year": "۲۰۲۶",
+    "year": "بازدید ۲۰۲۶",
     "categoryFa": "سلامت کودک",
     "summaryFa": "مرجع پیش‌نویس تحریریه",
     "url": "https://www.cdc.gov/cronobacter/about/"
@@ -274,7 +274,7 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "id": "who_air_exposure",
     "titleFa": "کاهش مواجهه با آلودگی هوا",
     "organization": "WHO",
-    "year": "۲۰۲۶",
+    "year": "بازدید ۲۰۲۶",
     "categoryFa": "سلامت کودک",
     "summaryFa": "مرجع پیش‌نویس تحریریه",
     "url": "https://www.who.int/news-room/questions-and-answers/item/air-pollution-personal-interventions-and-risk-communication"
@@ -283,7 +283,7 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "id": "aap_otc_children",
     "titleFa": "راهنمای داروهای بدون نسخه کودک",
     "organization": "AAP / HealthyChildren",
-    "year": "۲۰۲۶",
+    "year": "بازدید ۲۰۲۶",
     "categoryFa": "سلامت کودک",
     "summaryFa": "مرجع پیش‌نویس تحریریه",
     "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Choosing-Over-the-Counter-Medicines-for-Your-Child.aspx"
