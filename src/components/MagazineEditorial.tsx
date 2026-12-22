@@ -4,18 +4,22 @@ import { ArrowLeft, BookOpen, HeartPulse, Pill, Sparkles, Stethoscope, Utensils 
 /** Decorative artwork. Product identity and clinical information stay in the article. */
 export function EditorialArt({ kind = 'book' }: { kind?: 'book' | 'medicine' | 'food' | 'care' }) {
   const Icon = kind === 'medicine' ? Pill : kind === 'food' ? Utensils : kind === 'care' ? HeartPulse : BookOpen;
+  const surface = kind === 'medicine' ? 'bg-[var(--mano-plum-soft)] text-[var(--mano-plum)]' :
+    kind === 'food' ? 'bg-[var(--mano-gold-soft)] text-[var(--mano-gold)]' :
+    'bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]';
   return (
-    <div aria-hidden="true" className="relative flex min-h-32 items-center justify-center overflow-hidden rounded-[18px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
+    <div aria-hidden="true" className={`relative flex min-h-32 items-center justify-center overflow-hidden rounded-[18px] ${surface}`}>
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" fill="none">
-        <circle cx="150" cy="90" r="65" fill="var(--mano-primary-border)" opacity=".48" />
-        <ellipse cx="150" cy="90" rx="108" ry="39" transform="rotate(-22 150 90)" stroke="var(--mano-primary)" strokeWidth="1.4" opacity=".28" />
-        <ellipse cx="150" cy="90" rx="108" ry="39" transform="rotate(22 150 90)" stroke="var(--mano-primary)" strokeWidth="1.4" opacity=".18" />
-        <circle cx="61" cy="107" r="5" fill="var(--mano-gold)" />
-        <circle cx="235" cy="66" r="4" fill="var(--mano-plum)" />
-        <path d="M36 43v12m-6-6h12M262 125v10m-5-5h10" stroke="var(--mano-primary)" strokeWidth="2" strokeLinecap="round" opacity=".5" />
+        <circle cx="150" cy="90" r="66" fill="currentColor" opacity=".09" />
+        <circle cx="150" cy="90" r="49" stroke="currentColor" opacity=".17" />
+        <ellipse cx="150" cy="90" rx="112" ry="36" transform="rotate(-20 150 90)" stroke="currentColor" strokeWidth="1.6" opacity=".38" />
+        <ellipse cx="150" cy="90" rx="106" ry="40" transform="rotate(23 150 90)" stroke="currentColor" opacity=".2" />
+        <circle cx="59" cy="107" r="6" fill="var(--mano-gold)" />
+        <circle cx="239" cy="63" r="5" fill="var(--mano-plum)" />
+        <path d="M34 42v14m-7-7h14M260 125v12m-6-6h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".55" />
       </svg>
-      <span className="relative flex h-20 w-20 items-center justify-center rounded-[24px] border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] shadow-[var(--mano-shadow-elevated)]">
-        <Icon className="h-10 w-10" strokeWidth={1.6} />
+      <span className="relative flex h-20 w-20 -rotate-6 items-center justify-center rounded-[24px] border border-current/20 bg-[var(--mano-surface)] shadow-[var(--mano-shadow-elevated)]">
+        <Icon className="h-10 w-10 rotate-6" strokeWidth={1.6} />
       </span>
     </div>
   );
