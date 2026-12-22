@@ -1,3 +1,4 @@
+import { isOwnerCatalogVisible } from '../domain/unifiedProductReview.ts';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
 import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
 import { atlasResidualReference, atlasResidualSearchNotice, atlasDisplayableIdentificationReference } from '../domain/atlasResidualReference.ts';
@@ -16,7 +17,7 @@ const displayedRepresentatives = [
   ...representatives.entries.map(row => ownerVisual.entries.find(approved => approved.productKey === row.productKey) ?? row),
   ...ownerVisual.entries.filter(row => !historicalKeys.has(row.productKey)),
   ...formulaGallery.entries,
-];
+].filter(row => isOwnerCatalogVisible(row.productKey));
 type FamilyRepresentative = (typeof displayedRepresentatives)[number];
 import { matchesPackageSearch } from '../domain/packagePhotoSearch.ts';
 import catalog from '../data/clinical-rules/unified-product-review.json';
@@ -114,14 +115,14 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const matchesRequestedProduct = (key: string, searchText: string) => exactNanLf
     ? key === 'family:nan-expertpro-lf'
     : matchesPackageSearch(searchText, query);
-  const rows = retiredQuery ? [] : photos.entries.filter(p => (!category || p.category === category) && matchesSubcategory(p.productKey) &&
+  const rows = retiredQuery ? [] : photos.entries.filter(p => isOwnerCatalogVisible(p.productKey) && (!category || p.category === category) && matchesSubcategory(p.productKey) &&
     matchesRequestedProduct(p.productKey, atlasSearchText(p))).map(p => p.productKey === 'family:nan-expertpro-lf' ? {...p, name: atlasVisibleProductName(p.productKey,p.name)} : p);
   const matchingReferences = retiredQuery ? [] : displayedRepresentatives.filter(p => (!category || p.category === category) && matchesSubcategory(p.productKey) &&
     matchesRequestedProduct(p.productKey, atlasSearchText(p, [p.sourceName, ...('otherBrandNames' in p && Array.isArray(p.otherBrandNames) ? p.otherBrandNames : [])])));
   const familyRows = matchingReferences.filter(p => p.displayScope !== 'general_reference');
   const generalRows = matchingReferences.filter(p => p.displayScope === 'general_reference');
   const visibleFamilyRows = atlasMode ? familyRows.slice(0,familyLimit) : familyRows;
-  const showAlfaminoRecall = (!category || category === 'special_formula' || category === 'formula') && (matchesPackageSearch('آلفامینو ۴۰۰ گرم', query) || matchesPackageSearch('Alfamino Nestlé 400g', query));
+  const showAlfaminoRecall = (!category || category === 'special_formula' || category === 'formula') && ((atlasMode && !query.trim()) || matchesPackageSearch('آلفامینو ۴۰۰ گرم', query) || matchesPackageSearch('Alfamino Nestlé 400g', query));
   const showTriamcinoloneRelatedForm = (!category || category === 'medicine') && (!subCategory || subCategory === 'dermatologic') && (matchesPackageSearch('تریامسینولون استوناید پماد تریلوتاپ سبحان دارو تریمیزان ایران دارو', query) || matchesPackageSearch('triamcinolone acetonide ointment Trilotop', query));
   const showOseltamivirRelatedStrength = (!category || category === 'medicine') && (!subCategory || subCategory === 'antiviral') && (matchesPackageSearch('اسلتامیویر اوسلتامیویر تاماویر تامیفلو ماه داروی حکیم پودر خوراکی سوسپانسیون ۳۰ ۶۰ ۷۵', query) || matchesPackageSearch('oseltamivir Tamavir Tamiflu 30 60 75 suspension', query));
   const pageCount = Math.max(1, Math.ceil(rows.length / 24));
