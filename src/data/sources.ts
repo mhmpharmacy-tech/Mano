@@ -315,4 +315,40 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "categoryFa": "سلامت کودک",
     "summaryFa": "مرجع پیش‌نویس تحریریه"
   },
+  {
+    "id": "aap_picky_eating",
+    "titleFa": "بدغذایی نوپایان",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/ages-stages/toddler/nutrition/Pages/picky-eaters.aspx",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "aap_toothbrushing",
+    "titleFa": "مسواک کودکان خردسال",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Toothbrushing-Tips-for-Young-Children.aspx",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "aap_first_tooth",
+    "titleFa": "مراقبت از اولین دندان",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "cdc_parenting_toddler",
+    "titleFa": "راهنمای والدین نوپایان",
+    "organization": "CDC",
+    "url": "https://www.cdc.gov/child-development/positive-parenting-tips/toddlers-2-3-years.html",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
 ];
