@@ -1,0 +1,663 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "114f81901712c5c08e8bba31855654129e4b62ad",
+  "sourceScope": "Parallel draft observations: exact pack, primary sources, and lower-tier leads remain distinct; hold notes are mandatory. No content approved for end users.",
+  "records": [
+    {
+      "key": "family:bsk-colief-30",
+      "track": "colic_ors",
+      "sources": [
+        "https://bsk.ir/products/کولیف/",
+        "https://www.ema.europa.eu/en/medicines/herbal/foeniculi-dulcis-fructus"
+      ],
+      "observations": {
+        "identity": "کولیف بنیان سلامت کسری، قطرهٔ خوراکی ۳۰ میلی‌لیتر، طعم نعنا و قطره‌چکان مدرج.",
+        "composition": {
+          "basisMl": 1,
+          "simethiconeMg": 40,
+          "dillOilMl": 0.005,
+          "fennelOilMl": 0.0007
+        },
+        "cautions": "صفحهٔ فارسی سازنده احتمال حساسیت به رازیانه در حساسیت به هویج یا کرفس و مشورت در مصرف هم‌زمان دارو را طرح می‌کند.",
+        "storage": "طبق سازنده زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت بعد از بازکردن ذکر نشده.",
+        "administration": "قطرهٔ آماده، با قطره‌چکان همراه؛ از تبدیل به شمار قطره یا دستور برند دیگر خودداری شود."
+      },
+      "hold": "بروشور جاری، حداقل سن و دوزِ بازبینی‌شده و مهلت پس از بازکردن. تبلیغ «از بدو تولد» به‌تنهایی مدرک تأیید بالینی نیست. این SKU با Colief lactase یکسان نیست.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:colicez-vitane",
+      "track": "colic_ors",
+      "sources": [
+        "https://www.vitanepharma.com/products/colic-ez-drops/",
+        "https://darumika.com/product/کولیکز-colicez/",
+        "https://www.ema.europa.eu/en/medicines/herbal/foeniculi-dulcis-fructus"
+      ],
+      "observations": {
+        "identity": "قطره کولیکز ویتان، ۳۰ میلی‌لیتر و قطره‌چکان مدرج در صفحهٔ جهانی.",
+        "manufacturerGlobalComposition": {
+          "basisMl": 1,
+          "simethiconeMg": 40,
+          "dillOilMl": 0.005,
+          "fennelOilMl": 0.0007
+        },
+        "marketDifference": "صفحهٔ جهانی سن نوزادی را مطرح می‌کند؛ برخی منابع فروشگاهی ایران از یک ماه به بالا گزارش می‌کنند. زیر ۳۰ درجه فقط شاهد ثانویه است."
+      },
+      "hold": "پنل، سازندهٔ محلی/مجوز و بروشور جاری ۳۰ میلی‌لیتر برای تطبیق غلظت، سن، هشدار، مصرف و نگهداری. از برچسب کولیف BSK یا کولیتیک استفاده نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:pediabest-colic-mint-30",
+      "track": "colic_ors",
+      "sources": [
+        "https://www.pediabest.com/colic/",
+        "https://darooshafa.com/product/قطره-کولیک-30-میل-پدیابست/"
+      ],
+      "observations": {
+        "identity": "صفحهٔ رسمی برند نسخهٔ ۳۰ میلی‌لیتری طعم توت‌فرنگی را نشان می‌دهد؛ عنوان محلی این کلید نعنا است. هر دو ۳۰ میلی‌لیتر بودن، تطبیق فرمول یا نگهداری را ثابت نمی‌کند."
+      },
+      "hold": "پنل دقیق نعنا برای ترکیبات و مقدار، هشدار، سن، دستور و نگهداری؛ یخچال بعد از بازکردن نسخهٔ توت‌فرنگی منتقل نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:bb-cold-goldaru",
+      "track": "respiratory",
+      "sources": [
+        "https://t.me/s/goldaruco",
+        "https://ebneyamin.ir/Store/پماد-ب-ب-کلد-گل-دارو-28-گرم/",
+        "https://www.ema.europa.eu/en/medicines/herbal/eucalypti-aetheroleum",
+        "https://rx1.ir/wp-content/uploads/2021/10/ب-ب-کلد.jpg"
+      ],
+      "observations": {
+        "identity": "پماد موضعی، نه شربت خوراکی. تولیدکننده اکالیپتوس، منتول و آویشن و عدم استفاده داخل بینی یا در کودک مبتلا به آسم را در معرفی آورده؛ وزن ۲۸ گرم شاهد ثانویه است. روی جعبهٔ مشاهده‌شده ۲۸ گرم و شکل پماد خواناست."
+      },
+      "hold": "حداقل سن و مقدار ترکیبات نیازمند برچسب جاری. سن پایین ادعایی فروشگاه با هشدار تک‌نگار EMA برای فرآورده‌های مشمول درباره اسپاسم حنجره نیازمند بررسی است؛ تک‌نگار نسخهٔ ترکیبی را تأیید نمی‌کند.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:zingavish-artiman",
+      "track": "respiratory",
+      "sources": [
+        "https://ebneyamin.ir/wp-content/uploads/2025/05/Artiman-Zingavish-Syrup-150x150.jpg",
+        "https://ebneyamin.ir/wp-content/uploads/2025/05/Artiman-Zingavish-Syrup-120-ml-150x150.jpg"
+      ],
+      "observations": {
+        "identity": "پنل‌ها نام زینگاویش را تأیید می‌کنند؛ تصویر کوچک برای مقادیر، مبنای مکمل و روی المنتال کافی نیست."
+      },
+      "hold": "پشت جعبه/بروشور خوانا؛ با زینگامان یا آویشن ساده ادغام نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:aras-co-night-60",
+      "track": "respiratory",
+      "sources": [
+        "https://ebneyamin.ir/Store/co-night-syrup-aras-60ml/",
+        "https://www.cdc.gov/botulism/prevention/",
+        "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/114f81901712c5c08e8bba31855654129e4b62ad/docs/review/source-originals/20261223-owner-6736-6745/IMG_6737.webp"
+      ],
+      "observations": {
+        "identity": "کو‌نایت ارس، شربت خوراکی ۶۰ میلی‌لیتر، ناشر ثانویه ترکیبات آویشن، گل ختمی، بابونه آلمانی و عسل را گزارش می‌کند.",
+        "carton": "جعبهٔ ۶۰ میلی‌لیتر «+3 YEARS OLD»، لیمو، فاقد الکل/گلوتن و بدون رنگ مصنوعی نشان می‌دهد. بخش ترکیب و دستور در عکس خوانا نیست."
+      },
+      "hold": "وجود عسل از برچسب تأیید نشده؛ در صورت تأیید هشدار عدم مصرف عسل زیر یک سال جداگانه بررسی شود. دوز/سن، شرایط مصرف، نگهداری و تفاوت با کو‌دی تأیید نشده.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:artiman-thyme-120",
+      "track": "respiratory",
+      "sources": [
+        "https://ebneyamin.ir/Store/آویشن-120میلیتر-سلامت-گستر-آرتیمان-ش/",
+        "https://www.davacenter.com/wp-content/uploads/2022/11/93.jpg",
+        "https://www.cdc.gov/botulism/prevention/"
+      ],
+      "observations": {
+        "identity": "شربت ۱۲۰ میلی‌لیتر و آویشن شیرازی در شاهد ثانویه؛ نه زینگاویش و نه برونکوتیدی. نمای جعبهٔ مشاهده‌شده ۱۲۰ میلی‌لیتر و وجود عسل را نشان می‌دهد؛ به نسخه‌های دیگر تعمیم داده نشود."
+      },
+      "hold": "پنل دقیق ترکیبات، غلظت، سن و دوز، هشدار و نگهداری. از قاشق خانگی حجم استنباط نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:respovit-vitane",
+      "track": "respiratory",
+      "sources": [
+        "https://mosbatesabz.com/wp-content/uploads/2024/08/Vitane-Respovit-Oral-Liquid-200-ml-150x150.jpg",
+        "https://mosbatesabz.com/wp-content/uploads/2024/08/Vitane-Respovit-Oral-Liquid-150x150.jpg",
+        "https://darunet.com/product/شربت-رسپوویت-ویتان-فارما/",
+        "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/114f81901712c5c08e8bba31855654129e4b62ad/docs/review/source-originals/20261223-owner-6755/IMG_6734.webp"
+      ],
+      "observations": {
+        "identity": "رسپوویت ویتان مایع ۲۰۰، جدا از قطرهٔ ۳۰. مقدارهای دو فهرست با مبنای مبهم یا نامتناسب «هر قرص» متفاوت‌اند.",
+        "carton": "برچسب مستقیم: مایع خوراکی ۲۰۰ میلی‌لیتر، طعم پرتقال، مکمل، عصارهٔ برگ عشقه و بیوفلاونوئید مرکبات؛ لبه‌های جدول و دستور در تصویر قطع‌اند."
+      },
+      "hold": "از جدول فروشگاهی عدد وارد نشود؛ برچسب خوانا برای مبنا، مقدار، سن و هشدار/نگهداری لازم است. به‌عنوان درمان آسم برچسب‌گذاری نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:peliom-behshad",
+      "track": "respiratory",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/docs/review/peliom-thymex-reconciliation-20261204.json",
+        "https://baladdaroo.com/product/behshad-peliom-syrup/"
+      ],
+      "observations": {
+        "identity": "پلیوم سادهٔ بهشاد ۱۲۰ میلی‌لیتر، مستقل از پلیوم پلاس؛ شواهد قبلی بررسی شد.",
+        "composition": "عصارهٔ ریشه پلارگونیوم در منابع بازار؛ غلظت قطعی و روش استخراج هنوز تأیید نشده."
+      },
+      "hold": "بروشور نسخهٔ جاری برای مبنای عصاره، سن و دوز، هشدار، روش و نگهداری؛ ترکیب یا محدودیت پلاس منتقل نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:acetaminophen-emad",
+      "track": "medicines",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/docs/review/source-originals/20261223-owner-images/IMG_6723.webp",
+        "https://pillix.ir/medicine/med-c8kf"
+      ],
+      "observations": {
+        "identity": "سوسپانسیون خوراکی آمادهٔ استامینوفن عماد درمان پارس، پرتقالی، ۱۲۰ میلی‌لیتر، IRC چاپی 1228079818.",
+        "composition": {
+          "basisMl": 5,
+          "acetaminophenMg": 120
+        },
+        "storage": "برچسب: زیر ۳۰ درجه، دور از نور و یخ‌زدگی؛ در را بعد از مصرف ببندید.",
+        "administration": "پنل بطری: تکان دادن پیش از مصرف، شستن پیمانه قبل و بعد از مصرف؛ نیازی به افزودن آب گزارش نشده."
+      },
+      "hold": "مهلت پس از بازکردن، سن/دوز، ترکیبات کمکی، احتیاط و بروشور همین بسته و تأیید داروساز.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:amoxicillin-farabi",
+      "track": "medicines",
+      "sources": [
+        "https://farabipharma.ir/آموکسی-سیلین/",
+        "https://farabipharma.ir/wp-content/uploads/2026/10/amoxicillin-250-suspension_fa.webp"
+      ],
+      "observations": {
+        "identity": "آموکسی‌سیلین ژنریک فارابی، پودر، حجم نهایی ۱۰۰ میلی‌لیتر؛ جدا از فاراموکس/BID.",
+        "composition": {
+          "basisMl": 5,
+          "amoxicillinAsTrihydrateMg": 250
+        },
+        "storage": "منبع سازنده: خشک زیر ۳۰؛ بعد از تهیه ۱۴ روز یخچال یا ۷ روز دمای اتاق، دور از یخ‌زدگی. بازه دمایی دقیق دمای اتاق در صفحه ذکر نشده.",
+        "administration": "منبع سازنده: بستن در، تکان دادن و شستن پیمانه."
+      },
+      "hold": "حجم آب افزودنی از حجم نهایی محاسبه نشود؛ بروشور جاری برای تهیه، سن/دوز، حساسیت و هشدارهای اختصاصی لازم است.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:azithromycin-farabi",
+      "track": "medicines",
+      "sources": [
+        "https://farabipharma.ir/آزيترومايسين-azithromyicin/",
+        "https://farabipharma.ir/wp-content/uploads/brochures/zitrofar-brochure.pdf"
+      ],
+      "observations": {
+        "identity": "آزیترومایسین فارابی، پودر خوراکی، حجم نهایی ۳۰ میلی‌لیتر؛ SKU صد میلی‌گرم جدا.",
+        "composition": {
+          "basisMl": 5,
+          "azithromycinMg": 200
+        },
+        "storage": "طبق سازنده: پیش از تهیه زیر ۳۰ دور از نور مستقیم و رطوبت؛ پس از تهیه ۷ روز در ۲۰ تا ۲۵ درجه.",
+        "leaflet": "بروشور Zitrofar هر دو قدرت را پوشش می‌دهد؛ منع‌های ذکرشده شامل حساسیت به ماکرولید، سابقه یرقان/نارسایی کبدی مرتبط با آزیترومایسین و فنیل‌کتونوری برای این سوسپانسیون‌هاست. احتیاط QT، الکترولیت، میاستنی و بیماری کبد/کلیه ذکر شده؛ این‌ها رونویسی موضوعی برای بازبینی‌اند، نه دستور درمان."
+      },
+      "hold": "عدد آب، دستور آماده‌سازیِ بستهٔ دقیق، سن/دوز بر حسب اندیکاسیون و بازبینی بالینی هنوز باز است؛ داده به تولیدکننده یا حجم دیگر منتقل نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:acetaminophen-soha",
+      "track": "medicines",
+      "sources": [
+        "https://pillix.ir/medicine/med-quu7",
+        "https://pillix.ir/medicine/med-r1ha",
+        "https://www.sohapharma.ir/fa/product/list/subjectid/120"
+      ],
+      "observations": {
+        "identity": "فهرست ثانویهٔ سها ۱۲۰ mg/5mL و ۱۲۰ mL را گزارش می‌کند. در فهرست رسمی مرورشده فقط اشکال دیگر پیدا شد؛ این نبود، توقف تولید را ثابت نمی‌کند."
+      },
+      "hold": "پنل/بروشور دقیق و تأیید شکل، غلظت، نگهداری و دستور/هشدار؛ دو شناسهٔ ثانویه ادغام نشوند.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:irox-nappy-cream-10",
+      "track": "skin",
+      "sources": [
+        "https://iranavandfar.com/en/product/irox-baby-nappy-cream/"
+      ],
+      "observations": {
+        "identity": "ایروکس کرم پوشک صورتی ۱۰۰ گرم، SKU 0504003؛ جدا از سبز ۵۰ گرم.",
+        "composition": "زینک اکساید ۱۰٪، کالاندولا و بابونه با مقدار نامشخص."
+      },
+      "hold": "INCI کامل، کاربرد دقیق، هشدار، سن و نگهداری/مهلت بعد از بازشدن از برچسب جاری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:irox-nappy-cream-20",
+      "track": "skin",
+      "sources": [
+        "https://iranavandfar.com/en/product/irox-baby-pre-nappy-cream/"
+      ],
+      "observations": {
+        "identity": "کرم پیش از پوشک ایروکس ۹۰ گرم SKU 0504011.",
+        "composition": "زینک اکساید ۲۰٪؛ آلانتوئین، روغن جوانه گندم و کرچک بدون مقدار."
+      },
+      "hold": "برچسب جاری برای روش و دفعات، سن، احتیاط و نگهداری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:irox-kids-anti-dandruff-200",
+      "track": "skin",
+      "sources": [
+        "https://iranavandfar.com/en/product/irox-baby-anti-dandruff-shampoo/"
+      ],
+      "observations": {
+        "identity": "شامپوی موی ضدشوره کودک ایروکس ۲۰۰ گرم SKU 0501002.",
+        "composition": "اکتوپیروکس ۰٫۵٪ در منبع سازنده؛ عصاره‌های آویشن، اکیناسه و کالاندولا بدون مقدار."
+      },
+      "hold": "نسخهٔ ۱٪ جدا؛ سن، دستور، هشدار چشم، نگهداری و INCI از برچسب جاری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:irox-creamy-baby-body-wash",
+      "track": "skin",
+      "sources": [
+        "https://iranavandfar.com/en/product/irox-baby-body-creamy-shampoo/"
+      ],
+      "observations": {
+        "identity": "پاک‌کننده کرمی بدن کودک ایروکس ۲۰۰ گرم SKU 0501003؛ جدا از Sweet Sleep و بزرگسال."
+      },
+      "hold": "ترکیبات دقیق، سن، دستور، احتیاط و نگهداری؛ بدون برچسب جاری ادعای قابل‌استفاده‌بودن برای چشم نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:irox-baby-shampoo",
+      "track": "skin",
+      "sources": [
+        "https://iranavandfar.com/en/product/irox-baby-shampoo/"
+      ],
+      "observations": {
+        "identity": "شامپوی معمولی مو کودک ایروکس ۲۰۰ گرم SKU 0501001.",
+        "composition": "پروتئین جوانهٔ گندم و عصارهٔ بید کانادایی ذکر شده‌اند؛ مقادیر نامشخص."
+      },
+      "hold": "روش، سن، هشدار، INCI، نگهداری و مهلت بعد از بازکردن از بستهٔ ایرانی.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:babyland-kids-toothbrush-379",
+      "track": "oral_devices",
+      "sources": [
+        "https://shekofa.com/productGuide/BABYLAND.pdf#page=29"
+      ],
+      "observations": {
+        "identity": "یک مسواک بیبی‌لند کد 379 با برس نرم، سر کوچک و دسته ارگونومیک؛ ردهٔ سازنده ۳ تا ۵ سال، جدا از 378 برای ۰ تا ۲.",
+        "notApplicable": "مادهٔ مؤثره شیمیایی، دوز دارویی و آماده‌سازی برای مسواک دستی کاربرد ندارند."
+      },
+      "hold": "احتیاط، مراقبت/خشک‌کردن و زمان تعویض از بسته یا دستور سازنده دقیق همین SKU.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:irox-kids-dental-banana",
+      "track": "oral_devices",
+      "sources": [
+        "https://iranavandfar.com/en/product/irox-baby-tooth-gel-banana/"
+      ],
+      "observations": {
+        "identity": "ژل دندان موزی ایروکس ۸۰ گرم SKU 0508002. سازنده گروه ۷ تا ۱۲ سال و وجود فلوراید، B5 و E را می‌گوید."
+      },
+      "hold": "نمک و ppm فلوراید، دستور/مقدار مصرف و نگهداری و هشدار از بسته دقیق؛ سن ذکرشده تأیید درمانی نیست.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:irox-kids-dental-strawberry",
+      "track": "oral_devices",
+      "sources": [
+        "https://iranavandfar.com/en/product/irox-baby-tooth-gel-strawberry/",
+        "https://iroxcare.com/product/ژل-دندان-بچه-ایروکس-توت-فرنگی/"
+      ],
+      "observations": {
+        "identity": "ژل دندان توت‌فرنگی ایروکس ۸۰ گرم SKU 0508001. سازنده گروه ۷ تا ۱۲ سال و وجود فلوراید، B5 و E را می‌گوید.",
+        "persianMaker": "سدیم مونوفلوئوروفسفات ۰٫۳۵٪ به‌عنوان نمک ذکر می‌شود، نه ۰٫۳۵٪ یون فلوراید. برای موزی منتقل نشود."
+      },
+      "hold": "ppm فلوراید، مقدار مصرف، احتیاط و نگهداری از بستهٔ جاری؛ سن روی سایت نیازمند تطبیق.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:misswake-labubu-50",
+      "track": "oral_devices",
+      "sources": [
+        "https://mosbatesabz.com/wp-content/uploads/2025/07/Misswake-labubu-Kids-Toothpaste-boys-150x150.webp",
+        "https://mosbatesabz.com/product/misswake-labubu-kids-toothpaste/"
+      ],
+      "observations": {
+        "identity": "خمیردندان لبوبو آبی، نه دهان‌شویه؛ اندازهٔ ۵۰ میلی‌لیتر فعلاً از فروشگاه."
+      },
+      "hold": "ترکیب و ppm فلوراید، پروتئین شیر و الکل با خواندن پنل همین مدل بررسی شود؛ متن فروشگاه درباره الکل متناقض است. روش و سن/نگهداری تأیید نشده.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:dentikid-barij",
+      "track": "oral_devices",
+      "sources": [
+        "https://ebneyamin.ir/Store/bariessence-dentikid-gingival-gel-5-g/"
+      ],
+      "observations": {
+        "identity": "منبع ثانویه Dentikid باریج اسانس، ژل لثه ۵ گرم؛ کلید با Denticid همسان فرض نشود."
+      },
+      "hold": "بروشور جاری برای فرمول، غلظت، مقدار، سن، منع و احتیاط، روش و نگهداری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:eurhovital-ad-drops",
+      "track": "supplements_growth",
+      "sources": [
+        "https://hakimanteb.com/products/قطره-a-d-drops-a-d/",
+        "https://hakimanteb.com/wp-content/uploads/2024/07/عکس-1-768x1038.jpg",
+        "https://limoeepharmacy.com/product/قطره-ویتامین-آ-اد-یورو-ویتال/"
+      ],
+      "observations": {
+        "identity": "قطره پرتقالی ۳۰ میلی‌لیتر.",
+        "conflict": "عکس صاحب پروانه A ۱۵۰۰ و D ۶۰۰ IU در دوز روزانه؛ فروشگاه D ۴۰۰ IU در ۱ میلی‌لیتر. مبنا و بازنگری برچسب قابل تعویض نیست."
+      },
+      "hold": "پنل جاری برای مقدار و مبنای D، سن، منع و احتیاط، مصرف و شرایط پس از بازکردن.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:eurhovital-baby-juice",
+      "track": "supplements_growth",
+      "sources": [
+        "https://hakimanteb.com/products/بیبی-جویس/",
+        "https://hakimanteb.com/wp-content/uploads/2024/07/babyjuice-1.jpg",
+        "https://digionlinepharmacy.com/product/baby-juice/"
+      ],
+      "observations": {
+        "identity": "قطره پرتقالی ۳۰ میلی‌لیتر.",
+        "conflict": "روی جعبهٔ فرمول جدید ۱۱ ویتامین؛ فهرست قدیمی/فروشگاه ۱۳. هر ادعا درباره یک ماه و یخچال از نسخهٔ قدیمی منتقل نشود."
+      },
+      "hold": "جدول ۱۱ ویتامین و مقادیر/مبنا، دوز و سن، هشدار، دستور و نگهداری از جعبهٔ جاری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:eurhovital-ferrokids",
+      "track": "supplements_growth",
+      "sources": [
+        "https://hakimanteb.com/products/فرو-كيدز/",
+        "https://hakimanteb.com/wp-content/uploads/2024/07/عکس-2-3-768x787.jpg",
+        "https://asamdaroo.com/product/eurho-vital-ferrokids-drops-30-ml/"
+      ],
+      "observations": {
+        "identity": "قطره پرتقالی فروکیدز ۳۰؛ عکس صاحب پروانه آهن پیروفسفات و متن ۱۰ میلی‌گرم در ۱ میلی‌لیتر می‌دهد.",
+        "conflict": "متن فروشگاهی سولفات آهن و ۰٫۵ میلی‌لیتر دارد؛ پاسخ‌های غیررسمی نگهداری یک و سه ماه ناسازگارند."
+      },
+      "hold": "مبنای آهن المنتال و شکل جاری از پنل، سن/دوز و نگهداری و هشدار. از نام مکمل دوز درمان کم‌خونی استنباط نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:eurhovital-calcikid-200",
+      "track": "supplements_growth",
+      "sources": [
+        "https://hakimanteb.com/products/سلامت-استخوانها-و-دندانها-در-کودکا/",
+        "https://hakimanteb.com/wp-content/uploads/2024/07/عکس-جدول-189.jpg",
+        "https://hakimanteb.com/en/products/calcikid-juice-2/"
+      ],
+      "observations": {
+        "identity": "محلول پرتقالی کلسی‌کید ۲۰۰ میلی‌لیتر.",
+        "compositionClaim": "جدول فارسی: در ۱۵ میلی‌لیتر کلسیم (کربنات) ۳۷۵ mg، D3 ۱۵ µg، ‏K2 ۳۷٫۵ µg؛ شرح انگلیسی صاحب پروانه D2 می‌گوید."
+      },
+      "hold": "تطبیق D2/D3 با جعبهٔ جاری، سن/دوز، هشدارها، تداخل‌ها و دستور مصرف/نگهداری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:pediabest-appetite",
+      "track": "supplements_growth",
+      "sources": [
+        "https://www.pediabest.com/appetite/",
+        "https://www.pediabest.com/wp-content/uploads/2019/09/Appetite-Syrup-2-min.jpg",
+        "https://mosbatesabz.com/product/pedia-best-appetite-syrup/"
+      ],
+      "observations": {
+        "identity": "صفحهٔ جهانی شربت سیب ۱۵۰ میلی‌لیتر با نشان +۲ روی جعبه؛ عرضهٔ ایران در فروشگاه از یک سالگی گزارش شده.",
+        "storageGlobalOnly": "شرکت جهانی محیط خشک و خنک پیش از بازکردن و حداکثر ۳۰ روز یخچال پس از بازکردن ذکر می‌کند."
+      },
+      "hold": "پنل جاری ایران برای فرمول، سن، دوز، احتیاط و نگهداری محلی؛ هیچ ادعای رشد یا افزایش وزن تأیید نشده.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:truvital-1-400",
+      "track": "nutrition",
+      "sources": [
+        "https://niksanpharma.com/تروویتال-1/",
+        "https://niksanpharma.com/wp-content/uploads/2026/01/TruevitaL_1_FA.webp",
+        "https://asamdaroo.com/product/truevital-1-milk-powder-400-g/"
+      ],
+      "observations": {
+        "identity": "مرحله ۱ تروویتال نیکسان، برچسب ۰ تا ۶ ماه؛ ۴۰۰ گرم در منبع بازار.",
+        "ingredients": "پایهٔ شیر گاو، لاکتوز، AA/DHA و FOS/GOS در صفحه سازنده."
+      },
+      "hold": "جدول کامل فعلی، آلرژن‌ها و نسبت پیمانه/آب و نگهداری/مهلت بعد از بازکردن و آماده‌سازی از همان قوطی و بازبینی انسانی.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:truvital-2-400",
+      "track": "nutrition",
+      "sources": [
+        "https://niksanpharma.com/تروویتال-2/",
+        "https://payadaroo.com/product/شیرخشک-تروویتال-2/"
+      ],
+      "observations": {
+        "identity": "تروویتال ۲، مرحله ۶ تا ۱۲ ماه مطابق سازنده؛ ۴۰۰ گرم شاهد بازار.",
+        "ingredients": "پایهٔ شیر گاو، لاکتوز و AA/DHA و FOS/GOS."
+      },
+      "hold": "جدول کامل، آلرژن‌ها، تهیه و نگهداریِ همان قوطی؛ مرحله ۱/۳ جایگزین نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:truvital-3-400",
+      "track": "nutrition",
+      "sources": [
+        "https://niksanpharma.com/%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%A7%D9%84%D8%A7%DB%8C-%DB%8C%DA%A9%D8%B3%D8%A7%D9%84/",
+        "https://asamdaroo.com/product/truevital-3-milk-powder-400-g/"
+      ],
+      "observations": {
+        "identity": "تروویتال ۳/GUF برای بالای یک سال در معرفی سازنده؛ ۴۰۰ گرم ثانویه؛ جدا از مراحل ۱ و ۲.",
+        "ingredients": "پایه شیر گاو، AA/DHA و نسبت پروتئین آب‌پنیر به کازئین ۴۰:۶۰ در صفحه سازنده."
+      },
+      "hold": "پنل دقیق جاری ۴۰۰، جدول مواد/آلرژن، نسبت آماده‌سازی، زمان و دمای نگهداری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:truvital-ar",
+      "track": "nutrition",
+      "sources": [
+        "https://niksanpharma.com/تروویتال-ای-آر/",
+        "https://niksanpharma.com/wp-content/uploads/2023/10/truevital-ar-1024x495.jpg",
+        "https://daroosanj.com/formula/trouvital/tro-004"
+      ],
+      "observations": {
+        "identity": "تروویتال AR؛ ۴۰۰ گرم فعلاً شاهد بازار.",
+        "ingredients": "نشاسته ذرت خوراکی پرآمیلوپکتین و نسبت‌ آب‌پنیر:کازئین ۴۰:۶۰. حد Codex مقدار واقعی نشاستهٔ این فرمول نیست."
+      },
+      "hold": "وزن و مقدار نشاسته از همان قوطی، مواد/آلرژن، شرایط استفادهٔ بالینی، دستور تهیه و نگهداری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:trulac-wheat-milk",
+      "track": "nutrition",
+      "sources": [
+        "https://niksanpharma.com/ترولاک/",
+        "https://niksanpharma.com/wp-content/uploads/2022/10/truelac2.png"
+      ],
+      "observations": {
+        "identity": "ترولاک گندم با شیر ۴۰۰ گرم، روی تصویر سازنده «بعد از ۶ ماه».",
+        "ingredients": "گندم و شیر بدون چربی، روغن گیاهی، AA/DHA، FOS/GOS، مواد معدنی/ویتامین، وانیل و ساکاروز؛ حاوی گندم و شیر. ادعای بدون گلوتن از نوع برنجی منتقل نشود."
+      },
+      "hold": "مقادیر و برچسب کامل آلرژن، دستور تهیه و نگهداریِ همین قوطی جاری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    }
+  ]
+}
