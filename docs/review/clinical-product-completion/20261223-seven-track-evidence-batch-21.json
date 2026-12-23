@@ -1,0 +1,631 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "114f81901712c5c08e8bba31855654129e4b62ad",
+  "sourceScope": "Iran exact identity and field evidence, including explicit retailer-only holds and distinct foreign comparisons. No runtime or clinical approval.",
+  "records": [
+    {
+      "key": "family:plamid-gut-kharazmi-15",
+      "track": "colic_ors",
+      "sources": [
+        "https://kharazmipharm.com/product/plamid-gut/",
+        "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_PlamidGut_15ml_V04.pdf",
+        "https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines"
+      ],
+      "observation": "بروشور تصویری V04 / ATW.022/LF.01 مهر ۱۴۰۴: قطره خوراکی ۱۵ mL، ۴ mg متوکلوپرامید HCl در هر mL و ۲۵ قطره/mL فقط با ابزار همان بسته؛ زیر ۳۰°C داخل بسته و دور از نور و انجماد. منع حساسیت، خونریزی/انسداد/سوراخ‌شدن گوارش، فئوکروموسیتوم، صرع و سابقه دیستونی؛ هشدار عوارض خارج هرمی. EMA به دلیل خطر بیش‌مصرف کودک محلول خوراکی بالاتر از ۱ mg/mL را برای بازار اتحادیه رد کرده؛ مجوز ایران از آن استنباط نمی‌شود.",
+      "hold": "دوز یا سن موتور/خانواده، معادل قطره برای سایر برندها و مصرف عمومی تهوع/گاستروانتریت فعال نشود. اصالت بازنگری بسته، مهلت بعد از بازشدن و قضاوت داروساز لازم است.",
+      "sourceTier": "dated_iran_manufacturer_leaflet_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:metoclopramide-amin-15",
+      "track": "colic_ors",
+      "sources": [
+        "https://pillix.ir/medicine/med-cm7q",
+        "https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines"
+      ],
+      "observation": "بازنشر ثبت ایران: امین، قطره خوراکی متوکلوپرامید هیدروکلراید ۴ mg/mL، بطری ۱۵ mL. گزارش EMA محلول خوراکی بیش از ۱ mg/mL را به دلیل خطر خطای دوز در کودک از بازار اتحادیه کنار گذاشته؛ این هشدار خارجی است نه حکم ثبت ایران.",
+      "hold": "پنل دارو و قطره‌چکان همان سازنده، مدت ماندگاری، سن/دوز و محدودیت کاربرد بالینی بررسی شود. شمار قطرهٔ پلامیدگات یا غلظت ۱ mg/mL برای این محصول اعمال نشود.",
+      "sourceTier": "iran_registry_mirror_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:metoclopramide-behsa-15",
+      "track": "colic_ors",
+      "sources": [
+        "https://pillix.ir/medicine/med-7zia",
+        "https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines"
+      ],
+      "observation": "بازنشر ثبت ایران: بهسا، قطره خوراکی متوکلوپرامید هیدروکلراید ۴ mg/mL، بطری ۱۵ mL. گزارش EMA محلول خوراکی بیش از ۱ mg/mL را به دلیل خطر خطای دوز در کودک از بازار اتحادیه کنار گذاشته؛ این هشدار خارجی است نه حکم ثبت ایران.",
+      "hold": "پنل دارو و قطره‌چکان همان سازنده، مدت ماندگاری، سن/دوز و محدودیت کاربرد بالینی بررسی شود. شمار قطرهٔ پلامیدگات یا غلظت ۱ mg/mL برای این محصول اعمال نشود.",
+      "sourceTier": "iran_registry_mirror_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:metoclopramide-daroupakhsh-15",
+      "track": "colic_ors",
+      "sources": [
+        "https://pillix.ir/medicine/med-xmnj",
+        "https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines"
+      ],
+      "observation": "بازنشر ثبت ایران: داروپخش، قطره خوراکی متوکلوپرامید هیدروکلراید ۴ mg/mL، بطری ۱۵ mL. گزارش EMA محلول خوراکی بیش از ۱ mg/mL را به دلیل خطر خطای دوز در کودک از بازار اتحادیه کنار گذاشته؛ این هشدار خارجی است نه حکم ثبت ایران.",
+      "hold": "پنل دارو و قطره‌چکان همان سازنده، مدت ماندگاری، سن/دوز و محدودیت کاربرد بالینی بررسی شود. شمار قطرهٔ پلامیدگات یا غلظت ۱ mg/mL برای این محصول اعمال نشود.",
+      "sourceTier": "iran_registry_mirror_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:metoclopramide-hakim-15",
+      "track": "colic_ors",
+      "sources": [
+        "https://pillix.ir/medicine/med-ova1",
+        "https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines"
+      ],
+      "observation": "بازنشر ثبت ایران: حکیم، قطره خوراکی متوکلوپرامید هیدروکلراید ۴ mg/mL، بطری ۱۵ mL. گزارش EMA محلول خوراکی بیش از ۱ mg/mL را به دلیل خطر خطای دوز در کودک از بازار اتحادیه کنار گذاشته؛ این هشدار خارجی است نه حکم ثبت ایران.",
+      "hold": "پنل دارو و قطره‌چکان همان سازنده، مدت ماندگاری، سن/دوز و محدودیت کاربرد بالینی بررسی شود. شمار قطرهٔ پلامیدگات یا غلظت ۱ mg/mL برای این محصول اعمال نشود.",
+      "sourceTier": "iran_registry_mirror_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:facedoux-keratosome-urea-5-75",
+      "track": "skin",
+      "sources": [
+        "https://facedoux.com/product/urea-5/"
+      ],
+      "observation": "اوره ۵٪، اوسرین، شی‌باتر و گلیسرین؛ سازنده برای صورت صبح/شب.",
+      "hold": "وزن/حجم ۷۵، فهرست کامل، اختلاف عطر، سن و نگهداری.",
+      "sourceTier": "iran_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:facedoux-keratosome-urea-10-75",
+      "track": "skin",
+      "sources": [
+        "https://facedoux.com/product/urea-10/"
+      ],
+      "observation": "اوره ۱۰٪ و اجزای پایه؛ متن فارسی سایت بدن و عبارت انگلیسی Face Cream دارد.",
+      "hold": "محل مصرف، حجم، فرمول معطر/بی‌عطر، سن و نگهداری از بسته.",
+      "sourceTier": "iran_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:facedoux-keratosome-urea-15-75",
+      "track": "skin",
+      "sources": [
+        "https://facedoux.com/product/urea-15/"
+      ],
+      "observation": "اوره ۱۵٪، اوسرین، شی‌باتر و گلیسرین؛ موضعی بدن؛ با AHA ۱۵٪ یکی نیست.",
+      "hold": "حجم ۷۵، فهرست مواد و ادعای بی‌عطر، سن/هشدار و نگهداری.",
+      "sourceTier": "iran_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:facedoux-hydrasome-hand-75",
+      "track": "skin",
+      "sources": [
+        "https://facedoux.com/product/hydrasome-hand/",
+        "https://www.davacenter.com/product/facedoux-hydrasome-cream-75ml/"
+      ],
+      "observation": "سازنده Trimoist، Lipobelle soyaglycone و Happibelle PE؛ برای دست. ادعای بی‌عطر/الکل در سایت با متن بازار ۷۵ mL متناقض است.",
+      "hold": "فهرست و حجم واقعی از بسته؛ ادعای بی‌عطری را فعال نکنید.",
+      "sourceTier": "iran_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:facedoux-hydrasome-face-wash-200",
+      "track": "skin",
+      "sources": [
+        "https://facedoux.com/product/hydrasome-face-wash/"
+      ],
+      "observation": "پاک‌کننده غیرصابونی پوست خشک و حساس؛ PROWDI-500، NMF و Bio ecolia؛ روی پوست مرطوب سپس آبکشی.",
+      "hold": "حجم و برچسب، فهرست و سن/هشدار، نگهداری.",
+      "sourceTier": "iran_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:facedoux-hydrasome-micellar-water",
+      "track": "skin",
+      "sources": [
+        "https://facedoux.com/product/hydrasome-micellar/"
+      ],
+      "observation": "دکسپانتنول، Aqua cacteen و گلیسرین؛ با پد بدون آبکشی؛ ادعای بدون پارابن/سولفات گواه ایمنی حساسیت نیست.",
+      "hold": "حجم، مواد دقیق، سن/هشدار، نگهداری و مهلت بعد بازشدن.",
+      "sourceTier": "iran_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:facedoux-pigmasome-face-wash-200",
+      "track": "skin",
+      "sources": [
+        "https://facedoux.com/product/pigmasome-face-wash/"
+      ],
+      "observation": "PROWDI-500، Sulfora white و Bio ecolia؛ سازنده بدون هیدروکینون و کوجیک اسید؛ روی پوست خیس، سپس آبکشی.",
+      "hold": "حجم، فهرست، نگهداری، سن و هشدار؛ ادعای اثربخشی بالینی منتقل نشود.",
+      "sourceTier": "iran_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:hydroderm-cradle-cap-30",
+      "track": "skin",
+      "sources": [
+        "https://www.hydroderm.co/product/cradle-cap-cream/"
+      ],
+      "observation": "سازنده ۳۰ g؛ فروشگاه‌ها گاه ۳۰ mL نوشته‌اند. INCI سازنده شامل پروتئین هیدرولیزه شیر، کاپریلوئیل گلایسین، گلیسرین، توکوفرول، پانتنول، آووکادو، آلوئه، سرامید۳، سدیم بنزوات و پتاسیم سوربات؛ شب روی پوست سر خشک، صبح شسته شود.",
+      "hold": "واحد روی جعبه، تعارض ترکیبات ثانویه، سن و نگهداری/PAO؛ مراقب تماس چشم.",
+      "sourceTier": "iran_manufacturer_unit_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:hydroderm-diaper-75",
+      "track": "skin",
+      "sources": [
+        "https://www.hydroderm.co/product/diaper-rash-cream/",
+        "https://www.ramin24.com/products/79325"
+      ],
+      "observation": "سازنده ۷۵ g، اکسید روی ۱۰٪ با مبنای نامشخص و ادعای بی‌عطر. فروشگاه ۷۵ mL؛ این دو واحد قابل تبدیل بدون شواهد نیستند.",
+      "hold": "همان جعبه برای واحد، ترکیب، نگهداری و سن.",
+      "sourceTier": "iran_manufacturer_unit_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:hydroderm-baby-sun-spray-100",
+      "track": "skin",
+      "sources": [
+        "https://www.hydroderm.co/product/sunscreen-spray-spf30-physical-kids/"
+      ],
+      "observation": "اسپری فیزیکی صورت/بدن SPF30 بطری ۱۰۰ mL؛ ادعای بدون فیلتر شیمیایی سازنده.",
+      "hold": "فیلتر و درصد، هشدار استنشاق، سن، نگهداری؛ سن کرم به اسپری منتقل نشود.",
+      "sourceTier": "iran_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:hydroderm-kids-spf30",
+      "track": "skin",
+      "sources": [
+        "https://www.hydroderm.co/product/total-sunblock-cream-spf30-kids/"
+      ],
+      "observation": "کرم SPF30 اندازه ۵۰ g با آلوئه و بابونه، مستقل از اسپری؛ آستانه شش ماه صرفاً گفته سازنده و مقاومت آبی بدون زمان.",
+      "hold": "فیلتر و درصد، دقایق مقاومت آبی، استفاده، نگهداری و بررسی سن.",
+      "sourceTier": "iran_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:irox-kids-dental-strawberry",
+      "track": "oral_devices",
+      "sources": [
+        "https://iroxcare.com/product/ژل-دندان-بچه-ایروکس-توت-فرنگی/",
+        "https://iranavandfar.com/product/ژل-دندان-بچه-توت-فرنگی/"
+      ],
+      "observation": "ژل ۸۰ g کد 0508001؛ سازنده ۰٫۳۵٪ سدیم مونوفلوئوروفسفات نوشته، نه ۰٫۳۵٪ یون فلوراید. B5/E، SLS، آلوئه و بید و رنگ‌های درج‌شده. فهرست رسمی SKU توت‌فرنگی هم‌زمان دو طعم‌دهنده ذکر کرده؛ نگاشت نسخه موز جداست.",
+      "hold": "بروشور جاری، عدد یون فلوراید، مقدار و روش مصرف، سن، نگهداری و هشدار بلع.",
+      "sourceTier": "iran_manufacturer_field_upgrade",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:kharazmi-adsol",
+      "track": "supplements_growth",
+      "sources": [
+        "https://kharazmipharm.com/product/adsol-vitaminad-15ml/",
+        "https://kharazmipharm.com/product/adsol-vitaminad-30ml/",
+        "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_ADSOL_30ml_Pharmacy_V00.pdf"
+      ],
+      "observation": "دو اندازه ۱۵ و ۳۰ mL و A ۱۵۰۰ IU و D ۴۰۰ IU در mL؛ بروشور ۳۰ mL پالمیتات A و D3، زیر ۳۰°C، بدون انجماد، بسته اصلی؛ هشدار حساسیت، سوءجذب، کلیه، افزایش A/D و کلسیم/فسفات. بخشی از متن عمومی مصرف با لیوان آب با مصرف نوزادی سازگار نیست.",
+      "hold": "برچسب دقیق ۱۵ mL و انتخاب اندازه رکورد؛ شمار قطره، نگهداری و دستور ۳۰ به ۱۵ تعمیم داده نشود، مهلت بازشدن و دستور نوزاد باز بماند.",
+      "sourceTier": "iran_manufacturer_leaflet_variant_hold",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:salbutamol-kharazmi-120",
+      "track": "respiratory",
+      "sources": [
+        "https://kharazmipharm.com/product/salbutamol-2/"
+      ],
+      "observation": "شربت ۱۲۰ mL، سالبوتامول ۲ mg در ۵ mL. صفحه رسمی در بخشی از سنین بین حجم داده‌شده و مقدار روزانه ناسازگاری دارد؛ Lito جداگانه است.",
+      "hold": "برچسب دقیق، مبنای پایه یا نمک، سن/دوز، هشدار، پیمانه و نگهداری؛ دوز از متن وب منتقل نشود.",
+      "sourceTier": "iran_manufacturer_dose_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:asmasol-arang-mdi-200",
+      "track": "respiratory",
+      "sources": [
+        "https://pillix.ir/medicine/med-dqzm",
+        "https://beximco-pharma.com/cdn/bpl/product/pdf/azmasol.pdf"
+      ],
+      "observation": "بازنشر ثبت ایران آرانگ واردکننده و Beximco سازنده، آزماسول ۲۰۰ دوز ۱۰۰ µg سالبوتامول به‌شکل سولفات در پاف اندازه‌گیری‌شده. بروشور تاریخی همان نام از بنگلادش نکات حساسیت، برونکواسپاسم پارادوکسیک و ناکافی بودن تسکین را دارد؛ نبول آرانگ محصول دیگری است.",
+      "hold": "بروشور و شناسه جاری ایران، پروپلنت، دما، آماده‌سازی، امکان اسپِیسر و سن/دوز؛ بروشور قدیمی مجوز جاری نیست.",
+      "sourceTier": "manufacturer_historical_foreign_leaflet_plus_iran_registry_mirror",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:dentikid-barij",
+      "track": "oral_devices",
+      "sources": [
+        "https://darumika.com/product/ژل-دنتی-کید-dentikid-gel/"
+      ],
+      "observation": "بازنشر فروشگاهی دنتی‌کید ۵ g حداقل ۰٫۱ mg رزمارینیک اسید در g را به عنوان نشانگر گزارش می‌کند، نه مقدار مریم‌گلی یا کل تیوب. ۱۵–۳۰°C و دور از نور و منع حساسیت گزارش ثانویه. نام دنتی‌سید را جایگزین نکنید.",
+      "hold": "بروشور باریج و برچسب فعلی برای فرمول، مبنا، نگهداری و سن/دستور.",
+      "sourceTier": "secondary_leaflet_like_field_upgrade",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:irox-kids-dental-banana",
+      "track": "oral_devices",
+      "sources": [
+        "https://iranavandfar.com/product/ژل-دندان-شیری/",
+        "https://mm7kala.ir/p/213369/"
+      ],
+      "observation": "سازنده SKU دندان شیری وانیلی 0508003 و مدل توت‌فرنگی 0508001 را مجزا دارد. مدخل فروشگاهی موزی ۸۰ mL می‌گوید؛ ۸۰ g منبع سازنده مربوط به مدل دیگر است.",
+      "hold": "پنل دقیق موزی و حجم/وزن، اختلاف اسم، نمک و مقدار فلوراید، سن و نگهداری؛ تعمیم انجام نشود.",
+      "sourceTier": "manufacturer_variant_separation",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:amoxil-jaber",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/114",
+        "https://pillix.ir/medicine/med-i6sn"
+      ],
+      "observation": "صفحه رسمی جابر برای سوسپانسیون: پودر را آزاد کنید، آب جوشیده سرد در دو مرحله تا خط و تکان. آماده‌نشده خشک زیر ۳۰ دور نور؛ محلول آماده ۷ روز اتاق یا ۱۴ روز یخچال، بدون انجماد در راهنمای مشترک. حساسیت پنی‌سیلین/سفالوسپورین، بیماری کلیه و فنیل‌کتونوری. ۲۵۰ mg/5mL و حجم نهایی ۱۰۰ mL فقط بازنشر ثبت است.",
+      "hold": "بروشور جاری ۲۵۰/۱۰۰، آب دقیق، تطبیق شیرین‌کننده و مهلت همان بسته پیش از انتقال به کارت؛ دوز فعال نشود.",
+      "sourceTier": "iran_manufacturer_shared_guide_pack_mirror",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:coamoxiclav-jaber",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/116"
+      ],
+      "observation": "سازنده نسبت ۴۰۰ mg آموکسی‌سیلین+۵۷ mg کلاولانیک اسید در ۵ mL را کنار نسبت‌های دیگر می‌دهد؛ آب جوشیده سرد در دو مرحله تا خط، زیر ۲۵ قبل، یخچال و دورریز ۷روزه بدون انجماد بعد در راهنمای مشترک. حساسیت، زردی قبلی، مشکلات کلیه و احتمال آسپارتام در راهنما.",
+      "hold": "۱۰۰ mL حجم نهایی با آب یکی نیست؛ بروشور همان نسبت/حجم برای آب، آسپارتام، مهلت و سن/دوز.",
+      "sourceTier": "iran_manufacturer_shared_exact_ratio",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:hydrocortisone-jaber-oint-15",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://www.jaber-pharma.com/fa-IR/DouranPortal/5208/ModuleViewer/view/15498/93"
+      ],
+      "observation": "پماد هیدروکورتیزون استات ۱٪، زیر ۳۰°C بدون انجماد، درب بسته. پرهیز از چشم، پوست عفونی، پوشش بسته؛ پوشک جذب را بیشتر می‌کند و ایمنی زیر ۲ در راهنمای سازنده تثبیت نشده.",
+      "hold": "وزن ۱۵ g و بروشور جاری، مهلت بازشدن، سن و کاربرد تأیید داروساز.",
+      "sourceTier": "iran_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:majan-grains-date",
+      "track": "nutrition",
+      "sources": [
+        "https://solico-group.com/brand/%D9%85%D8%A7%D8%AC%D8%A7%D9%86/",
+        "https://mosbatesabz.com/wp-content/uploads/2019/06/Kale-Majan-Multigrain-with-Date-Puree-135-g-1-150x150.jpg",
+        "https://asamdaroo.com/product/kale-majan-multigrain-with-date-puree-135-g/"
+      ],
+      "observation": "کارتن چندغله با پوره خرما، جدا از گندم ساده. فروشگاه‌ها ۱۳۵ g و ۱۳۵ mL متفاوت؛ شیر/آب‌پنیر و گندم/برنج/ذرت/جو فقط در متن ثانویه.",
+      "hold": "وزن یا حجم و آلرژن دقیق، مهلت پس از بازکردن و شرایط ذخیره از پنل.",
+      "sourceTier": "brand_and_observed_carton_secondary_panel",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:majan-wheat-honey-135",
+      "track": "nutrition",
+      "sources": [
+        "https://solico-group.com/brand/%D9%85%D8%A7%D8%AC%D8%A7%D9%86/",
+        "https://mosbatesabz.com/wp-content/uploads/2019/12/Kaleh-Majan-Wheat-and-Honey-Puree-135-g-150x150.jpg",
+        "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+      ],
+      "observation": "نمای کارتن گندم و عسل؛ فهرست فروشگاه ۱۳۵ g و بالای یک سال. CDC مصرف عسل زیر ۱۲ ماه را منع می‌کند؛ فرآوری کالا مبنای معافیت نیست.",
+      "hold": "وزن و آلرژن و پنل جاری، مهلت/تهیه و تأیید کاربرد؛ با گندم ساده ادغام نشود.",
+      "sourceTier": "observed_carton_and_public_health_authority",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:majan-rice-135",
+      "track": "nutrition",
+      "sources": [
+        "https://solico-group.com/brand/%D9%85%D8%A7%D8%AC%D8%A7%D9%86/",
+        "https://mosbatesabz.com/wp-content/uploads/2019/06/Kale-Majan-Rice-Puree-150x150.jpg",
+        "https://www.highshop.ir/images/items/L7731.gif"
+      ],
+      "observation": "پوره برنج در کارتن جدا، نمای قدیمی ۱۳۵ g آماده و استریل، و گروه ۶ ماه نشان می‌دهد. اسم برنج دلیل فاقد شیر یا گلوتن نیست.",
+      "hold": "پنل جاری برای وزن، آلرژن، تهیه، شرایط نگهداری و کاربرد.",
+      "sourceTier": "observed_iran_carton_old_revision",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:majan-wheat-135",
+      "track": "nutrition",
+      "sources": [
+        "https://solico-group.com/brand/%D9%85%D8%A7%D8%AC%D8%A7%D9%86/",
+        "https://mosbatesabz.com/wp-content/uploads/2019/06/Kale-Majan-Wheat-Puree-135-g.jpg-150x150.webp",
+        "https://asamdaroo.com/product/kale-majan-wheat-puree-135-g/"
+      ],
+      "observation": "کارتن گندم ساده جدا از نوع عسل و خرما؛ ۱۳۵ g و گروه ۶ ماه نقل بازار.",
+      "hold": "همان پنل جاری برای وزن و ترکیبات/آلرژن شیر و گندم، مهلت و نگهداری؛ عدم وجود سایر آلرژن‌ها استنباط نشود.",
+      "sourceTier": "observed_iran_carton",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:majan-almond-135",
+      "track": "nutrition",
+      "sources": [
+        "https://solico-group.com/brand/%D9%85%D8%A7%D8%AC%D8%A7%D9%86/",
+        "https://mosbatesabz.com/wp-content/uploads/2019/06/Kale-Majan-Almond-Puree-135-g.jpg-600x600.webp",
+        "https://mosbatesabz.com/product/kale-majan-almond-puree-135-g/"
+      ],
+      "observation": "نمای قدیمی فارسی ۱۳۵±۵ g پوره بادام آماده، از بعد شش ماه؛ آلرژن بادام از هویت محصول. شیر/آب‌پنیر و عبارت‌های مدت یخچال در متن فروشگاه.",
+      "hold": "آلرژن شیر و پنل کامل، زمان مصرف دقیق بعد از بازکردن، ذخیره و سن.",
+      "sourceTier": "observed_iran_carton_old_revision",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:biomil-plus-2-400",
+      "track": "nutrition",
+      "sources": [
+        "https://genesabz.com/storage/uploads/all/2022/08/037-1197.webp",
+        "https://www.fasska.com/en/produits/biomil_plus_2/30"
+      ],
+      "observation": "نمای قوطی فارسی Plus 2: ۶ تا ۱۲ ماه، شیر پیگیری، FOS/GOS و AA+DHA. صفحه جهانی پروتئین شیر گاو را فهرست می‌کند و احتمال تفاوت بازار را صریح می‌گوید. ۴۰۰ g نقل بازار.",
+      "hold": "پنل ایرانی دقیق برای حجم/وزن، ترکیب، آلرژن، تهیه و مهلت؛ نسبت پروتئین یا دوز نسخه جهانی منتقل نشود.",
+      "sourceTier": "observed_iran_carton_foreign_formula_comparator",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:biomil-plus-3-400",
+      "track": "nutrition",
+      "sources": [
+        "https://genesabz.com/storage/uploads/all/2022/08/037-1198.webp",
+        "https://www.fasska.com/en/produits/biomil_plus_3/30"
+      ],
+      "observation": "نمای قوطی فارسی Plus 3: ۱ تا ۳ سال، شیر رشد، FOS/GOS و AA+DHA. صفحه جهانی پروتئین شیر گاو را فهرست می‌کند و احتمال تفاوت بازار را صریح می‌گوید. ۴۰۰ g نقل بازار.",
+      "hold": "پنل ایرانی دقیق برای حجم/وزن، ترکیب، آلرژن، تهیه و مهلت؛ نسبت پروتئین یا دوز نسخه جهانی منتقل نشود.",
+      "sourceTier": "observed_iran_carton_foreign_formula_comparator",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:bromhexine-kharazmi-60",
+      "track": "respiratory",
+      "sources": [
+        "https://kharazmipharm.com/product-category/categories/adultcold/",
+        "https://pillix.ir/medicine/med-ss5g"
+      ],
+      "observation": "فهرست سازنده بلتیل را از بلتیل لیتو جدا می‌کند. بازنشر ثبت ۶۰ mL محلول خوراکی برم‌هگزین هیدروکلراید ۴ mg/5 mL.",
+      "hold": "برچسب ۶۰ mL برای هشدار، سن، مصرف و نگهداری. بروشور نسخه ۱۲۰ منتقل نشود.",
+      "sourceTier": "local_secondary_or_manufacturer_index_unverified_label",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:bromhexine-kharazmi-120",
+      "track": "respiratory",
+      "sources": [
+        "https://kharazmipharm.com/product-category/categories/adultcold/",
+        "https://pillix.ir/medicine/med-6tna"
+      ],
+      "observation": "بلتیل لیتو در فهرست رسمی جدا، بازنشر ثبت ۱۲۰ mL محلول خوراکی برم‌هگزین ۴ mg/5 mL.",
+      "hold": "برچسب ۱۲۰ mL برای هشدار، سن، مصرف و نگهداری؛ از نسخه ۶۰ تعمیم داده نشود.",
+      "sourceTier": "local_secondary_or_manufacturer_index_unverified_label",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:ketotifen-kharazmi-60",
+      "track": "respiratory",
+      "sources": [
+        "https://kharazmipharm.com/product-category/categories/Anti-allergy/",
+        "https://pillix.ir/medicine/med-gpmq"
+      ],
+      "observation": "پریتیفن ۶۰ mL با لیتو ۱۲۰ متفاوت؛ بازنشر ثبت کتوتیفن به صورت فومارات، ۱ mg/5 mL.",
+      "hold": "پنل همان ۶۰ mL برای مبنا، هشدار، سن، دستور و مهلت نگهداری.",
+      "sourceTier": "local_secondary_or_manufacturer_index_unverified_label",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:kharazmi-calcicare-200",
+      "track": "supplements_growth",
+      "sources": [
+        "https://www.davacenter.com/product/calcicare-oral-suspension-200-ml/",
+        "https://www.vitanepharma.com/products/calcicare-liquid/"
+      ],
+      "observation": "منبع محلی ۲۰۰ mL پرتقالی، در ۵ mL کلسیم ۲۵۰، منیزیم ۷۵، زینک ۲ mg و D3 ‏۲۰۰ IU. سازنده خارجی همین نسبت را در مبنای دو وعده ۵ mL گزارش می‌کند؛ این برچسب ایران را ثابت نمی‌کند. قرص و خانواده مبهم جدا.",
+      "hold": "بروشور و پنل ایران برای املاح، هشدار، سن، روش و نگهداری پیش/پس از بازشدن.",
+      "sourceTier": "local_secondary_or_manufacturer_index_unverified_label",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:kharazmi-meldox",
+      "track": "supplements_growth",
+      "sources": [
+        "https://ebneyamin.ir/Store/قطره-ملداکس-ملاتونین-و-ویتامین-b6-خوارزم/"
+      ],
+      "observation": "متن بازار برای قطره ۳۰ mL ملاتونین ۲٫۳ mg و B6 به شکل پیریدوکسین HCl ۴٫۸ mg در mL، زیر ۲۵°C محافظت از نور/انجماد گزارش می‌کند؛ منبع رسمی دقیق نیست.",
+      "hold": "برچسب فعلی برای مقدار و مبنا، بازشدن و هشدار. کاربرد اطفال برای خواب، سن و دوز فعال نشوند.",
+      "sourceTier": "local_secondary_or_manufacturer_index_unverified_label",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    }
+  ]
+}
