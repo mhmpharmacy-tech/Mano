@@ -402,7 +402,7 @@ if (ownerDec23.schemaVersion === 1 && ownerDec23.scope === 'owner_package_visual
 // Owner package intake. Existing catalog identities retain their clinical data.
 if (owner6755.schemaVersion === 1 && owner6755.scope === 'owner_package_visual_only' &&
     owner6755.clinicalApprovalGranted === false && owner6755.labelTextVerified === false) {
-  const existingKeys = new Set(['family:simethicone-amin', 'family:dimetin-toliddaru']);
+  const existingKeys = new Set(['family:simethicone-amin', 'family:dimetin-toliddaru', 'family:respovit-vitane']);
   for (const row of owner6755.entries) {
     const key = row.catalogKey ?? row.key;
     if (excluded.has(key) || retiredFromPublicAtlas.has(key) || !row.ownerVisualApproved ||
@@ -588,5 +588,6 @@ export function findLensLabelCandidates(nameOrBrand:string,observed:AtlasIdentit
    return {product,rows,conflict,referenceKind} as const;
  })};
 }
+
 
 
