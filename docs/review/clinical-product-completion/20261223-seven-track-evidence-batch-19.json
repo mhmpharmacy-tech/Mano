@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "114f81901712c5c08e8bba31855654129e4b62ad",
+  "sourceScope": "Exact keys and source tiers. Iranian maker evidence is not clinical approval. Cross-variant, study-only, and secondary values are research notes; do not activate any family use, dose, or public content from this batch.",
+  "records": [
+    {
+      "key": "pack:dineh-gripe-water-120",
+      "track": "colic_ors",
+      "sources": [
+        "https://dinehiran.ir/product/%DA%AF%D8%B1%D8%A7%D9%8A%D9%BE-%D9%88%D8%A7%D8%AA%D8%B1/",
+        "https://dinehiran.ir/wp-content/uploads/2018/05/Gripe-water-brochure-scaled.webp"
+      ],
+      "observation": "بروشور تصویری خود دینه برای محلول خوراکی ۱۲۰ mL، روغن فرار شوید و کاراوی هرکدام ۰٫۰۰۱ mL در ۵ mL؛ مقدار ۰٫۸ mg کاروون در ۵ mL شاخص استانداردسازی است، نه مقدار هر روغن. اسپیرمنت، متیل و پروپیل هیدروکسی‌بنزوات، کرموفور و دکستروز در اجزای دیگر. زیر ۳۰°C، محافظت از نور و رطوبت، درب بسته و حداکثر چهار هفته بعد از باز شدن. احتیاط دیابت و مشورت در صورت داروی همزمان در بروشور؛ شماره ثبت در صفحه 8074850203220967.",
+      "hold": "انطباق بازنگری بروشور با بستهٔ جاری، حداقل سن عددی و بررسی داروساز لازم است؛ ادعای وب درباره ایمنی نوزاد یا جایگزینی داروی دیگر پذیرفته نشود.",
+      "sourceTier": "direct_iran_manufacturer_visual_leaflet",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:hihealth-orix-ors-orange-12",
+      "track": "colic_ors",
+      "sources": [
+        "https://www.daroosf.com/product/show/17/قرص-جوشان-اوریکس-orix",
+        "https://www.daroosf.com/product/show/18/قرص-جوشان-اوریکس-پلاس",
+        "https://asamdaroo.com/product/hi-health-orix-ors-12-effervescent-tablets/"
+      ],
+      "observation": "سازنده صفحه ORIX ساده را ۱۰ عددی لیمویی معرفی می‌کند، ولی جدول بدون مخرج صریح آن عین ارقام جدول فروشندهٔ ۱۲ عددی پرتقالی است: گلوکز ۱۶۲۰، NaCl ۱۱۷، KCl ۱۸۶، سیتریک ۳۸۴، NaHCO3 ۳۳۶ mg. صفحه رسمی پلاس زینک فرمول متفاوت دارد. داده دو نسخه/دو صفحه با هم ادغام نمی‌شود.",
+      "hold": "پشت لوله پرتقالی ۱۲ برای مقادیر، مبنا، آب، دوام محلول، هشدارها؛ جدول یا دستور نگهداری ۱۰ و پلاس به این کد منتقل نشود.",
+      "sourceTier": "manufacturer_variant_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:restanex-sina-nasal-20",
+      "track": "respiratory",
+      "sources": [
+        "https://sinadarou.com/product/رستانکس-مومتازون/",
+        "https://pillix.ir/medicine/med-x579"
+      ],
+      "observation": "سینادارو: ۲۰ mL سوسپانسیون بینی مومتازون فوروات، ۵۰ µg/پاف، بنزالکونیوم کلراید و بدون نیاز به یخچال؛ کد سازنده 47914080. سازنده ۰٫۵۰ g/100 mL نوشته؛ بازنشر ثبت ۰٫۰۵٪ می‌دهد. گزارش اختلاف ده‌برابری، نه انتخاب عدد.",
+      "hold": "بروشور/ثبت جاری، غلظت حجمی، آماده‌سازی پمپ، دما و بعد از بازشدن، موارد مصرف/سن مختص اندیکاسیون و بازبینی داروساز.",
+      "sourceTier": "iran_manufacturer_and_transcribed_registry_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:rinosaltin-sina",
+      "track": "respiratory",
+      "sources": [
+        "https://sinadarou.com/product/%D8%B1%D9%8A%D9%86%D9%88%D8%B3%D8%A7%D9%84%D8%AA%D9%8A%D9%86-%D8%B3%D8%AF%D9%8A%D9%85-%DA%A9%D9%84%D8%B1%D8%A7%D9%8A%D8%AF/"
+      ],
+      "observation": "سینادارو: اسپری محلول بینی سدیم کلراید ۰٫۶۵٪، بطری پلاستیکی ۲۰ mL، بنزالکونیوم کلراید با مقدار نامشخص، بدون نیاز به یخچال؛ کد سازنده 47914030. نسخه قطره جدا است.",
+      "hold": "بروشور جاری برای دمای دقیق، مهلت پس از بازکردن، تمیزکردن پمپ و دستور مصرف/هشدار؛ از ادعای سنی وب به نوزاد تعمیم داده نشود.",
+      "sourceTier": "direct_iran_manufacturer_product_page",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:tacril-tehranchemie-003-30",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://tehranchemie.com/product/tacril-topical/",
+        "https://www.ema.europa.eu/en/documents/product-information/protopic-epar-product-information_en.pdf"
+      ],
+      "observation": "تهران‌شیمی: پماد تاکرولیموس ۰٫۰۳٪. راهنمای مشترک روی مصرف کوتاه، لایه نازک، پرهیز از مخاط، پوست با عفونت فعال و اشعه UV تأکید دارد. راهنمای مشترک ایرانی سن را به تفکیک قدرت روشن نمی‌کند؛ سوابق Protopic اروپا شاهد اختلاف قدرت و سن، نه مجوز ایران‌اند.",
+      "hold": "بروشور ایرانی جداگانه همان غلظت و ۳۰ g، حداقل سن مختص قدرت و مدت/شرایط نگهداری؛ هشدار و دستور کودک تا تأیید داروساز فعال نشود.",
+      "sourceTier": "iran_manufacturer_shared_guide_plus_foreign_comparator",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:tacril-tehranchemie-01-30",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://tehranchemie.com/product/tacril-topical/",
+        "https://www.ema.europa.eu/en/documents/product-information/protopic-epar-product-information_en.pdf"
+      ],
+      "observation": "تهران‌شیمی: پماد تاکرولیموس ۰٫۱٪. راهنمای مشترک روی مصرف کوتاه، لایه نازک، پرهیز از مخاط، پوست با عفونت فعال و اشعه UV تأکید دارد. راهنمای مشترک ایرانی سن را به تفکیک قدرت روشن نمی‌کند؛ سوابق Protopic اروپا شاهد اختلاف قدرت و سن، نه مجوز ایران‌اند.",
+      "hold": "بروشور ایرانی جداگانه همان غلظت و ۳۰ g، حداقل سن مختص قدرت و مدت/شرایط نگهداری؛ هشدار و دستور کودک تا تأیید داروساز فعال نشود.",
+      "sourceTier": "iran_manufacturer_shared_guide_plus_foreign_comparator",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:pimoderm-tehranchemie-cream-15",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://tehranchemie.com/product/pimoderm-topical/"
+      ],
+      "observation": "راهنمای تهران‌شیمی برای کرم پیمکرولیموس ۱٪: مصرف کوتاه/متناوب موضعی؛ پرهیز از چشم، ناحیه عفونی و پانسمان بسته. واژه پماد در بخشی از متن خلاف عنوان و هویت کرم است.",
+      "hold": "برچسب جداگانه بسته 15 g، دما و مهلت پس از بازشدن؛ سن و دستور بر اساس بروشور ایرانی و تأیید داروساز.",
+      "sourceTier": "direct_iran_manufacturer_shared_guide",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:pimoderm-tehranchemie-cream-30",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://tehranchemie.com/product/pimoderm-topical/"
+      ],
+      "observation": "راهنمای تهران‌شیمی برای کرم پیمکرولیموس ۱٪: مصرف کوتاه/متناوب موضعی؛ پرهیز از چشم، ناحیه عفونی و پانسمان بسته. واژه پماد در بخشی از متن خلاف عنوان و هویت کرم است.",
+      "hold": "برچسب جداگانه بسته 30 g، دما و مهلت پس از بازشدن؛ سن و دستور بر اساس بروشور ایرانی و تأیید داروساز.",
+      "sourceTier": "direct_iran_manufacturer_shared_guide",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:abidi-ferro-fort-children",
+      "track": "supplements_growth",
+      "sources": [
+        "https://brieflands.com/journals/jcp/articles/165482",
+        "https://darunex.com/wp-content/uploads/2025/07/Abidi-Ferro-Fort-Liposomal-Iron-Drop-30-ml1-150x150.jpg",
+        "https://darumika.com/product/فرو-فورت-کودکان-ferro-fort-children/"
+      ],
+      "observation": "مطالعه اولیه بخش ۳٫۳ و تصویر بازار: قطره توت‌فرنگی ۳۰ mL؛ آهن المنتال ۱۵ mg/mL به شکل فریک پیروفسفات ریزپوشانی‌شده، نه ۱۵ mg نمک. متن ثانویه به زیر ۲۵ و محافظت نور قبل و یخچال بدون انجماد پس از بازشدن اشاره دارد.",
+      "hold": "بروشور همان بسته برای شرایط و مهلت نگهداری، منع مصرف، خطر بیش‌مصرف، سن و دوز. پروتکل مطالعه معادل برچسب نیست.",
+      "sourceTier": "exact_product_primary_study_with_secondary_label_lead",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:dayonix-kidssi-ad",
+      "track": "supplements_growth",
+      "sources": [
+        "https://dayonixpharma.com/dayonix-kidssi-vitamin-a-d/",
+        "https://asamdaroo.com/product/dayonix-kidssi-ad-drops-30-ml/"
+      ],
+      "observation": "سازنده: قطره بدون طعم، ویتامین A ۱۵۰۰ IU و D3 ۴۰۰ IU در هر ۱ mL؛ پس از بازشدن یخچالی و ظرف ۳۰ روز، هشدار حساسیت و مصرف همزمان درمان‌ها. نمونه ۳۰ mL ایران از عکس/فروشگاه بازار، نه برچسب خوانای کامل.",
+      "hold": "نسخه جاری ایران، حجم خوانای بسته، دمای قبل از بازشدن و سن/دوز محلی؛ با مولتی‌ویتامین Kidssi ادغام نشود.",
+      "sourceTier": "manufacturer_product_plus_iran_market_identity",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:alhavi-adokid",
+      "track": "supplements_growth",
+      "sources": [
+        "https://ebneyamin.ir/Store/alhavi-adokid-oral-drop-15-ml/",
+        "https://witalife.com/product/آدوکید/"
+      ],
+      "observation": "متن فروشگاه برای آدوکید ۱۵ mL ویتامین A ۱۵۰۰ IU و D3 ۴۰۰ IU در ۱ mL، زیر ۳۰ و دور از نور/انجماد، یک ماه بعد از قرار دادن قطره‌چکان می‌دهد. بطری ۳۰ mL جداست.",
+      "hold": "مقادیر و نگهداری در بروشور سازنده همان بطری، سن/دوز و هشدار تکرار مصرف ویتامین‌ها. متن فروشگاه، منبع ثانویه است.",
+      "sourceTier": "secondary_pack_specific_lead",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:alhavi-neo-zinc",
+      "track": "supplements_growth",
+      "sources": [
+        "https://darunet.com/product/شربت-نئوزینک-الحاوی-120-میلی-لیتری/"
+      ],
+      "observation": "متن فروشگاه ۱۲۰ mL: ۳۳ mg زینک گلوکونات و معادل ۵ mg زینک المنتال در ۵ mL. اشتباه در عنوان‌های دیگر: ۵ mg نمک خوانده می‌شود؛ مقدار عنصر و نمک باید جدا بمانند.",
+      "hold": "تطبیق دو مقدار روی برچسب سازنده، نگهداری، هشدارها و سن/دوز. داده به عنوان تأیید وارد نشود.",
+      "sourceTier": "secondary_pack_specific_basis_lead",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:cerelac-wheat-apple-milk",
+      "track": "nutrition",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/cerelac-7-months",
+        "https://asamdaroo.com/product/nestle-wheat-and-apple-with-milk-cerelac-from-7-months-400-g/"
+      ],
+      "observation": "نستله ایران نسخه گندم و سیب با شیر را در گروه پایان ۷ ماه نشان می‌دهد. تصاویر کنار و پشت بازار برای ۴۰۰ g یافت شدند ولی متن ریز ناخواناست. نگهداری چهار هفته پس از بازشدن، ظرف دربسته در محل خشک و خنک و دورریختن باقیمانده تهیه‌شده فعلاً نقل فروشگاه است.",
+      "hold": "تصویر خوانای همان پنل برای حجم/ترکیب کمی، آلرژن‌ها، تهیه و نگهداری؛ جدول ثانویه ناسازگاری دارد.",
+      "sourceTier": "manufacturer_variant_with_unreadable_secondary_back_panel",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:biomil-lf-400",
+      "track": "nutrition",
+      "sources": [
+        "https://www.fasska.com/en/produits/biomil_lf/30",
+        "https://daroohome.com/p/شیر-خشک-بیومیل-ال-اف-فاسبل/"
+      ],
+      "observation": "سازنده جهانی: فرمول بدون لاکتوز بر پایه شیر گاو، پروتئین فقط کازئین و کربوهیدرات مالتودکسترین، با اخطار تفاوت ترکیب بازار. متن فروشنده ایرانی ۴۰۰ g پروتئین آب‌پنیر ذکر کرده. بدون لاکتوز به معنی بدون پروتئین شیر نیست.",
+      "hold": "پنل خوانای بسته ایران برای منبع دقیق پروتئین و جدول، تهیه، نگهداری و کاربرد؛ فرمول خارجی وارد رکورد ایران نشود.",
+      "sourceTier": "foreign_manufacturer_local_formula_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:matilda-cradle-cap-50",
+      "track": "skin",
+      "sources": [
+        "https://mosbatesabz.com/product/matilda-baby-cradle-cap-cream/",
+        "https://mosbatesabz.com/wp-content/uploads/2022/01/Matilda-Baby-Cradle-Cap-Cream-50-ml-150x150.jpg"
+      ],
+      "observation": "تصویر بازار کرم پوست سر ۵۰ mL؛ سیاهه فروشگاه سیتریک‌اسید، بیزابولول، سدیم بنزوات، پیروکتون اولامین، روغن بادام و نارگیل، شست‌وشو پس از کاربرد شبانه و جای خشک و خنک ذکر می‌کند. دستور رسمی یا درصد مشاهده نشد.",
+      "hold": "پنل ایرانی برای INCI کامل، مقادیر مرتبط، روش و مدت تماس، هشدار چشم/حساسیت، سن و مهلت بعد از بازشدن.",
+      "sourceTier": "observed_pack_with_secondary_fields",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:seagull-babyfirst-urea-6-100",
+      "track": "skin",
+      "sources": [
+        "https://www.ramin24.com/products/84613"
+      ],
+      "observation": "بسته منتشرشده ۱۰۰ mL با محور اوره ۶٪؛ فروشنده فهرست جزئی حاوی سرامید، اکسید روی، کالاندولا و آلوئه داده و خود برای INCI کامل به بسته ارجاع می‌دهد. متن فروشگاه پرهیز از چشم و زخم باز را گزارش می‌کند.",
+      "hold": "پشت بسته برای INCI، میزان دیگر اجزا در صورت اظهار، راهنمای سنی و دفعات، دما و مهلت پس از بازشدن؛ موارد فروشگاهی به‌عنوان دستور قطعی درج نشوند.",
+      "sourceTier": "known_pack_with_secondary_fields",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:adt-baby-vanilla",
+      "track": "oral_devices",
+      "sources": [
+        "https://api.sabads.com/api/v1/media/01KXWGZBEYAF4PQ57J4M98Q0ZV/variants/product_main",
+        "https://sabads.com/product/baby-adt-gel/"
+      ],
+      "observation": "نمای جلوی بسته: ژل دهانی وانیلی بچه ADT، ۱۵ g، نوشته فاقد بنزوکائین و الکل. ادعای نبود این مواد دلالت بر ایمنی ندارد. فروشنده یک‌جا ۴ ماه و جای دیگر ۴ سال نوشته است؛ ترکیبات گیاهی فقط متن ثانویه‌اند.",
+      "hold": "پشت بسته/بروشور دقیق برای مواد و مقادیر، سن، دستور، هشدار و نگهداری؛ تعارض سنی حل نشده است.",
+      "sourceTier": "observed_iran_pack_secondary_age_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    }
+  ]
+}
