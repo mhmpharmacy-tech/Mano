@@ -67,7 +67,17 @@ class IranianCompositionEvidenceTest {
 
     val kid3Fort = requireNotNull(parsed["family:bsk-kid3-fort-15"])
     assertNull(kid3Fort.reportedStrength)
+    assertTrue(kid3Fort.note.contains("۱۲٬۰۰۰"))
     assertTrue(kid3Fort.ingredients.none { "IU" in it || "/mL" in it })
+
+    val fefolDrops = requireNotNull(parsed["base:intrapharm-fefolDrops-kids"])
+    assertTrue(fefolDrops.reportedStrength?.startsWith("7 mg / 1 mL") == true)
+    assertTrue(fefolDrops.note.contains("۱۴ میلی‌گرم"))
+    assertTrue(fefolDrops.ingredients.none { "14 mg" in it })
+
+    val irofixForte = requireNotNull(parsed["family:dayonix-irofix-forte-drops-30"])
+    assertNull(irofixForte.reportedStrength)
+    assertTrue(irofixForte.ingredients.single().contains("15 mg / 1 mL"))
 
     val feroglobinPlus = requireNotNull(parsed["family:vitabiotics-feroglobin-plus-liquid-200"])
     assertNull(feroglobinPlus.reportedStrength)
