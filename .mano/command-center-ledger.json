@@ -2228,6 +2228,14 @@
       "status": "parallel_draft_evidence_verified_not_complete",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/501173d0d6c29f02f6f4bd4e9c8eb7a0c95a204f/docs/review/clinical-product-completion/20261223-active-key-completion-manifest.json",
       "note": "52 dossiers: 47 untracked moved to review evidence, 2 prior-only gained attached evidence, 3 updated. 131 of original 479 advanced; 348 remain untracked. 283 tracked total, 80 prior-only, no final certification or deployment. Acetagrophen arithmetic explicitly held."
+    },
+    {
+      "id": "catalog-seven-track-batch-23-20261223",
+      "type": "system-check",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "status": "parallel_draft_evidence_verified_not_complete",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/8af8d8091aa20b1dffeca75823161313a24179b2/docs/review/clinical-product-completion/20261223-active-key-completion-manifest.json",
+      "note": "Batch 23: 56 new plus 3 improved; 187 of original 479 advanced, 292 untracked, 339 tracked and 80 prior-only of 711. Zero clinical certifications/merges/deployments. Rhinop leaflet beats wrong structured ingredient; Olantin route conflict held."
     }
   ]
 }
