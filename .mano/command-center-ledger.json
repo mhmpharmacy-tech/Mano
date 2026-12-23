@@ -2259,6 +2259,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/795f114675acc60a48660d77c288a5d6f911c905"
       ],
       "note": "79 previously untracked baseline keys now reviewed, one older dossier upgraded. 332/479 progressed and 147 remain, 484 attached overall, 80 prior-only, 0 certified or published. KLAVUNAT 100 mL 7 vs 10 days in Turkish source revisions; exact Iranian pack required."
+    },
+    {
+      "id": "catalog-seven-track-batch-26-20261224",
+      "type": "system-check",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "status": "review_only_blocked_for_publication",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/d577c127f3d6b7b4dd7dae92b659d2c246270283",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/5933b72f8b6ce9c804952efe4917b84defc2eeae"
+      ],
+      "note": "84 previously untracked baseline keys now reviewed. 416/479 progressed and 63 remain, 568 attached overall, 80 prior-only, 0 certified or published. Separate Hannan and Kimiagar otic instructions; exact child sleep-product recall notice/lot verification remains a hold."
     }
   ]
 }
