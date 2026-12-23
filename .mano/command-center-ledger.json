@@ -2204,6 +2204,14 @@
       "status": "parallel_draft_evidence_verified_not_complete",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/e8eed39d379e818c7620f37260a4aaabe159cc48/docs/review/clinical-product-completion/20261223-active-key-completion-manifest.json",
       "note": "17 exact dossiers advanced, 15 from the 479 untracked, one from prior-only, and one upgraded. Totals 165 tracked, 82 prior-only, 464 untracked, zero certified here. No merge or deployment."
+    },
+    {
+      "id": "catalog-seven-track-batch-20-20261223",
+      "type": "system-check",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "status": "parallel_draft_evidence_verified_not_complete",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/b7b13db70b137bbd103b92de0fcee0f12a2a8267/docs/review/clinical-product-completion/20261223-active-key-completion-manifest.json",
+      "note": "35 previously untracked dossiers advanced; 50 of the baseline 479 advanced cumulatively, 429 remain untracked. 200 tracked and 82 prior-only across 711 keys, zero final certifications. Includes current dated Dicolic Gut manufacturer leaflet. No merge or deployment."
     }
   ]
 }
