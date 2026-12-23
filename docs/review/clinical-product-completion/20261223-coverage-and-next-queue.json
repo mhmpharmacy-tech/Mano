@@ -18,16 +18,16 @@
     "inScope": 711,
     "unifiedInScope": 527,
     "packageKeys": 184,
-    "currentBranchEvidence": 44,
-    "notInCurrentBranchBatches": 667,
-    "priorEvidenceOnly": 105,
+    "currentBranchEvidence": 50,
+    "notInCurrentBranchBatches": 661,
+    "priorEvidenceOnly": 99,
     "noEvidenceInTrackedFiles": 562
   },
   "groups": {
     "supplement": {
       "total": 221,
-      "attachedToCurrentReview": 13,
-      "priorEvidenceOnly": 67,
+      "attachedToCurrentReview": 16,
+      "priorEvidenceOnly": 64,
       "noEvidenceInTrackedFiles": 141
     },
     "formula": {
@@ -38,8 +38,8 @@
     },
     "special_formula": {
       "total": 21,
-      "attachedToCurrentReview": 4,
-      "priorEvidenceOnly": 6,
+      "attachedToCurrentReview": 7,
+      "priorEvidenceOnly": 3,
       "noEvidenceInTrackedFiles": 11
     },
     "skin_care": {
@@ -571,8 +571,11 @@
       "key": "base:intrapharm-fefol-kids",
       "group": "supplement",
       "registry": "unified",
-      "status": "earlier_evidence_not_reviewed_in_current_batches",
-      "currentBatch": null,
+      "status": "attached_to_current_review",
+      "currentBatch": {
+        "batchFile": "20261223-priority-conflict-batch-10.json",
+        "status": "existing_conflict_rechecked_not_released"
+      },
       "priorEvidence": [
         "existing_brand_storage_review",
         "existing_identity_conflict"
@@ -1521,8 +1524,11 @@
       "key": "family:arta-baby-synbiotic-30",
       "group": "supplement",
       "registry": "unified",
-      "status": "earlier_evidence_not_reviewed_in_current_batches",
-      "currentBatch": null,
+      "status": "attached_to_current_review",
+      "currentBatch": {
+        "batchFile": "20261223-priority-conflict-batch-10.json",
+        "status": "existing_conflict_rechecked_not_released"
+      },
       "priorEvidence": [
         "existing_brand_storage_review",
         "existing_identity_conflict"
@@ -1865,8 +1871,11 @@
       "key": "family:bsk-kid3-fort-15",
       "group": "supplement",
       "registry": "unified",
-      "status": "earlier_evidence_not_reviewed_in_current_batches",
-      "currentBatch": null,
+      "status": "attached_to_current_review",
+      "currentBatch": {
+        "batchFile": "20261223-priority-conflict-batch-10.json",
+        "status": "existing_conflict_rechecked_not_released"
+      },
       "priorEvidence": [
         "existing_brand_storage_review",
         "existing_identity_conflict"
@@ -4483,8 +4492,11 @@
       "key": "family:similac-neosure-400",
       "group": "special_formula",
       "registry": "unified",
-      "status": "earlier_evidence_not_reviewed_in_current_batches",
-      "currentBatch": null,
+      "status": "attached_to_current_review",
+      "currentBatch": {
+        "batchFile": "20261223-priority-conflict-batch-10.json",
+        "status": "existing_conflict_rechecked_not_released"
+      },
       "priorEvidence": [
         "existing_identity_conflict"
       ],
@@ -4494,8 +4506,11 @@
       "key": "family:similac-total-comfort-1-400",
       "group": "special_formula",
       "registry": "unified",
-      "status": "earlier_evidence_not_reviewed_in_current_batches",
-      "currentBatch": null,
+      "status": "attached_to_current_review",
+      "currentBatch": {
+        "batchFile": "20261223-priority-conflict-batch-10.json",
+        "status": "existing_conflict_rechecked_not_released"
+      },
       "priorEvidence": [
         "existing_identity_conflict"
       ],
@@ -4505,8 +4520,11 @@
       "key": "family:similac-total-comfort-2-400",
       "group": "special_formula",
       "registry": "unified",
-      "status": "earlier_evidence_not_reviewed_in_current_batches",
-      "currentBatch": null,
+      "status": "attached_to_current_review",
+      "currentBatch": {
+        "batchFile": "20261223-priority-conflict-batch-10.json",
+        "status": "existing_conflict_rechecked_not_released"
+      },
       "priorEvidence": [
         "existing_identity_conflict"
       ],
