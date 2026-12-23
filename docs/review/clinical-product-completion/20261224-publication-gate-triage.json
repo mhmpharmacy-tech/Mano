@@ -86,5 +86,70 @@
       "status": "blocked",
       "publish": false
     }
-  ]
+  ],
+  "sourceFollowup": {
+    "requested": [
+      "https://www.darooyab.ir/",
+      "https://darukade.com/",
+      "manufacturer"
+    ],
+    "publicIndexedExactListingFoundOnRequestedDirectories": false,
+    "scope": "Verified public source pages; absence of an indexed exact listing is not proof of no product in these databases. No family clinical content or doses approved.",
+    "observations": [
+      {
+        "key": "pack:joyfast-ofogh-120",
+        "sourceTier": "iranian_manufacturer_online_leaflet_and_product_page",
+        "refs": [
+          "https://ofoghdarou.com/medical/allergy/joyfast/",
+          "https://ofoghdarou.com/wp-content/uploads/2025/10/Joyfast-leaflet-v1-1402.9.7.pdf",
+          "https://www.darooha.com/brands/joyfast"
+        ],
+        "confirmed": "سوسپانسیون فکسوفنادین ۳۰ mg/۵ mL، بطری شیشه‌ای ۱۲۰ mL و پیمانه مدرج ۱۰ mL. بروشور اندیکاسیون و سن را جداگانه توضیح می‌دهد؛ تکان دادن، شستن پیمانه و بستن در، حساسیت، احتیاط کلیوی و تداخل‌ها ذکر شده‌اند. زیر ۳۰، بسته اصلی، دور از نور/رطوبت/یخ‌زدگی.",
+        "stillBlocked": "پس از بررسی تصویری، مدت اعتبار پس از اولین بازکردن در بروشور یا صفحه سازنده ذکر نشده؛ از این سکوت عدم محدودیت استنباط نشود. تطبیق نسخه جاری و تأیید محصول‌محور داروساز."
+      },
+      {
+        "key": "pack:babyland-kids-toothbrush-379",
+        "sourceTier": "local_manufacturer_catalogue_and_two_visually_observed_market_fronts",
+        "refs": [
+          "https://shekofa.com/productGuide/BABYLAND.pdf#page=29",
+          "https://api.sabads.com/api/v1/media/01KXWNYPG092S3T5QP27RE3N83/variants/product_main",
+          "https://mm7kala.ir/img/p/83/2581983.webp",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes"
+        ],
+        "confirmed": "هر دو نمای جلوی نارنجی و آبی کد ۳۷۹، Soft و ۳–۵ سال دارند؛ سازنده یک عدد و سر کوچک را گزارش می‌دهد. شست‌وشو، خشک کردن و تعویض توصیه عمومی دندان‌پزشکی‌اند نه دستور سازنده برای مدل.",
+        "stillBlocked": "پشت بسته یا راهنمای مدل برای هر احتیاط اختصاصی همچنان پیدا نشد."
+      },
+      {
+        "key": "family:ibuprofen-kharazmi",
+        "sourceTier": "iranian_registry_mirror_supplemental_only",
+        "refs": [
+          "https://pillix.ir/medicine/med-amd6",
+          "https://kharazmipharm.com/product/ibuprofen-oral-suspension/"
+        ],
+        "confirmed": "آینه ثبت هویت ۱۲۰ mL و ۱۰۰ mg/۵ mL را پشتیبانی می‌کند اما تعارض با خلاصه سازنده و عکس قطره را حل نمی‌کند.",
+        "stillBlocked": "لیبل یا بروشور معتبر همان سوسپانسیون."
+      },
+      {
+        "key": "family:volotil-kharazmi",
+        "sourceTier": "iranian_registry_mirror_supplemental_only",
+        "refs": [
+          "https://pillix.ir/medicine/med-l3df",
+          "https://pillix.ir/medicine/med-ubx6",
+          "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Velotyl_60ml_V02.pdf"
+        ],
+        "confirmed": "آینه ثبت دو حجم را تفکیک می‌کند، خطای حجم/مقدار ردیف نوزاد را برطرف نمی‌کند.",
+        "stillBlocked": "اصلاح کتبی بروشور جاری همان ۶۰ mL و تأیید داروساز."
+      },
+      {
+        "key": "family:clavonate-arad",
+        "sourceTier": "iranian_registry_mirror_supplemental_only",
+        "refs": [
+          "https://pillix.ir/medicine/med-f53m",
+          "https://www.darooha.com/brands/klavunat"
+        ],
+        "confirmed": "ثبت محلی شکل دارویی و حجم نهایی ۱۰۰ mL را تأیید می‌کند، نه حجم آب یا مهلت نگهداری. متن مادهٔ مؤثره داروها جایگزین برگهٔ برند نیست.",
+        "stillBlocked": "رفع اختلاف بین دو نسخه ترکیه با بروشور داخل بستهٔ وارداتی آراد."
+      }
+    ]
+  }
 }
