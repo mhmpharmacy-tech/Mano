@@ -1,3 +1,4 @@
+import ownerEternivitZitoVitapedia from '../data/catalog-review/20261222-owner-eternivit-zito-vitapedia.json';
 import owner6755Extra from '../data/catalog-review/20261223-owner-6755-6763.json';
 import owner6736 from '../data/catalog-review/20261223-owner-6736-6745.json';
 import owner6755 from '../data/catalog-review/20261223-owner-6755.json';
@@ -421,7 +422,7 @@ if (owner6755.schemaVersion === 1 && owner6755.scope === 'owner_package_visual_o
         row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp') continue;
     photos.set(key, {representative:false, visual:{productKey:key, name:row.name, category:row.group,
       path:row.path, sha256:row.sha256, visualKind:row.origin === 'owner_authorized_reference_reconstruction' ? 'reference_reconstruction' : 'photographic_reference',
-      imageOrigin:row.origin, regionalPhotographicReference:row.origin !== 'owner_authorized_reference_reconstruction',
+      imageOrigin:row.origin, ...(row.origin !== 'owner_authorized_reference_reconstruction' ? {regionalPhotographicReference:true as const} : {}),
       clinicalApprovalGranted:false, labelTextVerified:false, limitation:row.limitation}});
   }
 }
@@ -468,6 +469,28 @@ if (owner6755Extra.schemaVersion === 1 && owner6755Extra.scope === 'owner_packag
       category:row.group, path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
       regionalPhotographicReference:true, clinicalApprovalGranted:false,
       labelTextVerified:false, limitation:row.limitation}});
+  }
+}
+
+// Owner-supplied photographs: visual identification only.
+if (ownerEternivitZitoVitapedia.schemaVersion === 1 &&
+    ownerEternivitZitoVitapedia.scope === 'visual_identification_only' &&
+    ownerEternivitZitoVitapedia.clinicalApprovalGranted === false &&
+    ownerEternivitZitoVitapedia.labelTextVerified === false) {
+  for (const row of ownerEternivitZitoVitapedia.entries) {
+    if (!row.ownerVisualApproved || row.clinicalApprovalGranted !== false ||
+        row.labelTextVerified !== false || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        !/^pack:owner-(eternivit|alhavi-zitokid|vitapedia)-[a-z0-9-]+$/.test(row.productKey) ||
+        !/^\/assets\/images\/products\/mano-owner-[a-z0-9-]+\.webp$/.test(row.path) ||
+        products.has(row.productKey) || excluded.has(row.productKey) || retiredFromPublicAtlas.has(row.productKey)) continue;
+    const key = row.productKey;
+    products.set(key, {key, name:row.name, group:'supplement', company:row.brand,
+      sourceStatus:'owner_supplied_image', packageIdentificationOnly:true,
+      reportedIdentity:{form:row.form, pack:row.pack, strength:null}});
+    photos.set(key, {representative:false, visual:{productKey:key, name:row.name,
+      category:'supplement', path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
+      regionalPhotographicReference:true, clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:'عکس ارسالی برای شناسایی ظاهری بسته؛ متن برچسب و تأیید بالینی مستقلاً بررسی نشده‌اند.'}});
   }
 }
 
