@@ -2,7 +2,10 @@ import type { Article } from '../domain/models.ts';
 
 const ALL_AGES = ['NEWBORN', 'INFANT_3_12M', 'TODDLER_1_3Y', 'PRESCHOOL_3_6Y', 'SCHOOL_6_12Y'] as const;
 
+import { EYE_INHALER_EDUCATION } from './eyeInhalerEducation.ts';
+
 export const ARTICLES_CATALOG: Article[] = [
+  ...EYE_INHALER_EDUCATION,
   {
     slug: 'fever-in-children',
     titleFa: 'تب کودک: از اندازه‌گیری درست تا علائم هشدار فوری',
