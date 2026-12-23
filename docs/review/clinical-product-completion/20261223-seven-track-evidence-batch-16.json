@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "114f81901712c5c08e8bba31855654129e4b62ad",
+  "sourceScope": "Exact matched scope, direct manufacturer/pack evidence distinguished from secondary and foreign references; no runtime changes.",
+  "records": [
+    {
+      "key": "pack:giah-essence-kolitic-30",
+      "track": "colic_ors",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/catalog-photo-discovery/20261220-kolitic-exact-packshot.md",
+        "https://darunet.com/product/قطره-کولیتیک-گیاه-اسانس/"
+      ],
+      "observation": "پروندهٔ تصویر دقیق ۳۰ میلی‌لیتر گیاه اسانس را متمایز می‌کند. فروشگاه ۴۰ میلی‌گرم سایمتیکون بدون مبنای حجم نوشته؛ عدد mg/mL یا ترکیبات سایر برندها استنباط نشود.",
+      "hold": "پنل دقیق غلظت/مبنا، اجزا، سن، احتیاط، روش و نگهداری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:minoo-gripe-mixture-120",
+      "track": "colic_ors",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/catalog-photo-discovery/20261220-exact-packshot-round-three.md",
+        "https://ebneyamin.ir/Store/شربت-گرایپ-میکسچر-مینو-120-میلی-لیتر/"
+      ],
+      "observation": "نمای جلوی آرشیوشده ۱۲۰ میلی‌لیتر مینو را تأیید می‌کند، نه گرایپ واتر دینه. بی‌کربنات سدیم و گیاهان در فهرست بازارند، اما مقادیر و گونه‌های دقیق از تصویر جلو مشخص نیستند.",
+      "hold": "بروشور جاری برای ترکیب، مبنای غلظت، سن/دوز، هشدار، مصرف و نگهداری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:gripe-mixture-nurse-harveyse",
+      "track": "colic_ors",
+      "sources": [
+        "https://mosbatesabz.com/product/nurse-harveyse-gripe-mixture-145-ml/",
+        "https://nurseharveys.com/en/nurse-harveys-colex-3/",
+        "https://www.drugs.com/uk/pdf/leaflet/182399.pdf"
+      ],
+      "observation": "عرضهٔ ایران: تصویر بازاری ۱۴۵ میلی‌لیتر با Gripe Mixture. Colex ترکیه هم ۱۴۵ است ولی صفحهٔ سازنده یخچال تا شش هفته ثبت می‌کند؛ برچسب تاریخی بریتانیا زیر ۲۵ و چهار هفته دارد. این دو مرجع بازار ایران را تعیین نمی‌کنند.",
+      "hold": "تطبیق نسخهٔ ایران، غلظت بی‌کربنات، ترکیبات/قند، سن، هشدار، مصرف و نگهداری همان بطری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:thymex-irandarouk",
+      "track": "respiratory",
+      "sources": [
+        "https://irandarouk.com/?idk_route=products/thymex-53505"
+      ],
+      "observation": "ایران داروک تیمکس معمولی با آویشن باغی، بطری قهوه‌ای و پیمانه مدرج: ۱۲۰ mL شناسه 4230938936555956 و ۱۴۰ mL شناسه 0007567252184526؛ دو ارائه جدا. نبودن عسل در فهرست کوتاه به معنی تأیید بدون عسل نیست.",
+      "hold": "بروشور خود حجم برای غلظت، سن، هشدار، مصرف/تهیه و نگهداری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:thymex-plus-irandarouk-140",
+      "track": "respiratory",
+      "sources": [
+        "https://irandarouk.com/?idk_route=products/thymex-plus-53506"
+      ],
+      "observation": "صفحهٔ سازنده، تیمکس پلاس ۱۴۰ mL، آویشن باغی + عسل، بطری قهوه‌ای و پیمانه مدرج، شناسه 8183483052677205. گزارش فروشگاه از پلاس ۱۲۰ هنوز تأیید نیست.",
+      "hold": "بروشور همین بسته برای مقدار ترکیبات، سن، هشدار، روش و نگهداری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:pelargin-kids",
+      "track": "respiratory",
+      "sources": [
+        "https://heliospharmed.com/پلارژین/",
+        "https://heliospharmed.com/wp-content/uploads/2025/07/pelargin2.jpg"
+      ],
+      "observation": "تصویر رسمی: شربت پلارژین کیدز ۱۲۰ میلی‌لیتر و نشان Gluten Free؛ بازوی جعبه خوانایی مقادیر را ندارد؛ شربت بزرگسال جداست.",
+      "hold": "مقدار و استانداردسازی عصاره، سن، منع/احتیاط، نحوه مصرف و نگهداری. ادعای سن در صفحهٔ خانوادهٔ محصولات کافی نیست.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:pelargin-drops",
+      "track": "respiratory",
+      "sources": [
+        "https://heliospharmed.com/پلارژین/",
+        "https://heliospharmed.com/wp-content/uploads/2025/07/pelargin3.jpg"
+      ],
+      "observation": "تصویر رسمی قطره پلارژین ۳۰ میلی‌لیتر با عنوان Infants و Gluten Free. کلمه Infants حداقل سن یا دستور مصرف محسوب نمی‌شود.",
+      "hold": "جدول ماده به‌ازای میلی‌لیتر و مبنای هر قطره، بروشور، سن/دوز، هشدار، مصرف و نگهداری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:pediasure-fsmp-400",
+      "track": "nutrition",
+      "sources": [
+        "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=6"
+      ],
+      "observation": "قوطی پدیاشور Smart Choice FSMP وانیل ۴۰۰ گرم؛ فهرست بهستان Abbott، سن ذکرشده ۱–۱۰ سال، خوراکی یا لوله، FOS و پروبیوتیک نامشخص و ۱ kcal/mL را گزارش می‌کند. بدون لاکتوز به معنی بدون پروتئین شیر نیست.",
+      "hold": "پنل و راهنمای ایرانی دقیق برای مواد/آلرژن، سویه، مبنای انرژی/تهیه، نگهداری و کاربرد بالینی.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:cerelac-wheat-honey-milk",
+      "track": "nutrition",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/cerelac-12-months",
+        "https://www.nestle.ir/sites/g/files/pydnoa236/files/cerelak-12_0.jpg",
+        "https://ebneyamin.ir/Store/سرلاک-گندم-و-عسل-به-همراه-شیر-نستله-400-گرم/",
+        "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+      ],
+      "observation": "نستله ایران نسخهٔ گندم و عسل را در گروه بعد از پایان ۱۲ ماه، جدا از چندغله و چندمیوه نشان می‌دهد. حجم ۴۰۰ گرم/با شیر فعلاً فهرست بازار؛ منع عسل زیر ۱۲ ماه مستقل از شواهد برند.",
+      "hold": "جدول، آلرژن و آلودگی متقاطع، آماده‌سازی/نگهداری از همان قوطی ۴۰۰.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:cerelac-nutribiscuit",
+      "track": "nutrition",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/nutribiscuit",
+        "https://www.nestle.ir/sites/g/files/pydnoa236/files/nutri_0_0.jpg"
+      ],
+      "observation": "بیسکویت مغذی نستله ایران ۸۰ گرم، سن درج‌شده >۱ سال و نمای بسته 12+؛ نه سرلاک پودری. نوع کاکائویی از نوع ساده جدا.",
+      "hold": "جدول مقدار، ترکیبات و آلرژن، هشدار مصرف و نگهداری از همان بسته؛ رقیق‌سازی مختص سرلاک به این محصول منتقل نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:coamoxiclav-tehranchemie-125",
+      "track": "medicines",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/docs/review/assets/20261220-owner-four-packshots/tehranchemie-source.png",
+        "https://pillix.ir/medicine/med-hy2i"
+      ],
+      "observation": "کارتن دقیق: پودر برای حجم نهایی ۱۰۰ میلی‌لیتر، هر ۵ میلی‌لیتر پس از تهیه آموکسی‌سیلین ۱۲۵ mg به شکل تری‌هیدرات و کلاوولانیک اسید ۳۱٫۲۵ mg به شکل نمک پتاسیم. پنل نام دارنده مجوز تهران‌شیمی و سازنده AFA Chemi را ذکر می‌کند، اما نمای جلو عبارت متفاوتی دارد.",
+      "hold": "بروشور برای نقش سازنده، مقدار آب و روش تهیه، دما و مهلت و منع/هشدار و دوز؛ تعمیم از قدرت ۲۵۰ ممنوع.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:amoxicillin-kowsar",
+      "track": "medicines",
+      "sources": [
+        "https://ticaret.gov.tr/data/620ccbd713b87642c457ec20/Iranain%20Pharmaceutical2024%20%20ompanies%20DIrectory_240308_082255.pdf",
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/src/data/catalog-review/20261220-iramox-250-export-reference.json"
+      ],
+      "observation": "مدخل کوثر در فهرست شرکت‌ها قدرت ۲۵۰ mg/5mL و حجم نهایی ۱۰۰ mL را از ۱۲۵، ۲۰۰ و ۴۰۰ جدا می‌کند. کارتن موجود در مخزن صادرات ازبکستان است.",
+      "hold": "بسته جاری ایران برای آب، دما و مهلت پس از تهیه و دستور/هشدارها؛ از نسخه صادراتی منتقل نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:amoxicillin-loghman",
+      "track": "medicines",
+      "sources": [
+        "https://ticaret.gov.tr/data/620ccbd713b87642c457ec20/Iranain%20Pharmaceutical2024%20%20ompanies%20DIrectory_240308_082255.pdf",
+        "https://pillix.ir/medicine/med-1qgb"
+      ],
+      "observation": "مدخل سازنده پودر خوراکی ۲۵۰ mg/5mL را از ۱۲۵ mg/5mL جدا می‌کند؛ ۱۰۰ mL فعلاً فقط شاهد ثانویه. این کلید همان amoxicillin-loghman-125 نیست.",
+      "hold": "حجم دقیق، آب افزودنی، دما، مهلت، سن/دوز و هشدار از بروشور جاری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:prodentine-kids-icecream-70",
+      "track": "oral_devices",
+      "sources": [
+        "https://www.technolife.com/image/color_image_TLP-167691_0a60c257_1e14f4a5-80da-4c1d-8b0b-7a4a9fe69b4e.png",
+        "https://www.technolife.com/image/gallery-0-140532_21334ed9-9238-11f0-bea5-17f082fe705a.png"
+      ],
+      "observation": "نمای بسته ژل خمیردندان کودک پرودنتین، طعم بستنی، ۷۰ گرم و عبارت فلوراید کنترل‌شده؛ پنل عقب برای غلظت خوانا نیست.",
+      "hold": "نمک و ppm، سن، مقدار، روش و احتیاط و نگهداری از نسخه جاری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:frice-kids-gel",
+      "track": "oral_devices",
+      "sources": [
+        "https://www.ramin24.com/storage/media/transfer-rosheh/c237089c-7b0d-4558-b3df-ea33f5a10237.png",
+        "https://www.ramin24.com/products/87253"
+      ],
+      "observation": "نمای قرمز فریس، ژل مایع خمیردندان و دهان‌شویه ۲در۱، هندوانه، حاوی فلوراید و ویتامین A/E و بدون قند؛ ۱۰۰ mL فقط منبع فروشگاه، نه پنل جلو.",
+      "hold": "حجم قطعی، مقادیر و ppm فلوراید، سن و دستور آبکشی و هشدار/نگهداری از برچسب دقیق؛ فرمول کولا منتقل نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:bsk-adzofer-30",
+      "track": "supplements_growth",
+      "sources": [
+        "https://bsk.ir/products/قطره-آدزوفر/"
+      ],
+      "observation": "آدزوفر ۳۰ میلی‌لیتر طعم تافی: طبق سازنده در هر ۱ میلی‌لیتر A: ۱۵۰۰ IU، D3: ۴۰۰ IU، آهن لیپوزومال ۱۵ mg و ردیف «زینک گلوکونات» ۵ mg؛ مقدار روی المنتال استنباط نشود. قطره‌چکان مدرج و نگهداری زیر ۲۵، دور از نور/رطوبت/انجماد. اضافه‌بار آهن و مصرف هم‌زمان A/D/آهن و اختلال کلیه برای بازبینی درج شد.",
+      "hold": "مبنای روی و آهن از بستهٔ جاری، حداقل سن، مهلت پس از بازکردن و تأیید داروساز.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:bsk-kid3-15",
+      "track": "supplements_growth",
+      "sources": [
+        "https://bsk.ir/products/کید3/"
+      ],
+      "observation": "کید۳ معمولی ۱۵ میلی‌لیتر (نه فورت)، D3 ۴۰۰ IU در هر ۱ میلی‌لیتر؛ قطره‌چکان مدرج، زیر ۲۵ و دور از نور/رطوبت/انجماد. شرکت کلسیم یا D بالای سرم و حساسیت را در منع‌ها ذکر می‌کند.",
+      "hold": "حداقل سن و مهلت بازشدن از بروشور جاری؛ از فرمول فورت یا دوز سایر قطره‌ها استفاده نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:bsk-klevikids-30",
+      "track": "supplements_growth",
+      "sources": [
+        "https://bsk.ir/products/کلوی-کیدز/",
+        "https://bsk.ir/پرسش-و-پاسخ/"
+      ],
+      "observation": "کلوی‌کیدز ۳۰ میلی‌لیتر لیمویی؛ در ۱ میلی‌لیتر DHA ۴۰ mg، A ۱۵۰۰ IU، D3 ۶۰۰ IU و E ۱۰ IU. روی گرافیک EPA آمده ولی جدول مقدار ندارد. زیر ۲۵ و دور از نور/رطوبت/انجماد طبق شرکت؛ متن پرسش‌وپاسخ منبع برچسب رسمی نیست.",
+      "hold": "مقدار EPA، حداقل سن، احتیاط و مهلت بازکردن از بروشور جاری؛ با ClorKids 200 جایگزین نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:cinere-baby-moisturizer-75",
+      "track": "skin",
+      "sources": [
+        "https://cinere.ir/product/baby-moisturizing-cream/"
+      ],
+      "observation": "مرطوب‌کننده کودک سینره ۷۵ میلی‌لیتر برای پوست صورت/بدن طبق شرکت؛ ماکادمیا، آووکادو، کره کاکائو و شی و عصاره کبر ذکر شده‌اند، بدون مقدار.",
+      "hold": "INCI، سن قطعی محصول، دستور، هشدار و نگهداری/مهلت پس از بازکردن از بستهٔ دقیق.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:babyland-wheat-germ-200",
+      "track": "skin",
+      "sources": [
+        "https://shekofa.com/productGuide/EN/Babyland.pdf#page=3"
+      ],
+      "observation": "راهنمای سازنده: شامپوی کودک بیبی‌لند با عصاره جوانه گندم، ۲۰۰ میلی‌لیتر؛ مستقل از نسخه ویتامین E.",
+      "hold": "INCI و غلظت، سن، دستور/هشدار و نگهداری یا مهلت بازشدن.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:babyland-vitamin-e-200",
+      "track": "skin",
+      "sources": [
+        "https://shekofa.com/productGuide/EN/Babyland.pdf#page=3"
+      ],
+      "observation": "راهنمای سازنده: شامپو نرم‌کننده کودک بیبی‌لند غنی‌شده با ویتامین E، ۲۰۰ میلی‌لیتر؛ جدا از جوانه گندم.",
+      "hold": "INCI و غلظت، سن، دستور/هشدار و نگهداری یا مهلت بازشدن.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    }
+  ]
+}
