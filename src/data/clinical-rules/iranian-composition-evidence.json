@@ -45,17 +45,13 @@
       "reportedStrength": "7 mg / 1 mL (بسته مشاهده‌شده)",
       "pack": "15 mL",
       "sources": [
-        "https://ofoghdarou.com/supplements/fefol/fefolkids-liposomal-iron-drops/",
-        "https://fefolfamily.com/fefol-kids/",
-        "https://asamdaroo.com/product/interpharm-fefol-kids-drops/",
         "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json",
-        "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/",
-        "https://fefolfamily.com/",
-        "https://darunet.com/product/interpharm-fefol-kids-drops/"
+        "https://ofoghdarou.com/en/catalog/products/",
+        "https://ofoghdarou.com/supplements/ففول/fefolipo-14mg-drops/"
       ],
-      "note": "جدول بسته ایرانی ۱۵ میلی‌لیتری ۷ میلی‌گرم آهن در هر میلی‌لیتر و ۱۵ وعده را نشان می‌دهد. نسخه ۱۴ میلی‌گرمی جداست؛ مبنای حجمی آن تأیید نشده و طعم تعیین‌کننده قدرت نیست.",
+      "note": "عدد ۷ میلی‌گرم در هر میلی‌لیتر فقط برای بسته ایرانی ۱۵ میلی‌لیتری مشاهده‌شده است. افق‌دارو ففولیپو ۷ و ۱۴ را جدا معرفی کرده؛ مبنای حجمی مقدار ۱۴ در صفحه آن نسخه تصریح نشده است. از طعم یا روش مصرف برای حدس غلظت استفاده نشود.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "base:eurhovital-ferrokids",
@@ -2041,9 +2037,10 @@
       "reportedStrength": null,
       "pack": "15 mL",
       "sources": [
-        "https://bsk.ir/products/کید3-فورت/"
+        "https://bsk.ir/products/کید3-فورت/",
+        "https://bsk.ir/wp-content/uploads/2025/10/kid3-fort.png"
       ],
-      "note": "صفحه بنیان سلامت کسری برای نسخهٔ معرفی‌شده، اطلاعات «در هر میلی‌لیتر» و «در هر قطره» را جدا می‌آورد. گزارش‌های دیگر با آن هم‌خوان نیستند. از تقسیم مقدار به حجم کل بطری یا تبدیل قطره و میلی‌لیتر استفاده نکنید؛ برچسب و قطره‌چکان همان بسته را با داروساز تطبیق دهید.",
+      "note": "تصویر کارتن ۱۵ میلی‌لیتری سازنده و جدول متنی در همان سایت، برای غلظت در هر میلی‌لیتر اختلاف ده‌برابری دارند. اولویت با تطبیق برچسب و بروشور همان سری بسته است. تا رفع اختلاف، عدد یا تبدیل قطره به میلی‌لیتر به‌عنوان راهنمای مصرف نمایش داده نمی‌شود.",
       "labelVerified": false,
       "retrievedOn": "2026-12-23"
     },
@@ -2274,16 +2271,17 @@
     {
       "productKey": "family:arta-baby-synbiotic-30",
       "ingredients": [
-        "Lacticaseibacillus rhamnosus GG و Bifidobacterium lactis BS01 (صفحه سازنده)",
-        "فروکتوالیگوساکارید و ویتامین D3"
+        "در بسته تصویری سازنده: Lacticaseibacillus rhamnosus GG و Bifidobacterium lactis BS01",
+        "در همان بسته: فروکتوالیگوساکارید و ویتامین D3"
       ],
       "reportedStrength": null,
       "pack": "30 ساشه",
       "sources": [
         "https://artabiotic.com/products/artabiotic-baby-sachets/",
+        "https://artabiotic.com/images/products/artabiotic-baby-synbiotic-sachets-package-20261008-640.webp",
         "https://artabiotic.com/en/products/artabiotic-baby-sachets/"
       ],
-      "note": "ترکیبات صفحه سازنده با بعضی گزارش‌های بازار و نسخه‌های بسته‌بندی هم‌خوان نیستند. عنوان «بی‌بی» به معنی مجاز بودن برای نوزاد نیست؛ بسته، فرمول، سن و مقدار مصرف برای رکورد ایران باید جدا تأیید شوند.",
+      "note": "ترکیب فقط مربوط به بستهٔ زرد ۳۰ ساشه‌ای با پنل خوانای سازنده است. این تصویر ادعای BB-12 را برای همین بسته تأیید نمی‌کند. این ترکیب به بستهٔ قدیمی یا قطره تعمیم داده نمی‌شود؛ عنوان «بی‌بی» به معنی مجاز بودن برای نوزاد نیست.",
       "labelVerified": false,
       "retrievedOn": "2026-12-23"
     },
@@ -2980,7 +2978,7 @@
         "https://www.dayonixpharma.com/irofix-forte/",
         "https://dayonixpharma.com/irofix/"
       ],
-      "note": "سازنده قطره فورت را جدا از کپسول فورت معرفی می‌کند، اما تطبیق غلظت با برچسب همین بطری ۳۰ میلی‌لیتری ایران انجام نشده است. با قطره معمولی یا کپسول جایگزین نشود.",
+      "note": "صفحه دایونیکس برای قطره فورت یک جدول بر مبنای هر میلی‌لیتر دارد و کپسول را جدا معرفی می‌کند. چون تطبیق پنل همین بطری ۳۰ میلی‌لیتری ایران انجام نشده، عدد به این بسته منتقل نشده است. قطره معمولی و کپسول فورت جایگزین این مدل نیستند.",
       "labelVerified": false,
       "retrievedOn": "2026-12-23"
     },
