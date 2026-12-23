@@ -2164,6 +2164,14 @@
       "status": "held_current_iranian_leaflet_or_review",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/fab60e735a0e8baf7fd9fc4d82b3b85477603a5b/docs/review/clinical-product-completion/20261223-cough-carton-and-variant-review-batch-14.json",
       "note": "Identity or variant evidence documented; exact local label fields remain held."
+    },
+    {
+      "id": "catalog-seven-track-batch-15-20261223",
+      "type": "system-check",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "status": "parallel_draft_evidence_verified_not_complete",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/c2462c8077a94af30bd173e9404bb127febff72d/docs/review/clinical-product-completion/20261223-active-key-completion-manifest.json",
+      "note": "34 disjoint draft records across seven tracks. 103 of 711 tracked review evidence; cough 22/22 tracked. Held fields remain unapproved; no merge or runtime change."
     }
   ]
 }
