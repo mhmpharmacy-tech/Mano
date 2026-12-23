@@ -351,4 +351,13 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "categoryFa": "سلامت کودک",
     "summaryFa": "مرجع پیش‌نویس تحریریه"
   },
+  {
+    "id": "aap_family_media_plan",
+    "titleFa": "برنامه خانوادگی استفاده از رسانه",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/family-life/Media/Pages/How-to-Make-a-Family-Media-Use-Plan.aspx",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
 ];
