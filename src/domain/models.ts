@@ -125,6 +125,7 @@ export interface Article {
   sourceIds: string[];
   reviewStatus: ReviewStatus;
   lastReviewedFa: string;
+  reviewAttributionFa?: string;
   isHighRisk?: boolean;
 }
 
