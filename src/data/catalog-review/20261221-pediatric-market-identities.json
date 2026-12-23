@@ -415,11 +415,17 @@
       "pack": "۲۰ میلی‌لیتر",
       "ingredients": "کاراژلوز",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/sigma-pharm-coldamaris-rachenspray-20-ml/",
-      "photo": null,
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/colda-maris-throat-carragelose-20-front.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-colda-maris-throat-carragelose-20.webp",
+        "sha256": "0a979023258fc933bd276a0c9eb65d93be44071e68fcbcfee5544501675070b4",
+        "originalSha256": "8d728785354cb6540335ea96a012394e6baeebff0536359f3e35271b5675cbe4",
+        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/main/docs/review/source-originals/20261223-owner-shelf-fronts/colda-maris-throat-carragelose-20-front.webp",
+        "rights": "owner_supplied"
+      },
       "strengthReferenceFa": null,
-      "marketReferenceUrl": "https://www.davacenter.com/product/coldamaris-throat-oral-spray-20ml/"
+      "marketReferenceUrl": "https://ebneyamin.ir/Store/sigma-pharm-coldamaris-rachenspray-20-ml/"
     }
   ]
 }
