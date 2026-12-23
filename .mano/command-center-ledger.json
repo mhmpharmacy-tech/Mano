@@ -1966,6 +1966,19 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/905"
       ],
       "note": "All three prior held crops replaced using owner-attested authorized exact retail photos: Dilice, Nixetrin and Laminin. Alternate Laminin Iranian packaging preserved as distinct source revision. Exact six uploaded blobs verified; 1600 RGB VP8L white, long edge 1312. PR #905 merged independently, #916 still pending."
+    },
+    {
+      "id": "mano-colda-maris-throat-1054-bb32818-merge",
+      "type": "merge",
+      "observed_main": "bb328189c307127c2131fd874b8b975940a7dad5",
+      "catalog_id": "pack:colda-maris-throat-carragelose-20",
+      "output_sha256": "0a979023258fc933bd276a0c9eb65d93be44071e68fcbcfee5544501675070b4",
+      "status": "merged_exact_head_checks_passed_live_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1054",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/bb328189c307127c2131fd874b8b975940a7dad5"
+      ],
+      "note": "Direct crop used as visual packaging reference; no label verification or clinical approval. All 14 PR workflows succeeded."
     }
   ]
 }
