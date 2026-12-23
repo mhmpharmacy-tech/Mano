@@ -1,3 +1,4 @@
+import owner6736 from '../data/catalog-review/20261223-owner-6736-6745.json';
 import owner6755 from '../data/catalog-review/20261223-owner-6755.json';
 import ownerDec23 from '../data/catalog-review/20261223-owner-package-images.json';
 import zilineWeeCare from '../data/catalog-review/20261222-ziline-wee-care-n508.json';
@@ -421,6 +422,27 @@ if (owner6755.schemaVersion === 1 && owner6755.scope === 'owner_package_visual_o
       path:row.path, sha256:row.sha256, visualKind:'photographic_reference', regionalPhotographicReference:true,
       clinicalApprovalGranted:false, labelTextVerified:false, limitation:row.limitation}});
   }
+}
+
+// Owner-authorized package photographs. Existing identities are reused explicitly.
+const owner6736Existing = new Set(['family:aras-co-night-60', 'family:bsk-liposofer-forte-30', 'pack:shelf-attentin-3-jahan-24']);
+for (const row of owner6736.entries) {
+  if (!row.ownerVisualApproved || row.clinicalApprovalGranted !== false ||
+      row.labelTextVerified !== false || row.watermarkOnLabel ||
+      !/^[a-f0-9]{64}$/.test(row.sha256) ||
+      row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp' ||
+      excluded.has(row.key) || retiredFromPublicAtlas.has(row.key)) continue;
+  if (row.existing) {
+    if (!owner6736Existing.has(row.key) || !products.has(row.key)) continue;
+  } else {
+    if (!/^pack:owner-dec23b-[a-z0-9-]+$/.test(row.key) || products.has(row.key)) continue;
+    products.set(row.key, {key:row.key, name:row.name + ' (' + row.nameEn + ')', group:row.group,
+      sourceStatus:row.origin, packageIdentificationOnly:true, reportedIdentity:row.identity});
+  }
+  photos.set(row.key, {representative:false, visual:{productKey:row.key, name:row.name,
+    category:row.group, path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
+    imageOrigin:row.origin, ownerVisualApproved:true, clinicalApprovalGranted:false,
+    labelTextVerified:false, limitation:row.limitation}});
 }
 
 export function findPublicAtlasProduct(key: string) {
