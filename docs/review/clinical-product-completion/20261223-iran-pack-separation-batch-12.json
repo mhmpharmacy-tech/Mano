@@ -100,20 +100,100 @@
     },
     {
       "key": "family:pedi-cough-dineh",
-      "evidenceTier": "iran_carton_front_observed",
+      "evidenceTier": "iran_carton_front_and_bilingual_side_panels_observed_age_safety_hold",
       "sources": [
         "https://darunex.com/wp-content/uploads/2024/12/شربت-پدی-کاف-دینه-600x676.webp",
-        "https://sabads.com/product/dineh-pedi-cough-herbal-syrup-60-ml/"
+        "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Pedi-Cough-Herbal-Pediatric-Cough-Syrup-1.jpg",
+        "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Pedi-Cough-Herbal-Pediatric-Cough-Syrup-60-ml-en.jpg",
+        "https://darunex.com/wp-content/uploads/2024/12/ترکیبات-شربت-پدی-کاف-دینه.webp",
+        "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
       ],
-      "observed": "روی نمای جلوی پدی کاف دینه، شربت گیاهی، ۶۰ میلی‌لیتر و عبارت بدون الکل خواناست. نام و حجم آن با آوی پکت ۱۲۰ متفاوت است.",
-      "hold": "جدول مقدار تیمول، ختمی و عشقه و شرایط نگهداری را بدون خواندن پنل همان جعبه تأیید نکنید؛ عبارت کودکان روی نما به معنی تأیید نوزادان نیست.",
+      "observed": "پدی‌کاف دینه، شربت خوراکی ۶۰ میلی‌لیتر، بدون الکل طبق نمای جلو؛ پنل فارسی و انگلیسی مبنای ۱ و ۵ میلی‌لیتر و ۴ هفته مهلت پس از بازکردن را نشان می‌دهند.",
+      "hold": "پنل این بسته بازهٔ ۱ تا ۲ سال را ذکر می‌کند. EMA برای فرآورده‌های تک‌جزئی برگ عشقه مصرف زیر ۲ سال را به دلیل خطر تشدید علائم تنفسی منع می‌کند و فرآورده‌های ترکیبی را در آن تک‌نگار پوشش نمی‌دهد. این تفاوت یک علامت ایمنی برای بازبینی است، نه حکم مستقیم درباره مجوز ایرانی این ترکیب. دستور کودک تا تطبیق بروشور جاری همان بسته و بازبینی داروساز برای استفاده عمومی یا موتور دوز فعال نشود؛ هیچ ادعای مصرف زیر یک سال از منابع دیگر وارد نشود.",
       "ageEligibility": null,
       "reconstitutionWaterMl": null,
       "postOpeningStorage": null,
       "pediatricDose": null,
       "labelVerified": false,
       "clinicalApprovalGranted": false,
-      "approvedForRuntime": false
+      "approvedForRuntime": false,
+      "labelTranscription": {
+        "volumeMl": 60,
+        "form": "شربت خوراکی آماده",
+        "compositionBasisMl": 5,
+        "active": [
+          {
+            "name": "عصاره آویشن (Thymus vulgaris)",
+            "extractMl": 1.5,
+            "standardization": {
+              "phenolicCompoundsMg": 0.5,
+              "expressedAs": "thymol",
+              "notPureThymolClaim": true
+            }
+          },
+          {
+            "name": "برگ عشقه (Hedera helix)",
+            "mg": 125,
+            "notAnExtractStrengthClaim": true
+          },
+          {
+            "name": "گل و ریشه ختمی (Althaea officinalis)",
+            "mg": 62.5
+          }
+        ],
+        "otherIngredients": [
+          "ساکاروز",
+          "نیپاژین",
+          "نیپازول",
+          "آب خالص"
+        ],
+        "observedDirections": {
+          "labelAgeBandOneToTwoYears": {
+            "volumeMl": 2.5
+          },
+          "olderChildPrintedWithoutBoundaries": {
+            "volumeMl": 5
+          },
+          "adult": {
+            "volumeMl": 10
+          },
+          "printedFrequency": "۳ تا ۶ بار در روز در صورت نیاز؛ فقط رونویسی پنل",
+          "notDosingRule": true
+        },
+        "preparation": {
+          "readyToUse": true,
+          "reconstitutionRequired": false,
+          "shakeInstructionObserved": null
+        },
+        "contraindications": [
+          "سابقه حساسیت به اجزای فرآورده"
+        ],
+        "precautionsAndWarnings": [
+          "در صورت مصرف سایر داروها با پزشک یا داروساز مشورت شود.",
+          "حاوی ساکاروز؛ مقدار در پنل دیده‌شده اعلام نشده.",
+          "مصرف زیر ۲ سال در مانو در انتظار بازبینی است."
+        ],
+        "storage": {
+          "belowCelsius": 30,
+          "protectFrom": [
+            "نور",
+            "رطوبت"
+          ],
+          "keepOutOfReachOfChildren": true,
+          "afterOpeningLimitWeeks": 4
+        },
+        "leafletNeededFor": [
+          "حدود دقیق گروه سنی «کودکان»",
+          "حداکثر مدت درمان",
+          "بازبینی مصرف زیر ۲ سال در نسخهٔ فعلی ایران و سایر هشدارها"
+        ],
+        "panelSha256": [
+          "ccf1e2a545f0be65a2ec81e6c2b3e1e07fdd7a2a246193f899493f3412c7d209",
+          "be823a344c19ced41a74ae76131aec234c4ef520929ae75d67457a54ceb53247",
+          "126386ee73548419b7fe671d319b98963d90281b2230167da12ad0930bc26dd3"
+        ],
+        "status": "observed_pack_only_pediatric_age_review_hold"
+      }
     },
     {
       "key": "family:ivoramy-kids-ahura",
