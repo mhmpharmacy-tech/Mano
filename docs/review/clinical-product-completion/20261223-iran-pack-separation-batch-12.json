@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "bb328189c307127c2131fd874b8b975940a7dad5",
+  "sourceScope": "Packaging inscriptions are direct, attributed observations, not clinical instructions. Retail product metadata is an identity lead, not primary label evidence. No images copied; no claims promoted to runtime.",
+  "records": [
+    {
+      "key": "family:dineh-avipact-120",
+      "evidenceTier": "iran_carton_front_observed",
+      "sources": [
+        "https://darunex.com/wp-content/uploads/2024/12/73e260-600x675.webp",
+        "https://darunex.com/product/dina-packet-avi-syrup/"
+      ],
+      "observed": "روی جعبهٔ Dineh Avipect Herbal Syrup حجم ۱۲۰ میلی‌لیتر و عبارت Thyme ext. & Althaea خواناست. رکورد فعلی کاتالوگ فقط عصاره آویشن را گزارش کرده؛ بستهٔ مشاهده‌شده ختمی را هم نام می‌برد.",
+      "hold": "فرمول کامل، نوع/مقدار هر عصاره، الکل، سن و نگهداری فقط با پنل خوانا یا بروشور همان بسته؛ داده‌های پدی کاف منتقل نشود.",
+      "ageEligibility": null,
+      "reconstitutionWaterMl": null,
+      "postOpeningStorage": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:pedi-cough-dineh",
+      "evidenceTier": "iran_carton_front_observed",
+      "sources": [
+        "https://darunex.com/wp-content/uploads/2024/12/شربت-پدی-کاف-دینه-600x676.webp",
+        "https://sabads.com/product/dineh-pedi-cough-herbal-syrup-60-ml/"
+      ],
+      "observed": "روی نمای جلوی پدی کاف دینه، شربت گیاهی، ۶۰ میلی‌لیتر و عبارت بدون الکل خواناست. نام و حجم آن با آوی پکت ۱۲۰ متفاوت است.",
+      "hold": "جدول مقدار تیمول، ختمی و عشقه و شرایط نگهداری را بدون خواندن پنل همان جعبه تأیید نکنید؛ عبارت کودکان روی نما به معنی تأیید نوزادان نیست.",
+      "ageEligibility": null,
+      "reconstitutionWaterMl": null,
+      "postOpeningStorage": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:ivoramy-kids-ahura",
+      "evidenceTier": "iran_carton_front_with_pack_volume_listing",
+      "sources": [
+        "https://asamdaroo.com/wp-content/uploads/2024/10/Ahura-Darou-Ivora-Kids-Cough-Syrup-60-ml-1-150x150.jpg",
+        "https://asamdaroo.com/product/ahura-darou-ivora-kids-cough-syrup-60-ml/",
+        "https://sabads.com/product/ahura-darou-aivoramy-kids-cough/"
+      ],
+      "observed": "در نمای جعبه نام Aivoramy Kids Cough Syrup دیده می‌شود؛ حجم ۶۰ میلی‌لیتر از دو فهرست دقیق و رکورد مانو است، نه پنل خوانا. نسخهٔ ۱۲۰ میلی‌لیتری را یکی نگیرید.",
+      "hold": "غلظت عصاره و پایهٔ اندازه‌گیری، سن و نگهداری از بروشور نسخهٔ Kids لازم است.",
+      "ageEligibility": null,
+      "reconstitutionWaterMl": null,
+      "postOpeningStorage": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:amoxicillin-tehranchemie-125",
+      "evidenceTier": "catalog_identity_only_exact_label_pending",
+      "sources": [
+        "https://pillix.ir/medicine/med-wu33",
+        "https://www.daroosazi.com/drug-brands/amoxicillin-tehranchemi-125mg-5ml-100ml-pow-susp/"
+      ],
+      "observed": "رکورد بازار و مانو پودر سوسپانسیون ۱۲۵ میلی‌گرم در ۵ میلی‌لیتر و بطری با حجم نهایی گزارش‌شدهٔ ۱۰۰ میلی‌لیتر را جداگانه فهرست می‌کنند. در کاتالوگ، صاحب پروانه تهران شیمی و سازنده قراردادی آفا شیمی گزارش شده. تصویر صفحه شمای مولکول است، نه مدرک بسته‌بندی.",
+      "hold": "۱۰۰ میلی‌لیتر مقدار آب افزودنی نیست. بدون برچسب همین نسخه و بروشور، مقدار آب و نگهداری پس از تهیه نامشخص است؛ آفاموکس را با این محصول یکی نگیرید.",
+      "ageEligibility": null,
+      "reconstitutionWaterMl": null,
+      "postOpeningStorage": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:amoxicillin-loghman-125",
+      "evidenceTier": "catalog_identity_only_exact_label_pending",
+      "sources": [
+        "https://pillix.ir/medicine/med-ejo8"
+      ],
+      "observed": "رکورد بازار و مانو پودر سوسپانسیون لقمان ۱۲۵ میلی‌گرم در ۵ میلی‌لیتر، با حجم نهایی گزارش‌شدهٔ ۱۰۰ میلی‌لیتر را فهرست کرده‌اند؛ بسته/بروشور دقیق در منابع بررسی‌شده خوانده نشد.",
+      "hold": "مقدار آب از حجم نهایی استنتاج نشود؛ دما و مهلت مصرف بعد از تهیه از فرآوردهٔ ۲۵۰ یا برند دیگر منتقل نشود.",
+      "ageEligibility": null,
+      "reconstitutionWaterMl": null,
+      "postOpeningStorage": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    }
+  ]
+}
