@@ -422,7 +422,7 @@ if (owner6755.schemaVersion === 1 && owner6755.scope === 'owner_package_visual_o
         row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp') continue;
     photos.set(key, {representative:false, visual:{productKey:key, name:row.name, category:row.group,
       path:row.path, sha256:row.sha256, visualKind:row.origin === 'owner_authorized_reference_reconstruction' ? 'reference_reconstruction' : 'photographic_reference',
-      imageOrigin:row.origin, regionalPhotographicReference:row.origin !== 'owner_authorized_reference_reconstruction',
+      imageOrigin:row.origin, ...(row.origin !== 'owner_authorized_reference_reconstruction' ? {regionalPhotographicReference:true as const} : {}),
       clinicalApprovalGranted:false, labelTextVerified:false, limitation:row.limitation}});
   }
 }
