@@ -315,4 +315,31 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "categoryFa": "سلامت کودک",
     "summaryFa": "مرجع پیش‌نویس تحریریه"
   },
+  {
+    "id": "cdc_safe_infant_sleep",
+    "titleFa": "راهنمای خواب ایمن شیرخوار",
+    "organization": "CDC",
+    "url": "https://www.cdc.gov/sudden-infant-death/sleep-safely/",
+    "year": "۲۰۲۶",
+    "categoryFa": "خواب ایمن",
+    "summaryFa": "وضعیت خواب، سطح صاف و سفت و هم‌اتاقی بدون هم‌تختی."
+  },
+  {
+    "id": "aap_safe_infant_sleep",
+    "titleFa": "توضیح توصیه‌های AAP برای خواب ایمن",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Preventing-SIDS.aspx",
+    "year": "۲۰۲۶",
+    "categoryFa": "خواب ایمن",
+    "summaryFa": "توصیه‌های کاهش خطر مرگ مرتبط با خواب شیرخوار."
+  },
+  {
+    "id": "aap_sleep_duration",
+    "titleFa": "توصیه‌های مدت خواب متناسب با سن",
+    "organization": "AAP / Pediatrics",
+    "url": "https://publications.aap.org/pediatrics/article/153/3/e2023065480/196676/The-Role-of-the-Pediatrician-in-the-Promotion-of",
+    "year": "۲۰۲۴",
+    "categoryFa": "مدت خواب",
+    "summaryFa": "دامنه‌های خواب روزانه متناسب با سن، با احتساب چرت."
+  },
 ];

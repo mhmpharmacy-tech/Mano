@@ -380,7 +380,7 @@ export const ARTICLES_CATALOG: Article[] = [
     relatedSlugs: ['growth-and-development', 'when-to-see-doctor'],
     nextStepCtaLabelFa: 'بازگشت به بخش رشد و پایش کودک',
     nextStepRouteKey: 'growth',
-    sourceIds: ['aap_med_safety', 'cdc_milestones'],
+    sourceIds: ['cdc_safe_infant_sleep', 'aap_safe_infant_sleep', 'aap_sleep_duration'],
     reviewStatus: 'VERIFIED',
     lastReviewedFa: 'تطبیق منابع علمی: ۲۰۲۶/۱۲/۰۴',
     isHighRisk: true,
