@@ -387,23 +387,6 @@
       "marketReferenceUrl": "https://orchidlife.org/medicine/premilatic/"
     },
     {
-      "key": "pack:afa-afaclav-500-125-tablets-20",
-      "group": "medicine",
-      "subcategory": "oral",
-      "nameFa": "آفاکلاو ۶۲۵ آفا شیمی",
-      "nameEn": "Afaclav 625",
-      "brand": "آفا شیمی",
-      "form": "قرص خوراکی روکش‌دار",
-      "pack": "۲۰ قرص",
-      "ingredients": "آموکسی‌سیلین و اسید کلاوولانیک",
-      "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://pillix.ir/medicine/med-fe0y",
-      "photo": null,
-      "strengthReferenceFa": "۵۰۰ میلی‌گرم آموکسی‌سیلین + ۱۲۵ میلی‌گرم اسید کلاوولانیک در هر قرص",
-      "marketReferenceUrl": "https://www.darooha.com/brands/afaclav-500-mg-125-mg"
-    },
-    {
       "key": "pack:eadeh-sunactin-standard-drops-30",
       "group": "supplement",
       "subcategory": "iron",
