@@ -391,7 +391,7 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "id": "nhs_vomiting",
     "titleFa": "اسهال و استفراغ",
     "organization": "NHS",
-    "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+    "url": "https://www.nhs.uk/conditions/diarrhoea-and-vomiting/",
     "year": "بازدید ۲۰۲۶",
     "categoryFa": "سلامت کودک",
     "summaryFa": "مرجع پیش‌نویس تحریریه"
