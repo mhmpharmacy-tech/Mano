@@ -47,9 +47,11 @@
       "sources": [
         "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json",
         "https://ofoghdarou.com/en/catalog/products/",
-        "https://ofoghdarou.com/supplements/ففول/fefolipo-14mg-drops/"
+        "https://ofoghdarou.com/supplements/ففول/fefolipo-14mg-drops/",
+        "https://mosbatesabz.com/wp-content/uploads/2026/09/Intrapharm-Fefolipo-14-Mg-15.webp",
+        "https://mosbatesabz.com/wp-content/uploads/2026/09/Intrapharm-Fefolipo-14-Mg-15-Ml.webp"
       ],
-      "note": "عدد ۷ میلی‌گرم در هر میلی‌لیتر فقط برای بسته ایرانی ۱۵ میلی‌لیتری مشاهده‌شده است. افق‌دارو ففولیپو ۷ و ۱۴ را جدا معرفی کرده؛ مبنای حجمی مقدار ۱۴ در صفحه آن نسخه تصریح نشده است. از طعم یا روش مصرف برای حدس غلظت استفاده نشود.",
+      "note": "برای رکورد بسته ۷ میلی‌گرمی، مقدار همان ۷ میلی‌گرم آهن لیپوزومال در هر میلی‌لیتر است. روی پنل جعبهٔ ففولیپو ۱۴ طعم شکلاتِ افق‌دارو، ستون «در هر میلی‌لیتر» صراحتاً ۱۴ میلی‌گرم را نشان می‌دهد، نه در هر قطره. این دو جعبه با هم ادغام نشده‌اند.",
       "labelVerified": false,
       "retrievedOn": "2026-12-23"
     },
@@ -2040,7 +2042,7 @@
         "https://bsk.ir/products/کید3-فورت/",
         "https://bsk.ir/wp-content/uploads/2025/10/kid3-fort.png"
       ],
-      "note": "تصویر کارتن ۱۵ میلی‌لیتری سازنده و جدول متنی در همان سایت، برای غلظت در هر میلی‌لیتر اختلاف ده‌برابری دارند. اولویت با تطبیق برچسب و بروشور همان سری بسته است. تا رفع اختلاف، عدد یا تبدیل قطره به میلی‌لیتر به‌عنوان راهنمای مصرف نمایش داده نمی‌شود.",
+      "note": "مبنای این رکورد نوشتهٔ جلوی کارتن رسمی ۱۵ میلی‌لیتری است: ۱۲٬۰۰۰ واحد بین‌المللی ویتامین D3 در هر میلی‌لیتر، فقط برای همین کارتن. جدول متنی سایت سازنده با جعبه اختلاف دارد؛ عددِ سایت مبنای این رکورد نیست. این مشاهدهٔ برچسب دستور مصرف نیست و برای تبدیل قطره به میلی‌لیتر استفاده نمی‌شود.",
       "labelVerified": false,
       "retrievedOn": "2026-12-23"
     },
@@ -2970,15 +2972,16 @@
     {
       "productKey": "family:dayonix-irofix-forte-drops-30",
       "ingredients": [
-        "آهن میکروکپسوله؛ غلظت بسته ۳۰ میلی‌لیتری ایران هنوز تطبیق نشده است."
+        "آهن لیپوزومال — 15 mg / 1 mL (روی جعبه ۳۰ میلی‌لیتری)"
       ],
       "reportedStrength": null,
       "pack": "30 mL",
       "sources": [
-        "https://www.dayonixpharma.com/irofix-forte/",
-        "https://dayonixpharma.com/irofix/"
+        "https://darunex.com/wp-content/uploads/2024/11/ec550f.webp",
+        "https://darunex.com/wp-content/uploads/2024/11/aa466a-600x600.webp",
+        "https://www.dayonixpharma.com/irofix-forte/"
       ],
-      "note": "صفحه دایونیکس برای قطره فورت یک جدول بر مبنای هر میلی‌لیتر دارد و کپسول را جدا معرفی می‌کند. چون تطبیق پنل همین بطری ۳۰ میلی‌لیتری ایران انجام نشده، عدد به این بسته منتقل نشده است. قطره معمولی و کپسول فورت جایگزین این مدل نیستند.",
+      "note": "پنل پشت کارتن قطره آیروفیکس فورت ۳۰ میلی‌لیتری، آهن لیپوزومال را ۱۵ میلی‌گرم در هر میلی‌لیتر نشان می‌دهد. این مقدار فقط ترکیب بسته مشاهده‌شده است، نه دستور مصرف؛ به قطره معمولی یا کپسول فورت تعمیم ندارد.",
       "labelVerified": false,
       "retrievedOn": "2026-12-23"
     },
