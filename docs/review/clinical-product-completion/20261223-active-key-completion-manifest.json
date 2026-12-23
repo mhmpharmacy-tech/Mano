@@ -19,9 +19,9 @@
   "definition": "Counts are catalog keys covered in specifically referenced review documents, not public pages, clinical approvals, or completed products. Not certified means not proved here; it does not invalidate prior human reviews. Keep exact keys and exclusions; verify applicable composition and quantity/denominator, product volume, licensed dose/eligibility where relevant, warnings/contraindications, use/preparation, storage, plus exact-pack verification and scope-appropriate human clinical validation before completion.",
   "counts": {
     "keys": 711,
-    "reviewEvidence": 120,
-    "priorEvidenceOnly": 88,
-    "untrackedByThisManifest": 503,
+    "reviewEvidence": 136,
+    "priorEvidenceOnly": 86,
+    "untrackedByThisManifest": 489,
     "provedComplete": 0
   },
   "coughCounts": {
@@ -231,9 +231,14 @@
       "key": "base:bsk-liposofer",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "حداقل سن و مهلت پس از بازکردن و تأیید بسته جاری؛ به مولتی یا فورت تعمیم نشود."
+      }
     },
     {
       "key": "base:dayonix-kidssi-ad",
@@ -611,9 +616,14 @@
       "key": "base:pediabest-ad-drops",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "پنل ایران برای فرمول، طعم، سن، دستور و نگهداری و هشدار؛ نسخه مولتی یا یوروویتال جایگزین نیست."
+      }
     },
     {
       "key": "base:pediabest-omega3",
@@ -1813,9 +1823,14 @@
       "key": "family:cerelac-rice-milk",
       "group": "food",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "پنل کمی، آلرژن‌ها، مقدار وزن قطعی، تهیه و نگهداری نسخه جاری."
+      }
     },
     {
       "key": "family:cerelac-wheat-apple-milk",
@@ -1845,17 +1860,27 @@
       "key": "family:cerelac-wheat-date-pieces",
       "group": "food",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "جدول کمی، ترکیبات/آلرژن و آماده‌سازی/نگهداری همان بستهٔ جاری."
+      }
     },
     {
       "key": "family:cerelac-wheat-fruit-milk",
       "group": "food",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "نام میوه‌ها، پنل دقیق، وزن و آلرژن، تهیه و نگهداری."
+      }
     },
     {
       "key": "family:cerelac-wheat-honey-milk",
@@ -1949,17 +1974,27 @@
       "key": "family:ciprofloxacin-dana-unitdose-05",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "بسته جاری برای کنترل تعداد، مواد، دما/نور، مهلت ویال یا پاکت و دستور/سن. دستور نسخه خارجی منتقل نشود."
+      }
     },
     {
       "key": "family:ciprosonate-sina-otic",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "برچسب جاری برای زمان بعد از بازکردن، منع/احتیاط سوراخ پرده یا لوله، سن و دوز؛ هیچ دستور تمدید/تکرار خودکار."
+      }
     },
     {
       "key": "family:clavicillin-kowsar",
@@ -2959,9 +2994,14 @@
       "key": "family:liposofer-multi",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "واحد و شکل دقیق ویتامین‌ها، حداقل سن و تطبیق بطری جاری و تأیید داروساز."
+      }
     },
     {
       "key": "family:loprax-exir",
@@ -3563,8 +3603,14 @@
       "group": "cough",
       "registry": "unified",
       "evidenceStatus": "attached_to_review",
-      "completionStatus": "not_certified",
+      "completionStatus": "blocked",
       "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "پنل جاری غلظت/نوع روی و عشقه، مصرف، نگهداری محلی، گروه‌بندی سن و بررسی بالینی."
+      },
+      "previousEvidence": {
         "batchFile": "20261223-cough-variant-batch-09.json",
         "status": "manufacturer_evidence_pending_exact_local_label"
       }
@@ -3678,6 +3724,12 @@
       "evidenceStatus": "attached_to_review",
       "completionStatus": "blocked",
       "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "بروشور دقیق برای غلظت/مبنای عصاره و بقیه دستور."
+      },
+      "previousEvidence": {
         "batchFile": "20261223-seven-track-evidence-batch-15.json",
         "commit": "f043f9cf544b296f1b311cea29c44deee690fb4e",
         "status": "blocked",
@@ -3689,8 +3741,14 @@
       "group": "cough",
       "registry": "unified",
       "evidenceStatus": "attached_to_review",
-      "completionStatus": "not_certified",
-      "latestEvidence": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json"
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "مقدار و مبنای هر عصاره، سن، دوز، احتیاط، روش و نگهداری؛ داده ساده منتقل نشود."
+      },
+      "previousEvidence": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json"
     },
     {
       "key": "family:phenolglycerin-hannan-10",
@@ -4083,9 +4141,14 @@
       "key": "family:sinatears-sina-10",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "برچسب جاری برای ماده نگهدارنده یا اجزای کمکی، مهلت بازشدن، احتیاط، دستور و سن."
+      }
     },
     {
       "key": "family:sma-pro-1-400",
@@ -4849,9 +4912,14 @@
       "key": "pack:babyland-aloe-shampoo-200",
       "group": "baby_cleanser",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "INCI، مقدار، سن، نحوه، احتیاط و نگهداری/مهلت."
+      }
     },
     {
       "key": "pack:babyland-cleansing-water-200",
@@ -4865,9 +4933,14 @@
       "key": "pack:babyland-detangling-200",
       "group": "baby_cleanser",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "INCI، مقدار، سن، نحوه، احتیاط و نگهداری/مهلت."
+      }
     },
     {
       "key": "pack:babyland-kids-toothbrush-379",
@@ -4886,9 +4959,14 @@
       "key": "pack:babyland-lavender-shampoo-200",
       "group": "baby_cleanser",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "INCI، مقدار، سن، نحوه، احتیاط و نگهداری/مهلت."
+      }
     },
     {
       "key": "pack:babyland-vitamin-e-200",
@@ -4928,9 +5006,14 @@
       "key": "pack:barij-baby-colic-120",
       "group": "colic_support",
       "registry": "owner_package",
-      "evidenceStatus": "prior_evidence_only",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "بروشور جاری برای مقدار عصاره‌ها، حداقل سن و تأیید ایمنی کاربرد نوزادی، مدت و نگهداری. تک‌نگار رازیانه شیرین حکم مستقیم این مخلوط نیست."
+      }
     },
     {
       "key": "pack:bebewink-ad-dha-30",
@@ -5545,9 +5628,14 @@
       "key": "pack:hihealth-orix-ors-orange-12",
       "group": "oral_rehydration",
       "registry": "owner_package",
-      "evidenceStatus": "prior_evidence_only",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "پشت لوله/بروشور دقیق برای مقدار الکترولیت در قرص و محلول، آب تهیه، مهلت مصرف محلول، هشدار و ارزیابی کودک. دستور فروشگاه به سایت یا موتور منتقل نشد."
+      }
     },
     {
       "key": "pack:holland-barrett-healthy-kids-vitamin-d3-30",
@@ -5757,9 +5845,14 @@
       "key": "pack:misswake-labubu-mouthwash-pink",
       "group": "oral_care",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "پنل برای حجم، ppm، الکل، سن و توانایی تف کردن، مقدار/نحوه/هشدار و نگهداری؛ ادعای بدون الکل تأیید نشده."
+      }
     },
     {
       "key": "pack:natures-plenty-kids-multi-effervescent-strawberry-20",
@@ -5935,9 +6028,14 @@
       "key": "pack:rejoy-reborn-toothbrush-202",
       "group": "oral_care",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-17.json",
+        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "status": "blocked",
+        "hold": "نظافت، نگهداری، هشدار و دوره تعویض مخصوص بسته."
+      }
     },
     {
       "key": "pack:salbutamol-alborz-120",
@@ -6205,18 +6303,18 @@
     }
   ],
   "latestIntake": {
-    "batch": 16,
-    "records": 21,
-    "newToTrackedEvidence": 17,
+    "batch": 17,
+    "records": 19,
+    "newToTrackedEvidence": 16,
     "tracks": {
-      "colic_ors": 3,
-      "respiratory": 4,
+      "colic_ors": 2,
+      "skin": 3,
       "nutrition": 3,
       "medicines": 3,
       "oral_devices": 2,
-      "supplements_growth": 3,
-      "skin": 3
+      "respiratory": 3,
+      "supplements_growth": 3
     },
-    "commit": "825ba9010357888e7b0bff28f3aa64c85bf0bb8b"
+    "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5"
   }
 }
