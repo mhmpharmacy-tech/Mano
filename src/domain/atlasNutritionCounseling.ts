@@ -203,10 +203,11 @@ export function buildAtlasNutritionCounseling(key:string){
  const specific=Object.hasOwn(exactFaq,key)?exactFaq[key]:null;
  const ingredients=!conflict && (r.sourceStatus==='manufacturer_reference'||r.sourceStatus==='retail_reference') ? (r.ingredients??[]).filter(v=>typeof v==='string'&&v.trim()) : [];
  const isReuteflor10=key==='family:farabiotic-reuteflor-sachet-10' && !conflict;
+ const visibleIdentity=isReuteflor10 ? {active:'Lactobacillus reuteri؛ سویه دقیق تأیید نشده',strength:null} : product.reportedIdentity;
  return {key,name:product.name,audience:guide.audience,source:isReuteflor10?reuteflorSource:guide.source,conflict,ingredients,
  evidenceStatus:r.sourceStatus==='manufacturer_reference'?'مرجع اولیه سازنده؛ برچسب تأیید نشده':r.sourceStatus==='retail_reference'?'مرجع اولیه فروشگاهی؛ برچسب تأیید نشده':conflict?'تعارض منابع؛ ترکیبات کمی قابل استناد نیست':'مرجع شناسایی بازار؛ اطلاعات بالینی کافی نیست',
  faqs:[...(specific?[specific]:[]),guide.faq,
- q('ترکیب و غلظت ثبت‌شده همین محصول چیست؟',conflict?'منابع متعارض‌اند؛ تا تطبیق برچسب واقعی عددی برای مصرف ارائه نمی‌شود.':(r.reportedIdentity?.active||r.reportedIdentity?.strength)?[r.reportedIdentity?.active,r.reportedIdentity?.strength].filter(Boolean).join('؛ ')+' — اطلاعات اولیه، نه تأیید برچسب.':'ترکیب یا غلظت دقیق هنوز احراز نشده است؛ برچسب محصول را به داروساز نشان دهید.'),
+ q('ترکیب و غلظت ثبت‌شده همین محصول چیست؟',conflict?'منابع متعارض‌اند؛ تا تطبیق برچسب واقعی عددی برای مصرف ارائه نمی‌شود.':(visibleIdentity?.active||visibleIdentity?.strength)?[visibleIdentity?.active,visibleIdentity?.strength].filter(Boolean).join('؛ ')+' — اطلاعات اولیه، نه تأیید برچسب.':'ترکیب یا غلظت دقیق هنوز احراز نشده است؛ برچسب محصول را به داروساز نشان دهید.'),
  q('مقدار، زمان مصرف و نگهداری را از کجا بدانم؟',isReuteflor10?'صفحهٔ سازنده برای بستهٔ ۱۰ عددی یخچال را ذکر می‌کند. بروشوری که از همان صفحه باز می‌شود مربوط به بستهٔ ۲۸ عددی است؛ دستور نگهداری آن را به بستهٔ ۱۰ عددی تعمیم ندهید و برچسب همان جعبه را با داروساز تطبیق دهید.':'برای این شناسه دستور اختصاصی تأییدشده ارائه نشده است. برچسب دقیق، سن و دستور داروساز یا پزشک ملاک است.'),
  q('آیا با محصول دیگری که عکس مشابه دارد قابل جایگزینی است؟','خیر؛ تصویر نماینده و شباهت نام یا بسته دلیل هم‌ارزی نیست. ترکیب، شکل و غلظت مستقل بررسی شوند.')]};
 }
