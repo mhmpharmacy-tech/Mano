@@ -2248,6 +2248,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/25a512a6d76e78702adc50d8a8ec52510f9a15be"
       ],
       "note": "66 baseline keys newly tracked, one earlier dossier upgraded; 253 of 479 tracked and 226 remain, 405 attached overall, 80 prior-only, 0 certified/approved/merged/published. Exact ibuprofen suspension strength conflict held; current packaging needed."
+    },
+    {
+      "id": "catalog-seven-track-batch-25-20261224",
+      "type": "system-check",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "status": "review_only_blocked_for_publication",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/2aca9dbb51e65379112ab791948dff81c0ecaa0d",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/795f114675acc60a48660d77c288a5d6f911c905"
+      ],
+      "note": "79 previously untracked baseline keys now reviewed, one older dossier upgraded. 332/479 progressed and 147 remain, 484 attached overall, 80 prior-only, 0 certified or published. KLAVUNAT 100 mL 7 vs 10 days in Turkish source revisions; exact Iranian pack required."
     }
   ]
 }
