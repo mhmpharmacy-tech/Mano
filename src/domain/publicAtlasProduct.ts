@@ -1,3 +1,4 @@
+import owner6755Extra from '../data/catalog-review/20261223-owner-6755-6763.json';
 import owner6736 from '../data/catalog-review/20261223-owner-6736-6745.json';
 import owner6755 from '../data/catalog-review/20261223-owner-6755.json';
 import ownerDec23 from '../data/catalog-review/20261223-owner-package-images.json';
@@ -443,6 +444,30 @@ for (const row of owner6736.entries) {
     category:row.group, path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
     imageOrigin:row.origin, ownerVisualApproved:true, clinicalApprovalGranted:false,
     labelTextVerified:false, limitation:row.limitation}});
+}
+
+// Owner-supplied package visuals for identification only.
+if (owner6755Extra.schemaVersion === 1 && owner6755Extra.scope === 'owner_package_visual_only' &&
+    owner6755Extra.clinicalApprovalGranted === false && owner6755Extra.labelTextVerified === false) {
+  for (const row of owner6755Extra.entries) {
+    if (!row.ownerVisualApproved || row.clinicalApprovalGranted !== false ||
+        row.labelTextVerified !== false || row.iranianRetailPackVerified !== false ||
+        row.watermarkOnLabel || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp') continue;
+    const key = row.catalogKey ?? row.key;
+    if (excluded.has(key) || retiredFromPublicAtlas.has(key)) continue;
+    if (row.catalogKey) {
+      if (!products.has(key)) continue;
+    } else {
+      if (products.has(key) || !/^pack:owner-dec23c-[a-z0-9-]+$/.test(key)) continue;
+      products.set(key, {key, name:row.name, group:row.group, company:row.company,
+        sourceStatus:row.origin, packageIdentificationOnly:true, reportedIdentity:row.identity});
+    }
+    photos.set(key, {representative:false, visual:{productKey:key, name:row.name,
+      category:row.group, path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
+      regionalPhotographicReference:true, clinicalApprovalGranted:false,
+      labelTextVerified:false, limitation:row.limitation}});
+  }
 }
 
 export function findPublicAtlasProduct(key: string) {
