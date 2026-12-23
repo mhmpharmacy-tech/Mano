@@ -420,7 +420,8 @@ if (owner6755.schemaVersion === 1 && owner6755.scope === 'owner_package_visual_o
     if (!row.path || !row.sha256 || row.watermarkOnLabel || !/^[a-f0-9]{64}$/.test(row.sha256) ||
         row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp') continue;
     photos.set(key, {representative:false, visual:{productKey:key, name:row.name, category:row.group,
-      path:row.path, sha256:row.sha256, visualKind:'photographic_reference', regionalPhotographicReference:true,
+      path:row.path, sha256:row.sha256, visualKind:row.origin === 'owner_authorized_reference_reconstruction' ? 'reference_reconstruction' : 'photographic_reference',
+      imageOrigin:row.origin, regionalPhotographicReference:row.origin !== 'owner_authorized_reference_reconstruction',
       clinicalApprovalGranted:false, labelTextVerified:false, limitation:row.limitation}});
   }
 }
@@ -635,6 +636,7 @@ export function findLensLabelCandidates(nameOrBrand:string,observed:AtlasIdentit
    return {product,rows,conflict,referenceKind} as const;
  })};
 }
+
 
 
 
