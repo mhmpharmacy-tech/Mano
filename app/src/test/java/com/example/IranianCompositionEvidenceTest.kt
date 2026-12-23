@@ -66,6 +66,19 @@ class IranianCompositionEvidenceTest {
     val osteoQuinone = requireNotNull(parsed["base:osteo-quinone-syrup"])
     assertEquals("300 mL", osteoQuinone.pack)
     assertTrue(osteoQuinone.note?.contains("وارفارین") == true)
+    assertNull(osteoQuinone.reportedStrength)
+    assertEquals(
+      listOf("کلسیم — 125 mg / 5 mL", "ویتامین D3 — 200 IU / 5 mL", "ویتامین K2 — 22.5 mcg / 5 mL"),
+      osteoQuinone.ingredients,
+    )
+
+    val sanostol = requireNotNull(parsed["base:sanostol-omega3"])
+    assertEquals("155 mL", sanostol.pack)
+    assertNull(sanostol.reportedStrength)
+    assertEquals(
+      listOf("روغن ماهی — 2000 mg / 10 mL", "مجموع امگا ۳ — 600 mg / 10 mL"),
+      sanostol.ingredients,
+    )
 
     val irofixSyrup = requireNotNull(parsed["family:dayonix-irofix-syrup-150"])
     assertTrue(irofixSyrup.ingredients.any { it.contains("20 mg / 5 mL") })
