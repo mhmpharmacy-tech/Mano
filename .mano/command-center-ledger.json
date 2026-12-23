@@ -2091,6 +2091,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/9f7cf0768668972bcf14d333f689bcc7ae8a834e"
       ],
       "note": "Bilingual carton confirms quantitative composition and four weeks after opening. Age-specific directions are review only; EMA single-ingredient ivy-leaf warning is not a determination for this Iranian combination. Not published."
+    },
+    {
+      "id": "mano-aivoramy-kids-6cbb400-carton",
+      "type": "system-check",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "catalog_id": "family:ivoramy-kids-ahura",
+      "status": "carton_transcribed_pediatric_age_hold",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/6cbb400fc5a3d351063c31960a6e029eb49b8178"
+      ],
+      "note": "Iran yellow Kids 60 carton confirms dried ivy extract, Hederacoside C marker, contraindications, and three months after opening. Infant directions conflict with EMA ivy warning and are not active; temperature and current leaflet remain unresolved."
     }
   ]
 }
