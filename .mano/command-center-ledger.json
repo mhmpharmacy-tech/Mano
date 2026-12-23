@@ -2015,6 +2015,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1055"
       ],
       "note": "Reuteflor 10 catalog identity and public education copy now separate 28-sachet storage and link manufacturer; Arta Baby FAQ no longer assumes BB-12. Focused regression added, three blobs read back; no clinical approval or deployment."
+    },
+    {
+      "id": "mano-1055-0d5218f-supplement-atlas-evidence",
+      "type": "system-check",
+      "observed_main": "bb328189c307127c2131fd874b8b975940a7dad5",
+      "status": "draft_atlas_copy_updated_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/0d5218f79a0be7298c77858922f4e956d64e8d53",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1055"
+      ],
+      "note": "Sanostol unsupported ingredient claims removed from catalog display, Omega-3 Plus manufacturer basis and Osteo Quinone syrup table basis clarified; readback passed, no merge or publication."
     }
   ]
 }
