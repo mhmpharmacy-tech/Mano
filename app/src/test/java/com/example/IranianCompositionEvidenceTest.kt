@@ -59,7 +59,9 @@ class IranianCompositionEvidenceTest {
     val peliomPlus = requireNotNull(parsed["family:peliom-plus-behshad-120"])
     assertEquals("120 mL", peliomPlus.pack)
     assertNull(peliomPlus.reportedStrength)
-    assertTrue(peliomPlus.ingredients.none { it.any(Char::isDigit) })
+    assertTrue(peliomPlus.ingredients.any { "0.244 g / 100 mL" in it })
+    assertTrue(peliomPlus.ingredients.any { "0.7 g / 100 mL" in it })
+    assertTrue(peliomPlus.ingredients.none { "1.8 g" in it || "/ 5 mL" in it })
 
     val osteocare = requireNotNull(parsed["base:vitabiotics-osteocare"])
     assertTrue(osteocare.ingredients.contains("کلسیم — 500 mg / 10 mL"))
