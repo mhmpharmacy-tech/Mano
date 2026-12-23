@@ -178,7 +178,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
         />
       </div>
 
-      <SourceBadge sourceIds={article.sourceIds} reviewStatus={article.reviewStatus} embedded />
+      <SourceBadge sourceIds={article.sourceIds} reviewStatus={article.reviewStatus} reviewAttributionFa={article.reviewAttributionFa} embedded />
 
       {nextStepRoute && article.nextStepCtaLabelFa ? (
         <div className="mano-sheet-section">
