@@ -6,6 +6,7 @@ import { CLINICAL_REVIEWER_IDENTITY_FA, getSourceById } from '../data/contentRep
 interface SourceBadgeProps {
   sourceIds?: string[];
   reviewStatus?: ReviewStatus;
+  reviewAttributionFa?: string;
   compact?: boolean;
   embedded?: boolean;
   className?: string;
@@ -14,16 +15,17 @@ interface SourceBadgeProps {
 export const SourceBadge: React.FC<SourceBadgeProps> = ({
   sourceIds = [],
   reviewStatus = 'NEEDS_CLINICAL_REVIEW',
+  reviewAttributionFa,
   compact = false,
   embedded = false,
   className = '',
 }) => {
   const sources = sourceIds.map((id) => getSourceById(id)).filter((s): s is NonNullable<typeof s> => Boolean(s));
 
-  const statusText =
+  const statusText = reviewAttributionFa ?? (
     reviewStatus === 'VERIFIED'
       ? `تأیید بالینی: ${CLINICAL_REVIEWER_IDENTITY_FA}`
-      : 'محتوای آموزشی مستند (نیازمند تأیید موردی پزشک/داروساز برای شرایط خاص کودک)';
+      : 'محتوای آموزشی مستند (نیازمند تأیید موردی پزشک/داروساز برای شرایط خاص کودک)');
 
   if (compact) {
     return (
