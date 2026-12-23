@@ -89,7 +89,8 @@ class IranianCompositionEvidenceTest {
 
     val asmavit = requireNotNull(parsed["family:asmavit-vitabiotics"])
     assertNull(asmavit.reportedStrength)
-    assertTrue(asmavit.ingredients.none { it.any(Char::isDigit) })
+    assertTrue(asmavit.ingredients.contains("آهن — 5 mg / 10 mL"))
+    assertTrue(asmavit.ingredients.none { "زینک" in it || "/ 5 mL" in it })
     assertTrue(asmavit.note.contains("البرز دارو"))
 
     val thymex = requireNotNull(parsed["family:thymex-irandarouk"])
