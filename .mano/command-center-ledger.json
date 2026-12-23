@@ -2270,6 +2270,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/5933b72f8b6ce9c804952efe4917b84defc2eeae"
       ],
       "note": "84 previously untracked baseline keys now reviewed. 416/479 progressed and 63 remain, 568 attached overall, 80 prior-only, 0 certified or published. Separate Hannan and Kimiagar otic instructions; exact child sleep-product recall notice/lot verification remains a hold."
+    },
+    {
+      "id": "catalog-seven-track-batch-27-20261224",
+      "type": "system-check",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "status": "baseline_evidence_tracking_complete_release_blocked",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/c8f97ac111276774ae4c418854478c509652082d",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/c140757d9709da2d1f81a1653ae62d1c463aea22"
+      ],
+      "note": "Final 63 baseline keys now tracked: 479/479, 0 untracked, 631 attached overall and 80 prior-only; 0 fully verified, approved or released. P0 Volotil neonatal mg-to-mL mismatch; no dose activation or publication."
     }
   ]
 }
