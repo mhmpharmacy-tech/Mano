@@ -1,0 +1,5934 @@
+{
+  "schemaVersion": 1,
+  "mode": "completion_review_only",
+  "reviewDate": "2026-12-23",
+  "observedMain": "114f81901712c5c08e8bba31855654129e4b62ad",
+  "baseline": {
+    "file": "20261223-coverage-and-next-queue.json",
+    "scopeRevision": "bb328189c307127c2131fd874b8b975940a7dad5",
+    "excludedKeysRetainedOutOfScope": 21,
+    "sourceFiles": [
+      "src/data/clinical-rules/unified-product-review.json",
+      "src/data/clinical-rules/owner-catalog-scope-v71.json",
+      "src/data/catalog-review/owner-intake-package-references.json",
+      "src/data/catalog-review/20261221-pediatric-market-identities.json",
+      "src/data/clinical-rules/catalog-storage-brand-review.json",
+      "src/data/catalog-review/owner-intake-label-facts.json"
+    ]
+  },
+  "definition": "Counts are catalog keys covered in specifically referenced review documents, not public pages, clinical approvals, or completed products. Not certified means not proved here; it does not invalidate prior human reviews. Keep exact keys and exclusions; verify applicable composition and quantity/denominator, product volume, licensed dose/eligibility where relevant, warnings/contraindications, use/preparation, storage, plus exact-pack verification and scope-appropriate human clinical validation before completion.",
+  "counts": {
+    "keys": 711,
+    "reviewEvidence": 69,
+    "priorEvidenceOnly": 89,
+    "untrackedByThisManifest": 553,
+    "provedComplete": 0
+  },
+  "coughCounts": {
+    "keys": 22,
+    "reviewEvidence": 16,
+    "priorEvidenceOnly": 1,
+    "untrackedByThisManifest": 5,
+    "provedComplete": 0
+  },
+  "next": {
+    "group": "cough",
+    "keys": [
+      "family:aras-co-night-60",
+      "family:artiman-thyme-120",
+      "family:bb-cold-goldaru",
+      "family:respovit-vitane",
+      "family:zingavish-artiman"
+    ],
+    "crossCheck": "Use active keys only. Diapect 120 has first-party documents but no matched key in this scope; never transfer it to Avipect or Pedi Cough. Review Peliom original as its own SKU."
+  },
+  "records": [
+    {
+      "key": "base:abidi-ferro-fort-children",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:abyan-liqo-zinc",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:alborzdarou-zinc-sulfate",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:alhavi-adokid",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:alhavi-neo-zinc",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:alhavi-vitokid",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:amivital-melatonin-25",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:aptamil-1",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:aptamil-2",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:aptamil-3",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:aptamil-pepti-1",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-05.json",
+        "status": "foreign_manufacturer_evidence_only"
+      }
+    },
+    {
+      "key": "base:aptamil-pepti-2",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-05.json",
+        "status": "foreign_manufacturer_evidence_only"
+      }
+    },
+    {
+      "key": "base:arsham-baby-sleep",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:bebelac-1",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:bebelac-2",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:bebelac-3",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:bebelac-ar",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:bebelac-comfort",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:bebelac-lf",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:biogaia-drops",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:biomil-2",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:biomil-plus-1",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:biomil-soy",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:bsk-liposofer",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:dayonix-kidssi-ad",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:eternivit-omega3",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:eurhovital-ad-drops",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:eurhovital-baby-juice",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:eurhovital-ferrokids",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:eurhovital-kinder-multivitamin",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:eurhovital-omega3-plus",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:eurhovital-omega3-zinc-kids",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json"
+    },
+    {
+      "key": "base:eurhovital-osteo-juice",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:eurhovital-zinc-plus",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:firooz-baby-lotion",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:firooz-baby-moisturizing-cream",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:firooz-nappy-cream-calendula",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:freshmorning-lipoferrous",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:gmp-prokid-drops",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:gmp-prokid-sachet",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:gmp-protect-pouya",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:guigoz-1",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:healthaid-argitall",
+      "group": "appetite_growth",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:hegmatan-ad-drops",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:hihealth-camvit-ad",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:hihealth-zinc-sulfate-drops",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:intrapharm-fefol-kids",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-priority-conflict-batch-10.json",
+        "status": "existing_conflict_rechecked_not_released"
+      }
+    },
+    {
+      "key": "base:irox-baby-body-lotion",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:irox-nappy-cream-10",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:irox-nappy-cream-20",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:irox-sweet-sleep-hair-body",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:irox-sweet-sleep-shampoo",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:kharazmi-adsol",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:kharazmi-calcicare",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:kharazmi-meldox",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:kimiakala-lipiferr-forte",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:kinder-l-arginine-plus",
+      "group": "appetite_growth",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:meyer-mim-drops",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:meyer-mim-syrup",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:multi-sanostol",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:mustela-vitamin-barrier-123",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:nan-ha-1",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:nan-optipro-1",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:nan-optipro-2",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:nan-optipro-3",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:osteo-quinone-syrup",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json"
+    },
+    {
+      "key": "base:parsilact-kidiflora",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:pediabest-ad-drops",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:pediabest-omega3",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:pediabest-sleep",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:pharmanutra-sideral-gocce",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:razak-zinc-sulfate-10",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:razak-zinc-sulfate-5",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:sandrous-multivitamin-zinc",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:sanostol-omega3",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json"
+    },
+    {
+      "key": "base:sanostol-plus-iron",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json"
+    },
+    {
+      "key": "base:sanostol-plus-zinc",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:seagull-kids-sunscreen-spf30",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:seagull-kids-sunscreen-spray-spf50",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:sudocrem-125g",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:supramil-1",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:supramil-2",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:takgene-biokid",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:takgene-biolact",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:vitabiotics-osteocare",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json"
+    },
+    {
+      "key": "base:vitalogic-osteo-wellchild",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:vitaviva-melatonight",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:vivakids-ad-drops",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:vivakids-ferosis-liposomal",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:vivakids-multivitamin-liquid",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:vivakids-zinc-plus",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:yomogi-capsule",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:zisttakhmir-kidiguard",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:zisttakhmir-kidilact",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:zisttakhmir-kidilact-zinc",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "base:zisttakhmir-pedilact",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:abian-liquo-up-250",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:acetagrophen-drops-100",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:acetaminophen-emad",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:acetaminophen-hakim",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:acetaminophen-kharazmi-susp",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-07.json",
+        "status": "exact_iranian_leaflet_unavailable"
+      }
+    },
+    {
+      "key": "family:acetaminophen-pharmachemi-rectal-125",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:acetaminophen-shafa",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-07.json",
+        "status": "exact_iranian_leaflet_unavailable"
+      }
+    },
+    {
+      "key": "family:acetaminophen-soha",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:actolukast-4-gran",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:actolukast-5-chew",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:adra-baby-gel-250",
+      "group": "baby_cleanser",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:adt-baby-vanilla",
+      "group": "teething",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:adwikid-alhavi",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:afamox-afachemi",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:afaxim-afachemi",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:afirocin-oint-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:airokast-abidi-5-chew",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-07.json",
+        "status": "exact_iranian_leaflet_unavailable"
+      }
+    },
+    {
+      "key": "family:albendazole-cipla-400",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:alenda-sina-400",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:alfamino-400-recall-review",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-05.json",
+        "status": "retain_existing_recall_review"
+      }
+    },
+    {
+      "key": "family:alhavi-zitokid-15",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:allegrax-omid-100",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:allerband-darudarman-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:alltone-albone-150",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:alltone-folimax-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json"
+    },
+    {
+      "key": "family:amiten-amin",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:amorax-dana",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-02.json",
+        "status": "blocked_exact_iranian_leaflet_unavailable"
+      }
+    },
+    {
+      "key": "family:amorax-dana-125",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-02.json",
+        "status": "blocked_exact_iranian_leaflet_unavailable"
+      }
+    },
+    {
+      "key": "family:amoxicillin-farabi",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:amoxicillin-kowsar",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:amoxicillin-loghman",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:amoxicillin-loghman-125",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-pack-separation-batch-12.json",
+        "commit": "43b85d3a1792639cada8391bd4fa49ac02b6f16f",
+        "status": "catalog_identity_only_exact_label_pending",
+        "hold": "مقدار آب از حجم نهایی استنتاج نشود؛ دما و مهلت مصرف بعد از تهیه از فرآوردهٔ ۲۵۰ یا برند دیگر منتقل نشود."
+      }
+    },
+    {
+      "key": "family:amoxicillin-tehranchemie-125",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-pack-separation-batch-12.json",
+        "commit": "43b85d3a1792639cada8391bd4fa49ac02b6f16f",
+        "status": "catalog_identity_only_exact_label_pending",
+        "hold": "۱۰۰ میلی‌لیتر مقدار آب افزودنی نیست. بدون برچسب همین نسخه و بروشور، مقدار آب و نگهداری پس از تهیه نامشخص است؛ آفاموکس را با این محصول یکی نگیرید."
+      }
+    },
+    {
+      "key": "family:amoxil-jaber",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:apo-fluticasone-osveh-nasal-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:apovital-calcium-saft-150",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:apovital-multivitamin-tropfen-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:apovital-omega3-150",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:aptakid-pronutra-3plus-400",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:aptamil-fms",
+      "group": "special_nutrition",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:aptamil-ha1-400",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:aptamil-ha2-400",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:aptamil-pdf-400",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:aptamil-pepti-junior-400",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-05.json",
+        "status": "foreign_manufacturer_evidence_only"
+      }
+    },
+    {
+      "key": "family:aras-co-night-60",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ardene-nappy",
+      "group": "diaper_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ardene-solaris-newgen-kids-100",
+      "group": "sun_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:argibest-nutribest",
+      "group": "appetite_growth",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:arian-calcipower-300",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:arta-baby-synbiotic-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-priority-conflict-batch-10.json",
+        "status": "existing_conflict_rechecked_not_released"
+      }
+    },
+    {
+      "key": "family:artiman-thyme-120",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:asflu-dorna-75",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:asmasol-arang-mdi-200",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:asmavit-vitabiotics",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json"
+    },
+    {
+      "key": "family:astalin-rayan-neb-2p5",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:azithromycin-farabi",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:azithromycin-toliddaru",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:babyline-hair-body-shampoo",
+      "group": "baby_cleanser",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:babyskin-kids-sun-35-50",
+      "group": "sun_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:bb-cold-goldaru",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:bebelac-ha-400",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:bebelac-premature-400",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:bebjunior-400",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:behestan-prospan-cherry-100",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-prospan-iran-distributor-supplement-13.json",
+        "commit": "6ca5448616fb79da3e66ea097132732cd56ad9c0",
+        "status": "hold_exact_iranian_leaflet_and_conflicting_legacy_directions",
+        "hold": "فهرست بهستان حجم، طعم و نوع عصاره را تأیید می‌کند، اما غلظت و شرایط کامل همان بسته را نمی‌دهد. خبرنامهٔ قدیمی مصرف زیر یک سال را ذکر کرده است؛ این با محدودیت زیر دو سال در دامنهٔ تک‌نگار EMA سازگار نیست و سند جاری ایران نیست. غلظت، منع/احتیاط، دستور مصرف و نگهداری را از منتول یا نسخهٔ آلمان منتقل نکنید. بروشور جاری بستهٔ ایرانی و تأیید داروساز لازم‌اند."
+      }
+    },
+    {
+      "key": "family:behestan-prospan-menthol-100",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-prospan-iran-distributor-supplement-13.json",
+        "commit": "6ca5448616fb79da3e66ea097132732cd56ad9c0",
+        "status": "hold_exact_iranian_leaflet_and_conflicting_age",
+        "hold": "فهرست بهستان این نسخه را مناسب بزرگسالان معرفی می‌کند. متن صفحه بالای ۶ سال را مطرح می‌کند، ولی جدول صفحه یک ردیف زیر ۶ سال دارد و بخش هشدار به زیر ۱ سال هم اشاره می‌کند. EMA در دامنهٔ تک‌نگار عشقه مصرف زیر ۲ سال را منع می‌کند. از این شواهد هیچ دستور سنی یا دوز برای بستهٔ ایران استخراج نکنید. بروشور جاری همان کارتن، مقدار/نقش منتول، دمای نگهداری و مهلت پس از باز کردن، و تأیید داروساز لازم‌اند."
+      }
+    },
+    {
+      "key": "family:behzinc-behvazan-oint-30",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:betamethasone-aburaihan-cream-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:betamethasone-behsa-cream-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:betamethasone-behsa-oint-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:betazone-caspian-oint-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:bioformula-megakid-200",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:biomil-ar-400",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:biomil-lf-400",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:biomil-plus-2-400",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:biomil-plus-3-400",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:biomil-plus-junior-400",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:bromhexine-kharazmi-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:bromhexine-kharazmi-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:bromhexine-ramo-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:bromosil-daroupakhsh-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:bronchotidi-toliddaru",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-cough-carton-and-variant-review-batch-14.json",
+        "commit": "fab60e735a0e8baf7fd9fc4d82b3b85477603a5b",
+        "status": "blocked",
+        "hold": "بروشور ایرانی همین بسته برای غلظت دقیق، سن و دوز، احتیاط، تهیه/مصرف و دمای پیش و پس از باز شدن."
+      }
+    },
+    {
+      "key": "family:bsk-adzofer-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:bsk-colief-30",
+      "group": "colic_support",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:bsk-dear-bear-d3-60",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:bsk-dear-bear-multi-60",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:bsk-kid3-15",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:bsk-kid3-fort-15",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-priority-conflict-batch-10.json",
+        "status": "existing_conflict_rechecked_not_released"
+      }
+    },
+    {
+      "key": "family:bsk-klevikids-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:bsk-liposofer-forte-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:buddy-baby-arginine-multi-200",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:budecort-koushan-neb-05",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:catosin-plus-sina-mdi-25-125",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cefixigen-behestan",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cefixime-tehranchemie",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-02.json",
+        "status": "blocked_exact_iranian_leaflet_unavailable"
+      }
+    },
+    {
+      "key": "family:cephalexin-dana-125",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cephalexin-dana-250",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cephalexin-jaber-125",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cephalexin-jaber-250",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cephalexin-kowsar-125",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cephalexin-kowsar-250",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cephalexin-loghman-125",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cephalexin-loghman-250",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cerelac-almond-puree",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cerelac-multigrain-fruit",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cerelac-nutribiscuit",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cerelac-rice-milk",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cerelac-wheat-apple-milk",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cerelac-wheat-banana-milk",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cerelac-wheat-date-milk",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cerelac-wheat-date-pieces",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cerelac-wheat-fruit-milk",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cerelac-wheat-honey-milk",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cerelac-wheat-milk",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cetirizine-abidi-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-07.json",
+        "status": "exact_iranian_leaflet_unavailable"
+      }
+    },
+    {
+      "key": "family:cetirizine-amin",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cetirizine-daroupakhsh",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cetirizine-nixada",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:chymublock-kimazi-10",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:chymublock-kimazi-5",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ciplex-sina-10",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ciplex-sina-5",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ciprofloxacin-dana-unitdose-05",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ciprosonate-sina-otic",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:clavicillin-kowsar",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:clavonate-arad",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:clobiotic-sina-10",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:clobiotic-sina-5",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:clotrimazole-betamethasone-caspian-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:clotrimazole-hydrocortisone-tolid-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:clotrimazole-pakdaru-sol-20",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:clotrimazole-parsdaru-cream-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:clotrimazole-tehranchemie-cream-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:cloviraz-razan-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:coamoxiclav-afachemi-125",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:coamoxiclav-jaber",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:coamoxiclav-shafa-125",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:coamoxiclav-tehranchemie-125",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:colicez-vitane",
+      "group": "colic_support",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:combiprasal-pars-neb-2p5",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:coral-calcium-d-citrate-180",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:dana-omega3-plus-kids-100",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:dayonix-irofix-drops-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-04.json",
+        "status": "exact_form_not_verified"
+      }
+    },
+    {
+      "key": "family:dayonix-irofix-forte-drops-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-04.json",
+        "status": "exact_form_not_verified"
+      }
+    },
+    {
+      "key": "family:dayonix-irofix-syrup-150",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:db-saline-spray",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:dentikid-barij",
+      "group": "teething",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:dermid-pouber-cream-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:desloratadine-asa-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:dex-debet-alhavi-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:dex-debet-alhavi-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:dextacold-c-amin-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:dextromethorphan-amin-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:dextromethorphan-exir-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:dextromethorphan-exir-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:dezokid-alhavi-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:dicolic-gut-kharazmi",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:dicolic-kharazmi",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:dimetimax-shahrdaru",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:dimetin-toliddaru",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:dineh-avipact-120",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-pack-separation-batch-12.json",
+        "commit": "43b85d3a1792639cada8391bd4fa49ac02b6f16f",
+        "status": "iran_carton_and_manufacturer_hosted_in_box_leaflet_current_revision_not_confirmed",
+        "hold": "بروشور میزبانی‌شده توسط دینه پیدا شد، اما حداقل سن عددی، حداکثر مدت درمان و مهلت مصرف پس از باز شدن را ذکر نمی‌کند. صفحهٔ سازنده سن دو سال ذکر می‌کند؛ این ادعا جدا از بروشور است و دوز تأییدشدهٔ کودک نیست. تطبیق با بازنگری جاری و تأیید داروساز لازم است."
+      }
+    },
+    {
+      "key": "family:domperidone-nona-100",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:domperidone-ofogh-200",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:domperidone-sinapishgam-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:eadeh-sunactin-forte-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:eczacin-atopy-control-50",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:elvina-baby-hairbody-250",
+      "group": "baby_cleanser",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:elvina-kids-sun-spray-150",
+      "group": "sun_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:eurhovital-argi-plus-200",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:eurhovital-calcikid-200",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:eurhovital-omega3-max-200",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:exidel-aburaihan-cream-30",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:farabiotic-atoflor-drops-5",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-04.json",
+        "status": "manufacturer_evidence_pending_exact_local_label_and_pharmacist"
+      }
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-drops-5",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-01.json",
+        "status": "manufacturer_evidence_pending_pharmacist"
+      }
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-sachet-10",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-01.json",
+        "status": "manufacturer_evidence_pending_pharmacist"
+      }
+    },
+    {
+      "key": "family:farabiotic-reuteflor-sachet-10",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-01.json",
+        "status": "blocked_source_conflict"
+      }
+    },
+    {
+      "key": "family:farabiotic-sabular-sachet-10",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-04.json",
+        "status": "manufacturer_evidence_pending_exact_local_label_and_pharmacist"
+      }
+    },
+    {
+      "key": "family:faramox-bd-200",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:fefol-kids-immunity-120",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json"
+    },
+    {
+      "key": "family:fexofenadine-amin-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:fexofenadine-kharazmi-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:fexofenadine-shayegan-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:firooz-shampoo-tropical",
+      "group": "baby_cleanser",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:firooz-soap-aloe",
+      "group": "baby_cleanser",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:firooz-soap-blueberry",
+      "group": "baby_cleanser",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:firooz-zinc-10-50",
+      "group": "diaper_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:flixotide-armad-mdi-125",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:flubaan-tehrandaru-30",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:fluticomax-nasal-200",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:fourcold-tidi-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:gripe-mixture-nurse-harveyse",
+      "group": "colic_support",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:guaiaphax-kharazmi-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:guaifenesin-amin-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:guaifenesin-ramo-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:guaifenesin-shahrdaru-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:guigoz-2-400",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:guigoz-3-400",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:hihealth-felip-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:hihealth-felip-fort-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:hydrocortisone-irandarou-cream-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:hydrocortisone-irandarou-oint-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:hydrocortisone-jaber-oint-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:hydrocortisone-kharazmi-oint-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:hydrocortisone-toliddaru-cream-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:hydroderm-baby-sun-spray-100",
+      "group": "sun_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:hydroderm-diaper-75",
+      "group": "diaper_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:hydroderm-kids-spf30",
+      "group": "sun_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ibukim-hakim",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ibuprofen-daroupakhsh",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ibuprofen-kharazmi",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ibuprofen-pharmachemi-100",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:influvir-fakhr-75",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:irox-kids-dental-banana",
+      "group": "oral_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:irox-kids-dental-strawberry",
+      "group": "oral_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ivoramy-kids-ahura",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-pack-separation-batch-12.json",
+        "commit": "43b85d3a1792639cada8391bd4fa49ac02b6f16f",
+        "status": "iran_carton_front_and_farsi_side_observed_age_safety_hold",
+        "hold": "جدول عکسِ این جعبه رده‌های «زیر ۱ سال» و «۱ تا ۵ سال» دارد؛ EMA برای فرآورده‌های برگ عشقه در محدوده تک‌نگار خود مصرف زیر ۲ سال را به دلیل خطر تشدید علائم تنفسی منع می‌کند. این مغایرت برای نسخه فعلی، برچسب رسمی و مصوبه ایران و بازبینی بالینی نیازمند پیگیری است. دوز و سن تا آن زمان وارد نمایش خانواده یا موتور دوز نشود. از نسخه ۱۲۰ میلی‌لیتری، قرص جوشان یا جدول فروشگاهی نسخه دیگری منتقل نشود. اختلاف‌های داخل صفحهٔ سازنده، مقادیر مشاهده‌شدهٔ روی جعبه را جایگزین نمی‌کنند؛ هر دو به‌صورت جداگانه نگهداری شدند."
+      }
+    },
+    {
+      "key": "family:kasra-vitargin-200",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ketoconazole-behvazan-shampoo-100",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ketoconazole-daroupakhsh-cream-30",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ketoconazole-daroupakhsh-lotion-20",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ketof-behestan",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ketoftalmic-sina-5",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ketotifen-abidi",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ketotifen-alborz",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ketotifen-kharazmi-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ketozifen-behvazan-5",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ketson-toliddaru-5",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:kharazmi-calcicare-200",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:kidofast-alhavi-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:kidowit-junior-vitap-500",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:kidssi-appetite",
+      "group": "appetite_growth",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:kimazi-lipiferr-drops-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:kingazole-rayan-400",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:lactulose-alborz",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:lactulose-asa",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:lactulose-exir",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:lactulose-kimazi-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:lactulose-ramo",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:lactulose-razak",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:lactulose-shahrdaru",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:lactulose-yarateb",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:liposofer-multi",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:loprax-exir",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-02.json",
+        "status": "blocked_exact_iranian_leaflet_unavailable"
+      }
+    },
+    {
+      "key": "family:loratadine-nixada-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:loratadine-tehranchemie-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:loterix-kimazi-4-gran",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:lovesea-kids-hairbody-pink-300",
+      "group": "baby_cleanser",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:magnum-immumax-200",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:mahbaflu-30",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:mahbaflu-75",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:majan-almond-135",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:majan-grains-date",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:majan-kid-350",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:majan-rice-135",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:majan-wheat-135",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:majan-wheat-honey-135",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:matilda-atopic-200",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:matilda-atopic-cleanser",
+      "group": "baby_cleanser",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:matilda-cradle-cap-50",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:matilda-gentle-shampoo",
+      "group": "baby_cleanser",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:matilda-kids-roll-spf50plus",
+      "group": "sun_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:matilda-nappy-3in1",
+      "group": "diaper_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:mebendazole-mehr-100",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:mebendazole-modava-100",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:mebendazole-nikan-100",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:mebendazole-rouz-100",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:medipain-baby-syndet-100",
+      "group": "baby_cleanser",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:megacort-nasal-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:metoclopramide-amin-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:metoclopramide-behsa-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:metoclopramide-daroupakhsh-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:metoclopramide-hakim-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:metromax-tehranchemie",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:metronidazole-alhavi",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:metronidazole-emad",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:metronidazole-pakdaru",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:meyer-kidicare-200",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:minophen-minoo",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:misswake-kitty-50",
+      "group": "oral_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:misswake-labubu-50",
+      "group": "oral_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:mixacort-sina-5",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:momenix-jaber-nasal-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:mometasone-irandarou-cream-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:mometomax-nasal-20",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:montelukast-daroupakhsh-5-chew",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:montex-aburaihan-5-chew",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:motilomid-omid-100",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:mucolin-toliddaru-60",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:mupirocin-daroupakhsh-oint-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:mupirocin-najo-oint-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:my-kids-roll-spf50plus",
+      "group": "sun_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:nan-althera",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-05.json",
+        "status": "foreign_manufacturer_evidence_only"
+      }
+    },
+    {
+      "key": "family:nan-ar-iran-370",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:nan-comfort",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:nan-expertpro-lf",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:nan-ha-2",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:neotadine-abidi-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-07.json",
+        "status": "exact_iranian_leaflet_unavailable"
+      }
+    },
+    {
+      "key": "family:normonix-jaber",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:nova-liposomag-omega3-120",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:novafen-children-alhavi",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:nystat-jaber",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:nystatin-emad",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:nystatin-kimazi",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-01.json",
+        "status": "manufacturer_evidence_pending_pharmacist"
+      }
+    },
+    {
+      "key": "family:olantin-sina-5",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ondansetron-asa",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ondansetron-daroupakhsh",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ondansetron-exir",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:otisept-sina-10",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:pedi-cough-dineh",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-pack-separation-batch-12.json",
+        "commit": "43b85d3a1792639cada8391bd4fa49ac02b6f16f",
+        "status": "iran_carton_and_manufacturer_hosted_in_box_leaflet_age_safety_hold",
+        "hold": "پنل این بسته بازهٔ ۱ تا ۲ سال را ذکر می‌کند. EMA برای فرآورده‌های تک‌جزئی برگ عشقه مصرف زیر ۲ سال را به دلیل خطر تشدید علائم تنفسی منع می‌کند و فرآورده‌های ترکیبی را در آن تک‌نگار پوشش نمی‌دهد. این تفاوت یک علامت ایمنی برای بازبینی است، نه حکم مستقیم درباره مجوز ایرانی این ترکیب. دستور کودک تا تطبیق بروشور جاری همان بسته و بازبینی داروساز برای استفاده عمومی یا موتور دوز فعال نشود؛ هیچ ادعای مصرف زیر یک سال از منابع دیگر وارد نشود. بروشور D-BB-001/02 محدوده ۱ تا ۲ سال را تکرار می‌کند اما ادعای وب‌سایت درباره زیر یک سال را ندارد. این دو منبع هم‌ارز نیستند."
+      }
+    },
+    {
+      "key": "family:pediabest-appetite",
+      "group": "appetite_growth",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:pediabest-arginine",
+      "group": "appetite_growth",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-03.json",
+        "status": "manufacturer_page_evidence_pending_exact_local_label_and_pharmacist"
+      }
+    },
+    {
+      "key": "family:pediabest-colic-mint-30",
+      "group": "colic_support",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:pediabest-cough",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-cough-variant-batch-09.json",
+        "status": "manufacturer_evidence_pending_exact_local_label"
+      }
+    },
+    {
+      "key": "family:pediabest-d3-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-03.json",
+        "status": "manufacturer_page_evidence_pending_exact_local_label_and_pharmacist"
+      }
+    },
+    {
+      "key": "family:pediabest-iron",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-04.json",
+        "status": "manufacturer_evidence_pending_exact_local_label_and_pharmacist"
+      }
+    },
+    {
+      "key": "family:pediabest-multivitamin",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-03.json",
+        "status": "manufacturer_page_evidence_pending_exact_local_label_and_pharmacist"
+      }
+    },
+    {
+      "key": "family:pediabest-multivitamin-drops-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-03.json",
+        "status": "manufacturer_page_evidence_pending_exact_local_label_and_pharmacist"
+      }
+    },
+    {
+      "key": "family:pediabest-zinc-plus-multi-150",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-03.json",
+        "status": "manufacturer_page_evidence_pending_exact_local_label_and_pharmacist"
+      }
+    },
+    {
+      "key": "family:pediasure-fsmp-400",
+      "group": "special_nutrition",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:pelargin-drops",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-cough-variant-batch-09.json",
+        "status": "hold_exact_iranian_leaflet"
+      }
+    },
+    {
+      "key": "family:pelargin-kids",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-cough-variant-batch-09.json",
+        "status": "hold_exact_iranian_leaflet"
+      }
+    },
+    {
+      "key": "family:peliom-behshad",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:peliom-plus-behshad-120",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json"
+    },
+    {
+      "key": "family:phenolglycerin-hannan-10",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:phenolglycerin-kimiagar-10",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:pimoderm-tehranchemie-cream-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:pimoderm-tehranchemie-cream-30",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:plamid-gut-kharazmi-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:plazilin-zahravi-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:pre-aptamil-400",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:pre-nan-400",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:proderma-cicavest",
+      "group": "diaper_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:pulmicort-cobel-neb-025",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:pulmicort-cobel-neb-05",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:rasip-raha",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:ravizone-raha-nasal-20",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:respovit-vitane",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:restanex-sina-nasal-20",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:rhinop-drop-065",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:rhinop-spray-065",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:rhinop-spray-09",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:rinosaltin-sina",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:salbudic-caspian-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:salbutamol-emad-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:salbutamol-ghazi-neb-2p5",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:salbutamol-jaber-mdi-200",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:salbutamol-kharazmi-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:salinal-sehat",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:saline-amin-drop",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:saline-ani-spray-065",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:saline-ani-spray-09",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:saline-ramo-drop-065",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:saline-toliddaru-drop",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:sam-health-colostrum-lysine-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:sasfen-pharmachemi",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:seagull-babyfirst-moisture-100",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:seagull-babyfirst-moisture-lotion-200",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:seagull-babyfirst-nappy",
+      "group": "diaper_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:seagull-babyfirst-nappy-lotion-125",
+      "group": "diaper_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:seagull-babyfirst-shampoo-250g",
+      "group": "baby_cleanser",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:seagull-babyfirst-urea-6-100",
+      "group": "skin_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:seroflo-koushan-mdi-25-125",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:shayegan-quatrekids-zinc-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:simethicone-amin",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:similac-neosure-400",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-priority-conflict-batch-10.json",
+        "status": "existing_conflict_rechecked_not_released"
+      }
+    },
+    {
+      "key": "family:similac-total-comfort-1-400",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-priority-conflict-batch-10.json",
+        "status": "existing_conflict_rechecked_not_released"
+      }
+    },
+    {
+      "key": "family:similac-total-comfort-2-400",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-priority-conflict-batch-10.json",
+        "status": "existing_conflict_rechecked_not_released"
+      }
+    },
+    {
+      "key": "family:simorgh-ferrosomal-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:sina-icough-kids-60",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-cough-carton-and-variant-review-batch-14.json",
+        "commit": "fab60e735a0e8baf7fd9fc4d82b3b85477603a5b",
+        "status": "blocked",
+        "hold": "پنل ترکیبات، سن، هشدار، دما و مهلت بازشدنِ خود بستهٔ ۶۰ و تأیید داروساز."
+      }
+    },
+    {
+      "key": "family:sinatears-sina-10",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:sma-pro-1-400",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:sma-pro-2-400",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:smartymax-arginine-lysine-150",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:soloride-kharazmi",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:stadex-raha-200",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:stadin-d-raha-200",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:stadin-dc-raha-200",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:stadin-g-raha-200",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:starix-pars-mdi-200",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:stemcell-kids-hairbody-250",
+      "group": "baby_cleanser",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:sunsafe-kids-spf30",
+      "group": "sun_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:supplex-multivitamin-mineral-300",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:supramil-3-400",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:tacril-tehranchemie-003-30",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:tacril-tehranchemie-01-30",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:tamiflu-roche-75",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:tamiflu-rojin-30",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:thymex-irandarouk",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-cough-variant-batch-09.json",
+        "status": "hold_exact_iranian_leaflet"
+      }
+    },
+    {
+      "key": "family:thymex-plus-irandarouk-140",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-cough-variant-batch-09.json",
+        "status": "hold_exact_iranian_leaflet"
+      }
+    },
+    {
+      "key": "family:tidiflu-toliddaru-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:triamcinolone-irandarou-oint-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:trimizan-behvazan-oint-15",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:tru-vital-rice-milk",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:trulac-wheat-milk",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:truvital-1-400",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:truvital-2-400",
+      "group": "formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:truvital-3-400",
+      "group": "food",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:truvital-ar",
+      "group": "special_formula",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:tussiyan-kids-goldaru",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-cough-carton-and-variant-review-batch-14.json",
+        "commit": "fab60e735a0e8baf7fd9fc4d82b3b85477603a5b",
+        "status": "blocked",
+        "hold": "بروشور یا پنل‌های خود بستهٔ کودک ۶۰؛ نه بروشور توسیان بزرگسال."
+      }
+    },
+    {
+      "key": "family:tylofen-exir",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vanda-bonizom-plus-150",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vione-bubblegum-60",
+      "group": "oral_care",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json"
+    },
+    {
+      "key": "family:vitabiotics-ultra-d3-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vitabiotics-ultra-omega-d-250",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vitabiotics-wellbaby-iron-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vitabiotics-wellkid-liposomal-iron-200",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vitalogic-immune-wellchild-200",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vitamediq-tallfactor-240",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vitane-calcisure-200",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vitane-d-trol-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vitane-immusense-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vitane-kids-plus-drops-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vitane-multi-iron-zinc-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vitane-vitaglobin-drops-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vitane-vitaglobin-tonic-200",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vivakids-ferosis-drops-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:vivakids-multivitamin-drops-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:volotil-kharazmi",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:zadikid-alhavi",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:zadiron-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:zimexir-exir",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-iran-label-batch-02.json",
+        "status": "blocked_exact_iranian_leaflet_unavailable"
+      }
+    },
+    {
+      "key": "family:zinc-irandarou-oint-30",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:zinc-sobhan-oint-30",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:zingavish-artiman",
+      "group": "cough",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:zist-bbcare-15",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:zist-wellgut-d3-15",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:zist-wellgut-eczema-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:zist-wellgut-gum-gut-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:zist-wellgut-multi-kids-30",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:zist-wellgut-one-15",
+      "group": "supplement",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "family:zoviramin-amin-120",
+      "group": "medicine",
+      "registry": "unified",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:abian-liqo-multi-strawberry-250",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:abian-liqo-mune-250",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:abian-liqo-royal-jelly-250",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:ahura-nini-syrup-120",
+      "group": "colic_support",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:alhavi-trid3-120-white-cap",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:alltone-allbone-liquid-200",
+      "group": "appetite_growth",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:alltone-and-infants-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:ams-pedia-well-multi-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:ams-pediawell-d800-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:apovital-immu-aktiv-family-200",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:apovital-new-calciumsoft-200",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:ardene-baby-moisturizing-75",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:ardene-healing-soothing-50",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:arginine-chocolate-180",
+      "group": "appetite_growth",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:arian-dr-kids-orange-300",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:arti-cold-kids-artiman-60",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:artiman-sega-nose-syrup-200",
+      "group": "colic_support",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:artiman-zingaman-120",
+      "group": "appetite_growth",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:arvand-premilatic-20-tablets-60",
+      "group": "medicine",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:avival-mirabel-roll-on-40",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-exact-formulation-conflicts-batch-08.json",
+        "status": "hold_exact_iranian_label_fields"
+      }
+    },
+    {
+      "key": "pack:avival-pepazym-15",
+      "group": "colic_support",
+      "registry": "owner_package",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-exact-formulation-conflicts-batch-08.json",
+        "status": "hold_exact_iranian_label_fields"
+      }
+    },
+    {
+      "key": "pack:baby-and-dad-royal-sleep-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:baby-first-detangling-150",
+      "group": "baby_cleanser",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:babyeast-zist-takhmir-15",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:babyland-aloe-shampoo-200",
+      "group": "baby_cleanser",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:babyland-cleansing-water-200",
+      "group": "baby_cleanser",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:babyland-detangling-200",
+      "group": "baby_cleanser",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:babyland-kids-toothbrush-379",
+      "group": "oral_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:babyland-lavender-shampoo-200",
+      "group": "baby_cleanser",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:babyland-vitamin-e-200",
+      "group": "baby_cleanser",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:babyland-wheat-germ-200",
+      "group": "baby_cleanser",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:barij-appetizer-elephant-120",
+      "group": "appetite_growth",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:barij-baby-colic-120",
+      "group": "colic_support",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:bebewink-ad-dha-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:bebewink-defense-strawberry-150",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:behestan-l-arginine-strawberry-200",
+      "group": "appetite_growth",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:behestan-zinc-gluconate-orange-120",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:bildex-raha-250",
+      "group": "medicine",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:bio-basics-children-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:bio-sleep-melatonin-180",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:biocol-kids-ctr-orange-150",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-exact-formulation-conflicts-batch-08.json",
+        "status": "hold_exact_iranian_label_fields"
+      }
+    },
+    {
+      "key": "pack:biocol-kids-gst-apple-90",
+      "group": "colic_support",
+      "registry": "owner_package",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-exact-formulation-conflicts-batch-08.json",
+        "status": "hold_exact_iranian_label_fields"
+      }
+    },
+    {
+      "key": "pack:biofant-baby-15",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:bioformula-ad3-strawberry-15",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:bioformula-lipokid-15",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:bioformula-osteokid-chocolate-200",
+      "group": "appetite_growth",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:bioformula-vitamin-d3-babies-15",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:bioformula-zincokid-chocolate-200",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:bioprosyn-liposomal-iron-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:bsk-clever-kids-200-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:calciren-kharazmi-200",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:cerita-kids-anti-dandruff-200",
+      "group": "baby_cleanser",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:cerita-kids-fortifying-200",
+      "group": "baby_cleanser",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:children-advalgin-abidi-120",
+      "group": "medicine",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:cinere-baby-moisturizer-75",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:colda-maris-plus-20",
+      "group": "medicine",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:colda-maris-pro-20",
+      "group": "medicine",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:colda-maris-throat-carragelose-20",
+      "group": "medicine",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:dana-omega3-plus-acde-60",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:darou-afshan-pedia-ad-plus-k",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:daymond-pediamond-dha-vitamin-d-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:dayonix-kidssi-colic-strawberry-30",
+      "group": "colic_support",
+      "registry": "owner_package",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-exact-formulation-conflicts-batch-08.json",
+        "status": "hold_exact_iranian_label_fields"
+      }
+    },
+    {
+      "key": "pack:dilice-4-lotion-60",
+      "group": "medicine",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:dineh-gripe-water-120",
+      "group": "colic_support",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:doobis-protein-child-chocolate-300",
+      "group": "special_nutrition",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:dr-browns-options-plus-narrow-120",
+      "group": "feeding_device",
+      "registry": "owner_package",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-device-ifu-batch-06.json",
+        "status": "manufacturer_guide_and_exact_foreign_sku"
+      }
+    },
+    {
+      "key": "pack:drasanvi-sananitos-appetite-150",
+      "group": "appetite_growth",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:eurho-vital-argizink-plus-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:eurho-vital-b12-folic-c-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:eurho-vital-fokusplus-kids-60",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:eurho-vital-gelee-royal-plus-200",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:eurho-vital-minajuice-200",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:eurho-vital-multiplus-kids-60",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:eurhovital-ad3k2-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:eurhovital-kids-fizz-cola-20",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:eviderm-evikids-head-body-200",
+      "group": "baby_cleanser",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:facedoux-hydrasome-face-wash-200",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:facedoux-hydrasome-hand-75",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:facedoux-hydrasome-micellar-water",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:facedoux-keratosome-urea-10-75",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:facedoux-keratosome-urea-15-75",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:facedoux-keratosome-urea-5-75",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:facedoux-pigmasome-face-wash-200",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:firooz-baby-body-lavender-300",
+      "group": "baby_cleanser",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:firooz-baby-powder-120",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:firooz-baby-powder-200",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:firooz-glycerin-soap-100",
+      "group": "baby_cleanser",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:firooz-oil-aloe-200",
+      "group": "skin_care",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:firooz-oil-lavender-200",
+      "group": "skin_care",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:firooz-oil-vitamin-e-200",
+      "group": "skin_care",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:fisher-kinder-multi-zinc-200",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:flutizox-jaber-mdi-125-120",
+      "group": "medicine",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:frice-kids-gel",
+      "group": "oral_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:fteco-nasal-aspirator",
+      "group": "care_device",
+      "registry": "owner_package",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-device-ifu-batch-06.json",
+        "status": "exact_ifu_not_verified"
+      }
+    },
+    {
+      "key": "pack:fteco-pediatric-spacer",
+      "group": "care_device",
+      "registry": "owner_package",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "not_certified",
+      "latestEvidence": {
+        "batchFile": "20261223-device-ifu-batch-06.json",
+        "status": "generic_education_only_exact_ifu_missing"
+      }
+    },
+    {
+      "key": "pack:giah-essence-kolitic-30",
+      "group": "colic_support",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:gmp-prodigest-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:gmp-proflor-pouya-10",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:gmp-prokid-capsules-10",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:gummy-galaxy-multi-60",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:hakim-multikim-120",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:healthimin-zinc-gluconate-120",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:hihealth-app-fizz-20",
+      "group": "appetite_growth",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:hihealth-app-fizz-kids-20",
+      "group": "appetite_growth",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:hihealth-camvit-fort-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:hihealth-orix-ors-orange-12",
+      "group": "oral_rehydration",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:hydroderm-cradle-cap-30",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:hydroxyzine-alborz-120",
+      "group": "medicine",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:intrapharm-folico-15",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:iramox-bd-kosar-200",
+      "group": "medicine",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:iramox-bd-kosar-400",
+      "group": "medicine",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:iramox-kosar-125",
+      "group": "medicine",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:irox-baby-moisturizer-50",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:irox-baby-shampoo",
+      "group": "baby_cleanser",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:irox-creamy-baby-body-wash",
+      "group": "baby_cleanser",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:irox-kids-anti-dandruff-200",
+      "group": "baby_cleanser",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:joyfast-ofogh-120",
+      "group": "medicine",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:karen-enterameal-pediatrics-vanilla-400",
+      "group": "special_nutrition",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:kharazmi-calcium-200",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:kharazmi-l-arginine-peach-200",
+      "group": "appetite_growth",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:kidizol-ddp-90",
+      "group": "medicine",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:laminin-baby-cleanser-200",
+      "group": "baby_cleanser",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:lorextadin-kharazmi-120",
+      "group": "medicine",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:magnum-zincomax-200",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:meyer-colicaid-30",
+      "group": "colic_support",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:minoo-gripe-mixture-120",
+      "group": "colic_support",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:misswake-kids-snowman-50",
+      "group": "oral_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:misswake-labubu-mouthwash-blue",
+      "group": "oral_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:misswake-labubu-mouthwash-pink",
+      "group": "oral_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:natures-plenty-kids-multi-effervescent-strawberry-20",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:natures-plenty-teens-multi-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:neo-peques-probiotic-eight-vials",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:nini-love-hair-body-foam-150",
+      "group": "baby_cleanser",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:nini-love-kids-body-lotion-200",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:nixetrin-1-shampoo-60",
+      "group": "medicine",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:nora-calci-plus",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:norm-life-mct-oil-250",
+      "group": "special_nutrition",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:nutri-fizz-calcium-forte-500",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:nutricia-nutrinidrink-vanilla-400",
+      "group": "special_nutrition",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:optimum-vitamin-d3-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:osteo-healthimin-200",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:pedia-d3-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:pediabest-multi-iron-zinc-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:pediamond-lactoferrin-orange-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:pediamond-three-amino",
+      "group": "appetite_growth",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:pedicold-alborz-60",
+      "group": "medicine",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:pelaroka-kids-120",
+      "group": "cough",
+      "registry": "owner_package",
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-cough-carton-and-variant-review-batch-14.json",
+        "commit": "fab60e735a0e8baf7fd9fc4d82b3b85477603a5b",
+        "status": "blocked",
+        "hold": "بروشور بستهٔ جاری ۱۲۰ برای دستور، هشدارها، نگهداری و تأیید بالینی؛ با پلارژین کیدز یکی نشود."
+      }
+    },
+    {
+      "key": "pack:pepsomid-omid-50",
+      "group": "medicine",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:prodentine-kids-icecream-70",
+      "group": "oral_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:rejoy-reborn-toothbrush-202",
+      "group": "oral_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:salbutamol-alborz-120",
+      "group": "medicine",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:salbutamol-exir-120",
+      "group": "medicine",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:salbutamol-raha-120",
+      "group": "medicine",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:salmex-sina-mdi-25-200",
+      "group": "medicine",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:sanostol-immuno-orange-155",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:saponine-sapo-zinc-200",
+      "group": "skin_care",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:shayegan-quatrekids-multivitamins-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:simorgh-attentalin-120",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:simorgh-calmerz-orange-syrup-200",
+      "group": "supplement",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:simorgh-mct-oil-120",
+      "group": "special_nutrition",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:simorgh-simovit-multivitamin-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:simosed-sleep-120",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:sivand-calendula-vitamin-e-baby-soap",
+      "group": "baby_cleanser",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:smarty-max-attention-focus-150",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:supplex-calcium-300",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:suprabion-calcitra-200",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:vana-bd-vitamin-e-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:vanda-hemosom-plus-150",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:vita-khosh-arginine-200",
+      "group": "appetite_growth",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:vitabiotics-immunace-liquid-200",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:vitabiotics-ultra-vitamin-d-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:vitabiotics-wellkid-multivitamin-liquid-150",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:vitaland-vitamin-c-syrup-200",
+      "group": "supplement",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:vitane-irovit-lipo-forte-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:vitane-liquid-orange-200",
+      "group": "appetite_growth",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:vitarol-kharazmi-d3-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:vitokid-alhavi-multivitamin-30",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:vivakids-calcijoy-200",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:vivakids-kidybiome-inulin-baby-15",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "prior_evidence_only",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:vivakids-lacinfant-baby-15",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:vivatune-osticap-liquid-200",
+      "group": "supplement",
+      "registry": "owner_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    },
+    {
+      "key": "pack:wee-care-honey-argan-200",
+      "group": "skin_care",
+      "registry": "market_package",
+      "evidenceStatus": "untracked",
+      "completionStatus": "not_certified",
+      "latestEvidence": null
+    }
+  ]
+}
