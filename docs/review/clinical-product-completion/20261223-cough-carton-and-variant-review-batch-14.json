@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "114f81901712c5c08e8bba31855654129e4b62ad",
+  "group": "cough",
+  "sourceScope": "Active keys only; exact carton observations separate from manufacturer marketing and retail leads. Nothing is designated complete or approved for runtime.",
+  "records": [
+    {
+      "key": "pack:pelaroka-kids-120",
+      "evidenceTier": "manufacturer_carton_panel_reproduced_by_pharmacy_exact_leaflet_pending",
+      "sources": [
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2024/06/Pharan-Shimi-Pelaroka-Kids-Syrup-120-150x150.jpg",
+          "role": "English Drug Facts image"
+        },
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2024/06/Pharan-Shimi-Pelaroka-Kids-Syrup-l-150x150.jpg",
+          "role": "Iranian pack front"
+        },
+        {
+          "url": "https://asamdaroo.com/product/pharan-shimi-pelaroka-kids-syrup-120-ml/",
+          "role": "secondary leads for use, storage and warnings, not independently verified"
+        },
+        {
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix",
+          "role": "clinical comparator, does not cover this combination"
+        }
+      ],
+      "fields": {
+        "identityAndVolume": {
+          "status": "carton_servings_arithmetically_consistent",
+          "name": "پلاروکا کیدز فاران شیمی، شربت ۱۲۰ میلی‌لیتر",
+          "printedServingMl": 5,
+          "printedServingsPerContainer": 24
+        },
+        "ingredientsAndAmounts": {
+          "status": "observed_pack_panel",
+          "basisMl": 5,
+          "entries": [
+            {
+              "printedIngredient": "Sambucus nigra L. Extract",
+              "amountMg": 25
+            },
+            {
+              "printedIngredient": "Pelargonium sidoides Extract",
+              "amountMg": 6.7
+            },
+            {
+              "printedIngredient": "Vitamin C",
+              "amountMg": 30
+            },
+            {
+              "printedIngredient": "Zinc (as zinc gluconate)",
+              "amountMg": 1.1,
+              "note": "ساختار عبارت پنل روی به‌شکل گلوکونات است؛ مقدار روی را وزن نمک تعبیر نکنید. با بروشور همین کارتن تطبیق شود."
+            }
+          ]
+        },
+        "doseAndEligibility": {
+          "status": "held",
+          "note": "۵ میلی‌لیتر مبنای جدول ترکیب است، نه دوز کودک. داده‌های فروشگاهی از یک‌سالگی، مجوز تأییدشده نیستند. EMA زیر شش سال را برای فرآورده‌های تک‌جزئی مشمول راهنما توصیه نمی‌کند؛ این ترکیب خارج از دامنهٔ متن EMA است."
+        },
+        "contraindicationsPrecautionsWarnings": {
+          "status": "secondary_leads_only",
+          "note": "حساسیت، اختلال کبد/کلیه، بیماری خودایمنی، خونریزی/ضدانعقاد و نشانه‌های آسیب کبدی باید با بروشور جاری بررسی شوند؛ هیچ متن فروشگاهی به راهنمای خانواده منتقل نشود."
+        },
+        "administrationPreparation": {
+          "status": "secondary_leads_only",
+          "note": "شربت آماده و تکان دادن بطری در فهرست فروشگاه گزارش شده؛ بروشور یا پنل دستور همین بسته لازم است."
+        },
+        "storage": {
+          "status": "secondary_leads_only",
+          "note": "دمای زیر ۳۰ درجه و شش ماه پس از بازکردن در دو منبع فروشگاهی آمده، ولی از پنل مواد مؤثره قابل تأیید نیست."
+        }
+      },
+      "hold": "بروشور بستهٔ جاری ۱۲۰ برای دستور، هشدارها، نگهداری و تأیید بالینی؛ با پلارژین کیدز یکی نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:sina-icough-kids-60",
+      "evidenceTier": "iran_retail_identity_and_ivy_safety_crosscheck",
+      "sources": [
+        {
+          "url": "https://ebneyamin.ir/Store/شربت-آی-کاف-کودکان-60-میلی-لیتر/",
+          "role": "secondary exact 60 mL identity lead"
+        },
+        {
+          "url": "https://ebneyamin.ir/Store/شربت-سرفه-آی-کاف-120-میلی-لیتر/",
+          "role": "separate lookalike 120 mL, not a label source"
+        },
+        {
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+          "role": "EMA safety comparator"
+        }
+      ],
+      "fields": {
+        "identityAndVolume": {
+          "status": "secondary_identity_only",
+          "name": "آی‌کاف کودکان سینا پیشگام دارو ۶۰ میلی‌لیتر"
+        },
+        "ingredientsAndAmounts": {
+          "status": "held",
+          "note": "عصارهٔ خشک برگ عشقه به‌صورت ثانویه گزارش شده؛ غلظت و استانداردسازی بستهٔ کودک مشخص نشده‌اند."
+        },
+        "doseAndEligibility": {
+          "status": "held",
+          "note": "منبع ثانویه سن ۱ تا ۵ را در یک ردیف آورده؛ EMA در دامنهٔ تک‌نگار عشقه زیر ۲ سال را منع می‌کند. به نسخهٔ ۶۰ یا ۱۲۰ تعمیم داده نشود."
+        },
+        "contraindicationsPrecautionsWarnings": {
+          "status": "held"
+        },
+        "administrationPreparation": {
+          "status": "secondary_leads_only",
+          "note": "شربت آماده، پیمانه و تکان‌دادن فقط به‌صورت گزارش فروشگاهی دیده شدند."
+        },
+        "storage": {
+          "status": "held"
+        }
+      },
+      "hold": "پنل ترکیبات، سن، هشدار، دما و مهلت بازشدنِ خود بستهٔ ۶۰ و تأیید داروساز.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:tussiyan-kids-goldaru",
+      "evidenceTier": "manufacturer_variant_distinction_exact_iran_leaflet_pending",
+      "sources": [
+        {
+          "url": "https://t.me/s/goldaruco",
+          "role": "manufacturer-branded channel distinguishes child and adult variants; not an approved leaflet"
+        },
+        {
+          "url": "https://darunet.com/product/شربت-توسیان-اطفال-گل-دارو/",
+          "role": "secondary lead for 60 mL identity only"
+        }
+      ],
+      "fields": {
+        "identityAndVolume": {
+          "status": "variant_distinguished_volume_secondary",
+          "name": "توسیان اطفال گل‌دارو، حجم گزارش‌شده ۶۰ میلی‌لیتر"
+        },
+        "ingredientsAndAmounts": {
+          "status": "held",
+          "note": "پایهٔ آویشن در معرفی تولیدکننده مشخص است؛ گونه، نوع عصاره، استانداردسازی و مقدار به ازای حجم از این منبع روشن نیست."
+        },
+        "doseAndEligibility": {
+          "status": "held",
+          "note": "از دستورهای ثانویه با واحد قاشق برای تبدیل به میلی‌لیتر استفاده نشود."
+        },
+        "contraindicationsPrecautionsWarnings": {
+          "status": "held"
+        },
+        "administrationPreparation": {
+          "status": "held"
+        },
+        "storage": {
+          "status": "held"
+        }
+      },
+      "hold": "بروشور یا پنل‌های خود بستهٔ کودک ۶۰؛ نه بروشور توسیان بزرگسال.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:bronchotidi-toliddaru",
+      "evidenceTier": "iran_retail_sources_differ_in_standardization_and_age_claims",
+      "sources": [
+        {
+          "url": "https://asamdaroo.com/product/tolidaru-broncho-t-d-syrup-120-ml/",
+          "role": "secondary product lead"
+        },
+        {
+          "url": "https://ebneyamin.ir/Store/tolidaru-broncho-t-d-syrup-120-ml/",
+          "role": "secondary cross-check"
+        }
+      ],
+      "fields": {
+        "identityAndVolume": {
+          "status": "secondary_identity_only",
+          "name": "برونکوتیدی تولیددارو ۱۲۰ میلی‌لیتر"
+        },
+        "ingredientsAndAmounts": {
+          "status": "held",
+          "note": "آویشن شیرازی گزارش شده؛ عبارت ۱ تا ۱٫۵ میلی‌گرم فنل برحسب تیمول در ۵ میلی‌لیتر در یک گزارش دیده شد. این مقدار کل عصاره یا تیمول خالص نیست و باید با برچسب تطبیق شود."
+        },
+        "doseAndEligibility": {
+          "status": "held",
+          "note": "نام قاشق و عبارت عمومی کودک از فروشگاه مبنای تجویز یا تبدیل عدد نیست."
+        },
+        "contraindicationsPrecautionsWarnings": {
+          "status": "secondary_leads_only",
+          "note": "ساکاروز، دیابت و حساسیت در منابع ثانویه مطرح‌اند؛ نیازمند بروشور جاری."
+        },
+        "administrationPreparation": {
+          "status": "held"
+        },
+        "storage": {
+          "status": "held"
+        }
+      },
+      "hold": "بروشور ایرانی همین بسته برای غلظت دقیق، سن و دوز، احتیاط، تهیه/مصرف و دمای پیش و پس از باز شدن.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    }
+  ]
+}
