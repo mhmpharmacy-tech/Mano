@@ -1993,6 +1993,17 @@
         "https://manokid.com/assets/images/products/mano-intake-colda-maris-throat-carragelose-20.webp"
       ],
       "note": "8/8 main push workflows successful. Public checkout matches merge SHA; public image HTTP 200 WebP matches asset hash. Visual reference only."
+    },
+    {
+      "id": "mano-1055-db7fedec-package-evidence",
+      "type": "system-check",
+      "observed_main": "bb328189c307127c2131fd874b8b975940a7dad5",
+      "status": "draft_label_evidence_updated_no_release",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/db7fedec8f79e757b16078211a53c10a3cfbef14",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1055"
+      ],
+      "note": "Reuteflor 10 and 28 sachet evidence separated; matching-pack storage remains unresolved. Irofix syrup composition basis aligned to manufacturer per 5 mL. No clinical approval, merge, or deployment."
     }
   ]
 }
