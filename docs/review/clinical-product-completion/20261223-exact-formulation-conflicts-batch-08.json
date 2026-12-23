@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "bb328189c307127c2131fd874b8b975940a7dad5",
+  "sourceScope": "Exact product family evidence and blocked claims, not instructions. Complements existing owner-intake-label-facts without altering public products.",
+  "records": [
+    {
+      "key": "pack:dayonix-kidssi-colic-strawberry-30",
+      "source": "https://www.dayonixpharma.com/Kidssi-Colic/",
+      "comparisonSource": "https://witalife.com/product/%D9%82%D8%B7%D8%B1%D9%87-%DA%A9%DB%8C%D8%AF%D8%B2%DB%8C-%DA%A9%D9%88%D9%84%DB%8C%DA%A9-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%DB%B3%DB%B0-%D9%85%DB%8C%D9%84/",
+      "verifiedScope": "صفحه انگلیسی برند مقادیر را به‌ازای ۱ میلی‌لیتر و نام زیره را Carum carvi ذکر می‌کند. صفحه بازار ایران تیتر «هر ۱ میلی‌لیتر» را با ستون «هر وعده روزانه» ترکیب کرده و نوع زیره را با نام فارسی مبهم نوشته است.",
+      "block": "منبع بازار ایران به‌تنهایی اختلاف را حل نمی‌کند؛ هیچ گونهٔ علمی، ترکیب کمی یا سن/دوز به رکورد عمومی منتقل نشود تا عکس جدول بطری یا بروشور همین طعم بررسی شود.",
+      "reviewStatus": "hold_exact_iranian_label_fields",
+      "concentration": null,
+      "afterOpeningDays": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:biocol-kids-ctr-orange-150",
+      "source": "https://samanpharma.com/test/en/portfolio-item/biocol4/",
+      "verifiedScope": "برند ۱۵۰ میلی‌لیتر محلول خوراکی با طعم پرتقال را تأیید می‌کند.",
+      "block": "از آنجا که صفحه سازنده پایهٔ عددی ترکیبات را نمی‌دهد، تضاد ۵/۱۰ میلی‌لیتری ثبت‌شده در پرونده قبلی با حدس تبدیل واحد حل نمی‌شود.",
+      "reviewStatus": "hold_exact_iranian_label_fields",
+      "concentration": null,
+      "afterOpeningDays": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:biocol-kids-gst-apple-90",
+      "source": "https://samanpharma.com/test/en/portfolio-item/biocol7/",
+      "verifiedScope": "برند ۹۰ میلی‌لیتر محلول خوراکی با طعم سیب را تأیید می‌کند؛ با CTR پرتقالی ۱۵۰ میلی‌لیتر فرق دارد.",
+      "block": "صفحه سازنده جدول عصاره، غلظت و شرایط نگهداری این مدل را نشان نمی‌دهد؛ داده‌های CTR به GST منتقل نشوند.",
+      "reviewStatus": "hold_exact_iranian_label_fields",
+      "concentration": null,
+      "afterOpeningDays": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:avival-pepazym-15",
+      "source": "https://avivalco.com/product/pepazym/",
+      "verifiedScope": "صفحه برند قطره لاکتاز ۱۵ میلی‌لیتری را معرفی می‌کند.",
+      "block": "فعالیت آنزیم به واحد دقیق FCC و مبنای هر قطره/میلی‌لیتر، مهلت پس از بازشدن و دستور ویژهٔ بسته ایرانی باید از خود بروشور تأیید شوند؛ ادعای بازاریابی نوزاد به‌جای صلاحیت بالینی استفاده نمی‌شود.",
+      "reviewStatus": "hold_exact_iranian_label_fields",
+      "concentration": null,
+      "afterOpeningDays": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:avival-mirabel-roll-on-40",
+      "source": "https://avivalco.com/product/mirabel/",
+      "verifiedScope": "صفحه برند رول‌آن موضعی ۴۰ میلی‌لیتری را معرفی می‌کند.",
+      "block": "با قطره خوراکی کولیک جابه‌جا نشود. اختلاف فهرست مواد با نسخه بازار نیازمند عکس ترکیبات است؛ دستور نوزاد و روش یا دفعات مصرف وارد نشود.",
+      "reviewStatus": "hold_exact_iranian_label_fields",
+      "concentration": null,
+      "afterOpeningDays": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    }
+  ]
+}
