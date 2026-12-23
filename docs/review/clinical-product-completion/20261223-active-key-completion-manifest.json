@@ -19,9 +19,9 @@
   "definition": "Counts are catalog keys covered in specifically referenced review documents, not public pages, clinical approvals, or completed products. Not certified means not proved here; it does not invalidate prior human reviews. Keep exact keys and exclusions; verify applicable composition and quantity/denominator, product volume, licensed dose/eligibility where relevant, warnings/contraindications, use/preparation, storage, plus exact-pack verification and scope-appropriate human clinical validation before completion.",
   "counts": {
     "keys": 711,
-    "reviewEvidence": 568,
+    "reviewEvidence": 631,
     "priorEvidenceOnly": 80,
-    "untrackedByThisManifest": 63,
+    "untrackedByThisManifest": 0,
     "provedComplete": 0
   },
   "coughCounts": {
@@ -67,9 +67,14 @@
       "key": "base:alborzdarou-zinc-sulfate",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "base:alhavi-adokid",
@@ -498,9 +503,14 @@
       "key": "base:freshmorning-lipoferrous",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "base:gmp-prokid-drops",
@@ -556,9 +566,14 @@
       "key": "base:hegmatan-ad-drops",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "base:hihealth-camvit-ad",
@@ -679,9 +694,14 @@
       "key": "base:kharazmi-calcicare",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "base:kharazmi-meldox",
@@ -726,9 +746,14 @@
       "key": "base:meyer-mim-drops",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "base:meyer-mim-syrup",
@@ -904,9 +929,14 @@
       "key": "base:sandrous-multivitamin-zinc",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "base:sanostol-omega3",
@@ -1030,9 +1060,14 @@
       "key": "base:vitalogic-osteo-wellchild",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "base:vitaviva-melatonight",
@@ -1090,9 +1125,14 @@
       "key": "base:vivakids-zinc-plus",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "base:yomogi-capsule",
@@ -1403,25 +1443,40 @@
       "key": "family:allegrax-omid-100",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:allerband-darudarman-120",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:alltone-albone-150",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:alltone-folimax-30",
@@ -1435,9 +1490,14 @@
       "key": "family:amiten-amin",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:amorax-dana",
@@ -1723,9 +1783,14 @@
       "key": "family:arian-calcipower-300",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:arta-baby-synbiotic-30",
@@ -2243,9 +2308,14 @@
       "key": "family:buddy-baby-arginine-multi-200",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:budecort-koushan-neb-05",
@@ -2834,17 +2904,27 @@
       "key": "family:coral-calcium-d-citrate-180",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:dana-omega3-plus-kids-100",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:dayonix-irofix-drops-30",
@@ -3127,9 +3207,14 @@
       "key": "family:eadeh-sunactin-forte-30",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:eczacin-atopy-control-50",
@@ -3427,9 +3512,14 @@
       "key": "family:fourcold-tidi-120",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:gripe-mixture-nurse-harveyse",
@@ -3487,9 +3577,14 @@
       "key": "family:guaifenesin-shahrdaru-60",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:guigoz-2-400",
@@ -3755,9 +3850,14 @@
       "key": "family:kasra-vitargin-200",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:ketoconazole-behvazan-shampoo-100",
@@ -3802,9 +3902,14 @@
       "key": "family:ketof-behestan",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:ketoftalmic-sina-5",
@@ -3823,17 +3928,27 @@
       "key": "family:ketotifen-abidi",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:ketotifen-alborz",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:ketotifen-kharazmi-60",
@@ -3943,9 +4058,14 @@
       "key": "family:kingazole-rayan-400",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:lactulose-alborz",
@@ -4126,9 +4246,14 @@
       "key": "family:magnum-immumax-200",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:mahbaflu-30",
@@ -4498,9 +4623,14 @@
       "key": "family:meyer-kidicare-200",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:minophen-minoo",
@@ -4597,9 +4727,14 @@
       "key": "family:montelukast-daroupakhsh-5-chew",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:montex-aburaihan-5-chew",
@@ -4765,9 +4900,14 @@
       "key": "family:nova-liposomag-omega3-120",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:novafen-children-alhavi",
@@ -5402,9 +5542,14 @@
       "key": "family:salinal-sehat",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:saline-amin-drop",
@@ -5587,9 +5732,14 @@
       "key": "family:shayegan-quatrekids-zinc-30",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:simethicone-amin",
@@ -5706,17 +5856,27 @@
       "key": "family:smartymax-arginine-lysine-150",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:soloride-kharazmi",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:stadex-raha-200",
@@ -5813,9 +5973,14 @@
       "key": "family:supplex-multivitamin-mineral-300",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:supramil-3-400",
@@ -6063,9 +6228,14 @@
       "key": "family:vanda-bonizom-plus-150",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:vione-bubblegum-60",
@@ -6152,17 +6322,27 @@
       "key": "family:vitalogic-immune-wellchild-200",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:vitamediq-tallfactor-240",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:vitane-calcisure-200",
@@ -6280,9 +6460,14 @@
       "key": "family:volotil-kharazmi",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:zadikid-alhavi",
@@ -6301,9 +6486,14 @@
       "key": "family:zadiron-30",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "family:zimexir-exir",
@@ -6529,9 +6719,14 @@
       "key": "pack:ams-pediawell-d800-30",
       "group": "supplement",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "pack:apovital-immu-aktiv-family-200",
@@ -6584,9 +6779,14 @@
       "key": "pack:arginine-chocolate-180",
       "group": "appetite_growth",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "pack:arian-dr-kids-orange-300",
@@ -6600,9 +6800,14 @@
       "key": "pack:arti-cold-kids-artiman-60",
       "group": "supplement",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "pack:artiman-sega-nose-syrup-200",
@@ -6634,9 +6839,14 @@
       "key": "pack:arvand-premilatic-20-tablets-60",
       "group": "medicine",
       "registry": "market_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "pack:avival-mirabel-roll-on-40",
@@ -6842,9 +7052,14 @@
       "key": "pack:bildex-raha-250",
       "group": "medicine",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن. انسداد، پایش کبد و اندیکاسیون دقیق بازبینی شود."
+      }
     },
     {
       "key": "pack:bio-basics-children-30",
@@ -7057,25 +7272,40 @@
       "key": "pack:colda-maris-plus-20",
       "group": "medicine",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن. بروشور واردات ایران و تطبیق نسخه/راه مصرف؛ ادعای پیشگیری یا سن خارجی فعال نشود."
+      }
     },
     {
       "key": "pack:colda-maris-pro-20",
       "group": "medicine",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن. بروشور واردات ایران و تطبیق نسخه/راه مصرف؛ ادعای پیشگیری یا سن خارجی فعال نشود."
+      }
     },
     {
       "key": "pack:colda-maris-throat-carragelose-20",
       "group": "medicine",
       "registry": "market_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن. بروشور واردات ایران و تطبیق نسخه/راه مصرف؛ ادعای پیشگیری یا سن خارجی فعال نشود."
+      }
     },
     {
       "key": "pack:dana-omega3-plus-acde-60",
@@ -7089,17 +7319,27 @@
       "key": "pack:darou-afshan-pedia-ad-plus-k",
       "group": "supplement",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "pack:daymond-pediamond-dha-vitamin-d-30",
       "group": "supplement",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "pack:dayonix-kidssi-colic-strawberry-30",
@@ -7116,9 +7356,14 @@
       "key": "pack:dilice-4-lotion-60",
       "group": "medicine",
       "registry": "market_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن. زمان تماس/تکرار، هشدار اشتعال و شست‌وشو باید بررسی شوند."
+      }
     },
     {
       "key": "pack:dineh-gripe-water-120",
@@ -7219,9 +7464,14 @@
       "key": "pack:eurhovital-ad3k2-30",
       "group": "supplement",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "pack:eurhovital-kids-fizz-cola-20",
@@ -7542,9 +7792,14 @@
       "key": "pack:gummy-galaxy-multi-60",
       "group": "supplement",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن. هشدار خفگی و شیرین‌کننده نیز با برچسب همین نسخه."
+      }
     },
     {
       "key": "pack:hakim-multikim-120",
@@ -7644,9 +7899,14 @@
       "key": "pack:hydroxyzine-alborz-120",
       "group": "medicine",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "pack:intrapharm-folico-15",
@@ -7751,9 +8011,14 @@
       "key": "pack:joyfast-ofogh-120",
       "group": "medicine",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "pack:karen-enterameal-pediatrics-vanilla-400",
@@ -7788,9 +8053,14 @@
       "key": "pack:kidizol-ddp-90",
       "group": "medicine",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن. دستور کیت، حجم نهایی و پایداری پس از تهیه."
+      }
     },
     {
       "key": "pack:laminin-baby-cleanser-200",
@@ -7809,9 +8079,14 @@
       "key": "pack:lorextadin-kharazmi-120",
       "group": "medicine",
       "registry": "market_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "pack:magnum-zincomax-200",
@@ -7919,25 +8194,40 @@
       "key": "pack:nini-love-hair-body-foam-150",
       "group": "baby_cleanser",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری و نمونهٔ دقیق ایران برای سن، هشدار، مقدار، روش و نگهداری. ثبت وضعیت به معنی تأیید نیست. واحد و INCI و آبکشی از عقب ظرف."
+      }
     },
     {
       "key": "pack:nini-love-kids-body-lotion-200",
       "group": "skin_care",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری و نمونهٔ دقیق ایران برای سن، هشدار، مقدار، روش و نگهداری. ثبت وضعیت به معنی تأیید نیست."
+      }
     },
     {
       "key": "pack:nixetrin-1-shampoo-60",
       "group": "medicine",
       "registry": "market_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری و نمونهٔ دقیق ایران برای سن، هشدار، مقدار، روش و نگهداری. ثبت وضعیت به معنی تأیید نیست."
+      }
     },
     {
       "key": "pack:nora-calci-plus",
@@ -7969,9 +8259,14 @@
       "key": "pack:nutri-fizz-calcium-forte-500",
       "group": "supplement",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "pack:nutricia-nutrinidrink-vanilla-400",
@@ -7985,9 +8280,14 @@
       "key": "pack:optimum-vitamin-d3-30",
       "group": "supplement",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "pack:osteo-healthimin-200",
@@ -8317,9 +8617,14 @@
       "key": "pack:vita-khosh-arginine-200",
       "group": "appetite_growth",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "pack:vitabiotics-immunace-liquid-200",
@@ -8367,9 +8672,14 @@
       "key": "pack:vitaland-vitamin-c-syrup-200",
       "group": "supplement",
       "registry": "market_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "pack:vitane-irovit-lipo-forte-30",
@@ -8456,9 +8766,14 @@
       "key": "pack:vivatune-osticap-liquid-200",
       "group": "supplement",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261224-seven-track-evidence-batch-27.json",
+        "commit": "c8f97ac111276774ae4c418854478c509652082d",
+        "status": "blocked",
+        "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن."
+      }
     },
     {
       "key": "pack:wee-care-honey-argan-200",
@@ -8475,11 +8790,11 @@
     }
   ],
   "latestIntake": {
-    "batch": 26,
-    "batchFile": "20261224-seven-track-evidence-batch-26.json",
-    "commit": "d577c127f3d6b7b4dd7dae92b659d2c246270283",
-    "records": 84,
-    "newToTrackedEvidence": 84,
+    "batch": 27,
+    "batchFile": "20261224-seven-track-evidence-batch-27.json",
+    "commit": "c8f97ac111276774ae4c418854478c509652082d",
+    "records": 63,
+    "newToTrackedEvidence": 63,
     "existingEvidenceImproved": 0,
     "priorUpgraded": 0,
     "certifiedComplete": 0,
