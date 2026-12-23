@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "eligibleForPublicRelease": [],
+  "parentReview": "a88d65f0175127eb1fda4eae26c35b3e399abd53",
+  "records": [
+    {
+      "key": "pack:joyfast-ofogh-120",
+      "sources": [
+        "https://ofoghdarou.com/medical/allergy/joyfast/",
+        "https://ofoghdarou.com/wp-content/uploads/2025/10/Joyfast-leaflet-v1-1402.9.7.pdf"
+      ],
+      "composition": "فکسوفنادین هیدروکلراید ۳۰ mg در ۵ mL",
+      "pack": "سوسپانسیون خوراکی، بطری شیشه‌ای ۱۲۰ mL و پیمانه مدرج ۱۰ mL.",
+      "eligibility": "بروشور سن را به دو اندیکاسیون متفاوت نسبت می‌دهد؛ بازبینی داروساز لازم است و جدول دوز به نسخه عمومی منتقل نشده.",
+      "warnings": "حساسیت به اجزا، اختلال کلیوی، آبمیوه و آنتی‌اسید منیزیم/آلومینیوم در متن سازنده.",
+      "administration": "تکان‌دادن، اندازه‌گیری مقدار تجویزی با پیمانهٔ خودش، شستن پیمانه و بستن در.",
+      "storage": "زیر ۳۰ در بسته اصلی و دور از نور/رطوبت/یخ. مدت پس از بازشدن مشخص نشده.",
+      "gap": "استعلام کتبی مهلت پس از بازشدن و نسخه جاری از افق، سپس تأیید داروساز.",
+      "runtimeApproved": false
+    },
+    {
+      "key": "family:dicolic-gut-kharazmi",
+      "sources": [
+        "https://kharazmipharm.com/wp-content/uploads/2025/04/leaflet_DicolicGut_30ml_V03.pdf",
+        "https://pillix.ir/medicine/med-ogfc",
+        "https://pillix.ir/medicine/med-2bxt"
+      ],
+      "composition": "سایمتیکون ۴۰ mg/mL بر مبنای نسخه تصویری بررسی‌شده.",
+      "pack": "قطره خوراکی سوسپانسیون ۳۰ mL؛ دای‌کولیک بدون گات جدا.",
+      "eligibility": "حداقل سن دقیق از عبارت یک گروه سنی تعیین نشده است؛ بدون تأیید داروساز فعال نشود.",
+      "warnings": "حساسیت و تداخل با لووتیروکسین از نسخه بررسی‌شده؛ نیاز به تطبیق بسته.",
+      "administration": "باید از قطره‌چکان همان بسته استفاده شود؛ حجم قطره به بسته دیگر منتقل نشود.",
+      "storage": "کمتر ۳۰ و دور از نور/یخ‌زدگی از نسخه پیش‌تر بررسی‌شده؛ مدت پس از بازشدن مشخص نیست.",
+      "gap": "بیانیه سازنده درباره مدت پس از بازشدن و سن دقیق و مطابقت نسخه چاپی؛ بروشور فعلی در این نوبت دوباره دریافت نشد.",
+      "runtimeApproved": false
+    },
+    {
+      "key": "family:phenolglycerin-kimiagar-10",
+      "sources": [
+        "https://kimiagartoos.com/product/fenike/",
+        "https://pillix.ir/medicine/med-ih96"
+      ],
+      "composition": "فنل و گلیسرین بر اساس سازنده؛ آینهٔ ایرانی نسبت جرمی ۶٫۴/۹۳٫۶ g دارد نه نسبت حجمی. مقدار قطعی از بسته هنوز باز است.",
+      "pack": "محلول قطره گوشی ۱۰ mL، بطری PET از سازنده.",
+      "eligibility": "تحویل و استفاده طبق دستور پزشک؛ سن کودک از وب سازنده قابل تشخیص نیست.",
+      "warnings": "منع مصرف با پارگی پرده یا آسیب مجرا؛ هرگز خوراکی و چشمی نیست.",
+      "administration": "گوشی تحت نظر؛ مصرف برای درد گوش، ترشح، یا شست‌وشوی خانگی استنباط نشود.",
+      "storage": "سازنده ۴–۳۰ درجه و ۲۰ روز بعد از بازشدن پلمپ.",
+      "gap": "غلظت از برچسب همین سازنده، سن/اندیکاسیون و تأیید داروساز. شرایط به حنان منتقل نشود.",
+      "runtimeApproved": false
+    },
+    {
+      "key": "family:clobiotic-sina-5",
+      "sources": [
+        "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
+        "https://www.gov.uk/government/publications/chloramphenicol-eye-drops-containing-borax-and-boric-acid-buffers-review-of-the-use-in-children-under-2-years/chloramphenicol-eye-drops-containing-borax-and-boric-acid-buffers-review-of-the-use-in-children-under-2-years"
+      ],
+      "composition": "کلرامفنیکل استریل چشمی ۰٫۵٪ طبق وب سازنده پیشین؛ فهرست مواد جانبی روی همین بسته تأیید نشده.",
+      "pack": "محتوی 5 mL (اندازه ظرف و حجم محتوی یکی فرض نشوند). نسخه ۵ و ۱۰ جدا.",
+      "eligibility": "نسخه/اندیکاسیون و محدودیت سنی ایران به تأیید نیاز دارند؛ نتیجه MHRA دربارهٔ بورات مرجع خارجی است، نه مجوز یا منع مصرف همین بسته.",
+      "warnings": "حساسیت، G6PD و محدودیت‌های گروه‌های سنی در وب پیشین سینادارو؛ وضعیت مواد بافر و حدود سن باید با بسته جاری تطبیق داده شوند.",
+      "administration": "چشمی و تجویزی؛ عدم انتقال به گوش؛ متن عمومی درباره تماس نوک قطره‌چکان جای بروشور بسته نیست.",
+      "storage": "وب سینادارو در بررسی قبلی ۲–۸°C پیش از بازکردن بدون انجماد، زیر ۳۰ در دوره استفاده و دورریزی ۲۱ روز پس از بازشدن ذکر کرده. این اعداد از محصول مشابه منتقل نشدند. صفحه این نوبت مجدداً در دسترس نبود.",
+      "gap": "بروشور/جعبه جاری با حجم محتوی و مواد جانبی، سپس تأیید موردی داروساز.",
+      "runtimeApproved": false
+    },
+    {
+      "key": "family:clobiotic-sina-10",
+      "sources": [
+        "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
+        "https://www.gov.uk/government/publications/chloramphenicol-eye-drops-containing-borax-and-boric-acid-buffers-review-of-the-use-in-children-under-2-years/chloramphenicol-eye-drops-containing-borax-and-boric-acid-buffers-review-of-the-use-in-children-under-2-years"
+      ],
+      "composition": "کلرامفنیکل استریل چشمی ۰٫۵٪ طبق وب سازنده پیشین؛ فهرست مواد جانبی روی همین بسته تأیید نشده.",
+      "pack": "محتوی 10 mL (اندازه ظرف و حجم محتوی یکی فرض نشوند). نسخه ۵ و ۱۰ جدا.",
+      "eligibility": "نسخه/اندیکاسیون و محدودیت سنی ایران به تأیید نیاز دارند؛ نتیجه MHRA دربارهٔ بورات مرجع خارجی است، نه مجوز یا منع مصرف همین بسته.",
+      "warnings": "حساسیت، G6PD و محدودیت‌های گروه‌های سنی در وب پیشین سینادارو؛ وضعیت مواد بافر و حدود سن باید با بسته جاری تطبیق داده شوند.",
+      "administration": "چشمی و تجویزی؛ عدم انتقال به گوش؛ متن عمومی درباره تماس نوک قطره‌چکان جای بروشور بسته نیست.",
+      "storage": "وب سینادارو در بررسی قبلی ۲–۸°C پیش از بازکردن بدون انجماد، زیر ۳۰ در دوره استفاده و دورریزی ۲۱ روز پس از بازشدن ذکر کرده. این اعداد از محصول مشابه منتقل نشدند. صفحه این نوبت مجدداً در دسترس نبود.",
+      "gap": "بروشور/جعبه جاری با حجم محتوی و مواد جانبی، سپس تأیید موردی داروساز.",
+      "runtimeApproved": false
+    }
+  ]
+}
