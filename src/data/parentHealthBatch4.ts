@@ -39,7 +39,8 @@ export const PARENT_HEALTH_BATCH_4: Article[] = [
       "when-to-see-doctor"
     ],
     "sourceIds": [
-      "aap_nosebleed"
+      "aap_nosebleed",
+      "uptodate_pediatric_epistaxis"
     ],
     "isHighRisk": true,
     "readingTimeMin": 3,
@@ -146,7 +147,7 @@ export const PARENT_HEALTH_BATCH_4: Article[] = [
     "keyTakeawaysFa": [
       "مایعات را کم‌کم و مکرر پیشنهاد کنید.",
       "تعداد پوشک خیس یا دفعات ادرار را زیر نظر بگیرید.",
-      "شیر مادر را در صورت تحمل ادامه دهید."
+      "شیردهی با شیر مادر را در صورت تحمل ادامه دهید."
     ],
     "caregiverMistakesFa": [
       "دادن حجم زیاد مایع در یک نوبت.",
@@ -155,7 +156,7 @@ export const PARENT_HEALTH_BATCH_4: Article[] = [
     "sections": [
       {
         "headingFa": "جبران مایعات",
-        "bodyFa": "محلول خوراکی جبران آب و املاح را طبق دستور بسته آماده کنید و در مقدارهای کم بدهید. اگر کودک مایعات را نگه نمی‌دارد، برای ارزیابی پزشکی تماس بگیرید."
+        "bodyFa": "محلول خوراکی جبران آب و املاح را طبق دستور بسته آماده کنید و با قاشق یا سرنگ خوراکی، کم‌کم و مکرر بدهید. اگر استفراغ تکرار شد، مقدارهای کوچک‌تر را امتحان کنید. اگر کودک مایعات را نگه نمی‌دارد، برای ارزیابی پزشکی تماس بگیرید."
       },
       {
         "headingFa": "چه چیزهایی را ثبت کنیم؟",
@@ -170,7 +171,9 @@ export const PARENT_HEALTH_BATCH_4: Article[] = [
       "when-to-see-doctor"
     ],
     "sourceIds": [
-      "nhs_vomiting"
+      "nhs_vomiting",
+      "cdc_gastroenteritis",
+      "uptodate_pediatric_vomiting"
     ],
     "isHighRisk": true,
     "readingTimeMin": 3,
