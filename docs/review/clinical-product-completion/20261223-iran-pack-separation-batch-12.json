@@ -7,20 +7,96 @@
   "records": [
     {
       "key": "family:dineh-avipact-120",
-      "evidenceTier": "iran_carton_front_observed",
+      "evidenceTier": "iran_carton_front_and_bilingual_side_panels_observed_leaflet_pending",
       "sources": [
         "https://darunex.com/wp-content/uploads/2024/12/73e260-600x675.webp",
-        "https://darunex.com/product/dina-packet-avi-syrup/"
+        "https://darunex.com/wp-content/uploads/2024/12/c2c481.webp",
+        "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Avipect-Syrup-120.jpg",
+        "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Avipect-Syrup-120-ml-1.jpg"
       ],
-      "observed": "روی جعبهٔ Dineh Avipect Herbal Syrup حجم ۱۲۰ میلی‌لیتر و عبارت Thyme ext. & Althaea خواناست. رکورد فعلی کاتالوگ فقط عصاره آویشن را گزارش کرده؛ بستهٔ مشاهده‌شده ختمی را هم نام می‌برد.",
-      "hold": "فرمول کامل، نوع/مقدار هر عصاره، الکل، سن و نگهداری فقط با پنل خوانا یا بروشور همان بسته؛ داده‌های پدی کاف منتقل نشود.",
+      "observed": "شربت خوراکی آوی‌پکت دینه، ۱۲۰ میلی‌لیتر. نمای جلو آویشن و ختمی را نام می‌برد؛ پنل فارسی و انگلیسی عصاره آویشن را با مقدار مشخص و گل و برگ ختمی را در فهرست سایر اجزا، بدون مقدار، درج می‌کنند.",
+      "hold": "حداقل سن کودک، سقف مدت مصرف، مهلت بعد از باز شدن و هر تفاوت احتمالی با نسخه جاری بدون بروشور همان بسته تأیید نشده. اعداد مصرف صرفاً رونویسی برچسب مشاهده‌شده‌اند، نه پیشنهاد مصرف، مجوز تمام سنین، یا قانون محاسبه دوز. به پدی‌کاف منتقل نشود.",
       "ageEligibility": null,
       "reconstitutionWaterMl": null,
       "postOpeningStorage": null,
       "pediatricDose": null,
       "labelVerified": false,
       "clinicalApprovalGranted": false,
-      "approvedForRuntime": false
+      "approvedForRuntime": false,
+      "labelTranscription": {
+        "volumeMl": 120,
+        "form": "شربت خوراکی آماده",
+        "compositionBasisMl": 5,
+        "active": [
+          {
+            "name": "عصاره آویشن",
+            "extractMl": 2.5,
+            "standardization": {
+              "phenolicCompoundsMg": 1,
+              "expressedAs": "thymol",
+              "notPureThymolClaim": true
+            }
+          }
+        ],
+        "otherIngredients": [
+          "گل و برگ ختمی؛ مقدار ذکر نشده",
+          "صمغ زانتان",
+          "ساکاروز",
+          "نیپاژین",
+          "نیپازول",
+          "آب خالص"
+        ],
+        "observedDirections": {
+          "adult": {
+            "volumeMl": 10,
+            "timesPerDay": 3
+          },
+          "childPrintedWithoutAge": {
+            "volumeMl": 5,
+            "timesPerDay": 3,
+            "minimumAge": null
+          },
+          "careNotes": [
+            "پیمانه پس از مصرف شسته شود"
+          ],
+          "notDosingRule": true
+        },
+        "preparation": {
+          "readyToUse": true,
+          "reconstitutionRequired": false,
+          "shakeInstructionObserved": null
+        },
+        "contraindications": [
+          "سابقه حساسیت به هر یک از اجزا"
+        ],
+        "precautionsAndWarnings": [
+          "در صورت مصرف داروهای دیگر با پزشک یا داروساز مشورت شود.",
+          "در بارداری و شیردهی توصیه نمی‌شود.",
+          "دارای ساکاروز است؛ مقدار آن مشخص نیست. دیابت منع مصرفِ ثبت‌شده روی پنل نیست."
+        ],
+        "storage": {
+          "belowCelsius": 30,
+          "protectFrom": [
+            "نور",
+            "رطوبت"
+          ],
+          "keepCapTightlyClosed": true,
+          "keepOutOfReachOfChildren": true,
+          "afterOpeningLimitDays": null
+        },
+        "leafletNeededFor": [
+          "حداقل سن",
+          "حداکثر مدت مصرف",
+          "مهلت مصرف پس از باز شدن",
+          "هشدارهای تکمیلی"
+        ],
+        "panelSha256": [
+          "7363232c0cce74af04d4bbb9ee4537c8de0de00971f3557be46fffe08ef3a01b",
+          "51b62e422342444659531e30ec729fb002256582871555e65a09647251187eed",
+          "9b45ff5d9ef793d1074610b591dc99ebe2dbe3f5c3b31df9618bb8e614c87588"
+        ],
+        "status": "observed_pack_only_leaflet_pending"
+      }
     },
     {
       "key": "family:pedi-cough-dineh",
