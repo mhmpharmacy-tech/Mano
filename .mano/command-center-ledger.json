@@ -2236,6 +2236,18 @@
       "status": "parallel_draft_evidence_verified_not_complete",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/8af8d8091aa20b1dffeca75823161313a24179b2/docs/review/clinical-product-completion/20261223-active-key-completion-manifest.json",
       "note": "Batch 23: 56 new plus 3 improved; 187 of original 479 advanced, 292 untracked, 339 tracked and 80 prior-only of 711. Zero clinical certifications/merges/deployments. Rhinop leaflet beats wrong structured ingredient; Olantin route conflict held."
+    },
+    {
+      "id": "catalog-seven-track-batch-24-20261223",
+      "type": "system-check",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "status": "review_only_blocked_for_publication",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/bbf449730d32c1665414e6843ced0d44330d9989",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/2ecc94d98d943d57ce519665e87a148569a91bfa",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/25a512a6d76e78702adc50d8a8ec52510f9a15be"
+      ],
+      "note": "66 baseline keys newly tracked, one earlier dossier upgraded; 253 of 479 tracked and 226 remain, 405 attached overall, 80 prior-only, 0 certified/approved/merged/published. Exact ibuprofen suspension strength conflict held; current packaging needed."
     }
   ]
 }
