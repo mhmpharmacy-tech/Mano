@@ -1,3 +1,4 @@
+import owner6755 from '../data/catalog-review/20261223-owner-6755.json';
 import ownerDec23 from '../data/catalog-review/20261223-owner-package-images.json';
 import zilineWeeCare from '../data/catalog-review/20261222-ziline-wee-care-n508.json';
 import ownerEyeSupplement from '../data/catalog-review/20261222-owner-eye-supplement-packs.json';
@@ -398,6 +399,30 @@ if (ownerDec23.schemaVersion === 1 && ownerDec23.scope === 'owner_package_visual
   }
 }
 
+// Owner package intake. Existing catalog identities retain their clinical data.
+if (owner6755.schemaVersion === 1 && owner6755.scope === 'owner_package_visual_only' &&
+    owner6755.clinicalApprovalGranted === false && owner6755.labelTextVerified === false) {
+  const existingKeys = new Set(['family:simethicone-amin', 'family:dimetin-toliddaru', 'family:respovit-vitane']);
+  for (const row of owner6755.entries) {
+    const key = row.catalogKey ?? row.key;
+    if (excluded.has(key) || retiredFromPublicAtlas.has(key) || !row.ownerVisualApproved ||
+        row.clinicalApprovalGranted !== false || row.labelTextVerified !== false ||
+        row.iranianRetailPackVerified !== false || !/^[a-f0-9]{64}$/.test(row.sourceSha256)) continue;
+    if (row.catalogKey) {
+      if (!existingKeys.has(key) || !products.has(key)) continue;
+    } else {
+      if (products.has(key) || !/^pack:owner-dec23-[a-z0-9-]+$/.test(key)) continue;
+      products.set(key, {key, name:row.name + ' (' + row.nameEn + ')', company:row.company, group:row.group,
+        sourceStatus:'owner_supplied_image', packageIdentificationOnly:true, reportedIdentity:row.identity});
+    }
+    if (!row.path || !row.sha256 || row.watermarkOnLabel || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp') continue;
+    photos.set(key, {representative:false, visual:{productKey:key, name:row.name, category:row.group,
+      path:row.path, sha256:row.sha256, visualKind:'photographic_reference', regionalPhotographicReference:true,
+      clinicalApprovalGranted:false, labelTextVerified:false, limitation:row.limitation}});
+  }
+}
+
 export function findPublicAtlasProduct(key: string) {
   const visual = photos.get(key);
   const product = products.get(key);
@@ -563,4 +588,6 @@ export function findLensLabelCandidates(nameOrBrand:string,observed:AtlasIdentit
    return {product,rows,conflict,referenceKind} as const;
  })};
 }
+
+
 
