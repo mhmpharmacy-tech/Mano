@@ -2188,6 +2188,14 @@
       "status": "parallel_draft_evidence_verified_not_complete",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/9a25cff903bde1342905af720a3ddbf3aa8fc600/docs/review/clinical-product-completion/20261223-active-key-completion-manifest.json",
       "note": "19 exact-key dossiers advanced, 16 newly attached and 3 updated. 136 tracked, 86 prior-only, 489 not tracked. No clinical approval, merge or deployment."
+    },
+    {
+      "id": "catalog-seven-track-batch-18-20261223",
+      "type": "system-check",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "status": "parallel_draft_evidence_verified_not_complete",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/fc8473a288624c3e46a8d98d85cb432246aacf8b/docs/review/clinical-product-completion/20261223-active-key-completion-manifest.json",
+      "note": "14 exact-key dossiers advanced, 13 newly attached and one improved. 149 tracked, 83 prior only, 479 not tracked. No clinical approval, merge or deployment."
     }
   ]
 }
