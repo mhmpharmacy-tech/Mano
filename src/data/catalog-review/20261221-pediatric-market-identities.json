@@ -403,6 +403,23 @@
       },
       "strengthReferenceFa": "۲۰ میلی‌گرم در هر قرص",
       "marketReferenceUrl": "https://esinohe.ir/37B0B8AC"
+    },
+    {
+      "key": "pack:colda-maris-throat-carragelose-20",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "اسپری گلو کلداماریس تروت",
+      "nameEn": "Colda Maris Throat Spray with Carragelose",
+      "brand": "کلداماریس (سیگمافارم)",
+      "form": "اسپری دهانی و حلقی",
+      "pack": "۲۰ میلی‌لیتر",
+      "ingredients": "کاراژلوز",
+      "market": "iran-pack",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://ebneyamin.ir/Store/sigma-pharm-coldamaris-rachenspray-20-ml/",
+      "photo": null,
+      "strengthReferenceFa": null,
+      "marketReferenceUrl": "https://www.davacenter.com/product/coldamaris-throat-oral-spray-20ml/"
     }
   ]
 }
