@@ -48,6 +48,8 @@ const products = new Map((catalog.items as AtlasProduct[]).filter(p=>(!excluded.
   p.key,
   p.key === NAN_LF_KEY ? {...p, name: atlasVisibleProductName(p.key,p.name)}
     : publicStrengthHolds.has(p.key) && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, strength: null}}
+    : p.key === 'base:sanostol-omega3' ? {...p, ingredients:['روغن ماهی','مجموع اسیدهای چرب امگا ۳']}
+    : p.key === 'family:farabiotic-reuteflor-sachet-10' && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, active:'Lactobacillus reuteri؛ سویه دقیق تأیید نشده'}}
     : p.key === 'family:arta-baby-synbiotic-30' && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, active: 'سین‌بیوتیک؛ سویه‌های بسته نیازمند تطبیق'}}
     : p,
 ]));
