@@ -2037,6 +2037,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51346412481"
       ],
       "note": "Unified review input is byte-identical to main again. Sanostol and Reuteflor display corrections use public Atlas projection; gates and tests unchanged. Prior web, review, and passkey failures were not bypassed."
+    },
+    {
+      "id": "mano-1055-8a1e661-offline-gates-pass",
+      "type": "test",
+      "observed_main": "bb328189c307127c2131fd874b8b975940a7dad5",
+      "status": "path_filtered_workflow_commands_pass_locally_exact_candidate",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/8a1e6614b1c92ea8b66d52270be5839298ba90cd",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1055"
+      ],
+      "note": "On exact candidate source, clinical offline suite: 12/12 tests and all seven node --check commands passed; priority packshot Python audit passed (22 records; 36 preserved source files). These two workflows are not triggered by final PR paths; these are local command results, not GitHub workflow successes. Android remains pending."
     }
   ]
 }
