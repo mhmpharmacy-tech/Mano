@@ -872,19 +872,17 @@
     {
       "productKey": "base:sanostol-omega3",
       "ingredients": [
-        "روغن ماهی تن — 2000 mg / 10 mL",
-        "DHA — 500 mg / 10 mL",
-        "EPA — 100 mg / 10 mL",
-        "ویتامین‌های A، D3، C، E، B6 و K1"
+        "روغن ماهی — 2000 mg / 10 mL",
+        "مجموع امگا ۳ — 600 mg / 10 mL"
       ],
       "reportedStrength": null,
       "pack": "155 mL",
       "sources": [
-        "https://www.darukade.com/",
-        "https://mosbatesabz.com/"
+        "https://github.com/mhmpharmacy-tech/Mano/blob/5d25443479abb769766282bda69780dd1a5da812/docs/review/catalog-photo-discovery/20261208-v22-sanostol-label-evidence.json",
+        "https://asamdaroo.com/product/sanostol-omega-3-syrup-155-ml/"
       ],
-      "note": "مقادیر گزارش‌شده به ازای ۱۰ میلی‌لیتر (وعده روزانه) است. به‌دلیل وجود ویتامین A و D3، هم‌پوشانی با سایر مکمل‌ها بررسی شود.",
-      "retrievedOn": "2026-12-21",
+      "note": "مقادیر از پنل بسته فارسی شربت ۱۵۵ میلی‌لیتری ثبت شده‌اند؛ ۱۰ میلی‌لیتر مبنای جدول است، نه مقدار مصرف. مقدار جداگانه EPA و DHA روی همین پنل تأیید نشده است.",
+      "retrievedOn": "2026-12-23",
       "labelVerified": false
     },
     {
@@ -940,18 +938,18 @@
     {
       "productKey": "base:osteo-quinone-syrup",
       "ingredients": [
-        "کلسیم (کربنات) — 125 mg / 5 mL (250 mg / 10 mL)",
-        "ویتامین D3 (کوله کلسیفرول) — 200 IU / 5 mL (400 IU / 10 mL)",
-        "ویتامین K2-7 — 22.5 mcg / 5 mL (45 mcg / 10 mL)"
+        "کلسیم — 125 mg / 5 mL",
+        "ویتامین D3 — 200 IU / 5 mL",
+        "ویتامین K2 — 22.5 mcg / 5 mL"
       ],
       "reportedStrength": null,
       "pack": "300 mL",
       "sources": [
-        "https://mahtateb.com/",
-        "https://darukade.com/"
+        "https://github.com/mhmpharmacy-tech/Mano/blob/5d25443479abb769766282bda69780dd1a5da812/docs/review/catalog-photo-discovery/20261208-v24-calcium-and-arta-rejection.json",
+        "https://darunet.com/product/osteo-quinone-liquid/"
       ],
-      "note": "حجم بسته ۳۰۰ میلی‌لیتر تأیید شده است. هشدار ایمنی: به دلیل وجود ویتامین K2، در صورت مصرف داروهای ضدانعقاد (مثل وارفارین) با پزشک بررسی شود.",
-      "retrievedOn": "2026-12-21",
+      "note": "مقادیر از پنل بسته فارسی شربت ۳۰۰ میلی‌لیتری ثبت شده‌اند و بر مبنای هر ۵ میلی‌لیترند، نه هر قرص. این جدول دستور مصرف نیست. در صورت مصرف وارفارین، وجود ویتامین K2 را با تیم درمان بررسی کنید.",
+      "retrievedOn": "2026-12-23",
       "labelVerified": false
     },
     {
