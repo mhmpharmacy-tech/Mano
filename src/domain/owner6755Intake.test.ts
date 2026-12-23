@@ -27,3 +27,15 @@ test('owner 6755 intake preserves source bytes and separates visual from clinica
     assert.equal(createHash('sha256').update(readFileSync(row.sourceOriginal)).digest('hex'), row.sourceSha256);
 });
 
+
+test('Dimact reconstruction stays labeled and retains its generated source', () => {
+  const row = intake.entries.find(item => item.key === 'pack:owner-dec23-dimact-sobhan-30');
+  assert.ok(row && 'generatedOriginal' in row && typeof row.generatedOriginal === 'string');
+  assert.ok('generatedSha256' in row && typeof row.generatedSha256 === 'string');
+  assert.equal(createHash('sha256').update(readFileSync(row.generatedOriginal)).digest('hex'), row.generatedSha256);
+  const visual = findPublicAtlasProduct(row.key)?.visual;
+  assert.equal(visual?.visualKind, 'reference_reconstruction');
+  assert.equal(visual?.clinicalApprovalGranted, false);
+  assert.equal(visual?.labelTextVerified, false);
+});
+

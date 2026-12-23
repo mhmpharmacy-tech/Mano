@@ -168,15 +168,17 @@
       },
       "sourceOriginal": "docs/review/source-originals/20261223-owner-6755/IMG_6753.webp",
       "sourceSha256": "dd1e558e150e7cbdf19439db5a84ee2f45a09fcdb3f3b196c493179d2bb3a51a",
-      "sha256": null,
-      "path": null,
-      "origin": "owner_supplied_package_visual",
+      "sha256": "2659ed8da8fcc079daf0126c3384e985625cb6f4495b35361d730be13e25329e",
+      "path": "/assets/images/regional-pack-references/2659ed8da8fcc079daf0126c3384e985625cb6f4495b35361d730be13e25329e.webp",
+      "origin": "owner_authorized_reference_reconstruction",
       "ownerVisualApproved": true,
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "iranianRetailPackVerified": false,
-      "watermarkOnLabel": true,
-      "limitation": "تصویر ارسالی واترمارک دارد؛ تصویر پاک مطابق بسته در انتظار بررسی است."
+      "watermarkOnLabel": false,
+      "limitation": "بازسازی تصویری با هوش مصنوعی از مرجع ارسالی؛ عکس واقعی بسته نیست. نوشته‌ها و جزئیات ممکن است متفاوت باشند و برای تأیید برچسب یا مصرف معتبر نیستند.",
+      "generatedOriginal": "docs/review/source-originals/20261223-dimact-reconstruction/ai-render.png",
+      "generatedSha256": "32e7c45089d02a370c67e756afb1dccf7f202e44cd5314db89a88d7258df6c76"
     },
     {
       "key": "pack:owner-dec23-appvance-125",
@@ -317,3 +319,4 @@
     }
   ]
 }
+
