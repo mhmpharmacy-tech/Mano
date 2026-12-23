@@ -22,24 +22,20 @@
     {
       "productKey": "base:vitabiotics-osteocare",
       "ingredients": [
-        "کلسیم — گزارش منابع ایرانی 500 mg / 10 mL؛ سازنده 300 mg / 10 mL (اختلاف حل‌نشده)",
+        "کلسیم — 500 mg / 10 mL",
         "منیزیم — 150 mg / 10 mL",
         "روی — 6 mg / 10 mL",
-        "ویتامین D3 — 400 IU (10 mcg) / 10 mL"
+        "ویتامین D3 — 400 IU / 10 mL"
       ],
       "reportedStrength": null,
       "pack": "200 mL",
       "sources": [
-        "https://www.vitabiotics.com/products/osteocare-liquid",
-        "https://daroocheh.com/Product/vitabiotics-osteocare-orginal-liquid-200-ml/",
-        "https://daru365.com/product/استئوکر-ویتابیوتیکس-شربت-200-میلی-لیتر/",
-        "https://salamdaro.ir/product/شربت-استئوکر-ویتابیوتیکس/",
-        "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/",
-        "https://drahmadipharmacy.com/product/sharbat-osteocare-vitabiotics-200-ml/"
+        "https://github.com/mhmpharmacy-tech/Mano/blob/5d25443479abb769766282bda69780dd1a5da812/docs/review/catalog-photo-discovery/20261208-v24-calcium-and-arta-rejection.json",
+        "https://www.vitabiotics.com/products/osteocare-liquid"
       ],
-      "note": "سازنده برای Osteocare Liquid در هر ۱۰ میلی‌لیتر کلسیم ۳۰۰، منیزیم ۱۵۰، روی ۶ میلی‌گرم و ویتامین D3 معادل ۴۰۰ واحد گزارش می‌کند. چند منبع ایرانی کلسیم ۵۰۰ میلی‌گرم نوشته‌اند و یک منبع ایرانی ۳۰۰ میلی‌گرم گزارش می‌کند. تا تطبیق برچسب بسته ایران، مقدار کلسیم قطعی نیست.",
+      "note": "این جدول فقط برای بسته فارسی ۲۰۰ میلی‌لیتریِ مشاهده‌شده است. ۳۰۰ میلی‌گرم کلسیم مربوط به فرمول سازنده در بازار بریتانیاست. سن و نگهداری پس از بازشدن از نسخه بریتانیا به بسته ایران تعمیم داده نشده‌اند.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "base:intrapharm-fefol-kids",
@@ -130,9 +126,9 @@
         "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/",
         "https://digionlinepharmacy.com/product/multi-sanostol-with-iron/"
       ],
-      "note": "پنل کمی کامل از مرجع کارتن ایرانی ثبت‌شده (حاوی آهن ۱۰ میلی‌گرم در ۵ میلی‌لیتر، D3 برابر ۴۰۰ IU و ویتامین B12 برابر ۵ mcg)؛ با مدل ساده یا پلاس زینک اشتباه نشود.",
+      "note": "این جدول فقط رونویسی کارتن ایرانی ۱۵۵ میلی‌لیتری مشاهده‌شده است: آهن ۱۰ میلی‌گرم در ۵ میلی‌لیتر. عدد آهن در طرح دیگر جعبه خوانایی کافی ندارد و برای نسخه حاضر قابل استفاده نیست. برای انتخاب یا محاسبه مقدار مصرف، بسته واقعی را با داروساز تطبیق دهید.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "family:aptamil-fms",
@@ -300,31 +296,25 @@
       "reportedStrength": null,
       "pack": "۱۲۰ میلی‌لیتر",
       "sources": [
-        "https://ofoghdarou.com/supplements/ففول/fefolkids-immunity-syrup/"
+        "https://ofoghdarou.com/supplements/ففول/fefolkids-immunity-syrup/",
+        "https://ofoghdarou.com/en/catalog/products/"
       ],
-      "note": "رونویسی از تصویر برچسب ارائه‌شده توسط مالک (شربت بدون طعم ۱۲۰ میلی‌لیتری، هر وعده ۵ میلی‌لیتر). تأیید مستقل بالینی انجام نشده است.",
-      "retrievedOn": "2026-12-21",
+      "note": "این جدول از برچسب بستهٔ بدون طعم ۱۲۰ میلی‌لیتری ارسالی مالک است. این بسته حاوی آهن است؛ گزارش «بدون آهن» مبنای این رکورد نیست. دستور نگهداریِ بسته توت‌فرنگی به این بسته تعمیم داده نشده است.",
+      "retrievedOn": "2026-12-23",
       "labelVerified": false
     },
     {
       "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
       "ingredients": [
-        "آهن (فروس بیس‌گلیسینات) — 12 mg / 5 mL (24 mg / 10 mL)",
-        "زینک (روی) — 5 mg / 5 mL (10 mg / 10 mL)",
-        "مس — 0.2 mg / 5 mL (0.4 mg / 10 mL)",
-        "ویتامین‌های B1، B2، B3، B6، B12، اسید فولیک، پانتوتنیک اسید، بیوتین، C و D3",
-        "عصاره‌های گیاهی (جینسینگ سیبری، چای سبز، چغندر)، عسل و مالت"
+        "مکمل آهن مایع؛ فرمول دقیق بسته ایران نیازمند تطبیق برچسب است."
       ],
       "reportedStrength": null,
       "pack": "200 mL",
       "sources": [
-        "https://www.vitabiotics.com/",
-        "https://www.darukade.com/",
-        "https://darukade.com/",
-        "https://mosbatesabz.com/"
+        "https://www.vitabiotics.com/products/feroglobin-liquid-plus"
       ],
-      "note": "توجه ایمنی: مرجع بریتانیا نسخه Liquid Plus را برای کودکان مناسب نمی‌داند (حاوی عصاره‌های گیاهی و عسل است؛ عسل زیر ۱ سال ممنوع است). دوز آهن آن از نسخه معمولی بالاتر است.",
-      "retrievedOn": "2026-12-21",
+      "note": "سازندهٔ نسخه بریتانیا Liquid Plus را برای کودکان مناسب نمی‌داند. اطلاعات بریتانیا و گزارش‌های بازار ایران در ترکیب و نگهداری یکسان نیستند. مقدار آهن، سن و شرایط نگهداری بسته ایران هنوز تأیید نشده؛ با Feroglobin Liquid ساده جابه‌جا نشود.",
+      "retrievedOn": "2026-12-23",
       "labelVerified": false
     },
     {
@@ -862,11 +852,11 @@
       "reportedStrength": null,
       "pack": "200 mL",
       "sources": [
-        "https://www.darukade.com/",
-        "https://darunet.com/"
+        "https://hakimanteb.com/en/products/omega-3-plus-zinc-kids/",
+        "https://hakimanteb.com/products/بهبود-عملکرد-شناختی/"
       ],
-      "note": "با نسخه ساده امگا ۳ یوروویتال (بدون زینک) متفاوت است. در صورت مصرف هم‌زمان قطره D3 یا مولتی‌ویتامین، جمع ویتامین D3 بررسی شود.",
-      "retrievedOn": "2026-12-21",
+      "note": "این مدل با امگا۳ ساده یوروویتال متفاوت است. متن معرفی فارسی برای طعم نسخه ۲۰۰ میلی‌لیتری یکدست نیست؛ طعم را از برچسب همان بطری بخوانید، نه از نسخه دیگری از برند.",
+      "retrievedOn": "2026-12-23",
       "labelVerified": false
     },
     {
@@ -1253,13 +1243,7 @@
     {
       "productKey": "family:asmavit-vitabiotics",
       "ingredients": [
-        "ویتامین A — 1500 IU / 10 mL (750 IU / 5 mL)",
-        "ویتامین D3 — 1000 IU (25 mcg) / 10 mL (500 IU / 5 mL)",
-        "ویتامین E — 10 mg / 10 mL",
-        "ویتامین C — 40 mg / 10 mL",
-        "ویتامین‌های گروه B: B1 3 mg، B2 1 mg، B3 10 mg، B5 5 mg، B6 1.5 mg، B9 200 mcg، B12 2.5 mcg / 10 mL",
-        "آهن — 5 mg؛ منیزیم — 50 mg؛ منگنز — 0.5 mg؛ سلنیوم — 40 mcg / 10 mL",
-        "ال-لیزین — 25 mg؛ بیوفلاونوئیدهای مرکبات — 10 mg / 10 mL"
+        "ترکیب و مبنای حجم برای بسته ایران تأیید نشده است."
       ],
       "reportedStrength": null,
       "pack": "200 mL",
@@ -1267,9 +1251,9 @@
         "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
         "https://darukade.com/"
       ],
-      "note": "مبنای رسمی برچسب ۱۰ میلی‌لیتر است (مقادیر ۵ میلی‌لیتر نصف می‌شوند). جایگزین درمان دارویی آسم نیست و تعارض برند/ترکیب در ممیزی داخلی باید مدنظر باشد.",
+      "note": "گزارش‌ها درباره نام سازنده، وجود روی و مبنای حجم متفاوت‌اند؛ عدد تبدیل‌شده یا مقدار مصرف نشان داده نمی‌شود. آسماویت جایگزین داروی کنترل یا تسکین فوری آسم نیست.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "family:bb-cold-goldaru",
@@ -1459,18 +1443,18 @@
     {
       "productKey": "family:peliom-plus-behshad-120",
       "ingredients": [
-        "عصاره ریشه پلارگونیوم سیدوئیدز — 1.8 g / 100 mL (معادل 90 mg / 5 mL)",
-        "عصاره خشک برگ پیچک (عشقه / Hedera helix) — 0.7 g / 100 mL (معادل 35 mg / 5 mL)"
+        "عصاره ریشه پلارگونیوم سیدوئیدز؛ مقدار و مبنای عصاره تأیید نشده",
+        "عصاره برگ پیچک (Hedera helix)؛ مقدار روی برچسب جاری تأیید نشده"
       ],
       "reportedStrength": null,
-      "pack": "120 mL (نسخه 200 mL نیز در بازار ایران عرضه می‌شود)",
+      "pack": "120 mL",
       "sources": [
-        "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/",
-        "https://darukade.com/"
+        "https://darunet.com/product/شربت-پلیوم-پلاس-بهشاد-دارو/",
+        "https://darunex.com/product/pelium-plus-behshad-daro-syrup/"
       ],
-      "note": "ترکیب دوگیاهی متفاوت و غلیظ‌تر نسبت به پلیوم ساده؛ با پلیوم ساده جابه‌جا نشود.",
+      "note": "مقدار و مبنای عصاره در منابع متفاوت است؛ غلظت و تبدیل هر ۵ میلی‌لیتر تا تطبیق بروشور همین بسته نمایش داده نمی‌شود. پلیوم پلاس با پلیوم ساده جابه‌جا نشود.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "family:thymex-irandarouk",
@@ -2052,17 +2036,16 @@
     {
       "productKey": "family:bsk-kid3-fort-15",
       "ingredients": [
-        "ویتامین D3 — گزارش‌شده به‌صورت 12000 IU در کل بطری 15 mL (معادل 800 IU/mL) یا 400 IU/drop"
+        "ویتامین D3؛ غلظت بسته فیزیکی مورد مراجعه در مانو تأیید نشده است."
       ],
       "reportedStrength": null,
       "pack": "15 mL",
       "sources": [
-        "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/",
-        "https://darukade.com/"
+        "https://bsk.ir/products/کید3-فورت/"
       ],
-      "note": "تعارض برچسب/گزارش فروشگاهی: واحد دوز (در هر قطره در برابر هر میلی‌لیتر) باید پیش از مصرف حتماً از روی بطری فیزیکی بررسی شود تا خطر بیش‌مصرفی ویتامین D رخ ندهد.",
+      "note": "صفحه بنیان سلامت کسری برای نسخهٔ معرفی‌شده، اطلاعات «در هر میلی‌لیتر» و «در هر قطره» را جدا می‌آورد. گزارش‌های دیگر با آن هم‌خوان نیستند. از تقسیم مقدار به حجم کل بطری یا تبدیل قطره و میلی‌لیتر استفاده نکنید؛ برچسب و قطره‌چکان همان بسته را با داروساز تطبیق دهید.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "family:vitane-d-trol-30",
@@ -2291,19 +2274,18 @@
     {
       "productKey": "family:arta-baby-synbiotic-30",
       "ingredients": [
-        "Bifidobacterium lactis BB-12 — حدود 1.5 × 10^9 CFU / ساشه 1 g",
-        "فروکتوالیگوساکارید (FOS؛ پری‌بیوتیک) — 500 mg / ساشه",
-        "ویتامین D3 (مقدار دقیق نیازمند تطبیق)"
+        "Lacticaseibacillus rhamnosus GG و Bifidobacterium lactis BS01 (صفحه سازنده)",
+        "فروکتوالیگوساکارید و ویتامین D3"
       ],
       "reportedStrength": null,
       "pack": "30 ساشه",
       "sources": [
-        "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A2%D8%B1%D8%AA%D8%A7-%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%B3%DB%8C%D9%86/",
-        "https://darukade.com/"
+        "https://artabiotic.com/products/artabiotic-baby-sachets/",
+        "https://artabiotic.com/en/products/artabiotic-baby-sachets/"
       ],
-      "note": "سین‌بیوتیک؛ تعارض/ابهام محدوده سنی در ممیزی داخلی (تا ۱۲ سال یا نوزادان) روی برچسب فارسی کنترل شود.",
+      "note": "ترکیبات صفحه سازنده با بعضی گزارش‌های بازار و نسخه‌های بسته‌بندی هم‌خوان نیستند. عنوان «بی‌بی» به معنی مجاز بودن برای نوزاد نیست؛ بسته، فرمول، سن و مقدار مصرف برای رکورد ایران باید جدا تأیید شوند.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "family:zist-bbcare-15",
