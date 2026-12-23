@@ -2120,6 +2120,50 @@
       "status": "hold_current_iranian_leaflet_and_pharmacist_review",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/6ca5448616fb79da3e66ea097132732cd56ad9c0/docs/review/clinical-product-completion/20261223-prospan-iran-distributor-supplement-13.json",
       "note": "Iranian distributor confirms cherry 100 mL and dry ivy identity; exact concentration, local instructions and storage remain unverified."
+    },
+    {
+      "id": "catalog-active-key-manifest-cough-pack-20261223",
+      "type": "system-check",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "status": "review_manifest_verified_not_clinical_completion",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/36ebd406bc24c4f30d47a72bdf45613d23901f0b/docs/review/clinical-product-completion/20261223-active-key-completion-manifest.json",
+      "note": "711 active review keys; exclusions preserved; 69 attached to tracked review. Cough 22 keys: 16 attached, 1 prior-only, 5 not tracked. No product certified complete by these dossiers."
+    },
+    {
+      "id": "catalog-active-key-manifest-cough-pack-20261223-pack-pelaroka-kids-120",
+      "type": "blocker",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "catalog_id": "pack:pelaroka-kids-120",
+      "status": "held_current_iranian_leaflet_or_review",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/fab60e735a0e8baf7fd9fc4d82b3b85477603a5b/docs/review/clinical-product-completion/20261223-cough-carton-and-variant-review-batch-14.json",
+      "note": "Exact-pack image supports the composition denominator; clinical fields remain held."
+    },
+    {
+      "id": "catalog-active-key-manifest-cough-pack-20261223-family-sina-icough-kids-60",
+      "type": "blocker",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "catalog_id": "family:sina-icough-kids-60",
+      "status": "held_current_iranian_leaflet_or_review",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/fab60e735a0e8baf7fd9fc4d82b3b85477603a5b/docs/review/clinical-product-completion/20261223-cough-carton-and-variant-review-batch-14.json",
+      "note": "Identity or variant evidence documented; exact local label fields remain held."
+    },
+    {
+      "id": "catalog-active-key-manifest-cough-pack-20261223-family-tussiyan-kids-goldaru",
+      "type": "blocker",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "catalog_id": "family:tussiyan-kids-goldaru",
+      "status": "held_current_iranian_leaflet_or_review",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/fab60e735a0e8baf7fd9fc4d82b3b85477603a5b/docs/review/clinical-product-completion/20261223-cough-carton-and-variant-review-batch-14.json",
+      "note": "Identity or variant evidence documented; exact local label fields remain held."
+    },
+    {
+      "id": "catalog-active-key-manifest-cough-pack-20261223-family-bronchotidi-toliddaru",
+      "type": "blocker",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "catalog_id": "family:bronchotidi-toliddaru",
+      "status": "held_current_iranian_leaflet_or_review",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/fab60e735a0e8baf7fd9fc4d82b3b85477603a5b/docs/review/clinical-product-completion/20261223-cough-carton-and-variant-review-batch-14.json",
+      "note": "Identity or variant evidence documented; exact local label fields remain held."
     }
   ]
 }
