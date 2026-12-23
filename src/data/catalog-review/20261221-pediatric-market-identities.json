@@ -346,11 +346,17 @@
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": "ویتامین C",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://www.davacenter.com/product/c-vit-vitaland-syrup-200-ml/",
-      "photo": null,
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/vitaland-vitamin-c-syrup-200-front.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vitaland-vitamin-c-syrup-200.webp",
+        "sha256": "69ee118e743194470175e83e5170bde9b6cdc2597efd9c5be0d5a40da4907444",
+        "originalSha256": "8f4ae169d3d45239be8699ea5d5a7351cedaece9b49788de5bed428a4bbafd35",
+        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/main/docs/review/source-originals/20261223-owner-shelf-fronts/vitaland-vitamin-c-syrup-200-front.webp",
+        "rights": "owner_supplied"
+      },
       "strengthReferenceFa": "۲۵۰ میلی‌گرم در ۵ میلی‌لیتر",
-      "marketReferenceUrl": "https://drahmadipharmacy.com/product/sharbat-vitamin-c-vitaland-200-m-l/"
+      "marketReferenceUrl": "https://www.davacenter.com/product/c-vit-vitaland-syrup-200-ml/"
     },
     {
       "key": "pack:simorgh-calmerz-orange-syrup-200",
@@ -363,9 +369,15 @@
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": "کلسیم، منیزیم، روی و ویتامین D",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://darunex.com/product/calmers-syrup/",
-      "photo": null,
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/simorgh-calmerz-orange-syrup-200-front.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-simorgh-calmerz-orange-syrup-200.webp",
+        "sha256": "6e7baf896dd0762493c110465c07277a094c3176210fb226f32fe97a2587deba",
+        "originalSha256": "250a2051acf8cf4ed2cc9eb52c623427a3ed3e6e1885a582aa1c9bfcc04645a3",
+        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/main/docs/review/source-originals/20261223-owner-shelf-fronts/simorgh-calmerz-orange-syrup-200-front.webp",
+        "rights": "owner_supplied"
+      },
       "strengthReferenceFa": null,
       "marketReferenceUrl": "https://darunex.com/product/calmers-syrup/"
     },
@@ -380,28 +392,17 @@
       "pack": "۶۰ قرص",
       "ingredients": "اپرمیلاست",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://esinohe.ir/37B0B8AC",
-      "photo": null,
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/arvand-premilatic-20-tablets-60-front.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-arvand-premilatic-20-tablets-60.webp",
+        "sha256": "3cd7fff1cf319c024219c5e2522d9172bfbdb2c074e3a3bc218dbf4106bf347a",
+        "originalSha256": "926ea200b524533c9ddecae6f4c74d957fa95102e40753308fc2bedc5ad018ec",
+        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/main/docs/review/source-originals/20261223-owner-shelf-fronts/arvand-premilatic-20-tablets-60-front.webp",
+        "rights": "owner_supplied"
+      },
       "strengthReferenceFa": "۲۰ میلی‌گرم در هر قرص",
-      "marketReferenceUrl": "https://orchidlife.org/medicine/premilatic/"
-    },
-    {
-      "key": "pack:eadeh-sunactin-standard-drops-30",
-      "group": "supplement",
-      "subcategory": "iron",
-      "nameFa": "قطره سان‌اکتین معمولی ایده دارو طب",
-      "nameEn": "SunActin Original Drops",
-      "brand": "ایده دارو طب",
-      "form": "قطره خوراکی",
-      "pack": "۳۰ میلی‌لیتر",
-      "ingredients": "آهن",
-      "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://digionlinepharmacy.com/product/sun-actin-oral-drop/",
-      "photo": null,
-      "strengthReferenceFa": "۷ میلی‌گرم آهن المنتال در میلی‌لیتر",
-      "marketReferenceUrl": "https://asamdaroo.com/product/eadeh-darou-teb-sun-actin-iron-oral-drop-30-ml/"
+      "marketReferenceUrl": "https://esinohe.ir/37B0B8AC"
     }
   ]
 }

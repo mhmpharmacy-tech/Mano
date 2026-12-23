@@ -888,22 +888,6 @@ test('shelf additions retain distinct original files and identity-only photos', 
   }
 });
 
-const shelfIntakePendingPhotoKeys = new Set<string>([
-  'pack:vitaland-vitamin-c-syrup-200',
-  'pack:simorgh-calmerz-orange-syrup-200',
-  'pack:arvand-premilatic-20-tablets-60',
-  'pack:eadeh-sunactin-standard-drops-30',
-]);
-
-test('new shelf intake preserves all four distinct reference identities without borrowing photos', () => {
-  for (const key of shelfIntakePendingPhotoKeys) {
-    assert.equal(marketIdentities.items.filter(row => row.key === key).length, 1, key);
-    assert.ok(findActiveAtlasProduct(key), key);
-  }
-  assert.notEqual(findActiveAtlasProduct('pack:eadeh-sunactin-standard-drops-30')?.key,
-    findActiveAtlasProduct('family:eadeh-sunactin-forte-30')?.key);
-});
-
 test('pediatric market identities retain pinned public visuals without clinical approval', () => {
   assert.equal(marketIdentities.clinicalApprovalGranted, false);
   assert.equal(marketIdentities.labelTextVerified, false);
@@ -924,15 +908,8 @@ test('pediatric market identities retain pinned public visuals without clinical 
     assert.equal(product?.packageIdentificationOnly, true);
     assert.equal(product?.reportedIdentity?.strength, null);
     assert.ok(searchPublicAtlasProducts(row.nameEn, row.group).some(p => p.key === row.key));
-    assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key));
-    if (shelfIntakePendingPhotoKeys.has(row.key)) {
-      assert.equal(row.photo, null, row.key);
-      assert.equal(row.evidenceType, 'market_reference', row.key);
-      assert.equal(atlasProductPhotoState(row.key).kind, 'missing', row.key);
-      assert.ok(!marketVisuals.entries.some(entry => entry.productKey === row.key), row.key);
-      continue;
-    }
     assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+    assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key));
     if (!row.photo) { assert.equal(row.key, 'pack:salbutamol-alborz-120'); continue; }
     const visual = marketVisuals.entries.find(entry => entry.productKey === row.key)!;
     assert.equal(visual.clinicalApprovalGranted, false);
@@ -1008,4 +985,21 @@ test('Frice watermelon is a distinct identification-only package with a pinned o
   assert.equal(display.toString('ascii', 12, 16), 'VP8L');
   assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
   assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+});
+
+test('direct shelf crops are pinned to their three exact packages', () => {
+  const keys = ["pack:vitaland-vitamin-c-syrup-200","pack:simorgh-calmerz-orange-syrup-200","pack:arvand-premilatic-20-tablets-60"];
+  for (const key of keys) {
+    const row = marketIdentities.items.find(item => item.key === key);
+    const receipt = marketVisuals.entries.find(item => item.productKey === key);
+    assert.ok(row?.photo && receipt, key);
+    assert.equal(receipt.imageOrigin, 'owner_shelf_photo_crop');
+    assert.equal(receipt.displayPath, row.photo.path);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    assert.equal(findActiveAtlasProduct(key)?.reportedIdentity?.strength, null);
+  }
+  assert.equal(findActiveAtlasProduct('pack:eadeh-sunactin-standard-drops-30'), undefined);
+  assert.equal(findActiveAtlasProduct('pack:afa-afaclav-500-125-tablets-20'), undefined);
+  assert.ok(findActiveAtlasProduct('family:eadeh-sunactin-forte-30'));
 });
