@@ -2274,17 +2274,19 @@
     {
       "productKey": "family:farabiotic-reuteflor-sachet-10",
       "ingredients": [
-        "Lactobacillus reuteri — حدود 8 × 10^8 CFU (۸۰۰ میلیون) / ساشه 1 g (گزارش فروشگاهی)"
+        "Lactobacillus reuteri — 8 × 10^8 CFU (۸۰۰ میلیون) در هر ساشه، طبق صفحه ایرانی سازنده؛ سویه دقیق اعلام نشده"
       ],
-      "reportedStrength": "800 میلیون CFU / ساشه (نیازمند تطبیق)",
+      "reportedStrength": "800 میلیون CFU / ساشه (گزارش سازنده، نه دوز)",
       "pack": "10 ساشه",
       "sources": [
-        "https://ebneyamin.ir/Store/farabiotic-reuteflor-300-mg-sachets-10-pack/",
-        "https://darooyab.ir/"
+        "https://farabiotic.com/fa_ir/ساشه-روتفلور/",
+        "https://farabiotic.com/wp-content/uploads/2025/02/2.png",
+        "https://farabiotic.com/wp-content/uploads/2022/08/Reuteflor-Sachet-Leaflet-1400-12.pdf",
+        "https://farabiotic.com/en/reuteflor-sachets/"
       ],
-      "note": "تفاوت مقدار/وزن گزارش‌شده بین منابع فروشگاهی (۳۰۰ میلی‌گرم در URL در برابر ساشه ۱ گرمی) نیازمند تطبیق بسته است.",
+      "note": "تصویر جعبه و صفحه فارسی سازنده بسته ۱۰ عددی را نشان می‌دهند. در بروشور بسته ۲۸ عددی، ۳۰۰ میلی‌گرم وزن ماده لیوفیلیزه در ساشه‌ای با وزن کل ۱ گرم است؛ این دو مقدار متناقض نیستند و وزن یا مواد جانبی بسته ۱۰ عددی از آنها نتیجه‌گیری نمی‌شود. صفحه فارسی سازنده برای ۱۰ عددی یخچال ۲ تا ۸ درجه و حداکثر یک هفته زیر ۲۵ درجه خارج یخچال می‌گوید؛ بروشور پیوندشده برای ۲۸ عددی دمای اتاق زیر ۲۵ درجه می‌گوید. نگهداری بسته دقیق تا رؤیت پنل یا بروشور همراه همان جعبه باز می‌ماند. اطلاعات نسخه قطره منتقل نشود.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "family:arta-baby-synbiotic-30",
@@ -2933,19 +2935,21 @@
     {
       "productKey": "family:dayonix-irofix-syrup-150",
       "ingredients": [
-        "آهن لیپوزومال (فریک پیروفسفات) — 20 mg / 5 mL (40 mg / 10 mL)",
+        "آهن میکروکپسوله — 20 mg / 5 mL",
         "ویتامین B6 — 3 mg / 5 mL",
         "ویتامین B12 — 2.5 mcg / 5 mL"
       ],
       "reportedStrength": null,
       "pack": "150 mL",
       "sources": [
+        "https://dayonixpharma.com/irofix-syrup/",
+        "https://asamdaroo.com/wp-content/uploads/2024/06/Dayonix-Pharma-Irofix-Syrup-150-ml-1-150x150.jpg",
         "https://medicib.com/product/2645/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3",
         "https://darukade.com/"
       ],
-      "note": "طعم توت‌فرنگی؛ حجم مرجع وعده ۵ میلی‌لیتر تأیید شد. با قطره‌های آیروفیکس معمولی (۷ mg/mL) و فورت (۱۵ mg/mL) اشتباه نشود.",
+      "note": "جدول سازنده مقادیر را بر مبنای هر ۵ میلی‌لیتر گزارش می‌کند؛ مقدار ۱۰ میلی‌لیتری، مبنای برچسب نیست. تصویر نمای جلوی شربت ایرانی ۱۵۰ میلی‌لیتری مرجع هویت تصویری است، نه تأیید پنل پشتی. نمک دقیق آهن و دما/مدت نگهداری پس از باز شدن تا مشاهده برچسب همان بسته وارد نمی‌شود. به قطره معمولی و فورت تعمیم نشود.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "family:vitane-vitaglobin-tonic-200",
