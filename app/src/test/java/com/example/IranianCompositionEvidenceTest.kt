@@ -70,7 +70,7 @@ class IranianCompositionEvidenceTest {
     assertTrue(kid3Fort.note.contains("۱۲٬۰۰۰"))
     assertTrue(kid3Fort.ingredients.none { "IU" in it || "/mL" in it })
 
-    val fefolDrops = requireNotNull(parsed["base:intrapharm-fefolDrops-kids"])
+    val fefolDrops = requireNotNull(parsed["base:intrapharm-fefol-kids"])
     assertTrue(fefolDrops.reportedStrength?.startsWith("7 mg / 1 mL") == true)
     assertTrue(fefolDrops.note.contains("۱۴ میلی‌گرم"))
     assertTrue(fefolDrops.ingredients.none { "14 mg" in it })
