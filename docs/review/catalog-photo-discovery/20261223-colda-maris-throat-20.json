@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "scope": "packaging_identification_only",
+  "status": "hold_for_readable_exact_english_carton",
+  "productKey": "pack:colda-maris-throat-carragelose-20",
+  "ownerShelfReference": {
+    "photo": "IMG_6794.jpg",
+    "suppliedFrontLanguage": "English",
+    "sha256": "63837ddc0c3bce1f2cccdb75c29eb0dd266070917965cab9dfcd830af7c2b7e1",
+    "observation": "Front says Colda Maris Throat Spray with Carragelose. It is soft-focus; crop not released."
+  },
+  "references": [
+    {
+      "url": "https://sigmapharm.at/de/wp-content/uploads/sites/3/2023/06/coldamaris-rachenspray-cdrs-at20-bp-04.pdf",
+      "scope": "Manufacturer's German-language leaflet for the 20 mL Carragelose throat spray; no clinical fields imported."
+    },
+    {
+      "url": "https://www.davacenter.com/wp-content/uploads/2023/10/Colda-Maris-Throat-Oral-Spray-20ml-600x600.jpg",
+      "scope": "German-language carton reference; not the exact English front seen on the shelf; not approved for publication."
+    }
+  ],
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "doNotSubstitute": [
+    "Colda Maris Pro Nasal Spray",
+    "Colda Maris Plus Nasal Spray",
+    "Colda Maris Nasal and Throat Spray (sea salt/tyloxapol)"
+  ]
+}
