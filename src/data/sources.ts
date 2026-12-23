@@ -342,4 +342,22 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "categoryFa": "مدت خواب",
     "summaryFa": "دامنه‌های خواب روزانه متناسب با سن، با احتساب چرت."
   },
+  {
+    "id": "fda_cough_cold_children",
+    "titleFa": "ایمنی داروهای سرفه و سرماخوردگی کودکان",
+    "organization": "FDA",
+    "url": "https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "ایمنی دارو",
+    "summaryFa": "هشدارهای ایمنی فرآورده‌های سرفه و سرماخوردگی."
+  },
+  {
+    "id": "cdc_flu_children_treatment",
+    "titleFa": "درمان آنفلوآنزا در کودکان",
+    "organization": "CDC",
+    "url": "https://www.cdc.gov/flu/treatment/children-antiviral.html",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "آنفلوآنزا",
+    "summaryFa": "درمان ضدویروس و گروه‌های پرخطر."
+  },
 ];
