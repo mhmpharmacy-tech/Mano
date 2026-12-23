@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "114f81901712c5c08e8bba31855654129e4b62ad",
+  "sourceScope": "Supplement to batch 09; observations from the Iranian distributor and an EMA safety comparison. Not an exact current carton/leaflet or instructions approved for use. Keep cherry and menthol distinct.",
+  "records": [
+    {
+      "key": "family:behestan-prospan-menthol-100",
+      "reviewStatus": "hold_exact_iranian_leaflet_and_conflicting_age",
+      "sources": [
+        {
+          "url": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=15",
+          "type": "Iranian distributor product list, printed page 14"
+        },
+        {
+          "url": "https://behestan-chc.com/product/%D9%BE%D8%B1%D9%88%D8%B3%D9%BE%D8%A7%D9%86-%D9%85%D9%86%D8%AA%D9%88%D9%84-prospan-menthol/",
+          "type": "Iranian distributor product page"
+        },
+        {
+          "url": "https://behestan-chc.com/wp-content/uploads/2024/11/prospan-Menthol.png",
+          "type": "Conflicting embedded dosing table; do not rely on for care"
+        },
+        {
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+          "type": "EU clinical safety cross-check, not Iranian license"
+        }
+      ],
+      "observed": {
+        "volumeMl": 100,
+        "form": "مایع خوراکی آماده؛ منبع بهستان آن را شربت می‌نامد",
+        "activeIngredients": [
+          {
+            "name": "عصارهٔ خشک برگ عشقه",
+            "mg": 7,
+            "perMl": 1
+          }
+        ],
+        "otherIngredients": "منتول و سوربیتول در صفحهٔ بهستان ذکر شده‌اند؛ مقدار منتول برای بستهٔ دقیق تأیید نشده است.",
+        "contraindications": "در صفحهٔ بهستان حساسیت به مادهٔ مؤثره یا دیگر اجزا منع مصرف است.",
+        "precautionsAndWarnings": "صفحهٔ بهستان عدم تحمل برخی قندها را مستلزم مشورت می‌داند. تنگی نفس، تب، خلط چرکی یا خونی یا عدم بهبود از علائم ارجاع ذکرشده‌اند.",
+        "administration": "صفحهٔ بهستان مصرف خوراکی با پیمانهٔ همراه و تکان دادن بطری را ذکر می‌کند. در این مشاهده افزودن آب یا آماده‌سازی گزارش نشده است.",
+        "storageUnopened": null,
+        "storageAfterOpening": null
+      },
+      "hold": "فهرست بهستان این نسخه را مناسب بزرگسالان معرفی می‌کند. متن صفحه بالای ۶ سال را مطرح می‌کند، ولی جدول صفحه یک ردیف زیر ۶ سال دارد و بخش هشدار به زیر ۱ سال هم اشاره می‌کند. EMA در دامنهٔ تک‌نگار عشقه مصرف زیر ۲ سال را منع می‌کند. از این شواهد هیچ دستور سنی یا دوز برای بستهٔ ایران استخراج نکنید. بروشور جاری همان کارتن، مقدار/نقش منتول، دمای نگهداری و مهلت پس از باز کردن، و تأیید داروساز لازم‌اند.",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:behestan-prospan-cherry-100",
+      "reviewStatus": "hold_exact_iranian_leaflet_and_conflicting_legacy_directions",
+      "sources": [
+        {
+          "url": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=14",
+          "type": "Iranian distributor product list, printed page 13"
+        },
+        {
+          "url": "https://behestan-chc.com/wp-content/uploads/2021/08/Newsletter-No.1_.pdf#page=7",
+          "type": "Legacy distributor newsletter, not current leaflet"
+        },
+        {
+          "url": "https://www.prospan.de/fileadmin/prospan/de/leaflets/Hustensaft/Prospan-Hustensaft-Packungsbeilage-englisch.pdf",
+          "type": "German leaflet; foreign comparator only"
+        },
+        {
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+          "type": "EU clinical safety cross-check, not Iranian license"
+        }
+      ],
+      "observed": {
+        "volumeMl": 100,
+        "form": "شربت خوراکی، طعم گیلاس",
+        "activeIngredients": [
+          {
+            "name": "عصارهٔ خشک برگ عشقه",
+            "mg": null,
+            "perMl": null
+          }
+        ],
+        "storageUnopened": null,
+        "storageAfterOpening": null
+      },
+      "hold": "فهرست بهستان حجم، طعم و نوع عصاره را تأیید می‌کند، اما غلظت و شرایط کامل همان بسته را نمی‌دهد. خبرنامهٔ قدیمی مصرف زیر یک سال را ذکر کرده است؛ این با محدودیت زیر دو سال در دامنهٔ تک‌نگار EMA سازگار نیست و سند جاری ایران نیست. غلظت، منع/احتیاط، دستور مصرف و نگهداری را از منتول یا نسخهٔ آلمان منتقل نکنید. بروشور جاری بستهٔ ایرانی و تأیید داروساز لازم‌اند.",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    }
+  ]
+}
