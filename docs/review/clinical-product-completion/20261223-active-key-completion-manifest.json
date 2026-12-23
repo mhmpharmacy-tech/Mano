@@ -19,9 +19,9 @@
   "definition": "Counts are catalog keys covered in specifically referenced review documents, not public pages, clinical approvals, or completed products. Not certified means not proved here; it does not invalidate prior human reviews. Keep exact keys and exclusions; verify applicable composition and quantity/denominator, product volume, licensed dose/eligibility where relevant, warnings/contraindications, use/preparation, storage, plus exact-pack verification and scope-appropriate human clinical validation before completion.",
   "counts": {
     "keys": 711,
-    "reviewEvidence": 149,
-    "priorEvidenceOnly": 83,
-    "untrackedByThisManifest": 479,
+    "reviewEvidence": 165,
+    "priorEvidenceOnly": 82,
+    "untrackedByThisManifest": 464,
     "provedComplete": 0
   },
   "coughCounts": {
@@ -34,16 +34,21 @@
   "next": {
     "group": "seven_parallel_tracks",
     "keys": [],
-    "crossCheck": "All 22 cough keys now have tracked evidence; investigate held leaflets and clinical conflicts without blocking progress on the other tracks. Continue source verification across all seven independent tracks. Evidence attached does not mean complete."
+    "crossCheck": "Batch 19 adds 15 previously untracked exact keys and upgrades one prior-only record; prioritize same-manufacturer evidence clustering to reduce redundant searches. All cough keys have review evidence, not clearance. Keep source conflicts and secondary-only findings out of runtime."
   },
   "records": [
     {
       "key": "base:abidi-ferro-fort-children",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
+        "status": "blocked",
+        "hold": "بروشور همان بسته برای شرایط و مهلت نگهداری، منع مصرف، خطر بیش‌مصرف، سن و دوز. پروتکل مطالعه معادل برچسب نیست."
+      }
     },
     {
       "key": "base:abyan-liqo-zinc",
@@ -65,17 +70,27 @@
       "key": "base:alhavi-adokid",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
+        "status": "blocked",
+        "hold": "مقادیر و نگهداری در بروشور سازنده همان بطری، سن/دوز و هشدار تکرار مصرف ویتامین‌ها. متن فروشگاه، منبع ثانویه است."
+      }
     },
     {
       "key": "base:alhavi-neo-zinc",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
+        "status": "blocked",
+        "hold": "تطبیق دو مقدار روی برچسب سازنده، نگهداری، هشدارها و سن/دوز. داده به عنوان تأیید وارد نشود."
+      }
     },
     {
       "key": "base:alhavi-vitokid",
@@ -244,9 +259,14 @@
       "key": "base:dayonix-kidssi-ad",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
+        "status": "blocked",
+        "hold": "نسخه جاری ایران، حجم خوانای بسته، دمای قبل از بازشدن و سن/دوز محلی؛ با مولتی‌ویتامین Kidssi ادغام نشود."
+      }
     },
     {
       "key": "base:eternivit-omega3",
@@ -972,9 +992,14 @@
       "key": "family:adt-baby-vanilla",
       "group": "teething",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
+        "status": "blocked",
+        "hold": "پشت بسته/بروشور دقیق برای مواد و مقادیر، سن، دستور، هشدار و نگهداری؛ تعارض سنی حل نشده است."
+      }
     },
     {
       "key": "family:adwikid-alhavi",
@@ -1539,9 +1564,14 @@
       "key": "family:biomil-lf-400",
       "group": "special_formula",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
+        "status": "blocked",
+        "hold": "پنل خوانای بسته ایران برای منبع دقیق پروتئین و جدول، تهیه، نگهداری و کاربرد؛ فرمول خارجی وارد رکورد ایران نشود."
+      }
     },
     {
       "key": "family:biomil-plus-2-400",
@@ -1867,9 +1897,14 @@
       "key": "family:cerelac-wheat-apple-milk",
       "group": "food",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
+        "status": "blocked",
+        "hold": "تصویر خوانای همان پنل برای حجم/ترکیب کمی، آلرژن‌ها، تهیه و نگهداری؛ جدول ثانویه ناسازگاری دارد."
+      }
     },
     {
       "key": "family:cerelac-wheat-banana-milk",
@@ -3174,9 +3209,14 @@
       "key": "family:matilda-cradle-cap-50",
       "group": "skin_care",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
+        "status": "blocked",
+        "hold": "پنل ایرانی برای INCI کامل، مقادیر مرتبط، روش و مدت تماس، هشدار چشم/حساسیت، سن و مهلت بعد از بازشدن."
+      }
     },
     {
       "key": "family:matilda-gentle-shampoo",
@@ -3806,17 +3846,27 @@
       "key": "family:pimoderm-tehranchemie-cream-15",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
+        "status": "blocked",
+        "hold": "برچسب جداگانه بسته 15 g، دما و مهلت پس از بازشدن؛ سن و دستور بر اساس بروشور ایرانی و تأیید داروساز."
+      }
     },
     {
       "key": "family:pimoderm-tehranchemie-cream-30",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
+        "status": "blocked",
+        "hold": "برچسب جداگانه بسته 30 g، دما و مهلت پس از بازشدن؛ سن و دستور بر اساس بروشور ایرانی و تأیید داروساز."
+      }
     },
     {
       "key": "family:plamid-gut-kharazmi-15",
@@ -3907,9 +3957,14 @@
       "key": "family:restanex-sina-nasal-20",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
+        "status": "blocked",
+        "hold": "بروشور/ثبت جاری، غلظت حجمی، آماده‌سازی پمپ، دما و بعد از بازشدن، موارد مصرف/سن مختص اندیکاسیون و بازبینی داروساز."
+      }
     },
     {
       "key": "family:rhinop-drop-065",
@@ -3939,9 +3994,14 @@
       "key": "family:rinosaltin-sina",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
+        "status": "blocked",
+        "hold": "بروشور جاری برای دمای دقیق، مهلت پس از بازکردن، تمیزکردن پمپ و دستور مصرف/هشدار؛ از ادعای سنی وب به نوزاد تعمیم داده نشود."
+      }
     },
     {
       "key": "family:salbudic-caspian-120",
@@ -4091,9 +4151,14 @@
       "key": "family:seagull-babyfirst-urea-6-100",
       "group": "skin_care",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
+        "status": "blocked",
+        "hold": "پشت بسته برای INCI، میزان دیگر اجزا در صورت اظهار، راهنمای سنی و دفعات، دما و مهلت پس از بازشدن؛ موارد فروشگاهی به‌عنوان دستور قطعی درج نشوند."
+      }
     },
     {
       "key": "family:seroflo-koushan-mdi-25-125",
@@ -4294,17 +4359,27 @@
       "key": "family:tacril-tehranchemie-003-30",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
+        "status": "blocked",
+        "hold": "بروشور ایرانی جداگانه همان غلظت و ۳۰ g، حداقل سن مختص قدرت و مدت/شرایط نگهداری؛ هشدار و دستور کودک تا تأیید داروساز فعال نشود."
+      }
     },
     {
       "key": "family:tacril-tehranchemie-01-30",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
+        "status": "blocked",
+        "hold": "بروشور ایرانی جداگانه همان غلظت و ۳۰ g، حداقل سن مختص قدرت و مدت/شرایط نگهداری؛ هشدار و دستور کودک تا تأیید داروساز فعال نشود."
+      }
     },
     {
       "key": "family:tamiflu-roche-75",
@@ -5324,9 +5399,14 @@
       "key": "pack:dineh-gripe-water-120",
       "group": "colic_support",
       "registry": "owner_package",
-      "evidenceStatus": "prior_evidence_only",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
+        "status": "blocked",
+        "hold": "انطباق بازنگری بروشور با بستهٔ جاری، حداقل سن عددی و بررسی داروساز لازم است؛ ادعای وب درباره ایمنی نوزاد یا جایگزینی داروی دیگر پذیرفته نشود."
+      }
     },
     {
       "key": "pack:doobis-protein-child-chocolate-300",
@@ -5682,10 +5762,10 @@
       "evidenceStatus": "attached_to_review",
       "completionStatus": "blocked",
       "latestEvidence": {
-        "batchFile": "20261223-seven-track-evidence-batch-17.json",
-        "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5",
+        "batchFile": "20261223-seven-track-evidence-batch-19.json",
+        "commit": "7f4f5d218a2337e54fabb29c2bb7811ba54e778b",
         "status": "blocked",
-        "hold": "پشت لوله/بروشور دقیق برای مقدار الکترولیت در قرص و محلول، آب تهیه، مهلت مصرف محلول، هشدار و ارزیابی کودک. دستور فروشگاه به سایت یا موتور منتقل نشد."
+        "hold": "پشت لوله پرتقالی ۱۲ برای مقادیر، مبنا، آب، دوام محلول، هشدارها؛ جدول یا دستور نگهداری ۱۰ و پلاس به این کد منتقل نشود."
       }
     },
     {
