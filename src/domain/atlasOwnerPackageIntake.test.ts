@@ -908,6 +908,14 @@ test('pediatric market identities retain pinned public visuals without clinical 
     assert.equal(product?.packageIdentificationOnly, true);
     assert.equal(product?.reportedIdentity?.strength, null);
     assert.ok(searchPublicAtlasProducts(row.nameEn, row.group).some(p => p.key === row.key));
+    if (row.key === 'pack:colda-maris-throat-carragelose-20') {
+      assert.equal(row.evidenceType, 'market_reference');
+      assert.equal(row.photo, null);
+      assert.equal(atlasProductPhotoState(row.key).kind, 'missing');
+      assert.ok(!marketVisuals.entries.some(entry => entry.productKey === row.key));
+      assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key));
+      continue;
+    }
     assert.equal(atlasProductPhotoState(row.key).kind, 'available');
     assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key));
     if (!row.photo) { assert.equal(row.key, 'pack:salbutamol-alborz-120'); continue; }
