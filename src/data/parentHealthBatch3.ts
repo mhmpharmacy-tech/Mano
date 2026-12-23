@@ -68,6 +68,6 @@ export const PARENT_HEALTH_BATCH_3: Article[] = [
     ],
     redFlagsBoxFa: ['از دست دادن مهارت‌های قبلی نیازمند پیگیری با پزشک کودک است.'],
     relatedSlugs: ['growth-and-development', 'safe-sleep-and-routine'],
-    sourceIds: ['cdc_parenting_toddler'], reviewStatus: 'NEEDS_CLINICAL_REVIEW', lastReviewedFa: 'پیش‌نویس تحریریه؛ در انتظار بازبینی بالینی',
+    sourceIds: ['aap_family_media_plan', 'cdc_parenting_toddler'], reviewStatus: 'NEEDS_CLINICAL_REVIEW', lastReviewedFa: 'پیش‌نویس تحریریه؛ در انتظار بازبینی بالینی',
   },
 ];
