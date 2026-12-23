@@ -201,9 +201,9 @@ export function buildAtlasNutritionCounseling(key:string){
  const conflict=r.sourceStatus==='conflict';
  const guide=conflict?generic:pickGuide(r);
  const specific=Object.hasOwn(exactFaq,key)?exactFaq[key]:null;
- const ingredients=!conflict && (r.sourceStatus==='manufacturer_reference'||r.sourceStatus==='retail_reference') ? (r.ingredients??[]).filter(v=>typeof v==='string'&&v.trim()) : [];
+ const ingredients=!conflict && (r.sourceStatus==='manufacturer_reference'||r.sourceStatus==='retail_reference') ? (product.ingredients??[]).filter(v=>typeof v==='string'&&v.trim()) : [];
  const isReuteflor10=key==='family:farabiotic-reuteflor-sachet-10' && !conflict;
- const visibleIdentity=isReuteflor10 ? {active:'Lactobacillus reuteri؛ سویه دقیق تأیید نشده',strength:null} : product.reportedIdentity;
+ const visibleIdentity=product.reportedIdentity;
  return {key,name:product.name,audience:guide.audience,source:isReuteflor10?reuteflorSource:guide.source,conflict,ingredients,
  evidenceStatus:r.sourceStatus==='manufacturer_reference'?'مرجع اولیه سازنده؛ برچسب تأیید نشده':r.sourceStatus==='retail_reference'?'مرجع اولیه فروشگاهی؛ برچسب تأیید نشده':conflict?'تعارض منابع؛ ترکیبات کمی قابل استناد نیست':'مرجع شناسایی بازار؛ اطلاعات بالینی کافی نیست',
  faqs:[...(specific?[specific]:[]),guide.faq,
