@@ -81,7 +81,14 @@ class IranianCompositionEvidenceTest {
 
     val feroglobinPlus = requireNotNull(parsed["family:vitabiotics-feroglobin-plus-liquid-200"])
     assertNull(feroglobinPlus.reportedStrength)
-    assertTrue(feroglobinPlus.ingredients.none { it.any(Char::isDigit) })
+    assertTrue(feroglobinPlus.ingredients.contains("آهن — 24 mg / 10 mL"))
+    assertTrue(feroglobinPlus.note.contains("خارج از یخچال"))
+    assertTrue(feroglobinPlus.note.contains("۳ ماه"))
+
+    val asmavit = requireNotNull(parsed["family:asmavit-vitabiotics"])
+    assertNull(asmavit.reportedStrength)
+    assertTrue(asmavit.ingredients.none { it.any(Char::isDigit) })
+    assertTrue(asmavit.note.contains("البرز دارو"))
 
     val thymex = requireNotNull(parsed["family:thymex-irandarouk"])
     assertEquals("1.1 mg تیمول / 5 mL", thymex.reportedStrength)
