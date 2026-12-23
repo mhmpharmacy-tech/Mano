@@ -2102,6 +2102,24 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/6cbb400fc5a3d351063c31960a6e029eb49b8178"
       ],
       "note": "Iran yellow Kids 60 carton confirms dried ivy extract, Hederacoside C marker, contraindications, and three months after opening. Infant directions conflict with EMA ivy warning and are not active; temperature and current leaflet remain unresolved."
+    },
+    {
+      "id": "catalog-prospan-iranian-distributor-20261223-menthol",
+      "type": "blocker",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "catalog_id": "family:behestan-prospan-menthol-100",
+      "status": "hold_current_iranian_leaflet_and_pharmacist_review",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/6ca5448616fb79da3e66ea097132732cd56ad9c0/docs/review/clinical-product-completion/20261223-prospan-iran-distributor-supplement-13.json",
+      "note": "Iranian distributor lists 7 mg/mL dry ivy and 100 mL; age statements conflict and storage and current leaflet are not verified."
+    },
+    {
+      "id": "catalog-prospan-iranian-distributor-20261223-cherry",
+      "type": "blocker",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "catalog_id": "family:behestan-prospan-cherry-100",
+      "status": "hold_current_iranian_leaflet_and_pharmacist_review",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/6ca5448616fb79da3e66ea097132732cd56ad9c0/docs/review/clinical-product-completion/20261223-prospan-iran-distributor-supplement-13.json",
+      "note": "Iranian distributor confirms cherry 100 mL and dry ivy identity; exact concentration, local instructions and storage remain unverified."
     }
   ]
 }
