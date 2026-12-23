@@ -197,21 +197,80 @@
     },
     {
       "key": "family:ivoramy-kids-ahura",
-      "evidenceTier": "iran_carton_front_with_pack_volume_listing",
+      "evidenceTier": "iran_carton_front_and_farsi_side_observed_age_safety_hold",
       "sources": [
-        "https://asamdaroo.com/wp-content/uploads/2024/10/Ahura-Darou-Ivora-Kids-Cough-Syrup-60-ml-1-150x150.jpg",
-        "https://asamdaroo.com/product/ahura-darou-ivora-kids-cough-syrup-60-ml/",
-        "https://sabads.com/product/ahura-darou-aivoramy-kids-cough/"
+        "https://darunex.com/wp-content/uploads/2024/11/IMG_3499-600x629.jpg",
+        "https://darunex.com/wp-content/uploads/2024/11/IMG_3500.jpg",
+        "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
       ],
-      "observed": "در نمای جعبه نام Aivoramy Kids Cough Syrup دیده می‌شود؛ حجم ۶۰ میلی‌لیتر از دو فهرست دقیق و رکورد مانو است، نه پنل خوانا. نسخهٔ ۱۲۰ میلی‌لیتری را یکی نگیرید.",
-      "hold": "غلظت عصاره و پایهٔ اندازه‌گیری، سن و نگهداری از بروشور نسخهٔ Kids لازم است.",
+      "observed": "روی جعبهٔ زرد آیورامی کودکان اهورادارو حجم ۶۰ میلی‌لیتر، عصاره خشک برگ عشقه و نبود شکر، الکل و رنگ مصنوعی درج شده. پنل فارسی ۰٫۷٪ عصاره خشک، ۱۷٫۵ میلی‌گرم عصاره در ۲٫۵ میلی‌لیتر و ۰٫۱۹ میلی‌گرم هدراکوزید C در ۵ میلی‌لیتر را جداگانه گزارش می‌کند. سوربیتول در هشدار ذکر شده.",
+      "hold": "جدول عکسِ این جعبه رده‌های «زیر ۱ سال» و «۱ تا ۵ سال» دارد؛ EMA برای فرآورده‌های برگ عشقه در محدوده تک‌نگار خود مصرف زیر ۲ سال را به دلیل خطر تشدید علائم تنفسی منع می‌کند. این مغایرت برای نسخه فعلی، برچسب رسمی و مصوبه ایران و بازبینی بالینی نیازمند پیگیری است. دوز و سن تا آن زمان وارد نمایش خانواده یا موتور دوز نشود. از نسخه ۱۲۰ میلی‌لیتری، قرص جوشان یا جدول فروشگاهی نسخه دیگری منتقل نشود.",
       "ageEligibility": null,
       "reconstitutionWaterMl": null,
       "postOpeningStorage": null,
       "pediatricDose": null,
       "labelVerified": false,
       "clinicalApprovalGranted": false,
-      "approvedForRuntime": false
+      "approvedForRuntime": false,
+      "labelTranscription": {
+        "volumeMl": 60,
+        "form": "شربت خوراکی آماده",
+        "active": [
+          {
+            "name": "عصاره خشک برگ عشقه (Hedera helix)",
+            "percentLabel": 0.7,
+            "extractMg": 17.5,
+            "basisMl": 2.5,
+            "equivalentExtractMgPer5Ml": 35,
+            "equivalentBasis": "محاسبه فقط از مقدار چاپ‌شده ۱۷٫۵ میلی‌گرم/۲٫۵ میلی‌لیتر",
+            "marker": {
+              "name": "Hederacoside C",
+              "mg": 0.19,
+              "basisMl": 5,
+              "notExtractMass": true
+            }
+          }
+        ],
+        "otherIngredients": [
+          "سوربیتول؛ مقدار ذکر نشده"
+        ],
+        "observedDirections": {
+          "printedAgeBands": [
+            "زیر یک سال",
+            "یک تا پنج سال"
+          ],
+          "pediatricDirectionNotTransliteratedForUse": true,
+          "notDosingRule": true
+        },
+        "preparation": {
+          "readyToUse": true,
+          "reconstitutionRequired": false,
+          "shakeInstructionObserved": null
+        },
+        "contraindications": [
+          "سابقه حساسیت شدید به اجزا",
+          "ناراحتی شدید گوارشی",
+          "عدم تحمل فروکتوز"
+        ],
+        "precautionsAndWarnings": [
+          "به علت وجود سوربیتول، دیابت نیازمند احتیاط و نظر پزشک است.",
+          "پنل عوارض حساسیتی و عوارض خفیف گذرای گوارشی را ذکر می‌کند."
+        ],
+        "storage": {
+          "afterOpeningLimitMonths": 3,
+          "temperatureCelsius": null,
+          "humidityAndLight": null
+        },
+        "leafletNeededFor": [
+          "شرایط دقیق دمایی و نگهداری",
+          "محدوده سن و دستور مجاز نسخه فعلی",
+          "حداکثر مدت درمان"
+        ],
+        "panelSha256": [
+          "adbd513a09e96b20187d5ce1aba20ae596d071839f67a8591d2bd14dce91183c"
+        ],
+        "status": "observed_pack_only_pediatric_age_review_hold"
+      }
     },
     {
       "key": "family:amoxicillin-tehranchemie-125",
