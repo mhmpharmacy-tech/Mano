@@ -43,7 +43,7 @@ const retiredFromPublicAtlas = new Set<string>(['family:oseltamivir-mahhakim-60'
 // Owner confirmed this identity for public package identification only. Clinical review scope remains unchanged.
 const publicIdentityExceptions = new Set<string>(['family:tamavir-60-75']);
 // Preserve the conflicting source figures in the review registry, not as public package strength.
-const publicStrengthHolds = new Set<string>(['family:bsk-kid3-fort-15']);
+const publicStrengthHolds = new Set<string>(['family:bsk-kid3-fort-15', 'base:sanostol-plus-iron']);
 const products = new Map((catalog.items as AtlasProduct[]).filter(p=>(!excluded.has(p.key)||publicIdentityExceptions.has(p.key))&&!retiredFromPublicAtlas.has(p.key)).map(p=>[
   p.key,
   p.key === NAN_LF_KEY ? {...p, name: atlasVisibleProductName(p.key,p.name)}
