@@ -2972,17 +2972,17 @@
     {
       "productKey": "family:dayonix-irofix-forte-drops-30",
       "ingredients": [
-        "آهن لیپوزومال/میکروکپسوله — 15 mg / 1 mL"
+        "آهن میکروکپسوله؛ غلظت بسته ۳۰ میلی‌لیتری ایران هنوز تطبیق نشده است."
       ],
-      "reportedStrength": "15 mg / 1 mL",
+      "reportedStrength": null,
       "pack": "30 mL",
       "sources": [
-        "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/",
-        "https://darukade.com/"
+        "https://www.dayonixpharma.com/irofix-forte/",
+        "https://dayonixpharma.com/irofix/"
       ],
-      "note": "همراه با سرنگ مدرج؛ با آیروفیکس معمولی (۷ میلی‌گرم در میلی‌لیتر) اشتباه نشود. تصویر اختصاصی بسته هنوز تأیید نشده است.",
+      "note": "سازنده قطره فورت را جدا از کپسول فورت معرفی می‌کند، اما تطبیق غلظت با برچسب همین بطری ۳۰ میلی‌لیتری ایران انجام نشده است. با قطره معمولی یا کپسول جایگزین نشود.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "family:gripe-mixture-nurse-harveyse",
