@@ -18,16 +18,16 @@
     "inScope": 711,
     "unifiedInScope": 527,
     "packageKeys": 184,
-    "currentBranchEvidence": 50,
-    "notInCurrentBranchBatches": 661,
-    "priorEvidenceOnly": 99,
+    "currentBranchEvidence": 60,
+    "notInCurrentBranchBatches": 651,
+    "priorEvidenceOnly": 89,
     "noEvidenceInTrackedFiles": 562
   },
   "groups": {
     "supplement": {
       "total": 221,
-      "attachedToCurrentReview": 16,
-      "priorEvidenceOnly": 64,
+      "attachedToCurrentReview": 24,
+      "priorEvidenceOnly": 56,
       "noEvidenceInTrackedFiles": 141
     },
     "formula": {
@@ -86,8 +86,8 @@
     },
     "cough": {
       "total": 22,
-      "attachedToCurrentReview": 7,
-      "priorEvidenceOnly": 3,
+      "attachedToCurrentReview": 9,
+      "priorEvidenceOnly": 1,
       "noEvidenceInTrackedFiles": 12
     },
     "diaper_care": {
@@ -427,8 +427,8 @@
       "key": "base:eurhovital-omega3-zinc-kids",
       "group": "supplement",
       "registry": "unified",
-      "status": "earlier_evidence_not_reviewed_in_current_batches",
-      "currentBatch": null,
+      "status": "attached_to_current_review",
+      "currentBatch": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json",
       "priorEvidence": [
         "existing_brand_storage_review",
         "existing_identity_conflict"
@@ -750,8 +750,8 @@
       "key": "base:osteo-quinone-syrup",
       "group": "supplement",
       "registry": "unified",
-      "status": "earlier_evidence_not_reviewed_in_current_batches",
-      "currentBatch": null,
+      "status": "attached_to_current_review",
+      "currentBatch": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json",
       "priorEvidence": [
         "existing_brand_storage_review",
         "existing_identity_conflict"
@@ -840,8 +840,8 @@
       "key": "base:sanostol-omega3",
       "group": "supplement",
       "registry": "unified",
-      "status": "earlier_evidence_not_reviewed_in_current_batches",
-      "currentBatch": null,
+      "status": "attached_to_current_review",
+      "currentBatch": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json",
       "priorEvidence": [
         "existing_brand_storage_review",
         "existing_identity_conflict"
@@ -852,8 +852,8 @@
       "key": "base:sanostol-plus-iron",
       "group": "supplement",
       "registry": "unified",
-      "status": "earlier_evidence_not_reviewed_in_current_batches",
-      "currentBatch": null,
+      "status": "attached_to_current_review",
+      "currentBatch": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json",
       "priorEvidence": [
         "existing_identity_conflict"
       ],
@@ -939,8 +939,8 @@
       "key": "base:vitabiotics-osteocare",
       "group": "supplement",
       "registry": "unified",
-      "status": "earlier_evidence_not_reviewed_in_current_batches",
-      "currentBatch": null,
+      "status": "attached_to_current_review",
+      "currentBatch": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json",
       "priorEvidence": [
         "existing_brand_storage_review",
         "existing_identity_conflict"
@@ -1288,8 +1288,8 @@
       "key": "family:alltone-folimax-30",
       "group": "supplement",
       "registry": "unified",
-      "status": "earlier_evidence_not_reviewed_in_current_batches",
-      "currentBatch": null,
+      "status": "attached_to_current_review",
+      "currentBatch": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json",
       "priorEvidence": [
         "existing_identity_conflict"
       ],
@@ -1566,8 +1566,8 @@
       "key": "family:asmavit-vitabiotics",
       "group": "cough",
       "registry": "unified",
-      "status": "earlier_evidence_not_reviewed_in_current_batches",
-      "currentBatch": null,
+      "status": "attached_to_current_review",
+      "currentBatch": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json",
       "priorEvidence": [
         "existing_identity_conflict"
       ],
@@ -2764,8 +2764,8 @@
       "key": "family:fefol-kids-immunity-120",
       "group": "supplement",
       "registry": "unified",
-      "status": "earlier_evidence_not_reviewed_in_current_batches",
-      "currentBatch": null,
+      "status": "attached_to_current_review",
+      "currentBatch": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json",
       "priorEvidence": [
         "existing_brand_storage_review",
         "existing_identity_conflict"
@@ -4109,8 +4109,8 @@
       "key": "family:peliom-plus-behshad-120",
       "group": "cough",
       "registry": "unified",
-      "status": "earlier_evidence_not_reviewed_in_current_batches",
-      "currentBatch": null,
+      "status": "attached_to_current_review",
+      "currentBatch": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json",
       "priorEvidence": [
         "existing_brand_storage_review",
         "existing_identity_conflict"
@@ -4870,8 +4870,8 @@
       "key": "family:vitabiotics-feroglobin-plus-liquid-200",
       "group": "supplement",
       "registry": "unified",
-      "status": "earlier_evidence_not_reviewed_in_current_batches",
-      "currentBatch": null,
+      "status": "attached_to_current_review",
+      "currentBatch": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json",
       "priorEvidence": [
         "existing_brand_storage_review",
         "existing_identity_conflict"
