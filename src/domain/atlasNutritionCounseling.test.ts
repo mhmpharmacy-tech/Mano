@@ -146,3 +146,15 @@ test('Reuteflor sachet FAQ distinguishes pack storage and Arta Baby does not ass
   assert.ok(arta);
   assert.doesNotMatch(arta.faqs.map(x=>x.answer).join(' '),/BB-12/);
  });
+
+test('omega-3 and Osteo Quinone counseling preserves exact label table bases',()=>{
+ const eu=buildAtlasNutritionCounseling('base:eurhovital-omega3-plus');
+ const san=buildAtlasNutritionCounseling('base:sanostol-omega3');
+ const osteo=buildAtlasNutritionCounseling('base:osteo-quinone-syrup');
+ assert.ok(eu && san && osteo);
+ assert.match(eu.faqs[0].answer,/۱۲۰۰.*۵ میلی‌لیتر.*نه وزن کل روغن/);
+ assert.match(eu.faqs[0].answer,/پلاس زینک کیدز یا مکس تعمیم ندارد/);
+ assert.deepEqual(san.ingredients,['روغن ماهی','مجموع اسیدهای چرب امگا ۳']);
+ assert.match(san.faqs[0].answer,/فهرست کامل ویتامین‌ها.*همان بطری/);
+ assert.match(osteo.faqs[0].answer,/هر ۵ میلی‌لیتر.*نه هر قرص یا دستور مصرف/);
+});
