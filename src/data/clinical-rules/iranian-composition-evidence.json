@@ -101,20 +101,7 @@
     {
       "productKey": "base:sanostol-plus-iron",
       "ingredients": [
-        "ویتامین A — 1200 IU / 5 mL",
-        "ویتامین C — 50 mg / 5 mL",
-        "ویتامین E — 9 IU / 5 mL",
-        "ویتامین D3 — 400 IU / 5 mL",
-        "ویتامین B1 — 0.8 mg / 5 mL",
-        "ویتامین B2 — 0.8 mg / 5 mL",
-        "نیاسین — 5 mg / 5 mL",
-        "ویتامین B5 — 2 mg / 5 mL",
-        "ویتامین B6 — 0.4 mg / 5 mL",
-        "کلسیم (از گلوکونات) — 5 mg / 5 mL",
-        "کلسیم (از فسفولاکتات) — 2.3 mg / 5 mL",
-        "فولیک اسید — 150 mcg / 5 mL",
-        "ویتامین B12 — 5 mcg / 5 mL",
-        "آهن — 10 mg / 5 mL"
+        "مولتی‌ویتامین همراه آهن؛ مقدار آهن بین طرح‌های دیده‌شده یکسان نیست."
       ],
       "reportedStrength": null,
       "pack": "155 mL",
@@ -122,9 +109,10 @@
         "https://mer30daru.com/product/110444/sanostol-multi-vitamin-with-iron-syrup-155ml/",
         "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json",
         "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/",
-        "https://digionlinepharmacy.com/product/multi-sanostol-with-iron/"
+        "https://digionlinepharmacy.com/product/multi-sanostol-with-iron/",
+        "https://darunet.com/wp-content/uploads/2023/10/jaja-29.jpg"
       ],
-      "note": "این جدول فقط رونویسی کارتن ایرانی ۱۵۵ میلی‌لیتری مشاهده‌شده است: آهن ۱۰ میلی‌گرم در ۵ میلی‌لیتر. عدد آهن در طرح دیگر جعبه خوانایی کافی ندارد و برای نسخه حاضر قابل استفاده نیست. برای انتخاب یا محاسبه مقدار مصرف، بسته واقعی را با داروساز تطبیق دهید.",
+      "note": "پنل کارتن زرد/نارنجی با نشان روژین، آهن ۵ میلی‌گرم در هر ۵ میلی‌لیتر را نشان می‌دهد؛ رونویسی کارتن دیگر ۱۰ میلی‌گرم در همان حجم دارد. هر عدد فقط برای کارتن خودش است. مانو برای رکورد مشترک غلظت واحد نشان نمی‌دهد؛ پنل بستهٔ در دست تطبیق داده شود.",
       "labelVerified": false,
       "retrievedOn": "2026-12-23"
     },
@@ -861,9 +849,10 @@
       "pack": "200 mL",
       "sources": [
         "https://hakimanteb.com/en/products/omega-3-plus-zinc-kids/",
-        "https://hakimanteb.com/products/بهبود-عملکرد-شناختی/"
+        "https://hakimanteb.com/products/بهبود-عملکرد-شناختی/",
+        "https://darunex.com/wp-content/uploads/2024/12/ترکیبات-شربت-امگا-3-پلاس-زینک-کیدز-یوروویتال.webp"
       ],
-      "note": "این مدل با امگا۳ ساده یوروویتال متفاوت است. متن معرفی فارسی برای طعم نسخه ۲۰۰ میلی‌لیتری یکدست نیست؛ طعم را از برچسب همان بطری بخوانید، نه از نسخه دیگری از برند.",
+      "note": "برچسب فارسی کارتن امگا۳ پلاس زینک کیدز ۲۰۰ میلی‌لیتریِ مشاهده‌شده صراحتاً طعم لیمو را درج کرده است. پیش از بازشدن زیر ۲۵ درجه در جای خشک و دور از نور؛ پس از بازشدن در یخچال، حداکثر سه ماه، طبق همان بسته. به امگا۳ ساده یا کارتن دیگر تعمیم داده نشود.",
       "retrievedOn": "2026-12-23",
       "labelVerified": false
     },
@@ -1251,15 +1240,25 @@
     {
       "productKey": "family:asmavit-vitabiotics",
       "ingredients": [
-        "مولتی‌ویتامین و مواد معدنی، ال-لیزین و بیوفلاونوئیدهای مرکبات (نوشتهٔ جعبه)"
+        "ویتامین A — 1500 IU / 10 mL",
+        "ویتامین D3 — 25 mcg (1000 IU) / 10 mL",
+        "ویتامین E — 10 mg / 10 mL",
+        "ویتامین C — 40 mg / 10 mL",
+        "آهن — 5 mg / 10 mL",
+        "منیزیم — 50 mg / 10 mL",
+        "منگنز — 0.5 mg / 10 mL",
+        "سلنیوم — 40 mcg / 10 mL",
+        "ال-لیزین — 25 mg / 10 mL",
+        "بیوفلاونوئیدهای مرکبات — 10 mg / 10 mL"
       ],
       "reportedStrength": null,
       "pack": "200 mL",
       "sources": [
         "https://darunex.com/wp-content/uploads/2025/01/a83f48ea574bec7c74de37b819b8475334c7e144_1685458663-600x600.jpg",
-        "https://darunex.com/wp-content/uploads/2025/01/97697c8bafda4eaa0f6322701a80385ec0ad0200_1685458668.jpg"
+        "https://darunex.com/wp-content/uploads/2025/01/97697c8bafda4eaa0f6322701a80385ec0ad0200_1685458668.jpg",
+        "https://mosbatesabz.com/wp-content/uploads/2019/01/Vitabiotics-Asmavit-Suspension-200.webp"
       ],
-      "note": "روی جعبهٔ فارسی آسماویت ۲۰۰ میلی‌لیتری، ویتاآریا دارندهٔ پروانه و البرز دارو محل ساخت است؛ نشان Meyer روی رویهٔ جلویی است. نگهداری درج‌شده: زیر ۲۵ درجه، خشک و دور از نور؛ پس از بازشدن خارج از یخچال، با درِ بسته و حداکثر ۳ ماه. پنل کمی ترکیبات خوانا نیست؛ وجود روی یا مبنای مقادیر تأیید نشده و مکمل جایگزین درمان آسم نیست.",
+      "note": "پنل بسته Meyer آسماویت ۲۰۰ میلی‌لیتری مقادیر را به ازای ۱۰ میلی‌لیتر درج کرده؛ روی در این جدول ذکر نشده است، نه اینکه نبود آن برای هر بسته تأیید شده باشد. روی پنل فارسی: ویتاآریا دارندهٔ پروانه، البرز دارو محل ساخت؛ زیر ۲۵ درجه و پس از بازشدن خارج از یخچال، حداکثر سه ماه. این محصول جایگزین درمان آسم نیست.",
       "labelVerified": false,
       "retrievedOn": "2026-12-23"
     },
