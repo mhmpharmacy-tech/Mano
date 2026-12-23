@@ -334,6 +334,75 @@
         "rights": "owner_attested_exact_retail_file"
       },
       "strengthReferenceFa": null
+    },
+    {
+      "key": "pack:vitaland-vitamin-c-syrup-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "شربت ویتامین C ویتالند",
+      "nameEn": "Vitaland Vitamin C Syrup",
+      "brand": "ویتالند",
+      "form": "شربت خوراکی",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "ویتامین C",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/vitaland-vitamin-c-syrup-200-front.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vitaland-vitamin-c-syrup-200.webp",
+        "sha256": "69ee118e743194470175e83e5170bde9b6cdc2597efd9c5be0d5a40da4907444",
+        "originalSha256": "8f4ae169d3d45239be8699ea5d5a7351cedaece9b49788de5bed428a4bbafd35",
+        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/main/docs/review/source-originals/20261223-owner-shelf-fronts/vitaland-vitamin-c-syrup-200-front.webp",
+        "rights": "owner_supplied"
+      },
+      "strengthReferenceFa": "۲۵۰ میلی‌گرم در ۵ میلی‌لیتر",
+      "marketReferenceUrl": "https://www.davacenter.com/product/c-vit-vitaland-syrup-200-ml/"
+    },
+    {
+      "key": "pack:simorgh-calmerz-orange-syrup-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "شربت کالمرز پرتقالی",
+      "nameEn": "Calmerz Orange Syrup",
+      "brand": "سیمرغ داروی عطار",
+      "form": "شربت خوراکی",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم، منیزیم، روی و ویتامین D",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/simorgh-calmerz-orange-syrup-200-front.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-simorgh-calmerz-orange-syrup-200.webp",
+        "sha256": "6e7baf896dd0762493c110465c07277a094c3176210fb226f32fe97a2587deba",
+        "originalSha256": "250a2051acf8cf4ed2cc9eb52c623427a3ed3e6e1885a582aa1c9bfcc04645a3",
+        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/main/docs/review/source-originals/20261223-owner-shelf-fronts/simorgh-calmerz-orange-syrup-200-front.webp",
+        "rights": "owner_supplied"
+      },
+      "strengthReferenceFa": null,
+      "marketReferenceUrl": "https://darunex.com/product/calmers-syrup/"
+    },
+    {
+      "key": "pack:arvand-premilatic-20-tablets-60",
+      "group": "medicine",
+      "subcategory": "oral",
+      "nameFa": "پرمیلاتیک ۲۰ زیست اروند فارمد",
+      "nameEn": "Premilatic 20 mg",
+      "brand": "زیست اروند فارمد",
+      "form": "قرص خوراکی روکش‌دار",
+      "pack": "۶۰ قرص",
+      "ingredients": "اپرمیلاست",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/arvand-premilatic-20-tablets-60-front.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-arvand-premilatic-20-tablets-60.webp",
+        "sha256": "3cd7fff1cf319c024219c5e2522d9172bfbdb2c074e3a3bc218dbf4106bf347a",
+        "originalSha256": "926ea200b524533c9ddecae6f4c74d957fa95102e40753308fc2bedc5ad018ec",
+        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/main/docs/review/source-originals/20261223-owner-shelf-fronts/arvand-premilatic-20-tablets-60-front.webp",
+        "rights": "owner_supplied"
+      },
+      "strengthReferenceFa": "۲۰ میلی‌گرم در هر قرص",
+      "marketReferenceUrl": "https://esinohe.ir/37B0B8AC"
     }
   ]
 }

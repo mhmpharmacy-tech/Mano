@@ -986,3 +986,20 @@ test('Frice watermelon is a distinct identification-only package with a pinned o
   assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
   assert.equal(atlasProductPhotoState(row.key).kind, 'available');
 });
+
+test('direct shelf crops are pinned to their three exact packages', () => {
+  const keys = ["pack:vitaland-vitamin-c-syrup-200","pack:simorgh-calmerz-orange-syrup-200","pack:arvand-premilatic-20-tablets-60"];
+  for (const key of keys) {
+    const row = marketIdentities.items.find(item => item.key === key);
+    const receipt = marketVisuals.entries.find(item => item.productKey === key);
+    assert.ok(row?.photo && receipt, key);
+    assert.equal(receipt.imageOrigin, 'owner_shelf_photo_crop');
+    assert.equal(receipt.displayPath, row.photo.path);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    assert.equal(findActiveAtlasProduct(key)?.reportedIdentity?.strength, null);
+  }
+  assert.equal(findActiveAtlasProduct('pack:eadeh-sunactin-standard-drops-30'), undefined);
+  assert.equal(findActiveAtlasProduct('pack:afa-afaclav-500-125-tablets-20'), undefined);
+  assert.ok(findActiveAtlasProduct('family:eadeh-sunactin-forte-30'));
+});
