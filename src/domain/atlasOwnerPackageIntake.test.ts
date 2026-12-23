@@ -888,6 +888,22 @@ test('shelf additions retain distinct original files and identity-only photos', 
   }
 });
 
+const shelfIntakePendingPhotoKeys = new Set<string>([
+  'pack:vitaland-vitamin-c-syrup-200',
+  'pack:simorgh-calmerz-orange-syrup-200',
+  'pack:arvand-premilatic-20-tablets-60',
+  'pack:eadeh-sunactin-standard-drops-30',
+]);
+
+test('new shelf intake preserves all four distinct reference identities without borrowing photos', () => {
+  for (const key of shelfIntakePendingPhotoKeys) {
+    assert.equal(marketIdentities.items.filter(row => row.key === key).length, 1, key);
+    assert.ok(findActiveAtlasProduct(key), key);
+  }
+  assert.notEqual(findActiveAtlasProduct('pack:eadeh-sunactin-standard-drops-30')?.key,
+    findActiveAtlasProduct('family:eadeh-sunactin-forte-30')?.key);
+});
+
 test('pediatric market identities retain pinned public visuals without clinical approval', () => {
   assert.equal(marketIdentities.clinicalApprovalGranted, false);
   assert.equal(marketIdentities.labelTextVerified, false);
@@ -908,8 +924,15 @@ test('pediatric market identities retain pinned public visuals without clinical 
     assert.equal(product?.packageIdentificationOnly, true);
     assert.equal(product?.reportedIdentity?.strength, null);
     assert.ok(searchPublicAtlasProducts(row.nameEn, row.group).some(p => p.key === row.key));
-    assert.equal(atlasProductPhotoState(row.key).kind, 'available');
     assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key));
+    if (shelfIntakePendingPhotoKeys.has(row.key)) {
+      assert.equal(row.photo, null, row.key);
+      assert.equal(row.evidenceType, 'market_reference', row.key);
+      assert.equal(atlasProductPhotoState(row.key).kind, 'missing', row.key);
+      assert.ok(!marketVisuals.entries.some(entry => entry.productKey === row.key), row.key);
+      continue;
+    }
+    assert.equal(atlasProductPhotoState(row.key).kind, 'available');
     if (!row.photo) { assert.equal(row.key, 'pack:salbutamol-alborz-120'); continue; }
     const visual = marketVisuals.entries.find(entry => entry.productKey === row.key)!;
     assert.equal(visual.clinicalApprovalGranted, false);
