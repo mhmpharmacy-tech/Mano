@@ -1,0 +1,1062 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-24",
+  "mainCatalogRevision": "114f81901712c5c08e8bba31855654129e4b62ad",
+  "sourceScope": "Exact separate catalog keys. Registry mirrors, conflict evidence, foreign references and partially legible photos do not independently verify current Iranian labels or clinical approval; no release.",
+  "records": [
+    {
+      "key": "pack:eurhovital-ad3k2-30",
+      "track": "supplement",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/public/assets/images/products/mano-intake-eurhovital-ad3k2-30.webp",
+        "https://hakimanteb.com/en/products/a-d3-k2-3/",
+        "https://hakimanteb.com/wp-content/uploads/2024/07/%D8%B9%DA%A9%D8%B3-%D8%AC%D8%AF%D9%88%D9%84-199.jpg"
+      ],
+      "observation": "نمای دقیق ۳۰ mL A+D3+K2؛ جدول تصویری سازنده در هر ۱ mL، A ۴۵۰ µg (۱۵۰۰ IU)، D3 ۱۰ µg (۴۰۰ IU)، K2 ۱۲ µg. کپسول سازنده با K2 ۱۰۰ µg یا قطره بدون K2 منبع این بسته نیست.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:gummy-galaxy-multi-60",
+      "track": "supplement",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/public/assets/images/products/mano-intake-gummy-galaxy-multi-60.webp",
+        "https://asamdaroo.com/product/gummy-galaxy-multi-vitamin/",
+        "https://ebneyamin.ir/Store/gummy-galaxy-vitamin-c-plus-zink-60-gummies/"
+      ],
+      "observation": "جلوی ۶۰ پاستیل مولتی‌ویتامین ارس یونیورس؛ نوع C+روی هم ۶۰ اما جداست. ادعاهای بدون قند/رنگ روی نمای جلو برای بیان نگهدارنده یا ایمنی کافی نیست.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن. هشدار خفگی و شیرین‌کننده نیز با برچسب همین نسخه.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:nutri-fizz-calcium-forte-500",
+      "track": "supplement",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/public/assets/images/products/mano-intake-nutri-fizz-calcium-forte-500.webp",
+        "https://digionlinepharmacy.com/product/calcium-forte/"
+      ],
+      "observation": "تیوب جوشان پرتقالی Calcium Forte با نشان ۵۰۰ mg؛ فهرست بازار ۲۰ عدد با کلسیم لاکتات می‌آورد. ۵۰۰ mg جرم نمک یا المنتال و مقدار سدیم/آب از نمای جلو ثابت نمی‌شود.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:optimum-vitamin-d3-30",
+      "track": "supplement",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/public/assets/images/products/mano-intake-optimum-vitamin-d3-30.webp"
+      ],
+      "observation": "نمای بهستان Optimum، قطره خوراکی ۳۰ mL پرتقال، D3 ۱۰۰۰ IU (۲۵ µg) در ۱ mL. به هر قطره یا سافت‌ژل ۱۰۰۰ منتقل نشود.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:vitaland-vitamin-c-syrup-200",
+      "track": "supplement",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/public/assets/images/products/mano-intake-vitaland-vitamin-c-syrup-200.webp",
+        "https://drahmadipharmacy.com/product/sharbat-vitamin-c-vitaland-200-m-l/"
+      ],
+      "observation": "روی جعبه شربت پرتقال ۲۰۰ mL و ویتامین C ۲۵۰ mg/۵ mL؛ ادعاهای برچسب بدون قند/ساخارین به معنی صلاحیت همه سنین نیست و مواد شیرین‌کننده باید مشخص شوند.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:vivatune-osticap-liquid-200",
+      "track": "supplement",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/public/assets/images/products/mano-intake-vivatune-osticap-liquid-200.webp",
+        "https://vitapharmed.ch/en-gb/products/osticap-liquid",
+        "https://ebneyamin.ir/Store/viva-tune-osticap-liquid-200-ml/"
+      ],
+      "observation": "جلوی شربت ۲۰۰ mL پرتقال D3 و K1 دارد. سازندهٔ خارجی در ۱۰ mL کلسیم ۳۰۰، Mg ۱۵۰ و Zn ۱۵ mg، D3 ۴۰۰ IU و K ۴۵ µg، زیر ۲۵ خشک را می‌آورد؛ ۲۴ ماه قفسه زمان پس از بازشدن نیست؛ با K2 یا کپسول اشتباه نشود.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:dilice-4-lotion-60",
+      "track": "skin",
+      "sources": [
+        "https://www.daroosazi.com/drug-brands/dilice-4-top-lotion/",
+        "https://ebneyamin.ir/Store/dilice-dimethicone-4-60ml/",
+        "https://asamdaroo.com/product/dilice-4-anti-lice-lotion-60-ml/",
+        "https://asamdaroo.com/wp-content/uploads/2024/06/Dilice-4-Anti-Lice-Lotion-60-ml.jpg"
+      ],
+      "observation": "تصویر دقیق بطری دایلیس ۶۰ mL، موضعی و فقط خارجی، چهار گرم دایمتیکون در هر ۱۰۰ mL را نشان می‌دهد؛ با پرمترین یا فرم خوراکی اشتباه نشود.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن. زمان تماس/تکرار، هشدار اشتعال و شست‌وشو باید بررسی شوند.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:nixetrin-1-shampoo-60",
+      "track": "skin",
+      "sources": [
+        "https://pillix.ir/medicine/med-8cm8",
+        "https://asamdaroo.com/product/gilaranco-nixetrin-1-permethrin-shampoo-60-ml/",
+        "https://www.cdc.gov/lice/hcp/clinical-care/"
+      ],
+      "observation": "آینهٔ ثبت نیکسترین گیلارانکو شامپوی پرمترین ۱٪ و ۶۰ mL، نه کرم ۵٪ یا شامپوی سازنده دیگر؛ CDC مرجع سن/دوز بسته ایران نیست.",
+      "hold": "بروشور جاری و نمونهٔ دقیق ایران برای سن، هشدار، مقدار، روش و نگهداری. ثبت وضعیت به معنی تأیید نیست.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:nini-love-hair-body-foam-150",
+      "track": "skin",
+      "sources": [
+        "https://ebneyamin.ir/Store/nini-love-baby-hair-body-wash-foam-150-g/",
+        "https://shirazbaby.ir/shop/baby-bath-accessories/shampoo-lotion-cream/ninilove-hairand-body/"
+      ],
+      "observation": "فوم سر و بدن؛ نگاره رجیستری و یک بازار ۱۵۰ g اما عنوان منبع دوم ۱۵۰ mL. ژل شوینده Rich فرمول معتبر برای فوم نیست.",
+      "hold": "بروشور جاری و نمونهٔ دقیق ایران برای سن، هشدار، مقدار، روش و نگهداری. ثبت وضعیت به معنی تأیید نیست. واحد و INCI و آبکشی از عقب ظرف.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:nini-love-kids-body-lotion-200",
+      "track": "skin",
+      "sources": [
+        "https://shirazbaby.ir/shop/baby-bath-accessories/shampoo-lotion-cream/ninilove-love/",
+        "https://ebneyamin.ir/Store/nini-love-kidsy-hydrating-body-lotion/"
+      ],
+      "observation": "لوسیون بدن بدون آبکشی؛ ۲۰۰ g رجیستری و متن، mL در یک عنوان، و یک صفحه نام Babyland را با Kidsy Nini Love مخلوط کرده. واحد و ترکیب بر مبنای حدس وارد نشود.",
+      "hold": "بروشور جاری و نمونهٔ دقیق ایران برای سن، هشدار، مقدار، روش و نگهداری. ثبت وضعیت به معنی تأیید نیست.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:alborzdarou-zinc-sulfate",
+      "track": "supplement",
+      "sources": [
+        "https://ebneyamin.ir/Store/شربت-زینک-سولفات-البرز-دارو-120-میلی-لیتر/"
+      ],
+      "observation": "بازار شربت ۱۲۰ mL البرز، ۲۲ mg زینک سولفات/۵ mL؛ روی المنتال یا نوع هیدرات از این عدد استنباط نشود.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:freshmorning-lipoferrous",
+      "track": "supplement",
+      "sources": [
+        "https://witalife.com/product/قطره-لیپوفروس/"
+      ],
+      "observation": "قطره وانیلی ۳۰ mL Freshmorning در بازار، با Lipiferr و Lipozofer جدا؛ عددها و دورهٔ بازشدن از آنها منتقل نشوند.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:hegmatan-ad-drops",
+      "track": "supplement",
+      "sources": [
+        "https://asamdaroo.com/product/hegmatan-daru-gharb-multi-vitamin-oral-drop-30-ml/",
+        "https://mosbatesabz.com/product/hegmatan-daru-gharb-vitamin-a-d-oral-drop-30-ml/"
+      ],
+      "observation": "فهرست بازار قطره خوراکی مستقل A+D هگمتان ۳۰ mL را نشان می‌دهد؛ مولتی‌ویتامین همین سازنده یا یوروویتال ساخت همین شرکت معادل نیست.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_not_current_label",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:kharazmi-calcicare",
+      "track": "supplement",
+      "sources": [
+        "https://darooshafa.com/product/شربت-200-میل-کلسی-کر/",
+        "https://ebneyamin.ir/Store/kharazmi-calcicare-30-tablets/"
+      ],
+      "observation": "شربت کلسی‌کر ۲۰۰ mL Ca/Mg/Zn/D به گفته فروشنده؛ قرص ۳۰تایی و Calciren یا کلسیم آبی برند جدا.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:meyer-mim-drops",
+      "track": "supplement",
+      "sources": [
+        "https://meyer.co.in/site3/wp-content/uploads/2025/09/updated-price-list-new.pdf#page=2",
+        "https://pharmeasy.in/online-medicine-order/mim-z-bottle-of-30ml-drops-19457"
+      ],
+      "observation": "کاتالوگ هند MIM Z قطره ۱۵ mL و بازار آنجا ۳۰ mL. هیچ‌کدام MIM ساده یا نسخه ایران را اثبات نمی‌کند؛ هیچ مقدار منتقل نشود.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "foreign_identity_conflict_only",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:sandrous-multivitamin-zinc",
+      "track": "supplement",
+      "sources": [
+        "https://www.davacenter.com/product/sandrous-zinc-syrup-200ml/"
+      ],
+      "observation": "فرشته‌جویان، بازار شربت مولتی‌ویتامین و زینک شکلاتی ۲۰۰ mL. مقدار در واحد حجم، آلرژن و مواد جانبی روی همین لیبل لازم‌اند.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:vitalogic-osteo-wellchild",
+      "track": "supplement",
+      "sources": [
+        "https://vitalogicpharma.com/en/wellchild/osteo-wellchild/"
+      ],
+      "observation": "وب سازنده خود را مایع پرتقال Ca/Mg/Zn/D3 معرفی می‌کند اما D3 را به صورت ۵۰۰ mg درج کرده؛ مقادیر جدول قرنطینه شده‌اند تا واحد و بخش صحیح روی بسته خوانده شود.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "manufacturer_internal_unit_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:kasra-vitargin-200",
+      "track": "nutrition",
+      "sources": [
+        "https://en.bsk.ir/products/vitargin-syrup/"
+      ],
+      "observation": "منبع BSK: ۲۰۰ mL آناناس با پیمانه؛ در هر ۵ mL آرژینین ۵۰۰، لیزین ۱۰۰ و زینک گلوکونات ۵ mg (نه عدد المنتال)، A و D3 هرکدام ۶۰۰ IU و B1/B3/B6/B12؛ زیر ۲۵ و محافظت نور/رطوبت/یخ از وب سازنده.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:vitalogic-immune-wellchild-200",
+      "track": "nutrition",
+      "sources": [
+        "https://vitalogicpharma.com/en/wellchild/immune-wellchild/",
+        "https://digionlinepharmacy.com/product/immune-wellchild-syrup/"
+      ],
+      "observation": "عرضه محلی مایع ۲۰۰ mL، سازنده فرم مایع اما جدول «per tablet» دارد؛ عدد آهن و روی و سایر اجزا به mL تبدیل نشوند.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "manufacturer_internal_unit_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:meyer-kidicare-200",
+      "track": "nutrition",
+      "sources": [
+        "https://www.davacenter.com/product/meyer-kidicare-syrup-200ml/",
+        "https://meyer.co.in/site3/kidicare-d-syrup/",
+        "https://meyer.co.in/site3/wp-content/uploads/2025/09/updated-price-list-new.pdf#page=4"
+      ],
+      "observation": "بازار ایران نام پایه و ۲۰۰ mL، سازنده هند دو سری D و Plus همین حجم دارد؛ بدون عکس پشت، به هیچ کدام فروکاسته نشود.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:vivakids-zinc-plus",
+      "track": "supplement",
+      "sources": [
+        "https://ebneyamin.ir/Store/vivakids-zinc-plus-liquid-200-ml/"
+      ],
+      "observation": "بازار شربت پرتقال ۲۰۰ mL زینک+ویتامین‌های B؛ Zinc Plus Juice حکیمان طب منبع این برند نیست.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:alltone-albone-150",
+      "track": "supplement",
+      "sources": [
+        "https://alltone.info/allbone/",
+        "https://ebneyamin.ir/Store/شربت-کلسیم-منیزیم-روی-آلبون-آلتون-150-میل/"
+      ],
+      "observation": "۱۵۰ mL وانیلی، سازنده Ca/Mg/Zn/D3 ولی متن بین سیترات و کربنات متناقض؛ با آلبن وانیل موز+K2 ۲۰۰ mL ادغام نشود.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:arian-calcipower-300",
+      "track": "supplement",
+      "sources": [
+        "https://ebneyamin.ir/Store/calci-power-syrup-300-ml/"
+      ],
+      "observation": "شربت ۳۰۰ mL کارامل با Ca/Mg/Zn/D3 در فروش؛ کربنات و زیر ۲۵ فقط گزارش بازار. قرص ۹۰، سن و نسبت نمک/المنتال منتقل نشوند.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:coral-calcium-d-citrate-180",
+      "track": "supplement",
+      "sources": [
+        "https://www.davacenter.com/product/calcium-d-citrat-syrup-coralcitrat-1000mg/"
+      ],
+      "observation": "Coral LLC مایع ۱۸۰ mL بلوبری کلسیم سیترات + D3 در بازار؛ ۱۰۰۰ mg در URL مخرج یا مقدار المنتال نیست.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:dana-omega3-plus-kids-100",
+      "track": "supplement",
+      "sources": [
+        "https://digionlinepharmacy.com/product/omega-3-plus/",
+        "https://www.daanapharma.com/ProductsDetails.php?id=256"
+      ],
+      "observation": "فهرست محلی ۱۰۰ سافت‌ژل A/D3/E گزارش می‌کند؛ سازنده ۶۰ و +C را نشان می‌دهد. مقدار EPA/DHA، آلرژن ماهی و ویتامین‌ها برای بستهٔ ۱۰۰ از مرجع ۶۰ منتقل نشوند.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:eadeh-sunactin-forte-30",
+      "track": "supplement",
+      "sources": [
+        "https://asamdaroo.com/product/eadeh-darou-teb-sun-actin-forte-iron-oral-drop-30-ml/"
+      ],
+      "observation": "بازار Forte میکروانکپسوله و ۳۰ mL بلوبری و ۱۵ mg/mL آهن المنتال می‌گوید، اما ۷ mg در منابع نسخه عادی/متون مخلوط دیده شده؛ همان پنل Forte تعیین‌کننده است.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:magnum-immumax-200",
+      "track": "supplement",
+      "sources": [
+        "https://ofoghdarou.com/en/supplements/magnumvitamins/immumax-syrup/",
+        "https://darunet.com/product/magnum-vitamins-immumax/"
+      ],
+      "observation": "سازنده ۲۰۰ mL آبنباتی و در ۱۰ mL D3 ۸۰۰ IU، C ۱۲۰، آهن ۸ (فروس سولفات)، روی ۱۰ (گلوکونات)، Mg ۲۰ و بتاکاروتن ۱٫۵ mg. زیر ۲۵، دور از نور/رطوبت/یخ، تکان و درپوش بسته. درصد NRV C در همان صفحه مشکوک است؛ Immukid نیست.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:buddy-baby-arginine-multi-200",
+      "track": "nutrition",
+      "sources": [
+        "https://ebneyamin.ir/wp-content/uploads/2025/08/شربت-ال-آرژنین-بادی-بیبی-تریتا-دارو-1200x1200.webp",
+        "https://ebneyamin.ir/Store/l-arginine-plus-multivitamin-minerals-buddy-baby-syrup/"
+      ],
+      "observation": "جلوی Buddy Baby آرژینین+مولتی‌ویتامین/مینرال ۲۰۰ mL و تریتا دارو آرتا؛ مقدار ۱۰۰۰ mg/۱۰ mL و ۳۰ روز یخچال گفتهٔ فروشنده، نه پنل خوانا.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:smartymax-arginine-lysine-150",
+      "track": "nutrition",
+      "sources": [
+        "https://smartymax.com/product/l-arginine-plus-lysine-syrup/",
+        "https://asamdaroo.com/product/smarty-max-l-arginine-plus-lysine-syrup-150-ml/"
+      ],
+      "observation": "ایران ۱۵۰ mL پرتقال؛ اختلاف روی ۱۰ در وب سازنده و ۵ mg/۵ mL در فروش، بدون مخرج/نمک یا المنتال یکسان؛ عددها باز بمانند.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:vitamediq-tallfactor-240",
+      "track": "nutrition",
+      "sources": [
+        "https://asamdaroo.com/product/vitamediq-tallfactor-syrap-240-ml/",
+        "https://shafacenter.com/product/vitamedic-talvector-syrup-240ml/"
+      ],
+      "observation": "۲۴۰ mL، فهرست دیگری Talvector؛ ۲۵۰ mg/۳ mL از فروشنده، نه لیبل بسته. ادعای رشد فعال نشود.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:vanda-bonizom-plus-150",
+      "track": "nutrition",
+      "sources": [
+        "https://mosbatesabz.com/product/vanda-pharmed-bonesom-plus-sospansion/"
+      ],
+      "observation": "سوسپانسیون Bonesom/Benesom Plus ۱۵۰ mL؛ Ca/Mg/Zn و D3 و ادعای یخچال پس از باز کردن از فروشگاه، نه پنل و مهلت دقیق.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:vita-khosh-arginine-200",
+      "track": "nutrition",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6405.jpeg"
+      ],
+      "observation": "IMG_6405 نمای Vita Khosh L.ARGININE ۲۰۰ mL، بطری تیره و تصویر زرافه؛ پهلو و سازنده/قدرت ناخوانا؛ عکس شکلاتی قبلی این محصول نیست و طعم از نقاشی استنباط نشود.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:arginine-chocolate-180",
+      "track": "nutrition",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6408.webp"
+      ],
+      "observation": "IMG_6408 شربت شکلاتی ۱۸۰ mL و ۵۰۰ mg آرژینین در ۶ mL؛ سازنده ناخوانا. HealthAid ۲۵۰ mL هرچند با غلظت مشابه جایگزین نیست؛ ادعای فاقد شکر/گلوتن از نمای جلو صرفاً سرنخ است.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:zadiron-30",
+      "track": "supplement",
+      "sources": [
+        "https://hakimanteb.com/products/کمک-بهبود-اشتها-کمک-به-رشد-قدی-کودک/",
+        "https://hakimanteb.com/wp-content/uploads/2024/07/عکس-جدول-138.jpg"
+      ],
+      "observation": "سازنده ۳۰ mL پرتقال، در هر ۱ mL، A ۴۵۰ µg، D ۱۰ µg، آهن لیپوزومال ۱۵ mg (پیروفسفات)، زینک ۵ mg به شکل گلوکونات؛ ادعاهای رشد یا سن جواز بالینی نیست.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:daymond-pediamond-dha-vitamin-d-30",
+      "track": "supplement",
+      "sources": [
+        "https://daymond.ir/products/قطره-دی-اچ-ای-کودکان/",
+        "https://mosbatesabz.com/product/daymond-dha-and-vit-d-oral-drop/"
+      ],
+      "observation": "قطره پرتقال ۳۰ mL، DHA جلبکی ۱۰۰ mg و D3 ۱۰۰ IU در جدول سازنده با مخرج ناخوانا؛ نمای بازار مبنای احتمالی ۱ mL دارد، نه هر قطره. محدوده سن و دمای زیر ۲۵/۳۰ در منابع متعارض است.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:arvand-premilatic-20-tablets-60",
+      "track": "medicine",
+      "sources": [
+        "https://arvandpharmed.com/en/categories/auto-immune-osteoporosis/premilatic/"
+      ],
+      "observation": "سازنده آپرمیلاست ۲۰ mg روکش‌دار ۶۰، کنار نسخه ۳۰ و بسته شروع ۱۰/۲۰/۳۰. زیر ۳۰، لاکتوز و تداخل القاکننده آنزیم؛ مجوز و مقدار کودک/اندیکاسیون محدود به بسته.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "iranian_manufacturer_product_partial",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:amiten-amin",
+      "track": "medicine",
+      "sources": [
+        "https://pillix.ir/medicine/med-hifx"
+      ],
+      "observation": "سرنخ آینه: کتوتیفن (فومارات) ۱ mg/۵ mL، ۶۰ mL امین؛ ۱۲۰ mL همان سازنده جدا.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:ketof-behestan",
+      "track": "medicine",
+      "sources": [
+        "https://pillix.ir/medicine/med-ftk9",
+        "https://static.shop-apotheke.com/pdf/Beipackzettel-ketof-sirup-200-ml-03910263-bz.pdf"
+      ],
+      "observation": "سرنخ آینه: کتوتیفن (فومارات) ۱ mg/۵ mL در ۱۰۰ mL بهستان؛ شکل چشمی جدا. Hexal/Salutas سازنده آلمانی و بهستان دارنده ایران؛ درج اتانول و سوربیتول و نگهداری بروشور آلمانی ۱۰۰/۲۰۰ mL به بستهٔ ایران منتقل نشود.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:ketotifen-abidi",
+      "track": "medicine",
+      "sources": [
+        "https://pillix.ir/medicine/med-ea9p"
+      ],
+      "observation": "سرنخ آینه: کتوتیفن (فومارات) ۱ mg/۵ mL در ۱۲۰ mL عبیدی، نه قطره یا نجات آسم.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:ketotifen-alborz",
+      "track": "medicine",
+      "sources": [
+        "https://pillix.ir/medicine/med-p3e6"
+      ],
+      "observation": "سرنخ آینه: کتوتیفن (فومارات) ۱ mg/۵ mL، ۱۲۰ mL البرز؛ مواد جانبی از عبیدی منتقل نشود.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:kingazole-rayan-400",
+      "track": "medicine",
+      "sources": [
+        "https://pillix.ir/medicine/med-r30p"
+      ],
+      "observation": "سرنخ آینه: Albendazole جویدنی ۴۰۰ mg رایان، ۱۰۰ در ۱۰ بلیستر، نه مبندازول ۱۰۰.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:soloride-kharazmi",
+      "track": "medicine",
+      "sources": [
+        "https://pillix.ir/medicine/med-wnti"
+      ],
+      "observation": "سرنخ آینه: Soloride اسپری بینی NaCl ۰٫۶۵٪ و ۲۰ mL خوارزمی؛ بدون فرض استریلیتی، نگهدارنده یا پرایم.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:volotil-kharazmi",
+      "track": "medicine",
+      "sources": [
+        "https://pillix.ir/medicine/med-l3df",
+        "https://kharazmipharm.com/product/velotyl-syrup/",
+        "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Velotyl_60ml_V02.pdf"
+      ],
+      "observation": "سازنده ۱۲۰ mg/۵ mL، ۶۰ mL، بروشور دی ۱۴۰۰ و کد 13050334؛ زیر ۳۰ دور از نور/یخ، بسته اصلی، هشدار تکرار استامینوفن و کلیه/کبد. رابطه mg/mL در ردیف نوزاد ناسازگار است؛ هیچ عدد مصرفی از آن برداشته نشود.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "manufacturer_leaflet_critical_conversion_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:bildex-raha-250",
+      "track": "medicine",
+      "sources": [
+        "https://pillix.ir/medicine/med-1nsx",
+        "https://www.medicines.org.uk/emc/product/146/smpc"
+      ],
+      "observation": "سوسپانسیون خوراکی اورسودئوکسی‌کولیک اسید ۲۵۰ mg/۵ mL، ۲۵۰ mL رها در آینه؛ کپسول ۳۰۰ جدا. Ursofalk ایمنی مقایسه‌ای از بازار دیگر، نه منبع مواد جانبی و سن.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن. انسداد، پایش کبد و اندیکاسیون دقیق بازبینی شود.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:kidizol-ddp-90",
+      "track": "medicine",
+      "sources": [
+        "https://www.linkedin.com/posts/darou-darman-pars_%D8%AF%D8%A7%D8%B1%D9%88%D8%AF%D8%B1%D9%85%D8%A7%D9%86%D9%BE%D8%A7%D8%B1%D8%B3-%DA%A9%DB%8C%D8%AF%DB%8C%D8%B2%D9%88%D9%84-%D8%A2%D9%84%D8%B1%D8%A8%D9%86%D8%AF-activity-7288887114488852480-FLGd",
+        "https://www.darooha.com/brands/kidizol",
+        "https://pillix.ir/medicine/med-1ggm"
+      ],
+      "observation": "اعلام سازنده کیت سوسپانسیون امپرازول؛ عکس مالک حلال ۹۰ mL و ساشه دارد، ۹۰ mL حلال الزاماً حجم نهایی نیست. ۲ mg/mL سرنخ و کیت ۲۰ mg جدا. آب خانگی یا بیکربنات فرضی استفاده نشود.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن. دستور کیت، حجم نهایی و پایداری پس از تهیه.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:colda-maris-plus-20",
+      "track": "respiratory",
+      "sources": [
+        "https://sigmapharm.at/de/wp-content/uploads/sites/3/2023/06/coldamaris-plus-cdpl-at20-bp-07.pdf",
+        "https://ebneyamin.ir/Store/sigma-pharm-coldamaris-flu-plus-nasal-spray-20-ml/"
+      ],
+      "observation": "IFU اتریش اسپری بینی ۲۰ mL، یوتا ۱٫۲ و کاپا ۰٫۴ mg/mL، NaCl/آب، استریل بدون نگهدارنده، ۰٫۱۴ mL هر پاف، دور از نور ۵–۳۰، پس از شروع تا انقضای درج‌شده فقط نسخه اتریش. کلید MANO بازار خارجی است، عنوان FLU PLUS محلی آن را ایرانی نمی‌کند.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن. بروشور واردات ایران و تطبیق نسخه/راه مصرف؛ ادعای پیشگیری یا سن خارجی فعال نشود.",
+      "sourceTier": "same_maker_foreign_ifu_pending_import",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:colda-maris-pro-20",
+      "track": "respiratory",
+      "sources": [
+        "https://sigmapharm.at/de/wp-content/uploads/sites/3/2023/06/coldamaris-pro-cdmp-at20-bp-03.pdf",
+        "https://mosbatesabz.com/product/sigma-pharm-coldamaris-prophylactic-nasal-spray/"
+      ],
+      "observation": "IFU اتریش Pro بینی ۲۰ mL و یوتا ۱٫۲ mg/mL تک‌گونه، ۰٫۱۴ mL پاف، بدون نگهدارنده و دور از نور ۵–۳۰؛ دوره مصرف تا تاریخ چاپ فقط نسخه اتریش، نه Junior.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن. بروشور واردات ایران و تطبیق نسخه/راه مصرف؛ ادعای پیشگیری یا سن خارجی فعال نشود.",
+      "sourceTier": "same_maker_foreign_ifu_pending_import",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:colda-maris-throat-carragelose-20",
+      "track": "respiratory",
+      "sources": [
+        "https://sigmapharm.at/de/wp-content/uploads/sites/3/2023/06/coldamaris-rachenspray-cdrs-at20-bp-04.pdf",
+        "https://ebneyamin.ir/Store/sigma-pharm-coldamaris-rachenspray-20-ml/"
+      ],
+      "observation": "IFU اتریش گلو ۲۰ mL، یوتا ۱٫۲ mg/mL، زایلیتول/گیلاس، ۰٫۱۴ mL پاف، دور از نور ۵–۳۰ و ۲۴ ماه پس از اولین استفاده در همان IFU؛ دستور بینی را منتقل نکنید.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن. بروشور واردات ایران و تطبیق نسخه/راه مصرف؛ ادعای پیشگیری یا سن خارجی فعال نشود.",
+      "sourceTier": "same_maker_foreign_ifu_pending_import",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:ams-pediawell-d800-30",
+      "track": "supplement",
+      "sources": [
+        "https://www.paksalamat.com/fa/product/19",
+        "https://hitcoholding.com/uploads/products/19/pediawell-d800-pack-1000.png",
+        "https://mosbatesabz.com/product/ams-pedia-well-d-800-iu-oral-drop/"
+      ],
+      "observation": "سازنده قطره D3 ۳۰ mL تمشک تحت AMS و خشک/خنک؛ ۸۰۰ IU/mL از بازار، نه جلو یا دستور؛ ۴۰۰ IU جدا.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:nova-liposomag-omega3-120",
+      "track": "supplement",
+      "sources": [
+        "https://mosbatesabz.com/product/nova-health-liposomeg-syrup/"
+      ],
+      "observation": "تصویر بسته ۱۲۰ mL و جدول هر ۵ mL، امگا۳ لیپوزومال ۱۰۰۰ mg و EPA ۷۵ و DHA ۵۰ mg؛ عنوان هزار mL اشتباه؛ منبع آلرژن ماهی از پنل.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:shayegan-quatrekids-zinc-30",
+      "track": "supplement",
+      "sources": [
+        "https://asamdaroo.com/product/shaygan-darou-afshan-quatrekids-oral-drops-30-ml/"
+      ],
+      "observation": "قطره ۳۰ mL ساخت هگمتان برای شایگان؛ ۱۵۰ µg متیل‌فولات، زینک سولفات ۲٫۵ mg و C ۲۰ mg در «وعده روزانه» بازار، مخرج حجمی یا مقدار روی المنتال نامشخص.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:supplex-multivitamin-mineral-300",
+      "track": "supplement",
+      "sources": [
+        "https://www.davacenter.com/product/supplex-syrup-300ml/"
+      ],
+      "observation": "مولتی‌ویتامین مینرال ۳۰۰ mL پرتقال با آهن/A/D و دیگر مواد طبق فروشنده؛ نه شربت کلسیم یا قرص، خطر هم‌پوشانی مکمل بدون استنباط مقدار.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:darou-afshan-pedia-ad-plus-k",
+      "track": "supplement",
+      "sources": [
+        "https://mosbatesabz.com/product/shaygan-darou-afshan-pedia-a-d-plus-k-oral-drops/"
+      ],
+      "observation": "نامزد ۳۰ mL تافی با A1500 IU، D3 600 IU، K2 2 µg در جدول بازار بدون مخرج خوانا؛ نه پروفیلاکسی K نوزاد و نه A+D دیگر.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:arti-cold-kids-artiman-60",
+      "track": "supplement",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/a4e7d1e23fa6b4d4f7c87d2088360381a21a89c9/docs/review/care-packshot-originals/20261220-6487/IMG_6487.jpeg",
+        "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+      ],
+      "observation": "عکس دقیق ۶۰ mL عسل و پروپولیس را کنار ادعای بدون شکر نشان می‌دهد؛ بدون پنل، بدون قند منتشر نشود. هشدار عسل زیر ۱۲ ماه و حساسیت فرآورده زنبور؛ صلاحیت بالاتر از ۱۲ ماه نتیجه نمی‌شود.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:joyfast-ofogh-120",
+      "track": "respiratory",
+      "sources": [
+        "https://ofoghdarou.com/medical/allergy/joyfast/",
+        "https://ofoghdarou.com/wp-content/uploads/2025/10/Joyfast-leaflet-v1-1402.9.7.pdf"
+      ],
+      "observation": "بروشور سازنده نسخه ۱۴۰۲٫۹٫۷ فکسوفنادین ۳۰ mg/۵ mL، سوسپانسیون شیشه ۱۲۰ mL و پیمانه مدرج ۱۰ mL؛ زیر ۳۰ در جعبه و دور از نور/رطوبت/یخ؛ اجتناب از گریپ‌فروت، حساسیت و احتیاط کلیوی. سن/اندیکاسیون و دوره پس از باز شدن نیازمند نسخه جاری.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "manufacturer_product_and_leaflet_partial",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:allegrax-omid-100",
+      "track": "respiratory",
+      "sources": [
+        "https://pillix.ir/medicine/med-lyoc"
+      ],
+      "observation": "سرنخ آینه: سوسپانسیون فکسوفنادین HCl ۳۰ mg/۵ mL، ۱۰۰ mL امید؛ نه ۱۲۰ جوی‌فست یا آلربند.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:allerband-darudarman-120",
+      "track": "respiratory",
+      "sources": [
+        "https://pillix.ir/medicine/med-j3qh",
+        "https://tejihub.ir/exportvalues/161007"
+      ],
+      "observation": "سرنخ آینه: سوسپانسیون HCl ۳۰ mg/۵ mL، ۱۲۰ mL دارودرمان؛ قرص ۱۲۰ mg جدا.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:fourcold-tidi-120",
+      "track": "respiratory",
+      "sources": [
+        "https://pillix.ir/medicine/med-djen"
+      ],
+      "observation": "سرنخ آینه: در ۵ mL شربت ۱۲۰ mL تولید دارو: استامینوفن ۱۶۰، کلرفنیرامین ۱، دکسترومتورفان ۵ و فنیل‌افرین ۲٫۵ mg. با Tidi Flu سه‌جزئی یا اوسلتامیویر یکی نیست؛ هشدار تکرار APAP و خواب‌آلودگی.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:guaifenesin-shahrdaru-60",
+      "track": "respiratory",
+      "sources": [
+        "https://pillix.ir/medicine/med-dwjn"
+      ],
+      "observation": "سرنخ آینه: شربت گایافنزین شهردارو ۱۰۰ mg/۵ mL، ۶۰ mL؛ برند Mucitsin هم‌سازنده یا بروشور راموفارمین جایگزین نیست.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:montelukast-daroupakhsh-5-chew",
+      "track": "respiratory",
+      "sources": [
+        "https://pillix.ir/medicine/med-fgu4",
+        "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug"
+      ],
+      "observation": "سرنخ آینه: جویدنی مونته‌لوکاست ۵ mg به شکل نمک سدیم؛ نه گرانول ۴ یا قرص ۱۰، نه داروی نجات. هشدار عصب‌روان FDA برای بررسی.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:salinal-sehat",
+      "track": "respiratory",
+      "sources": [
+        "https://pillix.ir/medicine/med-a25u"
+      ],
+      "observation": "سرنخ آینه: سالی‌نال: قطره خوراکی سوسپانسیون سایمتیکون ۴۰ mg/mL، ۳۰ mL؛ برخلاف نام، سرم بینی نیست.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:lorextadin-kharazmi-120",
+      "track": "respiratory",
+      "sources": [
+        "https://pillix.ir/medicine/med-uqx9"
+      ],
+      "observation": "سرنخ آینه: دسلوراتادین شربت ۲٫۵ mg/۵ mL، ۱۲۰ mL؛ لوراتادین یا قرص دسلوراتادین ۵ mg هم‌نام معادل نیست.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "local_identity_or_partial_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:hydroxyzine-alborz-120",
+      "track": "respiratory",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6527.webp",
+        "https://www.ema.europa.eu/en/news/new-restrictions-minimise-risks-effects-heart-rhythm-hydroxyzine-containing-medicines"
+      ],
+      "observation": "جلوی جعبه پنگوئن البرز شربت خوراکی ۱۲۰ mL و هیدروکسی‌زین HCl ده mg در ۵ mL. هشدار خطر طولانی‌شدن QT و تورساد EMA مرجع بیرونی برای بررسی نه دستور بسته.",
+      "hold": "بروشور جاری همان بسته برای مواد جانبی، هشدار، سن/دوز/روش و نگهداری پس از بازشدن.",
+      "sourceTier": "exact_pack_image_and_foreign_regulator",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    }
+  ]
+}
