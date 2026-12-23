@@ -304,14 +304,24 @@
     {
       "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
       "ingredients": [
-        "مکمل آهن مایع؛ فرمول دقیق بسته ایران نیازمند تطبیق برچسب است."
+        "آهن — 24 mg / 10 mL",
+        "روی — 10 mg / 10 mL",
+        "مس — 0.4 mg / 10 mL",
+        "ویتامین C — 60 mg / 10 mL",
+        "فولیک اسید — 300 mcg / 10 mL",
+        "ویتامین B12 — 10 mcg / 10 mL",
+        "بیوتین — 10 mcg / 10 mL",
+        "کولین بی‌تارترات — 20 mg / 10 mL",
+        "عصاره مالت — 1000 mg / 10 mL"
       ],
       "reportedStrength": null,
       "pack": "200 mL",
       "sources": [
+        "https://api.sabads.com/api/v1/media/01M77Y8XXM51DJN1DBNVE96G2E/variants/product_main",
+        "https://api.sabads.com/api/v1/media/01M77Y9XBHFD09CSN486Z61MQH/variants/product_main",
         "https://www.vitabiotics.com/products/feroglobin-liquid-plus"
       ],
-      "note": "سازندهٔ نسخه بریتانیا Liquid Plus را برای کودکان مناسب نمی‌داند. اطلاعات بریتانیا و گزارش‌های بازار ایران در ترکیب و نگهداری یکسان نیستند. مقدار آهن، سن و شرایط نگهداری بسته ایران هنوز تأیید نشده؛ با Feroglobin Liquid ساده جابه‌جا نشود.",
+      "note": "روی بستهٔ فارسی مشاهده‌شدهٔ فروگلوبین پلاس ۲۰۰ میلی‌لیتری، آهن به فرم فروس بیس‌گلیسینات معرفی شده است. نگهداری درج‌شده: در جای خشک و دور از نور، زیر ۲۵ درجه، خارج از یخچال؛ پس از بازشدن حداکثر ۳ ماه. فرمول و دستور نگهداری نسخهٔ بریتانیا به بستهٔ ایران تعمیم ندارد. مقدارهای جدول دستور مصرف نیستند و سن مصرف مستقلاً تأیید نشده است.",
       "retrievedOn": "2026-12-23",
       "labelVerified": false
     },
@@ -1241,15 +1251,15 @@
     {
       "productKey": "family:asmavit-vitabiotics",
       "ingredients": [
-        "ترکیب و مبنای حجم برای بسته ایران تأیید نشده است."
+        "مولتی‌ویتامین و مواد معدنی، ال-لیزین و بیوفلاونوئیدهای مرکبات (نوشتهٔ جعبه)"
       ],
       "reportedStrength": null,
       "pack": "200 mL",
       "sources": [
-        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
-        "https://darukade.com/"
+        "https://darunex.com/wp-content/uploads/2025/01/a83f48ea574bec7c74de37b819b8475334c7e144_1685458663-600x600.jpg",
+        "https://darunex.com/wp-content/uploads/2025/01/97697c8bafda4eaa0f6322701a80385ec0ad0200_1685458668.jpg"
       ],
-      "note": "گزارش‌ها درباره نام سازنده، وجود روی و مبنای حجم متفاوت‌اند؛ عدد تبدیل‌شده یا مقدار مصرف نشان داده نمی‌شود. آسماویت جایگزین داروی کنترل یا تسکین فوری آسم نیست.",
+      "note": "روی جعبهٔ فارسی آسماویت ۲۰۰ میلی‌لیتری، ویتاآریا دارندهٔ پروانه و البرز دارو محل ساخت است؛ نشان Meyer روی رویهٔ جلویی است. نگهداری درج‌شده: زیر ۲۵ درجه، خشک و دور از نور؛ پس از بازشدن خارج از یخچال، با درِ بسته و حداکثر ۳ ماه. پنل کمی ترکیبات خوانا نیست؛ وجود روی یا مبنای مقادیر تأیید نشده و مکمل جایگزین درمان آسم نیست.",
       "labelVerified": false,
       "retrievedOn": "2026-12-23"
     },
