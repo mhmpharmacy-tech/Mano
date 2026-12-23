@@ -244,3 +244,9 @@ test('Kid3 Forte keeps disputed source strength out of public identity without c
   assert.equal(publicAtlasProducts.find(row=>row.key===forte)?.reportedIdentity?.strength,null);
   assert.equal(findActiveAtlasProduct('family:bsk-kid3-15')?.reportedIdentity?.strength,'400 IU/mL');
 });
+
+test('Arta Baby public identity does not assert a disputed probiotic strain',()=>{
+  const key='family:arta-baby-synbiotic-30';
+  assert.match(unifiedCatalog.items.find(row=>row.key===key)?.reportedIdentity?.active??'',/BB-12/);
+  assert.equal(findActiveAtlasProduct(key)?.reportedIdentity?.active,'سین‌بیوتیک؛ سویه‌های بسته نیازمند تطبیق');
+});
