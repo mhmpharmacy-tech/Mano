@@ -1,5 +1,4 @@
 import type { Article } from '../domain/models.ts';
-import { PARENT_HEALTH_ARTICLES } from './parentHealthArticles.ts';
 
 const ALL_AGES = ['NEWBORN', 'INFANT_3_12M', 'TODDLER_1_3Y', 'PRESCHOOL_3_6Y', 'SCHOOL_6_12Y'] as const;
 
@@ -386,5 +385,4 @@ export const ARTICLES_CATALOG: Article[] = [
     lastReviewedFa: 'تطبیق منابع علمی: ۲۰۲۶/۱۲/۰۴',
     isHighRisk: true,
   },
-  ...PARENT_HEALTH_ARTICLES.filter(article => article.reviewStatus === 'VERIFIED'),
 ];
