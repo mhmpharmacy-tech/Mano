@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "114f81901712c5c08e8bba31855654129e4b62ad",
+  "sourceScope": "Exact keys. Current and historical pack, first-party and foreign comparator separated. No runtime effect.",
+  "records": [
+    {
+      "key": "pack:barij-baby-colic-120",
+      "track": "colic_ors",
+      "sources": [
+        "https://barijessence.com/product/baby-colic/",
+        "https://mosbatesabz.com/wp-content/uploads/2023/12/Barij-Essence-Baby-Colic-Syrup-120-ml.jpg",
+        "https://www.ema.europa.eu/en/medicines/herbal/foeniculi-dulcis-fructus"
+      ],
+      "observation": "بستهٔ باریج ۱۲۰ میلی‌لیتر؛ واحد میلی‌گرم کنار ۱۲۰ در صفحهٔ شرکت خطای واحد است و ملاک حجم نیست. سازنده حداقل ۰٫۶ mg مشتقات تام اسید رزمارینیک در ۵ mL، بابونه، رازیانه، بادرنجبویه و زنجبیل را ذکر می‌کند. این مقدار غلظت تک‌تک عصاره‌ها نیست. حساسیت به اجزا و تکان دادن بطری در صفحه ذکر شده است.",
+      "hold": "بروشور جاری برای مقدار عصاره‌ها، حداقل سن و تأیید ایمنی کاربرد نوزادی، مدت و نگهداری. تک‌نگار رازیانه شیرین حکم مستقیم این مخلوط نیست.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:hihealth-orix-ors-orange-12",
+      "track": "colic_ors",
+      "sources": [
+        "https://asamdaroo.com/wp-content/uploads/2024/06/Hi-Health-Orix-ORS-12-Effervescent-Tablet-150x150.jpg",
+        "https://asamdaroo.com/product/hi-health-orix-ors-12-effervescent-tablets/",
+        "https://asamdaroo.com/product/hi-health-orix-ors-10-effervescent-tablets/",
+        "https://asamdaroo.com/product/hi-health-orix-plus-zinc-10-effervescent-tabs/"
+      ],
+      "observation": "لولهٔ پرتقالی ۱۲ قرص جوشان ORIX مشاهده شد؛ نسخهٔ ۱۰ و نسخهٔ Plus Zinc جدا هستند. دستورهای ۲ قرص در ۲۰۰ و ۱ قرص در ۱۰۰ از لحاظ نسبت یکسان‌اند، اما کاربرد و مبنای مقدار جدول فروشگاه تأیید برچسب نیست.",
+      "hold": "پشت لوله/بروشور دقیق برای مقدار الکترولیت در قرص و محلول، آب تهیه، مهلت مصرف محلول، هشدار و ارزیابی کودک. دستور فروشگاه به سایت یا موتور منتقل نشد.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:babyland-aloe-shampoo-200",
+      "track": "skin",
+      "sources": [
+        "https://shekofa.com/productGuide/EN/Babyland.pdf#page=3"
+      ],
+      "observation": "راهنمای سازنده و عکس: شامپوی موی آلوئه‌ورا بیبی‌لند، ۲۰۰ میلی‌لیتر، کد 181112200؛ نه اسپری.",
+      "hold": "INCI، مقدار، سن، نحوه، احتیاط و نگهداری/مهلت.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:babyland-lavender-shampoo-200",
+      "track": "skin",
+      "sources": [
+        "https://shekofa.com/productGuide/EN/Babyland.pdf#page=3"
+      ],
+      "observation": "شامپو نرم‌کننده اسطوخودوس بیبی‌لند، ۲۰۰ میلی‌لیتر، کد 181114200 در راهنمای شرکت.",
+      "hold": "INCI، مقدار، سن، نحوه، احتیاط و نگهداری/مهلت.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:babyland-detangling-200",
+      "track": "skin",
+      "sources": [
+        "https://shekofa.com/productGuide/EN/Babyland.pdf#page=6"
+      ],
+      "observation": "اسپری بازکننده گره مو با آلوئه‌ورا، ۲۰۰ میلی‌لیتر، کد 18112200؛ شرکت بدون الکل و پارابن را ذکر می‌کند. شامپو نیست.",
+      "hold": "INCI، مقدار، سن، نحوه، احتیاط و نگهداری/مهلت.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:cerelac-rice-milk",
+      "track": "nutrition",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/cerelac-6-months",
+        "https://www.nestle.ir/sites/g/files/pydnoa236/files/6month.png"
+      ],
+      "observation": "فرنی برنج با شیر سرلاک، گروه پایان ۶ ماه در تصویر رسمی؛ شیر دارد و MAJAN یا برنج ساده نیست. ۴۰۰ گرم شاهد بازار، نه پنل خوانا.",
+      "hold": "پنل کمی، آلرژن‌ها، مقدار وزن قطعی، تهیه و نگهداری نسخه جاری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:cerelac-wheat-date-pieces",
+      "track": "nutrition",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/cerelac-8months",
+        "https://www.nestle.ir/sites/g/files/pydnoa236/files/cerelak-8_0.jpg"
+      ],
+      "observation": "گندم با تکه‌های خرما، گروه پایان ۸ ماه در تصویر رسمی؛ جدا از گندم و خرمای مرحلهٔ ۷. وزن ۴۰۰ ثانویه.",
+      "hold": "جدول کمی، ترکیبات/آلرژن و آماده‌سازی/نگهداری همان بستهٔ جاری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:cerelac-wheat-fruit-milk",
+      "track": "nutrition",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/cerelac-8months",
+        "https://www.nestle.ir/sites/g/files/pydnoa236/files/cerelak-8_0.jpg",
+        "https://digionlinepharmacy.com/product/cerelac-wheat-and-fruits-with-milk/"
+      ],
+      "observation": "گندم و میوه، گروه پایان ۸ ماه از تصویر سازنده، عنوان بازار «با شیر»؛ جدا از خرما و کد میوه‌های دیگر.",
+      "hold": "نام میوه‌ها، پنل دقیق، وزن و آلرژن، تهیه و نگهداری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:ciprosonate-sina-otic",
+      "track": "medicines",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/packshots/20261215-owner-nine-originals/ciprosonate.webp"
+      ],
+      "observation": "کارتن تاریخی ۲۰۲۲: سوسپانسیون استریل گوشی ۱۰ میلی‌لیتر، در ۱۰۰ mL سیپروفلوکساسین به شکل HCl ‏۰٫۳ g و دگزامتازون ۰٫۱ g؛ زیر ۳۰، محافظت از نور و انجماد. چشمی نیست.",
+      "hold": "برچسب جاری برای زمان بعد از بازکردن، منع/احتیاط سوراخ پرده یا لوله، سن و دوز؛ هیچ دستور تمدید/تکرار خودکار.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:sinatears-sina-10",
+      "track": "medicines",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/packshots/20261215-owner-nine-originals/sina-tears.jpg"
+      ],
+      "observation": "کارتن تاریخی ۲۰۲۲: قطره استریل چشمی سیناتیرز ۱۰ میلی‌لیتر، پلی‌وینیل‌الکل ۱٫۴ g/100 mL معادل ۱۴ mg/mL، داخل کارتن زیر ۳۰ و دور از انجماد.",
+      "hold": "برچسب جاری برای ماده نگهدارنده یا اجزای کمکی، مهلت بازشدن، احتیاط، دستور و سن.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:ciprofloxacin-dana-unitdose-05",
+      "track": "medicines",
+      "sources": [
+        "https://pillix.ir/medicine/med-i7zs",
+        "https://cima.aemps.es/cima/dochtml/ft/76474/FichaTecnica_76474.html"
+      ],
+      "observation": "آینهٔ ثبت: دانا سیپروفلوکساسین چشمی ۰٫۳٪، ۲۰ ویال تک‌دوز ۰٫۵ mL. مرجع اسپانیایی ۴۰×۰٫۲۵ متفاوت است و برچسب ایران نیست.",
+      "hold": "بسته جاری برای کنترل تعداد، مواد، دما/نور، مهلت ویال یا پاکت و دستور/سن. دستور نسخه خارجی منتقل نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:rejoy-reborn-toothbrush-202",
+      "track": "oral_devices",
+      "sources": [
+        "https://rejoy.com/Fa/Categories/Detail/40",
+        "https://darooshafa.com/product/مسواک-کودک-ری-بورن-خیلی-نرم-202-ریجوی/"
+      ],
+      "observation": "سازنده مدل ReBorn +2، سر کوچک و برس خیلی نرم مخروطی، دسته ضدلغزش و بخش رنگی تعیین محل خمیردندان؛ کد ۲۰۲ از منبع ثانویه. دوز/غلظت دارویی و تهیه برای مسواک نامربوط است.",
+      "hold": "نظافت، نگهداری، هشدار و دوره تعویض مخصوص بسته.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:misswake-labubu-mouthwash-pink",
+      "track": "oral_devices",
+      "sources": [
+        "https://www.ramin24.com/storage/media/2026/11/88f8190d-3c6b-46e8-893b-a8027cebcffa.webp",
+        "https://www.ramin24.com/products/83049",
+        "https://www.davacenter.com/product/دهانشویه-کودک-میسویک-2/"
+      ],
+      "observation": "بطری صورتی دهان‌شویه کودک لابوبو، توت‌فرنگی؛ ۲۰۰ میلی‌لیتر فقط در فهرست بازار. با آبی و خمیردندان لابوبو جداست.",
+      "hold": "پنل برای حجم، ppm، الکل، سن و توانایی تف کردن، مقدار/نحوه/هشدار و نگهداری؛ ادعای بدون الکل تأیید نشده.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:pediabest-cough",
+      "track": "respiratory",
+      "sources": [
+        "https://www.kiansalamat.com/شربت-کاف-پدیابست/",
+        "https://www.pediabest.com/cough/",
+        "https://www.cdc.gov/botulism/prevention/",
+        "https://cdn-api.swapcard.com/public/files/b291cb2016e44484a2d27a7ff2dec852.pdf#page=25"
+      ],
+      "observation": "صفحه ایرانی سازنده/دارنده: عسل ۱۰۰۰ mg در ۵ mL، به‌علاوه عشقه و روی با مقدار نامشخص. مرجع بین‌المللی ۱۵۰ mL طعم گیلاس و ۳۰ روز یخچال پس از بازکردن را ذکر می‌کند که برای ایران هنوز تأیید نیست. هشدار عسل زیر ۱۲ ماه مستقل است. کاتالوگ قدیمی طعم لیمو ۱۵۰ و +۳، نسخه جهانی کنونی گیلاس و ۱+؛ جدول قدیمی عشقه و روی برای بسته ایران قابل انتقال نیست.",
+      "hold": "پنل جاری غلظت/نوع روی و عشقه، مصرف، نگهداری محلی، گروه‌بندی سن و بررسی بالینی.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:peliom-behshad",
+      "track": "respiratory",
+      "sources": [
+        "https://asamdaroo.com/wp-content/uploads/2024/10/Behshad-Peliom-Syrup-1-150x150.jpg",
+        "https://asamdaroo.com/wp-content/uploads/2024/10/Behshad-Peliom-Syrup-120-ml-1-150x150.jpg"
+      ],
+      "observation": "گالری بسته نسخه ساده ۱۲۰ را جدا از پلاس نشان می‌دهد؛ پنل مقدار و دستور خوانا نیست.",
+      "hold": "بروشور دقیق برای غلظت/مبنای عصاره و بقیه دستور.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:peliom-plus-behshad-120",
+      "track": "respiratory",
+      "sources": [
+        "https://asamdaroo.com/wp-content/uploads/2024/06/Behshad-Darou-Syrup-Peliom-Plus-1-150x150.jpg",
+        "https://asamdaroo.com/wp-content/uploads/2024/06/Behshad-Darou-Syrup-Peliom-Plus-120-1-150x150.jpg"
+      ],
+      "observation": "پلاس ۱۲۰ روی گالری جدا از پلیوم ساده تأیید شد؛ پنل کم‌خواناست و گزارش‌های بازار مبناهای حجمی متفاوت دارند.",
+      "hold": "مقدار و مبنای هر عصاره، سن، دوز، احتیاط، روش و نگهداری؛ داده ساده منتقل نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:bsk-liposofer",
+      "track": "supplements_growth",
+      "sources": [
+        "https://bsk.ir/products/قطره-لیپوزوفر/"
+      ],
+      "observation": "لیپوزوفر معمولی ۳۰ mL سوسپانسیون خوراکی طعم تافی، ۷ mg آهن در ۱ mL (پیروفسفات فریک لیپوزومال، نه وزن نمک)، قطره‌چکان مدرج. سازنده تکان دادن و نگهداری زیر ۲۵ و دور از نور/رطوبت ذکر می‌کند. اضافه‌بار آهن و خطر مسمومیت اتفاقی در وب‌سایت آمده.",
+      "hold": "حداقل سن و مهلت پس از بازکردن و تأیید بسته جاری؛ به مولتی یا فورت تعمیم نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:liposofer-multi",
+      "track": "supplements_growth",
+      "sources": [
+        "https://bsk.ir/products/قطره-لیپوزوفر-مولتی/"
+      ],
+      "observation": "مولتی ۳۰ mL؛ در ۱ mL آهن ۱۰ mg؛ A ‏۱۵۰۰، D ‏۴۰۰ و E ‏۳ به واحدِ جدول؛ فولیک ۸۰ µg، B12 ‏۲ µg، B1 و B2 هر کدام ۰٫۵ mg، B3 ‏۴ mg و B6 ‏۰٫۴ mg. سازنده تکان دادن، قطره‌چکان، زیر ۲۵ و ۳ ماه پس از بازکردن، و هشدار اضافه‌بار/مسمومیت آهن را ذکر می‌کند.",
+      "hold": "واحد و شکل دقیق ویتامین‌ها، حداقل سن و تطبیق بطری جاری و تأیید داروساز.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:pediabest-ad-drops",
+      "track": "supplements_growth",
+      "sources": [
+        "https://www.pediabest.com/vitamin-a-d/",
+        "https://cdn-api.swapcard.com/public/files/b291cb2016e44484a2d27a7ff2dec852.pdf#page=7"
+      ],
+      "observation": "کاتالوگ جهانی ۲۰۲۱: قطره موزی ۳۰ mL، در هر ۱ mL رتینیل پالمیتات ۱۵۰۰ IU و D3 ‏۴۰۰ IU. وب‌سایت کنونی از یک ماهگی تا دو سال و یخچال ۳۰ روز بعد از بازکردن می‌گوید؛ ادعای کاتالوگ پیشین کلی‌تر است.",
+      "hold": "پنل ایران برای فرمول، طعم، سن، دستور و نگهداری و هشدار؛ نسخه مولتی یا یوروویتال جایگزین نیست.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    }
+  ]
+}
