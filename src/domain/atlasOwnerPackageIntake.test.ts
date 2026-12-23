@@ -1003,3 +1003,17 @@ test('direct shelf crops are pinned to their three exact packages', () => {
   assert.equal(findActiveAtlasProduct('pack:afa-afaclav-500-125-tablets-20'), undefined);
   assert.ok(findActiveAtlasProduct('family:eadeh-sunactin-forte-30'));
 });
+
+test('Colda Maris throat crop remains identification-only and separate from nasal models', () => {
+  const key = 'pack:colda-maris-throat-carragelose-20';
+  const state = atlasProductPhotoState(key);
+  assert.equal(state.kind, 'available');
+  if (state.kind !== 'available') return;
+  assert.equal(state.entry.visual.path, '/assets/images/products/mano-intake-colda-maris-throat-carragelose-20.webp');
+  assert.ok(state.entry.visual.limitation?.includes('نوشته‌های ریز خوانا نیست'));
+  assert.equal(state.entry.visual.clinicalApprovalGranted, false);
+  assert.equal(state.entry.visual.labelTextVerified, false);
+  assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  assert.equal(findActiveAtlasProduct(key)?.reportedIdentity?.strength, null);
+  assert.notEqual(atlasProductPhotoState('pack:colda-maris-pro-20').kind, 'different-strength');
+});
