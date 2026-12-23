@@ -168,7 +168,8 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
         fun field(name: String): String = if (identity == null || identity.isNull(name)) "" else identity.optString(name)
         // Keep the source figure in the review registry, not in public package identification.
         val strength = if (key == "family:bsk-kid3-fort-15") "" else field("strength")
-        AtlasRow(key, name, product.optString("group"), field("active"), field("form"), strength, field("pack"), field("manufacturer"))
+        val active = if (key == "family:arta-baby-synbiotic-30") "سین‌بیوتیک؛ سویه‌های بسته نیازمند تطبیق" else field("active")
+        AtlasRow(key, name, product.optString("group"), active, field("form"), strength, field("pack"), field("manufacturer"))
     }.sortedBy { it.name }
     val compositionByKey = runCatching { parseCompositionEvidence(read("iranian-composition-evidence.json")) }
         .getOrDefault(emptyMap())
