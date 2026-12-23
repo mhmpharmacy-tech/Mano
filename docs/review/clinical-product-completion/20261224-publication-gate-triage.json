@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "checkedMain": "114f81901712c5c08e8bba31855654129e4b62ad",
+  "evidenceManifestRevision": "c140757d9709da2d1f81a1653ae62d1c463aea22",
+  "eligibleForProduction": [],
+  "candidates": [
+    {
+      "key": "pack:babyland-kids-toothbrush-379",
+      "priority": "device_first_candidate",
+      "sources": [
+        "https://shekofa.com/productGuide/BABYLAND.pdf#page=29",
+        "https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes"
+      ],
+      "verifiedOrObserved": "کد ۳۷۹، یک مسواک، سر کوچک نرم و محدودهٔ طراحی ۳ تا ۵ در کاتالوگ. غلظت، دوز، ساخت و مهلت پس از بازکردن دارویی قابل اعمال نیستند. راهنمای عمومی ADA جداست.",
+      "needed": "عکس کامل پشت همین بسته برای احتیاط، تمیزکردن، نگهداری و تعویض اختصاصی یا تأیید مستند عدم وجود دستور اختصاصی؛ مشخصات مواد را بدون منبع ادعا نکنید.",
+      "requiresClinicalApproval": false,
+      "status": "blocked",
+      "publish": false
+    },
+    {
+      "key": "pack:rejoy-reborn-toothbrush-202",
+      "priority": "device_candidate",
+      "sources": [
+        "https://rejoy.com/Fa/Categories/Detail/40",
+        "https://rejoy.com/Upload/Redesign/pink-reborn.png",
+        "https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes"
+      ],
+      "verifiedOrObserved": "خانواده ReBorn 2+ و شکل دسته قابل تطبیق است. کد ۲۰۲ در تصویر خوانده نشده. دوز و بازسازی دارویی قابل اعمال نیستند.",
+      "needed": "روی بسته با کد چاپی ۲۰۲ و پشت همان بسته برای هشدار و دستور اختصاصی یا تأیید معتبر نبودن دستور اختصاصی.",
+      "requiresClinicalApproval": false,
+      "status": "blocked",
+      "publish": false
+    },
+    {
+      "key": "pack:joyfast-ofogh-120",
+      "priority": "medicine_close_to_review",
+      "sources": [
+        "https://ofoghdarou.com/medical/allergy/joyfast/",
+        "https://ofoghdarou.com/wp-content/uploads/2025/10/Joyfast-leaflet-v1-1402.9.7.pdf"
+      ],
+      "verifiedOrObserved": "وب و بروشور سازنده از شکل، غلظت، حجم و پیمانهٔ مشخص پشتیبانی دارند. هیچ دوز عمومی از پیش‌نویس به محیط زنده نمی‌رود.",
+      "needed": "نسخه جاری و مهلت پس از باز شدن، تأیید اندیکاسیون و سن و نحوهٔ مصرف برای همین بسته، تأیید محصول‌محور داروساز.",
+      "requiresClinicalApproval": true,
+      "status": "blocked",
+      "publish": false
+    },
+    {
+      "key": "family:volotil-kharazmi",
+      "priority": "critical_conflict",
+      "sources": [
+        "https://kharazmipharm.com/product/velotyl-syrup/",
+        "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Velotyl_60ml_V02.pdf",
+        "https://pillix.ir/medicine/med-l3df"
+      ],
+      "verifiedOrObserved": "در بروشور نسخه ۶۰ mL، مقدار میلی‌گرم با حجم ردیف نوزاد سازگار نیست؛ رقم دوز منتقل نشد. بسته ۱۲۰ mL و قطره جدا هستند.",
+      "needed": "بروشور جاری ۶۰ mL و تصحیح منبع درباره تبدیل، اندازه‌گیر، مهلت پس از بازشدن و تأیید داروساز؛ تا رفع تعارض مسدود.",
+      "requiresClinicalApproval": true,
+      "status": "blocked",
+      "publish": false
+    },
+    {
+      "key": "family:ibuprofen-kharazmi",
+      "priority": "critical_conflict",
+      "sources": [
+        "https://kharazmipharm.com/product/ibuprofen-oral-suspension/",
+        "https://pillix.ir/medicine/med-amd6"
+      ],
+      "verifiedOrObserved": "متن و خلاصهٔ صفحه سازنده غلظت‌های متفاوت دارند و عکس متعلق به قطره است؛ هیچ غلظت به عنوان مبنا انتخاب نشد.",
+      "needed": "نمای جلو و پشت سوسپانسیون ۱۲۰ mL و بروشور همان بسته، تطبیق غلظت و نوع پیمانه، هشدار/شرایط و تأیید داروساز.",
+      "requiresClinicalApproval": true,
+      "status": "blocked",
+      "publish": false
+    },
+    {
+      "key": "family:clavonate-arad",
+      "priority": "critical_conflict",
+      "sources": [
+        "https://pillix.ir/medicine/med-f53m",
+        "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/KlavunatBID400mgkb_608a0f1b-7059-4985-88e0-7dc13da5cb3e.pdf",
+        "https://www.atabay.com/wp-content/uploads/2019/01/klavunatbid4_file_5290_20133743739.pdf"
+      ],
+      "verifiedOrObserved": "دو منبع ترکیه برای بسته ۱۰۰ mL دوره نگهداری متفاوت دارند. حجم آب و دوره نگهداری از بسته خارجی به واردات ایران منتقل نشده.",
+      "needed": "پشت، شماره سری/نسخه و بروشور همان بسته وارداتی آراد ۱۰۰ mL، مقدار آب و شرایط بعد از ساخت، حساسیت و تأیید داروساز.",
+      "requiresClinicalApproval": true,
+      "status": "blocked",
+      "publish": false
+    }
+  ]
+}
