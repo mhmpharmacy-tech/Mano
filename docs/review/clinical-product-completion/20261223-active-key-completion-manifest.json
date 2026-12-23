@@ -19,9 +19,9 @@
   "definition": "Counts are catalog keys covered in specifically referenced review documents, not public pages, clinical approvals, or completed products. Not certified means not proved here; it does not invalidate prior human reviews. Keep exact keys and exclusions; verify applicable composition and quantity/denominator, product volume, licensed dose/eligibility where relevant, warnings/contraindications, use/preparation, storage, plus exact-pack verification and scope-appropriate human clinical validation before completion.",
   "counts": {
     "keys": 711,
-    "reviewEvidence": 200,
+    "reviewEvidence": 234,
     "priorEvidenceOnly": 82,
-    "untrackedByThisManifest": 429,
+    "untrackedByThisManifest": 395,
     "provedComplete": 0
   },
   "coughCounts": {
@@ -34,7 +34,7 @@
   "next": {
     "group": "seven_parallel_tracks",
     "keys": [],
-    "crossCheck": "Batch 20 clustered maker sources; next select disjoint untracked groups by manufacturer. Prioritize manufacturer-hosted exact current leaflets and recognize versions. Separate tracked evidence from clinical completion and retail/reference notes from active data."
+    "crossCheck": "Batch 21 adds manufacturer-clustered records plus safety separation for concentrated metoclopramide and new oral-care label fields. Continue undertracked manufacturers and carry all label/clinical holds forward. Review-only."
   },
   "records": [
     {
@@ -531,9 +531,14 @@
       "key": "base:kharazmi-adsol",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "برچسب دقیق ۱۵ mL و انتخاب اندازه رکورد؛ شمار قطره، نگهداری و دستور ۳۰ به ۱۵ تعمیم داده نشود، مهلت بازشدن و دستور نوزاد باز بماند."
+      }
     },
     {
       "key": "base:kharazmi-calcicare",
@@ -547,9 +552,14 @@
       "key": "base:kharazmi-meldox",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "برچسب فعلی برای مقدار و مبنا، بازشدن و هشدار. کاربرد اطفال برای خواب، سن و دوز فعال نشوند."
+      }
     },
     {
       "key": "base:kimiakala-lipiferr-forte",
@@ -1225,9 +1235,14 @@
       "key": "family:amoxil-jaber",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "بروشور جاری ۲۵۰/۱۰۰، آب دقیق، تطبیق شیرین‌کننده و مهلت همان بسته پیش از انتقال به کارت؛ دوز فعال نشود."
+      }
     },
     {
       "key": "family:apo-fluticasone-osveh-nasal-120",
@@ -1398,9 +1413,14 @@
       "key": "family:asmasol-arang-mdi-200",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "بروشور و شناسه جاری ایران، پروپلنت، دما، آماده‌سازی، امکان اسپِیسر و سن/دوز؛ بروشور قدیمی مجوز جاری نیست."
+      }
     },
     {
       "key": "family:asmavit-vitabiotics",
@@ -1597,17 +1617,27 @@
       "key": "family:biomil-plus-2-400",
       "group": "formula",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "پنل ایرانی دقیق برای حجم/وزن، ترکیب، آلرژن، تهیه و مهلت؛ نسبت پروتئین یا دوز نسخه جهانی منتقل نشود."
+      }
     },
     {
       "key": "family:biomil-plus-3-400",
       "group": "formula",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "پنل ایرانی دقیق برای حجم/وزن، ترکیب، آلرژن، تهیه و مهلت؛ نسبت پروتئین یا دوز نسخه جهانی منتقل نشود."
+      }
     },
     {
       "key": "family:biomil-plus-junior-400",
@@ -1621,17 +1651,27 @@
       "key": "family:bromhexine-kharazmi-120",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "برچسب ۱۲۰ mL برای هشدار، سن، مصرف و نگهداری؛ از نسخه ۶۰ تعمیم داده نشود."
+      }
     },
     {
       "key": "family:bromhexine-kharazmi-60",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "برچسب ۶۰ mL برای هشدار، سن، مصرف و نگهداری. بروشور نسخه ۱۲۰ منتقل نشود."
+      }
     },
     {
       "key": "family:bromhexine-ramo-60",
@@ -2224,9 +2264,14 @@
       "key": "family:coamoxiclav-jaber",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "۱۰۰ mL حجم نهایی با آب یکی نیست؛ بروشور همان نسبت/حجم برای آب، آسپارتام، مهلت و سن/دوز."
+      }
     },
     {
       "key": "family:coamoxiclav-shafa-125",
@@ -2331,10 +2376,10 @@
       "evidenceStatus": "attached_to_review",
       "completionStatus": "blocked",
       "latestEvidence": {
-        "batchFile": "20261223-seven-track-evidence-batch-15.json",
-        "commit": "f043f9cf544b296f1b311cea29c44deee690fb4e",
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
         "status": "blocked",
-        "hold": "بروشور جاری برای فرمول، غلظت، مقدار، سن، منع و احتیاط، روش و نگهداری."
+        "hold": "بروشور باریج و برچسب فعلی برای فرمول، مبنا، نگهداری و سن/دستور."
       }
     },
     {
@@ -2828,9 +2873,14 @@
       "key": "family:hydrocortisone-jaber-oint-15",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "وزن ۱۵ g و بروشور جاری، مهلت بازشدن، سن و کاربرد تأیید داروساز."
+      }
     },
     {
       "key": "family:hydrocortisone-kharazmi-oint-15",
@@ -2852,25 +2902,40 @@
       "key": "family:hydroderm-baby-sun-spray-100",
       "group": "sun_care",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "فیلتر و درصد، هشدار استنشاق، سن، نگهداری؛ سن کرم به اسپری منتقل نشود."
+      }
     },
     {
       "key": "family:hydroderm-diaper-75",
       "group": "diaper_care",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "همان جعبه برای واحد، ترکیب، نگهداری و سن."
+      }
     },
     {
       "key": "family:hydroderm-kids-spf30",
       "group": "sun_care",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "فیلتر و درصد، دقایق مقاومت آبی، استفاده، نگهداری و بررسی سن."
+      }
     },
     {
       "key": "family:ibukim-hakim",
@@ -2919,10 +2984,10 @@
       "evidenceStatus": "attached_to_review",
       "completionStatus": "blocked",
       "latestEvidence": {
-        "batchFile": "20261223-seven-track-evidence-batch-15.json",
-        "commit": "f043f9cf544b296f1b311cea29c44deee690fb4e",
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
         "status": "blocked",
-        "hold": "نمک و ppm فلوراید، دستور/مقدار مصرف و نگهداری و هشدار از بسته دقیق؛ سن ذکرشده تأیید درمانی نیست."
+        "hold": "پنل دقیق موزی و حجم/وزن، اختلاف اسم، نمک و مقدار فلوراید، سن و نگهداری؛ تعمیم انجام نشود."
       }
     },
     {
@@ -2932,10 +2997,10 @@
       "evidenceStatus": "attached_to_review",
       "completionStatus": "blocked",
       "latestEvidence": {
-        "batchFile": "20261223-seven-track-evidence-batch-15.json",
-        "commit": "f043f9cf544b296f1b311cea29c44deee690fb4e",
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
         "status": "blocked",
-        "hold": "ppm فلوراید، مقدار مصرف، احتیاط و نگهداری از بستهٔ جاری؛ سن روی سایت نیازمند تطبیق."
+        "hold": "بروشور جاری، عدد یون فلوراید، مقدار و روش مصرف، سن، نگهداری و هشدار بلع."
       }
     },
     {
@@ -3024,9 +3089,14 @@
       "key": "family:ketotifen-kharazmi-60",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "پنل همان ۶۰ mL برای مبنا، هشدار، سن، دستور و مهلت نگهداری."
+      }
     },
     {
       "key": "family:ketozifen-behvazan-5",
@@ -3048,9 +3118,14 @@
       "key": "family:kharazmi-calcicare-200",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "بروشور و پنل ایران برای املاح، هشدار، سن، روش و نگهداری پیش/پس از بازشدن."
+      }
     },
     {
       "key": "family:kidofast-alhavi-120",
@@ -3245,17 +3320,27 @@
       "key": "family:majan-almond-135",
       "group": "food",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "آلرژن شیر و پنل کامل، زمان مصرف دقیق بعد از بازکردن، ذخیره و سن."
+      }
     },
     {
       "key": "family:majan-grains-date",
       "group": "food",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "وزن یا حجم و آلرژن دقیق، مهلت پس از بازکردن و شرایط ذخیره از پنل."
+      }
     },
     {
       "key": "family:majan-kid-350",
@@ -3269,25 +3354,40 @@
       "key": "family:majan-rice-135",
       "group": "food",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "پنل جاری برای وزن، آلرژن، تهیه، شرایط نگهداری و کاربرد."
+      }
     },
     {
       "key": "family:majan-wheat-135",
       "group": "food",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "همان پنل جاری برای وزن و ترکیبات/آلرژن شیر و گندم، مهلت و نگهداری؛ عدم وجود سایر آلرژن‌ها استنباط نشود."
+      }
     },
     {
       "key": "family:majan-wheat-honey-135",
       "group": "food",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "وزن و آلرژن و پنل جاری، مهلت/تهیه و تأیید کاربرد؛ با گندم ساده ادغام نشود."
+      }
     },
     {
       "key": "family:matilda-atopic-200",
@@ -3394,33 +3494,53 @@
       "key": "family:metoclopramide-amin-15",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "پنل دارو و قطره‌چکان همان سازنده، مدت ماندگاری، سن/دوز و محدودیت کاربرد بالینی بررسی شود. شمار قطرهٔ پلامیدگات یا غلظت ۱ mg/mL برای این محصول اعمال نشود."
+      }
     },
     {
       "key": "family:metoclopramide-behsa-15",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "پنل دارو و قطره‌چکان همان سازنده، مدت ماندگاری، سن/دوز و محدودیت کاربرد بالینی بررسی شود. شمار قطرهٔ پلامیدگات یا غلظت ۱ mg/mL برای این محصول اعمال نشود."
+      }
     },
     {
       "key": "family:metoclopramide-daroupakhsh-15",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "پنل دارو و قطره‌چکان همان سازنده، مدت ماندگاری، سن/دوز و محدودیت کاربرد بالینی بررسی شود. شمار قطرهٔ پلامیدگات یا غلظت ۱ mg/mL برای این محصول اعمال نشود."
+      }
     },
     {
       "key": "family:metoclopramide-hakim-15",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "پنل دارو و قطره‌چکان همان سازنده، مدت ماندگاری، سن/دوز و محدودیت کاربرد بالینی بررسی شود. شمار قطرهٔ پلامیدگات یا غلظت ۱ mg/mL برای این محصول اعمال نشود."
+      }
     },
     {
       "key": "family:metromax-tehranchemie",
@@ -3982,9 +4102,14 @@
       "key": "family:plamid-gut-kharazmi-15",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "دوز یا سن موتور/خانواده، معادل قطره برای سایر برندها و مصرف عمومی تهوع/گاستروانتریت فعال نشود. اصالت بازنگری بسته، مهلت بعد از بازشدن و قضاوت داروساز لازم است."
+      }
     },
     {
       "key": "family:plazilin-zahravi-15",
@@ -4149,9 +4274,14 @@
       "key": "family:salbutamol-kharazmi-120",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "برچسب دقیق، مبنای پایه یا نمک، سن/دوز، هشدار، پیمانه و نگهداری؛ دوز از متن وب منتقل نشود."
+      }
     },
     {
       "key": "family:salinal-sehat",
@@ -5661,57 +5791,92 @@
       "key": "pack:facedoux-hydrasome-face-wash-200",
       "group": "skin_care",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "حجم و برچسب، فهرست و سن/هشدار، نگهداری."
+      }
     },
     {
       "key": "pack:facedoux-hydrasome-hand-75",
       "group": "skin_care",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "فهرست و حجم واقعی از بسته؛ ادعای بی‌عطری را فعال نکنید."
+      }
     },
     {
       "key": "pack:facedoux-hydrasome-micellar-water",
       "group": "skin_care",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "حجم، مواد دقیق، سن/هشدار، نگهداری و مهلت بعد بازشدن."
+      }
     },
     {
       "key": "pack:facedoux-keratosome-urea-10-75",
       "group": "skin_care",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "محل مصرف، حجم، فرمول معطر/بی‌عطر، سن و نگهداری از بسته."
+      }
     },
     {
       "key": "pack:facedoux-keratosome-urea-15-75",
       "group": "skin_care",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "حجم ۷۵، فهرست مواد و ادعای بی‌عطر، سن/هشدار و نگهداری."
+      }
     },
     {
       "key": "pack:facedoux-keratosome-urea-5-75",
       "group": "skin_care",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "وزن/حجم ۷۵، فهرست کامل، اختلاف عطر، سن و نگهداری."
+      }
     },
     {
       "key": "pack:facedoux-pigmasome-face-wash-200",
       "group": "skin_care",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "حجم، فهرست، نگهداری، سن و هشدار؛ ادعای اثربخشی بالینی منتقل نشود."
+      }
     },
     {
       "key": "pack:firooz-baby-body-lavender-300",
@@ -5935,9 +6100,14 @@
       "key": "pack:hydroderm-cradle-cap-30",
       "group": "skin_care",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-21.json",
+        "commit": "8cb711dfc808d5eb475d15d2edc044ae2c284658",
+        "status": "blocked",
+        "hold": "واحد روی جعبه، تعارض ترکیبات ثانویه، سن و نگهداری/PAO؛ مراقب تماس چشم."
+      }
     },
     {
       "key": "pack:hydroxyzine-alborz-120",
