@@ -7,15 +7,17 @@
   "records": [
     {
       "key": "family:dineh-avipact-120",
-      "evidenceTier": "iran_carton_front_and_bilingual_side_panels_observed_leaflet_pending",
+      "evidenceTier": "iran_carton_and_manufacturer_hosted_in_box_leaflet_current_revision_not_confirmed",
       "sources": [
         "https://darunex.com/wp-content/uploads/2024/12/73e260-600x675.webp",
         "https://darunex.com/wp-content/uploads/2024/12/c2c481.webp",
         "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Avipect-Syrup-120.jpg",
-        "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Avipect-Syrup-120-ml-1.jpg"
+        "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Avipect-Syrup-120-ml-1.jpg",
+        "https://dinehiran.ir/wp-content/uploads/2018/05/Avipect-syrup-Brochur-in-Box.pdf",
+        "https://dinehiran.ir/product/شربت-آوی-پکت/"
       ],
       "observed": "شربت خوراکی آوی‌پکت دینه، ۱۲۰ میلی‌لیتر. نمای جلو آویشن و ختمی را نام می‌برد؛ پنل فارسی و انگلیسی عصاره آویشن را با مقدار مشخص و گل و برگ ختمی را در فهرست سایر اجزا، بدون مقدار، درج می‌کنند.",
-      "hold": "حداقل سن کودک، سقف مدت مصرف، مهلت بعد از باز شدن و هر تفاوت احتمالی با نسخه جاری بدون بروشور همان بسته تأیید نشده. اعداد مصرف صرفاً رونویسی برچسب مشاهده‌شده‌اند، نه پیشنهاد مصرف، مجوز تمام سنین، یا قانون محاسبه دوز. به پدی‌کاف منتقل نشود.",
+      "hold": "بروشور میزبانی‌شده توسط دینه پیدا شد، اما حداقل سن عددی، حداکثر مدت درمان و مهلت مصرف پس از باز شدن را ذکر نمی‌کند. صفحهٔ سازنده سن دو سال ذکر می‌کند؛ این ادعا جدا از بروشور است و دوز تأییدشدهٔ کودک نیست. تطبیق با بازنگری جاری و تأیید داروساز لازم است.",
       "ageEligibility": null,
       "reconstitutionWaterMl": null,
       "postOpeningStorage": null,
@@ -85,10 +87,10 @@
           "afterOpeningLimitDays": null
         },
         "leafletNeededFor": [
-          "حداقل سن",
+          "تطبیق بازنگری جاری و تعیین حداقل سن",
           "حداکثر مدت مصرف",
           "مهلت مصرف پس از باز شدن",
-          "هشدارهای تکمیلی"
+          "مقدار الکل"
         ],
         "panelSha256": [
           "7363232c0cce74af04d4bbb9ee4537c8de0de00971f3557be46fffe08ef3a01b",
@@ -96,20 +98,42 @@
           "9b45ff5d9ef793d1074610b591dc99ebe2dbe3f5c3b31df9618bb8e614c87588"
         ],
         "status": "observed_pack_only_leaflet_pending"
+      },
+      "manufacturerEvidence": {
+        "leaflet": {
+          "url": "https://dinehiran.ir/wp-content/uploads/2018/05/Avipect-syrup-Brochur-in-Box.pdf",
+          "revision": "D-BB-004/02",
+          "sha256": "9b67f2ae77d8a96ae6d419dfacb5d39c733b19594c6fc3b29a0378c3c9d43cb6",
+          "observed": "ترکیب و نگهداری زیر ۳۰ درجه، دور از نور و رطوبت، با رونویسی جعبه سازگار است. وجود ساکاروز و الکل در عصارهٔ آویشن بدون مقدار الکل نوشته شده و برای مبتلایان به دیابت مشورت با پزشک معالج ذکر شده است. پنج روزِ بخش مطالعه سقف درمان نیست. جملهٔ مربوط به بارداری به شیردهی تعمیم داده نشود.",
+          "notStated": [
+            "حداقل سن عددی",
+            "حداکثر مدت درمان",
+            "مهلت بعد از بازکردن",
+            "مقدار الکل"
+          ]
+        },
+        "website": {
+          "url": "https://dinehiran.ir/product/شربت-آوی-پکت/",
+          "reportedIrc": "9020030124855804",
+          "minimumAgeYearsClaim": 2,
+          "notCurrentLeafletOrClinicalApproval": true
+        }
       }
     },
     {
       "key": "family:pedi-cough-dineh",
-      "evidenceTier": "iran_carton_front_and_bilingual_side_panels_observed_age_safety_hold",
+      "evidenceTier": "iran_carton_and_manufacturer_hosted_in_box_leaflet_age_safety_hold",
       "sources": [
         "https://darunex.com/wp-content/uploads/2024/12/شربت-پدی-کاف-دینه-600x676.webp",
         "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Pedi-Cough-Herbal-Pediatric-Cough-Syrup-1.jpg",
         "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Pedi-Cough-Herbal-Pediatric-Cough-Syrup-60-ml-en.jpg",
         "https://darunex.com/wp-content/uploads/2024/12/ترکیبات-شربت-پدی-کاف-دینه.webp",
-        "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
+        "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+        "https://dinehiran.ir/wp-content/uploads/2024/12/Pedicough-syrup-brochure-in-box.pdf",
+        "https://dinehiran.ir/product/شربت-پدی-کاف/"
       ],
       "observed": "پدی‌کاف دینه، شربت خوراکی ۶۰ میلی‌لیتر، بدون الکل طبق نمای جلو؛ پنل فارسی و انگلیسی مبنای ۱ و ۵ میلی‌لیتر و ۴ هفته مهلت پس از بازکردن را نشان می‌دهند.",
-      "hold": "پنل این بسته بازهٔ ۱ تا ۲ سال را ذکر می‌کند. EMA برای فرآورده‌های تک‌جزئی برگ عشقه مصرف زیر ۲ سال را به دلیل خطر تشدید علائم تنفسی منع می‌کند و فرآورده‌های ترکیبی را در آن تک‌نگار پوشش نمی‌دهد. این تفاوت یک علامت ایمنی برای بازبینی است، نه حکم مستقیم درباره مجوز ایرانی این ترکیب. دستور کودک تا تطبیق بروشور جاری همان بسته و بازبینی داروساز برای استفاده عمومی یا موتور دوز فعال نشود؛ هیچ ادعای مصرف زیر یک سال از منابع دیگر وارد نشود.",
+      "hold": "پنل این بسته بازهٔ ۱ تا ۲ سال را ذکر می‌کند. EMA برای فرآورده‌های تک‌جزئی برگ عشقه مصرف زیر ۲ سال را به دلیل خطر تشدید علائم تنفسی منع می‌کند و فرآورده‌های ترکیبی را در آن تک‌نگار پوشش نمی‌دهد. این تفاوت یک علامت ایمنی برای بازبینی است، نه حکم مستقیم درباره مجوز ایرانی این ترکیب. دستور کودک تا تطبیق بروشور جاری همان بسته و بازبینی داروساز برای استفاده عمومی یا موتور دوز فعال نشود؛ هیچ ادعای مصرف زیر یک سال از منابع دیگر وارد نشود. بروشور D-BB-001/02 محدوده ۱ تا ۲ سال را تکرار می‌کند اما ادعای وب‌سایت درباره زیر یک سال را ندارد. این دو منبع هم‌ارز نیستند.",
       "ageEligibility": null,
       "reconstitutionWaterMl": null,
       "postOpeningStorage": null,
@@ -193,6 +217,19 @@
           "126386ee73548419b7fe671d319b98963d90281b2230167da12ad0930bc26dd3"
         ],
         "status": "observed_pack_only_pediatric_age_review_hold"
+      },
+      "manufacturerEvidence": {
+        "leaflet": {
+          "url": "https://dinehiran.ir/wp-content/uploads/2024/12/Pedicough-syrup-brochure-in-box.pdf",
+          "revision": "D-BB-001/02",
+          "sha256": "43a756885c28be793e50bd295f7a5068940a35d7b9bf02a64201faa1dc3a5484",
+          "observed": "ترکیب، فاقد الکل بودن، ساکاروز و چهار هفته پس از باز شدن تأیید می‌شوند. اولین گروه سنی صریح ۱ تا ۲ سال است. متن بروشور دستور زیر یک سال ندارد."
+        },
+        "website": {
+          "url": "https://dinehiran.ir/product/شربت-پدی-کاف/",
+          "reportedIrc": "3134227123939738",
+          "observed": "وب‌سایت به‌تنهایی عبارتی درباره مصرف زیر یک سال به تشخیص پزشک افزوده است؛ این عبارت به برچسب یا موتور منتقل نمی‌شود."
+        }
       }
     },
     {
@@ -201,10 +238,11 @@
       "sources": [
         "https://darunex.com/wp-content/uploads/2024/11/IMG_3499-600x629.jpg",
         "https://darunex.com/wp-content/uploads/2024/11/IMG_3500.jpg",
-        "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
+        "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+        "https://ahuradarou.com/product/22/"
       ],
       "observed": "روی جعبهٔ زرد آیورامی کودکان اهورادارو حجم ۶۰ میلی‌لیتر، عصاره خشک برگ عشقه و نبود شکر، الکل و رنگ مصنوعی درج شده. پنل فارسی ۰٫۷٪ عصاره خشک، ۱۷٫۵ میلی‌گرم عصاره در ۲٫۵ میلی‌لیتر و ۰٫۱۹ میلی‌گرم هدراکوزید C در ۵ میلی‌لیتر را جداگانه گزارش می‌کند. سوربیتول در هشدار ذکر شده.",
-      "hold": "جدول عکسِ این جعبه رده‌های «زیر ۱ سال» و «۱ تا ۵ سال» دارد؛ EMA برای فرآورده‌های برگ عشقه در محدوده تک‌نگار خود مصرف زیر ۲ سال را به دلیل خطر تشدید علائم تنفسی منع می‌کند. این مغایرت برای نسخه فعلی، برچسب رسمی و مصوبه ایران و بازبینی بالینی نیازمند پیگیری است. دوز و سن تا آن زمان وارد نمایش خانواده یا موتور دوز نشود. از نسخه ۱۲۰ میلی‌لیتری، قرص جوشان یا جدول فروشگاهی نسخه دیگری منتقل نشود.",
+      "hold": "جدول عکسِ این جعبه رده‌های «زیر ۱ سال» و «۱ تا ۵ سال» دارد؛ EMA برای فرآورده‌های برگ عشقه در محدوده تک‌نگار خود مصرف زیر ۲ سال را به دلیل خطر تشدید علائم تنفسی منع می‌کند. این مغایرت برای نسخه فعلی، برچسب رسمی و مصوبه ایران و بازبینی بالینی نیازمند پیگیری است. دوز و سن تا آن زمان وارد نمایش خانواده یا موتور دوز نشود. از نسخه ۱۲۰ میلی‌لیتری، قرص جوشان یا جدول فروشگاهی نسخه دیگری منتقل نشود. اختلاف‌های داخل صفحهٔ سازنده، مقادیر مشاهده‌شدهٔ روی جعبه را جایگزین نمی‌کنند؛ هر دو به‌صورت جداگانه نگهداری شدند.",
       "ageEligibility": null,
       "reconstitutionWaterMl": null,
       "postOpeningStorage": null,
@@ -270,6 +308,19 @@
           "adbd513a09e96b20187d5ce1aba20ae596d071839f67a8591d2bd14dce91183c"
         ],
         "status": "observed_pack_only_pediatric_age_review_hold"
+      },
+      "manufacturerEvidence": {
+        "website": {
+          "url": "https://ahuradarou.com/product/22/",
+          "observed": "جدول مشخصات زیر ۲۵ درجه و ۶ ماه بعد از باز شدن را گزارش می‌کند؛ متن مخصوص ۶۰ میلی‌لیتر همان صفحه ۳ ماه و رجوع به نسخهٔ بسته را می‌گوید. جعبهٔ مشاهده‌شده نیز ۳ ماه دارد. مقدار نشانگر هدراکوزید C در جدول با ۰٫۱۹ میلی‌گرم در ۵ میلی‌لیتر روی جعبه همخوان نیست. ۷ میلی‌گرم/میلی‌لیتر برای کل عصاره است و نباید با نشانگر یکی گرفته شود."
+        },
+        "heldFields": [
+          "مقدار و مبنای هدراکوزید C",
+          "دمای دقیق بسته",
+          "مهلت پس از بازکردن برای بازنگری جاری",
+          "سن و حداکثر مدت",
+          "IRC و بروشور جاری همان بطری ۶۰"
+        ]
       }
     },
     {
