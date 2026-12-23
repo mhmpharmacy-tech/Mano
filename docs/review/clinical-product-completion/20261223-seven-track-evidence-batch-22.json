@@ -1,0 +1,889 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "114f81901712c5c08e8bba31855654129e4b62ad",
+  "sourceScope": "Separate current Iranian manufacturer, historical/foreign comparator and secondary exposure. Exact drug strength not equivalent to clinical approval. No runtime, main merge, or deployment.",
+  "records": [
+    {
+      "key": "family:acetagrophen-drops-100",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://zagrosdarou.com/fa/محصولات/استاگروفن/استامینوفن-استاگروفن",
+        "https://pillix.ir/medicine/med-ecmh"
+      ],
+      "observation": "قطره خوراکی استامینوفن ۱۰۰ mg/mL؛ سدیم ساخارین ۱٫۸ mg/mL و عدد قطره بر mL مخصوص ابزار سازنده. اندازه ۱۵ mL از بازنشر ثبت. سازنده در متن وب تبدیل قطره/kg را ناسازگار با mg/kg نوشته؛ منع حساسیت و اختلال شدید کبد. هیچ تبدیل دوز قابل استفاده از این صفحه صادر نشد.",
+      "hold": "اولویت ایمنی: تطبیق بروشور و ابزار همان بسته و بررسی تب نوزادی؛ حداقل سن، تبدیل قطره و مهلت پس از بازشدن تا بررسی داروساز غیرفعال بمانند.",
+      "sourceTier": "iran_manufacturer_high_priority_arithmetic_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:betamethasone-aburaihan-cream-15",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://www.aburaihan.com/wp-content/uploads/2022/01/پماد-و-کرم-بتامتازون.pdf",
+        "https://pillix.ir/medicine/med-ovcd"
+      ],
+      "observation": "بروشور رسمی مشترک کرم/پماد ابوریحان: بدنه ۰٫۱ g در ۱۰۰ g بتامتازون والرات، تیوب ۱۵ g، زیر ۳۰ و پرهیز از یخ‌زدگی، تماس چشم، پانسمان بی‌مجوز و درمان عفونت با استروئید تنها. خروجی متنی عنوان ۱٪ و متن بدنه ۰٫۱٪ را نشان می‌دهد؛ احتمال ایراد استخراج وجود دارد، نه اختلاف تأییدشده چاپ.",
+      "hold": "تصویر خوانای تیوب و بروشور فعلی برای تأیید درصد واقعی و پایه، مدت و مهلت پس از بازکردن، کوتاهی دوره و سن؛ کرم با پماد جایگزین نشود.",
+      "sourceTier": "iran_manufacturer_leaflet_extraction_hold",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:actolukast-5-chew",
+      "track": "respiratory",
+      "sources": [
+        "https://daroosanj.com/uploads/drugs/2414166347323052/2-8e668861-901e-410f-8691-b8fcf115ffc2.webp",
+        "https://daroosanj.com/uploads/drugs/2414166347323052/4-51146355-ca1e-4ac3-96a5-1ee076b88d07.webp",
+        "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug"
+      ],
+      "observation": "بسته و بلیستر اکتولوکاست ۵ mg اکتوورکو، جویدنی در فهرست؛ تعداد ۱۰ در بلیستر مشاهده شده، تعداد ۳۰ کل نقل فهرست. هشدار جدی عصبی‌روانی FDA در سطح ماده؛ مجوز/دستور ایران نیست.",
+      "hold": "تیوب/جعبه و بروشور جاری برای تعداد، مواد جانبی و آسپارتام در صورت وجود، سن/دوز، شرایط نگهداری و موارد مصرف.",
+      "sourceTier": "observed_iran_pack_foreign_safety_warning",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:actolukast-4-gran",
+      "track": "respiratory",
+      "sources": [
+        "https://pillix.ir/medicine/med-oude",
+        "https://daroosanj.com/drug/montelukast/actolukast/suspension-4mg",
+        "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug"
+      ],
+      "observation": "بازنشر ثبت: گرانول خوراکی مونته‌لوکاست ۴ mg اکتوورکو، ۳۰ ساشه. کاتالوگ دیگری اشتباهاً سوسپانسیون همراه تصویر ۱۰ mg نشان می‌دهد؛ متن/تصویر آن برای تهیه معتبر نیست. هشدار FDA منتشرشده برای ماده، نه مجوز ایران.",
+      "hold": "بروشور ۴ mg برای نوع ساشه، تهیه، غذا/مایع سازگار، مهلت مصرف پس از بازکردن و سن؛ تا تأیید فعال نشود.",
+      "sourceTier": "iran_registry_form_conflict_foreign_warning",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:razak-zinc-sulfate-5",
+      "track": "supplements_growth",
+      "sources": [
+        "https://ebneyamin.ir/wp-content/uploads/2025/07/Razak-Zinc-Sulfate-5mg-120-ml-4-150x150.jpg",
+        "https://ebneyamin.ir/Store/razak-zinc-sulfate-5mg-120-ml/"
+      ],
+      "observation": "بسته سبز ۱۲۰ mL نوع ۵. فروشگاه ۵ mg زینک المنتال در ۵ mL ذکر می‌کند، اما پشت بسته با وضوح کافی برای دیدن مبنا نیست.",
+      "hold": "مبنای مقدار عنصر و نمک، نگهداری و مهلت بازشدن، تداخل، سن و دوز؛ جدا از ۱۰ باقی بماند.",
+      "sourceTier": "observed_iran_pack_secondary_basis",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:razak-zinc-sulfate-10",
+      "track": "supplements_growth",
+      "sources": [
+        "https://asamdaroo.com/wp-content/uploads/2024/06/Razak-Zinc-Sulfate-10mg-150x150.jpg",
+        "https://asamdaroo.com/product/razak-zinc-sulfate-10mg-120-ml/"
+      ],
+      "observation": "بسته آبی با عدد ۱۰؛ ۱۲۰ mL از فهرست ایران. مبنای مقدار عنصر در برابر نمک از نمای بسته تأیید نشده است.",
+      "hold": "پشت بسته/بروشور جاری، مبنای ۱۰، نگهداری و مهلت بازشدن، تداخل و سن/دوز؛ راهنمای ۵ منتقل نشود.",
+      "sourceTier": "observed_iran_pack_secondary_basis",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:nystat-jaber",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://pillix.ir/medicine/med-yrlx",
+        "https://www.jaber-pharma.com/fa-IR/DouranPortal/5210/ModuleViewer/view/15497/63"
+      ],
+      "observation": "بازنشر ثبت نیستاتین خوراکی پودری با ۱۰۰٬۰۰۰ IU/mL بدون حجم؛ سابقه ۱۲ mL با بسته دقیق تأیید نشده. محصول رسمی هم‌نام واژینال شکل دیگری دارد.",
+      "hold": "بطری/بروشور خوراکی، حجم، آماده‌سازی و مهلت، غلظت بعد از تهیه و کاربرد/سن. دستور و مقدار آب برندهای دیگر یا قرص واژینال منتقل نشود.",
+      "sourceTier": "registry_and manufacturer_form_exclusion",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:domperidone-nona-100",
+      "track": "colic_ors",
+      "sources": [
+        "https://pillix.ir/medicine/med-zcvn",
+        "https://www.ema.europa.eu/en/medicines/human/referrals/domperidone-containing-medicines",
+        "https://www.gov.uk/drug-safety-update/domperidone-for-nausea-and-vomiting-lack-of-efficacy-in-children-reminder-of-contraindications-in-adults-and-adolescents"
+      ],
+      "observation": "بازنشر ثبت ایران: سوسپانسیون خوراکی دومپریدون ۱ mg/mL، نونا دارو پارس ۱۰۰ mL، جدا از دو حجم/تولیدکننده دیگر. هشدارهای QT/آریتمی، مهارکننده CYP3A4 و محدودیت کاربرد کودکان در مراجع اروپایی/بریتانیا، نه مجوز یا منع ثبت ایران.",
+      "hold": "برچسب ایرانی دقیق، ابزار، نگهداری/زمان پس از باز شدن و بررسی بالینی؛ داده به‌قصد فعال‌سازی درمان خانواده یا محاسبه دوز استفاده نشود.",
+      "sourceTier": "iran_registry_mirror_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:domperidone-ofogh-200",
+      "track": "colic_ors",
+      "sources": [
+        "https://pillix.ir/medicine/med-2tvv",
+        "https://www.ema.europa.eu/en/medicines/human/referrals/domperidone-containing-medicines",
+        "https://www.gov.uk/drug-safety-update/domperidone-for-nausea-and-vomiting-lack-of-efficacy-in-children-reminder-of-contraindications-in-adults-and-adolescents"
+      ],
+      "observation": "بازنشر ثبت ایران: سوسپانسیون خوراکی دومپریدون ۱ mg/mL، افق دارو پارس ۲۰۰ mL، جدا از دو حجم/تولیدکننده دیگر. هشدارهای QT/آریتمی، مهارکننده CYP3A4 و محدودیت کاربرد کودکان در مراجع اروپایی/بریتانیا، نه مجوز یا منع ثبت ایران.",
+      "hold": "برچسب ایرانی دقیق، ابزار، نگهداری/زمان پس از باز شدن و بررسی بالینی؛ داده به‌قصد فعال‌سازی درمان خانواده یا محاسبه دوز استفاده نشود.",
+      "sourceTier": "iran_registry_mirror_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:domperidone-sinapishgam-120",
+      "track": "colic_ors",
+      "sources": [
+        "https://pillix.ir/medicine/med-rax7",
+        "https://www.ema.europa.eu/en/medicines/human/referrals/domperidone-containing-medicines",
+        "https://www.gov.uk/drug-safety-update/domperidone-for-nausea-and-vomiting-lack-of-efficacy-in-children-reminder-of-contraindications-in-adults-and-adolescents"
+      ],
+      "observation": "بازنشر ثبت ایران: سوسپانسیون خوراکی دومپریدون ۱ mg/mL، سینا پیشگام دارو نوین ۱۲۰ mL، جدا از دو حجم/تولیدکننده دیگر. هشدارهای QT/آریتمی، مهارکننده CYP3A4 و محدودیت کاربرد کودکان در مراجع اروپایی/بریتانیا، نه مجوز یا منع ثبت ایران.",
+      "hold": "برچسب ایرانی دقیق، ابزار، نگهداری/زمان پس از باز شدن و بررسی بالینی؛ داده به‌قصد فعال‌سازی درمان خانواده یا محاسبه دوز استفاده نشود.",
+      "sourceTier": "iran_registry_mirror_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:nan-ha-1",
+      "track": "nutrition",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/nan-ha1"
+      ],
+      "observation": "HA1، ۴۰۰ g ساخت سوییس در وب نستله ایران؛ فهرست آب‌پنیر/شیر، مالتودکسترین و لاکتوز، روغن ماهی، لسیتین سویا، B. lactis و هیستیدین و کارنیتین. خشک و خنک دربسته، حداکثر ۳ هفته بعد بازکردن؛ تهیه تازه و دورریز باقی‌مانده. نوع HA معادل درمان حساسیت تشخیص‌داده‌شده به شیر گاو نیست. شماره ثبت درج‌شده 8978765730360055.",
+      "hold": "برچسب جاری برای سن/واجد شرایط، نسبت حل‌کردن، قاشق، دما، آلرژن‌های صریح و شرایط کودک؛ نسخه‌ها جایگزین هم نیستند.",
+      "sourceTier": "iran_market_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:nan-ha-2",
+      "track": "nutrition",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/nan-ha2"
+      ],
+      "observation": "HA2، ۴۰۰ g سوییس عرضه ایران؛ آب‌پنیر/شیر، لاکتوز/مالتودکسترین، روغن ماهی، لسیتین سویا و B. lactis. نبود نام بعضی اجزا در صفحه معادل نبود در فرمول نیست. ۳ هفته پس از بازشدن خشک و خنک دربسته؛ تهیه تازه. شماره ثبت درج‌شده 6574291459251392.",
+      "hold": "برچسب جاری برای سن/واجد شرایط، نسبت حل‌کردن، قاشق، دما، آلرژن‌های صریح و شرایط کودک؛ نسخه‌ها جایگزین هم نیستند.",
+      "sourceTier": "iran_market_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:pre-nan-400",
+      "track": "nutrition",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/pre-nan"
+      ],
+      "observation": "Pre-NAN رسمی ایران ۴۰۰ g هلند، برای مدیریت تغذیه نارس/کم‌وزن تحت نظارت، نه وریدی؛ شیر/آب‌پنیر، لاکتوز، MCT و سویا؛ منع گالاکتوزمی، سوءجذب گلوکز-گالاکتوز و حساسیت پروتئین شیر گاو. ۳ هفته در جای خشک و خنک دربسته و دورریز باقیمانده. شماره ثبت درج‌شده 7411464980082432.",
+      "hold": "برچسب جاری برای سن/واجد شرایط، نسبت حل‌کردن، قاشق، دما، آلرژن‌های صریح و شرایط کودک؛ نسخه‌ها جایگزین هم نیستند.",
+      "sourceTier": "iran_market_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:nan-comfort",
+      "track": "nutrition",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/nan-comfort"
+      ],
+      "observation": "۴۰۰ g نستله ایران؛ IRC 9119782047217486. شیر/آب‌پنیر/لاکتوز/مالتودکسترین/سویا و L. reuteri. کاهش لاکتوز به معنی بدون لاکتوز نیست؛ موارد منع اختصاصی سازنده و نظارت ثبت شود، ۳ هفته در جای خشک/خنک پس از بازشدن.",
+      "hold": "برچسب جاری برای سن/واجد شرایط، نسبت حل‌کردن، قاشق، دما، آلرژن‌های صریح و شرایط کودک؛ نسخه‌ها جایگزین هم نیستند.",
+      "sourceTier": "iran_market_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:nan-ar-iran-370",
+      "track": "nutrition",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/nan-ar"
+      ],
+      "observation": "۳۷۰ g نستله ایران با IRC 4721172482071964؛ نشاسته، شیر و آب‌پنیر، لاکتوز، سویا و L. reuteri. ۳ هفته بعد بازشدن خشک و خنک، نظارت و منع برخی اختلالات قند به بیان سازنده. نسخه ۴۰۰ و ادعای درمان رفلاکس منتقل نشود.",
+      "hold": "برچسب جاری برای سن/واجد شرایط، نسبت حل‌کردن، قاشق، دما، آلرژن‌های صریح و شرایط کودک؛ نسخه‌ها جایگزین هم نیستند.",
+      "sourceTier": "iran_market_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:firooz-baby-powder-120",
+      "track": "skin",
+      "sources": [
+        "https://firooz.com/product/پودر-بچه/",
+        "https://www.poison.org/articles/are-diaper-rash-products-dangerous"
+      ],
+      "observation": "سازنده پودر تالک تصفیه‌شده 120 g را جدا از محصول حاوی زینک اعلام می‌کند؛ خطر استنشاق تالک کودک از مرجع سموم، کاربرد تبلیغی پوستی در نوزاد را تأیید نمی‌کند.",
+      "hold": "فرمول و هشدار کامل همان بسته، شرایط نگهداری، عدم توصیه خودکار برای نوزاد یا ناحیه پوشک.",
+      "sourceTier": "iran_manufacturer_plus_safety_reference",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:firooz-baby-powder-200",
+      "track": "skin",
+      "sources": [
+        "https://firooz.com/product/پودر-بچه/",
+        "https://www.poison.org/articles/are-diaper-rash-products-dangerous"
+      ],
+      "observation": "سازنده پودر تالک تصفیه‌شده 200 g را جدا از محصول حاوی زینک اعلام می‌کند؛ خطر استنشاق تالک کودک از مرجع سموم، کاربرد تبلیغی پوستی در نوزاد را تأیید نمی‌کند.",
+      "hold": "فرمول و هشدار کامل همان بسته، شرایط نگهداری، عدم توصیه خودکار برای نوزاد یا ناحیه پوشک.",
+      "sourceTier": "iran_manufacturer_plus_safety_reference",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:firooz-oil-aloe-200",
+      "track": "skin",
+      "sources": [
+        "https://firooz.com/product/روغن-بدن-حاوی-آلوئه-ورا/"
+      ],
+      "observation": "فرمول صفحه رسمی پارافین مایع، عطر و عصاره آلوئه؛ متن تبلیغی نام بیزابولول را می‌آورد ولی در فهرست نیست.",
+      "hold": "پنل ۲۰۰ mL و تعارض بیزابولول، درصد، هشدار و سن/نگهداری.",
+      "sourceTier": "iran_manufacturer_formula_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:firooz-oil-vitamin-e-200",
+      "track": "skin",
+      "sources": [
+        "https://firooz.com/product/روغن-بدن-حاوی-ویتامین-e-فیروز/"
+      ],
+      "observation": "سازنده ۲۰۰ mL پارافین و ویتامین E؛ مقدار و ترکیب کامل نیست.",
+      "hold": "بسته فعلی برای مقدار، دستور، هشدار و نگهداری؛ ادعای حفاظت خورشید/درمان نوزاد وارد نشود.",
+      "sourceTier": "iran_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:stadex-raha-200",
+      "track": "respiratory",
+      "sources": [
+        "https://www.rahapharm.com/product/cetadex-syrup/",
+        "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds"
+      ],
+      "observation": "فرمول سازنده ۲۰۰ mL، به ازای ۵ mL: گایافنزین ۱۰۰، دکسترومتورفان HBr ‏۱۰ و فنیل‌افرین HCl ‏۵ mg؛ استامینوفن فهرست نشده. زیر ۳۰ درجه دور از نور و رطوبت، بدون انجماد. هشدار FDA در سنین پایین مختص بافت مقررات آن است.",
+      "hold": "بروشور همان نسبت؛ حداقل سن در صفحات/مقاله سازنده یکسان نیست؛ تداخل (از جمله MAOI در صورت انطباق)، مواد کمکی، مدت مصرف و مهلت پس از بازشدن. هر ترکیب جدا بماند.",
+      "sourceTier": "iran_manufacturer_and_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:stadin-d-raha-200",
+      "track": "respiratory",
+      "sources": [
+        "https://www.rahapharm.com/product/cetadin-d-syrup-acetaminophen-diphenhydramine-phe-nylephrine/",
+        "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds"
+      ],
+      "observation": "فرمول سازنده ۲۰۰ mL، به ازای ۵ mL: استامینوفن ۱۶۰، دیفن‌هیدرامین HCl ‏۱۲٫۵ و فنیل‌افرین HCl ‏۲٫۵ mg؛ خطر تکرار استامینوفن و خواب‌آلودگی. زیر ۳۰ درجه دور از نور و رطوبت، بدون انجماد. هشدار FDA در سنین پایین مختص بافت مقررات آن است.",
+      "hold": "بروشور همان نسبت؛ حداقل سن در صفحات/مقاله سازنده یکسان نیست؛ تداخل (از جمله MAOI در صورت انطباق)، مواد کمکی، مدت مصرف و مهلت پس از بازشدن. هر ترکیب جدا بماند.",
+      "sourceTier": "iran_manufacturer_and_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:stadin-dc-raha-200",
+      "track": "respiratory",
+      "sources": [
+        "https://www.rahapharm.com/product/cetadin-dc-syrup-acetaminophen-chlorpheniramine-dextrometorphan-phenylephrine/",
+        "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds"
+      ],
+      "observation": "فرمول سازنده ۲۰۰ mL، به ازای ۵ mL: استامینوفن ۱۶۰، کلرفنیرامین مالئات ۱، دکسترومتورفان HBr ‏۵ و فنیل‌افرین HCl ‏۲٫۵ mg؛ تکرار استامینوفن و خواب‌آلودگی. زیر ۳۰ درجه دور از نور و رطوبت، بدون انجماد. هشدار FDA در سنین پایین مختص بافت مقررات آن است.",
+      "hold": "بروشور همان نسبت؛ حداقل سن در صفحات/مقاله سازنده یکسان نیست؛ تداخل (از جمله MAOI در صورت انطباق)، مواد کمکی، مدت مصرف و مهلت پس از بازشدن. هر ترکیب جدا بماند.",
+      "sourceTier": "iran_manufacturer_and_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:stadin-g-raha-200",
+      "track": "respiratory",
+      "sources": [
+        "https://www.rahapharm.com/product/cetadin-g-syrup-acetaminophen-guaifenesin-phenylephrine/",
+        "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds"
+      ],
+      "observation": "فرمول سازنده ۲۰۰ mL، به ازای ۵ mL: استامینوفن ۱۲۵، گایافنزین ۵۰ و فنیل‌افرین HCl ‏۲٫۵ mg؛ دکسترومتورفان فهرست نشده، خطر تکرار استامینوفن. زیر ۳۰ درجه دور از نور و رطوبت، بدون انجماد. هشدار FDA در سنین پایین مختص بافت مقررات آن است.",
+      "hold": "بروشور همان نسبت؛ حداقل سن در صفحات/مقاله سازنده یکسان نیست؛ تداخل (از جمله MAOI در صورت انطباق)، مواد کمکی، مدت مصرف و مهلت پس از بازشدن. هر ترکیب جدا بماند.",
+      "sourceTier": "iran_manufacturer_and_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:firooz-baby-lotion",
+      "track": "skin",
+      "sources": [
+        "https://firooz.com/product/لوسیون/"
+      ],
+      "observation": "لوسیون پاک‌کننده ۲۰۰ mL، پارافین، لانولین، گلیسریل استئارات، پروپیلن گلیکول، عطر، نگهدارنده و رنگ به بیان سازنده. ادعای بدون حساسیت یا درمان ادرارسوختگی ثبت نشود.",
+      "hold": "ایران؛ ترکیبات و بسته فعلی، هشدار، سن، شرایط نگهداری/مهلت پس از بازشدن هنوز نیازمند همان بسته است.",
+      "sourceTier": "iran_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:firooz-baby-moisturizing-cream",
+      "track": "skin",
+      "sources": [
+        "https://firooz.com/product/کرم-مرطوب-کننده/"
+      ],
+      "observation": "کرم صورت/بدن با دانه‌های رنگی، امولسیون روغن در آب؛ سازنده توکوفریل استات، پانتنول، گلیسرین، شی، پترولاتوم، کالاندولا، دایمتیکون، فنوکسی‌اتانول/پارابن و عطر ذکر می‌کند. ۷۵ g صرفاً فروشگاه.",
+      "hold": "ایران؛ ترکیبات و بسته فعلی، هشدار، سن، شرایط نگهداری/مهلت پس از بازشدن هنوز نیازمند همان بسته است.",
+      "sourceTier": "iran_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:firooz-baby-body-lavender-300",
+      "track": "skin",
+      "sources": [
+        "https://firooz.com/product/شامپو-بدن-حاوی-عصاره-لاوندر/"
+      ],
+      "observation": "شامپو بدن آبکشی در ۳۰۰ و ۴۵۰ mL؛ SLES، بتائین، گلیسرین، اسطوخودوس، گوار، عطر و ایزوتیازولینون‌ها. نه شامپوی مو یا روغن و نه درمان خواب/اگزما.",
+      "hold": "ایران؛ ترکیبات و بسته فعلی، هشدار، سن، شرایط نگهداری/مهلت پس از بازشدن هنوز نیازمند همان بسته است.",
+      "sourceTier": "iran_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:firooz-glycerin-soap-100",
+      "track": "skin",
+      "sources": [
+        "https://firooz.com/product/صابون-گلیسیرینه/"
+      ],
+      "observation": "صابون گلیسیرینه ۱۰۰ g و بستهٔ جداگانه ۷۵ g در منبع سازنده، درصد گلیسیرین و فرمول کامل مشخص نشده.",
+      "hold": "ایران؛ ترکیبات و بسته فعلی، هشدار، سن، شرایط نگهداری/مهلت پس از بازشدن هنوز نیازمند همان بسته است.",
+      "sourceTier": "iran_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:firooz-soap-blueberry",
+      "track": "skin",
+      "sources": [
+        "https://firooz.com/product/صابون-ویتامینه-کودک-فیروز-با-رایحه-بلو/"
+      ],
+      "observation": "صابون بچه ۷۵ g با رایحه بلوبری؛ رایحه دلیل وجود عصاره نیست. از شامپو ۳۰۰ mL و گونه آلوئه جدا.",
+      "hold": "ایران؛ ترکیبات و بسته فعلی، هشدار، سن، شرایط نگهداری/مهلت پس از بازشدن هنوز نیازمند همان بسته است.",
+      "sourceTier": "iran_manufacturer",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:eurhovital-argi-plus-200",
+      "track": "supplements_growth",
+      "sources": [
+        "https://hakimanteb.com/products/شربت-آرژیپلاس/"
+      ],
+      "observation": "۲۰۰ mL، ال-آرژینین، کلسیم، فسفر، زینک، ید، A/D/B2/K2؛ بدون ادعای بهبود قد/وزن.",
+      "hold": "جدول دقیق مقدار و واحد، نوع یا نمک ماده، ابتدا و پس از بازشدن، منع/تداخل و سن از بسته فعلی؛ از متن تبلیغی استنباط نشود.",
+      "sourceTier": "iran_manufacturer_partial_fields",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:eurhovital-omega3-plus",
+      "track": "supplements_growth",
+      "sources": [
+        "https://hakimanteb.com/products/شربت-امگا-3-پلاس-omega-3-plus/",
+        "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-plus/",
+        "https://darunet.com/product/شربت-امگا3-پلاس-یوروویتال/"
+      ],
+      "observation": "۲۰۰ mL روغن ماهی EPA/DHA و ویتامین A/D/E؛ امگا مکس نسخه جدا است. ماهی و احتمال تکرار ویتامین‌ها موضوع بازبینی. ارقام EPA و DHA در جدول آلمان و متن فروشگاه ایران جابه‌جا گزارش شده؛ عدد نهایی نیازمند برچسب ایران است.",
+      "hold": "جدول دقیق مقدار و واحد، نوع یا نمک ماده، ابتدا و پس از بازشدن، منع/تداخل و سن از بسته فعلی؛ از متن تبلیغی استنباط نشود.",
+      "sourceTier": "iran_manufacturer_partial_fields",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:eurhovital-osteo-juice",
+      "track": "supplements_growth",
+      "sources": [
+        "https://hakimanteb.com/products/شربت-استئو-جویس-osteojuice-2/"
+      ],
+      "observation": "۲۰۰ mL، پرتقال، Ca/D3/Mg/Zn؛ تداخل مواد معدنی با لووتیروکسین، بعضی آنتی‌بیوتیک‌ها و پنی‌سیلامین. عبارت عبور از ۱۱ سال نیازمند تطبیق.",
+      "hold": "جدول دقیق مقدار و واحد، نوع یا نمک ماده، ابتدا و پس از بازشدن، منع/تداخل و سن از بسته فعلی؛ از متن تبلیغی استنباط نشود.",
+      "sourceTier": "iran_manufacturer_partial_fields",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:eurho-vital-gelee-royal-plus-200",
+      "track": "supplements_growth",
+      "sources": [
+        "https://hakimanteb.com/products/ژل-رویال-پلاس-مولتی-ویتامین-gelie-royal/"
+      ],
+      "observation": "۲۰۰ mL، پرتقال، ژل رویال، عسل، زینک و A/D/E/K/C و گروه B. حساسیت عسل یا فراورده زنبور در یادداشت سازنده؛ ادعای درمان عفونت منتقل نشود.",
+      "hold": "جدول دقیق مقدار و واحد، نوع یا نمک ماده، ابتدا و پس از بازشدن، منع/تداخل و سن از بسته فعلی؛ از متن تبلیغی استنباط نشود.",
+      "sourceTier": "iran_manufacturer_partial_fields",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:eurhovital-kinder-multivitamin",
+      "track": "supplements_growth",
+      "sources": [
+        "https://hakimanteb.com/en/products/kinder-multivitaminsaft-2/",
+        "https://hakimanteb.com/products/شربت-کیندر-مولتی-ویتامین-new-kinder-multivitaminsaft/"
+      ],
+      "observation": "۲۰۰ mL پرتقال، ۱۳ ویتامین و زینک؛ سایت D ‏۱۰ µg بدون مبنای حجمی روشن می‌گوید. برچسب قدیمی و جدید، و نسخه آلمان نباید یکی فرض شوند. پاسخ وب دارنده پروانه می‌گوید چاپ K اشتباه بوده، اما این پاسخ برچسب فعلی را جایگزین نمی‌کند.",
+      "hold": "جدول دقیق مقدار و واحد، نوع یا نمک ماده، ابتدا و پس از بازشدن، منع/تداخل و سن از بسته فعلی؛ از متن تبلیغی استنباط نشود.",
+      "sourceTier": "iran_manufacturer_partial_fields",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:betamethasone-behsa-cream-15",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://pillix.ir/medicine/med-f760",
+        "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=0b386ccc-a2d4-4d18-a2d7-e46ff894c674&type=display"
+      ],
+      "observation": "بازنشر ثبت ایران: کرِم بهسا ۱۵ g، بتامتازون به صورت والرات ۰٫۱٪. هشدار منبع خارجی جذب کودک و پوشک/انسداد؛ نسخه موضعی به چشم و گوش تعمیم داده نشود.",
+      "hold": "بروشور همان پایه و بسته برای مبنای معادل یا جرم استر، سن، مدت و نگهداری. هشدار و دستور منابع خارجی مجوز ایران نیستند.",
+      "sourceTier": "iran_registry_mirror_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:betamethasone-behsa-oint-15",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://pillix.ir/medicine/med-yy4s",
+        "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=0b386ccc-a2d4-4d18-a2d7-e46ff894c674&type=display"
+      ],
+      "observation": "بازنشر ثبت ایران: پماد بهسا ۱۵ g، بتامتازون به صورت والرات ۰٫۱٪؛ با لوسیون ۲۰ mL و کرم مجزا. هشدار منبع خارجی جذب کودک و پوشک/انسداد؛ نسخه موضعی به چشم و گوش تعمیم داده نشود.",
+      "hold": "بروشور همان پایه و بسته برای مبنای معادل یا جرم استر، سن، مدت و نگهداری. هشدار و دستور منابع خارجی مجوز ایران نیستند.",
+      "sourceTier": "iran_registry_mirror_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:betazone-caspian-oint-15",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://pillix.ir/medicine/med-6b6o",
+        "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=0b386ccc-a2d4-4d18-a2d7-e46ff894c674&type=display"
+      ],
+      "observation": "بازنشر ثبت ایران: بتازون کاسپین تأمین ۱۵ g پماد موضعی والرات ۰٫۱٪، نه فراورده بی‌نام و نه تزریقی LA. هشدار منبع خارجی جذب کودک و پوشک/انسداد؛ نسخه موضعی به چشم و گوش تعمیم داده نشود.",
+      "hold": "بروشور همان پایه و بسته برای مبنای معادل یا جرم استر، سن، مدت و نگهداری. هشدار و دستور منابع خارجی مجوز ایران نیستند.",
+      "sourceTier": "iran_registry_mirror_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:clotrimazole-betamethasone-caspian-15",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://pillix.ir/medicine/med-iikw",
+        "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=313dde2e-fb82-4786-988b-565d3e003c37&type=display"
+      ],
+      "observation": "بازنشر ایران کرم ۱۵ g کلوتریمازول ۱٪ و بتامتازون به صورت دی‌پروپیونات ۰٫۰۵٪؛ برچسب ایالات متحده منع استفاده در درماتیت پوشک و محدودیت کودک با خطر سرکوب آدرنال را مطرح می‌کند.",
+      "hold": "بروشور ایران برای معادل یا نمک، سن، مدت، کاربرد و نگهداری؛ از ادعای فروشگاه بدون محدودیت سنی یا دستور کلوتریمازول تنها استفاده نشود.",
+      "sourceTier": "iran_registry_mirror_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:exidel-aburaihan-cream-30",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://pillix.ir/medicine/med-5tq6",
+        "https://www.medicines.org.uk/emc/medicine/25482/spc",
+        "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=6f94f6e7-3218-4271-86b5-2265b68d920d"
+      ],
+      "observation": "بازنشر ثبت کرم اگزیدل پیمکرولیموس ۱٪ ۳۰ g؛ هشدارهای کاربرد روی عفونت و تماس UV؛ منابع آمریکا و بریتانیا در سن متفاوت‌اند، هیچ‌کدام برچسب ایران نیست.",
+      "hold": "بروشور ایرانی ۳۰ g، سن، مدت، هشدار و نگهداری؛ اختلاف سن حدس زده نشود.",
+      "sourceTier": "iran_registry_mirror_foreign_age_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:montex-aburaihan-5-chew",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://pillix.ir/medicine/med-ht03",
+        "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug"
+      ],
+      "observation": "مونتکس ۵ mg جویدنی مونته‌لوکاست سدیم در بازنشر ثبت، نه ۱۰ mg معمولی یا داروی حمله. FDA هشدار عوارض جدی عصبی‌روانی دارد.",
+      "hold": "بروشور دقیق برای سن، مواد مانند آسپارتام/PKU، نگهداری و دستور؛ هشدار خارجی جدا از مجوز محلی.",
+      "sourceTier": "iran_registry_mirror_foreign_regulatory_safety",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:salbudic-caspian-120",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://pillix.ir/medicine/med-gxg4"
+      ],
+      "observation": "سالبودیک کاسپین شربت ۱۲۰ mL، سالبوتامول به صورت سولفات ۲ mg/5 mL در بازنشر ثبت. در صفحه عمومی بخش مربوط به اسپری/شست‌وشوی دهان برای این شربت معتبر نیست.",
+      "hold": "بروشور برای مبنا، ابزار و نگهداری/مهلت، اثرات ناخواسته و دوز/سن.",
+      "sourceTier": "iran_registry_mirror_form_specific",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:budecort-koushan-neb-05",
+      "track": "respiratory",
+      "sources": [
+        "https://pillix.ir/medicine/med-49jj",
+        "https://npra.gov.my/easyarticles/images/users/1153/DCA/New%20Product%20Approved/2025/Senarai-produk-yang-diluluskan-dalam-PBKD411-7-Ogos-2025-website.pdf#page=81",
+        "https://pi-pil-repository.sahpra.org.za/wp-content/uploads/2025/05/Final_PIL_Budesonide-respules-cipla.pdf.pdf"
+      ],
+      "observation": "بازنشر ثبت کوشان: بودزوناید ۰٫۵ mg در ۱ mL و آمپول ۲ mL، نه ۰٫۵ mg در ۲ mL. ثبت مالزی دو قوت خارجی را مستقل می‌داند؛ پنجره نگهداری برچسب خارجی قابل انتقال نیست.",
+      "hold": "بسته ایران، دستگاه و شیوه آماده‌سازی، ظرف بازشده، فویل، نگهداری و صلاحیت بالینی؛ با برند یا قوت دیگر جایگزین خودکار نشود.",
+      "sourceTier": "iran_registry_mirror_foreign_strength_separation",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:dr-browns-options-plus-narrow-120",
+      "track": "oral_devices",
+      "sources": [
+        "https://drbrownsbaby.com/products/dr-browns-natural-flow-anti-colic-options-baby-bottle-4oz-120ml",
+        "https://cdn.shopify.com/s/files/1/0831/9071/0549/files/BFW001_F6_Universal_Bottle_WEB_ADA.pdf?v=1772126718"
+      ],
+      "observation": "شیشهٔ باریک Options+ ‎۱۲۰ mL خارجی SB41005: بازکردن قطعات پس از هر مصرف، جوشاندن جداگانه پس از شست‌وشوی اول، استفاده نکردن از برس سیمی روی سرشیشه، حداکثر خط پرشدن و بیش‌ازحد سفت نکردن، مجرا برای همین سری قابل حذف. تعویض دوره‌ای سرشیشه و دورریختن فوری در آسیب. استریل ظرف خالی با گرم‌کردن شیشه پر تفاوت دارد.",
+      "hold": "بروشور همان بسته بازار ایران احراز نشده؛ همسان‌سازی با شیشه‌های دیگر یا انتساب بالینی انجام نشود.",
+      "sourceTier": "exact_foreign_manufacturer_device_ifu_upgrade",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:nan-optipro-1",
+      "track": "nutrition",
+      "sources": [
+        "https://rx1.ir/wp-content/uploads/2022/04/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9.jpg",
+        "https://www.nestle.ir/fa/brands/optipro"
+      ],
+      "observation": "نمای فارسی مرحله ۱، ۴۰۰ g، از بدو تولد در متن بسته، آهن، نشان HMO و DHA-ARA و Bifidus BL.",
+      "hold": "پنل فعلی برای مقدار HMO و گونه، آلرژن، نسبت همراه پیمانه، دما/ماندگاری و بازبینی؛ عبارت سنی به معنی پیشنهاد خودکار نیست.",
+      "sourceTier": "observed_iran_carton_stage_separation",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:nan-optipro-2",
+      "track": "nutrition",
+      "sources": [
+        "https://genesabz.com/storage/uploads/all/2022/08/DSC0054-min-1.webp",
+        "https://www.nestle.ir/fa/brands/optipro"
+      ],
+      "observation": "نمای فارسی مرحله ۲، ۴۰۰ g، پیگیری از ماه ششم روی بسته؛ آهن، HMO، DHA و Bifidus BL. متن فروشنده به اشتباه گروه/فرمول ۰ تا ۶ ماه را از مرحله ۱ آورده.",
+      "hold": "پنل فعلی برای مقدار HMO و گونه، آلرژن، نسبت همراه پیمانه، دما/ماندگاری و بازبینی؛ عبارت سنی به معنی پیشنهاد خودکار نیست.",
+      "sourceTier": "observed_iran_carton_stage_separation",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:nan-optipro-3",
+      "track": "nutrition",
+      "sources": [
+        "https://genesabz.com/storage/uploads/all/2022/08/DSC0126-min.webp",
+        "https://www.nestle.ir/fa/brands/optipro"
+      ],
+      "observation": "نمای فارسی مرحله ۳، ۴۰۰ g، یک‌سال‌به‌بالا، HMO/DHA/Bifidus BL؛ منبع رسمی همان رده Optipro 3. با NAN Kid سه‌سال‌به‌بالا یکی نیست.",
+      "hold": "پنل فعلی برای مقدار HMO و گونه، آلرژن، نسبت همراه پیمانه، دما/ماندگاری و بازبینی؛ عبارت سنی به معنی پیشنهاد خودکار نیست.",
+      "sourceTier": "observed_iran_carton_stage_separation",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:supramil-3-400",
+      "track": "nutrition",
+      "sources": [
+        "https://asamdaroo.com/product/fasska-supramil-3-milk-powder-400g/"
+      ],
+      "observation": "فهرست ثانویه ۴۰۰ g و بالای یک سال؛ در همان صفحه ادعای بدون ساکارز در تضاد با وجود ساکارز در فهرست ترکیبات است.",
+      "hold": "پنل همان قوطی برای هر دو ادعا، وزن و ترکیب، شرایط آماده‌سازی و نگهداری؛ از سوپرامیل ۱/۲ چیزی منتقل نشود.",
+      "sourceTier": "secondary_source_internal_formula_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:afirocin-oint-15",
+      "track": "pediatric_medicines",
+      "sources": [
+        "https://iranavandfarpharma.com/wp-content/uploads/file/Afirocin.pdf",
+        "https://iranavandfarpharma.com/wp-content/uploads/2021/05/Afirocin-2-Mupirocin.png",
+        "https://iranavandfarpharma.com/product/پماد-موضعی-آفی-روسین-2-درصد/"
+      ],
+      "observation": "تصویر و راهنمای سازنده: پماد موپیروسین ۲ g در ۱۰۰ g، تیوب ۱۵ g، زیر ۳۰°C، بدون یخ‌زدگی، درب بسته، خارجی نه داخل بینی. هشدار PEG روی زخم باز وسیع/سوختگی و خطر کلیوی؛ پرهیز از چشم. وب اشتباهاً کرم نوشته و دفعات متفاوت با PDF اعلام کرده است.",
+      "hold": "بروشور همان جعبه برای دفعات، مدت/سن و مصرف بعد از بازشدن؛ هیچ عدد مصرفی از منابع متعارض فعال نشود.",
+      "sourceTier": "iran_manufacturer_tube_and_doc_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:eurhovital-omega3-max-200",
+      "track": "supplements_growth",
+      "sources": [
+        "https://hakimanteb.com/en/products/omega-3-max-2/",
+        "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-max/"
+      ],
+      "observation": "۲۰۰ mL، مخلوط برابر روغن ماهی و کبد ماهی. منبع ایرانی مقادیر مجموع ۲۸۸۰، EPA ‏۱۲۴۰، DHA ‏۱۰۹۰ mg با مبنای نوبت تبلیغی؛ صفحه آلمان ۱۰ mL را روشن می‌کند. هر دو منبع در نوع مخاطب هم‌ارز نیستند.",
+      "hold": "پنل ایران برای مبنا و A/D/E، روغن‌ها، سن، هشدار و نگهداری؛ ادعای اطفال از فروشگاه پذیرفته نشود.",
+      "sourceTier": "iran_manufacturer_with_foreign_denominator_comparator",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:eurhovital-kids-fizz-cola-20",
+      "track": "supplements_growth",
+      "sources": [
+        "https://hakimanteb.com/en/products/kids-fizz/",
+        "https://www.eurho-vital.com/produkte/eurho-vital-kids-fizz/",
+        "https://mosbatesabz.com/product/eurhovital-kids-fizz-effervescent-tabs/"
+      ],
+      "observation": "طعم کولا، B و زینک و لیزین؛ سازنده آهن هم می‌آورد ولی در فهرست فروشگاه ایرانی نیست. جعبه ۲۰ قرصی آلمان عدد آهن را دارد ولی مجوز انتقال آن نیست.",
+      "hold": "پشت بسته ایران برای آهن و مقادیر، شیوه حل کردن، سن و نگهداری.",
+      "sourceTier": "iran_manufacturer_local_market_iron_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:eurhovital-zinc-plus",
+      "track": "supplements_growth",
+      "sources": [
+        "https://hakimanteb.com/en/products/zinc-plus-juice/",
+        "https://www.eurho-vital.com/produkte/eurho-vital-zink-plus-juice/"
+      ],
+      "observation": "در جدول انگلیسی عرضه‌کننده ایران هم ۱ mL عنوان شده، هم ردیف مبهم ۵ mL برای زینک؛ در آلمان جدول ۵ mg زینک/۵ mL و C ۴۰ mg، نه مبنای تأیید محلی. جدا از قرص.",
+      "hold": "اصل پنل ایران برای واحد زینک، نگهداری پس از بازشدن، طول مصرف و هشدار؛ عدد منطقه‌ای وارد نشود.",
+      "sourceTier": "iran_manufacturer_bad_denominator",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:fteco-nasal-aspirator",
+      "track": "oral_devices",
+      "sources": [
+        "https://www.fanteb.ir/",
+        "https://www.fanteb.ir/ProductListing.aspx?catId=3656",
+        "https://www.fanteb.ir/UserImages/image/Slider/_MG_0781-copy%281%29.png",
+        "https://mm7kala.ir/img/p/45/1486045.webp"
+      ],
+      "observation": "سازنده دو دسته مخاط‌کش و پوآر را جدا نشان می‌دهد؛ عکس یک مدل صورتی بلند با نوک زاویه‌دار با مدل بازار موسوم به ۱۲۰۰ (گرد نارنجی با نوک مستقیم) متفاوت است.",
+      "hold": "هیچ عکس/IFU عمومی به مدل ۱۲۰۰ نسبت داده نشود؛ جعبه/مدل و دستور تمیزکردن، سن و جنس لازم‌اند.",
+      "sourceTier": "iran_manufacturer_device_model_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:fteco-pediatric-spacer",
+      "track": "oral_devices",
+      "sources": [
+        "https://www.fanteb.ir/ProductListing.aspx?catId=3664",
+        "https://mosbatesabz.com/product/f-t-e-co-pediatric-damyar-with-pediatric-mask/",
+        "https://mer30daru.com/product/98011/fteco-aerosol-spacer-device/"
+      ],
+      "observation": "دسته‌بندی رسمی دم‌یار وجود دارد اما IFU مدل اطفال مشاهده نشد. دو متن داروخانه در شمار نفس‌ها، زمان، تناوب شست‌وشو، سن ماسک و آماده‌سازی با هم یکسان نیستند؛ راهنمای دم‌یار بزرگسال برای کودکان پذیرفته نشود.",
+      "hold": "IFU دقیق مدل و تطبیق با اسپری، سن/ماسک، نظافت و روش؛ هیچ زمان یا دستور بدون مرجع فعال نشود.",
+      "sourceTier": "maker_category_secondary_ifu_conflict",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    }
+  ]
+}
