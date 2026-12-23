@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, BookOpen } from 'lucide-react';
+import { articleSeo } from '../domain/articleSeo.ts';
 import { getArticleBySlug } from '../data/contentRepository.ts';
 import type { Article } from '../domain/models.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
@@ -39,6 +40,32 @@ function resolveNextStepRoute(routeKey?: string): AppRoute | null {
 export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
   const { navigate, bookmarkedSlugs, toggleBookmark } = useMano();
   const article = getArticleBySlug(slug);
+
+  React.useEffect(() => {
+    if (!article) return;
+    const metadata = articleSeo(article);
+    const previousTitle = document.title;
+    document.title = metadata.title;
+    const restore: Array<() => void> = [];
+    for (const [name, value] of [['description', metadata.description], ['robots', metadata.robots]] as const) {
+      if (value === null) continue;
+      const existing = document.head.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
+      const element = existing ?? document.createElement('meta');
+      const previous = element.getAttribute('content');
+      element.name = name;
+      element.content = value;
+      if (!existing) document.head.appendChild(element);
+      restore.push(() => {
+        if (!existing) element.remove();
+        else if (previous === null) element.removeAttribute('content');
+        else element.content = previous;
+      });
+    }
+    return () => {
+      document.title = previousTitle;
+      restore.forEach(reset => reset());
+    };
+  }, [article]);
 
   if (!article) {
     return (

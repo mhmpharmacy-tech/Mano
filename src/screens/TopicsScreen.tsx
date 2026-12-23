@@ -69,6 +69,7 @@ export const TopicsScreen: React.FC = () => {
         </aside>
       )}
       <div className="mano-sheet-section space-y-2"><MagazineGuide /></div>
+      <div className="mano-sheet-section"><a className="text-sm font-bold underline" href="/magazine/">فهرست وب مجله والدین</a></div>
 
       <div className="mano-sheet-section mano-sheet-band-warm flex flex-wrap items-center justify-between gap-3">
         <div role="group" aria-label="دسته‌بندی مطالب" className="flex w-full gap-2 overflow-x-auto px-1 py-2">
