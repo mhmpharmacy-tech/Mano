@@ -2220,6 +2220,14 @@
       "status": "parallel_draft_evidence_verified_not_complete",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/f282887f5a48d4ae30c82c211c1f58eb2a7f4c7c/docs/review/clinical-product-completion/20261223-active-key-completion-manifest.json",
       "note": "Batch 21: 34 newly tracked plus 3 improved; 84 of baseline 479 advanced, 395 untracked remain (234 tracked overall; 0 certified). No runtime changes, merge or deployment."
+    },
+    {
+      "id": "catalog-seven-track-batch-22-20261223",
+      "type": "system-check",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "status": "parallel_draft_evidence_verified_not_complete",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/501173d0d6c29f02f6f4bd4e9c8eb7a0c95a204f/docs/review/clinical-product-completion/20261223-active-key-completion-manifest.json",
+      "note": "52 dossiers: 47 untracked moved to review evidence, 2 prior-only gained attached evidence, 3 updated. 131 of original 479 advanced; 348 remain untracked. 283 tracked total, 80 prior-only, no final certification or deployment. Acetagrophen arithmetic explicitly held."
     }
   ]
 }
