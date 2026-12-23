@@ -1,6 +1,7 @@
 import type { Article } from '../domain/models.ts';
 
-// Editorial drafts. Clinical review is required before changing reviewStatus.
+// Editorial drafts, excluded from the public bundle. After clinical sign-off,
+// move the approved article to ARTICLES_CATALOG and remove it from this file.
 const ages = ['NEWBORN', 'INFANT_3_12M', 'TODDLER_1_3Y', 'PRESCHOOL_3_6Y', 'SCHOOL_6_12Y'] as const;
 
 export const PARENT_HEALTH_ARTICLES: Article[] = [
