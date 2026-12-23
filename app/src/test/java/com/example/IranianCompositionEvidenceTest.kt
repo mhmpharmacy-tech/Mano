@@ -57,8 +57,21 @@ class IranianCompositionEvidenceTest {
     assertEquals("0.7–0.9 mg تیمول / 5 mL", tussiyan.reportedStrength)
 
     val peliomPlus = requireNotNull(parsed["family:peliom-plus-behshad-120"])
-    assertTrue(peliomPlus.ingredients.any { it.contains("90 mg / 5 mL") })
-    assertTrue(peliomPlus.ingredients.any { it.contains("35 mg / 5 mL") })
+    assertEquals("120 mL", peliomPlus.pack)
+    assertNull(peliomPlus.reportedStrength)
+    assertTrue(peliomPlus.ingredients.none { it.any(Char::isDigit) })
+
+    val osteocare = requireNotNull(parsed["base:vitabiotics-osteocare"])
+    assertTrue(osteocare.ingredients.contains("کلسیم — 500 mg / 10 mL"))
+    assertTrue(osteocare.ingredients.none { "300 mg" in it })
+
+    val kid3Fort = requireNotNull(parsed["family:bsk-kid3-fort-15"])
+    assertNull(kid3Fort.reportedStrength)
+    assertTrue(kid3Fort.ingredients.none { "IU" in it || "/mL" in it })
+
+    val feroglobinPlus = requireNotNull(parsed["family:vitabiotics-feroglobin-plus-liquid-200"])
+    assertNull(feroglobinPlus.reportedStrength)
+    assertTrue(feroglobinPlus.ingredients.none { it.any(Char::isDigit) })
 
     val thymex = requireNotNull(parsed["family:thymex-irandarouk"])
     assertEquals("1.1 mg تیمول / 5 mL", thymex.reportedStrength)
