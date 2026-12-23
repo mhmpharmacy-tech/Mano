@@ -19,9 +19,9 @@
   "definition": "Counts are catalog keys covered in specifically referenced review documents, not public pages, clinical approvals, or completed products. Not certified means not proved here; it does not invalidate prior human reviews. Keep exact keys and exclusions; verify applicable composition and quantity/denominator, product volume, licensed dose/eligibility where relevant, warnings/contraindications, use/preparation, storage, plus exact-pack verification and scope-appropriate human clinical validation before completion.",
   "counts": {
     "keys": 711,
-    "reviewEvidence": 136,
-    "priorEvidenceOnly": 86,
-    "untrackedByThisManifest": 489,
+    "reviewEvidence": 149,
+    "priorEvidenceOnly": 83,
+    "untrackedByThisManifest": 479,
     "provedComplete": 0
   },
   "coughCounts": {
@@ -446,9 +446,14 @@
       "key": "base:irox-baby-body-lotion",
       "group": "skin_care",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-18.json",
+        "commit": "55946a54259e4a81e1afc8fb69b6a02016b0b6ee",
+        "status": "blocked",
+        "hold": "INCI، مقدار، سن، دستور/هشدار و نگهداری/مهلت بازشدن."
+      }
     },
     {
       "key": "base:irox-nappy-cream-10",
@@ -480,9 +485,14 @@
       "key": "base:irox-sweet-sleep-hair-body",
       "group": "skin_care",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-18.json",
+        "commit": "55946a54259e4a81e1afc8fb69b6a02016b0b6ee",
+        "status": "blocked",
+        "hold": "INCI، مقدار، سن، دستور/هشدار و نگهداری/مهلت بازشدن."
+      }
     },
     {
       "key": "base:irox-sweet-sleep-shampoo",
@@ -1352,8 +1362,14 @@
       "group": "cough",
       "registry": "unified",
       "evidenceStatus": "attached_to_review",
-      "completionStatus": "not_certified",
-      "latestEvidence": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json"
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-18.json",
+        "commit": "55946a54259e4a81e1afc8fb69b6a02016b0b6ee",
+        "status": "blocked",
+        "hold": "بسته جاری/IRC، مبنای D، ترکیبات، غلظت، حجم، نگهداری و کاربرد؛ از نسخه هند یا ادعای درمان آسم/سرفه استفاده نشود."
+      },
+      "previousEvidence": "docs/review/clinical-product-completion/20261223-priority-conflict-batch-11.json"
     },
     {
       "key": "family:astalin-rayan-neb-2p5",
@@ -1626,17 +1642,27 @@
       "key": "family:bsk-dear-bear-d3-60",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-18.json",
+        "commit": "55946a54259e4a81e1afc8fb69b6a02016b0b6ee",
+        "status": "blocked",
+        "hold": "مبنای هر پاستیل، سن و ایمنی جویدن، نگهداری بعد از بازکردن و تأیید داروساز."
+      }
     },
     {
       "key": "family:bsk-dear-bear-multi-60",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-18.json",
+        "commit": "55946a54259e4a81e1afc8fb69b6a02016b0b6ee",
+        "status": "blocked",
+        "hold": "پنل برای مقدار هر پاستیل، سن امن جویدن، هشدار و مهلت پس از بازکردن. ادعای بازاری «همه سنین» معتبر نیست."
+      }
     },
     {
       "key": "family:bsk-kid3-15",
@@ -1794,9 +1820,14 @@
       "key": "family:cerelac-almond-puree",
       "group": "food",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-18.json",
+        "commit": "55946a54259e4a81e1afc8fb69b6a02016b0b6ee",
+        "status": "blocked",
+        "hold": "وزن دقیق، ترکیب و آلرژن، تهیه و نگهداری از همان پنل."
+      }
     },
     {
       "key": "family:cerelac-multigrain-fruit",
@@ -1844,9 +1875,14 @@
       "key": "family:cerelac-wheat-banana-milk",
       "group": "food",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-18.json",
+        "commit": "55946a54259e4a81e1afc8fb69b6a02016b0b6ee",
+        "status": "blocked",
+        "hold": "وزن، جدول و آلرژن/آلودگی متقاطع، تهیه و نگهداری از پنل جاری."
+      }
     },
     {
       "key": "family:cerelac-wheat-date-milk",
@@ -4738,9 +4774,14 @@
       "key": "pack:ahura-nini-syrup-120",
       "group": "colic_support",
       "registry": "owner_package",
-      "evidenceStatus": "prior_evidence_only",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-18.json",
+        "commit": "55946a54259e4a81e1afc8fb69b6a02016b0b6ee",
+        "status": "blocked",
+        "hold": "بروشور برای مبنای کارون، ترکیب، سن/دوز، احتیاط و نگهداری پیش و پس از بازکردن. ادعای فروشگاه به دستور خانواده منتقل نشود."
+      }
     },
     {
       "key": "pack:alhavi-trid3-120-white-cap",
@@ -4842,9 +4883,14 @@
       "key": "pack:artiman-sega-nose-syrup-200",
       "group": "colic_support",
       "registry": "owner_package",
-      "evidenceStatus": "prior_evidence_only",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-18.json",
+        "commit": "55946a54259e4a81e1afc8fb69b6a02016b0b6ee",
+        "status": "blocked",
+        "hold": "برچسب دقیق برای مقدار روغن/عصاره و مبنا، سن و خطر نوزادی، هشدار، مصرف و نگهداری؛ ادعای رفلاکس یا تبدیل قاشق خانگی نشود."
+      }
     },
     {
       "key": "pack:artiman-zingaman-120",
@@ -5185,9 +5231,14 @@
       "key": "pack:children-advalgin-abidi-120",
       "group": "medicine",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-18.json",
+        "commit": "55946a54259e4a81e1afc8fb69b6a02016b0b6ee",
+        "status": "blocked",
+        "hold": "بروشور دقیق برای ساخت/دارنده مجوز، مواد کمکی، سن/دوز، احتیاط، مصرف و نگهداری."
+      }
     },
     {
       "key": "pack:cinere-baby-moisturizer-75",
@@ -5808,9 +5859,14 @@
       "key": "pack:meyer-colicaid-30",
       "group": "colic_support",
       "registry": "owner_package",
-      "evidenceStatus": "prior_evidence_only",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-18.json",
+        "commit": "55946a54259e4a81e1afc8fb69b6a02016b0b6ee",
+        "status": "blocked",
+        "hold": "هویت، مجوز یا بسته ایران تأیید نیست؛ سن، دوز، شمار قطره و شرایط نگهداری به ایران یا کولیتیک، کولیف یا کولیکز تعمیم نشود."
+      }
     },
     {
       "key": "pack:minoo-gripe-mixture-120",
@@ -5829,17 +5885,27 @@
       "key": "pack:misswake-kids-snowman-50",
       "group": "oral_care",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-18.json",
+        "commit": "55946a54259e4a81e1afc8fb69b6a02016b0b6ee",
+        "status": "blocked",
+        "hold": "تصویر دقیق بسته جاری، غلظت و نوع فلوراید، آلرژن، سن و دستور/هشدار/نگهداری؛ از لابوبو یا کیتی منتقل نشود."
+      }
     },
     {
       "key": "pack:misswake-labubu-mouthwash-blue",
       "group": "oral_care",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-18.json",
+        "commit": "55946a54259e4a81e1afc8fb69b6a02016b0b6ee",
+        "status": "blocked",
+        "hold": "حجم/وزن، ppm و نمک فلوراید، الکل، سن و توانایی تف کردن، مصرف و هشدار/نگهداری از پنل."
+      }
     },
     {
       "key": "pack:misswake-labubu-mouthwash-pink",
@@ -6007,9 +6073,14 @@
       "key": "pack:pepsomid-omid-50",
       "group": "medicine",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-18.json",
+        "commit": "55946a54259e4a81e1afc8fb69b6a02016b0b6ee",
+        "status": "blocked",
+        "hold": "مقدار آب، روش تهیه، دما و مهلت نگهداری، سن و دوز، منع/احتیاط و بررسی داروساز."
+      }
     },
     {
       "key": "pack:prodentine-kids-icecream-70",
@@ -6303,18 +6374,18 @@
     }
   ],
   "latestIntake": {
-    "batch": 17,
-    "records": 19,
-    "newToTrackedEvidence": 16,
+    "batch": 18,
+    "records": 14,
+    "newToTrackedEvidence": 13,
     "tracks": {
-      "colic_ors": 2,
-      "skin": 3,
-      "nutrition": 3,
-      "medicines": 3,
-      "oral_devices": 2,
-      "respiratory": 3,
-      "supplements_growth": 3
+      "colic_ors": 3,
+      "nutrition": 2,
+      "supplements_growth": 2,
+      "skin": 2,
+      "respiratory": 1,
+      "medicines": 2,
+      "oral_devices": 2
     },
-    "commit": "7d9eb0df7c7415042ceff22f649d8828452ce8a5"
+    "commit": "55946a54259e4a81e1afc8fb69b6a02016b0b6ee"
   }
 }
