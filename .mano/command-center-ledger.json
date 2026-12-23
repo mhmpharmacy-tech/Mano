@@ -2058,6 +2058,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/01a39297bf555a9a057e8fc9011388a1b81d9609"
       ],
       "note": "Three cough-carton references and two antibiotic identity leads recorded. Avipect 120 observed carton lists thyme and Althaea; no dose, preparation, storage, or label approval promoted. Kept separate from exact head of #1055."
+    },
+    {
+      "id": "mano-avipect-label-a0b7d0e",
+      "type": "system-check",
+      "observed_main": "bb328189c307127c2131fd874b8b975940a7dad5",
+      "catalog_id": "family:dineh-avipact-120",
+      "status": "carton_fields_transcribed_leaflet_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/a0b7d0e656f5dcb8fd9e681f310a8be04f591090"
+      ],
+      "note": "Bilingual Iranian carton transcription recorded. Quantified thyme extract and phenol basis; Althaea is unquantified under other ingredients. Pediatric printed direction lacks minimum age, post-opening time not shown. Not clinical approval or runtime."
     }
   ]
 }
