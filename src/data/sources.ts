@@ -396,4 +396,31 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "categoryFa": "سلامت کودک",
     "summaryFa": "مرجع پیش‌نویس تحریریه"
   },
+  {
+    "id": "cdc_gastroenteritis",
+    "titleFa": "آبرسانی خوراکی در گاستروانتریت کودک",
+    "organization": "CDC",
+    "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5216a1.htm",
+    "year": "۲۰۰۳؛ بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "راهنمای بالینی آبرسانی و تغذیه"
+  },
+  {
+    "id": "uptodate_pediatric_epistaxis",
+    "titleFa": "ارزیابی خون‌دماغ کودکان",
+    "organization": "UpToDate",
+    "url": "https://www.uptodate.com/contents/evaluation-of-epistaxis-in-children",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "خلاصه عمومی؛ متن کامل نیازمند دسترسی است"
+  },
+  {
+    "id": "uptodate_pediatric_vomiting",
+    "titleFa": "رویکرد به تهوع و استفراغ کودک",
+    "organization": "UpToDate",
+    "url": "https://www.uptodate.com/contents/approach-to-the-infant-or-child-with-nausea-and-vomiting",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "خلاصه عمومی؛ متن کامل نیازمند دسترسی است"
+  },
 ];
