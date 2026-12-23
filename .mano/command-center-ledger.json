@@ -2004,6 +2004,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1055"
       ],
       "note": "Reuteflor 10 and 28 sachet evidence separated; matching-pack storage remains unresolved. Irofix syrup composition basis aligned to manufacturer per 5 mL. No clinical approval, merge, or deployment."
+    },
+    {
+      "id": "mano-1055-f6e35f4-atlas-reuteflor-arta",
+      "type": "system-check",
+      "observed_main": "bb328189c307127c2131fd874b8b975940a7dad5",
+      "status": "draft_atlas_copy_updated_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/f6e35f4f0670b29d7eda998e732ab8a37687abed",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1055"
+      ],
+      "note": "Reuteflor 10 catalog identity and public education copy now separate 28-sachet storage and link manufacturer; Arta Baby FAQ no longer assumes BB-12. Focused regression added, three blobs read back; no clinical approval or deployment."
     }
   ]
 }
