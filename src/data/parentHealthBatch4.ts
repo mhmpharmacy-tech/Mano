@@ -166,7 +166,7 @@ export const PARENT_HEALTH_BATCH_4: Article[] = [
       "استفراغ سبز یا خونی، درد شدید شکم، بی‌حالی غیرعادی یا نشانه‌های کم‌آبی شدید نیازمند ارزیابی فوری است."
     ],
     "relatedSlugs": [
-      "child-diarrhea-ors",
+      "constipation-in-children",
       "when-to-see-doctor"
     ],
     "sourceIds": [
