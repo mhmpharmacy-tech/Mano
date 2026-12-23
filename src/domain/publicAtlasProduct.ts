@@ -48,6 +48,7 @@ const products = new Map((catalog.items as AtlasProduct[]).filter(p=>(!excluded.
   p.key,
   p.key === NAN_LF_KEY ? {...p, name: atlasVisibleProductName(p.key,p.name)}
     : publicStrengthHolds.has(p.key) && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, strength: null}}
+    : p.key === 'family:arta-baby-synbiotic-30' && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, active: 'سین‌بیوتیک؛ سویه‌های بسته نیازمند تطبیق'}}
     : p,
 ]));
 const photos = new Map<string, Entry>();
