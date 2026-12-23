@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "scope": "owner_package_visual_only",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "entries": [
+    {
+      "key": "pack:owner-dec23-fisher-kinder-calci-juice-200",
+      "catalogKey": null,
+      "name": "شربت کلسی جویس فیشر کیندر ۲۰۰ میلی‌لیتر",
+      "nameEn": "Fisher Kinder Calci Juice",
+      "company": "Fisher Kinder",
+      "group": "supplement",
+      "identity": {
+        "form": "شربت خوراکی",
+        "pack": "200 mL",
+        "strength": null
+      },
+      "sourceOriginal": "docs/review/source-originals/20261223-owner-6755/IMG_6755.jpeg",
+      "sourceSha256": "6e23716da33c4203fa3d813e33f88c16eaeea3c1961121bbf6f54cf77e2e251d",
+      "sha256": "b3020760135c18bb098e1d1f17b714a2b11578d4bef395f3f784d939524d072d",
+      "path": "/assets/images/regional-pack-references/b3020760135c18bb098e1d1f17b714a2b11578d4bef395f3f784d939524d072d.webp",
+      "origin": "owner_supplied_package_visual",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "watermarkOnLabel": false,
+      "limitation": "برای شناسایی ظاهری؛ متن برچسب و تطابق بازار ایران مستقلاً تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-dec23-b-komplex-juice-200",
+      "catalogKey": null,
+      "name": "شربت ب کمپلکس جویس یوروویتال ۲۰۰ میلی‌لیتر",
+      "nameEn": "EuRho Vital B-Komplex Juice",
+      "company": "یوروویتال",
+      "group": "supplement",
+      "identity": {
+        "form": "شربت خوراکی",
+        "pack": "200 mL",
+        "strength": null
+      },
+      "sourceOriginal": "docs/review/source-originals/20261223-owner-6755/IMG_6748.png",
+      "sourceSha256": "224bcb03e6779b847def6746b9408e69706d6cd44c88ce4789020aa7a95118bc",
+      "sha256": "f3fbaf41ff7d647331b943fc70c4f6898ec1f239f35315d1e7653a8330692684",
+      "path": "/assets/images/regional-pack-references/f3fbaf41ff7d647331b943fc70c4f6898ec1f239f35315d1e7653a8330692684.webp",
+      "origin": "owner_supplied_package_visual",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "watermarkOnLabel": false,
+      "limitation": "برای شناسایی ظاهری؛ متن برچسب و تطابق بازار ایران مستقلاً تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-dec23-gelee-royal-kids-200",
+      "catalogKey": null,
+      "name": "شربت ژله رویال پلاس مولتی‌ویتامین کیدز یوروویتال ۲۰۰ میلی‌لیتر",
+      "nameEn": "EuRho Vital Gelée Royal plus Multivitamin Kids",
+      "company": "یوروویتال",
+      "group": "supplement",
+      "identity": {
+        "form": "شربت خوراکی",
+        "pack": "200 mL",
+        "strength": null
+      },
+      "sourceOriginal": "docs/review/source-originals/20261223-owner-6755/IMG_6749.jpeg",
+      "sourceSha256": "ccc594f44e0c1ab0c6f15b298a7d155ca1074fee27dec06a8903f694066dbd2a",
+      "sha256": "80804635a7ea93da562b546d42e5ed6c05af4ae7dbca9adc27dbdb57f256f09f",
+      "path": "/assets/images/regional-pack-references/80804635a7ea93da562b546d42e5ed6c05af4ae7dbca9adc27dbdb57f256f09f.webp",
+      "origin": "owner_supplied_package_visual",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "watermarkOnLabel": false,
+      "limitation": "برای شناسایی ظاهری؛ متن برچسب و تطابق بازار ایران مستقلاً تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-dec23-simethicone-amin-30",
+      "catalogKey": "family:simethicone-amin",
+      "name": "قطره دایمتیکون امین",
+      "nameEn": "Simethicone Amin",
+      "company": "داروسازی امین",
+      "group": "medicine",
+      "identity": {
+        "form": "سوسپانسیون قطره خوراکی",
+        "pack": "30 mL",
+        "strength": "40 mg/mL"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261223-owner-6755/IMG_6750.jpeg",
+      "sourceSha256": "83bab8408afc760c13d3d12dcc15ae522ec09d3c3faa0c00fe2face6b37de54a",
+      "sha256": "cd7dad47259192dce63e04f49ec8361a806c25932cf57f923a04abf4b9b42f02",
+      "path": "/assets/images/regional-pack-references/cd7dad47259192dce63e04f49ec8361a806c25932cf57f923a04abf4b9b42f02.webp",
+      "origin": "owner_supplied_package_visual",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "watermarkOnLabel": false,
+      "limitation": "برای شناسایی ظاهری؛ متن برچسب و تطابق بازار ایران مستقلاً تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-dec23-dimetin-toliddaru-30",
+      "catalogKey": "family:dimetin-toliddaru",
+      "name": "قطره دایمتین تولید دارو",
+      "nameEn": "Dimetin",
+      "company": "تولید دارو",
+      "group": "medicine",
+      "identity": {
+        "form": "سوسپانسیون قطره خوراکی",
+        "pack": "30 mL",
+        "strength": "40 mg/mL"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261223-owner-6755/IMG_6754.webp",
+      "sourceSha256": "03a6195626c01759b1cb06dd39fbba22b0bb497317d53835374f282edaad32cf",
+      "sha256": "5c3d38ad797a1998a6a7b1c1b71ef6fc5312ac6abdacba00fdb714d82acc77a8",
+      "path": "/assets/images/regional-pack-references/5c3d38ad797a1998a6a7b1c1b71ef6fc5312ac6abdacba00fdb714d82acc77a8.webp",
+      "origin": "owner_supplied_package_visual",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "watermarkOnLabel": false,
+      "limitation": "برای شناسایی ظاهری؛ متن برچسب و تطابق بازار ایران مستقلاً تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-dec23-lipiferr-suspension-120",
+      "catalogKey": null,
+      "name": "سوسپانسیون خوراکی لیپیفر کیمازی ۱۲۰ میلی‌لیتر",
+      "nameEn": "Lipiferr Oral Suspension",
+      "company": "کیمیا کالای رازی",
+      "group": "supplement",
+      "identity": {
+        "form": "سوسپانسیون خوراکی",
+        "pack": "120 mL",
+        "strength": null
+      },
+      "sourceOriginal": "docs/review/source-originals/20261223-owner-6755/IMG_6747.jpeg",
+      "sourceSha256": "96a13439d6d28f832af9ecbefa65569ef5909fd7e61ddc468f4593b414de315c",
+      "sha256": null,
+      "path": null,
+      "origin": "owner_supplied_package_visual",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "watermarkOnLabel": true,
+      "limitation": "تصویر ارسالی واترمارک دارد؛ تصویر پاک مطابق بسته در انتظار بررسی است."
+    },
+    {
+      "key": "pack:owner-dec23-dimact-sobhan-30",
+      "catalogKey": null,
+      "name": "قطره دایمکت سبحان ۳۰ میلی‌لیتر",
+      "nameEn": "Dimact",
+      "company": "سبحان دارو",
+      "group": "medicine",
+      "identity": {
+        "form": "قطره خوراکی",
+        "pack": "30 mL",
+        "strength": "41.2 mg/mL"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261223-owner-6755/IMG_6753.webp",
+      "sourceSha256": "dd1e558e150e7cbdf19439db5a84ee2f45a09fcdb3f3b196c493179d2bb3a51a",
+      "sha256": null,
+      "path": null,
+      "origin": "owner_supplied_package_visual",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "watermarkOnLabel": true,
+      "limitation": "تصویر ارسالی واترمارک دارد؛ تصویر پاک مطابق بسته در انتظار بررسی است."
+    }
+  ],
+  "reviewOnly": [
+    {
+      "sourceOriginal": "docs/review/source-originals/20261223-owner-6755/IMG_6746.webp",
+      "sourceSha256": "da05d4e8b8aaa0bd724319ebcf42d0d3ae3567ecd6f42959b41ca1e730d22540",
+      "reason": "existing: pack:behsa-acetaminophen-15"
+    },
+    {
+      "sourceOriginal": "docs/review/source-originals/20261223-owner-6755/IMG_6751.jpeg",
+      "sourceSha256": "7ae4e0d44bcc82637ffddc24ec45c1710a687c7691f96578c436c612aa83413c",
+      "reason": "existing: family:dicolic-gut-kharazmi; watermark"
+    },
+    {
+      "sourceOriginal": "docs/review/source-originals/20261223-owner-6755/IMG_6752.jpeg",
+      "sourceSha256": "46f867f393f6e7431df5055a48189c5c69c7d99e05009ebcfcaa703946483722",
+      "reason": "manufacturer_identity_unresolved"
+    }
+  ]
+}
