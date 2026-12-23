@@ -12,6 +12,7 @@ const cdc={label:'CDC — آماده‌سازی و نگهداری شیرخشک',
 const allergy={label:'ESPGHAN — آلرژی پروتئین شیر گاو',url:'https://pubmed.ncbi.nlm.nih.gov/38374567/'};
 const ods=(name:string,label:string):Source=>({label:'NIH ODS — '+label,url:'https://ods.od.nih.gov/factsheets/'+name+'-Consumer/'});
 const feroglobinPlus:Guide={audience:'نسخهٔ فعلی Feroglobin Liquid Plus در صفحهٔ سازنده صریحاً برای کودکان نامناسب اعلام شده است. تصویر یا دستور مصرف نسخه‌های دیگر و بسته‌های متفاوت بازار ایران به این مدل قابل تعمیم نیست؛ تا تطبیق ترکیب و برچسب همان بسته، آن را به عنوان مکمل کودک پیشنهاد نکنید.',faq:q('آیا فروگلوبین پلاس ۲۰۰ میلی‌لیتر برای کودک مناسب است؟','سازنده درباره نسخهٔ فعلی Liquid Plus می‌گوید برای کودکان مناسب نیست. اگر بستهٔ بازار ایران برچسب متفاوتی دارد، هویت و ترکیب دقیق آن باید مستقل بررسی شود.'),source:{label:'Vitabiotics — Feroglobin Liquid Plus، هشدار مصرف کودک',url:'https://www.vitabiotics.com/products/feroglobin-liquid-plus'}};
+const reuteflorSource:Source={label:'فرادارو — ساشهٔ روتفلور ۱۰ عددی',url:'https://farabiotic.com/fa_ir/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B1%D9%88%D8%AA%D9%81%D9%84%D9%88%D8%B1/'};
 const generic:Guide={audience:'کاربرد اختصاصی این فرآورده هنوز احراز نشده است. نیاز تغذیه‌ای، سن و ترکیب دقیق محصول باید بررسی شود.',faq:q('آیا برای کودک من لازم است؟','نام تجاری یا تصویر بسته به تنهایی برای تصمیم‌گیری کافی نیست. با بررسی رژیم غذایی و برچسب از داروساز سؤال کنید.'),source:aap};
 const guides:Record<string,Guide>={
  multivitamin:{audience:'اگر دریافت ریزمغذی‌ها به علت رژیم محدود ناکافی باشد یا کمبود مشخصی وجود داشته باشد، پس از بررسی ترکیب محصول ممکن است مکمل مناسب باشد.',faq:q('آیا برای افزایش اشتها یا ایمنی همه کودکان لازم است؟','خیر؛ در کودک سالم با دریافت کافی، مولتی‌ویتامین اضافی ضرورت عمومی ندارد. بدغذایی و اختلال رشد نیازمند بررسی علت است.'),source:aap},
@@ -51,8 +52,8 @@ const exactFaq:Record<string,FAQ>={
  "family:farabiotic-ramnoflor-sachet-10":q("آیا ساشه رامنوفلور با قطره آن یکسان است؟","خیر؛ گزارش LGG برای ساشه به قطره منتقل نمی‌شود. شناسه سویه، CFU و سن باید مستقل بررسی شوند."),
  "family:farabiotic-atoflor-drops-5":q("آیا آتوفلور درمان اثبات‌شده اگزما است؟","اثربخشی اختصاصی برند احراز نشده؛ شناسه و سهم هر سویه و شواهد بالینی لازم است."),
  "family:farabiotic-sabular-sachet-10":q("آیا وزن ساشه سابولار همان مقدار مخمر فعال است؟","خیر؛ جرم ساشه، جرم ماده فعال و CFU متفاوت‌اند. مصرف ضدقارچ و وضعیت نقص ایمنی یا کاتتر وریدی مرکزی باید بررسی شوند."),
- "family:farabiotic-reuteflor-sachet-10":q("آیا روتفلور برای یبوست مزمن به طور روتین توصیه می‌شود؟","خیر؛ شواهد کافی برای توصیه روتین وجود ندارد. شناسه سویه و کاربرد اختصاصی باید بررسی شوند."),
- "family:arta-baby-synbiotic-30":q("آیا وجود FOS در آرتا بی بی اثربخشی همه کاربردهای گوارشی را ثابت می‌کند؟","خیر؛ سویه گزارش‌شده BB-12، مقدار و شواهد کاربرد مشخص باید بررسی شوند."),
+ "family:farabiotic-reuteflor-sachet-10":q("آیا روتفلور برای یبوست مزمن به طور روتین توصیه می‌شود؟","خیر؛ شواهد کافی برای توصیه روتین وجود ندارد. سازنده برای بستهٔ ۱۰ عددی ۸۰۰ میلیون CFU در هر ساشه گزارش کرده؛ این عدد مقدار مصرف یا شناسهٔ سویه نیست."),
+ "family:arta-baby-synbiotic-30":q("آیا وجود FOS در آرتا بی بی اثربخشی همه کاربردهای گوارشی را ثابت می‌کند؟","خیر؛ ترکیب و سویه‌های گزارش‌شده برای همهٔ بسته‌ها یکسان نیستند. نام سویه و تعداد CFU را از برچسب همان بسته بررسی کنید."),
  "family:zist-bbcare-15":q("آیا بی بی کر با همه قطره‌های سین‌بیوتیک معادل است؟","خیر؛ سویه، CFU و نوع و مقدار پری‌بیوتیک مستقل بررسی شوند."),
  "family:zist-wellgut-d3-15":q("آیا ول گات D3 همان AD3 است؟","خیر؛ نام و ترکیب نسخه‌ها مستقل‌اند. مقدار ویتامین‌ها و هم‌پوشانی مکمل‌ها بررسی شوند."),
  "family:zist-wellgut-one-15":q("آیا نام ول گات وان نشان‌دهنده یک سویه مشخص است؟","خیر؛ گونه، شناسه سویه و CFU از نام تجاری قابل استنتاج نیستند."),
@@ -201,10 +202,11 @@ export function buildAtlasNutritionCounseling(key:string){
  const guide=conflict?generic:pickGuide(r);
  const specific=Object.hasOwn(exactFaq,key)?exactFaq[key]:null;
  const ingredients=!conflict && (r.sourceStatus==='manufacturer_reference'||r.sourceStatus==='retail_reference') ? (r.ingredients??[]).filter(v=>typeof v==='string'&&v.trim()) : [];
- return {key,name:product.name,audience:guide.audience,source:guide.source,conflict,ingredients,
+ const isReuteflor10=key==='family:farabiotic-reuteflor-sachet-10' && !conflict;
+ return {key,name:product.name,audience:guide.audience,source:isReuteflor10?reuteflorSource:guide.source,conflict,ingredients,
  evidenceStatus:r.sourceStatus==='manufacturer_reference'?'مرجع اولیه سازنده؛ برچسب تأیید نشده':r.sourceStatus==='retail_reference'?'مرجع اولیه فروشگاهی؛ برچسب تأیید نشده':conflict?'تعارض منابع؛ ترکیبات کمی قابل استناد نیست':'مرجع شناسایی بازار؛ اطلاعات بالینی کافی نیست',
  faqs:[...(specific?[specific]:[]),guide.faq,
  q('ترکیب و غلظت ثبت‌شده همین محصول چیست؟',conflict?'منابع متعارض‌اند؛ تا تطبیق برچسب واقعی عددی برای مصرف ارائه نمی‌شود.':(r.reportedIdentity?.active||r.reportedIdentity?.strength)?[r.reportedIdentity?.active,r.reportedIdentity?.strength].filter(Boolean).join('؛ ')+' — اطلاعات اولیه، نه تأیید برچسب.':'ترکیب یا غلظت دقیق هنوز احراز نشده است؛ برچسب محصول را به داروساز نشان دهید.'),
- q('مقدار، زمان مصرف و نگهداری را از کجا بدانم؟','برای این شناسه دستور اختصاصی تأییدشده ارائه نشده است. برچسب دقیق، سن و دستور داروساز یا پزشک ملاک است.'),
+ q('مقدار، زمان مصرف و نگهداری را از کجا بدانم؟',isReuteflor10?'صفحهٔ سازنده برای بستهٔ ۱۰ عددی یخچال را ذکر می‌کند. بروشوری که از همان صفحه باز می‌شود مربوط به بستهٔ ۲۸ عددی است؛ دستور نگهداری آن را به بستهٔ ۱۰ عددی تعمیم ندهید و برچسب همان جعبه را با داروساز تطبیق دهید.':'برای این شناسه دستور اختصاصی تأییدشده ارائه نشده است. برچسب دقیق، سن و دستور داروساز یا پزشک ملاک است.'),
  q('آیا با محصول دیگری که عکس مشابه دارد قابل جایگزینی است؟','خیر؛ تصویر نماینده و شباهت نام یا بسته دلیل هم‌ارزی نیست. ترکیب، شکل و غلظت مستقل بررسی شوند.')]};
 }
