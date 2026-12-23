@@ -2172,6 +2172,14 @@
       "status": "parallel_draft_evidence_verified_not_complete",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/c2462c8077a94af30bd173e9404bb127febff72d/docs/review/clinical-product-completion/20261223-active-key-completion-manifest.json",
       "note": "34 disjoint draft records across seven tracks. 103 of 711 tracked review evidence; cough 22/22 tracked. Held fields remain unapproved; no merge or runtime change."
+    },
+    {
+      "id": "catalog-seven-track-batch-16-20261223",
+      "type": "system-check",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "status": "parallel_draft_evidence_verified_not_complete",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/blob/e8a89f7ab4cf075ca9db00076f1b5523317a11a1/docs/review/clinical-product-completion/20261223-active-key-completion-manifest.json",
+      "note": "21 exact-key dossiers advanced, 17 newly attached and 4 updated with manufacturer evidence. 120 tracked; 503 not tracked. No clinical approval, merge or deployment."
     }
   ]
 }
