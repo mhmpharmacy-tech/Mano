@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "114f81901712c5c08e8bba31855654129e4b62ad",
+  "sourceScope": "Exact keys, distinct variants and source tiers; no release approval or runtime changes.",
+  "records": [
+    {
+      "key": "pack:ahura-nini-syrup-120",
+      "track": "colic_ors",
+      "sources": [
+        "https://asamdaroo.com/product/ahura-darou-company-ahura-nini-syrup-120-ml/",
+        "https://asamdaroo.com/wp-content/uploads/2024/10/Ahura-Darou-Company-Ahura-Nini-Syrup-120-150x150.jpg"
+      ],
+      "observation": "بطری و جعبه نی‌نی ۱۲۰ اهورادارو با شکل خوراکی متمایز؛ فروشگاه کارون ۰٫۱۱ mg/mL و شوید/پونه/نعناع/زیره/رازیانه گزارش می‌دهد، ولی پنل خوانا برای تأیید نیست. این مقدار اگر تأیید شود نشانگر است، نه مقدار کل عصاره یا روغن.",
+      "hold": "بروشور برای مبنای کارون، ترکیب، سن/دوز، احتیاط و نگهداری پیش و پس از بازکردن. ادعای فروشگاه به دستور خانواده منتقل نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:artiman-sega-nose-syrup-200",
+      "track": "colic_ors",
+      "sources": [
+        "https://asamdaroo.com/product/artiman-sega-nose-syrup-200-ml/",
+        "https://ebneyamin.ir/Store/artiman-sega-nose-syrup-200-ml/"
+      ],
+      "observation": "بازار شربت خوراکی سگا نوز آرتیمان ۲۰۰ و ترکیبات زنجبیل/رازیانه را گزارش می‌کند؛ نام Nose به معنی اسپری بینی نیست. دمای زیر ۳۰ و اجزای کمکی فقط در متن فروشگاه، نه پنل تأییدشده.",
+      "hold": "برچسب دقیق برای مقدار روغن/عصاره و مبنا، سن و خطر نوزادی، هشدار، مصرف و نگهداری؛ ادعای رفلاکس یا تبدیل قاشق خانگی نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:meyer-colicaid-30",
+      "track": "colic_ors",
+      "sources": [
+        "https://meyer.co.in/site3/colicaid-drops/"
+      ],
+      "observation": "مرجع سازنده برای قطره ۳۰ mL بازار هند: به ازای ۱ mL، سایمتیکون ۴۰ mg، روغن شوید ۰٫۰۰۵ mL، روغن رازیانه ۰٫۰۰۰۷ mL. قطره‌چکان مرجع فقط متعلق به همان بسته است.",
+      "hold": "هویت، مجوز یا بسته ایران تأیید نیست؛ سن، دوز، شمار قطره و شرایط نگهداری به ایران یا کولیتیک، کولیف یا کولیکز تعمیم نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:cerelac-wheat-banana-milk",
+      "track": "nutrition",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/cerelac-7-months",
+        "https://www.nestle.ir/sites/g/files/pydnoa236/files/7month.png"
+      ],
+      "observation": "نمای رسمی ایران: سرلاک گندم و موز با شیر، گروه از پایان ۷ ماه؛ گندم و شیر در نمای سازنده مشخص‌اند.",
+      "hold": "وزن، جدول و آلرژن/آلودگی متقاطع، تهیه و نگهداری از پنل جاری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:cerelac-almond-puree",
+      "track": "nutrition",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/cerelac-6-months",
+        "https://www.nestle.ir/sites/g/files/pydnoa236/files/styles/banner_image_dekstop_1440_x_382_/public/cerelak-6.jpg.webp?itok=wW_0D0k3"
+      ],
+      "observation": "نستله ایران حریره بادام را جدا از فرنی برنج، گروه پایان ۶ ماه نشان می‌دهد. بادام مشخص است؛ وضعیت شیر یا گلوتن استنباط نشود.",
+      "hold": "وزن دقیق، ترکیب و آلرژن، تهیه و نگهداری از همان پنل.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:bsk-dear-bear-d3-60",
+      "track": "supplements_growth",
+      "sources": [
+        "https://bsk.ir/products/پاستیل-ویتامین-د3-دیر-بر/"
+      ],
+      "observation": "دیر بر D3، ۶۰ پاستیل پکتینی. جدول سازنده D3 ‏۶۰۰ IU با عنوان «هر ساشه» دارد؛ مبنای هر پاستیل اثبات نشده. دمای زیر ۲۵ و منع حساسیت/افزایش کلسیم یا D در وب سازنده.",
+      "hold": "مبنای هر پاستیل، سن و ایمنی جویدن، نگهداری بعد از بازکردن و تأیید داروساز.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:bsk-dear-bear-multi-60",
+      "track": "supplements_growth",
+      "sources": [
+        "https://bsk.ir/products/پاستیل-مولتی-ویتامین-دیر-بر/"
+      ],
+      "observation": "مولتی‌ویتامین دیر بر ۶۰ پاستیل پکتینی توت، مستقل از ۳۰‌عددی. در جدول نوشته «هر ساشه»: D3 ‏۴۰۰ IU، A ‏۲۰۰ IU، E ‏۵ mg، B1 ‏۰٫۲۴ mg، B3 ‏۴٫۸ mg، B6 ‏۱ mg، B9 ‏۰٫۱۵ mg، B7 ‏۷۵ µg، B12 ‏۳ µg. زیر ۲۵ طبق سازنده.",
+      "hold": "پنل برای مقدار هر پاستیل، سن امن جویدن، هشدار و مهلت پس از بازکردن. ادعای بازاری «همه سنین» معتبر نیست.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:irox-sweet-sleep-hair-body",
+      "track": "skin",
+      "sources": [
+        "https://iranavandfar.com/en/product/irox-sweet-sleep-baby-hair-and-body-shampoo/"
+      ],
+      "observation": "ایروکس Sweet Sleep شامپوی هم‌زمان مو و بدن ۲۰۰ گرم، SKU 0501005؛ عصاره بابونه بدون مقدار، جدا از مدل فقط مو یا فقط بدن.",
+      "hold": "INCI، مقدار، سن، دستور/هشدار و نگهداری/مهلت بازشدن.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "base:irox-baby-body-lotion",
+      "track": "skin",
+      "sources": [
+        "https://iranavandfar.com/product/لوسیون-مرطوب-کننده-بچه/"
+      ],
+      "observation": "ایروکس لوسیون بدن کودک ۱۰۰ گرم، نه میلی‌لیتر؛ SKU 0506001، روغن آووکادو و عصاره کالاندولا بدون مقدار در منبع سازنده.",
+      "hold": "INCI، مقدار، سن، دستور/هشدار و نگهداری/مهلت بازشدن.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:asmavit-vitabiotics",
+      "track": "respiratory",
+      "sources": [
+        "https://darunex.com/wp-content/uploads/2025/01/a83f48ea574bec7c74de37b819b8475334c7e144_1685458663-150x150.jpg",
+        "https://darunex.com/wp-content/uploads/2025/01/a0a048a588f681ab544554c7d00f558be567cba9_1685458672-150x150.jpg",
+        "https://ebneyamin.ir/wp-content/uploads/2024/07/67ab6995d7084-150x150.jpg",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11580131/"
+      ],
+      "observation": "نمای جعبه Asmavit، ترکیبات بیوفلاونوئید مرکبات/ویتامین‌ها و مواد معدنی و نشان ۲۵ µg ویتامین D را دارد؛ پنل بازار مبنای ۱۰ mL دارد ولی اتصال آن به همین بازنگری تأیید نیست؛ ۲۵ µg به ازای ۱۰ mL فرض نشود. اظهارات بازار درباره سازنده ناسازگارند. مطالعهٔ تاریخی بزرگسالان مقدار ۵ µg D3 در ۱۰ mL گزارش کرده است و نه برچسب همین محصول است نه تأیید کاربرد کودک.",
+      "hold": "بسته جاری/IRC، مبنای D، ترکیبات، غلظت، حجم، نگهداری و کاربرد؛ از نسخه هند یا ادعای درمان آسم/سرفه استفاده نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:children-advalgin-abidi-120",
+      "track": "medicines",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6514.webp",
+        "https://www.linkedin.com/posts/abidipharma_fever-painrelief-pain-activity-6746700193925738496-et7y"
+      ],
+      "observation": "تصویر بسته ادوالژین کودک با برند عبیدی، سوسپانسیون خوراکی ۱۲۰ mL، ایبوپروفن ۱۰۰ mg در ۵ mL. اختلاف ثبت سازنده با مشاهدهٔ برند حل نشده؛ غلظت ۴۰ mg/mL یا برند دیگر نیست.",
+      "hold": "بروشور دقیق برای ساخت/دارنده مجوز، مواد کمکی، سن/دوز، احتیاط، مصرف و نگهداری.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:pepsomid-omid-50",
+      "track": "medicines",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6527.webp",
+        "https://pillix.ir/medicine/med-6dsk"
+      ],
+      "observation": "تصویر پپسومید امید حاوی فاموتیدین ۴۰ mg/5mL پس از تهیه، پودر برای حجم نهایی ۵۰ mL، طعم موز/گیلاس. ۵۰ mL مقدار آب افزودنی نیست.",
+      "hold": "مقدار آب، روش تهیه، دما و مهلت نگهداری، سن و دوز، منع/احتیاط و بررسی داروساز.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:misswake-labubu-mouthwash-blue",
+      "track": "oral_devices",
+      "sources": [
+        "https://www.ramin24.com/storage/media/2026/11/7e45a46b-911d-4dcd-870e-e8acbd9af36d.webp",
+        "https://www.ramin24.com/products/83048",
+        "https://poosteman.com/product/دهانشویه-کودک-لبوبو-آبی-میسویک/"
+      ],
+      "observation": "تصویر بطری دهان‌شویه کودک لابوبو آبی Tutti Frutti؛ بازار بین ۲۰۰ گرم و ۲۰۰ mL اختلاف دارد. جدا از صورتی یا خمیردندان.",
+      "hold": "حجم/وزن، ppm و نمک فلوراید، الکل، سن و توانایی تف کردن، مصرف و هشدار/نگهداری از پنل.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:misswake-kids-snowman-50",
+      "track": "oral_devices",
+      "sources": [
+        "https://ebneyamin.ir/Store/misswake-toothpaste-for-kids/",
+        "https://www.davacenter.com/product/خمیر-دندان-کودک-آدم-برفی-با-میسویک/"
+      ],
+      "observation": "دو فهرست بازار هویت خمیردندان کودک آدم‌برفی میسویک ۵۰ mL را پشتیبانی می‌کنند؛ ادعای کلسیم/شیر، طعم و سن از پنل دقیق قابل تأیید نبود.",
+      "hold": "تصویر دقیق بسته جاری، غلظت و نوع فلوراید، آلرژن، سن و دستور/هشدار/نگهداری؛ از لابوبو یا کیتی منتقل نشود.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    }
+  ]
+}
