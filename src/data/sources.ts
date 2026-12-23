@@ -342,4 +342,67 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "categoryFa": "مدت خواب",
     "summaryFa": "دامنه‌های خواب روزانه متناسب با سن، با احتساب چرت."
   },
+  {
+    "id": "medline_eye_drops",
+    "titleFa": "روش استفاده از قطره چشمی",
+    "organization": "MedlinePlus",
+    "url": "https://www.medlineplus.gov/druginfo/meds/a601171.html",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "آموزش مصرف دارو",
+    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
+  },
+  {
+    "id": "medline_eye_ointment",
+    "titleFa": "روش استفاده از پماد و ژل چشمی",
+    "organization": "MedlinePlus",
+    "url": "https://www.medlineplus.gov/druginfo/meds/a601170.html",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "آموزش مصرف دارو",
+    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
+  },
+  {
+    "id": "aao_eye_drops",
+    "titleFa": "روش چکاندن قطره چشم",
+    "organization": "AAO",
+    "url": "https://aao.org/eye-health/drugs/how-to-put-in-eye-drops",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "آموزش مصرف دارو",
+    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
+  },
+  {
+    "id": "nhs_carmellose",
+    "titleFa": "روش مصرف قطره کارملوز",
+    "organization": "NHS",
+    "url": "https://www.nhs.uk/medicines/carmellose-sodium/how-and-when-to-use-carmellose-sodium-eye-drops/",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "آموزش مصرف دارو",
+    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
+  },
+  {
+    "id": "aao_artificial_tears",
+    "titleFa": "قطره روان‌کننده برای خشکی چشم",
+    "organization": "AAO",
+    "url": "https://www.aao.org/eye-health/tips-prevention/lubricating-eye-drops",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "آموزش مصرف دارو",
+    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
+  },
+  {
+    "id": "medline_fluticasone_inhalation",
+    "titleFa": "فلوتیکازون استنشاقی",
+    "organization": "MedlinePlus",
+    "url": "https://www.medlineplus.gov/druginfo/meds/a601056.html",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "آموزش مصرف دارو",
+    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
+  },
+  {
+    "id": "cdc_mdi_spacer",
+    "titleFa": "آموزش اسپری تنفسی و دمیار",
+    "organization": "CDC",
+    "url": "https://www.cdc.gov/asthma/pdfs/Inhaler_Spacer_FactSheet.pdf",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "آموزش مصرف دارو",
+    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
+  },
 ];
