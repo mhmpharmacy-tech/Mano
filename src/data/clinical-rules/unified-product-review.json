@@ -1664,8 +1664,14 @@
       "company": null,
       "pack": "155 mL",
       "ingredients": [
-        "روغن ماهی",
-        "مجموع اسیدهای چرب امگا ۳"
+        "EPA",
+        "DHA",
+        "ویتامین A",
+        "ویتامین D",
+        "ویتامین C",
+        "ویتامین K",
+        "ویتامین E",
+        "ویتامین B6"
       ],
       "sources": [
         "https://darunex.com/product/sunstol-omega3-syrup/",
@@ -1673,7 +1679,7 @@
       ],
       "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "پنل بررسی‌شده شربت ۱۵۵ میلی‌لیتری، روغن ماهی را جدا از مجموع امگا ۳ گزارش می‌کند. مقدار جداگانه EPA و DHA و فهرست کامل ویتامین‌ها در این رکورد تأیید نشده؛ عدم درج به معنای نبودن آنها نیست. دستور مصرف و تأیید بالینی ثبت نشده است.",
+      "note": "ترکیبات گزارش داروخانه؛ مقدار و برچسب واقعی تأیید نشده. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -15191,7 +15197,6 @@
       "pack": null,
       "ingredients": [],
       "sources": [
-        "https://farabiotic.com/fa_ir/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B1%D9%88%D8%AA%D9%81%D9%84%D9%88%D8%B1/",
         "https://ebneyamin.ir/Store/farabiotic-reuteflor-300-mg-sachets-10-pack/"
       ],
       "sourceStatus": "market_reference",
