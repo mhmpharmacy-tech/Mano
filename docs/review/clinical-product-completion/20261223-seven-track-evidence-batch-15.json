@@ -658,6 +658,24 @@
       "labelVerified": false,
       "clinicalApprovalGranted": false,
       "approvedForRuntime": false
+    },
+    {
+      "key": "family:acetaminophen-hakim",
+      "track": "medicines",
+      "sources": [
+        "https://pillix.ir/medicine/med-u0ji",
+        "https://pillix.ir/medicine/med-2md0"
+      ],
+      "observations": {
+        "identity": "شاهد ثانویه: سوسپانسیون خوراکی استامینوفن حکیم ۱۲۰ میلی‌گرم در ۵ میلی‌لیتر، ۱۲۰ میلی‌لیتر. قطرهٔ ۱۰۰ میلی‌گرم/میلی‌لیتر، ۱۵ میلی‌لیتر، محصول جداست و دوز حجمی قابل‌جابه‌جایی نیست."
+      },
+      "hold": "جعبه، بروشور و مجوز جاری مستقیم موجود نیست؛ تاریخ قدیمی در فهرست ثانویه برای تعیین وضعیت امروز کافی نیست. نگهداری، هشدار، تهیه و دوز/سن باز است.",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
     }
   ]
 }
