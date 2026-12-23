@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "114f81901712c5c08e8bba31855654129e4b62ad",
+  "sourceScope": "Exact immutable pack image check; no certification or runtime publication.",
+  "records": [
+    {
+      "key": "pack:vitane-irovit-lipo-forte-30",
+      "track": "supplement",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/public/assets/images/products/mano-intake-vitane-irovit-lipo-forte-30.webp",
+        "https://sepehrdarou.com/irovit-lipoforte/"
+      ],
+      "observation": "جلوی تصویر ثابت‌شده ۳۰ mL و ۱۵ mg/mL و پهلو ۱۵ mg آهن المنتال در هر mL/طعم شکلات را نشان می‌دهد؛ در جعبه، دور از نور/یخ‌زدگی و بستن مجدد. زیر ۲۵ از وب سازنده است؛ دمای پهلو کامل خوانا نیست.",
+      "hold": "تطبیق نسخهٔ جاری، بروشور برای سن و مقدار، هشدار، روش و دورهٔ پس از بازشدن.",
+      "sourceTier": "exact_repository_pack_image_partial",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:vitokid-alhavi-multivitamin-30",
+      "track": "supplement",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/public/assets/images/products/mano-intake-vitokid-alhavi-multivitamin-30.webp",
+        "https://www.alhavipharma.com/kids/"
+      ],
+      "observation": "جلوی تصویر ثابت‌شده ALHAVI و قطره ۳۰ mL را روشن می‌کند. عددهای پنل را بدون نام مواد و مبنای کاملاً خوانا استفاده نکنید؛ بخش پس از بازشدن بریده است.",
+      "hold": "پنل کامل مواد و مخرج، سن/دوز/هشدار، دستور و نگهداری پس از بازشدن.",
+      "sourceTier": "exact_repository_pack_image_partial",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:alhavi-trid3-120-white-cap",
+      "track": "supplement",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/public/assets/images/products/mano-intake-alhavi-trid3-120-white-cap.webp"
+      ],
+      "observation": "جلوی بسته: در سفید، سوسپانسیون ۱۲۰ mL با کلسیم، منیزیم، زینک و D3؛ قطرهٔ D تنها نیست.",
+      "hold": "پنل عددی، شکل و مخرج هر کدام، سن، دستور، هشدار و نگهداری.",
+      "sourceTier": "exact_repository_pack_image_partial",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:vitabiotics-ultra-vitamin-d-30",
+      "track": "supplement",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/public/assets/images/products/mano-intake-vitabiotics-ultra-vitamin-d-30.webp"
+      ],
+      "observation": "جلوی بسته: قطره ۳۰ mL و D3، ۱۰۰۰ IU (۲۵ µg) در ۱ mL، متمایز از Wellbaby. بازار مقصد و پرونده خانواده جدا بمانند.",
+      "hold": "بازار/واردکننده و پنل کامل جاری، سن، دوز، هشدار، ابزار اندازه‌گیری و دوره پس از بازشدن.",
+      "sourceTier": "exact_repository_pack_image_partial",
+      "reviewStatus": "blocked",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "approvedForRuntime": false
+    }
+  ]
+}
