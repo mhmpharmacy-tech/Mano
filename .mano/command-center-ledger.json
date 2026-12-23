@@ -2069,6 +2069,28 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/a0b7d0e656f5dcb8fd9e681f310a8be04f591090"
       ],
       "note": "Bilingual Iranian carton transcription recorded. Quantified thyme extract and phenol basis; Althaea is unquantified under other ingredients. Pediatric printed direction lacks minimum age, post-opening time not shown. Not clinical approval or runtime."
+    },
+    {
+      "id": "mano-1055-114f8190-merge",
+      "type": "merge",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "status": "merged_seven_applicable_checks_passed_live_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1055",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/114f81901712c5c08e8bba31855654129e4b62ad"
+      ],
+      "note": "Squash merged exact authorized head after seven GitHub checks; separate local clinical and packshot commands passed. Post-merge checks and deployment are independent."
+    },
+    {
+      "id": "mano-pedicough-label-9f7cf07",
+      "type": "system-check",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "catalog_id": "family:pedi-cough-dineh",
+      "status": "carton_fields_transcribed_age_review_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/9f7cf0768668972bcf14d333f689bcc7ae8a834e"
+      ],
+      "note": "Bilingual carton confirms quantitative composition and four weeks after opening. Age-specific directions are review only; EMA single-ingredient ivy-leaf warning is not a determination for this Iranian combination. Not published."
     }
   ]
 }
