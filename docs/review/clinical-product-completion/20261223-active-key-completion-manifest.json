@@ -19,9 +19,9 @@
   "definition": "Counts are catalog keys covered in specifically referenced review documents, not public pages, clinical approvals, or completed products. Not certified means not proved here; it does not invalidate prior human reviews. Keep exact keys and exclusions; verify applicable composition and quantity/denominator, product volume, licensed dose/eligibility where relevant, warnings/contraindications, use/preparation, storage, plus exact-pack verification and scope-appropriate human clinical validation before completion.",
   "counts": {
     "keys": 711,
-    "reviewEvidence": 234,
-    "priorEvidenceOnly": 82,
-    "untrackedByThisManifest": 395,
+    "reviewEvidence": 283,
+    "priorEvidenceOnly": 80,
+    "untrackedByThisManifest": 348,
     "provedComplete": 0
   },
   "coughCounts": {
@@ -34,7 +34,7 @@
   "next": {
     "group": "seven_parallel_tracks",
     "keys": [],
-    "crossCheck": "Batch 21 adds manufacturer-clustered records plus safety separation for concentrated metoclopramide and new oral-care label fields. Continue undertracked manufacturers and carry all label/clinical holds forward. Review-only."
+    "crossCheck": "Batch 22 clusters Raha, Firooz, Hakiman Teb and Nestlé Iran. Keep Acetagrophen arithmetic as high-priority label hold. For next tranche work distinct untracked keys; preserve conflict, authority, and draft status."
   },
   "records": [
     {
@@ -319,17 +319,27 @@
       "key": "base:eurhovital-kinder-multivitamin",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "جدول دقیق مقدار و واحد، نوع یا نمک ماده، ابتدا و پس از بازشدن، منع/تداخل و سن از بسته فعلی؛ از متن تبلیغی استنباط نشود."
+      }
     },
     {
       "key": "base:eurhovital-omega3-plus",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "جدول دقیق مقدار و واحد، نوع یا نمک ماده، ابتدا و پس از بازشدن، منع/تداخل و سن از بسته فعلی؛ از متن تبلیغی استنباط نشود."
+      }
     },
     {
       "key": "base:eurhovital-omega3-zinc-kids",
@@ -343,33 +353,53 @@
       "key": "base:eurhovital-osteo-juice",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "جدول دقیق مقدار و واحد، نوع یا نمک ماده، ابتدا و پس از بازشدن، منع/تداخل و سن از بسته فعلی؛ از متن تبلیغی استنباط نشود."
+      }
     },
     {
       "key": "base:eurhovital-zinc-plus",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "اصل پنل ایران برای واحد زینک، نگهداری پس از بازشدن، طول مصرف و هشدار؛ عدد منطقه‌ای وارد نشود."
+      }
     },
     {
       "key": "base:firooz-baby-lotion",
       "group": "skin_care",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "ایران؛ ترکیبات و بسته فعلی، هشدار، سن، شرایط نگهداری/مهلت پس از بازشدن هنوز نیازمند همان بسته است."
+      }
     },
     {
       "key": "base:firooz-baby-moisturizing-cream",
       "group": "skin_care",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "ایران؛ ترکیبات و بسته فعلی، هشدار، سن، شرایط نگهداری/مهلت پس از بازشدن هنوز نیازمند همان بسته است."
+      }
     },
     {
       "key": "base:firooz-nappy-cream-calendula",
@@ -613,33 +643,53 @@
       "key": "base:nan-ha-1",
       "group": "formula",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "برچسب جاری برای سن/واجد شرایط، نسبت حل‌کردن، قاشق، دما، آلرژن‌های صریح و شرایط کودک؛ نسخه‌ها جایگزین هم نیستند."
+      }
     },
     {
       "key": "base:nan-optipro-1",
       "group": "formula",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "پنل فعلی برای مقدار HMO و گونه، آلرژن، نسبت همراه پیمانه، دما/ماندگاری و بازبینی؛ عبارت سنی به معنی پیشنهاد خودکار نیست."
+      }
     },
     {
       "key": "base:nan-optipro-2",
       "group": "formula",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "پنل فعلی برای مقدار HMO و گونه، آلرژن، نسبت همراه پیمانه، دما/ماندگاری و بازبینی؛ عبارت سنی به معنی پیشنهاد خودکار نیست."
+      }
     },
     {
       "key": "base:nan-optipro-3",
       "group": "formula",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "پنل فعلی برای مقدار HMO و گونه، آلرژن، نسبت همراه پیمانه، دما/ماندگاری و بازبینی؛ عبارت سنی به معنی پیشنهاد خودکار نیست."
+      }
     },
     {
       "key": "base:osteo-quinone-syrup",
@@ -698,17 +748,27 @@
       "key": "base:razak-zinc-sulfate-10",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "پشت بسته/بروشور جاری، مبنای ۱۰، نگهداری و مهلت بازشدن، تداخل و سن/دوز؛ راهنمای ۵ منتقل نشود."
+      }
     },
     {
       "key": "base:razak-zinc-sulfate-5",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "مبنای مقدار عنصر و نمک، نگهداری و مهلت بازشدن، تداخل، سن و دوز؛ جدا از ۱۰ باقی بماند."
+      }
     },
     {
       "key": "base:sandrous-multivitamin-zinc",
@@ -916,9 +976,14 @@
       "key": "family:acetagrophen-drops-100",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "اولویت ایمنی: تطبیق بروشور و ابزار همان بسته و بررسی تب نوزادی؛ حداقل سن، تبدیل قطره و مهلت پس از بازشدن تا بررسی داروساز غیرفعال بمانند."
+      }
     },
     {
       "key": "family:acetaminophen-emad",
@@ -993,17 +1058,27 @@
       "key": "family:actolukast-4-gran",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بروشور ۴ mg برای نوع ساشه، تهیه، غذا/مایع سازگار، مهلت مصرف پس از بازکردن و سن؛ تا تأیید فعال نشود."
+      }
     },
     {
       "key": "family:actolukast-5-chew",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "تیوب/جعبه و بروشور جاری برای تعداد، مواد جانبی و آسپارتام در صورت وجود، سن/دوز، شرایط نگهداری و موارد مصرف."
+      }
     },
     {
       "key": "family:adra-baby-gel-250",
@@ -1054,9 +1129,14 @@
       "key": "family:afirocin-oint-15",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بروشور همان جعبه برای دفعات، مدت/سن و مصرف بعد از بازشدن؛ هیچ عدد مصرفی از منابع متعارض فعال نشود."
+      }
     },
     {
       "key": "family:airokast-abidi-5-chew",
@@ -1556,33 +1636,53 @@
       "key": "family:betamethasone-aburaihan-cream-15",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "تصویر خوانای تیوب و بروشور فعلی برای تأیید درصد واقعی و پایه، مدت و مهلت پس از بازکردن، کوتاهی دوره و سن؛ کرم با پماد جایگزین نشود."
+      }
     },
     {
       "key": "family:betamethasone-behsa-cream-15",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بروشور همان پایه و بسته برای مبنای معادل یا جرم استر، سن، مدت و نگهداری. هشدار و دستور منابع خارجی مجوز ایران نیستند."
+      }
     },
     {
       "key": "family:betamethasone-behsa-oint-15",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بروشور همان پایه و بسته برای مبنای معادل یا جرم استر، سن، مدت و نگهداری. هشدار و دستور منابع خارجی مجوز ایران نیستند."
+      }
     },
     {
       "key": "family:betazone-caspian-oint-15",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بروشور همان پایه و بسته برای مبنای معادل یا جرم استر، سن، مدت و نگهداری. هشدار و دستور منابع خارجی مجوز ایران نیستند."
+      }
     },
     {
       "key": "family:bioformula-megakid-200",
@@ -1811,9 +1911,14 @@
       "key": "family:budecort-koushan-neb-05",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بسته ایران، دستگاه و شیوه آماده‌سازی، ظرف بازشده، فویل، نگهداری و صلاحیت بالینی؛ با برند یا قوت دیگر جایگزین خودکار نشود."
+      }
     },
     {
       "key": "family:catosin-plus-sina-mdi-25-125",
@@ -2203,9 +2308,14 @@
       "key": "family:clotrimazole-betamethasone-caspian-15",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بروشور ایران برای معادل یا نمک، سن، مدت، کاربرد و نگهداری؛ از ادعای فروشگاه بدون محدودیت سنی یا دستور کلوتریمازول تنها استفاده نشود."
+      }
     },
     {
       "key": "family:clotrimazole-hydrocortisone-tolid-15",
@@ -2513,25 +2623,40 @@
       "key": "family:domperidone-nona-100",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "برچسب ایرانی دقیق، ابزار، نگهداری/زمان پس از باز شدن و بررسی بالینی؛ داده به‌قصد فعال‌سازی درمان خانواده یا محاسبه دوز استفاده نشود."
+      }
     },
     {
       "key": "family:domperidone-ofogh-200",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "برچسب ایرانی دقیق، ابزار، نگهداری/زمان پس از باز شدن و بررسی بالینی؛ داده به‌قصد فعال‌سازی درمان خانواده یا محاسبه دوز استفاده نشود."
+      }
     },
     {
       "key": "family:domperidone-sinapishgam-120",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "برچسب ایرانی دقیق، ابزار، نگهداری/زمان پس از باز شدن و بررسی بالینی؛ داده به‌قصد فعال‌سازی درمان خانواده یا محاسبه دوز استفاده نشود."
+      }
     },
     {
       "key": "family:eadeh-sunactin-forte-30",
@@ -2569,9 +2694,14 @@
       "key": "family:eurhovital-argi-plus-200",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "جدول دقیق مقدار و واحد، نوع یا نمک ماده، ابتدا و پس از بازشدن، منع/تداخل و سن از بسته فعلی؛ از متن تبلیغی استنباط نشود."
+      }
     },
     {
       "key": "family:eurhovital-calcikid-200",
@@ -2590,17 +2720,27 @@
       "key": "family:eurhovital-omega3-max-200",
       "group": "supplement",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "پنل ایران برای مبنا و A/D/E، روغن‌ها، سن، هشدار و نگهداری؛ ادعای اطفال از فروشگاه پذیرفته نشود."
+      }
     },
     {
       "key": "family:exidel-aburaihan-cream-30",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بروشور ایرانی ۳۰ g، سن، مدت، هشدار و نگهداری؛ اختلاف سن حدس زده نشود."
+      }
     },
     {
       "key": "family:farabiotic-atoflor-drops-5",
@@ -2727,9 +2867,14 @@
       "key": "family:firooz-soap-blueberry",
       "group": "baby_cleanser",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "ایران؛ ترکیبات و بسته فعلی، هشدار، سن، شرایط نگهداری/مهلت پس از بازشدن هنوز نیازمند همان بسته است."
+      }
     },
     {
       "key": "family:firooz-zinc-10-50",
@@ -3665,9 +3810,14 @@
       "key": "family:montex-aburaihan-5-chew",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بروشور دقیق برای سن، مواد مانند آسپارتام/PKU، نگهداری و دستور؛ هشدار خارجی جدا از مجوز محلی."
+      }
     },
     {
       "key": "family:motilomid-omid-100",
@@ -3724,17 +3874,27 @@
       "key": "family:nan-ar-iran-370",
       "group": "special_formula",
       "registry": "unified",
-      "evidenceStatus": "prior_evidence_only",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "برچسب جاری برای سن/واجد شرایط، نسبت حل‌کردن، قاشق، دما، آلرژن‌های صریح و شرایط کودک؛ نسخه‌ها جایگزین هم نیستند."
+      }
     },
     {
       "key": "family:nan-comfort",
       "group": "special_formula",
       "registry": "unified",
-      "evidenceStatus": "prior_evidence_only",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "برچسب جاری برای سن/واجد شرایط، نسبت حل‌کردن، قاشق، دما، آلرژن‌های صریح و شرایط کودک؛ نسخه‌ها جایگزین هم نیستند."
+      }
     },
     {
       "key": "family:nan-expertpro-lf",
@@ -3748,9 +3908,14 @@
       "key": "family:nan-ha-2",
       "group": "special_formula",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "برچسب جاری برای سن/واجد شرایط، نسبت حل‌کردن، قاشق، دما، آلرژن‌های صریح و شرایط کودک؛ نسخه‌ها جایگزین هم نیستند."
+      }
     },
     {
       "key": "family:neotadine-abidi-120",
@@ -3791,9 +3956,14 @@
       "key": "family:nystat-jaber",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بطری/بروشور خوراکی، حجم، آماده‌سازی و مهلت، غلظت بعد از تهیه و کاربرد/سن. دستور و مقدار آب برندهای دیگر یا قرص واژینال منتقل نشود."
+      }
     },
     {
       "key": "family:nystatin-emad",
@@ -4131,9 +4301,14 @@
       "key": "family:pre-nan-400",
       "group": "special_formula",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "برچسب جاری برای سن/واجد شرایط، نسبت حل‌کردن، قاشق، دما، آلرژن‌های صریح و شرایط کودک؛ نسخه‌ها جایگزین هم نیستند."
+      }
     },
     {
       "key": "family:proderma-cicavest",
@@ -4242,9 +4417,14 @@
       "key": "family:salbudic-caspian-120",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بروشور برای مبنا، ابزار و نگهداری/مهلت، اثرات ناخواسته و دوز/سن."
+      }
     },
     {
       "key": "family:salbutamol-emad-120",
@@ -4557,33 +4737,53 @@
       "key": "family:stadex-raha-200",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بروشور همان نسبت؛ حداقل سن در صفحات/مقاله سازنده یکسان نیست؛ تداخل (از جمله MAOI در صورت انطباق)، مواد کمکی، مدت مصرف و مهلت پس از بازشدن. هر ترکیب جدا بماند."
+      }
     },
     {
       "key": "family:stadin-d-raha-200",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بروشور همان نسبت؛ حداقل سن در صفحات/مقاله سازنده یکسان نیست؛ تداخل (از جمله MAOI در صورت انطباق)، مواد کمکی، مدت مصرف و مهلت پس از بازشدن. هر ترکیب جدا بماند."
+      }
     },
     {
       "key": "family:stadin-dc-raha-200",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بروشور همان نسبت؛ حداقل سن در صفحات/مقاله سازنده یکسان نیست؛ تداخل (از جمله MAOI در صورت انطباق)، مواد کمکی، مدت مصرف و مهلت پس از بازشدن. هر ترکیب جدا بماند."
+      }
     },
     {
       "key": "family:stadin-g-raha-200",
       "group": "medicine",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بروشور همان نسبت؛ حداقل سن در صفحات/مقاله سازنده یکسان نیست؛ تداخل (از جمله MAOI در صورت انطباق)، مواد کمکی، مدت مصرف و مهلت پس از بازشدن. هر ترکیب جدا بماند."
+      }
     },
     {
       "key": "family:starix-pars-mdi-200",
@@ -4621,9 +4821,14 @@
       "key": "family:supramil-3-400",
       "group": "food",
       "registry": "unified",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "پنل همان قوطی برای هر دو ادعا، وزن و ترکیب، شرایط آماده‌سازی و نگهداری؛ از سوپرامیل ۱/۲ چیزی منتقل نشود."
+      }
     },
     {
       "key": "family:tacril-tehranchemie-003-30",
@@ -5701,10 +5906,12 @@
       "group": "feeding_device",
       "registry": "owner_package",
       "evidenceStatus": "attached_to_review",
-      "completionStatus": "not_certified",
+      "completionStatus": "blocked",
       "latestEvidence": {
-        "batchFile": "20261223-device-ifu-batch-06.json",
-        "status": "manufacturer_guide_and_exact_foreign_sku"
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بروشور همان بسته بازار ایران احراز نشده؛ همسان‌سازی با شیشه‌های دیگر یا انتساب بالینی انجام نشود."
       }
     },
     {
@@ -5743,9 +5950,14 @@
       "key": "pack:eurho-vital-gelee-royal-plus-200",
       "group": "supplement",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "جدول دقیق مقدار و واحد، نوع یا نمک ماده، ابتدا و پس از بازشدن، منع/تداخل و سن از بسته فعلی؛ از متن تبلیغی استنباط نشود."
+      }
     },
     {
       "key": "pack:eurho-vital-minajuice-200",
@@ -5775,9 +5987,14 @@
       "key": "pack:eurhovital-kids-fizz-cola-20",
       "group": "supplement",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "پشت بسته ایران برای آهن و مقادیر، شیوه حل کردن، سن و نگهداری."
+      }
     },
     {
       "key": "pack:eviderm-evikids-head-body-200",
@@ -5882,41 +6099,66 @@
       "key": "pack:firooz-baby-body-lavender-300",
       "group": "baby_cleanser",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "ایران؛ ترکیبات و بسته فعلی، هشدار، سن، شرایط نگهداری/مهلت پس از بازشدن هنوز نیازمند همان بسته است."
+      }
     },
     {
       "key": "pack:firooz-baby-powder-120",
       "group": "skin_care",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "فرمول و هشدار کامل همان بسته، شرایط نگهداری، عدم توصیه خودکار برای نوزاد یا ناحیه پوشک."
+      }
     },
     {
       "key": "pack:firooz-baby-powder-200",
       "group": "skin_care",
       "registry": "owner_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "فرمول و هشدار کامل همان بسته، شرایط نگهداری، عدم توصیه خودکار برای نوزاد یا ناحیه پوشک."
+      }
     },
     {
       "key": "pack:firooz-glycerin-soap-100",
       "group": "baby_cleanser",
       "registry": "market_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "ایران؛ ترکیبات و بسته فعلی، هشدار، سن، شرایط نگهداری/مهلت پس از بازشدن هنوز نیازمند همان بسته است."
+      }
     },
     {
       "key": "pack:firooz-oil-aloe-200",
       "group": "skin_care",
       "registry": "market_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "پنل ۲۰۰ mL و تعارض بیزابولول، درصد، هشدار و سن/نگهداری."
+      }
     },
     {
       "key": "pack:firooz-oil-lavender-200",
@@ -5935,9 +6177,14 @@
       "key": "pack:firooz-oil-vitamin-e-200",
       "group": "skin_care",
       "registry": "market_package",
-      "evidenceStatus": "untracked",
-      "completionStatus": "not_certified",
-      "latestEvidence": null
+      "evidenceStatus": "attached_to_review",
+      "completionStatus": "blocked",
+      "latestEvidence": {
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "بسته فعلی برای مقدار، دستور، هشدار و نگهداری؛ ادعای حفاظت خورشید/درمان نوزاد وارد نشود."
+      }
     },
     {
       "key": "pack:fisher-kinder-multi-zinc-200",
@@ -5973,10 +6220,12 @@
       "group": "care_device",
       "registry": "owner_package",
       "evidenceStatus": "attached_to_review",
-      "completionStatus": "not_certified",
+      "completionStatus": "blocked",
       "latestEvidence": {
-        "batchFile": "20261223-device-ifu-batch-06.json",
-        "status": "exact_ifu_not_verified"
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "هیچ عکس/IFU عمومی به مدل ۱۲۰۰ نسبت داده نشود؛ جعبه/مدل و دستور تمیزکردن، سن و جنس لازم‌اند."
       }
     },
     {
@@ -5984,10 +6233,12 @@
       "group": "care_device",
       "registry": "owner_package",
       "evidenceStatus": "attached_to_review",
-      "completionStatus": "not_certified",
+      "completionStatus": "blocked",
       "latestEvidence": {
-        "batchFile": "20261223-device-ifu-batch-06.json",
-        "status": "generic_education_only_exact_ifu_missing"
+        "batchFile": "20261223-seven-track-evidence-batch-22.json",
+        "commit": "8a43faa34d41f11ee77000970bf2669918e6b532",
+        "status": "blocked",
+        "hold": "IFU دقیق مدل و تطبیق با اسپری، سن/ماسک، نظافت و روش؛ هیچ زمان یا دستور بدون مرجع فعال نشود."
       }
     },
     {
