@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "observedMain": "42a3a38bd88f9ee151a9c08435176e6b82cb4725",
+  "legacy": [
+    {
+      "key": "family:domperidone-nona-100",
+      "reportedPackFa": "100 میلی‌لیتر",
+      "name": "دومپریدون نونا — دومپریدون سوسپانسیون خوراکی 1 mg/mL، 100 میلی‌لیتر"
+    },
+    {
+      "key": "family:domperidone-ofogh-200",
+      "reportedPackFa": "200 میلی‌لیتر",
+      "name": "دومپریدون افق دارو — دومپریدون سوسپانسیون خوراکی 1 mg/mL، 200 میلی‌لیتر"
+    },
+    {
+      "key": "family:domperidone-sinapishgam-120",
+      "reportedPackFa": "120 میلی‌لیتر",
+      "name": "دومپریدون سینا پیشگام — دومپریدون سوسپانسیون خوراکی 1 mg/mL، 120 میلی‌لیتر"
+    }
+  ],
+  "proposedMappings": [
+    {
+      "n": 249,
+      "existingKey": "family:domperidone-nona-100",
+      "proposedSeparateKey": "family:motilena-nona-120",
+      "source": "https://www.darooyab.ir/B-6909507758571684/MOTILENA-ORAL-SUSPENSION-1-mg-1-mL-120ML",
+      "manufacturer": "Nona Darou Pars",
+      "volumeMl": 120,
+      "domperidoneMgPerMl": 1
+    },
+    {
+      "n": 251,
+      "existingKey": "family:domperidone-ofogh-200",
+      "proposedSeparateKey": "family:domperion-ofogh-120",
+      "source": "https://ofoghdarou.com/_m/545649690fe2fdb3.pdf",
+      "manufacturer": "Ofogh Darou",
+      "volumeMl": 120,
+      "domperidoneMgPerMl": 1,
+      "reviewedLeafletBoundary": {
+        "ageYearsGt": 12,
+        "weightKgGt": 35,
+        "join": "AND",
+        "doseCalculationEligible": false
+      }
+    },
+    {
+      "n": 253,
+      "existingKey": "family:domperidone-sinapishgam-120",
+      "keepExisting": true,
+      "source": "https://www.darooyab.ir/B-7466326768529279/DOMPERIDONE-SINA-PISHGAM-ORAL-SUSPENSION-1-mg-1-mL-120ML",
+      "manufacturer": "Sina Pishgam Darou Novin",
+      "volumeMl": 120,
+      "domperidoneMgPerMl": 1
+    }
+  ],
+  "requiredBeforeIntegration": [
+    "No aliasing or image inheritance from legacy 100 mL or 200 mL records",
+    "Retain separate valid catalog identity and use exact pack/brand fixtures",
+    "Do not expose a new family dosing recommendation or enable dose engine",
+    "Finish storage containment and hosted exact-head release tests"
+  ],
+  "eligibleForPublicRelease": false
+}
