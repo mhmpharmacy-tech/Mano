@@ -112,6 +112,36 @@
       "sha256": "b2cece23093199bac32f55ca4b0bb019eeaa909a6cf889e86bdb7628e9007b8e",
       "notes": "برچسب V00 برای ۳۰ mL؛ تبدیل حجم به تعداد قطره مندرج در آن فقط برای قطره‌چکان همین بسته است. به بسته ۱۵ mL تعمیم نشود.",
       "releaseApproved": false
+    },
+    {
+      "product": "Elvina Iran",
+      "reviewKey": "family:elvina-kids-sun-spray-150",
+      "filename": "Elvina-Catalogue-Iran.pdf",
+      "url": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf",
+      "sha256": "492faa472c703681268034a6c40e68aad01c1a59eb802757702281f72be8bdbb",
+      "sourceKind": "manufacturer_catalogue_not_leaflet",
+      "notes": "صفحه ۱۴؛ در بزرگ‌نمایی واقعی جلوی بطری + کوچک کنار ۵۰ است (SPF 50+)، برخلاف استخراج قبلی. صفحه ایران مانند نسخه صادرات فاصله ۳۰ سانتی‌متر را آورده؛ مثبت‌سبز ۱۵–۲۰ گفته. تا پنل خوانای بستهٔ جاری، فاصله، فیلترها/درصد، سن و مدت مقاومت آبی وارد دستور عمومی نشوند.",
+      "releaseApproved": false
+    },
+    {
+      "product": "Elvina Export",
+      "reviewKey": "family:elvina-kids-sun-spray-150",
+      "filename": "Elvina-Catalogue-Export.pdf",
+      "url": "https://sayateb.com/wp-content/uploads/2026/05/Elvina-Catalogue-English-Exp-Medium-quality-pdf.pdf",
+      "sha256": "623a0e9514e2899e228e432841bd21996cbf2d81285a08545ebb3d9a541fdc17",
+      "sourceKind": "manufacturer_export_catalogue_comparator_only",
+      "notes": "صفحه ۲۲، بطری Water Mist ۱۵۰ mL و SPF 50+؛ فلوئید ۵۰ mL صفحه محصول دیگری است. فقط مقایسه؛ برچسب رسمی بازار ایران را جایگزین نمی‌کند.",
+      "releaseApproved": false
+    },
+    {
+      "product": "Babyland",
+      "reviewKey": "pack:babyland-kids-toothbrush-379",
+      "filename": "Babyland-Shekofa-Product-Catalogue.pdf",
+      "url": "https://shekofa.com/productGuide/BABYLAND.pdf",
+      "sha256": "7e99221867b4469e9110f95b30a7e99d9693ddd7f7d2f72b8bd04892b4c54b41",
+      "sourceKind": "manufacturer_distributor_catalogue_not_leaflet",
+      "notes": "صفحه ۲۹، مدل ۳۷۹ برای ۳–۵ سال با برس نرم؛ با ۳۷۸ و ۲۸۸ یکی نیست. راهنمای تمیزکردن، تعویض و هشدار بسته مدل ۳۷۹ را جایگزین نمی‌کند.",
+      "releaseApproved": false
     }
   ],
   "fallbackChecks": [
@@ -139,6 +169,13 @@
       "url": "https://www.aburaihan.com/wp-content/uploads/2022/01/%D9%BE%D9%85%D8%A7%D8%AF-%D9%88-%DA%A9%D8%B1%D9%85-%D8%A8%D8%AA%D8%A7%D9%85%D8%AA%D8%A7%D8%B2%D9%88%D9%86.pdf",
       "sourceTier": "official_url_failed_download",
       "use": "دریافت مستقیم فایل ۴۰۴ داد؛ نمایه جست‌وجو جایگزین فایل یا راهنمای بسته نیست. عنوان و متن استخراجی در درصد متعارض‌اند و به لیبل خوانا نیاز دارند.",
+      "runtimeApproved": false
+    },
+    {
+      "key": "family:elvina-kids-sun-spray-150",
+      "source": "https://mosbatesabz.com/product/elvina-water-mist-sunscreen/",
+      "sourceTier": "secondary_pharmacy",
+      "use": "عدد SPF در شرح فروشگاه و فاصله مصرف با کاتالوگ متفاوت است؛ تصویر پشت بطری کوچک و ناخوانا. ادعای ضدحساسیت یا مدت مقاومت آبی تأیید نیست.",
       "runtimeApproved": false
     }
   ],
