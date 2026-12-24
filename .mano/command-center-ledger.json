@@ -2431,6 +2431,27 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51633093571"
       ],
       "note": "Thymian Mina, Behestamol and Najo-Tears 5 g/10 g are four separate package records with identification-only photos. Exact PR head 1fd5d73e had 13 successful workflows; Android remained in progress. Allegrax was not duplicated; clinical evidence is review-only."
+    },
+    {
+      "id": "20261224-atopic-pr1072-merged-305e1a3f",
+      "type": "merge",
+      "observed_main": "305e1a3fd691e22caa481bdc6f85284255671b52",
+      "status": "merged_public_not_yet_verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1072"
+      ],
+      "note": "Scoped approved atopic package notes merged after 14 successful exact-head workflows. Clinical engine unchanged."
+    },
+    {
+      "id": "20261224-owner-shelf-pr1073-reconciled-5eddfcf1",
+      "type": "test",
+      "observed_main": "305e1a3fd691e22caa481bdc6f85284255671b52",
+      "status": "pr_open_android_pending_not_published",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1073",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51635756650"
+      ],
+      "note": "New exact head reconciled both PRs and retains 16 scoped changed paths. The two Najo carton-specific opening periods are owner-attested, separate and non-dosing. 13 workflows passed; Android pending."
     }
   ]
 }
