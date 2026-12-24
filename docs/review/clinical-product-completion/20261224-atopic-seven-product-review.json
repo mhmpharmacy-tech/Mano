@@ -45,7 +45,25 @@
       },
       "numericStorageOperator": "<",
       "numericStorageEvidence": "owner_reported",
-      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited"
+      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited",
+      "clinical": {
+        "roleFa": "نرم‌کنندهٔ باقی‌ماندنی اوره‌دار برای خشکی پوست سالم؛ نه انتخاب عمومی روی ضایعهٔ فعال، شکاف یا عفونت.",
+        "referenceIds": [
+          "NICE",
+          "AAD",
+          "UREA"
+        ],
+        "ageInterpretationFa": "سازندهٔ ایرانی نوزاد را در مخاطبان می‌آورد، ولی عدد دقیق ندارد؛ DermNet برای اوره در کودکان محدودیت‌های سنی و توصیهٔ پزشک دارد. ادعای مصرف بدون قید برای شیرخوار تأیید نشد.",
+        "safetyFa": "سوزش/خارش/راش ممکن است؛ چشم و پوست ترک‌خورده، خونریزی‌دار، ترشح‌دار یا عفونی: هشدار ردهٔ اوره. شواهد محصول‌محور برای میزان تغییر جذب داروی موضعی در دست نیست.",
+        "administrationBoundaryFa": "عبارت قبلیِ «ظرف ۳ دقیقه» را به آتوپیکس نسبت ندهید؛ زمان عمومی پس از حمام را از دستور سازنده تفکیک کنید.",
+        "pediatricDrugDose": null,
+        "maximumDose": null,
+        "renalHepaticAdjustment": null,
+        "drugInteractionRegimen": null,
+        "fieldNullReasonFa": "محصول مراقبت موضعی است؛ دوز دارویی، حداکثر یا تعدیل و تداخلِ مستند مختص همین بسته تأیید نشده‌اند؛ عدد ساخته نشود.",
+        "gradeFa": "راهنمای بالینی رده‌محور؛ هویت و شرایط دقیق محصول از شواهد بسته و سازنده جداگانه ارزیابی می‌شود.",
+        "release": "review_only"
+      }
     },
     {
       "key": "pack:elvina-atopic-emollient-cream-100ml",
@@ -82,7 +100,25 @@
       },
       "numericStorageOperator": "<",
       "numericStorageEvidence": "owner_reported",
-      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited"
+      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited",
+      "clinical": {
+        "roleFa": "کرم باقی‌ماندنی برای مراقبت کمکی از خشکی؛ نه جایگزین داروی ضدالتهاب در شعله‌وری تشخیص‌داده‌شده.",
+        "referenceIds": [
+          "NICE",
+          "AAD",
+          "AAP"
+        ],
+        "ageInterpretationFa": "کاتالوگ مدل کودک را مشخص می‌کند، نه آستانهٔ سنی. سن شوینده به این کرم منتقل نمی‌شود.",
+        "safetyFa": "سازنده مواد شاخص را معرفی می‌کند؛ مقدار، فهرست کامل و واکنش به اجزای گیاهی برای تیوب جاری باید از لیبل بررسی شود.",
+        "administrationBoundaryFa": "دستور کاتالوگ روی پوست خشکِ تمیز را نگه دارید؛ توصیهٔ عمومی AAP را جایگزین متن سازنده نکنید.",
+        "pediatricDrugDose": null,
+        "maximumDose": null,
+        "renalHepaticAdjustment": null,
+        "drugInteractionRegimen": null,
+        "fieldNullReasonFa": "محصول مراقبت موضعی است؛ دوز دارویی، حداکثر یا تعدیل و تداخلِ مستند مختص همین بسته تأیید نشده‌اند؛ عدد ساخته نشود.",
+        "gradeFa": "راهنمای بالینی رده‌محور؛ هویت و شرایط دقیق محصول از شواهد بسته و سازنده جداگانه ارزیابی می‌شود.",
+        "release": "review_only"
+      }
     },
     {
       "key": "pack:elvina-atopic-emollient-balm-30ml",
@@ -119,7 +155,25 @@
       },
       "numericStorageOperator": "<",
       "numericStorageEvidence": "owner_reported",
-      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited"
+      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited",
+      "clinical": {
+        "roleFa": "بالم باقی‌ماندنی برای خشکی موضعی؛ توصیهٔ درمان سوختگی، زخم باز یا عفونت از کاتالوگ به دادهٔ بالینی منتقل نشود.",
+        "referenceIds": [
+          "NICE",
+          "AAD",
+          "AAP"
+        ],
+        "ageInterpretationFa": "مخاطب کودک است؛ برای همین بسته حداقل سن عددی یا از بدو تولد تأیید نشده.",
+        "safetyFa": "عصارهٔ جو دوسر در کاتالوگ ذکر شده؛ عدم حساسیت یا مناسب بودن برای کودکِ دارای حساسیت شناخته‌شده بدون پنل کامل نتیجه‌گیری نشود.",
+        "administrationBoundaryFa": "دفعات اعلام‌شده در کاتالوگ به کرم ۱۰۰ یا شوینده تعمیم داده نشود.",
+        "pediatricDrugDose": null,
+        "maximumDose": null,
+        "renalHepaticAdjustment": null,
+        "drugInteractionRegimen": null,
+        "fieldNullReasonFa": "محصول مراقبت موضعی است؛ دوز دارویی، حداکثر یا تعدیل و تداخلِ مستند مختص همین بسته تأیید نشده‌اند؛ عدد ساخته نشود.",
+        "gradeFa": "راهنمای بالینی رده‌محور؛ هویت و شرایط دقیق محصول از شواهد بسته و سازنده جداگانه ارزیابی می‌شود.",
+        "release": "review_only"
+      }
     },
     {
       "key": "pack:elvina-atopic-cleansing-cream-gel-200ml",
@@ -156,7 +210,24 @@
       },
       "numericStorageOperator": "<",
       "numericStorageEvidence": "owner_reported",
-      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited"
+      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited",
+      "clinical": {
+        "roleFa": "کرم‌ژل آبکشی‌شونده؛ جای مرطوب‌کنندهٔ باقی‌ماندنی یا درمان اگزمای فعال را نمی‌گیرد.",
+        "referenceIds": [
+          "NICE",
+          "AAP"
+        ],
+        "ageInterpretationFa": "کاتالوگ سازنده برای همین بسته از بدو تولد را ذکر کرده؛ این ادعا مستقل از راهنمای بالینی و مختص همین مدل است.",
+        "safetyFa": "صابون‌نداشتن در منبع سازنده ذکر شده؛ عطر/آلرژن و هشدار چشمی از پنل لازم است؛ به‌عنوان شویندهٔ چشم ثبت نشود.",
+        "administrationBoundaryFa": "۲۵٪ مجموع ترکیبات مرطوب‌کننده/آنتی‌اکسیدان است، نه مقدار آلانتوئین. روش صحیح دسته‌بندی شوینده: استعمال روی پوست مرطوب، سپس آبکشی.",
+        "pediatricDrugDose": null,
+        "maximumDose": null,
+        "renalHepaticAdjustment": null,
+        "drugInteractionRegimen": null,
+        "fieldNullReasonFa": "محصول مراقبت موضعی است؛ دوز دارویی، حداکثر یا تعدیل و تداخلِ مستند مختص همین بسته تأیید نشده‌اند؛ عدد ساخته نشود.",
+        "gradeFa": "راهنمای بالینی رده‌محور؛ هویت و شرایط دقیق محصول از شواهد بسته و سازنده جداگانه ارزیابی می‌شود.",
+        "release": "review_only"
+      }
     },
     {
       "key": "pack:matilda-baby-atopic-emollient-50ml",
@@ -197,7 +268,25 @@
       },
       "numericStorageOperator": "<",
       "numericStorageEvidence": "owner_reported",
-      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited"
+      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited",
+      "clinical": {
+        "roleFa": "نرم‌کنندهٔ باقی‌ماندنی؛ کاربرد کلی برای خشکی. شواهد اختصاصی محصول برای درمان اگزما یافت نشد.",
+        "referenceIds": [
+          "NICE",
+          "AAD",
+          "AAP"
+        ],
+        "ageInterpretationFa": "ادعای «از بدو تولد» تنها در فروشنده دیده شد؛ مصرف از بدو تولد برای این تیوب به‌عنوان دادهٔ تأییدشده وارد نشود.",
+        "safetyFa": "فهرست‌های فروشنده یکدست نیستند؛ نبود عطر، نبود مواد حساسیت‌زا و وجود روغن بادام برای تیوب ۵۰ قطعی نیست.",
+        "administrationBoundaryFa": "متن و فهرست ترکیبات ۲۰۰ یا مدل پوست سر ۵۰ به تیوب ۵۰ منتقل نشود.",
+        "pediatricDrugDose": null,
+        "maximumDose": null,
+        "renalHepaticAdjustment": null,
+        "drugInteractionRegimen": null,
+        "fieldNullReasonFa": "محصول مراقبت موضعی است؛ دوز دارویی، حداکثر یا تعدیل و تداخلِ مستند مختص همین بسته تأیید نشده‌اند؛ عدد ساخته نشود.",
+        "gradeFa": "راهنمای بالینی رده‌محور؛ هویت و شرایط دقیق محصول از شواهد بسته و سازنده جداگانه ارزیابی می‌شود.",
+        "release": "review_only"
+      }
     },
     {
       "key": "pack:dermagor-atopicalm-visage-8h-40ml",
@@ -234,7 +323,25 @@
       },
       "numericStorageOperator": "<",
       "numericStorageEvidence": "owner_reported",
-      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited"
+      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited",
+      "clinical": {
+        "roleFa": "مرطوب‌کنندهٔ صورت بدون آبکشی؛ مرجع بازار خارجی. 8H ادعای روی بسته است، نه فاصلهٔ مصرف یا مدرک اثربخشی بالینی.",
+        "referenceIds": [
+          "NICE",
+          "AAD",
+          "AAP"
+        ],
+        "ageInterpretationFa": "سن مجاز مدل 8H مشخص نیست؛ برای کودکان برچسب همین مدل لازم است؛ حد پایین ۳ سال مدل بدن منتقل نشود.",
+        "safetyFa": "عطر در فهرست منبع خارجی برای مدل 8H گزارش شده؛ معنی فاقد عطر ندارد. لیست همان بسته و سری وارداتی ایران همچنان لازم است.",
+        "administrationBoundaryFa": "به نسخهٔ 24H و مدل بدن ۲۵۰ تبدیل نشود.",
+        "pediatricDrugDose": null,
+        "maximumDose": null,
+        "renalHepaticAdjustment": null,
+        "drugInteractionRegimen": null,
+        "fieldNullReasonFa": "محصول مراقبت موضعی است؛ دوز دارویی، حداکثر یا تعدیل و تداخلِ مستند مختص همین بسته تأیید نشده‌اند؛ عدد ساخته نشود.",
+        "gradeFa": "راهنمای بالینی رده‌محور؛ هویت و شرایط دقیق محصول از شواهد بسته و سازنده جداگانه ارزیابی می‌شود.",
+        "release": "review_only"
+      }
     },
     {
       "key": "pack:dermagor-atopicalm-corps-250ml",
@@ -271,12 +378,67 @@
       },
       "numericStorageOperator": "<",
       "numericStorageEvidence": "owner_reported",
-      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited"
+      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited",
+      "clinical": {
+        "roleFa": "مرطوب‌کنندهٔ بدن باقی‌ماندنی. راهنماها برای اگزمای کودکان گزینهٔ بدون عطر را ترجیح می‌دهند؛ این مدل طبق سازنده عطر دارد.",
+        "referenceIds": [
+          "NICE",
+          "AAD",
+          "AAP"
+        ],
+        "ageInterpretationFa": "سازنده روی صفحهٔ مدل بدن ۳ سال و بالاتر را ذکر کرده. این محدوده متعلق به مدل بدن و منبع سازنده است؛ برچسب ایران مستقل بررسی شود.",
+        "safetyFa": "در فهرست رسمی همین مدل Parfum وجود دارد؛ ادعای فاقد عطر یا تأیید برای زیر ۳ سال ثبت نشود.",
+        "administrationBoundaryFa": "دستور سازندهٔ خارجی برای مدل بدن ثبت شده اما به مدل صورت یا سری تأییدنشدهٔ ایران منتقل نشود.",
+        "pediatricDrugDose": null,
+        "maximumDose": null,
+        "renalHepaticAdjustment": null,
+        "drugInteractionRegimen": null,
+        "fieldNullReasonFa": "محصول مراقبت موضعی است؛ دوز دارویی، حداکثر یا تعدیل و تداخلِ مستند مختص همین بسته تأیید نشده‌اند؛ عدد ساخته نشود.",
+        "gradeFa": "راهنمای بالینی رده‌محور؛ هویت و شرایط دقیق محصول از شواهد بسته و سازنده جداگانه ارزیابی می‌شود.",
+        "release": "review_only"
+      }
     }
   ],
   "ownerStorageClarification": {
     "date": "2026-12-24",
     "scope": "seven atopic package records only",
     "noteFa": "طبق گزارش کاربر، برای هر هفت بسته دمای نگهداری کمتر از ۳۰ درجه و مدت مصرف مشخصی پس از بازکردن درج نشده است. درج‌نشدن به معنی استفادهٔ نامحدود نیست. این داده مشاهدهٔ مستقل یا مجوز انتشار بالینی نیست."
+  },
+  "clinicalReview": {
+    "reviewedOn": "2026-12-24",
+    "status": "evidence_checked_not_pharmacist_approved",
+    "refs": {
+      "NICE": {
+        "url": "https://www.nice.org.uk/guidance/cg57/chapter/Recommendations",
+        "mirror": "https://www.ncbi.nlm.nih.gov/books/NBK571009/",
+        "type": "راهنمای بالینی اگزمای زیر ۱۲ سال",
+        "scope": "اگزمای آتوپیکِ تشخیص‌داده‌شده، نه تأیید برند؛ بندهای نرم‌کننده، شست‌وشو و ارجاع"
+      },
+      "AAD": {
+        "url": "https://www.aad.org/member/clinical-quality/guidelines/atopic-dermatitis/pediatric-atopic-dermatitis",
+        "type": "راهنمای متخصصان پوست برای اگزمای کودکان",
+        "scope": "توصیهٔ قوی برای ردهٔ مرطوب‌کننده‌ها؛ نه اثربخشی مقایسه‌ای این هفت محصول"
+      },
+      "AAP": {
+        "url": "https://www.aap.org/en/patient-care/atopic-dermatitis/treatment-of-atopic-dermatitis/",
+        "report": "https://publications.aap.org/pediatrics/article/155/6/e2025071812/201952/Atopic-Dermatitis-Update-on-Skin-Directed",
+        "type": "گزارش و راهنمای عملی آکادمی اطفال آمریکا",
+        "scope": "مرطوب‌کننده، شویندهٔ ملایم بدون صابون و عطر و تشخیص نیاز به درمان اگزمای فعال"
+      },
+      "UREA": {
+        "url": "https://dermnetnz.org/topics/urea",
+        "type": "مرجع بالینی اورهٔ موضعی در نیوزیلند",
+        "scope": "خطر سوزش و محدودیت پوست ترک‌خورده، خونریزی‌دار، عفونی یا ترشح‌دار. عبارت‌های سنی این مرجع مجوز مصرف برای آتوپیکس ایران نیست."
+      }
+    },
+    "classAdviceFa": [
+      "مرطوب‌کنندهٔ بدون عطر بخشی از مراقبت پایهٔ اگزماست؛ شواهد رده‌ای هستند، نه تأیید اثربخشی این برندها یا درمان کافی برای شعله‌وری.",
+      "پس از شست‌وشو معمولاً نرم‌کننده روی پوست کمی مرطوب استفاده می‌شود (AAP)؛ برای هر محصول دستور مستند همان بسته را جداگانه ثبت کنید. اگر با موضعی تجویزی در یک زمان استفاده می‌شوند، جدا و با چند دقیقه فاصله طبق NICE؛ ترتیب مطلق یا زمان‌بندی اختصاصی برای این برندها تعیین نشد.",
+      "شویندهٔ ملایمِ بدون عطر و صابون آبکشی می‌شود؛ جایگزین کرم باقی‌ماندنی نیست. توصیه نکردن افزودنیِ حمام به معنی حذف نرم‌کنندهٔ معمول یا شویندهٔ جایگزین صابون نیست.",
+      "اگر فرآورده‌ای تحریک پایدار ایجاد کرد، تحمل‌پذیری و نوع محصول دوباره بررسی شود. ادعای «هیپوآلرژیک» ضمانت نبودِ حساسیت نیست.",
+      "ترشح، دلمه، جوش چرکی، بدترشدن سریع یا تب در کودک مبتلا به اگزما نیازمند ارزیابی است. تاول‌های خوشه‌ای دردناک یا زخم‌های فرورفته با احتمال اگزمای هرپتیک، ارزیابی فوری همان روز می‌خواهند."
+    ],
+    "pediatricDrugAllowlistChanges": false,
+    "clinicalRuntimeChanged": false
   }
 }
