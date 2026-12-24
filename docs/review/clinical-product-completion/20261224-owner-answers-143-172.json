@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 143,
+      "key": "pack:pedia-d3-30",
+      "selection": "هر ۱ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 1
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 144,
+      "key": "base:biomil-soy",
+      "selection": "شیر و سویا هر دو ذکر شدن",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "soyListed": true
+      },
+      "eligibleForPublicRelease": false,
+      "supersedesPriorPickerSelection": true
+    },
+    {
+      "n": 145,
+      "key": "family:babyline-hair-body-shampoo",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 146,
+      "key": "pack:salbutamol-exir-120",
+      "selection": "یک ماه",
+      "ownerReportedLabelReading": {
+        "afterOpeningDuration": "one month"
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 147,
+      "key": "family:exidel-aburaihan-cream-30",
+      "selection": "بله، ۳۰ گرم",
+      "ownerReportedLabelReading": {
+        "netWeightG": 30
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 148,
+      "key": "pack:simosed-sleep-120",
+      "selection": "هر ۵ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 5
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 149,
+      "key": "base:nan-ha-1",
+      "selection": "شیر ذکر شده؛ سویا نه",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "soyNotMentionedNotFreeOfClaim": true
+      },
+      "eligibleForPublicRelease": false,
+      "supersedesPriorPickerSelection": true
+    },
+    {
+      "n": 150,
+      "key": "family:babyskin-kids-sun-35-50",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 151,
+      "key": "pack:salbutamol-raha-120",
+      "selection": "یک ماه",
+      "ownerReportedLabelReading": {
+        "afterOpeningDuration": "one month"
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 152,
+      "key": "family:lactulose-ramo",
+      "selection": "بله، ۲۴۰ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "volumeMl": 240
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 153,
+      "key": "pack:supplex-calcium-300",
+      "selection": "هر ۵ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 5
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 154,
+      "key": "base:nan-optipro-1",
+      "selection": "شیر ذکر شده؛ سویا نه",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "soyNotMentionedNotFreeOfClaim": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 155,
+      "key": "family:eczacin-atopy-control-50",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 156,
+      "key": "family:aras-co-night-60",
+      "selection": "زیر ۲۵ درجه",
+      "ownerReportedLabelReading": {
+        "storageBelowC": 25
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 157,
+      "key": "family:acetagrophen-drops-100",
+      "selection": "یک ماه",
+      "ownerReportedLabelReading": {
+        "afterOpeningDuration": "one month"
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 158,
+      "key": "pack:suprabion-calcitra-200",
+      "selection": "هر ۵ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 5
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 159,
+      "key": "base:nan-optipro-2",
+      "selection": "شیر ذکر شده؛ سویا نه",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "soyNotMentionedNotFreeOfClaim": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 160,
+      "key": "family:elvina-baby-hairbody-250",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 161,
+      "key": "family:artiman-thyme-120",
+      "selection": "زیر ۲۵ درجه",
+      "ownerReportedLabelReading": {
+        "storageBelowC": 25
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 162,
+      "key": "family:acetaminophen-emad",
+      "selection": "یک ماه",
+      "ownerReportedLabelReading": {
+        "afterOpeningDuration": "one month"
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 163,
+      "key": "pack:vitarol-kharazmi-d3-30",
+      "selection": "هر ۱ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 1
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 164,
+      "key": "base:nan-optipro-3",
+      "selection": "شیر ذکر شده؛ سویا نه",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "soyNotMentionedNotFreeOfClaim": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 165,
+      "key": "family:elvina-kids-sun-spray-150",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 166,
+      "key": "family:behestan-prospan-cherry-100",
+      "selection": "زیر ۲۵ درجه",
+      "ownerReportedLabelReading": {
+        "storageBelowC": 25
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 167,
+      "key": "family:actolukast-4-gran",
+      "selection": "باقیمانده دور ریخته شود",
+      "ownerReportedLabelReading": {
+        "discardRemainder": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 168,
+      "key": "pack:vitokid-alhavi-multivitamin-30",
+      "selection": "هر ۱ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 1
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 169,
+      "key": "family:aptakid-pronutra-3plus-400",
+      "selection": "شیر ذکر شده؛ سویا نه",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "soyNotMentionedNotFreeOfClaim": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 170,
+      "key": "family:firooz-shampoo-tropical",
+      "selection": "فقط عنوان کودک داره",
+      "ownerReportedLabelReading": {
+        "childLabel": true,
+        "numericAgeStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 171,
+      "key": "family:pediabest-cough",
+      "selection": "زیر ۲۵ درجه",
+      "ownerReportedLabelReading": {
+        "storageBelowC": 25
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 172,
+      "key": "family:adwikid-alhavi",
+      "selection": "یک ماه",
+      "ownerReportedLabelReading": {
+        "afterOpeningDuration": "one month"
+      },
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Owner-reported readings for the matched product only. Explicit corrections supersede earlier picker taps. Allergen omission is not an allergen-free claim. Not independent verification or publication authorization."
+}
