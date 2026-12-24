@@ -71,3 +71,14 @@ test('owner-confirmed Kid3 Forte package projects only the mL label strength', (
   assert.match(r.warningsFa, /نه دوز مصرف/);
   assert.doesNotMatch(JSON.stringify(r), /400 IU\/drop|1200 IU\/mL/);
 });
+
+test('conflicting storage never borrows another market or formulation instructions', () => {
+  for (const key of ["base:vitabiotics-osteocare","family:vitabiotics-feroglobin-plus-liquid-200","family:arta-baby-synbiotic-30","base:eurhovital-ferrokids"]) {
+    const profile = getCatalogReferenceProfile(key);
+    assert.ok(profile, key);
+    assert.equal(profile.storageExact, false, key);
+    assert.match(profile.storageFa, /بروشور همین بسته تأیید نشده/);
+    assert.doesNotMatch(profile.storageFa, /یخچال|۲۵|۳ ماه|۸ هفته/);
+  }
+  assert.equal(getCatalogReferenceProfile('family:acetaminophen-daroupakhsh-rectal-325')?.storageExact, true);
+});
