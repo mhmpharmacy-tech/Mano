@@ -4,7 +4,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfileSections.tsx';
 import { readFileSync } from 'node:fs';
-import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa } from './catalogReferenceProfiles.ts';
+import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
 test('Atlas quarantines exactly 246 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
@@ -41,4 +41,22 @@ test('Atlas neutralizes only the 28 exact Batch F formula preparation timing tem
   const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey: 'base:aptamil-1' }));
   assert.match(html, /روش آماده‌سازی این بسته هنوز تأیید نشده است/);
   assert.doesNotMatch(html, /آب جوشیده ولرم|پس از یک ساعت/);
+});
+
+
+test('disputed product strengths stay out of Atlas profile text and nutrient amounts', () => {
+  for (const key of ['family:bsk-kid3-fort-15', 'base:sanostol-plus-iron']) {
+    const r = getCatalogReferenceProfile(key);
+    assert.ok(r);
+    assert.equal(r.reportedStrengthFa, null);
+    assert.match(r.reportedStrengthDisplayFa ?? '', /تأیید نشده/);
+    assert.ok(r.nutrientFacts.length > 0);
+    for (const n of r.nutrientFacts) {
+      assert.match(n.amountText, /تأیید نشده/);
+      assert.equal(n.servingUnit, null);
+      assert.equal(n.amountDisplayFa, null);
+      assert.equal(n.status, 'needs_label_check');
+    }
+  }
+  assert.notEqual(getCatalogReferenceProfile('family:bsk-kid3-15')?.reportedStrengthFa, null);
 });

@@ -339,7 +339,17 @@ class CatalogReferenceProfilesTest {
         assertEquals("۷ میلی‌گرم (mg)", bioprosyn.nutrientFacts.first().amountDisplayFa)
         assertEquals("هر ۱ میلی‌لیتر (1 mL)", bioprosyn.nutrientFacts.first().servingUnitDisplayFa)
         assertEquals("ال‌آرژنین (L-Arginine)", profiles["pack:vita-khosh-arginine-200"]?.genericOrActiveDisplayFa)
-        assertTrue(profiles["base:sanostol-plus-iron"]?.reportedStrengthDisplayFa?.contains("۱۰ میلی‌گرم (mg)") == true)
+        for (key in listOf("family:bsk-kid3-fort-15", "base:sanostol-plus-iron")) {
+            val held = requireNotNull(profiles[key])
+            assertNull(held.reportedStrengthFa)
+            assertTrue(held.reportedStrengthDisplayFa.orEmpty().contains("تأیید نشده"))
+            assertTrue(held.nutrientFacts.isNotEmpty())
+            assertTrue(held.nutrientFacts.all { n ->
+                n.amountText.contains("تأیید نشده") && n.servingUnit == null &&
+                    n.amountDisplayFa == null && !n.isVerifiedReference
+            })
+        }
+        assertNotNull(profiles["family:bsk-kid3-15"]?.reportedStrengthFa)
 
         // Verify raw file safety assertions and Batch 3 rule markers
         val rawArr = root.getJSONArray("profiles")

@@ -249,6 +249,8 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             continue
         }
         val key = optNullableString(obj, "key") ?: continue
+        val strengthHeld = key == "family:bsk-kid3-fort-15" || key == "base:sanostol-plus-iron"
+        val heldStrengthNote = "مقدار و مبنای اندازه‌گیری این بسته هنوز تأیید نشده است."
         val safeSources = optStringList(obj, "sources").filter { url ->
             url.startsWith("https://") &&
                 !url.contains("vertexaisearch") &&
@@ -270,8 +272,8 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             genericOrActiveDisplayFa = optNullableString(obj, "genericOrActiveDisplayFa"),
             classNameFa = obj.optString("classNameFa"),
             dosageFormFa = optNullableString(obj, "dosageFormFa"),
-            reportedStrengthFa = optNullableString(obj, "reportedStrengthFa"),
-            reportedStrengthDisplayFa = optNullableString(obj, "reportedStrengthDisplayFa"),
+            reportedStrengthFa = if (strengthHeld) null else optNullableString(obj, "reportedStrengthFa"),
+            reportedStrengthDisplayFa = if (strengthHeld) heldStrengthNote else optNullableString(obj, "reportedStrengthDisplayFa"),
             reportedPackFa = optNullableString(obj, "reportedPackFa"),
             reportedPackDisplayFa = optNullableString(obj, "reportedPackDisplayFa"),
             labelScriptPriority = optNullableString(obj, "labelScriptPriority") ?: "needs_script_check",
@@ -280,7 +282,12 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             authorizationHolderFa = optNullableString(obj, "authorizationHolderFa"),
             brandOriginNoteFa = optNullableString(obj, "brandOriginNoteFa"),
             compositionItems = optStringList(obj, "compositionItems"),
-            nutrientFacts = optNutrientFacts(obj),
+            nutrientFacts = optNutrientFacts(obj).map { row ->
+                if (strengthHeld) row.copy(
+                    amountText = heldStrengthNote, servingUnit = null, amountDisplayFa = null,
+                    servingUnitDisplayFa = null, status = "needs_label_check",
+                ) else row
+            },
             excipientNoteFa = optNullableString(obj, "excipientNoteFa"),
             indicationSummaryFa = obj.optString("indicationSummaryFa"),
             ageGroupFa = obj.optString("ageGroupFa"),
