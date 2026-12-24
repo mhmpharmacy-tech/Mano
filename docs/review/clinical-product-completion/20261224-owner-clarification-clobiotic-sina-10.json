@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:clobiotic-sina-10",
+  "market": "Iran",
+  "variant": "Sina Darou Clobiotic chloramphenicol eye drops 0.5%, 10 mL",
+  "field": "afterOpeningDuration",
+  "ownerReportedLeafletReading": {
+    "durationDays": 21
+  },
+  "basis": "Owner confirmed reading exact 10 mL leaflet separately; not inferred from 5 mL. Generic 28-day default not adopted. Temperature after opening not established by this reply.",
+  "eligibleForPublicRelease": false
+}
