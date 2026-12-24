@@ -38,7 +38,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,14 +46,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import com.example.domain.util.PersianNormalizer
 import com.example.ui.theme.ManoColorFamily
 import com.example.ui.theme.ManoMotion
@@ -95,9 +95,17 @@ data class AtlasNutrientFact(
     val amountText: String,
     val servingUnit: String?,
     val status: String,
+    val amountDisplayFa: String? = null,
+    val servingUnitDisplayFa: String? = null,
 ) {
     val isVerifiedReference: Boolean
         get() = status == "verified_reference"
+
+    val displayAmount: String
+        get() = amountDisplayFa?.takeIf { it.isNotBlank() } ?: amountText
+
+    val displayServing: String
+        get() = servingUnitDisplayFa?.takeIf { it.isNotBlank() } ?: servingUnit ?: "طبق برچسب فارسی"
 }
 
 /**
@@ -117,10 +125,15 @@ data class CatalogReferenceProfile(
     val hasBatch20261223: Boolean,
     val hasLabelFacts: Boolean,
     val genericOrActiveFa: String?,
+    val genericOrActiveDisplayFa: String? = null,
     val classNameFa: String,
     val dosageFormFa: String?,
     val reportedStrengthFa: String?,
+    val reportedStrengthDisplayFa: String? = null,
     val reportedPackFa: String?,
+    val reportedPackDisplayFa: String? = null,
+    val labelScriptPriority: String = "needs_script_check",
+    val labelScriptNoteFa: String? = null,
     val manufacturerFa: String?,
     val authorizationHolderFa: String?,
     val brandOriginNoteFa: String?,
@@ -147,15 +160,16 @@ data class CatalogReferenceProfile(
     val sources: List<String>,
 ) {
     val activeSummaryText: String
-        get() = genericOrActiveFa?.takeIf { it.isNotBlank() }
+        get() = genericOrActiveDisplayFa?.takeIf { it.isNotBlank() }
+            ?: genericOrActiveFa?.takeIf { it.isNotBlank() }
             ?: compositionItems.firstOrNull()?.takeIf { it.isNotBlank() }
             ?: "نامشخص — برچسب بررسی شود"
 
     val strengthPackSummaryText: String
         get() = listOfNotNull(
-            reportedStrengthFa?.takeIf { it.isNotBlank() },
+            (reportedStrengthDisplayFa ?: reportedStrengthFa)?.takeIf { it.isNotBlank() },
             dosageFormFa?.takeIf { it.isNotBlank() },
-            reportedPackFa?.takeIf { it.isNotBlank() },
+            (reportedPackDisplayFa ?: reportedPackFa)?.takeIf { it.isNotBlank() },
         ).joinToString(" • ").ifBlank { "نامشخص — برچسب بررسی شود" }
 
     val makerSummaryText: String
@@ -163,6 +177,20 @@ data class CatalogReferenceProfile(
             manufacturerFa?.takeIf { it.isNotBlank() }?.let { "سازنده: $it" },
             authorizationHolderFa?.takeIf { it.isNotBlank() && it != manufacturerFa }?.let { "برند/پروانه: $it" },
         ).joinToString(" | ").ifBlank { "نامشخص — برچسب بررسی شود" }
+
+    val isPersianPrimaryLabel: Boolean
+        get() = labelScriptPriority == "persian_primary"
+
+    val isNonPersianReferenceLabel: Boolean
+        get() = labelScriptPriority == "non_persian_reference"
+
+    /** Sort rank favoring confirmed Persian-script packs first, then unaudited, then non-Persian references. */
+    val persianLabelSortRank: Int
+        get() = when (labelScriptPriority) {
+            "persian_primary" -> 0
+            "needs_script_check" -> 1
+            else -> 2
+        }
 }
 
 fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProfile> {
@@ -201,6 +229,8 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
                     amountText = amount,
                     servingUnit = serving,
                     status = status,
+                    amountDisplayFa = optNullableString(row, "amountDisplayFa"),
+                    servingUnitDisplayFa = optNullableString(row, "servingUnitDisplayFa"),
                 ),
             )
         }
@@ -237,10 +267,15 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             hasBatch20261223 = obj.optBoolean("hasBatch20261223", false),
             hasLabelFacts = obj.optBoolean("hasLabelFacts", false),
             genericOrActiveFa = optNullableString(obj, "genericOrActiveFa"),
+            genericOrActiveDisplayFa = optNullableString(obj, "genericOrActiveDisplayFa"),
             classNameFa = obj.optString("classNameFa"),
             dosageFormFa = optNullableString(obj, "dosageFormFa"),
             reportedStrengthFa = optNullableString(obj, "reportedStrengthFa"),
+            reportedStrengthDisplayFa = optNullableString(obj, "reportedStrengthDisplayFa"),
             reportedPackFa = optNullableString(obj, "reportedPackFa"),
+            reportedPackDisplayFa = optNullableString(obj, "reportedPackDisplayFa"),
+            labelScriptPriority = optNullableString(obj, "labelScriptPriority") ?: "needs_script_check",
+            labelScriptNoteFa = optNullableString(obj, "labelScriptNoteFa"),
             manufacturerFa = optNullableString(obj, "manufacturerFa"),
             authorizationHolderFa = optNullableString(obj, "authorizationHolderFa"),
             brandOriginNoteFa = optNullableString(obj, "brandOriginNoteFa"),
@@ -326,6 +361,11 @@ fun AtlasProfileCardColorBlocks(
                 label = "${completenessTierLabelFa(profile.completenessTier)} • ${PersianNormalizer.toPersianDigits(profile.completenessScore.toString())}٪",
                 family = tierFam,
             )
+            if (profile.isPersianPrimaryLabel) {
+                AtlasFamilyPill(label = "برچسب فارسی", family = activeFam)
+            } else if (profile.isNonPersianReferenceLabel) {
+                AtlasFamilyPill(label = "نمای مرجع غیرفارسی", family = safetyFam)
+            }
             if (profile.registryOrigin != "upr") {
                 AtlasFamilyPill(label = "بسته ورودی جدید", family = strengthFam)
             }
@@ -538,13 +578,35 @@ fun AtlasProfileDetailSections(
             }
         }
 
+        // Honest pack-label script priority banner
+        if (profile.isNonPersianReferenceLabel) {
+            AtlasAlertBanner(
+                title = "نمای مرجع غیرفارسی",
+                body = profile.labelScriptNoteFa
+                    ?: "این تصویر مربوط به نسخه غیرفارسی یا منطقه‌ای است؛ ظاهر و چیدمان متن روی بسته فارسی بازار ایران ممکن است متفاوت باشد.",
+                family = safetyFam,
+                icon = Icons.Rounded.Info,
+            )
+        } else if (profile.isPersianPrimaryLabel) {
+            AtlasAlertBanner(
+                title = "اولویت برچسب فارسی",
+                body = profile.labelScriptNoteFa
+                    ?: "این محصول دارای شواهد برچسب فارسی ثبت‌شده است؛ تطبیق نهایی روی بسته فیزیکی همچنان الزامی است.",
+                family = activeFam,
+                icon = Icons.Rounded.Shield,
+            )
+        }
+
         // 1. Active Ingredients & Composition (Emerald-Teal / sage)
         AtlasColoredSectionCard(
             title = "مواد مؤثره و ترکیبات",
             icon = Icons.Rounded.Science,
             family = activeFam,
         ) {
-            AtlasFieldLine("نام ژنریک / ماده مؤثره", profile.genericOrActiveFa)
+            AtlasFieldLine(
+                "نام ژنریک / ماده مؤثره",
+                profile.genericOrActiveDisplayFa ?: profile.genericOrActiveFa,
+            )
             profile.nameEn?.let { AtlasFieldLine("نام لاتین بسته", it) }
             if (profile.nutrientFacts.isNotEmpty()) {
                 HorizontalDivider(color = activeFam.border)
@@ -577,8 +639,21 @@ fun AtlasProfileDetailSections(
         ) {
             AtlasFieldLine("گروه دارویی / دسته محصول", profile.classNameFa)
             AtlasFieldLine("شکل دارویی / نوع فرآورده", profile.dosageFormFa)
-            AtlasFieldLine("غلظت / دوز گزارش‌شده", profile.reportedStrengthFa)
-            AtlasFieldLine("اندازه / حجم بسته", profile.reportedPackFa)
+            AtlasFieldLine(
+                "غلظت / دوز گزارش‌شده",
+                profile.reportedStrengthDisplayFa ?: profile.reportedStrengthFa,
+            )
+            AtlasFieldLine(
+                "اندازه / حجم بسته",
+                profile.reportedPackDisplayFa ?: profile.reportedPackFa,
+            )
+            if (profile.labelScriptPriority == "needs_script_check") {
+                AtlasFieldLine("وضعیت زبان جلد تصویر", "نیازمند بررسی بصری زبان جلد (فارسی / غیرفارسی)")
+            } else if (profile.isPersianPrimaryLabel) {
+                AtlasFieldLine("وضعیت زبان جلد تصویر", "برچسب فارسی ثبت‌شده")
+            } else if (profile.isNonPersianReferenceLabel) {
+                AtlasFieldLine("وضعیت زبان جلد تصویر", "نمای مرجع غیرفارسی")
+            }
             AtlasFieldLine("شرکت سازنده", profile.manufacturerFa)
             AtlasFieldLine("صاحب پروانه / برند", profile.authorizationHolderFa)
             profile.brandOriginNoteFa?.let {
@@ -790,18 +865,34 @@ private fun AtlasAlertBanner(
 
 @Composable
 private fun AtlasFieldLine(label: String, value: String?) {
+    val unitColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val cleanValue = value?.takeIf { it.isNotBlank() }
+    val annotated = remember(cleanValue, unitColor) {
+        cleanValue?.let { formatDualUnitAnnotatedString(it, unitColor) }
+    }
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Text(
-            text = value?.takeIf { it.isNotBlank() } ?: "نامشخص — برچسب بسته بررسی شود",
-            style = MaterialTheme.typography.bodySmall,
-            fontWeight = if (value.isNullOrBlank()) FontWeight.Normal else FontWeight.SemiBold,
-            color = if (value.isNullOrBlank()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
-        )
+        if (annotated != null) {
+            Text(
+                text = annotated,
+                style = MaterialTheme.typography.bodySmall.copy(
+                    fontFeatureSettings = "tnum",
+                ),
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        } else {
+            Text(
+                text = "نامشخص — برچسب بسته بررسی شود",
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.Normal,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 
@@ -938,46 +1029,44 @@ private fun AtlasNutrientFactsTable(
                             }
                         }
 
+                        val unitMutedColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        val servingMutedColor = unitMutedColor.copy(alpha = 0.85f)
                         Box(
-                            modifier = Modifier.weight(1.05f),
+                            modifier = Modifier.weight(1.15f),
                             contentAlignment = Alignment.Center,
                         ) {
-                            val isLatinAmount = fact.isVerifiedReference &&
-                                fact.amountText.any { it in 'A'..'Z' || it in 'a'..'z' } &&
-                                fact.amountText.none { it in '\u0600'..'\u06FF' }
-                            if (isLatinAmount) {
-                                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                                    Text(
-                                        text = fact.amountText,
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            fontFeatureSettings = "tnum",
-                                        ),
-                                        fontWeight = FontWeight.Bold,
-                                        color = family.accentInk,
-                                        textAlign = TextAlign.Center,
-                                    )
-                                }
-                            } else {
-                                Text(
-                                    text = fact.amountText,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        fontFeatureSettings = "tnum",
-                                    ),
-                                    fontWeight = if (fact.isVerifiedReference) FontWeight.Bold else FontWeight.Normal,
-                                    color = if (fact.isVerifiedReference) family.accentInk else warningFamily.accentInk,
-                                    textAlign = TextAlign.Center,
+                            val amountText = fact.displayAmount
+                            val annotated = remember(amountText, unitMutedColor) {
+                                formatDualUnitAnnotatedString(
+                                    text = amountText,
+                                    unitColor = unitMutedColor,
                                 )
                             }
+                            Text(
+                                text = annotated,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontFeatureSettings = "tnum",
+                                ),
+                                fontWeight = if (fact.isVerifiedReference) FontWeight.Bold else FontWeight.Normal,
+                                color = if (fact.isVerifiedReference) family.accentInk else warningFamily.accentInk,
+                                textAlign = TextAlign.Center,
+                            )
                         }
 
+                        val servingAnnotated = remember(fact.displayServing, servingMutedColor) {
+                            formatDualUnitAnnotatedString(
+                                text = fact.displayServing,
+                                unitColor = servingMutedColor,
+                            )
+                        }
                         Text(
-                            text = fact.servingUnit ?: "طبق برچسب",
+                            text = servingAnnotated,
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontFeatureSettings = "tnum",
                             ),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.End,
-                            modifier = Modifier.weight(0.85f),
+                            modifier = Modifier.weight(0.95f),
                         )
                     }
                 }
@@ -1017,9 +1106,46 @@ private fun AtlasNutrientFactsTable(
         }
 
         Text(
-            text = "مقادیر بالا مرجع اطلاعاتی منابع رسمی هستند و پیش از مصرف باید با جدول روی جعبه فیزیکی تطبیق داده شوند.",
+            text = "مقادیر بالا به شکل فارسی‌اول همراه واحد بین‌المللی در پرانتز نمایش داده شده‌اند و پیش از مصرف باید با جدول روی جعبه فیزیکی تطبیق داده شوند.",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+    }
+}
+
+private val INTERNATIONAL_UNIT_PAREN_REGEX = Regex("""\((?:[0-9.,]+\s*)?(?:mg|mcg|IU|CFU|mL|g|L|kg|kcal)(?:\s*/\s*(?:[0-9.,]+\s*)?(?:mg|mcg|IU|CFU|mL|g|L|kg|kcal))?\)""")
+
+/**
+ * Renders Persian-first text normally while styling any parenthetical international
+ * unit code (e.g. `(mg)`, `(IU)`, `(5 mL)`) smaller, muted, and LTR-isolated so
+ * mixed Persian/Latin dosages stay crisp inside RTL layouts.
+ */
+private fun formatDualUnitAnnotatedString(
+    text: String,
+    unitColor: androidx.compose.ui.graphics.Color,
+) = buildAnnotatedString {
+    var cursor = 0
+    INTERNATIONAL_UNIT_PAREN_REGEX.findAll(text).forEach { match ->
+        if (match.range.first > cursor) {
+            append(text.substring(cursor, match.range.first))
+        }
+        val start = length
+        // Wrap parenthetical unit with Unicode Left-to-Right Isolate so RTL never flips it
+        append("\u2066")
+        append(match.value)
+        append("\u2069")
+        addStyle(
+            style = SpanStyle(
+                color = unitColor,
+                fontSize = 0.84.em,
+                fontWeight = FontWeight.Normal,
+            ),
+            start = start,
+            end = length,
+        )
+        cursor = match.range.last + 1
+    }
+    if (cursor < text.length) {
+        append(text.substring(cursor))
     }
 }

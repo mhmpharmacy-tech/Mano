@@ -8,7 +8,8 @@
     "docs/review/catalog-brochure-enrichment-20261224-c.json",
     "docs/review/catalog-brochure-enrichment-20261224-d.json",
     "docs/review/catalog-brochure-enrichment-20261224-e.json",
-    "docs/review/catalog-brochure-enrichment-20261224-f.json"
+    "docs/review/catalog-brochure-enrichment-20261224-f.json",
+    "docs/review/catalog-brochure-enrichment-20261224-g.json"
   ],
   "pharmacistReviewQueueFile": "docs/review/pharmacist-review-queue-20261224.json",
   "sourcePriorityOrder": [
@@ -57,7 +58,11 @@
     "supplementsNeedingLabelCheck": 115,
     "totalNutrientFactRows": 644,
     "verifiedNutrientFactRows": 386,
-    "needsLabelCheckNutrientFactRows": 258
+    "needsLabelCheckNutrientFactRows": 258,
+    "persianPrimaryPackCount": 2,
+    "nonPersianReferencePackCount": 7,
+    "needsScriptCheckPackCount": 702,
+    "nutrientFactRowsDisplayFormatted": 644
   },
   "safetyAssertions": {
     "allClinicalApprovedFalse": true,

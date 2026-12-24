@@ -152,6 +152,63 @@ object ManoMotion {
       )
   }
 
+  /** Smooth RTL slide-and-settle entrance when navigating into the symptom checker section. */
+  fun symptomScreenEnter(fromLeft: Boolean = false): EnterTransition {
+    val sign = if (fromLeft) 1 else -1
+    return fadeIn(animationSpec = fadeEnterSpec(240)) +
+      slideInHorizontally(animationSpec = slideSpec(290)) { fullWidth -> sign * (fullWidth / 9) } +
+      scaleIn(animationSpec = scaleEnterSpec(290), initialScale = 0.986f)
+  }
+
+  /** Crisp emphasized-accelerate departure when leaving the symptom checker section. */
+  fun symptomScreenExit(toRight: Boolean = false): ExitTransition {
+    val sign = if (toRight) -1 else 1
+    return fadeOut(animationSpec = fadeExitSpec(170)) +
+      slideOutHorizontally(animationSpec = exitSlideSpec(200)) { fullWidth -> sign * (fullWidth / 14) } +
+      scaleOut(animationSpec = tween(180, easing = EmphasizedAccelerate), targetScale = 0.992f)
+  }
+
+  /**
+   * Directional RTL step transition for symptom screening wizard (symptom -> age/temp -> red flags -> outcome).
+   * Keeps critical outcome and red-flag checklists brisk (< 280ms) with zero artificial delay.
+   */
+  fun symptomStepTransform(movingForward: Boolean): ContentTransform {
+    val enterSign = if (movingForward) -1 else 1
+    return (
+      fadeIn(animationSpec = fadeEnterSpec(210)) +
+        slideInHorizontally(animationSpec = slideSpec(260)) { fullWidth -> enterSign * (fullWidth / 10) } +
+        scaleIn(animationSpec = scaleEnterSpec(260), initialScale = 0.988f)
+      ) togetherWith (
+      fadeOut(animationSpec = fadeExitSpec(135)) +
+        slideOutHorizontally(animationSpec = exitSlideSpec(170)) { fullWidth -> -enterSign * (fullWidth / 14) } +
+        scaleOut(animationSpec = tween(150, easing = EmphasizedAccelerate), targetScale = 0.994f)
+      )
+  }
+
+  /** Gentle cross-fade + vertical settle when switching symptom flows (e.g., fever <-> abdominal pain). */
+  fun symptomFlowContentTransform(): ContentTransform =
+    (
+      fadeIn(animationSpec = fadeEnterSpec(200)) +
+        scaleIn(animationSpec = scaleEnterSpec(230), initialScale = 0.99f)
+      ) togetherWith (
+      fadeOut(animationSpec = fadeExitSpec(120)) +
+        scaleOut(animationSpec = tween(140, easing = EmphasizedAccelerate), targetScale = 0.994f)
+      )
+
+  /** Brisk inline expand + fade for conditional screening inputs (temperature, exact age, companions, alerts). */
+  fun screeningFieldEnter(): EnterTransition =
+    expandVertically(
+      animationSpec = spring(dampingRatio = 0.86f, stiffness = 380f),
+      expandFrom = Alignment.Top,
+    ) + fadeIn(animationSpec = fadeEnterSpec(190))
+
+  /** Crisp collapse for conditional screening inputs and validation hints. */
+  fun screeningFieldExit(): ExitTransition =
+    shrinkVertically(
+      animationSpec = tween(durationMillis = 170, easing = EmphasizedAccelerate),
+      shrinkTowards = Alignment.Top,
+    ) + fadeOut(animationSpec = fadeExitSpec(120))
+
   /** Standard stagger delay (ms) per card index, capped cleanly for crisp cascade. */
   fun staggerDelayMs(index: Int): Long = (index.coerceIn(0, 6) * 48L)
 

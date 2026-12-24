@@ -9,7 +9,10 @@
     "needsFactoryVsHolderDistinctionActiveCount": 233,
     "activeSupplementsTotal": 254,
     "supplementsWithVerifiedNumericFacts": 139,
-    "supplementsNeedingLabelCheckCount": 115
+    "supplementsNeedingLabelCheckCount": 115,
+    "persianPrimaryPackCount": 2,
+    "nonPersianReferencePackCount": 7,
+    "needsScriptCheckPackCount": 702
   },
   "activeConflicts": [
     {
@@ -2505,5 +2508,18 @@
       "hasIdentityConflict": false,
       "factsCount": 1
     }
+  ],
+  "nonPersianReferencePacks": [
+    "family:albendazole-cipla-400",
+    "family:amoxicillin-kowsar",
+    "family:budecort-koushan-neb-05",
+    "family:flixotide-armad-mdi-125",
+    "family:kingazole-rayan-400",
+    "family:pulmicort-cobel-neb-025",
+    "family:pulmicort-cobel-neb-05"
+  ],
+  "persianPrimaryPacks": [
+    "base:guigoz-1",
+    "family:supramil-3-400"
   ]
 }

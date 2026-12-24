@@ -1,0 +1,200 @@
+import rawProfiles from '../data/clinical-rules/catalog-reference-profiles.json';
+
+export type LabelScriptPriority =
+  | 'persian_primary'
+  | 'non_persian_reference'
+  | 'needs_script_check';
+
+export interface AtlasNutrientFact {
+  ingredientFa: string;
+  amountText: string;
+  servingUnit: string | null;
+  status: 'verified_reference' | 'needs_label_check';
+  amountDisplayFa?: string | null;
+  servingUnitDisplayFa?: string | null;
+}
+
+export interface CatalogReferenceProfile {
+  key: string;
+  name: string;
+  nameEn: string | null;
+  group: string;
+  sourceCategory: string;
+  catalogScope: string;
+  genericOrActiveFa: string | null;
+  genericOrActiveDisplayFa: string | null;
+  classNameFa: string;
+  dosageFormFa: string | null;
+  reportedStrengthFa: string | null;
+  reportedStrengthDisplayFa: string | null;
+  reportedPackFa: string | null;
+  reportedPackDisplayFa: string | null;
+  labelScriptPriority: LabelScriptPriority;
+  labelScriptNoteFa: string | null;
+  manufacturerFa: string | null;
+  authorizationHolderFa: string | null;
+  brandOriginNoteFa: string | null;
+  compositionItems: string[];
+  nutrientFacts: AtlasNutrientFact[];
+  excipientNoteFa: string | null;
+  indicationSummaryFa: string;
+  ageGroupFa: string;
+  administrationFa: string;
+  timingNoteFa: string | null;
+  doseReferenceFa: string;
+  interactionsFa: string;
+  warningsFa: string;
+  redFlagsFa: string | null;
+  storageFa: string;
+  afterOpeningNoteFa: string | null;
+  storageExact: boolean;
+  recallNoticeFa: string | null;
+  g6pdRiskFa: string | null;
+  identityConflictFa: string | null;
+  missingFields: string[];
+  completenessScore: number;
+  completenessTier: 'high' | 'medium' | 'basic_reference';
+  sources: string[];
+}
+
+function asNonEmptyString(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+function asStringArray(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0);
+}
+
+function isSafeHttpsSource(url: string): boolean {
+  return (
+    url.startsWith('https://') &&
+    !url.includes('vertexaisearch') &&
+    !url.includes('grounding-api-redirect')
+  );
+}
+
+function parseLabelScriptPriority(value: unknown): LabelScriptPriority {
+  if (value === 'persian_primary' || value === 'non_persian_reference') {
+    return value;
+  }
+  return 'needs_script_check';
+}
+
+function parseNutrientFacts(value: unknown): AtlasNutrientFact[] {
+  if (!Array.isArray(value)) return [];
+  const rows: AtlasNutrientFact[] = [];
+  for (const item of value) {
+    if (!item || typeof item !== 'object') continue;
+    const obj = item as Record<string, unknown>;
+    const ingredientFa = asNonEmptyString(obj.ingredientFa);
+    if (!ingredientFa) continue;
+    rows.push({
+      ingredientFa,
+      amountText: asNonEmptyString(obj.amountText) ?? 'نامشخص — برچسب بررسی شود',
+      servingUnit: asNonEmptyString(obj.servingUnit),
+      status: obj.status === 'verified_reference' ? 'verified_reference' : 'needs_label_check',
+      amountDisplayFa: asNonEmptyString(obj.amountDisplayFa),
+      servingUnitDisplayFa: asNonEmptyString(obj.servingUnitDisplayFa),
+    });
+  }
+  return rows;
+}
+
+let cachedMap: Map<string, CatalogReferenceProfile> | null = null;
+
+function buildProfileMap(): Map<string, CatalogReferenceProfile> {
+  const map = new Map<string, CatalogReferenceProfile>();
+  const root = rawProfiles as unknown as Record<string, unknown>;
+  if (
+    root.schemaVersion !== 1 ||
+    root.profileModel !== 'darooyab_darukade_reference_v1' ||
+    root.clinicalApprovalGranted !== false ||
+    root.labelVerificationGranted !== false ||
+    !Array.isArray(root.profiles)
+  ) {
+    return map;
+  }
+
+  for (const entry of root.profiles) {
+    if (!entry || typeof entry !== 'object') continue;
+    const obj = entry as Record<string, unknown>;
+    // Enforce immutable safety gates matching the Android parser.
+    if (
+      obj.clinicalApproved !== false ||
+      obj.labelVerified !== false ||
+      obj.photoApproved !== false ||
+      obj.doseCalculationEligible !== false ||
+      obj.irc !== null
+    ) {
+      continue;
+    }
+    const key = asNonEmptyString(obj.key);
+    if (!key) continue;
+    const scoreRaw = typeof obj.completenessScore === 'number' ? obj.completenessScore : 0;
+    const score = Math.max(0, Math.min(100, Math.round(scoreRaw)));
+    const tier =
+      obj.completenessTier === 'high' || obj.completenessTier === 'medium'
+        ? obj.completenessTier
+        : 'basic_reference';
+
+    map.set(key, {
+      key,
+      name: asNonEmptyString(obj.name) ?? key,
+      nameEn: asNonEmptyString(obj.nameEn),
+      group: asNonEmptyString(obj.group) ?? '',
+      sourceCategory: asNonEmptyString(obj.sourceCategory) ?? '',
+      catalogScope: asNonEmptyString(obj.catalogScope) ?? 'active',
+      genericOrActiveFa: asNonEmptyString(obj.genericOrActiveFa),
+      genericOrActiveDisplayFa: asNonEmptyString(obj.genericOrActiveDisplayFa),
+      classNameFa: asNonEmptyString(obj.classNameFa) ?? 'نامشخص',
+      dosageFormFa: asNonEmptyString(obj.dosageFormFa),
+      reportedStrengthFa: asNonEmptyString(obj.reportedStrengthFa),
+      reportedStrengthDisplayFa: asNonEmptyString(obj.reportedStrengthDisplayFa),
+      reportedPackFa: asNonEmptyString(obj.reportedPackFa),
+      reportedPackDisplayFa: asNonEmptyString(obj.reportedPackDisplayFa),
+      labelScriptPriority: parseLabelScriptPriority(obj.labelScriptPriority),
+      labelScriptNoteFa: asNonEmptyString(obj.labelScriptNoteFa),
+      manufacturerFa: asNonEmptyString(obj.manufacturerFa),
+      authorizationHolderFa: asNonEmptyString(obj.authorizationHolderFa),
+      brandOriginNoteFa: asNonEmptyString(obj.brandOriginNoteFa),
+      compositionItems: asStringArray(obj.compositionItems),
+      nutrientFacts: parseNutrientFacts(obj.nutrientFacts),
+      excipientNoteFa: asNonEmptyString(obj.excipientNoteFa),
+      indicationSummaryFa: asNonEmptyString(obj.indicationSummaryFa) ?? 'نامشخص',
+      ageGroupFa: asNonEmptyString(obj.ageGroupFa) ?? 'نامشخص',
+      administrationFa: asNonEmptyString(obj.administrationFa) ?? 'نامشخص',
+      timingNoteFa: asNonEmptyString(obj.timingNoteFa),
+      doseReferenceFa: asNonEmptyString(obj.doseReferenceFa) ?? 'نامشخص',
+      interactionsFa: asNonEmptyString(obj.interactionsFa) ?? 'نامشخص',
+      warningsFa: asNonEmptyString(obj.warningsFa) ?? 'نامشخص',
+      redFlagsFa: asNonEmptyString(obj.redFlagsFa),
+      storageFa: asNonEmptyString(obj.storageFa) ?? 'نامشخص',
+      afterOpeningNoteFa: asNonEmptyString(obj.afterOpeningNoteFa),
+      storageExact: obj.storageExact === true,
+      recallNoticeFa: asNonEmptyString(obj.recallNoticeFa),
+      g6pdRiskFa: asNonEmptyString(obj.g6pdRiskFa),
+      identityConflictFa: asNonEmptyString(obj.identityConflictFa),
+      missingFields: asStringArray(obj.missingFields),
+      completenessScore: score,
+      completenessTier: tier,
+      sources: asStringArray(obj.sources).filter(isSafeHttpsSource),
+    });
+  }
+  return map;
+}
+
+export function getCatalogReferenceProfile(key: string): CatalogReferenceProfile | null {
+  if (!cachedMap) {
+    cachedMap = buildProfileMap();
+  }
+  return cachedMap.get(key) ?? null;
+}
+
+export function persianLabelSortRank(priority: LabelScriptPriority): number {
+  if (priority === 'persian_primary') return 0;
+  if (priority === 'needs_script_check') return 1;
+  return 2;
+}

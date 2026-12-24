@@ -69,6 +69,13 @@ class CatalogReferenceProfilesTest {
         assertEquals(644, b6Summary.getInt("totalNutrientFactRows"))
         assertEquals(386, b6Summary.getInt("verifiedReferenceRows"))
         assertEquals(258, b6Summary.getInt("needsLabelCheckRows"))
+        val enrichmentB7 = JSONObject(readText("docs/review/catalog-brochure-enrichment-20261224-g.json"))
+        val b7Summary = enrichmentB7.getJSONObject("summary")
+        assertEquals(711, b7Summary.getInt("activeProfilesUpdated"))
+        assertEquals(2, b7Summary.getInt("persianPrimaryCount"))
+        assertEquals(7, b7Summary.getInt("nonPersianReferenceCount"))
+        assertEquals(702, b7Summary.getInt("needsScriptCheckCount"))
+        assertEquals(644, b7Summary.getInt("nutrientFactRowsDisplayFormatted"))
         val reviewQueue = JSONObject(readText("docs/review/pharmacist-review-queue-20261224.json"))
         val queueSummary = reviewQueue.getJSONObject("summaryCounts")
         assertEquals(22, queueSummary.getInt("activeConflictsCount"))
@@ -78,6 +85,9 @@ class CatalogReferenceProfilesTest {
         assertEquals(254, queueSummary.getInt("activeSupplementsTotal"))
         assertEquals(139, queueSummary.getInt("supplementsWithVerifiedNumericFacts"))
         assertEquals(115, queueSummary.getInt("supplementsNeedingLabelCheckCount"))
+        assertEquals(2, queueSummary.getInt("persianPrimaryPackCount"))
+        assertEquals(7, queueSummary.getInt("nonPersianReferencePackCount"))
+        assertEquals(702, queueSummary.getInt("needsScriptCheckPackCount"))
         assertEquals(650, counts.getInt("brochureEnriched20261224"))
         assertEquals(703, counts.getInt("withExactStorage"))
         assertEquals(705, counts.getInt("highCompleteness"))
@@ -98,6 +108,9 @@ class CatalogReferenceProfilesTest {
         assertEquals(254, counts.getInt("activeSupplementsWithNutrientFacts"))
         assertEquals(139, counts.getInt("supplementsWithVerifiedNumericFacts"))
         assertEquals(115, counts.getInt("supplementsNeedingLabelCheck"))
+        assertEquals(2, counts.getInt("persianPrimaryPackCount"))
+        assertEquals(7, counts.getInt("nonPersianReferencePackCount"))
+        assertEquals(702, counts.getInt("needsScriptCheckPackCount"))
 
         assertEquals(548, uprKeys.size)
         assertEquals(165, pkgKeys.size)
@@ -295,6 +308,35 @@ class CatalogReferenceProfilesTest {
             assertTrue("Conflict item ${conflicted.key} has verified row", conflicted.nutrientFacts.none { it.isVerifiedReference })
         }
 
+        // Verify Batch 7 Persian-first dual-unit display & honest 3-state pack label script priority
+        assertFalse("Leftover placeholder token detected", rawProfiles.contains("__PH"))
+        assertEquals(2, activeProfiles.count { it.isPersianPrimaryLabel })
+        assertEquals(7, activeProfiles.count { it.isNonPersianReferenceLabel })
+        assertEquals(702, activeProfiles.count { it.labelScriptPriority == "needs_script_check" })
+        assertTrue(activeProfiles.all { !it.labelScriptNoteFa.isNullOrBlank() })
+
+        val guigoz = requireNotNull(profiles["base:guigoz-1"])
+        assertTrue(guigoz.isPersianPrimaryLabel)
+        assertEquals(0, guigoz.persianLabelSortRank)
+        val supramil = requireNotNull(profiles["family:supramil-3-400"])
+        assertTrue(supramil.isPersianPrimaryLabel)
+        val flixotideTr = requireNotNull(profiles["family:flixotide-armad-mdi-125"])
+        assertTrue(flixotideTr.isNonPersianReferenceLabel)
+        assertEquals(2, flixotideTr.persianLabelSortRank)
+        val iramoxExport = requireNotNull(profiles["family:amoxicillin-kowsar"])
+        assertTrue(iramoxExport.isNonPersianReferenceLabel)
+        assertEquals(1, dayonixAd.persianLabelSortRank)
+
+        // Persian-first dual units preserved alongside intact raw fields
+        val sanostol = requireNotNull(profiles["base:multi-sanostol"])
+        assertEquals("۱۵۵ میلی‌لیتر (mL)", sanostol.reportedPackDisplayFa)
+        assertEquals("۱۲۰۰ واحد بین‌المللی (IU)", sanostol.nutrientFacts.first().amountDisplayFa)
+        assertEquals("هر ۵ میلی‌لیتر (5 mL)", sanostol.nutrientFacts.first().servingUnitDisplayFa)
+        assertEquals("۷ میلی‌گرم (mg)", bioprosyn.nutrientFacts.first().amountDisplayFa)
+        assertEquals("هر ۱ میلی‌لیتر (1 mL)", bioprosyn.nutrientFacts.first().servingUnitDisplayFa)
+        assertEquals("ال‌آرژنین (L-Arginine)", profiles["pack:vita-khosh-arginine-200"]?.genericOrActiveDisplayFa)
+        assertTrue(profiles["base:sanostol-plus-iron"]?.reportedStrengthDisplayFa?.contains("۱۰ میلی‌گرم (mg)") == true)
+
         // Verify raw file safety assertions and Batch 3 rule markers
         val rawArr = root.getJSONArray("profiles")
         var eyeDrop28dCount = 0
@@ -400,13 +442,20 @@ class CatalogReferenceProfilesTest {
             .put("timingNoteFa", "همراه غذا")
             .put("redFlagsFa", "کهیر یا تنگی نفس")
             .put("afterOpeningNoteFa", "ثبت تاریخ بازشدن")
+            .put("genericOrActiveDisplayFa", "ویتامین D3")
+            .put("reportedPackDisplayFa", "۳۰ میلی‌لیتر (mL)")
+            .put("reportedStrengthDisplayFa", "۴۰۰ واحد بین‌المللی (IU) / ۱ میلی‌لیتر (mL)")
+            .put("labelScriptPriority", "persian_primary")
+            .put("labelScriptNoteFa", "برچسب فارسی ثبت‌شده")
             .put(
                 "nutrientFacts",
                 JSONArray().put(
                     JSONObject()
                         .put("ingredientFa", "ویتامین D3")
                         .put("amountText", "400 IU")
+                        .put("amountDisplayFa", "۴۰۰ واحد بین‌المللی (IU)")
                         .put("servingUnit", "هر 1 mL")
+                        .put("servingUnitDisplayFa", "هر ۱ میلی‌لیتر (1 mL)")
                         .put("status", "verified_reference")
                 )
             )
@@ -430,8 +479,12 @@ class CatalogReferenceProfilesTest {
         assertEquals("همراه غذا", okProfile.timingNoteFa)
         assertEquals("کهیر یا تنگی نفس", okProfile.redFlagsFa)
         assertEquals("ثبت تاریخ بازشدن", okProfile.afterOpeningNoteFa)
+        assertTrue(okProfile.isPersianPrimaryLabel)
+        assertEquals("۳۰ میلی‌لیتر (mL)", okProfile.reportedPackDisplayFa)
         assertEquals(1, okProfile.nutrientFacts.size)
         assertEquals("400 IU", okProfile.nutrientFacts.first().amountText)
+        assertEquals("۴۰۰ واحد بین‌المللی (IU)", okProfile.nutrientFacts.first().displayAmount)
+        assertEquals("هر ۱ میلی‌لیتر (1 mL)", okProfile.nutrientFacts.first().displayServing)
         assertTrue(okProfile.nutrientFacts.first().isVerifiedReference)
 
         // Root-level approval flag must reject the entire payload

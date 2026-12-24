@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "batchId": "2026-12-24-g",
+  "date": "2026-12-24",
+  "scope": "Persian-first dual-unit display fields (Persian + international unit in parentheses) preserving raw fields untouched, plus honest 3-state pack labelScriptPriority (persian_primary / non_persian_reference / needs_script_check) across all 711 active profiles.",
+  "summary": {
+    "activeProfilesUpdated": 711,
+    "persianPrimaryCount": 2,
+    "nonPersianReferenceCount": 7,
+    "needsScriptCheckCount": 702,
+    "reportedPackDisplayFormatted": 700,
+    "reportedStrengthDisplayFormatted": 321,
+    "genericOrActiveDisplayFormatted": 707,
+    "nutrientFactRowsDisplayFormatted": 644
+  },
+  "persianPrimaryKeys": [
+    "base:guigoz-1",
+    "family:supramil-3-400"
+  ],
+  "nonPersianReferenceKeys": [
+    "family:albendazole-cipla-400",
+    "family:amoxicillin-kowsar",
+    "family:budecort-koushan-neb-05",
+    "family:flixotide-armad-mdi-125",
+    "family:kingazole-rayan-400",
+    "family:pulmicort-cobel-neb-025",
+    "family:pulmicort-cobel-neb-05"
+  ]
+}

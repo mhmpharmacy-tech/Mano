@@ -745,13 +745,21 @@ internal fun AtlasMultiCompareDialog(
                                 it.profile?.activeSummaryText ?: it.fallbackActive.ifBlank { "نامشخص" }
                             },
                             Triple("غلظت گزارش‌شده", strengthFam) { it: AtlasCompareItem ->
-                                it.profile?.reportedStrengthFa ?: it.fallbackStrength.ifBlank { "نامشخص" }
+                                (it.profile?.reportedStrengthDisplayFa ?: it.profile?.reportedStrengthFa)
+                                    ?: it.fallbackStrength.ifBlank { "نامشخص" }
                             },
                             Triple("شکل و بسته‌بندی", strengthFam) { it: AtlasCompareItem ->
                                 listOfNotNull(
                                     (it.profile?.dosageFormFa ?: it.fallbackForm).takeIf(String::isNotBlank),
-                                    (it.profile?.reportedPackFa ?: it.fallbackPack).takeIf(String::isNotBlank),
+                                    (it.profile?.reportedPackDisplayFa ?: it.profile?.reportedPackFa ?: it.fallbackPack).takeIf(String::isNotBlank),
                                 ).joinToString(" • ").ifBlank { "نامشخص" }
+                            },
+                            Triple("زبان برچسب جلد", strengthFam) { it: AtlasCompareItem ->
+                                when (it.profile?.labelScriptPriority) {
+                                    "persian_primary" -> "برچسب فارسی ثبت‌شده"
+                                    "non_persian_reference" -> "نمای مرجع غیرفارسی"
+                                    else -> "نیازمند بررسی بصری زبان جلد"
+                                }
                             },
                             Triple("سازنده و صاحب پروانه", strengthFam) { it: AtlasCompareItem ->
                                 it.profile?.makerSummaryText ?: it.fallbackMaker.ifBlank { "نامشخص" }
