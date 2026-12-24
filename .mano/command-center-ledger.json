@@ -2550,6 +2550,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1079"
       ],
       "note": "Three authorized direct crops: Phitokid shampoo 200 mL, rinse-off creamy skin cleanser 200 mL, nappy cream 50 mL. Label facts only. No age, storage or clinical rules."
+    },
+    {
+      "id": "20261224-atopix-display-pr1077-live-08322cc",
+      "type": "deployment",
+      "observed_main": "08322ccf573d7cd19b934bc45cb9f22ea679ba82",
+      "catalog_id": "hyg_irox_atopix",
+      "status": "verified-live",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1077",
+        "https://manokid.com/#/supplements-hygiene"
+      ],
+      "note": "Actual Web Atopix article displayed the archived photo at 1600 square and retained the archive disclaimer and existing notes. Missing-image badge no longer shown. Eight main workflows succeeded."
     }
   ]
 }
