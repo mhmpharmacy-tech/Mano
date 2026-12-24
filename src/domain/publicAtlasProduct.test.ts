@@ -127,6 +127,20 @@ test('local Lens leaves unentered identity unknown and does not infer a photo fr
   assert.ok(c.rows.every(x=>x.status==='unknown'));
 });
 
+test('Lens English and Persian Pulmicort queries honor the written strength and basis',()=>{
+  const lower='family:pulmicort-cobel-neb-025', higher='family:pulmicort-cobel-neb-05';
+  for(const q of ['Pulmicort 0.25 mg/mL','PULMICORT .25 mg/mL','پالمیکورت ۰٫۲۵ میلی‌گرم/میلی‌لیتر']){
+    const result=findLensLabelCandidates(q);
+    assert.deepEqual(result.candidates.map(c=>c.product.key),[lower],q);
+    assert.equal(result.candidates[0]?.referenceKind,'representative');
+    assert.ok(result.candidates[0]?.rows.every(x=>x.status==='unknown'));
+  }
+  assert.deepEqual(findLensLabelCandidates('Pulmicort 0.5 mg/mL').candidates.map(c=>c.product.key),[higher]);
+  for(const q of ['Pulmicort 0.25 mg/2 mL','Pulmicort 25','250']){
+    assert.deepEqual(findLensLabelCandidates(q),{total:0,candidates:[]},q);
+  }
+});
+
  test('retired NAN AL110 is not an active product; NAN LF retains its own photo', () => {
   const old = 'base:nan-al110';
   const current = 'family:nan-expertpro-lf';

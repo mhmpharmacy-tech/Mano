@@ -657,9 +657,17 @@ export function findLensLabelCandidates(nameOrBrand:string,observed:AtlasIdentit
  if(query.length<2||query.length>160||!/[\p{L}]/u.test(query))return {total:0,candidates:[]};
  const matches=createPackageSearchMatcher(query);
  const exactNanLf=isExactNanLfSearch(query);
- const matched=publicAtlasProducts.filter(product=>!product.packageIdentificationOnly && (exactNanLf
-   ? product.key===NAN_LF_KEY
-   : matches([atlasSearchableName(product.key, product.name),product.company??''].join(' '))));
+ const matched=publicAtlasProducts.filter(product=>{
+   if (product.packageIdentificationOnly) return false;
+   if (exactNanLf) return product.key===NAN_LF_KEY;
+   const strength=product.reportedIdentity?.strength?.trim();
+   const pack=product.reportedIdentity?.pack?.trim();
+   const writtenLabel=[strength,pack].filter((value): value is string=>!!value);
+   // A transliteration for these two exact active presentations only.
+   const alias=product.key==='family:pulmicort-cobel-neb-025'||product.key==='family:pulmicort-cobel-neb-05'?'Pulmicort':'';
+   return matches([atlasSearchableName(product.key,product.name),product.company??'',alias,...writtenLabel].join(' '),
+     writtenLabel.length?writtenLabel:[product.name]);
+ });
  return {total:matched.length,candidates:matched.slice(0,20).map(product=>{
    const photo=atlasProductPhotoState(product.key);
    const visual=photo.kind==='available'?photo.entry:undefined;
