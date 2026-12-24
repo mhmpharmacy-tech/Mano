@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:ramopharmin-guaifenesin-60",
+  "market": "Iran",
+  "variant": "Ramopharmin guaifenesin oral syrup 100 mg/5 mL, 60 mL",
+  "field": "afterOpeningDuration",
+  "ownerReported": {
+    "durationMonths": 1
+  },
+  "basis": "Owner stated one month in context of named product. Maker general storage below 30 C is separate; exact current carton and in-use temperature not independently verified.",
+  "eligibleForPublicRelease": false
+}
