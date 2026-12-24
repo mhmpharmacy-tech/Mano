@@ -27,14 +27,14 @@
     "withBatch20261223": 60,
     "withLabelFacts": 58,
     "brochureEnriched20261224": 650,
-    "highCompleteness": 705,
-    "mediumCompleteness": 2,
-    "mediumCompletenessNonConflict": 0,
+    "highCompleteness": 146,
+    "mediumCompleteness": 561,
+    "mediumCompletenessNonConflict": 559,
     "basicReference": 4,
     "withManufacturerOrHolder": 700,
     "missingBothMakerAndHolderActive": 11,
-    "withExactStorage": 703,
-    "activeMissingExactStorageNonConflict": 0,
+    "withExactStorage": 144,
+    "activeMissingExactStorageNonConflict": 559,
     "activeWithDosageForm": 701,
     "activeMissingDosageFormNonConflict": 0,
     "activeWithGenericOrActive": 707,
@@ -48,7 +48,8 @@
     "activeIdentityConflicts": 22,
     "packSizeConflictsReviewed20261224": 3,
     "conflictHoldsReReviewedTotal20261224": 9,
-    "withValidSources": 732
+    "withValidSources": 732,
+    "batchCStorageQuarantined": 559
   },
   "safetyAssertions": {
     "allClinicalApprovedFalse": true,
@@ -59,5 +60,9 @@
     "allGtinNull": true,
     "allStockUnknown": true,
     "zeroVertexAiSearchUrls": true
+  },
+  "storageQuarantine": {
+    "basis": "Batch C category-level defaults lack verified exact-package provenance. Removal does not validate any earlier storage record.",
+    "quarantinedCount": 559
   }
 }
