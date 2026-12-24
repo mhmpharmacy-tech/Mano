@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 13,
+      "key": "base:eurhovital-osteo-juice",
+      "selection": "کلسیم ۳۷۵ میلی‌گرم و ویتامین D ۶۰۰ واحد، هر دو در ۷٫۵ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "calciumMg": 375,
+        "vitaminDUnits": 600,
+        "basisMl": 7.5
+      },
+      "openFields": [],
+      "eligibleForPublicRelease": false,
+      "supersedesPriorAnswer": true
+    },
+    {
+      "n": 173,
+      "key": "pack:vivakids-lacinfant-baby-15",
+      "selection": "مقدار به‌ازای ۱ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 1
+      },
+      "openFields": [
+        "cfuAmount"
+      ],
+      "eligibleForPublicRelease": false,
+      "supersedesPriorAnswer": true
+    },
+    {
+      "n": 175,
+      "key": "family:firooz-soap-aloe",
+      "selection": "بالای ۱ سال",
+      "ownerReportedLabelReading": {
+        "numericAgeStated": true,
+        "ageText": "بالای ۱ سال",
+        "ageThresholdYearsExclusive": 1
+      },
+      "openFields": [],
+      "eligibleForPublicRelease": false,
+      "supersedesPriorAnswer": true
+    },
+    {
+      "n": 188,
+      "key": "family:astalin-rayan-neb-2p5",
+      "selection": "ویال بسته در پاکت بازشده تا ۱۲ ساعت",
+      "ownerReportedLabelReading": {
+        "singleUseVial": true,
+        "discardOpenedVialRemainder": true,
+        "unopenedVialsInOpenedOuterPouchDurationHours": 12
+      },
+      "openFields": [
+        "outerPouchStorageConditions"
+      ],
+      "eligibleForPublicRelease": false,
+      "supersedesPriorAnswer": true
+    },
+    {
+      "n": 298,
+      "key": "family:metronidazole-alhavi",
+      "selection": "آماده؛ یک هفته بعد از بازکردن، زیر ۳۰ درجه سانتی‌گراد",
+      "ownerReportedLabelReading": {
+        "readyToUseSuspension": true,
+        "afterOpeningDurationStated": true,
+        "packVolumeMl": 120,
+        "afterOpeningDurationDays": 7,
+        "inUseStorageBelowC": 30
+      },
+      "openFields": [],
+      "eligibleForPublicRelease": false,
+      "supersedesPriorAnswer": true
+    },
+    {
+      "n": 299,
+      "key": "family:metronidazole-emad",
+      "selection": "آماده؛ یک هفته بعد از بازکردن، زیر ۳۰ درجه سانتی‌گراد",
+      "ownerReportedLabelReading": {
+        "readyToUseSuspension": true,
+        "afterOpeningDurationStated": true,
+        "packVolumeMl": 120,
+        "afterOpeningDurationDays": 7,
+        "inUseStorageBelowC": 30
+      },
+      "openFields": [],
+      "eligibleForPublicRelease": false,
+      "supersedesPriorAnswer": true
+    },
+    {
+      "n": 300,
+      "key": "family:metronidazole-pakdaru",
+      "selection": "آماده؛ یک هفته بعد از بازکردن، زیر ۳۰ درجه سانتی‌گراد",
+      "ownerReportedLabelReading": {
+        "readyToUseSuspension": true,
+        "afterOpeningDurationStated": true,
+        "packVolumeMl": 120,
+        "afterOpeningDurationDays": 7,
+        "inUseStorageBelowC": 30
+      },
+      "openFields": [],
+      "eligibleForPublicRelease": false,
+      "supersedesPriorAnswer": true
+    }
+  ],
+  "note": "Ordered replies matched to the immediately preceding five bullets. CFU amount not provided. Twelve hours is for unopened Astalin vials in the opened outer pouch, not opened single-use vials. No independent verification or release."
+}
