@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:matilda-atopic-cleanser",
+  "market": "Iran",
+  "variant": "Matilda Baby Atopic Cleansing Cream 200 mL; not leave-on cream",
+  "field": "generalStorageTemperatureAndPAO",
+  "ownerReportedBottleReading": {
+    "belowCelsius": 30,
+    "afterOpeningDurationStated": false
+  },
+  "basis": "Owner confirmed only general storage on label and provided below 30 C in direct conversational response. Do not equate general temperature with after-opening validation or infer a duration.",
+  "eligibleForPublicRelease": false
+}
