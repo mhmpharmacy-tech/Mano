@@ -1106,6 +1106,26 @@
         "originalSha256": "606e9524a6b466583d24e132f1ebb8cfff1e5967b8faf5359a78ddb1c216339f",
         "rights": "owner_supplied_original"
       }
+    },
+    {
+      "key": "pack:zynacort-15mg5ml-120ml",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "زایناکورت محلول خوراکی ۱۵ میلی‌گرم در ۵ میلی‌لیتر",
+      "nameEn": "Zynacort Prednisolone Oral Solution 15 mg/5 mL",
+      "brand": "زایناکورت",
+      "form": "محلول خوراکی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "پردنیزولون (به‌صورت سدیم فسفات) ۱۵ میلی‌گرم در ۵ میلی‌لیتر",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://www.darooha.com/brands/zynacort",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-zynacort-15mg5ml-120ml.webp",
+        "sha256": "2083eda2afda7360670372e44a38ed81407c204dfc39af015215c21574c8ceab",
+        "originalSha256": "ff3560cad6a2f169f4c634d4886bac327eb3762d85a45305104b340b00f3ae71",
+        "rights": "owner_supplied_original"
+      }
     }
   ]
 }

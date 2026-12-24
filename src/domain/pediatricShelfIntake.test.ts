@@ -8,7 +8,7 @@ import provenance from '../../docs/review/catalog-photo-discovery/20261221-pedia
 
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 test('shelf identities are searchable identification-only records', () => {
-  assert.equal(atlasShelfPackageEntries.length, 54);
+  assert.equal(atlasShelfPackageEntries.length, 55);
   for (const row of atlasShelfPackageEntries) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
@@ -131,4 +131,14 @@ test('Ribosan registers the blue Kids box only, without clinical or green Adult 
   assert.equal(x.pack, '۱۲۰ میلی‌لیتر');
   assert.equal(x.ingredients, null);
   assert.equal(x.photo?.sha256, '336f5391a16d77a8ad55d61340f025ba262865ca4ee51906895ec76e1389311b');
+});
+
+test('remaining owner shelf batch adds oral Zynacort but no adult Atlas variants', () => {
+  const x = atlasShelfPackageEntries.find(x => x.key === 'pack:zynacort-15mg5ml-120ml');
+  assert.ok(x);
+  assert.equal(x.form, 'محلول خوراکی');
+  assert.match(x.ingredients ?? '', /۱۵ میلی‌گرم در ۵ میلی‌لیتر/);
+  assert.equal(x.photo?.sha256, '2083eda2afda7360670372e44a38ed81407c204dfc39af015215c21574c8ceab');
+  assert.ok(!atlasShelfPackageEntries.some(x => /ribosan-adult|barij-appetizer-pomegranate/.test(x.key)));
+  assert.equal(atlasShelfPackageEntries.filter(x => x.key === 'pack:recolic-knowtechphar-120').length,1);
 });
