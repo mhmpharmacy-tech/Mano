@@ -2399,6 +2399,16 @@
         "https://www.dermagor.eu/product/creme-nourissante-visage/"
       ],
       "note": "Seven sourced originals/review assets checked against canonical registries, intake and Web/Android hygiene data. Irox hyg_irox_atopix exists with no displayed photo; six packs need distinct intake review; Dermagor 40 8H has matching front from a foreign source only. No public import or clinical decision."
+    },
+    {
+      "id": "20261224-atopic-irox-pr1071",
+      "type": "image-review",
+      "observed_main": "eb084cd15c4a3b76036219fa9e877b87090f9c60",
+      "status": "pr_open_ci_pending_not_published",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1071"
+      ],
+      "note": "Six identification-only Atlas rows; one Atopix archive photo on existing Web and Android variants. Owner requested this specific archived photo; no other photos or clinical alterations."
     }
   ]
 }
