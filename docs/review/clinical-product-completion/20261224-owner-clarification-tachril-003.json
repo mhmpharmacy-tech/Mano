@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:tachril-003",
+  "market": "Iran",
+  "variant": "Tehran Chemie Tachril tacrolimus ointment 0.03%",
+  "field": "afterOpeningDuration",
+  "ownerReported": {
+    "durationDays": 21
+  },
+  "basis": "Owner stated 21 days in contextual response to named 0.03% product. Exact carton, tube size and print revision not independently verified. Not transferable to 0.1%, no age/use activation or release.",
+  "eligibleForPublicRelease": false
+}
