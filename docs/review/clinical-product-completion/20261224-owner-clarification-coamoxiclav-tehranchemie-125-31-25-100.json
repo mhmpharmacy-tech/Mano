@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:coamoxiclav-tehranchemie-125-31-25",
+  "market": "Iran",
+  "variant": "Tehran Chemie coamoxiclav 125 mg amoxicillin + 31.25 mg clavulanate per 5 mL, final 100 mL",
+  "field": "preparation",
+  "ownerReportedCartonReading": {
+    "waterToBottleMark": true,
+    "addedWaterMl": null
+  },
+  "basis": "Owner confirmed fill to bottle mark on exact carton. No numeric water quantity, preparation details, or in-use storage inferred from another pack.",
+  "eligibleForPublicRelease": false
+}
