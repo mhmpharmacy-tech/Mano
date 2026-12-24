@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:eurhovital-calci-kid-200",
+  "market": "Iran",
+  "variant": "EurhoVital CalciKid syrup 200 mL, Iranian packaging",
+  "field": "vitaminDForm",
+  "ownerReportedCartonReading": {
+    "vitaminDForm": "D3"
+  },
+  "basis": "Owner confirmed physical Iranian package states D3, matching Persian table. English page D2 not applied. Exact amount and package print may need separate confirmation; no dose activation or release.",
+  "eligibleForPublicRelease": false
+}
