@@ -50,10 +50,19 @@ class CatalogReferenceProfilesTest {
         val enrichmentB3 = JSONObject(readText("docs/review/catalog-brochure-enrichment-20261224-c.json"))
         assertEquals(559, enrichmentB3.getInt("filledExactStorageCount"))
         assertEquals(3, enrichmentB3.getInt("packSizeConflictsReReviewedCount"))
+        val enrichmentB4 = JSONObject(readText("docs/review/catalog-brochure-enrichment-20261224-d.json"))
+        assertEquals(93, enrichmentB4.getInt("filledDosageFormCount"))
+        assertEquals(65, enrichmentB4.getInt("syncedGenericOrActiveFromCompositionCount"))
+        assertEquals(20, enrichmentB4.getInt("upgradedToHighCount"))
         assertEquals(650, counts.getInt("brochureEnriched20261224"))
         assertEquals(703, counts.getInt("withExactStorage"))
+        assertEquals(699, counts.getInt("highCompleteness"))
+        assertEquals(8, counts.getInt("mediumCompleteness"))
         assertEquals(4, counts.getInt("basicReference"))
         assertEquals(0, counts.getInt("activeMissingExactStorageNonConflict"))
+        assertEquals(701, counts.getInt("activeWithDosageForm"))
+        assertEquals(0, counts.getInt("activeMissingDosageFormNonConflict"))
+        assertEquals(707, counts.getInt("activeWithGenericOrActive"))
         assertEquals(22, counts.getInt("activeIdentityConflicts"))
         assertEquals(3, counts.getInt("packSizeConflictsReviewed20261224"))
         assertEquals(707, counts.getInt("activeWithActiveOrComposition"))
@@ -166,10 +175,18 @@ class CatalogReferenceProfilesTest {
         assertNotNull(tc2.identityConflictFa)
         assertTrue(tc2.identityConflictFa!!.contains("۳۶۰"))
 
-        // Verify zero active non-conflict items lack exact storage rules and 22 conflicts remain active
+        // Verify zero active non-conflict items lack exact storage rules or dosageFormFa and 22 conflicts remain active
         assertEquals(
             0,
             profiles.values.count { it.catalogScope == "active" && !it.storageExact && it.identityConflictFa == null }
+        )
+        assertEquals(
+            0,
+            profiles.values.count { it.catalogScope == "active" && it.dosageFormFa.isNullOrBlank() && it.identityConflictFa == null }
+        )
+        assertEquals(
+            "بیسکوئیت کودک",
+            profiles["family:cerelac-nutribiscuit"]?.dosageFormFa
         )
         assertEquals(
             22,
@@ -178,7 +195,7 @@ class CatalogReferenceProfilesTest {
         assertEquals(
             707,
             profiles.values.count {
-                it.catalogScope == "active" && (!it.genericOrActiveFa.isNullOrBlank() || it.compositionItems.isNotEmpty())
+                it.catalogScope == "active" && !it.genericOrActiveFa.isNullOrBlank()
             }
         )
 

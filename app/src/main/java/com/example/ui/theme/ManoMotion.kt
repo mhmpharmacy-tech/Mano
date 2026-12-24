@@ -160,4 +160,32 @@ object ManoMotion {
       dampingRatio = Spring.DampingRatioMediumBouncy,
       stiffness = 520f,
     )
+
+  /** Responsive low-bouncy spring for pointer-hover card scaling and chevron glide. */
+  val HoverScaleSpring: SpringSpec<Float> =
+    spring(
+      dampingRatio = 0.72f,
+      stiffness = 400f,
+    )
+
+  /** Smooth damped spring for hover elevation, vertical lift, and border emphasis. */
+  val HoverLiftDpSpring: SpringSpec<Dp> =
+    spring(
+      dampingRatio = 0.76f,
+      stiffness = 380f,
+    )
+
+  /** Expressive delicate-bounce spring for icon medallion pop and micro-tilt on hover. */
+  val HoverTiltSpring: SpringSpec<Float> =
+    spring(
+      dampingRatio = 0.62f,
+      stiffness = 360f,
+    )
+
+  /** Crisp spring for hover border highlight thickness transitions. */
+  val HoverBorderWidthSpring: SpringSpec<Dp> =
+    spring(
+      dampingRatio = 0.80f,
+      stiffness = 420f,
+    )
 }

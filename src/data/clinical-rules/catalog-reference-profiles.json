@@ -315,7 +315,7 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "ویتامین C — 40 mg / 5 mL، ویتامین E — 4.9 mg / 5 mL، نیاسین (B3) — 6 mg / 5 mL، پانتوتنیک اسید (B5) — 2 mg / 5 mL، ویتامین B1 — 0.5 mg / 5 mL، ویتامین B2 — 0.5 mg / 5 mL، ویتامین B6 — 0.5 mg / 5 mL، ویتامین A — 450 mcg / 5 mL، زینک، ویتامین D3، اسید فولیک (B9)، بیوتین و B12 (مقادیر دقیق نیازمند تطبیق با برچسب جعبه فارسی)",
       "classNameFa": "مولتی‌ویتامین کودکان (به‌همراه یا بدون زینک/آهن)",
       "dosageFormFa": null,
       "reportedStrengthFa": null,
@@ -373,7 +373,8 @@
       "doseCalculationEligible": false,
       "irc": null,
       "gtin": null,
-      "stock": "unknown"
+      "stock": "unknown",
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:eurhovital-baby-juice",
@@ -388,9 +389,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "ویتامین A — 1500 IU / 1 mL، ویتامین D3 — 400 IU / 1 mL، ویتامین E، K، C و گروه B (B1، B2، B3، B5، B6، B7، B9، B12 — ۱۳ ویتامین؛ مقادیر دقیق نیازمند تطبیق جعبه)",
       "classNameFa": "مولتی‌ویتامین کودکان (به‌همراه یا بدون زینک/آهن)",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "30 mL",
       "packOrigin": "catalog_reported",
@@ -422,7 +423,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://hakimanteb.com/products/بیبی-جویس/comment-page-1/",
@@ -445,7 +446,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:alhavi-vitokid",
@@ -462,7 +465,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "مولتی‌ویتامین کودکان (حاوی ویتامین‌های A تا E طبق بروشور)",
       "classNameFa": "مولتی‌ویتامین کودکان (به‌همراه یا بدون زینک/آهن)",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "15 mL",
       "packOrigin": "catalog_reported",
@@ -501,7 +504,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://sabads.com/product/alhavi-vitokid/",
@@ -524,7 +527,8 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:meyer-mim-drops",
@@ -539,9 +543,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "ویتامین‌های A، D3، C، B1، B2، B6، B12، آهن و روی (مقادیر دقیق نیازمند تطبیق برچسب)",
       "classNameFa": "مولتی‌ویتامین کودکان (به‌همراه یا بدون زینک/آهن)",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "30 mL",
       "packOrigin": "catalog_reported",
@@ -572,7 +576,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://mer30daru.com/product/8382/meyer-vitabiotics-mim-drops/",
@@ -595,7 +599,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:meyer-mim-syrup",
@@ -610,9 +616,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "آهن (فریک آمونیوم سیترات) + روی (زینک) + مس + سلنیوم + ید، ویتامین‌های گروه B و عصاره بابونه، مقادیر دقیق میلی‌گرمی در هر ۵ میلی‌لیتر در برچسب فارسی جعبه باید کنترل شود",
       "classNameFa": "مولتی‌ویتامین کودکان (به‌همراه یا بدون زینک/آهن)",
-      "dosageFormFa": null,
+      "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "200 mL",
       "packOrigin": "catalog_reported",
@@ -643,8 +649,8 @@
         "authorizationHolder",
         "irc"
       ],
-      "completenessScore": 65,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://www.davacenter.com/product/vitabiotics-orange-syrup-200ml/",
         "https://www.medicib.com/product/4514/%D9%85%DB%8C%D9%85-%D8%A7%D9%88%D8%B1%D9%86%D8%AC",
@@ -665,7 +671,9 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:sandrous-multivitamin-zinc",
@@ -680,9 +688,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "زینک (روی) + ویتامین‌های A، D3، E، C و گروه B (B1، B6، بیوتین، فولیک اسید)، برخی منابع به وجود کلسیم و آهن نیز اشاره دارند (نیازمند تطبیق جدول فارسی جعبه)",
       "classNameFa": "مولتی‌ویتامین کودکان (به‌همراه یا بدون زینک/آهن)",
-      "dosageFormFa": null,
+      "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "200 mL",
       "packOrigin": "catalog_reported",
@@ -713,7 +721,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.davacenter.com/product/sandrous-zinc-syrup-200ml/",
@@ -736,7 +744,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "mosbatesabz",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:bsk-liposofer",
@@ -812,9 +822,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "آهن سوکروزومیال / پیروفسفات (عنصری) — 7 mg / 1 mL (حدود 0.7 mg در هر قطره)",
       "classNameFa": "مکمل آهن خوراکی کودکان (قطره، شربت و فرم‌های لیپوزومال/سوکروزومیال)",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": "7 mg / 1 mL",
       "reportedPackFa": "بطری ۳۰ میلی‌لیتر + ساشه ۱٫۹ گرم",
       "packOrigin": "catalog_reported",
@@ -842,7 +852,7 @@
         "authorizationHolder",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://digionlinepharmacy.com/product/sideral-gocce/",
@@ -864,7 +874,9 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:eurhovital-ferrokids",
@@ -879,7 +891,7 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "آهن پیروفسفات میکروکپسوله — 10 mg / 1 mL (گزارش منابع ایرانی؛ نیازمند تطبیق بسته)",
       "classNameFa": "مکمل آهن خوراکی کودکان (قطره، شربت و فرم‌های لیپوزومال/سوکروزومیال)",
       "dosageFormFa": null,
       "reportedStrengthFa": null,
@@ -929,7 +941,8 @@
       "doseCalculationEligible": false,
       "irc": null,
       "gtin": null,
-      "stock": "unknown"
+      "stock": "unknown",
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:kimiakala-lipiferr-forte",
@@ -1131,9 +1144,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "آهن لیپوزومال (فریک پیروفسفات) — 15 mg / 1 mL",
       "classNameFa": "مکمل آهن خوراکی کودکان (قطره، شربت و فرم‌های لیپوزومال/سوکروزومیال)",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": "15 mg / 1 mL",
       "reportedPackFa": "30 mL",
       "packOrigin": "catalog_reported",
@@ -1162,7 +1175,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 90,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://witalife.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D9%81%D8%B1%D9%88%D8%B3/",
@@ -1185,7 +1198,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:vivakids-ferosis-liposomal",
@@ -1200,9 +1215,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "آهن لیپوزومال (فریک پیروفسفات میکرونایزد، عنصری) — 15 mg / 10 mL، اسید فولیک (ویتامین B9) — 150 mcg / 10 mL، ویتامین B12 — 0.5 mcg / 10 mL",
       "classNameFa": "مکمل آهن خوراکی کودکان (قطره، شربت و فرم‌های لیپوزومال/سوکروزومیال)",
-      "dosageFormFa": null,
+      "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "200 mL",
       "packOrigin": "catalog_reported",
@@ -1234,7 +1249,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://darunet.com/product/%D9%81%D8%B1%D9%88%D8%B3%DB%8C%D8%B3-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%DA%A9%D9%88%D8%A6%DB%8C%D8%AF-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/",
@@ -1257,7 +1272,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:eurhovital-zinc-plus",
@@ -1345,9 +1362,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "زینک (روی) — 5 mg / 5 mL (10 mg / 10 mL)، ویتامین‌های گروه B (B-complex) و کولین (مقادیر دقیق نیازمند تطبیق با برچسب فارسی)",
       "classNameFa": "مکمل زینک (روی) مایع کودکان — سولفات، گلوکونات و زینک پلاس",
-      "dosageFormFa": null,
+      "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "200 mL",
       "packOrigin": "catalog_reported",
@@ -1378,7 +1395,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://darunex.com/product/vivakids-zinc-plus-syrup/",
@@ -1401,7 +1418,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:alhavi-neo-zinc",
@@ -1418,7 +1437,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "زینک گلوکونات خوراکی کودکان",
       "classNameFa": "مکمل زینک (روی) مایع کودکان — سولفات، گلوکونات و زینک پلاس",
-      "dosageFormFa": null,
+      "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": "5 mg / 5 mL",
       "reportedPackFa": "120 mL",
       "packOrigin": "catalog_reported",
@@ -1447,7 +1466,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 90,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://digionlinepharmacy.com/product/neo-zinc/",
@@ -1471,7 +1490,8 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:alborzdarou-zinc-sulfate",
@@ -1486,9 +1506,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "زینک المنتال (به‌فرم زینک سولفات هپتاهیدرات) — 5 mg / 5 mL",
       "classNameFa": "مکمل زینک (روی) مایع کودکان — سولفات، گلوکونات و زینک پلاس",
-      "dosageFormFa": null,
+      "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": "5 mg / 5 mL",
       "reportedPackFa": "120 mL",
       "packOrigin": "catalog_reported",
@@ -1517,7 +1537,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 90,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%B1%D8%B2-%D8%AF%D8%A7%D8%B1%D9%88-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
@@ -1541,7 +1561,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:razak-zinc-sulfate-5",
@@ -1556,9 +1578,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "زینک المنتال (به‌فرم زینک سولفات) — 5 mg / 5 mL",
       "classNameFa": "مکمل زینک (روی) مایع کودکان — سولفات، گلوکونات و زینک پلاس",
-      "dosageFormFa": null,
+      "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": "5 mg / 5 mL",
       "reportedPackFa": "120 mL",
       "packOrigin": "catalog_reported",
@@ -1587,7 +1609,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 90,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%B1%D8%A7%D8%B2%DA%A9-%DB%B5-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
@@ -1611,7 +1633,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:razak-zinc-sulfate-10",
@@ -1626,9 +1650,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "زینک المنتال (به‌فرم زینک سولفات) — 10 mg / 5 mL",
       "classNameFa": "مکمل زینک (روی) مایع کودکان — سولفات، گلوکونات و زینک پلاس",
-      "dosageFormFa": null,
+      "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": "10 mg / 5 mL",
       "reportedPackFa": "120 mL",
       "packOrigin": "catalog_reported",
@@ -1657,7 +1681,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 90,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://ebneyamin.ir/Store/razak-zinc-sulfate-10mg-120-ml/",
@@ -1681,7 +1705,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:abyan-liqo-zinc",
@@ -1696,9 +1722,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "زینک المنتال (به‌فرم زینک گلوکونات) — 5 mg / 5 mL",
       "classNameFa": "مکمل زینک (روی) مایع کودکان — سولفات، گلوکونات و زینک پلاس",
-      "dosageFormFa": null,
+      "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": "5 mg / 5 mL",
       "reportedPackFa": "250 mL",
       "packOrigin": "catalog_reported",
@@ -1727,7 +1753,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 90,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://sabads.com/product/abian-pharmed-liqo-zinc/",
@@ -1750,7 +1776,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:hihealth-zinc-sulfate-drops",
@@ -1765,9 +1793,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "زینک (به‌فرم زینک سولفات) — 10 mg / 1 mL",
       "classNameFa": "مکمل زینک (روی) مایع کودکان — سولفات، گلوکونات و زینک پلاس",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": "10 mg / 1 mL",
       "reportedPackFa": "30 mL",
       "packOrigin": "catalog_reported",
@@ -1796,7 +1824,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 90,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://mer30daru.com/product/113566/hi-health-zinc-sulfate-30ml-drop/",
@@ -1819,7 +1847,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:alhavi-adokid",
@@ -1836,7 +1866,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "ویتامین A و ویتامین D3 خوراکی کودکان",
       "classNameFa": "قطره خوراکی ویتامین A+D کودکان",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "15 mL یا 30 mL (نیازمند تطبیق بسته)",
       "packOrigin": "catalog_reported",
@@ -1867,7 +1897,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.davacenter.com/product/alhavi-adokid-ad-drop-15ml/",
@@ -1890,7 +1920,8 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:eurhovital-ad-drops",
@@ -1905,9 +1936,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "ویتامین A — 1500 IU / 1 mL، ویتامین D3 — 400 IU / 1 mL",
       "classNameFa": "قطره خوراکی ویتامین A+D کودکان",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "30 mL",
       "packOrigin": "catalog_reported",
@@ -1938,8 +1969,8 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://sabads.com/product/eurho-vital-a-d-drops-30ml/",
         "https://darunex.com/product/eurovital-drops/",
@@ -1959,7 +1990,9 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:vivakids-ad-drops",
@@ -2039,9 +2072,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "ویتامین A و ویتامین D3 (مقدار دقیق نیازمند تطبیق برچسب بسته)",
       "classNameFa": "قطره خوراکی ویتامین A+D کودکان",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "30 mL",
       "packOrigin": "catalog_reported",
@@ -2071,7 +2104,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://sabads.com/product/pedia-best-a-d-oral-drops-30ml/",
@@ -2094,7 +2127,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:hihealth-camvit-ad",
@@ -2109,9 +2144,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "ویتامین A — 1500 IU / 1 mL، ویتامین D — 400 IU / 1 mL",
       "classNameFa": "قطره خوراکی ویتامین A+D کودکان",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "30 mL",
       "packOrigin": "catalog_reported",
@@ -2142,7 +2177,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2-%D8%AF-%DA%A9%D8%A7%D9%85%D9%88%DB%8C%D8%AA-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30ml/",
@@ -2165,7 +2200,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:hegmatan-ad-drops",
@@ -2180,9 +2217,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "ویتامین A و ویتامین D3 (مقدار دقیق نیازمند تطبیق برچسب بسته)",
       "classNameFa": "قطره خوراکی ویتامین A+D کودکان",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "30 mL",
       "packOrigin": "catalog_reported",
@@ -2212,7 +2249,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2%D8%AF-%D9%87%DA%AF%D9%85%D8%AA%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C-%D8%BA%D8%B1%D8%A8-30-%D9%85%DB%8C%D9%84%DB%8C/",
@@ -2235,7 +2272,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:kharazmi-adsol",
@@ -2250,9 +2289,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "ویتامین A — 1500 IU / 1 mL (25 قطره)، ویتامین D3 — 400 IU / 1 mL (25 قطره)",
       "classNameFa": "قطره خوراکی ویتامین A+D کودکان",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "30 mL",
       "packOrigin": "catalog_reported",
@@ -2283,7 +2322,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://witalife.com/product/%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2-%D8%AF-%D8%A2%D8%AF%D8%B3%D9%88%D9%84-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/",
@@ -2307,7 +2346,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:dayonix-kidssi-ad",
@@ -2386,9 +2427,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "لاکتوباسیلوس روتری، لاکتوباسیلوس رامنوسوس، بیفیدوباکتریوم اینفنتیس، فروکتوالیگوساکارید (FOS)",
       "classNameFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "15 mL",
       "packOrigin": "catalog_reported",
@@ -2420,8 +2461,8 @@
         "authorizationHolder",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://digionlinepharmacy.com/product/pedilact/",
         "https://www.daroosazi.com/drug-brands/pedilact-15ml-oral-drops/",
@@ -2443,7 +2484,9 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "manufacturer",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:zisttakhmir-kidilact",
@@ -2458,9 +2501,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "۱۰ سویه پروبیوتیک (لاکتوباسیلوس‌ها، بیفیدوباکتریوم‌ها و استرپتوکوکوس ترموفیلوس)، فروکتوالیگوساکارید (FOS)",
       "classNameFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
-      "dosageFormFa": null,
+      "dosageFormFa": "ساشه / پودر خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "15 sachets",
       "packOrigin": "catalog_reported",
@@ -2490,8 +2533,8 @@
         "authorizationHolder",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://daroohome.com/p/ساشه-کیدی-لاکت-زیست-تخمیر/",
         "https://sabads.com/product/zist-takhmir-kidi-lact-15sachets/",
@@ -2512,7 +2555,9 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "manufacturer",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:zisttakhmir-kidilact-zinc",
@@ -2527,9 +2572,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "۷ سویه پروبیوتیک (شامل بیفیدوباکتریوم اینفنتیس)، زینک گلوکونات — 5 mg در هر ساشه، فروکتوالیگوساکارید (FOS)",
       "classNameFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
-      "dosageFormFa": null,
+      "dosageFormFa": "ساشه / پودر خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "15 sachets",
       "packOrigin": "catalog_reported",
@@ -2560,8 +2605,8 @@
         "authorizationHolder",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://ebneyamin.ir/Store/ساشه-کیدی-لاکت-زینک-زیست-تخمیر-15-عددی/",
         "https://sabads.com/product/zist-takhmir-kidi-lact-zinc-15sachets/",
@@ -2582,7 +2627,9 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "mosbatesabz",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:zisttakhmir-kidiguard",
@@ -2599,7 +2646,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "پروبیوتیک دهانی Streptococcus salivarius K12",
       "classNameFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
-      "dosageFormFa": null,
+      "dosageFormFa": "ساشه / پودر خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "15 sachets",
       "packOrigin": "catalog_reported",
@@ -2629,7 +2676,7 @@
         "authorizationHolder",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroubank.com/product/کیدی-گارد-زیست-تخمیر/",
@@ -2651,7 +2698,8 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:biogaia-drops",
@@ -2726,9 +2774,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "لاکتوباسیلوس روتری (گزارش حدود ۱ میلیارد CFU در دوز مصرفی)، پایه روغنی (روغن MCT و روغن آفتابگردان)",
       "classNameFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "15 mL",
       "packOrigin": "catalog_reported",
@@ -2758,8 +2806,8 @@
         "authorizationHolder",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://sabads.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D8%A7%DB%8C%D9%88-%D9%84%D8%A7%DA%A9%D8%AA-%D8%AA%DA%A9-%DA%98%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
         "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D8%A7%DB%8C%D9%88%D9%84%D8%A7%DA%A9%D8%AA-%D8%AA%DA%A9-%DA%98%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%A7/",
@@ -2781,7 +2829,9 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "manufacturer",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:takgene-biokid",
@@ -2796,9 +2846,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "بیفیدوباکتریوم لاکتیس",
       "classNameFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر",
       "reportedStrengthFa": null,
       "reportedPackFa": "15 sachets",
       "packOrigin": "catalog_reported",
@@ -2827,8 +2877,8 @@
         "authorizationHolder",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://www.davacenter.com/product/takgene-bio-kid-no-15/",
         "https://digitandorost.com/product/%D8%B3%D8%A7%D8%B4%D9%87-%D8%A8%D8%A7%DB%8C%D9%88%DA%A9%DB%8C%D8%AF-%D8%AA%DA%A9-%DA%98%D9%86/",
@@ -2849,7 +2899,9 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "manufacturer",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:gmp-prokid-drops",
@@ -2864,9 +2916,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "لاکتوباسیلوس روتری",
       "classNameFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "15 mL",
       "packOrigin": "catalog_reported",
@@ -2895,8 +2947,8 @@
         "authorizationHolder",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://sabads.com/product/gostaresh-milad-pharmed-prokid-oral-drops-15ml/",
         "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%BE%D8%B1%D9%88%DA%A9%DB%8C%D8%AF-%D9%BE%D9%88%DB%8C%D8%A7-%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7/",
@@ -2917,7 +2969,9 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:gmp-prokid-sachet",
@@ -2932,9 +2986,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "سویه‌های پروبیوتیک (جزئیات سویه‌ها نیازمند تطبیق برچسب)",
       "classNameFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
-      "dosageFormFa": null,
+      "dosageFormFa": "ساشه / پودر خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "10 sachets",
       "packOrigin": "catalog_reported",
@@ -2963,8 +3017,8 @@
         "authorizationHolder",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://daroozhi.com/brand/gostaresh-milad-pharmed/",
         "https://www.darukade.com/",
@@ -2984,7 +3038,9 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:gmp-protect-pouya",
@@ -2999,9 +3055,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "لاکتوباسیلوس رامنوسوس (بیش از ۱ میلیارد CFU در دوز مصرفی)، پری‌بیوتیک",
       "classNameFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "15 mL",
       "packOrigin": "catalog_reported",
@@ -3031,8 +3087,8 @@
         "authorizationHolder",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%B1%D9%88%D8%AA%DA%A9%D8%AA-%D9%BE%D9%88%DB%8C%D8%A7-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-protect-pouya-15-ml-drop/",
         "https://www.darukade.com/",
@@ -3052,7 +3108,9 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:parsilact-kidiflora",
@@ -3126,9 +3184,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "ساکارومایسس بولاردی (مخمر پروبیوتیک زنده خشک‌شده)",
       "classNameFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
-      "dosageFormFa": null,
+      "dosageFormFa": "کپسول خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "20 capsules",
       "packOrigin": "catalog_reported",
@@ -3157,8 +3215,8 @@
         "authorizationHolder",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://darunex.com/product/yomogi-irianic-capsule/",
         "https://asamdaroo.com/product/irenic-yomogi-20-caps/",
@@ -3178,7 +3236,9 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:eurhovital-omega3-plus",
@@ -3262,7 +3322,7 @@
       "hasBatch20261223": true,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "کل امگا ۳ — 570 mg / 5 mL، EPA — 288 mg / 5 mL، DHA — 175 mg / 5 mL، زینک (روی) — 3 mg / 5 mL، ویتامین‌های B6، D3، C و E",
       "classNameFa": "امگا ۳ پلاس زینک کیدز یوروویتال، ۲۰۰ میلی‌لیتر",
       "dosageFormFa": null,
       "reportedStrengthFa": null,
@@ -3314,7 +3374,8 @@
       "doseCalculationEligible": false,
       "irc": null,
       "gtin": null,
-      "stock": "unknown"
+      "stock": "unknown",
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:sanostol-omega3",
@@ -3329,7 +3390,7 @@
       "hasBatch20261223": true,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "روغن ماهی — 2000 mg / 10 mL، مجموع امگا ۳ — 600 mg / 10 mL",
       "classNameFa": "سانستول امگا ۳، ۱۵۵ میلی‌لیتر",
       "dosageFormFa": null,
       "reportedStrengthFa": null,
@@ -3379,7 +3440,8 @@
       "doseCalculationEligible": false,
       "irc": null,
       "gtin": null,
-      "stock": "unknown"
+      "stock": "unknown",
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:pediabest-omega3",
@@ -3394,9 +3456,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "کل امگا ۳ — 700 mg / 5 mL، EPA — 360 mg / 5 mL، DHA — 240 mg / 5 mL",
       "classNameFa": "امگا ۳ پدیابست لیمویی، ۱۵۰ میلی‌لیتر",
-      "dosageFormFa": null,
+      "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "150 mL",
       "packOrigin": "catalog_reported",
@@ -3427,8 +3489,8 @@
         "authorizationHolder",
         "irc"
       ],
-      "completenessScore": 65,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://multikade.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D9%84%DB%8C%D9%85%D9%88-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA-150-%D9%85%DB%8C%D9%84/",
         "https://ebneyamin.ir/Store/pedia-best-omega-3-syrup-150ml/",
@@ -3446,7 +3508,9 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:eternivit-omega3",
@@ -3461,9 +3525,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "کل امگا ۳ — 700 mg / 5 mL، EPA — 360 mg / 5 mL، DHA — 240 mg / 5 mL",
       "classNameFa": "امگا ۳ اترنیویت پرتقالی، ۱۵۰ میلی‌لیتر",
-      "dosageFormFa": null,
+      "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "150 mL",
       "packOrigin": "catalog_reported",
@@ -3494,8 +3558,8 @@
         "authorizationHolder",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A7%D8%AA%D8%B1%D9%86%DB%8C%D9%88%DB%8C%D8%AA-150-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/",
         "https://www.darukade.com/",
@@ -3513,7 +3577,9 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:vitabiotics-osteocare",
@@ -3528,7 +3594,7 @@
       "hasBatch20261223": true,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "کلسیم — 500 mg / 10 mL، منیزیم — 150 mg / 10 mL، روی — 6 mg / 10 mL، ویتامین D3 — 400 IU / 10 mL",
       "classNameFa": "مکمل‌های مایع کلسیم و ویتامین D؛ ترکیبات همراه وابسته به فرآورده",
       "dosageFormFa": null,
       "reportedStrengthFa": null,
@@ -3580,7 +3646,8 @@
       "doseCalculationEligible": false,
       "irc": null,
       "gtin": null,
-      "stock": "unknown"
+      "stock": "unknown",
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:eurhovital-osteo-juice",
@@ -3664,7 +3731,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "کلسیم، منیزیم، زینک و ویتامین D3",
       "classNameFa": "مکمل‌های مایع کلسیم و ویتامین D؛ ترکیبات همراه وابسته به فرآورده",
-      "dosageFormFa": null,
+      "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "200 mL",
       "packOrigin": "catalog_reported",
@@ -3697,7 +3764,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://sabads.com/product/kharazmi-calcicare/",
@@ -3720,7 +3787,8 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:vitalogic-osteo-wellchild",
@@ -3802,7 +3870,7 @@
       "hasBatch20261223": true,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "کلسیم — 125 mg / 5 mL، ویتامین D3 — 200 IU / 5 mL، ویتامین K2 — 22.5 mcg / 5 mL",
       "classNameFa": "مکمل‌های مایع کلسیم و ویتامین D؛ ترکیبات همراه وابسته به فرآورده",
       "dosageFormFa": null,
       "reportedStrengthFa": null,
@@ -3853,7 +3921,8 @@
       "doseCalculationEligible": false,
       "irc": null,
       "gtin": null,
-      "stock": "unknown"
+      "stock": "unknown",
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:healthaid-argitall",
@@ -3870,7 +3939,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "ال-آرژنین (به عنوان مکمل رشد)",
       "classNameFa": "مکمل رشد و اشتهای کودکان",
-      "dosageFormFa": null,
+      "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": "500 mg / 6 mL",
       "reportedPackFa": "250 mL",
       "packOrigin": "catalog_reported",
@@ -3899,7 +3968,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 90,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://darunex.com/product/argital-health-aid-syrup/",
@@ -3917,7 +3986,8 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:kinder-l-arginine-plus",
@@ -3934,7 +4004,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "ال-آرژنین پلاس کودکان",
       "classNameFa": "مکمل رشد و اشتهای کودکان",
-      "dosageFormFa": null,
+      "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "200 mL",
       "packOrigin": "catalog_reported",
@@ -3967,7 +4037,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.ramin24.com/products/77530",
@@ -3984,7 +4054,8 @@
       "stock": "unknown",
       "sourcePriorityTier": "mosbatesabz",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:pediabest-sleep",
@@ -3999,9 +4070,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "ملاتونین — 1 mg / 10 mL (0.5 mg / 5 mL)، عصاره بادرنجبویه (Melissa officinalis) — 250 mg / 10 mL (125 mg / 5 mL)، عصاره گل ساعتی (Passiflora incarnata) — 200 mg / 10 mL (100 mg / 5 mL)، ویتامین B1، ویتامین B6 و زینک (مقادیر دقیق نیازمند تطبیق با برچسب)",
       "classNameFa": "فرآورده‌های خواب کودکان — ملاتونین و شربت‌های آرام‌بخش گیاهی",
-      "dosageFormFa": null,
+      "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "150 mL",
       "packOrigin": "catalog_reported",
@@ -4034,7 +4105,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.davacenter.com/product/pedia-best-sleep-syrup-150-ml/",
@@ -4057,7 +4128,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:arsham-baby-sleep",
@@ -4072,9 +4145,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "فاقد ملاتونین (فرمولاسیون گیاهی)، عصاره آبی بادرنجبویه — 50 mg / وعده پایه سازنده، عصاره آبی گل ساعتی — 50 mg / وعده پایه سازنده، عصاره آبی بابونه، منیزیم (سولفات)، فسفر (منوسدیم فسفات)، ویتامین B1 و B6 (مقادیر دقیق نیازمند تطبیق جعبه)",
       "classNameFa": "فرآورده‌های خواب کودکان — ملاتونین و شربت‌های آرام‌بخش گیاهی",
-      "dosageFormFa": null,
+      "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "120 mL",
       "packOrigin": "catalog_reported",
@@ -4107,7 +4180,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://digionlinepharmacy.com/product/baby-sleep/",
@@ -4130,7 +4203,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:kharazmi-meldox",
@@ -4147,7 +4222,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "ملاتونین و ویتامین B6",
       "classNameFa": "فرآورده‌های خواب کودکان — ملاتونین و شربت‌های آرام‌بخش گیاهی",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "30 mL",
       "packOrigin": "catalog_reported",
@@ -4177,7 +4252,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://sabads.com/product/kharazmi-melatonin-vitamin-b6/",
@@ -4200,7 +4275,8 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:amivital-melatonin-25",
@@ -4215,9 +4291,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "ملاتونین (دوزهای ۱، ۲.۵ و ۵ میلی‌گرم در بازار موجود؛ نیازمند تطبیق برچسب)",
       "classNameFa": "فرآورده‌های خواب کودکان — ملاتونین و شربت‌های آرام‌بخش گیاهی",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
       "reportedPackFa": "30 mL",
       "packOrigin": "catalog_reported",
@@ -4247,7 +4323,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroozhi.com/product/amivital-melatonin-2-5-mg-oral-drop/",
@@ -4270,7 +4346,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:vitaviva-melatonight",
@@ -4285,9 +4363,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "ملاتونین — 1 mg / 1 mL",
       "classNameFa": "فرآورده‌های خواب کودکان — ملاتونین و شربت‌های آرام‌بخش گیاهی",
-      "dosageFormFa": null,
+      "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": "1 mg / 1 mL",
       "reportedPackFa": "30 mL",
       "packOrigin": "catalog_reported",
@@ -4316,7 +4394,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 90,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://asamdaroo.com/product/vitaviva-melatonight-drop-30-ml/",
@@ -4339,7 +4417,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "liquid_supplement_storage"
+      "storageRule20261224c": "liquid_supplement_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:irox-nappy-cream-10",
@@ -4354,9 +4434,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "زینک اکساید ۱۰٪، پترولاتوم، گلیسیرین، شی باتر، متیل ایزوتیازولینون، DMDM هیدانتوئین",
       "classNameFa": "مراقبت از پوست کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "کرم موضعی",
       "reportedStrengthFa": null,
       "reportedPackFa": "100 g",
       "packOrigin": "catalog_reported",
@@ -4389,7 +4469,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://iroxcare.com/product/کرم-محافظ-پای-بچه-ایروکس-صورتی/",
@@ -4409,7 +4489,9 @@
       "stock": "unknown",
       "storageRule20261224c": "hygiene_skincare_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:irox-nappy-cream-20",
@@ -4426,7 +4508,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرآورده مراقبت پوست/ضدآفتاب کودک (ترکیبات مؤثره و فیلترها از روی بسته‌بندی کنترل شود)",
       "classNameFa": "مراقبت از پوست کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "کرم موضعی",
       "reportedStrengthFa": null,
       "reportedPackFa": "90 گرم",
       "packOrigin": "catalog_reported",
@@ -4453,7 +4535,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://iroxcare.com/product/کرم-پیش-محافظ-پای-کودک/",
@@ -4472,7 +4554,8 @@
       "storageRule20261224c": "hygiene_skincare_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:firooz-nappy-cream-calendula",
@@ -4487,9 +4570,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "زینک اکساید (درصد نامعلوم)، کالاندولا، پترولاتوم، لانولین، گلیسیرین، دایمتیکون، اسانس",
       "classNameFa": "مراقبت از پوست کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "کرم موضعی",
       "reportedStrengthFa": null,
       "reportedPackFa": "65 g",
       "packOrigin": "catalog_reported",
@@ -4523,7 +4606,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://darumika.com/product/کرم-محافظ-پای-کودک-حاوی-عصاره-کالندولا/",
@@ -4541,7 +4624,9 @@
       "stock": "unknown",
       "storageRule20261224c": "hygiene_skincare_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:mustela-vitamin-barrier-123",
@@ -4556,9 +4641,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "Zinc oxide",
       "classNameFa": "مراقبت از پوست کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "کرم موضعی",
       "reportedStrengthFa": null,
       "reportedPackFa": "50 mL",
       "packOrigin": "catalog_reported",
@@ -4588,7 +4673,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://shirazbaby.ir/shop/baby-bath-accessories/shampoo-lotion-cream/changing-diapers/",
@@ -4606,7 +4691,9 @@
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
-      "storageRule20261224c": "hygiene_skincare_storage"
+      "storageRule20261224c": "hygiene_skincare_storage",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:sudocrem-125g",
@@ -4623,7 +4710,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرآورده مراقبت پوست/ضدآفتاب کودک (ترکیبات مؤثره و فیلترها از روی بسته‌بندی کنترل شود)",
       "classNameFa": "مراقبت از پوست کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "کرم موضعی",
       "reportedStrengthFa": null,
       "reportedPackFa": "125 g",
       "packOrigin": "catalog_reported",
@@ -4651,7 +4738,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://digionlinepharmacy.com/product/sudocrem-antiseptic-healing/",
@@ -4671,7 +4758,8 @@
       "storageRule20261224c": "hygiene_skincare_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:irox-sweet-sleep-hair-body",
@@ -4686,9 +4774,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "کوکامیدوپروپیل بتائین، سدیم لوریل سارکوزینات، لوریل گلوکوزید، گلیسیرین، دکسپانتنول، اسانس، متیل کلروایزوتیازولینون/متیل ایزوتیازولینون",
       "classNameFa": "مراقبت از پوست کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "شامپو سر و بدن",
       "reportedStrengthFa": null,
       "reportedPackFa": "200 g",
       "packOrigin": "catalog_reported",
@@ -4722,7 +4810,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://iroxcare.com/product/شامپو-سر-و-بدن-بچه-سوییت-اسلیپ-ایروکس/",
@@ -4740,7 +4828,9 @@
       "stock": "unknown",
       "storageRule20261224c": "hygiene_skincare_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:irox-sweet-sleep-shampoo",
@@ -4817,9 +4907,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "د-پانتنول، آلانتوئین، روغن آووکادو",
       "classNameFa": "مراقبت از پوست کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "لوسیون موضعی",
       "reportedStrengthFa": null,
       "reportedPackFa": "100 گرم",
       "packOrigin": "catalog_reported",
@@ -4849,7 +4939,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.davacenter.com/product/irox-baby-body-lotion-100g/",
@@ -4868,7 +4958,9 @@
       "stock": "unknown",
       "storageRule20261224c": "hygiene_skincare_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:firooz-baby-lotion",
@@ -4885,7 +4977,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرآورده مراقبت پوست/ضدآفتاب کودک (ترکیبات مؤثره و فیلترها از روی بسته‌بندی کنترل شود)",
       "classNameFa": "مراقبت از پوست کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "لوسیون موضعی",
       "reportedStrengthFa": null,
       "reportedPackFa": "200 mL",
       "packOrigin": "catalog_reported",
@@ -4912,7 +5004,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroomaroo.com/product/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D8%A8%DA%86%D9%87-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-%DB%B2%DB%B0%DB%B0-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
@@ -4932,7 +5024,8 @@
       "storageRule20261224c": "hygiene_skincare_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:firooz-baby-moisturizing-cream",
@@ -4947,9 +5040,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "ویتامین E، د-پانتنول",
       "classNameFa": "مراقبت از پوست کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "کرم موضعی",
       "reportedStrengthFa": null,
       "reportedPackFa": "75 گرم",
       "packOrigin": "catalog_reported",
@@ -4978,7 +5071,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://golshidpharmacy.com/product/کرم-مرطوب-کننده-بدن-فیروز-مناسب-پوست-های-حساس/",
@@ -4999,7 +5092,9 @@
       "stock": "unknown",
       "storageRule20261224c": "hygiene_skincare_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:seagull-kids-sunscreen-spf30",
@@ -5014,9 +5109,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "Butyl methoxydibenzoylmethane، Octyl methoxycinnamate، Methylbenzylidene camphor",
       "classNameFa": "مراقبت از پوست کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "کرم موضعی",
       "reportedStrengthFa": null,
       "reportedPackFa": "50 mL",
       "packOrigin": "catalog_reported",
@@ -5046,7 +5141,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.davacenter.com/product/seagull-sunscreen-cream-kids-spf30-50ml/",
@@ -5063,7 +5158,9 @@
       "stock": "unknown",
       "storageRule20261224c": "hygiene_skincare_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:seagull-kids-sunscreen-spray-spf50",
@@ -5078,9 +5175,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "Octocrylene، Homosalate، Butyl methoxydibenzoylmethane، Alcohol denat.",
       "classNameFa": "مراقبت از پوست کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "اسپری موضعی",
       "reportedStrengthFa": null,
       "reportedPackFa": "200 mL",
       "packOrigin": "catalog_reported",
@@ -5111,7 +5208,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.davacenter.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%B6%D8%AF%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-spf50-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%81%D8%B1%D8%B3%D8%AA-%D8%B3%DB%8C-%DA%AF%D9%84-200-%D9%85%DB%8C/",
@@ -5129,7 +5226,9 @@
       "stock": "unknown",
       "storageRule20261224c": "hygiene_skincare_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:aptamil-1",
@@ -5146,7 +5245,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -5174,7 +5273,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://digionlinepharmacy.com/product/aptamil-1-infant-milk-formula/",
@@ -5193,7 +5292,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:aptamil-2",
@@ -5208,9 +5308,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "GOS، FOS",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -5240,7 +5340,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%DB%B2-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%B4%DB%8C%D8%B1%D8%AE%D9%88%D8%B1%D8%A7%D9%86-%DB%B6-%D8%AA%D8%A7-%DB%B1%DB%B2-%D9%85%D8%A7/",
@@ -5258,7 +5358,9 @@
       "stock": "unknown",
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:aptamil-3",
@@ -5275,7 +5377,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -5303,7 +5405,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%DB%B3-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7-%D8%A7%D8%B2-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D8%A8/",
@@ -5321,7 +5423,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:aptamil-pepti-1",
@@ -5336,9 +5439,9 @@
       "hasBatch20261223": true,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "پروتئین وی به‌طور گسترده هیدرولیزشده",
       "classNameFa": "شیر خشک تخصصی",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -5366,7 +5469,7 @@
         "manufacturer",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D9%BE%D8%AA%DB%8C-1/",
@@ -5382,7 +5485,9 @@
       "doseCalculationEligible": false,
       "irc": null,
       "gtin": null,
-      "stock": "unknown"
+      "stock": "unknown",
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:aptamil-pepti-2",
@@ -5399,7 +5504,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": null,
       "packOrigin": null,
@@ -5427,7 +5532,7 @@
         "manufacturer",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 80,
       "completenessTier": "high",
       "sources": [
         "https://payadaroo.com/product-category/%D9%85%DA%A9%D9%85%D9%84%D9%87%D8%A7%DB%8C-%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C/%D9%85%DA%A9%D9%85%D9%84-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%85%DA%A9%DB%8C-%D9%88-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A7%D8%B2-6-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D8%AA%D8%A7-%DB%8C%DA%A9%D8%B3%D8%A7%D9%84/",
@@ -5444,7 +5549,8 @@
       "irc": null,
       "gtin": null,
       "stock": "unknown",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:nan-optipro-1",
@@ -5461,7 +5567,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -5489,7 +5595,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://rx1.ir/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%D9%88%D9%BE%D8%AA%DB%8C-%D9%BE%D8%B1%D9%88-1-400-%DA%AF%D8%B1%D9%85%DB%8C/",
@@ -5509,7 +5615,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:nan-optipro-2",
@@ -5526,7 +5633,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -5554,7 +5661,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%DB%B2-%D8%A7%D9%88%D9%BE%D8%AA%DB%8C-%D9%BE%D8%B1%D9%88-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DB%B6-%D8%AA%D8%A7/",
@@ -5573,7 +5680,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:nan-optipro-3",
@@ -5590,7 +5698,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -5618,7 +5726,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%D9%BE%D8%AA%DB%8C-%D9%BE%D8%B1%D9%88-%DB%8C%DA%A9-%D8%B3%D8%A7%D9%84-%D8%A8%D9%87-%D8%A8%D8%A7%D9%84%D8%A7-%D9%86%D8%B3%D8%AA%D9%84/",
@@ -5637,7 +5745,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:nan-ha-1",
@@ -5652,9 +5761,9 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "آب پنیر، لاکتوز، مالتودکسترین، روغن ماهی، لستین سویا، Bifidobacterium lactis، نوکلئوتیدها",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -5689,7 +5798,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.nestle.ir/fa/brands/nan-ha1",
@@ -5708,7 +5817,9 @@
       "stock": "unknown",
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "dosageFormFilled20261224d": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "base:nan-al110",
@@ -5782,7 +5893,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -5810,7 +5921,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-1/",
@@ -5829,7 +5940,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:bebelac-2",
@@ -5846,7 +5958,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -5874,7 +5986,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-2/",
@@ -5894,7 +6006,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:bebelac-3",
@@ -5911,7 +6024,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -5939,7 +6052,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-3-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%DB%B1-%D8%B3%D8%A7%D9%84%DA%AF%DB%8C-%D8%A8/",
@@ -5957,7 +6070,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:bebelac-ar",
@@ -5974,7 +6088,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -6002,7 +6116,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DB%8C-%D8%A2%D8%B1/",
@@ -6021,7 +6135,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:bebelac-lf",
@@ -6038,7 +6153,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -6066,7 +6181,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%D9%84-%D8%A7%D9%81/",
@@ -6086,7 +6201,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:bebelac-comfort",
@@ -6103,7 +6219,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -6131,7 +6247,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/",
@@ -6151,7 +6267,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:biomil-plus-1",
@@ -6168,7 +6285,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -6196,7 +6313,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%DB%B1-%D9%81%D8%A7%D8%B3%D8%A8%D9%84-%DB%B0-%D8%AA%D8%A7-%DB%B6-%D9%85%D8%A7%D9%87-%DB%B4%DB%B0/",
@@ -6216,7 +6333,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:biomil-2",
@@ -6233,7 +6351,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -6261,7 +6379,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://payadaroo.com/product-category/%D9%85%DA%A9%D9%85%D9%84%D9%87%D8%A7%DB%8C-%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C/%D9%85%DA%A9%D9%85%D9%84-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%85%DA%A9%DB%8C-%D9%88-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A7%D8%B2-6-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D8%AA%D8%A7-%DB%8C%DA%A9%D8%B3%D8%A7%D9%84/",
@@ -6280,7 +6398,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:biomil-soy",
@@ -6297,7 +6416,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": null,
       "packOrigin": null,
@@ -6326,8 +6445,8 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 80,
+      "completenessTier": "high",
       "sources": [
         "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%B3%D9%88%DB%8C-biomil-soy-milk-powder/",
         "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/Choosing-an-Infant-Formula.aspx",
@@ -6347,7 +6466,8 @@
       "sourcePriorityTier": "manufacturer",
       "brochureEnriched20261224": true,
       "storageRule20261224c": "formula_food_storage",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:supramil-1",
@@ -6364,7 +6484,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -6393,7 +6513,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-1/",
@@ -6413,7 +6533,8 @@
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
       "storageRule20261224c": "formula_food_storage",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:supramil-2",
@@ -6430,7 +6551,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -6459,7 +6580,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-%DB%B2-%D9%81%D8%A7%D8%B3%DA%A9%D8%A7-%D8%A7%D8%B2-%DB%B6-%D8%AA%D8%A7-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87-%DB%B4/",
@@ -6479,7 +6600,8 @@
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
       "storageRule20261224c": "formula_food_storage",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "base:guigoz-1",
@@ -6496,7 +6618,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 g",
       "packOrigin": "catalog_reported",
@@ -6525,7 +6647,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://digionlinepharmacy.com/product/guigoz-1-milk-powder/",
@@ -6545,7 +6667,8 @@
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
       "storageRule20261224c": "formula_food_storage",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:cerelac-wheat-milk",
@@ -6562,7 +6685,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
       "classNameFa": "غذای کمکی کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر غله‌ای کودک",
       "reportedStrengthFa": null,
       "reportedPackFa": null,
       "packOrigin": null,
@@ -6591,8 +6714,8 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 65,
-      "completenessTier": "medium",
+      "completenessScore": 80,
+      "completenessTier": "high",
       "sources": [
         "https://sabads.com/product/%D8%BA%D8%B0%D8%A7%DB%8C-%D9%85%DA%A9%D9%85%D9%84-%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%DA%AF%D9%86%D8%AF%D9%85-%D9%88-%D8%B4%DB%8C%D8%B1/",
         "https://digionlinepharmacy.com/product/cerelac-wheat-with-milk/",
@@ -6610,7 +6733,8 @@
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
       "storageRule20261224c": "formula_food_storage",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:cerelac-wheat-apple-milk",
@@ -6627,7 +6751,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
       "classNameFa": "غذای کمکی کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر غله‌ای کودک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 گرم",
       "packOrigin": "catalog_reported",
@@ -6655,7 +6779,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroomar.com/shop/nestle-wheat-and-apple-with-milk-cerelac-from-7-months",
@@ -6673,7 +6797,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:cerelac-rice-milk",
@@ -6690,7 +6815,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
       "classNameFa": "غذای کمکی کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر فرنی کودک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 گرم",
       "packOrigin": "catalog_reported",
@@ -6718,7 +6843,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.davacenter.com/product-category/childcare/baby-foods/cerelac/",
@@ -6738,7 +6863,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:cerelac-wheat-date-milk",
@@ -6755,7 +6881,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
       "classNameFa": "غذای کمکی کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر غله‌ای کودک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 گرم",
       "packOrigin": "catalog_reported",
@@ -6783,7 +6909,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.davacenter.com/product-category/childcare/baby-foods/cerelac/",
@@ -6801,7 +6927,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:tru-vital-rice-milk",
@@ -6818,7 +6945,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
       "classNameFa": "غذای کمکی کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر غله‌ای کودک",
       "reportedStrengthFa": null,
       "reportedPackFa": null,
       "packOrigin": null,
@@ -6846,8 +6973,8 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 80,
+      "completenessTier": "high",
       "sources": [
         "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-nutrition/",
         "https://sabads.com/product/غدای-مکمل-تروویتال-سرآل-با-طعم-برنج-به-همراه-شیر/",
@@ -6866,7 +6993,8 @@
       "sourcePriorityTier": "manufacturer",
       "brochureEnriched20261224": true,
       "storageRule20261224c": "formula_food_storage",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:trulac-wheat-milk",
@@ -6883,7 +7011,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
       "classNameFa": "غذای کمکی کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر غله‌ای کودک",
       "reportedStrengthFa": null,
       "reportedPackFa": null,
       "packOrigin": null,
@@ -6911,8 +7039,8 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 80,
+      "completenessTier": "high",
       "sources": [
         "https://daroomaroo.com/product-category/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%85%DA%A9%DB%8C/",
         "https://daroomaroo.com/product/غذای-کودک-گندم-و-شیر-ترولاک-400-گرم/",
@@ -6931,7 +7059,8 @@
       "sourcePriorityTier": "manufacturer",
       "brochureEnriched20261224": true,
       "storageRule20261224c": "formula_food_storage",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:pelargin-kids",
@@ -7980,7 +8109,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
       "classNameFa": "غذای کمکی کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر غله‌ای کودک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 گرم",
       "packOrigin": "catalog_reported",
@@ -8008,7 +8137,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.davacenter.com/product/cerelac-wheat-fruits-with-milk-powder/",
@@ -8027,7 +8156,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:cerelac-wheat-honey-milk",
@@ -8044,7 +8174,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
       "classNameFa": "غذای کمکی کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر غله‌ای کودک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 گرم",
       "packOrigin": "catalog_reported",
@@ -8072,7 +8202,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://digionlinepharmacy.com/product/cerelac-wheat-and-honey-with-milk/",
@@ -8091,7 +8221,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:cerelac-wheat-banana-milk",
@@ -8108,7 +8239,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
       "classNameFa": "غذای کمکی کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر غله‌ای کودک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 گرم",
       "packOrigin": "catalog_reported",
@@ -8136,7 +8267,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroocheh.com/Product/nestle-cerelac-wheat-and-banana-with-milk-400-g/",
@@ -8155,7 +8286,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:cerelac-multigrain-fruit",
@@ -8172,7 +8304,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
       "classNameFa": "غذای کمکی کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر غله‌ای کودک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 گرم",
       "packOrigin": "catalog_reported",
@@ -8200,7 +8332,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.davacenter.com/product/cerelac-multi-grains-multi-fruits-milk-metal/",
@@ -8218,7 +8350,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:cerelac-almond-puree",
@@ -8235,7 +8368,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
       "classNameFa": "غذای کمکی کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر غله‌ای کودک",
       "reportedStrengthFa": null,
       "reportedPackFa": null,
       "packOrigin": null,
@@ -8264,8 +8397,8 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 65,
-      "completenessTier": "medium",
+      "completenessScore": 80,
+      "completenessTier": "high",
       "sources": [
         "https://www.nestle.ir/fa/brands/cerelac-6-months",
         "https://nushdaru.com/product/سرلاک-حریره-بادام-نستله/",
@@ -8284,7 +8417,8 @@
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
       "storageRule20261224c": "formula_food_storage",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:cerelac-nutribiscuit",
@@ -8301,7 +8435,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
       "classNameFa": "غذای کمکی کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "بیسکوئیت کودک",
       "reportedStrengthFa": null,
       "reportedPackFa": "80 گرم",
       "packOrigin": "catalog_reported",
@@ -8329,7 +8463,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.nestle.ir/fa/brands/nutribiscuit",
@@ -8347,7 +8481,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:acetaminophen-soha",
@@ -13824,7 +13959,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرآورده مراقبت پوست/ضدآفتاب کودک (ترکیبات مؤثره و فیلترها از روی بسته‌بندی کنترل شود)",
       "classNameFa": "ضدآفتاب کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "رول موضعی",
       "reportedStrengthFa": null,
       "reportedPackFa": "50 mL (گزارش‌شده در داروکده؛ روی بسته بررسی شود)",
       "packOrigin": "web_reference_20261222",
@@ -13851,7 +13986,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://sabads.com/product/%D8%B1%D9%88%D9%84-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%D8%A7%DB%8C-%D8%A8%D8%A7-spf50/",
@@ -13870,7 +14005,8 @@
       "storageRule20261224c": "hygiene_skincare_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:matilda-kids-roll-spf50plus",
@@ -14261,7 +14397,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرآورده تغذیه تخصصی کودک (جدول کامل ترکیبات و مجوز مصرف از پزشک/داروساز کنترل شود)",
       "classNameFa": "تغذیه تخصصی و تقویتی کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر مکمل غذایی",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 گرم",
       "packOrigin": "catalog_reported",
@@ -14290,7 +14426,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://ebneyamin.ir/Store/abbott-pedia-sure-complete/",
@@ -14308,7 +14444,8 @@
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
       "storageRule20261224c": "formula_food_storage",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:guigoz-2-400",
@@ -14325,7 +14462,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 گرم",
       "packOrigin": "catalog_reported",
@@ -14354,7 +14491,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://khayyampharmacy.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-%DB%B2-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%DB%B4%DB%B0%DB%B0-%DA%AF%D8%B1%D9%85/",
@@ -14373,7 +14510,8 @@
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
       "storageRule20261224c": "formula_food_storage",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:guigoz-3-400",
@@ -14390,7 +14528,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 گرم",
       "packOrigin": "catalog_reported",
@@ -14419,7 +14557,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-%DB%B3-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87%DA%AF%DB%8C/",
@@ -14437,7 +14575,8 @@
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
       "storageRule20261224c": "formula_food_storage",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:biomil-plus-3-400",
@@ -14454,7 +14593,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
       "reportedPackFa": "400 گرم",
       "packOrigin": "catalog_reported",
@@ -14482,7 +14621,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%DB%B3-%D9%81%D8%A7%D8%B3%D8%A8%D9%84-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DB%B1-%D8%AA%D8%A7-%DB%B3/",
@@ -14500,7 +14639,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:majan-rice-135",
@@ -14517,7 +14657,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
       "classNameFa": "غذای کمکی کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر فرنی کودک",
       "reportedStrengthFa": null,
       "reportedPackFa": "135 گرم",
       "packOrigin": "catalog_reported",
@@ -14544,7 +14684,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroomaroo.com/product/%D9%81%D8%B1%D9%86%DB%8C-%D8%A8%D8%B1%D9%86%D8%AC-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%B9%D8%AF-%D8%A7/",
@@ -14563,7 +14703,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:majan-grains-date",
@@ -14580,7 +14721,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
       "classNameFa": "غذای کمکی کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پوره غذایی کودک",
       "reportedStrengthFa": null,
       "reportedPackFa": null,
       "packOrigin": null,
@@ -14608,8 +14749,8 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 80,
+      "completenessTier": "high",
       "sources": [
         "https://www.highshop.ir/index.aspx?act=view&catid=&fid=7730&subcatid=&tabid=1",
         "https://asamdaroo.com/product/kale-majan-multigrain-with-date-puree-135-g/",
@@ -14627,7 +14768,8 @@
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
       "storageRule20261224c": "formula_food_storage",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:zadiron-30",
@@ -14970,7 +15112,7 @@
       "profileModel": "darooyab_darukade_reference_v1",
       "genericOrActiveFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
       "classNameFa": "غذای کمکی کودک",
-      "dosageFormFa": null,
+      "dosageFormFa": "پودر فرنی کودک",
       "reportedStrengthFa": null,
       "reportedPackFa": "135 گرم",
       "packOrigin": "catalog_reported",
@@ -14997,7 +15139,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://lifepulsepharma.com/product/kaleh-majan-wheat-and-honey-puree/",
@@ -15017,7 +15159,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "dosageFormFilled20261224d": true
     },
     {
       "key": "family:amorax-dana-125",
@@ -26685,7 +26828,7 @@
       "hasBatch20261223": false,
       "hasLabelFacts": false,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "مالتودکسترین، پروتئین وی و کازئین هیدرولیزشده، املاح کلسیم، منیزیم، سدیم و پتاسیم، ویتامین‌ها و عناصر کم‌مقدار (طبق منبع ایرانی)",
       "classNameFa": "تغذیه تخصصی و تقویتی کودک",
       "dosageFormFa": "پودر",
       "reportedStrengthFa": null,
@@ -26719,8 +26862,8 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 80,
+      "completenessTier": "high",
       "sources": [
         "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/",
         "https://daroomaroo.com/product/milk-aptamil-fms-200g-powder/",
@@ -26738,7 +26881,8 @@
       "stock": "unknown",
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "family:nan-ha-2",
@@ -34013,7 +34157,7 @@
       "hasBatch20261223": false,
       "hasLabelFacts": true,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "آهن، روی، سلنیوم، مس، منگنز و ید، ویتامین‌های A، D، B6، نیاسین، بیوتین و پانتوتنیک اسید از مواد نام‌برده‌شده‌اند.",
       "classNameFa": "مکمل تغذیه‌ای کودکان",
       "dosageFormFa": "مکمل مایع خوراکی",
       "reportedStrengthFa": null,
@@ -34044,7 +34188,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 85,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.apovital.de/produkte/apovital-immu-aktiv-family/",
@@ -34060,7 +34204,8 @@
       "stock": "unknown",
       "storageRule20261224c": "liquid_supplement_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "pack:eurho-vital-b12-folic-c-30",
@@ -34516,7 +34661,7 @@
       "hasBatch20261223": true,
       "hasLabelFacts": true,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "بطری گردن‌باریک و دریچهٔ داخلی؛ سرشیشهٔ سطح ۱ در بستهٔ مرجع.",
       "classNameFa": "لوازم تغذیه نوزاد و کودک",
       "dosageFormFa": "شیشه‌شیر گردن‌باریک",
       "reportedStrengthFa": null,
@@ -34562,7 +34707,8 @@
       "stock": "unknown",
       "storageRule20261224c": "device_ifu_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "pack:dayonix-kidssi-colic-strawberry-30",
@@ -34577,7 +34723,7 @@
       "hasBatch20261223": true,
       "hasLabelFacts": true,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "عصاره‌های رازیانه، بابونهٔ آلمانی، بادرنجبویه، زیرهٔ Carum carvi و نعناع فلفلی در منبع سازنده آمده‌اند.",
       "classNameFa": "فرآورده‌های کمکی کولیک نوزاد",
       "dosageFormFa": "فرآورده مایع خوراکی",
       "reportedStrengthFa": null,
@@ -34625,7 +34771,8 @@
       "stock": "unknown",
       "storageRule20261224c": "liquid_supplement_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "pack:avival-pepazym-15",
@@ -34888,7 +35035,7 @@
       "hasBatch20261223": false,
       "hasLabelFacts": true,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "مقادیر در هر ۲۰ میلی‌لیتر برای نسخهٔ اسپانیا؛ این واحدِ جدول است، نه مقدار مصرف.، فروکتوالیگوساکارید ۵۰۰، مرزنجوش ۲۶۰، ژل رویال ۲۰۰ و عصارهٔ گردهٔ گل ۲۰۰ میلی‌گرم، عصارهٔ آسرولا ۱۱۲، گشنیز ۶۲٫۴ و شاهی آبی ۲۵ میلی‌گرم، ویتامین C مجموع ۸۰ میلی‌گرم؛ منگنز ۰٫۶، B3 مقدار ۴٫۸، B5 مقدار ۱٫۸، B2 و B6 هرکدام ۰٫۴۲ و B1 مقدار ۰٫۳۳ میلی‌گرم؛ فولیک‌اسید ۶۰، بیوتین ۱۵ و B12 مقدار ۰٫۷۵ میکروگرم",
       "classNameFa": "مکمل رشد و اشتهای کودکان",
       "dosageFormFa": "مکمل مایع خوراکی",
       "reportedStrengthFa": null,
@@ -34921,7 +35068,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 85,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://vademecum.drasanvi.com/producto/sananitos-crecimiento-y-apetito-150-ml-032050296",
@@ -34937,7 +35084,8 @@
       "stock": "unknown",
       "storageRule20261224c": "liquid_supplement_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "pack:bebewink-defense-strawberry-150",
@@ -34952,7 +35100,7 @@
       "hasBatch20261223": false,
       "hasLabelFacts": true,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "مقادیر در ۲۰ میلی‌لیتر طبق جدول بروشور؛ این واحدِ جدول است، نه مقدار مصرف.، ویتامین C مقدار ۴۰، زینک گلوکونات ۲۰٫۸ (جرم نمک)، B1 مقدار ۰٫۵۵، B2 مقدار ۰٫۷، B3 مقدار ۸، B5 مقدار ۳ و B6 مقدار ۰٫۷ میلی‌گرم؛ فولیک‌اسید ۱۰۰، B12 مقدار ۱٫۲۵ و بیوتین ۲۵ میکروگرم، آسرولا ۸۰، فروکتوالیگوساکارید ۵۰۰، لاکتوفرین ۲۵، ریشی ۲۰، گون ۴۰ و چغندر ۴۰ میلی‌گرم",
       "classNameFa": "مکمل تغذیه‌ای کودکان",
       "dosageFormFa": "مکمل مایع خوراکی",
       "reportedStrengthFa": null,
@@ -34984,7 +35132,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 85,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://mosbatesabz.com/product/bebewink-defense-syrup/",
@@ -35001,7 +35149,8 @@
       "stock": "unknown",
       "storageRule20261224c": "liquid_supplement_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "pack:barij-baby-colic-120",
@@ -35016,7 +35165,7 @@
       "hasBatch20261223": false,
       "hasLabelFacts": true,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "بابونه، رازیانه، بادرنجبویه و زنجبیل",
       "classNameFa": "فرآورده‌های کمکی کولیک نوزاد",
       "dosageFormFa": "شربت",
       "reportedStrengthFa": null,
@@ -35062,7 +35211,8 @@
       "stock": "unknown",
       "storageRule20261224c": "liquid_supplement_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "pack:karen-enterameal-pediatrics-vanilla-400",
@@ -35326,7 +35476,7 @@
       "hasBatch20261223": false,
       "hasLabelFacts": true,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "عصاره‌های الدربری، قارچ شیتاکه و آسرولا؛ بتاکاروتن، ال‌کارنیتین، ویتامین‌ها و مواد معدنی",
       "classNameFa": "مکمل تغذیه‌ای کودکان",
       "dosageFormFa": "شربت",
       "reportedStrengthFa": null,
@@ -35356,7 +35506,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 85,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://abianpharmed.com/liqomune/",
@@ -35372,7 +35522,8 @@
       "stock": "unknown",
       "storageRule20261224c": "liquid_supplement_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "pack:abian-liqo-multi-strawberry-250",
@@ -35630,7 +35781,7 @@
       "hasBatch20261223": false,
       "hasLabelFacts": true,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "ال‌آرژنین، فسفاتیدیل‌سرین، B6، B12، اسید فولیک و منگنز در فهرست پنل فارسی آمده‌اند.",
       "classNameFa": "مکمل تغذیه‌ای کودکان",
       "dosageFormFa": "شربت",
       "reportedStrengthFa": null,
@@ -35660,7 +35811,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 85,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://asamdaroo.com/product/smarty-max-attention-and-focus-syrup/",
@@ -35677,7 +35828,8 @@
       "stock": "unknown",
       "storageRule20261224c": "liquid_supplement_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "pack:alltone-and-infants-30",
@@ -35877,7 +36029,7 @@
       "hasBatch20261223": false,
       "hasLabelFacts": true,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "جدول عکس خواناتر بطری بر مبنای هر ۱ میلی‌لیتر است؛ این واحد جدول است، نه مقدار مصرف.، در جدول بستهٔ بررسی‌شده: ۴۰۰ میکروگرم DFE ویتامین B9 در هر ۱ میلی‌لیتر. DFE معادل فولات غذایی است و با وزن اسید فولیک یکسان نیست.",
       "classNameFa": "مکمل تغذیه‌ای کودکان",
       "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
@@ -35908,7 +36060,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 85,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://mosbatesabz.com/product/intrapharm-folico-oral-drops/",
@@ -35925,7 +36077,8 @@
       "stock": "unknown",
       "storageRule20261224c": "liquid_supplement_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "pack:bsk-clever-kids-200-30",
@@ -36001,7 +36154,7 @@
       "hasBatch20261223": false,
       "hasLabelFacts": true,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "ترکیبات اعلام‌شده در هر ۱ میلی‌لیتر؛ این واحد جدول است، نه مقدار مصرف.، سیمتیکون ۴۰ میلی‌گرم؛ روغن شوید ۰٫۰۰۵ میلی‌لیتر؛ روغن رازیانه ۰٫۰۰۰۷ میلی‌لیتر.",
       "classNameFa": "فرآورده‌های کمکی کولیک نوزاد",
       "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
@@ -36032,7 +36185,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 85,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://pharmazone.com/en-ae/collections/colic-gas-digestion/products/colicaid-drops-30ml",
@@ -36048,7 +36201,8 @@
       "stock": "unknown",
       "storageRule20261224c": "liquid_supplement_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "pack:artiman-sega-nose-syrup-200",
@@ -36184,7 +36338,7 @@
       "hasBatch20261223": false,
       "hasLabelFacts": true,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "اسانس زیرهٔ سیاه (Carum carvi)، اسانس شوید و بی‌کربنات سدیم روی بطری درج شده‌اند.",
       "classNameFa": "فرآورده‌های کمکی کولیک نوزاد",
       "dosageFormFa": "شربت خوراکی",
       "reportedStrengthFa": null,
@@ -36214,7 +36368,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 85,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://asamdaroo.com/product/ahura-darou-company-ahura-nini-syrup-120-ml/",
@@ -36231,7 +36385,8 @@
       "stock": "unknown",
       "storageRule20261224c": "liquid_supplement_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "pack:giah-essence-kolitic-30",
@@ -36307,7 +36462,7 @@
       "hasBatch20261223": false,
       "hasLabelFacts": true,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "«با طعم اسانس طبیعی نعنا» روی برچسب همین بطری درج شده است.",
       "classNameFa": "فرآورده‌های کمکی کولیک نوزاد",
       "dosageFormFa": "محلول خوراکی",
       "reportedStrengthFa": null,
@@ -36337,7 +36492,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 85,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://mosbatesabz.com/product/dineh-gripe-water-herbal-syrup-120-ml/",
@@ -36354,7 +36509,8 @@
       "stock": "unknown",
       "storageRule20261224c": "liquid_supplement_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "pack:barij-appetizer-elephant-120",
@@ -36369,7 +36525,7 @@
       "hasBatch20261223": false,
       "hasLabelFacts": true,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "انار، نعناع و عسل",
       "classNameFa": "مکمل رشد و اشتهای کودکان",
       "dosageFormFa": "شربت",
       "reportedStrengthFa": null,
@@ -36399,7 +36555,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 85,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://darumika.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B4%D8%AA%D9%87%D8%A7-%D8%A2%D9%88%D8%B1-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-appetizer-syrup-for-children/",
@@ -36416,7 +36572,8 @@
       "stock": "unknown",
       "storageRule20261224c": "liquid_supplement_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "pack:dana-omega3-plus-acde-60",
@@ -36431,7 +36588,7 @@
       "hasBatch20261223": false,
       "hasLabelFacts": true,
       "profileModel": "darooyab_darukade_reference_v1",
-      "genericOrActiveFa": null,
+      "genericOrActiveFa": "روغن ماهی به همراه ویتامین‌های A، C، D3 و E.",
       "classNameFa": "مکمل تغذیه‌ای کودکان",
       "dosageFormFa": "سافت‌ژل",
       "reportedStrengthFa": null,
@@ -36461,7 +36618,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 85,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.technolife.com/product-171139/%DA%A9%D9%BE%D8%B3%D9%88%D9%84-%DA%98%D9%84%D8%A7%D8%AA%DB%8C%D9%86%DB%8C-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AF%D8%A7%D9%86%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%88-%D9%86%D9%88%D8%AC%D9%88%D8%A7%D9%86%D8%A7%D9%86",
@@ -36477,7 +36634,8 @@
       "stock": "unknown",
       "storageRule20261224c": "liquid_supplement_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "activeSyncedFromComposition20261224d": true
     },
     {
       "key": "pack:hihealth-app-fizz-kids-20",

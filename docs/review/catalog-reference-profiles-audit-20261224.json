@@ -5,7 +5,8 @@
   "enrichmentSourceFiles": [
     "docs/review/catalog-brochure-enrichment-20261224.json",
     "docs/review/catalog-brochure-enrichment-20261224-b.json",
-    "docs/review/catalog-brochure-enrichment-20261224-c.json"
+    "docs/review/catalog-brochure-enrichment-20261224-c.json",
+    "docs/review/catalog-brochure-enrichment-20261224-d.json"
   ],
   "sourcePriorityOrder": [
     "brochure",
@@ -24,13 +25,16 @@
     "withBatch20261223": 60,
     "withLabelFacts": 58,
     "brochureEnriched20261224": 650,
-    "highCompleteness": 679,
-    "mediumCompleteness": 28,
+    "highCompleteness": 699,
+    "mediumCompleteness": 8,
     "basicReference": 4,
     "withManufacturerOrHolder": 700,
     "missingBothMakerAndHolderActive": 11,
     "withExactStorage": 703,
     "activeMissingExactStorageNonConflict": 0,
+    "activeWithDosageForm": 701,
+    "activeMissingDosageFormNonConflict": 0,
+    "activeWithGenericOrActive": 707,
     "activeWithActiveOrComposition": 707,
     "activeMissingActiveOrComposition": 4,
     "withRecallNotice": 2,
