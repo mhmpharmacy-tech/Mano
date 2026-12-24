@@ -162,6 +162,36 @@
       "sourceKind": "official_leaflet_different_variant_comparator_only",
       "notes": "فقط مقایسه: شربت فروزومال فورت پلاس، نه قطره‌های ۳۰ mL. اطلاعات دوز، ترکیب و نگهداری به قطره منتقل نشوند.",
       "releaseApproved": false
+    },
+    {
+      "product": "Avipect",
+      "reviewKey": "family:dineh-avipact-120",
+      "filename": "Avipect-Dineh-120mL-D-BB-004-02.pdf",
+      "url": "https://dinehiran.ir/wp-content/uploads/2018/05/Avipect-syrup-Brochur-in-Box.pdf",
+      "sha256": "9b67f2ae77d8a96ae6d419dfacb5d39c733b19594c6fc3b29a0378c3c9d43cb6",
+      "sourceKind": "official_leaflet",
+      "notes": "مهلت پس از بازکردن ذکر نشده.",
+      "releaseApproved": false
+    },
+    {
+      "product": "PediCough",
+      "reviewKey": "family:pedi-cough-dineh",
+      "filename": "PediCough-Dineh-60mL-D-BB-001-02.pdf",
+      "url": "https://dinehiran.ir/wp-content/uploads/2024/12/Pedicough-syrup-brochure-in-box.pdf",
+      "sha256": "43a756885c28be793e50bd295f7a5068940a35d7b9bf02a64201faa1dc3a5484",
+      "sourceKind": "official_leaflet",
+      "notes": "۴ هفته پس از بازکردن؛ اختلاف سنی جداگانه در انتظار بررسی داروساز است.",
+      "releaseApproved": false
+    },
+    {
+      "product": "Gripe Water",
+      "reviewKey": "pack:dineh-gripe-water-120",
+      "filename": "Gripe-Water-Dineh-120mL.webp",
+      "url": "https://dinehiran.ir/wp-content/uploads/2018/05/Gripe-water-brochure-scaled.webp",
+      "sha256": "bfe69fd4ad614d8a3e6b627187dc2482fcfb1b692eac5d3ed0d979066d7673e5",
+      "sourceKind": "official_leaflet",
+      "notes": "بروشور تصویری رسمی؛ چهار هفته پس از بازشدن. حداقل سن و تأیید بالینی همچنان باز.",
+      "releaseApproved": false
     }
   ],
   "fallbackChecks": [
