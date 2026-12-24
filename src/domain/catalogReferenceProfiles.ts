@@ -198,3 +198,30 @@ export function persianLabelSortRank(priority: LabelScriptPriority): number {
   if (priority === 'needs_script_check') return 1;
   return 2;
 }
+
+const BATCH_F_UNVERIFIED_AFTER_OPENING_TEMPLATES = new Set([
+  "دمای یخچال/اتاق بسته به سویه و فرم روی بسته متفاوت است؛ در جای خشک، با درِ کاملاً بسته و دور از رطوبت نگه دارید و تاریخ پس از بازشدن را روی جعبه ثبت کنید.",
+  "به نماد PAO (ماه مجاز مصرف پس از بازشدن، مانند 6M یا 12M) روی بسته توجه کنید و در صورت تغییر بو، رنگ یا دوفازشدن استفاده نکنید.",
+  "درِ قوطی را محکم ببندید و در جای خشک و خنک (نه یخچال) نگه دارید؛ مهلت مصرف پس از بازشدن (معمولاً ۳ تا ۴ هفته) روی قوطی کنترل شود.",
+  "مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+]);
+
+export const ATLAS_AFTER_OPENING_UNVERIFIED_FA =
+  'مدت و شرایط نگهداری پس از بازشدن یا آماده‌سازی برای همین بسته تأیید نشده است. برچسب یا بروشور همین بسته را بررسی کنید.';
+
+// Match only known Batch F defaults, not separately sourced product instructions.
+export function atlasAfterOpeningDisplayNoteFa(note: string | null): string | null {
+  if (note === null) return null;
+  const prefix = ['مستند بروشوری: ', 'راهنمای عمومی دسته: '].find(value => note.startsWith(value));
+  return prefix && BATCH_F_UNVERIFIED_AFTER_OPENING_TEMPLATES.has(note.slice(prefix.length))
+    ? ATLAS_AFTER_OPENING_UNVERIFIED_FA
+    : note;
+}
+
+const BATCH_F_FORMULA_TIMING_TEMPLATE = "پیمانه را کاملاً هم‌سطح بردارید و ابتدا آب جوشیده ولرم و سپس پودر را اضافه کنید. هر وعده تازه آماده شود و باقی‌مانده شیر پس از یک ساعت دور ریخته شود.";
+
+export const ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA = "روش آماده‌سازی این بسته هنوز تأیید نشده است. نسبت آب به پودر، دمای آب و مهلت مصرف را از راهنمای همین بسته بررسی کنید.";
+
+export function atlasTimingDisplayNoteFa(note: string | null): string | null {
+  return note === BATCH_F_FORMULA_TIMING_TEMPLATE ? ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA : note;
+}

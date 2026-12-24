@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { getCatalogReferenceProfile, type AtlasNutrientFact } from '../domain/catalogReferenceProfiles.ts';
+import { getCatalogReferenceProfile, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, type AtlasNutrientFact } from '../domain/catalogReferenceProfiles.ts';
 
 const INTL_UNIT_PAREN = /\((?:[0-9.,]+\s*)?(?:mg|mcg|IU|CFU|mL|g|L|kg|kcal)(?:\s*\/\s*(?:[0-9.,]+\s*)?(?:mg|mcg|IU|CFU|mL|g|L|kg|kcal))?\)/g;
 
@@ -16,8 +16,8 @@ function toPersianDigits(value: number | string): string {
 function DualUnitText({ text }: { text: string }) {
   const parts: ReactNode[] = [];
   let cursor = 0;
-  INTL_UNIT_PAREN.lastIndex = 0;
-  let match: RegExpExecArray | null = INTL_UNIT_PAREN.exec(text);
+  const unitPattern = new RegExp(INTL_UNIT_PAREN);
+  let match: RegExpExecArray | null = unitPattern.exec(text);
   while (match !== null) {
     if (match.index > cursor) {
       parts.push(text.slice(cursor, match.index));
@@ -32,7 +32,7 @@ function DualUnitText({ text }: { text: string }) {
       </bdi>,
     );
     cursor = match.index + match[0].length;
-    match = INTL_UNIT_PAREN.exec(text);
+    match = unitPattern.exec(text);
   }
   if (cursor < text.length) {
     parts.push(text.slice(cursor));
@@ -141,6 +141,8 @@ function NutrientFactsTable({ facts }: { facts: AtlasNutrientFact[] }) {
 export function AtlasReferenceProfileSections({ productKey }: { productKey: string }) {
   const profile = getCatalogReferenceProfile(productKey);
   if (!profile) return null;
+  const afterOpeningDisplayNoteFa = atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa);
+  const timingDisplayNoteFa = atlasTimingDisplayNoteFa(profile.timingNoteFa);
 
   const missingLabels: Record<string, string> = {
     active: 'ماده مؤثره/ترکیبات',
@@ -285,8 +287,8 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
           <FieldLine label="مورد مصرف / کاربرد کلی" value={profile.indicationSummaryFa} />
           <FieldLine label="رده سنی / مخاطب" value={profile.ageGroupFa} />
           <FieldLine label="نحوه و زمان مصرف" value={profile.administrationFa} />
-          {profile.timingNoteFa && (
-            <FieldLine label="نسبت به غذا، فاصله و ابزار اندازه‌گیری" value={profile.timingNoteFa} />
+          {timingDisplayNoteFa && (
+            <FieldLine label="نسبت به غذا، فاصله و ابزار اندازه‌گیری" value={timingDisplayNoteFa} />
           )}
           <FieldLine label="وضعیت دوز در کاتالوگ" value={profile.doseReferenceFa} />
         </dl>
@@ -320,9 +322,9 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
             : 'شرایط نگهداری (راهنمای عمومی دسته)'}
         </h3>
         <p className="text-sm leading-6">{profile.storageFa}</p>
-        {profile.afterOpeningNoteFa && (
+        {afterOpeningDisplayNoteFa && (
           <dl className="border-t border-violet-200 pt-2 dark:border-violet-800">
-            <FieldLine label="ماندگاری و نکات پس از بازشدن" value={profile.afterOpeningNoteFa} />
+            <FieldLine label="ماندگاری و نکات پس از بازشدن" value={afterOpeningDisplayNoteFa} />
           </dl>
         )}
       </article>
@@ -352,7 +354,7 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
           </p>
           <div className="flex flex-wrap gap-2">
             {profile.sources.map((url, idx) => {
-              let host = '';
+              let host: string;
               try {
                 host = new URL(url).hostname.replace(/^www\./, '');
               } catch {
