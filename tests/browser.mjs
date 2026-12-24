@@ -5,6 +5,7 @@ import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 import assert from "node:assert/strict";
+import { verifyMagazine } from "./magazine-browser.mjs";
 
 const browserName = process.env.MANO_BROWSER || "chromium";
 const browserType = new Map([["chromium", chromium], ["firefox", firefox], ["webkit", webkit]]).get(browserName);
@@ -747,9 +748,9 @@ async function verifyShortScreenCareDialogs(browser, errors) {
   await urgent.waitFor();
   assert.equal(await urgent.locator("h2").evaluate(element => element === document.activeElement), true);
   assert.match(await urgent.textContent(), /سن کودک تأیید نشده/);
-  assert.equal(await urgent.getByRole("link", { name: "تماس با اورژانس ۱۱۵", exact: true }).getAttribute("href"), "tel:115");
+  assert.equal(await urgent.locator('a[href^="tel:"]').count(), 0, "The fever alert must not include a direct call link");
   assert.equal(await urgent.getByRole("button", { name: /حجم دارو|محاسبه‌گر.*تب‌بر/ }).count(), 0, "Unknown infant age must not expose a self-treatment action");
-  await assertShortScreenModal(page, urgent);
+  await assertShortScreenModal(page, urgent, { requireScroll: false });
   await page.keyboard.press("Escape");
   assert.ok(await urgent.isVisible(), "Escape cannot acknowledge an emergency");
   await page.keyboard.press("Control+k");
@@ -907,7 +908,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     ["supplements-hygiene", "supplements-hygiene-screen"], ["skin", "skin-screen"],
     ["devices", "devices-screen"], ["growth", "growth-screen"],
     ["vaccines", "vaccines-screen"], ["treatment-plan", "treatment-plan-screen"],
-    ["care-cards", "care-cards-screen"], ["nutrition", "nutrition-screen"], ["labs", "labs-screen"],
+    ["care-cards", "care-cards-screen"], ["visit-sheet", "clinical-visit-sheet-screen"], ["nutrition", "nutrition-screen"], ["labs", "labs-screen"],
     ["topics", "topics-screen"], ["faq", "faq-screen"],
     ["ask-pharmacist", "ask-pharmacist-screen"], ["my-child", "my-child-screen"],
   ];
@@ -977,8 +978,8 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await page.getByTestId("growth-sex-boy").click();
   assert.equal(await page.getByTestId("growth-sex-boy").getAttribute("aria-pressed"), "true");
   assert.equal(await page.getByTestId("growth-sex-girl").getAttribute("aria-pressed"), "false");
-  await page.getByRole("button", { name: "قد برای سن (cm)", exact: true }).click();
-  assert.equal(await page.getByRole("button", { name: "قد برای سن (cm)", exact: true }).getAttribute("aria-pressed"), "true");
+  await page.getByRole("button", { name: "قد (cm)", exact: true }).click();
+  assert.equal(await page.getByRole("button", { name: "قد (cm)", exact: true }).getAttribute("aria-pressed"), "true");
   await page.getByTestId("growth-age-input").fill("23");
   await page.getByTestId("growth-value-input").fill("84");
   const method = page.getByTestId("growth-height-method-confirm");
@@ -994,7 +995,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await assessment.waitFor();
   await page.getByTestId("growth-value-input").fill("85");
   assert.equal(await method.isChecked(), false, "Changing height invalidates the previous method confirmation");
-  await page.getByRole("button", { name: "وزن برای سن (kg)", exact: true }).click();
+  await page.getByRole("button", { name: "وزن (kg)", exact: true }).click();
   assert.equal(await page.getByTestId("growth-value-input").inputValue(), "", "Height must never be reused as weight");
   assert.equal(await assessment.count(), 0);
 
@@ -1054,9 +1055,31 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const family = section.querySelector('[data-testid="home-family-entry"]')?.getBoundingClientRect();
     const pharmacist = section.querySelector('[data-testid="home-pharmacist-entry"]')?.getBoundingClientRect();
+    const brokenWords = [];
+    for (const id of ['home-family-title', 'home-family-description', 'home-pharmacist-title', 'home-pharmacist-description']) {
+      const label = section.querySelector('#' + id);
+      const bounds = label?.getBoundingClientRect();
+      if (!bounds?.width || !bounds.height || !label.textContent.trim()) {
+        brokenWords.push([id, 'missing or hidden label']);
+        continue;
+      }
+      const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        for (const match of node.data.matchAll(/\S+/gu)) {
+          range.setStart(node, match.index);
+          range.setEnd(node, match.index + match[0].length);
+          const parts = [...range.getClientRects()].filter(rect => rect.width > 0);
+          if (!parts.length || parts.some(rect =>
+            Math.abs(rect.top - parts[0].top) > 2 || rect.left < bounds.left - 1 || rect.right > bounds.right + 1
+          )) brokenWords.push([id, match[0]]);
+        }
+      }
+    }
     // Read both positions in the same frame so Chromium scroll anchoring after
     // changing root text size cannot shift the coordinate origin between reads.
     return family && pharmacist ? {
+      brokenWords,
       familyBottom: family.bottom, pharmacistTop: pharmacist.top,
       familyWidth: family.width, pharmacistWidth: pharmacist.width,
       familyLeft: family.left, pharmacistLeft: pharmacist.left,
@@ -1070,6 +1093,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     `Role entry cards must stack rather than split Persian words into narrow columns at 200% text size: ${JSON.stringify(roleLayout)}`);
   assert.ok(roleLayout.familyTextWidth >= 160 && roleLayout.pharmacistTextWidth >= 160,
     `Role cards must leave space for Persian text at 200% size: ${JSON.stringify(roleLayout)}`);
+  assert.deepEqual(roleLayout.brokenWords, [], 'Persian role titles and descriptions must wrap between words at 200%');
   await assertNoPageOverflow(page, "200% text-size home reflow");
   const atlasCopy = await page.getByTestId('home-atlas-copy').boundingBox();
   assert.ok(atlasCopy && atlasCopy.width >= 160,
@@ -1129,7 +1153,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await assertNoPageOverflow(onboardingPage, "320px short-screen home");
   await onboardingPage.screenshot({ path: "web-artifacts/react-home-short-screen.png", fullPage: true });
   await onboardingContext.close();
-  console.log("UX browser checks passed: first-viewport tasks, 17 grouped routes, modal keyboard/inert/focus contracts, reduced motion, 200% text reflow and optional short-screen onboarding.");
+  console.log("UX browser checks passed: first-viewport tasks, 18 grouped routes, modal keyboard/inert/focus contracts, reduced motion, 200% text reflow and optional short-screen onboarding.");
 }
 
 async function verifyRetiredAtlasSearch(browser, errors) {
@@ -1185,20 +1209,18 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     }
     await search.fill("استامینوفن فارماشیمی");
     const resultFor = (key) => catalog.locator("ul > li").filter({ has: page.locator('[data-atlas-product-link="'+key+'"]') });
-    const rebuilt325 = resultFor("family:acetaminophen-pharmachemi-rectal-325");
     const existing125 = resultFor("family:acetaminophen-pharmachemi-rectal-125");
-    await rebuilt325.waitFor();
-    assert.match(await rebuilt325.getByTestId("atlas-result-photo-status").innerText(), /بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست/);
-    const rebuiltImage = /6408f6f6359f61c2/;
-    assert.match(await rebuilt325.locator("img").getAttribute("src"), rebuiltImage);
+    await existing125.waitFor();
     assert.match(await existing125.getByTestId("atlas-result-photo-status").innerText(), /تصویر نماینده/);
+    assert.equal(await resultFor("family:acetaminophen-pharmachemi-rectal-325").count(), 0);
     assert.equal(await existing125.locator('img[src*="6408f6f6359f61c2"]').count(), 0);
-    await search.fill("استامینوفن داروپخش");
-    const daroupakhsh325 = resultFor("family:acetaminophen-daroupakhsh-rectal-325");
-    await daroupakhsh325.waitFor();
-    assert.equal(await daroupakhsh325.locator('img[src*="6408f6f6359f61c2"]').count(), 0);
-    assert.equal(await daroupakhsh325.locator('img[src*="atlas-identification-only"]').count(), 1);
-    assert.match(await daroupakhsh325.textContent(), /راهنمای مصرف کودک نیست/);
+    for (const [query,key] of [
+      ["استامینوفن داروپخش","family:acetaminophen-daroupakhsh-rectal-325"],
+      ["سالبوتامول داروپخش","family:salbutamol-daroupakhsh-120"],
+    ]) {
+      await search.fill(query);
+      assert.equal(await section.locator('[data-atlas-product-link="'+key+'"]').count(),0);
+    }
     await page.setViewportSize({ width: 320, height: 800 });
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     const status = section.getByTestId("atlas-search-status");
@@ -1283,12 +1305,18 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     await page.route(matchesDerivative, failDerivative);
     try {
       await openRoute(page,'product-atlas/'+encodeURIComponent('base:supramil-2'),'atlas-product-detail');
-      const packageLink = detail.locator('a[href="'+source+'"]');
-      await packageLink.scrollIntoViewIfNeeded();
+      // Force the lazy detail image to load without scrolling a transient link.
+      await detail.locator('img').evaluateAll(images => {
+        for (const image of images) image.loading = 'eager';
+      });
       await page.waitForFunction(src => {
         const image = document.querySelector('img[src="'+src+'"]');
         return image?.complete && image.naturalWidth > 0;
-      },source,{timeout:12_000});
+      },source,{timeout:12_000}).catch(async error => {
+        const images = await detail.locator('img').evaluateAll(nodes => nodes.map(image => ({src:image.getAttribute('src'),complete:image.complete,width:image.naturalWidth})));
+        throw new Error('Fallback image did not recover: '+JSON.stringify({intercepted,images}),{cause:error});
+      });
+      assert.equal(await detail.locator('a[href="'+source+'"]').count(),1,'the recovered source link must be present');
       assert.equal(intercepted,1,'the normalized Supramil asset must fail exactly once');
     } finally {
       await page.unroute(matchesDerivative,failDerivative);
@@ -1485,6 +1513,21 @@ async function verifyHistoricalCareCardPrintIdentity(browser, errors) {
     await openRoute(page, "my-child", "my-child-screen");
     await saveProfile(otherAlias, 48);
     await openRoute(page, "care-cards", "care-cards-screen");
+    const localSummaryNotice = await page.getByTestId("local-care-summary-notice").textContent();
+    assert.match(localSummaryNotice, /دستور صادرشده یا تأییدشده داروساز نیستند/);
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { async writeText(text) { window.__manoTestCopiedCareCard = text; } },
+      });
+    });
+    const printButton = page.getByTestId(`care-card-print-${card.id}`);
+    await printButton.locator("..").getByRole("button", { name: "کپی", exact: true }).click();
+    const copied = await page.evaluate(() => window.__manoTestCopiedCareCard);
+    assert.equal(typeof copied, "string", "Copy handler must provide text to the clipboard");
+    assert.ok(copied.includes(localSummaryNotice), "Copied care card must retain its local-summary trust boundary");
+    assert.ok(copied.includes(card.footerNoteFa));
+    assert.ok(copied.includes(originalAlias) && !copied.includes(otherAlias), "Copy must use only saved card data");
     // Capture the actual DOM generated by the print handler without opening an OS print dialog.
     await page.evaluate(() => {
       const printDocument = document.implementation.createHTMLDocument("synthetic print");
@@ -1497,6 +1540,8 @@ async function verifyHistoricalCareCardPrintIdentity(browser, errors) {
     await page.getByTestId(`care-card-print-${card.id}`).click();
     const printed = await page.evaluate(() => window.__manoTestPrintedCareCard);
     assert.equal(typeof printed, "string", "Print handler must create a printable document");
+    assert.ok(printed.includes(localSummaryNotice), "Printed care card must retain its local-summary trust boundary");
+    assert.ok(printed.includes(card.footerNoteFa));
     assert.ok(printed.includes(originalAlias), "Historical card must retain the original child identity");
     assert.ok(!printed.includes(otherAlias), "Historical print must not contain the current profile identity");
     assert.deepEqual((await savedSnapshot(page)).careCards.find(entry => entry.id === card.id), card);
@@ -1749,6 +1794,7 @@ try {
   assert.ok(!(await (await fetch(`${origin}/api/health`)).text()).includes(serverOnlyToken), "Health response must not disclose server credentials");
 
   browser = await browserType.launch({ headless: true });
+  await verifyMagazine(browser, origin);
   await verifyLazyRouteFailureRecovery(browser);
   const context = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, locale: "fa-IR" });
   const page = await context.newPage();

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "outputFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+  "profileModel": "darooyab_darukade_reference_v1",
+  "upstreamFilesPreservedUntouched": [
+    "src/data/clinical-rules/unified-product-review.json",
+    "src/data/clinical-rules/family-care-intake.json",
+    "src/data/clinical-rules/iran-product-evidence.json"
+  ],
+  "counts": {
+    "totalProfiles": 550,
+    "activeProfiles": 532,
+    "excludedProfiles": 18,
+    "highCompleteness": 416,
+    "mediumCompleteness": 111,
+    "basicReference": 23,
+    "withManufacturerOrHolder": 450,
+    "withPack": 527,
+    "withActiveOrComposition": 467,
+    "withExactStorage": 59,
+    "withIngredientClinicalReview": 327,
+    "withInternationalDossier": 84,
+    "withCompositionEvidence": 174,
+    "withRecallNotice": 2,
+    "withG6pdRisk": 7,
+    "withIdentityConflict": 23,
+    "brandReferenceOverrides20261222": 96,
+    "packReferenceOverrides20261222": 6,
+    "withValidSources": 550
+  },
+  "safetyAssertions": {
+    "allClinicalApprovedFalse": true,
+    "allLabelVerifiedFalse": true,
+    "allPhotoApprovedFalse": true,
+    "allDoseCalculationEligibleFalse": true,
+    "allIrcNull": true,
+    "allGtinNull": true,
+    "allStockUnknown": true,
+    "zeroVertexAiSearchUrls": true
+  },
+  "webVerification20261222Summary": [
+    {
+      "brand": "آردن / هیدرودرم / سان سیف / پدیابست",
+      "owner": "داروسازی پارس حیان",
+      "source": "https://parshayan.com"
+    },
+    {
+      "brand": "پرودرما",
+      "owner": "آراشیمی پارس (مستقل از پارس حیان)",
+      "source": "https://proderma.care"
+    },
+    {
+      "brand": "سی‌گل / بیبی‌فرست",
+      "owner": "لابراتوار دکتر اخوی",
+      "source": "https://www.darukade.com"
+    },
+    {
+      "brand": "ماتیلدا",
+      "owner": "آریا زیبا سلامت (تحت لیسانس فرانسه؛ کارخانه دقیق نامشخص)",
+      "source": null
+    },
+    {
+      "brand": "فیروز",
+      "owner": "گروه بهداشتی فیروز (قزوین)",
+      "source": "https://firooz.com"
+    },
+    {
+      "brand": "مای کیدز",
+      "owner": "آریان کیمیا تک",
+      "source": "https://www.darukade.com"
+    },
+    {
+      "brand": "بیبی لاین (Babyline)",
+      "owner": "Nolken Hygiene Products (آلمان)",
+      "source": null
+    },
+    {
+      "brand": "ماجان کاله",
+      "owner": "صنایع غذایی سولیکو (ماجان کاله)",
+      "source": "https://majan-food.com"
+    },
+    {
+      "brand": "تروویتال / ترولاک",
+      "owner": "نیکسان سلامت بهبود",
+      "source": "https://niksanpharma.com"
+    },
+    {
+      "brand": "بیومیل",
+      "owner": "Fasska بلژیک (تولید قراردادی داخل معمولاً بهداشت کار)",
+      "source": "https://www.darooyab.ir"
+    },
+    {
+      "brand": "آپتامیل / ببلاک",
+      "owner": "Nutricia / Milupa (برخی تولید مشترک نوتریشیا ام‌ام‌پی مشهد و برخی وارداتی)",
+      "source": "https://www.darooyab.ir"
+    },
+    {
+      "brand": "نان / سرلاک",
+      "owner": "Nestlé (بخشی تولید نستله ایران قزوین و برخی وارداتی)",
+      "source": "https://www.darooyab.ir"
+    },
+    {
+      "brand": "سیمیلاک",
+      "owner": "Abbott Laboratories (وارداتی)",
+      "source": "https://www.darooyab.ir"
+    },
+    {
+      "brand": "کولیکز",
+      "owner": "ویتان فارما (Vitane Pharma)",
+      "source": "https://www.darukade.com"
+    }
+  ]
+}

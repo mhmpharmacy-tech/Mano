@@ -133,11 +133,18 @@ def inventory(root):
             raise ValueError(f"Unexpected sourceOriginal path in {flubaan_path}")
         paths.add(expected)
     # The public Atlas imports this exact JSON from two production modules.
-    shelf_provenance = "docs/review/catalog-photo-discovery/20261221-pediatric-shelf-photo-provenance.json"
+    atlas_provenance = (
+        "docs/review/catalog-photo-discovery/20261221-pediatric-shelf-photo-provenance.json",
+        "docs/review/catalog-photo-discovery/20261222-public-market-photo-provenance.json",
+    )
     for consumer in ("src/domain/atlasOwnerPackageIntake.ts", "src/domain/publicAtlasProduct.ts"):
         module = resolve_inside(root, consumer)
-        if module.is_file() and f"../../{shelf_provenance}" in module.read_text(encoding="utf-8"):
-            paths.add(shelf_provenance)
+        if not module.is_file():
+            continue
+        source = module.read_text(encoding="utf-8")
+        for manifest in atlas_provenance:
+            if f'"../../{manifest}"' in source or f"'../../{manifest}'" in source:
+                paths.add(manifest)
     return sorted(paths)
 
 

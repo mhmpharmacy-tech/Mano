@@ -76,12 +76,6 @@
       ]
     },
     {
-      "representativeKey": "family:famotidine-shayegan",
-      "memberKeys": [
-        "family:famotidine-shayegan"
-      ]
-    },
-    {
       "representativeKey": "family:amorax-dana-125",
       "memberKeys": [
         "family:amorax-dana-125",
@@ -457,13 +451,6 @@
       "representativeKey": "family:acetaminophen-pharmachemi-rectal-125",
       "memberKeys": [
         "family:acetaminophen-pharmachemi-rectal-125"
-      ]
-    },
-    {
-      "representativeKey": "family:acetaminophen-pharmachemi-rectal-325",
-      "memberKeys": [
-        "family:acetaminophen-pharmachemi-rectal-325",
-        "family:acetaminophen-daroupakhsh-rectal-325"
       ]
     }
   ]

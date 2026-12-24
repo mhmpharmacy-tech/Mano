@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { atlasOwnerPackageEntries, isAtlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
+import { atlasOwnerPackageEntries, atlasShelfPackageEntries, isAtlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
 import { atlasProductPhotoState, findActiveAtlasProduct, findLensLabelCandidates, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
 import ledger from '../../docs/review/catalog-photo-discovery/20261220-owner-intake-batch-ledger.json';
 import intake from '../data/catalog-review/owner-intake-package-references.json';
@@ -22,14 +22,15 @@ test('approved identity-only rows are unique, traceable and available in exactly
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length + marketIdentities.items.length);
   const originalKeys = ledger.entries.flatMap(x => x.catalogKey ? [x.catalogKey] : []);
   assert.equal(new Set(originalKeys).size, originalKeys.length);
-  assert.equal(new Set([...originalKeys, ...ownerRows.keys()]).size, intake.items.length);
-  assert.deepEqual(new Set(originalKeys), new Set(intake.items.map(row => row.key)));
+  assert.equal(new Set([...originalKeys, ...ownerRows.keys()]).size + 3, intake.items.length);
+  assert.deepEqual(new Set(originalKeys), new Set(intake.items.filter(row => !['pack:iramox-kosar-125','pack:iramox-bd-kosar-200','pack:iramox-bd-kosar-400'].includes(row.key)).map(row => row.key)));
   for (const row of intake.items) {
     assert.ok(isAtlasOwnerPackageEntry(row));
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
     assert.equal(findActiveAtlasProduct(row.key)?.reportedIdentity?.strength, null);
     assert.ok(searchPublicAtlasProducts(row.nameEn, row.group).some(p => p.key === row.key), row.key);
     assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key), row.key);
+    if (row.key === 'pack:iramox-kosar-125' || row.key.startsWith('pack:iramox-bd-kosar-')) continue;
     const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
     assert.equal(receipt.evidenceUrl, row.sourceUrl);
     const review = ownerRows.get(row.key);
@@ -106,6 +107,11 @@ test('photo files are key-bound lossless WebP references, and held rows have no 
     assert.equal(bytes.readUInt32LE(21) & 0x3fff, 1599);
     assert.equal((bytes.readUInt32LE(21) >>> 14) & 0x3fff, 1599);
     assert.ok(!sums.has(row.photo.sha256)); sums.add(row.photo.sha256);
+    if (row.key === 'pack:iramox-kosar-125') {
+      const original = readFileSync(new URL('../../docs/review/source-originals/20261222-amoxicillin/IMG_6711.webp', import.meta.url));
+      assert.equal(createHash('sha256').update(original).digest('hex'), row.photo.originalSha256);
+      continue;
+    }
     const review = ownerRows.get(row.key);
     const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
     assert.equal(receipt.imageReceiptSha256, row.photo.originalSha256);
@@ -500,8 +506,8 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(intake.items.length, 162);
-  assert.equal(intake.items.filter(item => item.photo).length, 161);
+  assert.equal(intake.items.length, 165);
+  assert.equal(intake.items.filter(item => item.photo).length, 162);
   for (const entry of intake.items) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
@@ -964,4 +970,50 @@ test('owner-supplied Alborz salbutamol retains its original and visual-only prov
   assert.equal(visual.imageOrigin, 'owner_supplied_photograph');
   assert.equal(visual.originalSha256, '3611c30b2183cf39e454d70c0d9dca6dfce5908bc19a406d20d1e0b7c492f5f8');
   assert.equal(visual.clinicalApprovalGranted, false);
+});
+
+test('Frice watermelon is a distinct identification-only package with a pinned original', () => {
+  const row = atlasShelfPackageEntries.find(item => item.key === 'pack:frice-watermelon-100');
+  assert.ok(row?.photo);
+  assert.equal(row.group, 'oral_care');
+  assert.match(row.nameFa, /هندوانه/);
+  assert.notEqual(row.photo.sha256, atlasOwnerPackageEntries.find(item => item.key === 'pack:frice-kids-gel')?.photo?.sha256);
+  const original = readFileSync(new URL('../../docs/review/packshots/20261222-frice-watermelon-original/source.webp', import.meta.url));
+  const display = readFileSync(new URL('../../public' + row.photo.path, import.meta.url));
+  assert.equal(createHash('sha256').update(original).digest('hex'), row.photo.originalSha256);
+  assert.equal(createHash('sha256').update(display).digest('hex'), row.photo.sha256);
+  assert.equal(display.toString('ascii', 12, 16), 'VP8L');
+  assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
+  assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+});
+
+test('direct shelf crops are pinned to their three exact packages', () => {
+  const keys = ["pack:vitaland-vitamin-c-syrup-200","pack:simorgh-calmerz-orange-syrup-200","pack:arvand-premilatic-20-tablets-60"];
+  for (const key of keys) {
+    const row = marketIdentities.items.find(item => item.key === key);
+    const receipt = marketVisuals.entries.find(item => item.productKey === key);
+    assert.ok(row?.photo && receipt, key);
+    assert.equal(receipt.imageOrigin, 'owner_shelf_photo_crop');
+    assert.equal(receipt.displayPath, row.photo.path);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    assert.equal(findActiveAtlasProduct(key)?.reportedIdentity?.strength, null);
+  }
+  assert.equal(findActiveAtlasProduct('pack:eadeh-sunactin-standard-drops-30'), undefined);
+  assert.equal(findActiveAtlasProduct('pack:afa-afaclav-500-125-tablets-20'), undefined);
+  assert.ok(findActiveAtlasProduct('family:eadeh-sunactin-forte-30'));
+});
+
+test('Colda Maris throat crop remains identification-only and separate from nasal models', () => {
+  const key = 'pack:colda-maris-throat-carragelose-20';
+  const state = atlasProductPhotoState(key);
+  assert.equal(state.kind, 'available');
+  if (state.kind !== 'available') return;
+  assert.equal(state.entry.visual.path, '/assets/images/products/mano-intake-colda-maris-throat-carragelose-20.webp');
+  assert.ok(state.entry.visual.limitation?.includes('نوشته‌های ریز خوانا نیست'));
+  assert.equal(state.entry.visual.clinicalApprovalGranted, false);
+  assert.equal(state.entry.visual.labelTextVerified, false);
+  assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  assert.equal(findActiveAtlasProduct(key)?.reportedIdentity?.strength, null);
+  assert.notEqual(atlasProductPhotoState('pack:colda-maris-pro-20').kind, 'different-strength');
 });

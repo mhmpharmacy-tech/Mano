@@ -1,7 +1,8 @@
+import tamavirReference from '../data/catalog-review/tamavir-60-archived-reference.json';
+import ownerDecisions from '../data/catalog-review/owner-product-reference-decisions-20261221.json';
 import aspiratorDevice from '../data/catalog-review/20261221-fteco-aspirator-device-reference.json';
 import flixotideTurkey from '../data/catalog-review/20261220-flixotide-turkey-reference.json';
 import adultPack from '../data/catalog-review/20261220-owner-authorized-daroupakhsh-acetaminophen-325-photo.json';
-import iramox from '../data/catalog-review/20261220-iramox-250-export-reference.json';
 import regional from '../data/catalog-review/atlas-regional-pack-references.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 import { atlasProductPhotoState, findActiveAtlasProduct, findPublicAtlasProduct } from './publicAtlasProduct.ts';
@@ -63,11 +64,24 @@ const reviewedAlternateKeys = new Set([
   'family:flutizox-jaber-mdi-50', 'family:loratadine-tehranchemie-60',
   'family:salbutamol-daroupakhsh-120', 'family:carbomer-sina-gel-10',
   'family:picolaxin-behsa-15', 'family:dextromethorphan-exir-60',
-  'family:famotidine-shayegan', 'family:minophen-minoo',
+  'family:minophen-minoo',
 ]);
 export function atlasResidualReference(key:string):ResidualReference|undefined {
   const product=findActiveAtlasProduct(key);
   if(!product)return undefined;
+  // The retired image was unsafe for the 30 mg/5 mL target. It is now a
+  // detail-only reference for the separately confirmed 60 mg/5 mL identity.
+  if(key===tamavirReference.productKey && tamavirReference.scope==='atlas_detail_identification_only' &&
+    tamavirReference.clinicalApprovalGranted===false && tamavirReference.labelTextVerified===false &&
+    tamavirReference.exactPackageVerified===false &&
+    product.reportedIdentity?.strength===tamavirReference.reportedStrength &&
+    product.reportedIdentity?.pack===tamavirReference.reportedPack &&
+    ownerDecisions.decisions.some(d=>d.productKey===key && d.decision===tamavirReference.ownerDecision &&
+      'strength' in d && d.strength===tamavirReference.reportedStrength &&
+      'pack' in d && d.pack==='75 mL')) {
+    return {kind:'reviewed_alternate',path:tamavirReference.displayPath,title:'مرجع آرشیوی تاماویر ۶۰',
+      warning:tamavirReference.limitation+' برای تعیین دوز یا جایگزینی استفاده نشود.'};
+  }
   if(key==='pack:fteco-nasal-aspirator' && key===aspiratorDevice.productKey &&
     product.packageIdentificationOnly===true && !findPublicAtlasProduct(key) &&
     aspiratorDevice.displayScope==='atlas_detail_device_only' &&
@@ -89,13 +103,7 @@ export function atlasResidualReference(key:string):ResidualReference|undefined {
     return {kind:'adult_pack',path:adultPack.displayPath,title:'عکس بستهٔ بزرگسالان داروپخش، فقط برای شناسایی',
       warning:'روی این بسته «بزرگسالان» درج شده است. این عکس راهنمای مصرف کودک نیست و برای تعیین دوز یا جایگزینی استفاده نمی‌شود.'};
   }
-  if(key===iramox.productKey&&iramox.displayScope==='atlas_detail_regional_reference_only'&&
-    iramox.iranianRetailPackVerified===false&&iramox.clinicalApprovalGranted===false&&
-    product.reportedIdentity?.active==='آموکسی‌سیلین'&&product.reportedIdentity?.strength==='250 mg/5 mL'){
-    return {kind:'regional_pack',path:iramox.displayPath,
-      title:'ایراموکس کوثر ۲۵۰ mg/5 mL · عکس بستهٔ صادراتی',
-      warning:'عکس واقعی ایراموکس ساخت کوثر با همان ماده، شکل و غلظت است؛ بستهٔ صادراتی است و ظاهر بستهٔ عرضه‌شده در ایران تأیید نشده. عکس دقیق محصول کوثر در ایران یا راهنمای تعیین دوز نیست.'};
-  }
+
   if(key===flixotideTurkey.productKey && flixotideTurkey.displayScope==='atlas_detail_regional_reference_only' &&
     flixotideTurkey.ownerApprovedReconstruction===true && flixotideTurkey.iranianRetailPackVerified===false &&
     flixotideTurkey.labelTextVerified===false && flixotideTurkey.clinicalApprovalGranted===false &&
@@ -151,6 +159,7 @@ export function atlasResidualReference(key:string):ResidualReference|undefined {
 /** A detail-only reference must never be reported as a missing public reference. */
 export function atlasResidualSearchNotice(key:string):string|undefined {
   const reference=atlasResidualReference(key);
+  if(key===tamavirReference.productKey && reference) return 'مرجع آرشیوی کم‌وضوح تاماویر ۶۰ در صفحه اختصاصی؛ حجم بسته از تصویر تأیید نشده است.';
   switch(reference?.kind){
     case 'device_only':return 'نمای دستگاه در صفحه اختصاصی؛ شمارهٔ مدل در عکس قابل تأیید نیست.';
     case 'reviewed_alternate':return 'مرجع تصویری بستهٔ متفاوت در صفحه اختصاصی؛ مشخصات محصول انتخابی را جداگانه بررسی کنید.';

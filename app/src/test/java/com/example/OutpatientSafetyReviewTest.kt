@@ -1,5 +1,6 @@
 package com.example
 
+import android.app.Application
 import com.example.domain.util.MedicationClinicalBridge
 import java.io.File
 import kotlinx.serialization.json.*
@@ -8,7 +9,13 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
 class OutpatientSafetyReviewTest {
   private fun source(path: String): String =
     (listOf(File(path), File("..", path)).firstOrNull { it.isFile }
@@ -105,10 +112,21 @@ class OutpatientSafetyReviewTest {
       rule["urgent"]?.let { assertEquals(JsonPrimitive(true), it) }
       rule["underMonths"]?.jsonPrimitive?.let { assertTrue(!it.isString && it.int in 1..216) }
     }
+    val assets = RuntimeEnvironment.getApplication().assets
+    val packaged = assets.open("outpatient-review.json").bufferedReader().use { Json.parseToJsonElement(it.readText()) }
+    assertEquals(Json.parseToJsonElement(source("src/data/clinical-rules/outpatient-review.json")), packaged)
     fun verify(drug: String, row: JsonObject, label: String) {
       val result = assess(drug, row.getValue("ageMonths"), row.strings("facts"))
       assertEquals(label, row.getValue("urgentAssessmentReview"), JsonPrimitive(result.urgent))
       assertEquals(label, row.strings("expectedCodes").sorted(), result.codes.sorted())
+      val age = (row["ageMonths"] as? JsonPrimitive)?.takeUnless { it.isString }?.intOrNull
+      val facts = row.strings("facts")
+      val actual = MedicationClinicalBridge.reviewOutpatientExposure(assets, drug, age, facts)
+      assertEquals(label, row.strings("expectedCodes").sorted(), actual.codes)
+      assertEquals(label, if (result.urgent) "URGENT" else "HOLD", actual.disposition)
+      assertEquals(label, false, actual.clinicalApproved)
+      assertEquals(label, false, actual.doseCalculationEligible)
+      assertEquals(label, actual, MedicationClinicalBridge.reviewOutpatientExposure(assets, drug, age, (facts + facts).reversed()))
       observed.addAll(result.matched)
     }
     for (group in candidates) {
@@ -125,13 +143,27 @@ class OutpatientSafetyReviewTest {
 
   @Test
   fun invalidAgeCannotSuppressUrgentReferral() {
+    val assets = RuntimeEnvironment.getApplication().assets
     for (age in listOf(null, JsonNull, JsonPrimitive(-1), JsonPrimitive(1.5),
       JsonPrimitive("12"), JsonPrimitive(true), JsonPrimitive(216))) {
       val result = assess("unknown", age, listOf("overdose:suspected", "weight:unknown"))
       assertTrue(result.urgent)
       assertEquals(setOf("AGE_UNKNOWN", "UNKNOWN_DRUG", "POSSIBLE_POISONING", "MISSING_WEIGHT"), result.codes)
     }
+    for (age in listOf(null, -1, 216)) {
+      val actual = MedicationClinicalBridge.reviewOutpatientExposure(assets, "unknown", age, listOf("overdose:suspected", "weight:unknown"))
+      assertEquals("URGENT", actual.disposition)
+      assertEquals(listOf("AGE_UNKNOWN", "MISSING_WEIGHT", "POSSIBLE_POISONING", "UNKNOWN_DRUG"), actual.codes)
+      assertEquals(false, actual.clinicalApproved)
+      assertEquals(false, actual.doseCalculationEligible)
+    }
     for (drug in drugs) {
+      val held = MedicationClinicalBridge.reviewOutpatientExposure(assets, drug, 120, emptyList())
+      assertEquals("HOLD", held.disposition)
+      assertTrue(held.codes.isEmpty())
+      assertEquals(false, held.clinicalApproved)
+      assertEquals(false, held.doseCalculationEligible)
+      assertEquals("URGENT", MedicationClinicalBridge.reviewOutpatientExposure(assets, drug, 0, listOf("ingestion:accidental")).disposition)
       assertTrue(assess(drug, JsonPrimitive(120), emptyList()).codes.isEmpty())
       assertTrue(assess(drug, JsonPrimitive(0), listOf("ingestion:accidental")).urgent)
     }

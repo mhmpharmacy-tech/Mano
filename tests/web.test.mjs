@@ -337,3 +337,28 @@ test('release source identity accepts Git archive substitution without guessing'
   assert.throws(()=>resolveCheckoutCommit(sha,undefined,other));
   assert.throws(()=>resolveCheckoutCommit(null,sha,other));
 });
+
+
+test('public web selection rejects review markers and mismatched indexes', async () => {
+  const { resolvePublicWebBuild } = await import('../scripts/liara-shared-review.mjs');
+  const { mkdtemp, mkdir, writeFile, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { createHash } = await import('node:crypto');
+  const root = await mkdtemp(join(tmpdir(), 'mano-public-build-'));
+  const dist = join(root, 'dist');
+  const index = Buffer.from('<html>public</html>');
+  const marker = { schemaVersion: 1, buildKind: 'public',
+    indexSha256: createHash('sha256').update(index).digest('hex') };
+  try {
+    await mkdir(dist);
+    await writeFile(join(dist, 'index.html'), index);
+    await writeFile(join(dist, 'mano-release.json'), JSON.stringify(marker));
+    assert.equal(resolvePublicWebBuild(root), dist);
+    await writeFile(join(dist, 'mano-release.json'), JSON.stringify({...marker, buildKind:'care-review'}));
+    assert.throws(() => resolvePublicWebBuild(root), /PUBLIC_BUILD_INVALID/);
+    await writeFile(join(dist, 'mano-release.json'), JSON.stringify(marker));
+    await writeFile(join(dist, 'index.html'), 'changed');
+    assert.throws(() => resolvePublicWebBuild(root), /PUBLIC_BUILD_INVALID/);
+  } finally { await rm(root, {recursive:true, force:true}); }
+});

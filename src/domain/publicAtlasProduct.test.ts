@@ -63,14 +63,11 @@ test('text-only active products support direct detail and consultation without c
   assert.equal(findActiveAtlasProduct('family:tamavir-60-75')?.reportedIdentity?.strength,'60 mg/5 mL');
 });
 
-test('a different-strength medicine is discoverable by name but cannot display the alternate pack', () => {
-  const targets = [
-    'family:acetaminophen-daroupakhsh-rectal-325',
-  ];
-  for (const key of targets) {
-    assert.ok(findActiveAtlasProduct(key), key);
-    assert.ok(findPublicAtlasProduct(key)?.representative, key);
-    assert.deepEqual(atlasProductPhotoState(key), { kind: 'different-strength' }, key);
+test('owner-retired packages cannot be found or shown in the public atlas', () => {
+  for (const key of ['family:acetaminophen-daroupakhsh-rectal-325','family:salbutamol-daroupakhsh-120','family:picodrop-nona-15','family:oseltamivir-mahhakim-60']) {
+    assert.equal(findActiveAtlasProduct(key), undefined, key);
+    assert.equal(findPublicAtlasProduct(key), undefined, key);
+    assert.equal(atlasProductPhotoState(key).kind, 'missing', key);
   }
   for (const key of ['family:pulmicort-cobel-neb-05', 'family:cephalexin-loghman-250', 'family:cephalexin-kowsar-250', 'family:coamoxiclav-tehranchemie-125', 'base:kharazmi-adsol']) {
     assert.equal(atlasProductPhotoState(key).kind, 'available', key);
@@ -178,7 +175,7 @@ test('Persian Feroglobin Plus brand spelling finds only that catalog record',()=
 
 test('only the owner-removed Mahhakim 60 mL liquid is hidden; 30 mg capsules remain',()=>{
   const key='family:oseltamivir-mahhakim-60';
-  assert.ok(!ownerCatalogScope.excludedKeys.includes(key));
+  assert.ok(ownerCatalogScope.excludedKeys.includes(key));
   assert.equal(unifiedCatalog.items.find(product=>product.key===key)?.reportedIdentity?.strength,'30 mg/5 mL');
   assert.equal(findActiveAtlasProduct(key),undefined);
   assert.equal(findPublicAtlasProduct(key),undefined);
@@ -193,16 +190,9 @@ test('only the owner-removed Mahhakim 60 mL liquid is hidden; 30 mg capsules rem
   }
 });
 
-test('owner-authorized 325 mg Pharma Chemie illustration does not spill into Daroupakhsh or clinical approval', () => {
-  const key='family:acetaminophen-pharmachemi-rectal-325';
-  const image=atlasProductPhotoState(key);
-  assert.equal(image.kind,'available');
-  if(image.kind!=='available') throw new Error('Expected reconstruction');
-  assert.equal(image.entry.visual.visualKind,'reference_reconstruction');
-  assert.equal(image.entry.visual.clinicalApprovalGranted,false);
-  assert.equal(image.entry.visual.labelTextVerified,false);
-  assert.equal(image.entry.product.reportedIdentity?.strength,'325 mg');
-  assert.equal(atlasProductPhotoState('family:acetaminophen-daroupakhsh-rectal-325').kind,'different-strength');
+test('removed 325 mg packages have no public photo', () => {
+  assert.equal(atlasProductPhotoState('family:acetaminophen-pharmachemi-rectal-325').kind,'missing');
+  assert.equal(atlasProductPhotoState('family:acetaminophen-daroupakhsh-rectal-325').kind,'missing');
 });
 
 test('reviewed regional family photos retain their actual source brand and nonclinical scope', () => {
@@ -245,4 +235,18 @@ test('Persian package spelling variants find the corresponding intake records', 
     ['pack:colda-maris-plus-20', 'pack:colda-maris-pro-20']);
   assert.ok(searchPublicAtlasProducts('ایویکیدز').some(p => p.key === 'pack:eviderm-evikids-head-body-200'));
   assert.ok(searchPublicAtlasProducts('ساپو زینک').some(p => p.key === 'pack:saponine-sapo-zinc-200'));
+});
+
+test('Kid3 Forte keeps disputed source strength out of public identity without changing ordinary Kid3',()=>{
+  const forte='family:bsk-kid3-fort-15';
+  assert.equal(unifiedCatalog.items.find(row=>row.key===forte)?.reportedIdentity?.strength,'400 IU/drop');
+  assert.equal(findActiveAtlasProduct(forte)?.reportedIdentity?.strength,null);
+  assert.equal(publicAtlasProducts.find(row=>row.key===forte)?.reportedIdentity?.strength,null);
+  assert.equal(findActiveAtlasProduct('family:bsk-kid3-15')?.reportedIdentity?.strength,'400 IU/mL');
+});
+
+test('Arta Baby public identity does not assert a disputed probiotic strain',()=>{
+  const key='family:arta-baby-synbiotic-30';
+  assert.match(unifiedCatalog.items.find(row=>row.key===key)?.reportedIdentity?.active??'',/BB-12/);
+  assert.equal(findActiveAtlasProduct(key)?.reportedIdentity?.active,'سین‌بیوتیک؛ سویه‌های بسته نیازمند تطبیق');
 });

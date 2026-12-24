@@ -419,6 +419,54 @@
   will-change: opacity, transform;
 }
 
+@keyframes mano-symptom-screen-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(-16px, 6px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mano-screening-step-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(-12px, 0, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mano-screening-outcome-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.mano-symptom-screen-enter {
+  animation: mano-symptom-screen-enter 290ms var(--mano-ease-out-expo) both;
+  will-change: opacity, transform;
+}
+
+.mano-screening-step-enter {
+  animation: mano-screening-step-enter 250ms var(--mano-ease-out-expo) both;
+  will-change: opacity, transform;
+}
+
+.mano-screening-outcome-enter {
+  animation: mano-screening-outcome-enter 220ms var(--mano-ease-out-expo) both;
+  will-change: opacity, transform;
+}
+
 .mano-stagger-1 { animation-delay: 45ms; }
 .mano-stagger-2 { animation-delay: 90ms; }
 .mano-stagger-3 { animation-delay: 135ms; }
@@ -874,6 +922,12 @@ details[open] > *:not(summary) {
   }
 }
 
+
+/* Give the Persian role labels the full card width at enlarged text sizes. */
+.mano-entry-card { container: entry-card / inline-size; }
+@container entry-card (max-width: 14rem) {
+  .mano-entry-card > .mano-entry-decoration[aria-hidden="true"] { display: none; }
+}
 
 /* Let narrow toolbox rows reflow when text grows, preserving every label. */
 .mano-toolbox-cabinet { container-type: inline-size; }

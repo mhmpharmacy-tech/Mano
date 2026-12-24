@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "batch": "2026-12-24-e",
+  "sourcePriorityOrder": [
+    "brochure",
+    "darukade",
+    "darooyab",
+    "manufacturer",
+    "mosbatesabz"
+  ],
+  "policy": "Final source-verified completion of remaining missing pack sizes, verified medicine/cough strengths, and all 6 non-conflict medium items; re-review notes added for 6 additional active conflict holds (Eurhovital 3, Sanostol Omega-3, Osteocare, Osteo-Quinone) without clearing any conflict holds or safety gates.",
+  "filledReportedPackCount": 15,
+  "filledReportedStrengthCount": 13,
+  "filledManufacturerCount": 1,
+  "conflictHoldsReReviewedCount": 6,
+  "upgradedToHighCount": 6,
+  "upgradedToHighKeys": [
+    "family:cerelac-wheat-date-pieces",
+    "family:matilda-atopic-cleanser",
+    "family:matilda-kids-roll-spf50plus",
+    "family:nan-comfort",
+    "family:nan-expertpro-lf",
+    "pack:frice-kids-gel"
+  ],
+  "totalBatch5TouchedKeys": 34
+}

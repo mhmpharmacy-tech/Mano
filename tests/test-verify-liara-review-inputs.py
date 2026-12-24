@@ -65,9 +65,12 @@ class PackageParity(unittest.TestCase):
             write(manifest, json.dumps({"sourceOriginal": expected}))
             self.assertIn(expected, gate.inventory(root))
             shelf = "docs/review/catalog-photo-discovery/20261221-pediatric-shelf-photo-provenance.json"
-            write("src/domain/atlasOwnerPackageIntake.ts", f'import source from "../../{shelf}";')
+            market = "docs/review/catalog-photo-discovery/20261222-public-market-photo-provenance.json"
+            unrelated = market.replace(".json", "-unrelated.json")
+            write("src/domain/atlasOwnerPackageIntake.ts", f'import source from "../../{shelf}";\nimport market from "../../{market}";\nimport excluded from "../../{unrelated}";')
             self.assertIn(shelf, gate.inventory(root))
-            self.assertNotIn(shelf.replace(".json", "-unrelated.json"), gate.inventory(root))
+            self.assertIn(market, gate.inventory(root))
+            self.assertNotIn(unrelated, gate.inventory(root))
             for unsafe in ("../outside.webp", expected.replace("1c1031", "ac1031")):
                 with self.subTest(unsafe=unsafe):
                     write(manifest, json.dumps({"sourceOriginal": unsafe}))

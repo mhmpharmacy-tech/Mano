@@ -2,6 +2,7 @@ import pediatricOwnerPins from '../data/catalog-review/20261221-pediatric-owner-
 import intake from '../data/catalog-review/owner-intake-package-references.json';
 import shelfIntake from '../data/catalog-review/pediatric-shelf-package-intake.json';
 import shelfProvenance from '../../docs/review/catalog-photo-discovery/20261221-pediatric-shelf-photo-provenance.json';
+import publicMarketProvenance from '../../docs/review/catalog-photo-discovery/20261222-public-market-photo-provenance.json';
 import marketIdentities from '../data/catalog-review/20261221-pediatric-market-identities.json';
 import marketVisuals from '../data/catalog-review/20261221-pediatric-market-visual-provenance.json';
 import { ATLAS_CATEGORIES } from './atlasBrowseTaxonomy.ts';
@@ -61,6 +62,12 @@ function matchesReviewedRetailPhoto(row: OwnerPackageValidationInput): boolean {
   if (row.key === 'pack:fteco-nasal-aspirator' && row.photo) return false;
   if (row.evidenceType === 'retailer_and_reviewed_pack') {
     if (row.market !== 'iran-pack' || row.photo?.rights !== 'retailer_published_source' || !row.photo.sourceImageUrl) return false;
+    // The Saba product page serves this exact photograph from its media API.
+    if (row.key === 'pack:shelf-nini-love-kidsy-cream-rich-body-wash-300'
+      && row.sourceUrl === 'https://sabads.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D8%B1%D9%85%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%86%DB%8C-%D9%86%DB%8C-%D9%84%D8%A7%D9%88-%D9%85%D8%AF%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2%DB%8C/'
+      && row.photo.sourceImageUrl === 'https://api.sabads.com/api/v1/media/01KXWHSHXK07JN3SAKCFBTEF04/variants/product_main'
+      && row.photo.originalSha256 === '1ffaf1d31d8485984e4e652af56640a93921044b6fd5e406e5d7bf1d00fcce42'
+      && row.photo.sha256 === 'e4b125a4de05883c30be2b69815c7f2e7d6d2705a87eec7f7ea6ab4bbcbaaa3a') return true;
     // Exact pinned Daruland listing and original receipt for the Bili Cut package.
     if (row.key === 'pack:bili-cut-150-15'
       && row.sourceUrl === 'https://www.daruland.shop/products/d-33350'
@@ -90,6 +97,13 @@ function matchesReviewedRetailPhoto(row: OwnerPackageValidationInput): boolean {
   if (row.market !== expectedMarket || !row.photo
     || row.photo.rights !== expectedRights
     || typeof row.photo.sourceImageUrl !== 'string') return false;
+  // This exact foreign-market listing serves its 8H photograph from LaSante's image host.
+  if (foreign && row.key === "pack:dermagor-atopicalm-visage-8h-40ml") {
+    return row.sourceUrl === "https://lasante.net/espace-para/beaute-et-soins/beaute-soins-visage/hydratants-et-nourrissants-visage/dhygie-dermagor-atopicalm-creme-nourrissante-visage-40-ml.html"
+      && row.photo.sourceImageUrl === "https://images.lasante.net/50185-175334-large.webp"
+      && row.photo.originalSha256 === "d5e8d4b9a50edce506dc5edd82797ef89ee6cf435a72640cf31e51aea9369765"
+      && row.photo.sha256 === "cf5b653d0a6badc9151a73833d3e6a689846fb8cda4e278cae6fb47bf4304618";
+  }
   try {
     const listing = new URL(row.sourceUrl);
     const image = new URL(row.photo.sourceImageUrl);
@@ -136,9 +150,10 @@ export const atlasShelfPackageEntries = shelfIntake.schemaVersion === 1
   && shelfIntake.clinicalApprovalGranted === false && shelfIntake.labelTextVerified === false
   && shelfIntake.items.every(row => {
     if (!isAtlasOwnerPackageEntry(row)) return false;
-    const receipt = shelfProvenance.entries.find(entry => entry.key === row.key);
+    const receipt = [...shelfProvenance.entries, ...publicMarketProvenance.entries].find(entry => entry.key === row.key);
     return row.photo === null ? row.evidenceType === 'market_reference' && !receipt
-      : !!receipt && receipt.clinicalApproval === false && receipt.ownerVisualApproval === false
+      : !!receipt && receipt.clinicalApproval === false && (publicMarketProvenance.entries.some(entry => entry.key === row.key)
+          ? receipt.ownerVisualApproval === true : receipt.ownerVisualApproval === false)
         && receipt.display === 'public' + row.photo.path
         && receipt.displaySha256 === row.photo.sha256 && receipt.originalSha256 === row.photo.originalSha256
         && receipt.sourcePage === row.sourceUrl && receipt.sourceImage === row.photo.sourceImageUrl;

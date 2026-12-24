@@ -1,0 +1,542 @@
+package com.example
+
+import android.app.Application
+import com.example.ui.components.ATLAS_AFTER_OPENING_UNVERIFIED_FA
+import com.example.ui.components.ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA
+import com.example.ui.components.AtlasInfoDomain
+import com.example.ui.components.atlasTimingDisplayNoteFa
+import com.example.ui.components.atlasAfterOpeningDisplayNoteFa
+import com.example.ui.components.MAX_ATLAS_COMPARE_ITEMS
+import com.example.ui.components.parseCatalogReferenceProfiles
+import com.example.ui.components.toggleAtlasCompareSelection
+import org.json.JSONArray
+import org.json.JSONObject
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.io.File
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
+class CatalogReferenceProfilesTest {
+    private fun readText(path: String): String =
+        listOf(File("../$path"), File(path)).first { it.isFile }.readText()
+
+    @Test
+    fun all732ProductsHaveCompleteStructuredReferenceProfilesAndSafeGates() {
+        val rawProfiles = readText("src/data/clinical-rules/catalog-reference-profiles.json")
+        val root = JSONObject(rawProfiles)
+        val profiles = parseCatalogReferenceProfiles(rawProfiles)
+
+        val upr = JSONObject(readText("src/data/clinical-rules/unified-product-review.json")).getJSONArray("items")
+        val uprKeys = (0 until upr.length()).map { upr.getJSONObject(it).getString("key") }.toSet()
+        val pkgRefs = JSONObject(readText("src/data/catalog-review/owner-intake-package-references.json")).getJSONArray("items")
+        val pkgKeys = (0 until pkgRefs.length()).map { pkgRefs.getJSONObject(it).getString("key") }.toSet()
+        val marketIds = JSONObject(readText("src/data/catalog-review/20261221-pediatric-market-identities.json")).getJSONArray("items")
+        val marketKeys = (0 until marketIds.length()).map { marketIds.getJSONObject(it).getString("key") }.toSet()
+        val allExpectedKeys = uprKeys + pkgKeys + marketKeys
+
+        val excludedArr = JSONObject(readText("src/data/clinical-rules/owner-catalog-scope-v71.json")).getJSONArray("excludedKeys")
+        val excludedKeys = (0 until excludedArr.length()).map { excludedArr.getString(it) }.toSet()
+        val audit = JSONObject(readText("docs/review/catalog-reference-profiles-audit-20261224.json"))
+        val counts = audit.getJSONObject("counts")
+        val enrichment = JSONObject(readText("docs/review/catalog-brochure-enrichment-20261224.json"))
+        assertEquals(
+            JSONArray(listOf("brochure", "darukade", "darooyab", "manufacturer", "mosbatesabz")).toString(),
+            enrichment.getJSONArray("sourcePriorityOrder").toString()
+        )
+        assertEquals(134, enrichment.getInt("totalEnrichedKeys"))
+        val enrichmentB2 = JSONObject(readText("docs/review/catalog-brochure-enrichment-20261224-b.json"))
+        assertEquals(21, enrichmentB2.getInt("explicitRecordsApplied"))
+        assertEquals(56, enrichmentB2.getInt("classStorageRecordsApplied"))
+        val enrichmentB3 = JSONObject(readText("docs/review/catalog-brochure-enrichment-20261224-c.json"))
+        assertEquals(559, enrichmentB3.getInt("filledExactStorageCount"))
+        assertEquals(3, enrichmentB3.getInt("packSizeConflictsReReviewedCount"))
+        val enrichmentB4 = JSONObject(readText("docs/review/catalog-brochure-enrichment-20261224-d.json"))
+        assertEquals(93, enrichmentB4.getInt("filledDosageFormCount"))
+        assertEquals(65, enrichmentB4.getInt("syncedGenericOrActiveFromCompositionCount"))
+        assertEquals(20, enrichmentB4.getInt("upgradedToHighCount"))
+        val enrichmentB5 = JSONObject(readText("docs/review/catalog-brochure-enrichment-20261224-e.json"))
+        assertEquals(15, enrichmentB5.getInt("filledReportedPackCount"))
+        assertEquals(13, enrichmentB5.getInt("filledReportedStrengthCount"))
+        assertEquals(1, enrichmentB5.getInt("filledManufacturerCount"))
+        assertEquals(6, enrichmentB5.getInt("conflictHoldsReReviewedCount"))
+        assertEquals(6, enrichmentB5.getInt("upgradedToHighCount"))
+        val enrichmentB6 = JSONObject(readText("docs/review/catalog-brochure-enrichment-20261224-f.json"))
+        val b6Summary = enrichmentB6.getJSONObject("summary")
+        assertEquals(711, b6Summary.getInt("activeProfilesBranchEnriched"))
+        assertEquals(254, b6Summary.getInt("activeSupplementsWithNutrientFacts"))
+        assertEquals(139, b6Summary.getInt("supplementsWithVerifiedNumericFacts"))
+        assertEquals(115, b6Summary.getInt("supplementsNeedingLabelCheck"))
+        assertEquals(644, b6Summary.getInt("totalNutrientFactRows"))
+        assertEquals(386, b6Summary.getInt("verifiedReferenceRows"))
+        assertEquals(258, b6Summary.getInt("needsLabelCheckRows"))
+        val enrichmentB7 = JSONObject(readText("docs/review/catalog-brochure-enrichment-20261224-g.json"))
+        val b7Summary = enrichmentB7.getJSONObject("summary")
+        assertEquals(711, b7Summary.getInt("activeProfilesUpdated"))
+        assertEquals(2, b7Summary.getInt("persianPrimaryCount"))
+        assertEquals(7, b7Summary.getInt("nonPersianReferenceCount"))
+        assertEquals(702, b7Summary.getInt("needsScriptCheckCount"))
+        assertEquals(644, b7Summary.getInt("nutrientFactRowsDisplayFormatted"))
+        val reviewQueue = JSONObject(readText("docs/review/pharmacist-review-queue-20261224.json"))
+        val queueSummary = reviewQueue.getJSONObject("summaryCounts")
+        assertEquals(22, queueSummary.getInt("activeConflictsCount"))
+        assertEquals(390, queueSummary.getInt("missingNumericStrengthActiveCount"))
+        assertEquals(11, queueSummary.getInt("missingReportedPackActiveCount"))
+        assertEquals(233, queueSummary.getInt("needsFactoryVsHolderDistinctionActiveCount"))
+        assertEquals(254, queueSummary.getInt("activeSupplementsTotal"))
+        assertEquals(139, queueSummary.getInt("supplementsWithVerifiedNumericFacts"))
+        assertEquals(115, queueSummary.getInt("supplementsNeedingLabelCheckCount"))
+        assertEquals(2, queueSummary.getInt("persianPrimaryPackCount"))
+        assertEquals(7, queueSummary.getInt("nonPersianReferencePackCount"))
+        assertEquals(702, queueSummary.getInt("needsScriptCheckPackCount"))
+        assertEquals(650, counts.getInt("brochureEnriched20261224"))
+        assertEquals(144, counts.getInt("withExactStorage"))
+        assertEquals(146, counts.getInt("highCompleteness"))
+        assertEquals(561, counts.getInt("mediumCompleteness"))
+        assertEquals(559, counts.getInt("mediumCompletenessNonConflict"))
+        assertEquals(4, counts.getInt("basicReference"))
+        assertEquals(559, counts.getInt("activeMissingExactStorageNonConflict"))
+        assertEquals(701, counts.getInt("activeWithDosageForm"))
+        assertEquals(0, counts.getInt("activeMissingDosageFormNonConflict"))
+        assertEquals(707, counts.getInt("activeWithGenericOrActive"))
+        assertEquals(700, counts.getInt("activeWithReportedPack"))
+        assertEquals(321, counts.getInt("activeWithReportedStrength"))
+        assertEquals(22, counts.getInt("activeIdentityConflicts"))
+        assertEquals(3, counts.getInt("packSizeConflictsReviewed20261224"))
+        assertEquals(9, counts.getInt("conflictHoldsReReviewedTotal20261224"))
+        assertEquals(707, counts.getInt("activeWithActiveOrComposition"))
+        assertEquals(711, counts.getInt("activeProfilesWithExtendedBranches"))
+        assertEquals(254, counts.getInt("activeSupplementsWithNutrientFacts"))
+        assertEquals(139, counts.getInt("supplementsWithVerifiedNumericFacts"))
+        assertEquals(115, counts.getInt("supplementsNeedingLabelCheck"))
+        assertEquals(2, counts.getInt("persianPrimaryPackCount"))
+        assertEquals(7, counts.getInt("nonPersianReferencePackCount"))
+        assertEquals(702, counts.getInt("needsScriptCheckPackCount"))
+
+        assertEquals(548, uprKeys.size)
+        assertEquals(165, pkgKeys.size)
+        assertEquals(19, marketKeys.size)
+        assertEquals(732, allExpectedKeys.size)
+        assertEquals(732, profiles.size)
+        assertEquals(allExpectedKeys, profiles.keys)
+
+        assertEquals(711, profiles.values.count { it.catalogScope == "active" })
+        assertEquals(21, profiles.values.count { it.catalogScope == "excluded" })
+        assertEquals(excludedKeys, profiles.values.filter { it.catalogScope == "excluded" }.map { it.key }.toSet())
+        assertTrue(profiles.values.filter { it.catalogScope == "active" }.none { it.key in excludedKeys })
+
+        assertEquals(548, profiles.values.count { it.registryOrigin == "upr" })
+        assertEquals(165, profiles.values.count { it.registryOrigin == "package_ref" })
+        assertEquals(19, profiles.values.count { it.registryOrigin == "market_id" })
+        assertEquals(60, profiles.values.count { it.hasBatch20261223 })
+        assertEquals(58, profiles.values.count { it.hasLabelFacts })
+
+        // Match 2026-12-24 audit counts
+        assertEquals(counts.getInt("totalProfiles"), profiles.size)
+        assertEquals(counts.getInt("activeProfiles"), profiles.values.count { it.catalogScope == "active" })
+        assertEquals(counts.getInt("excludedProfiles"), profiles.values.count { it.catalogScope == "excluded" })
+        assertEquals(counts.getInt("uprProfiles"), profiles.values.count { it.registryOrigin == "upr" })
+        assertEquals(counts.getInt("packageRefProfiles"), profiles.values.count { it.registryOrigin == "package_ref" })
+        assertEquals(counts.getInt("marketIdProfiles"), profiles.values.count { it.registryOrigin == "market_id" })
+        assertEquals(counts.getInt("withBatch20261223"), profiles.values.count { it.hasBatch20261223 })
+        assertEquals(counts.getInt("withLabelFacts"), profiles.values.count { it.hasLabelFacts })
+        assertEquals(counts.getInt("withExactStorage"), profiles.values.count { it.storageExact })
+        assertEquals(counts.getInt("withRecallNotice"), profiles.values.count { it.recallNoticeFa != null })
+        assertEquals(counts.getInt("withG6pdRisk"), profiles.values.count { it.g6pdRiskFa != null })
+        assertEquals(counts.getInt("withIdentityConflict"), profiles.values.count { it.identityConflictFa != null })
+        assertEquals(
+            counts.getInt("withManufacturerOrHolder"),
+            profiles.values.count { it.catalogScope == "active" && (it.manufacturerFa != null || it.authorizationHolderFa != null) }
+        )
+        assertEquals(700, counts.getInt("withManufacturerOrHolder"))
+        assertEquals(11, counts.getInt("missingBothMakerAndHolderActive"))
+
+        // Verify 2026-12-24 verified brochure/Darukade/Darooyab/manufacturer/Mosbatesabz additions & honest nulls
+        assertEquals("داروسازی الحاوی", profiles["family:adwikid-alhavi"]?.manufacturerFa)
+        assertEquals("داروسازی کیمیا کالای رازی", profiles["family:chymublock-kimazi-10"]?.manufacturerFa)
+        assertEquals(true, profiles["family:chymublock-kimazi-10"]?.storageExact)
+        assertEquals("زیست تخمیر", profiles["base:zisttakhmir-pedilact"]?.manufacturerFa)
+        assertEquals(true, profiles["base:zisttakhmir-pedilact"]?.storageExact)
+        assertEquals("داروسازی الحاوی", profiles["base:alhavi-vitokid"]?.manufacturerFa)
+        assertEquals("داروسازی الحاوی", profiles["base:alhavi-adokid"]?.manufacturerFa)
+        assertEquals("داروسازی بهداشت کار", profiles["base:biomil-soy"]?.manufacturerFa)
+        assertEquals("داروسازی جابربن حیان", profiles["pack:flutizox-jaber-mdi-125-120"]?.manufacturerFa)
+        assertEquals(true, profiles["pack:flutizox-jaber-mdi-125-120"]?.storageExact)
+        assertEquals("داروسازی سینادارو", profiles["pack:salmex-sina-mdi-25-200"]?.manufacturerFa)
+        assertEquals(true, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
+        assertEquals("وانا دارو گستر", profiles["pack:baby-and-dad-royal-sleep-30"]?.manufacturerFa)
+        assertEquals(true, profiles["pack:baby-and-dad-royal-sleep-30"]?.storageExact)
+        assertEquals(true, profiles["family:coamoxiclav-jaber"]?.storageExact)
+        assertNull(profiles["family:lactulose-shahrdaru"]?.manufacturerFa)
+        assertNull(profiles["family:lactulose-shahrdaru"]?.authorizationHolderFa)
+
+        // Verify zero unsafe URLs and all core Darooyab/Darukade sections populated
+        profiles.values.forEach { p ->
+            assertTrue("classNameFa blank for ${p.key}", p.classNameFa.isNotBlank())
+            assertTrue("indicationSummaryFa blank for ${p.key}", p.indicationSummaryFa.isNotBlank())
+            assertTrue("administrationFa blank for ${p.key}", p.administrationFa.isNotBlank())
+            assertTrue("doseReferenceFa blank for ${p.key}", p.doseReferenceFa.isNotBlank())
+            assertTrue("interactionsFa blank for ${p.key}", p.interactionsFa.isNotBlank())
+            assertTrue("warningsFa blank for ${p.key}", p.warningsFa.isNotBlank())
+            assertTrue("storageFa blank for ${p.key}", p.storageFa.isNotBlank())
+            assertTrue("irc must be in missingFields for ${p.key}", "irc" in p.missingFields)
+            assertTrue("completenessScore out of range for ${p.key}", p.completenessScore in 0..100)
+            p.sources.forEach { url ->
+                assertTrue("URL must be https for ${p.key}: $url", url.startsWith("https://"))
+                assertFalse("vertexaisearch forbidden for ${p.key}", url.contains("vertexaisearch"))
+            }
+        }
+
+        // Verify 2026-12-22 verified brand/owner distinctions & conflict preservation
+        val hydro = requireNotNull(profiles["family:hydroderm-kids-spf30"])
+        assertEquals("داروسازی پارس حیان", hydro.manufacturerFa)
+        assertTrue(hydro.reportedPackFa?.contains("50 mL") == true)
+
+        val proderma = requireNotNull(profiles["family:proderma-cicavest"])
+        assertEquals("آراشیمی پارس", proderma.manufacturerFa)
+
+        val babyFirst = requireNotNull(profiles["family:seagull-babyfirst-nappy"])
+        assertEquals("لابراتوار دکتر اخوی", babyFirst.manufacturerFa)
+        assertTrue(babyFirst.reportedPackFa?.contains("75 mL") == true)
+
+        val aptamil = requireNotNull(profiles["base:aptamil-1"])
+        assertNull(aptamil.manufacturerFa)
+        assertTrue(aptamil.authorizationHolderFa?.contains("Nutricia") == true)
+
+        val conflict = requireNotNull(profiles["base:irox-sweet-sleep-shampoo"])
+        assertNull(conflict.manufacturerFa)
+        assertNull(conflict.authorizationHolderFa)
+        assertNull(conflict.reportedPackFa)
+        assertNotNull(conflict.identityConflictFa)
+
+        // Verify Batch 3 Similac pack-size conflict re-reviews retain active conflict holds
+        val neoSure = requireNotNull(profiles["family:similac-neosure-400"])
+        assertNotNull(neoSure.identityConflictFa)
+        assertTrue(neoSure.identityConflictFa!!.contains("۳۷۰"))
+        assertTrue(neoSure.identityConflictFa!!.contains("۴۰۰"))
+        val tc1 = requireNotNull(profiles["family:similac-total-comfort-1-400"])
+        assertNotNull(tc1.identityConflictFa)
+        assertTrue(tc1.identityConflictFa!!.contains("۳۶۰"))
+        val tc2 = requireNotNull(profiles["family:similac-total-comfort-2-400"])
+        assertNotNull(tc2.identityConflictFa)
+        assertTrue(tc2.identityConflictFa!!.contains("۳۶۰"))
+
+        // Verify zero active non-conflict items lack exact storage rules or dosageFormFa and 22 conflicts remain active
+        assertEquals(
+            counts.getInt("activeMissingExactStorageNonConflict"),
+            profiles.values.count { it.catalogScope == "active" && !it.storageExact && it.identityConflictFa == null }
+        )
+        assertEquals(
+            0,
+            profiles.values.count { it.catalogScope == "active" && it.dosageFormFa.isNullOrBlank() && it.identityConflictFa == null }
+        )
+        assertEquals(
+            "بیسکوئیت کودک",
+            profiles["family:cerelac-nutribiscuit"]?.dosageFormFa
+        )
+        // Verify Batch 5 final pack, maker, strength, and conflict re-review notes
+        assertEquals("200 میلی‌لیتر", profiles["family:matilda-atopic-cleanser"]?.reportedPackFa)
+        assertEquals("50 میلی‌لیتر", profiles["family:matilda-kids-roll-spf50plus"]?.reportedPackFa)
+        assertEquals("70 گرم", profiles["pack:frice-kids-gel"]?.reportedPackFa)
+        assertEquals("لابراتوار دکتر اخوی", profiles["pack:frice-kids-gel"]?.manufacturerFa)
+        assertEquals("400 گرم", profiles["family:nan-expertpro-lf"]?.reportedPackFa)
+        assertEquals("400 گرم", profiles["family:nan-comfort"]?.reportedPackFa)
+        assertEquals("400 گرم", profiles["family:cerelac-wheat-date-pieces"]?.reportedPackFa)
+        assertTrue(profiles["pack:children-advalgin-abidi-120"]?.reportedStrengthFa?.contains("100 میلی‌گرم") == true)
+        assertTrue(profiles["pack:hydroxyzine-alborz-120"]?.reportedStrengthFa?.contains("10 میلی‌گرم") == true)
+        assertTrue(profiles["pack:kidizol-ddp-90"]?.reportedStrengthFa?.contains("2 میلی‌گرم") == true)
+        assertTrue(profiles["pack:colda-maris-plus-20"]?.reportedStrengthFa?.contains("0.4 میلی‌گرم") == true)
+        assertTrue(profiles["base:eurhovital-kinder-multivitamin"]?.identityConflictFa?.contains("حکیمان طب کار") == true)
+        assertTrue(profiles["base:vitabiotics-osteocare"]?.identityConflictFa?.contains("مداوا") == true)
+        assertTrue(profiles["base:osteo-quinone-syrup"]?.identityConflictFa?.contains("آرین سلامت سینا") == true)
+        assertEquals(
+            counts.getInt("mediumCompletenessNonConflict"),
+            profiles.values.count { it.catalogScope == "active" && it.completenessTier == "medium" && it.identityConflictFa == null }
+        )
+        assertEquals(
+            22,
+            profiles.values.count { it.catalogScope == "active" && it.identityConflictFa != null }
+        )
+        assertEquals(
+            707,
+            profiles.values.count {
+                it.catalogScope == "active" && !it.genericOrActiveFa.isNullOrBlank()
+            }
+        )
+
+        // Verify Batch 6 extended branch fields on all 711 active profiles
+        val activeProfiles = profiles.values.filter { it.catalogScope == "active" }
+        assertEquals(711, activeProfiles.count { !it.excipientNoteFa.isNullOrBlank() })
+        assertEquals(711, activeProfiles.count { !it.timingNoteFa.isNullOrBlank() })
+        assertEquals(711, activeProfiles.count { !it.redFlagsFa.isNullOrBlank() })
+        assertEquals(711, activeProfiles.count { !it.afterOpeningNoteFa.isNullOrBlank() })
+
+        // Verify all 254 active supplement-family profiles carry structured nutrientFacts
+        val supGroups = setOf("supplement", "appetite_growth", "colic_support")
+        val activeSupplements = activeProfiles.filter { it.group in supGroups }
+        assertEquals(254, activeSupplements.size)
+        assertTrue(activeSupplements.all { it.nutrientFacts.isNotEmpty() })
+        assertEquals(
+            644,
+            activeSupplements.sumOf { it.nutrientFacts.size }
+        )
+        assertEquals(
+            386,
+            activeSupplements.sumOf { p -> p.nutrientFacts.count { it.isVerifiedReference } }
+        )
+        assertEquals(
+            258,
+            activeSupplements.sumOf { p -> p.nutrientFacts.count { !it.isVerifiedReference } }
+        )
+
+        // Spot-check verified supplement doses & honestly locked ambiguous supplements
+        val dayonixAd = requireNotNull(profiles["base:dayonix-kidssi-ad"])
+        assertEquals(2, dayonixAd.nutrientFacts.size)
+        assertTrue(dayonixAd.nutrientFacts.any { it.ingredientFa == "ویتامین A" && it.amountText == "1500 IU" && it.isVerifiedReference })
+        val bioprosyn = requireNotNull(profiles["pack:bioprosyn-liposomal-iron-30"])
+        assertTrue(bioprosyn.nutrientFacts.any { it.amountText == "7 mg" && it.servingUnit == "هر 1 mL" && it.isVerifiedReference })
+        val immunace = requireNotNull(profiles["pack:vitabiotics-immunace-liquid-200"])
+        assertEquals(18, immunace.nutrientFacts.size)
+        assertTrue(immunace.nutrientFacts.all { it.isVerifiedReference })
+        val kidybiome = requireNotNull(profiles["pack:vivakids-kidybiome-inulin-baby-15"])
+        assertTrue(kidybiome.nutrientFacts.any { it.amountText.contains("2.5 × 10^9 CFU") && it.isVerifiedReference })
+        val lipokid = requireNotNull(profiles["pack:bioformula-lipokid-15"])
+        assertTrue(lipokid.nutrientFacts.all { !it.isVerifiedReference })
+        val osticapLiquid = requireNotNull(profiles["pack:vivatune-osticap-liquid-200"])
+        assertTrue(osticapLiquid.nutrientFacts.all { !it.isVerifiedReference })
+        // Conflicted supplements must never expose unflagged verified_reference rows
+        activeSupplements.filter { it.identityConflictFa != null }.forEach { conflicted ->
+            assertTrue("Conflict item ${conflicted.key} has verified row", conflicted.nutrientFacts.none { it.isVerifiedReference })
+        }
+
+        // Verify Batch 7 Persian-first dual-unit display & honest 3-state pack label script priority
+        assertFalse("Leftover placeholder token detected", rawProfiles.contains("__PH"))
+        assertEquals(2, activeProfiles.count { it.isPersianPrimaryLabel })
+        assertEquals(7, activeProfiles.count { it.isNonPersianReferenceLabel })
+        assertEquals(702, activeProfiles.count { it.labelScriptPriority == "needs_script_check" })
+        assertTrue(activeProfiles.all { !it.labelScriptNoteFa.isNullOrBlank() })
+
+        val guigoz = requireNotNull(profiles["base:guigoz-1"])
+        assertTrue(guigoz.isPersianPrimaryLabel)
+        assertEquals(0, guigoz.persianLabelSortRank)
+        val supramil = requireNotNull(profiles["family:supramil-3-400"])
+        assertTrue(supramil.isPersianPrimaryLabel)
+        val flixotideTr = requireNotNull(profiles["family:flixotide-armad-mdi-125"])
+        assertTrue(flixotideTr.isNonPersianReferenceLabel)
+        assertEquals(2, flixotideTr.persianLabelSortRank)
+        val iramoxExport = requireNotNull(profiles["family:amoxicillin-kowsar"])
+        assertTrue(iramoxExport.isNonPersianReferenceLabel)
+        assertEquals(1, dayonixAd.persianLabelSortRank)
+
+        // Persian-first dual units preserved alongside intact raw fields
+        val sanostol = requireNotNull(profiles["base:multi-sanostol"])
+        assertEquals("۱۵۵ میلی‌لیتر (mL)", sanostol.reportedPackDisplayFa)
+        assertEquals("۱۲۰۰ واحد بین‌المللی (IU)", sanostol.nutrientFacts.first().amountDisplayFa)
+        assertEquals("هر ۵ میلی‌لیتر (5 mL)", sanostol.nutrientFacts.first().servingUnitDisplayFa)
+        assertEquals("۷ میلی‌گرم (mg)", bioprosyn.nutrientFacts.first().amountDisplayFa)
+        assertEquals("هر ۱ میلی‌لیتر (1 mL)", bioprosyn.nutrientFacts.first().servingUnitDisplayFa)
+        assertEquals("ال‌آرژنین (L-Arginine)", profiles["pack:vita-khosh-arginine-200"]?.genericOrActiveDisplayFa)
+        assertTrue(profiles["base:sanostol-plus-iron"]?.reportedStrengthDisplayFa?.contains("۱۰ میلی‌گرم (mg)") == true)
+
+        // Verify raw file safety assertions and Batch 3 rule markers
+        val rawArr = root.getJSONArray("profiles")
+        var storageQuarantinedCount = 0
+        var eyeDrop28dCount = 0
+        var orsStorageCount = 0
+        var packConflictReviewedCount = 0
+        for (i in 0 until rawArr.length()) {
+            val obj = rawArr.getJSONObject(i)
+            assertFalse(obj.getBoolean("clinicalApproved"))
+            assertFalse(obj.getBoolean("labelVerified"))
+            assertFalse(obj.getBoolean("photoApproved"))
+            assertFalse(obj.getBoolean("doseCalculationEligible"))
+            assertTrue(obj.isNull("irc"))
+            assertTrue(obj.isNull("gtin"))
+            assertEquals("unknown", obj.getString("stock"))
+            val storageRule = obj.optString("storageRule20261224c", "")
+            if (storageRule.isNotEmpty()) {
+                storageQuarantinedCount++
+                assertFalse(obj.getBoolean("storageExact"))
+                assertEquals("شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.", obj.getString("storageFa"))
+                assertTrue(obj.getJSONArray("missingFields").toString().contains("\"storageExact\""))
+                assertNotEquals("high", obj.getString("completenessTier"))
+            }
+            when (storageRule) {
+                "eye_drop_28d" -> {
+                    eyeDrop28dCount++
+                }
+                "ors_packet_and_solution" -> {
+                    orsStorageCount++
+                }
+            }
+            if (obj.optBoolean("packConflictReviewed20261224", false)) {
+                packConflictReviewedCount++
+            }
+        }
+        assertEquals(counts.getInt("batchCStorageQuarantined"), storageQuarantinedCount)
+        assertEquals(559, storageQuarantinedCount)
+        assertEquals(10, eyeDrop28dCount)
+        assertEquals(1, orsStorageCount)
+        assertEquals(3, packConflictReviewedCount)
+    }
+
+    @Test
+    fun onlyKnownBatchFAfterOpeningDefaultsAreNeutralizedInDisplay() {
+        val profiles = parseCatalogReferenceProfiles(readText("src/data/clinical-rules/catalog-reference-profiles.json"))
+        val notes = profiles.values.mapNotNull { it.afterOpeningNoteFa }
+        val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
+        assertEquals(711, notes.size)
+        assertEquals(246, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(465, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(
+            4,
+            notes.zip(displayNotes)
+                .filter { (_, display) -> display == ATLAS_AFTER_OPENING_UNVERIFIED_FA }
+                .map { (raw, _) -> raw.substringAfter(": ") }
+                .distinct()
+                .size,
+        )
+
+        val exactFixture = "برچسب همین بسته: مدت پس از بازشدن برابر با مقدار درج‌شده روی جعبه است."
+        assertEquals(exactFixture, atlasAfterOpeningDisplayNoteFa(exactFixture))
+        assertNull(atlasAfterOpeningDisplayNoteFa(null))
+    }
+
+    @Test
+    fun onlyKnownBatchFFormulaTimingDefaultIsNeutralizedInDisplay() {
+        val profiles = parseCatalogReferenceProfiles(readText("src/data/clinical-rules/catalog-reference-profiles.json"))
+        val notes = profiles.values.mapNotNull { it.timingNoteFa }
+        val display = notes.map(::atlasTimingDisplayNoteFa)
+        assertEquals(711, notes.size)
+        assertEquals(28, display.count { it == ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA })
+        assertEquals(683, notes.zip(display).count { (raw, rendered) -> raw == rendered })
+        val exactFixture = "اطلاعات آماده‌سازی از برچسب همین بسته."
+        assertEquals(exactFixture, atlasTimingDisplayNoteFa(exactFixture))
+        assertNull(atlasTimingDisplayNoteFa(null))
+    }
+
+    @Test
+    fun fixedInfoDomainsCoverSixStandardizedFamilies() {
+        assertEquals(6, AtlasInfoDomain.entries.size)
+        assertEquals(
+            setOf(
+                AtlasInfoDomain.ACTIVE,
+                AtlasInfoDomain.STRENGTH,
+                AtlasInfoDomain.USAGE,
+                AtlasInfoDomain.SAFETY,
+                AtlasInfoDomain.WARNINGS,
+                AtlasInfoDomain.STORAGE
+            ),
+            AtlasInfoDomain.entries.toSet()
+        )
+    }
+
+    @Test
+    fun compareSelectionEnforcesMaxThreeAndPreservesOrder() {
+        assertEquals(3, MAX_ATLAS_COMPARE_ITEMS)
+
+        val (one, ok1) = toggleAtlasCompareSelection(emptyList(), "family:a")
+        assertTrue(ok1)
+        assertEquals(listOf("family:a"), one)
+
+        val (two, ok2) = toggleAtlasCompareSelection(one, "family:b")
+        assertTrue(ok2)
+        assertEquals(listOf("family:a", "family:b"), two)
+
+        val (three, ok3) = toggleAtlasCompareSelection(two, "pack:c")
+        assertTrue(ok3)
+        assertEquals(listOf("family:a", "family:b", "pack:c"), three)
+
+        // 4th distinct item must be rejected without mutating existing selection
+        val (rejected, ok4) = toggleAtlasCompareSelection(three, "base:d")
+        assertFalse(ok4)
+        assertEquals(listOf("family:a", "family:b", "pack:c"), rejected)
+
+        // Toggling an existing item removes it and preserves the remaining order
+        val (afterRemove, okRemove) = toggleAtlasCompareSelection(three, "family:b")
+        assertTrue(okRemove)
+        assertEquals(listOf("family:a", "pack:c"), afterRemove)
+
+        // After removing one, a new 3rd item can be added
+        val (reFilled, okRefill) = toggleAtlasCompareSelection(afterRemove, "base:d")
+        assertTrue(okRefill)
+        assertEquals(listOf("family:a", "pack:c", "base:d"), reFilled)
+    }
+
+    @Test
+    fun parserRejectsTamperedApprovalOrRedirectSources() {
+        val validObj = JSONObject()
+            .put("key", "family:ok")
+            .put("name", "نمونه مجاز")
+            .put("group", "medicine")
+            .put("sourceCategory", "medicine")
+            .put("classNameFa", "گروه دارویی")
+            .put("indicationSummaryFa", "کاربرد")
+            .put("ageGroupFa", "نامشخص")
+            .put("administrationFa", "نحوه مصرف")
+            .put("doseReferenceFa", "نامشخص")
+            .put("interactionsFa", "تداخل")
+            .put("warningsFa", "هشدار")
+            .put("storageFa", "نگهداری")
+            .put("clinicalApproved", false)
+            .put("labelVerified", false)
+            .put("photoApproved", false)
+            .put("doseCalculationEligible", false)
+            .put("irc", JSONObject.NULL)
+            .put("excipientNoteFa", "بررسی قند و آلرژن")
+            .put("timingNoteFa", "همراه غذا")
+            .put("redFlagsFa", "کهیر یا تنگی نفس")
+            .put("afterOpeningNoteFa", "ثبت تاریخ بازشدن")
+            .put("genericOrActiveDisplayFa", "ویتامین D3")
+            .put("reportedPackDisplayFa", "۳۰ میلی‌لیتر (mL)")
+            .put("reportedStrengthDisplayFa", "۴۰۰ واحد بین‌المللی (IU) / ۱ میلی‌لیتر (mL)")
+            .put("labelScriptPriority", "persian_primary")
+            .put("labelScriptNoteFa", "برچسب فارسی ثبت‌شده")
+            .put(
+                "nutrientFacts",
+                JSONArray().put(
+                    JSONObject()
+                        .put("ingredientFa", "ویتامین D3")
+                        .put("amountText", "400 IU")
+                        .put("amountDisplayFa", "۴۰۰ واحد بین‌المللی (IU)")
+                        .put("servingUnit", "هر 1 mL")
+                        .put("servingUnitDisplayFa", "هر ۱ میلی‌لیتر (1 mL)")
+                        .put("status", "verified_reference")
+                )
+            )
+            .put("sources", JSONArray().put("https://www.darooyab.ir").put("https://vertexaisearch.cloud.google.com/bad").put("http://insecure.example"))
+        val badApproved = JSONObject(validObj.toString()).put("key", "family:bad1").put("clinicalApproved", true)
+        val badDose = JSONObject(validObj.toString()).put("key", "family:bad2").put("doseCalculationEligible", true)
+        val badIrc = JSONObject(validObj.toString()).put("key", "family:bad3").put("irc", "123456")
+
+        val payload = JSONObject()
+            .put("schemaVersion", 1)
+            .put("profileModel", "darooyab_darukade_reference_v1")
+            .put("clinicalApprovalGranted", false)
+            .put("labelVerificationGranted", false)
+            .put("profiles", JSONArray().put(validObj).put(badApproved).put(badDose).put(badIrc))
+
+        val parsed = parseCatalogReferenceProfiles(payload.toString())
+        assertEquals(setOf("family:ok"), parsed.keys)
+        val okProfile = parsed.getValue("family:ok")
+        assertEquals(listOf("https://www.darooyab.ir"), okProfile.sources)
+        assertEquals("بررسی قند و آلرژن", okProfile.excipientNoteFa)
+        assertEquals("همراه غذا", okProfile.timingNoteFa)
+        assertEquals("کهیر یا تنگی نفس", okProfile.redFlagsFa)
+        assertEquals("ثبت تاریخ بازشدن", okProfile.afterOpeningNoteFa)
+        assertTrue(okProfile.isPersianPrimaryLabel)
+        assertEquals("۳۰ میلی‌لیتر (mL)", okProfile.reportedPackDisplayFa)
+        assertEquals(1, okProfile.nutrientFacts.size)
+        assertEquals("400 IU", okProfile.nutrientFacts.first().amountText)
+        assertEquals("۴۰۰ واحد بین‌المللی (IU)", okProfile.nutrientFacts.first().displayAmount)
+        assertEquals("هر ۱ میلی‌لیتر (1 mL)", okProfile.nutrientFacts.first().displayServing)
+        assertTrue(okProfile.nutrientFacts.first().isVerifiedReference)
+
+        // Root-level approval flag must reject the entire payload
+        payload.put("clinicalApprovalGranted", true)
+        assertTrue(parseCatalogReferenceProfiles(payload.toString()).isEmpty())
+    }
+}

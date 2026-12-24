@@ -151,7 +151,7 @@ try {
       await textGuideDesk.getByRole('button', { name: 'راهنمای نوشتاری داروها و سرفه', exact: true }).click();
       assert.equal(await guideSearch.inputValue(), '', 'Changing guide resets the previous search');
       assert.equal(await textGuideDesk.getByTestId('unified-detail-base:biogaia-drops').count(), 0);
-      assert.match(await textGuideDesk.getByTestId('text-guide-scope-note').textContent(), /۶۳ گروه/);
+      assert.match(await textGuideDesk.getByTestId('text-guide-scope-note').textContent(), /۶۱ گروه/);
       await textGuideDesk.getByRole('button', { name: 'بازگشت به بانک کامل', exact: true }).click();
       assert.equal(await otherGuide.getAttribute('aria-pressed'), 'false');
       assert.equal(await textGuideDesk.getByTestId('medicine-formulation-review').count(), 1);
@@ -262,6 +262,26 @@ try {
           assert.match(expected,/^[a-f0-9]{64}$/,'Missing evidence hash for '+path);
           assert.equal(createHash('sha256').update(await readFile(path)).digest('hex'),expected,'Evidence checksum mismatch '+path);
         };
+        if(folder==='20261220-retired-unlisted-babyfirst'){
+          // Retired public bytes have a dedicated provenance audit.
+          const audit=JSON.parse(await readFile('docs/review/catalog-photo-discovery/20261220-unlisted-babyfirst-image-provenance-audit.json','utf8'));
+          assert.equal(audit.actionTaken,'MOVED_TO_RETIRED_PUBLIC_ARCHIVE');
+          assert.ok(audit.archivedPath.startsWith(folderPath+'/'));
+          assert.deepEqual((await readdir(folderPath)).sort(),['manifest.json',audit.archivedPath.slice(folderPath.length+1)].sort());
+          const manifest=JSON.parse(await readFile(folderPath+'/manifest.json','utf8'));
+          assert.equal(manifest.mode,'retired_unlisted_archive_only');
+          assert.equal(manifest.entries.length,1);
+          const retired=manifest.entries[0];
+          assert.equal(retired.productKey,null);
+          assert.equal(retired.file,audit.archivedPath.slice(folderPath.length+1));
+          assert.equal(retired.sha256,audit.sha256);
+          for(const flag of ['photoApproved','clinicalApproved','labelVerified','runtimeImported']) assert.equal(retired[flag],false);
+          const bytes=await readFile(audit.archivedPath);
+          assert.equal(bytes.length,audit.byteLength);
+          assert.equal(audit.sha256,audit.matchedArchiveCopy.sha256);
+          await verifyBytes(audit.archivedPath,audit.sha256);
+          continue;
+        }
         // These directories have dedicated provenance records, not legacy viewer manifests.
         // Verify their source bytes without treating them as archived viewer entries.
         if(folder==='20261221-three-source-candidates'){

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "scope": "package_identification_only",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "entries": [
+    {
+      "key": "pack:owner-ortelag-advanced-30",
+      "name": "ارتلاگ ادونسد (Ortelag Advanced) — قطره چشمی، 0.2%، 30 ویال 0.5 mL",
+      "company": "دانا",
+      "identity": {
+        "active": "سدیم هیالورونات",
+        "form": "قطره چشمی تک‌دوز",
+        "strength": "0.2%",
+        "pack": "30 × 0.5 mL"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-owner-shelf/IMG_6700.jpeg",
+      "sourceSha256": "2e2f6b00e61794e55603de0a2bd5a2cfc5b5d173113c7d81826614d92633eede",
+      "sha256": "75f8e67b5cd64cf84c16631580690a70dfa3ecca8690216b20b6f0146f907e5b",
+      "path": "/assets/images/regional-pack-references/75f8e67b5cd64cf84c16631580690a70dfa3ecca8690216b20b6f0146f907e5b.webp",
+      "referenceUrl": "https://mosbatesabz.com/product/dana-ortelag-advanced-30-sterile-eye-drops/",
+      "origin": "owner_supplied_image",
+      "normalization": "white_canvas_1600_lossless_webp_82pct",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر ارسالی برای شناسایی ظاهری بسته است؛ متن برچسب و تأیید بالینی مستقل بررسی نشده است."
+    },
+    {
+      "key": "pack:owner-ortelag-60",
+      "name": "ارتلاگ (Ortelag) — قطره چشمی، 0.32%، 60 ویال 0.5 mL",
+      "company": "دانا",
+      "identity": {
+        "active": "هیپروملوز",
+        "form": "قطره چشمی تک‌دوز",
+        "strength": "0.32%",
+        "pack": "60 × 0.5 mL"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-owner-shelf/IMG_6701.webp",
+      "sourceSha256": "49fe72665f10be539246b617573ddf8fbc3a8bf5c9c719687bb0284468d5ae4a",
+      "sha256": "3c23f364fc6587f024fe58eb77e7a734df27c0a5eb4e3adbe43c527b2121b29b",
+      "path": "/assets/images/regional-pack-references/3c23f364fc6587f024fe58eb77e7a734df27c0a5eb4e3adbe43c527b2121b29b.webp",
+      "referenceUrl": null,
+      "origin": "owner_supplied_image",
+      "normalization": "white_canvas_1600_lossless_webp_82pct",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر ارسالی برای شناسایی ظاهری بسته است؛ متن برچسب و تأیید بالینی مستقل بررسی نشده است."
+    },
+    {
+      "key": "pack:owner-sinalone-advanced-30",
+      "name": "سینالون ادونسد (Sinalone Advanced) — قطره چشمی، 0.2%، 30 ویال 0.5 mL",
+      "company": "سینا دارو",
+      "identity": {
+        "active": "سدیم هیالورونات",
+        "form": "قطره چشمی تک‌دوز",
+        "strength": "0.2%",
+        "pack": "30 × 0.5 mL"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-owner-shelf/IMG_6702.jpeg",
+      "sourceSha256": "87defa444e9cc0d61a2b312e0033efbd87eef2c3a8249985f1d3b0b6d267d5c5",
+      "sha256": "1bf59e0e2d5e8d4465619fdccc33f39afb1e797eed36b416e1ed07ed956f160d",
+      "path": "/assets/images/regional-pack-references/1bf59e0e2d5e8d4465619fdccc33f39afb1e797eed36b416e1ed07ed956f160d.webp",
+      "referenceUrl": "https://pillix.ir/medicine/med-zqcx",
+      "origin": "owner_supplied_image",
+      "normalization": "white_canvas_1600_lossless_webp_82pct",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر ارسالی کم‌وضوح است؛ مشخصات بسته با فهرست مرجع مقایسه شده و متن برچسب مستقلاً تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-sinalone-50",
+      "name": "سینالون (Sinalone) — قطره چشمی، 0.3%، 50 ویال 0.5 mL",
+      "company": "سینا دارو",
+      "identity": {
+        "active": "هیپروملوز",
+        "form": "قطره چشمی تک‌دوز",
+        "strength": "0.3%",
+        "pack": "50 × 0.5 mL"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-owner-shelf/IMG_6703.webp",
+      "sourceSha256": "a0aea2c8c1a433dbb55e80f32e00303da789983557f9f03e483c7c53f753f272",
+      "sha256": "626035aa7fa43e267c868df2b6bcf657ebf49e4dbb6d0164757fa55b098d960b",
+      "path": "/assets/images/regional-pack-references/626035aa7fa43e267c868df2b6bcf657ebf49e4dbb6d0164757fa55b098d960b.webp",
+      "referenceUrl": "https://pillix.ir/medicine/med-pbop",
+      "origin": "owner_supplied_image",
+      "normalization": "white_canvas_1600_lossless_webp_82pct",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "تصویر ارسالی برای شناسایی ظاهری بسته است؛ متن برچسب و تأیید بالینی مستقل بررسی نشده است."
+    }
+  ]
+}
