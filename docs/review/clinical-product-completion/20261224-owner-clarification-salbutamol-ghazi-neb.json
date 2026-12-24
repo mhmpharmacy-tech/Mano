@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:salbutamol-ghazi-neb",
+  "market": "Iran",
+  "variant": "Ghazi salbutamol nebulizer solution 2.5 mg in 2.5 mL unit vial",
+  "field": "afterOpeningHandling",
+  "ownerReportedLeafletReading": {
+    "singleUse": true,
+    "discardOpenedRemainder": true
+  },
+  "basis": "Owner confirmed reading exact product leaflet. No transfer to other presentations, foil pouch expiry, dosing, or full-release approval.",
+  "eligibleForPublicRelease": false
+}
