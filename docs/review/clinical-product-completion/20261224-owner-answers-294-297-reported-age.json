@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 294,
+      "key": "family:metoclopramide-amin-15",
+      "ownerReportedAgeText": "بالای یک سال",
+      "evidenceType": "owner statement; exact leaflet text not seen",
+      "pediatricUseApproved": false,
+      "doseActivation": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 295,
+      "key": "family:metoclopramide-behsa-15",
+      "ownerReportedAgeText": "بالای یک سال",
+      "evidenceType": "owner statement; exact leaflet text not seen",
+      "pediatricUseApproved": false,
+      "doseActivation": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 296,
+      "key": "family:metoclopramide-daroupakhsh-15",
+      "ownerReportedAgeText": "بالای یک سال",
+      "evidenceType": "owner statement; exact leaflet text not seen",
+      "pediatricUseApproved": false,
+      "doseActivation": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 297,
+      "key": "family:metoclopramide-hakim-15",
+      "ownerReportedAgeText": "بالای یک سال",
+      "evidenceType": "owner statement; exact leaflet text not seen",
+      "pediatricUseApproved": false,
+      "doseActivation": false,
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "clinicalSafetySource": "https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines",
+  "note": "Reported age floor is not pediatric indication, route authorization, or dose."
+}
