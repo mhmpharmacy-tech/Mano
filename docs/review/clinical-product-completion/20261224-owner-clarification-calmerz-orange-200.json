@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "pack:simorgh-calmerz-orange-syrup-200",
+  "market": "Iran",
+  "variant": "Simorgh Calmerz orange syrup 200 mL",
+  "field": "afterOpeningStorage",
+  "ownerReportedPackagingReading": {
+    "belowCelsius": 30,
+    "explicitlyAfterOpening": true,
+    "durationDays": null
+  },
+  "basis": "Owner confirmed below 30 C explicitly after opening. Maker separately lists below 30 C as general storage. Secondary 30-day refrigerated claim was not adopted. Current label photo and numeric in-use duration not independently verified.",
+  "eligibleForPublicRelease": false
+}
