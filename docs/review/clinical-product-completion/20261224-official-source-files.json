@@ -257,7 +257,8 @@
   "manufacturerStoragePolicy": {
     "scope": "قطره و شربت همان فرآورده ایرانی",
     "accept": "کاتالوگ/صفحه رسمی سازنده برای داده صریحِ بسته، قوت و نسخه منطبق، شاهد رسمی محسوب می‌شود؛ نوع مدرک در پرونده ثبت می‌شود.",
-    "conflicts": "اطلاعات بین غلظت، حجم، فرمول، نسخه بازار یا راه مصرف منتقل نشود. ابهام و تأیید بالینی مستقل بماند."
+    "conflicts": "اطلاعات بین غلظت، حجم، فرمول، نسخه بازار یا راه مصرف منتقل نشود. ابهام و تأیید بالینی مستقل بماند.",
+    "crossVolume": "در صورت تطبیق سازنده، ماده مؤثره، غلظت و شکل دارویی، شرایط عمومی نگهداری حجم دیگر با عنوان مرجع خانواده ثبت می‌شود. مهلت پس از بازشدن، مقدار آب و ابزار مخصوص بسته از حجم دیگر منتقل نمی‌شود؛ وجود تعارض مانع تعمیم است."
   },
   "officialStorageFieldVerifications": [
     {
@@ -421,6 +422,35 @@
       "storageEvidenceStatus": "official_manufacturer_exact_variant_partial",
       "notes": "مهلت پس از بازکردن در صفحه ذکر نشده؛ با استئوکینون یا بسته دیگر ادغام نشود. رکورد سابقه‌دار است و به شمار موارد تکمیل‌شدهٔ صف افزوده نشد.",
       "releaseApproved": false
+    },
+    {
+      "key": "family:domperidone-ofogh-200",
+      "variant": "سوسپانسیون خوراکی دومپریدون افق ۱ mg/mL، بطری ۲۰۰ mL",
+      "manufacturer": "https://ofoghdarou.com/medical/allergy/domperion/",
+      "additionalSources": [
+        "https://ofoghdarou.com/_m/545649690fe2fdb3.pdf",
+        "https://pillix.ir/medicine/med-2tvv"
+      ],
+      "storage": {
+        "generalStorageFamilyReference": "زیر ۳۰ °C، دور از نور و رطوبت، در بسته اصلی؛ منبع: بروشور حجم ۱۲۰ mL از همان سازنده، ماده، قوت و شکل.",
+        "inUse": null
+      },
+      "storageEvidenceStatus": "same_manufacturer_active_strength_form_family_reference_not_exact_200",
+      "notes": "برچسب دقیق ۲۰۰، مهلت پس از بازشدن و تأیید بالینی باز. یک ماه و پیمانه ۱۲۰ mL منتقل نشده. منبع ۲۰۰ mL: آینه ثبت ایران؛ این ردیف تأیید روی بطری ۲۰۰ نیست.",
+      "releaseApproved": false
     }
-  ]
+  ],
+  "latestSevenTrackReview": {
+    "path": "20261224-seven-track-storage-and-label-review.json",
+    "commit": "0fb71b5919982ac685817ff1e67bb67477432984",
+    "counts": {
+      "medicine": 1,
+      "supplements": 2,
+      "colic_ors": 3,
+      "skin": 3,
+      "nutrition": 2,
+      "respiratory": 1,
+      "dental_devices": 2
+    }
+  }
 }
