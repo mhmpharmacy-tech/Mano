@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:fefolipo-chocolate-14",
+  "market": "Iran",
+  "variant": "Fefolipo Chocolate 14 mg/mL; not the 7 mg presentation",
+  "field": "afterOpeningStorage",
+  "ownerReported": {
+    "durationMonths": 1,
+    "refrigerate": true
+  },
+  "basis": "Owner confirmed duration and refrigerator condition apply to Fefolipo 14 chocolate. Exact printed revision and numeric refrigerator range not supplied. Do not extrapolate or consider release approved.",
+  "eligibleForPublicRelease": false
+}
