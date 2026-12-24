@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:gripe-mixture-nurse-harveyse",
+  "market": "Iran",
+  "variant": "Nurse Harvey's Gripe Mixture 145 mL, not Colex",
+  "field": "compositionConcentration",
+  "ownerReportedCartonReading": {
+    "ingredient": "sodium bicarbonate",
+    "amountMg": 50,
+    "basisMl": 5
+  },
+  "basis": "Owner confirmed reading on Iranian carton; exact label photo and revision not independently verified. Conflicting secondary per-mL transcription not adopted. Not a dose or product-level approval.",
+  "eligibleForPublicRelease": false
+}
