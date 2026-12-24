@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "ordinal": 31,
+      "key": "family:dimetimax-shahrdaru",
+      "resolution": "closed_for_public_copy_without_unverified_recommendation",
+      "familyContent": "no dose or recommendation at or below 2 years; refer",
+      "noBlanketRecommendationAboveTwo": true,
+      "pediatricDoseActive": false,
+      "newPublicReleaseAuthorizedForClinicalSection": false
+    },
+    {
+      "ordinal": 32,
+      "key": "family:dimetin-toliddaru",
+      "resolution": "closed_for_public_copy_without_unverified_recommendation",
+      "familyContent": "no dose or recommendation at or below 2 years; refer",
+      "noBlanketRecommendationAboveTwo": true,
+      "pediatricDoseActive": false,
+      "newPublicReleaseAuthorizedForClinicalSection": false
+    },
+    {
+      "ordinal": 33,
+      "keys": [
+        "family:domperidone-nona-100",
+        "family:domperidone-sinapishgam-120"
+      ],
+      "variantNotes": [
+        "Nona review concerns separate Motilena 120 mL, not legacy 100 mL"
+      ],
+      "resolution": "closed_without_public_pediatric_recommendation",
+      "ownerReportedLeafletAgeText": "بالای ۱۲ سال",
+      "noWeightOrIndicationExtrapolation": true,
+      "pediatricDoseActive": false,
+      "newPublicReleaseAuthorizedForClinicalSection": false
+    },
+    {
+      "ordinal": 34,
+      "keys": [
+        "family:metoclopramide-amin-15",
+        "family:metoclopramide-behsa-15",
+        "family:metoclopramide-daroupakhsh-15",
+        "family:metoclopramide-hakim-15"
+      ],
+      "resolution": "closed_without_public_pediatric_recommendation",
+      "ownerReportedLeafletAgeText": "بالای یک سال",
+      "restrictedPediatricClinicalUseNotEstablishedForTheseDrops": true,
+      "pediatricDoseActive": false,
+      "newPublicReleaseAuthorizedForClinicalSection": false
+    }
+  ],
+  "note": "Owner directs closure after prior agreement to omit unverified public medication recommendations. Not approval of a pediatric indication, dose, guideline, or public clinical record. Medscape is preferred for this owner-facing clinical review; product label remains separately scoped."
+}
