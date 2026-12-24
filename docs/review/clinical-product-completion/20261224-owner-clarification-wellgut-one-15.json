@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:zist-wellgut-one-15",
+  "market": "Iran",
+  "variant": "Zist Takhmir Wellgut One drops 15 mL, not D3",
+  "field": "afterOpeningStorage",
+  "ownerReportedLeafletReading": {
+    "durationDays": 30,
+    "refrigerate": true
+  },
+  "basis": "Owner confirmed reading on leaflet; original, exact temperature range and revision not independently verified. Do not copy to other variants.",
+  "eligibleForPublicRelease": false
+}
