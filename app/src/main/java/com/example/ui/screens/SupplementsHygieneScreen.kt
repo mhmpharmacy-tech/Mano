@@ -837,6 +837,26 @@ fun SupplementsHygieneScreen(
         }
       }
 
+      // Stable third list item, shared by supplements and hygiene variant compare actions.
+      item(key = "unified_comparison_hub") {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+          Text(
+            text = "گام ۳ از ۳ · مرکز یکپارچه مقایسه محصولات",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
+          )
+          UnifiedComparisonHub(
+            childAgeMonths = effectiveChildAgeMonths,
+            childAliasFa = childDisplayName,
+            onNavigateAskPharmacist = onNavigateAskPharmacist,
+            preferredCategoryId = compareCategoryId,
+            preferredLeftVariantId = compareLeftVariantId,
+            showHygieneByDefault = activeTab == CareGuideTab.HYGIENE,
+          )
+        }
+      }
+
       if (activeTab == CareGuideTab.FOOD_SUPPLEMENTS) {
         item(key = "tab_food_supplements_hub") {
           FoodSupplementsHubSection(
@@ -1172,26 +1192,6 @@ fun SupplementsHygieneScreen(
         )
       }
 
-      // 5C. Step 3: Unified Tabbed Comparison Hub (Iranian Brands, Iron/D3 & Scientific Antipyretics)
-      item(key = "unified_comparison_hub") {
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-          Text(
-            text = "گام ۳ از ۳ · مرکز یکپارچه مقایسه محصولات",
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary,
-          )
-          UnifiedComparisonHub(
-            childAgeMonths = effectiveChildAgeMonths,
-            childAliasFa = childDisplayName,
-            onNavigateAskPharmacist = onNavigateAskPharmacist,
-            preferredCategoryId = compareCategoryId,
-            preferredLeftVariantId = compareLeftVariantId,
-            showHygieneByDefault = activeTab == CareGuideTab.HYGIENE,
-          )
-        }
-      }
-
       item(key = "verified_formula_guide") {
         VerifiedInfantFormulaGuideCard(
           childAgeMonths = effectiveChildAgeMonths,
@@ -1345,13 +1345,9 @@ fun SupplementsHygieneScreen(
               compareCategoryId = cmpCat.id
               compareLeftVariantId = variant.id
               selectedGuide = null
-              val targetIndex =
-                listState.layoutInfo.visibleItemsInfo
-                  .firstOrNull { it.key == "iranian_brand_comparator" }
-                  ?.index
-                  ?: 6
               coroutineScope.launch {
-                listState.animateScrollToItem(index = targetIndex)
+                // Header and category tabs are always the two items above this hub.
+                listState.animateScrollToItem(index = 2)
               }
             }
           },
