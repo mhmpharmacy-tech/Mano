@@ -411,11 +411,16 @@ class ManoSupplementsHygieneAndNoLabTest {
     composeTestRule.onNodeWithTag("variant_compare_btn_hyg_irox_diaper").performScrollTo().performClick()
     composeTestRule.waitForIdle()
 
-    // Brand comparator is displayed and shows pure elemental per-mL comparison + switches categories & brands
+    // Finding the always-present hub must not depend on a drawer animation.
+    // The variant Compare action itself must dismiss the sheet and open Brands.
+    composeTestRule.onNodeWithTag("variant_compare_btn_hyg_irox_diaper").assertDoesNotExist()
     composeTestRule.onNodeWithTag("supplements_hygiene_list")
-      .performScrollToNode(hasTestTag("iranian_brand_comparator_card"))
-    composeTestRule.onNodeWithTag("iranian_brand_comparator_card").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("compare_ingredients_table").assertIsDisplayed()
+      .performScrollToNode(hasTestTag("unified_comparison_hub"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("iranian_brand_comparator_card", useUnmergedTree = true).assertExists()
+    composeTestRule.onNodeWithTag("compare_panel_left_hyg_irox_diaper", useUnmergedTree = true)
+      .performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("compare_ingredients_table").performScrollTo().assertIsDisplayed()
     composeTestRule.onNodeWithTag("compare_cat_cmp_iron").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("compare_left_var_iron_sideral").performClick()

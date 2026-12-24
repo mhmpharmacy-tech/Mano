@@ -27,8 +27,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.BabyChangingStation
@@ -61,6 +59,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -647,7 +646,11 @@ fun SupplementsHygieneScreen(
   var compareCategoryId by rememberSaveable { mutableStateOf<String?>(null) }
   var compareLeftVariantId by rememberSaveable { mutableStateOf<String?>(null) }
   val listState = rememberLazyListState()
-  val coroutineScope = rememberCoroutineScope()
+  var compareRequestId by rememberSaveable { mutableIntStateOf(0) }
+  LaunchedEffect(compareRequestId) {
+    // Run after composition closes the sheet and applies the selection.
+    if (compareRequestId != 0) listState.scrollToItem(index = 2)
+  }
 
   val effectiveChildAgeMonths = remember(childProfile, childBirthDateEpochMs) {
     LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(childProfile, childBirthDateEpochMs)
@@ -852,6 +855,7 @@ fun SupplementsHygieneScreen(
             onNavigateAskPharmacist = onNavigateAskPharmacist,
             preferredCategoryId = compareCategoryId,
             preferredLeftVariantId = compareLeftVariantId,
+            compareRequestId = compareRequestId,
             showHygieneByDefault = activeTab == CareGuideTab.HYGIENE,
           )
         }
@@ -1345,10 +1349,7 @@ fun SupplementsHygieneScreen(
               compareCategoryId = cmpCat.id
               compareLeftVariantId = variant.id
               selectedGuide = null
-              coroutineScope.launch {
-                // Header and category tabs are always the two items above this hub.
-                listState.animateScrollToItem(index = 2)
-              }
+              compareRequestId += 1
             }
           },
         )
