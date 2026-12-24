@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "pack:hihealth-orix-ors-orange-12",
+  "market": "Iran",
+  "variant": "HiHealth Orix ORS orange 12 sachets, local package",
+  "field": "waterForReconstitution",
+  "ownerReportedSachetReading": {
+    "fullSachets": 1,
+    "waterMl": 100
+  },
+  "basis": "Owner confirmed this is water volume for one full sachet as printed, not a serving volume. Verify exact sachet photo, edition and solute contents before any public directions; do not transfer to other ORS. Prepared-solution handling still distinct.",
+  "eligibleForPublicRelease": false
+}
