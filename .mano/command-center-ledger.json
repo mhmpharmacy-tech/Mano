@@ -2562,6 +2562,17 @@
         "https://manokid.com/#/supplements-hygiene"
       ],
       "note": "Actual Web Atopix article displayed the archived photo at 1600 square and retained the archive disclaimer and existing notes. Missing-image badge no longer shown. Eight main workflows succeeded."
+    },
+    {
+      "id": "20261224-ipranasal-pr1078-merged-8a2e90e",
+      "type": "merge",
+      "observed_main": "8a2e90eaade8a767f73aa889ecc27f0787b60cea",
+      "status": "merged-not-production-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1078",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1079"
+      ],
+      "note": "All 14 exact-head workflows passed including Android; Ipranasal merged and main confirmed. Phitokid retargeted and nonforce synchronized at 88d062f with 13 scoped paths, awaiting main-target workflows."
     }
   ]
 }
