@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "pack:babyland-cleansing-water-200",
+  "market": "Iran",
+  "variant": "Babyland baby cleansing water 200 mL",
+  "field": "generalHandlingAndUnknownPAO",
+  "source": "https://www.fda.gov/cosmetics/cosmetics-labeling/shelf-life-and-expiration-dating-cosmetics",
+  "generalGuidance": {
+    "keepContainerClean": true,
+    "avoidHeatExposure": true,
+    "followActualLabel": true
+  },
+  "productSpecific": {
+    "periodAfterOpeningMonths": null
+  },
+  "basis": "Owner requests general guidance. Do not equate cosmetic safety guidance with Iranian manufacturer instructions, actual period after opening, eligibility for eye use, age, or full-release approval.",
+  "eligibleForPublicRelease": false
+}
