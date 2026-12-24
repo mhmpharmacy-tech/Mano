@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 245,
+      "key": "family:dimetimax-shahrdaru",
+      "ownerReportedLabelReading": {
+        "packVolumeMl": 30,
+        "afterOpeningDuration": "one month",
+        "inUseStorage": "refrigerated"
+      },
+      "eligibleForPublicRelease": false,
+      "note": "No refrigeration range inferred; no cross-application to Dimetin."
+    }
+  ]
+}
