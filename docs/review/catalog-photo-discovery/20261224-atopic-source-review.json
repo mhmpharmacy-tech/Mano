@@ -1,0 +1,89 @@
+{
+  "scope": "review-only",
+  "clinicalApprovalGranted": false,
+  "productionDisplayAllowed": false,
+  "duplicateCheck": "pending",
+  "items": [
+    {
+      "name": "Irox Atopix",
+      "form": "cream",
+      "size": 75,
+      "unit": "g",
+      "source": "https://iroxcare.com/product/کرم-آتوپیکس-اوسرین-3-درصد-اوره-ایروکس/",
+      "sourceStatus": "product listing located",
+      "minimumAgeMonths": null,
+      "imageStatus": "pending",
+      "ureaPercent": 3
+    },
+    {
+      "name": "Elvina Emollient",
+      "form": "cream",
+      "size": 100,
+      "unit": "ml",
+      "source": "https://mosbatesabz.com/product/elvina-emollient-cream/",
+      "sourceStatus": "product listing located",
+      "minimumAgeMonths": null,
+      "imageStatus": "pending"
+    },
+    {
+      "name": "Elvina Emollient",
+      "form": "balm",
+      "size": 30,
+      "unit": "ml",
+      "source": "https://mosbatesabz.com/product/elvina-emollient-balm/",
+      "sourceStatus": "product listing located",
+      "minimumAgeMonths": null,
+      "imageStatus": "pending"
+    },
+    {
+      "name": "Matilda Baby Atopic Emollient",
+      "form": "cream",
+      "size": 200,
+      "unit": "ml",
+      "source": "https://mosbatesabz.com/product/matilda-baby-atopic-emollient-cream/",
+      "sourceStatus": "product listing located",
+      "minimumAgeMonths": null,
+      "imageStatus": "pending"
+    },
+    {
+      "name": "Matilda Baby Atopic Emollient",
+      "form": "cream",
+      "size": 50,
+      "unit": "ml",
+      "source": null,
+      "sourceStatus": "pending",
+      "minimumAgeMonths": null,
+      "imageStatus": "pending"
+    },
+    {
+      "name": "Dermagor Atopicalm",
+      "form": "cream",
+      "size": 40,
+      "unit": "ml",
+      "source": null,
+      "sourceStatus": "pending",
+      "minimumAgeMonths": null,
+      "imageStatus": "pending"
+    },
+    {
+      "name": "Elvina Atopic",
+      "form": "cleansing cream gel",
+      "size": 200,
+      "unit": "ml",
+      "source": null,
+      "sourceStatus": "pending",
+      "minimumAgeMonths": null,
+      "imageStatus": "pending"
+    },
+    {
+      "name": "Matilda Baby Atopic",
+      "form": "cleansing cream",
+      "size": 200,
+      "unit": "ml",
+      "source": null,
+      "sourceStatus": "pending",
+      "minimumAgeMonths": null,
+      "imageStatus": "pending"
+    }
+  ]
+}
