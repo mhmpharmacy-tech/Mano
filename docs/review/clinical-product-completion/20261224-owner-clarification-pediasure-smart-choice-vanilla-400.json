@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:pediasure-smart-choice-vanilla",
+  "market": "Iran",
+  "variant": "PediaSure Smart Choice vanilla powder 400 g",
+  "field": "afterOpeningDuration",
+  "ownerReported": {
+    "durationMonths": 1,
+    "scope": "dry powder in opened can only"
+  },
+  "basis": "Owner confirmed one month for the dry powder in the named can, not prepared liquid. Actual carton, storage temperature and revision not independently verified.",
+  "eligibleForPublicRelease": false
+}
