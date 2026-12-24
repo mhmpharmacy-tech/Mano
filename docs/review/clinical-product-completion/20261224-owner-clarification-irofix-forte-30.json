@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:irofix-forte-30",
+  "market": "Iran",
+  "variant": "Irofix Forte 30 mL 15 mg iron/mL; not regular Irofix",
+  "field": "afterOpeningStorage",
+  "ownerReported": {
+    "durationMonths": 1,
+    "refrigerate": true
+  },
+  "basis": "Owner confirmed duration and refrigerator condition apply to Irofix Forte 30 mL. Current print revision and numeric refrigeration range not supplied. No extrapolation or release approval.",
+  "eligibleForPublicRelease": false
+}
