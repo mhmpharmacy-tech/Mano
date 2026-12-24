@@ -235,7 +235,7 @@
     },
     {
       "productKey": "family:bsk-kid3-fort-15",
-      "name": "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر؛ غلظت بر حسب میلی‌لیتر نیازمند رفع تعارض",
+      "name": "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر",
       "category": "supplement",
       "path": "/assets/images/family-representatives/b69e44266227da0dbc6971494ae8b74b8f867c094c458375ee91d5bf99453d6d.webp",
       "sha256": "b69e44266227da0dbc6971494ae8b74b8f867c094c458375ee91d5bf99453d6d",
@@ -246,7 +246,7 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "ownerVisualApproved": true,
-      "limitation": "هشدار: تعارض ده‌برابری ۱۲۰۰ و ۱۲۰۰۰ واحد در میلی‌لیتر حل نشده است. این تصویر صرفاً برای شناخت بسته در گالری مستقل است؛ برای تعیین غلظت، تعداد قطره، مصرف یا جایگزینی استفاده نشود."
+      "limitation": "تصویر نماینده فقط برای شناخت ظاهر بسته است؛ اطلاعات غلظت از جعبهٔ تأییدشده ثبت شده، نه از این عکس. برای تعیین دوز یا تعداد قطره از عکس استفاده نشود."
     },
     {
       "productKey": "family:thymex-irandarouk",
