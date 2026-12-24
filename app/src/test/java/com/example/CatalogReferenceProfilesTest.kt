@@ -2,7 +2,9 @@ package com.example
 
 import android.app.Application
 import com.example.ui.components.ATLAS_AFTER_OPENING_UNVERIFIED_FA
+import com.example.ui.components.ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA
 import com.example.ui.components.AtlasInfoDomain
+import com.example.ui.components.atlasTimingDisplayNoteFa
 import com.example.ui.components.atlasAfterOpeningDisplayNoteFa
 import com.example.ui.components.MAX_ATLAS_COMPARE_ITEMS
 import com.example.ui.components.parseCatalogReferenceProfiles
@@ -401,6 +403,19 @@ class CatalogReferenceProfilesTest {
         val exactFixture = "برچسب همین بسته: مدت پس از بازشدن برابر با مقدار درج‌شده روی جعبه است."
         assertEquals(exactFixture, atlasAfterOpeningDisplayNoteFa(exactFixture))
         assertNull(atlasAfterOpeningDisplayNoteFa(null))
+    }
+
+    @Test
+    fun onlyKnownBatchFFormulaTimingDefaultIsNeutralizedInDisplay() {
+        val profiles = parseCatalogReferenceProfiles(readText("src/data/clinical-rules/catalog-reference-profiles.json"))
+        val notes = profiles.values.mapNotNull { it.timingNoteFa }
+        val display = notes.map(::atlasTimingDisplayNoteFa)
+        assertEquals(711, notes.size)
+        assertEquals(28, display.count { it == ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA })
+        assertEquals(683, notes.zip(display).count { (raw, rendered) -> raw == rendered })
+        val exactFixture = "اطلاعات آماده‌سازی از برچسب همین بسته."
+        assertEquals(exactFixture, atlasTimingDisplayNoteFa(exactFixture))
+        assertNull(atlasTimingDisplayNoteFa(null))
     }
 
     @Test

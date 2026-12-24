@@ -4,7 +4,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfileSections.tsx';
 import { readFileSync } from 'node:fs';
-import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa } from './catalogReferenceProfiles.ts';
+import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa } from './catalogReferenceProfiles.ts';
 
 test('Atlas quarantines exactly 246 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
@@ -25,4 +25,20 @@ test('family Atlas product detail shows an exact-package notice instead of the B
   assert.match(html, /مدت و شرایط نگهداری پس از بازشدن یا آماده‌سازی برای همین بسته تأیید نشده است/);
   assert.doesNotMatch(html, /۳ تا ۴ هفته|نه یخچال/);
   assert.match(html, /ماندگاری و نکات پس از بازشدن/);
+});
+
+test('Atlas neutralizes only the 28 exact Batch F formula preparation timing templates', () => {
+  const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
+    profiles: Array<{ timingNoteFa?: string }>;
+  };
+  const rendered = profiles.map(row => atlasTimingDisplayNoteFa(row.timingNoteFa ?? null));
+  assert.equal(rendered.filter(value => value === ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA).length, 28);
+  assert.equal(rendered.filter((value, i) => value !== null && value === profiles[i].timingNoteFa).length, 683);
+  assert.equal(rendered.filter(value => value === null).length, 21);
+
+  const exactPackage = 'اطلاعات آماده‌سازی از برچسب همین بسته.';
+  assert.equal(atlasTimingDisplayNoteFa(exactPackage), exactPackage);
+  const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey: 'base:aptamil-1' }));
+  assert.match(html, /روش آماده‌سازی این بسته هنوز تأیید نشده است/);
+  assert.doesNotMatch(html, /آب جوشیده ولرم|پس از یک ساعت/);
 });

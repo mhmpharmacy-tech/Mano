@@ -217,3 +217,11 @@ export function atlasAfterOpeningDisplayNoteFa(note: string | null): string | nu
     ? ATLAS_AFTER_OPENING_UNVERIFIED_FA
     : note;
 }
+
+const BATCH_F_FORMULA_TIMING_TEMPLATE = "پیمانه را کاملاً هم‌سطح بردارید و ابتدا آب جوشیده ولرم و سپس پودر را اضافه کنید. هر وعده تازه آماده شود و باقی‌مانده شیر پس از یک ساعت دور ریخته شود.";
+
+export const ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA = "روش آماده‌سازی این بسته هنوز تأیید نشده است. نسبت آب به پودر، دمای آب و مهلت مصرف را از راهنمای همین بسته بررسی کنید.";
+
+export function atlasTimingDisplayNoteFa(note: string | null): string | null {
+  return note === BATCH_F_FORMULA_TIMING_TEMPLATE ? ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA : note;
+}
