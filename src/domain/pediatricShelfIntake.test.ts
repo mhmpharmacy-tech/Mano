@@ -8,7 +8,7 @@ import provenance from '../../docs/review/catalog-photo-discovery/20261221-pedia
 
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 test('shelf identities are searchable identification-only records', () => {
-  assert.equal(atlasShelfPackageEntries.length, 61);
+  assert.equal(atlasShelfPackageEntries.length, 64);
   for (const row of atlasShelfPackageEntries) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
@@ -166,6 +166,23 @@ test('Ipranasal owner photos remain separate by strength and pack volume', () =>
     assert.equal(row.form, 'اسپری بینی دوزسنج');
     assert.equal(row.pack, pack);
     assert.match(row.ingredients ?? '', strength);
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+  }
+});
+
+test('Phitokid carton photos match shampoo, rinse-off cleanser and nappy cream separately', () => {
+  for (const [slug, group, pack] of [
+    ['phitokid-baby-shampoo-200ml', 'baby_cleanser', '۲۰۰ میلی‌لیتر'],
+    ['phitokid-creamy-cleanser-200ml', 'baby_cleanser', '۲۰۰ میلی‌لیتر'],
+    ['phitokid-baby-nappy-cream-50ml', 'diaper_care', '۵۰ میلی‌لیتر'],
+  ] as const) {
+    const key = 'pack:' + slug;
+    const row = atlasShelfPackageEntries.find(item => item.key === key);
+    assert.ok(row?.photo);
+    assert.equal(row.group, group);
+    assert.equal(row.pack, pack);
+    assert.equal(row.ingredients, null);
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
     assert.equal(atlasProductPhotoState(key).kind, 'available');
   }

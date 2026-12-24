@@ -462,6 +462,42 @@
       "ownerVisualApproval": true,
       "clinicalApproval": false,
       "notes": "Direct crop from the owner-supplied packaging photo; no reconstruction. Source page supports identity only; volume comes from the photographed carton."
+    },
+    {
+      "key": "pack:phitokid-baby-shampoo-200ml",
+      "sourcePage": "https://mosbatesabz.com/product/phitokid-shampoo-for-babies/",
+      "original": "docs/review/source-originals/20261224-phitokid/phitokid-baby-shampoo-200ml-front.webp",
+      "originalSha256": "bf62007e7458d6b272154c0d8da9de52251ffa29e202886814081e057e86bc5e",
+      "display": "public/assets/images/products/mano-intake-phitokid-baby-shampoo-200ml.webp",
+      "displaySha256": "7161f77d9b4a6bf3d72e43bad6739fea8ce5c4a98219ce60da4a7694395952e1",
+      "origin": "owner_supplied_photograph_crop",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Direct front-panel crop from an owner-supplied shelf photograph. Nothing was reconstructed. Product category and carton volume use the observed label; market reference is used only to corroborate identity."
+    },
+    {
+      "key": "pack:phitokid-creamy-cleanser-200ml",
+      "sourcePage": "https://mosbatesabz.com/product/phitokid-baby-skin-creamy-cleanser/",
+      "original": "docs/review/source-originals/20261224-phitokid/phitokid-creamy-cleanser-200ml-front.webp",
+      "originalSha256": "b4f95a75ba9cc0b723ba6eae8b64c964e6a0664bb0f3c37ab3e7bc34a1f2fdf6",
+      "display": "public/assets/images/products/mano-intake-phitokid-creamy-cleanser-200ml.webp",
+      "displaySha256": "5c128c295a828fd1701fd5ac94c089e58b8df2bf8b7370886eed1a6195aa3b0b",
+      "origin": "owner_supplied_photograph_crop",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Direct front-panel crop from an owner-supplied shelf photograph. Nothing was reconstructed. Product category and carton volume use the observed label; market reference is used only to corroborate identity."
+    },
+    {
+      "key": "pack:phitokid-baby-nappy-cream-50ml",
+      "sourcePage": "https://mosbatesabz.com/product/phitokid-baby-nappy-cream/",
+      "original": "docs/review/source-originals/20261224-phitokid/phitokid-baby-nappy-cream-50ml-front.webp",
+      "originalSha256": "7b3cd2ae7196e8b9fd6bd49b8fd424aade0aaa1bc1af50910743ce7ba75da4f2",
+      "display": "public/assets/images/products/mano-intake-phitokid-baby-nappy-cream-50ml.webp",
+      "displaySha256": "0e3cbfb79b92c80623ef5c811b1966543e735c0a5d4c38f16dc4fb2b095b41e7",
+      "origin": "owner_supplied_photograph_crop",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Direct front-panel crop from an owner-supplied shelf photograph. Nothing was reconstructed. Product category and carton volume use the observed label; market reference is used only to corroborate identity."
     }
   ]
 }
