@@ -2452,6 +2452,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51635756650"
       ],
       "note": "New exact head reconciled both PRs and retains 16 scoped changed paths. The two Najo carton-specific opening periods are owner-attested, separate and non-dosing. 13 workflows passed; Android pending."
+    },
+    {
+      "id": "20261224-owner-shelf-pr1073-merged-b85e2bc9",
+      "type": "merge",
+      "observed_main": "b85e2bc9c1148a9d5c70cf5e9f17c813a3ada793",
+      "status": "merged_public_not_yet_verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1073",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51635756650"
+      ],
+      "note": "Exact PR head 5eddfcf1 passed all 14 workflows including Android. Main contains four identification-only products and the separately owner-confirmed 14-day opening period for both Najo-Tears sizes. No clinical runtime, concentration or pediatric dosing changes."
     }
   ]
 }
