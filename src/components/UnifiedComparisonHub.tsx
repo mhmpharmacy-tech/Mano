@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowLeftRight, FlaskConical, PackageSearch, Sparkles } from 'lucide-react';
 import { IranianBrandComparator } from './IranianBrandComparator.tsx';
 import { ProductComparisonSection } from './ProductComparisonSection.tsx';
@@ -49,14 +49,19 @@ export const UnifiedComparisonHub: React.FC<UnifiedComparisonHubProps> = ({
   embedded = false,
   showAtlasTab = true,
 }) => {
-  const [activeTab, setActiveTab] = useState<ComparisonHubTab>(initialTab);
+  const preferredRoute = JSON.stringify([preferredCategoryId, preferredLeftVariantId]);
+  const [previousRoute, setPreviousRoute] = useState(preferredRoute);
+  const [activeTab, setActiveTab] = useState<ComparisonHubTab>(() =>
+    preferredCategoryId || preferredLeftVariantId ? 'brands' : initialTab,
+  );
 
-  // When parent explicitly triggers comparison for a brand variant, focus the brands tab.
-  useEffect(() => {
+  // Reset only for a changed external selection, not on normal tab clicks.
+  if (previousRoute !== preferredRoute) {
+    setPreviousRoute(preferredRoute);
     if (preferredCategoryId || preferredLeftVariantId) {
       setActiveTab('brands');
     }
-  }, [preferredCategoryId, preferredLeftVariantId]);
+  }
 
   const tabs = showAtlasTab ? HUB_TABS : HUB_TABS.filter((tab) => tab.id !== 'atlas');
   const resolvedTab = tabs.some((t) => t.id === activeTab) ? activeTab : tabs[0].id;
