@@ -2377,6 +2377,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1070"
       ],
       "note": "TS1005 in eye education. One separator added; no clinical text or review state changed."
+    },
+    {
+      "id": "20261224-web-source-regression-pr1070",
+      "type": "test",
+      "observed_main": "eb084cd15c4a3b76036219fa9e877b87090f9c60",
+      "status": "references_restored_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1070",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51619026356/job/159549922664"
+      ],
+      "note": "Compilation cleared. Nine source entries absent after main integration restored verbatim from previous exact release; article text and tests unchanged."
     }
   ]
 }
