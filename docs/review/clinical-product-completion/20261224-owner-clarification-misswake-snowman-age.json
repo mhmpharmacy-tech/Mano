@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:misswake-snowman",
+  "market": "Iran",
+  "variant": "Misswake kids mouthwash Snowman design; not Kitty or Labubu",
+  "field": "minimumAgeLabel",
+  "ownerReportedBottleReading": {
+    "childLabel": true,
+    "numericMinimumAge": null
+  },
+  "basis": "Owner confirmed bottle says child without numeric age separately for this design. Do not infer pediatric eligibility or swallowing safety.",
+  "eligibleForPublicRelease": false
+}
