@@ -47,7 +47,34 @@
       "url": "https://farabiotic.com/wp-content/uploads/2022/08/Reuteflor-Sachet-Leaflet-1400-12.pdf",
       "filename": "Reuteflor-Farabiotic-28-Sachets-1400-12.pdf",
       "sha256": "731705b47b656956c2538f724bad9cc56babe77fde816b217ff1d77653766036",
-      "notes": "بروشور به‌صراحت مربوط به ۲۸ ساشه است؛ برای پرونده ۱۰ ساشه فقط مقایسه، نه مرجع همان بسته.",
+      "notes": "هر دو زبان در PDF رسمی ۲۸ ساشه‌ای: یک ارگانیسم L. reuteri، ۳۰۰ mg ماده لیوفیلیزه و ۸۰۰ میلیون CFU در ۱ g. ادعای قدیمی دو ارگانیسم و ۵۰ میلیارد در نسخه ۲۸ ساشه اصلاح می‌شود. نگهداری بروشور ۲۸ ساشه‌ای زیر ۲۵ درجه است؛ صفحه ۱۰ ساشه‌ای یخچال را ذکر می‌کند. هیچ دستور نگهداری یا مصرفی بین بسته‌ها منتقل نشود.",
+      "releaseApproved": false
+    },
+    {
+      "product": "Ramnoflor",
+      "reviewKey": "family:farabiotic-ramnoflor-drops-5",
+      "url": "https://farabiotic.com/wp-content/uploads/2022/08/Ramnoflor-Drop-Leaflet-1400-12.pdf",
+      "filename": "Ramnoflor-Farabiotic-Drops-5mL-1400-12.pdf",
+      "sha256": "731c10ff9eedc5d7ed704fc92c4b848d8abb74bd9d7563ace1535ce3df39222e",
+      "notes": "بروشور رسمی فارسی و انگلیسی برای ۵ mL: حداکثر یک ماه پس از بازشدن. این با امکان یک هفته خارج یخچال زیر ۲۵ درجه یکی نیست. مطابقت با بسته جاری و بازبینی داروساز باز است.",
+      "releaseApproved": false
+    },
+    {
+      "product": "Zitrofar",
+      "reviewKey": "family:azithromycin-farabi",
+      "url": "https://farabipharma.ir/wp-content/uploads/brochures/zitrofar-brochure.pdf",
+      "filename": "Zitrofar-Farabi-Oral-Suspension.pdf",
+      "sha256": "84a64357474d3bcef8f5d9970834b65712699af516c0e15598a85e2c39449f6e",
+      "notes": "عنوان متادیتا نادرست است، محتوای بصری و متن به‌صراحت زیتروفار فارابی است و شامل دو قدرت ۱۰۰ و ۲۰۰ در ۵ mL. به نسخه‌ها یا آب افزودنی تأییدنشده تعمیم نشود.",
+      "releaseApproved": false
+    },
+    {
+      "product": "Velotyl",
+      "reviewKey": "family:volotil-kharazmi",
+      "url": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Velotyl_60ml_V02.pdf",
+      "filename": "Velotyl-Kharazmi-60mL-V02-review-only.pdf",
+      "sha256": "81eea8dfa53bcacd6cb3708d499ec32de07da39ae2089cd166efac0087babb5a",
+      "notes": "فقط برای بازبینی: ناسازگاری mg و mL در جدول نوزاد؛ برای دوز یا انتشار بالینی استفاده نشود.",
       "releaseApproved": false
     }
   ],
