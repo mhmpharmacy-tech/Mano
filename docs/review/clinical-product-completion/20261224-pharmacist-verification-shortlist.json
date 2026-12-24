@@ -205,6 +205,23 @@
       "storage": "شرایط نگهداری بستهٔ جاری تأیید نشده.",
       "gap": "پنل پشت تیوب/جعبه همین SKU برای ppm یون فلوراید، هشدار بلع، دستور و نگهداری لازم است.",
       "runtimeApproved": false
+    },
+    {
+      "key": "pack:gmp-proflor-pouya-10",
+      "sources": [
+        "https://gmp-co.ir/کپسول-پروفلور/",
+        "https://gmp-co.ir/wp-content/uploads/2021/05/pro-flor-pouya.jpg",
+        "https://www.ema.europa.eu/en/documents/psusa/saccharomyces-boulardii-cmdh-scientific-conclusions-and-grounds-variation-amendments-product-information-and-timetable-implementation-psusa00009284201702_en.pdf",
+        "https://www.ema.europa.eu/en/documents/psusa/saccharomyces-boulardii-cmdh-scientific-conclusions-and-grounds-variation-amendments-product-information-and-timetable-implementation-psusa00009284202002_en.pdf"
+      ],
+      "composition": "متن سازنده بیش از ۵ میلیارد سلول زنده S. boulardii و ۲۰۰ میلی‌گرم MOS را می‌گوید؛ جلوی بسته ۵ میلیارد سلول زنده تضمین‌شده. شناسه سویه و مخرج پنل رسمی همان بسته قطعی نشده؛ واحد با CFU جایگزین نشده است.",
+      "pack": "پروفلور پویا، جعبه ۱۰ کپسولی مطابق عکس رسمی سازنده.",
+      "eligibility": "حداقل سن و امکان مصرف کپسول در کودک در بروشور همین بسته تأیید نشده.",
+      "warnings": "ادعای کلی بدون عارضه در وب‌سایت سازنده قابل اتکا نیست. EMA درباره قارچ‌خونی و عوارض سپسیس در بیماران بدحال، دارای نقص ایمنی یا کاتتر ورید مرکزی هشدار می‌دهد؛ شواهد ایمنی خارجی‌اند، نه برچسب ایرانی.",
+      "administration": "امکان بازکردن کپسول و دستور مصرف کودک معلوم نیست؛ دستور عمومی صفحه سازنده به کودک تعمیم داده نشده.",
+      "storage": "سازنده: خشک، دور از نور، زیر ۲۵ درجه؛ روی جلد رسمی بدون نیاز به یخچال. بروشور بسته جاری و وضعیت پس از بازشدن بسته تأیید نشده.",
+      "gap": "بروشور جاری ۱۰ کپسولی برای سویه و مقدار/واحد دقیق، منع‌ها، سن، دستور و شرایط بسته؛ تأیید داروساز.",
+      "runtimeApproved": false
     }
   ]
 }
