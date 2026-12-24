@@ -202,6 +202,16 @@
       "sourceKind": "official_leaflet_different_variant_comparator_only",
       "notes": "بروشور نسخه ۱، ۱۴۰۴/۰۵/۱۳، برای بطری شیشه‌ای ۱۲۰ mL و پیمانه ۱۰ mL. در بخش نگهداری: زیر ۳۰ °C، دور از نور/رطوبت در بسته اصلی و دورریزی باقی‌مانده یک ماه پس از بازکردن. آینه ثبت برای افق ۲۰۰ mL را جدا نشان می‌دهد؛ به رکورد ۲۰۰ mL منتقل نشود. بررسی محدودیت سن، قلب و تداخل مستقل بماند.",
       "releaseApproved": false
+    },
+    {
+      "product": "Sabular 10 sachets",
+      "reviewKey": "family:farabiotic-sabular-sachet-10",
+      "filename": "Sabular-Farabiotic-10-Sachets-1400-12-review-only.pdf",
+      "url": "https://farabiotic.com/wp-content/uploads/2022/08/Sabular-Sachet-Leaflet-1400-12.pdf",
+      "sha256": "efe064237c2d6f0f85abd01330a3403316082263b71c01756a5e26e0d70334df",
+      "sourceKind": "official_leaflet_review_only_conflicts_with_current_product_page",
+      "notes": "برای همان ۱۰ ساشه، با وب‌سایت سازنده درباره دمای نگهداری متعارض است؛ برای راهنمای عمومی یا تعیین دما استفاده نشود.",
+      "releaseApproved": false
     }
   ],
   "fallbackChecks": [
@@ -441,14 +451,14 @@
     }
   ],
   "latestSevenTrackReview": {
-    "path": "20261224-seven-track-storage-review-round-2.json",
-    "commit": "93fef78f49ab04c5eeffaddfbf495fc84257689c",
+    "path": "20261224-seven-track-storage-review-round-3.json",
+    "commit": "cbed393ec863c7b9b1e6b50c493058d1068113d6",
     "counts": {
       "respiratory": 3,
       "medicine": 1,
-      "supplements": 2,
-      "nutrition": 5,
-      "skin": 2,
+      "supplements": 1,
+      "nutrition": 4,
+      "skin": 3,
       "dental_devices": 1,
       "colic_ors": 1
     }
