@@ -436,18 +436,18 @@ data class ManoSpacing(
   val md: Dp = 12.dp,
   val lg: Dp = 16.dp,
   val xl: Dp = 24.dp,
-  val screenHorizontal: Dp = 16.dp,
+  val screenHorizontal: Dp = 14.dp,
   val screenBottomClearance: Dp = 96.dp,
-  val sectionGap: Dp = 16.dp,
-  val cardPadding: Dp = 16.dp,
-  val cardPaddingCompact: Dp = 12.dp,
-  val cardItemGap: Dp = 10.dp,
-  val inlineGap: Dp = 8.dp,
+  val sectionGap: Dp = 12.dp,
+  val cardPadding: Dp = 14.dp,
+  val cardPaddingCompact: Dp = 10.dp,
+  val cardItemGap: Dp = 8.dp,
+  val inlineGap: Dp = 6.dp,
   val textPairGap: Dp = 4.dp,
-  val chipGap: Dp = 8.dp,
+  val chipGap: Dp = 6.dp,
 ) {
   val screenContentPadding: PaddingValues
-    get() = PaddingValues(start = screenHorizontal, top = 12.dp, end = screenHorizontal, bottom = screenBottomClearance)
+    get() = PaddingValues(start = screenHorizontal, top = 10.dp, end = screenHorizontal, bottom = screenBottomClearance)
 }
 
 val DefaultManoSpacing = ManoSpacing()

@@ -87,7 +87,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
           <a href={manufacturerReference.source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-sm underline">صفحه رسمی سازنده</a>
         </div>
       </details>}
-      {pediatricNote&&<section aria-label="ملاحظات سن و پروانه" className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+      {pediatricNote&&<section aria-label="ملاحظات سن و پروانه" className="space-y-2 rounded-xl border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-3 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
         <h2 className="font-bold">ملاحظات سنی کودکان و پروانه</h2>
         <p className="text-sm leading-7">{pediatricNote.age}</p>
         <p className="text-sm leading-7">{pediatricNote.license}</p>
@@ -224,19 +224,19 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       {!packageReference && <AtlasNutritionCounseling productKey={product.key} />}
       {babyCare&&<section data-testid="atlas-baby-care-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">پرسش متداول این فرآورده مراقبتی</h2>
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm font-semibold leading-7 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">{babyCare.warning}</p>
+        <p className="rounded-lg border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-3 text-sm font-semibold leading-7 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">{babyCare.warning}</p>
         <AtlasDisclosure title={babyCare.question} tone="guidance"><p className="break-words text-sm leading-7">{babyCare.answer}</p></AtlasDisclosure>
         <p className="text-xs leading-6 text-[var(--mano-muted)]">{babyCare.limitation}</p>
       </section>}
       {dermatology&&<section data-testid="atlas-dermatology-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">پرسش متداول این فرآورده پوستی</h2>
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm font-semibold leading-7 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">{dermatology.warning}</p>
+        <p className="rounded-lg border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-3 text-sm font-semibold leading-7 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">{dermatology.warning}</p>
         <AtlasDisclosure title={dermatology.question} tone="guidance"><p className="break-words text-sm leading-7">{dermatology.answer}</p></AtlasDisclosure>
         <p className="text-xs leading-6 text-[var(--mano-muted)]">{dermatology.limitation}</p>
       </section>}
       {respiratory&&<section data-testid="atlas-respiratory-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">پرسش متداول این فرآورده تنفسی</h2>
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm font-semibold leading-7 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">{respiratory.warning}</p>
+        <p className="rounded-lg border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-3 text-sm font-semibold leading-7 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">{respiratory.warning}</p>
         <AtlasDisclosure title={respiratory.question} tone="guidance"><p className="break-words text-sm leading-7">{respiratory.answer}</p></AtlasDisclosure>
         <p className="text-xs leading-6 text-[var(--mano-muted)]">{respiratory.limitation}</p>
       </section>}

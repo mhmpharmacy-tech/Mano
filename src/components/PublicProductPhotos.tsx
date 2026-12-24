@@ -326,7 +326,7 @@ function PackageIdentity({ photo }: { photo: GalleryPhoto }) {
 function AtlasResultThumbnail({path}:{path:string}) {
   const [failed,setFailed] = useState(false);
   return <div aria-hidden="true" className="flex aspect-square items-center justify-center rounded-lg border border-[var(--mano-border)] bg-white p-1">
-    {failed ? <span className="text-center text-[10px] text-[var(--mano-ink)]">عکس باز نشد</span> : <img alt="" src={normalizedPackshotPath(path)} loading="lazy" decoding="async" onError={event=>{if(!recoverPackshotImage(event.currentTarget,path))setFailed(true);}} className="h-full w-full object-contain"/>}
+    {failed ? <span className="text-center text-[11px] text-[var(--mano-ink)]">عکس باز نشد</span> : <img alt="" src={normalizedPackshotPath(path)} loading="lazy" decoding="async" onError={event=>{if(!recoverPackshotImage(event.currentTarget,path))setFailed(true);}} className="h-full w-full object-contain"/>}
   </div>;
 }
 

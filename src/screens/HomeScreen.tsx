@@ -531,7 +531,7 @@ export const HomeScreen: React.FC = () => {
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
                       <ManoFeatureGlyph iconKey="Stethoscope" className="h-5 w-5 shrink-0" />
-                      <span className="absolute -right-1 -top-1 rounded-md bg-[var(--mano-primary)] px-1.5 py-0.5 font-display-fa text-[10px] font-black leading-none text-[var(--mano-on-primary)]">
+                      <span className="absolute -right-1 -top-1 rounded-md bg-[var(--mano-primary)] px-1.5 py-0.5 font-display-fa text-[11px] font-black leading-none text-[var(--mano-on-primary)]">
                         ۰۱
                       </span>
                     </span>
@@ -582,7 +582,7 @@ export const HomeScreen: React.FC = () => {
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <span className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] ${HARMONIC_FAMILIES.honey.iconTileClass}`}>
                       <ManoFeatureGlyph iconKey="Droplets" className="h-5 w-5 shrink-0" />
-                      <span className="absolute -right-1 -top-1 rounded-md bg-[var(--mano-gold)] px-1.5 py-0.5 font-display-fa text-[10px] font-black leading-none text-white">
+                      <span className="absolute -right-1 -top-1 rounded-md bg-[var(--mano-gold)] px-1.5 py-0.5 font-display-fa text-[11px] font-black leading-none text-white">
                         ۰۲
                       </span>
                     </span>
@@ -641,7 +641,7 @@ export const HomeScreen: React.FC = () => {
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum)]">
                       <ManoFeatureGlyph iconKey="Scale" className="h-5 w-5 shrink-0" />
-                      <span className="absolute -right-1 -top-1 rounded-md bg-[var(--mano-plum)] px-1.5 py-0.5 font-display-fa text-[10px] font-black leading-none text-[var(--mano-on-plum)]">
+                      <span className="absolute -right-1 -top-1 rounded-md bg-[var(--mano-plum)] px-1.5 py-0.5 font-display-fa text-[11px] font-black leading-none text-[var(--mano-on-plum)]">
                         ۰۳
                       </span>
                     </span>

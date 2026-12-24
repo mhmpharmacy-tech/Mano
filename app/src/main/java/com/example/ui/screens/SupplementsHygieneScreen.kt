@@ -103,8 +103,7 @@ import com.example.ui.components.ManoIconButton
 import com.example.ui.components.ManoInput
 import com.example.BuildConfig
 import com.example.ui.components.CatalogIntakeReviewCard
-import com.example.ui.components.IranianBrandComparatorCard
-import com.example.ui.components.IronVitaminD3ComparatorSection
+import com.example.ui.components.UnifiedComparisonHub
 import com.example.ui.components.PediatricIconKind
 import com.example.ui.components.PediatricPharmacyProductVariantsCard
 import com.example.ui.components.PediatricSupplementCatalog
@@ -1074,13 +1073,6 @@ fun SupplementsHygieneScreen(
             onSelectTopic = { selectedSupplementTopicId = it },
           )
         }
-        item(key = "iron_d3_age_interaction_comparator") {
-          IronVitaminD3ComparatorSection(
-            childAgeMonths = effectiveChildAgeMonths,
-            childAliasFa = childDisplayName,
-            onNavigateAskPharmacist = onNavigateAskPharmacist,
-          )
-        }
       }
 
       // 4. Visual Flowchart Connector (Step 2 of 3)
@@ -1180,16 +1172,19 @@ fun SupplementsHygieneScreen(
         )
       }
 
-      // 5C. Step 3: Interactive Iranian Brand Comparator (Supplements & Hygiene Per-Dose Comparison)
-      item(key = "iranian_brand_comparator") {
+      // 5C. Step 3: Unified Tabbed Comparison Hub (Iranian Brands, Iron/D3 & Scientific Antipyretics)
+      item(key = "unified_comparison_hub") {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
           Text(
-            text = "گام ۳ از ۳ · مقایسه کنارهم برندهای ایرانی",
+            text = "گام ۳ از ۳ · مرکز یکپارچه مقایسه محصولات",
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary,
           )
-          IranianBrandComparatorCard(
+          UnifiedComparisonHub(
+            childAgeMonths = effectiveChildAgeMonths,
+            childAliasFa = childDisplayName,
+            onNavigateAskPharmacist = onNavigateAskPharmacist,
             preferredCategoryId = compareCategoryId,
             preferredLeftVariantId = compareLeftVariantId,
             showHygieneByDefault = activeTab == CareGuideTab.HYGIENE,

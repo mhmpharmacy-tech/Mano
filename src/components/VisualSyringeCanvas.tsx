@@ -113,7 +113,7 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
                   x={x}
                   y={barrelY + barrelH + 17}
                   textAnchor="middle"
-                  className="fill-[var(--mano-muted)] text-[10px] font-bold"
+                  className="fill-[var(--mano-muted)] text-[11px] font-bold tabular-nums"
                 >
                   {tick % 1 === 0 ? tick.toFixed(0) : tick.toFixed(1)}
                 </text>
