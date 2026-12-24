@@ -30,13 +30,22 @@
       "age": "سازنده نوزاد و کودک را مخاطب معرفی کرده؛ حداقل سن عددی یا عبارت قطعی «از بدو تولد» تأیید نشده.",
       "warnings": "سازنده در صورت واکنش حساسیتی توقف مصرف و مشورت را ذکر می‌کند. محدودیت‌های پوست آسیب‌دیده و ادعاهای درمان را از برچسب همین تیوب کنترل کنید.",
       "storageEvidence": null,
-      "hold": "پنل پشت تیوب: INCI، گروه سنی دقیق، هشدارها، دما و مهلت پس از بازشدن.",
+      "hold": "پنل پشت تیوب: INCI، گروه سنی دقیق، هشدارها، تطبیق مستقل نگهداری.",
       "preparation": "آماده‌سازی ندارد؛ شویندهٔ ۲۰۰ آبکشی می‌شود.",
-      "numericStorageC": null,
+      "numericStorageC": 30,
       "periodAfterOpening": null,
       "exactBackPanelVerified": false,
       "clinicalApproved": false,
-      "publicReleaseEligible": false
+      "publicReleaseEligible": false,
+      "ownerReportedStorage": {
+        "temperatureMaximumExclusiveC": 30,
+        "periodAfterOpening": "not_stated_on_pack_per_owner",
+        "basis": "owner_report_for_this_seven_package_batch",
+        "observedByAssistant": false
+      },
+      "numericStorageOperator": "<",
+      "numericStorageEvidence": "owner_reported",
+      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited"
     },
     {
       "key": "pack:elvina-atopic-emollient-cream-100ml",
@@ -60,11 +69,20 @@
       "storageEvidence": null,
       "hold": "پنل پشت تیوب: INCI، سن، هشدار و شرایط نگهداری.",
       "preparation": "آماده‌سازی ندارد؛ شویندهٔ ۲۰۰ آبکشی می‌شود.",
-      "numericStorageC": null,
+      "numericStorageC": 30,
       "periodAfterOpening": null,
       "exactBackPanelVerified": false,
       "clinicalApproved": false,
-      "publicReleaseEligible": false
+      "publicReleaseEligible": false,
+      "ownerReportedStorage": {
+        "temperatureMaximumExclusiveC": 30,
+        "periodAfterOpening": "not_stated_on_pack_per_owner",
+        "basis": "owner_report_for_this_seven_package_batch",
+        "observedByAssistant": false
+      },
+      "numericStorageOperator": "<",
+      "numericStorageEvidence": "owner_reported",
+      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited"
     },
     {
       "key": "pack:elvina-atopic-emollient-balm-30ml",
@@ -88,11 +106,20 @@
       "storageEvidence": null,
       "hold": "تطبیق سن، هشدارهای درج‌شده، INCI و نگهداری روی همین تیوب.",
       "preparation": "آماده‌سازی ندارد؛ شویندهٔ ۲۰۰ آبکشی می‌شود.",
-      "numericStorageC": null,
+      "numericStorageC": 30,
       "periodAfterOpening": null,
       "exactBackPanelVerified": false,
       "clinicalApproved": false,
-      "publicReleaseEligible": false
+      "publicReleaseEligible": false,
+      "ownerReportedStorage": {
+        "temperatureMaximumExclusiveC": 30,
+        "periodAfterOpening": "not_stated_on_pack_per_owner",
+        "basis": "owner_report_for_this_seven_package_batch",
+        "observedByAssistant": false
+      },
+      "numericStorageOperator": "<",
+      "numericStorageEvidence": "owner_reported",
+      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited"
     },
     {
       "key": "pack:elvina-atopic-cleansing-cream-gel-200ml",
@@ -116,11 +143,20 @@
       "storageEvidence": null,
       "hold": "پنل پشت برای INCI، محدودیت‌های تماس و نگهداری.",
       "preparation": "آماده‌سازی ندارد؛ شویندهٔ ۲۰۰ آبکشی می‌شود.",
-      "numericStorageC": null,
+      "numericStorageC": 30,
       "periodAfterOpening": null,
       "exactBackPanelVerified": false,
       "clinicalApproved": false,
-      "publicReleaseEligible": false
+      "publicReleaseEligible": false,
+      "ownerReportedStorage": {
+        "temperatureMaximumExclusiveC": 30,
+        "periodAfterOpening": "not_stated_on_pack_per_owner",
+        "basis": "owner_report_for_this_seven_package_batch",
+        "observedByAssistant": false
+      },
+      "numericStorageOperator": "<",
+      "numericStorageEvidence": "owner_reported",
+      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited"
     },
     {
       "key": "pack:matilda-baby-atopic-emollient-50ml",
@@ -148,11 +184,20 @@
       "storageEvidence": "فروشنده: خشک و خنک و دور از نور؛ دمای عددی و مدت بازشدن از بسته تأیید نشد.",
       "hold": "پشت تیوب ۵۰: ترکیبات و هشدار آلرژی، سن، روش و دمای دقیق/مهلت پس از بازشدن.",
       "preparation": "آماده‌سازی ندارد؛ شویندهٔ ۲۰۰ آبکشی می‌شود.",
-      "numericStorageC": null,
+      "numericStorageC": 30,
       "periodAfterOpening": null,
       "exactBackPanelVerified": false,
       "clinicalApproved": false,
-      "publicReleaseEligible": false
+      "publicReleaseEligible": false,
+      "ownerReportedStorage": {
+        "temperatureMaximumExclusiveC": 30,
+        "periodAfterOpening": "not_stated_on_pack_per_owner",
+        "basis": "owner_report_for_this_seven_package_batch",
+        "observedByAssistant": false
+      },
+      "numericStorageOperator": "<",
+      "numericStorageEvidence": "owner_reported",
+      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited"
     },
     {
       "key": "pack:dermagor-atopicalm-visage-8h-40ml",
@@ -176,11 +221,20 @@
       "storageEvidence": null,
       "hold": "پشت و کنارهٔ جعبه 8H و مشخصات واردکننده/سری بازار ایران برای INCI، سن، هشدار و نگهداری.",
       "preparation": "آماده‌سازی ندارد؛ شویندهٔ ۲۰۰ آبکشی می‌شود.",
-      "numericStorageC": null,
+      "numericStorageC": 30,
       "periodAfterOpening": null,
       "exactBackPanelVerified": false,
       "clinicalApproved": false,
-      "publicReleaseEligible": false
+      "publicReleaseEligible": false,
+      "ownerReportedStorage": {
+        "temperatureMaximumExclusiveC": 30,
+        "periodAfterOpening": "not_stated_on_pack_per_owner",
+        "basis": "owner_report_for_this_seven_package_batch",
+        "observedByAssistant": false
+      },
+      "numericStorageOperator": "<",
+      "numericStorageEvidence": "owner_reported",
+      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited"
     },
     {
       "key": "pack:dermagor-atopicalm-corps-250ml",
@@ -202,13 +256,27 @@
       "age": "سازنده برای همین مدل بدن «از ۳ سالگی» نوشته؛ برای برچسب عرضهٔ ایران هنوز تطبیق لازم است.",
       "warnings": "عطر در فهرست سازنده وجود دارد؛ به‌عنوان فاقد عطر یا مناسب زیر ۳ سال ثبت نشود.",
       "storageEvidence": null,
-      "hold": "لیبل همین تیوب/برچسب واردکننده ایران برای INCI، سن، هشدار، دما و مهلت پس از بازشدن.",
+      "hold": "لیبل همین تیوب/برچسب واردکننده ایران برای INCI، سن، هشدار، تطبیق مستقل نگهداری.",
       "preparation": "آماده‌سازی ندارد؛ شویندهٔ ۲۰۰ آبکشی می‌شود.",
-      "numericStorageC": null,
+      "numericStorageC": 30,
       "periodAfterOpening": null,
       "exactBackPanelVerified": false,
       "clinicalApproved": false,
-      "publicReleaseEligible": false
+      "publicReleaseEligible": false,
+      "ownerReportedStorage": {
+        "temperatureMaximumExclusiveC": 30,
+        "periodAfterOpening": "not_stated_on_pack_per_owner",
+        "basis": "owner_report_for_this_seven_package_batch",
+        "observedByAssistant": false
+      },
+      "numericStorageOperator": "<",
+      "numericStorageEvidence": "owner_reported",
+      "periodAfterOpeningStatus": "not_stated_per_owner_not_unlimited"
     }
-  ]
+  ],
+  "ownerStorageClarification": {
+    "date": "2026-12-24",
+    "scope": "seven atopic package records only",
+    "noteFa": "طبق گزارش کاربر، برای هر هفت بسته دمای نگهداری کمتر از ۳۰ درجه و مدت مصرف مشخصی پس از بازکردن درج نشده است. درج‌نشدن به معنی استفادهٔ نامحدود نیست. این داده مشاهدهٔ مستقل یا مجوز انتشار بالینی نیست."
+  }
 }
