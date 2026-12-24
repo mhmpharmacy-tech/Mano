@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:eurhovital-zinc-plus-200",
+  "market": "Iran",
+  "variant": "EurhoVital Zinc Plus syrup 200 mL",
+  "field": "zincConcentration",
+  "ownerReportedCartonReading": {
+    "literalIngredient": "Zinc / روی",
+    "amountMg": 5,
+    "basisMl": 5
+  },
+  "basis": "Owner confirmed label row at the provided amount says Zinc, not zinc gluconate. No salt mass inferred. Malformed English table not used. Current carton photo and all other fields not independently verified.",
+  "eligibleForPublicRelease": false
+}
