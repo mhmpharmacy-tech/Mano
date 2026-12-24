@@ -1,0 +1,86 @@
+{
+  "mode": "retired_public_regression_archive",
+  "entries": [
+    {
+      "file": "lusidamin-normalized/72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b.webp",
+      "sha256": "768fe9e15776b21cd2d73e5aa1b6321f7e717451b73dd85befd2d60a750e24b2",
+      "productKey": null,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "file": "lusidamin-studio/72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b.webp",
+      "sha256": "53290398bfad78589da4b57ea476e534f9a4750cd3d18aea875ee53364faeba5",
+      "productKey": null,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "file": "normalized/6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706.webp",
+      "sha256": "6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706",
+      "productKey": null,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "file": "normalized/a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194.webp",
+      "sha256": "32e80ccbaf2a3d5c39be043510251af97f6fe790cca4edfaa65a6d554fb99d2a",
+      "productKey": null,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "file": "studio/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp",
+      "sha256": "7a71905c0b2642a2fc1813c35f2bb2faa474fdca11363b4255fe8ca3c1ac7d09",
+      "productKey": null,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "file": "studio/3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95.webp",
+      "sha256": "754aaa79f64e09a9ec726287303290eeb848e691de0f9db0cdcb325c5db66c22",
+      "productKey": null,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "file": "studio/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp",
+      "sha256": "7b06a974cf01c4fc241ea619a887cdcf576fc651506b6e80540c57d049c9fca9",
+      "productKey": null,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "file": "studio/a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194.webp",
+      "sha256": "d2217c940bde236abfb75fae59e515328895f04f4e63eb46777c1becd94298d5",
+      "productKey": null,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "file": "studio/e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f.webp",
+      "sha256": "67a3bec7d02e1adc5cb825e966be8f1fce4d2272362c5780fe0ead1f513b107c",
+      "productKey": null,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ]
+}
