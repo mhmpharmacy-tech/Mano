@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:zadiron-30",
+  "market": "Iran",
+  "variant": "Zadiron orange 30 mL drops",
+  "field": "afterOpeningStorage",
+  "ownerReportedPackagingReading": {
+    "belowCelsius": 25,
+    "explicitlyAfterOpening": true,
+    "durationDays": null
+  },
+  "basis": "Owner confirmed below 25 C explicitly after opening. Secondary refrigerator claim not adopted. Current label photo and numeric in-use duration not independently verified.",
+  "eligibleForPublicRelease": false
+}
