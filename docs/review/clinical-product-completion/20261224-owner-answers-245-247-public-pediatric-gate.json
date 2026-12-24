@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 245,
+      "key": "family:dimetimax-shahrdaru",
+      "ownerPublicPolicy": {
+        "appliesToAgeYearsLessThan": 2,
+        "showDose": false,
+        "showUseRecommendation": false,
+        "showClinicianReferralOnly": true,
+        "doNotDescribeAsContraindication": true
+      },
+      "clinicalMinimumAgeVerified": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 247,
+      "key": "family:dimetin-toliddaru",
+      "ownerPublicPolicy": {
+        "appliesToAgeYearsLessThan": 2,
+        "showDose": false,
+        "showUseRecommendation": false,
+        "showClinicianReferralOnly": true,
+        "doNotDescribeAsContraindication": true
+      },
+      "clinicalMinimumAgeVerified": false,
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "scope": "Owner-approved family-facing content restriction for these two products; no claim of blanket safety at or above 2 years, and no active runtime change."
+}
