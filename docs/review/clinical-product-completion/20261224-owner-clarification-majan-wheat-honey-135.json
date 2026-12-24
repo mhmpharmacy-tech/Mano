@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:majan-wheat-honey-135",
+  "market": "Iran",
+  "variant": "Majan ready wheat and honey 135 g",
+  "field": "minimumAgeLabel",
+  "ownerReportedCartonReading": {
+    "literalFa": "از پایان ۱۲ ماهگی",
+    "under12MonthsExcluded": true
+  },
+  "basis": "Owner confirmed physical package age label, matching official package image and not conflicting general text. No under-12-month honey use or full product approval. Exact storage and other fields still separate.",
+  "eligibleForPublicRelease": false
+}
