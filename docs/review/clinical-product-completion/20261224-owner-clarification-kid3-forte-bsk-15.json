@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:kid3-forte-bsk",
+  "market": "Iran",
+  "variant": "BSK Kid3 Forte oral drops 15 mL, not Kid3 plain",
+  "field": "vitaminD3Concentration",
+  "ownerReportedCartonReading": {
+    "internationalUnits": 12000,
+    "basisMl": 1
+  },
+  "basis": "Owner confirmed the physical package reading. This agrees with the existing package image and differs ten-fold from the manufacturer site table. Preserve discrepancy and obtain legible current lot/revision; no clinical release or activation of concentration for automated dose calculation.",
+  "eligibleForPublicRelease": false,
+  "doseCalculationEligible": false
+}
