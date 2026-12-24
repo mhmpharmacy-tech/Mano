@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 245,
+      "key": "family:dimetimax-shahrdaru",
+      "volumeMl": 30,
+      "ownerCorrectedStorage": {
+        "generalBelowC": 30,
+        "afterOpeningDuration": "one month",
+        "specificInUseTemperatureEstablished": false,
+        "refrigerationRequirementEstablished": false,
+        "basis": "owner confirmed same proposed values as Dimetin, kept as a separate exact product correction"
+      },
+      "brandIdentitySource": "https://www.darooyab.ir/B-1228135811/DIMETIMEX-40MG-ML-DROP",
+      "publicAgeContentPolicy": {
+        "agesYears": {
+          "operator": ">",
+          "threshold": 2
+        },
+        "atOrBelowThreshold": "clinicianReferralOnly",
+        "underlyingClinicalEligibilityNotAsserted": true,
+        "doseCalculationEligible": false
+      },
+      "priorRefrigerationClaimSupersededInProposedCopy": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 247,
+      "key": "family:dimetin-toliddaru",
+      "volumeMl": 30,
+      "referenceStorage": {
+        "generalBelowC": 30,
+        "afterOpeningDuration": "one month",
+        "specificInUseTemperatureEstablished": false,
+        "refrigerationRequirementEstablished": false,
+        "source": "https://www.darooyab.ir/B-1228035289/DIMETIN-ORAL-DROP"
+      },
+      "publicAgeContentPolicy": {
+        "agesYears": {
+          "operator": ">",
+          "threshold": 2
+        },
+        "atOrBelowThreshold": "clinicianReferralOnly",
+        "underlyingClinicalEligibilityNotAsserted": true,
+        "doseCalculationEligible": false
+      },
+      "priorRefrigerationClaimSupersededInProposedCopy": true,
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Public editorial gate is not a contraindication or automatic indication for older children. No transfer to other dimeticone/simeticone packages."
+}
