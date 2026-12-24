@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:bebelac-comfort",
+  "market": "Iran",
+  "variant": "Bebelac Comfort powder; exact can size not given",
+  "field": "afterOpeningDuration",
+  "ownerReported": {
+    "durationMonths": 1,
+    "scope": "dry powder in opened can only"
+  },
+  "basis": "Owner confirmed one month for the named Comfort presentation separately from LF. Exact local can and temperature not independently verified. Not prepared formula or release approval.",
+  "eligibleForPublicRelease": false
+}
