@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:eurhovital-babyjuice-30",
+  "market": "Iran",
+  "variant": "EurhoVital BabyJuice oral drops 30 mL new formula",
+  "field": "vitaminCount",
+  "ownerReportedCartonReading": {
+    "vitamins": 11
+  },
+  "basis": "Owner confirmed count on new local package, consistent with holder packaging. No transfer of 13-vitamin version, composition amounts or refrigerated PAO.",
+  "eligibleForPublicRelease": false
+}
