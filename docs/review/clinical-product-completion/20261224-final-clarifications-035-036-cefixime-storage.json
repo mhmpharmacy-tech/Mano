@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "ordinal": 35,
+      "key": "family:cefixime-tehranchemie-50",
+      "finalVolumeMl": 50,
+      "source": "https://www.darooyab.ir/B-1228077135/CEFIXIME-TEHRANCHEMIE-100MG-5ML-50ML-SUSP",
+      "ownerReportedLabel": {
+        "afterPreparationDurationDays": 7,
+        "afterPreparationStorage": "refrigerated",
+        "waterToBottleMark": true
+      },
+      "eligibleForPublicRelease": false,
+      "exactCanonicalBindingPending": true
+    },
+    {
+      "ordinal": 36,
+      "key": "family:cefixime-tehranchemie-100",
+      "finalVolumeMl": 100,
+      "source": "https://www.darooyab.ir/B-1228034572/CEFIXIME-TEHRAN-CHEMIE-100MG-5ML-100ML-FOR-SUSP",
+      "ownerReportedLabel": {
+        "afterPreparationDurationDays": 7,
+        "afterPreparationStorage": "refrigerated",
+        "waterToBottleMark": true
+      },
+      "eligibleForPublicRelease": false,
+      "exactCanonicalBindingPending": true
+    }
+  ],
+  "note": "Owner supplied both sizes separately; no numeric refrigeration range, added-water amount, or Afa Chimie transfer."
+}
