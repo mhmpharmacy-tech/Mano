@@ -2712,6 +2712,26 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1061"
       ],
       "note": "Two #1058 lockfiles match main byte-for-byte; all 559 Batch C rows explicitly unverified on main and current Web/Android display guards preserve newer scope. Five older PRs closed without merge. No branch deletion."
+    },
+    {
+      "id": "pr1083-merge-624f4359",
+      "type": "merge",
+      "observed_main": "624f435919667d22ca6cae7230f35323452bb148",
+      "status": "merged",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1083"
+      ],
+      "note": "Local staging excludes named offline labs. Both exact hosted CI checks passed. No provider deploy."
+    },
+    {
+      "id": "pr806-merge-9d8fe8b4",
+      "type": "merge",
+      "observed_main": "9d8fe8b4fb969c1d90e0c98c5ebbe8f0ca51a73a",
+      "status": "merged",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/806"
+      ],
+      "note": "Only one test file, 9/9 local and exact web CI passed. No operational, clinical or deployment changes."
     }
   ]
 }
