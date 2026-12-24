@@ -986,3 +986,34 @@ test('Frice watermelon is a distinct identification-only package with a pinned o
   assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
   assert.equal(atlasProductPhotoState(row.key).kind, 'available');
 });
+
+test('direct shelf crops are pinned to their three exact packages', () => {
+  const keys = ["pack:vitaland-vitamin-c-syrup-200","pack:simorgh-calmerz-orange-syrup-200","pack:arvand-premilatic-20-tablets-60"];
+  for (const key of keys) {
+    const row = marketIdentities.items.find(item => item.key === key);
+    const receipt = marketVisuals.entries.find(item => item.productKey === key);
+    assert.ok(row?.photo && receipt, key);
+    assert.equal(receipt.imageOrigin, 'owner_shelf_photo_crop');
+    assert.equal(receipt.displayPath, row.photo.path);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    assert.equal(findActiveAtlasProduct(key)?.reportedIdentity?.strength, null);
+  }
+  assert.equal(findActiveAtlasProduct('pack:eadeh-sunactin-standard-drops-30'), undefined);
+  assert.equal(findActiveAtlasProduct('pack:afa-afaclav-500-125-tablets-20'), undefined);
+  assert.ok(findActiveAtlasProduct('family:eadeh-sunactin-forte-30'));
+});
+
+test('Colda Maris throat crop remains identification-only and separate from nasal models', () => {
+  const key = 'pack:colda-maris-throat-carragelose-20';
+  const state = atlasProductPhotoState(key);
+  assert.equal(state.kind, 'available');
+  if (state.kind !== 'available') return;
+  assert.equal(state.entry.visual.path, '/assets/images/products/mano-intake-colda-maris-throat-carragelose-20.webp');
+  assert.ok(state.entry.visual.limitation?.includes('نوشته‌های ریز خوانا نیست'));
+  assert.equal(state.entry.visual.clinicalApprovalGranted, false);
+  assert.equal(state.entry.visual.labelTextVerified, false);
+  assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  assert.equal(findActiveAtlasProduct(key)?.reportedIdentity?.strength, null);
+  assert.notEqual(atlasProductPhotoState('pack:colda-maris-pro-20').kind, 'different-strength');
+});

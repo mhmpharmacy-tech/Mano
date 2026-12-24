@@ -8,6 +8,7 @@ import proFlorReconstruction from '../data/catalog-review/proflor-public-reconst
 import { atlasPediatricSafetyNote } from '../domain/atlasPediatricSafetyNotes.ts';
 import { AtlasDisclosure } from './AtlasDisclosure.tsx';
 import { AtlasIntakePackageFacts } from './AtlasIntakePackageFacts.tsx';
+import { AtlasReferenceProfileSections } from './AtlasReferenceProfileSections.tsx';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
 import { buildAtlasBabyCareCounseling } from '../domain/atlasBabyCareCounseling.ts';
 import { buildAtlasDermatologyCounseling } from '../domain/atlasDermatologyCounseling.ts';
@@ -203,6 +204,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         <a className="inline-flex min-h-[44px] items-center underline" href={fefolLabel.sourcePage} target="_blank" rel="noopener noreferrer">صفحه سازنده</a>
       </section>}
       {packageReference&&<AtlasIntakePackageFacts productKey={productKey} />}
+      <AtlasReferenceProfileSections productKey={productKey} />
       {packageReference&&<section data-testid="atlas-package-identification-source" className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">منبع و حدود این صفحه</h2>
         <p className="text-sm leading-7">{packageReference.market==='foreign'?'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است. ':''}این صفحه فقط برای شناسایی بسته است. سن مصرف، دوز، کاربرد درمانی و جایگزینی بررسی نشده‌اند.</p>

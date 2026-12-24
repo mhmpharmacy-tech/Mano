@@ -1,3 +1,4 @@
+import ownerEternivitZitoVitapedia from '../data/catalog-review/20261222-owner-eternivit-zito-vitapedia.json';
 import owner6755Extra from '../data/catalog-review/20261223-owner-6755-6763.json';
 import owner6736 from '../data/catalog-review/20261223-owner-6736-6745.json';
 import owner6755 from '../data/catalog-review/20261223-owner-6755.json';
@@ -41,7 +42,17 @@ const excluded = new Set<string>(scope.excludedKeys);
 const retiredFromPublicAtlas = new Set<string>(['family:oseltamivir-mahhakim-60', 'pack:shelf-pelargin-adult-120']);
 // Owner confirmed this identity for public package identification only. Clinical review scope remains unchanged.
 const publicIdentityExceptions = new Set<string>(['family:tamavir-60-75']);
-const products = new Map((catalog.items as AtlasProduct[]).filter(p=>(!excluded.has(p.key)||publicIdentityExceptions.has(p.key))&&!retiredFromPublicAtlas.has(p.key)).map(p=>[p.key,p.key === NAN_LF_KEY ? {...p, name: atlasVisibleProductName(p.key,p.name)} : p]));
+// Preserve the conflicting source figures in the review registry, not as public package strength.
+const publicStrengthHolds = new Set<string>(['family:bsk-kid3-fort-15', 'base:sanostol-plus-iron']);
+const products = new Map((catalog.items as AtlasProduct[]).filter(p=>(!excluded.has(p.key)||publicIdentityExceptions.has(p.key))&&!retiredFromPublicAtlas.has(p.key)).map(p=>[
+  p.key,
+  p.key === NAN_LF_KEY ? {...p, name: atlasVisibleProductName(p.key,p.name)}
+    : publicStrengthHolds.has(p.key) && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, strength: null}}
+    : p.key === 'base:sanostol-omega3' ? {...p, ingredients:['روغن ماهی','مجموع اسیدهای چرب امگا ۳']}
+    : p.key === 'family:farabiotic-reuteflor-sachet-10' && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, active:'Lactobacillus reuteri؛ سویه دقیق تأیید نشده'}}
+    : p.key === 'family:arta-baby-synbiotic-30' && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, active: 'سین‌بیوتیک؛ سویه‌های بسته نیازمند تطبیق'}}
+    : p,
+]));
 const photos = new Map<string, Entry>();
 for (const row of [...atlasBrowsablePackageEntries, ...zilineWeeCare.items.filter(isAtlasOwnerPackageEntry)]) {
   if (products.has(row.key) || excluded.has(row.key)) continue;
@@ -60,7 +71,7 @@ for (const row of [...atlasBrowsablePackageEntries, ...zilineWeeCare.items.filte
     productKey: row.key, name, category: row.group, path: row.photo.path,
     clinicalApprovalGranted: false, labelTextVerified: false, visualKind: manufacturerRender || marketVisual?.imageOrigin === 'manufacturer_pack_render' ? 'manufacturer_pack_render' : (shelfVisual?.origin === 'published_pack_render_normalized' || shelfVisual?.origin === 'owner_authorized_reference_reconstruction') ? 'reference_reconstruction' : 'photographic_reference',
     imageOrigin: manufacturerRender ? 'manufacturer_pack_render' : shelfVisual?.origin ?? marketVisual?.imageOrigin,
-    limitation: manufacturerRender ? 'طرح بسته از سایت سازنده؛ تطابق با بسته فعلی بازار ایران و متن برچسب تأیید نشده است.' : shelfVisual?.origin === 'owner_authorized_reference_reconstruction' ? 'بازسازی تصویری؛ جزئیات بسته ممکن است متفاوت باشد و متن برچسب تأیید نشده است.' : shelfVisual?.origin === 'published_pack_render_normalized' ? 'رندر مرجع بسته؛ برای تأیید متن برچسب معتبر نیست.' : row.key === 'pack:fteco-pediatric-spacer' ? 'نمای دمیار و ماسک؛ جعبه در تصویر نیست.' : row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
+    limitation: manufacturerRender ? 'طرح بسته از سایت سازنده؛ تطابق با بسته فعلی بازار ایران و متن برچسب تأیید نشده است.' : shelfVisual?.origin === 'owner_authorized_reference_reconstruction' ? 'بازسازی تصویری؛ جزئیات بسته ممکن است متفاوت باشد و متن برچسب تأیید نشده است.' : shelfVisual?.origin === 'published_pack_render_normalized' ? 'رندر مرجع بسته؛ برای تأیید متن برچسب معتبر نیست.' : row.key === 'pack:colda-maris-throat-carragelose-20' ? 'عکس مرجعِ بستهٔ واقعی برای شناسایی محصول؛ نوشته‌های ریز خوانا نیست و این عکس برای تأیید برچسب یا دستور مصرف نیست.' : row.key === 'pack:fteco-pediatric-spacer' ? 'نمای دمیار و ماسک؛ جعبه در تصویر نیست.' : row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
   }, representative: false });
 }
 
@@ -421,7 +432,7 @@ if (owner6755.schemaVersion === 1 && owner6755.scope === 'owner_package_visual_o
         row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp') continue;
     photos.set(key, {representative:false, visual:{productKey:key, name:row.name, category:row.group,
       path:row.path, sha256:row.sha256, visualKind:row.origin === 'owner_authorized_reference_reconstruction' ? 'reference_reconstruction' : 'photographic_reference',
-      imageOrigin:row.origin, regionalPhotographicReference:row.origin !== 'owner_authorized_reference_reconstruction',
+      imageOrigin:row.origin, ...(row.origin !== 'owner_authorized_reference_reconstruction' ? {regionalPhotographicReference:true as const} : {}),
       clinicalApprovalGranted:false, labelTextVerified:false, limitation:row.limitation}});
   }
 }
@@ -468,6 +479,28 @@ if (owner6755Extra.schemaVersion === 1 && owner6755Extra.scope === 'owner_packag
       category:row.group, path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
       regionalPhotographicReference:true, clinicalApprovalGranted:false,
       labelTextVerified:false, limitation:row.limitation}});
+  }
+}
+
+// Owner-supplied photographs: visual identification only.
+if (ownerEternivitZitoVitapedia.schemaVersion === 1 &&
+    ownerEternivitZitoVitapedia.scope === 'visual_identification_only' &&
+    ownerEternivitZitoVitapedia.clinicalApprovalGranted === false &&
+    ownerEternivitZitoVitapedia.labelTextVerified === false) {
+  for (const row of ownerEternivitZitoVitapedia.entries) {
+    if (!row.ownerVisualApproved || row.clinicalApprovalGranted !== false ||
+        row.labelTextVerified !== false || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        !/^pack:owner-(eternivit|alhavi-zitokid|vitapedia)-[a-z0-9-]+$/.test(row.productKey) ||
+        !/^\/assets\/images\/products\/mano-owner-[a-z0-9-]+\.webp$/.test(row.path) ||
+        products.has(row.productKey) || excluded.has(row.productKey) || retiredFromPublicAtlas.has(row.productKey)) continue;
+    const key = row.productKey;
+    products.set(key, {key, name:row.name, group:'supplement', company:row.brand,
+      sourceStatus:'owner_supplied_image', packageIdentificationOnly:true,
+      reportedIdentity:{form:row.form, pack:row.pack, strength:null}});
+    photos.set(key, {representative:false, visual:{productKey:key, name:row.name,
+      category:'supplement', path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
+      regionalPhotographicReference:true, clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:'عکس ارسالی برای شناسایی ظاهری بسته؛ متن برچسب و تأیید بالینی مستقلاً بررسی نشده‌اند.'}});
   }
 }
 

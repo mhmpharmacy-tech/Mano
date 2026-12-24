@@ -358,25 +358,7 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "url": "https://www.medlineplus.gov/druginfo/meds/a601170.html",
     "year": "بازدید ۲۰۲۶",
     "categoryFa": "آموزش مصرف دارو",
-    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
-  },
-  {
-    "id": "aao_eye_drops",
-    "titleFa": "روش چکاندن قطره چشم",
-    "organization": "AAO",
-    "url": "https://aao.org/eye-health/drugs/how-to-put-in-eye-drops",
-    "year": "بازدید ۲۰۲۶",
-    "categoryFa": "آموزش مصرف دارو",
-    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
-  },
-  {
-    "id": "nhs_carmellose",
-    "titleFa": "روش مصرف قطره کارملوز",
-    "organization": "NHS",
-    "url": "https://www.nhs.uk/medicines/carmellose-sodium/how-and-when-to-use-carmellose-sodium-eye-drops/",
-    "year": "بازدید ۲۰۲۶",
-    "categoryFa": "آموزش مصرف دارو",
-    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
+    "summaryFa": "مرجع آموزش مصرف برای مراقبان کودک."
   },
   {
     "id": "aao_artificial_tears",
