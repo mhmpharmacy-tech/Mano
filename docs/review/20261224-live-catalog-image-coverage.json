@@ -55,5 +55,12 @@
     "mainBlobAndMagicVerified": 109,
     "liveAllVerified": false
   },
-  "changesToPublishedArtwork": 0
+  "changesToPublishedArtwork": 0,
+  "liveHttpImageCheck": {
+    "manifestMatchedMarker": true,
+    "registeredPathsCheckedByHead": 392,
+    "http200WithImageContentType": 392,
+    "failed": 0,
+    "note": "HTTP headers are separate from browser decoding; browser checks reported separately."
+  }
 }
