@@ -2593,6 +2593,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1080"
       ],
       "note": "Three actual cropped photos: Seagull Bite Pro repellent 100 mL, after-bite lotion 30 mL and Smarty Max Appetite 150 mL. Exact package identity only, no clinical promotion or formula substitutions."
+    },
+    {
+      "id": "20261224-sandrous-d3-pr1081-open",
+      "type": "image-review",
+      "observed_main": "9392ff4de219be49d2af75892f6f8b7dc3c710e4",
+      "status": "scoped-pr-queued-after-1080",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1081"
+      ],
+      "note": "Sandrous pineapple D3 syrup exact front crop and matching market volume 200 mL. No numeric strength or guidance. Celeard volume and Kinder different pictured variant remain held."
     }
   ]
 }
