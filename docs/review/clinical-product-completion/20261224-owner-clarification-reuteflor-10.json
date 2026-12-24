@@ -6,8 +6,9 @@
   "variant": "Reuteflor 10 sachets; separate from 28 sachets",
   "field": "generalStorage",
   "ownerReportedCartonReading": {
-    "refrigerate": true
+    "refrigerate": true,
+    "cfuPerSachet": 800000000
   },
-  "basis": "Owner confirmed refrigeration on the 10-sachet carton, corroborating the manufacturer page for that pack. The official 28-sachet leaflet remains distinct. Exact numeric range and label photo not supplied in this exchange.",
+  "basis": "Owner confirmed refrigeration on the 10-sachet carton, corroborating the manufacturer page for that pack. The official 28-sachet leaflet remains distinct. Exact numeric range and label photo not supplied in this exchange. Owner separately confirmed 800 million CFU per sachet, consistent with the named manufacturer entry; not a powder mass or a dose.",
   "eligibleForPublicRelease": false
 }
