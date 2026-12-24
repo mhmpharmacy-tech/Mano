@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:eurhovital-ad-30",
+  "market": "Iran",
+  "variant": "EurhoVital A+D oral drops 30 mL",
+  "field": "vitaminDConcentration",
+  "ownerReportedCartonReading": {
+    "vitaminDInternationalUnits": 600,
+    "basisMl": 1
+  },
+  "basis": "Owner confirmed the exact denominator for the vitamin D row. Do not equate concentration with recommended dose or copy denominator to the vitamin A row without separate evidence. Conflicting secondary 400 IU/mL not adopted. No dose engine activation.",
+  "eligibleForPublicRelease": false,
+  "doseCalculationEligible": false
+}
