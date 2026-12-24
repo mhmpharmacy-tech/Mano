@@ -1051,6 +1051,77 @@
       "labelPopulationFa": null,
       "secondarySourceUrl": "https://darukala.ir/image/Brands/S.G%20Artiman/Sega-Nose/-%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DA%AF%D8%A7-%D9%86%D9%88%D8%B2-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86.png",
       "sourceUrl": "https://darukala.ir/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DA%AF%D8%A7-%D9%86%D9%88%D8%B2-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86"
+    },
+    {
+      "key": "pack:thymian-mina-120ml",
+      "sourceUrl": "https://ebneyamin.ir/Store/mina-thymian-syrup-120-ml/",
+      "labelScopeFa": "نام و شکل شربت در نما و ۱۲۰ میلی‌لیتر روی جعبهٔ همان محصول در عکس قفسه دیده می‌شود؛ فرمول از این نما خوانا نیست.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "سن و مقدار مصرف کودک از این تصویر مشخص نیست."
+      ],
+      "distinctionFa": "تیمیان مینا با تایمکس یا تایمکس پلاس یکی نیست.",
+      "reviewHoldFa": "دستور مصرف، سن، نگهداری و مهلت پس از بازکردن تا تطبیق بروشور همین بسته کامل نشده‌اند. شناسایی ظاهری افزایش یا تعیین دوز نیست.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:behestamol-behestan-100mgml-15ml",
+      "sourceUrl": "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D9%87%D8%B3%D8%AA%D8%A7%D9%85%D9%88%D9%84-100-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-15-%D9%85%DB%8C%D9%84%DB%8C/",
+      "labelScopeFa": "اطلاعات روی نمای جلوی جعبهٔ بهستامول ۱۰۰؛ کاربرد اعداد زیر فقط شناسایی غلظت است.",
+      "compositionBasisFa": "هر ۱ میلی‌لیتر؛ نه مقدار مصرف کودک.",
+      "compositionFa": [
+        "استامینوفن ۱۰۰ میلی‌گرم در هر ۱ میلی‌لیتر.",
+        "سوکرالوز ۴ میلی‌گرم در هر ۱ میلی‌لیتر، شیرین‌کننده."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "هم‌زمان با فرآوردهٔ دیگری که استامینوفن دارد مصرف نشود."
+      ],
+      "distinctionFa": "بهستامول بهستان با قطرهٔ استامینوفن بهسا یا پاراکید یکی نیست؛ نسبت قطره‌چکان را از برند دیگر منتقل نکنید.",
+      "reviewHoldFa": "دستور مصرف، سن، نگهداری و مهلت پس از بازکردن تا تطبیق بروشور همین بسته کامل نشده‌اند. شناسایی ظاهری افزایش یا تعیین دوز نیست.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:najo-tears-gel-5g",
+      "sourceUrl": "https://ebneyamin.ir/Store/%DA%98%D9%84-%D8%A7%D8%B4%DA%A9-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C-%D9%86%D8%A7%DA%98%D9%88-%D8%AA%DB%8C%D8%B1%D8%B2-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%86%D8%A7%DA%98%D9%88-5-%DA%AF%D8%B1%D9%85/",
+      "labelScopeFa": "نمای انتهای جعبه، وزن ۵ گرم و شکل ژل استریل چشمی را نشان می‌دهد؛ پشت جعبه یا تیوب دیده نشده.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "غلظت، نگهدارنده و مهلت پس از بازکردن این وزن تأیید نشده است."
+      ],
+      "distinctionFa": "مدل ۵ گرمی جعبهٔ آبی تیره؛ جدا از ۱۰ گرم و از قطره‌های اشک مصنوعی.",
+      "reviewHoldFa": "دستور مصرف، سن، نگهداری و مهلت پس از بازکردن تا تطبیق بروشور همین بسته کامل نشده‌اند. شناسایی ظاهری افزایش یا تعیین دوز نیست.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:najo-tears-gel-10g",
+      "sourceUrl": "https://pillix.ir/medicine/med-2d0h",
+      "labelScopeFa": "نمای انتهای جعبه، وزن ۱۰ گرم و شکل ژل استریل چشمی را تأیید می‌کند؛ منابع ثانویه دربارهٔ مادهٔ مؤثره یکسان نیستند.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "غلظت یا مهلت پس از بازکردن از روی این نما تعیین نشده است."
+      ],
+      "distinctionFa": "مدل ۱۰ گرمی جعبهٔ آبی روشن؛ جدا از ۵ گرم و از قطره‌های اشک مصنوعی.",
+      "reviewHoldFa": "دستور مصرف، سن، نگهداری و مهلت پس از بازکردن تا تطبیق بروشور همین بسته کامل نشده‌اند. شناسایی ظاهری افزایش یا تعیین دوز نیست.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     }
   ]
 }

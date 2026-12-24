@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "scope": "review_only_no_clinical_activation",
+  "observedMain": "b5440051c142b10e05f892876af2d7b0060d168a",
+  "date": "2026-12-24",
+  "visualEvidence": [
+    {
+      "key": "pack:thymian-mina-120ml",
+      "sourceUrl": "https://ebneyamin.ir/Store/mina-thymian-syrup-120-ml/",
+      "cropView": "selected_carton_face",
+      "sourcePhotoSha256": "e18d74bdad104afb8351e1d82722c2c735605cca50d6e9468d95cd31bba14a36",
+      "cropQuadrilateral": [
+        [
+          207,
+          253
+        ],
+        [
+          672,
+          159
+        ],
+        [
+          749,
+          778
+        ],
+        [
+          442,
+          957
+        ]
+      ],
+      "originalSha256": "9825f4cb35f1db971216a29e04a886dc0d48d8d37c4b3d91622d528bb9360376",
+      "displaySha256": "8bdc249de39ce8216a1800f80bc0d79ac11df6e79a1fa8fa3e73b989dbf96139",
+      "packageAgeMinimum": null,
+      "numericDose": null,
+      "openingDuration": null,
+      "verifiedStorage": null,
+      "pharmacistClinicalApproval": false,
+      "clinicalRuntime": false
+    },
+    {
+      "key": "pack:behestamol-behestan-100mgml-15ml",
+      "sourceUrl": "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D9%87%D8%B3%D8%AA%D8%A7%D9%85%D9%88%D9%84-100-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-15-%D9%85%DB%8C%D9%84%DB%8C/",
+      "cropView": "selected_carton_face",
+      "sourcePhotoSha256": "507432d712b9cb79f1fd40abc9b9b8b040ed5508c843989292d50f70ac2a6eae",
+      "cropQuadrilateral": [
+        [
+          229,
+          435
+        ],
+        [
+          871,
+          405
+        ],
+        [
+          801,
+          1196
+        ],
+        [
+          355,
+          1216
+        ]
+      ],
+      "originalSha256": "38a5abf64beb2b5a40736853ea6336474dbcbe588fe5feda8da07853c3e92a17",
+      "displaySha256": "2b7f3b9c4d4a7dab0263282d159fd7bc198e00c3ced50514bc20f870549696bd",
+      "packageAgeMinimum": null,
+      "numericDose": null,
+      "openingDuration": null,
+      "verifiedStorage": null,
+      "pharmacistClinicalApproval": false,
+      "clinicalRuntime": false
+    },
+    {
+      "key": "pack:najo-tears-gel-5g",
+      "sourceUrl": "https://ebneyamin.ir/Store/%DA%98%D9%84-%D8%A7%D8%B4%DA%A9-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C-%D9%86%D8%A7%DA%98%D9%88-%D8%AA%DB%8C%D8%B1%D8%B2-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%86%D8%A7%DA%98%D9%88-5-%DA%AF%D8%B1%D9%85/",
+      "cropView": "carton_end_panel",
+      "sourcePhotoSha256": "f8d8fd66655147a82d26b0a2f770d6321bd8abe549e5e0f31c6678237b685cbd",
+      "cropQuadrilateral": [
+        [
+          641,
+          759
+        ],
+        [
+          861,
+          750
+        ],
+        [
+          866,
+          906
+        ],
+        [
+          639,
+          921
+        ]
+      ],
+      "originalSha256": "eb99f4c75cf068030bc625a6b453a196c1ebfc506da6c7e35e7cf92108bd071a",
+      "displaySha256": "883b8742f365ebbc6dbb19d97178e345b5c9cbbb5b94dc46dffb7f2581f959bd",
+      "packageAgeMinimum": null,
+      "numericDose": null,
+      "openingDuration": null,
+      "verifiedStorage": null,
+      "pharmacistClinicalApproval": false,
+      "clinicalRuntime": false
+    },
+    {
+      "key": "pack:najo-tears-gel-10g",
+      "sourceUrl": "https://pillix.ir/medicine/med-2d0h",
+      "cropView": "carton_end_panel",
+      "sourcePhotoSha256": "f8d8fd66655147a82d26b0a2f770d6321bd8abe549e5e0f31c6678237b685cbd",
+      "cropQuadrilateral": [
+        [
+          389,
+          359
+        ],
+        [
+          613,
+          358
+        ],
+        [
+          613,
+          516
+        ],
+        [
+          388,
+          531
+        ]
+      ],
+      "originalSha256": "192fb199a1b9893cf2f93336ba25c7d848b229a22a4f8e144f98db169572a572",
+      "displaySha256": "752d1da1d4aa4ef9bb61dd5f3c6ad4a3e216610f5da899fb2ef4019f48359bb0",
+      "packageAgeMinimum": null,
+      "numericDose": null,
+      "openingDuration": null,
+      "verifiedStorage": null,
+      "pharmacistClinicalApproval": false,
+      "clinicalRuntime": false
+    }
+  ],
+  "clinicalRows": [
+    {
+      "key": "pack:thymian-mina-120ml",
+      "role": "شربت گیاهی سرفه؛ ترکیبات فروشگاهی از بستهٔ فعلی تأیید نشده. منابع ثانویه دربارهٔ مصرف کودک کافی نیستند.",
+      "source": "https://mosbatesabz.com/product/mina-thymian-syrup-120-ml/",
+      "context": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba",
+      "boundary": "تک‌نگاشت EMA محدودیت‌های سنی متناسب با فرآوردهٔ آویشن دارد و دستور مصرف این مخلوط محلی نیست. شربت جایگزین ارزیابی مشکل تنفس، بدحالی یا سرفهٔ رو به تشدید نیست.",
+      "missing": "بروشور سازنده، فرمول/مخرج، سن، هشدارها، دما و مهلت مصرف بعد بازشدن."
+    },
+    {
+      "key": "pack:behestamol-behestan-100mgml-15ml",
+      "role": "قطره خوراکی استامینوفن؛ ۱۰۰ mg/mL و سوکرالوز ۴ mg/mL از جدول همین جعبه، نه دوز کودک.",
+      "source": "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D9%87%D8%B3%D8%AA%D8%A7%D9%85%D9%88%D9%84-100-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-15-%D9%85%DB%8C%D9%84%DB%8C/",
+      "context": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Acetaminophen-for-Fever-and-Pain.aspx",
+      "boundary": "مصرف هم‌زمان فرآورده‌های حاوی استامینوفن ریسک تکرار دارد. محاسبه با غلظت همین شیشه و وسیلهٔ اندازه‌گیری مدرج؛ جدول غلظت متفاوت آمریکا، تعداد قطرهٔ بهسا و مدل شربت به این بسته منتقل نمی‌شوند.",
+      "missing": "پشت جعبه/بروشور برای متن خوانای حداقل سن، مدت، قطره‌چکان، احتیاط کبدی، دما و مهلت بازشدن؛ بدون جدول مقدار مصرف."
+    },
+    {
+      "key": "pack:najo-tears-gel-5g",
+      "role": "ژل استریل چشمی اشک مصنوعی؛ ۵ گرم. غلظت، ماده مؤثره و نگهدارنده از پنل حاضر معلوم نیست.",
+      "source": "https://ebneyamin.ir/Store/%DA%98%D9%84-%D8%A7%D8%B4%DA%A9-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C-%D9%86%D8%A7%DA%98%D9%88-%D8%AA%DB%8C%D8%B1%D8%B2-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%86%D8%A7%DA%98%D9%88-5-%DA%AF%D8%B1%D9%85/",
+      "context": "https://www.medlineplus.gov/druginfo/meds/a601171.html",
+      "boundary": "اصل بهداشتی عدم تماس نوک ظرف با چشم و دست. دوز، حداقل سن، لنز و دورریختن پس از بازکردن باید از همان تیوب اخذ شود؛ اعداد مدل ۱۰ یا برند خارجی قابل انتقال نیستند.",
+      "missing": "پنل تیوب ۵ گرم، مقالهٔ سازنده/برگه راهنما برای ماده، غلظت، نگهدارنده، لنز، سن و مهلت بازکردن."
+    },
+    {
+      "key": "pack:najo-tears-gel-10g",
+      "role": "ژل استریل چشمی ۱۰ گرم. پیلیکسِ بازتاب ثبت، کاربومر ۰٫۲٪ گزارش می‌کند؛ یک فروشندهٔ دیگر پلی‌وینیل الکل نوشته است.",
+      "source": "https://pillix.ir/medicine/med-2d0h",
+      "conflictSource": "https://daroomaroo.com/product/%DA%98%D9%84-%DA%86%D8%B4%D9%85%DB%8C-%D9%86%D8%A7%DA%98%D9%88-%D8%AA%DB%8C%D8%B1%D8%B2-0-2-10-%DA%AF%D8%B1%D9%85-najo-tears-0-2-10gr-oph-gel/",
+      "context": "https://www.medicines.org.uk/emc/product/2310/smpc",
+      "boundary": "مرجع ژل خارجی برای ماهیت رده است؛ غلظت، نگهدارنده، فاصلهٔ مصرف، لنز، مهلت و سن بازار ایران از آن منتقل نمی‌شود. در درد چشم یا تغییر دید، ارزیابی لازم است.",
+      "missing": "بروشور سازنده یا پنل دقیق برای حل تعارض ماده، مشخصات تیوب و شرایط استفاده."
+    },
+    {
+      "key": "family:allegrax-omid-100",
+      "role": "ردیف موجود حفظ شد. روی نمای همین جعبه فکسوفنادین ۳۰ mg/5 mL، سوسپانسیون خوراکی ۱۰۰ mL با طعم مخلوط میوه.",
+      "source": "https://pillix.ir/medicine/med-nbgj",
+      "context": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fe864426-c0d6-492a-96be-cd44fd9ca054",
+      "boundary": "تداخل با آبمیوه و آنتی‌اسید آلومینیوم/منیزیم در مرجع رده بررسی شود، اما سن و مقدار مصرف وابسته به اندیکاسیون و بروشور محلی است. طعم میوه به معنی مجاز بودن مصرف دارو با آبمیوه نیست. جوی‌فست ۱۲۰ جداست.",
+      "missing": "پنل کامل برای عبارات دقیق نگهداری/مهلت، سن و دستور محصول؛ بدون ردیف تازه یا تغییر عکس موجود."
+    }
+  ]
+}
