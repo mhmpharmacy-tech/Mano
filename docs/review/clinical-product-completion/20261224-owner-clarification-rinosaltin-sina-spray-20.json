@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:rinosaltin-sina-spray-20",
+  "market": "Iran",
+  "variant": "Sina Darou Rinosaltin nasal spray 0.65%, 20 mL; not drops",
+  "field": "afterOpeningDuration",
+  "ownerReported": {
+    "durationMonths": 1
+  },
+  "basis": "Owner confirmed one month after first opening for exact spray presentation. Printed revision and conditions during use not independently verified. Not transferable to drops.",
+  "eligibleForPublicRelease": false
+}
