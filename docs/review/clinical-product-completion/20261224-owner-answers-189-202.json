@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 189,
+      "key": "base:alhavi-vitokid",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 190,
+      "key": "family:cerelac-almond-puree",
+      "selection": "شیر و گندم ذکر شدن",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "wheatListed": true,
+        "otherAllergensNotAssessed": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 191,
+      "key": "family:hydroderm-kids-spf30",
+      "selection": "فقط عنوان کودک داره",
+      "ownerReportedLabelReading": {
+        "childLabel": true,
+        "numericAgeStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 192,
+      "key": "family:behzinc-behvazan-oint-30",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 193,
+      "key": "base:amivital-melatonin-25",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 194,
+      "key": "family:cerelac-multigrain-fruit",
+      "selection": "شیر و گندم ذکر شدن",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "wheatListed": true,
+        "otherAllergensNotAssessed": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 195,
+      "key": "family:lovesea-kids-hairbody-pink-300",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 196,
+      "key": "family:betamethasone-aburaihan-cream-15",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 197,
+      "key": "base:eurhovital-ad-drops",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 198,
+      "key": "family:cerelac-wheat-apple-milk",
+      "selection": "شیر و گندم ذکر شدن",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "wheatListed": true,
+        "otherAllergensNotAssessed": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 199,
+      "key": "family:matilda-atopic-200",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 200,
+      "key": "family:bromhexine-ramo-60",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 201,
+      "key": "base:freshmorning-lipoferrous",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 202,
+      "key": "family:cerelac-wheat-banana-milk",
+      "selection": "شیر و گندم ذکر شدن",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "wheatListed": true,
+        "otherAllergensNotAssessed": true
+      },
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Owner-reported readings for the matched product only. The allergen response is non-exhaustive; almond and possible traces require exact full panel. Not independent verification or publication authorization."
+}
