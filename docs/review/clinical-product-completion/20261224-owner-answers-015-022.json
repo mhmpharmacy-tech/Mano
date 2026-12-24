@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 15,
+      "key": "pack:hydroderm-cradle-cap-30",
+      "selection": "فقط اسم ترکیب داره",
+      "ownerReportedLabelReading": {
+        "numericAmountStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 16,
+      "key": "family:irox-kids-dental-banana",
+      "selection": "۸۰ گرم",
+      "ownerReportedLabelReading": {
+        "netWeightG": 80
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 17,
+      "key": "pack:giah-essence-kolitic-30",
+      "selection": "به‌ازای ۱ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 1
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 18,
+      "key": "family:bb-cold-goldaru",
+      "selection": "به‌ازای هر گرم",
+      "ownerReportedLabelReading": {
+        "basisGrams": 1
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 19,
+      "key": "family:afaxim-afachemi",
+      "selection": "آب تا خط بطری",
+      "ownerReportedLabelReading": {
+        "waterToBottleMark": true,
+        "addedWaterMl": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 20,
+      "key": "base:hihealth-camvit-ad",
+      "selection": "به‌ازای ۱ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 1
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 21,
+      "key": "base:bebelac-2",
+      "selection": "یک پیمانه در ۳۰ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "waterMl": 30,
+        "scoops": 1,
+        "scope": "Bebelac 2 400 g only"
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 22,
+      "key": "family:ardene-nappy",
+      "selection": "فقط اسم ترکیب داره",
+      "ownerReportedLabelReading": {
+        "numericAmountStated": false
+      },
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "The owner's selected carton-reading answers resolve only the specified field. For 17, 18 and 20 amounts are still open; 15 and 22 no numerical ingredient amounts provided. Formula ratio is only for the named package. No automatic release."
+}
