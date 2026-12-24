@@ -1,0 +1,39 @@
+{
+  "scope": "Iranian market package identity only",
+  "newRow": {
+    "key": "pack:sandrous-vitamin-d3-pineapple-200ml",
+    "observedOnOwnerPhoto": [
+      "Sandrous",
+      "Vitamin D3",
+      "syrup",
+      "pineapple"
+    ],
+    "packSizeMl": 200,
+    "packSizeSource": "Matching market carton, not visible on shelf photo",
+    "cartonComparator": "https://mosbatesabz.com/wp-content/uploads/2024/06/Sandrous-Vitamin-D3-Syrup-1-150x150.jpg",
+    "source": "https://mosbatesabz.com/product/sandrous-vitamin-d3-syrup/",
+    "providedPhotoRenditionSha256": "c0630337a9f078bc5f44826f852f6f1d83ea8f9dbb5be0dc424d32398d341352",
+    "clinicalApproved": false
+  },
+  "holds": [
+    {
+      "product": "Fisher Kinder Appetizer",
+      "ownerFront": "Tutti Frutti; iron, iodine, B1 and B12",
+      "otherFront": "Official linked orange 150 mL image shows vitamin D3",
+      "source": "https://kinder.ir/aptizer-syrup/",
+      "notTransferred": [
+        "volume",
+        "ingredient panel",
+        "dose",
+        "age",
+        "storage"
+      ]
+    },
+    {
+      "product": "Celeard Before Bite",
+      "observed": "Front confirms Celeard and Before Bite, but no volume printed in view.",
+      "marketLead": "https://daroomaroo.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%AF%D9%81%D8%B9-%D8%AD%D8%B4%D8%B1%D8%A7%D8%AA-%DA%A9%D9%84%D8%B1%D8%AF-40-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "note": "40 mL is only a retailer lead; exact photographed volume and strength not verified."
+    }
+  ]
+}

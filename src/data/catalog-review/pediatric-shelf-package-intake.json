@@ -1366,6 +1366,26 @@
         "originalSha256": "5b05e4d1959311b3edcc26f430ed782ee14410b97efd3e4f0d451bec9b662c72",
         "rights": "owner_supplied_original"
       }
+    },
+    {
+      "key": "pack:sandrous-vitamin-d3-pineapple-200ml",
+      "group": "supplement",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شربت ویتامین D3 سندروس، طعم آناناس",
+      "nameEn": "Sandrous Vitamin D3 Syrup, Pineapple",
+      "brand": "سندروس",
+      "form": "شربت خوراکی",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "ویتامین D3؛ مقدار در هر واحد هنوز تأیید نشده است.",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mosbatesabz.com/product/sandrous-vitamin-d3-syrup/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-sandrous-vitamin-d3-pineapple-200ml.webp",
+        "sha256": "d4bca65d4779bae1f35486eaf3c5e9937dc9cd2a064b5c414dd5fc514037cbef",
+        "originalSha256": "58a2d6eb3ef75a5590389cf6fd560ec7f5c67e82ba33ba900af9c0b653c5088f",
+        "rights": "owner_supplied_original"
+      }
     }
   ]
 }
