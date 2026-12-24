@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "pack:ahura-nini-syrup-120",
+  "market": "Iran",
+  "field": "compositionConcentration",
+  "preferredSecondary": {
+    "source": "MosbatSabz",
+    "url": "https://mosbatesabz.com/product/ahura-darou-company-ahura-nini-syrup-120-ml/",
+    "ingredient": "carvone",
+    "amountMg": 0.11,
+    "basisMl": 1
+  },
+  "conflictingSecondary": {
+    "source": "Darumika",
+    "url": "https://darumika.com/product/اهورا-نی-نی-ahura-nini/",
+    "amountMg": 0.45,
+    "basisMl": 30
+  },
+  "basis": "Owner prioritizes MosbatSabz among retailers. This is not a carton reading or product approval. Keep the conflict and independently verify exact Iranian manufacturer/label before publication.",
+  "eligibleForPublicRelease": false
+}
