@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:reuteflor-28",
+  "market": "Iran",
+  "variant": "Reuteflor 28 sachets, not 10 sachets",
+  "field": "storageTemperature",
+  "ownerReportedCartonReading": {
+    "refrigerate": true
+  },
+  "conflictingManufacturerLeaflet": {
+    "roomTemperature": true,
+    "belowCelsius": 25
+  },
+  "basis": "Owner confirmed refrigeration on the observed 28-count box. Archived 28-count manufacturer leaflet differs; do not assume same print revision or silently resolve. Need exact pack photo, lot and matching leaflet before publication. Numeric fridge range not supplied.",
+  "eligibleForPublicRelease": false
+}
