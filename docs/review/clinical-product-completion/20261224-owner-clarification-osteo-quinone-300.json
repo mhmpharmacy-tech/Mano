@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "base:osteo-quinone-syrup",
+  "market": "Iran",
+  "variant": "Osteo-Quinone Iranian syrup 300 mL; not Osteocare",
+  "field": "afterOpeningStorage",
+  "ownerReported": {
+    "durationMonths": 1,
+    "belowCelsius": 30,
+    "unrefrigerated": true
+  },
+  "basis": "Owner confirmed in-use storage applies to Osteo-Quinone 300 mL. Current print/lot and photograph not supplied; no extrapolation to any other product or approval for public release.",
+  "eligibleForPublicRelease": false
+}
