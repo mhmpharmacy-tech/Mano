@@ -2281,6 +2281,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/c140757d9709da2d1f81a1653ae62d1c463aea22"
       ],
       "note": "Final 63 baseline keys now tracked: 479/479, 0 untracked, 631 attached overall and 80 prior-only; 0 fully verified, approved or released. P0 Volotil neonatal mg-to-mL mismatch; no dose activation or publication."
+    },
+    {
+      "id": "catalog-publication-tacril-pimoderm-holds-20261224",
+      "type": "blocker",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "status": "review_only_no_release",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/8f4547663b61bc65d03ad4ba489882c5ec5c0848"
+      ],
+      "note": "Four exact package keys checked. The manufacturer’s shared Tacril page does not establish strength-specific pediatric eligibility. Current in-box leaflets and pharmacist verification remain outstanding. No public release."
     }
   ]
 }
