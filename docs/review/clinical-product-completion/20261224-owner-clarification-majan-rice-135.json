@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:majan-rice-135",
+  "market": "Iran",
+  "variant": "Majan ready rice porridge 135 g",
+  "field": "afterOpeningStorage",
+  "ownerPharmacistFieldApproval": {
+    "scope": "this product only; leftover not contacted by child's feeding spoon",
+    "durationHours": 24,
+    "refrigerate": true
+  },
+  "source": "https://majan-food.com/product/فرنی-برنج/",
+  "conflictingSource": "https://majan-food.com/product-cat/ready-meal/",
+  "basis": "Owner confirmed dedicated manufacturer product page's 24 hours refrigerated for the uncontaminated remainder. General manufacturer FAQ says 2 hours and remains documented. Actual carton was not confirmed in this exchange. Do not apply to other flavours or publish without complete gate.",
+  "eligibleForPublicRelease": false
+}
