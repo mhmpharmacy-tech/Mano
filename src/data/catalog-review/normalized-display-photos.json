@@ -7537,38 +7537,6 @@
       "backgroundMethod": "white_canvas_only",
       "displayAllowed": true,
       "clinicalApprovalGranted": false
-    },
-    {
-      "sourcePath": "/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp",
-      "sourceSha256": "0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8",
-      "displayPath": "/assets/images/normalized-display/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp",
-      "displaySha256": "7488d8cef006a2c15f9e358eb6429ee5d9c3fea73fbc98c60bf8a5a981b58b27",
-      "productKeys": [],
-      "width": 1600,
-      "height": 1600,
-      "longSide": 1312,
-      "sourceFlags": [
-        "pending_visual_review"
-      ],
-      "backgroundMethod": "existing_derivative_pending_visual_review",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
-    },
-    {
-      "sourcePath": "/assets/images/related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp",
-      "sourceSha256": "77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7",
-      "displayPath": "/assets/images/normalized-display/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp",
-      "displaySha256": "a8c802bff6eba3c1a8fce90da0fd7c295177566031d83783387b5bbc655d00f2",
-      "productKeys": [],
-      "width": 1600,
-      "height": 1600,
-      "longSide": 1312,
-      "sourceFlags": [
-        "pending_visual_review"
-      ],
-      "backgroundMethod": "existing_derivative_pending_visual_review",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
     }
   ]
 }
