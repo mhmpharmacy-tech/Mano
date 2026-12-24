@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "pack:simorgh-mct-oil-120",
+  "market": "Iran",
+  "variant": "Simorgh MCT oil, 120 mL, green package",
+  "field": "totalFatLabelTranscription",
+  "ownerPharmacistFieldApproval": {
+    "literalManufacturerTable": {
+      "fatGrams": 33.93,
+      "basisMl": 100
+    },
+    "scope": "transcription selection; not clinical nutrition/calculation"
+  },
+  "makerSource": "https://simorghdarou.com/product/mct-oil-simorgh/",
+  "conflictingSamePage": {
+    "oilGrams": 4.66,
+    "basisMl": 5
+  },
+  "conflictingSecondary": {
+    "totalFatGrams": 93.33,
+    "basisMl": 100,
+    "source": "https://mosbatesabz.com/product/simorgh-darou-attar-mct-oil/"
+  },
+  "basis": "Owner confirmed literal manufacturer table cell. Internal contradiction unresolved; current printed nutrition label and revision needed before numeric publication or nutritional calculation.",
+  "eligibleForPublicRelease": false,
+  "nutritionCalculationEligible": false
+}
