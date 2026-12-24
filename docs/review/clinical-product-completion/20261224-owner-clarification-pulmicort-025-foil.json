@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:pulmicort-cobel-025",
+  "market": "Iran",
+  "variant": "Pulmicort nebulizer suspension 0.25 mg/mL, Iranian market pack",
+  "field": "afterOpeningFoilPouchStorage",
+  "ownerReportedLeafletReading": {
+    "untilPrintedExpiry": true,
+    "scope": "only individually sealed ampoules kept in opened foil pouch"
+  },
+  "basis": "Owner confirmed in-use wording explicitly refers to foil pouch, not opened ampoules or unopened pack expiry alone. Local leaflet image and lot not independently captured. Foreign instructions not substituted; no activation or release.",
+  "eligibleForPublicRelease": false
+}
