@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 233,
+      "key": "family:dex-debet-alhavi-60",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 234,
+      "key": "base:vitalogic-osteo-wellchild",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 235,
+      "key": "family:dextacold-c-amin-60",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 236,
+      "key": "base:vitaviva-melatonight",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 237,
+      "key": "family:dextromethorphan-amin-60",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 238,
+      "key": "base:vivakids-ad-drops",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 239,
+      "key": "family:dextromethorphan-exir-120",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 240,
+      "key": "base:vivakids-ferosis-liposomal",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 241,
+      "key": "family:dextromethorphan-exir-60",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 242,
+      "key": "base:vivakids-multivitamin-liquid",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 243,
+      "key": "family:dezokid-alhavi-120",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 244,
+      "key": "base:vivakids-zinc-plus",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 245,
+      "key": "family:dimetimax-shahrdaru",
+      "selection": "فعلاً کنار بماند",
+      "ownerDecision": "hold_excluded_pending_new_explicit_review",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 246,
+      "key": "family:alhavi-zitokid-15",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 247,
+      "key": "family:dimetin-toliddaru",
+      "selection": "فعلاً کنار بماند",
+      "ownerDecision": "hold_excluded_pending_new_explicit_review",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 248,
+      "key": "family:alltone-albone-150",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 249,
+      "key": "family:domperidone-nona-100",
+      "selection": "فعلاً کنار بماند",
+      "ownerDecision": "hold_excluded_pending_new_explicit_review",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 250,
+      "key": "family:apovital-omega3-150",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 251,
+      "key": "family:domperidone-ofogh-200",
+      "selection": "فعلاً کنار بماند",
+      "ownerDecision": "hold_excluded_pending_new_explicit_review",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 252,
+      "key": "family:argibest-nutribest",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 253,
+      "key": "family:domperidone-sinapishgam-120",
+      "selection": "فعلاً کنار بماند",
+      "ownerDecision": "hold_excluded_pending_new_explicit_review",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 254,
+      "key": "family:arian-calcipower-300",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 255,
+      "key": "family:flixotide-armad-mdi-125",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 256,
+      "key": "family:bioformula-megakid-200",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 257,
+      "key": "family:fourcold-tidi-120",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 258,
+      "key": "family:bsk-kid3-15",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 259,
+      "key": "family:guaiaphax-kharazmi-60",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 260,
+      "key": "family:bsk-klevikids-30",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 261,
+      "key": "family:guaifenesin-amin-60",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 262,
+      "key": "family:buddy-baby-arginine-multi-200",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Owner-reported readings for the matched product only. Five explicit holds. Not independent verification or publication authorization."
+}
