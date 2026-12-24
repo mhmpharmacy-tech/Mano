@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 249,
+      "priorKey": "family:domperidone-nona-100",
+      "ownerReportedLabelReading": {
+        "brand": "Motilena",
+        "manufacturer": "Nona Darou Pars",
+        "volumeMl": 120
+      },
+      "identityDisposition": "proposed separate 120 mL record, do not overwrite 100 mL",
+      "openFields": [
+        "exactLabelStrength",
+        "inUseStorage",
+        "afterOpeningDuration",
+        "clinicalEligibility"
+      ],
+      "eligibleForPublicRelease": false
+    }
+  ]
+}
