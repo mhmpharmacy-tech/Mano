@@ -16,9 +16,15 @@ test('four checked shelf packs remain exact and visual-only', () => {
     const label = notes.items.find(x => x.key === key);
     assert.ok(label);
     assert.equal(label.labelPopulationFa, null);
-    assert.equal(label.storageFa, null);
     assert.equal(label.handlingFa, null);
-    if (slug.includes('najo')) assert.equal(label.compositionFa.length, 0);
+    if (slug.includes('najo')) {
+      assert.equal(label.compositionFa.length, 0);
+      assert.match(label.storageFa ?? '', /۱۴ روز پس از اولین بازکردن/);
+      assert.match(label.storageFa ?? '', /طبق گزارش داروساز/);
+      assert.match(label.storageFa ?? '', /دمای نگهداری در این بررسی تأیید نشده/);
+    } else {
+      assert.equal(label.storageFa, null);
+    }
   }
   assert.ok(findActiveAtlasProduct('family:allegrax-omid-100'));
   assert.ok(!atlasShelfPackageEntries.some(x => x.key.includes('allegrax-omid')));

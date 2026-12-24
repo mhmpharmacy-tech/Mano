@@ -156,7 +156,9 @@
       "source": "https://ebneyamin.ir/Store/%DA%98%D9%84-%D8%A7%D8%B4%DA%A9-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C-%D9%86%D8%A7%DA%98%D9%88-%D8%AA%DB%8C%D8%B1%D8%B2-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%86%D8%A7%DA%98%D9%88-5-%DA%AF%D8%B1%D9%85/",
       "context": "https://www.medlineplus.gov/druginfo/meds/a601171.html",
       "boundary": "اصل بهداشتی عدم تماس نوک ظرف با چشم و دست. دوز، حداقل سن، لنز و دورریختن پس از بازکردن باید از همان تیوب اخذ شود؛ اعداد مدل ۱۰ یا برند خارجی قابل انتقال نیستند.",
-      "missing": "پنل تیوب ۵ گرم، مقالهٔ سازنده/برگه راهنما برای ماده، غلظت، نگهدارنده، لنز، سن و مهلت بازکردن."
+      "missing": "پنل تیوب ۵ گرم، مقالهٔ سازنده/برگه راهنما برای ماده، غلظت، نگهدارنده، لنز، سن و مهلت بازکردن.",
+      "ownerReportedOpeningDurationDays": 14,
+      "ownerReportedOpeningDurationScope": "Reported for this exact size by owner pharmacist from the current carton; not a dose, general storage condition, or independently inspected leaflet."
     },
     {
       "key": "pack:najo-tears-gel-10g",
@@ -165,7 +167,9 @@
       "conflictSource": "https://daroomaroo.com/product/%DA%98%D9%84-%DA%86%D8%B4%D9%85%DB%8C-%D9%86%D8%A7%DA%98%D9%88-%D8%AA%DB%8C%D8%B1%D8%B2-0-2-10-%DA%AF%D8%B1%D9%85-najo-tears-0-2-10gr-oph-gel/",
       "context": "https://www.medicines.org.uk/emc/product/2310/smpc",
       "boundary": "مرجع ژل خارجی برای ماهیت رده است؛ غلظت، نگهدارنده، فاصلهٔ مصرف، لنز، مهلت و سن بازار ایران از آن منتقل نمی‌شود. در درد چشم یا تغییر دید، ارزیابی لازم است.",
-      "missing": "بروشور سازنده یا پنل دقیق برای حل تعارض ماده، مشخصات تیوب و شرایط استفاده."
+      "missing": "بروشور سازنده یا پنل دقیق برای حل تعارض ماده، مشخصات تیوب و شرایط استفاده.",
+      "ownerReportedOpeningDurationDays": 14,
+      "ownerReportedOpeningDurationScope": "Reported for this exact size by owner pharmacist from the current carton; not a dose, general storage condition, or independently inspected leaflet."
     },
     {
       "key": "family:allegrax-omid-100",
@@ -175,5 +179,6 @@
       "boundary": "تداخل با آبمیوه و آنتی‌اسید آلومینیوم/منیزیم در مرجع رده بررسی شود، اما سن و مقدار مصرف وابسته به اندیکاسیون و بروشور محلی است. طعم میوه به معنی مجاز بودن مصرف دارو با آبمیوه نیست. جوی‌فست ۱۲۰ جداست.",
       "missing": "پنل کامل برای عبارات دقیق نگهداری/مهلت، سن و دستور محصول؛ بدون ردیف تازه یا تغییر عکس موجود."
     }
-  ]
+  ],
+  "supplementaryReview": "https://github.com/mhmpharmacy-tech/Mano/blob/3bec029bb751f5780aac2fed98e79e0775f61ff9/docs/review/clinical-product-completion/20261224-najo-tears-manufacturer-addendum.json"
 }
