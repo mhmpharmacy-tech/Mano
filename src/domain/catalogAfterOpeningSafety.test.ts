@@ -45,7 +45,7 @@ test('Atlas neutralizes only the 28 exact Batch F formula preparation timing tem
 
 
 test('disputed product strengths stay out of Atlas profile text and nutrient amounts', () => {
-  for (const key of ['family:bsk-kid3-fort-15', 'base:sanostol-plus-iron']) {
+  for (const key of ['base:sanostol-plus-iron']) {
     const r = getCatalogReferenceProfile(key);
     assert.ok(r);
     assert.equal(r.reportedStrengthFa, null);
@@ -59,4 +59,14 @@ test('disputed product strengths stay out of Atlas profile text and nutrient amo
     }
   }
   assert.notEqual(getCatalogReferenceProfile('family:bsk-kid3-15')?.reportedStrengthFa, null);
+});
+
+test('owner-confirmed Kid3 Forte package projects only the mL label strength', () => {
+  const r = getCatalogReferenceProfile('family:bsk-kid3-fort-15');
+  assert.ok(r);
+  assert.equal(r.reportedStrengthFa, '12,000 IU/mL');
+  assert.equal(r.nutrientFacts.length, 1);
+  assert.equal(r.nutrientFacts[0].servingUnit, '1 mL');
+  assert.match(r.warningsFa, /نه دوز مصرف/);
+  assert.doesNotMatch(JSON.stringify(r), /400 IU\/drop|1200 IU\/mL/);
 });

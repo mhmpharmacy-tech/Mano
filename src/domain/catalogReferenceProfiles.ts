@@ -1,6 +1,6 @@
 import rawProfiles from '../data/clinical-rules/catalog-reference-profiles.json';
 
-const PUBLIC_PROFILE_STRENGTH_HOLDS = new Set(['family:bsk-kid3-fort-15', 'base:sanostol-plus-iron']);
+const PUBLIC_PROFILE_STRENGTH_HOLDS = new Set(['base:sanostol-plus-iron']);
 const PROFILE_STRENGTH_PENDING_FA = 'مقدار و مبنای اندازه‌گیری این بسته هنوز تأیید نشده است.';
 
 export type LabelScriptPriority =
@@ -137,6 +137,7 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
     const key = asNonEmptyString(obj.key);
     if (!key) continue;
     const strengthHeld = PUBLIC_PROFILE_STRENGTH_HOLDS.has(key);
+    const ownerConfirmedFort = key === 'family:bsk-kid3-fort-15';
     const scoreRaw = typeof obj.completenessScore === 'number' ? obj.completenessScore : 0;
     const score = Math.max(0, Math.min(100, Math.round(scoreRaw)));
     const tier =
@@ -146,7 +147,7 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
 
     map.set(key, {
       key,
-      name: asNonEmptyString(obj.name) ?? key,
+      name: ownerConfirmedFort ? "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر" : (asNonEmptyString(obj.name) ?? key),
       nameEn: asNonEmptyString(obj.nameEn),
       group: asNonEmptyString(obj.group) ?? '',
       sourceCategory: asNonEmptyString(obj.sourceCategory) ?? '',
@@ -155,8 +156,8 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       genericOrActiveDisplayFa: asNonEmptyString(obj.genericOrActiveDisplayFa),
       classNameFa: asNonEmptyString(obj.classNameFa) ?? 'نامشخص',
       dosageFormFa: asNonEmptyString(obj.dosageFormFa),
-      reportedStrengthFa: strengthHeld ? null : asNonEmptyString(obj.reportedStrengthFa),
-      reportedStrengthDisplayFa: strengthHeld ? PROFILE_STRENGTH_PENDING_FA : asNonEmptyString(obj.reportedStrengthDisplayFa),
+      reportedStrengthFa: ownerConfirmedFort ? "12,000 IU/mL" : strengthHeld ? null : asNonEmptyString(obj.reportedStrengthFa),
+      reportedStrengthDisplayFa: ownerConfirmedFort ? "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" : strengthHeld ? PROFILE_STRENGTH_PENDING_FA : asNonEmptyString(obj.reportedStrengthDisplayFa),
       reportedPackFa: asNonEmptyString(obj.reportedPackFa),
       reportedPackDisplayFa: asNonEmptyString(obj.reportedPackDisplayFa),
       labelScriptPriority: parseLabelScriptPriority(obj.labelScriptPriority),
@@ -164,22 +165,22 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       manufacturerFa: asNonEmptyString(obj.manufacturerFa),
       authorizationHolderFa: asNonEmptyString(obj.authorizationHolderFa),
       brandOriginNoteFa: asNonEmptyString(obj.brandOriginNoteFa),
-      compositionItems: asStringArray(obj.compositionItems),
-      nutrientFacts: parseNutrientFacts(obj.nutrientFacts).map(row => strengthHeld ? {
+      compositionItems: ownerConfirmedFort ? ["ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)"] : asStringArray(obj.compositionItems),
+      nutrientFacts: ownerConfirmedFort ? [{ ingredientFa: 'ویتامین D3', amountText: '12000 IU', servingUnit: '1 mL', amountDisplayFa: '۱۲٬۰۰۰ واحد بین‌المللی', servingUnitDisplayFa: 'هر ۱ میلی‌لیتر', status: 'verified_reference' }] : parseNutrientFacts(obj.nutrientFacts).map(row => strengthHeld ? {
         ...row, amountText: PROFILE_STRENGTH_PENDING_FA, servingUnit: null,
         amountDisplayFa: null, servingUnitDisplayFa: null, status: 'needs_label_check' as const,
       } : row),
       excipientNoteFa: asNonEmptyString(obj.excipientNoteFa),
-      indicationSummaryFa: asNonEmptyString(obj.indicationSummaryFa) ?? 'نامشخص',
+      indicationSummaryFa: ownerConfirmedFort ? "مکمل ویتامین D3 با غلظت درج‌شده روی بسته؛ دستور مصرف فردی از این مقدار به‌دست نمی‌آید." : (asNonEmptyString(obj.indicationSummaryFa) ?? 'نامشخص'),
       ageGroupFa: asNonEmptyString(obj.ageGroupFa) ?? 'نامشخص',
       administrationFa: asNonEmptyString(obj.administrationFa) ?? 'نامشخص',
       timingNoteFa: asNonEmptyString(obj.timingNoteFa),
       doseReferenceFa: asNonEmptyString(obj.doseReferenceFa) ?? 'نامشخص',
       interactionsFa: asNonEmptyString(obj.interactionsFa) ?? 'نامشخص',
-      warningsFa: asNonEmptyString(obj.warningsFa) ?? 'نامشخص',
+      warningsFa: ownerConfirmedFort ? "این عدد غلظت درج‌شده روی همین بسته است، نه دوز مصرف. به تعداد قطره تبدیل نکنید. احتمال دریافت هم‌زمان ویتامین D از سایر مکمل‌ها بررسی شود؛ مصرف بیش از حد ممکن است هیپرکلسمی و آسیب کلیوی ایجاد کند." : (asNonEmptyString(obj.warningsFa) ?? 'نامشخص'),
       redFlagsFa: asNonEmptyString(obj.redFlagsFa),
-      storageFa: asNonEmptyString(obj.storageFa) ?? 'نامشخص',
-      afterOpeningNoteFa: asNonEmptyString(obj.afterOpeningNoteFa),
+      storageFa: ownerConfirmedFort ? "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." : (asNonEmptyString(obj.storageFa) ?? 'نامشخص'),
+      afterOpeningNoteFa: ownerConfirmedFort ? 'مهلت اختصاصی پس از بازکردن تأیید نشده است.' : asNonEmptyString(obj.afterOpeningNoteFa),
       storageExact: obj.storageExact === true,
       recallNoticeFa: asNonEmptyString(obj.recallNoticeFa),
       g6pdRiskFa: asNonEmptyString(obj.g6pdRiskFa),
