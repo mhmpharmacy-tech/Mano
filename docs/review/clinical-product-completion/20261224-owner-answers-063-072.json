@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 63,
+      "key": "family:aptamil-ha2-400",
+      "selection": "یک پیمانه در ۳۰ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "scoops": 1,
+        "waterMl": 30
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 64,
+      "key": "pack:nini-love-hair-body-foam-150",
+      "selection": "فقط اسم ترکیب داره",
+      "ownerReportedLabelReading": {
+        "numericalAmountStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 65,
+      "key": "pack:fteco-nasal-aspirator",
+      "selection": "از بدو تولد نوشته",
+      "ownerReportedLabelReading": {
+        "literalAge": "از بدو تولد"
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 66,
+      "key": "family:cetirizine-nixada",
+      "selection": "یک ماه",
+      "ownerReportedLabelReading": {
+        "durationMonths": 1,
+        "afterOpeningTemperature": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 67,
+      "key": "family:azithromycin-farabi",
+      "selection": "آب تا خط بطری",
+      "ownerReportedLabelReading": {
+        "waterToBottleMark": true,
+        "addedWaterMl": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 68,
+      "key": "pack:alhavi-trid3-120-white-cap",
+      "selection": "به‌ازای ۵ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 5
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 69,
+      "key": "family:aptamil-pdf-400",
+      "selection": "یک پیمانه در ۳۰ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "scoops": 1,
+        "waterMl": 30
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 70,
+      "key": "base:irox-sweet-sleep-shampoo",
+      "selection": "۲۰۰ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "netVolumeMl": 200
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 71,
+      "key": "family:dineh-avipact-120",
+      "selection": "چهار هفته",
+      "ownerReportedLabelReading": {
+        "durationWeeks": 4
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 72,
+      "key": "family:azithromycin-toliddaru",
+      "selection": "آب تا خط بطری",
+      "ownerReportedLabelReading": {
+        "waterToBottleMark": true,
+        "addedWaterMl": null
+      },
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Readback of selections only; all apply only to named variants. No runtime or public changes."
+}
