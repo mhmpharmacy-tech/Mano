@@ -2615,6 +2615,26 @@
         "https://manokid.com/#/product-atlas/pack%3Aipranasal-42mcg-15ml"
       ],
       "note": "Public checkout is a verified descendant of the Ipranasal merge. Both actual cards displayed the correct strength and volume with decoded 1600-square photos. Identity only; no clinical activation."
+    },
+    {
+      "id": "pr1080-merge-072b97e2",
+      "type": "merge",
+      "observed_main": "072b97e21c9c6ce2bca7c6e99f602b76f08c4917",
+      "status": "merged",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1080"
+      ],
+      "note": "Three owner-pack identity photos; 14/14 exact-head workflows passed. Production rendering not verified."
+    },
+    {
+      "id": "pr1081-main-target-sync-a286fe39",
+      "type": "system-check",
+      "observed_main": "072b97e21c9c6ce2bca7c6e99f602b76f08c4917",
+      "status": "ci-pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1081"
+      ],
+      "note": "Main target, non-force sync, exact head a286fe3957f8e537211f90dbb65f89d156ca187e, nine scoped paths."
     }
   ]
 }
