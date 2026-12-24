@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "pack:flutizox-jaber-mdi-125-120",
+  "market": "Iran",
+  "variant": "Jaber Ebne Hayyan Flutizox pMDI 125 mcg/actuation, 120 actuations",
+  "field": "afterFirstUseDuration",
+  "ownerReported": {
+    "durationMonths": 1
+  },
+  "basis": "Owner stated one month in response to exact Flutizox device question. Specific printed source, trigger wording and leaflet image were not independently verified. Not inferred from another inhaler, no clinical use changes.",
+  "eligibleForPublicRelease": false
+}
