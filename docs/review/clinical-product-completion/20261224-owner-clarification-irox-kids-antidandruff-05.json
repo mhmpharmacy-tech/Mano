@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:irox-kids-antidandruff-05",
+  "market": "Iran",
+  "variant": "Irox Kids anti-dandruff shampoo 0.5%, not 1%",
+  "field": "afterOpeningDuration",
+  "ownerReported": {
+    "durationDays": 30
+  },
+  "basis": "Owner stated 30 days in contextual response to named product. Exact back panel and print revision not independently verified. Not transferable to 1% version.",
+  "eligibleForPublicRelease": false
+}
