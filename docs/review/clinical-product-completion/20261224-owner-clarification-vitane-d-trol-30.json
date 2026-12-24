@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:vitane-d-trol-30",
+  "market": "Iran",
+  "variant": "Vitane D-Trol drops 30 mL 400 IU/mL; not capsules",
+  "field": "afterOpeningStorage",
+  "ownerReported": {
+    "durationMonths": 1,
+    "refrigerate": true
+  },
+  "basis": "Owner stated after-opening storage in conversational response to named drops. Label, lot and temperature range not independently verified. Not transferable to another vitamin D product, no dose activation or release.",
+  "eligibleForPublicRelease": false
+}
