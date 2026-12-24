@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "pack:colda-maris-plus-20",
+  "market": "Iran",
+  "variant": "Coldamaris Flu Plus nasal spray 20 mL; not throat spray",
+  "field": "compositionConcentration",
+  "ownerReportedCartonReading": {
+    "ingredient": "kappa-carrageenan",
+    "amountMg": 0.4,
+    "basisMl": 1
+  },
+  "basis": "Owner confirmed exact local carton ingredient and denominator; corroborates exact market listing and Austrian reference. This amount is not hyaluronic acid. No transfer of foreign storage, pump dose or after-opening duration.",
+  "eligibleForPublicRelease": false
+}
