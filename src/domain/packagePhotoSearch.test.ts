@@ -39,3 +39,13 @@ test('quantity matching does not pair unrelated amounts and units', () => {
   assert.equal(matchesPackageSearch('پماد 0.1%، 15 g', '۰٫۱ درصد'), true);
   assert.equal(matchesPackageSearch('پماد 0.1%، 15 g', '1%'), false);
 });
+
+test('localized thousands grouping is one exact strength, not a suffix match', () => {
+  for (const label of ['KiD3 Forte 12,000 IU/mL', 'KiD3 Forte ۱۲٬۰۰۰ IU/mL', 'KiD3 Forte 12000 IU/mL']) {
+    for (const query of ['12000 IU/mL', '12,000 IU/mL', '۱۲٬۰۰۰ IU/mL']) {
+      assert.equal(matchesPackageSearch(label, query), true);
+    }
+    assert.equal(matchesPackageSearch(label, '0 IU/mL'), false);
+    assert.equal(matchesPackageSearch(label, '1200 IU/mL'), false);
+  }
+});
