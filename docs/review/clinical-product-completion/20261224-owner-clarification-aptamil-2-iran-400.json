@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "base:aptamil-2",
+  "market": "Iran",
+  "variant": "Aptamil 2 Iran 400 g; not imported Pronutra 800 g",
+  "field": "afterOpeningDuration",
+  "ownerReported": {
+    "durationMonths": 1,
+    "scope": "dry powder in opened can only"
+  },
+  "basis": "Owner said the named Aptamil 2 can also has a one-month interval. Current print revision and conflicting listings retained; do not extend to prepared milk or other variants.",
+  "eligibleForPublicRelease": false
+}
