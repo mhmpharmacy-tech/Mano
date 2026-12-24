@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:rejoy-reborn-toothbrush-2",
+  "market": "Iran",
+  "variant": "ReJoy ReBorn +2 kids toothbrush",
+  "field": "articleNumber",
+  "ownerReportedCartonReading": {
+    "code": "202"
+  },
+  "basis": "Owner confirmed printed package code 202 for the existing +2 model. Model identity evidence only, not a cleaning or use instruction or release approval.",
+  "eligibleForPublicRelease": false
+}
