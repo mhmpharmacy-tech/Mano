@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:klevikids-bsk-30",
+  "market": "Iran",
+  "variant": "BSK KleviKids drops 30 mL",
+  "field": "fattyAcidsComposition",
+  "quantitativeManufacturerTable": {
+    "dhaMg": 40,
+    "basisMl": 1,
+    "epaMg": null
+  },
+  "ownerClarification": "Use only the DHA quantity; the initial suggestion that EPA amount was printed was withdrawn.",
+  "basis": "Manufacturer quantitative table reports DHA; graphical mention of EPA is not proof of amount. EPA null does not mean zero. No release approval.",
+  "eligibleForPublicRelease": false
+}
