@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "pack:joyfast-ofogh-120",
+  "market": "Iran",
+  "variant": "Ofogh Darou Joyfast oral suspension 120 mL",
+  "field": "afterOpeningStorage",
+  "ownerReported": {
+    "durationMonths": 1,
+    "refrigerate": true
+  },
+  "basis": "Owner stated the after-opening conditions in response to a product-specific question; not explicitly attributed to a photo, carton or leaflet. The archived manufacturer leaflet does not independently confirm this in-use duration or refrigeration. General below-30 C unopened instruction must not be used to infer either. Keep as review evidence, not release-ready.",
+  "eligibleForPublicRelease": false
+}
