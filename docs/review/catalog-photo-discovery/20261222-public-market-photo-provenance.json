@@ -438,6 +438,30 @@
       "ownerVisualApproval": true,
       "clinicalApproval": false,
       "notes": "Owner directed continuation of missing shelf variants. Direct side panel crop; white canvas, no reconstruction."
+    },
+    {
+      "key": "pack:ipranasal-21mcg-25ml",
+      "sourcePage": "https://pillix.ir/medicine/med-y7c4",
+      "original": "docs/review/source-originals/20261224-ipranasal/ipranasal-21mcg-25ml-crop.webp",
+      "originalSha256": "a836af8ec338c1a226d6f8d0469ac366820aff224fd065c5c9790aa69c795392",
+      "display": "public/assets/images/products/mano-intake-ipranasal-21mcg-25ml.webp",
+      "displaySha256": "f8f4282a7a357d8edd5f2dc7387b5c54e105ba9f9c8046e9feaaac9466b99d57",
+      "origin": "owner_supplied_photograph_crop",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Direct crop from the owner-supplied packaging photo; no reconstruction. Source page supports identity only; volume comes from the photographed carton."
+    },
+    {
+      "key": "pack:ipranasal-42mcg-15ml",
+      "sourcePage": "https://pillix.ir/medicine/med-oad7",
+      "original": "docs/review/source-originals/20261224-ipranasal/ipranasal-42mcg-15ml-crop.webp",
+      "originalSha256": "7bec2622e7681d6bbd7a1fd8acf5ed8ee46f706f1b04b37bb0a8dd3c1287d418",
+      "display": "public/assets/images/products/mano-intake-ipranasal-42mcg-15ml.webp",
+      "displaySha256": "f4b4f988278fc45095a63c06376f8e2f3c69544db935ea353eaf1a501c4efb6b",
+      "origin": "owner_supplied_photograph_crop",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Direct crop from the owner-supplied packaging photo; no reconstruction. Source page supports identity only; volume comes from the photographed carton."
     }
   ]
 }

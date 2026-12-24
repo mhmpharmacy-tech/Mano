@@ -45,16 +45,34 @@
       "source": "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D8%B3%DB%8C%D8%B3%D8%AA%D8%A6%DB%8C%D9%86-600-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AB-75-%D8%A7%DA%A9%D8%AA%D9%88%D9%88%D8%B1%DA%A9/",
       "labelDifference": null,
       "clinicalFieldsVerified": false
+    },
+    {
+      "key": "pack:ipranasal-21mcg-25ml",
+      "frontOrSide": "carton and bottle",
+      "traceabilityCodeRedacted": false,
+      "rawSourceSha256": "da226082dcdc0533ba7555109ab55ac84566ff305d559b3d80fbc5ee25c4a296",
+      "originalSha256": "a836af8ec338c1a226d6f8d0469ac366820aff224fd065c5c9790aa69c795392",
+      "displaySha256": "f8f4282a7a357d8edd5f2dc7387b5c54e105ba9f9c8046e9feaaac9466b99d57",
+      "source": "https://pillix.ir/medicine/med-y7c4",
+      "labelDifference": null,
+      "clinicalFieldsVerified": false
+    },
+    {
+      "key": "pack:ipranasal-42mcg-15ml",
+      "frontOrSide": "carton and bottle",
+      "traceabilityCodeRedacted": false,
+      "rawSourceSha256": "d544d728330237573e031cb4d8bc7c7692125facf558a3fdb65428b84ddcad0b",
+      "originalSha256": "7bec2622e7681d6bbd7a1fd8acf5ed8ee46f706f1b04b37bb0a8dd3c1287d418",
+      "displaySha256": "f4b4f988278fc45095a63c06376f8e2f3c69544db935ea353eaf1a501c4efb6b",
+      "source": "https://pillix.ir/medicine/med-oad7",
+      "labelDifference": "Owner-supplied carton explicitly shows 15 mL; registry record omits volume.",
+      "clinicalFieldsVerified": false
     }
   ],
   "held": [
     {
-      "candidate": "Ipranasal 21 mcg per spray",
-      "reason": "Need readable exact pack front or leaflet to pin volume and shelf-image identity. Do not copy generic inhalation directions from secondary pages."
-    },
-    {
-      "candidate": "Ipranasal 42 mcg per spray",
-      "reason": "Need readable exact pack front or leaflet; no volume, strength photo pin or dose promoted from blurry frame."
+      "candidate": "Ipranasal 21 and 42, clinical information",
+      "reason": "Clear photos resolve package identity only. No age, dose, storage or handling fields promoted; require exact leaflet and clinical review."
     }
   ],
   "runtimeChanged": false
