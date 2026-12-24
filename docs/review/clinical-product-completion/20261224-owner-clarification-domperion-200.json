@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "pack:domperion-200",
+  "market": "Iran",
+  "variant": "Domperion oral liquid 200 mL; not 120 mL",
+  "field": "afterOpeningStorage",
+  "ownerReported": {
+    "durationMonths": 1,
+    "refrigerate": true
+  },
+  "basis": "Owner stated one month refrigerated in response to exact 200 mL question. Current carton, lot and exact refrigeration range not independently verified. Not inferred from 120 mL or evidence of any indication or dosage.",
+  "eligibleForPublicRelease": false
+}
