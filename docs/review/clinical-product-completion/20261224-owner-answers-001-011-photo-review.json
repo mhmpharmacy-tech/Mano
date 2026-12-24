@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packetCommit": "79c0935767e18d2d329dd5ce822de4185a406415",
+  "records": [
+    {
+      "n": 1,
+      "key": "family:dicolic-gut-kharazmi",
+      "source": "owner_handwritten_response",
+      "field": "afterOpeningStorage",
+      "value": {
+        "durationMonths": 1,
+        "refrigerate": true
+      },
+      "hold": "Current exact printed label and refrigerator numeric range not independently verified.",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 2,
+      "key": "family:clobiotic-sina-5",
+      "source": "owner_handwritten_response",
+      "field": "afterOpeningStorage",
+      "value": {
+        "durationDays": 21,
+        "roomTemperature": true
+      },
+      "hold": "Room temperature given for the in-use interval, not for unopened storage; no numeric range inferred.",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 3,
+      "key": "family:clobiotic-sina-10",
+      "source": "owner_handwritten_response",
+      "field": "afterOpeningTemperature",
+      "value": {
+        "roomTemperature": true
+      },
+      "hold": "No new duration in this row; prior separate exact 10 mL owner response was 21 days. Unopened conditions remain separate.",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 4,
+      "key": "family:phenolglycerin-kimiagar-10",
+      "source": "owner_handwritten_response",
+      "field": "compositionConcentration",
+      "value": null,
+      "note": "Owner wrote equivalent to Hannan; answer does not state numeric ratio or units on Kimiagar package.",
+      "hold": "Keep numeric composition on hold. Do not copy cross-manufacturer.",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 5,
+      "key": "family:dentikid-barij",
+      "source": "owner_handwritten_response",
+      "field": "minimumAgeLabel",
+      "value": null,
+      "hold": "Age numeral not confidently legible; cannot infer month cutoff.",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 6,
+      "key": "pack:gmp-proflor-pouya-10",
+      "source": "owner_handwritten_response",
+      "field": "liveOrganismCountBasis",
+      "value": {
+        "count": 5000000000,
+        "per": "capsule",
+        "unit": null
+      },
+      "hold": "Do not infer CFU or convert living cells to CFU; exact printed counting unit and strain separate.",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 7,
+      "key": "family:cerelac-rice-milk",
+      "source": "owner_handwritten_response",
+      "field": "preparationRatio",
+      "value": {
+        "powderScoops": 1,
+        "waterMl": 100
+      },
+      "hold": "Owner transcription only; scoop mass and exact local can preparation panel required before public directions.",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 8,
+      "key": "pack:fteco-pediatric-spacer",
+      "source": "owner_requested_general_guidance",
+      "field": "deviceCleaning",
+      "generalSources": [
+        "https://www.hey.nhs.uk/patient-leaflet/using-your-inhaler-with-a-spacer/",
+        "https://www.nnuh.nhs.uk/publication/download/using-a-spacer-with-a-mask-6/#page=1",
+        "https://www.royalberkshire.nhs.uk/media/wh4pu3jh/spacer-devices-for-children_oct24.pdf#page=2"
+      ],
+      "generalNote": "Common elements: warm soapy water and air drying where allowed by exact device instructions. Schedules/rinsing differ across guides; product-specific cleaning, compatibility, disassembly and replacement remain unverified.",
+      "hold": "Do not promote general instructions into FTE model-specific IFU.",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 9,
+      "key": "family:cefixime-tehranchemie-50",
+      "source": "owner_handwritten_response",
+      "field": "preparation",
+      "value": {
+        "waterToBottleMark": true,
+        "addedWaterMl": null
+      },
+      "hold": "50 mL is final pack volume, not added water; exact current leaflet not independently verified.",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 10,
+      "key": "family:cefixime-tehranchemie-100",
+      "source": "owner_handwritten_response",
+      "field": "preparation",
+      "value": {
+        "waterToBottleMark": true,
+        "addedWaterMl": null
+      },
+      "hold": "100 mL is final pack volume, not added water; retained as separately answered.",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 11,
+      "key": "family:asmavit-vitabiotics",
+      "source": "owner_uploaded_carton_side_photo",
+      "field": "compositionConcentration",
+      "value": null,
+      "hold": "The photo does not match expected Asmavit 200 mL. Product name absent from this side; do not attach quantitatives to Asmavit. Candidate: Ahura Nini 120 mL; await front photo or identity confirmation.",
+      "candidateKey": "pack:ahura-nini-syrup-120",
+      "legiblePanel": {
+        "basisMl": 120,
+        "carawayOilMl": 0.054,
+        "dillOilMl": 0.054,
+        "sodiumBicarbonateG": 1.2,
+        "carvoneMg": 0.45,
+        "carvoneBasisMl": 30
+      },
+      "note": "Carvone label amount is legible in both languages; conflicts with prior retail 0.11 mg/mL for suspected candidate. Do not change runtime or reproduce package dosing.",
+      "eligibleForPublicRelease": false
+    }
+  ]
+}
