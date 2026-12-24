@@ -441,16 +441,16 @@
     }
   ],
   "latestSevenTrackReview": {
-    "path": "20261224-seven-track-storage-and-label-review.json",
-    "commit": "4762aebed2de8a663c0bf7a75c91f6935ff3a73f",
+    "path": "20261224-seven-track-storage-review-round-2.json",
+    "commit": "93fef78f49ab04c5eeffaddfbf495fc84257689c",
     "counts": {
+      "respiratory": 3,
       "medicine": 1,
       "supplements": 2,
-      "colic_ors": 3,
-      "skin": 3,
-      "nutrition": 2,
-      "respiratory": 3,
-      "dental_devices": 2
+      "nutrition": 5,
+      "skin": 2,
+      "dental_devices": 1,
+      "colic_ors": 1
     }
   }
 }
