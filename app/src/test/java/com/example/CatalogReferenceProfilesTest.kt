@@ -1,7 +1,9 @@
 package com.example
 
 import android.app.Application
+import com.example.ui.components.ATLAS_AFTER_OPENING_UNVERIFIED_FA
 import com.example.ui.components.AtlasInfoDomain
+import com.example.ui.components.atlasAfterOpeningDisplayNoteFa
 import com.example.ui.components.MAX_ATLAS_COMPARE_ITEMS
 import com.example.ui.components.parseCatalogReferenceProfiles
 import com.example.ui.components.toggleAtlasCompareSelection
@@ -335,6 +337,28 @@ class CatalogReferenceProfilesTest {
         assertEquals(10, eyeDrop28dCount)
         assertEquals(1, orsStorageCount)
         assertEquals(3, packConflictReviewedCount)
+    }
+
+    @Test
+    fun onlyKnownBatchFAfterOpeningDefaultsAreNeutralizedInDisplay() {
+        val profiles = parseCatalogReferenceProfiles(readText("src/data/clinical-rules/catalog-reference-profiles.json"))
+        val notes = profiles.values.mapNotNull { it.afterOpeningNoteFa }
+        val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
+        assertEquals(711, notes.size)
+        assertEquals(246, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(465, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(
+            4,
+            notes.zip(displayNotes)
+                .filter { (_, display) -> display == ATLAS_AFTER_OPENING_UNVERIFIED_FA }
+                .map { (raw, _) -> raw.substringAfter(": ") }
+                .distinct()
+                .size,
+        )
+
+        val exactFixture = "برچسب همین بسته: مدت پس از بازشدن برابر با مقدار درج‌شده روی جعبه است."
+        assertEquals(exactFixture, atlasAfterOpeningDisplayNoteFa(exactFixture))
+        assertNull(atlasAfterOpeningDisplayNoteFa(null))
     }
 
     @Test
