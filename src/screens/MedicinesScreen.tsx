@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { ALL_MEDICATIONS } from '../data/contentRepository.ts';
 import { evaluateMedicationOverlap } from '../domain/medicationOverlapEngine.ts';
+import { resolveStudioPackshotPath } from '../domain/studioPackshot.ts';
 import {
   MEDICATION_CHECK_CATEGORIES,
   MEDICATION_SAFETY_CHECKLIST_ITEMS,
@@ -74,6 +75,27 @@ function ClinicalCategoryIcon({
       return <Sun className={className} aria-hidden="true" />;
     case 'topical_skin':
       return <HandHeart className={className} aria-hidden="true" />;
+  }
+}
+
+function clinicalCategoryAccent(categoryId: MedicationClinicalCategoryId): {
+  icon: string;
+  bar: string;
+} {
+  switch (categoryId) {
+    case 'fever_pain':
+      return { icon: 'text-[var(--mano-primary)]', bar: 'bg-[var(--mano-primary)]' };
+    case 'hydration_gi':
+    case 'respiratory_allergy':
+      return { icon: 'text-[var(--mano-info)]', bar: 'bg-[var(--mano-info)]' };
+    case 'antibiotics':
+      return { icon: 'text-[var(--mano-plum)]', bar: 'bg-[var(--mano-plum)]' };
+    case 'vitamins_supplements':
+      return { icon: 'text-[var(--mano-gold)]', bar: 'bg-[var(--mano-gold)]' };
+    case 'topical_skin':
+      return { icon: 'text-[var(--mano-success)]', bar: 'bg-[var(--mano-success)]' };
+    case 'all':
+      return { icon: 'text-[var(--mano-primary)]', bar: 'bg-[var(--mano-primary)]' };
   }
 }
 
@@ -259,17 +281,25 @@ export const MedicinesScreen: React.FC = () => {
         <div className="mano-list-divided border-t border-[var(--mano-hairline)]">
           {filteredMeds.map((med) => {
             const clinicalCategory = resolveMedicationClinicalCategory(med.categoryFa, med.slug);
+            const categoryAccent = clinicalCategoryAccent(clinicalCategory);
             const provenance = resolveAssetProvenance(med.slug, med.photoPath);
             const bridge = getMedicationBridgeBySlug(med.slug);
+            const isCritical = bridge?.safetyTier === 'CRITICAL';
+            const isRx = med.prescriptionClass === 'RX_REQUIRED';
+            const leadingBarClass = isCritical
+              ? 'bg-[var(--mano-danger)]'
+              : bridge?.safetyTier === 'CAUTION'
+                ? 'bg-[var(--mano-gold)]'
+                : categoryAccent.bar;
             const differentiators = extractVariantDifferentiators(
               `${med.nameFa} ${med.shortSummaryFa} ${med.aliasesSearchTermsFa.join(' ')}`,
             ).slice(0, 3);
-            const provenanceClass =
+            const provenanceDotClass =
               provenance.kind === 'VERIFIED_PACKAGING'
-                ? 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
+                ? 'bg-[var(--mano-success)]'
                 : provenance.kind === 'EDUCATIONAL_ILLUSTRATION'
-                  ? 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
-                  : 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]';
+                  ? 'bg-[var(--mano-info)]'
+                  : 'bg-[var(--mano-gold)]';
             const tierBadgeClass =
               bridge?.safetyTier === 'CRITICAL'
                 ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]'
@@ -286,22 +316,35 @@ export const MedicinesScreen: React.FC = () => {
                 className="mano-subrow flex w-full items-start justify-between gap-3 px-2 py-4 text-right"
               >
                 <div className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className={`mt-1 h-14 w-1 shrink-0 rounded-full ${leadingBarClass}`}
+                  />
                   {med.photoPath ? (
-                    <img
-                      src={med.photoPath}
-                      alt={`تصویر نمونه داروی ${med.nameFa}`}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-20 w-24 shrink-0 rounded-2xl bg-[var(--mano-surface-soft)] object-cover"
-                    />
+                    <span className="mano-packshot-stage h-20 w-20 shrink-0 p-1.5">
+                      <img
+                        src={resolveStudioPackshotPath(med.photoPath)}
+                        alt={`تصویر نمونه داروی ${med.nameFa}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-contain"
+                      />
+                    </span>
                   ) : (
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
+                    <span
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--mano-surface-soft)] ring-1 ring-[var(--mano-hairline)] ${
+                        isCritical ? 'text-[var(--mano-danger)]' : categoryAccent.icon
+                      }`}
+                    >
                       <Pill className="h-5 w-5 shrink-0" />
                     </span>
                   )}
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--mano-muted)]">
-                      <ClinicalCategoryIcon categoryId={clinicalCategory} className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
+                      <ClinicalCategoryIcon
+                        categoryId={clinicalCategory}
+                        className={`h-4 w-4 shrink-0 ${isCritical ? 'text-[var(--mano-danger)]' : categoryAccent.icon}`}
+                      />
                       <span>{med.categoryFa} · {med.genericNameEn}</span>
                     </div>
                     <h3 className="font-display-fa mt-1 text-base font-extrabold text-[var(--mano-ink)]">
@@ -310,24 +353,16 @@ export const MedicinesScreen: React.FC = () => {
                     <p className="mt-1 line-clamp-2 text-xs leading-5 text-[var(--mano-muted)]">
                       {med.parentPracticalTipFa ?? med.shortSummaryFa}
                     </p>
-                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
                       <span
                         data-testid={`med-rx-badge-${med.slug}`}
                         className={`rounded-md border px-2 py-0.5 text-xs font-bold ${
-                          med.prescriptionClass === 'RX_REQUIRED'
+                          isRx
                             ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]'
                             : 'border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
                         }`}
                       >
-                        {med.prescriptionClass === 'RX_REQUIRED'
-                          ? 'نیازمند نسخه پزشک'
-                          : 'حمایتی / مشورت با داروساز'}
-                      </span>
-                      <span
-                        data-testid={`med-provenance-${med.slug}`}
-                        className={`rounded-md border px-2 py-0.5 text-xs font-bold ${provenanceClass}`}
-                      >
-                        {provenance.labelFa}
+                        {isRx ? 'نیازمند نسخه پزشک' : 'حمایتی / مشورت با داروساز'}
                       </span>
                       {bridge ? (
                         <span
@@ -337,13 +372,20 @@ export const MedicinesScreen: React.FC = () => {
                           {bridge.safetyTierLabelFa}
                         </span>
                       ) : null}
+                      <span
+                        data-testid={`med-provenance-${med.slug}`}
+                        className="inline-flex items-center gap-1.5 rounded-md border border-[var(--mano-hairline)] bg-[var(--mano-surface-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--mano-muted)]"
+                      >
+                        <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${provenanceDotClass}`} />
+                        <span>{provenance.labelFa}</span>
+                      </span>
                       {differentiators.map((diff) => (
                         <span
                           key={diff.code}
-                          className={`rounded-md px-2 py-0.5 text-xs font-bold ${
+                          className={`rounded-md px-2 py-0.5 text-xs font-semibold ${
                             diff.caution
-                              ? 'bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
-                              : 'bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
+                              ? 'border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
+                              : 'border border-[var(--mano-hairline)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
                           }`}
                         >
                           {diff.labelFa}
@@ -508,28 +550,34 @@ export const MedicinesScreen: React.FC = () => {
                 rx: true,
                 photoPath: '/assets/images/products/cetadin-dc-solution-200.webp',
               },
-            ].map((item) => (
+            ].map((item) => {
+              const displayPath = resolveStudioPackshotPath(item.photoPath) ?? item.photoPath;
+              return (
               <a
                 key={item.id}
-                href={item.photoPath}
+                href={displayPath}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid={`otc-packshot-${item.id}`}
                 className="flex flex-col justify-between gap-2 rounded-2xl border border-[var(--mano-hairline)] bg-[var(--mano-surface)] p-3 text-right transition-colors hover:border-[var(--mano-primary)]"
               >
-                <img
-                  src={item.photoPath}
-                  alt={item.nameFa}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-28 w-full rounded-xl bg-[var(--mano-surface-soft)]/50 p-1 object-contain"
-                />
+                <div className="mano-packshot-stage w-full p-2">
+                  <img
+                    src={displayPath}
+                    alt={item.nameFa}
+                    loading="lazy"
+                    decoding="async"
+                    width={400}
+                    height={400}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
                 <div className="space-y-1">
                   <span
-                    className={`inline-block rounded-md px-2 py-0.5 text-[11px] font-bold ${
+                    className={`inline-block rounded-md border px-2 py-0.5 text-[11px] font-bold ${
                       item.rx
-                        ? 'bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)]'
-                        : 'bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
+                        ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]'
+                        : 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
                     }`}
                   >
                     {item.rx ? 'نیازمند نسخه پزشک' : 'مرجع داروخانه‌ای / مشورت داروساز'}
@@ -538,7 +586,8 @@ export const MedicinesScreen: React.FC = () => {
                   <p className="text-[11px] leading-4 text-[var(--mano-muted)]">{item.noteFa}</p>
                 </div>
               </a>
-            ))}
+              );
+            })}
           </div>
         </section>
       </DisclosureSection>

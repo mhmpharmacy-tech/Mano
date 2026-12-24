@@ -71,18 +71,19 @@ fun MedicationSafetyTierPill(
   labelFa: String,
   testTag: String,
 ) {
-  val (bg, ink) =
+  val (bg, border, ink) =
     when (tier) {
       MedicationSafetyTier.CRITICAL ->
-        ManoTheme.colors.coral.container to ManoTheme.colors.coral.accentInk
+        Triple(ManoTheme.colors.coral.container, ManoTheme.colors.coral.border, ManoTheme.colors.coral.accentInk)
       MedicationSafetyTier.CAUTION ->
-        ManoTheme.colors.gold.container to ManoTheme.colors.gold.accentInk
+        Triple(ManoTheme.colors.gold.container, ManoTheme.colors.gold.border, ManoTheme.colors.gold.accentInk)
       MedicationSafetyTier.INFO ->
-        ManoTheme.colors.cyan.container to ManoTheme.colors.cyan.accentInk
+        Triple(ManoTheme.colors.cyan.container, ManoTheme.colors.cyan.border, ManoTheme.colors.cyan.accentInk)
     }
 
   Surface(
     color = bg,
+    border = BorderStroke(0.8.dp, border),
     shape = RoundedCornerShape(50),
     modifier = Modifier.testTag(testTag),
   ) {

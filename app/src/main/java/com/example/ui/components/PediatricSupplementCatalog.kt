@@ -932,12 +932,12 @@ fun PediatricPharmacyProductVariantsCard(
             ) {
               Surface(
                 color = Color.White,
-                shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, manoBorderColor()),
+                shape = RoundedCornerShape(16.dp),
+                border = BorderStroke(1.dp, manoBorderColor().copy(alpha = 0.72f)),
+                shadowElevation = 2.dp,
                 modifier =
                   Modifier
-                    .width(84.dp)
-                    .aspectRatio(4f / 3f)
+                    .size(76.dp)
                     .testTag("variant_photo_${variant.id}"),
               ) {
                 if (variant.photoResId != 0) {
@@ -945,7 +945,7 @@ fun PediatricPharmacyProductVariantsCard(
                     painter = painterResource(id = variant.photoResId),
                     contentDescription = variant.nameFa,
                     contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize().padding(4.dp).clip(RoundedCornerShape(8.dp)),
+                    modifier = Modifier.fillMaxSize().padding(4.dp).clip(RoundedCornerShape(10.dp)),
                   )
                 } else {
                   Text(

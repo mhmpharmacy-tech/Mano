@@ -794,9 +794,9 @@ fun G6pdActiveShieldCard(
       }
 
       Surface(
-        color = colors.coral.container.copy(alpha = 0.72f),
+        color = colors.coral.container.copy(alpha = 0.88f),
         shape = RoundedCornerShape(14.dp),
-        border = BorderStroke(1.dp, colors.coral.border),
+        border = BorderStroke(1.2.dp, colors.coral.accent.copy(alpha = 0.42f)),
         modifier = Modifier.fillMaxWidth().testTag("g6pd_hemolysis_red_flags"),
       ) {
         Column(
