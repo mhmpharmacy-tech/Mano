@@ -2291,6 +2291,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/8f4547663b61bc65d03ad4ba489882c5ec5c0848"
       ],
       "note": "Four exact package keys checked. The manufacturer’s shared Tacril page does not establish strength-specific pediatric eligibility. Current in-box leaflets and pharmacist verification remain outstanding. No public release."
+    },
+    {
+      "id": "catalog-irox-two-skus-20261224-0818",
+      "type": "blocker",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "status": "review_only_no_release",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/8972970a63e88fbc832ca1e1a6bb0f78591361f9"
+      ],
+      "note": "Manufacturer confirms distinct Irox 80 g banana and strawberry SKUs and marketed age range. Current label and fluoride ion concentration are not verified; kept out of release."
     }
   ]
 }
