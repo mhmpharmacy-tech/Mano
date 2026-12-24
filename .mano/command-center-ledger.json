@@ -2603,6 +2603,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1081"
       ],
       "note": "Sandrous pineapple D3 syrup exact front crop and matching market volume 200 mL. No numeric strength or guidance. Celeard volume and Kinder different pictured variant remain held."
+    },
+    {
+      "id": "20261224-ipranasal-pr1078-live-9392ff4",
+      "type": "deployment",
+      "observed_main": "9392ff4de219be49d2af75892f6f8b7dc3c710e4",
+      "status": "verified-live",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1078",
+        "https://manokid.com/#/product-atlas/pack%3Aipranasal-21mcg-25ml",
+        "https://manokid.com/#/product-atlas/pack%3Aipranasal-42mcg-15ml"
+      ],
+      "note": "Public checkout is a verified descendant of the Ipranasal merge. Both actual cards displayed the correct strength and volume with decoded 1600-square photos. Identity only; no clinical activation."
     }
   ]
 }
