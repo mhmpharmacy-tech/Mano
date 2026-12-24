@@ -2355,6 +2355,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/f575bf516c0c02ddc5d47abf0e66fd2559b05175"
       ],
       "note": "11 explicitly deferred records reopened; exact-pack gaps and no public eligibility, includes Domperion 120 vs queue 200 mL."
+    },
+    {
+      "id": "20261224-catalog-safety-1062-c8b073af-merge",
+      "type": "merge",
+      "observed_main": "c8b073afe712182b1415aa789b572b1790e60a02",
+      "status": "merged_not_yet_verified_deployed",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1062",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/c8b073afe712182b1415aa789b572b1790e60a02"
+      ],
+      "note": "Authorized safety-only atomic merge after five completed successful exact-head workflows. No new clinical eligibility or dose activation. Verify public targets separately."
     }
   ]
 }
