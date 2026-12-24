@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "n": 12,
+  "key": "family:afamox-afachemi",
+  "market": "Iran",
+  "variant": "Afamox Afachemi 250 mg/5 mL final 100 mL",
+  "field": "preparation",
+  "ownerReportedCartonReading": {
+    "waterToBottleMark": true,
+    "addedWaterMl": null
+  },
+  "basis": "Owner confirmed fill to mark for exact named pack; no added water quantity, order, number of steps or storage inferred.",
+  "eligibleForPublicRelease": false
+}
