@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:vitane-irovit-lipo-forte-30",
+  "market": "Iran",
+  "variant": "Vitane IroVit Lipo Forte 30 mL 15 mg iron/mL; not Irofix",
+  "field": "afterOpeningStorage",
+  "ownerReportedPackagingReading": {
+    "durationMonths": 1,
+    "refrigerate": true
+  },
+  "basis": "Owner confirmed in-use condition for exact named bottle. No numeric refrigeration range or print revision independently verified. Do not copy to other iron drops.",
+  "eligibleForPublicRelease": false
+}
