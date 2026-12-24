@@ -1086,6 +1086,26 @@
         "originalSha256": "192fb199a1b9893cf2f93336ba25c7d848b229a22a4f8e144f98db169572a572",
         "rights": "owner_supplied_original"
       }
+    },
+    {
+      "key": "pack:ribosan-kids-avival-120ml",
+      "group": "cough",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شربت ریبوزان کیدز آویوال ۱۲۰ میلی‌لیتر",
+      "nameEn": "Ribosan Kids Cold & Cough Syrup",
+      "brand": "آویوال (Avival)",
+      "form": "شربت خوراکی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://ebneyamin.ir/Store/ribozan-kids-syrup-120-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ribosan-kids-avival-120ml.webp",
+        "sha256": "336f5391a16d77a8ad55d61340f025ba262865ca4ee51906895ec76e1389311b",
+        "originalSha256": "606e9524a6b466583d24e132f1ebb8cfff1e5967b8faf5359a78ddb1c216339f",
+        "rights": "owner_supplied_original"
+      }
     }
   ]
 }
