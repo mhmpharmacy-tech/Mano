@@ -318,6 +318,54 @@
       "ownerVisualApproval": true,
       "clinicalApproval": false,
       "notes": "Tube reads Corps, not Visage. 250 mL supported by exact Iranian listing and manufacturer reference."
+    },
+    {
+      "key": "pack:thymian-mina-120ml",
+      "sourcePage": "https://ebneyamin.ir/Store/mina-thymian-syrup-120-ml/",
+      "original": "docs/review/source-originals/20261224-owner-shelf-fronts/thymian-mina-120ml-crop.webp",
+      "originalSha256": "9825f4cb35f1db971216a29e04a886dc0d48d8d37c4b3d91622d528bb9360376",
+      "display": "public/assets/images/products/mano-intake-thymian-mina-120ml.webp",
+      "displaySha256": "8bdc249de39ce8216a1800f80bc0d79ac11df6e79a1fa8fa3e73b989dbf96139",
+      "origin": "owner_supplied_photograph_crop",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Owner requested catalogue addition. Direct crop of the shelf photo, perspective-corrected with white canvas; no label reconstruction."
+    },
+    {
+      "key": "pack:behestamol-behestan-100mgml-15ml",
+      "sourcePage": "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D9%87%D8%B3%D8%AA%D8%A7%D9%85%D9%88%D9%84-100-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-15-%D9%85%DB%8C%D9%84%DB%8C/",
+      "original": "docs/review/source-originals/20261224-owner-shelf-fronts/behestamol-behestan-100mgml-15ml-crop.webp",
+      "originalSha256": "38a5abf64beb2b5a40736853ea6336474dbcbe588fe5feda8da07853c3e92a17",
+      "display": "public/assets/images/products/mano-intake-behestamol-behestan-100mgml-15ml.webp",
+      "displaySha256": "2b7f3b9c4d4a7dab0263282d159fd7bc198e00c3ced50514bc20f870549696bd",
+      "origin": "owner_supplied_photograph_crop",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Owner requested catalogue addition. Direct crop of the shelf photo, perspective-corrected with white canvas; no label reconstruction."
+    },
+    {
+      "key": "pack:najo-tears-gel-5g",
+      "sourcePage": "https://ebneyamin.ir/Store/%DA%98%D9%84-%D8%A7%D8%B4%DA%A9-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C-%D9%86%D8%A7%DA%98%D9%88-%D8%AA%DB%8C%D8%B1%D8%B2-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%86%D8%A7%DA%98%D9%88-5-%DA%AF%D8%B1%D9%85/",
+      "original": "docs/review/source-originals/20261224-owner-shelf-fronts/najo-tears-gel-5g-crop.webp",
+      "originalSha256": "eb99f4c75cf068030bc625a6b453a196c1ebfc506da6c7e35e7cf92108bd071a",
+      "display": "public/assets/images/products/mano-intake-najo-tears-gel-5g.webp",
+      "displaySha256": "883b8742f365ebbc6dbb19d97178e345b5c9cbbb5b94dc46dffb7f2581f959bd",
+      "origin": "owner_supplied_photograph_crop",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Owner requested catalogue addition. Unaltered content of the end panel, perspective-corrected and laid onto white; not a full front or medication-label verification."
+    },
+    {
+      "key": "pack:najo-tears-gel-10g",
+      "sourcePage": "https://pillix.ir/medicine/med-2d0h",
+      "original": "docs/review/source-originals/20261224-owner-shelf-fronts/najo-tears-gel-10g-crop.webp",
+      "originalSha256": "192fb199a1b9893cf2f93336ba25c7d848b229a22a4f8e144f98db169572a572",
+      "display": "public/assets/images/products/mano-intake-najo-tears-gel-10g.webp",
+      "displaySha256": "752d1da1d4aa4ef9bb61dd5f3c6ad4a3e216610f5da899fb2ef4019f48359bb0",
+      "origin": "owner_supplied_photograph_crop",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Owner requested catalogue addition. Unaltered content of the end panel, perspective-corrected and laid onto white; not a full front or medication-label verification."
     }
   ]
 }

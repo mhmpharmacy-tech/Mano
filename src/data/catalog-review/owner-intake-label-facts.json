@@ -1164,6 +1164,77 @@
       "reviewHoldFa": "موارد درج‌نشده یا تأییدنشده نباید به‌عنوان دستور مصرف در نظر گرفته شوند.",
       "labelPopulationFa": "طبق سازندهٔ خارجی، مدل بدن از ۳ سالگی؛ این سن برای نسخهٔ صورت یا سری تأییدنشدهٔ ایران قابل تعمیم نیست.",
       "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:thymian-mina-120ml",
+      "sourceUrl": "https://ebneyamin.ir/Store/mina-thymian-syrup-120-ml/",
+      "labelScopeFa": "نام و شکل شربت در نما و ۱۲۰ میلی‌لیتر روی جعبهٔ همان محصول در عکس قفسه دیده می‌شود؛ فرمول از این نما خوانا نیست.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "سن و مقدار مصرف کودک از این تصویر مشخص نیست."
+      ],
+      "distinctionFa": "تیمیان مینا با تایمکس یا تایمکس پلاس یکی نیست.",
+      "reviewHoldFa": "دستور مصرف، سن، نگهداری و مهلت پس از بازکردن تا تطبیق بروشور همین بسته کامل نشده‌اند. شناسایی ظاهری افزایش یا تعیین دوز نیست.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:behestamol-behestan-100mgml-15ml",
+      "sourceUrl": "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D9%87%D8%B3%D8%AA%D8%A7%D9%85%D9%88%D9%84-100-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-15-%D9%85%DB%8C%D9%84%DB%8C/",
+      "labelScopeFa": "اطلاعات روی نمای جلوی جعبهٔ بهستامول ۱۰۰؛ کاربرد اعداد زیر فقط شناسایی غلظت است.",
+      "compositionBasisFa": "هر ۱ میلی‌لیتر؛ نه مقدار مصرف کودک.",
+      "compositionFa": [
+        "استامینوفن ۱۰۰ میلی‌گرم در هر ۱ میلی‌لیتر.",
+        "سوکرالوز ۴ میلی‌گرم در هر ۱ میلی‌لیتر، شیرین‌کننده."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "هم‌زمان با فرآوردهٔ دیگری که استامینوفن دارد مصرف نشود."
+      ],
+      "distinctionFa": "بهستامول بهستان با قطرهٔ استامینوفن بهسا یا پاراکید یکی نیست؛ نسبت قطره‌چکان را از برند دیگر منتقل نکنید.",
+      "reviewHoldFa": "دستور مصرف، سن، نگهداری و مهلت پس از بازکردن تا تطبیق بروشور همین بسته کامل نشده‌اند. شناسایی ظاهری افزایش یا تعیین دوز نیست.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:najo-tears-gel-5g",
+      "sourceUrl": "https://irannajo.ir/fa/CatalogProduct?ID=155",
+      "labelScopeFa": "صفحهٔ سازنده اندازهٔ تیوب را تأیید می‌کند. مهلت زیر طبق متن بستهٔ ۵ گرمی گزارش‌شده توسط داروساز است.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": "طبق گزارش داروساز از روی همین بسته: تا ۱۴ روز پس از اولین بازکردن. دمای نگهداری در این بررسی تأیید نشده است.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "غلظت و نوع نگهدارنده از روی همین جعبه مستقلاً تأیید نشده‌اند."
+      ],
+      "distinctionFa": "مدل ۵ گرمی جعبهٔ آبی تیره؛ جدا از ۱۰ گرم و از قطره‌های اشک مصنوعی.",
+      "reviewHoldFa": "سن، مقدار مصرف و دمای نگهداری هنوز تأیید نشده‌اند. مهلت بالا فقط برای همین بسته ثبت شده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:najo-tears-gel-10g",
+      "sourceUrl": "https://irannajo.ir/fa/CatalogProduct?ID=155",
+      "labelScopeFa": "صفحهٔ سازنده اندازهٔ تیوب را تأیید می‌کند. مهلت زیر طبق متن بستهٔ ۱۰ گرمی گزارش‌شده توسط داروساز است.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": "طبق گزارش داروساز از روی همین بسته: تا ۱۴ روز پس از اولین بازکردن. دمای نگهداری در این بررسی تأیید نشده است.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "غلظت و نوع نگهدارنده از روی همین جعبه مستقلاً تأیید نشده‌اند."
+      ],
+      "distinctionFa": "مدل ۱۰ گرمی جعبهٔ آبی روشن؛ جدا از ۵ گرم و از قطره‌های اشک مصنوعی.",
+      "reviewHoldFa": "سن، مقدار مصرف و دمای نگهداری هنوز تأیید نشده‌اند. مهلت بالا فقط برای همین بسته ثبت شده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     }
   ]
 }
