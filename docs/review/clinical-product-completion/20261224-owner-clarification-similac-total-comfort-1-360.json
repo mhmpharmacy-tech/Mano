@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "intake:similac-total-comfort-1-360",
+  "relatedHeldKey": "family:similac-total-comfort-1-400",
+  "market": "Iran-market package observed",
+  "variant": "Similac Total Comfort stage 1 360 g",
+  "field": "netWeight",
+  "ownerReportedCartonReading": {
+    "grams": 360
+  },
+  "basis": "Owner confirmed net weight on observed stage 1 can. Do not copy weight, preparation or storage to 400 g or stage 2, or infer absence of alternate packs.",
+  "eligibleForPublicRelease": false
+}
