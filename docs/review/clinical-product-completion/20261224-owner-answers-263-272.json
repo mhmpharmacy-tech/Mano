@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 263,
+      "key": "family:guaifenesin-ramo-60",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 264,
+      "key": "family:coral-calcium-d-citrate-180",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 265,
+      "key": "family:guaifenesin-shahrdaru-60",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 266,
+      "key": "family:eadeh-sunactin-forte-30",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 267,
+      "key": "family:hydrocortisone-irandarou-cream-15",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 268,
+      "key": "family:hydrocortisone-irandarou-oint-15",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 269,
+      "key": "family:hydrocortisone-jaber-oint-15",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 270,
+      "key": "family:hydrocortisone-kharazmi-oint-15",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 271,
+      "key": "family:hydrocortisone-toliddaru-cream-15",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 272,
+      "key": "family:ibukim-hakim",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Owner-reported readings for the matched product only. Storage temperature mentioned without separate in-use period. Not independent verification or publication authorization."
+}
