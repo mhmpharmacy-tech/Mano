@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:ardene-baby-moisturizer",
+  "market": "Iran",
+  "variant": "Ardene baby moisturizing cream 75 g",
+  "field": "netWeight",
+  "ownerReportedTubeReading": {
+    "grams": 75
+  },
+  "basis": "Owner confirmed physical tube unit as grams, consistent with manufacturer. Retail mL unit not converted or adopted. Storage, full label and release are separate.",
+  "eligibleForPublicRelease": false
+}
