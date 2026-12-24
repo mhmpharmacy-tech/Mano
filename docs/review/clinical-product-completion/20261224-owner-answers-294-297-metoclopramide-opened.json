@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 294,
+      "key": "family:metoclopramide-amin-15",
+      "ownerReportedLabelReading": {
+        "packVolumeMl": 15,
+        "afterOpeningDuration": "one month",
+        "inUseStorage": "refrigerated"
+      },
+      "eligibleForPublicRelease": false,
+      "clinicalEligibilityVerified": false
+    },
+    {
+      "n": 295,
+      "key": "family:metoclopramide-behsa-15",
+      "ownerReportedLabelReading": {
+        "packVolumeMl": 15,
+        "afterOpeningDuration": "one month",
+        "inUseStorage": "refrigerated"
+      },
+      "eligibleForPublicRelease": false,
+      "clinicalEligibilityVerified": false
+    },
+    {
+      "n": 296,
+      "key": "family:metoclopramide-daroupakhsh-15",
+      "ownerReportedLabelReading": {
+        "packVolumeMl": 15,
+        "afterOpeningDuration": "one month",
+        "inUseStorage": "refrigerated"
+      },
+      "eligibleForPublicRelease": false,
+      "clinicalEligibilityVerified": false
+    },
+    {
+      "n": 297,
+      "key": "family:metoclopramide-hakim-15",
+      "ownerReportedLabelReading": {
+        "packVolumeMl": 15,
+        "afterOpeningDuration": "one month",
+        "inUseStorage": "refrigerated"
+      },
+      "eligibleForPublicRelease": false,
+      "clinicalEligibilityVerified": false
+    }
+  ],
+  "note": "The owner explicitly reported one month refrigerated after opening for each of the four numbered packages. No temperature range or pediatric authorization inferred."
+}
