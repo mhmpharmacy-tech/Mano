@@ -2486,6 +2486,27 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1074"
       ],
       "note": "Exact Kids-only PR head a86fdef9 passed all 14 workflows; merged preserving parent ancestry. No adult gallery or clinical content."
+    },
+    {
+      "id": "20261224-zynacort-pr1075-live-a79b1a15",
+      "type": "deployment",
+      "observed_main": "3c92f7dcbfb7057eac614130ece4dd66dc6f7f02",
+      "status": "live_public_verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1075",
+        "https://manokid.com/#/product-atlas/pack%3Azynacort-15mg5ml-120ml"
+      ],
+      "note": "Public checkout a79b1a15 renders exact oral solution identity and 1600 × 1600 photo. Both adult review references are not in family catalog."
+    },
+    {
+      "id": "20261224-four-sachets-pr1076-merged-3c92f7dc",
+      "type": "merge",
+      "observed_main": "3c92f7dcbfb7057eac614130ece4dd66dc6f7f02",
+      "status": "merged_public_not_yet_verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1076"
+      ],
+      "note": "14 exact-head workflows passed; separate photos and identification only, no clinical eligibility or dosing."
     }
   ]
 }
