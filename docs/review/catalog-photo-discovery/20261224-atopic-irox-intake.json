@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "visual_only_no_clinical_change",
+  "scope": "Atlas shelf identification only; generated clinical profile registry intentionally unchanged",
   "baseline": "eb084cd15c4a3b76036219fa9e877b87090f9c60",
   "photo": {
     "existingProductId": "hyg_irox_atopix",

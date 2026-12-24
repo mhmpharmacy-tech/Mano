@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { atlasOwnerPackageEntry, isAtlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
+import { atlasOwnerPackageEntry, atlasShelfPackageEntries, isAtlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
 import { atlasProductPhotoState, findActiveAtlasProduct, findLensLabelCandidates } from './publicAtlasProduct.ts';
 import receipt from '../../docs/review/catalog-photo-discovery/20261224-atopic-irox-intake.json';
 
@@ -11,6 +11,7 @@ test('six distinct atopic packages are identification-only, with their own mappe
   for (const r of receipt.rows) {
     const row = atlasOwnerPackageEntry(r.key);
     assert.ok(row, r.key);
+    assert.ok(atlasShelfPackageEntries.some(item => item.key === r.key), r.key);
     assert.ok(row.photo);
     assert.equal(row.photo.sha256, r.displaySha256);
     assert.equal(row.photo.originalSha256, r.originalSha256);

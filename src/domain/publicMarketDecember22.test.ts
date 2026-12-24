@@ -19,7 +19,7 @@ test('public market identities remain separate and identification-only', () => {
   }
 });
 test('public reference photos preserve original bytes and lossless display geometry', () => {
-  assert.equal(provenance.entries.length, 15);
+  assert.equal(provenance.entries.length, 21);
   for (const receipt of provenance.entries) {
     const row = atlasShelfPackageEntries.find(item => item.key === receipt.key);
     assert.ok(row?.photo);
