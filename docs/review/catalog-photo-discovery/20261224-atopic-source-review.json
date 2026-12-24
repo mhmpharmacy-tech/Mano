@@ -20,8 +20,8 @@
       "form": "cream",
       "size": 100,
       "unit": "ml",
-      "source": "https://mosbatesabz.com/product/elvina-emollient-cream/",
-      "sourceStatus": "product listing located",
+      "source": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=22",
+      "sourceStatus": "manufacturer catalogue",
       "minimumAgeMonths": null,
       "imageStatus": "pending"
     },
@@ -50,20 +50,25 @@
       "form": "cream",
       "size": 50,
       "unit": "ml",
-      "source": null,
-      "sourceStatus": "pending",
+      "source": "https://ebneyamin.ir/Store/matilda-baby-atopic-emollient-cream-50-ml/",
+      "sourceStatus": "retailer identity corroboration",
       "minimumAgeMonths": null,
-      "imageStatus": "pending"
+      "imageStatus": "pending",
+      "additionalSources": [
+        "https://www.ramin24.com/products/6261156500279"
+      ],
+      "reportedBarcode": "6261156500279"
     },
     {
       "name": "Dermagor Atopicalm",
-      "form": "cream",
+      "form": "nourishing face cream",
       "size": 40,
       "unit": "ml",
-      "source": null,
-      "sourceStatus": "pending",
+      "source": "https://ebneyamin.ir/Store/کرم-مرطوب-کننده-ومغذی-پوست-آتوپیک-وخشک/",
+      "sourceStatus": "retailer identity corroboration",
       "minimumAgeMonths": null,
-      "imageStatus": "pending"
+      "imageStatus": "pending",
+      "equivalenceTo250ml": "not established"
     },
     {
       "name": "Elvina Atopic",
