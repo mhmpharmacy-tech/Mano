@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 251,
+      "priorKey": "family:domperidone-ofogh-200",
+      "canonicalKeyStatus": "resolve exact 120 mL catalog key before integration; do not overwrite 200 mL",
+      "ownerSelectedProduct": "Domperion by Ofogh Darou, 120 mL",
+      "legacy200Disposition": "excluded from this row; no identity or label transfer",
+      "manufacturerPage": {
+        "url": "https://ofoghdarou.com/medical/allergy/domperion/",
+        "checkedFields": {
+          "volumeMl": 120,
+          "oralSuspension": true,
+          "domperidoneMgPerMl": 1,
+          "storageBelowC": 30,
+          "lightAndMoistureProtection": true,
+          "afterOpeningDuration": "one month",
+          "minLabeledAgeYears": 12,
+          "minLabeledWeightKg": 35,
+          "cardiacRiskFlag": true
+        }
+      },
+      "leaflet": {
+        "url": "https://ofoghdarou.com/_m/545649690fe2fdb3.pdf",
+        "status": "manufacturer link located; leaflet text not independently read for this entry"
+      },
+      "clinicalApproval": false,
+      "eligibleForPublicRelease": false
+    }
+  ]
+}
