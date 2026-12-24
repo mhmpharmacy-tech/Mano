@@ -11,5 +11,9 @@
     "basisMl": 1
   },
   "basis": "Owner confirmed exact local carton ingredient and denominator; corroborates exact market listing and Austrian reference. This amount is not hyaluronic acid. No transfer of foreign storage, pump dose or after-opening duration.",
-  "eligibleForPublicRelease": false
+  "eligibleForPublicRelease": false,
+  "ownerReportedAfterFirstUse": {
+    "durationDays": 30,
+    "basis": "Owner separately stated 30 days for exact nasal Flu Plus, not throat spray. Current local insert, lot and temperature not independently verified; Austrian comparator timing not transferred."
+  }
 }
