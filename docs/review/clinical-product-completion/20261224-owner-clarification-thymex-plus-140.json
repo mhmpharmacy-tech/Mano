@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:thymex-plus-140",
+  "market": "Iran",
+  "variant": "Thymex Plus thyme and honey syrup 140 mL",
+  "field": "afterOpeningDuration",
+  "ownerReportedCartonReading": {
+    "durationMonths": 1
+  },
+  "basis": "Owner confirmed one month on the Plus 140 mL pack separately, not transferred from Thymex ordinary. Current label photo and after-opening temperature not independently verified. No pediatric use added.",
+  "eligibleForPublicRelease": false
+}
