@@ -51,10 +51,14 @@
     {
       "n": 5,
       "key": "family:dentikid-barij",
-      "source": "owner_handwritten_response",
+      "source": "owner_handwritten_response_with_owner_text_clarification",
       "field": "minimumAgeLabel",
-      "value": null,
-      "hold": "Age numeral not confidently legible; cannot infer month cutoff.",
+      "value": {
+        "ageMonths": 6,
+        "literalFa": "بالای ۶ ماه",
+        "boundary": "over, not inferred inclusive"
+      },
+      "hold": "Owner clarified illegible number as 6. Exact printed current product label and clinical eligibility not independently verified. Not an approved recommendation.",
       "eligibleForPublicRelease": false
     },
     {
