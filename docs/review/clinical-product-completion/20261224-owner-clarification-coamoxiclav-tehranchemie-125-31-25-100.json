@@ -10,5 +10,10 @@
     "addedWaterMl": null
   },
   "basis": "Owner confirmed fill to bottle mark on exact carton. No numeric water quantity, preparation details, or in-use storage inferred from another pack.",
-  "eligibleForPublicRelease": false
+  "eligibleForPublicRelease": false,
+  "ownerReportedPostReconstitutionStorage": {
+    "durationDays": 7,
+    "refrigerate": true,
+    "basis": "Owner confirmed for the named Tehran Chemie presentation. Numeric refrigerator range and lot not confirmed; not transposed from foreign packs."
+  }
 }
