@@ -8,7 +8,7 @@
     "colic_ors": 3,
     "skin": 3,
     "nutrition": 2,
-    "respiratory": 1,
+    "respiratory": 3,
     "dental_devices": 2
   },
   "records": [
@@ -163,13 +163,14 @@
       "key": "family:farabiotic-ramnoflor-sachet-10",
       "variant": "رامنوفلور، بسته ۱۰ ساشه",
       "sources": [
-        "https://farabiotic.com/fa_ir/ساشه-رامنوفلور/"
+        "https://farabiotic.com/fa_ir/ساشه-رامنوفلور/",
+        "https://farabiotic.com/en/ramnoflor-sachet-2/"
       ],
       "evidence": {
         "usualStorage": "یخچال ۲ تا ۸ °C، دور از نور مستقیم و رطوبت.",
-        "handling": "طبق صفحه سازنده مخلوط آماده بلافاصله مصرف می‌شود؛ حد ذکر شده براتاب‌آوریِ مخلوط است نه مهلت نگهداری بسته."
+        "handling": "هر دو صفحه مصرف بلافاصله بعد از مخلوط کردن را گزارش می‌کنند؛ حد عددی فارسی و انگلیسی متفاوت است و منتقل نشد."
       },
-      "hold": "با قطره رامنوفلور یکی نیست. پنل جاری و تأیید بالینی باز.",
+      "hold": "ترکیب و زمان دقیق پس از مخلوط‌کردن بین دو صفحه متفاوت است؛ نسخه جاری لازم. با قطره یکی نیست.",
       "publicationApproved": false
     },
     {
@@ -211,6 +212,34 @@
         "foreignManufacturerComparator": "نسخه آمریکایی SB41005: سرشیشه Level 1، شست‌وشو فقط طبقه بالای ماشین؛ امکان استفاده از استریل‌کننده مناسب، نه تأیید دستور بسته وارداتی ایران."
       },
       "hold": "شناسه بسته وارداتی ایران، مواد و دستور همان جعبه هنوز تأیید نشده.",
+      "publicationApproved": false
+    },
+    {
+      "track": "respiratory",
+      "key": "pack:salmex-sina-mdi-25-200",
+      "variant": "سالمکس سینادارو، ۲۵ میکروگرم در هر پاف، ۲۰۰ پاف",
+      "sources": [
+        "https://sinadarou.com/product/سالمكس-سالمترول/"
+      ],
+      "evidence": {
+        "usualStorage": "طبق صفحه رسمی سازنده نیاز به یخچال ندارد.",
+        "inUse": null
+      },
+      "hold": "دمای عددی، مهلت پس از بازشدن و تأیید بالینی باز.",
+      "publicationApproved": false
+    },
+    {
+      "track": "respiratory",
+      "key": "family:catosin-plus-sina-mdi-25-125",
+      "variant": "کاتوسین پلاس سینادارو ۲۵/۱۲۵، ۱۲۰ پاف",
+      "sources": [
+        "https://sinadarou.com/product/کاتوسین-پلاس-125-فلوتیکازونسالمترول/"
+      ],
+      "evidence": {
+        "usualStorage": "طبق صفحه رسمی سازنده نیاز به یخچال ندارد.",
+        "inUse": null
+      },
+      "hold": "دمای عددی و مهلت مصرف درج نشده. سن و کاربرد بالینی باز؛ به قدرت ۲۵۰ منتقل نشود.",
       "publicationApproved": false
     }
   ],
