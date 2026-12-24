@@ -76,6 +76,42 @@
       "sha256": "81eea8dfa53bcacd6cb3708d499ec32de07da39ae2089cd166efac0087babb5a",
       "notes": "فقط برای بازبینی: ناسازگاری mg و mL در جدول نوزاد؛ برای دوز یا انتشار بالینی استفاده نشود.",
       "releaseApproved": false
+    },
+    {
+      "product": "Afirocin",
+      "reviewKey": "family:afirocin-oint-15",
+      "url": "https://iranavandfarpharma.com/wp-content/uploads/file/Afirocin.pdf",
+      "filename": "Afirocin-15g-Manufacturer.pdf",
+      "sha256": "65aa9e3493403ee8704780e529c91e3dd26f8b94e18800bca8f1ca2257fbc893",
+      "notes": "راهنمای تصویری سازنده پماد ۲٪ در تیوب ۱۵ گرمی را مشخص می‌کند؛ با توصیف کرم در صفحه سازنده یکی نشود. اختلاف دفعات مصرف و نسخه جاری باز.",
+      "releaseApproved": false
+    },
+    {
+      "product": "Racip",
+      "reviewKey": "family:rasip-raha",
+      "url": "https://rahapharm.com/CAT/Racip.pdf",
+      "filename": "Racip-Raha-200mL-Manufacturer.pdf",
+      "sha256": "c82a1f217cf253379a0c0b98e513ddc739eceed64ee4b3dba024b6f84b987d75",
+      "notes": "بروشور رها برای شربت ۲۰۰ mL؛ ترکیب چندجزئی است، نه سیپروهپتادین تنها. برای دوز کودک فعال نشده.",
+      "releaseApproved": false
+    },
+    {
+      "product": "Plamid Gut",
+      "reviewKey": "family:plamid-gut-kharazmi-15",
+      "url": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_PlamidGut_15ml_V04.pdf",
+      "filename": "Plamid-Gut-15mL-V04-review-only.pdf",
+      "sha256": "8a21c9ae19ece91f7dcfd343d63286643333328e19ddd29eba84d7793772d780",
+      "notes": "فقط برای بازبینی داروساز، نه راهنمای مصرف کودک. بروشور همین قطره ۱۵ mL را مشخص می‌کند؛ غلظت و تبدیل قطره بین فرآورده‌ها قابل تعمیم نیست.",
+      "releaseApproved": false
+    },
+    {
+      "product": "ADSOL",
+      "reviewKey": "base:kharazmi-adsol",
+      "url": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_ADSOL_30ml_Pharmacy_V00.pdf",
+      "filename": "ADSOL-Kharazmi-30mL-V00.pdf",
+      "sha256": "b2cece23093199bac32f55ca4b0bb019eeaa909a6cf889e86bdb7628e9007b8e",
+      "notes": "برچسب V00 برای ۳۰ mL؛ تبدیل حجم به تعداد قطره مندرج در آن فقط برای قطره‌چکان همین بسته است. به بسته ۱۵ mL تعمیم نشود.",
+      "releaseApproved": false
     }
   ],
   "fallbackChecks": [
@@ -97,6 +133,21 @@
       "sourceTier": "no_exact_named_fallback_located",
       "use": "جست‌وجوی دارویاب، برچسب همین بسته با دستور آماده‌سازی نداد.",
       "runtimeApproved": false
+    },
+    {
+      "key": "family:betamethasone-aburaihan-cream-15",
+      "url": "https://www.aburaihan.com/wp-content/uploads/2022/01/%D9%BE%D9%85%D8%A7%D8%AF-%D9%88-%DA%A9%D8%B1%D9%85-%D8%A8%D8%AA%D8%A7%D9%85%D8%AA%D8%A7%D8%B2%D9%88%D9%86.pdf",
+      "sourceTier": "official_url_failed_download",
+      "use": "دریافت مستقیم فایل ۴۰۴ داد؛ نمایه جست‌وجو جایگزین فایل یا راهنمای بسته نیست. عنوان و متن استخراجی در درصد متعارض‌اند و به لیبل خوانا نیاز دارند.",
+      "runtimeApproved": false
+    }
+  ],
+  "alternateSources": [
+    {
+      "key": "family:rhinop-spray-09",
+      "url": "https://iranavandfarpharma.com/wp-content/uploads/file/Rhnop0.9.pdf",
+      "sha256": "5686c26d27192c7dd4fde2265ad6db7fd88a7fe6ef92de73d56e4371962dd109",
+      "notes": "آدرس دوم سازنده؛ تصویر همان برگه مشترک اسپری ۰٫۶۵٪ و ۰٫۹٪ است. فایل جدیدِ محتوایی شمرده نشد و به قطره بینی تعمیم داده نشد."
     }
   ]
 }
