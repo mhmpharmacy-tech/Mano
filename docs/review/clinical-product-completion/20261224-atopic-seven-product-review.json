@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only_no_runtime_import",
+  "date": "2026-12-24",
+  "relatedVisualPR": 1071,
+  "officialElvinaReference": {
+    "url": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf",
+    "version": "Elvina-Catalogue-V8-403-05-02",
+    "sha256": "492faa472c703681268034a6c40e68aad01c1a59eb802757702281f72be8bdbb",
+    "note": "کاتالوگ محصول است، نه بروشور داخل بسته؛ نسخهٔ عمومی بررسی شد."
+  },
+  "recs": [
+    {
+      "key": "hyg_irox_atopix",
+      "name": "کرم آتوپیکس ایروکس، ۷۵ گرم",
+      "type": "کرم نرم‌کننده بدون آبکشی",
+      "packBasis": "۷۵ گرم طبق سازنده؛ روی عکس آرشیوی مقدار خالص خوانا نیست. ۳٪ مربوط به اوره است، نه اوسرین.",
+      "sources": [
+        [
+          "صفحهٔ سازنده، متن نمایه‌شده؛ دریافت مستقیم در این نوبت کامل نشد",
+          "https://iroxcare.com/product/%DA%A9%D8%B1%D9%85-%D8%A2%D8%AA%D9%88%D9%BE%DB%8C%DA%A9%D8%B3-%D8%A7%D9%88%D8%B3%D8%B1%DB%8C%D9%86-3-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%A7%D9%88%D8%B1%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/"
+        ],
+        [
+          "فروشندهٔ ایرانی برای تطبیق ۷۵ گرم",
+          "https://mosbatesabz.com/product/irox-atopix-cream-for-dry-skin-75-g/"
+        ]
+      ],
+      "ingredients": "اوره ۳٪، پایهٔ اوسرین؛ سازنده از عوامل مرطوب‌کنندهٔ طبیعی، آلوئه‌ورا و ترکیبات گیاهی هم نام می‌برد. فهرست کامل و مقدار سایر مواد از تیوب فعلی تأیید نشده.",
+      "use": "سازنده مصرف موضعی روی نواحی خشک بدن، بر حسب نیاز ۲ تا ۳ بار در روز را ذکر می‌کند. عبارت دقیق «ظرف ۳ دقیقه پس از حمام» که در دادهٔ پیشین آمده، از این صفحه برای همین بسته تأیید نشد.",
+      "age": "سازنده نوزاد و کودک را مخاطب معرفی کرده؛ حداقل سن عددی یا عبارت قطعی «از بدو تولد» تأیید نشده.",
+      "warnings": "سازنده در صورت واکنش حساسیتی توقف مصرف و مشورت را ذکر می‌کند. محدودیت‌های پوست آسیب‌دیده و ادعاهای درمان را از برچسب همین تیوب کنترل کنید.",
+      "storageEvidence": null,
+      "hold": "پنل پشت تیوب: INCI، گروه سنی دقیق، هشدارها، دما و مهلت پس از بازشدن.",
+      "preparation": "آماده‌سازی ندارد؛ شویندهٔ ۲۰۰ آبکشی می‌شود.",
+      "numericStorageC": null,
+      "periodAfterOpening": null,
+      "exactBackPanelVerified": false,
+      "clinicalApproved": false,
+      "publicReleaseEligible": false
+    },
+    {
+      "key": "pack:elvina-atopic-emollient-cream-100ml",
+      "name": "کرم امولینت آتوپیک الوینا، ۱۰۰ میلی‌لیتر",
+      "type": "کرم صورت و بدن، بدون آبکشی",
+      "packBasis": "مدل و حجم در کاتالوگ فارسی سازنده.",
+      "sources": [
+        [
+          "کاتالوگ رسمی سایاطب، صفحهٔ ۲۲",
+          "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=22"
+        ],
+        [
+          "تطبیق بازار ایران",
+          "https://atisashop.com/products/elvina-atopic-emollient-cream-100ml"
+        ]
+      ],
+      "ingredients": "شی‌باتر، آلانتوئین، روغن آووکادو و کالاندولا، توکوفریل استات. این فهرست ترکیبات شاخص است، نه INCI کامل یا درصد هر ماده.",
+      "use": "کاتالوگ استعمال مقدار کم روی پوست تمیز و خشک، به‌آرامی و پس از شست‌وشو را توصیف می‌کند.",
+      "age": "محصول کودک؛ حداقل سن عددی مستقل برای همین کرم تأیید نشد.",
+      "warnings": "شرایط مصرف در حساسیت شناخته‌شده یا روی پوست آسیب‌دیده از برچسب دقیق اخذ شود؛ ادعای ضدحساسیت معادل نبود ریسک حساسیت نیست.",
+      "storageEvidence": null,
+      "hold": "پنل پشت تیوب: INCI، سن، هشدار و شرایط نگهداری.",
+      "preparation": "آماده‌سازی ندارد؛ شویندهٔ ۲۰۰ آبکشی می‌شود.",
+      "numericStorageC": null,
+      "periodAfterOpening": null,
+      "exactBackPanelVerified": false,
+      "clinicalApproved": false,
+      "publicReleaseEligible": false
+    },
+    {
+      "key": "pack:elvina-atopic-emollient-balm-30ml",
+      "name": "بالم امولینت آتوپیک الوینا، ۳۰ میلی‌لیتر",
+      "type": "بالم موضعی صورت و بدن، بدون آبکشی",
+      "packBasis": "مدل و حجم در کاتالوگ رسمی؛ مستقل از کرم ۱۰۰.",
+      "sources": [
+        [
+          "کاتالوگ رسمی سایاطب، صفحهٔ ۲۳",
+          "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=23"
+        ],
+        [
+          "تطبیق بازار ایران",
+          "https://mosbatesabz.com/product/elvina-emollient-balm/"
+        ]
+      ],
+      "ingredients": "شی‌باتر، عصارهٔ جو دوسر، روغن سنتلا، آووکادو و کالاندولا، توکوفریل استات و بیزابولول. مقادیر جداگانه و INCI کامل تأیید نشده.",
+      "use": "کاتالوگ استعمال موضعی ۲ تا ۳ بار در روز و ماساژ ملایم را برای همین بالم ذکر می‌کند؛ برای انتشار خانوادگی منوط به بازبینی بسته.",
+      "age": "کودک در متن سازنده؛ عدد حداقل سن برای این بالم تأیید نشد.",
+      "warnings": "فهرست کامل آلرژن‌ها و محدودیت پوست آسیب‌دیده در پنل لازم است. مدرک کافی برای توصیهٔ درمان سوختگی ثبت نشد.",
+      "storageEvidence": null,
+      "hold": "تطبیق سن، هشدارهای درج‌شده، INCI و نگهداری روی همین تیوب.",
+      "preparation": "آماده‌سازی ندارد؛ شویندهٔ ۲۰۰ آبکشی می‌شود.",
+      "numericStorageC": null,
+      "periodAfterOpening": null,
+      "exactBackPanelVerified": false,
+      "clinicalApproved": false,
+      "publicReleaseEligible": false
+    },
+    {
+      "key": "pack:elvina-atopic-cleansing-cream-gel-200ml",
+      "name": "کرم‌ژل شوینده آتوپیک الوینا، ۲۰۰ میلی‌لیتر",
+      "type": "شویندهٔ آبکشی‌شوندهٔ صورت و بدن",
+      "packBasis": "مدل و حجم در کاتالوگ رسمی؛ مستقل از شامپو ۲۵۰ و کرم‌های بدون آبکشی.",
+      "sources": [
+        [
+          "کاتالوگ رسمی سایاطب، صفحهٔ ۲۱",
+          "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=21"
+        ],
+        [
+          "تطبیق بازار ایران",
+          "https://www.ramin24.com/products/83707"
+        ]
+      ],
+      "ingredients": "سازنده آلانتوئین و شویندهٔ ملایم را نام می‌برد. ۲۵٪ سهم مجموعهٔ ترکیبات مرطوب‌کننده و آنتی‌اکسیدان است، نه غلظت آلانتوئین یا یک مادهٔ منفرد.",
+      "use": "طبق کاتالوگ روی پوست مرطوب استفاده و سپس با آب کافی آبکشی می‌شود؛ جایگزین کرم بدون آبکشی نیست.",
+      "age": "کاتالوگ رسمی همین مدل عبارت «از بدو تولد» دارد؛ این عبارت به کرم ۱۰۰ یا بالم ۳۰ منتقل نشود.",
+      "warnings": "چشمی یا مناسب تماس با مخاط معرفی نشود؛ هشدارهای دقیق و فهرست کامل اجزا به پنل محصول نیاز دارد.",
+      "storageEvidence": null,
+      "hold": "پنل پشت برای INCI، محدودیت‌های تماس و نگهداری.",
+      "preparation": "آماده‌سازی ندارد؛ شویندهٔ ۲۰۰ آبکشی می‌شود.",
+      "numericStorageC": null,
+      "periodAfterOpening": null,
+      "exactBackPanelVerified": false,
+      "clinicalApproved": false,
+      "publicReleaseEligible": false
+    },
+    {
+      "key": "pack:matilda-baby-atopic-emollient-50ml",
+      "name": "کرم امولینت آتوپیک کودک ماتیلدا، ۵۰ میلی‌لیتر",
+      "type": "کرم نرم‌کنندهٔ تیوبی و بدون آبکشی",
+      "packBasis": "نام و ۵۰ میلی‌لیتر روی تیوب؛ نه شوینده، مرطوب‌کنندهٔ ۲۰۰ یا کرم پوست سر ۵۰.",
+      "sources": [
+        [
+          "داروخانهٔ ابن‌یَمین، مدل ۵۰",
+          "https://ebneyamin.ir/Store/matilda-baby-atopic-emollient-cream-50-ml/"
+        ],
+        [
+          "رامین۲۴، مدل ۵۰",
+          "https://www.ramin24.com/products/6261156500279"
+        ],
+        [
+          "مثبت‌سبز؛ مسیر مشترک با مدل ۲۰۰، فقط سرنخ",
+          "https://mosbatesabz.com/product/matilda-baby-atopic-emollient-cream/"
+        ]
+      ],
+      "ingredients": "شی‌باتر در چند منبع ثانویه مشترک است؛ آووکادو در ابن‌یَمین/رامین۲۴ و آلوئه‌ورا در رامین۲۴ گزارش شده. فهرست کامل و ادعای فاقد عطر/آلرژن تأیید نشده. گزارش روغن بادام در مسیر مشترک ۵۰/۲۰۰ به تیوب ۵۰ منتسب نشد.",
+      "use": "فروشنده استعمال موضعی روی پوست تمیز صورت یا بدن را ذکر کرده؛ دستور سازنده روی تیوب لازم است.",
+      "age": "«از بدو تولد» در فروشنده، نه سند سازنده؛ برای فیلد عمومی تأیید نشد.",
+      "warnings": "فروشنده پرهیز از تماس با چشم را ذکر کرده. به علت اختلاف ترکیبات، تأیید نبود آلرژن انجام نشد.",
+      "storageEvidence": "فروشنده: خشک و خنک و دور از نور؛ دمای عددی و مدت بازشدن از بسته تأیید نشد.",
+      "hold": "پشت تیوب ۵۰: ترکیبات و هشدار آلرژی، سن، روش و دمای دقیق/مهلت پس از بازشدن.",
+      "preparation": "آماده‌سازی ندارد؛ شویندهٔ ۲۰۰ آبکشی می‌شود.",
+      "numericStorageC": null,
+      "periodAfterOpening": null,
+      "exactBackPanelVerified": false,
+      "clinicalApproved": false,
+      "publicReleaseEligible": false
+    },
+    {
+      "key": "pack:dermagor-atopicalm-visage-8h-40ml",
+      "name": "کرم آتوپیکالم صورت درماگور 8H، ۴۰ میلی‌لیتر",
+      "type": "کرم نرم‌کنندهٔ صورت بدون آبکشی؛ مرجع بستهٔ خارجی",
+      "packBasis": "عکس و فهرست داروخانهٔ فرانسه 8H/صورت/۴۰؛ سایت فعلی سازنده 24H را نشان می‌دهد.",
+      "sources": [
+        [
+          "داروخانهٔ فرانسوی، مدل Visage 8H",
+          "https://lasante.net/espace-para/beaute-et-soins/beaute-soins-visage/hydratants-et-nourrissants-visage/dhygie-dermagor-atopicalm-creme-nourrissante-visage-40-ml.html"
+        ],
+        [
+          "سایت سازنده، نسخهٔ متفاوت 24H، فقط برای مقایسه",
+          "https://www.dermagor.eu/product/creme-nourissante-visage/"
+        ]
+      ],
+      "ingredients": "روغن هستهٔ زردآلو از ظاهر 8H و شرح فروشنده. رونویسی فروشنده پارافین مایع، گلیسیرین و عطر را هم گزارش می‌کند؛ به دلیل نبود پنل دقیق، INCI یا غلظت قطعی نیست.",
+      "use": "کاربرد محصول در حد شناسایی: مرطوب‌کنندهٔ موضعی صورت. تعداد دفعات یا دستور 24H/مدل بدن به آن منتقل نشود.",
+      "age": "حداقل سن دقیق 8H در دست نیست؛ سن ۳+ مدل بدن به این ردیف منتقل نمی‌شود.",
+      "warnings": "وضعیت عطر و آلرژن از پشت همین جعبه خوانده شود؛ برچسب مشابه در بازار دیگر تأیید سری ایران نیست.",
+      "storageEvidence": null,
+      "hold": "پشت و کنارهٔ جعبه 8H و مشخصات واردکننده/سری بازار ایران برای INCI، سن، هشدار و نگهداری.",
+      "preparation": "آماده‌سازی ندارد؛ شویندهٔ ۲۰۰ آبکشی می‌شود.",
+      "numericStorageC": null,
+      "periodAfterOpening": null,
+      "exactBackPanelVerified": false,
+      "clinicalApproved": false,
+      "publicReleaseEligible": false
+    },
+    {
+      "key": "pack:dermagor-atopicalm-corps-250ml",
+      "name": "کرم آتوپیکالم بدن درماگور، ۲۵۰ میلی‌لیتر",
+      "type": "کرم نرم‌کنندهٔ بدن بدون آبکشی",
+      "packBasis": "مدل Corps/۲۵۰ در فهرست سازنده و فروشندهٔ ایران؛ جدا از مدل صورت.",
+      "sources": [
+        [
+          "سازندهٔ درماگور، مدل Corps",
+          "https://www.dermagor.eu/product/creme-nourrissante/"
+        ],
+        [
+          "فروشندهٔ ایران",
+          "https://mosbatesabz.com/product/dermagor-atopicalm-cream-250-ml/"
+        ]
+      ],
+      "ingredients": "صفحهٔ سازنده برای مدل بدن گلیسیرین، پارافین مایع، پروپان‌دیول، روغن هستهٔ زردآلو، عطر و سایر اجزا را فهرست می‌کند؛ تطابق فهرست با سری ایران تأیید نشده.",
+      "use": "سازنده استفادهٔ موضعی دو بار در روز روی بخش‌های خشک بدن را ذکر می‌کند؛ به مدل صورت ۴۰ منتقل نشود.",
+      "age": "سازنده برای همین مدل بدن «از ۳ سالگی» نوشته؛ برای برچسب عرضهٔ ایران هنوز تطبیق لازم است.",
+      "warnings": "عطر در فهرست سازنده وجود دارد؛ به‌عنوان فاقد عطر یا مناسب زیر ۳ سال ثبت نشود.",
+      "storageEvidence": null,
+      "hold": "لیبل همین تیوب/برچسب واردکننده ایران برای INCI، سن، هشدار، دما و مهلت پس از بازشدن.",
+      "preparation": "آماده‌سازی ندارد؛ شویندهٔ ۲۰۰ آبکشی می‌شود.",
+      "numericStorageC": null,
+      "periodAfterOpening": null,
+      "exactBackPanelVerified": false,
+      "clinicalApproved": false,
+      "publicReleaseEligible": false
+    }
+  ]
+}
