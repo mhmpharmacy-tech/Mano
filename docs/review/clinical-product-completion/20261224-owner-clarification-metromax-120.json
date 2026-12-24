@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:metromax-tehranchemie-120",
+  "market": "Iran",
+  "variant": "Tehran Chemie Metromax ready-to-use 125 mg/5 mL, 120 mL",
+  "field": "afterOpeningDuration",
+  "ownerReported": {
+    "durationDays": 7
+  },
+  "basis": "Owner confirmed that seven days refers to Metromax 120 mL, not nystatin or Joyfast, in response to after-opening question. Temperature after opening and exact printed source not explicitly identified. No refrigeration inferred.",
+  "eligibleForPublicRelease": false
+}
