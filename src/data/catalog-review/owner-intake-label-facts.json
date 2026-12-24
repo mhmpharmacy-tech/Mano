@@ -1349,6 +1349,44 @@
       "reviewHoldFa": "دوز، سن، حجم آب و شرایط نگهداری از روی بروشور همین بسته تأیید نشده‌اند.",
       "labelPopulationFa": null,
       "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:ipranasal-21mcg-25ml",
+      "sourceUrl": "https://pillix.ir/medicine/med-y7c4",
+      "labelScopeFa": "اطلاعات هویت، قدرت و حجم از روی عکس همین جعبه و بطری.",
+      "compositionBasisFa": "مقدار ماده در هر پاف؛ نه دوز کودک.",
+      "compositionFa": [
+        "ایپراتروپیوم بروماید ۲۱ میکروگرم در هر پاف."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "قدرت درج‌شده روی بسته دستور مصرف کودک نیست."
+      ],
+      "distinctionFa": "این بسته ۲۵ میلی‌لیتر است. مدل ۴۲ میکروگرم در هر پاف بستهٔ جداگانه است.",
+      "reviewHoldFa": "دوز، سن، نگهداری و مهلت پس از بازکردن بدون بروشور همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:ipranasal-42mcg-15ml",
+      "sourceUrl": "https://pillix.ir/medicine/med-oad7",
+      "labelScopeFa": "اطلاعات هویت، قدرت و حجم از روی عکس همین جعبه و بطری.",
+      "compositionBasisFa": "مقدار ماده در هر پاف؛ نه دوز کودک.",
+      "compositionFa": [
+        "ایپراتروپیوم بروماید ۴۲ میکروگرم در هر پاف."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "قدرت درج‌شده روی بسته دستور مصرف کودک نیست."
+      ],
+      "distinctionFa": "این بسته ۱۵ میلی‌لیتر است. مدل ۲۱ میکروگرم در هر پاف بستهٔ جداگانه است.",
+      "reviewHoldFa": "دوز، سن، نگهداری و مهلت پس از بازکردن بدون بروشور همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     }
   ]
 }

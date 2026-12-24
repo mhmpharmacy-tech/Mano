@@ -8,7 +8,7 @@ import provenance from '../../docs/review/catalog-photo-discovery/20261221-pedia
 
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 test('shelf identities are searchable identification-only records', () => {
-  assert.equal(atlasShelfPackageEntries.length, 59);
+  assert.equal(atlasShelfPackageEntries.length, 61);
   for (const row of atlasShelfPackageEntries) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
@@ -152,4 +152,21 @@ test('acetylcysteine boxes retain distinct strengths, formula and ten-sachet pac
   assert.match(rows[1]?.ingredients ?? '', /۲۰۰/);
   assert.doesNotMatch(rows[2]?.ingredients ?? '', /ویتامین/);
   assert.match(rows[3]?.ingredients ?? '', /ویتامین C، ۷۵/);
+});
+
+test('Ipranasal owner photos remain separate by strength and pack volume', () => {
+  for (const [slug, strength, pack] of [
+    ['ipranasal-21mcg-25ml', /۲۱ میکروگرم در هر پاف/, '۲۵ میلی‌لیتر'],
+    ['ipranasal-42mcg-15ml', /۴۲ میکروگرم در هر پاف/, '۱۵ میلی‌لیتر'],
+  ] as const) {
+    const key = 'pack:' + slug;
+    const row = atlasShelfPackageEntries.find(item => item.key === key);
+    assert.ok(row?.photo);
+    assert.equal(row.group, 'medicine');
+    assert.equal(row.form, 'اسپری بینی دوزسنج');
+    assert.equal(row.pack, pack);
+    assert.match(row.ingredients ?? '', strength);
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+  }
 });

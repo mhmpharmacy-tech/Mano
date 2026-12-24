@@ -1206,6 +1206,46 @@
         "originalSha256": "8752ecf8fc60469c93e011864188ffac64d4ca7d748092665fca8b357a8fdfe5",
         "rights": "owner_supplied_original"
       }
+    },
+    {
+      "key": "pack:ipranasal-21mcg-25ml",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "ایپرانازال ۲۱ میکروگرم در هر پاف",
+      "nameEn": "Ipranasal 21 mcg per spray",
+      "brand": "ایده دارو طب",
+      "form": "اسپری بینی دوزسنج",
+      "pack": "۲۵ میلی‌لیتر",
+      "ingredients": "ایپراتروپیوم بروماید ۲۱ میکروگرم در هر پاف.",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://pillix.ir/medicine/med-y7c4",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ipranasal-21mcg-25ml.webp",
+        "sha256": "f8f4282a7a357d8edd5f2dc7387b5c54e105ba9f9c8046e9feaaac9466b99d57",
+        "originalSha256": "a836af8ec338c1a226d6f8d0469ac366820aff224fd065c5c9790aa69c795392",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:ipranasal-42mcg-15ml",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "ایپرانازال ۴۲ میکروگرم در هر پاف",
+      "nameEn": "Ipranasal 42 mcg per spray",
+      "brand": "ایده دارو طب",
+      "form": "اسپری بینی دوزسنج",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "ایپراتروپیوم بروماید ۴۲ میکروگرم در هر پاف.",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://pillix.ir/medicine/med-oad7",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ipranasal-42mcg-15ml.webp",
+        "sha256": "f4b4f988278fc45095a63c06376f8e2f3c69544db935ea353eaf1a501c4efb6b",
+        "originalSha256": "7bec2622e7681d6bbd7a1fd8acf5ed8ee46f706f1b04b37bb0a8dd3c1287d418",
+        "rights": "owner_supplied_original"
+      }
     }
   ]
 }
