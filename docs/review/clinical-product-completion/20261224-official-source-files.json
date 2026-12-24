@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "observedMain": "114f81901712c5c08e8bba31855654129e4b62ad",
+  "sourcePriority": [
+    "official_exact_leaflet",
+    "iranian_manufacturer_product_page",
+    "secondary_pharmacy_sources_exact_variant"
+  ],
+  "secondaryDomains": [
+    "mosbatesabz.com",
+    "darukade.com",
+    "darooyab.ir"
+  ],
+  "scope": "Reference source index only; PDFs are not redistributed in the repository. A download does not certify the product or authorize publication.",
+  "files": [
+    {
+      "product": "Joyfast",
+      "reviewKey": "pack:joyfast-ofogh-120",
+      "url": "https://ofoghdarou.com/wp-content/uploads/2025/10/Joyfast-leaflet-v1-1402.9.7.pdf",
+      "filename": "Joyfast-Ofogh-120mL-1402-09-07.pdf",
+      "sha256": "ad93c1d7b030f862d423cf96109757872e3d4017355ebd7be6da0eb490632b2f",
+      "notes": "نسخه ۱، ۱۴۰۲/۰۹/۰۷؛ مهلت پس از بازشدن تأیید نشده.",
+      "releaseApproved": false
+    },
+    {
+      "product": "Dicolic Gut",
+      "reviewKey": "family:dicolic-gut-kharazmi",
+      "url": "https://kharazmipharm.com/wp-content/uploads/2025/04/leaflet_DicolicGut_30ml_V03.pdf",
+      "filename": "Dicolic-Gut-Kharazmi-30mL-V03.pdf",
+      "sha256": "e88be169e89f02643668d84d7e5f9765921b4346fa05210cb9d5cee31ff77868",
+      "notes": "V03؛ فقط دای‌کولیک گات، نه دای‌کولیک ساده. مهلت پس از بازشدن تأیید نشده.",
+      "releaseApproved": false
+    },
+    {
+      "product": "RhinoP",
+      "reviewKey": "family:rhinop-spray-065",
+      "url": "https://iranavandfarpharma.com/wp-content/uploads/file/Rhinop0.65.pdf",
+      "filename": "Rhinop-IranAvandfar-Nasal-Spray.pdf",
+      "sha256": "c602738ef806df013f3c24cad8ce30950f421fd504ec096c6b7edcb859bf5d97",
+      "notes": "برای اسپری؛ محتوا برای قطره بینی استفاده نشود. نام متادیتای PDF عنوان محصول نیست.",
+      "releaseApproved": false
+    },
+    {
+      "product": "Reuteflor",
+      "reviewKey": "family:farabiotic-reuteflor-sachet-10",
+      "url": "https://farabiotic.com/wp-content/uploads/2022/08/Reuteflor-Sachet-Leaflet-1400-12.pdf",
+      "filename": "Reuteflor-Farabiotic-28-Sachets-1400-12.pdf",
+      "sha256": "731705b47b656956c2538f724bad9cc56babe77fde816b217ff1d77653766036",
+      "notes": "بروشور به‌صراحت مربوط به ۲۸ ساشه است؛ برای پرونده ۱۰ ساشه فقط مقایسه، نه مرجع همان بسته.",
+      "releaseApproved": false
+    }
+  ]
+}
