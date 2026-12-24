@@ -9,6 +9,12 @@
     "durationMonths": 1,
     "refrigerate": true
   },
-  "basis": "Owner stated the after-opening conditions in response to a product-specific question; not explicitly attributed to a photo, carton or leaflet. The archived manufacturer leaflet does not independently confirm this in-use duration or refrigeration. General below-30 C unopened instruction must not be used to infer either. Keep as review evidence, not release-ready.",
-  "eligibleForPublicRelease": false
+  "basis": "Owner explicitly confirmed one month refrigerated after opening for Joyfast 120 mL. Current carton/leaflet image and exact numeric refrigeration range not supplied. Archived manufacturer leaflet does not independently confirm this field. Do not equate field approval with full release approval.",
+  "eligibleForPublicRelease": false,
+  "ownerPharmacistFieldApproval": {
+    "scope": "afterOpeningStorage only",
+    "durationMonths": 1,
+    "refrigerate": true,
+    "productLevelApproval": false
+  }
 }
