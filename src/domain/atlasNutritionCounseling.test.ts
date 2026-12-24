@@ -63,7 +63,7 @@ test('all 14 reviewed vitamin A/D records retain identity-specific education and
  const questions=new Set<string>();
  for(const key of keys){const g=buildAtlasNutritionCounseling(key);assert.ok(g,key);assert.equal(g.key,key);assert.ok(g.faqs.length>=5,key);assert.ok(!questions.has(g.faqs[0].question),key);questions.add(g.faqs[0].question);}
  const get=(key:string)=>buildAtlasNutritionCounseling(key)!;
- assert.match(get('family:bsk-kid3-fort-15').faqs[0].answer,/ده‌برابری/);
+ assert.match(get('family:bsk-kid3-fort-15').faqs[0].answer,/۱۲٬۰۰۰.*نه دوز مصرف/);
  assert.match(get('base:hihealth-camvit-ad').faqs[0].answer,/متعارض/);
  assert.match(get('family:bsk-dear-bear-d3-60').faqs[0].answer,/خفگی/);
  assert.match(get('base:vivakids-ad-drops').faqs[0].answer,/مجموع/);
