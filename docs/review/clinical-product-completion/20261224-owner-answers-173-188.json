@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 173,
+      "key": "pack:vivakids-lacinfant-baby-15",
+      "selection": "مقدار به‌ازای ۱ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 1
+      },
+      "openFields": [
+        "cfuAmount"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 174,
+      "key": "family:aptamil-fms",
+      "selection": "شیر ذکر شده؛ سویا نه",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "soyNotMentionedNotFreeOfClaim": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 175,
+      "key": "family:firooz-soap-aloe",
+      "selection": "سن عددی داره؛ می‌فرستم",
+      "ownerReportedLabelReading": {
+        "numericAgeStated": true
+      },
+      "openFields": [
+        "numericAgeExactText"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 176,
+      "key": "family:allegrax-omid-100",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 177,
+      "key": "base:arsham-baby-sleep",
+      "selection": "بی‌بی اسلیپ آرشام، ۱۲۰ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "volumeMl": 120,
+        "brand": "آرشام دارو",
+        "name": "بی‌بی اسلیپ"
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 178,
+      "key": "family:biomil-ar-400",
+      "selection": "شیر ذکر شده؛ سویا نه",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "soyNotMentionedNotFreeOfClaim": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 179,
+      "key": "family:firooz-soap-blueberry",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 180,
+      "key": "family:allerband-darudarman-120",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 181,
+      "key": "base:abidi-ferro-fort-children",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 182,
+      "key": "family:biomil-plus-2-400",
+      "selection": "شیر ذکر شده؛ سویا نه",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "soyNotMentionedNotFreeOfClaim": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 183,
+      "key": "family:firooz-zinc-10-50",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 184,
+      "key": "family:amiten-amin",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 185,
+      "key": "base:alborzdarou-zinc-sulfate",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 186,
+      "key": "family:biomil-plus-3-400",
+      "selection": "شیر ذکر شده؛ سویا نه",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "soyNotMentionedNotFreeOfClaim": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 187,
+      "key": "family:hydroderm-baby-sun-spray-100",
+      "selection": "فقط عنوان کودک داره",
+      "ownerReportedLabelReading": {
+        "childLabel": true,
+        "numericAgeStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 188,
+      "key": "family:astalin-rayan-neb-2p5",
+      "selection": "ویال تک‌مصرف؛ باقیمانده دور ریخته شود",
+      "ownerReportedLabelReading": {
+        "singleUseVial": true,
+        "discardOpenedVialRemainder": true
+      },
+      "openFields": [
+        "outerPouchStorageAfterOpening"
+      ],
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Owner-reported readings for the matched product only. Not independent verification or authorization to publish."
+}
