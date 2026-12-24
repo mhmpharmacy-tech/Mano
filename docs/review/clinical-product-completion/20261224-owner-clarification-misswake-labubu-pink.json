@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:misswake-labubu-pink",
+  "market": "Iran",
+  "variant": "Misswake Labubu pink mouthwash; not blue",
+  "field": "fluorideLabelListing",
+  "ownerReportedBottleReading": {
+    "fluorideListed": true,
+    "fluoridePpm": null
+  },
+  "basis": "Owner confirmed fluoride qualitatively on exact pink bottle, with no numerical amount reported. Does not verify ingredients, pediatric eligibility, swallowed-use safety, or claims for blue bottle.",
+  "eligibleForPublicRelease": false
+}
