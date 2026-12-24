@@ -2,7 +2,7 @@
   "scope": "review-only",
   "clinicalApprovalGranted": false,
   "productionDisplayAllowed": false,
-  "duplicateCheck": "indexed default branch checked; 3 existing identities, 6 provisional additions; open PR check pending",
+  "duplicateCheck": "indexed default branch and targeted open PR search completed; six provisional additions, three existing identities",
   "items": [
     {
       "name": "Irox Atopix",
@@ -135,5 +135,129 @@
       "duplicateDisposition": "no exact match in indexed default-branch searches; candidate only"
     }
   ],
-  "searchSnapshot": "eb084cd15c4a3b76036219fa9e877b87090f9c60"
+  "searchSnapshot": "eb084cd15c4a3b76036219fa9e877b87090f9c60",
+  "openPrSearch": {
+    "queries": [
+      "atopic",
+      "Elvina",
+      "Dermagor",
+      "Atopix"
+    ],
+    "matches": 0,
+    "scope": "keyword search only"
+  },
+  "acquisitionQueue": [
+    {
+      "name": "Irox Atopix",
+      "form": "cream",
+      "size": 75,
+      "unit": "g",
+      "source": "https://iroxcare.com/product/کرم-آتوپیکس-اوسرین-3-درصد-اوره-ایروکس/",
+      "action": "recover archived original",
+      "required": [
+        "exact front label",
+        "original SHA256",
+        "1600x1600 lossless WebP",
+        "white background",
+        "82 percent long side",
+        "visual approval"
+      ]
+    },
+    {
+      "name": "Elvina Emollient",
+      "form": "cream",
+      "size": 100,
+      "unit": "ml",
+      "source": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=22",
+      "action": "acquire original",
+      "required": [
+        "exact front label",
+        "original SHA256",
+        "1600x1600 lossless WebP",
+        "white background",
+        "82 percent long side",
+        "visual approval"
+      ]
+    },
+    {
+      "name": "Elvina Emollient",
+      "form": "balm",
+      "size": 30,
+      "unit": "ml",
+      "source": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=23",
+      "action": "acquire original",
+      "required": [
+        "exact front label",
+        "original SHA256",
+        "1600x1600 lossless WebP",
+        "white background",
+        "82 percent long side",
+        "visual approval"
+      ]
+    },
+    {
+      "name": "Matilda Baby Atopic Emollient",
+      "form": "cream",
+      "size": 50,
+      "unit": "ml",
+      "source": "https://ebneyamin.ir/Store/matilda-baby-atopic-emollient-cream-50-ml/",
+      "action": "acquire original",
+      "required": [
+        "exact front label",
+        "original SHA256",
+        "1600x1600 lossless WebP",
+        "white background",
+        "82 percent long side",
+        "visual approval"
+      ]
+    },
+    {
+      "name": "Dermagor Atopicalm",
+      "form": "nourishing face cream",
+      "size": 40,
+      "unit": "ml",
+      "source": "https://ebneyamin.ir/Store/کرم-مرطوب-کننده-ومغذی-پوست-آتوپیک-وخشک/",
+      "action": "acquire original",
+      "required": [
+        "exact front label",
+        "original SHA256",
+        "1600x1600 lossless WebP",
+        "white background",
+        "82 percent long side",
+        "visual approval"
+      ]
+    },
+    {
+      "name": "Elvina Atopic",
+      "form": "cleansing cream gel",
+      "size": 200,
+      "unit": "ml",
+      "source": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=21",
+      "action": "acquire original",
+      "required": [
+        "exact front label",
+        "original SHA256",
+        "1600x1600 lossless WebP",
+        "white background",
+        "82 percent long side",
+        "visual approval"
+      ]
+    },
+    {
+      "name": "Dermagor Atopicalm",
+      "form": "nourishing cream",
+      "size": 250,
+      "unit": "ml",
+      "source": "https://ebneyamin.ir/Store/لوسیون-کرم-مرطوب-کننده-آتوپیکالم-درما/",
+      "action": "acquire original",
+      "required": [
+        "exact front label",
+        "original SHA256",
+        "1600x1600 lossless WebP",
+        "white background",
+        "82 percent long side",
+        "visual approval"
+      ]
+    }
+  ]
 }
