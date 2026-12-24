@@ -923,6 +923,12 @@ details[open] > *:not(summary) {
 }
 
 
+/* Give the Persian role labels the full card width at enlarged text sizes. */
+.mano-entry-card { container: entry-card / inline-size; }
+@container entry-card (max-width: 14rem) {
+  .mano-entry-card > .mano-entry-decoration[aria-hidden="true"] { display: none; }
+}
+
 /* Let narrow toolbox rows reflow when text grows, preserving every label. */
 .mano-toolbox-cabinet { container-type: inline-size; }
 @container (max-width: 14rem) {
