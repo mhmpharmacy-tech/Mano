@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "observedMain": "42a3a38bd88f9ee151a9c08435176e6b82cb4725",
+  "records": [
+    {
+      "n": 217,
+      "key": "family:clotrimazole-hydrocortisone-tolid-15",
+      "priorOwnerHold": true,
+      "reviewReopened": true,
+      "eligibleForPublicRelease": false,
+      "productLabelFactsVerified": false,
+      "sources": [
+        {
+          "url": "https://pillix.ir/medicine/med-keqt",
+          "sourceType": "secondary registry mirror",
+          "scope": "pack identity lead only"
+        }
+      ],
+      "remaining": "Current exact Iranian carton or manufacturer leaflet; verify in-use label and clinical eligibility separately."
+    },
+    {
+      "n": 223,
+      "key": "family:combiprasal-pars-neb-2p5",
+      "priorOwnerHold": true,
+      "reviewReopened": true,
+      "eligibleForPublicRelease": false,
+      "productLabelFactsVerified": false,
+      "sources": [
+        {
+          "url": "https://cima.aemps.es/cima/dochtml/ft/73561/FT_73561.html",
+          "sourceType": "Spanish regulator",
+          "scope": "foreign comparator only",
+          "facts": {
+            "unitMl": 2.5,
+            "ipratropiumMgPerUnit": 0.5,
+            "salbutamolMgPerUnit": 2.5
+          },
+          "notTransferable": [
+            "local holder",
+            "Iranian pack",
+            "opened-pouch duration",
+            "age eligibility"
+          ]
+        }
+      ],
+      "remaining": "Current Iranian carton, local holder and exact unit/pouch IFU."
+    },
+    {
+      "n": 245,
+      "key": "family:dimetimax-shahrdaru",
+      "priorOwnerHold": true,
+      "reviewReopened": true,
+      "eligibleForPublicRelease": false,
+      "productLabelFactsVerified": false,
+      "sources": [
+        {
+          "url": "https://pillix.ir/medicine/med-1gdw",
+          "sourceType": "secondary registry mirror",
+          "scope": "pack identity lead only"
+        }
+      ],
+      "remaining": "Current carton or leaflet; distinguish manufacturer from license holder; verify in-use data."
+    },
+    {
+      "n": 247,
+      "key": "family:dimetin-toliddaru",
+      "priorOwnerHold": true,
+      "reviewReopened": true,
+      "eligibleForPublicRelease": false,
+      "productLabelFactsVerified": false,
+      "sources": [
+        {
+          "url": "https://pillix.ir/medicine/med-fve8",
+          "sourceType": "secondary registry mirror",
+          "scope": "pack identity lead only"
+        }
+      ],
+      "remaining": "Current exact Iranian carton or manufacturer leaflet; verify in-use label and clinical eligibility separately."
+    },
+    {
+      "n": 249,
+      "key": "family:domperidone-nona-100",
+      "priorOwnerHold": true,
+      "reviewReopened": true,
+      "eligibleForPublicRelease": false,
+      "productLabelFactsVerified": false,
+      "sources": [
+        {
+          "url": "https://pillix.ir/medicine/med-k1ok",
+          "sourceType": "secondary registry mirror",
+          "scope": "pack identity lead only"
+        }
+      ],
+      "remaining": "Current exact Iranian carton or manufacturer leaflet; verify in-use label and clinical eligibility separately."
+    },
+    {
+      "n": 251,
+      "key": "family:domperidone-ofogh-200",
+      "priorOwnerHold": true,
+      "reviewReopened": true,
+      "eligibleForPublicRelease": false,
+      "productLabelFactsVerified": false,
+      "sources": [
+        {
+          "url": "https://ofoghdarou.com/medical/allergy/domperion/",
+          "sourceType": "Iranian manufacturer",
+          "scope": "Domperion pineapple 120 mL; not the queue Wockhardt 200 mL",
+          "facts": {
+            "volumeMl": 120,
+            "domperidoneMgPerMl": 1,
+            "storageBelowC": 30,
+            "openedDiscard": "one month",
+            "minLabeledAgeYears": 12,
+            "minLabeledWeightKg": 35
+          }
+        },
+        {
+          "url": "https://ofoghdarou.com/_m/545649690fe2fdb3.pdf",
+          "sourceType": "manufacturer leaflet linked to the 120 mL product page",
+          "scope": "not established for Wockhardt 200 mL"
+        }
+      ],
+      "remaining": "Current exact Wockhardt 200 mL carton/leaflet or correct identity to separate official 120 mL record; no field transfer."
+    },
+    {
+      "n": 253,
+      "key": "family:domperidone-sinapishgam-120",
+      "priorOwnerHold": true,
+      "reviewReopened": true,
+      "eligibleForPublicRelease": false,
+      "productLabelFactsVerified": false,
+      "sources": [
+        {
+          "url": "https://pillix.ir/medicine/med-rax7",
+          "sourceType": "secondary registry mirror",
+          "scope": "pack identity lead only"
+        }
+      ],
+      "remaining": "Current exact Iranian carton or manufacturer leaflet; verify in-use label and clinical eligibility separately."
+    },
+    {
+      "n": 294,
+      "key": "family:metoclopramide-amin-15",
+      "priorOwnerHold": true,
+      "reviewReopened": true,
+      "eligibleForPublicRelease": false,
+      "productLabelFactsVerified": false,
+      "sources": [
+        {
+          "url": "https://pillix.ir/medicine/med-e8n7",
+          "sourceType": "secondary registry mirror",
+          "scope": "pack identity lead only"
+        }
+      ],
+      "remaining": "Current exact Iranian carton or manufacturer leaflet; verify in-use label and clinical eligibility separately."
+    },
+    {
+      "n": 295,
+      "key": "family:metoclopramide-behsa-15",
+      "priorOwnerHold": true,
+      "reviewReopened": true,
+      "eligibleForPublicRelease": false,
+      "productLabelFactsVerified": false,
+      "sources": [
+        {
+          "url": "https://pillix.ir/medicine/med-7zia",
+          "sourceType": "secondary registry mirror",
+          "scope": "pack identity lead only"
+        }
+      ],
+      "remaining": "Current exact Iranian carton or manufacturer leaflet; verify in-use label and clinical eligibility separately."
+    },
+    {
+      "n": 296,
+      "key": "family:metoclopramide-daroupakhsh-15",
+      "priorOwnerHold": true,
+      "reviewReopened": true,
+      "eligibleForPublicRelease": false,
+      "productLabelFactsVerified": false,
+      "sources": [
+        {
+          "url": "https://pillix.ir/medicine/med-xmnj",
+          "sourceType": "secondary registry mirror",
+          "scope": "pack identity lead only"
+        }
+      ],
+      "remaining": "Current exact Iranian carton or manufacturer leaflet; verify in-use label and clinical eligibility separately."
+    },
+    {
+      "n": 297,
+      "key": "family:metoclopramide-hakim-15",
+      "priorOwnerHold": true,
+      "reviewReopened": true,
+      "eligibleForPublicRelease": false,
+      "productLabelFactsVerified": false,
+      "sources": [
+        {
+          "url": "https://pillix.ir/medicine/med-ova1",
+          "sourceType": "secondary registry mirror",
+          "scope": "pack identity lead only"
+        }
+      ],
+      "remaining": "Current exact Iranian carton or manufacturer leaflet; verify in-use label and clinical eligibility separately."
+    }
+  ],
+  "clinicalContext": [
+    {
+      "url": "https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines",
+      "scope": "foreign pediatric safety context only; no recommendation or dose activation"
+    },
+    {
+      "url": "https://www.gov.uk/drug-safety-update/domperidone-for-nausea-and-vomiting-lack-of-efficacy-in-children-reminder-of-contraindications-in-adults-and-adolescents",
+      "scope": "UK contraindications and pediatric efficacy context only; no label transfer"
+    }
+  ]
+}
