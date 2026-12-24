@@ -81,7 +81,8 @@ export const EXTENDED_DIAPER_VARIANTS: IranianPharmacyProductVariant[] = [
     timingFa: 'طبق نوشتهٔ همین بسته یا راهنمای داروساز.',
     storageOrSafetyNoteFa: 'فقط برای مصرف خارجی؛ در صورت ضایعات قارچی یا عدم بهبود طی ۳ روز با پزشک مشورت کنید.',
     searchAliases: 'کرم پیش محافظ پای بچه ایروکس Irox Pre Nappy Cream 20% 90g 0504011',
-  },];
+  },
+];
 
 export const EXTENDED_BATH_SKIN_VARIANTS: IranianPharmacyProductVariant[] = [
   {
