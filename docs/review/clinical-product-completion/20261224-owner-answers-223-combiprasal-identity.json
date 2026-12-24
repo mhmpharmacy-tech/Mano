@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 223,
+      "key": "family:combiprasal-pars-neb-2p5",
+      "ownerReportedLabelReading": {
+        "manufacturer": "Aldo-Unión",
+        "unitVolumeMl": 2.5
+      },
+      "openFields": [
+        "localLicenseHolder",
+        "unopenedVialInOpenedPouchStorage",
+        "openedVialHandling",
+        "clinicalEligibility"
+      ],
+      "eligibleForPublicRelease": false
+    }
+  ]
+}
