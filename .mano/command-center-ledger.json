@@ -2312,6 +2312,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/91a5340e56281d30553794eaef612a25ea763f4a"
       ],
       "note": "Exact manufacturer pack and storage evidence added. EMA safety warning conflicts with blanket no-adverse-events language. Current in-box label and clinical signoff missing."
+    },
+    {
+      "id": "catalog-cerelac-rice-unit-hold-20261224-0918",
+      "type": "blocker",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "catalog_id": "family:cerelac-rice-milk",
+      "status": "review_only_no_release",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/18f75eb5366c01f4a707a8ee9da6779130f81f1a"
+      ],
+      "note": "Iranian Cerelac rice with milk package photo found, but instructions are unreadable. Retail unit inconsistency cannot establish the exact directions. Held pending clear same-pack label."
     }
   ]
 }
