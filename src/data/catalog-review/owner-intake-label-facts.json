@@ -1387,6 +1387,51 @@
       "reviewHoldFa": "دوز، سن، نگهداری و مهلت پس از بازکردن بدون بروشور همین بسته تأیید نشده‌اند.",
       "labelPopulationFa": null,
       "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:phitokid-baby-shampoo-200ml",
+      "sourceUrl": "https://mosbatesabz.com/product/phitokid-shampoo-for-babies/",
+      "labelScopeFa": "نام، شکل و حجم روی نمای جلوی همین جعبه خواناست.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": null,
+      "reviewHoldFa": "ترکیبات کامل، حداقل سن، نگهداری و مهلت پس از بازکردن بدون پشت جعبهٔ همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:phitokid-creamy-cleanser-200ml",
+      "sourceUrl": "https://mosbatesabz.com/product/phitokid-baby-skin-creamy-cleanser/",
+      "labelScopeFa": "نام، حجم، «Rinse Off» و عدد pH ۵٫۵ روی نمای جلوی همین جعبه خواناست.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": "روی جعبه «آبکشی شود» درج شده است.",
+      "visibleWarningsFa": [],
+      "distinctionFa": "این شویندهٔ پوست است، نه شامپوی موی فیتوکید.",
+      "reviewHoldFa": "ترکیبات کامل، حداقل سن، نگهداری و مهلت پس از بازکردن بدون پشت جعبهٔ همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:phitokid-baby-nappy-cream-50ml",
+      "sourceUrl": "https://mosbatesabz.com/product/phitokid-baby-nappy-cream/",
+      "labelScopeFa": "نام، شکل و حجم روی نمای جلوی همین جعبه خواناست.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": null,
+      "reviewHoldFa": "ترکیبات کامل، حداقل سن، نگهداری و مهلت پس از بازکردن بدون پشت جعبهٔ همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     }
   ]
 }

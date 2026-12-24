@@ -1246,6 +1246,66 @@
         "originalSha256": "7bec2622e7681d6bbd7a1fd8acf5ed8ee46f706f1b04b37bb0a8dd3c1287d418",
         "rights": "owner_supplied_original"
       }
+    },
+    {
+      "key": "pack:phitokid-baby-shampoo-200ml",
+      "group": "baby_cleanser",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شامپو کودک فیتوکید",
+      "nameEn": "Phitokid Shampoo for Babies",
+      "brand": "فیتوکید",
+      "form": "شامپو موی کودک",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mosbatesabz.com/product/phitokid-shampoo-for-babies/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-phitokid-baby-shampoo-200ml.webp",
+        "sha256": "7161f77d9b4a6bf3d72e43bad6739fea8ce5c4a98219ce60da4a7694395952e1",
+        "originalSha256": "bf62007e7458d6b272154c0d8da9de52251ffa29e202886814081e057e86bc5e",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:phitokid-creamy-cleanser-200ml",
+      "group": "baby_cleanser",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شویندهٔ کرمی پوست کودک فیتوکید",
+      "nameEn": "Phitokid Baby Skin Creamy Cleanser",
+      "brand": "فیتوکید",
+      "form": "شویندهٔ کرمی آبکشی‌شونده",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mosbatesabz.com/product/phitokid-baby-skin-creamy-cleanser/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-phitokid-creamy-cleanser-200ml.webp",
+        "sha256": "5c128c295a828fd1701fd5ac94c089e58b8df2bf8b7370886eed1a6195aa3b0b",
+        "originalSha256": "b4f95a75ba9cc0b723ba6eae8b64c964e6a0664bb0f3c37ab3e7bc34a1f2fdf6",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:phitokid-baby-nappy-cream-50ml",
+      "group": "diaper_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "کرم پای کودک فیتوکید",
+      "nameEn": "Phitokid Baby Nappy Cream",
+      "brand": "فیتوکید",
+      "form": "کرم ناحیهٔ پوشک",
+      "pack": "۵۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mosbatesabz.com/product/phitokid-baby-nappy-cream/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-phitokid-baby-nappy-cream-50ml.webp",
+        "sha256": "0e3cbfb79b92c80623ef5c811b1966543e735c0a5d4c38f16dc4fb2b095b41e7",
+        "originalSha256": "7b3cd2ae7196e8b9fd6bd49b8fd424aade0aaa1bc1af50910743ce7ba75da4f2",
+        "rights": "owner_supplied_original"
+      }
     }
   ]
 }
