@@ -2698,6 +2698,20 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/945"
       ],
       "note": "Six local unit tests and both exact-head hosted workflows passed; read-only local source verifier and its tests. No provider deployment."
+    },
+    {
+      "id": "superseded-prs-1056-1057-1058-1059-1061-20261225",
+      "type": "system-check",
+      "observed_main": "876376a617dbfd8012246d3ebd9ef6b4fa579d0e",
+      "status": "superseded_prs_closed_refs_preserved",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1056",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1057",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1058",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1059",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1061"
+      ],
+      "note": "Two #1058 lockfiles match main byte-for-byte; all 559 Batch C rows explicitly unverified on main and current Web/Android display guards preserve newer scope. Five older PRs closed without merge. No branch deletion."
     }
   ]
 }
