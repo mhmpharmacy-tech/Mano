@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 249,
+      "package": "Motilena Nona 120 mL",
+      "ownerReportedAgeText": "بالای ۱۲ سال",
+      "notBlanketPediatricApproval": true,
+      "exactProductClinicalReviewComplete": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 251,
+      "package": "Domperion Ofogh 120 mL",
+      "manufacturerLabel": {
+        "url": "https://ofoghdarou.com/medical/allergy/domperion/",
+        "minAgeYearsInclusive": 12,
+        "minWeightKgInclusive": 35
+      },
+      "ownerReportedAgeText": "بالای ۱۲ سال",
+      "notBlanketPediatricApproval": true,
+      "exactProductClinicalReviewComplete": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 253,
+      "package": "Sina Pishgam domperidone 120 mL",
+      "ownerReportedAgeText": "بالای ۱۲ سال",
+      "notBlanketPediatricApproval": true,
+      "exactProductClinicalReviewComplete": false,
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Preserve owner wording separately from manufacturer thresholds; no transfer of the Ofogh weight threshold or indication to other brands."
+}
