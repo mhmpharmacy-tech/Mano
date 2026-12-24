@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 251,
+      "product": "Ofogh Darou Domperion 120 mL, oral suspension 1 mg/mL",
+      "leaflet": {
+        "url": "https://ofoghdarou.com/_m/545649690fe2fdb3.pdf",
+        "documentTitle": "Domperidon-leaflet-v1-1404.5.13.cdr",
+        "pages": 2,
+        "sourceFileSha256": "545649690fe2fdb33482fe4af7e5b57b1971006f76a1d35daca1e027d09d36e1",
+        "checkedFields": {
+          "volumeMl": 120,
+          "domperidoneMgPerMl": 1,
+          "storageBelowC": 30,
+          "afterOpeningDuration": "one month",
+          "ageAndWeightInIndication": "above 12 years, above 35 kg",
+          "ageAndWeightInContraindications": "under 12 years or below 35 kg"
+        }
+      },
+      "officialWeb": {
+        "url": "https://ofoghdarou.com/medical/allergy/domperion/",
+        "ageAndWeight": "12 years and older; at least 35 kg"
+      },
+      "decision": "Do not automate or publish a use threshold at the exact age/weight boundary until reconciled by pharmacist/manufacturer labeling; no transfer to 200 mL or other brands.",
+      "eligibleForPublicRelease": false
+    }
+  ]
+}
