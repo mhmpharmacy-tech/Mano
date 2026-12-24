@@ -2345,6 +2345,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/39f1d29ac3b7afe7d64b3a4441a94d5add106cab"
       ],
       "note": "Iran registry mirrors confirm 50 mL and 100 mL packs separately. Two same-strength foreign labels disagree on water for 50 mL, reinforcing exact Iranian insert hold."
+    },
+    {
+      "id": "20261224-owner-holds-reopened-f575bf51",
+      "type": "blocker",
+      "observed_main": "42a3a38bd88f9ee151a9c08435176e6b82cb4725",
+      "status": "review_only",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/f575bf516c0c02ddc5d47abf0e66fd2559b05175"
+      ],
+      "note": "11 explicitly deferred records reopened; exact-pack gaps and no public eligibility, includes Domperion 120 vs queue 200 mL."
     }
   ]
 }
