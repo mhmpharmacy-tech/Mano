@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:coldamaris-throat-spray",
+  "market": "Iran",
+  "variant": "Coldamaris throat spray local market; not nasal",
+  "field": "afterFirstUseDuration",
+  "ownerReported": {
+    "durationDays": 30
+  },
+  "basis": "Owner stated 30 days in contextual response to named product. Exact packaging and print/lot not independently verified. Austrian longer duration cannot be transferred; no dosing or release approval.",
+  "eligibleForPublicRelease": false
+}
