@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:irox-strawberry-tooth-gel-80",
+  "market": "Iran",
+  "variant": "Irox strawberry tooth gel 80 g, SKU 0508001",
+  "field": "fluorideCompoundLabel",
+  "ownerReportedTubeReading": {
+    "compound": "sodium monofluorophosphate",
+    "compoundPercent": 0.35,
+    "fluorideIonPpm": null
+  },
+  "basis": "Owner confirmed physical package states only 0.35% of the compound, matching product page. No numeric fluoride ion ppm inferred or treated as zero.",
+  "eligibleForPublicRelease": false
+}
