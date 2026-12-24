@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "pack:prodentine-kids-icecream-70",
+  "market": "Iran",
+  "variant": "Prodentine Brave ice-cream dental gel 70 g; not Frice",
+  "field": "fluorideLabelListing",
+  "ownerReportedTubeReading": {
+    "fluorideListed": true,
+    "fluoridePpm": null
+  },
+  "basis": "Owner confirmed qualitative fluoride listing on this tube without numerical amount. Not transferred from any other product. No clinical advice or release approval.",
+  "eligibleForPublicRelease": false
+}
