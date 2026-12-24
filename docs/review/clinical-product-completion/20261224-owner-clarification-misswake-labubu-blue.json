@@ -6,8 +6,10 @@
   "variant": "Misswake Labubu blue mouthwash; not pink",
   "field": "netVolume",
   "ownerReportedBottleReading": {
-    "volumeMl": 200
+    "volumeMl": 200,
+    "fluorideListed": true,
+    "fluoridePpm": null
   },
-  "basis": "Owner confirmed physical package states mL, not grams. Do not convert a vendor mass entry or transfer fluoride/age from other variants.",
+  "basis": "Owner confirmed physical package states mL, not grams. Do not convert a vendor mass entry or transfer fluoride/age from other variants. Owner separately confirmed fluoride listed without numerical strength on the exact blue bottle; not transferred from pink.",
   "eligibleForPublicRelease": false
 }
