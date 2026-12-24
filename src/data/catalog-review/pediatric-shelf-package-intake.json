@@ -840,6 +840,46 @@
         "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/07/h5nfffwSEO8ugN7piAEiljwa4kKcIBP6YXf5HmuaD98t9daSED.jpg_800X800X70.webp",
         "rights": "retailer_published_source"
       }
+    },
+    {
+      "key": "pack:lafarrerr-kids-spf30plus-40g",
+      "group": "sun_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "کرم ضدآفتاب مینرال کودک لافارر SPF30+",
+      "nameEn": "La Farrerr Children's Mineral Sunscreen SPF30+",
+      "brand": "لافارر",
+      "form": "کرم",
+      "pack": "۴۰ گرم",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mosbatesabz.com/product/la-farrerr-spf30-kids-sunscreen-cream/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-lafarrerr-kids-spf30plus-40g.webp",
+        "sha256": "74ff3fb02c51bac6641b61864c31986054159dd504ea1ff9f073d6d1b967aa1b",
+        "originalSha256": "74ff3fb02c51bac6641b61864c31986054159dd504ea1ff9f073d6d1b967aa1b",
+        "rights": "owner_supplied_normalized_reference"
+      }
+    },
+    {
+      "key": "pack:rassan-girls-spf30-40ml",
+      "group": "sun_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "کرم ضدآفتاب کودک راسن مدل دخترانه SPF30",
+      "nameEn": "Rassan Kids Sunscreen Cream For Girls SPF30",
+      "brand": "راسن",
+      "form": "کرم",
+      "pack": "۴۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mosbatesabz.com/product/rassan-girl-kids-spf30-sunscreen-cream/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-rassan-girls-spf30-40ml.webp",
+        "sha256": "56e3323dc57549ae8fc4d4384f788ae0f7e66afe59477229abd8d020df88ab40",
+        "originalSha256": "56e3323dc57549ae8fc4d4384f788ae0f7e66afe59477229abd8d020df88ab40",
+        "rights": "owner_supplied_normalized_reference"
+      }
     }
   ]
 }

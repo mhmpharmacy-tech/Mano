@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { getCatalogReferenceProfile, atlasAfterOpeningDisplayNoteFa, type AtlasNutrientFact } from '../domain/catalogReferenceProfiles.ts';
+import { getCatalogReferenceProfile, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, type AtlasNutrientFact } from '../domain/catalogReferenceProfiles.ts';
 
 const INTL_UNIT_PAREN = /\((?:[0-9.,]+\s*)?(?:mg|mcg|IU|CFU|mL|g|L|kg|kcal)(?:\s*\/\s*(?:[0-9.,]+\s*)?(?:mg|mcg|IU|CFU|mL|g|L|kg|kcal))?\)/g;
 
@@ -286,8 +286,8 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
           <FieldLine label="مورد مصرف / کاربرد کلی" value={profile.indicationSummaryFa} />
           <FieldLine label="رده سنی / مخاطب" value={profile.ageGroupFa} />
           <FieldLine label="نحوه و زمان مصرف" value={profile.administrationFa} />
-          {profile.timingNoteFa && (
-            <FieldLine label="نسبت به غذا، فاصله و ابزار اندازه‌گیری" value={profile.timingNoteFa} />
+          {timingDisplayNoteFa && (
+            <FieldLine label="نسبت به غذا، فاصله و ابزار اندازه‌گیری" value={timingDisplayNoteFa} />
           )}
           <FieldLine label="وضعیت دوز در کاتالوگ" value={profile.doseReferenceFa} />
         </dl>

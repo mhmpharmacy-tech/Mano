@@ -1,3 +1,4 @@
+import { EYE_INHALER_EDUCATION } from './eyeInhalerEducation.ts';
 import type { Article } from '../domain/models.ts';
 
 // Editorial drafts, excluded from the public bundle. After clinical sign-off,
@@ -145,4 +146,5 @@ export const PARENT_HEALTH_ARTICLES: Article[] = [
     sourceIds: ['cdc_after_vaccines', 'aap_fever'],
     reviewStatus: 'NEEDS_CLINICAL_REVIEW', lastReviewedFa: 'پیش‌نویس تحریریه؛ در انتظار بازبینی بالینی',
   },
+  ...EYE_INHALER_EDUCATION,
 ];
