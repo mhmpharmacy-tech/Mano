@@ -2409,6 +2409,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1071"
       ],
       "note": "Six identification-only Atlas rows; one Atopix archive photo on existing Web and Android variants. Owner requested this specific archived photo; no other photos or clinical alterations."
+    },
+    {
+      "id": "20261224-web-pr1070-merged-145eb588",
+      "type": "merge",
+      "observed_main": "145eb58894f52c45c35e49205f596ff17af497d5",
+      "status": "merged_public_not_yet_verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1070",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/145eb58894f52c45c35e49205f596ff17af497d5"
+      ],
+      "note": "Exact PR head b5c32500 passed five hosted workflows. Main checks pending; observed manokid.com still served 4df0c490."
     }
   ]
 }
