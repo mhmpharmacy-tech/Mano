@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:pediabest-appetite",
+  "market": "Iran",
+  "variant": "PediaBest Appetite syrup local package",
+  "field": "minimumAgeLabel",
+  "ownerReportedCartonReading": {
+    "years": 2
+  },
+  "basis": "Owner confirmed age two on Iranian package. Conflicting secondary age one excluded. Exact print version and product-level clinical approval not obtained; no automated eligibility.",
+  "eligibleForPublicRelease": false
+}
