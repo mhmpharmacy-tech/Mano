@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:simorgh-attentalin-120",
+  "market": "Iran",
+  "variant": "Simorgh Attentalin syrup 120 mL; not Attentin",
+  "field": "afterOpeningStorage",
+  "ownerReported": {
+    "durationMonths": 1,
+    "refrigerate": true
+  },
+  "basis": "Owner stated named product in-use storage in conversational context. Exact label revision and numeric refrigerator range not independently verified. Not age, dosing or public approval.",
+  "eligibleForPublicRelease": false
+}
