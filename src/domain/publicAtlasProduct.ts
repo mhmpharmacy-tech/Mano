@@ -49,7 +49,7 @@ const products = new Map((catalog.items as AtlasProduct[]).filter(p=>(!excluded.
   p.key === NAN_LF_KEY ? {...p, name: atlasVisibleProductName(p.key,p.name)}
     : p.key === 'family:bsk-kid3-fort-15' && p.reportedIdentity ? {
       ...p, name: 'قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر',
-      reportedIdentity: {...p.reportedIdentity, strength: '12,000 IU/mL'},
+      reportedIdentity: {...p.reportedIdentity, strength: '12000 IU/mL'},
     }
     : publicStrengthHolds.has(p.key) && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, strength: null}}
     : p.key === 'base:sanostol-omega3' ? {...p, ingredients:['روغن ماهی','مجموع اسیدهای چرب امگا ۳']}
