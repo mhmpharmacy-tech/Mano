@@ -1,5 +1,6 @@
-import { EYE_INHALER_EDUCATION } from './eyeInhalerEducation.ts';
+import { PARENT_HEALTH_BATCH_4 } from './parentHealthBatch4.ts';
 import type { Article } from '../domain/models.ts';
+import { PARENT_HEALTH_BATCH_3 } from './parentHealthBatch3.ts';
 
 // Editorial drafts, excluded from the public bundle. After clinical sign-off,
 // move the approved article to ARTICLES_CATALOG and remove it from this file.
@@ -146,5 +147,6 @@ export const PARENT_HEALTH_ARTICLES: Article[] = [
     sourceIds: ['cdc_after_vaccines', 'aap_fever'],
     reviewStatus: 'NEEDS_CLINICAL_REVIEW', lastReviewedFa: 'پیش‌نویس تحریریه؛ در انتظار بازبینی بالینی',
   },
-  ...EYE_INHALER_EDUCATION,
+  ...PARENT_HEALTH_BATCH_3,
+  ...PARENT_HEALTH_BATCH_4,
 ];

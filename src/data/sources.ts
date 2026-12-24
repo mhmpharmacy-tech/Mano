@@ -316,75 +316,111 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "summaryFa": "مرجع پیش‌نویس تحریریه"
   },
   {
-    "id": "cdc_safe_infant_sleep",
-    "titleFa": "راهنمای خواب ایمن شیرخوار",
-    "organization": "CDC",
-    "url": "https://www.cdc.gov/sudden-infant-death/sleep-safely/",
-    "year": "۲۰۲۶",
-    "categoryFa": "خواب ایمن",
-    "summaryFa": "وضعیت خواب، سطح صاف و سفت و هم‌اتاقی بدون هم‌تختی."
-  },
-  {
-    "id": "aap_safe_infant_sleep",
-    "titleFa": "توضیح توصیه‌های AAP برای خواب ایمن",
+    "id": "aap_picky_eating",
+    "titleFa": "بدغذایی نوپایان",
     "organization": "AAP / HealthyChildren",
-    "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Preventing-SIDS.aspx",
-    "year": "۲۰۲۶",
-    "categoryFa": "خواب ایمن",
-    "summaryFa": "توصیه‌های کاهش خطر مرگ مرتبط با خواب شیرخوار."
-  },
-  {
-    "id": "aap_sleep_duration",
-    "titleFa": "توصیه‌های مدت خواب متناسب با سن",
-    "organization": "AAP / Pediatrics",
-    "url": "https://publications.aap.org/pediatrics/article/153/3/e2023065480/196676/The-Role-of-the-Pediatrician-in-the-Promotion-of",
-    "year": "۲۰۲۴",
-    "categoryFa": "مدت خواب",
-    "summaryFa": "دامنه‌های خواب روزانه متناسب با سن، با احتساب چرت."
-  },
-  {
-    "id": "medline_eye_drops",
-    "titleFa": "روش استفاده از قطره چشمی",
-    "organization": "MedlinePlus",
-    "url": "https://www.medlineplus.gov/druginfo/meds/a601171.html",
+    "url": "https://www.healthychildren.org/English/ages-stages/toddler/nutrition/Pages/picky-eaters.aspx",
     "year": "بازدید ۲۰۲۶",
-    "categoryFa": "آموزش مصرف دارو",
-    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
   },
   {
-    "id": "medline_eye_ointment",
-    "titleFa": "روش استفاده از پماد و ژل چشمی",
-    "organization": "MedlinePlus",
-    "url": "https://www.medlineplus.gov/druginfo/meds/a601170.html",
+    "id": "aap_toothbrushing",
+    "titleFa": "مسواک کودکان خردسال",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Toothbrushing-Tips-for-Young-Children.aspx",
     "year": "بازدید ۲۰۲۶",
-    "categoryFa": "آموزش مصرف دارو",
-    "summaryFa": "مرجع آموزش مصرف برای مراقبان کودک."
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
   },
   {
-    "id": "aao_artificial_tears",
-    "titleFa": "قطره روان‌کننده برای خشکی چشم",
-    "organization": "AAO",
-    "url": "https://www.aao.org/eye-health/tips-prevention/lubricating-eye-drops",
+    "id": "aap_first_tooth",
+    "titleFa": "مراقبت از اولین دندان",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx",
     "year": "بازدید ۲۰۲۶",
-    "categoryFa": "آموزش مصرف دارو",
-    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
   },
   {
-    "id": "medline_fluticasone_inhalation",
-    "titleFa": "فلوتیکازون استنشاقی",
-    "organization": "MedlinePlus",
-    "url": "https://www.medlineplus.gov/druginfo/meds/a601056.html",
-    "year": "بازدید ۲۰۲۶",
-    "categoryFa": "آموزش مصرف دارو",
-    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
-  },
-  {
-    "id": "cdc_mdi_spacer",
-    "titleFa": "آموزش اسپری تنفسی و دمیار",
+    "id": "cdc_parenting_toddler",
+    "titleFa": "راهنمای والدین نوپایان",
     "organization": "CDC",
-    "url": "https://www.cdc.gov/asthma/pdfs/Inhaler_Spacer_FactSheet.pdf",
+    "url": "https://www.cdc.gov/child-development/positive-parenting-tips/toddlers-2-3-years.html",
     "year": "بازدید ۲۰۲۶",
-    "categoryFa": "آموزش مصرف دارو",
-    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "aap_family_media_plan",
+    "titleFa": "برنامه خانوادگی استفاده از رسانه",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/family-life/Media/Pages/How-to-Make-a-Family-Media-Use-Plan.aspx",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "aap_nosebleed",
+    "titleFa": "کمک اولیه خون‌دماغ کودک",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/How-to-Stop-a-Nosebleed.aspx",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "epa_humidifiers",
+    "titleFa": "نگهداری ایمن دستگاه بخور",
+    "organization": "EPA",
+    "url": "https://www.epa.gov/indoor-air-quality-iaq/use-and-care-home-humidifiers",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "aap_winter_skin",
+    "titleFa": "خشکی پوست شیرخوار و نوپا در زمستان",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/health-issues/conditions/skin/Pages/Avoiding-Dry-Winter-Skin-in-Babies-and-Toddlers.aspx",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "nhs_vomiting",
+    "titleFa": "اسهال و استفراغ",
+    "organization": "NHS",
+    "url": "https://www.nhs.uk/conditions/diarrhoea-and-vomiting/",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "cdc_gastroenteritis",
+    "titleFa": "آبرسانی خوراکی در گاستروانتریت کودک",
+    "organization": "CDC",
+    "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5216a1.htm",
+    "year": "۲۰۰۳؛ بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "راهنمای بالینی آبرسانی و تغذیه"
+  },
+  {
+    "id": "uptodate_pediatric_epistaxis",
+    "titleFa": "ارزیابی خون‌دماغ کودکان",
+    "organization": "UpToDate",
+    "url": "https://www.uptodate.com/contents/evaluation-of-epistaxis-in-children",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "خلاصه عمومی؛ متن کامل نیازمند دسترسی است"
+  },
+  {
+    "id": "uptodate_pediatric_vomiting",
+    "titleFa": "رویکرد به تهوع و استفراغ کودک",
+    "organization": "UpToDate",
+    "url": "https://www.uptodate.com/contents/approach-to-the-infant-or-child-with-nausea-and-vomiting",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "خلاصه عمومی؛ متن کامل نیازمند دسترسی است"
   },
 ];
