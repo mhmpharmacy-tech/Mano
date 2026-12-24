@@ -1,6 +1,8 @@
 import rawProfiles from '../data/clinical-rules/catalog-reference-profiles.json';
 
 const PUBLIC_PROFILE_STRENGTH_HOLDS = new Set(['base:sanostol-plus-iron']);
+const STORAGE_LABEL_HOLDS = new Set(["base:vitabiotics-osteocare","family:vitabiotics-feroglobin-plus-liquid-200","family:arta-baby-synbiotic-30","base:eurhovital-ferrokids"]);
+const STORAGE_LABEL_PENDING_FA = 'شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.';
 const PROFILE_STRENGTH_PENDING_FA = 'مقدار و مبنای اندازه‌گیری این بسته هنوز تأیید نشده است.';
 
 export type LabelScriptPriority =
@@ -137,6 +139,7 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
     const key = asNonEmptyString(obj.key);
     if (!key) continue;
     const strengthHeld = PUBLIC_PROFILE_STRENGTH_HOLDS.has(key);
+    const storageHeld = STORAGE_LABEL_HOLDS.has(key);
     const ownerConfirmedFort = key === 'family:bsk-kid3-fort-15';
     const scoreRaw = typeof obj.completenessScore === 'number' ? obj.completenessScore : 0;
     const score = Math.max(0, Math.min(100, Math.round(scoreRaw)));
@@ -179,9 +182,9 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       interactionsFa: asNonEmptyString(obj.interactionsFa) ?? 'نامشخص',
       warningsFa: ownerConfirmedFort ? "این عدد غلظت درج‌شده روی همین بسته است، نه دوز مصرف. به تعداد قطره تبدیل نکنید. احتمال دریافت هم‌زمان ویتامین D از سایر مکمل‌ها بررسی شود؛ مصرف بیش از حد ممکن است هیپرکلسمی و آسیب کلیوی ایجاد کند." : (asNonEmptyString(obj.warningsFa) ?? 'نامشخص'),
       redFlagsFa: asNonEmptyString(obj.redFlagsFa),
-      storageFa: ownerConfirmedFort ? "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." : (asNonEmptyString(obj.storageFa) ?? 'نامشخص'),
-      afterOpeningNoteFa: ownerConfirmedFort ? 'مهلت اختصاصی پس از بازکردن تأیید نشده است.' : asNonEmptyString(obj.afterOpeningNoteFa),
-      storageExact: obj.storageExact === true,
+      storageFa: storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." : (asNonEmptyString(obj.storageFa) ?? 'نامشخص'),
+      afterOpeningNoteFa: storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? 'مهلت اختصاصی پس از بازکردن تأیید نشده است.' : asNonEmptyString(obj.afterOpeningNoteFa),
+      storageExact: !storageHeld && obj.storageExact === true,
       recallNoticeFa: asNonEmptyString(obj.recallNoticeFa),
       g6pdRiskFa: asNonEmptyString(obj.g6pdRiskFa),
       identityConflictFa: ownerConfirmedFort ? null : asNonEmptyString(obj.identityConflictFa),
