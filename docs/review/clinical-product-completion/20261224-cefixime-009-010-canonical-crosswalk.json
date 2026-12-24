@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "observedMain": "42a3a38bd88f9ee151a9c08435176e6b82cb4725",
+  "nearMatch": {
+    "key": "family:cefixime-tehranchemie",
+    "catalogManufacturer": "آفا شیمی",
+    "catalogFinalVolumeMl": 50,
+    "mappingRejected": true,
+    "reason": "catalog manufacturer conflicts with the exact Tehran Chemie packages despite the slug"
+  },
+  "records": [
+    {
+      "n": 9,
+      "key": "family:cefixime-tehranchemie-50",
+      "finalVolumeMl": 50,
+      "source": "https://www.darooyab.ir/B-1228077135/CEFIXIME-TEHRANCHEMIE-100MG-5ML-50ML-SUSP",
+      "manufacturer": "Tehran Chemie",
+      "reportedStrengthMgPer5Ml": 100,
+      "ownerReportedWaterToMark": true,
+      "independentlyVerifiedAddedWaterMl": null,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 10,
+      "key": "family:cefixime-tehranchemie-100",
+      "finalVolumeMl": 100,
+      "source": "https://www.darooyab.ir/B-1228034572/CEFIXIME-TEHRAN-CHEMIE-100MG-5ML-100ML-FOR-SUSP",
+      "manufacturer": "Tehran Chemie",
+      "reportedStrengthMgPer5Ml": 100,
+      "ownerReportedWaterToMark": true,
+      "independentlyVerifiedAddedWaterMl": null,
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Two distinct exact catalog identities. Do not copy reconstitution text or final volume into the Afa Chimie profile."
+}
