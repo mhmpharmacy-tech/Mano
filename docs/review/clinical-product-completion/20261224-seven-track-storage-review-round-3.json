@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "observedMain": "57b9ebc0002f31fc03ec61091bb73c78a1a0b88e",
+  "counts": {
+    "respiratory": 3,
+    "medicine": 1,
+    "supplements": 1,
+    "nutrition": 4,
+    "skin": 3,
+    "dental_devices": 1,
+    "colic_ors": 1
+  },
+  "records": [
+    {
+      "track": "respiratory",
+      "key": "family:restanex-sina-nasal-20",
+      "variant": "اسپری بینی رستانکس ۲۰ mL سینادارو",
+      "sources": [
+        "https://sinadarou.com/product/رستانکس-مومتازون/"
+      ],
+      "evidence": {
+        "pack": "بطری ۲۰ mL، کد سازنده 47914080.",
+        "usualStorage": "به گفته سازنده نیاز به یخچال ندارد."
+      },
+      "hold": "غلظت حجمی، دمای عددی و مهلت بازشدن تأیید نشده.",
+      "publicationApproved": false
+    },
+    {
+      "track": "respiratory",
+      "key": "family:rinosaltin-sina",
+      "variant": "اسپری رینوسالتین ۰٫۶۵٪، سینادارو ۲۰ mL",
+      "sources": [
+        "https://sinadarou.com/product/رينوسالتين-سديم-کلرايد/"
+      ],
+      "evidence": {
+        "pack": "اسپری پلاستیکی ۲۰ mL، سدیم کلراید ۰٫۶۵٪ و بنزالکونیوم کلراید.",
+        "usualStorage": "سازنده نیاز به یخچال را رد می‌کند."
+      },
+      "hold": "دمای عددی یا مهلت باز شدن ذکر نشده. به شکل قطره منتقل نشود.",
+      "publicationApproved": false
+    },
+    {
+      "track": "respiratory",
+      "key": "pack:artiman-sega-nose-syrup-200",
+      "variant": "شربت سگانوز آرتیمان؛ گزارش فراخوان یک سری",
+      "sources": [
+        "https://t.me/webda/63851",
+        "https://www.tasnimnews.ir/fa/news/1404/05/18/3372191/",
+        "https://mosbatesabz.com/product/salamat-gostar-artiman-sega-nose-syrup/"
+      ],
+      "evidence": {
+        "regulatorySignal": "اطلاعیه فراخوان سری ساخت 4000111 به‌علت آلودگی میکروبی و مشکلات کیفی. فقط همان سری؛ درباره سایر سری‌ها یا موجودی فعلی ادعایی نشده."
+      },
+      "hold": "تطبیق برچسب، سری ساخت و دامنه فراخوان برای اقدام عملی لازم است. این رکورد به معنای ممنوعیت کل محصول نیست.",
+      "publicationApproved": false
+    },
+    {
+      "track": "medicine",
+      "key": "family:metromax-tehranchemie",
+      "variant": "متروماکس ۱۲۰ mL تهران‌شیمی، سوسپانسیون خوراکی",
+      "sources": [
+        "https://tehranchemie.com/product/metromax-sus/",
+        "https://tehranchemie.com/wp-content/uploads/2024/12/metromax-sus.webp",
+        "https://pillix.ir/medicine/med-4krm"
+      ],
+      "evidence": {
+        "packageLabel": "در تصویر هزارپیکسلی خود سازنده، ۱۲۰ میلی‌لیتر و ۱۲۵ میلی‌گرم مترونیدازول به‌صورت بنزوات در هر ۵ میلی‌لیتر خواناست.",
+        "usualStorage": "تصویر پهلوی جعبه: دور از نور، زیر ۳۰ °C و محافظت از یخ‌زدگی.",
+        "inUse": null
+      },
+      "hold": "مهلت پس از بازشدن در پنل دیده‌شده نیست و دستور/سن و تأیید داروساز باز است.",
+      "publicationApproved": false
+    },
+    {
+      "track": "supplements",
+      "key": "family:farabiotic-atoflor-drops-5",
+      "variant": "آتوفلور فرابیوتیک، قطره ۵ mL",
+      "sources": [
+        "https://farabiotic.com/fa_ir/قطره-پروبیوتیک/atoflor-drops/",
+        "https://farabiotic.com/en/atoflor/"
+      ],
+      "evidence": {
+        "usualStorage": "یخچال ۲ تا ۸ °C، دور از نور و رطوبت.",
+        "inUse": "یک ماه پس از بازکردن.",
+        "temporaryExcursion": "تا یک هفته خارج یخچال زیر ۲۵ °C."
+      },
+      "hold": "بخش رامنوفلور که در ادامه صفحه انگلیسی آمده برای آتوفلور استفاده نشده. نسخه بروشور و بررسی بالینی هنوز باز.",
+      "publicationApproved": false
+    },
+    {
+      "track": "nutrition",
+      "key": "family:majan-wheat-honey-135",
+      "variant": "ماجان گندم و عسل ۱۳۵ g",
+      "sources": [
+        "https://majan-food.com/product/گندم-و-عسل/",
+        "https://majan-food.com/wp-content/uploads/2022/01/گندم-و-عسل-1.png",
+        "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+      ],
+      "evidence": {
+        "labelAge": "تصویر رسمی بسته از پایان ۱۲ ماهگی را نشان می‌دهد؛ متن صفحه سازنده بازه متفاوتی می‌دهد و پذیرفته نیست.",
+        "safety": "عسل برای کودک زیر ۱۲ ماه عرضه یا توصیه نشود."
+      },
+      "hold": "اختلاف متن و بسته و راهنمای دقیق نگهداری باز است. تأیید بالینی و انتشار نشد.",
+      "publicationApproved": false
+    },
+    {
+      "track": "skin",
+      "key": "pack:cinere-baby-moisturizer-75",
+      "variant": "مرطوب‌کننده کودک سینره ۷۵ mL",
+      "sources": [
+        "https://cinere.ir/product/baby-moisturizing-cream/",
+        "https://mosbatesabz.com/product/cinere-baby-moisturizing-cream/"
+      ],
+      "evidence": {
+        "package": "سازنده ۷۵ میلی‌لیتر، کرم پوست صورت و بدن.",
+        "secondaryStorage": "مثبت‌سبز خشک و خنک، دور از دسترس کودکان؛ بدون دما یا مهلت عددی."
+      },
+      "hold": "متن‌های بازار درباره حداقل سن متفاوت‌اند؛ هیچ سن یا مهلت پس از بازشدن وارد نشود.",
+      "publicationApproved": false
+    },
+    {
+      "track": "skin",
+      "key": "pack:hydroderm-cradle-cap-30",
+      "variant": "کرم پوسته سر کودک هیدرودرم",
+      "sources": [
+        "https://mosbatesabz.com/product/hydroderm-cradle-cap-cream/"
+      ],
+      "evidence": {
+        "sourceConflict": "بازنویسی فروشگاه عنوان ۳۰ میلی‌لیتر دارد؛ مدرک قبلی ۳۰ گرم. جمله نگهداری فروشگاه در مورد دسترس کودک ناقص است."
+      },
+      "hold": "برچسب خوانا برای واحد، دما، مهلت و هشدار لازم است؛ بازنویسی ناایمن به کاتالوگ منتقل نشد.",
+      "publicationApproved": false
+    },
+    {
+      "track": "skin",
+      "key": "pack:babyland-lavender-shampoo-200",
+      "variant": "شامپو نرم‌کننده اسطوخودوس بیبی‌لند ۲۰۰ mL، 181114200",
+      "sources": [
+        "https://shekofa.com/productGuide/EN/Babyland.pdf#page=3",
+        "https://mosbatesabz.com/product/babyland-hypoallergenic-lavender-extract-shampoo/"
+      ],
+      "evidence": {
+        "officialIdentity": "حجم و نوع در کاتالوگ رسمی.",
+        "secondaryStorage": "دور از دسترس کودکان؛ بدون دمای عددی."
+      },
+      "hold": "مهلت و برچسب دقیق باز؛ ادعای درمانی خواب یا عدم حساسیت تأیید نشد.",
+      "publicationApproved": false
+    },
+    {
+      "track": "dental_devices",
+      "key": "pack:babyland-kids-toothbrush-379",
+      "variant": "مسواک بیبی‌لند ۳۷۹",
+      "sources": [
+        "https://kktco.com/زمان-تعویض-مسواک-کودک/",
+        "https://shekofa.com/En/Brand/Single/7",
+        "https://shekofa.com/productGuide/BABYLAND.pdf#page=29"
+      ],
+      "evidence": {
+        "generalManufacturerCare": "راهنمای عمومی تولیدکننده برای مسواک کودک: شستن برس با آب پس از مصرف، جدا نگه‌داشتن، و تعویض هر سه ماه یا زودتر در صورت فرسودگی."
+      },
+      "hold": "این راهنما عمومی است، نه دستور اختصاصی چاپ‌شده روی مدل ۳۷۹؛ هشدارهای خاص و پنل دقیق باز.",
+      "publicationApproved": false
+    },
+    {
+      "track": "colic_ors",
+      "key": "family:farabiotic-sabular-sachet-10",
+      "variant": "سابولار فرابیوتیک، ۱۰ ساشه",
+      "sources": [
+        "https://farabiotic.com/fa_ir/ساشه-سابولار/",
+        "https://farabiotic.com/wp-content/uploads/2022/08/Sabular-Sachet-Leaflet-1400-12.pdf"
+      ],
+      "evidence": {
+        "samePageConflict": "صفحه فعلی خود سازنده به PDF متعارض پیوند دارد؛ هردو ۱۰ ساشه. وب یخچال ۲–۸ و بروشور زیر ۲۵ دمای اتاق. تضاد با تغییر تعداد توضیح داده نمی‌شود."
+      },
+      "hold": "برچسب همین سری یا اصلاحیه نسخه سازنده لازم؛ هیچ دمایی به‌عنوان دستور قطعی آزاد نشد.",
+      "publicationApproved": false
+    },
+    {
+      "track": "nutrition",
+      "key": "family:majan-rice-135",
+      "variant": "ماجان فرنی برنج، ۱۳۵ g",
+      "sources": [
+        "https://majan-food.com/product/فرنی-برنج/",
+        "https://majan-food.com/wp-content/uploads/2022/01/فرنی-برنج-1.png",
+        "https://majan-food.com/product-cat/ready-meal/"
+      ],
+      "evidence": {
+        "pack": "۱۳۵ گرم طبق تصویر سازنده، آماده مصرف.",
+        "openedStorageConflict": "صفحه اختصاصی ۲۴ ساعت یخچال؛ FAQ عمومی همان سازنده ۲ ساعت. هیچ‌کدام به عنوان مدت قطعی انتخاب نشد."
+      },
+      "hold": "متن پشت بسته جاری برای حل تعارض و تطبیق بالینی لازم است.",
+      "publicationApproved": false
+    },
+    {
+      "track": "nutrition",
+      "key": "family:majan-almond-135",
+      "variant": "ماجان حریره بادام، ۱۳۵ g",
+      "sources": [
+        "https://majan-food.com/product/حریره-بادام/",
+        "https://majan-food.com/wp-content/uploads/2022/01/حریره-بادام.png",
+        "https://majan-food.com/product-cat/ready-meal/"
+      ],
+      "evidence": {
+        "pack": "۱۳۵ گرم طبق تصویر سازنده، آماده مصرف.",
+        "openedStorageConflict": "صفحه اختصاصی ۲۴ ساعت یخچال؛ FAQ عمومی همان سازنده ۲ ساعت. هیچ‌کدام به عنوان مدت قطعی انتخاب نشد."
+      },
+      "hold": "متن پشت بسته جاری برای حل تعارض و تطبیق بالینی لازم است.",
+      "publicationApproved": false
+    },
+    {
+      "track": "nutrition",
+      "key": "family:majan-grains-date",
+      "variant": "ماجان چندغله با خرما، ۱۳۵ g",
+      "sources": [
+        "https://majan-food.com/product/چند-غله-با-خرما/",
+        "https://majan-food.com/wp-content/uploads/2022/01/چند-غله-با-خرما-1.png",
+        "https://majan-food.com/product-cat/ready-meal/"
+      ],
+      "evidence": {
+        "pack": "۱۳۵ گرم طبق تصویر سازنده، آماده مصرف.",
+        "openedStorageConflict": "صفحه اختصاصی ۲۴ ساعت یخچال؛ FAQ عمومی همان سازنده ۲ ساعت. هیچ‌کدام به عنوان مدت قطعی انتخاب نشد."
+      },
+      "hold": "متن پشت بسته جاری برای حل تعارض و تطبیق بالینی لازم است.",
+      "publicationApproved": false
+    }
+  ],
+  "readyForPublication": []
+}
