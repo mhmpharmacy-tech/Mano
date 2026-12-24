@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "observedMain": "57b9ebc0002f31fc03ec61091bb73c78a1a0b88e",
+  "counts": {
+    "respiratory": 3,
+    "medicine": 1,
+    "supplements": 2,
+    "nutrition": 5,
+    "skin": 2,
+    "dental_devices": 1,
+    "colic_ors": 1
+  },
+  "records": [
+    {
+      "track": "respiratory",
+      "key": "family:stadex-raha-200",
+      "variant": "ستادکس رها؛ شربت ۲۰۰ mL، بطری PET",
+      "sources": [
+        "https://www.rahapharm.com/product/cetadex-syrup/"
+      ],
+      "evidence": {
+        "usualStorage": "زیر ۳۰ °C، دور از نور و رطوبت و محافظت از انجماد.",
+        "inUse": null,
+        "sourceTier": "exact_Iranian_manufacturer_page"
+      },
+      "hold": "مهلت بطری باز ذکر نشده؛ هفت روز زمان درمان است، نه ماندگاری. این سه فرمول متفاوت‌اند و دستور کودک فعال نشده.",
+      "publicationApproved": false
+    },
+    {
+      "track": "respiratory",
+      "key": "family:stadin-d-raha-200",
+      "variant": "ستادین دی رها؛ شربت ۲۰۰ mL، بطری PET",
+      "sources": [
+        "https://www.rahapharm.com/product/cetadin-d-syrup-acetaminophen-diphenhydramine-phe-nylephrine/"
+      ],
+      "evidence": {
+        "usualStorage": "زیر ۳۰ °C، دور از نور و رطوبت و محافظت از انجماد.",
+        "inUse": null,
+        "sourceTier": "exact_Iranian_manufacturer_page"
+      },
+      "hold": "مهلت بطری باز ذکر نشده؛ هفت روز زمان درمان است، نه ماندگاری. این سه فرمول متفاوت‌اند و دستور کودک فعال نشده.",
+      "publicationApproved": false
+    },
+    {
+      "track": "respiratory",
+      "key": "family:stadin-dc-raha-200",
+      "variant": "ستادین دی‌سی رها؛ شربت ۲۰۰ mL، بطری PET",
+      "sources": [
+        "https://www.rahapharm.com/product/cetadin-dc-syrup-acetaminophen-chlorpheniramine-dextrometorphan-phenylephrine/"
+      ],
+      "evidence": {
+        "usualStorage": "زیر ۳۰ °C، دور از نور و رطوبت و محافظت از انجماد.",
+        "inUse": null,
+        "sourceTier": "exact_Iranian_manufacturer_page"
+      },
+      "hold": "مهلت بطری باز ذکر نشده؛ هفت روز زمان درمان است، نه ماندگاری. این سه فرمول متفاوت‌اند و دستور کودک فعال نشده.",
+      "publicationApproved": false
+    },
+    {
+      "track": "medicine",
+      "key": "family:sinatears-sina-10",
+      "variant": "سینا تیرز، قطره چشمی ۱۰ mL سینادارو",
+      "sources": [
+        "https://pillix.ir/medicine/med-2n8k",
+        "https://mosbatesabz.com/product/sina-darou-sina-tears-10-ml/",
+        "https://ebneyamin.ir/Store/sina-tears-sterile-ophthalmic-solution-10-ml/"
+      ],
+      "evidence": {
+        "sourceConflict": "آینه ثبت ۱۴ mg/mL و ابن‌یمین ۱٫۴٪ نوشته‌اند. متن مثبت‌سبز ۱٫۴ g در ۱۰ mL نوشته که ۱۴٪ و ده‌برابر می‌شود؛ این مخرج به کاتالوگ منتقل نشد.",
+        "secondaryStorage": "مثبت‌سبز زیر ۳۰، بدون انجماد و یک ماه پس از بازشدن را به‌عنوان داده ثانویه گزارش می‌کند."
+      },
+      "hold": "برچسب جاری یا منبع رسمی همان قطره برای مقدار، نگهدارنده، مهلت و تأیید بالینی لازم است.",
+      "publicationApproved": false
+    },
+    {
+      "track": "supplements",
+      "key": "family:liposofer-multi",
+      "variant": "لیپوزوفر مولتی BSK، قطره خوراکی ۳۰ mL",
+      "sources": [
+        "https://bsk.ir/products/قطره-لیپوزوفر-مولتی/"
+      ],
+      "evidence": {
+        "usualStorage": "دور از نور و رطوبت و زیر ۲۵ °C.",
+        "inUse": "حداکثر ۳ ماه پس از بازشدن.",
+        "sourceTier": "exact_Iranian_manufacturer_page"
+      },
+      "hold": "به لیپوزوفر ساده، فورت یا شربت منتقل نشود؛ سن و تأیید بالینی باز.",
+      "publicationApproved": false
+    },
+    {
+      "track": "supplements",
+      "key": "family:kasra-vitargin-200",
+      "variant": "ویتارژین BSK شربت ۲۰۰ mL، طعم آناناس",
+      "sources": [
+        "https://bsk.ir/products/شربت-ویتارژین/"
+      ],
+      "evidence": {
+        "usualStorage": "زیر ۲۵ °C، دور از نور، رطوبت و انجماد.",
+        "inUse": null,
+        "sourceTier": "exact_Iranian_manufacturer_page"
+      },
+      "hold": "مهلت پس از بازشدن ذکر نشده، ادعای رشد به‌عنوان اثر تأییدشده ثبت نشده.",
+      "publicationApproved": false
+    },
+    {
+      "track": "nutrition",
+      "key": "family:nan-comfort",
+      "variant": "نان کامفورت ۴۰۰ g",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/nan-comfort"
+      ],
+      "evidence": {
+        "usualStorage": "جای خشک و خنک؛ قوطی پس از هر بار مصرف محکم بسته شود.",
+        "inUse": "حداکثر ۳ هفته پس از بازکردن و پیش از انقضای چاپ‌شده.",
+        "prepared": "هر وعده تازه تهیه و بلافاصله مصرف شود؛ باقی‌مانده برای وعده بعد نگه‌داری نشود.",
+        "sourceTier": "exact_Iranian_manufacturer_page"
+      },
+      "hold": "نسبت دقیق آب/پودر در این بازبینی تایید نشده. نسخه‌ها جدا و شرایط بالینی نگه داشته شوند.",
+      "publicationApproved": false
+    },
+    {
+      "track": "nutrition",
+      "key": "family:nan-ha-2",
+      "variant": "نان اچ‌آ ۲، ۴۰۰ g",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/nan-ha2"
+      ],
+      "evidence": {
+        "usualStorage": "جای خشک و خنک؛ قوطی پس از هر بار مصرف محکم بسته شود.",
+        "inUse": "حداکثر ۳ هفته پس از بازکردن و پیش از انقضای چاپ‌شده.",
+        "prepared": "هر وعده تازه تهیه و بلافاصله مصرف شود؛ باقی‌مانده برای وعده بعد نگه‌داری نشود.",
+        "sourceTier": "exact_Iranian_manufacturer_page"
+      },
+      "hold": "نسبت دقیق آب/پودر در این بازبینی تایید نشده. نسخه‌ها جدا و شرایط بالینی نگه داشته شوند.",
+      "publicationApproved": false
+    },
+    {
+      "track": "nutrition",
+      "key": "base:nan-ha-1",
+      "variant": "نان اچ‌آ ۱، ۴۰۰ g",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/nan-ha1"
+      ],
+      "evidence": {
+        "usualStorage": "جای خشک و خنک؛ قوطی پس از هر بار مصرف محکم بسته شود.",
+        "inUse": "حداکثر ۳ هفته پس از بازکردن و پیش از انقضای چاپ‌شده.",
+        "prepared": "هر وعده تازه تهیه و بلافاصله مصرف شود؛ باقی‌مانده برای وعده بعد نگه‌داری نشود.",
+        "sourceTier": "exact_Iranian_manufacturer_page"
+      },
+      "hold": "نسبت دقیق آب/پودر در این بازبینی تایید نشده. نسخه‌ها جدا و شرایط بالینی نگه داشته شوند.",
+      "publicationApproved": false
+    },
+    {
+      "track": "nutrition",
+      "key": "family:nan-ar-iran-370",
+      "variant": "نان AR ایران، ۳۷۰ g",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/nan-ar"
+      ],
+      "evidence": {
+        "usualStorage": "جای خشک و خنک؛ قوطی پس از هر بار مصرف محکم بسته شود.",
+        "inUse": "حداکثر ۳ هفته پس از بازکردن و پیش از انقضای چاپ‌شده.",
+        "prepared": "هر وعده تازه تهیه و بلافاصله مصرف شود؛ باقی‌مانده برای وعده بعد نگه‌داری نشود.",
+        "sourceTier": "exact_Iranian_manufacturer_page"
+      },
+      "hold": "نسبت دقیق آب/پودر در این بازبینی تایید نشده. نسخه‌ها جدا و شرایط بالینی نگه داشته شوند.",
+      "publicationApproved": false
+    },
+    {
+      "track": "nutrition",
+      "key": "family:pre-nan-400",
+      "variant": "پره‌نان ۴۰۰ g",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/pre-nan"
+      ],
+      "evidence": {
+        "usualStorage": "جای خشک و خنک؛ قوطی پس از هر بار مصرف محکم بسته شود.",
+        "inUse": "حداکثر ۳ هفته پس از بازکردن و پیش از انقضای چاپ‌شده.",
+        "prepared": "هر وعده تازه تهیه و بلافاصله مصرف شود؛ باقی‌مانده برای وعده بعد نگه‌داری نشود.",
+        "sourceTier": "exact_Iranian_manufacturer_page"
+      },
+      "hold": "نسبت دقیق آب/پودر در این بازبینی تایید نشده. نسخه‌ها جدا و شرایط بالینی نگه داشته شوند.",
+      "publicationApproved": false
+    },
+    {
+      "track": "skin",
+      "key": "pack:ardene-baby-moisturizing-75",
+      "variant": "کرم مرطوب‌کننده کودک آردن ۷۵ g",
+      "sources": [
+        "https://www.ardene.co/product/moisturizing-baby-cream/",
+        "https://darukade.com/products/cosmetic-kids-skin-humidifier-817/cream-baby-moisturizing-cream-ardene-1561"
+      ],
+      "evidence": {
+        "exactPack": "سازنده و داروکده ۷۵ گرم؛ ۷۵ میلی‌لیتر عنوان‌های دیگر به‌عنوان بسته تأیید نشد.",
+        "secondaryStorage": "داروکده ۱۵–۳۰ °C دور از آفتاب و کودکان، اجتناب از چشم/مخاط/زخم باز."
+      },
+      "hold": "نگهداری از منبع ثانویه؛ مهلت پس از بازشدن و سن دقیق اعلام نشده.",
+      "publicationApproved": false
+    },
+    {
+      "track": "skin",
+      "key": "family:hydroderm-diaper-75",
+      "variant": "کرم سوختگی پوشک هیدرودرم با زینک اکساید ۱۰٪، ۷۵ g",
+      "sources": [
+        "https://www.hydroderm.co/product/diaper-rash-cream/",
+        "https://mosbatesabz.com/product/hydroderm-safe-and-pure-baby-cream/"
+      ],
+      "evidence": {
+        "exactPack": "سازنده ۷۵ گرم؛ عنوان ۷۵ mL در ثانویه ناسازگار است.",
+        "secondaryStorage": "مثبت‌سبز ۲۰–۲۵ °C، دور از خورشید و کودکان؛ پرهیز از تماس با چشم، مخاط و زخم باز."
+      },
+      "hold": "این عدد دما منبع ثانویه است؛ مدت پس از بازشدن و سن دقیق تأیید نشده.",
+      "publicationApproved": false
+    },
+    {
+      "track": "dental_devices",
+      "key": "pack:babyland-kids-toothbrush-379",
+      "variant": "مسواک کودک بیبی‌لند مدل ۳۷۹",
+      "sources": [
+        "https://shekofa.com/productGuide/BABYLAND.pdf#page=29",
+        "https://mosbatesabz.com/product/baby-land-kids-toothbrush-code-379-3-5-years/"
+      ],
+      "evidence": {
+        "secondaryReplacement": "مثبت‌سبز تعویض هر سه ماه را ذکر می‌کند؛ منبع سازنده برای مشخصات مدل و سن ۳ تا ۵ سال است، نه برای فاصله تعویض."
+      },
+      "hold": "راهنمای تمیزکردن و هشدارهای همین بسته هنوز تأیید نشده.",
+      "publicationApproved": false
+    },
+    {
+      "track": "colic_ors",
+      "key": "pack:hihealth-orix-ors-orange-12",
+      "variant": "اوریکس پرتقالی، جعبه ۱۲ عددی قرص جوشان",
+      "sources": [
+        "https://mosbatesabz.com/product/hi-health-orix-ors-12-effervescent-tablets/"
+      ],
+      "evidence": {
+        "secondaryStorage": "مثبت‌سبز دمای اتاق و نگه‌داری در لوله اصلی با در بسته را گزارش می‌کند.",
+        "identity": "۱۲ عددی پرتقالی با نسخه ۱۰ عددی لیمویی یکی نیست."
+      },
+      "hold": "حجم آب و مهلت محلول ساخته‌شده از پشت بسته تأیید نشده؛ دستور آماده‌سازی منتشر نشود.",
+      "publicationApproved": false
+    }
+  ],
+  "readyForPublication": []
+}
