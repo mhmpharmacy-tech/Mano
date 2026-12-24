@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "date": "2026-12-24",
+  "round": 6,
+  "baselineKeysTracked": 479,
+  "verifiedCompleteThisRound": 0,
+  "approvedMainThisRound": 0,
+  "publicThisRound": 0,
+  "observedMain": "eeeb97a719c85dbff32f207982d59291302caf89",
+  "publicDeploymentMarker": "317044e6c29368038da23f3abb8605d187acac8b",
+  "entries": [
+    {
+      "track": "respiratory",
+      "key": "pack:colda-maris-plus-20",
+      "sources": [
+        "https://mosbatesabz.com/product/sigma-pharm-coldamaris-flu-plus-nasal-spray/",
+        "https://sigmapharm.at/de/wp-content/uploads/sites/3/2023/06/coldamaris-plus-cdpl-at20-bp-07.pdf#page=1"
+      ],
+      "evidence": "Current main and exact local retailer agree 1.2 mg iota plus 0.4 mg kappa carrageenan per mL; Austrian 20 mL official comparison agrees. No hyaluronic acid evidence. Exact Iran storage, pump volume and opening interval still held.",
+      "releaseEligible": false
+    },
+    {
+      "track": "medicines",
+      "key": "family:clobiotic-sina-5",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1057",
+        "https://manokid.com/mano-release.json",
+        "https://www.manokid.com/mano-release.json"
+      ],
+      "evidence": "Both public release markers now identify 317044e6; source at that SHA retains all 559 unsupported exact storage flags, including Clobiotic. Current main also retains them. Draft 1057 has two passing workflows and five failed at npm ci; web log identifies package-lock mismatch. No release authorization from this checkpoint.",
+      "releaseEligible": false
+    },
+    {
+      "track": "supplements",
+      "key": "family:zadiron-30",
+      "sources": [
+        "https://hakimanteb.com/wp-content/uploads/2024/07/new-20.jpg",
+        "https://hakimanteb.com/wp-content/uploads/2024/07/%D8%B9%DA%A9%D8%B3-%D8%AC%D8%AF%D9%88%D9%84-138.jpg",
+        "https://mosbatesabz.com/product/eurho-vital-zadiron-oral-drops/"
+      ],
+      "evidence": "Local holder exact 30 mL orange oral drops: per 1 mL A 450 mcg (1500 IU), D 10 mcg (400 IU), liposomal iron 15 mg, zinc 5 mg as gluconate per table. Refrigeration after opening is a secondary lead; numeric in-use duration unverified.",
+      "releaseEligible": false
+    },
+    {
+      "track": "nutrition",
+      "key": "family:cerelac-wheat-date-pieces",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/cerelac-8months",
+        "https://mosbatesabz.com/product/nestle-cerelac-wheat-date-pieces-with-milk-400g/",
+        "https://www.davacenter.com/product/سرلاک-گندم-و-تکه-های-خرما-با-شیر-از-پایا/"
+      ],
+      "evidence": "Iran maker confirms with milk and end of eight months; 400 g is secondary only. Two exact-name pharmacy pages disagree on 130 vs 150 mL water for 50 g. Hold preparation and after-opening pending legible exact side/back label.",
+      "releaseEligible": false
+    },
+    {
+      "track": "skin",
+      "key": "family:matilda-atopic-cleanser",
+      "sources": [
+        "https://www.davacenter.com/wp-content/uploads/2022/08/469.jpg"
+      ],
+      "evidence": "Carton and bottle front for Baby Atopic Cleansing Cream read 200 mL; not leave-on Atopic Cream. Reverse storage, expiry after opening and age not verified.",
+      "releaseEligible": false
+    },
+    {
+      "track": "dental_devices",
+      "key": "pack:frice-kids-gel",
+      "sources": [
+        "https://www.davacenter.com/wp-content/uploads/2021/01/frice-ice-cream-gel-toothbrush-70gr-600x600.jpg",
+        "https://www.davacenter.com/product/frice-ice-toothpaste-70gr/"
+      ],
+      "evidence": "Ice Cream gel specific image displays over-two printed claim; 70 g is retailer supported; separate from 100 g liquid and watermelon. 1000 ppm from bubble-gum is not transferable. Same-pack ppm and use not confirmed.",
+      "releaseEligible": false
+    },
+    {
+      "track": "colic_ors",
+      "key": "family:gripe-mixture-nurse-harveyse",
+      "sources": [
+        "https://mosbatesabz.com/product/nurse-harveyse-gripe-mixture-145-ml/",
+        "https://digionlinepharmacy.com/product/nurse-harvey-gripe-mixture/",
+        "https://www.drugs.com/uk/pdf/leaflet/182399.pdf",
+        "https://nurseharveys.com/en/nurse-harveys-colex-3/"
+      ],
+      "evidence": "Iran market photos support Gripe Mixture 145 mL identity, but secondary 50 mg/mL sodium bicarbonate conflicts five-fold with UK reference 50 mg/5 mL. Different Colex 145 mL is not equivalent. Hold exact composition, dosing and storage; need current Iranian back panel.",
+      "releaseEligible": false
+    }
+  ]
+}
