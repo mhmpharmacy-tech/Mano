@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "base:eurhovital-kinder-multivitamin",
+  "market": "Iran",
+  "variant": "EurhoVital New Kinder multivitamin, not Royal Jelly",
+  "field": "vitaminKLabelListing",
+  "ownerReportedCartonReading": {
+    "vitaminKListed": false
+  },
+  "basis": "Owner confirmed no vitamin K on the New Kinder carton table, consistent with Iranian holder's printing-error clarification. Not a new analysis of actual ingredients, manufacturer confirmation of any old lot, or approval of other variants.",
+  "eligibleForPublicRelease": false
+}
