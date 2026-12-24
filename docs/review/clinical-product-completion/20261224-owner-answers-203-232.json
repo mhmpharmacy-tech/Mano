@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 203,
+      "key": "family:matilda-cradle-cap-50",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 204,
+      "key": "family:bromosil-daroupakhsh-60",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 205,
+      "key": "base:healthaid-argitall",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 206,
+      "key": "family:cerelac-wheat-date-milk",
+      "selection": "شیر و گندم ذکر شدن",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "wheatListed": true,
+        "otherAllergensNotAssessed": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 207,
+      "key": "family:matilda-gentle-shampoo",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 208,
+      "key": "family:catosin-plus-sina-mdi-25-125",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false,
+      "supersedesEarlierOneMonthClaim": true
+    },
+    {
+      "n": 209,
+      "key": "base:hegmatan-ad-drops",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 210,
+      "key": "family:cerelac-wheat-fruit-milk",
+      "selection": "شیر و گندم ذکر شدن",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "wheatListed": true,
+        "otherAllergensNotAssessed": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 211,
+      "key": "family:matilda-nappy-3in1",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 212,
+      "key": "family:ciprofloxacin-dana-unitdose-05",
+      "selection": "ویال تک‌مصرف؛ باقیمانده دور ریخته شود",
+      "ownerReportedLabelReading": {
+        "singleUseVial": true,
+        "discardOpenedVialRemainder": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 213,
+      "key": "base:hihealth-zinc-sulfate-drops",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 214,
+      "key": "family:cerelac-wheat-honey-milk",
+      "selection": "شیر و گندم ذکر شدن",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "wheatListed": true,
+        "otherAllergensNotAssessed": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 215,
+      "key": "family:ciprosonate-sina-otic",
+      "selection": "روی بسته ۱۰ میلی‌لیتره",
+      "ownerReportedLabelReading": {
+        "volumeMl": 10
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 216,
+      "key": "base:kharazmi-adsol",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 217,
+      "key": "family:clotrimazole-hydrocortisone-tolid-15",
+      "selection": "فعلاً کنار بماند",
+      "ownerDecision": "hold_excluded_pending_new_explicit_review",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 218,
+      "key": "base:kharazmi-calcicare",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 219,
+      "key": "family:clotrimazole-pakdaru-sol-20",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 220,
+      "key": "base:kimiakala-lipiferr-forte",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 221,
+      "key": "family:clotrimazole-parsdaru-cream-15",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 222,
+      "key": "base:kinder-l-arginine-plus",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 223,
+      "key": "family:combiprasal-pars-neb-2p5",
+      "selection": "فعلاً کنار بماند",
+      "ownerDecision": "hold_excluded_pending_new_explicit_review",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 224,
+      "key": "base:meyer-mim-drops",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 225,
+      "key": "family:db-saline-spray",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 226,
+      "key": "base:razak-zinc-sulfate-10",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 227,
+      "key": "family:dermid-pouber-cream-15",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 228,
+      "key": "base:razak-zinc-sulfate-5",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 229,
+      "key": "family:desloratadine-asa-60",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 230,
+      "key": "base:sandrous-multivitamin-zinc",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 231,
+      "key": "family:dex-debet-alhavi-120",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 232,
+      "key": "base:sanostol-plus-zinc",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Owner-reported readings for the matched product only. Rows 217 and 223 are held. No release authorization; allergen readings are non-exhaustive."
+}
