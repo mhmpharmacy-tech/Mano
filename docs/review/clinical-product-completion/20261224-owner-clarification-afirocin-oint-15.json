@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:afirocin-oint-15",
+  "market": "Iran",
+  "variant": "Iran Avand Far Afirocin 2% ointment, 15 g tube",
+  "field": "afterOpeningDuration",
+  "ownerReported": {
+    "durationMonths": 1
+  },
+  "basis": "Owner stated one month in contextual response to named ointment, not cream. Current printed PAO, lot and temperature not independently verified.",
+  "eligibleForPublicRelease": false
+}
