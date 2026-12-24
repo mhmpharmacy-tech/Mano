@@ -2573,6 +2573,26 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1079"
       ],
       "note": "All 14 exact-head workflows passed including Android; Ipranasal merged and main confirmed. Phitokid retargeted and nonforce synchronized at 88d062f with 13 scoped paths, awaiting main-target workflows."
+    },
+    {
+      "id": "20261224-phitokid-pr1079-merged-9392ff4",
+      "type": "merge",
+      "observed_main": "9392ff4de219be49d2af75892f6f8b7dc3c710e4",
+      "status": "merged-not-production-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1079"
+      ],
+      "note": "Fourteen exact-head main-target workflows passed; all three Phitokid original package cards merged. Public rendering is not yet verified."
+    },
+    {
+      "id": "20261224-bitepro-appetite-pr1080-open",
+      "type": "image-review",
+      "observed_main": "9392ff4de219be49d2af75892f6f8b7dc3c710e4",
+      "status": "scoped-pr-open",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1080"
+      ],
+      "note": "Three actual cropped photos: Seagull Bite Pro repellent 100 mL, after-bite lotion 30 mL and Smarty Max Appetite 150 mL. Exact package identity only, no clinical promotion or formula substitutions."
     }
   ]
 }
