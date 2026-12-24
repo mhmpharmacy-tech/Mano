@@ -452,7 +452,7 @@ object PediatricHygieneExtendedCatalogData {
             brandMakerFa = "ایران آوندفر (ایروکس) • ایران",
             dosageFormFa = "کرم نرم‌کننده تخصصی پوست خشک و آتوپیک",
             ageRangeFa = "نوزادان و کودکان با خشکی شدید یا اگزما",
-            photoResId = 0,
+            photoResId = R.drawable.img_hyg_irox_atopix_archive,
             servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
             ingredients =
               listOf(

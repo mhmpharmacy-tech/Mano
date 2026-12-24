@@ -170,10 +170,10 @@ test('Babyland code 379 is scoped to ages 3–5 while retaining the existing cat
 });
 
 
-test('V8 hygiene identities remain separate and unapproved packshots stay unavailable',()=>{
+test('V8 hygiene identities remain separate and only the reviewed Atopix archive photo is restored',()=>{
  const variants=Object.values(IRANIAN_GUIDE_CATALOGS).flatMap(c=>c.variants);
  for(const id of ["hyg_sivand_cz_cream","hyg_sivand_syndet","hyg_irox_vaseline_zinc","hyg_irox_atopix","hyg_firooz_plain_oil_200","hyg_babyland_bottle_cleanser_500","hyg_babyland_toy_cleanser_500","hyg_firooz_lotion_oil","hyg_babyland_nipple_toy_care"]){
-  const matches=variants.filter(v=>v.id===id);assert.equal(matches.length,1,id);assert.equal(matches[0].photoPath,'',id);
+  const matches=variants.filter(v=>v.id===id);assert.equal(matches.length,1,id);assert.equal(matches[0].photoPath,id==='hyg_irox_atopix'?'/assets/images/products/irox-atopix-75g-archive.webp':'',id);
  }
  for(const id of ["hyg_firooz_plain_oil_200","hyg_babyland_bottle_cleanser_500","hyg_babyland_toy_cleanser_500"])assert.equal(variants.find(v=>v.id===id)!.ingredients.length,0);
 });
