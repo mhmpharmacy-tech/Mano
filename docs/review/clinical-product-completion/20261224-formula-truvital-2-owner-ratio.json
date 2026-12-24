@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "key": "family:truvital-2-400",
+      "name": "تروویتال ۲ — ۴۰۰ گرم؛ پودر شیرخشک",
+      "ownerReportedCanLabel": {
+        "netWeightG": 400,
+        "levelScoops": 1,
+        "waterMl": 30
+      },
+      "openFields": [
+        "waterTemperatureAsLabeled",
+        "openedCanStorageAsLabeled"
+      ],
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "scope": "Exact current Iranian Truvital stage 2 400 g can only; no inference for other sizes or stages."
+}
