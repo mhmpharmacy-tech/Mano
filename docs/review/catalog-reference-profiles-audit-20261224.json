@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "outputFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+  "enrichmentSourceFiles": [
+    "docs/review/catalog-brochure-enrichment-20261224.json",
+    "docs/review/catalog-brochure-enrichment-20261224-b.json"
+  ],
+  "sourcePriorityOrder": [
+    "brochure",
+    "darukade",
+    "darooyab",
+    "manufacturer",
+    "mosbatesabz"
+  ],
+  "counts": {
+    "totalProfiles": 732,
+    "activeProfiles": 711,
+    "excludedProfiles": 21,
+    "uprProfiles": 548,
+    "packageRefProfiles": 165,
+    "marketIdProfiles": 19,
+    "withBatch20261223": 60,
+    "withLabelFacts": 58,
+    "brochureEnriched20261224": 208,
+    "highCompleteness": 453,
+    "mediumCompleteness": 247,
+    "basicReference": 11,
+    "withManufacturerOrHolder": 700,
+    "missingBothMakerAndHolderActive": 11,
+    "withExactStorage": 144,
+    "withRecallNotice": 2,
+    "withG6pdRisk": 7,
+    "withIdentityConflict": 24,
+    "withValidSources": 732
+  },
+  "delta20261224Batch2": {
+    "explicitRecordsApplied": 21,
+    "classStorageRecordsApplied": 56,
+    "classStorageBreakdown": {
+      "acetaminophen_oral_liquid": 17,
+      "ibuprofen_oral_susp": 5,
+      "cetirizine_syrup": 4,
+      "ketotifen_syrup": 6,
+      "amoxicillin_powder": 9,
+      "cefixime_powder": 3,
+      "amoxicillin_clavulanate_powder": 6,
+      "azithromycin_powder": 3,
+      "ondansetron_oral_solution": 3
+    },
+    "newManufacturersFilled": 11,
+    "newExactStorageFilled": 68
+  },
+  "safetyAssertions": {
+    "allClinicalApprovedFalse": true,
+    "allLabelVerifiedFalse": true,
+    "allPhotoApprovedFalse": true,
+    "allDoseCalculationEligibleFalse": true,
+    "allIrcNull": true,
+    "allGtinNull": true,
+    "allStockUnknown": true,
+    "zeroVertexAiSearchUrls": true
+  }
+}

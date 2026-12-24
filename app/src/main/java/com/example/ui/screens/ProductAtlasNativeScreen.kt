@@ -35,6 +35,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
 import com.example.ui.components.publicNativePackageName
 import java.text.Normalizer
@@ -270,11 +272,13 @@ fun ProductAtlasNativeScreen(
             )
         }
     }
+    val haptics = LocalHapticFeedback.current
     val onToggleCompare: (String) -> Unit = { key ->
         val (updated, accepted) = toggleAtlasCompareSelection(selected, key, MAX_ATLAS_COMPARE_ITEMS)
         if (accepted) {
             selected = updated
         } else {
+            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
             scope.launch {
                 snackbarHostState.showSnackbar("حداکثر ۳ محصول را می‌توان هم‌زمان مقایسه کرد؛ ابتدا یکی را حذف کنید.")
             }

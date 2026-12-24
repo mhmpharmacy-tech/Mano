@@ -1,11 +1,19 @@
 package com.example.ui.components
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -43,13 +51,20 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import kotlinx.coroutines.delay
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -107,8 +122,13 @@ internal fun AtlasSelectablePhotoStage(
     modifier: Modifier = Modifier,
 ) {
     val activeFam = atlasDomainColor(AtlasInfoDomain.ACTIVE)
+    val haptics = LocalHapticFeedback.current
     val scale by animateFloatAsState(
         targetValue = if (isSelected) 0.985f else 1f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMedium,
+        ),
         label = "atlas_photo_select_scale",
     )
     val borderColor = if (isSelected) activeFam.accent else manoBorderColor()
@@ -127,7 +147,10 @@ internal fun AtlasSelectablePhotoStage(
             .scale(scale)
             .clip(RoundedCornerShape(14.dp))
             .background(ManoTheme.colors.packshotStage)
-            .clickable(role = Role.Checkbox, onClick = onToggleSelect)
+            .clickable(role = Role.Checkbox) {
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onToggleSelect()
+            }
             .semantics {
                 selected = isSelected
                 contentDescription = a11yLabel
@@ -250,10 +273,47 @@ internal fun AtlasFloatingCompareBar(
     modifier: Modifier = Modifier,
 ) {
     val activeFam = atlasDomainColor(AtlasInfoDomain.ACTIVE)
+    val haptics = LocalHapticFeedback.current
+    val isReady = pickedItems.size >= 2
+    val ctaPulse = remember { Animatable(1f) }
+
+    // One-shot spring readiness pulse when the user reaches >= 2 selected products.
+    LaunchedEffect(isReady) {
+        if (isReady) {
+            ctaPulse.snapTo(1f)
+            ctaPulse.animateTo(
+                targetValue = 1.035f,
+                animationSpec = tween(durationMillis = 120),
+            )
+            ctaPulse.animateTo(
+                targetValue = 1f,
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioLowBouncy,
+                    stiffness = Spring.StiffnessMediumLow,
+                ),
+            )
+        }
+    }
+
     AnimatedVisibility(
         visible = pickedItems.isNotEmpty(),
-        enter = slideInVertically { it } + fadeIn(),
-        exit = slideOutVertically { it } + fadeOut(),
+        enter = slideInVertically(
+            animationSpec = spring(
+                dampingRatio = Spring.DampingRatioLowBouncy,
+                stiffness = Spring.StiffnessMediumLow,
+            ),
+            initialOffsetY = { it + (it / 4) },
+        ) + fadeIn(animationSpec = tween(durationMillis = 220)) + scaleIn(
+            initialScale = 0.94f,
+            animationSpec = spring(
+                dampingRatio = Spring.DampingRatioLowBouncy,
+                stiffness = Spring.StiffnessMedium,
+            ),
+        ),
+        exit = slideOutVertically(
+            animationSpec = tween(durationMillis = 180),
+            targetOffsetY = { it },
+        ) + fadeOut(animationSpec = tween(durationMillis = 150)),
         modifier = modifier,
     ) {
         Surface(
@@ -267,7 +327,14 @@ internal fun AtlasFloatingCompareBar(
                 .testTag("native_atlas_floating_compare_bar"),
         ) {
             Column(
-                modifier = Modifier.padding(12.dp),
+                modifier = Modifier
+                    .animateContentSize(
+                        animationSpec = spring(
+                            dampingRatio = Spring.DampingRatioNoBouncy,
+                            stiffness = Spring.StiffnessMedium,
+                        ),
+                    )
+                    .padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Row(
@@ -275,14 +342,49 @@ internal fun AtlasFloatingCompareBar(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(
-                        text = "انتخاب‌شده برای مقایسه: ${PersianNormalizer.toPersianDigits(pickedItems.size.toString())} از ${PersianNormalizer.toPersianDigits(MAX_ATLAS_COMPARE_ITEMS.toString())}",
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = activeFam.accentInk,
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Text(
+                            text = "انتخاب‌شده برای مقایسه:",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = activeFam.accentInk,
+                        )
+                        AnimatedContent(
+                            targetState = pickedItems.size,
+                            transitionSpec = {
+                                val slideDir = if (targetState > initialState) -1 else 1
+                                (slideInVertically(
+                                    animationSpec = spring(
+                                        dampingRatio = Spring.DampingRatioLowBouncy,
+                                        stiffness = Spring.StiffnessMedium,
+                                    ),
+                                ) { it * slideDir } + fadeIn(tween(160))) togetherWith
+                                    (slideOutVertically(tween(140)) { -it * slideDir } + fadeOut(tween(120)))
+                            },
+                            label = "atlas_compare_count_flip",
+                        ) { count ->
+                            Text(
+                                text = PersianNormalizer.toPersianDigits(count.toString()),
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = activeFam.accent,
+                            )
+                        }
+                        Text(
+                            text = "از ${PersianNormalizer.toPersianDigits(MAX_ATLAS_COMPARE_ITEMS.toString())}",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = activeFam.accentInk,
+                        )
+                    }
                     IconButton(
-                        onClick = onClearAll,
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onClearAll()
+                        },
                         modifier = Modifier.testTag("native_atlas_clear_compare"),
                     ) {
                         Icon(
@@ -293,71 +395,23 @@ internal fun AtlasFloatingCompareBar(
                     }
                 }
 
-                // Miniature photo thumbnails row
+                // Miniature photo thumbnails row with staggered spring pop-in
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    pickedItems.forEach { item ->
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = activeFam.container,
-                            border = BorderStroke(1.dp, activeFam.border),
-                            modifier = Modifier.weight(1f),
-                        ) {
-                            Box(modifier = Modifier.padding(4.dp)) {
-                                Column(
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(top = 8.dp, bottom = 2.dp, start = 4.dp, end = 4.dp),
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(44.dp)
-                                            .clip(RoundedCornerShape(8.dp))
-                                            .background(Color.White),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        val vis = item.visual
-                                        if (vis != null) {
-                                            PublishedNativePackagePhoto(vis)
-                                        } else {
-                                            Icon(
-                                                imageVector = Icons.Rounded.Inventory2,
-                                                contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier.size(22.dp),
-                                            )
-                                        }
-                                    }
-                                    Text(
-                                        text = item.name,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.padding(top = 2.dp),
-                                    )
-                                }
-                                Box(
-                                    modifier = Modifier
-                                        .align(Alignment.TopEnd)
-                                        .minimumInteractiveComponentSize()
-                                        .size(24.dp)
-                                        .clip(CircleShape)
-                                        .background(MaterialTheme.colorScheme.surface)
-                                        .clickable { onRemove(item.key) }
-                                        .semantics { contentDescription = "حذف ${item.name} از مقایسه" },
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Close,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurface,
-                                        modifier = Modifier.size(14.dp),
-                                    )
-                                }
-                            }
+                    pickedItems.forEachIndexed { index, item ->
+                        key(item.key) {
+                            AtlasAnimatedCompareSlot(
+                                item = item,
+                                index = index,
+                                activeFam = activeFam,
+                                onRemove = {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    onRemove(item.key)
+                                },
+                                modifier = Modifier.weight(1f),
+                            )
                         }
                     }
                     repeat((MAX_ATLAS_COMPARE_ITEMS - pickedItems.size).coerceAtLeast(0)) {
@@ -382,10 +436,14 @@ internal fun AtlasFloatingCompareBar(
 
                 Button(
                     onClick = onCompare,
-                    enabled = pickedItems.size >= 2,
+                    enabled = isReady,
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
+                        .graphicsLayer {
+                            scaleX = ctaPulse.value
+                            scaleY = ctaPulse.value
+                        }
                         .testTag("native_atlas_compare"),
                 ) {
                     Icon(
@@ -394,15 +452,113 @@ internal fun AtlasFloatingCompareBar(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(Modifier.width(6.dp))
-                    Text(
-                        text = if (pickedItems.size >= 2) {
-                            "مقایسه اکنون (${PersianNormalizer.toPersianDigits(pickedItems.size.toString())} محصول)"
-                        } else {
-                            "حداقل ۲ محصول را از روی عکس انتخاب کنید"
-                        },
-                        fontWeight = FontWeight.Bold,
-                    )
+                    AnimatedContent(
+                        targetState = pickedItems.size,
+                        transitionSpec = { fadeIn(tween(150)) togetherWith fadeOut(tween(120)) },
+                        label = "atlas_compare_cta_text",
+                    ) { count ->
+                        Text(
+                            text = if (count >= 2) {
+                                "مقایسه اکنون (${PersianNormalizer.toPersianDigits(count.toString())} محصول)"
+                            } else {
+                                "حداقل ۲ محصول را از روی عکس انتخاب کنید"
+                            },
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AtlasAnimatedCompareSlot(
+    item: AtlasCompareItem,
+    index: Int,
+    activeFam: ManoColorFamily,
+    onRemove: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val slotScale = remember { Animatable(0.72f) }
+    val slotAlpha = remember { Animatable(0f) }
+
+    LaunchedEffect(item.key) {
+        delay(index * 45L)
+        slotAlpha.animateTo(1f, animationSpec = tween(durationMillis = 160))
+    }
+    LaunchedEffect(item.key) {
+        delay(index * 45L)
+        slotScale.animateTo(
+            targetValue = 1f,
+            animationSpec = spring(
+                dampingRatio = Spring.DampingRatioLowBouncy,
+                stiffness = Spring.StiffnessMedium,
+            ),
+        )
+    }
+
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = activeFam.container,
+        border = BorderStroke(1.dp, activeFam.border),
+        modifier = modifier.graphicsLayer {
+            scaleX = slotScale.value
+            scaleY = slotScale.value
+            alpha = slotAlpha.value
+        },
+    ) {
+        Box(modifier = Modifier.padding(4.dp)) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp, bottom = 2.dp, start = 4.dp, end = 4.dp),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color.White),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val vis = item.visual
+                    if (vis != null) {
+                        PublishedNativePackagePhoto(vis)
+                    } else {
+                        Icon(
+                            imageVector = Icons.Rounded.Inventory2,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                }
+                Text(
+                    text = item.name,
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .minimumInteractiveComponentSize()
+                    .size(24.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surface)
+                    .clickable(onClick = onRemove)
+                    .semantics { contentDescription = "حذف ${item.name} از مقایسه" },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Close,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.size(14.dp),
+                )
             }
         }
     }

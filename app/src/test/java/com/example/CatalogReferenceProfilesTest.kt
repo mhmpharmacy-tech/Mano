@@ -36,8 +36,20 @@ class CatalogReferenceProfilesTest {
 
         val excludedArr = JSONObject(readText("src/data/clinical-rules/owner-catalog-scope-v71.json")).getJSONArray("excludedKeys")
         val excludedKeys = (0 until excludedArr.length()).map { excludedArr.getString(it) }.toSet()
-        val audit = JSONObject(readText("docs/review/catalog-reference-profiles-audit-20261223.json"))
+        val audit = JSONObject(readText("docs/review/catalog-reference-profiles-audit-20261224.json"))
         val counts = audit.getJSONObject("counts")
+        val enrichment = JSONObject(readText("docs/review/catalog-brochure-enrichment-20261224.json"))
+        assertEquals(
+            JSONArray(listOf("brochure", "darukade", "darooyab", "manufacturer", "mosbatesabz")).toString(),
+            enrichment.getJSONArray("sourcePriorityOrder").toString()
+        )
+        assertEquals(134, enrichment.getInt("totalEnrichedKeys"))
+        val enrichmentB2 = JSONObject(readText("docs/review/catalog-brochure-enrichment-20261224-b.json"))
+        assertEquals(21, enrichmentB2.getInt("explicitRecordsApplied"))
+        assertEquals(56, enrichmentB2.getInt("classStorageRecordsApplied"))
+        assertEquals(208, counts.getInt("brochureEnriched20261224"))
+        assertEquals(144, counts.getInt("withExactStorage"))
+        assertEquals(11, counts.getInt("basicReference"))
 
         assertEquals(548, uprKeys.size)
         assertEquals(165, pkgKeys.size)
@@ -57,7 +69,7 @@ class CatalogReferenceProfilesTest {
         assertEquals(60, profiles.values.count { it.hasBatch20261223 })
         assertEquals(58, profiles.values.count { it.hasLabelFacts })
 
-        // Match 2026-12-23 audit counts
+        // Match 2026-12-24 audit counts
         assertEquals(counts.getInt("totalProfiles"), profiles.size)
         assertEquals(counts.getInt("activeProfiles"), profiles.values.count { it.catalogScope == "active" })
         assertEquals(counts.getInt("excludedProfiles"), profiles.values.count { it.catalogScope == "excluded" })
@@ -70,6 +82,31 @@ class CatalogReferenceProfilesTest {
         assertEquals(counts.getInt("withRecallNotice"), profiles.values.count { it.recallNoticeFa != null })
         assertEquals(counts.getInt("withG6pdRisk"), profiles.values.count { it.g6pdRiskFa != null })
         assertEquals(counts.getInt("withIdentityConflict"), profiles.values.count { it.identityConflictFa != null })
+        assertEquals(
+            counts.getInt("withManufacturerOrHolder"),
+            profiles.values.count { it.catalogScope == "active" && (it.manufacturerFa != null || it.authorizationHolderFa != null) }
+        )
+        assertEquals(700, counts.getInt("withManufacturerOrHolder"))
+        assertEquals(11, counts.getInt("missingBothMakerAndHolderActive"))
+
+        // Verify 2026-12-24 verified brochure/Darukade/Darooyab/manufacturer/Mosbatesabz additions & honest nulls
+        assertEquals("داروسازی الحاوی", profiles["family:adwikid-alhavi"]?.manufacturerFa)
+        assertEquals("داروسازی کیمیا کالای رازی", profiles["family:chymublock-kimazi-10"]?.manufacturerFa)
+        assertEquals(true, profiles["family:chymublock-kimazi-10"]?.storageExact)
+        assertEquals("زیست تخمیر", profiles["base:zisttakhmir-pedilact"]?.manufacturerFa)
+        assertEquals(true, profiles["base:zisttakhmir-pedilact"]?.storageExact)
+        assertEquals("داروسازی الحاوی", profiles["base:alhavi-vitokid"]?.manufacturerFa)
+        assertEquals("داروسازی الحاوی", profiles["base:alhavi-adokid"]?.manufacturerFa)
+        assertEquals("داروسازی بهداشت کار", profiles["base:biomil-soy"]?.manufacturerFa)
+        assertEquals("داروسازی جابربن حیان", profiles["pack:flutizox-jaber-mdi-125-120"]?.manufacturerFa)
+        assertEquals(true, profiles["pack:flutizox-jaber-mdi-125-120"]?.storageExact)
+        assertEquals("داروسازی سینادارو", profiles["pack:salmex-sina-mdi-25-200"]?.manufacturerFa)
+        assertEquals(true, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
+        assertEquals("وانا دارو گستر", profiles["pack:baby-and-dad-royal-sleep-30"]?.manufacturerFa)
+        assertEquals(true, profiles["pack:baby-and-dad-royal-sleep-30"]?.storageExact)
+        assertEquals(true, profiles["family:coamoxiclav-jaber"]?.storageExact)
+        assertNull(profiles["family:lactulose-shahrdaru"]?.manufacturerFa)
+        assertNull(profiles["family:lactulose-shahrdaru"]?.authorizationHolderFa)
 
         // Verify zero unsafe URLs and all core Darooyab/Darukade sections populated
         profiles.values.forEach { p ->
