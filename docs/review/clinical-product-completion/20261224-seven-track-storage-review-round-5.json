@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "date": "2026-12-24",
+  "round": 5,
+  "baselineKeysTracked": 479,
+  "verifiedCompleteThisRound": 0,
+  "approvedMainThisRound": 0,
+  "publicThisRound": 0,
+  "observedMain": "317044e6c29368038da23f3abb8605d187acac8b",
+  "records": [
+    {
+      "track": "respiratory",
+      "key": "pack:pelaroka-kids-120",
+      "sources": [
+        "https://mosbatesabz.com/product/pharan-shimi-pelaroka-kids-syrup/",
+        "https://asamdaroo.com/product/pharan-shimi-pelaroka-kids-syrup-120-ml/"
+      ],
+      "evidence": "Secondary reports below 30 C, protected from light and moisture, six months after opening. Exact 120 mL pack images do not expose storage panel.",
+      "hold": "Official leaflet or readable exact storage panel; six months is not verified.",
+      "releaseEligible": false
+    },
+    {
+      "track": "medicines",
+      "key": "family:clobiotic-sina-5",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/317044e6c29368038da23f3abb8605d187acac8b/src/data/clinical-rules/catalog-reference-profiles.json",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1056"
+      ],
+      "evidence": "Rechecked latest main: class-level 28-day text is still marked storageExact. Total 559 C flags still remain, all 559 also list storageExact as missing; none previously exact. Across those 559, 185 also changed at least one of form, active, strength, pack or manufacturer after pre-C.",
+      "hold": "Use field-scoped quarantine and preserve independent identity changes after review. Do not merge the stale rollback.",
+      "releaseEligible": false
+    },
+    {
+      "track": "supplements",
+      "key": "family:farabiotic-ramnoflor-sachet-10",
+      "sources": [
+        "https://farabiotic.com/fa_ir/ساشه-رامنوفلور/",
+        "https://farabiotic.com/en/ramnoflor-sachet-2/"
+      ],
+      "evidence": "Official holder: ten individually wrapped oral sachets, refrigerated 2–8 C, protect from moisture and sunlight.",
+      "hold": "No exact leaflet captured. No sachet excursion or opening duration specified; do not copy drops guidance.",
+      "releaseEligible": false
+    },
+    {
+      "track": "nutrition",
+      "key": "family:nan-expertpro-lf",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/nan-lf",
+        "https://www.nestle.ir/sites/g/files/pydnoa236/files/2024-08/NAN-LF_0.jpg"
+      ],
+      "evidence": "Maker shows AL110 to ExpertPro rebrand, LF product-page label says reseal dry/cool and use within three weeks of opening, make fresh and discard leftovers.",
+      "hold": "Maker table 400 g; graphic may show 370 g. Exact weight and revision require a readable actual pack; do not transfer storage as exact across mismatch.",
+      "releaseEligible": false
+    },
+    {
+      "track": "skin",
+      "key": "pack:firooz-oil-aloe-200",
+      "sources": [
+        "https://shafacenter.com/product/firooz-baby-oil-aloe-vera-extract-spray-bottle-200ml/",
+        "https://asamdaroo.com/product/firooz-aloe-vera-body-oil-for-babies-200-ml/",
+        "https://mer30daru.com/product/42568/firooz-aloe-vera-baby-oil-200ml/"
+      ],
+      "evidence": "Secondary packaging distinguishes spray and plain Firooz Aloe Vera Baby Oil at same 200 mL. Spray listing gives generic cool/dry storage only.",
+      "hold": "Match exact closure and rear panel. Manufacturer INCI, ages, numeric temperature and opening duration remain unverified.",
+      "releaseEligible": false
+    },
+    {
+      "track": "dental_devices",
+      "key": "pack:prodentine-kids-icecream-70",
+      "sources": [
+        "https://www.technolife.com/image/gallery-0-140532_21334ed9-9238-11f0-bea5-17f082fe705a.png",
+        "https://mer30daru.com/wp-content/uploads/2022/06/Mer30daru-prodentine-gel-toothpaste.jpg"
+      ],
+      "evidence": "Rear panel found identifying ice-cream variant and barcode 6260147710354; generic fluoride-free claim is unreliable, other variant carton explicitly says controlled fluoride.",
+      "hold": "Need native readable exact panel to record fluoride ppm, minimum age, use and storage.",
+      "releaseEligible": false
+    },
+    {
+      "track": "colic_ors",
+      "key": "family:colicez-vitane",
+      "sources": [
+        "https://digionlinepharmacy.com/product/colicez/",
+        "https://medicib.com/product/3046/قطره-کولیکز"
+      ],
+      "evidence": "Exact 30 mL secondary listing says below 30 C; indexed alternate secondary lead says below 25 C, but direct page did not open.",
+      "hold": "Exact maker label or leaflet; do not promote numeric storage, age, or use from conflicting listings.",
+      "releaseEligible": false
+    }
+  ]
+}
