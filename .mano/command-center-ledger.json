@@ -2540,6 +2540,16 @@
         "https://manokid.com/mano-release.json"
       ],
       "note": "Live checkout is a verified descendant of the #1076 merge. Four ten-sachet cards display their individual strengths and decoded 1600-square photo; combination card explicitly labels side-panel image. No clinical promotion."
+    },
+    {
+      "id": "20261224-phitokid-owner-photos-pr1079",
+      "type": "image-review",
+      "observed_main": "08322ccf573d7cd19b934bc45cb9f22ea679ba82",
+      "status": "scoped-pr-queued-after-1078",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1079"
+      ],
+      "note": "Three authorized direct crops: Phitokid shampoo 200 mL, rinse-off creamy skin cleanser 200 mL, nappy cream 50 mL. Label facts only. No age, storage or clinical rules."
     }
   ]
 }
