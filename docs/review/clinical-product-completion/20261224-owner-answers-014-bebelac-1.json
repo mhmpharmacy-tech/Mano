@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "n": 14,
+  "key": "base:bebelac-1",
+  "market": "Iran",
+  "variant": "Bebelac 1 Milupa 400 g; stages distinct",
+  "field": "preparationRatio",
+  "ownerReportedCartonReading": {
+    "scoops": 1,
+    "waterMl": 30
+  },
+  "basis": "Owner confirmed label ratio for exact named can. Use supplied scoop only; weight, current print and directions not independently verified. Do not copy to other stages or publish automatically.",
+  "eligibleForPublicRelease": false
+}
