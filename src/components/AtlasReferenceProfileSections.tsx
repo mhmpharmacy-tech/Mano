@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { getCatalogReferenceProfile, type AtlasNutrientFact } from '../domain/catalogReferenceProfiles.ts';
+import { getCatalogReferenceProfile, atlasAfterOpeningDisplayNoteFa, type AtlasNutrientFact } from '../domain/catalogReferenceProfiles.ts';
 
 const INTL_UNIT_PAREN = /\((?:[0-9.,]+\s*)?(?:mg|mcg|IU|CFU|mL|g|L|kg|kcal)(?:\s*\/\s*(?:[0-9.,]+\s*)?(?:mg|mcg|IU|CFU|mL|g|L|kg|kcal))?\)/g;
 
@@ -141,6 +141,7 @@ function NutrientFactsTable({ facts }: { facts: AtlasNutrientFact[] }) {
 export function AtlasReferenceProfileSections({ productKey }: { productKey: string }) {
   const profile = getCatalogReferenceProfile(productKey);
   if (!profile) return null;
+  const afterOpeningDisplayNoteFa = atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa);
 
   const missingLabels: Record<string, string> = {
     active: 'ماده مؤثره/ترکیبات',
@@ -320,9 +321,9 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
             : 'شرایط نگهداری (راهنمای عمومی دسته)'}
         </h3>
         <p className="text-sm leading-6">{profile.storageFa}</p>
-        {profile.afterOpeningNoteFa && (
+        {afterOpeningDisplayNoteFa && (
           <dl className="border-t border-violet-200 pt-2 dark:border-violet-800">
-            <FieldLine label="ماندگاری و نکات پس از بازشدن" value={profile.afterOpeningNoteFa} />
+            <FieldLine label="ماندگاری و نکات پس از بازشدن" value={afterOpeningDisplayNoteFa} />
           </dl>
         )}
       </article>

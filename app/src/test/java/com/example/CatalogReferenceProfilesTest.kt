@@ -1,7 +1,9 @@
 package com.example
 
 import android.app.Application
+import com.example.ui.components.ATLAS_AFTER_OPENING_UNVERIFIED_FA
 import com.example.ui.components.AtlasInfoDomain
+import com.example.ui.components.atlasAfterOpeningDisplayNoteFa
 import com.example.ui.components.MAX_ATLAS_COMPARE_ITEMS
 import com.example.ui.components.parseCatalogReferenceProfiles
 import com.example.ui.components.toggleAtlasCompareSelection
@@ -89,12 +91,12 @@ class CatalogReferenceProfilesTest {
         assertEquals(7, queueSummary.getInt("nonPersianReferencePackCount"))
         assertEquals(702, queueSummary.getInt("needsScriptCheckPackCount"))
         assertEquals(650, counts.getInt("brochureEnriched20261224"))
-        assertEquals(703, counts.getInt("withExactStorage"))
-        assertEquals(705, counts.getInt("highCompleteness"))
-        assertEquals(2, counts.getInt("mediumCompleteness"))
-        assertEquals(0, counts.getInt("mediumCompletenessNonConflict"))
+        assertEquals(144, counts.getInt("withExactStorage"))
+        assertEquals(146, counts.getInt("highCompleteness"))
+        assertEquals(561, counts.getInt("mediumCompleteness"))
+        assertEquals(559, counts.getInt("mediumCompletenessNonConflict"))
         assertEquals(4, counts.getInt("basicReference"))
-        assertEquals(0, counts.getInt("activeMissingExactStorageNonConflict"))
+        assertEquals(559, counts.getInt("activeMissingExactStorageNonConflict"))
         assertEquals(701, counts.getInt("activeWithDosageForm"))
         assertEquals(0, counts.getInt("activeMissingDosageFormNonConflict"))
         assertEquals(707, counts.getInt("activeWithGenericOrActive"))
@@ -222,7 +224,7 @@ class CatalogReferenceProfilesTest {
 
         // Verify zero active non-conflict items lack exact storage rules or dosageFormFa and 22 conflicts remain active
         assertEquals(
-            0,
+            counts.getInt("activeMissingExactStorageNonConflict"),
             profiles.values.count { it.catalogScope == "active" && !it.storageExact && it.identityConflictFa == null }
         )
         assertEquals(
@@ -249,8 +251,8 @@ class CatalogReferenceProfilesTest {
         assertTrue(profiles["base:vitabiotics-osteocare"]?.identityConflictFa?.contains("مداوا") == true)
         assertTrue(profiles["base:osteo-quinone-syrup"]?.identityConflictFa?.contains("آرین سلامت سینا") == true)
         assertEquals(
-            0,
-            profiles.values.count { it.catalogScope == "active" && it.completenessTier != "high" && it.identityConflictFa == null }
+            counts.getInt("mediumCompletenessNonConflict"),
+            profiles.values.count { it.catalogScope == "active" && it.completenessTier == "medium" && it.identityConflictFa == null }
         )
         assertEquals(
             22,
@@ -339,6 +341,7 @@ class CatalogReferenceProfilesTest {
 
         // Verify raw file safety assertions and Batch 3 rule markers
         val rawArr = root.getJSONArray("profiles")
+        var storageQuarantinedCount = 0
         var eyeDrop28dCount = 0
         var orsStorageCount = 0
         var packConflictReviewedCount = 0
@@ -351,23 +354,53 @@ class CatalogReferenceProfilesTest {
             assertTrue(obj.isNull("irc"))
             assertTrue(obj.isNull("gtin"))
             assertEquals("unknown", obj.getString("stock"))
-            when (obj.optString("storageRule20261224c", "")) {
+            val storageRule = obj.optString("storageRule20261224c", "")
+            if (storageRule.isNotEmpty()) {
+                storageQuarantinedCount++
+                assertFalse(obj.getBoolean("storageExact"))
+                assertEquals("شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.", obj.getString("storageFa"))
+                assertTrue(obj.getJSONArray("missingFields").toString().contains("\"storageExact\""))
+                assertNotEquals("high", obj.getString("completenessTier"))
+            }
+            when (storageRule) {
                 "eye_drop_28d" -> {
                     eyeDrop28dCount++
-                    assertTrue(obj.getString("storageFa").contains("۲۸ روز"))
                 }
                 "ors_packet_and_solution" -> {
                     orsStorageCount++
-                    assertTrue(obj.getString("storageFa").contains("۲۴ ساعت"))
                 }
             }
             if (obj.optBoolean("packConflictReviewed20261224", false)) {
                 packConflictReviewedCount++
             }
         }
+        assertEquals(counts.getInt("batchCStorageQuarantined"), storageQuarantinedCount)
+        assertEquals(559, storageQuarantinedCount)
         assertEquals(10, eyeDrop28dCount)
         assertEquals(1, orsStorageCount)
         assertEquals(3, packConflictReviewedCount)
+    }
+
+    @Test
+    fun onlyKnownBatchFAfterOpeningDefaultsAreNeutralizedInDisplay() {
+        val profiles = parseCatalogReferenceProfiles(readText("src/data/clinical-rules/catalog-reference-profiles.json"))
+        val notes = profiles.values.mapNotNull { it.afterOpeningNoteFa }
+        val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
+        assertEquals(711, notes.size)
+        assertEquals(246, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(465, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(
+            4,
+            notes.zip(displayNotes)
+                .filter { (_, display) -> display == ATLAS_AFTER_OPENING_UNVERIFIED_FA }
+                .map { (raw, _) -> raw.substringAfter(": ") }
+                .distinct()
+                .size,
+        )
+
+        val exactFixture = "برچسب همین بسته: مدت پس از بازشدن برابر با مقدار درج‌شده روی جعبه است."
+        assertEquals(exactFixture, atlasAfterOpeningDisplayNoteFa(exactFixture))
+        assertNull(atlasAfterOpeningDisplayNoteFa(null))
     }
 
     @Test

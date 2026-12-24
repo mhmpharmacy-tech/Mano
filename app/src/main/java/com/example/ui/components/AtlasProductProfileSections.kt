@@ -305,6 +305,27 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
     return result
 }
 
+private val batchFUnverifiedAfterOpeningTemplates = setOf(
+    "دمای یخچال/اتاق بسته به سویه و فرم روی بسته متفاوت است؛ در جای خشک، با درِ کاملاً بسته و دور از رطوبت نگه دارید و تاریخ پس از بازشدن را روی جعبه ثبت کنید.",
+    "به نماد PAO (ماه مجاز مصرف پس از بازشدن، مانند 6M یا 12M) روی بسته توجه کنید و در صورت تغییر بو، رنگ یا دوفازشدن استفاده نکنید.",
+    "درِ قوطی را محکم ببندید و در جای خشک و خنک (نه یخچال) نگه دارید؛ مهلت مصرف پس از بازشدن (معمولاً ۳ تا ۴ هفته) روی قوطی کنترل شود.",
+    "مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+)
+
+internal const val ATLAS_AFTER_OPENING_UNVERIFIED_FA =
+    "مدت و شرایط نگهداری پس از بازشدن یا آماده‌سازی برای همین بسته تأیید نشده است. برچسب یا بروشور همین بسته را بررسی کنید."
+
+// Match only the known Batch F defaults, not separately sourced product instructions.
+internal fun atlasAfterOpeningDisplayNoteFa(note: String?): String? {
+    if (note == null) return null
+    val batchFBody = when {
+        note.startsWith("مستند بروشوری: ") -> note.removePrefix("مستند بروشوری: ")
+        note.startsWith("راهنمای عمومی دسته: ") -> note.removePrefix("راهنمای عمومی دسته: ")
+        else -> return note
+    }
+    return if (batchFBody in batchFUnverifiedAfterOpeningTemplates) ATLAS_AFTER_OPENING_UNVERIFIED_FA else note
+}
+
 private fun missingFieldLabelFa(field: String): String = when (field) {
     "active" -> "ماده مؤثره/ترکیبات"
     "form" -> "شکل دارویی"
@@ -718,7 +739,7 @@ fun AtlasProfileDetailSections(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-            profile.afterOpeningNoteFa?.let { afterOpen ->
+            atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa)?.let { afterOpen ->
                 HorizontalDivider(color = storageFam.border)
                 AtlasFieldLine("ماندگاری و نکات پس از بازشدن", afterOpen)
             }
