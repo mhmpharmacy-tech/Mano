@@ -423,4 +423,85 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "categoryFa": "سلامت کودک",
     "summaryFa": "خلاصه عمومی؛ متن کامل نیازمند دسترسی است"
   },
+  {
+    "id": "cdc_safe_infant_sleep",
+    "titleFa": "راهنمای خواب ایمن شیرخوار",
+    "organization": "CDC",
+    "url": "https://www.cdc.gov/sudden-infant-death/sleep-safely/",
+    "year": "۲۰۲۶",
+    "categoryFa": "خواب ایمن",
+    "summaryFa": "وضعیت خواب، سطح صاف و سفت و هم‌اتاقی بدون هم‌تختی."
+  },
+  {
+    "id": "aap_safe_infant_sleep",
+    "titleFa": "توضیح توصیه‌های AAP برای خواب ایمن",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Preventing-SIDS.aspx",
+    "year": "۲۰۲۶",
+    "categoryFa": "خواب ایمن",
+    "summaryFa": "توصیه‌های کاهش خطر مرگ مرتبط با خواب شیرخوار."
+  },
+  {
+    "id": "aap_sleep_duration",
+    "titleFa": "توصیه‌های مدت خواب متناسب با سن",
+    "organization": "AAP / Pediatrics",
+    "url": "https://publications.aap.org/pediatrics/article/153/3/e2023065480/196676/The-Role-of-the-Pediatrician-in-the-Promotion-of",
+    "year": "۲۰۲۴",
+    "categoryFa": "مدت خواب",
+    "summaryFa": "دامنه‌های خواب روزانه متناسب با سن، با احتساب چرت."
+  },
+  {
+    "id": "medline_eye_drops",
+    "titleFa": "روش استفاده از قطره چشمی",
+    "organization": "MedlinePlus",
+    "url": "https://www.medlineplus.gov/druginfo/meds/a601171.html",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "آموزش مصرف دارو",
+    "summaryFa": "مرجع آموزش مصرف برای مراقبان کودک."
+  },
+  {
+    "id": "medline_eye_ointment",
+    "titleFa": "روش استفاده از پماد و ژل چشمی",
+    "organization": "MedlinePlus",
+    "url": "https://www.medlineplus.gov/druginfo/meds/a601170.html",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "آموزش مصرف دارو",
+    "summaryFa": "مرجع آموزش مصرف برای مراقبان کودک."
+  },
+  {
+    "id": "aao_artificial_tears",
+    "titleFa": "قطره روان‌کننده برای خشکی چشم",
+    "organization": "AAO",
+    "url": "https://www.aao.org/eye-health/tips-prevention/lubricating-eye-drops",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "آموزش مصرف دارو",
+    "summaryFa": "مرجع آموزش مصرف برای مراقبان کودک."
+  },
+  {
+    "id": "medline_fluticasone_inhalation",
+    "titleFa": "فلوتیکازون استنشاقی",
+    "organization": "MedlinePlus",
+    "url": "https://www.medlineplus.gov/druginfo/meds/a601056.html",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "آموزش مصرف دارو",
+    "summaryFa": "مرجع آموزش مصرف برای مراقبان کودک."
+  },
+  {
+    "id": "cdc_mdi_spacer",
+    "titleFa": "آموزش اسپری تنفسی و دمیار",
+    "organization": "CDC",
+    "url": "https://www.cdc.gov/asthma/pdfs/Inhaler_Spacer_FactSheet.pdf",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "آموزش مصرف دارو",
+    "summaryFa": "مرجع آموزش مصرف برای مراقبان کودک."
+  },
+  {
+    "id": "moorfields_eye_drops",
+    "titleFa": "روش مصرف قطره و پماد چشمی",
+    "organization": "Moorfields Eye Hospital NHS",
+    "url": "https://www.moorfields.nhs.uk/mediaLocal/i21m3rba/how-to-use-your-eye-drops.pdf",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "آموزش مصرف دارو",
+    "summaryFa": "مرجع آموزش مصرف برای مراقبان کودک."
+  },
 ];
