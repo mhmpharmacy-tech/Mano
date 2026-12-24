@@ -2,7 +2,7 @@
   "scope": "review-only",
   "clinicalApprovalGranted": false,
   "productionDisplayAllowed": false,
-  "duplicateCheck": "partial: three existing identities found; remaining six require exact alias checks",
+  "duplicateCheck": "indexed default branch checked; 3 existing identities, 6 provisional additions; open PR check pending",
   "items": [
     {
       "name": "Irox Atopix",
@@ -12,7 +12,7 @@
       "source": "https://iroxcare.com/product/کرم-آتوپیکس-اوسرین-3-درصد-اوره-ایروکس/",
       "sourceStatus": "product listing located",
       "minimumAgeMonths": null,
-      "imageStatus": "pending",
+      "imageStatus": "archived candidate; label and visual QA pending",
       "ureaPercent": 3,
       "existingKeys": [
         "hyg_irox_atopix"
@@ -29,7 +29,7 @@
       "minimumAgeMonths": null,
       "imageStatus": "pending",
       "existingKeys": [],
-      "duplicateDisposition": "not resolved"
+      "duplicateDisposition": "no exact match in indexed default-branch searches; candidate only"
     },
     {
       "name": "Elvina Emollient",
@@ -41,7 +41,7 @@
       "minimumAgeMonths": null,
       "imageStatus": "pending",
       "existingKeys": [],
-      "duplicateDisposition": "not resolved"
+      "duplicateDisposition": "no exact match in indexed default-branch searches; candidate only"
     },
     {
       "name": "Matilda Baby Atopic Emollient",
@@ -51,11 +51,12 @@
       "source": "https://darooshafa.com/product/مرطوب-کننده-آتوپیک-کودک-200-میل-ماتیلدا/",
       "sourceStatus": "volume corroborated by retailer",
       "minimumAgeMonths": null,
-      "imageStatus": "pending",
+      "imageStatus": "existing published manifest entry; visual QA pending",
       "existingKeys": [
         "family:matilda-atopic-200"
       ],
-      "duplicateDisposition": "reuse existing identity; reconcile image"
+      "duplicateDisposition": "reuse existing identity; reconcile image",
+      "imageEvidence": "src/data/catalog-review/published-product-photos.json"
     },
     {
       "name": "Matilda Baby Atopic Emollient",
@@ -71,7 +72,7 @@
       ],
       "reportedBarcode": "6261156500279",
       "existingKeys": [],
-      "duplicateDisposition": "not resolved"
+      "duplicateDisposition": "no exact match in indexed default-branch searches; candidate only"
     },
     {
       "name": "Dermagor Atopicalm",
@@ -84,7 +85,7 @@
       "imageStatus": "pending",
       "equivalenceTo250ml": "not established",
       "existingKeys": [],
-      "duplicateDisposition": "not resolved"
+      "duplicateDisposition": "no exact match in indexed default-branch searches; candidate only"
     },
     {
       "name": "Elvina Atopic",
@@ -97,7 +98,7 @@
       "imageStatus": "pending",
       "rinseOff": true,
       "existingKeys": [],
-      "duplicateDisposition": "not resolved"
+      "duplicateDisposition": "no exact match in indexed default-branch searches; candidate only"
     },
     {
       "name": "Matilda Baby Atopic",
@@ -107,7 +108,7 @@
       "source": "https://www.davacenter.com/product/matilda-baby-atopic-cleansing/",
       "sourceStatus": "identity corroborated by retailers",
       "minimumAgeMonths": null,
-      "imageStatus": "pending",
+      "imageStatus": "existing published manifest entry; visual QA pending",
       "additionalSources": [
         "https://ebneyamin.ir/Store/matilda-baby-atopic-cleansing-cream-200-ml/",
         "https://digionlinepharmacy.com/product/baby-atopic-cleansing-cream/"
@@ -118,7 +119,8 @@
         "hyg_matilda_atopic_cleansing",
         "family:matilda-atopic-cleanser"
       ],
-      "duplicateDisposition": "reuse existing identity; reconcile image"
+      "duplicateDisposition": "reuse existing identity; reconcile image",
+      "imageEvidence": "src/data/catalog-review/published-product-photos.json"
     },
     {
       "name": "Dermagor Atopicalm",
@@ -130,7 +132,7 @@
       "minimumAgeMonths": null,
       "imageStatus": "pending",
       "existingKeys": [],
-      "duplicateDisposition": "not resolved"
+      "duplicateDisposition": "no exact match in indexed default-branch searches; candidate only"
     }
   ],
   "searchSnapshot": "eb084cd15c4a3b76036219fa9e877b87090f9c60"
