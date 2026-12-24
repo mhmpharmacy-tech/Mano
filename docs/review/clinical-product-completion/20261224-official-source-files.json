@@ -192,6 +192,16 @@
       "sourceKind": "official_leaflet",
       "notes": "بروشور تصویری رسمی؛ چهار هفته پس از بازشدن. حداقل سن و تأیید بالینی همچنان باز.",
       "releaseApproved": false
+    },
+    {
+      "product": "Domperion Ofogh 120 mL",
+      "reviewKey": "family:domperidone-ofogh-200",
+      "filename": "Domperion-Ofogh-120mL-1404-05-13.pdf",
+      "url": "https://ofoghdarou.com/_m/545649690fe2fdb3.pdf",
+      "sha256": "545649690fe2fdb33482fe4af7e5b57b1971006f76a1d35daca1e027d09d36e1",
+      "sourceKind": "official_leaflet_different_variant_comparator_only",
+      "notes": "بروشور نسخه ۱، ۱۴۰۴/۰۵/۱۳، برای بطری شیشه‌ای ۱۲۰ mL و پیمانه ۱۰ mL. در بخش نگهداری: زیر ۳۰ °C، دور از نور/رطوبت در بسته اصلی و دورریزی باقی‌مانده یک ماه پس از بازکردن. آینه ثبت برای افق ۲۰۰ mL را جدا نشان می‌دهد؛ به رکورد ۲۰۰ mL منتقل نشود. بررسی محدودیت سن، قلب و تداخل مستقل بماند.",
+      "releaseApproved": false
     }
   ],
   "fallbackChecks": [
@@ -381,6 +391,35 @@
       },
       "storageEvidenceStatus": "official_manufacturer_exact_variant",
       "notes": "فقط برای کیمیاگر طوس. نه حکم برای فنیکه حنان و نه تأیید سن یا دوز. هشدار سازنده درباره پرده سوراخ‌شده و مجرای آسیب‌دیده جدا حفظ شود.",
+      "releaseApproved": false
+    },
+    {
+      "key": "family:domperidone-ofogh-200",
+      "variant": "مدرک مقایسه: دومپریون افق ۱۲۰ mL، ۱ mg/mL؛ متفاوت با ۲۰۰ mL",
+      "manufacturer": "https://ofoghdarou.com/medical/allergy/domperion/",
+      "additionalSources": [
+        "https://ofoghdarou.com/_m/545649690fe2fdb3.pdf",
+        "https://pillix.ir/medicine/med-2tvv"
+      ],
+      "storage": {
+        "usualStorage": "زیر ۳۰ °C، دور از نور و رطوبت در بسته اصلی، فقط برای ۱۲۰ mL.",
+        "inUse": "یک ماه بعد از بازشدن، فقط برای ۱۲۰ mL."
+      },
+      "storageEvidenceStatus": "official_leaflet_120_only_do_not_populate_200",
+      "notes": "رکورد ۲۰۰ میلی‌لیتری و شرایطش هنوز باز است؛ این مدرک مجوز ورود خودکار SKU یا دستور درمان نیست.",
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:bioformula-osteokid-chocolate-200",
+      "variant": "استئوکید بایوفورمولا، شربت شکلاتی ۲۰۰ mL",
+      "manufacturer": "https://ofoghdarou.com/supplements/bioformula/osteokid-syrup/",
+      "storage": {
+        "usualStorage": "محل خشک و خنک؛ دمای عددی ثبت نشد.",
+        "handling": "درب بطری پس از بازکردن محکم بسته شود.",
+        "inUse": null
+      },
+      "storageEvidenceStatus": "official_manufacturer_exact_variant_partial",
+      "notes": "مهلت پس از بازکردن در صفحه ذکر نشده؛ با استئوکینون یا بسته دیگر ادغام نشود. رکورد سابقه‌دار است و به شمار موارد تکمیل‌شدهٔ صف افزوده نشد.",
       "releaseApproved": false
     }
   ]
