@@ -10,5 +10,10 @@
     "waterMl": 100
   },
   "basis": "Owner confirmed this is water volume for one full sachet as printed, not a serving volume. Verify exact sachet photo, edition and solute contents before any public directions; do not transfer to other ORS. Prepared-solution handling still distinct.",
-  "eligibleForPublicRelease": false
+  "eligibleForPublicRelease": false,
+  "ownerReportedPreparedSolutionStorage": {
+    "durationHours": 12,
+    "refrigerate": true,
+    "basis": "Owner stated separately for prepared solution of exact named Orix orange sachet. Do not equate with dry sachet conditions or category default 24 hours. Exact temperature range and label photo not independently verified."
+  }
 }
