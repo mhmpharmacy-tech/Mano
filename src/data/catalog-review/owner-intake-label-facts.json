@@ -1432,6 +1432,51 @@
       "reviewHoldFa": "ترکیبات کامل، حداقل سن، نگهداری و مهلت پس از بازکردن بدون پشت جعبهٔ همین بسته تأیید نشده‌اند.",
       "labelPopulationFa": null,
       "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:seagull-bite-pro-repellent-100ml",
+      "sourceUrl": "https://seagullskincare.com/wp-content/uploads/2025/04/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%20%D8%B3%DB%8C%20%DA%AF%D9%84.pdf#page=34",
+      "labelScopeFa": "نام، نوع محصول و حجم از نمای جلوی همین بسته خوانده شده‌اند.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "این بسته اسپری دافع حشرات است، نه لوسیون پس از گزش.",
+      "reviewHoldFa": "ترکیبات کامل، سن، دستور مصرف، نگهداری و مدت اثر یا مهلت پس از بازکردن برای همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:seagull-after-bite-30ml",
+      "sourceUrl": "https://ebneyamin.ir/Store/seagull-after-bite-lotion/",
+      "labelScopeFa": "نام، نوع محصول و حجم از نمای جلوی همین بسته خوانده شده‌اند.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "حجم از جعبهٔ ۳۰ میلی‌لیتری خوانده شده؛ این مدل دافع حشرات نیست.",
+      "reviewHoldFa": "ترکیبات کامل، سن، دستور مصرف، نگهداری و مدت اثر یا مهلت پس از بازکردن برای همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:smarty-max-appetite-150ml",
+      "sourceUrl": "https://smartymax.com/product/appetite-syrup/",
+      "labelScopeFa": "نام، نوع محصول و حجم از نمای جلوی همین بسته خوانده شده‌اند.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "مدل اپتایت از آرژینین‌ـ‌لیزین و اتنشن‌ـ‌فوکوس جداست.",
+      "reviewHoldFa": "ترکیبات کامل، سن، دستور مصرف، نگهداری و مدت اثر یا مهلت پس از بازکردن برای همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     }
   ]
 }

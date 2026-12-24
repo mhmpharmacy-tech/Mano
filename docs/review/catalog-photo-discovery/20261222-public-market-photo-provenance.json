@@ -498,6 +498,42 @@
       "ownerVisualApproval": true,
       "clinicalApproval": false,
       "notes": "Direct front-panel crop from an owner-supplied shelf photograph. Nothing was reconstructed. Product category and carton volume use the observed label; market reference is used only to corroborate identity."
+    },
+    {
+      "key": "pack:seagull-bite-pro-repellent-100ml",
+      "sourcePage": "https://seagullskincare.com/wp-content/uploads/2025/04/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%20%D8%B3%DB%8C%20%DA%AF%D9%84.pdf#page=34",
+      "original": "docs/review/source-originals/20261224-bitepro-appetite/seagull-bite-pro-repellent-100ml-front.webp",
+      "originalSha256": "2b489afd592d49fc19f4f43542273e69459af0ddacf9ef72f2f9474889c235ef",
+      "display": "public/assets/images/products/mano-intake-seagull-bite-pro-repellent-100ml.webp",
+      "displaySha256": "5fe09e8767b3a66db6e2ff42bd67dab3f4ba52f36dd8ae96c9ff69b3b2d98b16",
+      "origin": "owner_supplied_photograph_crop",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Direct front crop from an owner-supplied shelf photograph; no reconstruction. External source is identity corroboration only. No duration, age, wellness or safety claims."
+    },
+    {
+      "key": "pack:seagull-after-bite-30ml",
+      "sourcePage": "https://ebneyamin.ir/Store/seagull-after-bite-lotion/",
+      "original": "docs/review/source-originals/20261224-bitepro-appetite/seagull-after-bite-30ml-front.webp",
+      "originalSha256": "6b0950435f10f3608c9251b7a15b8b5af4ca8d099ceefbed54b6b2b7da2bfa4c",
+      "display": "public/assets/images/products/mano-intake-seagull-after-bite-30ml.webp",
+      "displaySha256": "401371ec6ee59e79d0a1dabb894246dfabf910f7192cec6e597c64cb0bb5f195",
+      "origin": "owner_supplied_photograph_crop",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Direct front crop from an owner-supplied shelf photograph; no reconstruction. External source is identity corroboration only. No duration, age, wellness or safety claims."
+    },
+    {
+      "key": "pack:smarty-max-appetite-150ml",
+      "sourcePage": "https://smartymax.com/product/appetite-syrup/",
+      "original": "docs/review/source-originals/20261224-bitepro-appetite/smarty-max-appetite-150ml-front.webp",
+      "originalSha256": "5b05e4d1959311b3edcc26f430ed782ee14410b97efd3e4f0d451bec9b662c72",
+      "display": "public/assets/images/products/mano-intake-smarty-max-appetite-150ml.webp",
+      "displaySha256": "b59b391f65e38397dcc677322a5d938f59966735bf6b81c855323d7847071043",
+      "origin": "owner_supplied_photograph_crop",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Direct front crop from an owner-supplied shelf photograph; no reconstruction. External source is identity corroboration only. No duration, age, wellness or safety claims."
     }
   ]
 }
