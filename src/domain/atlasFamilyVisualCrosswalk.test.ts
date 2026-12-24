@@ -1,3 +1,4 @@
+import owner6755 from '../data/catalog-review/20261223-owner-6755.json';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -31,9 +32,22 @@ test('family references retain exact identity evidence and existing source bytes
     const asset = readFileSync(fileURLToPath(new URL('../../public' + row.sourcePath, import.meta.url)));
     assert.equal(createHash('sha256').update(asset).digest('hex'), row.sourceSha256);
     const state = atlasProductPhotoState(row.targetKey);
-    assert.ok(state.kind === 'available' && state.entry.representative && state.entry.familyIdentityReference, row.targetKey);
     const legacy = findPublicAtlasProduct(row.targetKey);
-    assert.ok(!legacy || legacy.representative, 'Family references never become exact-package images');
+    const exactOwner = owner6755.entries.find(item => item.catalogKey === row.targetKey &&
+      item.ownerVisualApproved && !item.watermarkOnLabel && !item.clinicalApprovalGranted &&
+      !item.labelTextVerified && item.path === legacy?.visual.path &&
+      item.sha256 === legacy?.visual.sha256);
+    if (exactOwner) {
+      assert.equal(state.kind, 'available', row.targetKey);
+      assert.ok(legacy && !legacy.representative, row.targetKey);
+      assert.equal(atlasVisualIdentityText(exactOwner.identity.strength),
+        atlasVisualIdentityText(target?.reportedIdentity?.strength), row.targetKey);
+      assert.equal(createHash('sha256').update(readFileSync(fileURLToPath(
+        new URL('../../public' + exactOwner.path, import.meta.url)))).digest('hex'), exactOwner.sha256);
+    } else {
+      assert.ok(state.kind === 'available' && state.entry.representative && state.entry.familyIdentityReference, row.targetKey);
+      assert.ok(!legacy || legacy.representative, 'Family references never become exact-package images');
+    }
   }
 });
 
@@ -67,4 +81,24 @@ test('owner-approved mapped family images remain labeled and checksum-bound', ()
   const albendazole = atlasProductPhotoState('family:albendazole-cipla-400');
   assert.ok(albendazole.kind === 'available' && albendazole.entry.visual.regionalPhotographicReference);
   assert.match(albendazole.entry.visual.sourceName ?? '', /Bendex-400 Cipla/);
+});
+
+test('Actolukast granules never display the Loterix brand package', () => {
+  const key = 'family:actolukast-4-gran';
+  assert.ok(!crosswalk.entries.some(row => row.targetKey === key && row.sourceKey === 'family:loterix-kimazi-4-gran'));
+  const state = atlasProductPhotoState(key);
+  if (state.kind === 'available') {
+    assert.notEqual(state.entry.visual.sourceProductKey, 'family:loterix-kimazi-4-gran');
+    assert.notEqual(state.entry.visual.productKey, 'family:loterix-kimazi-4-gran');
+  }
+});
+
+test('Emad nystatin never displays the Kimazi brand package', () => {
+  const key = 'family:nystatin-emad';
+  assert.ok(!crosswalk.entries.some(row => row.targetKey === key && row.sourceKey === 'family:nystatin-kimazi'));
+  const state = atlasProductPhotoState(key);
+  if (state.kind === 'available') {
+    assert.notEqual(state.entry.visual.sourceProductKey, 'family:nystatin-kimazi');
+    assert.notEqual(state.entry.visual.productKey, 'family:nystatin-kimazi');
+  }
 });

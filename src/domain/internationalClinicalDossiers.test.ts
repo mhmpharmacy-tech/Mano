@@ -9,18 +9,18 @@ import { unifiedProductReview } from './unifiedProductReview.ts';
 import { ingredientReviewFor } from './ingredientClinicalReview.ts';
 import { catalogIdentityConflict, productStorageEvidence } from './catalogStorageBrandReview.ts';
 
-test('84 pending keys have exactly one locked review-only dossier; 327 linked profiles are unchanged', () => {
+test('83 pending keys have exactly one locked review-only dossier; 326 linked profiles are unchanged', () => {
   assert.equal(validateInternationalDossierRegistry(), true);
   const queue = JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json', import.meta.url), 'utf8')) as { counts: { pending: number }; items: { productKey: string }[] };
   const expected = queue.items.map(x => x.productKey).sort();
   const actual = registry.dossiers.flatMap(d => d.productKeys).sort();
-  assert.equal(unifiedProductReview.items.length, 550);
-  assert.equal(queue.counts.pending, 84);
+  assert.equal(unifiedProductReview.items.length, 548);
+  assert.equal(queue.counts.pending, 83);
   assert.equal(registry.dossiers.length, 34);
-  assert.equal(new Set(actual).size, 84);
+  assert.equal(new Set(actual).size, 83);
   assert.ok(registry.policy.includes(`${new Set(actual).size} pending product keys, ${registry.dossiers.length} draft dossiers.`));
   assert.deepEqual(actual, expected);
-  assert.equal(unifiedProductReview.items.filter(p => ingredientReviewFor(p) !== null).length, 327);
+  assert.equal(unifiedProductReview.items.filter(p => ingredientReviewFor(p) !== null).length, 326);
   const pending = new Set(expected);
   for (const p of unifiedProductReview.items) {
     const dossier = internationalDossierFor(p);
@@ -33,7 +33,7 @@ test('84 pending keys have exactly one locked review-only dossier; 327 linked pr
     assert.ok(dossier.sources.length >= 2);
     assert.ok(dossier.warningsFa.length >= 2);
   }
-  assert.equal(unifiedProductReview.items.filter(p => internationalDossierFor(p)).length, 84);
+  assert.equal(unifiedProductReview.items.filter(p => internationalDossierFor(p)).length, 83);
 });
 
 test('tampering with approvals, URL, source count or exact key invalidates the complete registry', () => {

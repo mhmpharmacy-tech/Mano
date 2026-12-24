@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import manifest from '../data/catalog-review/20261222-owner-flixotide-50.json';
+import {findActiveAtlasProduct, atlasProductPhotoState} from './publicAtlasProduct.ts';
+const hash=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
+test('owner Flixotide 50 photo identifies its own package without clinical approval',()=>{
+  const product=findActiveAtlasProduct(manifest.key);
+  assert.equal(product?.reportedIdentity?.strength,'50 µg/dose');
+  assert.equal(product?.reportedIdentity?.pack,'120 پاف');
+  assert.equal(hash(readFileSync(manifest.sourceOriginal)),manifest.sourceSha256);
+  const bytes=readFileSync('public'+manifest.path);
+  assert.equal(hash(bytes),manifest.sha256);
+  assert.equal(bytes.toString('ascii',12,16),'VP8L');
+  const state=atlasProductPhotoState(manifest.key);
+  assert.ok(state.kind==='available' && state.entry.visual.path===manifest.path);
+  assert.equal(manifest.clinicalApprovalGranted,false);
+  assert.equal(manifest.labelTextVerified,false);
+  assert.equal(findActiveAtlasProduct('family:flutizox-jaber-mdi-50'),undefined);
+  assert.equal(findActiveAtlasProduct('family:flixotide-armad-mdi-125')?.reportedIdentity?.strength,'125 µg/dose');
+});

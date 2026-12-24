@@ -1051,6 +1051,449 @@
       "labelPopulationFa": null,
       "secondarySourceUrl": "https://darukala.ir/image/Brands/S.G%20Artiman/Sega-Nose/-%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DA%AF%D8%A7-%D9%86%D9%88%D8%B2-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86.png",
       "sourceUrl": "https://darukala.ir/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DA%AF%D8%A7-%D9%86%D9%88%D8%B2-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86"
+    },
+    {
+      "key": "pack:elvina-atopic-emollient-cream-100ml",
+      "sourceUrl": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=22",
+      "labelScopeFa": "کاتالوگ فارسی سازنده برای کرم ۱۰۰ میلی‌لیتر؛ پنل پشت همین تیوب مستقلاً بررسی نشده.",
+      "compositionBasisFa": "ترکیبات مستند یا شاخص؛ نه فهرست کامل و نه مقدار مصرف.",
+      "compositionFa": [
+        "شی‌باتر، آلانتوئین، روغن آووکادو و کالاندولا، توکوفریل استات."
+      ],
+      "allergensFa": null,
+      "storageFa": "طبق گزارش داروساز برای همین بسته: زیر ۳۰ درجهٔ سانتی‌گراد. مهلت پس از بازکردن درج نشده؛ این به معنی مصرف نامحدود نیست.",
+      "handlingFa": "طبق کاتالوگ سازنده، کرم باقی‌ماندنی روی پوست تمیز و خشک استفاده می‌شود.",
+      "visibleWarningsFa": [
+        "این محصول جایگزین درمان تجویزشده برای اگزما نیست."
+      ],
+      "distinctionFa": "جدا از بالم ۳۰ و شویندهٔ ۲۰۰.",
+      "reviewHoldFa": "موارد درج‌نشده یا تأییدنشده نباید به‌عنوان دستور مصرف در نظر گرفته شوند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:elvina-atopic-emollient-balm-30ml",
+      "sourceUrl": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=23",
+      "labelScopeFa": "کاتالوگ فارسی سازنده برای بالم ۳۰ میلی‌لیتر؛ فهرست کامل برچسب مستقل تأیید نشده.",
+      "compositionBasisFa": "ترکیبات مستند یا شاخص؛ نه فهرست کامل و نه مقدار مصرف.",
+      "compositionFa": [
+        "شی‌باتر، عصارهٔ جو دوسر، روغن سنتلا، آووکادو و کالاندولا، توکوفریل استات و بیزابولول."
+      ],
+      "allergensFa": null,
+      "storageFa": "طبق گزارش داروساز برای همین بسته: زیر ۳۰ درجهٔ سانتی‌گراد. مهلت پس از بازکردن درج نشده؛ این به معنی مصرف نامحدود نیست.",
+      "handlingFa": "بالم موضعیِ بدون آبکشی؛ دستور مصرف را برای همین بالم بررسی کنید.",
+      "visibleWarningsFa": [
+        "سازنده عصارهٔ جو دوسر را ذکر کرده؛ در صورت حساسیت شناخته‌شده، ترکیبات همین تیوب را با داروساز بررسی کنید."
+      ],
+      "distinctionFa": "جدا از کرم امولینت ۱۰۰ و شویندهٔ ۲۰۰.",
+      "reviewHoldFa": "موارد درج‌نشده یا تأییدنشده نباید به‌عنوان دستور مصرف در نظر گرفته شوند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:elvina-atopic-cleansing-cream-gel-200ml",
+      "sourceUrl": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=21",
+      "labelScopeFa": "کاتالوگ فارسی سازنده برای کرم‌ژل شویندهٔ ۲۰۰ میلی‌لیتر.",
+      "compositionBasisFa": "ترکیبات مستند یا شاخص؛ نه فهرست کامل و نه مقدار مصرف.",
+      "compositionFa": [
+        "سازنده آلانتوئین و یک شویندهٔ ملایم را نام می‌برد.",
+        "۲۵٪ مربوط به مجموعهٔ ترکیبات مرطوب‌کننده و آنتی‌اکسیدان است، نه آلانتوئین."
+      ],
+      "allergensFa": null,
+      "storageFa": "طبق گزارش داروساز برای همین بسته: زیر ۳۰ درجهٔ سانتی‌گراد. مهلت پس از بازکردن درج نشده؛ این به معنی مصرف نامحدود نیست.",
+      "handlingFa": "روی پوست مرطوب استفاده و با آب کافی آبکشی می‌شود؛ روی پوست باقی نماند.",
+      "visibleWarningsFa": [
+        "فرآوردهٔ چشمی نیست."
+      ],
+      "distinctionFa": "شویندهٔ آبکشی‌شونده است، نه کرم یا بالم باقی‌ماندنی.",
+      "reviewHoldFa": "موارد درج‌نشده یا تأییدنشده نباید به‌عنوان دستور مصرف در نظر گرفته شوند.",
+      "labelPopulationFa": "سازنده برای همین شوینده عبارت «از بدو تولد» دارد؛ این سن به کرم و بالم الوینا تعمیم داده نمی‌شود.",
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:matilda-baby-atopic-emollient-50ml",
+      "sourceUrl": "https://ebneyamin.ir/Store/matilda-baby-atopic-emollient-cream-50-ml/",
+      "labelScopeFa": "هویت از نمای تیوب و صفحهٔ دقیق ۵۰ میلی‌لیتری؛ ترکیبات فروشندگان یکدست نیست.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": "طبق گزارش داروساز برای همین بسته: زیر ۳۰ درجهٔ سانتی‌گراد. مهلت پس از بازکردن درج نشده؛ این به معنی مصرف نامحدود نیست.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "ادعای فاقد عطر یا نبود آلرژن برای همین تیوب تأیید نشده."
+      ],
+      "distinctionFa": "امولینت تیوبی ۵۰ میلی‌لیتر؛ نه مرطوب‌کننده یا شویندهٔ ۲۰۰ و نه کرم کف سر ۵۰.",
+      "reviewHoldFa": "موارد درج‌نشده یا تأییدنشده نباید به‌عنوان دستور مصرف در نظر گرفته شوند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:dermagor-atopicalm-visage-8h-40ml",
+      "sourceUrl": "https://lasante.net/espace-para/beaute-et-soins/beaute-soins-visage/hydratants-et-nourrissants-visage/dhygie-dermagor-atopicalm-creme-nourrissante-visage-40-ml.html",
+      "labelScopeFa": "مرجع بستهٔ بازار خارجی: درماگور صورت ۴۰ میلی‌لیتر 8H. سری ایران یا یکسانی نسخهٔ 24H تأیید نشده.",
+      "compositionBasisFa": "ترکیبات مستند یا شاخص؛ نه فهرست کامل و نه مقدار مصرف.",
+      "compositionFa": [
+        "روغن هستهٔ زردآلو از روی نمای بسته؛ فهرست کامل اجزای همین نسخه تأیید نشده."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "برای نسخهٔ 8H سن مجاز کودک تأیید نشده؛ سن مدل بدن به این مدل منتقل نمی‌شود."
+      ],
+      "distinctionFa": "8H نوشتهٔ روی بسته است، نه فاصلهٔ مصرف. مدل صورت ۴۰ با 24H و مدل بدن ۲۵۰ فرق دارد.",
+      "reviewHoldFa": "نگهداری، سن و ترکیب کاملِ همین نسخه و انطباق با سری ایران تأیید نشده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:dermagor-atopicalm-corps-250ml",
+      "sourceUrl": "https://www.dermagor.eu/product/creme-nourrissante/",
+      "labelScopeFa": "کرم بدن ۲۵۰ میلی‌لیتر؛ اطلاعات فرمول و سن از سایت سازنده، تطبیق سری ایران تأیید نشده.",
+      "compositionBasisFa": "ترکیبات مستند یا شاخص؛ نه فهرست کامل و نه مقدار مصرف.",
+      "compositionFa": [
+        "گلیسیرین، پارافین مایع، پروپان‌دیول، روغن هستهٔ زردآلو و عطر در فهرست سازنده."
+      ],
+      "allergensFa": "عطر در فهرست سازنده؛ سایر هشدارها و آلرژن‌ها از برچسب همین تیوب بررسی شوند.",
+      "storageFa": "طبق گزارش داروساز برای همین بسته: زیر ۳۰ درجهٔ سانتی‌گراد. مهلت پس از بازکردن درج نشده؛ این به معنی مصرف نامحدود نیست.",
+      "handlingFa": "کرم موضعی بدن و بدون آبکشی؛ اگر برای کودک استفاده می‌شود ابتدا سن درج‌شده روی تیوب را بررسی کنید.",
+      "visibleWarningsFa": [
+        "فهرست سازنده عطر دارد؛ این مدل را بدون عطر در نظر نگیرید."
+      ],
+      "distinctionFa": "مدل Corps برای بدن، مستقل از Visage 8H صورت ۴۰.",
+      "reviewHoldFa": "موارد درج‌نشده یا تأییدنشده نباید به‌عنوان دستور مصرف در نظر گرفته شوند.",
+      "labelPopulationFa": "طبق سازندهٔ خارجی، مدل بدن از ۳ سالگی؛ این سن برای نسخهٔ صورت یا سری تأییدنشدهٔ ایران قابل تعمیم نیست.",
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:thymian-mina-120ml",
+      "sourceUrl": "https://ebneyamin.ir/Store/mina-thymian-syrup-120-ml/",
+      "labelScopeFa": "نام و شکل شربت در نما و ۱۲۰ میلی‌لیتر روی جعبهٔ همان محصول در عکس قفسه دیده می‌شود؛ فرمول از این نما خوانا نیست.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "سن و مقدار مصرف کودک از این تصویر مشخص نیست."
+      ],
+      "distinctionFa": "تیمیان مینا با تایمکس یا تایمکس پلاس یکی نیست.",
+      "reviewHoldFa": "دستور مصرف، سن، نگهداری و مهلت پس از بازکردن تا تطبیق بروشور همین بسته کامل نشده‌اند. شناسایی ظاهری افزایش یا تعیین دوز نیست.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:behestamol-behestan-100mgml-15ml",
+      "sourceUrl": "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D9%87%D8%B3%D8%AA%D8%A7%D9%85%D9%88%D9%84-100-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-15-%D9%85%DB%8C%D9%84%DB%8C/",
+      "labelScopeFa": "اطلاعات روی نمای جلوی جعبهٔ بهستامول ۱۰۰؛ کاربرد اعداد زیر فقط شناسایی غلظت است.",
+      "compositionBasisFa": "هر ۱ میلی‌لیتر؛ نه مقدار مصرف کودک.",
+      "compositionFa": [
+        "استامینوفن ۱۰۰ میلی‌گرم در هر ۱ میلی‌لیتر.",
+        "سوکرالوز ۴ میلی‌گرم در هر ۱ میلی‌لیتر، شیرین‌کننده."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "هم‌زمان با فرآوردهٔ دیگری که استامینوفن دارد مصرف نشود."
+      ],
+      "distinctionFa": "بهستامول بهستان با قطرهٔ استامینوفن بهسا یا پاراکید یکی نیست؛ نسبت قطره‌چکان را از برند دیگر منتقل نکنید.",
+      "reviewHoldFa": "دستور مصرف، سن، نگهداری و مهلت پس از بازکردن تا تطبیق بروشور همین بسته کامل نشده‌اند. شناسایی ظاهری افزایش یا تعیین دوز نیست.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:najo-tears-gel-5g",
+      "sourceUrl": "https://irannajo.ir/fa/CatalogProduct?ID=155",
+      "labelScopeFa": "صفحهٔ سازنده اندازهٔ تیوب را تأیید می‌کند. مهلت زیر طبق متن بستهٔ ۵ گرمی گزارش‌شده توسط داروساز است.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": "طبق گزارش داروساز از روی همین بسته: تا ۱۴ روز پس از اولین بازکردن. دمای نگهداری در این بررسی تأیید نشده است.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "غلظت و نوع نگهدارنده از روی همین جعبه مستقلاً تأیید نشده‌اند."
+      ],
+      "distinctionFa": "مدل ۵ گرمی جعبهٔ آبی تیره؛ جدا از ۱۰ گرم و از قطره‌های اشک مصنوعی.",
+      "reviewHoldFa": "سن، مقدار مصرف و دمای نگهداری هنوز تأیید نشده‌اند. مهلت بالا فقط برای همین بسته ثبت شده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:najo-tears-gel-10g",
+      "sourceUrl": "https://irannajo.ir/fa/CatalogProduct?ID=155",
+      "labelScopeFa": "صفحهٔ سازنده اندازهٔ تیوب را تأیید می‌کند. مهلت زیر طبق متن بستهٔ ۱۰ گرمی گزارش‌شده توسط داروساز است.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": "طبق گزارش داروساز از روی همین بسته: تا ۱۴ روز پس از اولین بازکردن. دمای نگهداری در این بررسی تأیید نشده است.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "غلظت و نوع نگهدارنده از روی همین جعبه مستقلاً تأیید نشده‌اند."
+      ],
+      "distinctionFa": "مدل ۱۰ گرمی جعبهٔ آبی روشن؛ جدا از ۵ گرم و از قطره‌های اشک مصنوعی.",
+      "reviewHoldFa": "سن، مقدار مصرف و دمای نگهداری هنوز تأیید نشده‌اند. مهلت بالا فقط برای همین بسته ثبت شده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:ribosan-kids-avival-120ml",
+      "sourceUrl": "https://ebneyamin.ir/Store/ribozan-kids-syrup-120-ml/",
+      "labelScopeFa": "نام ریبوزان Kids، شربت و حجم ۱۲۰ میلی‌لیتر روی نمای جعبهٔ آبی خواناست؛ جدول پشت جعبه در این عکس نیست.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "عنوان Kids روی جعبه حداقل سن یا دوز مشخصی را تأیید نمی‌کند."
+      ],
+      "distinctionFa": "مدل آبی Kids؛ مدل سبز Adult محصول جداگانه است و جایگزین این بسته نیست.",
+      "reviewHoldFa": "ترکیبات، سن، دستور مصرف، شرایط نگهداری و مهلت پس از بازکردن تا تطبیق بروشور همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:zynacort-15mg5ml-120ml",
+      "sourceUrl": "https://www.darooha.com/brands/zynacort",
+      "labelScopeFa": "اطلاعات از روی نمای جعبه: زایناکورت، محلول خوراکی، ۱۲۰ میلی‌لیتر. متن عمومی سایت مرجع برای شکل چشمی به این بسته منتقل نشده است.",
+      "compositionBasisFa": "مقدار در ۵ میلی‌لیتر محلول؛ نه دستور مصرف.",
+      "compositionFa": [
+        "پردنیزولون (به‌صورت پردنیزولون سدیم فسفات): ۱۵ میلی‌گرم در ۵ میلی‌لیتر."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "فرآورده خوراکی است؛ قطرهٔ چشمی نیست.",
+        "غلظت روی جعبه، دوز کودک نیست."
+      ],
+      "distinctionFa": "با پردنیزولون چشمی و محلول‌های خوراکی با غلظت دیگر یکی نیست.",
+      "reviewHoldFa": "دوز، سن، نگهداری و مهلت پس از بازکردن بدون بروشور همین بسته ثبت نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:zymucil-zisttakhmir-100mg-10",
+      "sourceUrl": "https://pillix.ir/medicine/med-403b",
+      "labelScopeFa": "اطلاعات هویت و قدرت از روی نمای جعبهٔ همین محصول.",
+      "compositionBasisFa": "مقدار ماده در هر ساشه؛ نه دوز کودک.",
+      "compositionFa": [
+        "استیل‌سیستئین ۱۰۰ میلی‌گرم در هر ساشه."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "قدرت درج‌شده روی بسته دستور مصرف کودک نیست."
+      ],
+      "distinctionFa": "جدا از زیموسیل ۲۰۰ میلی‌گرم.",
+      "reviewHoldFa": "دوز، سن، حجم آب و شرایط نگهداری از روی بروشور همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:zymucil-zisttakhmir-200mg-10",
+      "sourceUrl": "https://pillix.ir/medicine/med-5x2h",
+      "labelScopeFa": "اطلاعات هویت و قدرت از روی نمای جعبهٔ همین محصول.",
+      "compositionBasisFa": "مقدار ماده در هر ساشه؛ نه دوز کودک.",
+      "compositionFa": [
+        "استیل‌سیستئین ۲۰۰ میلی‌گرم در هر ساشه."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "قدرت درج‌شده روی بسته دستور مصرف کودک نیست."
+      ],
+      "distinctionFa": "این عکس جعبهٔ ۱۰ ساشه‌ای است؛ صفحهٔ مرجع بستهٔ ۲۰تایی را فهرست کرده، نه همین تعداد.",
+      "reviewHoldFa": "دوز، سن، حجم آب و شرایط نگهداری از روی بروشور همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:actoverco-acetylcysteine-600mg-10",
+      "sourceUrl": "https://pillix.ir/medicine/med-lv8j",
+      "labelScopeFa": "اطلاعات هویت و قدرت از روی نمای جعبهٔ همین محصول.",
+      "compositionBasisFa": "مقدار ماده در هر ساشه؛ نه دوز کودک.",
+      "compositionFa": [
+        "استیل‌سیستئین ۶۰۰ میلی‌گرم در هر ساشه."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "قدرت درج‌شده روی بسته دستور مصرف کودک نیست."
+      ],
+      "distinctionFa": "مدل ساده است، نه ۶۰۰ همراه ویتامین C.",
+      "reviewHoldFa": "دوز، سن، حجم آب و شرایط نگهداری از روی بروشور همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:actoverco-acetylcysteine-600mg-vitc-75mg-10",
+      "sourceUrl": "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D8%B3%DB%8C%D8%B3%D8%AA%D8%A6%DB%8C%D9%86-600-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AB-75-%D8%A7%DA%A9%D8%AA%D9%88%D9%88%D8%B1%DA%A9/",
+      "labelScopeFa": "نمای کناری مدل ۶۰۰/۷۵ و منبع تطبیق همان فرمول؛ عکس کامل جلوی جعبه در دسترس نبود.",
+      "compositionBasisFa": "مقدار ماده در هر ساشه؛ نه دوز کودک.",
+      "compositionFa": [
+        "استیل‌سیستئین ۶۰۰ میلی‌گرم در هر ساشه.",
+        "ویتامین C، ۷۵ میلی‌گرم در هر ساشه."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "قدرت درج‌شده روی بسته دستور مصرف کودک نیست."
+      ],
+      "distinctionFa": "جدا از اکتوورکو ۶۰۰ ساده؛ عکس فقط نمای کناری جعبه است.",
+      "reviewHoldFa": "دوز، سن، حجم آب و شرایط نگهداری از روی بروشور همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:ipranasal-21mcg-25ml",
+      "sourceUrl": "https://pillix.ir/medicine/med-y7c4",
+      "labelScopeFa": "اطلاعات هویت، قدرت و حجم از روی عکس همین جعبه و بطری.",
+      "compositionBasisFa": "مقدار ماده در هر پاف؛ نه دوز کودک.",
+      "compositionFa": [
+        "ایپراتروپیوم بروماید ۲۱ میکروگرم در هر پاف."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "قدرت درج‌شده روی بسته دستور مصرف کودک نیست."
+      ],
+      "distinctionFa": "این بسته ۲۵ میلی‌لیتر است. مدل ۴۲ میکروگرم در هر پاف بستهٔ جداگانه است.",
+      "reviewHoldFa": "دوز، سن، نگهداری و مهلت پس از بازکردن بدون بروشور همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:ipranasal-42mcg-15ml",
+      "sourceUrl": "https://pillix.ir/medicine/med-oad7",
+      "labelScopeFa": "اطلاعات هویت، قدرت و حجم از روی عکس همین جعبه و بطری.",
+      "compositionBasisFa": "مقدار ماده در هر پاف؛ نه دوز کودک.",
+      "compositionFa": [
+        "ایپراتروپیوم بروماید ۴۲ میکروگرم در هر پاف."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "قدرت درج‌شده روی بسته دستور مصرف کودک نیست."
+      ],
+      "distinctionFa": "این بسته ۱۵ میلی‌لیتر است. مدل ۲۱ میکروگرم در هر پاف بستهٔ جداگانه است.",
+      "reviewHoldFa": "دوز، سن، نگهداری و مهلت پس از بازکردن بدون بروشور همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:phitokid-baby-shampoo-200ml",
+      "sourceUrl": "https://mosbatesabz.com/product/phitokid-shampoo-for-babies/",
+      "labelScopeFa": "نام، شکل و حجم روی نمای جلوی همین جعبه خواناست.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": null,
+      "reviewHoldFa": "ترکیبات کامل، حداقل سن، نگهداری و مهلت پس از بازکردن بدون پشت جعبهٔ همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:phitokid-creamy-cleanser-200ml",
+      "sourceUrl": "https://mosbatesabz.com/product/phitokid-baby-skin-creamy-cleanser/",
+      "labelScopeFa": "نام، حجم، «Rinse Off» و عدد pH ۵٫۵ روی نمای جلوی همین جعبه خواناست.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": "روی جعبه «آبکشی شود» درج شده است.",
+      "visibleWarningsFa": [],
+      "distinctionFa": "این شویندهٔ پوست است، نه شامپوی موی فیتوکید.",
+      "reviewHoldFa": "ترکیبات کامل، حداقل سن، نگهداری و مهلت پس از بازکردن بدون پشت جعبهٔ همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:phitokid-baby-nappy-cream-50ml",
+      "sourceUrl": "https://mosbatesabz.com/product/phitokid-baby-nappy-cream/",
+      "labelScopeFa": "نام، شکل و حجم روی نمای جلوی همین جعبه خواناست.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": null,
+      "reviewHoldFa": "ترکیبات کامل، حداقل سن، نگهداری و مهلت پس از بازکردن بدون پشت جعبهٔ همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:seagull-bite-pro-repellent-100ml",
+      "sourceUrl": "https://seagullskincare.com/wp-content/uploads/2025/04/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%20%D8%B3%DB%8C%20%DA%AF%D9%84.pdf#page=34",
+      "labelScopeFa": "نام، نوع محصول و حجم از نمای جلوی همین بسته خوانده شده‌اند.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "این بسته اسپری دافع حشرات است، نه لوسیون پس از گزش.",
+      "reviewHoldFa": "ترکیبات کامل، سن، دستور مصرف، نگهداری و مدت اثر یا مهلت پس از بازکردن برای همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:seagull-after-bite-30ml",
+      "sourceUrl": "https://ebneyamin.ir/Store/seagull-after-bite-lotion/",
+      "labelScopeFa": "نام، نوع محصول و حجم از نمای جلوی همین بسته خوانده شده‌اند.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "حجم از جعبهٔ ۳۰ میلی‌لیتری خوانده شده؛ این مدل دافع حشرات نیست.",
+      "reviewHoldFa": "ترکیبات کامل، سن، دستور مصرف، نگهداری و مدت اثر یا مهلت پس از بازکردن برای همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:smarty-max-appetite-150ml",
+      "sourceUrl": "https://smartymax.com/product/appetite-syrup/",
+      "labelScopeFa": "نام، نوع محصول و حجم از نمای جلوی همین بسته خوانده شده‌اند.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "مدل اپتایت از آرژینین‌ـ‌لیزین و اتنشن‌ـ‌فوکوس جداست.",
+      "reviewHoldFa": "ترکیبات کامل، سن، دستور مصرف، نگهداری و مدت اثر یا مهلت پس از بازکردن برای همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:sandrous-vitamin-d3-pineapple-200ml",
+      "sourceUrl": "https://mosbatesabz.com/product/sandrous-vitamin-d3-syrup/",
+      "labelScopeFa": "نام و طعم روی نمای جلوی جعبه خواناست. حجم بر اساس مرجع بازار با نمای همین جعبه ثبت شده، نه از این عکس.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "ویتامین D3؛ مقدار عددی روی عکس جعبه خوانا نیست."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "جدا از مولتی‌ویتامین و زینک سندروس و از قطره‌های ویتامین D3.",
+      "reviewHoldFa": "غلظت، دوز، سن و نگهداری بدون جدول خوانای همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     }
   ]
 }

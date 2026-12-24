@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "bb328189c307127c2131fd874b8b975940a7dad5",
+  "sourceScope": "Exact marketed product; manufacturer label claims are not clinical approval. This file is not imported by runtime.",
+  "records": [
+    {
+      "key": "family:nystatin-kimazi",
+      "sources": [
+        "https://kimiakalarazi.com/nistatin/"
+      ],
+      "evidence": {
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "100000 IU/mL",
+        "storage": "سایت سازنده: کمتر از ۳۰ درجه و محافظت از نور و یخ‌زدگی؛ مرحله نگهداری در صفحه صریحاً تفکیک نشده.",
+        "handling": "سازنده تکان دادن بطری پیش از اندازه‌گیری را ذکر کرده است."
+      },
+      "holds": [
+        "حجم نهایی، مقدار آب و مهلت پس از بازسازی تأیید نشدند.",
+        "دستور تماس دهانی برای کودک خردسال از متن عمومی سازنده تعمیم داده نمی‌شود."
+      ],
+      "reviewStatus": "manufacturer_evidence_pending_pharmacist",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-drops-5",
+      "sources": [
+        "https://farabiotic.com/fa_ir/ramnoflor/"
+      ],
+      "evidence": {
+        "pack": "5 mL",
+        "ingredient": "Lacticaseibacillus rhamnosus؛ صفحه فارسی سازنده ۵۰ میلیارد در ۱۰ قطره را ذکر می‌کند، نه در هر میلی‌لیتر.",
+        "storage": "۲ تا ۸ درجه؛ طبق سازنده حداکثر یک هفته بیرون یخچال در دمای زیر ۲۵ درجه.",
+        "handling": "سازنده تکان دادن، دوری از مایع داغ و بستن در پس از استفاده را ذکر می‌کند."
+      },
+      "holds": [
+        "مدت پایداری پس از بازشدن مشخص نشده؛ یک هفته خارج یخچال جایگزین آن نیست.",
+        "گروه سنی درج‌شده در سایت مجوز مصرف مستقل برای نوزاد یا نوزاد نارس محسوب نمی‌شود."
+      ],
+      "reviewStatus": "manufacturer_evidence_pending_pharmacist",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-sachet-10",
+      "sources": [
+        "https://farabiotic.com/fa_ir/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B1%D8%A7%D9%85%D9%86%D9%88%D9%81%D9%84%D9%88%D8%B1/"
+      ],
+      "evidence": {
+        "pack": "۱۰ ساشه",
+        "storage": "صفحه سازنده: ۲ تا ۸ درجه، دور از رطوبت و نور مستقیم.",
+        "handling": "سازنده مصرف بلافاصله پس از مخلوط کردن با غذای خنک را ذکر می‌کند."
+      },
+      "holds": [
+        "اندازه ساشه، CFU و حد دقیق دقیقه از متن مخدوش بدون برچسب همین بسته وارد نشدند.",
+        "شرط سنی و دوز هنوز برای انتشار بازبینی نشده‌اند."
+      ],
+      "reviewStatus": "manufacturer_evidence_pending_pharmacist",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:farabiotic-reuteflor-sachet-10",
+      "sources": [
+        "https://farabiotic.com/fa_ir/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B1%D9%88%D8%AA%D9%81%D9%84%D9%88%D8%B1/",
+        "https://farabiotic.com/en/reuteflor-sachets/",
+        "https://farabiotic.com/wp-content/uploads/2022/08/Reuteflor-Sachet-Leaflet-1400-12.pdf"
+      ],
+      "evidence": {
+        "sourceConflict": "صفحه فارسی بسته ۱۰تایی، ۸۰۰ میلیون L. reuteri در هر ساشه و ۲ تا ۸ درجه را نشان می‌دهد. بخش فارسی PDF بسته ۲۸تایی، ترکیب دو گونه، ۵۰ میلیارد و نگهداری زیر ۲۵ درجه را ذکر می‌کند؛ متن انگلیسی همان PDF با فرمول صفحه فعلی همخوان است."
+      },
+      "holds": [
+        "غلظت، گونه/سویه، شرایط نگهداری و کاربرد به بسته دیگر تعمیم نمی‌یابد.",
+        "پیش از انتشار تطبیق بروشور فارسی و جعبه‌ی دقیق ۱۰عددی لازم است."
+      ],
+      "reviewStatus": "blocked_source_conflict",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    }
+  ]
+}

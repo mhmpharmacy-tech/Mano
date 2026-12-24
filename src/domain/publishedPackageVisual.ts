@@ -1,3 +1,4 @@
+import { correctedPackageVisualFor } from './correctedPackageVisuals.ts';
 import publishedPhotos from '../data/catalog-review/published-product-photos.json';
 
 export type PublishedPackageVisual = {
@@ -69,6 +70,8 @@ const exactPublishedPackageVisualFor = createPublishedPackageVisualLookup(publis
 // This is a visual-only alias, not an IRC match, dose or formulation equivalence.
 // Never generalize this rule to other products or different hashes.
 export function publishedPackageVisualFor(origin: 'base' | 'family', productId: string): PublishedPackageVisual | undefined {
+  const corrected = correctedPackageVisualFor(origin + ':' + productId);
+  if (corrected) return corrected;
   const exact = exactPublishedPackageVisualFor(origin, productId);
   if (exact) return exact;
   // Exact V122 references already authorized in the published variant registry.

@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "scope": "visual_comparison_only",
+  "source": "Owner supplied Ziline promotional collage B91BE27E-025E-4867-8119-8BC92E79B629.webp",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "limitations": "Promotional composite; lettering, package sizes and variants may be inaccurate. No image crops promoted as product photographs.",
+  "batches": [
+    {
+      "batch": 1,
+      "items": [
+        {
+          "observed": "Fulica Baby Shampoo",
+          "nameFa": "شامپو بچه فولیکا",
+          "candidateKey": null,
+          "match": "unmatched",
+          "sourcePage": "https://mosbatesabz.com/product/fulica-baby-shampoo-200-ml/",
+          "reconciliation": {
+            "status": "external_source_only",
+            "sources": [
+              "https://mosbatesabz.com/product/fulica-baby-shampoo-200-ml/"
+            ],
+            "note": "محصول ۲۰۰ میلی‌لیتر در منبع عرضه شده؛ کلید دقیق مانو احراز نشد."
+          }
+        },
+        {
+          "observed": "Matilda Baby Gentle Shampoo",
+          "nameFa": "شامپو ملایم ماتیلدا",
+          "candidateKey": "hyg_matilda_gentle_shampoo",
+          "match": "name_candidate",
+          "sourcePage": null,
+          "reconciliation": {
+            "status": "catalog_name_candidate",
+            "keys": [
+              "family:matilda-gentle-shampoo"
+            ],
+            "sources": [
+              "https://darooshafa.com/product/شامپو-ملایم-کودک-ماتیلدا-200-میل/"
+            ],
+            "note": "نام و نوع هم‌خوان؛ تصویر در فهرست انتشار موجود است. حجم تصویر زایلین خوانا نیست."
+          }
+        },
+        {
+          "observed": "Nini Love Kidsy Daily Care Shampoo",
+          "nameFa": "شامپو روزانه کیدزی نی‌نی‌لاو",
+          "candidateKey": "pack:shelf-nini-love-kidsy-cream-rich-body-wash-300",
+          "match": "different_form_hold",
+          "sourcePage": null,
+          "reconciliation": {
+            "status": "different_form_hold",
+            "keys": [
+              "pack:shelf-nini-love-kidsy-cream-rich-body-wash-300"
+            ],
+            "note": "رکورد شامپو بدن کرمی است؛ شامپو روزانه سر تأیید نشده."
+          }
+        },
+        {
+          "observed": "Laminin Soft Shampoo for Babies",
+          "nameFa": "شامپو ملایم لامینین",
+          "candidateKey": "pack:laminin-baby-cleanser-200",
+          "match": "different_form_hold",
+          "sourcePage": "https://asamdaroo.com/product/laminin-soft-shampoo-for-baby-200-ml/",
+          "reconciliation": {
+            "status": "external_source_only",
+            "keys": [
+              "pack:laminin-baby-cleanser-200"
+            ],
+            "sources": [
+              "https://ebneyamin.ir/Store/laminin-soft-shampoo-for-baby-200-ml/"
+            ],
+            "note": "پاک‌کننده ژل کرمی مانو را با شامپو یکی نکنید."
+          }
+        },
+        {
+          "observed": "Baby Skin Foam Shampoo for Newborns",
+          "nameFa": "شامپو فوم نوزاد بیبی اسکین",
+          "candidateKey": null,
+          "match": "unmatched",
+          "sourcePage": "https://asamdaroo.com/product/cradle-cap-foam-shampoo-for-newborns/",
+          "reconciliation": {
+            "status": "external_source_only",
+            "sources": [
+              "https://asamdaroo.com/product/cradle-cap-foam-shampoo-for-newborns/"
+            ],
+            "note": "فوم ضدشوره ۲۰۰ میلی‌لیتر؛ کلید دقیق مانو احراز نشد."
+          }
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "items": [
+        {
+          "observed": "Noprit Baby Shampoo",
+          "nameFa": "شامپو کودک نوپریت",
+          "candidateKey": null,
+          "match": "unmatched",
+          "sourcePage": "https://shafacenter.com/product/noprit-baby-shampoo-200ml/",
+          "reconciliation": {
+            "status": "external_source_only",
+            "sources": [
+              "https://shafacenter.com/product/noprit-baby-shampoo-200ml/"
+            ],
+            "note": "شامپو بچه ۲۰۰ میلی‌لیتر؛ کلید دقیق مانو احراز نشد."
+          }
+        },
+        {
+          "observed": "Irox Baby Moisturizer",
+          "nameFa": "کرم مرطوب‌کننده کودک ایروکس",
+          "candidateKey": "pack:irox-baby-moisturizer-50",
+          "match": "name_candidate",
+          "sourcePage": null,
+          "reconciliation": {
+            "status": "catalog_name_candidate",
+            "keys": [
+              "pack:irox-baby-moisturizer-50"
+            ],
+            "sources": [
+              "https://iroxcare.com/product/کرم-مرطوب-کننده-ی-بچه/"
+            ],
+            "note": "رکورد موجود در پذیرش مانو؛ حجم تصویر تبلیغاتی تأیید نشده."
+          }
+        },
+        {
+          "observed": "Baby First Kids Shampoo",
+          "nameFa": "شامپو کودک بیبی فرست",
+          "candidateKey": "pack:baby-first-daily-wash-300",
+          "match": "family_candidate",
+          "sourcePage": null,
+          "reconciliation": {
+            "status": "catalog_family_candidate",
+            "keys": [
+              "pack:baby-first-daily-wash-300",
+              "family:seagull-babyfirst-shampoo-250g"
+            ],
+            "sources": [
+              "https://mer30daru.com/product/452503/baby-first-baby-daily-wash-shampoo/"
+            ],
+            "note": "بسته‌های ۳۰۰ و ۲۵۰ گرم مستقل‌اند؛ مدل تصویر تأیید نشده."
+          }
+        },
+        {
+          "observed": "Hydroderm Baby Diaper Rash Cream",
+          "nameFa": "کرم سوختگی پوشک هیدرودرم",
+          "candidateKey": "hyg_hydroderm_diaper",
+          "match": "name_candidate",
+          "sourcePage": null,
+          "reconciliation": {
+            "status": "catalog_name_candidate",
+            "keys": [
+              "family:hydroderm-diaper-75"
+            ],
+            "note": "نام و نوع هم‌خوان؛ تصویر در فهرست انتشار موجود است. حجم بسته زایلین تأیید نشده."
+          }
+        },
+        {
+          "observed": "Babyland Hair & Body Shampoo",
+          "nameFa": "شامپو سر و بدن بیبی‌لند",
+          "candidateKey": null,
+          "match": "variant_unverified",
+          "sourcePage": null,
+          "reconciliation": {
+            "status": "catalog_family_candidate",
+            "keys": [
+              "pack:babyland-aloe-shampoo-200",
+              "pack:babyland-lavender-shampoo-200"
+            ],
+            "sources": [
+              "https://ebneyamin.ir/Store/babyland-foaming-hair-body-400ml/"
+            ],
+            "note": "مدل فومی سر و بدن و مدل‌های عصاره‌دار مستقل‌اند؛ مدل تصویر نامشخص."
+          }
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "items": [
+        {
+          "observed": "Mama Baby Hair & Body Wash",
+          "nameFa": "شوینده سر و بدن ماما بیبی",
+          "candidateKey": null,
+          "match": "unmatched",
+          "sourcePage": null,
+          "reconciliation": {
+            "status": "external_source_only",
+            "sources": [
+              "https://asamdaroo.com/product/mama-baby-hair-and-body-soft-wash-200-ml/"
+            ],
+            "note": "شوینده سر و بدن ۲۰۰ میلی‌لیتر؛ کلید دقیق مانو احراز نشد."
+          }
+        },
+        {
+          "observed": "Kids Sunscreen SPF 50+",
+          "nameFa": "ضدآفتاب کودک با برند ناخوانا",
+          "candidateKey": null,
+          "match": "identity_uncertain",
+          "sourcePage": null,
+          "reconciliation": {
+            "status": "identity_uncertain",
+            "note": "برند و مدل ضدآفتاب در کلاژ خوانا نیست؛ رکورد جدید ساخته نشد."
+          }
+        },
+        {
+          "observed": "Wee Care Orthodontic Silicone Nipple 0–6",
+          "nameFa": "سرشیشه ارتودنسی وی‌کر",
+          "candidateKey": null,
+          "match": "variant_unverified",
+          "sourcePage": null,
+          "reconciliation": {
+            "status": "identity_uncertain",
+            "note": "سرشیشه ارتودنسی وی‌کر؛ مدل دقیق و بسته ۰–۶ ماه نیازمند تطبیق است. پستانک جایگزین سرشیشه نیست."
+          }
+        },
+        {
+          "observed": "Evikids Baby Shampoo",
+          "nameFa": "شامپو کودک اویکیدز اویدرم",
+          "candidateKey": "pack:eviderm-evikids-head-body-200",
+          "match": "family_candidate",
+          "sourcePage": null,
+          "reconciliation": {
+            "status": "catalog_family_candidate",
+            "keys": [
+              "pack:eviderm-evikids-head-body-200"
+            ],
+            "sources": [
+              "https://mosbatesabz.com/product/eviderm-evikids-head-and-body-baby-shampoo/"
+            ],
+            "note": "رکورد سر و بدن موجود است؛ مدل دقیق شامپو در تصویر تأیید نشده."
+          }
+        }
+      ]
+    }
+  ],
+  "reconciliationScope": "Catalog and source review only; no collage crops or new package approvals. Candidate keys are not exact visual matches."
+}

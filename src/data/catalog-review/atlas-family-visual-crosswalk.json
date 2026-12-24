@@ -16,17 +16,6 @@
       ]
     },
     {
-      "targetKey": "family:acetaminophen-emad",
-      "sourceKey": "family:tylofen-exir",
-      "sourcePath": "/assets/images/published-products/d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd.webp",
-      "sourceSha256": "d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd",
-      "identity": [
-        "استامینوفن",
-        "سوسپانسیون خوراکی",
-        "120 mg/5ml"
-      ]
-    },
-    {
       "targetKey": "family:acetaminophen-kharazmi-susp",
       "sourceKey": "family:tylofen-exir",
       "sourcePath": "/assets/images/published-products/d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd.webp",
@@ -314,17 +303,6 @@
     },
     {
       "targetKey": "family:nystat-jaber",
-      "sourceKey": "family:nystatin-kimazi",
-      "sourcePath": "/assets/images/published-products/1c5e649088f3410cde1f296eac3ebd9b04c15dae8a6887b32f5831418dc41315.webp",
-      "sourceSha256": "1c5e649088f3410cde1f296eac3ebd9b04c15dae8a6887b32f5831418dc41315",
-      "identity": [
-        "نیستاتین",
-        "پودر تهیه سوسپانسیون خوراکی",
-        "100000 iu/ml"
-      ]
-    },
-    {
-      "targetKey": "family:nystatin-emad",
       "sourceKey": "family:nystatin-kimazi",
       "sourcePath": "/assets/images/published-products/1c5e649088f3410cde1f296eac3ebd9b04c15dae8a6887b32f5831418dc41315.webp",
       "sourceSha256": "1c5e649088f3410cde1f296eac3ebd9b04c15dae8a6887b32f5831418dc41315",
@@ -662,17 +640,6 @@
         "استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین",
         "شربت خوراکی",
         "160 mg + 1 mg + 5 mg + 2.5 mg/5 ml"
-      ]
-    },
-    {
-      "targetKey": "family:actolukast-4-gran",
-      "sourceKey": "family:loterix-kimazi-4-gran",
-      "sourcePath": "/assets/images/published-products/a148ffe858f9cb6d39b181ebf749e5236a28ea8ca240c1b0b12b0645a2da4f03.jpg",
-      "sourceSha256": "a148ffe858f9cb6d39b181ebf749e5236a28ea8ca240c1b0b12b0645a2da4f03",
-      "identity": [
-        "مونته لوکاست (به صورت سدیم)",
-        "گرانول خوراکی",
-        "4 mg"
       ]
     },
     {

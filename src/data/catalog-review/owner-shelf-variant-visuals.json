@@ -3,13 +3,18 @@
   "items": [
     {
       "variantId": "hyg_hydroderm_wash",
-      "path": "/assets/images/shelf-reference-reconstructions/7a498d7be954e2e913fc5147a4548e6d3b9a9704515d55df256a5b42f6552d8c.webp",
-      "sha256": "7a498d7be954e2e913fc5147a4548e6d3b9a9704515d55df256a5b42f6552d8c",
-      "visualKind": "reference_reconstruction",
+      "path": "/assets/images/products/hydroderm-baby-2-in-1.webp",
+      "sha256": "55bd5ccb894eb521a73cbfb32d0afd93504209fe96c8dc2726de99c6fcac4aa0",
+      "visualKind": "photographic_reference",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
-      "originalPath": "docs/review/source-originals/20261221-kid-shelf/IMG_6531.webp",
-      "originalSha256": "8fe5309706d1762084c3b12f9598587d143e762285b9c1341beabd876c8abebb"
+      "originalPath": "docs/review/source-originals/20261222-hydroderm-baby/original.webp",
+      "originalSha256": "8aacab99ceeccf9e7a6e5e84aff3536c47f2bea2753907756e780ffd984840da",
+      "sourcePage": "https://mosbatesabz.com/product/hydroderm-baby-2-in-1-hair-and-body-shampoo/",
+      "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2022/06/Hydroderm-Baby-2-in-1-Hair-And-Body-Shampoo.jpg.webp",
+      "retrievedOn": "2026-12-22",
+      "imageOrigin": "retailer_published_source",
+      "independentThirdPartyRightsVerified": false
     }
   ]
 }

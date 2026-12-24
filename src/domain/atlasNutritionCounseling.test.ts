@@ -133,3 +133,28 @@ test('24 probiotic records preserve strain-specific education and safety boundar
  assert.match(get('family:farabiotic-reuteflor-sachet-10').faqs[0].answer,/شواهد کافی/);
  assert.match(get('family:zist-wellgut-multi-kids-30').faqs[0].answer,/مجموع دریافت/);
 });
+
+test('Reuteflor sachet FAQ distinguishes pack storage and Arta Baby does not assert a default strain',()=>{
+  const reuteflor=buildAtlasNutritionCounseling('family:farabiotic-reuteflor-sachet-10');
+  assert.ok(reuteflor);
+  assert.match(reuteflor.source.url,/farabiotic\.com/);
+  assert.match(reuteflor.faqs[0].answer,/۸۰۰ میلیون CFU/);
+  const storage=reuteflor.faqs.find(x=>x.question.includes('نگهداری'));
+  assert.ok(storage);
+  assert.match(storage.answer,/۱۰ عددی.*۲۸ عددی.*تعمیم ندهید/);
+  const arta=buildAtlasNutritionCounseling('family:arta-baby-synbiotic-30');
+  assert.ok(arta);
+  assert.doesNotMatch(arta.faqs.map(x=>x.answer).join(' '),/BB-12/);
+ });
+
+test('omega-3 and Osteo Quinone counseling preserves exact label table bases',()=>{
+ const eu=buildAtlasNutritionCounseling('base:eurhovital-omega3-plus');
+ const san=buildAtlasNutritionCounseling('base:sanostol-omega3');
+ const osteo=buildAtlasNutritionCounseling('base:osteo-quinone-syrup');
+ assert.ok(eu && san && osteo);
+ assert.match(eu.faqs[0].answer,/۱۲۰۰.*۵ میلی‌لیتر.*نه وزن کل روغن/);
+ assert.match(eu.faqs[0].answer,/پلاس زینک کیدز یا مکس تعمیم ندارد/);
+ assert.deepEqual(san.ingredients,['روغن ماهی','مجموع اسیدهای چرب امگا ۳']);
+ assert.match(san.faqs[0].answer,/فهرست کامل ویتامین‌ها.*همان بطری/);
+ assert.match(osteo.faqs[0].answer,/هر ۵ میلی‌لیتر.*نه هر قرص یا دستور مصرف/);
+});

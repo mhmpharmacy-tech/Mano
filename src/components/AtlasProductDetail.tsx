@@ -1,3 +1,4 @@
+import { atlasPackageRevisionsFor } from '../domain/atlasPackageRevisions.ts';
 import ownerSidePanel from '../data/catalog-review/folimax-owner-side-panel.json';
 import fefolLabel from '../data/catalog-review/fefol-kids-immunity-label-reference.json';
 import ownerDecisions from '../data/catalog-review/owner-product-reference-decisions-20261221.json';
@@ -7,6 +8,7 @@ import proFlorReconstruction from '../data/catalog-review/proflor-public-reconst
 import { atlasPediatricSafetyNote } from '../domain/atlasPediatricSafetyNotes.ts';
 import { AtlasDisclosure } from './AtlasDisclosure.tsx';
 import { AtlasIntakePackageFacts } from './AtlasIntakePackageFacts.tsx';
+import { AtlasReferenceProfileSections } from './AtlasReferenceProfileSections.tsx';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
 import { buildAtlasBabyCareCounseling } from '../domain/atlasBabyCareCounseling.ts';
 import { buildAtlasDermatologyCounseling } from '../domain/atlasDermatologyCounseling.ts';
@@ -18,6 +20,8 @@ import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useMano } from '../state/ManoStore.tsx';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, findActiveAtlasProduct } from '../domain/publicAtlasProduct.ts';
 import { atlasResidualReference } from '../domain/atlasResidualReference.ts';
+import manufacturerReferences from '../data/catalog-review/atlas-manufacturer-reference-review.json';
+import { atlasReportedFacts } from '../domain/atlasReportedFacts.ts';
 import { ATLAS_IDENTITY_FIELDS } from '../domain/atlasComparison.ts';
 
 function DifferentPackageDisclosure({children,adultPack=false}:{children:ReactNode;adultPack?:boolean}) {
@@ -33,6 +37,9 @@ function DifferentPackageDisclosure({children,adultPack=false}:{children:ReactNo
 export function AtlasProductDetail({productKey}:{productKey:string}) {
   const {navigate}=useMano();
   const product=findActiveAtlasProduct(productKey);
+  const manufacturerReference=manufacturerReferences.entries.find(row=>row.productKey===productKey);
+  const compositionEvidence=iranCompositionEvidence.entries.find(row=>row.productKey===productKey);
+  const facts=atlasReportedFacts(product?.reportedIdentity,compositionEvidence,product);
   const pediatricNote=atlasPediatricSafetyNote(productKey);
   const packageReference=atlasOwnerPackageEntry(productKey);
   const photo=atlasProductPhotoState(productKey);
@@ -60,15 +67,26 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         <dl className="grid min-w-0 grid-cols-1 gap-2 min-[360px]:grid-cols-2" aria-label="مشخصات برای تطبیق با بسته">
           <div className="min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5">
             <dt className="text-xs text-[var(--mano-muted)]">غلظت ثبت‌شده</dt>
-            <dd data-testid="atlas-detail-key-strength" dir="auto" className="break-words font-extrabold leading-7 tabular-nums text-[var(--mano-primary)]">{product.reportedIdentity?.strength || 'ثبت نشده'}</dd>
+            <dd data-testid="atlas-detail-key-strength" dir="auto" className="break-words font-extrabold leading-7 tabular-nums text-[var(--mano-primary)]">{facts.strength || 'نیازمند بررسی بسته'}</dd>
           </div>
           <div className="min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5">
             <dt className="text-xs text-[var(--mano-muted)]">شکل فرآورده</dt>
-            <dd dir="auto" className="break-words font-bold leading-7">{product.reportedIdentity?.form || 'ثبت نشده'}</dd>
+            <dd dir="auto" className="break-words font-bold leading-7">{facts.form || 'ثبت نشده'}</dd>
           </div>
         </dl>
         <p className="text-xs leading-6 text-[var(--mano-ink)]">از روی بستهٔ خودتان تطبیق دهید؛ این اطلاعات تأیید برچسب یا توصیهٔ مصرف نیست.</p>
       </header>
+      {manufacturerReference&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="atlas-manufacturer-reference">
+        <summary className="min-h-[44px] cursor-pointer py-2 font-bold">اطلاعات مرجع خارجی سازنده</summary>
+        <div className="space-y-2">
+          <p className="text-sm font-semibold">{manufacturerReference.name} · {manufacturerReference.market}</p>
+          <p className="text-sm">شکل مرجع {manufacturerReference.form}{manufacturerReference.pack ? ` · بسته مرجع ${manufacturerReference.pack}` : ''}</p>
+          <p className="text-xs text-[var(--mano-muted)]">{manufacturerReference.basis}</p>
+          <ul className="list-disc space-y-1 pr-5 text-sm">{manufacturerReference.facts.map(fact=><li key={fact} dir="auto">{fact}</li>)}</ul>
+          <p className="rounded-lg bg-[var(--mano-surface-soft)] p-2 text-sm leading-7">{manufacturerReference.note}</p>
+          <a href={manufacturerReference.source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-sm underline">صفحه رسمی سازنده</a>
+        </div>
+      </details>}
       {pediatricNote&&<section aria-label="ملاحظات سن و پروانه" className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
         <h2 className="font-bold">ملاحظات سنی کودکان و پروانه</h2>
         <p className="text-sm leading-7">{pediatricNote.age}</p>
@@ -83,7 +101,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         </figure>
       </details>}
       {iranCompositionEvidence.entries.filter(row=>row.productKey===productKey).map(row=>
-        <details key={row.productKey} className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" data-testid="iran-composition-evidence">
+        <details id="atlas-composition-sources" key={row.productKey} className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" data-testid="iran-composition-evidence">
           <summary className="min-h-[44px] cursor-pointer py-1 font-bold">ترکیبات گزارش‌شده بسته ایرانی</summary>
           {(row.reportedStrength || row.pack) && (
             <dl className="grid gap-2 sm:grid-cols-2">
@@ -124,6 +142,13 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       {entry.visual.imageOrigin==='manufacturer_pack_render'&&<p className="text-sm font-bold">طرح دیجیتال بسته سازنده؛ متن برچسب قابل استناد نیست.</p>}
       {(entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork')&&<p className="text-sm font-bold">بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.</p>}
       {failed?<p role="status" className="mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center rounded-xl border border-[var(--mano-border)] p-3 text-center">تصویر در دسترس نیست</p>:<a href={entry.visual.path} target="_blank" rel="noopener noreferrer" aria-label="بزرگ‌نمایی تصویر بسته در پنجره جدید" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={normalizedPackshotPath(entry.visual.path)} decoding="async" alt={productKey==='pack:fteco-pediatric-spacer'?'نمای دمیار اطفال و ماسک':('مرجع ظاهری '+(entry.visual.sourceName??entry.visual.name))} className="block h-full w-full object-contain" onError={event=>{if(!recoverPackshotImage(event.currentTarget,entry.visual.path,entry.visual.sha256))setFailed(true);}}/></a>}
+      {atlasPackageRevisionsFor(productKey).map(revision=><details key={revision.sha256} className="rounded-xl border border-[var(--mano-border)] p-3">
+        <summary className="cursor-pointer font-bold">نمای دیگر بسته‌بندی</summary>
+        <figure className="space-y-2 pt-3">
+          <img src={revision.path} alt={revision.caption} width={1600} height={1600} loading="lazy" decoding="async" className="mx-auto aspect-square w-full max-w-[360px] rounded-xl bg-white object-contain"/>
+          <figcaption className="text-sm leading-7">{revision.caption} · فقط برای شناسایی ظاهری؛ متن برچسب تأیید نشده است.</figcaption>
+        </figure>
+      </details>)}
       {(entry.representative||entry.visual.sourceName)&&<p className="text-xs">بسته مرجع: {entry.visual.sourceName??entry.visual.name}</p>}
       {entry.visual.limitation&&<p className="text-xs leading-6">{entry.visual.limitation}</p>}
       {productKey===proFlorReconstruction.productKey&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="proflor-reconstruction">
@@ -153,11 +178,17 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       <section id="atlas-identity" tabIndex={-1} className="min-w-0 space-y-3 scroll-mt-20" aria-label="اطلاعات تکمیلی محصول">
       <div className="rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3">
         <h2 className="text-xs font-bold text-[var(--mano-muted)]">ماده مؤثره یا ترکیب ثبت‌شده</h2>
-        <p dir="auto" className="break-words text-sm font-bold leading-7">{product.reportedIdentity?.active || 'اطلاعات کافی نیست'}</p>
+        {facts.active ? <p dir="auto" className="break-words text-sm font-bold leading-7">{facts.active}</p> :
+          facts.ingredients.length ? <>
+            <p className="text-xs text-[var(--mano-muted)]">ترکیبات گزارش‌شده در منابع؛ برچسب و دوز تأیید نشده‌اند.</p>
+            <ul className="list-disc space-y-1 pr-5 text-sm leading-7">{facts.ingredients.map((ingredient,index)=><li key={index} dir="auto">{ingredient}</li>)}</ul>
+            {facts.ingredientOrigin==='composition' ? <a className="inline-flex min-h-[44px] items-center text-sm underline" href="#atlas-composition-sources" onClick={event=>{event.preventDefault(); const details=document.getElementById('atlas-composition-sources') as HTMLDetailsElement|null; if(details){details.open=true;details.scrollIntoView({block:'nearest'});}}}>مشاهده توضیح و منابع ترکیبات</a> :
+            facts.sources.length>0 && <div className="flex flex-wrap gap-3">{facts.sources.map((url,index)=><a key={url} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-sm underline">منبع کاتالوگ {index+1}</a>)}</div>}
+          </> : <p className="text-sm">اطلاعات کافی نیست</p>}
       </div>
       <AtlasDisclosure title="مشخصات تکمیلی فرآورده" tone="identity">
       <h2 id="atlas-detail-identity-heading" className="font-bold leading-7">مشخصات ثبت‌شده در کاتالوگ (تأیید برچسب نیست)</h2>
-      <dl className="grid min-w-0 gap-2 sm:grid-cols-2">{ATLAS_IDENTITY_FIELDS.filter(({key})=>key!=='strength'&&key!=='form'&&key!=='active').map(({key,label})=><div key={key} className="min-w-0 rounded-xl border border-[var(--mano-border)] p-3"><dt className="text-xs text-[var(--mano-muted)]">{label}</dt><dd className="text-sm font-medium break-words" dir="auto">{product.reportedIdentity?.[key]||'اطلاعات کافی نیست'}</dd></div>)}</dl>
+      <dl className="grid min-w-0 gap-2 sm:grid-cols-2">{ATLAS_IDENTITY_FIELDS.filter(({key})=>key!=='strength'&&key!=='form'&&key!=='active').map(({key,label})=><div key={key} className="min-w-0 rounded-xl border border-[var(--mano-border)] p-3"><dt className="text-xs text-[var(--mano-muted)]">{label}</dt><dd className="text-sm font-medium break-words" dir="auto">{product.reportedIdentity?.[key] || (key==='pack'?facts.pack:key==='manufacturer'?facts.company:null) || 'اطلاعات کافی نیست'}</dd></div>)}</dl>
       </AtlasDisclosure>
       <p className="text-xs leading-6">این صفحه توصیه مصرف، تأیید موجودی یا مجوز جایگزینی نیست. نام و غلظت بسته واقعی را با داروساز بررسی کنید.</p>
       </section>
@@ -173,6 +204,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         <a className="inline-flex min-h-[44px] items-center underline" href={fefolLabel.sourcePage} target="_blank" rel="noopener noreferrer">صفحه سازنده</a>
       </section>}
       {packageReference&&<AtlasIntakePackageFacts productKey={productKey} />}
+      <AtlasReferenceProfileSections productKey={productKey} />
       {packageReference&&<section data-testid="atlas-package-identification-source" className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">منبع و حدود این صفحه</h2>
         <p className="text-sm leading-7">{packageReference.market==='foreign'?'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است. ':''}این صفحه فقط برای شناسایی بسته است. سن مصرف، دوز، کاربرد درمانی و جایگزینی بررسی نشده‌اند.</p>

@@ -25,7 +25,7 @@ class IranianStandardDosingMatchTest {
     val array=loadClinicalJson("unified-product-review.json").getJSONArray("items")
     val registry=loadClinicalJson("catalog-storage-brand-review.json")
     val rows=(0 until array.length()).map(array::getJSONObject)
-    assertEquals(550,rows.size)
+    assertEquals(548,rows.size)
     for(p in rows)assertNull(p.getString("key"),iranianStandardDosingMatch(p,registry,rows))
     val original=rows.single{it.getString("key")=="family:tylofen-exir"}
     val forged=JSONObject(original.toString()).put("clinicalApproved",true).put("labelVerified",true)

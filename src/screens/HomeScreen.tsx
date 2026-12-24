@@ -59,8 +59,8 @@ const SUPPLEMENT_HIGHLIGHT_GUIDE_IDS: Record<string, string> = {
   rec_omega3: 'supp_omega3',
 };
 
-const HOME_ROLE_CARD = 'flex min-h-[72px] w-full min-w-0 items-center gap-[12px] rounded-2xl border px-[16px] py-[12px] text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]';
-const HOME_ROLE_ICON = 'flex size-[40px] shrink-0 items-center justify-center rounded-xl';
+const HOME_ROLE_CARD = 'mano-entry-card flex min-h-[72px] w-full min-w-0 items-center gap-[12px] rounded-2xl border px-[16px] py-[12px] text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]';
+const HOME_ROLE_ICON = 'mano-entry-decoration flex size-[40px] shrink-0 items-center justify-center rounded-xl';
 
 type ToolboxSheetKey = 'core' | 'supplements' | 'more';
 
@@ -156,7 +156,7 @@ export const HomeScreen: React.FC = () => {
               <span id="home-family-title" className="block text-sm font-extrabold leading-[1.4]">{privateCareEnabled ? 'ورود خانواده' : 'فضای خانواده'}</span>
               <span id="home-family-description" className="block text-xs leading-[1.4]">{privateCareEnabled ? 'ورود به حساب مراقبت و پروندهٔ کودک' : 'پروندهٔ محلی کودک روی همین دستگاه'}</span>
             </span>
-            <ArrowLeft aria-hidden="true" className="size-[20px] shrink-0" />
+            <ArrowLeft aria-hidden="true" className="mano-entry-decoration size-[20px] shrink-0" />
           </button>
           <button
             type="button"
@@ -171,7 +171,7 @@ export const HomeScreen: React.FC = () => {
               <span id="home-pharmacist-title" className="block text-sm font-extrabold leading-[1.4]">{privateCareEnabled ? 'ورود داروساز' : 'راهنمای پرتال داروسازان'}</span>
               <span id="home-pharmacist-description" className="block text-xs leading-[1.4] text-[var(--mano-muted)]">{privateCareEnabled ? 'ورود به میز کار مستقل داروخانه' : 'مسیر آشنایی با ابزارهای داروساز'}</span>
             </span>
-            <ArrowLeft aria-hidden="true" className="size-[20px] shrink-0" />
+            <ArrowLeft aria-hidden="true" className="mano-entry-decoration size-[20px] shrink-0" />
           </button>
         </div>
         {!privateCareEnabled && (

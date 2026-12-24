@@ -223,7 +223,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                     setSelectedFlowId(f.id);
                     setCheckedFlags(new Set());
                   }}
-                  className={`flex min-h-[48px] min-w-0 items-start gap-3 rounded-[16px] border p-3.5 text-start transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
+                  className={`flex min-h-[48px] min-w-0 items-start gap-3 rounded-[16px] border p-3.5 text-start transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                     active
                       ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] ring-1 ring-[var(--mano-primary)]'
                       : 'border-transparent bg-[var(--mano-surface-soft)]/55 hover:bg-[var(--mano-primary-soft)]/40'
@@ -246,43 +246,48 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
         </section>
 
         {flow.heroImageKey ? (
-          <DisclosureSection
-            titleFa={`${flow.titleFa} — نکات دیداری و راهنمای تصویری والدین`}
-            badgeFa="تصویر کمکی"
-            tone="default"
-          >
-            <div
-              data-testid={`symptom-visual-guide-${flow.id}`}
-              className="grid grid-cols-1 items-center gap-4 sm:grid-cols-12"
+          <div key={`guide-${flow.id}`} className="mano-screening-outcome-enter">
+            <DisclosureSection
+              titleFa={`${flow.titleFa} — نکات دیداری و راهنمای تصویری والدین`}
+              badgeFa="تصویر کمکی"
+              tone="default"
             >
-              <div className="overflow-hidden rounded-2xl bg-[var(--mano-surface-soft)] sm:col-span-5">
-                <img
-                  src={flow.heroImageKey}
-                  alt={`راهنمای تصویری ${flow.titleFa}`}
-                  className="aspect-[4/3] w-full object-cover"
-                />
+              <div
+                data-testid={`symptom-visual-guide-${flow.id}`}
+                className="grid grid-cols-1 items-center gap-4 sm:grid-cols-12"
+              >
+                <div className="overflow-hidden rounded-2xl bg-[var(--mano-surface-soft)] sm:col-span-5">
+                  <img
+                    src={flow.heroImageKey}
+                    alt={`راهنمای تصویری ${flow.titleFa}`}
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+                <div className="space-y-2 sm:col-span-7">
+                  <p className="text-xs leading-6 text-[var(--mano-muted)]">
+                    {flow.guideImageCaptionFa ?? flow.shortDescFa}
+                  </p>
+                  {flow.id === 'skin_rash' ? (
+                    <button
+                      type="button"
+                      onClick={() => navigate({ name: 'skin' })}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-primary)]/30 bg-[var(--mano-surface)] px-3 text-xs font-bold text-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)]"
+                    >
+                      <span>مشاهده اطلس تصویری ۵ مشکل پوستی رایج</span>
+                    </button>
+                  ) : null}
+                </div>
               </div>
-              <div className="space-y-2 sm:col-span-7">
-                <p className="text-xs leading-6 text-[var(--mano-muted)]">
-                  {flow.guideImageCaptionFa ?? flow.shortDescFa}
-                </p>
-                {flow.id === 'skin_rash' ? (
-                  <button
-                    type="button"
-                    onClick={() => navigate({ name: 'skin' })}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-primary)]/30 bg-[var(--mano-surface)] px-3 text-xs font-bold text-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)]"
-                  >
-                    <span>مشاهده اطلس تصویری ۵ مشکل پوستی رایج</span>
-                  </button>
-                ) : null}
-              </div>
-            </div>
-          </DisclosureSection>
+            </DisclosureSection>
+          </div>
         ) : null}
 
         {/* Step 2 & 3: Connected Split Panel (Inputs & Red Flags | Clinical Evaluation Outcome) */}
         <section className="mano-split-grid">
-          <div className="mano-sheet-section mano-sheet-band-warm space-y-4">
+          <div
+            key={`screening-step-${flow.id}`}
+            className="mano-sheet-section mano-sheet-band-warm mano-screening-step-enter space-y-4"
+          >
             <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
               ۲. سن کودک و بررسی نشانه‌های خطر
             </h2>
@@ -301,7 +306,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                       resetChecklist();
                       setAgeBand(b.id);
                     }}
-                    className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold ${
+                    className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold transition-colors duration-200 ${
                       ageBand === b.id
                         ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -394,7 +399,11 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
           </div>
 
           {/* Step 3: Real-time Clinical Evaluation Outcome */}
-          <div data-testid="triage-outcome-panel" className="mano-sheet-section space-y-4">
+          <div
+            key={`outcome-${flow.id}-${evaluation.outcome}-${evaluation.triggeredRule.id}`}
+            data-testid="triage-outcome-panel"
+            className="mano-sheet-section mano-screening-outcome-enter space-y-4"
+          >
             <SeverityAlert
               severity={
                 evaluation.outcome === 'URGENT_EMERGENCY'

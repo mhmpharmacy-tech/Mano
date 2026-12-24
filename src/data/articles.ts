@@ -2,7 +2,10 @@ import type { Article } from '../domain/models.ts';
 
 const ALL_AGES = ['NEWBORN', 'INFANT_3_12M', 'TODDLER_1_3Y', 'PRESCHOOL_3_6Y', 'SCHOOL_6_12Y'] as const;
 
+import { EYE_INHALER_EDUCATION } from './eyeInhalerEducation.ts';
+
 export const ARTICLES_CATALOG: Article[] = [
+  ...EYE_INHALER_EDUCATION,
   {
     slug: 'fever-in-children',
     titleFa: 'تب کودک: از اندازه‌گیری درست تا علائم هشدار فوری',
@@ -380,7 +383,7 @@ export const ARTICLES_CATALOG: Article[] = [
     relatedSlugs: ['growth-and-development', 'when-to-see-doctor'],
     nextStepCtaLabelFa: 'بازگشت به بخش رشد و پایش کودک',
     nextStepRouteKey: 'growth',
-    sourceIds: ['aap_med_safety', 'cdc_milestones'],
+    sourceIds: ['cdc_safe_infant_sleep', 'aap_safe_infant_sleep', 'aap_sleep_duration'],
     reviewStatus: 'VERIFIED',
     lastReviewedFa: 'تطبیق منابع علمی: ۲۰۲۶/۱۲/۰۴',
     isHighRisk: true,

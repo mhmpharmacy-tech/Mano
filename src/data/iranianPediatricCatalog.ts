@@ -1322,7 +1322,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         brandMakerFa: 'لابراتوار پارس حیان • ایران',
         dosageFormFa: 'شوینده سندت پمپی',
         ageRangeFa: 'بدو تولد تا ۶ سال',
-        photoPath: '/assets/images/shelf-reference-reconstructions/7a498d7be954e2e913fc5147a4548e6d3b9a9704515d55df256a5b42f6552d8c.webp',
+        photoPath: '/assets/images/products/hydroderm-baby-2-in-1.webp',
         servingUnitFa: 'ترکیبات کلیدی و مشخصات ایمنی',
         ingredients: [
           { nameFa: 'پایه سندت بدون سولفات (SLS/SLES-Free)', amountPerDoseFa: 'سورفکتانت بسیار ملایم', roleOrNoteFa: 'پاکسازی بدون خشک‌کردن سد پوستی' },

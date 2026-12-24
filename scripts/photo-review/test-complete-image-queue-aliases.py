@@ -16,11 +16,11 @@ class VisualAliasesTest(unittest.TestCase):
                                    clinicalApprovalGranted=False, name="test package")
         return entries
 
-    def test_five_brand_representative_aliases_do_not_create_exact_product_assets(self):
+    def test_brand_representative_aliases_do_not_create_exact_product_assets(self):
         item = lambda key, active, form: {"key": key, "group": "medicine", "reportedIdentity": {"active": active, "form": form, "strength": "varies"}}
-        source = "family:salbutamol-daroupakhsh-120"
-        target = "family:salbutamol-kharazmi-120"
-        records = {source: item(source, "salbutamol", "syrup"), target: item(target, "salbutamol", "syrup")}
+        source = "family:ondansetron-exir"
+        target = "family:ondansetron-asa"
+        records = {source: item(source, "ondansetron", "syrup"), target: item(target, "ondansetron", "syrup")}
         ref = {source: dict(productKey=source, representedProductKeys=[target],
                             clinicalApprovalGranted=False, labelTextVerified=False)}
         self.assertEqual(queue.family_gallery_aliases(ref,records,{}),{target:source})
@@ -61,6 +61,29 @@ class VisualAliasesTest(unittest.TestCase):
         self.assertEqual(queue.residual_gallery_status(row, set()), "unresolved")
         self.assertIsNone(queue.residual_gallery_status({**row, "activeRegionalRepresentativeKeys": [key]}, set()))
         self.assertEqual(queue.regional_gallery_keys([{"productKey": key}], {key: {}}, Path(".")), set())
+
+    def test_atlas_only_mucolin_requires_pinned_owner_photo(self):
+        import json
+        root = Path(__file__).resolve().parents[2]
+        registry = json.loads((root / "src/data/catalog-review/published-product-photos.json").read_text())
+        entry = next(e for e in registry["entries"] if e["productKey"] == "pack:shelf-mucolin-toliddaru-8-tablet")
+        self.assertTrue(queue.is_atlas_only_published(entry, root))
+        for field in ("sha256", "sourceManifest", "productKey", "clinicalApprovalGranted", "labelTextVerified"):
+            with self.subTest(field=field):
+                self.assertFalse(queue.is_atlas_only_published({**entry, field: "invalid"}, root))
+
+    def test_gallery_queue_distinguishes_unresolved_from_reference_only(self):
+        report = queue.build()
+        coverage = report["publishedVisualCoverage"]
+        unresolved = [r for r in report["units"] if r["activeNeedsSourceAfterGalleryReferences"]]
+        self.assertEqual(coverage["activeUnresolvedGalleryUnits"], len(unresolved))
+        self.assertEqual(coverage["activeUnresolvedGalleryKeys"],
+                         sorted(k for r in unresolved for k in r["activeReviewKeys"]))
+        for row in report["units"]:
+            self.assertEqual(row["activeNeedsSourceAfterGalleryReferences"],
+                             row["residualGalleryStatus"] == "unresolved")
+            if row["residualGalleryStatus"] in {"general_reference_only", "recall_identification_only", "retired_from_public_atlas"}:
+                self.assertFalse(row["activeNeedsSourceAfterGalleryReferences"])
 
     def test_residual_references_do_not_inflate_coverage(self):
         keys=frozenset({"family:oseltamivir-mahhakim-60"})

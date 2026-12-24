@@ -1988,29 +1988,6 @@
       }
     },
     {
-      "id": "famotidine-shayegan",
-      "category": "medicine",
-      "name": "فاموتیدین — پودر تهیه سوسپانسیون خوراکی 40 mg/5 mL، ۵۰ میلی‌لیتر",
-      "brand": "دارو افشان شایگان (صاحب پروانه) / درسا دارو (تولیدکننده)",
-      "source": "https://pillix.ir/medicine/med-eq9s",
-      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
-      "irc": null,
-      "verifiedLabel": null,
-      "clinicalApproval": null,
-      "stock": "unknown",
-      "photoApproval": null,
-      "photoReference": null,
-      "drugGroup": "gastrointestinal",
-      "reportedIdentity": {
-        "active": "فاموتیدین",
-        "form": "پودر تهیه سوسپانسیون خوراکی",
-        "strength": "40 mg/5 mL",
-        "pack": "50 میلی‌لیتر",
-        "manufacturer": "تولید مواد داروئی درسا دارو",
-        "authorizationHolder": "دارو افشان شایگان"
-      }
-    },
-    {
       "id": "metronidazole-emad",
       "category": "medicine",
       "name": "مترونیدازول عماد — مترونیدازول (بنزوات)، سوسپانسیون خوراکی 125 mg/5 mL، ۱۲۰ میلی‌لیتر",
@@ -10550,7 +10527,7 @@
         "active": "اس امپرازول (بصورت منیزیم)",
         "form": "گرانول انتریک کوتد خوراکی",
         "strength": "5 mg",
-        "pack": "28 ساشه",
+        "pack": null,
         "manufacturer": "کیهان دارو شیمی",
         "authorizationHolder": "کیمیاکالای رازی"
       }
@@ -10573,7 +10550,7 @@
         "active": "اس امپرازول (بصورت منیزیم)",
         "form": "گرانول انتریک کوتد خوراکی",
         "strength": "10 mg",
-        "pack": "28 ساشه",
+        "pack": null,
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -10825,7 +10802,7 @@
       "reportedIdentity": {
         "active": "آهن میکروکپسوله (گزارش سازنده)",
         "form": "قطره خوراکی",
-        "strength": "15 mg / 1 mL",
+        "strength": null,
         "pack": "30 میلی‌لیتر",
         "manufacturer": "امید دارو سلامت (گزارش داروخانه)",
         "authorizationHolder": null
@@ -10964,29 +10941,6 @@
         "active": "استامینوفن",
         "form": "شیاف مقعدی",
         "strength": "125 mg",
-        "pack": "5 عدد",
-        "manufacturer": "فارماشیمی",
-        "authorizationHolder": "فارماشیمی"
-      }
-    },
-    {
-      "id": "acetaminophen-pharmachemi-rectal-325",
-      "category": "medicine",
-      "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
-      "brand": "فارماشیمی",
-      "source": "https://pillix.ir/medicine/med-eopu",
-      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
-      "irc": null,
-      "verifiedLabel": null,
-      "clinicalApproval": null,
-      "stock": "unknown",
-      "photoApproval": null,
-      "photoReference": null,
-      "drugGroup": "analgesic",
-      "reportedIdentity": {
-        "active": "استامینوفن",
-        "form": "شیاف مقعدی",
-        "strength": "325 mg",
         "pack": "5 عدد",
         "manufacturer": "فارماشیمی",
         "authorizationHolder": "فارماشیمی"
