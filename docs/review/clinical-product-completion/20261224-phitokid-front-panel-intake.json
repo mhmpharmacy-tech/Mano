@@ -1,0 +1,57 @@
+{
+  "scope": "Iranian pack identification only",
+  "originalShelfPhotoRenditionSha256": "48ac87db21022f4aa65c1a8a9c334c3a2490e57d98fd035e6da0321ea430a1a0",
+  "rows": [
+    {
+      "key": "pack:phitokid-baby-shampoo-200ml",
+      "orderedFacts": {
+        "nameFa": "شامپو کودک فیتوکید",
+        "form": "شامپو موی کودک",
+        "pack": "۲۰۰ میلی‌لیتر",
+        "rinseOff": null,
+        "reportedPh": null
+      },
+      "sourceUrl": "https://mosbatesabz.com/product/phitokid-shampoo-for-babies/",
+      "originalSha256": "bf62007e7458d6b272154c0d8da9de52251ffa29e202886814081e057e86bc5e",
+      "displaySha256": "7161f77d9b4a6bf3d72e43bad6739fea8ce5c4a98219ce60da4a7694395952e1",
+      "clinicalApproved": false
+    },
+    {
+      "key": "pack:phitokid-creamy-cleanser-200ml",
+      "orderedFacts": {
+        "nameFa": "شویندهٔ کرمی پوست کودک فیتوکید",
+        "form": "شویندهٔ کرمی آبکشی‌شونده",
+        "pack": "۲۰۰ میلی‌لیتر",
+        "rinseOff": true,
+        "reportedPh": 5.5
+      },
+      "sourceUrl": "https://mosbatesabz.com/product/phitokid-baby-skin-creamy-cleanser/",
+      "originalSha256": "b4f95a75ba9cc0b723ba6eae8b64c964e6a0664bb0f3c37ab3e7bc34a1f2fdf6",
+      "displaySha256": "5c128c295a828fd1701fd5ac94c089e58b8df2bf8b7370886eed1a6195aa3b0b",
+      "clinicalApproved": false
+    },
+    {
+      "key": "pack:phitokid-baby-nappy-cream-50ml",
+      "orderedFacts": {
+        "nameFa": "کرم پای کودک فیتوکید",
+        "form": "کرم ناحیهٔ پوشک",
+        "pack": "۵۰ میلی‌لیتر",
+        "rinseOff": null,
+        "reportedPh": null
+      },
+      "sourceUrl": "https://mosbatesabz.com/product/phitokid-baby-nappy-cream/",
+      "originalSha256": "7b3cd2ae7196e8b9fd6bd49b8fd424aade0aaa1bc1af50910743ce7ba75da4f2",
+      "displaySha256": "0e3cbfb79b92c80623ef5c811b1966543e735c0a5d4c38f16dc4fb2b095b41e7",
+      "clinicalApproved": false
+    }
+  ],
+  "held": [
+    "Baby First 250 g existing catalog row; shelf crop has clipped cap and overlaps Pino; don't duplicate.",
+    "Pino normal hair and body front has no visible size; manufacturer lists two sizes.",
+    "Hydroderm Safe & Pure front shows 10% zinc oxide but no visible size; don't assign a legacy pack volume without comparison.",
+    "Irox pink and yellow front panels both show 10% Zinc Oxide; do not attach either to the 20% card. Pink existing 10% identity remains. Yellow exact pack size not visible.",
+    "Wet wipes partially covered; counts and blue variant identities not inferred.",
+    "Irox Calendula front reads 50 g ±5%; right edge clipped in shelf image; don't invent missing pack edge.",
+    "Atopix existing exact asset already tracked separately."
+  ]
+}

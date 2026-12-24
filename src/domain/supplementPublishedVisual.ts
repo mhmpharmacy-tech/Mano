@@ -1,3 +1,4 @@
+import atopixReceipt from '../../docs/review/catalog-photo-discovery/20261224-atopic-irox-intake.json';
 import { correctedPackageVisualFor } from './correctedPackageVisuals.ts';
 import registry from '../data/catalog-review/published-product-photos.json';
 import { publishedPackageVisualCaption, type PublishedPackageVisual } from './publishedPackageVisual.ts';
@@ -303,6 +304,21 @@ const pins: Record<string,{productKey:string;sha256:string;path:string}> = {
   }
 };
 export function supplementPublishedVisualFor(variantId:string) {
+  if (variantId === 'hyg_irox_atopix') {
+    const row = atopixReceipt.photo;
+    const path = '/assets/images/products/irox-atopix-75g-archive.webp';
+    const sha256 = '9ffe5292cd87797e3a787bd677d6f8adbe5bc93ec98a031150c711dee5ee83a5';
+    if (atopixReceipt.schemaVersion !== 1 || row.existingProductId !== variantId ||
+      row.webPath !== 'public' + path || row.webSha256 !== sha256 ||
+      row.labelVerified !== false || row.clinicalApproved !== false) return undefined;
+    const visual: PublishedPackageVisual = {
+      productKey: 'variant:hyg_irox_atopix',
+      name: 'نمای آرشیوی تیوب آتوپیکس ایروکس',
+      path, sha256, visualKind: 'photographic_reference',
+      publicationAuthorizedOn: '2026-12-24', clinicalApprovalGranted: false, labelTextVerified: false,
+    };
+    return { visual, caption: 'عکس آرشیوی تیوب؛ وزن و متن کامل برچسب از روی عکس تأیید نشده است.' };
+  }
   if (variantId === 'var_multi_vitokid_drops') {
     const visual = correctedPackageVisualFor('base:alhavi-vitokid');
     if (visual) return {visual, caption: publishedPackageVisualCaption(visual) + ' · متن برچسب و مصرف بالینی تأیید نشده است.'};

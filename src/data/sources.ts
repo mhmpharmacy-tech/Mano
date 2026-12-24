@@ -316,6 +316,114 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "summaryFa": "مرجع پیش‌نویس تحریریه"
   },
   {
+    "id": "aap_picky_eating",
+    "titleFa": "بدغذایی نوپایان",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/ages-stages/toddler/nutrition/Pages/picky-eaters.aspx",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "aap_toothbrushing",
+    "titleFa": "مسواک کودکان خردسال",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Toothbrushing-Tips-for-Young-Children.aspx",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "aap_first_tooth",
+    "titleFa": "مراقبت از اولین دندان",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "cdc_parenting_toddler",
+    "titleFa": "راهنمای والدین نوپایان",
+    "organization": "CDC",
+    "url": "https://www.cdc.gov/child-development/positive-parenting-tips/toddlers-2-3-years.html",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "aap_family_media_plan",
+    "titleFa": "برنامه خانوادگی استفاده از رسانه",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/family-life/Media/Pages/How-to-Make-a-Family-Media-Use-Plan.aspx",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "aap_nosebleed",
+    "titleFa": "کمک اولیه خون‌دماغ کودک",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/How-to-Stop-a-Nosebleed.aspx",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "epa_humidifiers",
+    "titleFa": "نگهداری ایمن دستگاه بخور",
+    "organization": "EPA",
+    "url": "https://www.epa.gov/indoor-air-quality-iaq/use-and-care-home-humidifiers",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "aap_winter_skin",
+    "titleFa": "خشکی پوست شیرخوار و نوپا در زمستان",
+    "organization": "AAP / HealthyChildren",
+    "url": "https://www.healthychildren.org/English/health-issues/conditions/skin/Pages/Avoiding-Dry-Winter-Skin-in-Babies-and-Toddlers.aspx",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "nhs_vomiting",
+    "titleFa": "اسهال و استفراغ",
+    "organization": "NHS",
+    "url": "https://www.nhs.uk/conditions/diarrhoea-and-vomiting/",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "مرجع پیش‌نویس تحریریه"
+  },
+  {
+    "id": "cdc_gastroenteritis",
+    "titleFa": "آبرسانی خوراکی در گاستروانتریت کودک",
+    "organization": "CDC",
+    "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5216a1.htm",
+    "year": "۲۰۰۳؛ بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "راهنمای بالینی آبرسانی و تغذیه"
+  },
+  {
+    "id": "uptodate_pediatric_epistaxis",
+    "titleFa": "ارزیابی خون‌دماغ کودکان",
+    "organization": "UpToDate",
+    "url": "https://www.uptodate.com/contents/evaluation-of-epistaxis-in-children",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "خلاصه عمومی؛ متن کامل نیازمند دسترسی است"
+  },
+  {
+    "id": "uptodate_pediatric_vomiting",
+    "titleFa": "رویکرد به تهوع و استفراغ کودک",
+    "organization": "UpToDate",
+    "url": "https://www.uptodate.com/contents/approach-to-the-infant-or-child-with-nausea-and-vomiting",
+    "year": "بازدید ۲۰۲۶",
+    "categoryFa": "سلامت کودک",
+    "summaryFa": "خلاصه عمومی؛ متن کامل نیازمند دسترسی است"
+  },
+  {
     "id": "cdc_safe_infant_sleep",
     "titleFa": "راهنمای خواب ایمن شیرخوار",
     "organization": "CDC",

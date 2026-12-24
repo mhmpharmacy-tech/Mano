@@ -1,0 +1,56 @@
+{
+  "scope": "one atlas identity and two adult-market staff review records; no clinical activation",
+  "date": "2026-12-24",
+  "rows": [
+    {
+      "key": "pack:zynacort-15mg5ml-120ml",
+      "status": "atlas_identification_only",
+      "source": "https://www.darooha.com/brands/zynacort",
+      "form": "oral solution",
+      "strength": "15 mg prednisolone (as sodium phosphate) per 5 mL",
+      "volumeMl": 120,
+      "original": "docs/review/source-originals/20261224-shelf-rest/zynacort-15mg5ml-120ml-crop.webp",
+      "originalSha256": "ff3560cad6a2f169f4c634d4886bac327eb3762d85a45305104b340b00f3ae71",
+      "display": "public/assets/images/products/mano-intake-zynacort-15mg5ml-120ml.webp",
+      "displaySha256": "2083eda2afda7360670372e44a38ed81407c204dfc39af015215c21574c8ceab",
+      "rawSourceSha256": "a298e6d57c67f088e2c4fe930bfe6f9899363dec75e4f67e01620f7103afb804",
+      "details": "Observed on owner carton; no manufacturer naming printed on the imaged face. Nearby/secondary eye references excluded.",
+      "clinicalFieldsVerified": false
+    },
+    {
+      "key": "review:barij-appetizer-pomegranate-120ml",
+      "name": "Barij Appetizer, pomegranate-front",
+      "volumeMl": 120,
+      "status": "reference_only_outside_family_atlas",
+      "source": "https://darumika.com/product/شربت-اشتها-آور-بزرگسالان-باریج-barij-appetizer-syrup/",
+      "note": "Retail listing matches adult-market package; front does not independently show minimum age. Do not equate to existing Kids elephant carton.",
+      "original": "docs/review/source-originals/20261224-shelf-rest/barij-appetizer-pomegranate-120ml-crop.webp",
+      "display": "docs/review/source-originals/20261224-shelf-rest/mano-intake-barij-appetizer-pomegranate-120ml.webp",
+      "originalSha256": "92759832665b6fa28aa915642c0d5d4c9f8871cabc8fdf2554119d37d18a541b",
+      "displaySha256": "b77c37e21b58a96e0dfad85f08dfc3a0629226d1f4cfe18bfacac96589727833",
+      "rawSourceSha256": "f6dd9bb8cf71990ce576677a46e06d2ba9af99104c78d6771863da1dc71bb2c2",
+      "automaticRecognition": false,
+      "childRecommendation": false
+    },
+    {
+      "key": "review:ribosan-adult-avival-120ml",
+      "name": "Ribosan Adult, green",
+      "volumeMl": 120,
+      "status": "reference_only_outside_family_atlas",
+      "source": "https://avivalco.com/product/ribosan-adult/",
+      "note": "Adult printed on carton. Maker page includes conflicting direction blocks; no dose, age, or duration copied. Never substitute for blue Kids carton.",
+      "original": "docs/review/source-originals/20261224-shelf-rest/ribosan-adult-avival-120ml-crop.webp",
+      "display": "docs/review/source-originals/20261224-shelf-rest/mano-intake-ribosan-adult-avival-120ml.webp",
+      "originalSha256": "a6624a873b886712f09945f972cfd74cd75ec5a8a3342af2cf207bcaab1dd300",
+      "displaySha256": "d29866a5b6255c0a191b254b7c07fedaa220ecc7c641a2fd5d485d16176c1e23",
+      "rawSourceSha256": "1a1cd6af65ec467a6f08269e78c2fcacd4d28d7512bb4a79aba6bd34d5c5c762",
+      "automaticRecognition": false,
+      "childRecommendation": false
+    },
+    {
+      "key": "pack:recolic-knowtechphar-120",
+      "status": "already_present_not_duplicated"
+    }
+  ],
+  "runtimeChanged": false
+}
