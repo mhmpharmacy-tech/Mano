@@ -378,6 +378,18 @@
       "ownerVisualApproval": true,
       "clinicalApproval": false,
       "notes": "Direct perspective crop of blue Kids front only from owner photo (SHA-256 1a1cd6af65ec467a6f08269e78c2fcacd4d28d7512bb4a79aba6bd34d5c5c762); white 1600-square normalization. No reconstruction and no green Adult packaging."
+    },
+    {
+      "key": "pack:zynacort-15mg5ml-120ml",
+      "sourcePage": "https://www.darooha.com/brands/zynacort",
+      "original": "docs/review/source-originals/20261224-shelf-rest/zynacort-15mg5ml-120ml-crop.webp",
+      "originalSha256": "ff3560cad6a2f169f4c634d4886bac327eb3762d85a45305104b340b00f3ae71",
+      "display": "public/assets/images/products/mano-intake-zynacort-15mg5ml-120ml.webp",
+      "displaySha256": "2083eda2afda7360670372e44a38ed81407c204dfc39af015215c21574c8ceab",
+      "origin": "owner_supplied_photograph_crop",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Direct perspective crop and white canvas; owner photo hash a298e6d57c67f088e2c4fe930bfe6f9899363dec75e4f67e01620f7103afb804. Form and strength confirmed against the original front, not against secondary generic articles."
     }
   ]
 }

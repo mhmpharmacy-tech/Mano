@@ -1252,6 +1252,26 @@
       "reviewHoldFa": "ترکیبات، سن، دستور مصرف، شرایط نگهداری و مهلت پس از بازکردن تا تطبیق بروشور همین بسته تأیید نشده‌اند.",
       "labelPopulationFa": null,
       "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:zynacort-15mg5ml-120ml",
+      "sourceUrl": "https://www.darooha.com/brands/zynacort",
+      "labelScopeFa": "اطلاعات از روی نمای جعبه: زایناکورت، محلول خوراکی، ۱۲۰ میلی‌لیتر. متن عمومی سایت مرجع برای شکل چشمی به این بسته منتقل نشده است.",
+      "compositionBasisFa": "مقدار در ۵ میلی‌لیتر محلول؛ نه دستور مصرف.",
+      "compositionFa": [
+        "پردنیزولون (به‌صورت پردنیزولون سدیم فسفات): ۱۵ میلی‌گرم در ۵ میلی‌لیتر."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "فرآورده خوراکی است؛ قطرهٔ چشمی نیست.",
+        "غلظت روی جعبه، دوز کودک نیست."
+      ],
+      "distinctionFa": "با پردنیزولون چشمی و محلول‌های خوراکی با غلظت دیگر یکی نیست.",
+      "reviewHoldFa": "دوز، سن، نگهداری و مهلت پس از بازکردن بدون بروشور همین بسته ثبت نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     }
   ]
 }
