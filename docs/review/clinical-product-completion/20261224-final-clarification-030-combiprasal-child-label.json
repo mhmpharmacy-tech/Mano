@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "ordinal": 30,
+      "key": "family:combiprasal-pars-neb-2p5",
+      "ownerReportedLabel": {
+        "pediatricSectionStated": false
+      },
+      "childUseApproved": false,
+      "eligibleForPublicRelease": false
+    }
+  ]
+}
