@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:eurhovital-ferrokids",
+  "market": "Iran",
+  "variant": "EurhoVital FerroKids Iranian package",
+  "field": "ironForm",
+  "ownerReportedCartonReading": {
+    "literalFa": "پیروفسفات آهن",
+    "ironForm": "iron pyrophosphate"
+  },
+  "basis": "Owner confirmed physical Iranian package states pyrophosphate, consistent with holder photo. Conflicting secondary ferrous sulfate not adopted. Amount, denominator and administration remain separate field checks, no release approval.",
+  "eligibleForPublicRelease": false
+}
