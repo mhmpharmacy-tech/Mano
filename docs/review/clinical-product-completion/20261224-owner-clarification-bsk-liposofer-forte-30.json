@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:bsk-liposofer-forte",
+  "market": "Iran",
+  "variant": "BSK Liposofer Forte oral drops 30 mL 14 mg/mL; not Multi",
+  "field": "afterOpeningDuration",
+  "ownerReportedPackagingReading": {
+    "generalStoragePresent": true,
+    "afterOpeningDurationStated": false
+  },
+  "basis": "Owner said the inspected packaging information states storage but no in-use duration. No claim that the product has no limit; do not transfer the Multi duration. Exact revision and photo not supplied.",
+  "eligibleForPublicRelease": false
+}
