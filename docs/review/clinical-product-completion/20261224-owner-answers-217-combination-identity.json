@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 217,
+      "key": "family:clotrimazole-hydrocortisone-tolid-15",
+      "ownerReportedLabelReading": {
+        "packWeightG": 15,
+        "clotrimazolePercent": 1,
+        "hydrocortisonePercent": 1,
+        "form": "cream"
+      },
+      "openFields": [
+        "inUseStorage",
+        "afterOpeningDuration",
+        "clinicalEligibility"
+      ],
+      "eligibleForPublicRelease": false
+    }
+  ]
+}
