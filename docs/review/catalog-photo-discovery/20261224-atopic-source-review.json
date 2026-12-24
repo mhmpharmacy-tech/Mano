@@ -2,7 +2,7 @@
   "scope": "review-only",
   "clinicalApprovalGranted": false,
   "productionDisplayAllowed": false,
-  "duplicateCheck": "pending",
+  "duplicateCheck": "partial: three existing identities found; remaining six require exact alias checks",
   "items": [
     {
       "name": "Irox Atopix",
@@ -13,7 +13,11 @@
       "sourceStatus": "product listing located",
       "minimumAgeMonths": null,
       "imageStatus": "pending",
-      "ureaPercent": 3
+      "ureaPercent": 3,
+      "existingKeys": [
+        "hyg_irox_atopix"
+      ],
+      "duplicateDisposition": "reuse existing identity; reconcile image"
     },
     {
       "name": "Elvina Emollient",
@@ -23,17 +27,21 @@
       "source": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=22",
       "sourceStatus": "manufacturer catalogue",
       "minimumAgeMonths": null,
-      "imageStatus": "pending"
+      "imageStatus": "pending",
+      "existingKeys": [],
+      "duplicateDisposition": "not resolved"
     },
     {
       "name": "Elvina Emollient",
       "form": "balm",
       "size": 30,
       "unit": "ml",
-      "source": "https://mosbatesabz.com/product/elvina-emollient-balm/",
-      "sourceStatus": "product listing located",
+      "source": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=23",
+      "sourceStatus": "manufacturer catalogue",
       "minimumAgeMonths": null,
-      "imageStatus": "pending"
+      "imageStatus": "pending",
+      "existingKeys": [],
+      "duplicateDisposition": "not resolved"
     },
     {
       "name": "Matilda Baby Atopic Emollient",
@@ -43,7 +51,11 @@
       "source": "https://darooshafa.com/product/مرطوب-کننده-آتوپیک-کودک-200-میل-ماتیلدا/",
       "sourceStatus": "volume corroborated by retailer",
       "minimumAgeMonths": null,
-      "imageStatus": "pending"
+      "imageStatus": "pending",
+      "existingKeys": [
+        "family:matilda-atopic-200"
+      ],
+      "duplicateDisposition": "reuse existing identity; reconcile image"
     },
     {
       "name": "Matilda Baby Atopic Emollient",
@@ -57,7 +69,9 @@
       "additionalSources": [
         "https://www.ramin24.com/products/6261156500279"
       ],
-      "reportedBarcode": "6261156500279"
+      "reportedBarcode": "6261156500279",
+      "existingKeys": [],
+      "duplicateDisposition": "not resolved"
     },
     {
       "name": "Dermagor Atopicalm",
@@ -68,7 +82,9 @@
       "sourceStatus": "retailer identity corroboration",
       "minimumAgeMonths": null,
       "imageStatus": "pending",
-      "equivalenceTo250ml": "not established"
+      "equivalenceTo250ml": "not established",
+      "existingKeys": [],
+      "duplicateDisposition": "not resolved"
     },
     {
       "name": "Elvina Atopic",
@@ -79,7 +95,9 @@
       "sourceStatus": "manufacturer catalogue",
       "minimumAgeMonths": null,
       "imageStatus": "pending",
-      "rinseOff": true
+      "rinseOff": true,
+      "existingKeys": [],
+      "duplicateDisposition": "not resolved"
     },
     {
       "name": "Matilda Baby Atopic",
@@ -95,7 +113,12 @@
         "https://digionlinepharmacy.com/product/baby-atopic-cleansing-cream/"
       ],
       "reportedBarcode": "6261156500262",
-      "rinseOff": true
+      "rinseOff": true,
+      "existingKeys": [
+        "hyg_matilda_atopic_cleansing",
+        "family:matilda-atopic-cleanser"
+      ],
+      "duplicateDisposition": "reuse existing identity; reconcile image"
     },
     {
       "name": "Dermagor Atopicalm",
@@ -105,7 +128,10 @@
       "source": "https://ebneyamin.ir/Store/لوسیون-کرم-مرطوب-کننده-آتوپیکالم-درما/",
       "sourceStatus": "retailer identity corroboration",
       "minimumAgeMonths": null,
-      "imageStatus": "pending"
+      "imageStatus": "pending",
+      "existingKeys": [],
+      "duplicateDisposition": "not resolved"
     }
-  ]
+  ],
+  "searchSnapshot": "eb084cd15c4a3b76036219fa9e877b87090f9c60"
 }
