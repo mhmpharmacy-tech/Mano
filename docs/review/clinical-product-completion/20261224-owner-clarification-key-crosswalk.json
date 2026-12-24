@@ -1,0 +1,84 @@
+{
+  "mode": "review_only",
+  "date": "2026-12-24",
+  "mapped": [
+    {
+      "sourceFile": "20261224-owner-clarification-restanex-sina-20.json",
+      "sourceKey": "family:restanex-sina-20",
+      "manifestKey": "family:restanex-sina-nasal-20",
+      "scope": "identity_match_review_only",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "sourceFile": "20261224-owner-clarification-salbutamol-ghazi-neb.json",
+      "sourceKey": "family:salbutamol-ghazi-neb",
+      "manifestKey": "family:salbutamol-ghazi-neb-2p5",
+      "scope": "identity_match_review_only",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "sourceFile": "20261224-owner-clarification-coldamaris-throat-spray.json",
+      "sourceKey": "family:coldamaris-throat-spray",
+      "manifestKey": "pack:colda-maris-throat-carragelose-20",
+      "scope": "needs_20mL_local_pack_confirmation",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "sourceFile": "20261224-owner-clarification-reuteflor-10.json",
+      "sourceKey": "family:reuteflor-10",
+      "manifestKey": "family:farabiotic-reuteflor-sachet-10",
+      "scope": "identity_match_review_only",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "sourceFile": "20261224-owner-clarification-fenike-hannan-10.json",
+      "sourceKey": "family:fenike-hannan-10",
+      "manifestKey": "family:phenolglycerin-hannan-10",
+      "scope": "identity_match_review_only",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "sourceFile": "20261224-owner-clarification-irox-strawberry-tooth-gel-80.json",
+      "sourceKey": "family:irox-strawberry-tooth-gel-80",
+      "manifestKey": "family:irox-kids-dental-strawberry",
+      "scope": "identity_match_review_only",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "sourceFile": "20261224-owner-clarification-salbutamol-emad-syrup.json",
+      "sourceKey": "family:salbutamol-emad-syrup",
+      "manifestKey": "family:salbutamol-emad-120",
+      "scope": "needs_120mL_local_pack_confirmation",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "sourceFile": "20261224-owner-clarification-tachril-003.json",
+      "sourceKey": "family:tachril-003",
+      "manifestKey": "family:tacril-tehranchemie-003-30",
+      "scope": "needs_30g_local_tube_confirmation",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "sourceFile": "20261224-owner-clarification-tachril-01.json",
+      "sourceKey": "family:tachril-01",
+      "manifestKey": "family:tacril-tehranchemie-01-30",
+      "scope": "needs_30g_local_tube_confirmation",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "sourceFile": "20261224-owner-clarification-pimoderm-1.json",
+      "sourceKey": "family:pimoderm-1",
+      "manifestKey": "family:pimoderm-tehranchemie-cream-15",
+      "scope": "needs_15g_local_tube_confirmation",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "sourceFile": "20261224-owner-clarification-pimoderm-1.json",
+      "sourceKey": "family:pimoderm-1",
+      "manifestKey": "family:pimoderm-tehranchemie-cream-30",
+      "scope": "needs_30g_local_tube_confirmation",
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Links existing owner responses to canonical manifest identifiers without mutating runtime data. An exact identity match is not clinical approval. Held dimensions must not be extrapolated."
+}
