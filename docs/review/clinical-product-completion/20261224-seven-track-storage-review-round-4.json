@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "observedMain": "ca7011372c4a03e3f6afd26067156cbf7b98efef",
+  "counts": {
+    "respiratory": 2,
+    "medicine": 1,
+    "supplements": 1,
+    "nutrition": 2,
+    "skin": 3,
+    "dental_devices": 2,
+    "colic_ors": 1
+  },
+  "records": [
+    {
+      "track": "respiratory",
+      "key": "family:thymex-irandarouk",
+      "variant": "تیمکس ساده، شربت ایران‌داروک ۱۲۰ و ۱۴۰ mL",
+      "sources": [
+        "https://irandarouk.com/?idk_route=products/thymex-53505"
+      ],
+      "evidence": {
+        "exactPacks": "سازنده دو بطری تیره ۱۲۰ و ۱۴۰ میلی‌لیتر با پیمانه و کدهای مجزا ثبت کرده."
+      },
+      "hold": "مهلت بازشدن و دما در صفحه ذکر نشده. به پلاس منتقل نشود.",
+      "publicationApproved": false
+    },
+    {
+      "track": "respiratory",
+      "key": "family:thymex-plus-irandarouk-140",
+      "variant": "تیمکس پلاس ۱۴۰ mL ایران‌داروک",
+      "sources": [
+        "https://irandarouk.com/?idk_route=products/thymex-plus-53506",
+        "https://mosbatesabz.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/"
+      ],
+      "evidence": {
+        "exactPack": "سازنده ۱۴۰ میلی‌لیتر و ترکیب آویشن و عسل تأیید می‌کند.",
+        "secondaryStorage": "مثبت‌سبز زیر ۲۵ درجه و محافظت از انجماد می‌گوید؛ نه برچسب خوانا."
+      },
+      "hold": "نسخه معمولی با پلاس یکی نیست و مدت مصرف پس از بازشدن نامشخص است.",
+      "publicationApproved": false
+    },
+    {
+      "track": "medicine",
+      "key": "family:clobiotic-sina-5",
+      "variant": "کلوبیوتیک سینادارو؛ اختلاف در پروفایل‌های ۵ و ۱۰ mL",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/ca7011372c4a03e3f6afd26067156cbf7b98efef",
+        "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/"
+      ],
+      "evidence": {
+        "safetyConflict": "پروفایل اصلی batch C به‌طور گروهی دمای اتاق و ۲۸ روز درج کرده؛ شواهد قبلی سازنده در بازبینی شامل یخچال پیش از بازشدن و ۲۱ روز است. این پیش‌فرض نباید به‌عنوان تأیید دقیق ذخیره‌سازی یا مهلت بازشدن استفاده شود."
+      },
+      "hold": "بازبینی برچسب جاری و تطبیق مستقل بطری لازم است؛ هیچ دستور بالینی جدید فعال نشود.",
+      "publicationApproved": false
+    },
+    {
+      "track": "supplements",
+      "key": "family:bsk-liposofer-forte-30",
+      "variant": "لیپوزوفر فورت BSK، ۳۰ mL",
+      "sources": [
+        "https://bsk.ir/products/قطره-لیپوزوفر-فورت/"
+      ],
+      "evidence": {
+        "composition": "۱۴ mg آهن لیپوزومال در هر ۱ mL.",
+        "usualStorage": "زیر ۲۵ °C، دور از نور و رطوبت، محافظت از انجماد."
+      },
+      "hold": "مهلت پس از بازشدن ذکر نشده؛ مدت مولتی یا معمولی منتقل نشود.",
+      "publicationApproved": false
+    },
+    {
+      "track": "nutrition",
+      "key": "family:cerelac-nutribiscuit",
+      "variant": "نوتری‌بیسکویت نستله، تفاوت بسته قدیمی و کاکائویی",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/nutribiscuit",
+        "https://www.nestle.ir/fa/media/pressreleases/allpressreleases/cerelac1",
+        "https://www.nestle.ir/sites/g/files/pydnoa236/files/2026-08/Choco%20Bis-1.png"
+      ],
+      "evidence": {
+        "packDifference": "معرفی قبلی ۸۰ گرم بوده؛ عکس رسمی بسته کاکائویی ۹۶ گرم و ۲۰ عدد."
+      },
+      "hold": "مدت پس از بازشدن و مواد هر طعم از بسته دیگر منتقل نشود.",
+      "publicationApproved": false
+    },
+    {
+      "track": "nutrition",
+      "key": "family:truvital-2-400",
+      "variant": "تروویتال ۲ نیکسان، قوطی ۴۰۰ g",
+      "sources": [
+        "https://niksanpharma.com/تروویتال-2/",
+        "https://niksanpharma.com/wp-content/uploads/2025/04/fa_t2-copy.webp"
+      ],
+      "evidence": {
+        "exactPackage": "تصویر سازنده ۴۰۰ گرم، مرحله ۲ و بازه طراحی ۶ تا ۱۲ ماه را نشان می‌دهد."
+      },
+      "hold": "آب، پیمانه و مدت پس از بازشدن تأیید نشده.",
+      "publicationApproved": false
+    },
+    {
+      "track": "skin",
+      "key": "pack:irox-kids-anti-dandruff-200",
+      "variant": "شامپو ضدشوره اطفال ایروکس ۲۰۰ g، SKU 0501002",
+      "sources": [
+        "https://iroxcare.com/product/شامپو-ضد-شوره-اطفال-ایروکس/",
+        "https://iranavandfar.com/en/product/irox-baby-anti-dandruff-shampoo/"
+      ],
+      "evidence": {
+        "formulation": "پیروکتون اولامین؛ سازنده Octopirox ۰٫۵٪ درج کرده. مدل هم‌وزن ۱٪ جداست."
+      },
+      "hold": "شرایط مدل ۱٪ و دستور کودک منتقل نشود.",
+      "publicationApproved": false
+    },
+    {
+      "track": "skin",
+      "key": "family:seagull-babyfirst-moisture-100",
+      "variant": "کرم مرطوب‌کننده بیبی‌فرست سی‌گل ۱۰۰ mL",
+      "sources": [
+        "https://www.akhavilab.com/fa/product/549.html",
+        "https://mosbatesabz.com/product/seagull-herbal-hydrating-cream-100-ml/"
+      ],
+      "evidence": {
+        "exactPack": "سازنده کرم ۱۰۰ میلی‌لیتری؛ نه لوسیون یا مدل ضد اگزما.",
+        "secondaryStorage": "مثبت‌سبز خشک و خنک."
+      },
+      "hold": "دمای عددی و مهلت پس از بازشدن مشخص نشده.",
+      "publicationApproved": false
+    },
+    {
+      "track": "skin",
+      "key": "family:seagull-babyfirst-moisture-lotion-200",
+      "variant": "لوسیون مرطوب‌کننده بیبی‌فرست، اختلاف حجم",
+      "sources": [
+        "https://www.akhavilab.com/fa/product/548.html",
+        "https://mosbatesabz.com/product/seagull-herbal-baby-moisturizing-lotion-200-ml/"
+      ],
+      "evidence": {
+        "packConflict": "سازنده در صفحه ۲۵۰ mL؛ فروشگاه ۲۰۰ mL. حجم یکسان فرض نشده."
+      },
+      "hold": "پشت بسته خوانا و تطابق مدل دقیق لازم.",
+      "publicationApproved": false
+    },
+    {
+      "track": "dental_devices",
+      "key": "family:misswake-kitty-50",
+      "variant": "میسویک کیتی ۵۰ mL",
+      "sources": [
+        "https://mosbatesabz.com/product/misswake-pineapple-toothpaste-for-kids-50-ml/"
+      ],
+      "evidence": {
+        "sourceLimitation": "فروشگاه طعم‌ها را جدا ولی ترکیبات را گروهی درج کرده؛ پنل همین طعم خوانا نیست."
+      },
+      "hold": "اطلاعات فلوراید، پروتئین شیر یا الکل از طعم دیگر منتقل نشود.",
+      "publicationApproved": false
+    },
+    {
+      "track": "dental_devices",
+      "key": "pack:misswake-kids-snowman-50",
+      "variant": "میسویک آدم‌برفی ۵۰ mL",
+      "sources": [
+        "https://mosbatesabz.com/product/misswake-pineapple-toothpaste-for-kids-50-ml/"
+      ],
+      "evidence": {
+        "sourceLimitation": "فروشگاه طعم‌ها را جدا ولی ترکیبات را گروهی درج کرده؛ پنل همین طعم خوانا نیست."
+      },
+      "hold": "اطلاعات فلوراید، پروتئین شیر یا الکل از طعم دیگر منتقل نشود.",
+      "publicationApproved": false
+    },
+    {
+      "track": "colic_ors",
+      "key": "pack:ahura-nini-syrup-120",
+      "variant": "شربت اهورا نی‌نی ۱۲۰ mL",
+      "sources": [
+        "https://mosbatesabz.com/product/ahura-darou-company-ahura-nini-syrup-120-ml/",
+        "https://darumika.com/product/اهورا-نی-نی-ahura-nini/"
+      ],
+      "evidence": {
+        "unitConflict": "۰٫۱۱ mg/mL کاروون در یک فروشگاه؛ ۰٫۴۵ mg در ۳۰ mL در فروشگاه دیگر، حدود ۷٫۳ برابر اختلاف."
+      },
+      "hold": "هیچ مقدار یا دوزی انتخاب نشد. دما و مدت پس از بازشدن به منبع جاری نیاز دارد.",
+      "publicationApproved": false
+    }
+  ],
+  "readyForPublication": []
+}
