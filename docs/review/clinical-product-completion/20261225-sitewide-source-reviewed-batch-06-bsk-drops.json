@@ -1,0 +1,148 @@
+{
+  "checkedOn": "2026-12-25",
+  "mode": "review_only",
+  "approvedForPublic": false,
+  "doseRulesEnabled": false,
+  "entries": [
+    {
+      "key": "family:liposofer-multi",
+      "name": "لیپوزوفر مولتی BSK ۳۰ میلی‌لیتر",
+      "fields": {
+        "storage": {
+          "status": "manufacturer_page_confirmed_general_storage",
+          "belowCelsius": 25,
+          "notes": "Protect from light and moisture; keep out of children's reach. No refrigeration requirement inferred."
+        },
+        "clinical": {
+          "status": "pending_pharmacist_review",
+          "notes": "Accidental iron ingestion is an urgent safety concern. Do not claim absence of all interactions or GI effects; retain product-specific ingredient information and reconcile formulation and prescription. No public dose rule."
+        },
+        "concentration": {
+          "status": "manufacturer_table_not_dosing",
+          "text": "10 mg liposomal iron per 1 mL; A, D, E and listed B vitamins"
+        },
+        "afterOpening": {
+          "status": "named_manufacturer_product_page_explicit",
+          "months": 3,
+          "notes": "Only this named Multi 30 mL drops product, less than 25°C. Do not apply to standard or Forte."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://bsk.ir/products/قطره-لیپوزوفر-مولتی/",
+          "role": "named_Iranian_manufacturer_product_page"
+        },
+        {
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/",
+          "role": "clinical_context_only_not_product_label"
+        }
+      ]
+    },
+    {
+      "key": "base:bsk-liposofer",
+      "name": "لیپوزوفر معمولی BSK ۳۰ میلی‌لیتر",
+      "fields": {
+        "storage": {
+          "status": "manufacturer_page_confirmed_general_storage",
+          "belowCelsius": 25,
+          "notes": "Protect from light and moisture; keep out of children's reach. No refrigeration requirement inferred."
+        },
+        "clinical": {
+          "status": "pending_pharmacist_review",
+          "notes": "Accidental iron ingestion is an urgent safety concern. Do not claim absence of all interactions or GI effects; retain product-specific ingredient information and reconcile formulation and prescription. No public dose rule."
+        },
+        "concentration": {
+          "status": "manufacturer_table_not_dosing",
+          "text": "7 mg liposomal iron per 1 mL"
+        },
+        "afterOpening": {
+          "status": "manufacturer_FAQ_insufficient_package_precision",
+          "months": null,
+          "notes": "FAQ answers two months to a generic refrigerator question; product page gives general storage only, without a mandated refrigerator or named current package expiry. Do not extrapolate."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://bsk.ir/products/قطره-لیپوزوفر/",
+          "role": "named_Iranian_manufacturer_product_page"
+        },
+        {
+          "url": "https://bsk.ir/پرسش-و-پاسخ/",
+          "role": "manufacturer_undated_non_lot_specific_FAQ"
+        },
+        {
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/",
+          "role": "clinical_context_only_not_product_label"
+        }
+      ]
+    },
+    {
+      "key": "family:bsk-liposofer-forte-30",
+      "name": "لیپوزوفر فورت BSK ۳۰ میلی‌لیتر",
+      "fields": {
+        "storage": {
+          "status": "manufacturer_page_confirmed_general_storage",
+          "belowCelsius": 25,
+          "notes": "Protect from light, moisture and freezing; keep out of children's reach."
+        },
+        "clinical": {
+          "status": "pending_pharmacist_review",
+          "notes": "Accidental iron ingestion is an urgent safety concern. Do not claim absence of all interactions or GI effects; retain product-specific ingredient information and reconcile formulation and prescription. No public dose rule."
+        },
+        "concentration": {
+          "status": "manufacturer_table_not_dosing",
+          "text": "14 mg liposomal iron per 1 mL"
+        },
+        "afterOpening": {
+          "status": "no_duration_on_exact_product_page",
+          "months": null,
+          "notes": "FAQ mentions a red package but does not identify the form, package revision or exact Forte SKU. No transfer from Multi, regular drops or capsule."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://bsk.ir/products/قطره-لیپوزوفر-فورت/",
+          "role": "named_Iranian_manufacturer_product_page"
+        },
+        {
+          "url": "https://bsk.ir/پرسش-و-پاسخ/",
+          "role": "manufacturer_undated_non_lot_specific_FAQ"
+        },
+        {
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/",
+          "role": "clinical_context_only_not_product_label"
+        }
+      ]
+    },
+    {
+      "key": "family:bsk-klevikids-30",
+      "name": "کلوی کیدز BSK ۳۰ میلی‌لیتر",
+      "fields": {
+        "storage": {
+          "status": "manufacturer_page_confirmed_general_storage",
+          "belowCelsius": 25,
+          "notes": "Protect from light, moisture and freezing; keep out of children's reach."
+        },
+        "afterOpening": {
+          "status": "manufacturer_FAQ_only_not_current_leaflet",
+          "months": null,
+          "notes": "Brand-specific FAQ reports up to three months and ambient stability; named product page gives no numeric opened duration and FAQ does not identify leaflet revision."
+        },
+        "clinical": {
+          "status": "pending_pharmacist_review",
+          "notes": "Manufacturer lists vitamin D-related cautions and need to consider concurrent supplements containing A, D or E. Do not infer EPA or exact product doses from similar DHA products."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://bsk.ir/products/کلوی-کیدز/",
+          "role": "named_Iranian_manufacturer_product_page"
+        },
+        {
+          "url": "https://bsk.ir/پرسش-و-پاسخ/",
+          "role": "manufacturer_undated_non_lot_specific_FAQ"
+        }
+      ]
+    }
+  ]
+}
