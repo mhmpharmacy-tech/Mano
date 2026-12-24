@@ -13,6 +13,8 @@ import { PharmacyClinicSummaryCard } from '../components/PharmacyClinicSummaryCa
 import { CareFollowUpCard, type CareFollowUpDraftPayload } from '../components/CareFollowUpCard.tsx';
 import { DisclosureSection } from '../components/DisclosureSection.tsx';
 
+const LOCAL_CARE_SUMMARY_NOTICE_FA = 'این کارت‌ها خلاصه اطلاعات ثبت‌شده در همین دستگاه هستند؛ دستور صادرشده یا تأییدشده داروساز نیستند.';
+
 export const CareCardsScreen: React.FC = () => privateCareEnabled ? <PrivateCareScreen surface="cards"/> : <LegacyCareCardsScreen/>;
 const LegacyCareCardsScreen: React.FC = () => {
   const {
@@ -105,7 +107,7 @@ const LegacyCareCardsScreen: React.FC = () => {
   };
 
   const handleCopy = async (card: CareCardEntry) => {
-    const text = [card.titleFa, card.subtitleFa, ...card.summaryLinesFa, card.footerNoteFa].join('\n');
+    const text = [card.titleFa, card.subtitleFa, ...card.summaryLinesFa, card.footerNoteFa, LOCAL_CARE_SUMMARY_NOTICE_FA].join('\n');
     try {
       await navigator.clipboard.writeText(text);
       notify('متن کارت مراقبت کپی شد.', 'success');
@@ -152,7 +154,7 @@ const LegacyCareCardsScreen: React.FC = () => {
         tableRows.length === 0
           ? [{ headingFa: 'اقلام و خلاصه کارت مراقبت', linesFa: card.summaryLinesFa }]
           : [],
-      disclaimerFa: card.footerNoteFa,
+      disclaimerFa: [card.footerNoteFa, LOCAL_CARE_SUMMARY_NOTICE_FA].filter(Boolean).join(' '),
     });
     if (!ok) {
       notify('پنجره چاپ توسط مرورگر مسدود شد؛ لطفاً دسترسی Pop-up را بررسی کنید.', 'info');
@@ -232,7 +234,7 @@ const LegacyCareCardsScreen: React.FC = () => {
         <PharmacyClinicSummaryCard embedded />
       </div>
 
-      <p className="mano-sheet-section text-sm leading-7 text-[var(--mano-muted)]" data-testid="local-care-summary-notice">این کارت‌ها خلاصه اطلاعات ثبت‌شده در همین دستگاه هستند؛ دستور صادرشده یا تأییدشده داروساز نیستند.</p>
+      <p className="mano-sheet-section text-sm leading-7 text-[var(--mano-muted)]" data-testid="local-care-summary-notice">{LOCAL_CARE_SUMMARY_NOTICE_FA}</p>
 
       {/* Connected 2-column hairline layout on tablets & desktop */}
       <div className="mano-split-grid">
