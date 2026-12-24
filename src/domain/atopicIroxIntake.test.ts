@@ -2,23 +2,30 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { atlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
+import { atlasOwnerPackageEntry, isAtlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
 import { atlasProductPhotoState, findActiveAtlasProduct, findLensLabelCandidates } from './publicAtlasProduct.ts';
 import receipt from '../../docs/review/catalog-photo-discovery/20261224-atopic-irox-intake.json';
 
-test('six distinct atopic packages are identification-only, with no mapped photo or clinical approval', () => {
+test('six distinct atopic packages are identification-only, with their own mapped photos and no clinical approval', () => {
   assert.equal(receipt.rows.length, 6);
   for (const r of receipt.rows) {
     const row = atlasOwnerPackageEntry(r.key);
     assert.ok(row, r.key);
-    assert.equal(row.photo, null);
+    assert.ok(row.photo);
+    assert.equal(row.photo.sha256, r.displaySha256);
+    assert.equal(row.photo.originalSha256, r.originalSha256);
+    assert.equal(r.clinicalApproved, false);
     assert.equal(row.ingredients, null);
     assert.equal(row.market, r.market);
     assert.equal(findActiveAtlasProduct(r.key)?.packageIdentificationOnly, true);
-    assert.equal(atlasProductPhotoState(r.key).kind, 'missing');
+    assert.equal(atlasProductPhotoState(r.key).kind, 'available');
     assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === r.key));
   }
-  assert.equal(atlasOwnerPackageEntry('pack:dermagor-atopicalm-visage-8h-40ml')?.market, 'foreign');
+  const face = atlasOwnerPackageEntry('pack:dermagor-atopicalm-visage-8h-40ml');
+  assert.ok(face?.photo);
+  assert.equal(face.market, 'foreign');
+  assert.equal(isAtlasOwnerPackageEntry({ ...face, market: 'iran-pack' }), false);
+  assert.equal(isAtlasOwnerPackageEntry({ ...face, photo: { ...face.photo, sourceImageUrl: 'https://other.invalid/photo.webp' } }), false);
   assert.equal(atlasOwnerPackageEntry('pack:matilda-baby-atopic-emollient-50ml')?.pack, '۵۰ میلی‌لیتر');
 });
 

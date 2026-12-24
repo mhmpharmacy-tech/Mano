@@ -438,9 +438,15 @@
       "pack": "۱۰۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=22",
-      "photo": null,
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://atisashop.com/products/elvina-atopic-emollient-cream-100ml",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-elvina-atopic-emollient-cream-100ml.webp",
+        "sha256": "2bbf2292def707d525d3069fa95ad0407be2e76f801ac33ab3f303a564709e9a",
+        "originalSha256": "4775d7b109a2629a33a13bd5c0f27a077095f1b9bd78f78dd0c5aae790d8f564",
+        "sourceImageUrl": "https://atisashop.com/uploads/products/6b06b568e27a7_799.webp",
+        "rights": "owner_attested_exact_retail_file"
+      },
       "strengthReferenceFa": null,
       "marketReferenceUrl": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=22"
     },
@@ -455,9 +461,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=23",
-      "photo": null,
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/elvina-emollient-balm/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-elvina-atopic-emollient-balm-30ml.webp",
+        "sha256": "33bc88dbb7929dbab43f7fa828f06c913c7dbd8bf8078e018613fcca37ac3d76",
+        "originalSha256": "7d8cc17d3113581ef20fd3861da9755176a95589c417c62934ac088a06d04faf",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2024/03/Elvina-Emollient-Balm-30-ml.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      },
       "strengthReferenceFa": null,
       "marketReferenceUrl": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=23"
     },
@@ -472,9 +484,15 @@
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=21",
-      "photo": null,
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/83707",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-elvina-atopic-cleansing-cream-gel-200ml.webp",
+        "sha256": "6a5ca2a47a43a997a770141c859050fed087fa232b9e7f523c81dee16efc6dc4",
+        "originalSha256": "5deff63e9a9bc207b3b94fc09ec85b9432ddeb1309608938860b5d71744f1e2a",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/09/3002791c-1e3f-46c3-b29f-9ef00b7e9ec0.webp",
+        "rights": "owner_attested_exact_retail_file"
+      },
       "strengthReferenceFa": null,
       "marketReferenceUrl": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=21"
     },
@@ -489,9 +507,15 @@
       "pack": "۵۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/matilda-baby-atopic-emollient-cream-50-ml/",
-      "photo": null,
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/matilda-baby-atopic-emollent-cream/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-matilda-baby-atopic-emollient-50ml.webp",
+        "sha256": "1362d977bd1f602196f2335e1ec98ebda51c301a98000b0ee9141c0ffc30c7a3",
+        "originalSha256": "a3d349e7df7dd002f837408cd557b4d5d60dff5281eb1703f152cb87de5d0210",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2023/05/Matilda-Baby-Atopic-Emolent-Cream-50-Ml.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      },
       "strengthReferenceFa": null,
       "marketReferenceUrl": "https://ebneyamin.ir/Store/matilda-baby-atopic-emollient-cream-50-ml/"
     },
@@ -506,9 +530,15 @@
       "pack": "۴۰ میلی‌لیتر",
       "ingredients": null,
       "market": "foreign",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_foreign_pack",
       "sourceUrl": "https://lasante.net/espace-para/beaute-et-soins/beaute-soins-visage/hydratants-et-nourrissants-visage/dhygie-dermagor-atopicalm-creme-nourrissante-visage-40-ml.html",
-      "photo": null,
+      "photo": {
+        "path": "/assets/images/products/mano-intake-dermagor-atopicalm-visage-8h-40ml.webp",
+        "sha256": "cf5b653d0a6badc9151a73833d3e6a689846fb8cda4e278cae6fb47bf4304618",
+        "originalSha256": "d5e8d4b9a50edce506dc5edd82797ef89ee6cf435a72640cf31e51aea9369765",
+        "sourceImageUrl": "https://images.lasante.net/50185-175334-large.webp",
+        "rights": "owner_attested_exact_foreign_retail_file"
+      },
       "strengthReferenceFa": null,
       "marketReferenceUrl": "https://lasante.net/espace-para/beaute-et-soins/beaute-soins-visage/hydratants-et-nourrissants-visage/dhygie-dermagor-atopicalm-creme-nourrissante-visage-40-ml.html"
     },
@@ -523,9 +553,15 @@
       "pack": "۲۵۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://mosbatesabz.com/product/dermagor-atopicalm-cream-250-ml/",
-      "photo": null,
+      "photo": {
+        "path": "/assets/images/products/mano-intake-dermagor-atopicalm-corps-250ml.webp",
+        "sha256": "b60c461d46fe9dd7ebf9b57574682cd8d2ec79a5319f4209f747e8d49215d455",
+        "originalSha256": "0c5c8cc9b64bd4eb4bbb46b41870c7b88ed661ce0cbcf1aa6afdb5cee08ad377",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2020/02/Dermagor-Atopicalm-Cream-250-ml-1.jpg.webp",
+        "rights": "owner_attested_exact_retail_file"
+      },
       "strengthReferenceFa": null,
       "marketReferenceUrl": "https://mosbatesabz.com/product/dermagor-atopicalm-cream-250-ml/"
     }
