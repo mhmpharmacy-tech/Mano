@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "scope": "28 profiles matched by the unsupported formula preparation template; no common preparation ratio or water temperature is inherited across cans.",
+  "preparationSafetyReference": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+  "sourcePriority": "Current same-market same-stage label/leaflet, then exact Iranian manufacturer product literature; retailer claims remain secondary.",
+  "records": [
+    {
+      "key": "base:aptamil-1",
+      "name": "شیر خشک آپتامیل ۱ نوتریشیا (۴۰۰ گرم)",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "asked_for_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:aptamil-2",
+      "name": "شیر خشک آپتامیل ۲ نوتریشیا (۴۰۰ گرم)",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "asked_for_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:aptamil-3",
+      "name": "شیر خشک آپتامیل ۳ نوتریشیا (۴۰۰ گرم)",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "asked_for_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:aptamil-pepti-2",
+      "name": "شیر خشک آپتامیل پپتی ۲ نوتریشیا",
+      "pack": null,
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "pending_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:nan-optipro-1",
+      "name": "شیر خشک نان ۱ اپتی‌پرو نستله",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "asked_for_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:nan-optipro-2",
+      "name": "شیر خشک نان ۲ اپتی‌پرو نستله",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "asked_for_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:nan-optipro-3",
+      "name": "شیر خشک نان ۳ اپتی‌پرو نستله",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "asked_for_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:nan-ha-1",
+      "name": "شیر خشک نان اچ آ ۱ نستله (۴۰۰ گرم)",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "asked_for_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:bebelac-1",
+      "name": "شیر خشک ببلاک ۱ میلوپا (۴۰۰ گرم)",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": {
+        "waterMl": 30,
+        "scoops": 1,
+        "packetRow": 14
+      },
+      "reviewStage": "owner_ratio_only",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:bebelac-2",
+      "name": "شیر خشک ببلاک ۲ میلوپا (۴۰۰ گرم)",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": {
+        "waterMl": 30,
+        "scoops": 1,
+        "packetRow": 21
+      },
+      "reviewStage": "owner_ratio_only",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:bebelac-3",
+      "name": "شیر خشک ببلاک ۳ میلوپا (۴۰۰ گرم)",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": {
+        "waterMl": 30,
+        "scoops": 1,
+        "packetRow": 28
+      },
+      "reviewStage": "owner_ratio_only",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:bebelac-ar",
+      "name": "شیر خشک ببلاک AR (آنتی‌رفلاکس) میلوپا (۴۰۰ گرم)",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "pending_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:bebelac-lf",
+      "name": "شیر خشک ببلاک LF (بدون لاکتوز) میلوپا (۴۰۰ گرم)",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "pending_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:bebelac-comfort",
+      "name": "شیر خشک ببلاک کامفورت میلوپا (۴۰۰ گرم)",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "pending_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:biomil-plus-1",
+      "name": "شیر خشک بیومیل پلاس ۱ فاسکا",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "pending_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:biomil-2",
+      "name": "شیر خشک بیومیل ۲ فاسکا (۴۰۰ گرم)",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "pending_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:biomil-soy",
+      "name": "شیر خشک بیومیل سوی فاسکا (۴۰۰ گرم)",
+      "pack": "400 گرم",
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "pending_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:supramil-1",
+      "name": "شیر خشک سوپرامیل ۱ فاسکا (۴۰۰ گرم)",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": {
+        "waterMl": 30,
+        "scoops": 1,
+        "packetRow": 42
+      },
+      "reviewStage": "owner_ratio_only",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:supramil-2",
+      "name": "شیر خشک سوپرامیل ۲ فاسکا (۴۰۰ گرم)",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": {
+        "waterMl": 30,
+        "scoops": 1,
+        "packetRow": 49
+      },
+      "reviewStage": "owner_ratio_only",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "base:guigoz-1",
+      "name": "شیر خشک گیگوز ۱ نستله (۴۰۰ گرم)",
+      "pack": "400 g",
+      "exactPackPrepRatioOwnerReported": {
+        "waterMl": 30,
+        "scoops": 1,
+        "packetRow": 35
+      },
+      "reviewStage": "owner_ratio_only",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "family:guigoz-2-400",
+      "name": "شیر خشک گیگوز ۲ نستله ۴۰۰ گرم",
+      "pack": "400 گرم",
+      "exactPackPrepRatioOwnerReported": {
+        "waterMl": 30,
+        "scoops": 1,
+        "packetRow": 94
+      },
+      "reviewStage": "owner_ratio_only",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "family:guigoz-3-400",
+      "name": "شیر خشک گیگوز ۳ نستله ۴۰۰ گرم",
+      "pack": "400 گرم",
+      "exactPackPrepRatioOwnerReported": {
+        "waterMl": 30,
+        "scoops": 1,
+        "packetRow": 99
+      },
+      "reviewStage": "owner_ratio_only",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "family:biomil-plus-3-400",
+      "name": "شیر خشک بیومیل پلاس ۳ فاسبل ۴۰۰ گرم",
+      "pack": "400 گرم",
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "pending_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "family:truvital-1-400",
+      "name": "تروویتال ۱ — ۴۰۰ گرم؛ پودر شیرخشک",
+      "pack": "400 گرم",
+      "exactPackPrepRatioOwnerReported": {
+        "waterMl": 30,
+        "scoops": 1,
+        "packetRow": 124
+      },
+      "reviewStage": "owner_ratio_only",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "family:truvital-2-400",
+      "name": "تروویتال ۲ — ۴۰۰ گرم؛ پودر شیرخشک",
+      "pack": "400 گرم",
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "asked_for_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "family:biomil-plus-2-400",
+      "name": "بیومیل پلاس ۲ — ۴۰۰ گرم؛ پودر شیرخشک",
+      "pack": "400 گرم",
+      "exactPackPrepRatioOwnerReported": null,
+      "reviewStage": "pending_exact_can",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "family:sma-pro-1-400",
+      "name": "اس ام ای پرو ۱ — ۴۰۰ گرم",
+      "pack": "400 گرم",
+      "exactPackPrepRatioOwnerReported": {
+        "waterMl": 30,
+        "scoops": 1,
+        "packetRow": 114
+      },
+      "reviewStage": "owner_ratio_only",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    },
+    {
+      "key": "family:sma-pro-2-400",
+      "name": "اس ام ای پرو ۲ — ۴۰۰ گرم",
+      "pack": "400 گرم",
+      "exactPackPrepRatioOwnerReported": {
+        "waterMl": 30,
+        "scoops": 1,
+        "packetRow": 119
+      },
+      "reviewStage": "owner_ratio_only",
+      "requiresSameCanWaterTemperature": true,
+      "requiresSameCanInUseStorage": true,
+      "publicEligible": false
+    }
+  ]
+}
