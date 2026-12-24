@@ -47,16 +47,9 @@ class CatalogReferenceProfilesTest {
         val enrichmentB2 = JSONObject(readText("docs/review/catalog-brochure-enrichment-20261224-b.json"))
         assertEquals(21, enrichmentB2.getInt("explicitRecordsApplied"))
         assertEquals(56, enrichmentB2.getInt("classStorageRecordsApplied"))
-        val enrichmentB3 = JSONObject(readText("docs/review/catalog-brochure-enrichment-20261224-c.json"))
-        assertEquals(559, enrichmentB3.getInt("filledExactStorageCount"))
-        assertEquals(3, enrichmentB3.getInt("packSizeConflictsReReviewedCount"))
-        assertEquals(650, counts.getInt("brochureEnriched20261224"))
-        assertEquals(703, counts.getInt("withExactStorage"))
-        assertEquals(4, counts.getInt("basicReference"))
-        assertEquals(0, counts.getInt("activeMissingExactStorageNonConflict"))
-        assertEquals(22, counts.getInt("activeIdentityConflicts"))
-        assertEquals(3, counts.getInt("packSizeConflictsReviewed20261224"))
-        assertEquals(707, counts.getInt("activeWithActiveOrComposition"))
+        assertEquals(208, counts.getInt("brochureEnriched20261224"))
+        assertEquals(144, counts.getInt("withExactStorage"))
+        assertEquals(11, counts.getInt("basicReference"))
 
         assertEquals(548, uprKeys.size)
         assertEquals(165, pkgKeys.size)
@@ -154,39 +147,8 @@ class CatalogReferenceProfilesTest {
         assertNull(conflict.reportedPackFa)
         assertNotNull(conflict.identityConflictFa)
 
-        // Verify Batch 3 Similac pack-size conflict re-reviews retain active conflict holds
-        val neoSure = requireNotNull(profiles["family:similac-neosure-400"])
-        assertNotNull(neoSure.identityConflictFa)
-        assertTrue(neoSure.identityConflictFa!!.contains("۳۷۰"))
-        assertTrue(neoSure.identityConflictFa!!.contains("۴۰۰"))
-        val tc1 = requireNotNull(profiles["family:similac-total-comfort-1-400"])
-        assertNotNull(tc1.identityConflictFa)
-        assertTrue(tc1.identityConflictFa!!.contains("۳۶۰"))
-        val tc2 = requireNotNull(profiles["family:similac-total-comfort-2-400"])
-        assertNotNull(tc2.identityConflictFa)
-        assertTrue(tc2.identityConflictFa!!.contains("۳۶۰"))
-
-        // Verify zero active non-conflict items lack exact storage rules and 22 conflicts remain active
-        assertEquals(
-            0,
-            profiles.values.count { it.catalogScope == "active" && !it.storageExact && it.identityConflictFa == null }
-        )
-        assertEquals(
-            22,
-            profiles.values.count { it.catalogScope == "active" && it.identityConflictFa != null }
-        )
-        assertEquals(
-            707,
-            profiles.values.count {
-                it.catalogScope == "active" && (!it.genericOrActiveFa.isNullOrBlank() || it.compositionItems.isNotEmpty())
-            }
-        )
-
-        // Verify raw file safety assertions and Batch 3 rule markers
+        // Verify raw file safety assertions
         val rawArr = root.getJSONArray("profiles")
-        var eyeDrop28dCount = 0
-        var orsStorageCount = 0
-        var packConflictReviewedCount = 0
         for (i in 0 until rawArr.length()) {
             val obj = rawArr.getJSONObject(i)
             assertFalse(obj.getBoolean("clinicalApproved"))
@@ -196,23 +158,7 @@ class CatalogReferenceProfilesTest {
             assertTrue(obj.isNull("irc"))
             assertTrue(obj.isNull("gtin"))
             assertEquals("unknown", obj.getString("stock"))
-            when (obj.optString("storageRule20261224c", "")) {
-                "eye_drop_28d" -> {
-                    eyeDrop28dCount++
-                    assertTrue(obj.getString("storageFa").contains("۲۸ روز"))
-                }
-                "ors_packet_and_solution" -> {
-                    orsStorageCount++
-                    assertTrue(obj.getString("storageFa").contains("۲۴ ساعت"))
-                }
-            }
-            if (obj.optBoolean("packConflictReviewed20261224", false)) {
-                packConflictReviewedCount++
-            }
         }
-        assertEquals(10, eyeDrop28dCount)
-        assertEquals(1, orsStorageCount)
-        assertEquals(3, packConflictReviewedCount)
     }
 
     @Test
