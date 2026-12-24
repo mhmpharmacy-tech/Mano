@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:nan-expertpro-lf",
+  "market": "Iran",
+  "variant": "NAN ExpertPro Lactose Free",
+  "field": "netWeight",
+  "ownerReportedCartonReading": {
+    "grams": 400
+  },
+  "basis": "Owner confirmed physical package net mass. Corroborates Nestlé Iran LF table; exact pack recipe, lot and photo not verified by this exchange.",
+  "eligibleForPublicRelease": false
+}
