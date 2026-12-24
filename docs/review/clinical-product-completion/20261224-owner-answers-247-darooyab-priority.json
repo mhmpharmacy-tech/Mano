@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 247,
+      "key": "family:dimetin-toliddaru",
+      "volumeMl": 30,
+      "reference": {
+        "type": "Daroyab exact brand page",
+        "url": "https://www.darooyab.ir/B-1228035289/DIMETIN-ORAL-DROP",
+        "generalStorageBelowC": 30,
+        "afterOpeningDuration": "one month",
+        "specificInUseTemperatureStated": false,
+        "refrigerationRequirementStated": false
+      },
+      "preferredProposedLabelFa": "شرایط کلی: زیر ۳۰ درجه سانتی‌گراد. مهلت پس از بازکردن: حداکثر یک ماه. شرایط اختصاصی دما پس از بازکردن در این منبع ذکر نشده است.",
+      "priorOwnerReadingPreserved": {
+        "inUseStorage": "refrigerated",
+        "status": "not used in proposed public text; no photo/leaflet available for reconciliation"
+      },
+      "scopeExcludes": [
+        "family:dimetimax-shahrdaru"
+      ],
+      "underTwoPublicDosing": false,
+      "eligibleForPublicRelease": false
+    }
+  ]
+}
