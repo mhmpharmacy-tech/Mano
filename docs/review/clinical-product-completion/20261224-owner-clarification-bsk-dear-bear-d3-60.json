@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:bsk-dear-bear-d3-60",
+  "market": "Iran",
+  "variant": "BSK Dear Bear D3 gummies, 60 count",
+  "field": "compositionServingDenominator",
+  "ownerReportedCartonReading": {
+    "gummies": 1
+  },
+  "basis": "Owner confirmed physical package table is per one gummy. Website 'per sachet' not adopted. Vitamin D amount, age, chewing safety and clinical eligibility not established by this answer.",
+  "eligibleForPublicRelease": false,
+  "doseCalculationEligible": false
+}
