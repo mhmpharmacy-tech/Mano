@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 217,
+      "darooyab": "https://www.darooyab.ir/B-2395402975437331/CLOTRIMAZOLE-HYDROCORTISONE-TOLIDAROU-1-1-15-gr-Topical-Cream",
+      "evidence": "exact identity; pediatric leaflet not verified",
+      "darukadeSamePackClinicalPageFound": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 223,
+      "darooyab": "https://www.darooyab.ir/B-9038648156933842/COMBIPRSAL-0-5-2-5MG-Nebulisation",
+      "evidence": "exact identity; no verified age eligibility of Iranian package",
+      "darukadeSamePackClinicalPageFound": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 245,
+      "darooyab": "https://www.darooyab.ir/B-1228135811/DIMETIMEX-40MG-ML-DROP",
+      "evidence": "exact identity; no matching pediatric text found on product page",
+      "darukadeSamePackClinicalPageFound": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 247,
+      "darooyab": "https://www.darooyab.ir/B-1228035289/DIMETIN-ORAL-DROP",
+      "evidence": "brand page discusses children; distinct exact in-use refrigeration not corroborated, and no pediatric recommendation activated",
+      "darukadeSamePackClinicalPageFound": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 249,
+      "darooyab": "https://www.darooyab.ir/B-6909507758571684/MOTILENA-ORAL-SUSPENSION-1-mg-1-mL-120ML",
+      "evidence": "exact 120 mL identity; no pediatric text found on product page",
+      "darukadeSamePackClinicalPageFound": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 251,
+      "darooyab": "https://www.darooyab.ir/G-2576/Domperidone",
+      "evidence": "generic threshold restriction corroborates Iranian manufacturer's label; not evidence for young child eligibility",
+      "darukadeSamePackClinicalPageFound": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false,
+      "iranianManufacturer": "https://ofoghdarou.com/medical/allergy/domperion/",
+      "manufacturerAndGenericSafetyRestriction": {
+        "minAgeYears": 12,
+        "minWeightKg": 35,
+        "notTransferableToOtherPacks": true
+      }
+    },
+    {
+      "n": 253,
+      "darooyab": "https://www.darooyab.ir/B-7466326768529279/DOMPERIDONE-SINA-PISHGAM-ORAL-SUSPENSION-1-mg-1-mL-120ML",
+      "evidence": "exact identity; generic information not transferred as label",
+      "darukadeSamePackClinicalPageFound": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 294,
+      "darooyab": "https://www.darooyab.ir/B-1228035586/METOCLOPRAMIDE-AMIN-4MG-ML-15ML-ORAL-DROP",
+      "evidence": "exact identity; injection discussion cannot approve oral drops",
+      "darukadeSamePackClinicalPageFound": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 295,
+      "darooyab": "https://www.darooyab.ir/B-1228102233/METOCLOPRAMIDE-BEHSA-4MG-ML-15ML-ORAL-DROP",
+      "evidence": "exact identity; no exact pediatric oral-drop authorization verified",
+      "darukadeSamePackClinicalPageFound": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 296,
+      "darooyab": "https://www.darooyab.ir/B-1228100857/METOCLOPRAMIDE-DP-4MG-ML-15ML-ORAL-DROP",
+      "evidence": "exact identity; no exact pediatric oral-drop authorization verified",
+      "darukadeSamePackClinicalPageFound": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 297,
+      "darooyab": "https://www.darooyab.ir/B-1228051357/METOCLOPRAMIDE-HAKIM-4MG-ML-15ML-ORAL-DROP",
+      "evidence": "exact identity; injection discussion cannot approve oral drops",
+      "darukadeSamePackClinicalPageFound": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "ownerConditionalApproval": "applies also to pediatric use where clinically pertinent evidence from requested references substantiates the precise claim and the same exact product; identity alone does not qualify",
+  "pediatricRiskReference": "https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines"
+}
