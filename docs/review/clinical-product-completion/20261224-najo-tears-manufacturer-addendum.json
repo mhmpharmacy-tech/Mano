@@ -20,18 +20,35 @@
           "strength": "0.2%"
         }
       ],
-      "assessment": "Historical company profile directly supports the carbomer listing over an isolated reseller's polyvinyl alcohol claim. Keep historical evidence distinct from the current pictured pack; confirm the current panel before public concentration and retain the other clinical holds."
+      "assessment": "Historical company profile directly supports the carbomer listing over an isolated reseller's polyvinyl alcohol claim. Keep historical evidence distinct from the current pictured pack; confirm the current panel before public concentration and retain the other clinical holds.",
+      "ownerReportedInUsePeriod": {
+        "days": 14,
+        "startsAt": "first_opening",
+        "evidence": "Owner pharmacist confirms separate applicable wording on both respective cartons; no independently read leaflet or same-pack side-panel image.",
+        "confirmedOn": "2026-12-24",
+        "storageCondition": null,
+        "publicPublished": false
+      },
+      "ownerPharmacistReviewOfHistoricalFormula": true
     },
     {
       "key": "pack:najo-tears-gel-5g",
-      "assessment": "The official product page confirms identity and size. Do not copy the 10 g formula or any retailer 28-day statement without the same-pack panel."
+      "assessment": "The official product page confirms identity and size. Do not copy the 10 g formula or any retailer 28-day statement without the same-pack panel.",
+      "ownerReportedInUsePeriod": {
+        "days": 14,
+        "startsAt": "first_opening",
+        "evidence": "Owner pharmacist confirms separate applicable wording on both respective cartons; no independently read leaflet or same-pack side-panel image.",
+        "confirmedOn": "2026-12-24",
+        "storageCondition": null,
+        "publicPublished": false
+      }
     }
   ],
   "stillNeeded": [
-    "Current 5 g and 10 g carton ingredient side or leaflet",
-    "Exact storage and after-opening wording, minimum pediatric age if stated",
-    "Pharmacist review before first family-facing clinical release"
+    "Current 5 g and 10 g carton ingredient side or leaflet to verify formula, storage and pediatric age if stated",
+    "Independently confirm the two label transcriptions and check if storage conditions qualify the 14-day period"
   ],
   "publicFieldsChanged": false,
-  "clinicalRuntime": false
+  "clinicalRuntime": false,
+  "sourceConflictNote": "Retailer 28-day statement is not transferred; owner reports 14 days separately for both current packs."
 }
