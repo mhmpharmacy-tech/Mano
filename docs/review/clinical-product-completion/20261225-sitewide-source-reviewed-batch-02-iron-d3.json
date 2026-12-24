@@ -26,10 +26,19 @@
           "status": "resolved_for_this_package"
         },
         "openFields": [
-          "storage",
-          "after-opening period",
-          "package revision if needed for variants"
-        ]
+          "تطبیق شرایط نگهداری با همین نسخهٔ جعبه",
+          "مهلت پس از اولین بازکردن"
+        ],
+        "storage": {
+          "status": "manufacturer_page_only_package_revision_unverified",
+          "text": "زیر ۲۵ درجه، دور از نور و رطوبت؛ از یخ‌زدگی محافظت شود.",
+          "source": "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/"
+        },
+        "clinicalPrecautions": {
+          "status": "review_only",
+          "text": "هیپرکلسمی در مصرف بیش از حد؛ مصرف هم‌زمان تیازیدها نیازمند بررسی به‌علت خطر افزایش کلسیم خون. سایر منابع دریافت ویتامین D نیز بررسی شوند.",
+          "source": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        }
       }
     },
     {
