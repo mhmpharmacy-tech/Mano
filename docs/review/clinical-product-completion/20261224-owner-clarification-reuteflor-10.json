@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:reuteflor-10",
+  "market": "Iran",
+  "variant": "Reuteflor 10 sachets; separate from 28 sachets",
+  "field": "generalStorage",
+  "ownerReportedCartonReading": {
+    "refrigerate": true
+  },
+  "basis": "Owner confirmed refrigeration on the 10-sachet carton, corroborating the manufacturer page for that pack. The official 28-sachet leaflet remains distinct. Exact numeric range and label photo not supplied in this exchange.",
+  "eligibleForPublicRelease": false
+}
