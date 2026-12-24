@@ -1235,6 +1235,23 @@
       "reviewHoldFa": "سن، مقدار مصرف و دمای نگهداری هنوز تأیید نشده‌اند. مهلت بالا فقط برای همین بسته ثبت شده است.",
       "labelPopulationFa": null,
       "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:ribosan-kids-avival-120ml",
+      "sourceUrl": "https://ebneyamin.ir/Store/ribozan-kids-syrup-120-ml/",
+      "labelScopeFa": "نام ریبوزان Kids، شربت و حجم ۱۲۰ میلی‌لیتر روی نمای جعبهٔ آبی خواناست؛ جدول پشت جعبه در این عکس نیست.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "عنوان Kids روی جعبه حداقل سن یا دوز مشخصی را تأیید نمی‌کند."
+      ],
+      "distinctionFa": "مدل آبی Kids؛ مدل سبز Adult محصول جداگانه است و جایگزین این بسته نیست.",
+      "reviewHoldFa": "ترکیبات، سن، دستور مصرف، شرایط نگهداری و مهلت پس از بازکردن تا تطبیق بروشور همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     }
   ]
 }

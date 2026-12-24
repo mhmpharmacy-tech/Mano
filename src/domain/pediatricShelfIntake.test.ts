@@ -8,7 +8,7 @@ import provenance from '../../docs/review/catalog-photo-discovery/20261221-pedia
 
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 test('shelf identities are searchable identification-only records', () => {
-  assert.equal(atlasShelfPackageEntries.length, 53);
+  assert.equal(atlasShelfPackageEntries.length, 54);
   for (const row of atlasShelfPackageEntries) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
@@ -120,4 +120,15 @@ test('Culic Pediatric retains a distinct visual-only package', () => {
   assert.equal(row.pack, '۱۲۰ میلی‌لیتر');
   assert.equal(atlasProductPhotoState(key).kind, 'available');
   assert.equal(provenance.entries.find(p => p.key === key)?.clinicalApproval, false);
+});
+
+test('Ribosan registers the blue Kids box only, without clinical or green Adult claims', () => {
+  const d = atlasShelfPackageEntries.filter(x => /ribosan/i.test(x.key));
+  assert.equal(d.length, 1);
+  const x = d[0];
+  assert.equal(x.key, 'pack:ribosan-kids-avival-120ml');
+  assert.equal(x.group, 'cough');
+  assert.equal(x.pack, '۱۲۰ میلی‌لیتر');
+  assert.equal(x.ingredients, null);
+  assert.equal(x.photo?.sha256, '336f5391a16d77a8ad55d61340f025ba262865ca4ee51906895ec76e1389311b');
 });

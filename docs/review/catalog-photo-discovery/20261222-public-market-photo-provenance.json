@@ -366,6 +366,18 @@
       "ownerVisualApproval": true,
       "clinicalApproval": false,
       "notes": "Owner requested catalogue addition. Unaltered content of the end panel, perspective-corrected and laid onto white; not a full front or medication-label verification."
+    },
+    {
+      "key": "pack:ribosan-kids-avival-120ml",
+      "sourcePage": "https://ebneyamin.ir/Store/ribozan-kids-syrup-120-ml/",
+      "original": "docs/review/source-originals/20261224-ribosan-kids/ribosan-kids-avival-120ml-crop.webp",
+      "originalSha256": "606e9524a6b466583d24e132f1ebb8cfff1e5967b8faf5359a78ddb1c216339f",
+      "display": "public/assets/images/products/mano-intake-ribosan-kids-avival-120ml.webp",
+      "displaySha256": "336f5391a16d77a8ad55d61340f025ba262865ca4ee51906895ec76e1389311b",
+      "origin": "owner_supplied_photograph_crop",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Direct perspective crop of blue Kids front only from owner photo (SHA-256 1a1cd6af65ec467a6f08269e78c2fcacd4d28d7512bb4a79aba6bd34d5c5c762); white 1600-square normalization. No reconstruction and no green Adult packaging."
     }
   ]
 }
