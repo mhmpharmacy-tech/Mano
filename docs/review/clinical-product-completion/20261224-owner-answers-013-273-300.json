@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 13,
+      "key": "base:eurhovital-osteo-juice",
+      "selection": "D: ۶۰۰ واحد؛ کلسیم: ۳۷۵ میلی‌گرم",
+      "ownerReportedLabelReading": {
+        "vitaminDUnits": 600,
+        "calciumMg": 375
+      },
+      "openFields": [
+        "tableServingBasis"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 273,
+      "key": "family:ibuprofen-daroupakhsh",
+      "selection": "فعلاً رد",
+      "ownerDecision": "hold_identity_unresolved",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 274,
+      "key": "family:ibuprofen-pharmachemi-100",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 275,
+      "key": "family:ketoconazole-behvazan-shampoo-100",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 276,
+      "key": "family:ketoconazole-daroupakhsh-cream-30",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 277,
+      "key": "family:ketoconazole-daroupakhsh-lotion-20",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 278,
+      "key": "family:ketof-behestan",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 279,
+      "key": "family:ketotifen-abidi",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 280,
+      "key": "family:ketotifen-alborz",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 281,
+      "key": "family:ketotifen-kharazmi-60",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 282,
+      "key": "family:ketozifen-behvazan-5",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 283,
+      "key": "family:ketson-toliddaru-5",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 284,
+      "key": "family:kidofast-alhavi-120",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 285,
+      "key": "family:lactulose-alborz",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 286,
+      "key": "family:lactulose-asa",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 287,
+      "key": "family:lactulose-exir",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 288,
+      "key": "family:lactulose-kimazi-120",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 289,
+      "key": "family:lactulose-razak",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 290,
+      "key": "family:lactulose-shahrdaru",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 291,
+      "key": "family:lactulose-yarateb",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 292,
+      "key": "family:loratadine-nixada-60",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 293,
+      "key": "family:loratadine-tehranchemie-60",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 294,
+      "key": "family:metoclopramide-amin-15",
+      "selection": "فعلاً کنار بماند",
+      "ownerDecision": "hold_excluded_pending_new_explicit_review",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 295,
+      "key": "family:metoclopramide-behsa-15",
+      "selection": "فعلاً کنار بماند",
+      "ownerDecision": "hold_excluded_pending_new_explicit_review",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 296,
+      "key": "family:metoclopramide-daroupakhsh-15",
+      "selection": "فعلاً کنار بماند",
+      "ownerDecision": "hold_excluded_pending_new_explicit_review",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 297,
+      "key": "family:metoclopramide-hakim-15",
+      "selection": "فعلاً کنار بماند",
+      "ownerDecision": "hold_excluded_pending_new_explicit_review",
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 298,
+      "key": "family:metronidazole-alhavi",
+      "selection": "آماده‌ست؛ مهلت بعد از بازکردن نوشته",
+      "ownerReportedLabelReading": {
+        "readyToUseSuspension": true,
+        "afterOpeningDurationStated": true
+      },
+      "openFields": [
+        "exactAfterOpeningDuration",
+        "storageDuringInUse"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 299,
+      "key": "family:metronidazole-emad",
+      "selection": "آماده‌ست؛ مهلت بعد از بازکردن نوشته",
+      "ownerReportedLabelReading": {
+        "readyToUseSuspension": true,
+        "afterOpeningDurationStated": true
+      },
+      "openFields": [
+        "exactAfterOpeningDuration",
+        "storageDuringInUse"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 300,
+      "key": "family:metronidazole-pakdaru",
+      "selection": "آماده‌ست؛ مهلت بعد از بازکردن نوشته",
+      "ownerReportedLabelReading": {
+        "readyToUseSuspension": true,
+        "afterOpeningDurationStated": true
+      },
+      "openFields": [
+        "exactAfterOpeningDuration",
+        "storageDuringInUse"
+      ],
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Owner-reported readings only. Row 13 denominator and exact in-use periods for 298–300 remain open. No publication authorization."
+}
