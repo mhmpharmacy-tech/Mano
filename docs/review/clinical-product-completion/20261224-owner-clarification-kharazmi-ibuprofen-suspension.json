@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:ibuprofen-kharazmi-suspension",
+  "market": "Iran",
+  "variant": "Kharazmi ibuprofen oral suspension; not 40 mg/mL drops",
+  "field": "compositionConcentration",
+  "ownerReportedCartonReading": {
+    "ingredient": "ibuprofen",
+    "amountMg": 120,
+    "basisMl": 5
+  },
+  "basis": "Owner confirmed suspension package reading. Manufacturer page's inconsistent body 100 mg/5 mL and linked drop-strength carton remain excluded. Confirm readable exact manufacturer carton, product and lot; do not activate any clinical use.",
+  "eligibleForPublicRelease": false,
+  "doseCalculationEligible": false
+}
