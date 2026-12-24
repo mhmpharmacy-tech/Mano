@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "bb328189c307127c2131fd874b8b975940a7dad5",
+  "sourceScope": "Evidence only. Storage excursion is not post-opening shelf-life. Compare exact form before copying a statement; these records do not modify product/runtime data.",
+  "records": [
+    {
+      "key": "family:farabiotic-atoflor-drops-5",
+      "source": "https://farabiotic.com/fa_ir/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9/atoflor-drops/",
+      "evidence": {
+        "pack": "۵ میلی‌لیتر",
+        "composition": "طبق صفحه فارسی سازنده، مجموع یک میلیارد سلول فعال لیوفیلیزه L. rhamnosus و B. lactis در ۵ قطره؛ سهم هر گونه جدا اعلام نشده.",
+        "storage": "۲ تا ۸ درجه، دور از نور و رطوبت؛ تحمل حداکثر یک هفته زیر ۲۵ درجه."
+      },
+      "hold": "مهلت پس از بازشدن تأیید نشد. صفحه انگلیسی سازنده متن رامنوفلور را هم دارد؛ اعداد بخش رامنوفلور به آتوفلور منتقل نشد.",
+      "reviewStatus": "manufacturer_evidence_pending_exact_local_label_and_pharmacist",
+      "afterOpeningDays": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:farabiotic-sabular-sachet-10",
+      "source": "https://farabiotic.com/fa_ir/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B3%D8%A7%D8%A8%D9%88%D9%84%D8%A7%D8%B1/",
+      "evidence": {
+        "pack": "۱۰ ساشه",
+        "composition": "طبق صفحه فارسی سازنده: ۵ میلیارد CFU از S. boulardii در هر ساشهٔ ۱ گرمی؛ شناسهٔ سویه در این صفحه ذکر نشده.",
+        "storage": "۲ تا ۸ درجه؛ تحمل حداکثر یک هفته زیر ۲۵ درجه."
+      },
+      "hold": "قابل تعمیم به کپسول یا سایر مخمرها نیست. ادعاهای کاربرد، سن و تداخل برای انتشار وارد نشد؛ استفاده در گروه‌های پرخطر نیاز به ارزیابی ویژه دارد.",
+      "reviewStatus": "manufacturer_evidence_pending_exact_local_label_and_pharmacist",
+      "afterOpeningDays": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:pediabest-iron",
+      "source": "https://www.pediabest.com/iron/",
+      "evidence": {
+        "pack": "۳۰ میلی‌لیتر طبق صفحهٔ سازنده",
+        "storage": "سازنده پس از بازشدن یخچال را ذکر کرده، بدون مهلت عددی در متن صفحه."
+      },
+      "hold": "مهلت ۳۰ یا ۵۰ روز محصولات دیگر این برند قابل انتقال نیست. آهن المنتال و سن مصرف تا تطابق برچسب همین عرضه خالی‌اند.",
+      "reviewStatus": "manufacturer_evidence_pending_exact_local_label_and_pharmacist",
+      "afterOpeningDays": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:dayonix-irofix-drops-30",
+      "source": "https://dayonixpharma.com/irofix/",
+      "evidence": {
+        "scope": "صفحه برند بررسی شد؛ برچسب کامل همین قطره ایرانی و پایهٔ مقدار آهن المنتال از متن در دسترس تأیید نشد."
+      },
+      "hold": "غلظت، سن و پایداری پس از بازشدن از کپسول یا قطره فورت منتقل نمی‌شود.",
+      "reviewStatus": "exact_form_not_verified",
+      "afterOpeningDays": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:dayonix-irofix-forte-drops-30",
+      "source": "https://dayonixpharma.com/product/irofix-forte/",
+      "evidence": {
+        "scope": "صفحه فعلی سازنده مربوط به کپسول فورت است، نه قطره فورت ۳۰ میلی‌لیتری ایرانی."
+      },
+      "hold": "مقدار کپسول نباید به‌صورت mg/mL یا دستور قطره وارد شود؛ برچسب دقیق قطره لازم است.",
+      "reviewStatus": "exact_form_not_verified",
+      "afterOpeningDays": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    }
+  ]
+}

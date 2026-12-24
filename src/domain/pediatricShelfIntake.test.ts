@@ -8,7 +8,7 @@ import provenance from '../../docs/review/catalog-photo-discovery/20261221-pedia
 
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 test('shelf identities are searchable identification-only records', () => {
-  assert.equal(atlasShelfPackageEntries.length, 41);
+  assert.equal(atlasShelfPackageEntries.length, 43);
   for (const row of atlasShelfPackageEntries) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);

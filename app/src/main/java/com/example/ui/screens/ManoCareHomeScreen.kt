@@ -2,13 +2,16 @@ package com.example.ui.screens
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -80,12 +83,16 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
@@ -127,6 +134,102 @@ private data class HomeCareToolItem(
   val testTag: String,
   val onClick: () -> Unit,
 )
+
+private data class HomeCardMotionState(
+  val isHovered: Boolean,
+  val isPressed: Boolean,
+  val scale: Float,
+  val translationYPx: Float,
+  val shadowElevation: Dp,
+  val borderWidth: Dp,
+  val iconScale: Float,
+  val iconRotationZ: Float,
+  val chevronShiftXPx: Float,
+)
+
+@Composable
+private fun rememberHomeCardMotionState(
+  interactionSource: MutableInteractionSource,
+  baseElevation: Dp = 0.dp,
+  hoverElevationBoost: Dp = 5.dp,
+  baseBorderWidth: Dp = 0.85.dp,
+  hoverBorderWidth: Dp = 1.4.dp,
+  hoverScale: Float = 1.016f,
+  pressScale: Float = 0.972f,
+  labelPrefix: String = "home_card",
+): HomeCardMotionState {
+  val isHovered by interactionSource.collectIsHoveredAsState()
+  val isPressed by interactionSource.collectIsPressedAsState()
+  val density = LocalDensity.current
+
+  val scale by animateFloatAsState(
+    targetValue = when {
+      isPressed -> pressScale
+      isHovered -> hoverScale
+      else -> 1f
+    },
+    animationSpec = if (isPressed) ManoMotion.TactilePressSpring else ManoMotion.HoverScaleSpring,
+    label = "${labelPrefix}_scale",
+  )
+  val liftDp by animateDpAsState(
+    targetValue = when {
+      isPressed -> 0.5.dp
+      isHovered -> (-2.5).dp
+      else -> 0.dp
+    },
+    animationSpec = ManoMotion.HoverLiftDpSpring,
+    label = "${labelPrefix}_lift",
+  )
+  val elevation by animateDpAsState(
+    targetValue = when {
+      isPressed -> (baseElevation - 1.dp).coerceAtLeast(0.dp)
+      isHovered -> baseElevation + hoverElevationBoost
+      else -> baseElevation
+    },
+    animationSpec = ManoMotion.HoverLiftDpSpring,
+    label = "${labelPrefix}_elevation",
+  )
+  val borderWidth by animateDpAsState(
+    targetValue = if (isHovered || isPressed) hoverBorderWidth else baseBorderWidth,
+    animationSpec = ManoMotion.HoverBorderWidthSpring,
+    label = "${labelPrefix}_border_w",
+  )
+  val iconScale by animateFloatAsState(
+    targetValue = when {
+      isPressed -> 0.94f
+      isHovered -> 1.11f
+      else -> 1f
+    },
+    animationSpec = ManoMotion.HoverTiltSpring,
+    label = "${labelPrefix}_icon_scale",
+  )
+  val iconRotationZ by animateFloatAsState(
+    targetValue = when {
+      isPressed -> 2f
+      isHovered -> -5f
+      else -> 0f
+    },
+    animationSpec = ManoMotion.HoverTiltSpring,
+    label = "${labelPrefix}_icon_rot",
+  )
+  val chevronShiftDp by animateDpAsState(
+    targetValue = if (isHovered || isPressed) (-4).dp else 0.dp,
+    animationSpec = ManoMotion.HoverLiftDpSpring,
+    label = "${labelPrefix}_chevron_shift",
+  )
+
+  return HomeCardMotionState(
+    isHovered = isHovered,
+    isPressed = isPressed,
+    scale = scale,
+    translationYPx = with(density) { liftDp.toPx() },
+    shadowElevation = elevation,
+    borderWidth = borderWidth,
+    iconScale = iconScale,
+    iconRotationZ = iconRotationZ,
+    chevronShiftXPx = with(density) { chevronShiftDp.toPx() },
+  )
+}
 
 /**
  * MANO Kid Care Home — Editorial Pediatric Sanctuary.
@@ -457,12 +560,32 @@ fun ManoCareHomeScreen(
 
       if (onOpenProductAtlas != null) {
         item {
-          ManoButton(
-            text = "اطلس محصولات مانو · شناخت بسته‌بندی",
-            onClick = onOpenProductAtlas,
-            variant = ManoButtonVariant.Outlined,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).testTag("home_product_atlas"),
+          val atlasInteraction = remember { MutableInteractionSource() }
+          val atlasMotion = rememberHomeCardMotionState(
+            interactionSource = atlasInteraction,
+            hoverScale = 1.012f,
+            pressScale = 0.978f,
+            hoverElevationBoost = 3.dp,
+            labelPrefix = "home_atlas_cta",
           )
+          Box(
+            modifier =
+              Modifier
+                .fillMaxWidth()
+                .hoverable(atlasInteraction)
+                .graphicsLayer {
+                  scaleX = atlasMotion.scale
+                  scaleY = atlasMotion.scale
+                  translationY = atlasMotion.translationYPx
+                },
+          ) {
+            ManoButton(
+              text = "اطلس محصولات مانو · شناخت بسته‌بندی",
+              onClick = onOpenProductAtlas,
+              variant = ManoButtonVariant.Outlined,
+              modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).testTag("home_product_atlas"),
+            )
+          }
         }
       }
 
@@ -507,17 +630,51 @@ fun ManoCareHomeScreen(
           showBottomHairline = true,
           verticalPadding = 18.dp,
         ) {
+          val safetyInteraction = remember { MutableInteractionSource() }
+          val safetyMotion = rememberHomeCardMotionState(
+            interactionSource = safetyInteraction,
+            baseElevation = 0.dp,
+            hoverElevationBoost = 4.dp,
+            baseBorderWidth = 0.75.dp,
+            hoverBorderWidth = 1.25.dp,
+            hoverScale = 1.008f,
+            pressScale = 0.985f,
+            labelPrefix = "home_safety_notice",
+          )
+          val safetyBorderColor by animateColorAsState(
+            targetValue =
+              if (safetyMotion.isHovered || safetyMotion.isPressed) colors.coral.border
+              else Color.Transparent,
+            animationSpec = ManoMotion.DrawerColorSpec,
+            label = "home_safety_border",
+          )
+          val safetyBgColor by animateColorAsState(
+            targetValue =
+              if (safetyMotion.isHovered) colors.coral.container.copy(alpha = if (isDark) 0.24f else 0.42f)
+              else Color.Transparent,
+            animationSpec = ManoMotion.DrawerColorSpec,
+            label = "home_safety_bg",
+          )
           Surface(
             onClick = onCheckSymptoms,
+            interactionSource = safetyInteraction,
             shape = RoundedCornerShape(16.dp),
-            color = Color.Transparent,
+            color = safetyBgColor,
+            border = BorderStroke(safetyMotion.borderWidth, safetyBorderColor),
+            shadowElevation = if (isDark) 0.dp else safetyMotion.shadowElevation,
             modifier =
               Modifier
                 .fillMaxWidth()
+                .hoverable(safetyInteraction)
+                .graphicsLayer {
+                  scaleX = safetyMotion.scale
+                  scaleY = safetyMotion.scale
+                  translationY = safetyMotion.translationYPx
+                }
                 .testTag("home_safety_notice"),
           ) {
             Column(
-              modifier = Modifier.fillMaxWidth(),
+              modifier = Modifier.fillMaxWidth().padding(if (safetyMotion.isHovered) 4.dp else 0.dp).animateContentSize(ManoMotion.DrawerSizeSpring),
               verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
               Row(
@@ -528,6 +685,11 @@ fun ManoCareHomeScreen(
                   modifier =
                     Modifier
                       .size(ManoIconScale.MedallionMd)
+                      .graphicsLayer {
+                        scaleX = safetyMotion.iconScale
+                        scaleY = safetyMotion.iconScale
+                        rotationZ = safetyMotion.iconRotationZ
+                      }
                       .clip(CircleShape)
                       .background(colors.coral.container),
                   contentAlignment = Alignment.Center,
@@ -888,8 +1050,28 @@ private fun BespokeIllustratedHeroBanner(
               HeroProductHighlightsStrip(isDark = isDark)
             }
 
+            val mascotInteraction = remember { MutableInteractionSource() }
+            val mascotHovered by mascotInteraction.collectIsHoveredAsState()
+            val mascotScale by animateFloatAsState(
+              targetValue = if (mascotHovered) 1.07f else 1f,
+              animationSpec = ManoMotion.HoverTiltSpring,
+              label = "hero_mascot_expanded_scale",
+            )
+            val mascotLiftY by animateFloatAsState(
+              targetValue = if (mascotHovered) -8f else 0f,
+              animationSpec = ManoMotion.HoverScaleSpring,
+              label = "hero_mascot_expanded_lift",
+            )
             Box(
-              modifier = Modifier.size(180.dp),
+              modifier =
+                Modifier
+                  .size(180.dp)
+                  .hoverable(mascotInteraction)
+                  .graphicsLayer {
+                    scaleX = mascotScale
+                    scaleY = mascotScale
+                    translationY = mascotLiftY
+                  },
               contentAlignment = Alignment.Center,
             ) {
               Box(
@@ -900,7 +1082,7 @@ private fun BespokeIllustratedHeroBanner(
                     .background(
                       Brush.radialGradient(
                         colors = listOf(
-                          colors.heroGlow.copy(alpha = if (isDark) 0.42f else 0.24f),
+                          colors.heroGlow.copy(alpha = if (isDark) (if (mascotHovered) 0.56f else 0.42f) else (if (mascotHovered) 0.34f else 0.24f)),
                           colors.heroWarmHalo.copy(alpha = if (isDark) 0.18f else 0.14f),
                           Color.Transparent,
                         )
@@ -946,8 +1128,28 @@ private fun BespokeIllustratedHeroBanner(
                   color = primaryText,
                   modifier = Modifier.weight(1f),
                 )
+                val compactMascotInteraction = remember { MutableInteractionSource() }
+                val compactMascotHovered by compactMascotInteraction.collectIsHoveredAsState()
+                val compactMascotScale by animateFloatAsState(
+                  targetValue = if (compactMascotHovered) 1.09f else 1f,
+                  animationSpec = ManoMotion.HoverTiltSpring,
+                  label = "hero_mascot_compact_scale",
+                )
+                val compactMascotLiftY by animateFloatAsState(
+                  targetValue = if (compactMascotHovered) -5f else 0f,
+                  animationSpec = ManoMotion.HoverScaleSpring,
+                  label = "hero_mascot_compact_lift",
+                )
                 Box(
-                  modifier = Modifier.size(68.dp),
+                  modifier =
+                    Modifier
+                      .size(68.dp)
+                      .hoverable(compactMascotInteraction)
+                      .graphicsLayer {
+                        scaleX = compactMascotScale
+                        scaleY = compactMascotScale
+                        translationY = compactMascotLiftY
+                      },
                   contentAlignment = Alignment.Center,
                 ) {
                   Box(
@@ -958,7 +1160,7 @@ private fun BespokeIllustratedHeroBanner(
                         .background(
                           Brush.radialGradient(
                             colors = listOf(
-                              colors.heroGlow.copy(alpha = if (isDark) 0.48f else 0.26f),
+                              colors.heroGlow.copy(alpha = if (isDark) (if (compactMascotHovered) 0.62f else 0.48f) else (if (compactMascotHovered) 0.36f else 0.26f)),
                               colors.heroWarmHalo.copy(alpha = if (isDark) 0.22f else 0.14f),
                               Color.Transparent,
                             )
@@ -1233,23 +1435,39 @@ private fun HeroQuickPillButton(
   modifier: Modifier = Modifier,
 ) {
   val interactionSource = remember { MutableInteractionSource() }
-  val isPressed by interactionSource.collectIsPressedAsState()
-  val scale by animateFloatAsState(
-    targetValue = if (isPressed) 0.97f else 1f,
-    animationSpec = ManoMotion.TactilePressSpring,
-    label = "${tag}_scale",
+  val haptics = LocalHapticFeedback.current
+  val motion = rememberHomeCardMotionState(
+    interactionSource = interactionSource,
+    baseElevation = 0.dp,
+    hoverElevationBoost = 3.dp,
+    baseBorderWidth = 1.dp,
+    hoverBorderWidth = 1.45.dp,
+    hoverScale = 1.032f,
+    pressScale = 0.962f,
+    labelPrefix = tag,
+  )
+  val animatedBorder by animateColorAsState(
+    targetValue = if (motion.isHovered || motion.isPressed) iconTint.copy(alpha = 0.65f) else borderColor,
+    animationSpec = ManoMotion.DrawerColorSpec,
+    label = "${tag}_border",
   )
   Surface(
-    onClick = onClick,
+    onClick = {
+      haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+      onClick()
+    },
     interactionSource = interactionSource,
     shape = RoundedCornerShape(999.dp),
     color = containerColor,
-    border = BorderStroke(1.dp, borderColor),
+    border = BorderStroke(motion.borderWidth, animatedBorder),
+    shadowElevation = motion.shadowElevation,
     modifier =
       modifier
+        .hoverable(interactionSource)
         .graphicsLayer {
-          scaleX = scale
-          scaleY = scale
+          scaleX = motion.scale
+          scaleY = motion.scale
+          translationY = motion.translationYPx
         }
         .minimumInteractiveComponentSize()
         .testTag(tag),
@@ -1266,7 +1484,14 @@ private fun HeroQuickPillButton(
         imageVector = icon,
         contentDescription = iconContentDescription,
         tint = iconTint,
-        modifier = Modifier.size(16.dp),
+        modifier =
+          Modifier
+            .size(16.dp)
+            .graphicsLayer {
+              scaleX = motion.iconScale
+              scaleY = motion.iconScale
+              rotationZ = motion.iconRotationZ
+            },
       )
       Text(
         text = label,
@@ -1288,7 +1513,12 @@ private fun HeroQuickPillButton(
           imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
           contentDescription = null,
           tint = iconTint,
-          modifier = Modifier.size(15.dp),
+          modifier =
+            Modifier
+              .size(15.dp)
+              .graphicsLayer {
+                translationX = motion.chevronShiftXPx
+              },
         )
       }
     }
@@ -1335,15 +1565,37 @@ private fun HeroPrimaryActionButton(
 ) {
   val colors = ManoTheme.colors
   val fg = if (isDark) colors.heroDeepStart else colors.onPrimary
+  val interactionSource = remember { MutableInteractionSource() }
+  val haptics = LocalHapticFeedback.current
+  val motion = rememberHomeCardMotionState(
+    interactionSource = interactionSource,
+    baseElevation = 0.dp,
+    hoverElevationBoost = 6.dp,
+    baseBorderWidth = 0.dp,
+    hoverBorderWidth = 1.dp,
+    hoverScale = 1.022f,
+    pressScale = 0.966f,
+    labelPrefix = "hero_primary_cta",
+  )
   Surface(
-    onClick = onClick,
+    onClick = {
+      haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+      onClick()
+    },
+    interactionSource = interactionSource,
     shape = ManoComponentDefaults.ButtonShape,
     color = if (isDark) colors.heroOnDark else colors.sage.accent,
     contentColor = fg,
-    shadowElevation = 0.dp,
+    shadowElevation = if (isDark) 0.dp else motion.shadowElevation,
     modifier =
       modifier
         .heightIn(min = 52.dp)
+        .hoverable(interactionSource)
+        .graphicsLayer {
+          scaleX = motion.scale
+          scaleY = motion.scale
+          translationY = motion.translationYPx
+        }
         .minimumInteractiveComponentSize()
         .testTag("home_menu_fever"),
   ) {
@@ -1356,8 +1608,13 @@ private fun HeroPrimaryActionButton(
         modifier =
           Modifier
             .size(28.dp)
+            .graphicsLayer {
+              scaleX = motion.iconScale
+              scaleY = motion.iconScale
+              rotationZ = motion.iconRotationZ
+            }
             .clip(RoundedCornerShape(9.dp))
-            .background(fg.copy(alpha = 0.14f)),
+            .background(fg.copy(alpha = if (motion.isHovered) 0.22f else 0.14f)),
         contentAlignment = Alignment.Center,
       ) {
         if (glyph != null) {
@@ -1393,15 +1650,48 @@ private fun HeroSecondaryGlassButton(
   val colors = ManoTheme.colors
   val fg = if (isDark) colors.heroOnDark else colors.ink
   val iconTint = if (isDark) colors.heroGlow else colors.sage.accent
+  val interactionSource = remember { MutableInteractionSource() }
+  val haptics = LocalHapticFeedback.current
+  val motion = rememberHomeCardMotionState(
+    interactionSource = interactionSource,
+    baseElevation = 0.dp,
+    hoverElevationBoost = 5.dp,
+    baseBorderWidth = 1.dp,
+    hoverBorderWidth = 1.5.dp,
+    hoverScale = 1.022f,
+    pressScale = 0.966f,
+    labelPrefix = "hero_secondary_cta",
+  )
+  val borderColor by animateColorAsState(
+    targetValue =
+      when {
+        motion.isHovered || motion.isPressed -> iconTint
+        isDark -> colors.heroGlassBorder
+        else -> colors.sage.border
+      },
+    animationSpec = ManoMotion.DrawerColorSpec,
+    label = "hero_secondary_border",
+  )
   Surface(
-    onClick = onClick,
+    onClick = {
+      haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+      onClick()
+    },
+    interactionSource = interactionSource,
     shape = ManoComponentDefaults.ButtonShape,
-    color = if (isDark) colors.heroGlass else colors.card.copy(alpha = 0.88f),
+    color = if (isDark) colors.heroGlass else colors.card.copy(alpha = if (motion.isHovered) 0.98f else 0.88f),
     contentColor = fg,
-    border = BorderStroke(1.dp, if (isDark) colors.heroGlassBorder else colors.sage.border),
+    border = BorderStroke(motion.borderWidth, borderColor),
+    shadowElevation = if (isDark) 0.dp else motion.shadowElevation,
     modifier =
       modifier
         .heightIn(min = 52.dp)
+        .hoverable(interactionSource)
+        .graphicsLayer {
+          scaleX = motion.scale
+          scaleY = motion.scale
+          translationY = motion.translationYPx
+        }
         .minimumInteractiveComponentSize()
         .testTag("home_fever_dose_quick_card"),
   ) {
@@ -1414,6 +1704,11 @@ private fun HeroSecondaryGlassButton(
         modifier =
           Modifier
             .size(28.dp)
+            .graphicsLayer {
+              scaleX = motion.iconScale
+              scaleY = motion.iconScale
+              rotationZ = motion.iconRotationZ
+            }
             .clip(RoundedCornerShape(9.dp))
             .background(if (isDark) colors.heroGlassBorder.copy(alpha = 0.35f) else colors.sage.container),
         contentAlignment = Alignment.Center,
@@ -1452,15 +1747,35 @@ private fun HeroPharmacistActionButton(
   val colors = ManoTheme.colors
   val containerColor = colors.lavender.accent
   val textColor = if (isDark) colors.heroDeepStart else colors.onPrimary
+  val interactionSource = remember { MutableInteractionSource() }
+  val haptics = LocalHapticFeedback.current
+  val motion = rememberHomeCardMotionState(
+    interactionSource = interactionSource,
+    baseElevation = if (isDark) 0.dp else 2.dp,
+    hoverElevationBoost = 6.dp,
+    hoverScale = 1.016f,
+    pressScale = 0.974f,
+    labelPrefix = "hero_pharmacist_cta",
+  )
   Surface(
-    onClick = onClick,
+    onClick = {
+      haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+      onClick()
+    },
+    interactionSource = interactionSource,
     shape = ManoComponentDefaults.ButtonShape,
     color = containerColor,
     contentColor = textColor,
-    shadowElevation = if (isDark) 0.dp else 2.dp,
+    shadowElevation = if (isDark) 0.dp else motion.shadowElevation,
     modifier =
       modifier
         .heightIn(min = 52.dp)
+        .hoverable(interactionSource)
+        .graphicsLayer {
+          scaleX = motion.scale
+          scaleY = motion.scale
+          translationY = motion.translationYPx
+        }
         .minimumInteractiveComponentSize()
         .testTag("home_pharmacist_hero_cta"),
   ) {
@@ -1477,8 +1792,13 @@ private fun HeroPharmacistActionButton(
           modifier =
             Modifier
               .size(28.dp)
+              .graphicsLayer {
+                scaleX = motion.iconScale
+                scaleY = motion.iconScale
+                rotationZ = motion.iconRotationZ
+              }
               .clip(RoundedCornerShape(9.dp))
-              .background(textColor.copy(alpha = 0.16f)),
+              .background(textColor.copy(alpha = if (motion.isHovered) 0.26f else 0.16f)),
           contentAlignment = Alignment.Center,
         ) {
           if (glyph != null) {
@@ -1513,7 +1833,12 @@ private fun HeroPharmacistActionButton(
         Icon(
           imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
           contentDescription = null,
-          modifier = Modifier.size(18.dp),
+          modifier =
+            Modifier
+              .size(18.dp)
+              .graphicsLayer {
+                translationX = motion.chevronShiftXPx
+              },
         )
       }
     }
@@ -1590,15 +1915,36 @@ private fun PharmacistSpotlightBand(
             )
           }
         }
+        val spotInteraction = remember { MutableInteractionSource() }
+        val haptics = LocalHapticFeedback.current
+        val spotMotion = rememberHomeCardMotionState(
+          interactionSource = spotInteraction,
+          baseElevation = 0.dp,
+          hoverElevationBoost = 6.dp,
+          hoverScale = 1.016f,
+          pressScale = 0.974f,
+          labelPrefix = "home_spotlight_cta",
+        )
         Surface(
-          onClick = onAskPharmacist,
+          onClick = {
+            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            onAskPharmacist()
+          },
+          interactionSource = spotInteraction,
           shape = RoundedCornerShape(50),
           color = colors.lavender.accent,
           contentColor = buttonTextColor,
+          shadowElevation = if (isDark) 0.dp else spotMotion.shadowElevation,
           modifier =
             Modifier
               .fillMaxWidth()
               .heightIn(min = 50.dp)
+              .hoverable(spotInteraction)
+              .graphicsLayer {
+                scaleX = spotMotion.scale
+                scaleY = spotMotion.scale
+                translationY = spotMotion.translationYPx
+              }
               .minimumInteractiveComponentSize()
               .testTag("home_pharmacist_spotlight_cta"),
         ) {
@@ -1616,7 +1962,12 @@ private fun PharmacistSpotlightBand(
             Icon(
               imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
               contentDescription = null,
-              modifier = Modifier.size(18.dp),
+              modifier =
+                Modifier
+                  .size(18.dp)
+                  .graphicsLayer {
+                    translationX = spotMotion.chevronShiftXPx
+                  },
             )
           }
         }
@@ -1639,11 +1990,41 @@ private fun HeroProductHighlightsStrip(isDark: Boolean) {
     horizontalArrangement = Arrangement.spacedBy(8.dp),
   ) {
     highlights.forEach { (label, accent) ->
+      val pillInteraction = remember(label) { MutableInteractionSource() }
+      val pillMotion = rememberHomeCardMotionState(
+        interactionSource = pillInteraction,
+        baseElevation = 0.dp,
+        hoverElevationBoost = 3.dp,
+        baseBorderWidth = 0.75.dp,
+        hoverBorderWidth = 1.25.dp,
+        hoverScale = 1.032f,
+        pressScale = 0.97f,
+        labelPrefix = "hero_highlight_$label",
+      )
+      val pillBorder by animateColorAsState(
+        targetValue =
+          when {
+            pillMotion.isHovered -> accent.copy(alpha = 0.68f)
+            isDark -> colors.heroGlassBorder
+            else -> colors.border.copy(alpha = 0.65f)
+          },
+        animationSpec = ManoMotion.DrawerColorSpec,
+        label = "hero_highlight_border_$label",
+      )
       Surface(
         shape = RoundedCornerShape(12.dp),
-        color = if (isDark) colors.heroGlass else colors.card.copy(alpha = 0.84f),
-        border = BorderStroke(0.75.dp, if (isDark) colors.heroGlassBorder else colors.border.copy(alpha = 0.65f)),
-        modifier = Modifier.weight(1f),
+        color = if (isDark) colors.heroGlass else colors.card.copy(alpha = if (pillMotion.isHovered) 0.96f else 0.84f),
+        border = BorderStroke(pillMotion.borderWidth, pillBorder),
+        shadowElevation = if (isDark) 0.dp else pillMotion.shadowElevation,
+        modifier =
+          Modifier
+            .weight(1f)
+            .hoverable(pillInteraction)
+            .graphicsLayer {
+              scaleX = pillMotion.scale
+              scaleY = pillMotion.scale
+              translationY = pillMotion.translationYPx
+            },
       ) {
         Row(
           modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
@@ -1654,6 +2035,10 @@ private fun HeroProductHighlightsStrip(isDark: Boolean) {
             modifier =
               Modifier
                 .size(6.dp)
+                .graphicsLayer {
+                  scaleX = pillMotion.iconScale
+                  scaleY = pillMotion.iconScale
+                }
                 .clip(CircleShape)
                 .background(accent),
           )
@@ -1766,12 +2151,38 @@ private fun ManoApothecaryToolboxCabinet(
           }
         }
         Spacer(Modifier.width(8.dp))
+        val searchInteraction = remember { MutableInteractionSource() }
+        val haptics = LocalHapticFeedback.current
+        val searchMotion = rememberHomeCardMotionState(
+          interactionSource = searchInteraction,
+          baseElevation = 0.dp,
+          hoverElevationBoost = 3.dp,
+          baseBorderWidth = 1.dp,
+          hoverBorderWidth = 1.4.dp,
+          hoverScale = 1.035f,
+          pressScale = 0.96f,
+          labelPrefix = "care_search_pill",
+        )
         Surface(
-          onClick = onOpenGlobalSearch,
+          onClick = {
+            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            onOpenGlobalSearch()
+          },
+          interactionSource = searchInteraction,
           color = colors.sage.container,
           shape = ManoComponentDefaults.ButtonShape,
-          border = BorderStroke(1.dp, colors.sage.border),
-          modifier = Modifier.minimumInteractiveComponentSize().testTag("care_section_more"),
+          border = BorderStroke(searchMotion.borderWidth, if (searchMotion.isHovered) colors.sage.accent else colors.sage.border),
+          shadowElevation = searchMotion.shadowElevation,
+          modifier =
+            Modifier
+              .hoverable(searchInteraction)
+              .graphicsLayer {
+                scaleX = searchMotion.scale
+                scaleY = searchMotion.scale
+                translationY = searchMotion.translationYPx
+              }
+              .minimumInteractiveComponentSize()
+              .testTag("care_section_more"),
         ) {
           Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
@@ -1782,7 +2193,14 @@ private fun ManoApothecaryToolboxCabinet(
               imageVector = Icons.Rounded.Search,
               contentDescription = null,
               tint = colors.sage.accent,
-              modifier = Modifier.size(16.dp),
+              modifier =
+                Modifier
+                  .size(16.dp)
+                  .graphicsLayer {
+                    scaleX = searchMotion.iconScale
+                    scaleY = searchMotion.iconScale
+                    rotationZ = searchMotion.iconRotationZ
+                  },
             )
             Text(
               text = "جست‌وجو",
@@ -1860,23 +2278,33 @@ private fun ApothecaryCategoryBar(
 ) {
   val colors = ManoTheme.colors
   val interactionSource = remember { MutableInteractionSource() }
-  val isPressed by interactionSource.collectIsPressedAsState()
-  val pressScale by animateFloatAsState(
-    targetValue = if (isPressed) 0.978f else 1f,
-    animationSpec = ManoMotion.TactilePressSpring,
-    label = "apothecary_bar_press_scale",
+  val haptics = LocalHapticFeedback.current
+  val motion = rememberHomeCardMotionState(
+    interactionSource = interactionSource,
+    baseElevation = if (isSelected) 3.dp else 0.dp,
+    hoverElevationBoost = 5.dp,
+    baseBorderWidth = if (isSelected) 1.35.dp else 0.85.dp,
+    hoverBorderWidth = 1.5.dp,
+    hoverScale = 1.014f,
+    pressScale = 0.978f,
+    labelPrefix = "apothecary_bar",
   )
   val animatedBgColor by animateColorAsState(
     targetValue =
-      if (isSelected) family.container.copy(alpha = if (colors.isDark) 0.44f else 0.72f)
-      else colors.elevated,
+      when {
+        isSelected -> family.container.copy(alpha = if (colors.isDark) 0.44f else 0.72f)
+        motion.isHovered -> family.container.copy(alpha = if (colors.isDark) 0.24f else 0.36f)
+        else -> colors.elevated
+      },
     animationSpec = ManoMotion.DrawerColorSpec,
     label = "apothecary_bar_bg",
   )
   val animatedBorderColor by animateColorAsState(
     targetValue =
-      if (isSelected) family.accent
-      else family.border.copy(alpha = if (colors.isDark) 0.55f else 0.72f),
+      when {
+        isSelected || motion.isHovered -> family.accent
+        else -> family.border.copy(alpha = if (colors.isDark) 0.55f else 0.72f)
+      },
     animationSpec = ManoMotion.DrawerColorSpec,
     label = "apothecary_bar_border",
   )
@@ -1885,28 +2313,25 @@ private fun ApothecaryCategoryBar(
     animationSpec = ManoMotion.DrawerFloatSpring,
     label = "apothecary_bar_chevron_rot",
   )
-  val chevronShiftX by animateFloatAsState(
-    targetValue = if (isPressed || isSelected) -3f else 0f,
-    animationSpec = ManoMotion.DrawerFloatSpring,
-    label = "apothecary_bar_chevron_shift",
-  )
 
   Surface(
-    onClick = onClick,
+    onClick = {
+      haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+      onClick()
+    },
     interactionSource = interactionSource,
     shape = RoundedCornerShape(18.dp),
     color = animatedBgColor,
-    border =
-      BorderStroke(
-        width = if (isSelected) 1.35.dp else 0.85.dp,
-        color = animatedBorderColor,
-      ),
+    border = BorderStroke(width = motion.borderWidth, color = animatedBorderColor),
+    shadowElevation = if (colors.isDark) 0.dp else motion.shadowElevation,
     modifier =
       Modifier
         .fillMaxWidth()
+        .hoverable(interactionSource)
         .graphicsLayer {
-          scaleX = pressScale
-          scaleY = pressScale
+          scaleX = motion.scale
+          scaleY = motion.scale
+          translationY = motion.translationYPx
         }
         .minimumInteractiveComponentSize()
         .testTag(testTag),
@@ -1926,7 +2351,14 @@ private fun ApothecaryCategoryBar(
       ) {
         // Sculpted Category Emblem with Number Badge
         Box(
-          modifier = Modifier.size(40.dp),
+          modifier =
+            Modifier
+              .size(40.dp)
+              .graphicsLayer {
+                scaleX = motion.iconScale
+                scaleY = motion.iconScale
+                rotationZ = motion.iconRotationZ
+              },
           contentAlignment = Alignment.Center,
         ) {
           Surface(
@@ -2051,7 +2483,7 @@ private fun ApothecaryCategoryBar(
                 .size(18.dp)
                 .graphicsLayer {
                   rotationZ = chevronRotation
-                  translationX = chevronShiftX
+                  translationX = if (isSelected) motion.chevronShiftXPx - 2f else motion.chevronShiftXPx
                 },
           )
         }
@@ -2111,17 +2543,65 @@ private fun PracticalCareToolCard(
 ) {
   val colors = ManoTheme.colors
   val isPharmacistTile = tool.testTag == "home_ask_pharmacist"
+  val interactionSource = remember { MutableInteractionSource() }
+  val haptics = LocalHapticFeedback.current
+  val motion = rememberHomeCardMotionState(
+    interactionSource = interactionSource,
+    baseElevation = if (colors.isDark) 0.dp else 1.dp,
+    hoverElevationBoost = 6.dp,
+    baseBorderWidth = if (isPharmacistTile) 1.25.dp else 0.75.dp,
+    hoverBorderWidth = 1.5.dp,
+    hoverScale = 1.028f,
+    pressScale = 0.964f,
+    labelPrefix = tool.testTag,
+  )
+  val animatedCardBg by animateColorAsState(
+    targetValue =
+      when {
+        isPharmacistTile && motion.isHovered -> colors.lavender.container.copy(alpha = if (colors.isDark) 0.90f else 1f)
+        isPharmacistTile -> colors.lavender.container.copy(alpha = if (colors.isDark) 0.72f else 0.92f)
+        motion.isHovered -> tool.family.container.copy(alpha = if (colors.isDark) 0.24f else 0.34f)
+        else -> colors.card
+      },
+    animationSpec = ManoMotion.DrawerColorSpec,
+    label = "${tool.testTag}_bg",
+  )
+  val animatedCardBorder by animateColorAsState(
+    targetValue =
+      when {
+        motion.isHovered || motion.isPressed -> tool.family.accent
+        isPharmacistTile -> colors.lavender.border
+        else -> colors.border.copy(alpha = if (colors.isDark) 0.55f else 0.78f)
+      },
+    animationSpec = ManoMotion.DrawerColorSpec,
+    label = "${tool.testTag}_border",
+  )
+  val chevronTint by animateColorAsState(
+    targetValue = if (motion.isHovered || motion.isPressed) tool.family.accent else colors.muted.copy(alpha = 0.75f),
+    animationSpec = ManoMotion.DrawerColorSpec,
+    label = "${tool.testTag}_chevron_tint",
+  )
   Surface(
-    onClick = tool.onClick,
-    color = if (isPharmacistTile) colors.lavender.container.copy(alpha = if (colors.isDark) 0.72f else 0.92f) else colors.card,
+    onClick = {
+      haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+      tool.onClick()
+    },
+    interactionSource = interactionSource,
+    color = animatedCardBg,
     shape = RoundedCornerShape(16.dp),
-    border =
-      BorderStroke(
-        width = if (isPharmacistTile) 1.25.dp else 0.75.dp,
-        color = if (isPharmacistTile) colors.lavender.border else colors.border.copy(alpha = if (colors.isDark) 0.55f else 0.78f),
-      ),
-    shadowElevation = if (colors.isDark) 0.dp else 1.dp,
-    modifier = modifier.heightIn(min = 96.dp).minimumInteractiveComponentSize().testTag(tool.testTag),
+    border = BorderStroke(width = motion.borderWidth, color = animatedCardBorder),
+    shadowElevation = if (colors.isDark) 0.dp else motion.shadowElevation,
+    modifier =
+      modifier
+        .heightIn(min = 96.dp)
+        .hoverable(interactionSource)
+        .graphicsLayer {
+          scaleX = motion.scale
+          scaleY = motion.scale
+          translationY = motion.translationYPx
+        }
+        .minimumInteractiveComponentSize()
+        .testTag(tool.testTag),
   ) {
     Column(
       modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 11.dp),
@@ -2136,8 +2616,15 @@ private fun PracticalCareToolCard(
           shape = RoundedCornerShape(12.dp),
           color = Color.Transparent,
           border = BorderStroke(0.75.dp, tool.family.border.copy(alpha = if (colors.isDark) 0.55f else 0.72f)),
-          shadowElevation = if (colors.isDark) 0.dp else 1.5.dp,
-          modifier = Modifier.size(38.dp),
+          shadowElevation = if (colors.isDark) 0.dp else (if (motion.isHovered) 3.dp else 1.5.dp),
+          modifier =
+            Modifier
+              .size(38.dp)
+              .graphicsLayer {
+                scaleX = motion.iconScale
+                scaleY = motion.iconScale
+                rotationZ = motion.iconRotationZ
+              },
         ) {
           Box(
             modifier =
@@ -2168,8 +2655,13 @@ private fun PracticalCareToolCard(
         Icon(
           imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
           contentDescription = null,
-          tint = colors.muted.copy(alpha = 0.75f),
-          modifier = Modifier.size(16.dp),
+          tint = chevronTint,
+          modifier =
+            Modifier
+              .size(16.dp)
+              .graphicsLayer {
+                translationX = motion.chevronShiftXPx
+              },
         )
       }
       Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -2201,12 +2693,39 @@ internal fun FeverTimelineOverviewCard(
 ) {
   val colors = ManoTheme.colors
   val cardShape = ManoComponentDefaults.CardShape
+  val cardInteraction = remember { MutableInteractionSource() }
+  val cardMotion = rememberHomeCardMotionState(
+    interactionSource = cardInteraction,
+    baseElevation = if (colors.isDark) 0.dp else 4.dp,
+    hoverElevationBoost = 5.dp,
+    baseBorderWidth = 1.dp,
+    hoverBorderWidth = 1.4.dp,
+    hoverScale = 1.008f,
+    pressScale = 0.992f,
+    labelPrefix = cardTestTag,
+  )
+  val cardBorderColor by animateColorAsState(
+    targetValue =
+      if (cardMotion.isHovered) colors.sage.accent.copy(alpha = 0.8f)
+      else colors.sage.border.copy(alpha = if (colors.isDark) 0.72f else 0.88f),
+    animationSpec = ManoMotion.DrawerColorSpec,
+    label = "${cardTestTag}_border",
+  )
   Surface(
     color = colors.card,
     shape = cardShape,
-    border = BorderStroke(1.dp, colors.sage.border.copy(alpha = if (colors.isDark) 0.72f else 0.88f)),
-    shadowElevation = if (colors.isDark) 0.dp else 4.dp,
-    modifier = Modifier.fillMaxWidth().testTag(cardTestTag),
+    border = BorderStroke(cardMotion.borderWidth, cardBorderColor),
+    shadowElevation = if (colors.isDark) 0.dp else cardMotion.shadowElevation,
+    modifier =
+      Modifier
+        .fillMaxWidth()
+        .hoverable(cardInteraction)
+        .graphicsLayer {
+          scaleX = cardMotion.scale
+          scaleY = cardMotion.scale
+          translationY = cardMotion.translationYPx
+        }
+        .testTag(cardTestTag),
   ) {
     Column(
       modifier =

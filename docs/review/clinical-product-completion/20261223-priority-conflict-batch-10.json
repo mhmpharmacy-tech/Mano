@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "bb328189c307127c2131fd874b8b975940a7dad5",
+  "sourceScope": "Priority conflict recheck. Verified pack identity fields do not lift existing clinical holds or authorize substitutions. No public catalog or runtime changes.",
+  "records": [
+    {
+      "key": "base:intrapharm-fefol-kids",
+      "sources": [
+        "https://ofoghdarou.com/supplements/fefol/fefolipo-7mg-drops/",
+        "https://ofoghdarou.com/supplements/fefol/fefolipo-14mg-drops/",
+        "https://ofoghdarou.com/en/catalog/products/"
+      ],
+      "decision": "تفکیک دو قدرت تأیید شد؛ پیوند خودکار به رکورد جاری نیاز به بازبینی دارد.",
+      "verifiedField": {
+        "separatePresentations": [
+          "قطره ففولیپو ۷",
+          "قطره ففولیپو ۱۴"
+        ],
+        "lowerStrengthCatalogBasis": "برای نسخه ۷، کاتالوگ انگلیسی افق دارو مبنای هر میلی‌لیتر را صریح نوشته است.",
+        "higherStrengthDenominator": null
+      },
+      "remaining": "برای نسخه ۱۴، عدد روی صفحه محصول بدون مبنای حجمی روشن است. عکس جدول همان جعبه و تطبیق نام ففول کیدز/ففولیپو با شناسه مستقل لازم است.",
+      "reviewStatus": "existing_conflict_rechecked_not_released",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:arta-baby-synbiotic-30",
+      "sources": [
+        "https://artabiotic.com/products/artabiotic-baby-sachets/",
+        "https://artabiotic.com/en/products/artabiotic-baby-sachets/"
+      ],
+      "decision": "دو زبان وب‌سایت سازنده عبارت بالای ۱۲ سال را تکرار می‌کنند؛ ترجمه اختلاف سنی با منابع بازار را حل نمی‌کند.",
+      "verifiedField": {
+        "presentation": "۳۰ ساشه یک‌گرمی؛ صفحه سازنده BS01، LGG، FOS و D3 را ذکر می‌کند.",
+        "confirmedIranAge": null
+      },
+      "remaining": "بروشور همان ۳۰ ساشه یا پاسخ رسمی سازنده برای سن و تطبیق سویه لازم است. عبارت بازاری نوزاد یا ادعای معمولیِ بدون ویتامین D به معنای تأیید نیست.",
+      "reviewStatus": "existing_conflict_rechecked_not_released",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:bsk-kid3-fort-15",
+      "sources": [
+        "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/",
+        "https://github.com/mhmpharmacy-tech/Mano/blob/5d25443479abb769766282bda69780dd1a5da812/docs/review/catalog-photo-discovery/20261208-v20-final-hold-evidence.json"
+      ],
+      "decision": "رونویسی تاریخی و گزارش کارتن با هم ناسازگارند؛ صفحه کنونی در بررسی قابل بازیابی نبود.",
+      "verifiedField": {
+        "packReferenceMl": 15,
+        "exactConcentration": null,
+        "dropToMlConversion": null
+      },
+      "remaining": "برچسب پشت جعبه یا پاسخ کتبی سازنده درباره واحد بین‌المللی در میلی‌لیتر و مشخصات قطره‌چکان؛ هیچ تبدیل یا عددی برای دوزینگ وارد نشد.",
+      "reviewStatus": "existing_conflict_rechecked_not_released",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:similac-neosure-400",
+      "sources": [
+        "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=2"
+      ],
+      "decision": "وزن در کاتالوگ رسمی تأیید شد؛ هیچ کار تازه‌ای روی وزن اصلی لازم نیست.",
+      "verifiedField": {
+        "iranDistributorDocumentedWeightGrams": 370,
+        "historicalKeySuffixIsNotPackWeight": true
+      },
+      "remaining": "احتمال نسخه ۴۰۰ مستقل و دستور آماده‌سازی/نگهداری هنوز تأیید نشده است.",
+      "reviewStatus": "existing_conflict_rechecked_not_released",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:similac-total-comfort-1-400",
+      "sources": [
+        "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=3"
+      ],
+      "decision": "وزن در کاتالوگ رسمی مرحله ۱ تأیید شد.",
+      "verifiedField": {
+        "iranDistributorDocumentedWeightGrams": 360,
+        "historicalKeySuffixIsNotPackWeight": true
+      },
+      "remaining": "مرحله ۱ مستقل بماند؛ جدول روی قوطی و پیمانه راهنمای آماده‌سازی‌اند، نه شناسه تاریخی.",
+      "reviewStatus": "existing_conflict_rechecked_not_released",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:similac-total-comfort-2-400",
+      "sources": [
+        "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=4"
+      ],
+      "decision": "وزن در کاتالوگ رسمی مرحله ۲ تأیید شد.",
+      "verifiedField": {
+        "iranDistributorDocumentedWeightGrams": 360,
+        "historicalKeySuffixIsNotPackWeight": true
+      },
+      "remaining": "مرحله ۲ مستقل بماند؛ سن و آماده‌سازی بدون برچسب همین مرحله وارد نشود.",
+      "reviewStatus": "existing_conflict_rechecked_not_released",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    }
+  ]
+}

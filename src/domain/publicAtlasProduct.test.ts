@@ -236,3 +236,17 @@ test('Persian package spelling variants find the corresponding intake records', 
   assert.ok(searchPublicAtlasProducts('ایویکیدز').some(p => p.key === 'pack:eviderm-evikids-head-body-200'));
   assert.ok(searchPublicAtlasProducts('ساپو زینک').some(p => p.key === 'pack:saponine-sapo-zinc-200'));
 });
+
+test('Kid3 Forte keeps disputed source strength out of public identity without changing ordinary Kid3',()=>{
+  const forte='family:bsk-kid3-fort-15';
+  assert.equal(unifiedCatalog.items.find(row=>row.key===forte)?.reportedIdentity?.strength,'400 IU/drop');
+  assert.equal(findActiveAtlasProduct(forte)?.reportedIdentity?.strength,null);
+  assert.equal(publicAtlasProducts.find(row=>row.key===forte)?.reportedIdentity?.strength,null);
+  assert.equal(findActiveAtlasProduct('family:bsk-kid3-15')?.reportedIdentity?.strength,'400 IU/mL');
+});
+
+test('Arta Baby public identity does not assert a disputed probiotic strain',()=>{
+  const key='family:arta-baby-synbiotic-30';
+  assert.match(unifiedCatalog.items.find(row=>row.key===key)?.reportedIdentity?.active??'',/BB-12/);
+  assert.equal(findActiveAtlasProduct(key)?.reportedIdentity?.active,'سین‌بیوتیک؛ سویه‌های بسته نیازمند تطبیق');
+});
