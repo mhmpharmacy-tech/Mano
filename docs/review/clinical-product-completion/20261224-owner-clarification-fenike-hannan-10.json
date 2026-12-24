@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:fenike-hannan-10",
+  "market": "Iran",
+  "variant": "Hannan Fenike phenol/glycerin ear drops 10 mL; not Kimiagar",
+  "field": "generalStorageTemperature",
+  "ownerReportedCartonReading": {
+    "minimumCelsius": 4,
+    "maximumCelsius": 30
+  },
+  "previouslyOwnerReported": {
+    "durationAfterOpeningDays": 20
+  },
+  "basis": "Owner confirmed the general temperature range on Hannan carton specifically; previous 20-day claim is distinct user-provided evidence. No evidence that this range is separately printed for in-use storage. No clinical indication or release approval.",
+  "eligibleForPublicRelease": false
+}
