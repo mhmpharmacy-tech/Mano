@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:colicez-vitane",
+  "market": "Iran",
+  "variant": "Colicez Vitane 30 mL drops",
+  "field": "generalStorageTemperature",
+  "ownerReportedCartonReading": {
+    "belowCelsius": 30
+  },
+  "basis": "Owner confirmed general temperature on the carton. Secondary 25 C not adopted. Package version, post-opening conditions and duration not independently verified.",
+  "eligibleForPublicRelease": false
+}
