@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:matilda-kids-roll-spf50plus",
+  "market": "Iran",
+  "variant": "Matilda Baby Sun Lotion roll-on SPF 50+ 50 mL",
+  "field": "generalSunProtectionAndUnknownLabeledAge",
+  "source": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Sun-Safety.aspx",
+  "generalGuidance": {
+    "underSixMonthsPrioritizeShadeAndProtectiveClothing": true
+  },
+  "productSpecific": {
+    "minimumAgeMonths": null
+  },
+  "basis": "Owner requests general guidance. AAP advice is not an age indication for this exact Iranian product; Baby front label does not establish a numeric minimum. Do not activate eligibility or release.",
+  "eligibleForPublicRelease": false
+}
