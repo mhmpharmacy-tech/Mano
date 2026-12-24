@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 298,
+      "key": "family:metronidazole-alhavi",
+      "selection": "سوسپانسیون آماده؛ یک هفته بعد از بازکردن",
+      "ownerReportedLabelReading": {
+        "readyToUseSuspension": true,
+        "afterOpeningDurationStated": true,
+        "packVolumeMl": 120,
+        "afterOpeningDuration": "one week",
+        "afterOpeningDurationDays": 7
+      },
+      "openFields": [
+        "storageDuringInUse"
+      ],
+      "eligibleForPublicRelease": false,
+      "supersedesPriorAnswer": true
+    },
+    {
+      "n": 299,
+      "key": "family:metronidazole-emad",
+      "selection": "سوسپانسیون آماده؛ یک هفته بعد از بازکردن",
+      "ownerReportedLabelReading": {
+        "readyToUseSuspension": true,
+        "afterOpeningDurationStated": true,
+        "packVolumeMl": 120,
+        "afterOpeningDuration": "one week",
+        "afterOpeningDurationDays": 7
+      },
+      "openFields": [
+        "storageDuringInUse"
+      ],
+      "eligibleForPublicRelease": false,
+      "supersedesPriorAnswer": true
+    },
+    {
+      "n": 300,
+      "key": "family:metronidazole-pakdaru",
+      "selection": "سوسپانسیون آماده؛ یک هفته بعد از بازکردن",
+      "ownerReportedLabelReading": {
+        "readyToUseSuspension": true,
+        "afterOpeningDurationStated": true,
+        "packVolumeMl": 120,
+        "afterOpeningDuration": "one week",
+        "afterOpeningDurationDays": 7
+      },
+      "openFields": [
+        "storageDuringInUse"
+      ],
+      "eligibleForPublicRelease": false,
+      "supersedesPriorAnswer": true
+    }
+  ],
+  "note": "Owner supplied one week after opening for the three exact packages under discussion. This does not establish refrigeration or apply to other brands, sizes, or reconstituted suspensions."
+}
