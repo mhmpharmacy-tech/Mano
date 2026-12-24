@@ -216,6 +216,30 @@
       "ownerVisualApproval": true,
       "clinicalApproval": false,
       "notes": "Source photograph visually reviewed for shampoo identity. Separate from baby cleanser. Exact collage variant and clinical label unverified."
+    },
+    {
+      "key": "pack:lafarrerr-kids-spf30plus-40g",
+      "sourcePage": "https://mosbatesabz.com/product/la-farrerr-spf30-kids-sunscreen-cream/",
+      "original": "public/assets/images/products/mano-intake-lafarrerr-kids-spf30plus-40g.webp",
+      "originalSha256": "74ff3fb02c51bac6641b61864c31986054159dd504ea1ff9f073d6d1b967aa1b",
+      "display": "public/assets/images/products/mano-intake-lafarrerr-kids-spf30plus-40g.webp",
+      "displaySha256": "74ff3fb02c51bac6641b61864c31986054159dd504ea1ff9f073d6d1b967aa1b",
+      "origin": "owner_supplied_normalized_reference",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Owner approved this already-normalized file for public visual identification. Archived input and public display use the same unchanged bytes; no upstream camera original is asserted. Iranian retailer listing corroborates the pictured variant, not the origin of these bytes. Not label, ingredient, age, use, storage, or clinical verification."
+    },
+    {
+      "key": "pack:rassan-girls-spf30-40ml",
+      "sourcePage": "https://mosbatesabz.com/product/rassan-girl-kids-spf30-sunscreen-cream/",
+      "original": "public/assets/images/products/mano-intake-rassan-girls-spf30-40ml.webp",
+      "originalSha256": "56e3323dc57549ae8fc4d4384f788ae0f7e66afe59477229abd8d020df88ab40",
+      "display": "public/assets/images/products/mano-intake-rassan-girls-spf30-40ml.webp",
+      "displaySha256": "56e3323dc57549ae8fc4d4384f788ae0f7e66afe59477229abd8d020df88ab40",
+      "origin": "owner_supplied_normalized_reference",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Owner approved this already-normalized file for public visual identification. Archived input and public display use the same unchanged bytes; no upstream camera original is asserted. Iranian retailer listing corroborates the pictured variant, not the origin of these bytes. Not label, ingredient, age, use, storage, or clinical verification."
     }
   ]
 }
