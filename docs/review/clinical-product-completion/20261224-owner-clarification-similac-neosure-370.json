@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "intake:similac-neosure-370",
+  "relatedHeldKey": "family:similac-neosure-400",
+  "market": "Iran-market package observed",
+  "variant": "Similac NeoSure 370 g",
+  "field": "netWeight",
+  "ownerReportedCartonReading": {
+    "grams": 370
+  },
+  "basis": "Owner confirmed net weight on observed can. Do not copy weight or directions to existing 400 g key or conclude that no 400 g version exists. Need exact pack photo, market details, preparation and storage before release.",
+  "eligibleForPublicRelease": false
+}
