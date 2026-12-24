@@ -338,6 +338,50 @@
       "storageEvidenceStatus": "official_manufacturer_leaflet_named_form",
       "notes": "مدت نگهداری پس از آماده‌سازی است؛ مقدار آب هر بسته و دوز کودک همچنان باز.",
       "releaseApproved": false
+    },
+    {
+      "key": "family:bsk-kid3-15",
+      "variant": "کید۳ معمولی BSK، قطره خوراکی ۱۵ mL، ۴۰۰ IU/mL",
+      "manufacturer": "https://bsk.ir/products/کید3/",
+      "additionalSources": [
+        "https://bsk.ir/wp-content/uploads/2025/10/kid3.png"
+      ],
+      "storage": {
+        "usualStorage": "زیر ۲۵ °C، دور از نور، رطوبت و یخ‌زدگی.",
+        "inUse": null
+      },
+      "storageEvidenceStatus": "official_manufacturer_exact_variant_partial",
+      "notes": "جعبه رسمی شکل، ۱۵ mL و غلظت ۴۰۰ در میلی‌لیتر را تأیید می‌کند. مهلت پس از بازشدن ذکر نشده. به کید۳ فورت تعمیم داده نشود.",
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:vitane-irovit-lipo-forte-30",
+      "variant": "آیروویت لیپوفورت دارو درمان سپهر، قطره ۳۰ mL، آهن المنتال ۱۵ mg/mL",
+      "manufacturer": "https://sepehrdarou.com/irovit-lipoforte/",
+      "additionalSources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/114f81901712c5c08e8bba31855654129e4b62ad/public/assets/images/products/mano-intake-vitane-irovit-lipo-forte-30.webp"
+      ],
+      "storage": {
+        "usualStorage": "داخل جعبه، محل خشک، زیر ۲۵ °C، دور از نور و انجماد.",
+        "handling": "درپوش بعد از هر مصرف کاملاً بسته شود.",
+        "inUse": null
+      },
+      "storageEvidenceStatus": "manufacturer_storage_with_exact_market_pack_identity_partial",
+      "notes": "صفحه محصول و پنل بسته با نام لیپوفورت تطبیق داده شد. مهلت پس از بازشدن در صفحه ذکر نشده؛ از ایروفیکس یا آیروویت غیر فورت داده منتقل نشود.",
+      "releaseApproved": false
+    },
+    {
+      "key": "family:phenolglycerin-kimiagar-10",
+      "variant": "فنیکه کیمیاگر طوس، قطره گوش ۱۰ mL",
+      "manufacturer": "https://kimiagartoos.com/product/fenike/",
+      "additionalSources": [],
+      "storage": {
+        "usualStorage": "۴ تا ۳۰ °C.",
+        "inUse": "۲۰ روز از بازشدن پلمپ درب."
+      },
+      "storageEvidenceStatus": "official_manufacturer_exact_variant",
+      "notes": "فقط برای کیمیاگر طوس. نه حکم برای فنیکه حنان و نه تأیید سن یا دوز. هشدار سازنده درباره پرده سوراخ‌شده و مجرای آسیب‌دیده جدا حفظ شود.",
+      "releaseApproved": false
     }
   ]
 }
