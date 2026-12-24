@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:salbutamol-emad-syrup",
+  "market": "Iran",
+  "variant": "Emad salbutamol syrup 2 mg/5 mL, not inhalation formulations",
+  "field": "afterOpeningDuration",
+  "ownerReported": {
+    "durationMonths": 1,
+    "temperatureCelsius": null
+  },
+  "basis": "Owner stated one month in response to exact maker/form question. Current printed pack, net volume and in-use temperature not independently verified. Not inferred for other manufacturers.",
+  "eligibleForPublicRelease": false
+}
