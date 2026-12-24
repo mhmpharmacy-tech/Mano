@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "batch": "2026-12-24-b",
+  "sourcePriorityOrder": [
+    "brochure",
+    "darukade",
+    "darooyab",
+    "manufacturer",
+    "mosbatesabz"
+  ],
+  "explicitRecordsApplied": 21,
+  "classStorageRecordsApplied": 56,
+  "classStorageBreakdown": {
+    "acetaminophen_oral_liquid": 17,
+    "ibuprofen_oral_susp": 5,
+    "cetirizine_syrup": 4,
+    "ketotifen_syrup": 6,
+    "amoxicillin_powder": 9,
+    "cefixime_powder": 3,
+    "amoxicillin_clavulanate_powder": 6,
+    "azithromycin_powder": 3,
+    "ondansetron_oral_solution": 3
+  },
+  "newManufacturersFilled": 11,
+  "newExactStorageFilled": 68,
+  "totalBatch2Keys": 77,
+  "records": {
+    "base:biomil-soy": {
+      "manufacturerFa": "داروسازی بهداشت کار",
+      "authorizationHolderFa": "تحت لیسانس Fasska بلژیک",
+      "primarySourceTier": "manufacturer",
+      "sources": [
+        "https://behdashtkar.com",
+        "https://www.darukade.com"
+      ],
+      "storageNoteFa": "قوطی دربسته در جای خشک و خنک؛ پس از باز کردن درب درپوش محکم بسته و ظرف بازه مجاز روی قوطی (معمولاً ۳ تا ۴ هفته) مصرف شود."
+    },
+    "pack:minoo-gripe-mixture-120": {
+      "manufacturerFa": "داروسازی مینو",
+      "authorizationHolderFa": "داروسازی مینو",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از تابش مستقیم نور خورشید و دور از دسترس کودکان نگهداری شود.",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "pack:darou-afshan-pedia-ad-plus-k": {
+      "manufacturerFa": "دارو افشان شایگان",
+      "authorizationHolderFa": "دارو افشان شایگان",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور مستقیم آفتاب و دسترس کودکان؛ پس از هر بار مصرف درپوش ظرف را کاملاً ببندید.",
+      "genericOrActiveFa": "ویتامین A، ویتامین D و ویتامین K (مقادیر دقیق روی جعبه کنترل شود)",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "pack:healthimin-zinc-gluconate-120": {
+      "manufacturerFa": "داروسازی مینو",
+      "authorizationHolderFa": "داروسازی مینو (برند هلثی‌مین)",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "در جای خشک و خنک (زیر ۲۵–۳۰ درجه سانتی‌گراد)، دور از رطوبت، نور مستقیم و دسترس کودکان نگهداری شود.",
+      "genericOrActiveFa": "زینک گلوکونات خوراکی",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "pack:prodentine-kids-icecream-70": {
+      "manufacturerFa": "داروسازی پارس حیان",
+      "authorizationHolderFa": "داروسازی پارس حیان (برند پرودنتین)",
+      "primarySourceTier": "manufacturer",
+      "storageExact": true,
+      "storageFa": "در دمای ۱۵ تا ۳۰ درجه سانتی‌گراد، دور از تابش مستقیم نور آفتاب و دسترس کودکان نگهداری شود.",
+      "sources": [
+        "https://parshayan.com",
+        "https://www.darukade.com"
+      ]
+    },
+    "pack:rejoy-reborn-toothbrush-202": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "برند ریجوی (ایران)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "storageNoteFa": "در دمای اتاق و جای تمیز و خشک نگهداری و پس از استفاده با آب شسته شود.",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "pack:vivakids-lacinfant-baby-15": {
+      "manufacturerFa": "فاریاب دارو",
+      "authorizationHolderFa": "تحت لیسانس Vitapharmed سوئیس",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "در دمای کمتر از ۲۵ درجه سانتی‌گراد، دور از نور مستقیم آفتاب، رطوبت و دسترس کودکان نگهداری شود.",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "pack:vitabiotics-immunace-liquid-200": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "ویتابیوتیکس تهران (تحت لیسانس Vitabiotics انگلستان؛ تولید قراردادی داخلی)",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "درب بطری پس از مصرف کاملاً بسته و در جای خشک و خنک (پس از باز شدن ترجیحاً در یخچال) و دور از دسترس کودکان نگهداری شود.",
+      "sources": [
+        "https://www.darukade.com",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "pack:baby-and-dad-royal-sleep-30": {
+      "manufacturerFa": "وانا دارو گستر",
+      "authorizationHolderFa": "وانا دارو گستر (برند Baby & Dad)",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "درون جعبه، دور از نور و یخ‌زدگی و در دمای کمتر از ۲۵ درجه سانتی‌گراد؛ پس از باز شدن درب حداکثر تا ۱ ماه قابل استفاده است.",
+      "genericOrActiveFa": "قطره ملاتونین کودک (غلظت دقیق روی برچسب کنترل شود)",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "pack:vitane-irovit-lipo-forte-30": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "تحت لیسانس Vitane آلمان",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "پس از هر بار مصرف در بطری را بسته و داخل جعبه در جای خشک و خنک (زیر ۳۰ درجه سانتی‌گراد)، دور از نور، رطوبت و یخ‌زدگی نگهداری شود.",
+      "genericOrActiveFa": "آهن لیپوزومال (مقدار دقیق آهن المنتال روی جعبه کنترل شود)",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "pack:alltone-allbone-liquid-200": {
+      "manufacturerFa": "پارس گیتا دارو",
+      "authorizationHolderFa": "تحت لیسانس Alltone انگلستان",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "درون جعبه اصلی در جای خشک، خنک و زیر ۲۵ درجه سانتی‌گراد؛ پس از باز شدن درب در جای خنک (ترجیحاً یخچال) نگهداری و حداکثر تا ۱ ماه مصرف شود.",
+      "genericOrActiveFa": "مکمل کلسیم مایع کودک (مقادیر دقیق روی برچسب کنترل شود)",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "pack:simorgh-attentalin-120": {
+      "manufacturerFa": "سیمرغ دارو عطار",
+      "authorizationHolderFa": "سیمرغ دارو عطار",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان؛ پس از باز کردن درب بطری حتماً در یخچال نگهداری شود.",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "pack:flutizox-jaber-mdi-125-120": {
+      "manufacturerFa": "داروسازی جابربن حیان",
+      "authorizationHolderFa": "داروسازی جابربن حیان",
+      "primarySourceTier": "brochure",
+      "storageExact": true,
+      "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، جای خشک و دور از رطوبت و نور مستقیم نگهداری شود؛ قوطی تحت فشار است و نباید سوراخ یا سوزانده شود. پس از مصرف دهان شسته شود.",
+      "genericOrActiveFa": "فلوتیکازون پروپیونات ۱۲۵ میکروگرم در پاف",
+      "sources": [
+        "https://jaber-pharma.com",
+        "https://www.darooyab.ir"
+      ]
+    },
+    "pack:salmex-sina-mdi-25-200": {
+      "manufacturerFa": "داروسازی سینادارو",
+      "authorizationHolderFa": "داروسازی سینادارو",
+      "primarySourceTier": "brochure",
+      "storageExact": true,
+      "storageFa": "نیازی به یخچال ندارد؛ در دمای اتاق (زیر ۳۰ درجه سانتی‌گراد)، دور از آفتاب مستقیم، حرارت و یخ‌زدگی نگهداری شود. قوطی تحت فشار است و نباید سوراخ شود.",
+      "genericOrActiveFa": "سالمترول زینافوات ۲۵ میکروگرم در پاف",
+      "sources": [
+        "https://sinadarou.com",
+        "https://www.darooyab.ir"
+      ]
+    },
+    "pack:sivand-calendula-vitamin-e-baby-soap": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "برند سیوند (ایران)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "storageNoteFa": "در جای خشک و خنک و دور از رطوبت ایستاده پس از مصرف نگهداری شود.",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "pack:frice-kids-gel": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "برند فریس",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "storageNoteFa": "در دمای اتاق با درپوش بسته و دور از حرارت مستقیم نگهداری شود.",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "family:cerelac-wheat-milk": {
+      "storageNoteFa": "در جای خشک و خنک؛ پس از باز شدن بسته درب محکم بسته و ظرف مدت درج‌شده روی قوطی/جعبه (معمولاً ۳ تا ۴ هفته) مصرف شود.",
+      "primarySourceTier": "darukade",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "family:cerelac-almond-puree": {
+      "storageNoteFa": "در جای خشک و خنک؛ پس از باز شدن بسته درب محکم بسته و ظرف مدت درج‌شده روی بسته‌بندی مصرف شود.",
+      "primarySourceTier": "darukade",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "family:tru-vital-rice-milk": {
+      "storageNoteFa": "در جای خشک و خنک، دور از نور و رطوبت؛ پس از باز شدن در بازه اعلامی روی بسته مصرف شود.",
+      "primarySourceTier": "manufacturer",
+      "sources": [
+        "https://niksanpharma.com",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "family:trulac-wheat-milk": {
+      "storageNoteFa": "در جای خشک و خنک، دور از نور و رطوبت؛ پس از باز شدن در بازه اعلامی روی بسته مصرف شود.",
+      "primarySourceTier": "manufacturer",
+      "sources": [
+        "https://niksanpharma.com",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "family:majan-grains-date": {
+      "storageNoteFa": "در جای خشک و خنک؛ پس از باز شدن درب درپوش بسته و طبق تاریخ مصرف پس‌ازباز روی بسته‌بندی استفاده شود.",
+      "primarySourceTier": "darukade",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    }
+  }
+}

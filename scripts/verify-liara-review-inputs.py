@@ -125,6 +125,26 @@ def inventory(root):
                 paths.add(expected)
         if seen != set(allowed):
             raise ValueError(f"Missing published entry in {four_path}")
+    flubaan_path = "docs/review/catalog-photo-discovery/20261221-flubaan-30-photo.json"
+    if flubaan_path in paths:
+        flubaan = json.loads(resolve_inside(root, flubaan_path).read_text(encoding="utf-8"))
+        expected = "docs/review/source-originals/20261221-flubaan/1c1031b93cb416133c14aca1aadc93c1277851c3da37db1542a7f42ab096b888.webp"
+        if flubaan.get("sourceOriginal") != expected:
+            raise ValueError(f"Unexpected sourceOriginal path in {flubaan_path}")
+        paths.add(expected)
+    # The public Atlas imports this exact JSON from two production modules.
+    atlas_provenance = (
+        "docs/review/catalog-photo-discovery/20261221-pediatric-shelf-photo-provenance.json",
+        "docs/review/catalog-photo-discovery/20261222-public-market-photo-provenance.json",
+    )
+    for consumer in ("src/domain/atlasOwnerPackageIntake.ts", "src/domain/publicAtlasProduct.ts"):
+        module = resolve_inside(root, consumer)
+        if not module.is_file():
+            continue
+        source = module.read_text(encoding="utf-8")
+        for manifest in atlas_provenance:
+            if f'"../../{manifest}"' in source or f"'../../{manifest}'" in source:
+                paths.add(manifest)
     return sorted(paths)
 
 

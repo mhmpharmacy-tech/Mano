@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "productKey": "pack:shelf-mucolin-toliddaru-8-tablet",
+  "sourceOrigin": "owner_supplied_photograph",
+  "sourceOriginal": "docs/review/source-originals/20261222-mucolin/owner-IMG_6651.jpeg",
+  "sourceSha256": "76afa3d646748e3d798be8957e8ea7143a07272e26ea1cbe50a4c0cc5954e7c5",
+  "sourceDimensions": [
+    2441,
+    2002
+  ],
+  "displayPath": "/assets/images/published-products/0c541b14314b5455702a4ea1cc13606917d1065d85918e42dfddd4e1e7180e3d.webp",
+  "displaySha256": "0c541b14314b5455702a4ea1cc13606917d1065d85918e42dfddd4e1e7180e3d",
+  "displayDimensions": [
+    1600,
+    1600
+  ],
+  "processing": "background_normalization_crop_resize_lossless_webp",
+  "visibleIdentity": {
+    "brand": "Mucolin",
+    "strength": "8 mg",
+    "ingredient": "Bromhexine HCl",
+    "manufacturer": "Tolid Daru Company",
+    "pack": "100 scored tablets"
+  },
+  "ownerReuseAttested": true,
+  "independentThirdPartyRightsVerified": false,
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "limitation": "تصویر ارسالی مالک؛ متن برچسب و وضعیت عرضه فعلی مستقلاً تأیید نشده است."
+}

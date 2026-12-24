@@ -1,3 +1,4 @@
+import { isOwnerCatalogVisible } from '../domain/unifiedProductReview.ts';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
 import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
 import { atlasResidualReference, atlasResidualSearchNotice, atlasDisplayableIdentificationReference } from '../domain/atlasResidualReference.ts';
@@ -16,7 +17,7 @@ const displayedRepresentatives = [
   ...representatives.entries.map(row => ownerVisual.entries.find(approved => approved.productKey === row.productKey) ?? row),
   ...ownerVisual.entries.filter(row => !historicalKeys.has(row.productKey)),
   ...formulaGallery.entries,
-];
+].filter(row => isOwnerCatalogVisible(row.productKey));
 type FamilyRepresentative = (typeof displayedRepresentatives)[number];
 import { matchesPackageSearch } from '../domain/packagePhotoSearch.ts';
 import catalog from '../data/clinical-rules/unified-product-review.json';
@@ -114,20 +115,19 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const matchesRequestedProduct = (key: string, searchText: string) => exactNanLf
     ? key === 'family:nan-expertpro-lf'
     : matchesPackageSearch(searchText, query);
-  const rows = retiredQuery ? [] : photos.entries.filter(p => (!category || p.category === category) && matchesSubcategory(p.productKey) &&
+  const rows = retiredQuery ? [] : photos.entries.filter(p => isOwnerCatalogVisible(p.productKey) && (!category || p.category === category) && matchesSubcategory(p.productKey) &&
     matchesRequestedProduct(p.productKey, atlasSearchText(p))).map(p => p.productKey === 'family:nan-expertpro-lf' ? {...p, name: atlasVisibleProductName(p.productKey,p.name)} : p);
   const matchingReferences = retiredQuery ? [] : displayedRepresentatives.filter(p => (!category || p.category === category) && matchesSubcategory(p.productKey) &&
     matchesRequestedProduct(p.productKey, atlasSearchText(p, [p.sourceName, ...('otherBrandNames' in p && Array.isArray(p.otherBrandNames) ? p.otherBrandNames : [])])));
   const familyRows = matchingReferences.filter(p => p.displayScope !== 'general_reference');
   const generalRows = matchingReferences.filter(p => p.displayScope === 'general_reference');
   const visibleFamilyRows = atlasMode ? familyRows.slice(0,familyLimit) : familyRows;
-  const showAlfaminoRecall = (!category || category === 'special_formula' || category === 'formula') && (matchesPackageSearch('آلفامینو ۴۰۰ گرم', query) || matchesPackageSearch('Alfamino Nestlé 400g', query));
+  const showAlfaminoRecall = (!category || category === 'special_formula' || category === 'formula') && ((atlasMode && !query.trim()) || matchesPackageSearch('آلفامینو ۴۰۰ گرم', query) || matchesPackageSearch('Alfamino Nestlé 400g', query));
   const showTriamcinoloneRelatedForm = (!category || category === 'medicine') && (!subCategory || subCategory === 'dermatologic') && (matchesPackageSearch('تریامسینولون استوناید پماد تریلوتاپ سبحان دارو تریمیزان ایران دارو', query) || matchesPackageSearch('triamcinolone acetonide ointment Trilotop', query));
-  const showOseltamivirRelatedStrength = (!category || category === 'medicine') && (!subCategory || subCategory === 'antiviral') && (matchesPackageSearch('اسلتامیویر اوسلتامیویر تاماویر تامیفلو ماه داروی حکیم پودر خوراکی سوسپانسیون ۳۰ ۶۰ ۷۵', query) || matchesPackageSearch('oseltamivir Tamavir Tamiflu 30 60 75 suspension', query));
   const pageCount = Math.max(1, Math.ceil(rows.length / 24));
   const currentPage = Math.min(page, pageCount - 1);
   const visualCount = rows.length + familyRows.length + generalRows.length;
-  const noVisualResults = visualCount === 0 && !showAlfaminoRecall && !showTriamcinoloneRelatedForm && !showOseltamivirRelatedStrength;
+  const noVisualResults = visualCount === 0 && !showAlfaminoRecall && !showTriamcinoloneRelatedForm;
   const isIdentificationSearch = atlasMode && query.trim().length > 0;
   const updateQuery = (value: string) => {
     setQuery(value); setPage(0); setCatalogPage(0); setFamilyLimit(12); setShowMissing(false);
@@ -269,12 +269,6 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/related-form-references/007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86.webp')} alt="بسته پماد تریلوتاپ سبحان دارو ۰٫۱٪، ۱۵ گرم" loading="lazy" decoding="async" className="h-36 w-full object-contain sm:h-44"/></div>
       <p className="text-xs leading-6">عکس واقعی پماد هم‌شکل و هم‌غلظت برند دیگر است؛ عکس دقیق ایران دارو یا تریمیزان بهوزان نیست و مجوز جایگزینی یا تعیین مصرف نیست.</p>
       <p className="text-xs leading-6">برندهای پماد (فقط نام): تریامسینولون ایران دارو، تریمیزان بهوزان.</p>
-    </section>}
-    {showOseltamivirRelatedStrength && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="نبود تصویر دقیق اسلتامیویر" data-testid="oseltamivir-related-strength-reference">
-      <h3 className="font-bold text-sm">اسلتامیویر — شکل خوراکی مایع و کپسول</h3>
-      <p className="text-sm font-medium" role="status">عکس دقیق اسلتامیویر ماه داروی حکیم ۳۰ میلی‌گرم در ۵ میلی‌لیتر، ۶۰ میلی‌لیتر در دسترس نیست.</p>
-      <p className="text-sm font-medium">فرآورده مایع فعال کاتالوگ: اسلتامیویر ماه داروی حکیم، ۳۰ میلی‌گرم در ۵ میلی‌لیتر، حجم ۶۰ میلی‌لیتر. کپسول‌های ۳۰ و ۷۵ میلی‌گرم در کارت‌های جداگانه همین گالری با تصویر نماینده مهبافلو نمایش داده می‌شوند.</p>
-      <p className="text-xs leading-6">تصویر تاماویر ۶۰ میلی‌گرم در ۵ میلی‌لیتر به دلیل اختلاف غلظت نمایش داده نمی‌شود. غلظت واقعی را روی بسته و با داروساز بررسی کنید. تاماویر همچنان خارج از فهرست فعال کاتالوگ است.</p>
     </section>}
     {showAlfaminoRecall && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="شناسایی بسته مشمول بررسی فراخوان" data-testid="alfamino-recall-identification">
       <h3 className="font-bold text-sm">آلفامینو ۴۰۰ گرم — شناسایی بسته برای بررسی فراخوان</h3>

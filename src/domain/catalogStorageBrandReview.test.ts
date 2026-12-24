@@ -282,7 +282,7 @@ test('Darou Pakhsh 325 mg rectal storage and adult carton remain exact product r
 
 
 test('unresolved adult carton prevents shared representative on both 325 mg products',()=>{
- for(const id of ['acetaminophen-pharmachemi-rectal-325','acetaminophen-daroupakhsh-rectal-325']){
+ for(const id of ['acetaminophen-daroupakhsh-rectal-325']){
   const p=data.items.find(r=>r.key==='family:'+id)!;assert.deepEqual(reportedBrandGroup(p),[]);
  }
  assert.equal(catalogIdentityConflict('family:acetaminophen-daroupakhsh-rectal-325')?.status,'unresolved');
@@ -293,7 +293,7 @@ test('all 42 oral preparation products require exact preparation storage review,
  const scope=JSON.parse(readFileSync(new URL('../../docs/review/oral-preparation-coverage-20261205.json',import.meta.url),'utf8'));
  const expected=scope.items.map((p:{productKey:string})=>p.productKey).sort();
  const actual=data.items.filter(requiresPreparationStorageReview).map(p=>p.key).sort();
- assert.equal(actual.length,42);assert.deepEqual(actual,expected);
+ assert.equal(actual.length,41);assert.deepEqual(actual,expected);
  for(const row of scope.items){if(row.evidenceStatus==='NO_EXACT_STORAGE_RECORD')assert.equal(productStorageEvidence(row.productKey),undefined);}
  assert.equal(requiresPreparationStorageReview(data.items.find(p=>p.key==='family:acetagrophen-drops-100')!),false);
  const web=readFileSync(new URL('../components/UnifiedProductReviewDesk.tsx',import.meta.url),'utf8');

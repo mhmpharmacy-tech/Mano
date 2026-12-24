@@ -113,14 +113,23 @@
       "nameFa": "ولوتیل خوارزمی قطره ۱۰۰ mg/mL، ۱۵ mL",
       "status": "staged_catalog_review",
       "relatedKey": null,
-      "notes": "روی جعبه ارسالی Oral Suspension درج شده و پیلیکس رکورد سوسپانسیون ۱۰۰ mg/mL دارد. فهرست شرکت خوارزمی در نسخه ۲۰۲۴ هر دو شکل قطره را ذکر می‌کند. تصویر مستقل هنوز یافت نشده است. رکورد فعال شربت ۱۲۰ mg/5mL با این قطره یکی نشود.",
+      "notes": "روی جعبه ارسالی Oral Suspension درج شده و پیلیکس رکورد سوسپانسیون ۱۰۰ mg/mL دارد. فهرست شرکت خوارزمی در نسخه ۲۰۲۴ هر دو شکل قطره را ذکر می‌کند. تصویر مستقل هنوز یافت نشده است. رکورد فعال شربت ۱۲۰ mg/5mL با این قطره یکی نشود. مرجع متنی عماد یافت شد؛ هویت تصویر ورودی و عکس بسته هنوز تأیید نشده است.",
       "sourcePage": "https://pillix.ir/medicine/med-eww8",
       "archive": "docs/review/acetaminophen-drop-formulation-candidates-20261205.json",
       "proposedKey": "family:velotyl-kharazmi-15",
       "atlasKey": "pack:velotyl-kharazmi-15",
       "atlasScope": "package_identification_only",
       "photoStatus": "missing",
-      "identityReference": "https://ticaret.gov.tr/data/620ccbd713b87642c457ec20/Iranain%20Pharmaceutical2024%20%20ompanies%20DIrectory_240308_082255.pdf#page=25"
+      "identityReference": "https://ticaret.gov.tr/data/620ccbd713b87642c457ec20/Iranain%20Pharmaceutical2024%20%20ompanies%20DIrectory_240308_082255.pdf#page=25",
+      "candidateSources": [
+        {
+          "source": "Darooyab",
+          "sourcePage": "https://www.darooyab.ir/B-1228209703/NYSTATIN-EMAD-100000U-ML-12ML-FOR-SUSP",
+          "productKey": "family:nystatin-emad",
+          "observedIdentity": "NYSTATIN-EMAD 100000U/ML 12ML FOR SUSP",
+          "visualVerified": false
+        }
+      ]
     },
     {
       "photo": 5,

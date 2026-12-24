@@ -25,10 +25,15 @@ jobs:
           import json, sys
           p=json.load(open(sys.argv[1]))
           rows=p["rows"]
-          assert p["historicalTargetTotal"] == 80 and p["expectedTotal"] == 78
+          assert p["historicalTargetTotal"] == 79 and p["expectedTotal"] == 72
           assert p["excludedTargets"] == [
               {"targetKey": "family:tobradex-reza-5", "reason": "owner_excluded_no_active_group"},
               {"targetKey": "base:nan-al110", "reason": "owner_excluded_no_active_group"},
+              {"targetKey": "family:carbomer-sina-gel-10", "reason": "owner_excluded_no_active_group"},
+              {"targetKey": "family:flutizox-jaber-mdi-50", "reason": "owner_excluded_no_active_group"},
+              {"targetKey": "family:oseltamivir-mahhakim-60", "reason": "owner_excluded_no_active_group"},
+              {"targetKey": "family:picolaxin-behsa-15", "reason": "owner_excluded_no_active_group"},
+              {"targetKey": "family:salbutamol-daroupakhsh-120", "reason": "owner_excluded_no_active_group"},
           ]
           assert p["coveredGroups"] == len(rows) == p["expectedTotal"]
           assert len({r["targetKey"] for r in rows}) == p["expectedTotal"]

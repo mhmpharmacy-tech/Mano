@@ -1,6 +1,22 @@
 import http from 'node:http';
 import { once } from 'node:events';
-import { resolveReviewBuild, safeCareStartupCode } from './care-review-build.mjs';
+import { safeCareStartupCode } from './care-review-build.mjs';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// Serve the validated public bundle while keeping the separately guarded care API.
+export function resolvePublicWebBuild(root = fileURLToPath(new URL('../', import.meta.url))) {
+  const dist = join(root, 'dist');
+  const marker = JSON.parse(readFileSync(join(dist, 'mano-release.json'), 'utf8'));
+  const index = readFileSync(join(dist, 'index.html'));
+  if (marker.schemaVersion !== 1 || marker.buildKind !== 'public' ||
+      createHash('sha256').update(index).digest('hex') !== marker.indexSha256) {
+    throw new Error('PUBLIC_BUILD_INVALID');
+  }
+  return dist;
+}
 
 // Route only the care API to the independently verified handler.
 // Never fall through to the public app for an unavailable care request.
@@ -27,9 +43,8 @@ export async function startSharedLiaraReview(env=process.env){
   const port=Number(env.PORT??'3000');
   if(!Number.isInteger(port)||port<1||port>65535)throw Error('Invalid application port');
   const runtimeState={shuttingDown:false};
-  let reviewDist;
-  try { reviewDist=resolveReviewBuild(); } catch { /* public fallback stays online */ }
-  const publicApp=await createApp({runtimeState,productionDistDir:reviewDist,env:{...env,MANO_CLINICAL_SERVICE_ENABLED:'false',VITE_MANO_ONLINE_ENABLED:'false'}});
+  const publicDist=resolvePublicWebBuild();
+  const publicApp=await createApp({runtimeState,productionDistDir:publicDist,env:{...env,MANO_CLINICAL_SERVICE_ENABLED:'false',VITE_MANO_ONLINE_ENABLED:'false'}});
   const router=createSharedReviewRouter(publicApp);
   const server=http.createServer(router.handler);
   server.listen(port,'0.0.0.0');

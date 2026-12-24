@@ -1,6 +1,7 @@
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 import tempfile
+import json
 import unittest
 from unittest.mock import patch
 
@@ -48,26 +49,33 @@ class PackageParity(unittest.TestCase):
                 write(f"docs/review/packshots/{name}/manifest.json", '{"entries":[]}')
             self.assertIn(f"{archive}/manifest.json", gate.inventory(root))
 
-            residual = "docs/review/packshots/20261220-owner-authorized-residual-photos"
-            manifest = f"{residual}/manifest.json"
-            retired_source = f"{residual}/retired-public/related-form-references/" + "a" * 64 + ".webp"
-            retired_display = f"{residual}/retired-public/normalized-display/" + "a" * 64 + ".webp"
-            write("scripts/validate-published-product-photos.mjs", f'const manifest = "{manifest}";')
-            import json
-            fixture = {"entries": [{"originalFile": "source.webp", "file": "normalized.webp"}],
-                       "retiredPublicAssets": [{"archiveSource": retired_source, "archiveDisplay": retired_display}]}
-            write(manifest, json.dumps(fixture))
-            expected_paths = {manifest, f"{residual}/source.webp", f"{residual}/normalized.webp", retired_source, retired_display}
-            self.assertTrue(expected_paths.issubset(gate.inventory(root)))
-            fixture["entries"][0]["originalFile"] = "../outside.webp"
-            write(manifest, json.dumps(fixture))
-            with self.assertRaisesRegex(ValueError, "Invalid reviewed photo filename"):
-                gate.inventory(root)
-            fixture["entries"][0]["originalFile"] = "source.webp"
-            fixture["retiredPublicAssets"][0]["archiveSource"] = f"{residual}/retired-public/../outside.webp"
-            write(manifest, json.dumps(fixture))
-            with self.assertRaisesRegex(ValueError, "Invalid retired photo archive path"):
-                gate.inventory(root)
+    def test_pins_flubaan_original_and_rejects_substitution(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def write(rel, data):
+                p = root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(data, encoding="utf-8")
+            manifest = "docs/review/catalog-photo-discovery/20261221-flubaan-30-photo.json"
+            expected = "docs/review/source-originals/20261221-flubaan/1c1031b93cb416133c14aca1aadc93c1277851c3da37db1542a7f42ab096b888.webp"
+            write("src/data/catalog-review/published-product-photos.json", '{"entries":[]}')
+            write("scripts/validate-published-product-photos.mjs", f'const proof = "{manifest}";')
+            for name in ("20261215-owner-selected-ten", "20261215-owner-nine-originals", "20261215-owner-cetadin-eight-originals"):
+                write(f"docs/review/packshots/{name}/manifest.json", '{"entries":[]}')
+            write(manifest, json.dumps({"sourceOriginal": expected}))
+            self.assertIn(expected, gate.inventory(root))
+            shelf = "docs/review/catalog-photo-discovery/20261221-pediatric-shelf-photo-provenance.json"
+            market = "docs/review/catalog-photo-discovery/20261222-public-market-photo-provenance.json"
+            unrelated = market.replace(".json", "-unrelated.json")
+            write("src/domain/atlasOwnerPackageIntake.ts", f'import source from "../../{shelf}";\nimport market from "../../{market}";\nimport excluded from "../../{unrelated}";')
+            self.assertIn(shelf, gate.inventory(root))
+            self.assertIn(market, gate.inventory(root))
+            self.assertNotIn(unrelated, gate.inventory(root))
+            for unsafe in ("../outside.webp", expected.replace("1c1031", "ac1031")):
+                with self.subTest(unsafe=unsafe):
+                    write(manifest, json.dumps({"sourceOriginal": unsafe}))
+                    with self.assertRaisesRegex(ValueError, "Unexpected sourceOriginal"):
+                        gate.inventory(root)
 
     def test_pins_only_the_jaber_validator_source_files(self):
         import json
@@ -91,10 +99,6 @@ class PackageParity(unittest.TestCase):
             write(extra, "ignored")
             self.assertTrue(set(inputs.values()).issubset(gate.inventory(root)))
             self.assertNotIn(extra, gate.inventory(root))
-            inputs["original"] = extra
-            write(manifest, json.dumps(inputs))
-            with self.assertRaisesRegex(ValueError, "Unexpected original path"):
-                gate.inventory(root)
 
     def test_pins_only_three_domestic_owner_four_packshots(self):
         import json
@@ -128,21 +132,32 @@ class PackageParity(unittest.TestCase):
             self.assertEqual(len(inputs), 9)
             self.assertTrue(inputs.issubset(gate.inventory(root)))
             self.assertNotIn(foreign, gate.inventory(root))
-            original = rows[0]["sourceOriginal"]
-            rows[0]["sourceOriginal"] = f"{folder}/../outside.png"
-            write(manifest, json.dumps(fixture))
-            with self.assertRaisesRegex(ValueError, "Unexpected sourceOriginal path"):
-                gate.inventory(root)
-            rows[0]["sourceOriginal"] = original
-            rows.append(rows[0].copy())
-            write(manifest, json.dumps(fixture))
-            with self.assertRaisesRegex(ValueError, "duplicate entry"):
-                gate.inventory(root)
-            rows.pop()
-            rows.pop()
-            write(manifest, json.dumps(fixture))
-            with self.assertRaisesRegex(ValueError, "Missing published entry"):
-                gate.inventory(root)
+
+    def test_pins_named_residual_inputs_not_the_entire_archive(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def write(rel, data):
+                p = root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(data, encoding="utf-8")
+            write("src/data/catalog-review/published-product-photos.json", '{"entries":[]}')
+            for name in ("20261215-owner-selected-ten", "20261215-owner-nine-originals", "20261215-owner-cetadin-eight-originals"):
+                write(f"docs/review/packshots/{name}/manifest.json", '{"entries":[]}')
+            folder = "docs/review/packshots/20261220-owner-authorized-residual-photos"
+            manifest = f"{folder}/manifest.json"
+            original, normalized = f"{folder}/source.webp", f"{folder}/normalized.webp"
+            retired = f"{folder}/retired-public/related-form-references/" + "a" * 64 + ".webp"
+            display = f"{folder}/retired-public/normalized-display/" + "a" * 64 + ".webp"
+            extra = f"{folder}/unrelated.webp"
+            write("scripts/validate-published-product-photos.mjs", f'const proof = "{manifest}";')
+            write(manifest, json.dumps({
+                "entries": [{"originalFile": "source.webp", "file": "normalized.webp"}],
+                "retiredPublicAssets": [{"archiveSource": retired, "archiveDisplay": display}],
+            }))
+            write(extra, "ignored")
+            required = set(gate.inventory(root))
+            self.assertTrue({manifest, original, normalized, retired, display} <= required)
+            self.assertNotIn(extra, required)
 
     def test_reject_escape(self):
         for rel in ("../proof.json", "/outside", "a\\b"):

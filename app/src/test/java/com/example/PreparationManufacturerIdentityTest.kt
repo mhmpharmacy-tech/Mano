@@ -20,7 +20,7 @@ class PreparationManufacturerIdentityTest {
   val rows=validatedNativeProductRows(read(dir+"unified-product-review.json"),read(dir+"iran-product-evidence.json"),read(dir+"family-care-intake.json"))
   val storage=read(dir+"catalog-storage-brand-review.json")
   val records=read("docs/review/preparation-manufacturer-identities-20261205.json").getJSONArray("records")
-  assertEquals(5,records.length())
+  assertEquals(4,records.length())
   for(j in 0 until records.length()){
    val e=records.getJSONObject(j);val key=e.getString("productKey");val p=rows.single{it.getString("key")==key};val i=p.getJSONObject("reportedIdentity")
    assertEquals(e.getString("reportedManufacturer"),i.getString("manufacturer"));assertEquals(e.getString("reportedAuthorizationHolder"),i.getString("authorizationHolder"));assertEquals(e.getString("reportedStrength"),i.getString("strength"));assertEquals(e.opt("reportedPack"),i.opt("pack"));assertFalse(p.getBoolean("clinicalApproved"));assertFalse(p.getBoolean("labelVerified"));assertFalse(p.getBoolean("photoApproved"));assertNull(nativeStorageEvidence(key,storage))

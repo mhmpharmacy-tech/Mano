@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "mode": "retailer_source_review_only",
+  "entries": [
+    {
+      "file": "source.webp",
+      "sha256": "c22dd6171e3e2e74b4e79d8e5216ed6f5a187b5925bc65c2485db1fadb3e37f2",
+      "width": 1024,
+      "height": 1024,
+      "productKey": null,
+      "atlasKey": "pack:frice-watermelon-100",
+      "sourcePage": "https://www.ramin24.com/products/87253",
+      "sourceImage": "https://www.ramin24.com/storage/media/transfer-rosheh/c237089c-7b0d-4558-b3df-ea33f5a10237.webp",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ]
+}

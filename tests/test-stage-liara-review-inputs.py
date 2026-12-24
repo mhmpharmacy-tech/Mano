@@ -34,30 +34,24 @@ class StageAllowlist(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "violates exclusions"):
             gate.select(self.fixtures(), self.exact | {"src/.env"})
 
-    def test_offline_research_roots_are_excluded_without_globs(self):
-        fixtures = self.fixtures()
-        expected = {
-            "scripts/mano-before-visit-lab/MANO-Before-Visit-Human-Trial.html",
-            "scripts/mano-medicine-rescue-lab/MANO-Medicine-Rescue-Human-Trial.html",
-            "scripts/mano-near-miss-lab/MANO-Near-Miss-Human-Trial.html",
-            "scripts/mano-reconcile-lab/MANO-Reconcile-Human-Trial.html",
-            "scripts/mano-supply-lab/MANO-Supply-Human-Trial.html",
-        }
-        still_needed = {
-            "scripts/validate-published-product-photos.mjs",
-            "scripts/mano-supply-lab-runtime/legitimate-build-input.mjs",
-        }
-        fixtures.update({path: ("100644", "blob", "0" * 40) for path in expected | still_needed})
-        picked = set(gate.select(fixtures, self.exact))
-        self.assertFalse(expected & picked)
-        self.assertTrue(still_needed <= picked)
-        for path in expected:
-            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "violates exclusions"):
-                gate.select(fixtures, self.exact | {path})
-
     def test_reject_untracked_required_input(self):
         with self.assertRaisesRegex(ValueError, "not tracked"):
             gate.select(self.fixtures(), self.exact | {"untracked.txt"})
+
+    def test_offline_labs_are_excluded_without_blocking_normal_scripts(self):
+        tracked = self.fixtures()
+        labs = (
+            "mano-before-visit-lab", "mano-medicine-rescue-lab", "mano-near-miss-lab",
+            "mano-reconcile-lab", "mano-supply-lab",
+        )
+        denied = {f"scripts/{lab}/nested/review.py" for lab in labs}
+        kept = {"scripts/main.py", "scripts/mano-supply-lab-helper.py", "scripts/mano-supply-lab-export/run.py"}
+        tracked.update({path: ("100644", "blob", "0" * 40) for path in denied | kept})
+        chosen = set(gate.select(tracked, self.exact))
+        self.assertTrue(kept <= chosen)
+        self.assertFalse(denied & chosen)
+        with self.assertRaisesRegex(ValueError, "violates exclusions"):
+            gate.select(tracked, self.exact | {min(denied)})
 
     def test_reject_selected_symlink(self):
         fixtures = self.fixtures()

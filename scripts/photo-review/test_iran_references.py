@@ -26,7 +26,7 @@ class PrivateReferencesTest(unittest.TestCase):
 
     def test_entire_80_groups(self):
         self.assertEqual(len(self.check()), 8)
-        self.assertEqual(sum(self.report['counts'].values()), 80)
+        self.assertEqual(sum(self.report['counts'].values()), 79)
 
     def test_missing_group_and_recall_never_pass(self):
         for mutate in ('missing', 'recall', 'alias', 'conflict'):
@@ -42,6 +42,17 @@ class PrivateReferencesTest(unittest.TestCase):
                 r['counts'] = dict(m.Counter(x['decision'] for x in r['rows']))
             with self.subTest(mutate=mutate), self.assertRaises((ValueError, KeyError)):
                 self.check(r)
+
+    def test_excluded_historical_rows_cannot_be_promoted(self):
+        for key in ('family:flutizox-jaber-mdi-50', 'family:carbomer-sina-gel-10',
+                    'family:picolaxin-behsa-15'):
+            row = next(x for x in self.report['rows'] if x['targetKey'] == key)
+            self.assertNotIn(row['decision'], ('private_reference',))
+            for field in ('sourceImage', 'sha256'):
+                report = copy.deepcopy(self.report)
+                next(x for x in report['rows'] if x['targetKey'] == key)[field] = 'unexpected'
+                with self.subTest(key=key, field=field), self.assertRaises(ValueError):
+                    self.check(report)
 
     def test_approval_and_pins_tampering(self):
         for field in m.FLAGS:

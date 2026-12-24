@@ -276,11 +276,11 @@
       "sourceArchive": "docs/review/packshots/20261220-owner-authorized-residual-photos/folimax-30.webp",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
-      "ownerVisualApproved": false,
+      "ownerVisualApproved": true,
       "displayScope": "general_reference",
       "ownerGeneralGalleryAuthorized": true,
       "limitation": "مرجع عمومی؛ روی بسته کاربرد پیش از بارداری، بارداری و شیردهی ذکر شده است. کاربرد و غلظت برای کودک تأیید نشده؛ این تصویر توصیه مصرف نیست.",
-      "visualApprovalBasis": "owner_reuse_attested_ai_visual_review",
+      "visualApprovalBasis": "owner_visual_attestation_2026-12-22",
       "sourcePage": "https://darunex.com/product/folimax-alton-folic-acid-drops/"
     },
     {
@@ -295,10 +295,10 @@
       "sourceArchive": "docs/review/packshots/20261220-owner-authorized-residual-photos/feroglobin-plus-200.webp",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
-      "ownerVisualApproved": false,
+      "ownerVisualApproved": true,
       "displayScope": "general_reference",
       "ownerGeneralGalleryAuthorized": true,
-      "visualApprovalBasis": "owner_reuse_attested_ai_visual_review",
+      "visualApprovalBasis": "owner_visual_attestation_2026-12-22",
       "limitation": "مرجع عمومی؛ مناسب بودن برای کودک تأیید نشده و مرجع سازنده بریتانیا آن را برای کودکان مناسب نمی‌داند. بدون توصیه دوز یا مصرف.",
       "sourcePage": "https://genesabz.com/product/956/vitabiotics-ferroglobin-plus"
     },
@@ -437,23 +437,6 @@
       "ownerVisualPublicationScope": "standalone_gallery_only"
     },
     {
-      "productKey": "family:amoxicillin-kowsar",
-      "name": "نماینده تصویری آموکسی‌سیلین پودر سوسپانسیون خوراکی — چند برند",
-      "category": "medicine",
-      "path": "/assets/images/published-products/4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9.webp",
-      "sha256": "4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9",
-      "visualKind": "family_representative",
-      "sourceProductKey": "family:faramox-bd-200",
-      "sourceName": "فاراموکس بی‌دی — آموکسی‌سیلین 200 mg/5 mL (بسته مرجع موجود)",
-      "clinicalApprovalGranted": false,
-      "labelTextVerified": false,
-      "ownerVisualApproved": true,
-      "otherBrandNames": [
-        "آموکسی‌سیلین کوثر 250 mg/5 mL"
-      ],
-      "limitation": "تنها نماینده دیداری شکل پودر سوسپانسیون است. تصویر متعلق به فاراموکس بی‌دی 200 mg/5 mL است؛ بسته و غلظت برند کوثر متفاوت است. از این تصویر برای انتخاب قدرت، دوز یا جایگزینی استفاده نشود."
-    },
-    {
       "productKey": "family:dextromethorphan-exir-60",
       "name": "دکسترومتورفان اکسیر — شربت خوراکی 15 mg/5 mL، 60 میلی‌لیتر",
       "category": "medicine",
@@ -487,24 +470,6 @@
         "مینوفن مینو — محلول خوراکی 120 mg/5 mL"
       ],
       "limitation": "مرجع دیداری، بسته تایلوفن سوسپانسیون است؛ مینوفن محلول خوراکی برند و شکل فرآورده متفاوتی دارد. عکس برای شناسایی دقیق شکل، فرمولاسیون، دستور مصرف یا دوز مینوفن معتبر نیست."
-    },
-    {
-      "productKey": "family:famotidine-shayegan",
-      "name": "فاموتیدین — مرجع تصویری لوسیدامین",
-      "category": "medicine",
-      "path": "/assets/images/family-representatives/72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b.webp",
-      "sha256": "72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b",
-      "visualKind": "family_representative",
-      "sourceProductKey": "unassigned:lusidamin-120",
-      "sourceName": "لوسیدامین — فاموتیدین 40 mg/5 mL، 120 mL",
-      "sourceArchive": "docs/review/packshots/20261215-owner-nine-originals/lusidamin-120.webp",
-      "clinicalApprovalGranted": false,
-      "labelTextVerified": false,
-      "ownerVisualApproved": true,
-      "otherBrandNames": [
-        "فاموکید شایگان — ۵۰ میلی‌لیتر"
-      ],
-      "limitation": "عکس متعلق به لوسیدامین ۱۲۰ میلی‌لیتر است، نه فاموکید شایگان. تنها مرجع دیداری خانواده سوسپانسیون فاموتیدین است؛ برای انتخاب برند، غلظت یا دوز استفاده نشود."
     },
     {
       "productKey": "family:fluticomax-nasal-200",

@@ -1845,7 +1845,22 @@ fun ManoApp(
                 )
               }
 
-              composable<SymptomsRoute> { entry ->
+              composable<SymptomsRoute>(
+                enterTransition = {
+                  val fromTab = topLevelTabOrder(initialState.destination)
+                  ManoMotion.symptomScreenEnter(fromLeft = fromTab > 1)
+                },
+                exitTransition = {
+                  val toTab = topLevelTabOrder(targetState.destination)
+                  ManoMotion.symptomScreenExit(toRight = toTab == 0)
+                },
+                popEnterTransition = {
+                  ManoMotion.symptomScreenEnter(fromLeft = true)
+                },
+                popExitTransition = {
+                  ManoMotion.symptomScreenExit(toRight = true)
+                },
+              ) { entry ->
                 val args = entry.toRoute<SymptomsRoute>()
                 LaunchedEffect(args.symptomId) {
                   if (uiState.symptomWizard.step == 0 && args.symptomId.isNotBlank()) {

@@ -236,8 +236,8 @@ test('release blocker snapshot reconciles exact product keys across clinical, id
 test('owner-visible clinical coverage excludes hidden records without destroying source evidence',()=>{
  const all=unifiedProductReview.items;
  const visible=ownerCatalogVisibleProducts(all);
- assert.equal(all.length,550);
- assert.equal(visible.length,536);
- assert.deepEqual(ownerScopedClinicalCoverage(),{sourceRecords:550,visibleRecords:536,excludedRecords:14,eligible:398,linked:318,pending:80,excludedLinked:9,excludedPending:4});
+ assert.equal(all.length,548);
+ assert.equal(visible.length,527);
+ assert.deepEqual(ownerScopedClinicalCoverage(),{sourceRecords:548,visibleRecords:527,excludedRecords:21,eligible:389,linked:311,pending:78,excludedLinked:15,excludedPending:5});
  assert.equal(all.filter(p=>p.clinicalApproved||p.labelVerified||p.photoApproved).length,0);
 });

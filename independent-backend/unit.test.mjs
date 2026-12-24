@@ -342,6 +342,13 @@ test('single and multi-card liquid handover uses the exact reviewed amount',asyn
   assert.equal(reviewedInstructionsMatch(review,correct.replace('۶ میلی‌گرم','۶۰ میلی‌گرم')),false);
   assert.equal(reviewedInstructionsMatch(review,correct.split('\n')[0]),false);
   assert.equal(reviewedInstructionsMatch(review,correct+'\nمقدار هر نوبت: ۲۵ میلی‌لیتر'),false);
+  const heading=correct.split('\n')[0];
+  for(const directions of ['هر نوبت ۲۵ میلی‌لیتر','حجم هر دفعه: ۲۵ mL','۲۵ میلی لیتر در هر نوبت']){
+    assert.equal(reviewedInstructionsMatch(review,heading+'\n'+directions),false);
+  }
+  const prep='برای آماده‌سازی هر نوبت ۲۵ میلی‌لیتر آب اضافه شود.';
+  assert.equal(composeCareInstructions('liquid',prep,'۶','۲٫۵'),heading+'\n'+prep);
+  assert.equal(reviewedInstructionsMatch(review,heading+'\n'+prep),true);
   assert.equal(reviewedInstructionsMatch({mode:'other'},'Synthetic directions'),true);
 });
 

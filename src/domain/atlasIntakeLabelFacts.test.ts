@@ -105,3 +105,24 @@ test('local packaging facts do not promote conflicting formula or dosing', () =>
   assert.equal(by.get('pack:ahura-nini-syrup-120')!.handlingFa, null);
   assert.equal(by.get('pack:smarty-max-attention-focus-150')!.labelPopulationFa, null);
 });
+
+test('approved atopic notes remain exact-pack, with no imported age or opening interval', () => {
+  const keys = ["pack:elvina-atopic-emollient-cream-100ml","pack:elvina-atopic-emollient-balm-30ml","pack:elvina-atopic-cleansing-cream-gel-200ml","pack:matilda-baby-atopic-emollient-50ml","pack:dermagor-atopicalm-visage-8h-40ml","pack:dermagor-atopicalm-corps-250ml"];
+  const by = new Map(facts.items.map(f => [f.key, f]));
+  for (const key of keys) {
+    const row = by.get(key);
+    assert.ok(row);
+    assert.equal(atlasOwnerPackageEntry(key)?.ingredients, null);
+    if (!key.includes('visage')) {
+      assert.match(row.storageFa!, /زیر ۳۰/);
+      assert.match(row.storageFa!, /درج نشده/);
+    }
+  }
+  assert.equal(by.get('pack:elvina-atopic-emollient-cream-100ml')!.labelPopulationFa, null);
+  assert.equal(by.get('pack:elvina-atopic-emollient-balm-30ml')!.labelPopulationFa, null);
+  assert.match(by.get('pack:elvina-atopic-cleansing-cream-gel-200ml')!.labelPopulationFa!, /بدو تولد/);
+  assert.equal(by.get('pack:matilda-baby-atopic-emollient-50ml')!.compositionFa.length, 0);
+  assert.equal(by.get('pack:dermagor-atopicalm-visage-8h-40ml')!.storageFa, null);
+  assert.equal(by.get('pack:dermagor-atopicalm-visage-8h-40ml')!.labelPopulationFa, null);
+  assert.match(by.get('pack:dermagor-atopicalm-corps-250ml')!.labelPopulationFa!, /۳ سالگی/);
+});

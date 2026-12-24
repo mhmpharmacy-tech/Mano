@@ -13,7 +13,7 @@ test('active residual products retain distinct limitations without becoming ordi
     assert.equal(atlasResidualReference(key)?.kind,kind);
     assert.equal(findPublicAtlasProduct(key),undefined);
   }
-  assert.equal(atlasResidualReference('family:tamavir-60-75'),undefined);
+  assert.equal(atlasResidualReference('family:tamavir-60-75')?.kind,'reviewed_alternate');
   assert.equal(atlasResidualReference('unknown'),undefined);
 });
 
@@ -94,39 +94,19 @@ test('each Pulmicort concentration uses only its own clearly labeled regional de
   assert.equal(atlasResidualReference(keys[0]),undefined);
 });
 
-test('Darou Pakhsh 325 adult pack is detail identification only, preserving ordinary safety holds', async()=>{
+test('owner-retired Darou Pakhsh 325 is not publicly identifiable', async()=>{
   const key='family:acetaminophen-daroupakhsh-rectal-325';
-  const ref=atlasResidualReference(key);
-  assert.equal(ref?.kind,'adult_pack');
-  assert.match(ref?.warning??'',/بزرگسالان.*راهنمای مصرف کودک نیست/);
-  const {atlasProductPhotoState,findLensLabelCandidates}=await import('./publicAtlasProduct.ts');
-  assert.equal(atlasProductPhotoState(key).kind,'different-strength');
-  const match=findLensLabelCandidates('استامینوفن داروپخش').candidates.find(x=>x.product.key===key);
-  assert.equal(match?.conflict,true);
-  assert.equal(match?.referenceKind,'different_strength');
-  assert.equal(atlasResidualReference('family:acetaminophen-pharmachemi-rectal-325'),undefined);
-  const {createHash}=await import('node:crypto');
-  const {readFileSync}=await import('node:fs');
-  const img=readFileSync(new URL('../..'+ '/public'+ref!.path,import.meta.url));
-  assert.equal(img.length,791936);
-  assert.equal(createHash('sha256').update(img).digest('hex'),'0f2504bd7163fcf35ca9b826f331768d4327453f6acffc4bbd68a75892520e68');
-  assert.equal(img.toString('ascii',12,16),'VP8L');
+  assert.equal(atlasResidualReference(key),undefined);
+  assert.equal(atlasProductPhotoState(key).kind,'missing');
+  const {findLensLabelCandidates}=await import('./publicAtlasProduct.ts');
+  assert.ok(!findLensLabelCandidates('استامینوفن داروپخش').candidates.some(x=>x.product.key===key));
 });
 
-test('Cosar 250 export photo stays a labeled detail reference with intact provenance', async()=>{
+test('Kosar 250 uses its own owner-supplied photo',()=>{
   const key='family:amoxicillin-kowsar';
-  const manifest=JSON.parse(readFileSync(new URL('../data/catalog-review/20261220-iramox-250-export-reference.json',import.meta.url),'utf8'));
-  const ref=atlasResidualReference(key);
-  assert.equal(ref?.kind,'regional_pack');
-  assert.match(ref?.warning??'',/صادراتی.*ایران تأیید نشده/);
-  assert.equal(ref?.path,manifest.displayPath);
-  const source=readFileSync(new URL('../..'+'/'+manifest.sourceOriginalPath,import.meta.url));
-  const display=readFileSync(new URL('../..'+'/public'+manifest.displayPath,import.meta.url));
-  assert.equal(createHash('sha256').update(source).digest('hex'),manifest.sourceSha256);
-  assert.equal(createHash('sha256').update(display).digest('hex'),manifest.displaySha256);
-  assert.equal(display.toString('ascii',12,16),'VP8L');
-  const {atlasProductPhotoState}=await import('./publicAtlasProduct.ts');
-  assert.equal(atlasProductPhotoState(key).kind,'different-strength');
+  assert.equal(atlasResidualReference(key),undefined);
+  assert.equal(atlasProductPhotoState(key).kind,'available');
+  assert.equal(findPublicAtlasProduct(key)?.representative,false);
 });
 
 test('detail-only photo references have explicit search notices without exact-photo promotion',()=>{
@@ -134,7 +114,6 @@ test('detail-only photo references have explicit search notices without exact-ph
     ['family:vitabiotics-feroglobin-plus-liquid-200',/مرجع تصویری عمومی.*توصیه مصرف کودک نیست/],
     ['family:alfamino-400-recall-review',/فراخوان.*تأیید ایمنی/],
     ['family:pulmicort-cobel-neb-05',/منطقه‌ای.*ایران تأیید نشده/],
-    ['family:acetaminophen-daroupakhsh-rectal-325',/بزرگسالان.*راهنمای مصرف کودک نیست/],
   ] as const;
   for(const [key,pattern] of cases)assert.match(atlasResidualSearchNotice(key)??'',pattern,key);
   assert.equal(atlasResidualSearchNotice('base:kharazmi-adsol'),undefined);
@@ -156,10 +135,7 @@ test('Flixotide now uses a labeled regional photographic reference',()=>{
 
 test('reviewed alternate images remain separate from selected-product identity', async () => {
   const keys = [
-    'family:flutizox-jaber-mdi-50', 'family:loratadine-tehranchemie-60',
-    'family:salbutamol-daroupakhsh-120', 'family:carbomer-sina-gel-10',
-    'family:picolaxin-behsa-15',
-    'family:famotidine-shayegan',
+    'family:loratadine-tehranchemie-60',
   ];
   const {atlasProductPhotoState, findActiveAtlasProduct}=await import('./publicAtlasProduct.ts');
   for(const key of keys){
@@ -181,16 +157,9 @@ test('Folimax uses its own labeled photographic reference',()=>{
   assert.equal(photo.visual.clinicalApprovalGranted,false);
 });
 
-test('identification thumbnails retain explicit regional and adult restrictions',()=>{
-  for(const [key,kind,warning] of [
-    ['family:amoxicillin-kowsar','regional_pack',/صادراتی.*ایران تأیید نشده/],
-    ['family:acetaminophen-daroupakhsh-rectal-325','adult_pack',/راهنمای مصرف کودک نیست/],
-  ] as const){
-    const ref=atlasDisplayableIdentificationReference(key);
-    assert.equal(ref?.kind,kind);
-    assert.match(ref?.warning??'',warning);
-    assert.equal(atlasProductPhotoState(key).kind,'different-strength');
-  }
+test('exact Kosar photo supersedes the older detail reference',()=>{
+  assert.equal(atlasDisplayableIdentificationReference('family:amoxicillin-kowsar'),undefined);
+  assert.equal(atlasDisplayableIdentificationReference('family:acetaminophen-daroupakhsh-rectal-325'),undefined);
   assert.equal(atlasDisplayableIdentificationReference('family:alfamino-400-recall-review'),undefined);
   assert.equal(atlasDisplayableIdentificationReference('family:amorax-dana'),undefined);
 });
@@ -224,4 +193,35 @@ test('Exir dextromethorphan 120 mL is labeled for the 60 mL selection',()=>{
   assert.match(photo.visual.limitation??'',/۱۲۰.*۶۰/);
   assert.equal(photo.visual.clinicalApprovalGranted,false);
   assert.equal(atlasResidualReference('family:dextromethorphan-exir-60'),undefined);
+});
+
+test('owner-retired Shayegan famotidine is absent from the active atlas and references',()=>{
+  const key='family:famotidine-shayegan';
+  assert.equal(atlasResidualReference(key),undefined);
+  assert.equal(findPublicAtlasProduct(key),undefined);
+  assert.equal(atlasProductPhotoState(key).kind,'missing');
+});
+
+test('Tamavir archived reference stays bound to confirmed 60 mg/5 mL and preserves bytes',()=>{
+  const row=JSON.parse(readFileSync('src/data/catalog-review/tamavir-60-archived-reference.json','utf8'));
+  const hash=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
+  assert.equal(hash(readFileSync(row.sourceArchive)),row.sourceSha256);
+  const display=readFileSync('public'+row.displayPath);
+  assert.equal(hash(display),row.displaySha256);
+  assert.equal(display.toString('ascii',12,16),'VP8L');
+  assert.equal(row.clinicalApprovalGranted,false);
+  assert.equal(row.labelTextVerified,false);
+  assert.equal(row.exactPackageVerified,false);
+  assert.equal(atlasDisplayableIdentificationReference(row.productKey)?.path,row.displayPath);
+  assert.equal(findPublicAtlasProduct(row.productKey),undefined);
+  assert.equal(atlasResidualReference('family:oseltamivir-mahhakim-60'),undefined);
+});
+
+test('owner-retired packages have no active atlas reference',async()=>{
+ const {findActiveAtlasProduct}=await import('./publicAtlasProduct.ts');
+ for(const key of ['family:flutizox-jaber-mdi-50','family:carbomer-sina-gel-10','family:picolaxin-behsa-15']){
+   assert.equal(findActiveAtlasProduct(key),undefined);
+   assert.equal(atlasResidualReference(key),undefined);
+   assert.equal(atlasProductPhotoState(key).kind,'missing');
+ }
 });

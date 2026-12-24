@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "key": "pack:owner-flixotide-gsk-50-120",
+  "name": "فلیکسوتاید اووهیلر (Flixotide Evohaler) — فلوتیکازون پروپیونات، اسپری استنشاقی ۵۰ میکروگرم، ۱۲۰ پاف",
+  "company": "GlaxoSmithKline (GSK)",
+  "identity": {
+    "active": "فلوتیکازون پروپیونات",
+    "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+    "strength": "50 µg/dose",
+    "pack": "120 پاف"
+  },
+  "sourceOriginal": "docs/review/source-originals/20261222-owner-flixotide/IMG_6681.jpeg",
+  "sourceSha256": "f3217eeeae265edc1c6abc249c4575db145877ecbf27fe7be1c9726bc55cac45",
+  "path": "/assets/images/regional-pack-references/7ec7ae2788e98cf0dcfa2c5af78629b07862e4dc21be3af3e010aa172c97c17c.webp",
+  "sha256": "7ec7ae2788e98cf0dcfa2c5af78629b07862e4dc21be3af3e010aa172c97c17c",
+  "origin": "owner_supplied_photograph",
+  "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct",
+  "ownerReuseAttested": true,
+  "ownerVisualApproved": true,
+  "iranianRetailPackVerified": false,
+  "labelTextVerified": false,
+  "clinicalApprovalGranted": false,
+  "limitation": "تصویر ارسالی مالک برای شناسایی بسته است. تطابق با بسته بازار ایران و متن برچسب مستقلاً تأیید نشده است."
+}

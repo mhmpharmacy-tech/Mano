@@ -11,8 +11,8 @@
     "src/data/clinical-rules/international-clinical-dossiers.json"
   ],
   "counts": {
-    "total": 550,
-    "active": 537,
+    "total": 549,
+    "active": 536,
     "excluded": 13,
     "ingredientProfiles": 138,
     "internationalDossiers": 33,
@@ -81,11 +81,11 @@
         "clinicalApproved": 0
       },
       "medicine": {
-        "total": 238,
-        "reportedIdentity": 238,
+        "total": 237,
+        "reportedIdentity": 237,
         "ingredientLinked": 231,
-        "dossierLinked": 7,
-        "eitherLinked": 238,
+        "dossierLinked": 6,
+        "eitherLinked": 237,
         "labelVerified": 0,
         "clinicalApproved": 0
       },
@@ -3824,27 +3824,6 @@
       "reportedIdentityPresent": true,
       "ingredientProfileIds": [
         "lactulose-syrup"
-      ],
-      "dossierIds": [],
-      "sourceLabelVerified": false,
-      "sourceClinicalApproved": false,
-      "reviewStatus": "pending_claim_level_review",
-      "nextActions": [
-        "revalidate_existing_reference_claims",
-        "check_local_label_and_formulation",
-        "assess_age_use_evidence_safety_and_faq",
-        "pharmacist_review"
-      ]
-    },
-    {
-      "key": "family:famotidine-shayegan",
-      "name": "فاموتیدین — پودر تهیه سوسپانسیون خوراکی 40 mg/5 mL، ۵۰ میلی‌لیتر",
-      "group": "medicine",
-      "sourceCategory": "medicine",
-      "priority": "P0",
-      "reportedIdentityPresent": true,
-      "ingredientProfileIds": [
-        "famotidine-oral-suspension"
       ],
       "dossierIds": [],
       "sourceLabelVerified": false,
@@ -11173,27 +11152,6 @@
     {
       "key": "family:acetaminophen-pharmachemi-rectal-125",
       "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 125 mg، 5 عدد",
-      "group": "medicine",
-      "sourceCategory": "medicine",
-      "priority": "P0",
-      "reportedIdentityPresent": true,
-      "ingredientProfileIds": [],
-      "dossierIds": [
-        "iran_acetaminophen_rectal_review"
-      ],
-      "sourceLabelVerified": false,
-      "sourceClinicalApproved": false,
-      "reviewStatus": "pending_claim_level_review",
-      "nextActions": [
-        "revalidate_existing_reference_claims",
-        "check_local_label_and_formulation",
-        "assess_age_use_evidence_safety_and_faq",
-        "pharmacist_review"
-      ]
-    },
-    {
-      "key": "family:acetaminophen-pharmachemi-rectal-325",
-      "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
       "group": "medicine",
       "sourceCategory": "medicine",
       "priority": "P0",

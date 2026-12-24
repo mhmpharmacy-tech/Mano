@@ -104,6 +104,7 @@ import com.example.ui.components.ManoInput
 import com.example.BuildConfig
 import com.example.ui.components.CatalogIntakeReviewCard
 import com.example.ui.components.IranianBrandComparatorCard
+import com.example.ui.components.IronVitaminD3ComparatorSection
 import com.example.ui.components.PediatricIconKind
 import com.example.ui.components.PediatricPharmacyProductVariantsCard
 import com.example.ui.components.PediatricSupplementCatalog
@@ -533,7 +534,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       howToUseTitleFa = "اصول ایمن مصرف در خانه",
       howToUsePointsFa = listOf(
         "برای کودکان بالای ۶ ماه: ضدآفتاب فیزیکی (تیتانیوم دی‌اکساید / زینک اکساید) بدون عطر را ۱۵ دقیقه پیش از آفتاب بزنید و هر ۲ ساعت یا پس از تعریق و آب‌بازی تمدید کنید.",
-        "برای پوست خشک و اگزمایی: بلافاصله پس از حمام ولرم کوتاه (قانون ۳ دقیقه)، کرم نرم‌کننده بدون عطر مثل آتوپیکس را روی پوست کمی مرطوب بمالید.",
+        "برای پوست خشک و اگزمایی: بلافاصله پس از حمام ولرم کوتاه (قانون ۳ دقیقه)، کرم نرم‌کننده بدون عطر را روی پوست کمی مرطوب بمالید.",
         "برای کلاهک گهواره‌ای (پوسته‌های چرب سر نوزاد): پیش از حمام پوست سر را ملایم نرم کرده و با شامپو ضدشوره ملایم مخصوص اطفال بشویید؛ هرگز پوسته‌ها را با ناخن نکنید.",
       ),
       cautionPointsFa = listOf(
@@ -1071,6 +1072,13 @@ fun SupplementsHygieneScreen(
           SupplementTimingSummaryCard(
             selectedTopicId = selectedSupplementTopicId,
             onSelectTopic = { selectedSupplementTopicId = it },
+          )
+        }
+        item(key = "iron_d3_age_interaction_comparator") {
+          IronVitaminD3ComparatorSection(
+            childAgeMonths = effectiveChildAgeMonths,
+            childAliasFa = childDisplayName,
+            onNavigateAskPharmacist = onNavigateAskPharmacist,
           )
         }
       }

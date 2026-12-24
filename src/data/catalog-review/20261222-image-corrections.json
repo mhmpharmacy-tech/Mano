@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "scope": "corrected_package_visual_only",
+  "entries": [
+    {
+      "productKey": "family:nystatin-emad",
+      "name": "نیستاتین عماد — پودر تهیه سوسپانسیون خوراکی 100000 IU/mL، حجم نهایی ۱۲ میلی‌لیتر",
+      "sourcePage": "https://www.darooyab.ir/B-1228209703/NYSTATIN-EMAD-100000U-ML-12ML-FOR-SUSP",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/05c67639-87dd-4413-93c8-f0d22970cf20_nistatin_34_11zon.webp",
+      "originalSha256": "ff50d5e29c7e4679cb498167d387b5ba85b7f5e7877868e038f963d28be35dd9",
+      "originalDimensions": [
+        1278,
+        977
+      ],
+      "sha256": "f8bd97a9d6ced07c94e32295f2545ade58c3cf892ebba8f4077b4841b9d81dc5",
+      "sourceMaskPolygons": [
+        [
+          [
+            89,
+            87
+          ],
+          [
+            112,
+            76
+          ],
+          [
+            667,
+            60
+          ],
+          [
+            720,
+            76
+          ],
+          [
+            724,
+            99
+          ],
+          [
+            715,
+            823
+          ],
+          [
+            147,
+            892
+          ],
+          [
+            88,
+            850
+          ]
+        ],
+        [
+          [
+            928,
+            325
+          ],
+          [
+            932,
+            309
+          ],
+          [
+            950,
+            299
+          ],
+          [
+            985,
+            290
+          ],
+          [
+            1033,
+            286
+          ],
+          [
+            1082,
+            290
+          ],
+          [
+            1123,
+            300
+          ],
+          [
+            1151,
+            315
+          ],
+          [
+            1161,
+            332
+          ],
+          [
+            1160,
+            423
+          ],
+          [
+            1152,
+            452
+          ],
+          [
+            1145,
+            465
+          ],
+          [
+            1150,
+            482
+          ],
+          [
+            1174,
+            534
+          ],
+          [
+            1187,
+            592
+          ],
+          [
+            1191,
+            738
+          ],
+          [
+            1180,
+            849
+          ],
+          [
+            1166,
+            886
+          ],
+          [
+            1122,
+            906
+          ],
+          [
+            1055,
+            915
+          ],
+          [
+            985,
+            909
+          ],
+          [
+            928,
+            895
+          ],
+          [
+            902,
+            873
+          ],
+          [
+            885,
+            821
+          ],
+          [
+            877,
+            712
+          ],
+          [
+            881,
+            583
+          ],
+          [
+            894,
+            534
+          ],
+          [
+            921,
+            480
+          ],
+          [
+            937,
+            461
+          ],
+          [
+            930,
+            438
+          ]
+        ]
+      ],
+      "identityEvidence": "نام عماد، ۱۰۰۰۰۰ واحد در میلی‌لیتر و حجم نهایی ۱۲ میلی‌لیتر روی بسته دیده می‌شود.",
+      "path": "/assets/images/published-products/f8bd97a9d6ced07c94e32295f2545ade58c3cf892ebba8f4077b4841b9d81dc5.webp",
+      "originalPath": "docs/review/source-originals/20261222-image-corrections/ff50d5e29c7e4679cb498167d387b5ba85b7f5e7877868e038f963d28be35dd9.webp",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-22",
+      "visualReviewed": true,
+      "ownerVisualApproved": false,
+      "ownerReuseAttested": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct"
+    },
+    {
+      "productKey": "base:alhavi-vitokid",
+      "name": "قطره مولتی ویتامین ویتوکید الحاوی",
+      "sourcePage": "https://asamdaroo.com/product/zahravi-vito-kid-multivitamin-drop/",
+      "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Zahravi-Vito-kid-Multivitamin.jpg",
+      "originalSha256": "c7bfa971efb0632f57ecddadf7abb7848dcb67cdf43b8db681f4fadb734c553e",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "sha256": "eb2b58738a53b6ca14371e9215a4cff09dda7ecf28dde798cbc7f20c57a2f45d",
+      "sourceMaskPolygons": [
+        [
+          [
+            346,
+            99
+          ],
+          [
+            357,
+            90
+          ],
+          [
+            800,
+            83
+          ],
+          [
+            834,
+            92
+          ],
+          [
+            834,
+            865
+          ],
+          [
+            807,
+            874
+          ],
+          [
+            430,
+            902
+          ],
+          [
+            413,
+            900
+          ],
+          [
+            413,
+            550
+          ],
+          [
+            390,
+            523
+          ],
+          [
+            348,
+            510
+          ]
+        ],
+        [
+          [
+            216,
+            384
+          ],
+          [
+            222,
+            372
+          ],
+          [
+            249,
+            363
+          ],
+          [
+            313,
+            360
+          ],
+          [
+            377,
+            367
+          ],
+          [
+            392,
+            381
+          ],
+          [
+            394,
+            518
+          ],
+          [
+            407,
+            549
+          ],
+          [
+            420,
+            592
+          ],
+          [
+            421,
+            848
+          ],
+          [
+            410,
+            890
+          ],
+          [
+            391,
+            918
+          ],
+          [
+            354,
+            933
+          ],
+          [
+            251,
+            932
+          ],
+          [
+            210,
+            912
+          ],
+          [
+            190,
+            877
+          ],
+          [
+            185,
+            614
+          ],
+          [
+            191,
+            580
+          ],
+          [
+            210,
+            548
+          ],
+          [
+            216,
+            532
+          ]
+        ]
+      ],
+      "identityEvidence": "نام ویتوکید، الحاوی و ۱۵ میلی‌لیتر روی بسته دیده می‌شود.",
+      "path": "/assets/images/published-products/eb2b58738a53b6ca14371e9215a4cff09dda7ecf28dde798cbc7f20c57a2f45d.webp",
+      "originalPath": "docs/review/source-originals/20261222-image-corrections/c7bfa971efb0632f57ecddadf7abb7848dcb67cdf43b8db681f4fadb734c553e.jpg",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-22",
+      "visualReviewed": true,
+      "ownerVisualApproved": false,
+      "ownerReuseAttested": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct"
+    },
+    {
+      "productKey": "pack:velotyl-kharazmi-15",
+      "name": "قطره ولوتیل خوارزمی ۱۰۰ میلی‌گرم در میلی‌لیتر، ۱۵ میلی‌لیتر",
+      "sourcePage": "https://www.darooyab.ir/B-9576548097302236/VELOTYL-100-mg-ml-15-ml-Drop",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/d1fadd97-b5e8-49e7-b212-1389b179fc3d_velo%20acetha%20drop%20%282%29.jpg",
+      "originalSha256": "804e5991a82c964164c31ef2a59d74c10137164889fc3b023b1ddc72e67d78c3",
+      "originalDimensions": [
+        422,
+        397
+      ],
+      "sha256": "9892591bd4d0cee4e4e7162ea62f380f907de073b29fc6a3889b74c3b8f9779a",
+      "sourceMaskPolygons": [
+        [
+          [
+            166,
+            32
+          ],
+          [
+            184,
+            29
+          ],
+          [
+            373,
+            27
+          ],
+          [
+            393,
+            31
+          ],
+          [
+            392,
+            357
+          ],
+          [
+            374,
+            378
+          ],
+          [
+            167,
+            372
+          ]
+        ],
+        [
+          [
+            59,
+            81
+          ],
+          [
+            63,
+            66
+          ],
+          [
+            72,
+            61
+          ],
+          [
+            95,
+            60
+          ],
+          [
+            111,
+            65
+          ],
+          [
+            119,
+            78
+          ],
+          [
+            122,
+            128
+          ],
+          [
+            130,
+            137
+          ],
+          [
+            131,
+            168
+          ],
+          [
+            142,
+            183
+          ],
+          [
+            155,
+            207
+          ],
+          [
+            160,
+            232
+          ],
+          [
+            162,
+            333
+          ],
+          [
+            156,
+            354
+          ],
+          [
+            145,
+            366
+          ],
+          [
+            119,
+            372
+          ],
+          [
+            76,
+            370
+          ],
+          [
+            53,
+            362
+          ],
+          [
+            42,
+            349
+          ],
+          [
+            38,
+            329
+          ],
+          [
+            38,
+            235
+          ],
+          [
+            44,
+            207
+          ],
+          [
+            55,
+            185
+          ],
+          [
+            66,
+            169
+          ],
+          [
+            64,
+            139
+          ],
+          [
+            65,
+            130
+          ]
+        ]
+      ],
+      "identityEvidence": "نام ولوتیل و حجم ۱۵ میلی‌لیتر روی بسته دیده می‌شود. صفحه دارویاب غلظت ۱۰۰ میلی‌گرم در میلی‌لیتر را ثبت کرده است.",
+      "path": "/assets/images/published-products/9892591bd4d0cee4e4e7162ea62f380f907de073b29fc6a3889b74c3b8f9779a.webp",
+      "originalPath": "docs/review/source-originals/20261222-image-corrections/804e5991a82c964164c31ef2a59d74c10137164889fc3b023b1ddc72e67d78c3.jpg",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-22",
+      "visualReviewed": true,
+      "ownerVisualApproved": false,
+      "ownerReuseAttested": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct"
+    },
+    {
+      "productKey": "pack:picodrop-nona-30",
+      "name": "پیکودراپ نونا دارو پارس ۷٫۵ میلی‌گرم در میلی‌لیتر، ۳۰ میلی‌لیتر",
+      "sourcePage": "https://poostmootan.ir/nona-daro-pars-pico-drop-7-5-mg-volume-30-ml/",
+      "sourceImageUrl": "https://dkstatics-public.digikala.com/digikala-products/702fdd1eaddb262650b2a393695ed9efb5cdd8df_1762161180.jpg",
+      "originalSha256": "523b9b5c97bec3a8e11a652be3c6a2c09be16a41bcc9d977b93eef4c030f687e",
+      "originalDimensions": [
+        900,
+        900
+      ],
+      "sha256": "923c698df48ea8eab8f9fed73e46ef02923ce920e37393abe818567fd95b2804",
+      "path": "/assets/images/family-representatives/923c698df48ea8eab8f9fed73e46ef02923ce920e37393abe818567fd95b2804.webp",
+      "originalPath": "docs/review/assets/picodrop-nona-30-representative/source.jpg",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-22",
+      "visualReviewed": true,
+      "ownerVisualApproved": false,
+      "ownerReuseAttested": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "normalization": "existing_lossless_1600_white_canvas",
+      "identityEvidence": "روی جعبه Picodrop، سدیم پیکوسولفات ۷٫۵ میلی‌گرم در میلی‌لیتر و ۳۰ میلی‌لیتر دیده می‌شود. فایل آرشیوی با SHA-256 یکسان از پیش موجود است.",
+      "reuseRightsStatus": "unverified"
+    }
+  ]
+}

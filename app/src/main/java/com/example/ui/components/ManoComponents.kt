@@ -1344,20 +1344,51 @@ fun ProgressTimeline(
   ) {
     steps.forEachIndexed { index, label ->
       val active = index <= currentStepIndex
-      val color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+      val isCurrent = index == currentStepIndex
+      val targetFill = if (active) 1f else 0f
+      val fillFraction by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = targetFill,
+        animationSpec = androidx.compose.animation.core.spring(
+          dampingRatio = 0.84f,
+          stiffness = 340f,
+        ),
+        label = "progress_segment_fill_$index",
+      )
+      val activeColor = MaterialTheme.colorScheme.primary
+      val inactiveColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
+      val labelColor by androidx.compose.animation.animateColorAsState(
+        targetValue = if (active) activeColor else MaterialTheme.colorScheme.onSurfaceVariant,
+        animationSpec = com.example.ui.theme.ManoMotion.DrawerColorSpec,
+        label = "progress_segment_label_$index",
+      )
+      val barHeight by androidx.compose.animation.core.animateDpAsState(
+        targetValue = if (isCurrent) 7.dp else 6.dp,
+        animationSpec = com.example.ui.theme.ManoMotion.TabAccentDpSpec,
+        label = "progress_segment_height_$index",
+      )
       Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Box(
           modifier =
             Modifier
               .fillMaxWidth()
-              .height(6.dp)
-              .clip(RoundedCornerShape(3.dp))
-              .background(color)
-        )
+              .height(barHeight)
+              .clip(RoundedCornerShape(4.dp))
+              .background(inactiveColor),
+        ) {
+          Box(
+            modifier =
+              Modifier
+                .fillMaxWidth(fillFraction.coerceIn(0f, 1f))
+                .height(barHeight)
+                .clip(RoundedCornerShape(4.dp))
+                .background(activeColor),
+          )
+        }
         Text(
           text = label,
           style = MaterialTheme.typography.labelSmall,
-          color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+          fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Normal,
+          color = labelColor,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
         )

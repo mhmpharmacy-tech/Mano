@@ -158,12 +158,15 @@ const AppContent: React.FC = () => {
   const routeTransitionKey =
     route.name === 'medicine-detail' || route.name === 'topic-detail'
       ? `${route.name}:${route.slug}`
-      : ('loginEntry' in route && route.loginEntry ? route.name+':'+route.loginEntry : route.name);
+      : route.name === 'symptoms'
+        ? `${route.name}:${route.initialFlowId || 'default'}`
+        : ('loginEntry' in route && route.loginEntry ? route.name+':'+route.loginEntry : route.name);
+  const screenEnterClass = route.name === 'symptoms' ? 'mano-symptom-screen-enter' : 'mano-screen-enter';
   return (
     <AppShell key={dataGeneration}>
       <RouteErrorBoundary key={routeTransitionKey} onHome={route.name === 'home' ? undefined : () => navigate({ name: 'home' })}>
         <React.Suspense fallback={<RouteLoadingSkeleton />}>
-          <div className="mano-screen-enter">
+          <div className={screenEnterClass}>
             <RouteView />
           </div>
         </React.Suspense>

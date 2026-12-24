@@ -1,0 +1,2525 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "purpose": "Structured pharmacist review queue for remaining unresolved conflicts, items without independent single numeric strength, and items requiring physical-box manufacturer vs authorization-holder distinction.",
+  "summaryCounts": {
+    "activeConflictsCount": 22,
+    "missingNumericStrengthActiveCount": 390,
+    "missingReportedPackActiveCount": 11,
+    "needsFactoryVsHolderDistinctionActiveCount": 233,
+    "activeSupplementsTotal": 254,
+    "supplementsWithVerifiedNumericFacts": 139,
+    "supplementsNeedingLabelCheckCount": 115,
+    "persianPrimaryPackCount": 2,
+    "nonPersianReferencePackCount": 7,
+    "needsScriptCheckPackCount": 702
+  },
+  "activeConflicts": [
+    {
+      "key": "base:sanostol-plus-iron",
+      "name": "شربت مولتی ویتامین سانستول پلاس آهن",
+      "group": "supplement",
+      "completenessTier": "high",
+      "completenessScore": 90,
+      "reReviewed20261224": false,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است."
+    },
+    {
+      "key": "base:eurhovital-kinder-multivitamin",
+      "name": "شربت کیندر مولتی ویتامین یوروویتال",
+      "group": "supplement",
+      "completenessTier": "medium",
+      "completenessScore": 70,
+      "reReviewed20261224": true,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): برند یوروویتال تحت لیسانس Euro OTC Pharma آلمان و تولید/پروانه شرکت حکیمان طب کار در ایران گزارش شده است؛ به دلیل حفظ تعارض اولیه، برچسب فیزیکی بطری ملاک است."
+    },
+    {
+      "key": "base:eurhovital-ferrokids",
+      "name": "قطره آهن فروکیدز یوروویتال",
+      "group": "supplement",
+      "completenessTier": "medium",
+      "completenessScore": 70,
+      "reReviewed20261224": true,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): قطره فروکیدز یوروویتال تحت لیسانس Euro OTC Pharma آلمان و تولید شرکت حکیمان طب کار در ایران گزارش شده است؛ برچسب فیزیکی بسته و غلظت آهن المنتال پیش از مصرف بررسی شود."
+    },
+    {
+      "key": "base:intrapharm-fefol-kids",
+      "name": "قطره آهن ففول کیدز اینترافارم",
+      "group": "supplement",
+      "completenessTier": "high",
+      "completenessScore": 100,
+      "reReviewed20261224": false,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است."
+    },
+    {
+      "key": "base:eurhovital-omega3-zinc-kids",
+      "name": "شربت امگا ۳ پلاس زینک کیدز یوروویتال",
+      "group": "supplement",
+      "completenessTier": "high",
+      "completenessScore": 80,
+      "reReviewed20261224": true,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۲۰۰ میلی‌لیتری تحت لیسانس Euro OTC Pharma آلمان و دارنده پروانه شرکت حکیمان طب کار در ایران گزارش شده است؛ به دلیل حفظ تعارض اولیه، قفل بالینی باز نمی‌شود."
+    },
+    {
+      "key": "base:sanostol-omega3",
+      "name": "شربت سانستول امگا ۳",
+      "group": "supplement",
+      "completenessTier": "high",
+      "completenessScore": 80,
+      "reReviewed20261224": true,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۱۵۵ میلی‌لیتری پرتقالی سانستول امگا ۳ به نام روژین فارمد در داروکده ثبت شده است؛ به دلیل حفظ تعارض اولیه، برچسب فیزیکی بسته بررسی شود."
+    },
+    {
+      "key": "base:vitabiotics-osteocare",
+      "name": "شربت استئوکر ۲۰۰ میلی‌لیتر ویتابیوتیکس",
+      "group": "supplement",
+      "completenessTier": "high",
+      "completenessScore": 80,
+      "reReviewed20261224": true,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۲۰۰ میلی‌لیتری تحت لیسانس Vitabiotics انگلستان (ویتا آریا / داروسازی مداوا) در داروکده گزارش شده است؛ قفل تعارض بالینی تا تأیید جعبه فیزیکی فعال می‌ماند."
+    },
+    {
+      "key": "base:osteo-quinone-syrup",
+      "name": "شربت استئوکینون آرین سلامت سینا",
+      "group": "supplement",
+      "completenessTier": "high",
+      "completenessScore": 80,
+      "reReviewed20261224": true,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۳۰۰ میلی‌لیتری ساخت ایران توسط شرکت آرین سلامت سینا در داروکده ثبت شده است؛ قفل تعارض تا تطبیق برچسب فیزیکی باقی می‌ماند."
+    },
+    {
+      "key": "base:irox-sweet-sleep-shampoo",
+      "name": "شامپو موی کودک سوییت اسلیپ ایروکس (۲۰۰ گرم)",
+      "group": "skin_care",
+      "completenessTier": "basic_reference",
+      "completenessScore": 35,
+      "reReviewed20261224": false,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است."
+    },
+    {
+      "key": "family:pediabest-iron",
+      "name": "قطره آهن پدیابست",
+      "group": "supplement",
+      "completenessTier": "high",
+      "completenessScore": 100,
+      "reReviewed20261224": false,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است."
+    },
+    {
+      "key": "family:asmavit-vitabiotics",
+      "name": "سوسپانسیون آسماویت ۲۰۰ میلی‌لیتر",
+      "group": "cough",
+      "completenessTier": "high",
+      "completenessScore": 90,
+      "reReviewed20261224": false,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است."
+    },
+    {
+      "key": "family:similac-neosure-400",
+      "name": "شیر خشک سیمیلاک نئوشور ۳۷۰ گرم؛ بازار و بسته نیازمند تطبیق",
+      "group": "special_formula",
+      "completenessTier": "basic_reference",
+      "completenessScore": 45,
+      "reReviewed20261224": true,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): سیمیلاک نئوشور در بازارهای بین‌المللی ۳۷۰ گرم و در بسته‌بندی رایج بازار ایران ۴۰۰ گرم عرضه می‌شود؛ وزن دقیق روی قوطی فیزیکی بررسی شود."
+    },
+    {
+      "key": "family:similac-total-comfort-1-400",
+      "name": "شیر خشک سیمیلاک توتال کامفورت ۱، ۳۶۰ گرم",
+      "group": "special_formula",
+      "completenessTier": "basic_reference",
+      "completenessScore": 45,
+      "reReviewed20261224": true,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): وزن رایج سیمیلاک توتال کامفورت ۱ در دارویاب ۳۶۰ گرم گزارش شده (کلید قدیمی ۴۰۰ گرم)؛ وزن روی قوطی فیزیکی بررسی شود."
+    },
+    {
+      "key": "family:similac-total-comfort-2-400",
+      "name": "شیر خشک سیمیلاک توتال کامفورت ۲، ۳۶۰ گرم",
+      "group": "special_formula",
+      "completenessTier": "basic_reference",
+      "completenessScore": 45,
+      "reReviewed20261224": true,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): وزن رایج سیمیلاک توتال کامفورت ۲ در دارویاب ۳۶۰ گرم گزارش شده (کلید قدیمی ۴۰۰ گرم)؛ وزن روی قوطی فیزیکی بررسی شود."
+    },
+    {
+      "key": "family:bsk-kid3-fort-15",
+      "name": "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر؛ غلظت بر حسب میلی‌لیتر نیازمند رفع تعارض",
+      "group": "supplement",
+      "completenessTier": "high",
+      "completenessScore": 100,
+      "reReviewed20261224": false,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است."
+    },
+    {
+      "key": "family:farabiotic-reuteflor-sachet-10",
+      "name": "ساشه روتفلور فرابیوتیک — 10 ساشه",
+      "group": "supplement",
+      "completenessTier": "high",
+      "completenessScore": 100,
+      "reReviewed20261224": false,
+      "conflictNoteFa": "در بازبینی ۲۰۲۶۱۲۲۳ تعارض/ابهام فرمولاسیون ثبت شده است؛ تطبیق فیزیکی برچسب بسته الزامی است."
+    },
+    {
+      "key": "family:arta-baby-synbiotic-30",
+      "name": "آرتا بیوتیک بی بی سین‌بیوتیک — 30 ساشه",
+      "group": "supplement",
+      "completenessTier": "high",
+      "completenessScore": 100,
+      "reReviewed20261224": false,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است."
+    },
+    {
+      "key": "family:alltone-folimax-30",
+      "name": "قطره فولیمکس آلتون — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "completenessTier": "high",
+      "completenessScore": 90,
+      "reReviewed20261224": false,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است."
+    },
+    {
+      "key": "family:peliom-plus-behshad-120",
+      "name": "شربت پلیوم پلاس بهشاد دارو — ۱۲۰ میلی‌لیتر",
+      "group": "cough",
+      "completenessTier": "high",
+      "completenessScore": 100,
+      "reReviewed20261224": false,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است."
+    },
+    {
+      "key": "family:fefol-kids-immunity-120",
+      "name": "شربت ففول کیدز پلاس ایمیونیتی — ۱۲۰ میلی‌لیتر؛ ترکیب آهن نیازمند تطبیق",
+      "group": "supplement",
+      "completenessTier": "high",
+      "completenessScore": 100,
+      "reReviewed20261224": false,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است."
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "name": "فروگلوبین Liquid Plus ویتابیوتیکس — ۲۰۰ میلی‌لیتر؛ مرجع بریتانیا برای کودک مناسب نمی‌داند",
+      "group": "supplement",
+      "completenessTier": "high",
+      "completenessScore": 100,
+      "reReviewed20261224": false,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است."
+    },
+    {
+      "key": "family:dayonix-irofix-forte-drops-30",
+      "name": "قطره آیروفیکس فورت دایونیکس — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "completenessTier": "high",
+      "completenessScore": 100,
+      "reReviewed20261224": false,
+      "conflictNoteFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است."
+    }
+  ],
+  "missingReportedPackActive": [
+    {
+      "key": "base:irox-sweet-sleep-shampoo",
+      "name": "شامپو موی کودک سوییت اسلیپ ایروکس (۲۰۰ گرم)",
+      "group": "skin_care",
+      "hasConflict": true
+    },
+    {
+      "key": "base:aptamil-pepti-2",
+      "name": "شیر خشک آپتامیل پپتی ۲ نوتریشیا",
+      "group": "formula",
+      "hasConflict": false
+    },
+    {
+      "key": "family:cerelac-wheat-milk",
+      "name": "سرلاک گندم و شیر",
+      "group": "food",
+      "hasConflict": false
+    },
+    {
+      "key": "family:tru-vital-rice-milk",
+      "name": "تروویتال سرآل برنج به همراه شیر",
+      "group": "food",
+      "hasConflict": false
+    },
+    {
+      "key": "family:trulac-wheat-milk",
+      "name": "ترولاک گندم و شیر",
+      "group": "food",
+      "hasConflict": false
+    },
+    {
+      "key": "family:cerelac-almond-puree",
+      "name": "سرلاک حریره بادام (پوره بادام؛ وزن و نوع بسته نیازمند تطبیق)",
+      "group": "food",
+      "hasConflict": false
+    },
+    {
+      "key": "family:babyline-hair-body-shampoo",
+      "name": "شامپو ملایم بیبی لاین سر و بدن کودک",
+      "group": "baby_cleanser",
+      "hasConflict": false
+    },
+    {
+      "key": "family:aptamil-fms",
+      "name": "آپتامیل FMS — هویت دقیق بسته نیازمند تطبیق",
+      "group": "special_nutrition",
+      "hasConflict": false
+    },
+    {
+      "key": "family:truvital-ar",
+      "name": "تروویتال AR — بسته نامشخص",
+      "group": "special_formula",
+      "hasConflict": false
+    },
+    {
+      "key": "family:nystatin-kimazi",
+      "name": "نیستاتین کیمازی — پودر تهیه سوسپانسیون خوراکی 100000 IU/mL؛ حجم بسته نامعلوم",
+      "group": "medicine",
+      "hasConflict": false
+    },
+    {
+      "key": "family:nan-althera",
+      "name": "شیرخشک تخصصی Althéra نستله — نسخه و وزن نیازمند تطبیق",
+      "group": "special_formula",
+      "hasConflict": false
+    }
+  ],
+  "missingNumericStrengthByGroup": {
+    "supplement": 175,
+    "skin_care": 38,
+    "baby_cleanser": 30,
+    "formula": 28,
+    "food": 25,
+    "special_formula": 21,
+    "appetite_growth": 17,
+    "colic_support": 13,
+    "oral_care": 12,
+    "diaper_care": 7,
+    "special_nutrition": 7,
+    "cough": 6,
+    "sun_care": 4,
+    "teething": 2,
+    "care_device": 2,
+    "feeding_device": 1,
+    "oral_rehydration": 1,
+    "medicine": 1
+  },
+  "missingFactoryKeysSample": [
+    {
+      "key": "base:vivakids-multivitamin-liquid",
+      "name": "لیکوئید مولتی ویتامین ویواکیدز",
+      "group": "supplement",
+      "authorizationHolderFa": "تحت لیسانس Vitapharmed سوئیس"
+    },
+    {
+      "key": "base:eurhovital-kinder-multivitamin",
+      "name": "شربت کیندر مولتی ویتامین یوروویتال",
+      "group": "supplement",
+      "authorizationHolderFa": null
+    },
+    {
+      "key": "base:meyer-mim-drops",
+      "name": "قطره میم مایر، مولتی‌ویتامین و مینرال حاوی آهن (۳۰ میلی‌لیتر)",
+      "group": "supplement",
+      "authorizationHolderFa": "Meyer Organics انگلستان (زیرمجموعه Vitabiotics)"
+    },
+    {
+      "key": "base:meyer-mim-syrup",
+      "name": "شربت مولتی ویتامین میم اورنج میر",
+      "group": "supplement",
+      "authorizationHolderFa": "Meyer Organics انگلستان (زیرمجموعه Vitabiotics)"
+    },
+    {
+      "key": "base:pharmanutra-sideral-gocce",
+      "name": "قطره آهن سیدرال گوچه فارمانوترا (۳۰ میلی‌لیتر همراه ساشه)",
+      "group": "supplement",
+      "authorizationHolderFa": "کیمیا سلامت ایرانیان (پروانه) / فارمانوترا ایتالیا (صاحب برند)"
+    },
+    {
+      "key": "base:eurhovital-ferrokids",
+      "name": "قطره آهن فروکیدز یوروویتال",
+      "group": "supplement",
+      "authorizationHolderFa": null
+    },
+    {
+      "key": "base:vivakids-zinc-plus",
+      "name": "شربت زینک پلاس ویوا کیدز (۲۰۰ میلی‌لیتر)",
+      "group": "supplement",
+      "authorizationHolderFa": "تحت لیسانس Vitapharmed سوئیس"
+    },
+    {
+      "key": "base:vivakids-ad-drops",
+      "name": "قطره ویتامین آ د ویوا کیدز (۳۰ میلی‌لیتر)",
+      "group": "supplement",
+      "authorizationHolderFa": "تحت لیسانس Vitapharmed سوئیس"
+    },
+    {
+      "key": "base:pediabest-ad-drops",
+      "name": "قطره ویتامین آ د پدیابست",
+      "group": "supplement",
+      "authorizationHolderFa": "کیان سلامت پایدار (تحت لیسانس Pedorifamp پرتغال)"
+    },
+    {
+      "key": "base:dayonix-kidssi-ad",
+      "name": "قطره ویتامین آ د کیدزی دایونیکس فارما",
+      "group": "supplement",
+      "authorizationHolderFa": "امید دارو سلامت"
+    },
+    {
+      "key": "base:eurhovital-omega3-zinc-kids",
+      "name": "شربت امگا ۳ پلاس زینک کیدز یوروویتال",
+      "group": "supplement",
+      "authorizationHolderFa": null
+    },
+    {
+      "key": "base:sanostol-omega3",
+      "name": "شربت سانستول امگا ۳",
+      "group": "supplement",
+      "authorizationHolderFa": null
+    },
+    {
+      "key": "base:pediabest-omega3",
+      "name": "شربت امگا ۳ پدیابست (طعم لیمو)",
+      "group": "supplement",
+      "authorizationHolderFa": "کیان سلامت پایدار (تحت لیسانس Pedorifamp پرتغال)"
+    },
+    {
+      "key": "base:vitabiotics-osteocare",
+      "name": "شربت استئوکر ۲۰۰ میلی‌لیتر ویتابیوتیکس",
+      "group": "supplement",
+      "authorizationHolderFa": null
+    },
+    {
+      "key": "base:osteo-quinone-syrup",
+      "name": "شربت استئوکینون آرین سلامت سینا",
+      "group": "supplement",
+      "authorizationHolderFa": null
+    },
+    {
+      "key": "base:pediabest-sleep",
+      "name": "شربت پدیابست اسلیپ (۱۵۰ میلی‌لیتر)",
+      "group": "supplement",
+      "authorizationHolderFa": "کیان سلامت پایدار (تحت لیسانس Pedorifamp پرتغال)"
+    },
+    {
+      "key": "base:mustela-vitamin-barrier-123",
+      "name": "کرم محافظ پای کودک موستلا ویتامین بریر 1-2-3 (۵۰ میلی‌لیتر)",
+      "group": "skin_care",
+      "authorizationHolderFa": "Mustela / Expanscience (فرانسه)"
+    },
+    {
+      "key": "base:irox-sweet-sleep-shampoo",
+      "name": "شامپو موی کودک سوییت اسلیپ ایروکس (۲۰۰ گرم)",
+      "group": "skin_care",
+      "authorizationHolderFa": null
+    },
+    {
+      "key": "base:aptamil-1",
+      "name": "شیر خشک آپتامیل ۱ نوتریشیا (۴۰۰ گرم)",
+      "group": "formula",
+      "authorizationHolderFa": "نوتریشیا (Nutricia / Danone)"
+    },
+    {
+      "key": "base:aptamil-2",
+      "name": "شیر خشک آپتامیل ۲ نوتریشیا (۴۰۰ گرم)",
+      "group": "formula",
+      "authorizationHolderFa": "نوتریشیا (Nutricia / Danone)"
+    },
+    {
+      "key": "base:aptamil-3",
+      "name": "شیر خشک آپتامیل ۳ نوتریشیا (۴۰۰ گرم)",
+      "group": "formula",
+      "authorizationHolderFa": "نوتریشیا (Nutricia / Danone)"
+    },
+    {
+      "key": "base:aptamil-pepti-1",
+      "name": "شیر خشک آپتامیل پپتی ۱ نوتریشیا (۴۰۰ گرم)",
+      "group": "special_formula",
+      "authorizationHolderFa": "نوتریشیا (Nutricia / Danone)"
+    },
+    {
+      "key": "base:aptamil-pepti-2",
+      "name": "شیر خشک آپتامیل پپتی ۲ نوتریشیا",
+      "group": "formula",
+      "authorizationHolderFa": "نوتریشیا (Nutricia / Danone)"
+    },
+    {
+      "key": "base:nan-optipro-1",
+      "name": "شیر خشک نان ۱ اپتی‌پرو نستله",
+      "group": "formula",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "base:nan-optipro-2",
+      "name": "شیر خشک نان ۲ اپتی‌پرو نستله",
+      "group": "formula",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "base:nan-optipro-3",
+      "name": "شیر خشک نان ۳ اپتی‌پرو نستله",
+      "group": "formula",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "base:nan-ha-1",
+      "name": "شیر خشک نان اچ آ ۱ نستله (۴۰۰ گرم)",
+      "group": "formula",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "base:bebelac-1",
+      "name": "شیر خشک ببلاک ۱ میلوپا (۴۰۰ گرم)",
+      "group": "formula",
+      "authorizationHolderFa": "میلوپا / نوتریشیا (Milupa / Nutricia)"
+    },
+    {
+      "key": "base:bebelac-2",
+      "name": "شیر خشک ببلاک ۲ میلوپا (۴۰۰ گرم)",
+      "group": "formula",
+      "authorizationHolderFa": "میلوپا / نوتریشیا (Milupa / Nutricia)"
+    },
+    {
+      "key": "base:bebelac-3",
+      "name": "شیر خشک ببلاک ۳ میلوپا (۴۰۰ گرم)",
+      "group": "formula",
+      "authorizationHolderFa": "میلوپا / نوتریشیا (Milupa / Nutricia)"
+    },
+    {
+      "key": "base:bebelac-ar",
+      "name": "شیر خشک ببلاک AR (آنتی‌رفلاکس) میلوپا (۴۰۰ گرم)",
+      "group": "formula",
+      "authorizationHolderFa": "میلوپا / نوتریشیا (Milupa / Nutricia)"
+    },
+    {
+      "key": "base:bebelac-lf",
+      "name": "شیر خشک ببلاک LF (بدون لاکتوز) میلوپا (۴۰۰ گرم)",
+      "group": "formula",
+      "authorizationHolderFa": "میلوپا / نوتریشیا (Milupa / Nutricia)"
+    },
+    {
+      "key": "base:bebelac-comfort",
+      "name": "شیر خشک ببلاک کامفورت میلوپا (۴۰۰ گرم)",
+      "group": "formula",
+      "authorizationHolderFa": "میلوپا / نوتریشیا (Milupa / Nutricia)"
+    },
+    {
+      "key": "base:biomil-plus-1",
+      "name": "شیر خشک بیومیل پلاس ۱ فاسکا",
+      "group": "formula",
+      "authorizationHolderFa": "فاسکا بلژیک (Fasska) / تولید قراردادی داخل"
+    },
+    {
+      "key": "base:biomil-2",
+      "name": "شیر خشک بیومیل ۲ فاسکا (۴۰۰ گرم)",
+      "group": "formula",
+      "authorizationHolderFa": "فاسکا بلژیک (Fasska) / تولید قراردادی داخل"
+    },
+    {
+      "key": "base:guigoz-1",
+      "name": "شیر خشک گیگوز ۱ نستله (۴۰۰ گرم)",
+      "group": "formula",
+      "authorizationHolderFa": "نستله ایران (Nestlé سوئیس)"
+    },
+    {
+      "key": "family:cerelac-wheat-milk",
+      "name": "سرلاک گندم و شیر",
+      "group": "food",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "family:cerelac-wheat-apple-milk",
+      "name": "سرلاک گندم و سیب به همراه شیر ۴۰۰ گرم",
+      "group": "food",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "family:cerelac-rice-milk",
+      "name": "سرلاک فرنی برنج همراه شیر ۴۰۰ گرم",
+      "group": "food",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "family:cerelac-wheat-date-milk",
+      "name": "سرلاک گندم و خرما همراه شیر ۴۰۰ گرم",
+      "group": "food",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "family:acetaminophen-shafa",
+      "name": "استامینوفن شفا، محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر",
+      "group": "medicine",
+      "authorizationHolderFa": "لابراتوار داروسازی و بهداشتی شفا"
+    },
+    {
+      "key": "family:asmavit-vitabiotics",
+      "name": "سوسپانسیون آسماویت ۲۰۰ میلی‌لیتر",
+      "group": "cough",
+      "authorizationHolderFa": "ویتا آریا"
+    },
+    {
+      "key": "family:cerelac-wheat-fruit-milk",
+      "name": "سرلاک گندم و میوه همراه شیر ۴۰۰ گرم",
+      "group": "food",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "family:cerelac-wheat-honey-milk",
+      "name": "سرلاک گندم و عسل با شیر ۴۰۰ گرم",
+      "group": "food",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "family:cerelac-wheat-banana-milk",
+      "name": "سرلاک گندم و موز با شیر ۴۰۰ گرم",
+      "group": "food",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "family:cerelac-multigrain-fruit",
+      "name": "سرلاک چند غله چند میوه همراه شیر ۴۰۰ گرم",
+      "group": "food",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "family:cerelac-almond-puree",
+      "name": "سرلاک حریره بادام (پوره بادام؛ وزن و نوع بسته نیازمند تطبیق)",
+      "group": "food",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "family:cerelac-nutribiscuit",
+      "name": "نوتری بیسکوئیت سرلاک ۸۰ گرم",
+      "group": "food",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "family:acetaminophen-soha",
+      "name": "استامینوفن سها — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "group": "medicine",
+      "authorizationHolderFa": "دارو سازی سها"
+    },
+    {
+      "key": "family:acetaminophen-kharazmi-susp",
+      "name": "استامینوفن خوارزمی — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "group": "medicine",
+      "authorizationHolderFa": "داروسازی خوارزمی"
+    },
+    {
+      "key": "family:ibuprofen-kharazmi",
+      "name": "ایبوپروفن — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+      "group": "medicine",
+      "authorizationHolderFa": "داروسازی خوارزمی"
+    },
+    {
+      "key": "family:ibuprofen-daroupakhsh",
+      "name": "ایبوپروفن — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+      "group": "medicine",
+      "authorizationHolderFa": "کارخانجات دارو پخش"
+    },
+    {
+      "key": "family:lactulose-shahrdaru",
+      "name": "لاکتولوز شهردارو — شربت خوراکی 10 g/15 mL، 250 میلی‌لیتر",
+      "group": "medicine",
+      "authorizationHolderFa": null
+    },
+    {
+      "key": "family:colicez-vitane",
+      "name": "قطره کولیکز ۳۰ میلی‌لیتر",
+      "group": "colic_support",
+      "authorizationHolderFa": "ویتان فارما (Vitane Pharma)"
+    },
+    {
+      "key": "family:gripe-mixture-nurse-harveyse",
+      "name": "محلول خوراکی گریپ میکسچر ۱۴۵ میلی‌لیتر",
+      "group": "colic_support",
+      "authorizationHolderFa": "Nurse Harvey's (تحت لیسانس در ایران)"
+    },
+    {
+      "key": "family:misswake-kitty-50",
+      "name": "خمیردندان کودک میسویک مدل کیتی ۵۰ میلی‌لیتر",
+      "group": "oral_care",
+      "authorizationHolderFa": "تحت لیسانس Misswake سوئیس"
+    },
+    {
+      "key": "family:misswake-labubu-50",
+      "name": "خمیردندان کودک میسویک مدل لبوبو ۵۰ میلی‌لیتر",
+      "group": "oral_care",
+      "authorizationHolderFa": "تحت لیسانس Misswake سوئیس"
+    },
+    {
+      "key": "family:matilda-nappy-3in1",
+      "name": "کرم محافظ پای کودک ماتیلدا ۳ در ۱",
+      "group": "diaper_care",
+      "authorizationHolderFa": "آریا زیبا سلامت"
+    },
+    {
+      "key": "family:matilda-atopic-200",
+      "name": "کرم مرطوب‌کننده آتوپیک کودک ماتیلدا ۲۰۰ میلی‌لیتر",
+      "group": "skin_care",
+      "authorizationHolderFa": "آریا زیبا سلامت"
+    },
+    {
+      "key": "family:matilda-cradle-cap-50",
+      "name": "کرم رفع پوسته و چربی کف سر کودک ماتیلدا ۵۰ میلی‌لیتر",
+      "group": "skin_care",
+      "authorizationHolderFa": "آریا زیبا سلامت"
+    },
+    {
+      "key": "family:matilda-atopic-cleanser",
+      "name": "پاک‌کننده کرمی ماتیلدا مدل آتوپیک",
+      "group": "baby_cleanser",
+      "authorizationHolderFa": "آریا زیبا سلامت"
+    },
+    {
+      "key": "family:matilda-gentle-shampoo",
+      "name": "شامپو ملایم کودک ماتیلدا",
+      "group": "baby_cleanser",
+      "authorizationHolderFa": "آریا زیبا سلامت"
+    },
+    {
+      "key": "family:matilda-kids-roll-spf50plus",
+      "name": "لوسیون رولی ضد آفتاب کودک ماتیلدا SPF50+",
+      "group": "sun_care",
+      "authorizationHolderFa": "آریا زیبا سلامت"
+    },
+    {
+      "key": "family:similac-neosure-400",
+      "name": "شیر خشک سیمیلاک نئوشور ۳۷۰ گرم؛ بازار و بسته نیازمند تطبیق",
+      "group": "special_formula",
+      "authorizationHolderFa": null
+    },
+    {
+      "key": "family:similac-total-comfort-1-400",
+      "name": "شیر خشک سیمیلاک توتال کامفورت ۱، ۳۶۰ گرم",
+      "group": "special_formula",
+      "authorizationHolderFa": null
+    },
+    {
+      "key": "family:similac-total-comfort-2-400",
+      "name": "شیر خشک سیمیلاک توتال کامفورت ۲، ۳۶۰ گرم",
+      "group": "special_formula",
+      "authorizationHolderFa": null
+    },
+    {
+      "key": "family:pediasure-fsmp-400",
+      "name": "پودر مکمل غذایی پدیاشور اسمارت چویس FSMP ابوت ۴۰۰ گرم",
+      "group": "special_nutrition",
+      "authorizationHolderFa": "Abbott (آمریکا)"
+    },
+    {
+      "key": "family:guigoz-2-400",
+      "name": "شیر خشک گیگوز ۲ نستله ۴۰۰ گرم",
+      "group": "formula",
+      "authorizationHolderFa": "نستله ایران (Nestlé سوئیس)"
+    },
+    {
+      "key": "family:guigoz-3-400",
+      "name": "شیر خشک گیگوز ۳ نستله ۴۰۰ گرم",
+      "group": "formula",
+      "authorizationHolderFa": "نستله ایران (Nestlé سوئیس)"
+    },
+    {
+      "key": "family:biomil-plus-3-400",
+      "name": "شیر خشک بیومیل پلاس ۳ فاسبل ۴۰۰ گرم",
+      "group": "formula",
+      "authorizationHolderFa": "فاسکا بلژیک (Fasska) / تولید قراردادی داخل"
+    },
+    {
+      "key": "family:vitane-vitaglobin-drops-30",
+      "name": "قطره ویتاگلوبین ویتان — 30 میلی‌لیتر",
+      "group": "supplement",
+      "authorizationHolderFa": "دارو درمان سپهر"
+    },
+    {
+      "key": "family:vitabiotics-ultra-d3-30",
+      "name": "قطره اولترا ویتامین D3 ویتابیوتیکس — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "authorizationHolderFa": "ویتا آریا"
+    },
+    {
+      "key": "family:vitane-d-trol-30",
+      "name": "قطره دی ترول ویتان — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "authorizationHolderFa": "دارو درمان سپهر"
+    },
+    {
+      "key": "family:vitane-multi-iron-zinc-30",
+      "name": "قطره مولتی‌ویتامین آهن و زینک ویتان — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "authorizationHolderFa": "دارو درمان سپهر"
+    },
+    {
+      "key": "family:vitabiotics-wellkid-liposomal-iron-200",
+      "name": "شربت ول کید آهن لیپوزومال ویتابیوتیکس ۲۰۰ میلی‌لیتر",
+      "group": "supplement",
+      "authorizationHolderFa": "ویتا آریا"
+    },
+    {
+      "key": "family:aptamil-ha2-400",
+      "name": "آپتامیل HA ۲ — ۴۰۰ گرم؛ پودر فرمول تخصصی",
+      "group": "special_formula",
+      "authorizationHolderFa": "نوتریشیا (Nutricia / Danone)"
+    },
+    {
+      "key": "family:biomil-plus-2-400",
+      "name": "بیومیل پلاس ۲ — ۴۰۰ گرم؛ پودر شیرخشک",
+      "group": "formula",
+      "authorizationHolderFa": "فاسکا بلژیک (Fasska) / تولید قراردادی داخل"
+    },
+    {
+      "key": "family:biomil-lf-400",
+      "name": "بیومیل LF — ۴۰۰ گرم؛ پودر فرمول تخصصی",
+      "group": "special_formula",
+      "authorizationHolderFa": "فاسکا بلژیک (Fasska) / تولید قراردادی داخل"
+    },
+    {
+      "key": "family:biomil-ar-400",
+      "name": "بیومیل AR — ۴۰۰ گرم؛ پودر فرمول تخصصی",
+      "group": "special_formula",
+      "authorizationHolderFa": "فاسکا بلژیک (Fasska) / تولید قراردادی داخل"
+    },
+    {
+      "key": "family:pre-aptamil-400",
+      "name": "پره آپتامیل — ۴۰۰ گرم",
+      "group": "special_formula",
+      "authorizationHolderFa": "نوتریشیا (Nutricia / Danone)"
+    },
+    {
+      "key": "family:bebelac-premature-400",
+      "name": "ببلاک پری مچور — ۴۰۰ گرم",
+      "group": "special_formula",
+      "authorizationHolderFa": "میلوپا / نوتریشیا (Milupa / Nutricia)"
+    },
+    {
+      "key": "family:sma-pro-1-400",
+      "name": "اس ام ای پرو ۱ — ۴۰۰ گرم",
+      "group": "formula",
+      "authorizationHolderFa": "Nestlé Nutrition (سوئیس)"
+    },
+    {
+      "key": "family:sma-pro-2-400",
+      "name": "اس ام ای پرو ۲ — ۴۰۰ گرم",
+      "group": "formula",
+      "authorizationHolderFa": "Nestlé Nutrition (سوئیس)"
+    },
+    {
+      "key": "family:aptakid-pronutra-3plus-400",
+      "name": "آپتاکید پرونوترا بالای ۳ سال — ۴۰۰ گرم",
+      "group": "food",
+      "authorizationHolderFa": "Nutricia (هلند / گروه دانون)"
+    },
+    {
+      "key": "family:aptamil-fms",
+      "name": "آپتامیل FMS — هویت دقیق بسته نیازمند تطبیق",
+      "group": "special_nutrition",
+      "authorizationHolderFa": "نوتریشیا (Nutricia / Danone)"
+    },
+    {
+      "key": "family:bebelac-ha-400",
+      "name": "ببلاک HA — ۴۰۰ گرم",
+      "group": "special_formula",
+      "authorizationHolderFa": "میلوپا / نوتریشیا (Milupa / Nutricia)"
+    },
+    {
+      "key": "family:aptamil-ha1-400",
+      "name": "آپتامیل HA ۱ — ۴۰۰ گرم",
+      "group": "special_formula",
+      "authorizationHolderFa": "نوتریشیا (Nutricia / Danone)"
+    },
+    {
+      "key": "family:biomil-plus-junior-400",
+      "name": "بیومیل پلاس جونیور — ۴۰۰ گرم؛ شیر کودکان در حال رشد",
+      "group": "food",
+      "authorizationHolderFa": "فاسکا بلژیک (Fasska) / تولید قراردادی داخل"
+    },
+    {
+      "key": "family:vitane-calcisure-200",
+      "name": "کلسی شور ویتان — 200 میلی‌لیتر",
+      "group": "supplement",
+      "authorizationHolderFa": "دارو درمان سپهر"
+    },
+    {
+      "key": "family:vitabiotics-ultra-omega-d-250",
+      "name": "اولترا امگا ۳ همراه ویتامین D ویتابیوتیکس — 250 میلی‌لیتر",
+      "group": "supplement",
+      "authorizationHolderFa": "ویتا آریا"
+    },
+    {
+      "key": "family:smartymax-arginine-lysine-150",
+      "name": "ال آرژینین پلاس لیزین اسمارتی مکس — 150 میلی‌لیتر",
+      "group": "supplement",
+      "authorizationHolderFa": "روشا زیست پارسین"
+    },
+    {
+      "key": "family:lovesea-kids-hairbody-pink-300",
+      "name": "شامپو سر و بدن کودک لاوسی دخترانه — 300 میلی‌لیتر",
+      "group": "baby_cleanser",
+      "authorizationHolderFa": "برند لاوسی (تولید ایران)"
+    },
+    {
+      "key": "family:pediabest-colic-mint-30",
+      "name": "قطره کولیک پدیابست با طعم نعنا — ۳۰ میلی‌لیتر",
+      "group": "colic_support",
+      "authorizationHolderFa": "کیان سلامت پایدار (تحت لیسانس Pedorifamp پرتغال)"
+    },
+    {
+      "key": "family:cerelac-wheat-date-pieces",
+      "name": "سرلاک گندم و تکه‌های خرما",
+      "group": "food",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "family:vivakids-multivitamin-drops-30",
+      "name": "قطره مولتی‌ویتامین ویواکیدز — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "authorizationHolderFa": "تحت لیسانس Vitapharmed سوئیس"
+    },
+    {
+      "key": "family:dayonix-irofix-drops-30",
+      "name": "قطره آیروفیکس معمولی دایونیکس — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "authorizationHolderFa": "امید دارو سلامت"
+    },
+    {
+      "key": "family:nan-althera",
+      "name": "شیرخشک تخصصی Althéra نستله — نسخه و وزن نیازمند تطبیق",
+      "group": "special_formula",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "family:nan-comfort",
+      "name": "شیرخشک نان کامفورت — نسخه و وزن نیازمند تطبیق",
+      "group": "special_formula",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "family:nan-expertpro-lf",
+      "name": "شیرخشک NAN Expertpro LF بدون لاکتوز — مستقل از AL 110",
+      "group": "special_formula",
+      "authorizationHolderFa": "نستله (Nestlé)"
+    },
+    {
+      "key": "family:dayonix-irofix-syrup-150",
+      "name": "شربت آیروفیکس دایونیکس — ۱۵۰ میلی‌لیتر",
+      "group": "supplement",
+      "authorizationHolderFa": "امید دارو سلامت"
+    },
+    {
+      "key": "family:vitane-vitaglobin-tonic-200",
+      "name": "تونیک ویتاگلوبین ویتان — ۲۰۰ میلی‌لیتر",
+      "group": "supplement",
+      "authorizationHolderFa": "دارو درمان سپهر"
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "name": "شربت فروگلوبین B12 ویتابیوتیکس — ۲۰۰ میلی‌لیتر",
+      "group": "supplement",
+      "authorizationHolderFa": "ویتا آریا"
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "name": "فروگلوبین Liquid Plus ویتابیوتیکس — ۲۰۰ میلی‌لیتر؛ مرجع بریتانیا برای کودک مناسب نمی‌داند",
+      "group": "supplement",
+      "authorizationHolderFa": "ویتا آریا"
+    },
+    {
+      "key": "pack:babyeast-zist-takhmir-15",
+      "name": "بیبی‌ایست زیست‌تخمیر",
+      "group": "supplement",
+      "authorizationHolderFa": "زیست‌تخمیر"
+    },
+    {
+      "key": "pack:bioformula-osteokid-chocolate-200",
+      "name": "استئوکید شکلاتی بایوفرمول",
+      "group": "appetite_growth",
+      "authorizationHolderFa": "افق تولید دارو پارس"
+    },
+    {
+      "key": "pack:eurho-vital-minajuice-200",
+      "name": "میناجویس یوروویتال",
+      "group": "supplement",
+      "authorizationHolderFa": "یوروویتال"
+    },
+    {
+      "key": "pack:doobis-protein-child-chocolate-300",
+      "name": "پروتئین چایلد دوبیس شکلاتی",
+      "group": "special_nutrition",
+      "authorizationHolderFa": "دوبیس"
+    },
+    {
+      "key": "pack:eurho-vital-multiplus-kids-60",
+      "name": "مولتی‌پلاس کیدز یوروویتال",
+      "group": "supplement",
+      "authorizationHolderFa": "یوروویتال"
+    },
+    {
+      "key": "pack:fisher-kinder-multi-zinc-200",
+      "name": "مولتی‌زینک فیشر کیندر",
+      "group": "supplement",
+      "authorizationHolderFa": "فیشر کیندر"
+    },
+    {
+      "key": "pack:nutricia-nutrinidrink-vanilla-400",
+      "name": "نوترینیدرینک وانیلی نوتریشیا",
+      "group": "special_nutrition",
+      "authorizationHolderFa": "نوتریشیا"
+    },
+    {
+      "key": "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
+      "name": "ول‌بیبی مولتی‌ویتامین مایع ویتابیوتیکس",
+      "group": "supplement",
+      "authorizationHolderFa": "ویتابیوتیکس"
+    },
+    {
+      "key": "pack:eurho-vital-fokusplus-kids-60",
+      "name": "فوکوس‌پلاس کیدز یوروویتال",
+      "group": "supplement",
+      "authorizationHolderFa": "یوروویتال"
+    },
+    {
+      "key": "pack:apovital-immu-aktiv-family-200",
+      "name": "ایمیو اکتیو فمیلی آپوویتال",
+      "group": "supplement",
+      "authorizationHolderFa": "آپوویتال"
+    },
+    {
+      "key": "pack:eurho-vital-b12-folic-c-30",
+      "name": "قطره ب۱۲، فولیک‌اسید و ویتامین ث یوروویتال",
+      "group": "supplement",
+      "authorizationHolderFa": "یوروویتال"
+    },
+    {
+      "key": "pack:vitabiotics-wellkid-multivitamin-liquid-150",
+      "name": "ول‌کید مولتی‌ویتامین مایع ویتابیوتیکس",
+      "group": "supplement",
+      "authorizationHolderFa": "ویتابیوتیکس"
+    },
+    {
+      "key": "pack:magnum-zincomax-200",
+      "name": "زینکو‌مکس مگنوم",
+      "group": "supplement",
+      "authorizationHolderFa": "مگنوم"
+    },
+    {
+      "key": "pack:eurho-vital-argizink-plus-30",
+      "name": "آرگی‌زینک پلاس یوروویتال",
+      "group": "supplement",
+      "authorizationHolderFa": "یوروویتال"
+    },
+    {
+      "key": "pack:ams-pedia-well-multi-30",
+      "name": "پدیا ول مولتی ای‌ام‌اس",
+      "group": "supplement",
+      "authorizationHolderFa": "ای‌ام‌اس"
+    },
+    {
+      "key": "pack:bebewink-ad-dha-30",
+      "name": "قطره آ+د و دی‌اچ‌ای بب‌وینک",
+      "group": "supplement",
+      "authorizationHolderFa": "دکتر عبیدی"
+    },
+    {
+      "key": "pack:biocol-kids-ctr-orange-150",
+      "name": "بایوکل کیدز سی‌تی‌آر پرتقالی",
+      "group": "supplement",
+      "authorizationHolderFa": "بایوکل"
+    },
+    {
+      "key": "pack:dr-browns-options-plus-narrow-120",
+      "name": "شیشه‌شیر گردن‌باریک دکتر براون آپشنز پلاس",
+      "group": "feeding_device",
+      "authorizationHolderFa": "دکتر براون"
+    },
+    {
+      "key": "pack:dayonix-kidssi-colic-strawberry-30",
+      "name": "کیدزسی کولیک توت‌فرنگی دایونیکس",
+      "group": "colic_support",
+      "authorizationHolderFa": "دایونیکس"
+    },
+    {
+      "key": "pack:avival-pepazym-15",
+      "name": "قطره پپازیم اویوال",
+      "group": "colic_support",
+      "authorizationHolderFa": "اویوال"
+    },
+    {
+      "key": "pack:avival-mirabel-roll-on-40",
+      "name": "رول‌آن موضعی میرابل اویوال",
+      "group": "skin_care",
+      "authorizationHolderFa": "اویوال"
+    },
+    {
+      "key": "pack:neo-peques-probiotic-eight-vials",
+      "name": "نئو پکس پروبیوتیک توتی‌فروتی",
+      "group": "supplement",
+      "authorizationHolderFa": "نئو ویتال هلث"
+    },
+    {
+      "key": "pack:vivakids-kidybiome-inulin-baby-15",
+      "name": "کیدی‌بایوم بیبی با اینولین ویواکیدز",
+      "group": "supplement",
+      "authorizationHolderFa": "ویواکیدز"
+    },
+    {
+      "key": "pack:drasanvi-sananitos-appetite-150",
+      "name": "سانانیتوس اشتها و رشد دراسانوی",
+      "group": "appetite_growth",
+      "authorizationHolderFa": "دراسانوی"
+    },
+    {
+      "key": "pack:bebewink-defense-strawberry-150",
+      "name": "دفنس توت‌فرنگی بب‌وینک",
+      "group": "supplement",
+      "authorizationHolderFa": "دکتر عبیدی"
+    },
+    {
+      "key": "pack:barij-baby-colic-120",
+      "name": "بیبی کولیک باریج",
+      "group": "colic_support",
+      "authorizationHolderFa": "باریج اسانس"
+    },
+    {
+      "key": "pack:karen-enterameal-pediatrics-vanilla-400",
+      "name": "انترامیل پدیاتریکس وانیلی کارن",
+      "group": "special_nutrition",
+      "authorizationHolderFa": "کارن"
+    },
+    {
+      "key": "pack:arian-dr-kids-orange-300",
+      "name": "دکتر کیدز پرتقالی آریان سلامت سینا",
+      "group": "supplement",
+      "authorizationHolderFa": "آریان سلامت سینا"
+    },
+    {
+      "key": "pack:vanda-hemosom-plus-150",
+      "name": "هموسام پلاس واندا",
+      "group": "supplement",
+      "authorizationHolderFa": "واندا فارمد"
+    },
+    {
+      "key": "pack:pediamond-lactoferrin-orange-30",
+      "name": "قطره لاکتوفرین پرتقالی پدیاموند",
+      "group": "supplement",
+      "authorizationHolderFa": "پدیاموند"
+    },
+    {
+      "key": "pack:abian-liqo-mune-250",
+      "name": "لیکو میون پرتقالی ابیان",
+      "group": "supplement",
+      "authorizationHolderFa": "ابیان فارمد"
+    },
+    {
+      "key": "pack:abian-liqo-multi-strawberry-250",
+      "name": "لیکو مولتی توت‌فرنگی ابیان",
+      "group": "supplement",
+      "authorizationHolderFa": "ابیان فارمد"
+    },
+    {
+      "key": "pack:abian-liqo-royal-jelly-250",
+      "name": "لیکو رویال ژلی ابیان",
+      "group": "supplement",
+      "authorizationHolderFa": "ابیان فارمد"
+    },
+    {
+      "key": "pack:natures-plenty-teens-multi-30",
+      "name": "مولتی‌ویتامین تینز نیچرز پلنتی",
+      "group": "supplement",
+      "authorizationHolderFa": "نیچرز پلنتی"
+    },
+    {
+      "key": "pack:smarty-max-attention-focus-150",
+      "name": "اتنشن و فوکوس اسمارتیمکس",
+      "group": "supplement",
+      "authorizationHolderFa": "اسمارتیمکس"
+    },
+    {
+      "key": "pack:alltone-and-infants-30",
+      "name": "قطره آ و د نوزادان آل‌تون",
+      "group": "supplement",
+      "authorizationHolderFa": "آل‌تون"
+    },
+    {
+      "key": "pack:vana-bd-vitamin-e-30",
+      "name": "قطره ویتامین ای بی‌انددی",
+      "group": "supplement",
+      "authorizationHolderFa": "وانا دارو گستر"
+    },
+    {
+      "key": "pack:gummy-galaxy-multi-60",
+      "name": "مولتی‌ویتامین گامی گلکسی",
+      "group": "supplement",
+      "authorizationHolderFa": "گامی گلکسی"
+    },
+    {
+      "key": "pack:intrapharm-folico-15",
+      "name": "قطره فولیکو اینترافارم",
+      "group": "supplement",
+      "authorizationHolderFa": "اینترافارم"
+    },
+    {
+      "key": "pack:bsk-clever-kids-200-30",
+      "name": "کلور کیدز ۲۰۰ بی‌اس‌کی",
+      "group": "supplement",
+      "authorizationHolderFa": "بی‌اس‌کی"
+    },
+    {
+      "key": "pack:meyer-colicaid-30",
+      "name": "قطره کولیک‌اید مایر",
+      "group": "colic_support",
+      "authorizationHolderFa": "مایر"
+    },
+    {
+      "key": "pack:artiman-sega-nose-syrup-200",
+      "name": "شربت سگا نوز آرتیمان",
+      "group": "colic_support",
+      "authorizationHolderFa": "سلامت گستر آرتیمان"
+    },
+    {
+      "key": "pack:ahura-nini-syrup-120",
+      "name": "شربت نی‌نی اهورا",
+      "group": "colic_support",
+      "authorizationHolderFa": "اهورا دارو"
+    },
+    {
+      "key": "pack:giah-essence-kolitic-30",
+      "name": "قطره کولیتیک گیاه اسانس",
+      "group": "colic_support",
+      "authorizationHolderFa": "گیاه اسانس"
+    },
+    {
+      "key": "pack:dineh-gripe-water-120",
+      "name": "گرایپ‌واتر دینه",
+      "group": "colic_support",
+      "authorizationHolderFa": "دینه"
+    },
+    {
+      "key": "pack:barij-appetizer-elephant-120",
+      "name": "شربت اشتهاآور باریج با طرح فیل",
+      "group": "appetite_growth",
+      "authorizationHolderFa": "باریج اسانس"
+    },
+    {
+      "key": "pack:dana-omega3-plus-acde-60",
+      "name": "امگا۳ پلاس آ، ث، د و ای دانا",
+      "group": "supplement",
+      "authorizationHolderFa": "دانا"
+    },
+    {
+      "key": "pack:hihealth-app-fizz-kids-20",
+      "name": "اپ فیز کیدز های‌هلث",
+      "group": "appetite_growth",
+      "authorizationHolderFa": "های‌هلث"
+    },
+    {
+      "key": "pack:hihealth-app-fizz-20",
+      "name": "اپ فیز های‌هلث",
+      "group": "appetite_growth",
+      "authorizationHolderFa": "های‌هلث"
+    },
+    {
+      "key": "pack:simorgh-simovit-multivitamin-30",
+      "name": "قطره مولتی‌ویتامین سیموویت سیمرغ دارو",
+      "group": "supplement",
+      "authorizationHolderFa": "سیمرغ دارو عطار"
+    },
+    {
+      "key": "pack:biocol-kids-gst-apple-90",
+      "name": "بایوکل کیدز جی‌اس‌تی سیب",
+      "group": "colic_support",
+      "authorizationHolderFa": "بایوکل"
+    },
+    {
+      "key": "pack:behestan-l-arginine-strawberry-200",
+      "name": "شربت ال‌آرژینین توت‌فرنگی بهستان",
+      "group": "appetite_growth",
+      "authorizationHolderFa": "بهستان"
+    },
+    {
+      "key": "pack:behestan-zinc-gluconate-orange-120",
+      "name": "شربت زینک گلوکونات پرتقالی بهستان",
+      "group": "supplement",
+      "authorizationHolderFa": "بهستان"
+    },
+    {
+      "key": "pack:vitane-liquid-orange-200",
+      "name": "تونیک خوراکی ویتان پرتقالی",
+      "group": "appetite_growth",
+      "authorizationHolderFa": "ویتان"
+    },
+    {
+      "key": "pack:hihealth-orix-ors-orange-12",
+      "name": "اوریکس اوآراس پرتقالی های‌هلث",
+      "group": "oral_rehydration",
+      "authorizationHolderFa": "های‌هلث"
+    },
+    {
+      "key": "pack:sanostol-immuno-orange-155",
+      "name": "سانستول ایمونو پرتقالی",
+      "group": "supplement",
+      "authorizationHolderFa": "سانستول"
+    },
+    {
+      "key": "pack:shayegan-quatrekids-multivitamins-30",
+      "name": "قطره کواترکیدز مولتی‌ویتامین شایگان",
+      "group": "supplement",
+      "authorizationHolderFa": "دارو افشان شایگان"
+    },
+    {
+      "key": "pack:natures-plenty-kids-multi-effervescent-strawberry-20",
+      "name": "مولتی‌ویتامین جوشان توت‌فرنگی کودک نیچرز پلنتی",
+      "group": "supplement",
+      "authorizationHolderFa": "نیچرز پلنتی"
+    },
+    {
+      "key": "pack:bioformula-zincokid-chocolate-200",
+      "name": "شربت زینکوکید شکلاتی بایوفرمول",
+      "group": "supplement",
+      "authorizationHolderFa": "افق تولید دارو پارس"
+    },
+    {
+      "key": "pack:gmp-prokid-capsules-10",
+      "name": "پروکید گسترش میلاد فارمد، کپسول",
+      "group": "supplement",
+      "authorizationHolderFa": "گسترش میلاد فارمد"
+    },
+    {
+      "key": "pack:kharazmi-l-arginine-peach-200",
+      "name": "شربت ال‌آرژینین هلویی خوارزمی",
+      "group": "appetite_growth",
+      "authorizationHolderFa": "خوارزمی"
+    },
+    {
+      "key": "pack:pediabest-multi-iron-zinc-30",
+      "name": "قطره مولتی‌ویتامین، آهن و روی پدیابست",
+      "group": "supplement",
+      "authorizationHolderFa": "پدیابست"
+    },
+    {
+      "key": "pack:biofant-baby-15",
+      "name": "بیوفنت بیبی",
+      "group": "supplement",
+      "authorizationHolderFa": "Biofant"
+    },
+    {
+      "key": "pack:bio-sleep-melatonin-180",
+      "name": "بایو اسلیپ ملاتونین",
+      "group": "supplement",
+      "authorizationHolderFa": "Bio Sleep"
+    },
+    {
+      "key": "pack:vita-khosh-arginine-200",
+      "name": "ال آرژنین ویتا خوش",
+      "group": "appetite_growth",
+      "authorizationHolderFa": "Vita Khosh"
+    },
+    {
+      "key": "pack:pediamond-three-amino",
+      "name": "پدیاموند سه آمینو کمپلکس",
+      "group": "appetite_growth",
+      "authorizationHolderFa": "دیموند"
+    },
+    {
+      "key": "pack:bio-basics-children-30",
+      "name": "بایوبیسیکس چیلدرن",
+      "group": "supplement",
+      "authorizationHolderFa": "Natures Only"
+    },
+    {
+      "key": "pack:vitarol-kharazmi-d3-30",
+      "name": "ویتارول خوارزمی D3",
+      "group": "supplement",
+      "authorizationHolderFa": "خوارزمی"
+    },
+    {
+      "key": "pack:apovital-new-calciumsoft-200",
+      "name": "نیو کلسیم سافت آپوویتال",
+      "group": "supplement",
+      "authorizationHolderFa": "آپوویتال"
+    },
+    {
+      "key": "pack:vivakids-calcijoy-200",
+      "name": "کلسی‌جوی لیکوئید ویواکیدز",
+      "group": "supplement",
+      "authorizationHolderFa": "ویواکیدز"
+    },
+    {
+      "key": "pack:kharazmi-calcium-200",
+      "name": "کلسیم خوارزمی",
+      "group": "supplement",
+      "authorizationHolderFa": "خوارزمی"
+    },
+    {
+      "key": "pack:nora-calci-plus",
+      "name": "نورا کلسی پلاس",
+      "group": "supplement",
+      "authorizationHolderFa": "نورا فار"
+    },
+    {
+      "key": "pack:eurho-vital-gelee-royal-plus-200",
+      "name": "ژله رویال پلاس مولتی‌ویتامین یوروویتال",
+      "group": "supplement",
+      "authorizationHolderFa": "یوروویتال"
+    },
+    {
+      "key": "pack:suprabion-calcitra-200",
+      "name": "کلسیترا سوپرابیون",
+      "group": "supplement",
+      "authorizationHolderFa": "سوپرابیون"
+    },
+    {
+      "key": "pack:simosed-sleep-120",
+      "name": "سیموسد سیمرغ دارو عطار",
+      "group": "supplement",
+      "authorizationHolderFa": "سیمرغ دارو عطار"
+    },
+    {
+      "key": "pack:nutri-fizz-calcium-forte-500",
+      "name": "کلسیم فورت نوتری فیز",
+      "group": "supplement",
+      "authorizationHolderFa": "Nutri Fizz"
+    },
+    {
+      "key": "pack:calciren-kharazmi-200",
+      "name": "کلسی‌رن خوارزمی",
+      "group": "supplement",
+      "authorizationHolderFa": "خوارزمی"
+    },
+    {
+      "key": "pack:vitokid-alhavi-multivitamin-30",
+      "name": "قطره ویتوکید مولتی‌ویتامین الحاوی",
+      "group": "supplement",
+      "authorizationHolderFa": "الحاوی"
+    },
+    {
+      "key": "pack:supplex-calcium-300",
+      "name": "شربت کلسیم ساپلکس",
+      "group": "supplement",
+      "authorizationHolderFa": "ساپلکس"
+    },
+    {
+      "key": "pack:daymond-pediamond-dha-vitamin-d-30",
+      "name": "قطره پدیاموند DHA + ویتامین D دیموند",
+      "group": "supplement",
+      "authorizationHolderFa": "دیموند"
+    },
+    {
+      "key": "pack:bioformula-vitamin-d3-babies-15",
+      "name": "قطره ویتامین D3 بایوفرمولا برای کودکان",
+      "group": "supplement",
+      "authorizationHolderFa": "بایوفرمولا"
+    },
+    {
+      "key": "pack:osteo-healthimin-200",
+      "name": "استئو هلثی مین",
+      "group": "supplement",
+      "authorizationHolderFa": "Healthimin"
+    },
+    {
+      "key": "pack:pedicold-alborz-60",
+      "name": "پدی کلد البرز دارو",
+      "group": "medicine",
+      "authorizationHolderFa": "البرز دارو"
+    },
+    {
+      "key": "pack:hakim-multikim-120",
+      "name": "شربت مولتی‌کیم حکیم",
+      "group": "supplement",
+      "authorizationHolderFa": "حکیم"
+    },
+    {
+      "key": "pack:vivatune-osticap-liquid-200",
+      "name": "اوستی‌کپ مایع ویواتیون",
+      "group": "supplement",
+      "authorizationHolderFa": "VivaTune"
+    },
+    {
+      "key": "pack:alhavi-trid3-120-white-cap",
+      "name": "شربت تری‌دی‌تری الحاوی",
+      "group": "supplement",
+      "authorizationHolderFa": "الحاوی"
+    },
+    {
+      "key": "pack:arti-cold-kids-artiman-60",
+      "name": "شربت آرتی‌کلد کودکان سلامت گستر آرتیمان",
+      "group": "supplement",
+      "authorizationHolderFa": "سلامت گستر آرتیمان"
+    },
+    {
+      "key": "pack:nini-love-kids-body-lotion-200",
+      "name": "لوسیون مرطوب‌کننده بدن کودک نی‌نی‌لاو",
+      "group": "skin_care",
+      "authorizationHolderFa": "برند نی‌نی‌لاو"
+    },
+    {
+      "key": "pack:nini-love-hair-body-foam-150",
+      "name": "شامپو فوم سر و بدن کودک نی‌نی‌لاو",
+      "group": "baby_cleanser",
+      "authorizationHolderFa": "برند نی‌نی‌لاو"
+    },
+    {
+      "key": "pack:fteco-pediatric-spacer",
+      "name": "دم‌یار اطفال فناور طب اسپادانا",
+      "group": "care_device",
+      "authorizationHolderFa": "فناور طب اسپادانا"
+    },
+    {
+      "key": "pack:fteco-nasal-aspirator",
+      "name": "پوآر بینی اف‌تی‌ای‌کو",
+      "group": "care_device",
+      "authorizationHolderFa": "فناور طب اسپادانا"
+    },
+    {
+      "key": "pack:rejoy-reborn-toothbrush-202",
+      "name": "مسواک کودک ریجوی ری‌بورن ۲۰۲",
+      "group": "oral_care",
+      "authorizationHolderFa": "برند ریجوی (ایران)"
+    },
+    {
+      "key": "pack:misswake-kids-snowman-50",
+      "name": "خمیردندان کودک میسویک طرح آدم‌برفی",
+      "group": "oral_care",
+      "authorizationHolderFa": "تحت لیسانس Misswake سوئیس"
+    },
+    {
+      "key": "pack:misswake-labubu-mouthwash-blue",
+      "name": "دهان‌شویه کودک لبوبو آبی میسویک",
+      "group": "oral_care",
+      "authorizationHolderFa": "تحت لیسانس Misswake سوئیس"
+    },
+    {
+      "key": "pack:misswake-labubu-mouthwash-pink",
+      "name": "دهان‌شویه کودک لبوبو صورتی میسویک",
+      "group": "oral_care",
+      "authorizationHolderFa": "تحت لیسانس Misswake سوئیس"
+    },
+    {
+      "key": "pack:bioprosyn-liposomal-iron-30",
+      "name": "بیوپروسین آهن لیپوزومال",
+      "group": "supplement",
+      "authorizationHolderFa": "BioproSyn"
+    },
+    {
+      "key": "pack:bioformula-ad3-strawberry-15",
+      "name": "بایوفرمولا آ و د۳ توت‌فرنگی",
+      "group": "supplement",
+      "authorizationHolderFa": "BioFormula"
+    },
+    {
+      "key": "pack:bioformula-lipokid-15",
+      "name": "لیپوکید بایوفرمولا",
+      "group": "supplement",
+      "authorizationHolderFa": "BioFormula"
+    },
+    {
+      "key": "pack:ams-pediawell-d800-30",
+      "name": "پدیاول دی ۸۰۰ آ ام اس",
+      "group": "supplement",
+      "authorizationHolderFa": "AMS"
+    },
+    {
+      "key": "pack:hihealth-camvit-fort-30",
+      "name": "کامویت فورت های‌هلث",
+      "group": "supplement",
+      "authorizationHolderFa": "HiHealth"
+    },
+    {
+      "key": "pack:optimum-vitamin-d3-30",
+      "name": "اپتیموم ویتامین د۳",
+      "group": "supplement",
+      "authorizationHolderFa": "Optimum"
+    },
+    {
+      "key": "pack:vitabiotics-ultra-vitamin-d-30",
+      "name": "اولترا ویتامین دی ویتابیوتیکس",
+      "group": "supplement",
+      "authorizationHolderFa": "Vitabiotics"
+    },
+    {
+      "key": "pack:eurhovital-ad3k2-30",
+      "name": "آ د۳ کا۲ یوروویتال کودکان",
+      "group": "supplement",
+      "authorizationHolderFa": "EuRho Vital"
+    },
+    {
+      "key": "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+      "name": "ویتامین د۳ هلثی کیدز هلند اند بارت",
+      "group": "supplement",
+      "authorizationHolderFa": "Holland & Barrett"
+    },
+    {
+      "key": "pack:pedia-d3-30",
+      "name": "پدیا د۳ قطره خوراکی",
+      "group": "supplement",
+      "authorizationHolderFa": "Pedia D3"
+    },
+    {
+      "key": "pack:vitabiotics-immunace-liquid-200",
+      "name": "ایمیونس مایع ویتابیوتیکس",
+      "group": "supplement",
+      "authorizationHolderFa": "ویتابیوتیکس تهران (تحت لیسانس Vitabiotics انگلستان؛ تولید قراردادی داخلی)"
+    },
+    {
+      "key": "pack:vitane-irovit-lipo-forte-30",
+      "name": "آیروویت لیپو فورت ویتان",
+      "group": "supplement",
+      "authorizationHolderFa": "تحت لیسانس Vitane آلمان"
+    },
+    {
+      "key": "pack:norm-life-mct-oil-250",
+      "name": "روغن ام سی تی نورم لایف",
+      "group": "special_nutrition",
+      "authorizationHolderFa": "نورم لایف"
+    },
+    {
+      "key": "pack:simorgh-mct-oil-120",
+      "name": "روغن ام سی تی سیمرغ داروی عطار",
+      "group": "special_nutrition",
+      "authorizationHolderFa": "سیمرغ داروی عطار"
+    },
+    {
+      "key": "pack:bildex-raha-250",
+      "name": "بایلدکس رها",
+      "group": "medicine",
+      "authorizationHolderFa": "داروسازی رها"
+    },
+    {
+      "key": "pack:joyfast-ofogh-120",
+      "name": "جوی فست افق تولید دارو",
+      "group": "medicine",
+      "authorizationHolderFa": "افق تولید دارو پارس"
+    },
+    {
+      "key": "pack:children-advalgin-abidi-120",
+      "name": "ادوالژین کودکان",
+      "group": "medicine",
+      "authorizationHolderFa": "دکتر عبیدی"
+    },
+    {
+      "key": "pack:sivand-calendula-vitamin-e-baby-soap",
+      "name": "صابون کودک کالاندولا و ویتامین E سیوند",
+      "group": "baby_cleanser",
+      "authorizationHolderFa": "برند سیوند (ایران)"
+    },
+    {
+      "key": "pack:pepsomid-omid-50",
+      "name": "پپسومید",
+      "group": "medicine",
+      "authorizationHolderFa": "داروئی امید بهبود"
+    },
+    {
+      "key": "pack:hydroxyzine-alborz-120",
+      "name": "هیدروکسی‌زین البرز دارو",
+      "group": "medicine",
+      "authorizationHolderFa": "البرز دارو"
+    },
+    {
+      "key": "pack:kidizol-ddp-90",
+      "name": "کیدیزول دارودرمان پارس",
+      "group": "medicine",
+      "authorizationHolderFa": "دارودرمان پارس"
+    },
+    {
+      "key": "pack:iramox-kosar-125",
+      "name": "ایراموکس کوثر ۱۲۵",
+      "group": "medicine",
+      "authorizationHolderFa": "داروسازی کوثر"
+    },
+    {
+      "key": "pack:iramox-bd-kosar-200",
+      "name": "ایراموکس بی دی کوثر ۲۰۰",
+      "group": "medicine",
+      "authorizationHolderFa": "داروسازی کوثر"
+    },
+    {
+      "key": "pack:iramox-bd-kosar-400",
+      "name": "ایراموکس بی دی کوثر ۴۰۰",
+      "group": "medicine",
+      "authorizationHolderFa": "داروسازی کوثر"
+    },
+    {
+      "key": "pack:salbutamol-exir-120",
+      "name": "سالبوتامول اکسیر",
+      "group": "medicine",
+      "authorizationHolderFa": "اکسیر"
+    },
+    {
+      "key": "pack:salbutamol-alborz-120",
+      "name": "سالبوتامول البرز دارو",
+      "group": "medicine",
+      "authorizationHolderFa": "البرز دارو"
+    },
+    {
+      "key": "pack:salbutamol-raha-120",
+      "name": "سالبوتامول رها",
+      "group": "medicine",
+      "authorizationHolderFa": "داروسازی رها اصفهان"
+    },
+    {
+      "key": "pack:lorextadin-kharazmi-120",
+      "name": "لورکستادین خوارزمی",
+      "group": "medicine",
+      "authorizationHolderFa": "داروسازی خوارزمی"
+    },
+    {
+      "key": "pack:firooz-glycerin-soap-100",
+      "name": "صابون شفاف حاوی گلیسیرین فیروز",
+      "group": "baby_cleanser",
+      "authorizationHolderFa": "فیروز"
+    },
+    {
+      "key": "pack:dilice-4-lotion-60",
+      "name": "لوسیون ضد شپش دایلیس ۴٪",
+      "group": "medicine",
+      "authorizationHolderFa": "دایلیس"
+    },
+    {
+      "key": "pack:nixetrin-1-shampoo-60",
+      "name": "شامپو نیکسترین ۱٪ همراه شانه",
+      "group": "medicine",
+      "authorizationHolderFa": "نیکسترین"
+    },
+    {
+      "key": "pack:vitaland-vitamin-c-syrup-200",
+      "name": "شربت ویتامین C ویتالند",
+      "group": "supplement",
+      "authorizationHolderFa": "ویتالند"
+    },
+    {
+      "key": "pack:simorgh-calmerz-orange-syrup-200",
+      "name": "شربت کالمرز پرتقالی",
+      "group": "supplement",
+      "authorizationHolderFa": "سیمرغ داروی عطار"
+    },
+    {
+      "key": "pack:arvand-premilatic-20-tablets-60",
+      "name": "پرمیلاتیک ۲۰ زیست اروند فارمد",
+      "group": "medicine",
+      "authorizationHolderFa": "زیست اروند فارمد"
+    },
+    {
+      "key": "pack:colda-maris-throat-carragelose-20",
+      "name": "اسپری گلو کلداماریس تروت",
+      "group": "medicine",
+      "authorizationHolderFa": "کلداماریس (سیگمافارم)"
+    }
+  ],
+  "supplementsNeedingLabelCheck": [
+    {
+      "key": "base:sanostol-plus-iron",
+      "name": "شربت مولتی ویتامین سانستول پلاس آهن",
+      "sourceCategory": "multivitamin",
+      "hasIdentityConflict": true,
+      "factsCount": 2
+    },
+    {
+      "key": "base:vivakids-multivitamin-liquid",
+      "name": "لیکوئید مولتی ویتامین ویواکیدز",
+      "sourceCategory": "multivitamin",
+      "hasIdentityConflict": false,
+      "factsCount": 2
+    },
+    {
+      "key": "base:eurhovital-kinder-multivitamin",
+      "name": "شربت کیندر مولتی ویتامین یوروویتال",
+      "sourceCategory": "multivitamin",
+      "hasIdentityConflict": true,
+      "factsCount": 9
+    },
+    {
+      "key": "base:meyer-mim-drops",
+      "name": "قطره میم مایر، مولتی‌ویتامین و مینرال حاوی آهن (۳۰ میلی‌لیتر)",
+      "sourceCategory": "multivitamin",
+      "hasIdentityConflict": false,
+      "factsCount": 2
+    },
+    {
+      "key": "base:meyer-mim-syrup",
+      "name": "شربت مولتی ویتامین میم اورنج میر",
+      "sourceCategory": "multivitamin",
+      "hasIdentityConflict": false,
+      "factsCount": 3
+    },
+    {
+      "key": "base:sandrous-multivitamin-zinc",
+      "name": "شربت مولتی ویتامین پلاس زینک سندروس",
+      "sourceCategory": "multivitamin",
+      "hasIdentityConflict": false,
+      "factsCount": 2
+    },
+    {
+      "key": "base:eurhovital-ferrokids",
+      "name": "قطره آهن فروکیدز یوروویتال",
+      "sourceCategory": "iron",
+      "hasIdentityConflict": true,
+      "factsCount": 1
+    },
+    {
+      "key": "base:intrapharm-fefol-kids",
+      "name": "قطره آهن ففول کیدز اینترافارم",
+      "sourceCategory": "iron",
+      "hasIdentityConflict": true,
+      "factsCount": 1
+    },
+    {
+      "key": "base:pediabest-ad-drops",
+      "name": "قطره ویتامین آ د پدیابست",
+      "sourceCategory": "vitamin_ad",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "base:hegmatan-ad-drops",
+      "name": "قطره ویتامین آ د هگمتان داروی غرب (۳۰ میلی‌لیتر)",
+      "sourceCategory": "vitamin_ad",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "base:zisttakhmir-kidilact",
+      "name": "ساشه پروبیوتیک کیدی لاکت زیست تخمیر (۱۵ عددی)",
+      "sourceCategory": "probiotics",
+      "hasIdentityConflict": false,
+      "factsCount": 2
+    },
+    {
+      "key": "base:zisttakhmir-kidiguard",
+      "name": "ساشه پروبیوتیک کیدی گارد زیست تخمیر",
+      "sourceCategory": "probiotics",
+      "hasIdentityConflict": false,
+      "factsCount": 2
+    },
+    {
+      "key": "base:biogaia-drops",
+      "name": "قطره پروبیوتیک بیوگایا پروتکتیس بیبی (۵ میلی‌لیتر)",
+      "sourceCategory": "probiotics",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "base:gmp-prokid-drops",
+      "name": "قطره پروبیوتیک پروکید پویا گسترش میلاد فارمد (۱۵ میلی‌لیتر)",
+      "sourceCategory": "probiotics",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "base:gmp-prokid-sachet",
+      "name": "ساشه پروبیوتیک پروکید گسترش میلاد فارمد",
+      "sourceCategory": "probiotics",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "base:eurhovital-omega3-zinc-kids",
+      "name": "شربت امگا ۳ پلاس زینک کیدز یوروویتال",
+      "sourceCategory": "omega3",
+      "hasIdentityConflict": true,
+      "factsCount": 5
+    },
+    {
+      "key": "base:sanostol-omega3",
+      "name": "شربت سانستول امگا ۳",
+      "sourceCategory": "omega3",
+      "hasIdentityConflict": true,
+      "factsCount": 2
+    },
+    {
+      "key": "base:vitabiotics-osteocare",
+      "name": "شربت استئوکر ۲۰۰ میلی‌لیتر ویتابیوتیکس",
+      "sourceCategory": "calcium_growth",
+      "hasIdentityConflict": true,
+      "factsCount": 4
+    },
+    {
+      "key": "base:osteo-quinone-syrup",
+      "name": "شربت استئوکینون آرین سلامت سینا",
+      "sourceCategory": "calcium_growth",
+      "hasIdentityConflict": true,
+      "factsCount": 3
+    },
+    {
+      "key": "base:kharazmi-meldox",
+      "name": "قطره ملداکس (ملاتونین و ویتامین B6) خوارزمی (۳۰ میلی‌لیتر)",
+      "sourceCategory": "sleep",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "base:amivital-melatonin-25",
+      "name": "قطره ملاتونین ۲.۵ میلی‌گرم امی ویتال",
+      "sourceCategory": "sleep",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "family:pediabest-iron",
+      "name": "قطره آهن پدیابست",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": true,
+      "factsCount": 1
+    },
+    {
+      "key": "family:gripe-mixture-nurse-harveyse",
+      "name": "محلول خوراکی گریپ میکسچر ۱۴۵ میلی‌لیتر",
+      "sourceCategory": "colic_support",
+      "hasIdentityConflict": false,
+      "factsCount": 4
+    },
+    {
+      "key": "family:pediabest-multivitamin-drops-30",
+      "name": "قطره مولتی ویتامین پدیابست — 30 میلی‌لیتر",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "family:apovital-multivitamin-tropfen-30",
+      "name": "قطره مولتی ویتامین تروفن آپوویتال — 30 میلی‌لیتر",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "family:bsk-kid3-fort-15",
+      "name": "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر؛ غلظت بر حسب میلی‌لیتر نیازمند رفع تعارض",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": true,
+      "factsCount": 2
+    },
+    {
+      "key": "family:vitane-immusense-30",
+      "name": "قطره ایمیوسنس ویتان — ۳۰ میلی‌لیتر",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": false,
+      "factsCount": 3
+    },
+    {
+      "key": "family:vitane-multi-iron-zinc-30",
+      "name": "قطره مولتی‌ویتامین آهن و زینک ویتان — ۳۰ میلی‌لیتر",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": false,
+      "factsCount": 4
+    },
+    {
+      "key": "family:magnum-immumax-200",
+      "name": "شربت ایمیومکس مگنوم ویتامینز ۲۰۰ میلی‌لیتر",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": false,
+      "factsCount": 3
+    },
+    {
+      "key": "family:farabiotic-reuteflor-sachet-10",
+      "name": "ساشه روتفلور فرابیوتیک — 10 ساشه",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": true,
+      "factsCount": 1
+    },
+    {
+      "key": "family:arta-baby-synbiotic-30",
+      "name": "آرتا بیوتیک بی بی سین‌بیوتیک — 30 ساشه",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": true,
+      "factsCount": 2
+    },
+    {
+      "key": "family:zist-bbcare-15",
+      "name": "بی بی کر زیست تخمیر — 15 میلی‌لیتر",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "family:zist-wellgut-d3-15",
+      "name": "ول گات D3 زیست تخمیر — 15 میلی‌لیتر",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": false,
+      "factsCount": 2
+    },
+    {
+      "key": "family:zist-wellgut-one-15",
+      "name": "ول گات وان زیست تخمیر — 15 میلی‌لیتر",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": false,
+      "factsCount": 2
+    },
+    {
+      "key": "family:zist-wellgut-eczema-30",
+      "name": "ول گات اگزما پروزیست — 30 ساشه",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": false,
+      "factsCount": 4
+    },
+    {
+      "key": "family:zist-wellgut-gum-gut-30",
+      "name": "ول گات گام و گات پروزیست — 30 قرص",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "family:zist-wellgut-multi-kids-30",
+      "name": "ول گات مولتی کیدز — 30 قرص",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": false,
+      "factsCount": 3
+    },
+    {
+      "key": "family:meyer-kidicare-200",
+      "name": "کیدی کر مایر — 200 میلی‌لیتر",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": false,
+      "factsCount": 3
+    },
+    {
+      "key": "family:bsk-dear-bear-multi-60",
+      "name": "پاستیل خرسی مولتی‌ویتامین دیر بیر — ۶۰ عدد",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "family:pediabest-colic-mint-30",
+      "name": "قطره کولیک پدیابست با طعم نعنا — ۳۰ میلی‌لیتر",
+      "sourceCategory": "colic_support",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "family:alltone-folimax-30",
+      "name": "قطره فولیمکس آلتون — ۳۰ میلی‌لیتر",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": true,
+      "factsCount": 1
+    },
+    {
+      "key": "family:fefol-kids-immunity-120",
+      "name": "شربت ففول کیدز پلاس ایمیونیتی — ۱۲۰ میلی‌لیتر؛ ترکیب آهن نیازمند تطبیق",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": true,
+      "factsCount": 13
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "name": "فروگلوبین Liquid Plus ویتابیوتیکس — ۲۰۰ میلی‌لیتر؛ مرجع بریتانیا برای کودک مناسب نمی‌داند",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": true,
+      "factsCount": 9
+    },
+    {
+      "key": "family:dayonix-irofix-forte-drops-30",
+      "name": "قطره آیروفیکس فورت دایونیکس — ۳۰ میلی‌لیتر",
+      "sourceCategory": "supplement",
+      "hasIdentityConflict": true,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:babyeast-zist-takhmir-15",
+      "name": "بیبی‌ایست زیست‌تخمیر",
+      "sourceCategory": "probiotics",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:bioformula-osteokid-chocolate-200",
+      "name": "استئوکید شکلاتی بایوفرمول",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:fisher-kinder-multi-zinc-200",
+      "name": "مولتی‌زینک فیشر کیندر",
+      "sourceCategory": "zinc",
+      "hasIdentityConflict": false,
+      "factsCount": 2
+    },
+    {
+      "key": "pack:eurho-vital-fokusplus-kids-60",
+      "name": "فوکوس‌پلاس کیدز یوروویتال",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:apovital-immu-aktiv-family-200",
+      "name": "ایمیو اکتیو فمیلی آپوویتال",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 2
+    },
+    {
+      "key": "pack:ams-pedia-well-multi-30",
+      "name": "پدیا ول مولتی ای‌ام‌اس",
+      "sourceCategory": "multivitamin",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:biocol-kids-ctr-orange-150",
+      "name": "بایوکل کیدز سی‌تی‌آر پرتقالی",
+      "sourceCategory": "omega3",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:dayonix-kidssi-colic-strawberry-30",
+      "name": "کیدزسی کولیک توت‌فرنگی دایونیکس",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:neo-peques-probiotic-eight-vials",
+      "name": "نئو پکس پروبیوتیک توتی‌فروتی",
+      "sourceCategory": "probiotics",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:drasanvi-sananitos-appetite-150",
+      "name": "سانانیتوس اشتها و رشد دراسانوی",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 4
+    },
+    {
+      "key": "pack:bebewink-defense-strawberry-150",
+      "name": "دفنس توت‌فرنگی بب‌وینک",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 3
+    },
+    {
+      "key": "pack:barij-baby-colic-120",
+      "name": "بیبی کولیک باریج",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:arian-dr-kids-orange-300",
+      "name": "دکتر کیدز پرتقالی آریان سلامت سینا",
+      "sourceCategory": "zinc",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:vanda-hemosom-plus-150",
+      "name": "هموسام پلاس واندا",
+      "sourceCategory": "iron",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:pediamond-lactoferrin-orange-30",
+      "name": "قطره لاکتوفرین پرتقالی پدیاموند",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 2
+    },
+    {
+      "key": "pack:abian-liqo-mune-250",
+      "name": "لیکو میون پرتقالی ابیان",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:abian-liqo-multi-strawberry-250",
+      "name": "لیکو مولتی توت‌فرنگی ابیان",
+      "sourceCategory": "multivitamin",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:abian-liqo-royal-jelly-250",
+      "name": "لیکو رویال ژلی ابیان",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 2
+    },
+    {
+      "key": "pack:natures-plenty-teens-multi-30",
+      "name": "مولتی‌ویتامین تینز نیچرز پلنتی",
+      "sourceCategory": "multivitamin",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:artiman-zingaman-120",
+      "name": "زینگامان آرتیمان",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:smarty-max-attention-focus-150",
+      "name": "اتنشن و فوکوس اسمارتیمکس",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:gummy-galaxy-multi-60",
+      "name": "مولتی‌ویتامین گامی گلکسی",
+      "sourceCategory": "multivitamin",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:intrapharm-folico-15",
+      "name": "قطره فولیکو اینترافارم",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 2
+    },
+    {
+      "key": "pack:bsk-clever-kids-200-30",
+      "name": "کلور کیدز ۲۰۰ بی‌اس‌کی",
+      "sourceCategory": "omega3",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:meyer-colicaid-30",
+      "name": "قطره کولیک‌اید مایر",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 2
+    },
+    {
+      "key": "pack:artiman-sega-nose-syrup-200",
+      "name": "شربت سگا نوز آرتیمان",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:minoo-gripe-mixture-120",
+      "name": "گرایپ میکسچر مینو",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:ahura-nini-syrup-120",
+      "name": "شربت نی‌نی اهورا",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:giah-essence-kolitic-30",
+      "name": "قطره کولیتیک گیاه اسانس",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:dineh-gripe-water-120",
+      "name": "گرایپ‌واتر دینه",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:barij-appetizer-elephant-120",
+      "name": "شربت اشتهاآور باریج با طرح فیل",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:dana-omega3-plus-acde-60",
+      "name": "امگا۳ پلاس آ، ث، د و ای دانا",
+      "sourceCategory": "omega3",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:hihealth-app-fizz-kids-20",
+      "name": "اپ فیز کیدز های‌هلث",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:hihealth-app-fizz-20",
+      "name": "اپ فیز های‌هلث",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:biocol-kids-gst-apple-90",
+      "name": "بایوکل کیدز جی‌اس‌تی سیب",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:behestan-zinc-gluconate-orange-120",
+      "name": "شربت زینک گلوکونات پرتقالی بهستان",
+      "sourceCategory": "zinc",
+      "hasIdentityConflict": false,
+      "factsCount": 2
+    },
+    {
+      "key": "pack:sanostol-immuno-orange-155",
+      "name": "سانستول ایمونو پرتقالی",
+      "sourceCategory": "multivitamin",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:shayegan-quatrekids-multivitamins-30",
+      "name": "قطره کواترکیدز مولتی‌ویتامین شایگان",
+      "sourceCategory": "multivitamin",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:natures-plenty-kids-multi-effervescent-strawberry-20",
+      "name": "مولتی‌ویتامین جوشان توت‌فرنگی کودک نیچرز پلنتی",
+      "sourceCategory": "multivitamin",
+      "hasIdentityConflict": false,
+      "factsCount": 2
+    },
+    {
+      "key": "pack:pediabest-multi-iron-zinc-30",
+      "name": "قطره مولتی‌ویتامین، آهن و روی پدیابست",
+      "sourceCategory": "multivitamin",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:biofant-baby-15",
+      "name": "بیوفنت بیبی",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:pediamond-three-amino",
+      "name": "پدیاموند سه آمینو کمپلکس",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:bio-basics-children-30",
+      "name": "بایوبیسیکس چیلدرن",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:vitarol-kharazmi-d3-30",
+      "name": "ویتارول خوارزمی D3",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:apovital-new-calciumsoft-200",
+      "name": "نیو کلسیم سافت آپوویتال",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:nora-calci-plus",
+      "name": "نورا کلسی پلاس",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:eurho-vital-gelee-royal-plus-200",
+      "name": "ژله رویال پلاس مولتی‌ویتامین یوروویتال",
+      "sourceCategory": "multivitamin",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:suprabion-calcitra-200",
+      "name": "کلسیترا سوپرابیون",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:simosed-sleep-120",
+      "name": "سیموسد سیمرغ دارو عطار",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:nutri-fizz-calcium-forte-500",
+      "name": "کلسیم فورت نوتری فیز",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:calciren-kharazmi-200",
+      "name": "کلسی‌رن خوارزمی",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:supplex-calcium-300",
+      "name": "شربت کلسیم ساپلکس",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:bioformula-vitamin-d3-babies-15",
+      "name": "قطره ویتامین D3 بایوفرمولا برای کودکان",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:hakim-multikim-120",
+      "name": "شربت مولتی‌کیم حکیم",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:vivatune-osticap-liquid-200",
+      "name": "اوستی‌کپ مایع ویواتیون",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:arti-cold-kids-artiman-60",
+      "name": "شربت آرتی‌کلد کودکان سلامت گستر آرتیمان",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:eurhovital-kids-fizz-cola-20",
+      "name": "قرص جوشان کیدز فیز یوروویتال",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:bioformula-ad3-strawberry-15",
+      "name": "بایوفرمولا آ و د۳ توت‌فرنگی",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:bioformula-lipokid-15",
+      "name": "لیپوکید بایوفرمولا",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:ams-pediawell-d800-30",
+      "name": "پدیاول دی ۸۰۰ آ ام اس",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:hihealth-camvit-fort-30",
+      "name": "کامویت فورت های‌هلث",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:optimum-vitamin-d3-30",
+      "name": "اپتیموم ویتامین د۳",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:vitabiotics-ultra-vitamin-d-30",
+      "name": "اولترا ویتامین دی ویتابیوتیکس",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:eurhovital-ad3k2-30",
+      "name": "آ د۳ کا۲ یوروویتال کودکان",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+      "name": "ویتامین د۳ هلثی کیدز هلند اند بارت",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:pedia-d3-30",
+      "name": "پدیا د۳ قطره خوراکی",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:vivakids-lacinfant-baby-15",
+      "name": "لاکت اینفنت بیبی ویواکیدز",
+      "sourceCategory": "probiotics",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:baby-and-dad-royal-sleep-30",
+      "name": "رویال اسلیپ بیبی اند دد",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:simorgh-attentalin-120",
+      "name": "اتنتالین سیمرغ دارو عطار",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:gmp-prodigest-30",
+      "name": "کپسول پرودایجست گسترش میلاد فارمد",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    },
+    {
+      "key": "pack:gmp-proflor-pouya-10",
+      "name": "کپسول پروفلور پویا",
+      "sourceCategory": "other",
+      "hasIdentityConflict": false,
+      "factsCount": 1
+    }
+  ],
+  "nonPersianReferencePacks": [
+    "family:albendazole-cipla-400",
+    "family:amoxicillin-kowsar",
+    "family:budecort-koushan-neb-05",
+    "family:flixotide-armad-mdi-125",
+    "family:kingazole-rayan-400",
+    "family:pulmicort-cobel-neb-025",
+    "family:pulmicort-cobel-neb-05"
+  ],
+  "persianPrimaryPacks": [
+    "base:guigoz-1",
+    "family:supramil-3-400"
+  ]
+}

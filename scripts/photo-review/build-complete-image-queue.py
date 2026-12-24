@@ -32,6 +32,20 @@ PUBLISHED_VISUAL_ALIAS_PINS = {
     "base:kharazmi-calcicare": ("family:kharazmi-calcicare-200", "60b0e1e7d693207c98b17fae23107ed664632bc9f81193f0fee28a6fd77d025d", "package_reference", "/assets/images/published-products/60b0e1e7d693207c98b17fae23107ed664632bc9f81193f0fee28a6fd77d025d.png", None),
 }
 
+def is_atlas_only_published(entry, root):
+    # This package belongs to the Atlas shelf intake, outside the legacy catalog.
+    if entry.get("productKey") != "pack:shelf-mucolin-toliddaru-8-tablet":
+        return False
+    if (entry.get("sha256") != "0c541b14314b5455702a4ea1cc13606917d1065d85918e42dfddd4e1e7180e3d"
+        or entry.get("sourceManifest") != "20261222-owner-mucolin-8-photo.json"
+        or entry.get("visualKind") != "photographic_reference"
+        or entry.get("clinicalApprovalGranted") is not False
+        or entry.get("labelTextVerified") is not False):
+        return False
+    shelf = read(root / "src/data/catalog-review/20261221-shelf-followup.json")
+    return any(r.get("key") == entry["productKey"] and r.get("brand") == "تولید دارو"
+               and r.get("strengthReferenceFa") == "۸ میلی‌گرم" for r in shelf["items"])
+
 def published_visual_aliases(published, canonical_keys):
     aliases = {}
     for key, (target, digest, kind, path, date) in PUBLISHED_VISUAL_ALIAS_PINS.items():
@@ -78,7 +92,6 @@ FAMILY_GALLERY_ALIAS_PINS = {
     "family:ondansetron-daroupakhsh": "family:ondansetron-exir",
     "family:pulmicort-cobel-neb-025": "family:pulmicort-cobel-neb-05",
     "family:loratadine-nixada-60": "family:loratadine-tehranchemie-60",
-    "family:salbutamol-kharazmi-120": "family:salbutamol-daroupakhsh-120",
 }
 
 def family_gallery_aliases(representatives, canonical_by_key, published):
@@ -186,8 +199,10 @@ def build(root=ROOT):
         require(isinstance(path,str) and path.startswith("/assets/images/") and ".." not in path.split("/"),"invalid published path")
         asset=root/"public"/path.lstrip("/")
         require(asset.is_file() and hashlib.sha256(asset.read_bytes()).hexdigest()==digest,"published image bytes mismatch")
-        published[key]=entry
         published_hashes.add(digest)
+        if is_atlas_only_published(entry, root):
+            continue  # Atlas shelf assets are outside legacy coverage denominators.
+        published[key]=entry
         if key.startswith("variant:"):
             variants+=1
         else:
@@ -214,6 +229,9 @@ def build(root=ROOT):
     # Explicitly pinned, owner-supplied references without a canonical product.
     # Verify their bytes and approval flags, but never count them as product coverage.
     unassigned_pins={
+        # Retailer source for the separate Atlas-only Frice package.
+        ("docs/review/packshots/20261222-frice-watermelon-original/manifest.json", "source.webp"): "c22dd6171e3e2e74b4e79d8e5216ed6f5a187b5925bc65c2485db1fadb3e37f2",
+        ("docs/review/packshots/20261220-retired-unlisted-babyfirst/manifest.json", "a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194.webp"): "a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194",
         # Atlas-only shelf sources, not assigned to the legacy canonical catalog.
         ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "laxaplus-barij-120.jpg"): "9ce9559b761455308dd676f4bfb0148b4c69e78bc0ba880dda9103c7eafbc567",
         ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "recolic-knowtechphar-120.png"): "3fff05feb836ff9f0020a78f194b96701f3ee38e22c74cbaa45d220baa523e3e",
@@ -434,6 +452,15 @@ def build(root=ROOT):
         if status is not None:
             residual_counts[status]+=1
     require(sum(residual_counts.values())==publication_coverage["remainingAfterGalleryReferences"],"residual gallery count mismatch")
+    # The legacy source-acquisition count above intentionally excludes only
+    # published package assets. Use this separate count for the gallery queue.
+    for row in rows:
+        row["activeNeedsSourceAfterGalleryReferences"] = row["residualGalleryStatus"] == "unresolved"
+    publication_coverage["activeUnresolvedGalleryUnits"] = sum(
+        r["activeNeedsSourceAfterGalleryReferences"] for r in active_rows)
+    publication_coverage["activeUnresolvedGalleryKeys"] = sorted(
+        k for r in active_rows if r["activeNeedsSourceAfterGalleryReferences"]
+        for k in r["activeReviewKeys"])
     publication_coverage["residualGalleryBreakdown"]=dict(residual_counts)
     publication_coverage["residualGalleryGroups"]=[
         dict(status=r["residualGalleryStatus"], keys=r["activeReviewKeys"])
