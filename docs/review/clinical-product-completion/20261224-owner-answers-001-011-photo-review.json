@@ -125,19 +125,112 @@
       "key": "family:asmavit-vitabiotics",
       "source": "owner_uploaded_carton_side_photo",
       "field": "compositionConcentration",
-      "value": null,
-      "hold": "The photo does not match expected Asmavit 200 mL. Product name absent from this side; do not attach quantitatives to Asmavit. Candidate: Ahura Nini 120 mL; await front photo or identity confirmation.",
-      "candidateKey": "pack:ahura-nini-syrup-120",
-      "legiblePanel": {
-        "basisMl": 120,
-        "carawayOilMl": 0.054,
-        "dillOilMl": 0.054,
-        "sodiumBicarbonateG": 1.2,
-        "carvoneMg": 0.45,
-        "carvoneBasisMl": 30
+      "value": {
+        "labelProduct": "Asmavit",
+        "basisMl": 10,
+        "nutritionalInformation": [
+          {
+            "ingredient": "Vitamin A",
+            "amount": 1500,
+            "unit": "IU"
+          },
+          {
+            "ingredient": "Vitamin D3",
+            "amount": 25,
+            "unit": "µg"
+          },
+          {
+            "ingredient": "Vitamin E",
+            "amount": 10,
+            "unit": "mg"
+          },
+          {
+            "ingredient": "Thiamine (Vitamin B1)",
+            "amount": 3,
+            "unit": "mg"
+          },
+          {
+            "ingredient": "Vitamin B6",
+            "amount": 1.5,
+            "unit": "mg"
+          },
+          {
+            "ingredient": "Riboflavin (Vitamin B2)",
+            "amount": 1,
+            "unit": "mg"
+          },
+          {
+            "ingredient": "Folic acid",
+            "amount": 200,
+            "unit": "µg"
+          },
+          {
+            "ingredient": "Vitamin B12",
+            "amount": 2.5,
+            "unit": "µg"
+          },
+          {
+            "ingredient": "Vitamin C",
+            "amount": 40,
+            "unit": "mg"
+          },
+          {
+            "ingredient": "Niacin",
+            "amount": 10,
+            "unit": "mg"
+          },
+          {
+            "ingredient": "Pantothenic acid",
+            "amount": 5,
+            "unit": "mg"
+          },
+          {
+            "ingredient": "Iron",
+            "amount": 5,
+            "unit": "mg"
+          },
+          {
+            "ingredient": "Magnesium",
+            "amount": 50,
+            "unit": "mg"
+          },
+          {
+            "ingredient": "Manganese",
+            "amount": 0.5,
+            "unit": "mg"
+          },
+          {
+            "ingredient": "Selenium",
+            "amount": 40,
+            "unit": "µg"
+          },
+          {
+            "ingredient": "L-Lysine",
+            "amount": 25,
+            "unit": "mg"
+          },
+          {
+            "ingredient": "Citrus bioflavonoids",
+            "amount": 10,
+            "unit": "mg"
+          }
+        ],
+        "vitaminD3EquivalentIUAsPrinted": 1000
       },
-      "note": "Carvone label amount is legible in both languages; conflicts with prior retail 0.11 mg/mL for suspected candidate. Do not change runtime or reproduce package dosing.",
-      "eligibleForPublicRelease": false
+      "hold": "Name and nutrient panel clearly legible in new attachment. Package net volume, country/lot and storage not visible on supplied panel; no dose or marketing claims promoted. Previous 120 mL carvone panel is preserved separately and not an Asmavit source.",
+      "eligibleForPublicRelease": false,
+      "priorNonMatchingPhoto": {
+        "candidateKey": "pack:ahura-nini-syrup-120",
+        "legiblePanel": {
+          "basisMl": 120,
+          "carawayOilMl": 0.054,
+          "dillOilMl": 0.054,
+          "sodiumBicarbonateG": 1.2,
+          "carvoneMg": 0.45,
+          "carvoneBasisMl": 30
+        },
+        "hold": "The photo does not match expected Asmavit 200 mL. Product name absent from this side; do not attach quantitatives to Asmavit. Candidate: Ahura Nini 120 mL; await front photo or identity confirmation."
+      }
     }
   ]
 }
