@@ -2635,6 +2635,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1081"
       ],
       "note": "Main target, non-force sync, exact head a286fe3957f8e537211f90dbb65f89d156ca187e, nine scoped paths."
+    },
+    {
+      "id": "pr1079-production-verified-072b97e2",
+      "type": "deployment",
+      "observed_main": "072b97e21c9c6ce2bca7c6e99f602b76f08c4917",
+      "status": "live_verified",
+      "evidence": [
+        "https://manokid.com/mano-release.json",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1079"
+      ],
+      "note": "Public descendant of #1079. Three exact Phitokid images decoded 1600 square, volumes 200/200/50 and rinse-off pH label shown. Exact merge push checks 8/8."
     }
   ]
 }
