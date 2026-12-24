@@ -2507,6 +2507,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1076"
       ],
       "note": "14 exact-head workflows passed; separate photos and identification only, no clinical eligibility or dosing."
+    },
+    {
+      "id": "20261224-atopix-display-pr1077-merged-08322cc",
+      "type": "merge",
+      "observed_main": "08322ccf573d7cd19b934bc45cb9f22ea679ba82",
+      "catalog_id": "hyg_irox_atopix",
+      "status": "merged-not-production-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1077",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/08322ccf573d7cd19b934bc45cb9f22ea679ba82"
+      ],
+      "note": "Six PR workflows passed; merged existing approved archive-photo card connection. No new clinical fields. Public rendering still pending verification."
     }
   ]
 }
