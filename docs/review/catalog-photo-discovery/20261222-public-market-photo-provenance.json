@@ -534,6 +534,18 @@
       "ownerVisualApproval": true,
       "clinicalApproval": false,
       "notes": "Direct front crop from an owner-supplied shelf photograph; no reconstruction. External source is identity corroboration only. No duration, age, wellness or safety claims."
+    },
+    {
+      "key": "pack:sandrous-vitamin-d3-pineapple-200ml",
+      "sourcePage": "https://mosbatesabz.com/product/sandrous-vitamin-d3-syrup/",
+      "original": "docs/review/source-originals/20261224-sandrous-d3/sandrous-vitamin-d3-pineapple-200ml-front.webp",
+      "originalSha256": "58a2d6eb3ef75a5590389cf6fd560ec7f5c67e82ba33ba900af9c0b653c5088f",
+      "display": "public/assets/images/products/mano-intake-sandrous-vitamin-d3-pineapple-200ml.webp",
+      "displaySha256": "d4bca65d4779bae1f35486eaf3c5e9937dc9cd2a064b5c414dd5fc514037cbef",
+      "origin": "owner_supplied_photograph_crop",
+      "ownerVisualApproval": true,
+      "clinicalApproval": false,
+      "notes": "Visible front-panel crop of the owner photograph; not a complete carton. Matching market carton corroborates the 200 mL volume only. No quantitative concentration, dose, age, storage or clinical approval."
     }
   ]
 }

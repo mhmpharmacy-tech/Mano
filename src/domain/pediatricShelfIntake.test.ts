@@ -8,7 +8,7 @@ import provenance from '../../docs/review/catalog-photo-discovery/20261221-pedia
 
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 test('shelf identities are searchable identification-only records', () => {
-  assert.equal(atlasShelfPackageEntries.length, 67);
+  assert.equal(atlasShelfPackageEntries.length, 68);
   for (const row of atlasShelfPackageEntries) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
@@ -204,4 +204,14 @@ test('Bite Pro formats and Smarty Max Appetite remain exact package-only entries
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
     assert.equal(atlasProductPhotoState(key).kind, 'available');
   }
+});
+
+test('Sandrous pineapple D3 syrup keeps numeric strength unpublished', () => {
+  const key = 'pack:sandrous-vitamin-d3-pineapple-200ml';
+  const row = atlasShelfPackageEntries.find(item => item.key === key);
+  assert.ok(row?.photo);
+  assert.equal(row.group, 'supplement');
+  assert.equal(row.pack, '۲۰۰ میلی‌لیتر');
+  assert.doesNotMatch(row.ingredients ?? '', /[۰-۹]+\s*(واحد|میکروگرم)/);
+  assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
 });

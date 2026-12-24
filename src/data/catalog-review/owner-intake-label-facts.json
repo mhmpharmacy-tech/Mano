@@ -1477,6 +1477,23 @@
       "reviewHoldFa": "ترکیبات کامل، سن، دستور مصرف، نگهداری و مدت اثر یا مهلت پس از بازکردن برای همین بسته تأیید نشده‌اند.",
       "labelPopulationFa": null,
       "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:sandrous-vitamin-d3-pineapple-200ml",
+      "sourceUrl": "https://mosbatesabz.com/product/sandrous-vitamin-d3-syrup/",
+      "labelScopeFa": "نام و طعم روی نمای جلوی جعبه خواناست. حجم بر اساس مرجع بازار با نمای همین جعبه ثبت شده، نه از این عکس.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "ویتامین D3؛ مقدار عددی روی عکس جعبه خوانا نیست."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "جدا از مولتی‌ویتامین و زینک سندروس و از قطره‌های ویتامین D3.",
+      "reviewHoldFa": "غلظت، دوز، سن و نگهداری بدون جدول خوانای همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     }
   ]
 }
