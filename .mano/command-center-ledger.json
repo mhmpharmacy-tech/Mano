@@ -2301,6 +2301,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/8972970a63e88fbc832ca1e1a6bb0f78591361f9"
       ],
       "note": "Manufacturer confirms distinct Irox 80 g banana and strawberry SKUs and marketed age range. Current label and fluoride ion concentration are not verified; kept out of release."
+    },
+    {
+      "id": "catalog-proflor-pouya-safety-20261224-0848",
+      "type": "blocker",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "catalog_id": "pack:gmp-proflor-pouya-10",
+      "status": "review_only_no_release",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/91a5340e56281d30553794eaef612a25ea763f4a"
+      ],
+      "note": "Exact manufacturer pack and storage evidence added. EMA safety warning conflicts with blanket no-adverse-events language. Current in-box label and clinical signoff missing."
     }
   ]
 }
