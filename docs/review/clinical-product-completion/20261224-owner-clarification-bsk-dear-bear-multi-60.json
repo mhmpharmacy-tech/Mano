@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:bsk-dear-bear-multi-60",
+  "market": "Iran",
+  "variant": "BSK Dear Bear Multi gummies, 60 count",
+  "field": "compositionServingDenominator",
+  "ownerReportedCartonReading": {
+    "gummies": 1
+  },
+  "basis": "Owner confirmed physical package table is per one gummy for Multi specifically. Website sachet wording not adopted. Amounts, minimum age and chewing safety still distinct; not release-approved.",
+  "eligibleForPublicRelease": false,
+  "doseCalculationEligible": false
+}
