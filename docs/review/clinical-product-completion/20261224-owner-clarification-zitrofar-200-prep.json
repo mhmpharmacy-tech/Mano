@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:farabi-zitrofar-200",
+  "market": "Iran",
+  "variant": "Farabi Zitrofar azithromycin 200 mg/5 mL suspension",
+  "field": "preparation",
+  "ownerReportedCartonReading": {
+    "waterToBottleMark": true,
+    "addedWaterMl": null
+  },
+  "basis": "Owner confirmed fill to mark for named strength. Exact final pack size, numeric added water and preparation steps not provided in this exchange. Do not copy to 100 mg/5 mL.",
+  "eligibleForPublicRelease": false
+}
