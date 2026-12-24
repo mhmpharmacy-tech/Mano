@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:eurhovital-omega3-plus",
+  "market": "Iran",
+  "variant": "EurhoVital Omega-3 Plus syrup 200 mL, not Max",
+  "field": "fattyAcidsComposition",
+  "ownerPharmacistFieldApproval": {
+    "scope": "official German EurhoVital reference table, not a local carton observation",
+    "epaMg": 450,
+    "dhaMg": 590,
+    "basisMl": 5
+  },
+  "comparatorSource": "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-plus/",
+  "conflictSource": "https://mosbatesabz.com/product/eurho-vital-omega-3-plus/",
+  "conflict": "Iranian retailer lists opposite order in its lower table versus its own initial specifications. Iranian holder text does not validate exact quantities.",
+  "basis": "Owner confirmed preference for the official EurhoVital source after the competing values were shown. Leave Iranian carton matching unresolved; no dose activation or publication.",
+  "eligibleForPublicRelease": false
+}
