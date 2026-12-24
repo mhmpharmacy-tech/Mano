@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "pack:sabular-10",
+  "market": "Iran",
+  "variant": "Sabular 10 sachets",
+  "field": "generalStorage",
+  "ownerReportedCartonReading": {
+    "refrigerate": true
+  },
+  "basis": "Owner confirmed refrigeration on the 10-sachet carton. The conflicting linked manufacturer leaflet remains retained and is not superseded for other revisions. No exact numeric range or label photo supplied.",
+  "eligibleForPublicRelease": false
+}
