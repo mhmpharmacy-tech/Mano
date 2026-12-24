@@ -2678,6 +2678,26 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1081"
       ],
       "note": "Exact public build, 8/8 main tests, Sandrous Pineapple 200 mL original decoded 1600 square; concentration and dosing held."
+    },
+    {
+      "id": "pr880-merge-eb3d81e7",
+      "type": "merge",
+      "observed_main": "eb3d81e70b0cc6d113b9d8e7ffcea903b623e0d0",
+      "status": "merged",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/880"
+      ],
+      "note": "Six exact-head tests passed; two synthetic test files plus documentation, no clinical/routing activation."
+    },
+    {
+      "id": "pr945-merge-876376a6",
+      "type": "merge",
+      "observed_main": "876376a617dbfd8012246d3ebd9ef6b4fa579d0e",
+      "status": "merged",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/945"
+      ],
+      "note": "Six local unit tests and both exact-head hosted workflows passed; read-only local source verifier and its tests. No provider deployment."
     }
   ]
 }
