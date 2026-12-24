@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 83,
+      "key": "pack:biofant-baby-15",
+      "selection": "هر ۱ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 1
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 84,
+      "key": "family:biomil-plus-junior-400",
+      "selection": "یک پیمانه در ۳۰ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "scoops": 1,
+        "waterMl": 30
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 85,
+      "key": "base:firooz-baby-moisturizing-cream",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 86,
+      "key": "family:fexofenadine-shayegan-120",
+      "selection": "یک ماه در یخچال",
+      "ownerReportedLabelReading": {
+        "durationMonths": 1,
+        "refrigerate": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 87,
+      "key": "family:clavonate-arad",
+      "selection": "آب تا خط بطری",
+      "ownerReportedLabelReading": {
+        "waterToBottleMark": true,
+        "addedWaterMl": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 88,
+      "key": "pack:bioformula-ad3-strawberry-15",
+      "selection": "به‌ازای ۱ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 1
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 89,
+      "key": "family:cerelac-nutribiscuit",
+      "selection": "۹۶ گرم",
+      "ownerReportedLabelReading": {
+        "netWeightG": 96,
+        "snackNotReconstituted": true,
+        "packIdentityHold": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 90,
+      "key": "base:firooz-nappy-cream-calendula",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 91,
+      "key": "family:fluticomax-nasal-200",
+      "selection": "یک ماه بعد از اولین استفاده",
+      "ownerReportedLabelReading": {
+        "durationMonths": 1,
+        "starts": "first use"
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 92,
+      "key": "family:cloviraz-razan-120",
+      "selection": "سوسپانسیون آماده‌ست",
+      "ownerReportedLabelReading": {
+        "readyToUseSuspension": true,
+        "waterAdditionNotApplicable": true
+      },
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Readback of selections only; #89 preserve 80g and 96g independently, #92 does not inherit water-addition directions for powder. No runtime or public changes."
+}
