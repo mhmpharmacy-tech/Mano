@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:pimoderm-1",
+  "market": "Iran",
+  "variant": "Tehran Chemie Pimoderm pimecrolimus cream 1%",
+  "field": "afterOpeningDuration",
+  "ownerReported": {
+    "durationDays": 21
+  },
+  "basis": "Owner stated 21 days in contextual response to named Pimoderm product. Exact carton, tube size and revision not independently verified. Not inferred from tacrolimus or usable as age/use eligibility.",
+  "eligibleForPublicRelease": false
+}
