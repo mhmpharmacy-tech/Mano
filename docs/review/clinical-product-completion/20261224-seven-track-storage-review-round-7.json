@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "date": "2026-12-24",
+  "round": 7,
+  "baselineKeysTracked": 479,
+  "verifiedCompleteThisRound": 0,
+  "approvedMainThisRound": 0,
+  "publicThisRound": 0,
+  "batchScope": "New evidence includes intake candidates outside current manifest; do not add them to the 479 count.",
+  "records": [
+    {
+      "track": "respiratory",
+      "key": "intake:tusiben-hts-150",
+      "sources": [
+        "https://hakimtejarat.com/fa/product/tusiben/",
+        "https://asamdaroo.com/product/hakim-tejarat-sahand-tusiben-hts-syrup-150-ml/",
+        "https://baladdaroo.com/product/tusiben-syrup/"
+      ],
+      "evidence": "Different from Tussian. Two exact 150 mL secondary sources report one month after opening; manufacturer page does not. Not matched to a current manifest key.",
+      "releaseEligible": false
+    },
+    {
+      "track": "medicines",
+      "key": "intake:parakid-alhavi-15",
+      "sources": [
+        "https://pillix.ir/medicine/med-86oj",
+        "https://pillix.ir/medicine/med-xrig"
+      ],
+      "evidence": "Registry mirrors agree Alhavi Iran 15 mL oral suspension drops, acetaminophen 100 mg/mL; one explicitly lists included dropper while the other only lists bottle. No exact PAO or dose from this registry; verify current packaging before representing the delivery device. Not matched to a current manifest key.",
+      "releaseEligible": false
+    },
+    {
+      "track": "supplements",
+      "key": "pack:simorgh-calmerz-orange-syrup-200",
+      "sources": [
+        "https://simorghdarou.com/product/calmerz/",
+        "https://darunex.com/product/calmers-syrup/"
+      ],
+      "evidence": "Local maker exact 200 mL orange: keep carton below 30 C, away from light and moisture; reclose. Refrigeration/30 days after opening is a secondary claim only.",
+      "releaseEligible": false
+    },
+    {
+      "track": "nutrition",
+      "key": "pack:doobis-protein-child-chocolate-300",
+      "sources": [
+        "https://doobis.ir/product/doobis-protein-child/",
+        "https://genesabz.com/product/17747/doobis-child-protein"
+      ],
+      "evidence": "Maker chocolate Child Whey: below 25 C, away light; 30 g mixed with milk or fruit juice. Local listing indicates 300 g; exact powder-to-liquid volume and opening duration unspecified. No approved use/dose.",
+      "releaseEligible": false
+    },
+    {
+      "track": "skin",
+      "key": "family:matilda-kids-roll-spf50plus",
+      "sources": [
+        "https://mer30daru.com/wp-content/uploads/2023/12/Mer30daru-matilda-baby-sun-lotion.jpg",
+        "https://mer30daru.com/product/334791/matilda-babay-sun-lotion/",
+        "https://asamdaroo.com/product/matilda-baby-sun-lotion-spf50-50-ml/"
+      ],
+      "evidence": "Carton image explicitly shows SPF 50+, 50 mL and broad spectrum; title omitting plus not primary. No storage, full INCI, minimum age or opening duration from front photo. Source is evidence only.",
+      "releaseEligible": false
+    },
+    {
+      "track": "dental_devices",
+      "key": "intake:babyland-learning-brush-378",
+      "sources": [
+        "https://shekofa.com/productGuide/BABYLAND.pdf#page=29",
+        "https://mosbatesabz.com/product/baby-land-kids-learning-toothbrush-code-378-for-0-2-years/"
+      ],
+      "evidence": "Iran distributor catalog and exact market listing distinguish 378 (0–2) from 379 (3–5) and 288 (sterilizable silicone finger brush). Do not extend 288 sterilization or infer a replacement interval. Not matched to a current manifest key.",
+      "releaseEligible": false
+    },
+    {
+      "track": "colic_ors",
+      "key": "family:zist-wellgut-one-15",
+      "sources": [
+        "https://mosbatesabz.com/product/zist-takhmir-well-gut-one-drops/",
+        "https://ebneyamin.ir/Store/zist-takhmir-well-gut-one-drops-15-ml/"
+      ],
+      "evidence": "Exact 15 mL named secondary cites 2–8 C away moisture and sun. Single other listing claims 30 days refrigerated after opening. Both secondary, no transfer from D3, no age/CFU/use activation.",
+      "releaseEligible": false
+    }
+  ]
+}
