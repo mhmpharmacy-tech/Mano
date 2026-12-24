@@ -442,14 +442,14 @@
   ],
   "latestSevenTrackReview": {
     "path": "20261224-seven-track-storage-and-label-review.json",
-    "commit": "0fb71b5919982ac685817ff1e67bb67477432984",
+    "commit": "4762aebed2de8a663c0bf7a75c91f6935ff3a73f",
     "counts": {
       "medicine": 1,
       "supplements": 2,
       "colic_ors": 3,
       "skin": 3,
       "nutrition": 2,
-      "respiratory": 1,
+      "respiratory": 3,
       "dental_devices": 2
     }
   }
