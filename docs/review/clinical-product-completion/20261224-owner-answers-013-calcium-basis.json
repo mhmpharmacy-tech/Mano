@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 13,
+      "key": "base:eurhovital-osteo-juice",
+      "selection": "کلسیم ۳۷۵ میلی‌گرم در ۷٫۵ میلی‌لیتر؛ ویتامین D ‌۶۰۰ واحد، مبنا هنوز تأیید نشده",
+      "ownerReportedLabelReading": {
+        "vitaminDUnits": 600,
+        "calciumMg": 375,
+        "calciumBasisMl": 7.5
+      },
+      "openFields": [
+        "vitaminDServingBasis"
+      ],
+      "eligibleForPublicRelease": false,
+      "supersedesPriorAnswer": true
+    }
+  ]
+}
