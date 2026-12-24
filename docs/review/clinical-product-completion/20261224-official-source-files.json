@@ -142,6 +142,26 @@
       "sourceKind": "manufacturer_distributor_catalogue_not_leaflet",
       "notes": "صفحه ۲۹، مدل ۳۷۹ برای ۳–۵ سال با برس نرم؛ با ۳۷۸ و ۲۸۸ یکی نیست. راهنمای تمیزکردن، تعویض و هشدار بسته مدل ۳۷۹ را جایگزین نمی‌کند.",
       "releaseApproved": false
+    },
+    {
+      "product": "Simovit A+D",
+      "reviewKey": "pack:simorgh-simovit-multivitamin-30",
+      "filename": "Simovit-A-D-30mL-not-multivitamin.pdf",
+      "url": "https://simorghdarou.com/wp-content/uploads/2023/07/vitamin-A-D-bro.pdf",
+      "sha256": "ebb4688c9d4541e6d8a438890d39d28b481a8d2ff0b00bbd612a96ad68de02e2",
+      "sourceKind": "official_leaflet_different_variant_comparator_only",
+      "notes": "فقط مقایسه: قطره ویتامین A+D، ۳۰ mL، نه مولتی ویتامین. ۳۰ روز پس از بازشدن و ترجیح یخچال مخصوص همین A+D است.",
+      "releaseApproved": false
+    },
+    {
+      "product": "Ferrosomal Forte Plus syrup",
+      "reviewKey": "family:simorgh-ferrosomal-30",
+      "filename": "Ferrosomal-Forte-Plus-Syrup-not-drops.pdf",
+      "url": "https://simorghdarou.com/wp-content/uploads/2023/07/ferrosomal-syrup-bro-merged.pdf",
+      "sha256": "e528001f35c9a24b56f96972fed21d2c95f4c15e9bef26785936931adb23ff1c",
+      "sourceKind": "official_leaflet_different_variant_comparator_only",
+      "notes": "فقط مقایسه: شربت فروزومال فورت پلاس، نه قطره‌های ۳۰ mL. اطلاعات دوز، ترکیب و نگهداری به قطره منتقل نشوند.",
+      "releaseApproved": false
     }
   ],
   "fallbackChecks": [
@@ -177,6 +197,13 @@
       "sourceTier": "secondary_pharmacy",
       "use": "عدد SPF در شرح فروشگاه و فاصله مصرف با کاتالوگ متفاوت است؛ تصویر پشت بطری کوچک و ناخوانا. ادعای ضدحساسیت یا مدت مقاومت آبی تأیید نیست.",
       "runtimeApproved": false
+    },
+    {
+      "key": "family:simorgh-ferrosomal-30",
+      "source": "https://mosbatesabz.com/product/simorgh-darou-attar-ferosomal-iron-drop-30-ml/",
+      "sourceTier": "secondary_pharmacy",
+      "use": "نسخه ۷ mg هم در بازار فهرست شده، اما نگهداری و دستور از مدل‌های ۱۱ یا ۱۵ به آن منتقل نشود.",
+      "runtimeApproved": false
     }
   ],
   "alternateSources": [
@@ -185,6 +212,41 @@
       "url": "https://iranavandfarpharma.com/wp-content/uploads/file/Rhnop0.9.pdf",
       "sha256": "5686c26d27192c7dd4fde2265ad6db7fd88a7fe6ef92de73d56e4371962dd109",
       "notes": "آدرس دوم سازنده؛ تصویر همان برگه مشترک اسپری ۰٫۶۵٪ و ۰٫۹٪ است. فایل جدیدِ محتوایی شمرده نشد و به قطره بینی تعمیم داده نشد."
+    }
+  ],
+  "manufacturerStoragePolicy": {
+    "scope": "قطره و شربت همان فرآورده ایرانی",
+    "accept": "کاتالوگ/صفحه رسمی سازنده برای داده صریحِ بسته، قوت و نسخه منطبق، شاهد رسمی محسوب می‌شود؛ نوع مدرک در پرونده ثبت می‌شود.",
+    "conflicts": "اطلاعات بین غلظت، حجم، فرمول، نسخه بازار یا راه مصرف منتقل نشود. ابهام و تأیید بالینی مستقل بماند."
+  },
+  "officialStorageFieldVerifications": [
+    {
+      "key": "family:simorgh-ferrosomal-30",
+      "variant": "قطره فروزومال 11، بطری ۳۰ میلی‌لیتر",
+      "manufacturer": "https://simorghdarou.com/product/11-ferrosomal/",
+      "storage": {
+        "beforeOpening": "زیر ۳۰ °C، دور از نور و رطوبت.",
+        "inUse": "یک ماه بعد از بازکردن بطری و نصب قطره‌چکان.",
+        "refrigeration": "در صفحه سازنده برای این نسخه ذکر نشده؛ از A+D یا شربت تعمیم نشود."
+      },
+      "storageEvidenceStatus": "official_manufacturer_exact_variant",
+      "catalogFamilyMappingStatus": "unresolved_strength_of_existing_family_key",
+      "notes": "صفحه طعم را وانیل و در ترکیبات اسانس کارامل نوشته؛ طعم منتشر نشود.",
+      "releaseApproved": false
+    },
+    {
+      "key": "family:simorgh-ferrosomal-30",
+      "variant": "قطره فروزومال 15، بطری ۳۰ میلی‌لیتر",
+      "manufacturer": "https://simorghdarou.com/product/15-ferrosomal/",
+      "storage": {
+        "beforeOpening": "زیر ۳۰ °C، دور از نور و رطوبت.",
+        "inUse": "یک ماه بعد از بازکردن بطری و نصب قطره‌چکان.",
+        "refrigeration": "در صفحه سازنده برای این نسخه ذکر نشده؛ از A+D یا شربت تعمیم نشود."
+      },
+      "storageEvidenceStatus": "official_manufacturer_exact_variant",
+      "catalogFamilyMappingStatus": "unresolved_strength_of_existing_family_key",
+      "notes": "صفحه این مدل جدا از مدل فروزومال ۱۵ فورت است؛ همانند اسامی نزدیک دیگر نشود.",
+      "releaseApproved": false
     }
   ]
 }
