@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "pack:pelaroka-kids-120",
+  "market": "Iran",
+  "variant": "Faran Shimi Pelaroka Kids syrup, 120 mL",
+  "field": "afterOpeningDuration",
+  "ownerReportedPackagingReading": {
+    "durationMonths": 6
+  },
+  "basis": "Owner confirmed reading on carton or leaflet without distinguishing which. Exact printed revision, independent label photo and other storage conditions still not independently verified. Not product-level approval.",
+  "eligibleForPublicRelease": false
+}
