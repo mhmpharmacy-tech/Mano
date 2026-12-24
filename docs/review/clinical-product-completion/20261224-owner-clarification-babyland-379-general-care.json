@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "pack:babyland-kids-toothbrush-379",
+  "market": "Iran",
+  "variant": "Babyland toothbrush model 379, maker age 3–5",
+  "field": "generalToothbrushHygiene",
+  "source": "https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes",
+  "generalGuidance": {
+    "rinseAfterEachUse": true,
+    "airDryUpright": true,
+    "doNotShare": true,
+    "replaceApproxMonths": [
+      3,
+      4
+    ],
+    "replaceEarlierIfBristlesAreWorn": true
+  },
+  "basis": "Owner requests general sources for this toothbrush care field. This is general ADA guidance, not product-specific manufacturer IFU, and does not justify chemical disinfection, boiling, transfer to other categories, or claim of full product approval.",
+  "eligibleForPublicRelease": false
+}
