@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "base:aptamil-1",
+  "market": "Iran",
+  "variant": "Aptamil 1 Iran 400 g",
+  "field": "afterOpeningDuration",
+  "ownerReportedCartonReading": {
+    "durationMonths": 1,
+    "scope": "dry powder in opened can only"
+  },
+  "basis": "Owner confirmed reading exact stage 1 can. Current print revision and temperature not otherwise verified; do not extend to prepared milk or other variants.",
+  "eligibleForPublicRelease": false
+}
