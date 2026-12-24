@@ -2519,6 +2519,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/08322ccf573d7cd19b934bc45cb9f22ea679ba82"
       ],
       "note": "Six PR workflows passed; merged existing approved archive-photo card connection. No new clinical fields. Public rendering still pending verification."
+    },
+    {
+      "id": "20261224-ipranasal-owner-photos-pr1078",
+      "type": "image-review",
+      "observed_main": "08322ccf573d7cd19b934bc45cb9f22ea679ba82",
+      "status": "scoped-pr-open-ci-pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1078"
+      ],
+      "note": "Two owner-authorized direct package photo crops, Ipranasal 21 mcg per spray in 25 mL and 42 mcg per spray in 15 mL. Checksums and image geometry verified; no clinical promotion."
     }
   ]
 }
