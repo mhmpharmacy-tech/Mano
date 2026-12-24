@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:nystatin-emad",
+  "market": "Iran",
+  "variant": "Emad nystatin powder for oral suspension 100000 IU/mL",
+  "fields": [
+    "preparation",
+    "postReconstitutionStorage"
+  ],
+  "ownerReportedCartonReading": {
+    "literalFa": "آب جوشیده سرد شده تا خط نشان در دو مرحله اضافه کنید و تا ۷ روز در یخچال ماندگاری داره",
+    "water": "cooled boiled water",
+    "steps": 2,
+    "fillToMark": true,
+    "afterPreparation": {
+      "refrigerate": true,
+      "durationDays": 7
+    },
+    "addedWaterMl": null,
+    "finalVolumeMl": null
+  },
+  "basis": "Owner confirmed quoted carton text belongs to this Emad product; image/lot not independently verified. Do not equate 12 mL with amount of added water or verify final pack volume from this reply.",
+  "eligibleForPublicRelease": false
+}
