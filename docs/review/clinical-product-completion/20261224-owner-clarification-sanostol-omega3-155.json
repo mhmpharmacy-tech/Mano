@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:sanostol-omega3",
+  "market": "Iran",
+  "variant": "Sanostol Omega-3 Iranian bottle 155 mL; not plain or Zinc Sanostol",
+  "field": "afterOpeningStorage",
+  "ownerReported": {
+    "maximumMonths": 1,
+    "refrigerate": true
+  },
+  "basis": "Owner confirmed this refers to the same 155 mL market variant. Exact printed revision and numeric refrigerator range not provided; no extrapolation to other variants or release approval.",
+  "eligibleForPublicRelease": false
+}
