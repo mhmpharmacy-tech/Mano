@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:restanex-sina-20",
+  "market": "Iran",
+  "variant": "Sina Darou Restanex mometasone nasal spray 20 mL",
+  "field": "labeledMeteredDose",
+  "ownerReportedCartonReading": {
+    "mometasoneMicrogramsPerActuation": 50,
+    "bulkSolutionPercentStated": false
+  },
+  "basis": "Owner confirmed physical package states only quantity per actuation. Conflicting bulk concentration is not inferred, verified or released.",
+  "eligibleForPublicRelease": false
+}
