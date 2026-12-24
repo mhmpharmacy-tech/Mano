@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:vitane-calcisure-200",
+  "market": "Iran",
+  "variant": "Vitane Calcisure 200 mL syrup",
+  "field": "afterOpeningStorage",
+  "ownerReported": {
+    "durationMonths": 1,
+    "refrigerate": true
+  },
+  "basis": "Owner stated after-opening storage in conversational response to named bottle. Holder's general dry-below-25 C direction is distinct. Current pack print and refrigerator range not independently verified.",
+  "eligibleForPublicRelease": false
+}
