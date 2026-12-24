@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 113,
+      "key": "pack:eurho-vital-gelee-royal-plus-200",
+      "selection": "هر ۵ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 5
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 114,
+      "key": "family:sma-pro-1-400",
+      "selection": "یک پیمانه در ۳۰ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "scoops": 1,
+        "waterMl": 30
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 115,
+      "key": "base:mustela-vitamin-barrier-123",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 116,
+      "key": "family:pulmicort-cobel-neb-025",
+      "selection": "باقیمانده را دور بریزید",
+      "ownerReportedLabelReading": {
+        "discardOpenedAmpouleRemainder": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 117,
+      "key": "family:zoviramin-amin-120",
+      "selection": "آب تا خط بطری",
+      "ownerReportedLabelReading": {
+        "waterToBottleMark": true,
+        "addedWaterMl": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 118,
+      "key": "pack:healthimin-zinc-gluconate-120",
+      "selection": "روی یا Zinc",
+      "ownerReportedLabelReading": {
+        "literalIngredient": "Zinc / روی",
+        "amountMg": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 119,
+      "key": "family:sma-pro-2-400",
+      "selection": "یک پیمانه در ۳۰ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "scoops": 1,
+        "waterMl": 30
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 120,
+      "key": "base:seagull-kids-sunscreen-spf30",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 121,
+      "key": "family:pulmicort-cobel-neb-05",
+      "selection": "باقیمانده را دور بریزید",
+      "ownerReportedLabelReading": {
+        "discardOpenedAmpouleRemainder": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 122,
+      "key": "pack:iramox-bd-kosar-200",
+      "selection": "آب تا خط بطری",
+      "ownerReportedLabelReading": {
+        "waterToBottleMark": true,
+        "addedWaterMl": null
+      },
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Readback of selections only; open unit vial handling is not foil-pouch storage. No runtime or public changes."
+}
