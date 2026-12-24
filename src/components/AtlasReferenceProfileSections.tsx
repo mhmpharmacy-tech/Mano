@@ -16,8 +16,8 @@ function toPersianDigits(value: number | string): string {
 function DualUnitText({ text }: { text: string }) {
   const parts: ReactNode[] = [];
   let cursor = 0;
-  INTL_UNIT_PAREN.lastIndex = 0;
-  let match: RegExpExecArray | null = INTL_UNIT_PAREN.exec(text);
+  const unitPattern = new RegExp(INTL_UNIT_PAREN);
+  let match: RegExpExecArray | null = unitPattern.exec(text);
   while (match !== null) {
     if (match.index > cursor) {
       parts.push(text.slice(cursor, match.index));
@@ -32,7 +32,7 @@ function DualUnitText({ text }: { text: string }) {
       </bdi>,
     );
     cursor = match.index + match[0].length;
-    match = INTL_UNIT_PAREN.exec(text);
+    match = unitPattern.exec(text);
   }
   if (cursor < text.length) {
     parts.push(text.slice(cursor));
@@ -354,7 +354,7 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
           </p>
           <div className="flex flex-wrap gap-2">
             {profile.sources.map((url, idx) => {
-              let host = '';
+              let host: string;
               try {
                 host = new URL(url).hostname.replace(/^www\./, '');
               } catch {
