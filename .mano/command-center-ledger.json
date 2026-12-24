@@ -2334,6 +2334,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/50db07c3100151515f20f268e721ca9d38e6d5b8"
       ],
       "note": "Retail package photo checked; universal inhaler compatibility claim excluded. Manufacturer model-specific instructions, compatibility, mask fit and cleaning remain unverified."
+    },
+    {
+      "id": "catalog-cefixime-tehranchemie-preparation-hold-20261224-0948",
+      "type": "blocker",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "catalog_id": "family:cefixime-tehranchemie",
+      "status": "review_only_no_release",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/39f1d29ac3b7afe7d64b3a4441a94d5add106cab"
+      ],
+      "note": "Iran registry mirrors confirm 50 mL and 100 mL packs separately. Two same-strength foreign labels disagree on water for 50 mL, reinforcing exact Iranian insert hold."
     }
   ]
 }
