@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:catosin-plus-sina-25-125-120",
+  "market": "Iran",
+  "variant": "Sina Darou Catosin Plus pMDI salmeterol/fluticasone 25/125 mcg, 120 actuations",
+  "field": "afterFirstUseDuration",
+  "ownerReportedLeafletReading": {
+    "durationMonths": 1
+  },
+  "basis": "Owner confirmed one month is a reading from the local product leaflet in response to exact variant question. Store as reported; actual leaflet image, trigger wording and lot remain unverified. Do not copy to other inhalers, recommend dose changes or release.",
+  "eligibleForPublicRelease": false
+}
