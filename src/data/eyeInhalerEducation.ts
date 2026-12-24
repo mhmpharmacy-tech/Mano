@@ -1,11 +1,11 @@
 import type { Article } from '../domain/models.ts';
 
-// Source-checked caregiver education. Follow the prescribed product instructions.
+// Review-only caregiver education. Product-specific doses require the local label.
 export const EYE_INHALER_EDUCATION: Article[] = [
   {
     "readingTimeMin": 3,
-    "reviewStatus": "VERIFIED",
-    "lastReviewedFa": "تطبیق با منابع علمی: ۲۰۲۶/۱۲/۲۳",
+    "reviewStatus": "NEEDS_CLINICAL_REVIEW",
+    "lastReviewedFa": "پیش‌نویس تحریریه؛ در انتظار بازبینی بالینی",
     "ageBands": [
       "INFANT_3_12M",
       "TODDLER_1_3Y",
@@ -37,6 +37,7 @@ export const EYE_INHALER_EDUCATION: Article[] = [
       }
     ],
     "redFlagsBoxFa": [
+      "درد شدید چشم، کاهش دید یا آسیب شیمیایی نیازمند ارزیابی فوری است."
       "درد شدید چشم یا کاهش دید نیازمند ارزیابی فوری است. در تماس شیمیایی، فوراً چشم را با آب تمیز فراوان بشویید و کمک پزشکی فوری بگیرید."
     ],
     "relatedSlugs": [
@@ -45,13 +46,13 @@ export const EYE_INHALER_EDUCATION: Article[] = [
     ],
     "sourceIds": [
       "medline_eye_drops",
-      "moorfields_eye_drops"
+      "aao_eye_drops"
     ]
   },
   {
     "readingTimeMin": 3,
-    "reviewStatus": "VERIFIED",
-    "lastReviewedFa": "تطبیق با منابع علمی: ۲۰۲۶/۱۲/۲۳",
+    "reviewStatus": "NEEDS_CLINICAL_REVIEW",
+    "lastReviewedFa": "پیش‌نویس تحریریه؛ در انتظار بازبینی بالینی",
     "ageBands": [
       "INFANT_3_12M",
       "TODDLER_1_3Y",
@@ -90,14 +91,14 @@ export const EYE_INHALER_EDUCATION: Article[] = [
     ],
     "sourceIds": [
       "medline_eye_ointment",
-      "moorfields_eye_drops"
+      "nhs_carmellose"
     ],
     "isHighRisk": true
   },
   {
     "readingTimeMin": 3,
-    "reviewStatus": "VERIFIED",
-    "lastReviewedFa": "تطبیق با منابع علمی: ۲۰۲۶/۱۲/۲۳",
+    "reviewStatus": "NEEDS_CLINICAL_REVIEW",
+    "lastReviewedFa": "پیش‌نویس تحریریه؛ در انتظار بازبینی بالینی",
     "ageBands": [
       "INFANT_3_12M",
       "TODDLER_1_3Y",
@@ -141,8 +142,8 @@ export const EYE_INHALER_EDUCATION: Article[] = [
   },
   {
     "readingTimeMin": 3,
-    "reviewStatus": "VERIFIED",
-    "lastReviewedFa": "تطبیق با منابع علمی: ۲۰۲۶/۱۲/۲۳",
+    "reviewStatus": "NEEDS_CLINICAL_REVIEW",
+    "lastReviewedFa": "پیش‌نویس تحریریه؛ در انتظار بازبینی بالینی",
     "ageBands": [
       "INFANT_3_12M",
       "TODDLER_1_3Y",
@@ -173,8 +174,8 @@ export const EYE_INHALER_EDUCATION: Article[] = [
         "bodyFa": "دهان را آبکشی و آب را بیرون بریزید. اگر کودک ماسک دارد، پوست صورت را پاک کنید. در کودک ناتوان از آبکشی، روش مراقبت دهان را از داروساز بپرسید. برفک دهان یا گرفتگی صدا را گزارش کنید."
       },
       {
-        "headingFa": "تفاوت دستگاه‌ها",
-        "bodyFa": "فلوتیکازون شکل‌های استنشاقی متفاوت دارد. دمیار فقط برای اسپری فشاری سازگار استفاده می‌شود. تعداد پاف و زمان مصرف را از نسخه و بروشور همان فرآورده بگیرید."
+        "headingFa": "درباره فلوتیزوکس ۵۰",
+        "bodyFa": "روی بروشور ارسالی فلوتیکازون پروپیونات ۵۰ میکروگرم در هر پاف ذکر شده است. تعداد پاف و تناوب را از نسخه و بروشور همین فرآورده بگیرید. کاربرد و روش اسپری‌های پودری متفاوت است."
       }
     ],
     "redFlagsBoxFa": [

@@ -349,7 +349,7 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "url": "https://www.medlineplus.gov/druginfo/meds/a601171.html",
     "year": "بازدید ۲۰۲۶",
     "categoryFa": "آموزش مصرف دارو",
-    "summaryFa": "مرجع آموزش مصرف برای مراقبان کودک."
+    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
   },
   {
     "id": "medline_eye_ointment",
@@ -367,7 +367,7 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "url": "https://www.aao.org/eye-health/tips-prevention/lubricating-eye-drops",
     "year": "بازدید ۲۰۲۶",
     "categoryFa": "آموزش مصرف دارو",
-    "summaryFa": "مرجع آموزش مصرف برای مراقبان کودک."
+    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
   },
   {
     "id": "medline_fluticasone_inhalation",
@@ -376,7 +376,7 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "url": "https://www.medlineplus.gov/druginfo/meds/a601056.html",
     "year": "بازدید ۲۰۲۶",
     "categoryFa": "آموزش مصرف دارو",
-    "summaryFa": "مرجع آموزش مصرف برای مراقبان کودک."
+    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
   },
   {
     "id": "cdc_mdi_spacer",
@@ -385,15 +385,6 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "url": "https://www.cdc.gov/asthma/pdfs/Inhaler_Spacer_FactSheet.pdf",
     "year": "بازدید ۲۰۲۶",
     "categoryFa": "آموزش مصرف دارو",
-    "summaryFa": "مرجع آموزش مصرف برای مراقبان کودک."
-  },
-  {
-    "id": "moorfields_eye_drops",
-    "titleFa": "روش مصرف قطره و پماد چشمی",
-    "organization": "Moorfields Eye Hospital NHS",
-    "url": "https://www.moorfields.nhs.uk/mediaLocal/i21m3rba/how-to-use-your-eye-drops.pdf",
-    "year": "بازدید ۲۰۲۶",
-    "categoryFa": "آموزش مصرف دارو",
-    "summaryFa": "مرجع آموزش مصرف برای مراقبان کودک."
+    "summaryFa": "مرجع پیش‌نویس آموزش والدین"
   },
 ];
