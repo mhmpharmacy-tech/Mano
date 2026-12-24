@@ -247,6 +247,67 @@
       "catalogFamilyMappingStatus": "unresolved_strength_of_existing_family_key",
       "notes": "صفحه این مدل جدا از مدل فروزومال ۱۵ فورت است؛ همانند اسامی نزدیک دیگر نشود.",
       "releaseApproved": false
+    },
+    {
+      "key": "pack:dineh-gripe-water-120",
+      "variant": "گرایپ‌واتر دینه، محلول خوراکی ۱۲۰ mL",
+      "manufacturer": "https://dinehiran.ir/wp-content/uploads/2018/05/Gripe-water-brochure-scaled.webp",
+      "storage": {
+        "beforeOpening": "زیر ۳۰ °C، دور از نور و رطوبت؛ درب بسته.",
+        "inUse": "حداکثر ۴ هفته پس از بازشدن."
+      },
+      "storageEvidenceStatus": "official_manufacturer_leaflet_exact_pack",
+      "notes": "حداقل سن و بازبینی بالینی باز است.",
+      "releaseApproved": false
+    },
+    {
+      "key": "family:pedi-cough-dineh",
+      "variant": "پدی‌کاف دینه، شربت آماده ۶۰ mL",
+      "manufacturer": "https://dinehiran.ir/wp-content/uploads/2024/12/Pedicough-syrup-brochure-in-box.pdf",
+      "storage": {
+        "beforeOpening": "زیر ۳۰ °C، دور از نور و رطوبت.",
+        "inUse": "حداکثر ۴ هفته پس از بازشدن."
+      },
+      "storageEvidenceStatus": "official_manufacturer_leaflet_and_exact_pack",
+      "notes": "D-BB-001/02؛ تأیید نگهداری به معنی تأیید سن یا دوز نیست؛ اختلاف سنی باز است.",
+      "releaseApproved": false
+    },
+    {
+      "key": "family:dineh-avipact-120",
+      "variant": "آوی‌پکت دینه، شربت آماده ۱۲۰ mL",
+      "manufacturer": "https://dinehiran.ir/wp-content/uploads/2018/05/Avipect-syrup-Brochur-in-Box.pdf",
+      "storage": {
+        "beforeOpening": "زیر ۳۰ °C، دور از نور و رطوبت؛ درب بسته.",
+        "inUse": null
+      },
+      "storageEvidenceStatus": "official_manufacturer_leaflet_and_exact_pack_partial",
+      "notes": "D-BB-004/02؛ مدت پس از بازشدن ذکر نشده، عدد پدی‌کاف وارد نشود.",
+      "releaseApproved": false
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-drops-5",
+      "variant": "رامنوفلور، قطره ۵ mL",
+      "manufacturer": "https://farabiotic.com/wp-content/uploads/2022/08/Ramnoflor-Drop-Leaflet-1400-12.pdf",
+      "storage": {
+        "usualStorage": "یخچال ۲ تا ۸ °C.",
+        "inUse": "حداکثر یک ماه پس از بازکردن.",
+        "allowedTemporaryExcursion": "تا یک هفته زیر ۲۵ °C خارج یخچال."
+      },
+      "storageEvidenceStatus": "official_manufacturer_leaflet_exact_pack",
+      "notes": "مهلت مصرف پس از بازشدن با بازه موقت خارج یخچال یکی نیست.",
+      "releaseApproved": false
+    },
+    {
+      "key": "family:azithromycin-farabi",
+      "variant": "زیتروفار فارابی، پودر سوسپانسیون خوراکی",
+      "manufacturer": "https://farabipharma.ir/wp-content/uploads/brochures/zitrofar-brochure.pdf",
+      "storage": {
+        "beforePreparation": "زیر ۳۰ °C، دور از نور مستقیم و رطوبت.",
+        "afterPreparation": "۷ روز در ۲۰ تا ۲۵ °C."
+      },
+      "storageEvidenceStatus": "official_manufacturer_leaflet_named_form",
+      "notes": "مدت نگهداری پس از آماده‌سازی است؛ مقدار آب هر بسته و دوز کودک همچنان باز.",
+      "releaseApproved": false
     }
   ]
 }
