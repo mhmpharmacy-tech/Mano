@@ -2463,6 +2463,29 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51635756650"
       ],
       "note": "Exact PR head 5eddfcf1 passed all 14 workflows including Android. Main contains four identification-only products and the separately owner-confirmed 14-day opening period for both Najo-Tears sizes. No clinical runtime, concentration or pediatric dosing changes."
+    },
+    {
+      "id": "20261224-owner-shelf-pr1073-live-b85e2bc9",
+      "type": "deployment",
+      "observed_main": "0ed5774d1c8db46c7d5a5d71965bd03efa62b769",
+      "status": "live_public_verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1073",
+        "https://manokid.com/mano-release.json",
+        "https://manokid.com/#/product-atlas/pack%3Anajo-tears-gel-5g",
+        "https://manokid.com/#/product-atlas/pack%3Anajo-tears-gel-10g"
+      ],
+      "note": "Public checkout b85e2bc9. All four Atlas detail images rendered 1600 × 1600; both Najo sizes rendered the separate attributed 14-day in-use note without added storage temperature."
+    },
+    {
+      "id": "20261224-ribosan-kids-pr1074-merged-0ed5774d",
+      "type": "merge",
+      "observed_main": "0ed5774d1c8db46c7d5a5d71965bd03efa62b769",
+      "status": "merged_public_not_yet_verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1074"
+      ],
+      "note": "Exact Kids-only PR head a86fdef9 passed all 14 workflows; merged preserving parent ancestry. No adult gallery or clinical content."
     }
   ]
 }
