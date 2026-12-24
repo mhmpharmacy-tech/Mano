@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:thymex-ordinary-120",
+  "market": "Iran",
+  "variant": "Thymex ordinary syrup 120 mL; not Plus 140 mL",
+  "field": "afterOpeningDuration",
+  "ownerReported": {
+    "durationMonths": 1
+  },
+  "basis": "Owner stated one month in context of named pack. Exact label revision and after-opening temperature not independently verified. Not transferable to Plus or other size.",
+  "eligibleForPublicRelease": false
+}
