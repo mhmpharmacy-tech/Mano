@@ -1,0 +1,63 @@
+{
+  "checkedOn": "2026-12-25",
+  "mode": "review_only",
+  "approvedForPublic": false,
+  "doseRulesEnabled": false,
+  "entries": [
+    {
+      "key": "family:bsk-kid3-fort-15",
+      "name": "کید۳ فورت BSK، ۱۵ میلی‌لیتر",
+      "packageOwnerEvidence": "عدد برحسب میلی‌لیتر روی جعبه طبق گزارش داروساز مالک: ۱۲۰۰۰ IU/mL. کل فرمولاسیون و تاریخ چاپ ارائه نشده است.",
+      "sources": [
+        {
+          "url": "https://bsk.ir/en/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/",
+          "role": "manufacturer_listing",
+          "status": "indexed_conflict_direct_read_unavailable",
+          "finding": "نسخهٔ نمایه‌شدهٔ جدول سازنده ۱۲۰۰ واحد نشان می‌دهد؛ متن کامل مستقیم بازیابی نشد."
+        }
+      ],
+      "decision": "تعارض ده‌برابری حل نشده. نه قدرت عددی نهایی، نه تبدیل قطره/میلی‌لیتر، نه دستور مصرف فعال شود؛ کید۳ معمولی مستقل است.",
+      "runtimeCheck": "رأس اطلس عدد را پنهان می‌کند؛ دادهٔ نمای جزئیات و جدول تغذیه‌ای وب و اندروید هنوز عدد مرجع بررسی‌نشده دارند و نیازمند محدودیت نمایش‌اند."
+    },
+    {
+      "key": "family:fefolipo-chocolate-14",
+      "name": "ففولیپو شکلاتی ۱۴",
+      "packageOwnerEvidence": "۱۴ میلی‌گرم آهن لیپوزومال در هر میلی‌لیتر طبق پنل خوانده‌شده، نه در هر قطره؛ یخچال تا یک ماه بعد از بازشدن گزارش داروساز مالک است، نه متن سازندهٔ این طعم.",
+      "sources": [
+        {
+          "url": "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolipo-14mg-drops/",
+          "role": "Iranian_manufacturer_different_flavor",
+          "status": "variant_not_matched",
+          "finding": "صفحهٔ سازنده بستنی/وانیل را توصیف می‌کند، بنابراین دستور و نگهداری را نمی‌توان به شکلات منتقل کرد."
+        },
+        {
+          "url": "https://mosbatesabz.com/product/intrapharm-fefolipo-14-mg/",
+          "role": "secondary_market",
+          "status": "denominator_conflict_within_page",
+          "finding": "سطر مشخصات می‌گوید هر قطره، اما جدول همان صفحه مقدار را به ازای هر میلی‌لیتر می‌دهد. سطر مشخصات قابل استفاده بالینی نیست."
+        }
+      ],
+      "decision": "هویت شکلاتی و مقدار گزارش‌شدهٔ برچسب مستقل از مدل ۷ میلی‌گرمی بماند؛ بازهٔ دما و مهلت چاپ همین نسخه تأیید لازم دارد."
+    },
+    {
+      "key": "family:dayonix-irofix-forte-drops-30",
+      "name": "ایروفیکس فورت ۳۰ میلی‌لیتر",
+      "packageOwnerEvidence": "۱۵ میلی‌گرم آهن لیپوزومال به ازای هر ۱ میلی‌لیتر روی بستهٔ فورت گزارش شده؛ یخچال تا یک ماه بعد از بازشدن گزارش داروساز مالک است.",
+      "sources": [
+        {
+          "url": "https://dayonixpharma.com/irofix-forte/",
+          "role": "licensor_listing",
+          "status": "redirect_or_index_scope_only",
+          "finding": "نسخهٔ نمایه ۱۵ میلی‌گرم و جدول برحسب mL را ذکر می‌کند؛ نسخهٔ مقصد جاری دقیقاً همان جدول/بسته ایران را اثبات نکرد."
+        },
+        {
+          "url": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-%D9%85%DB%8C/",
+          "role": "secondary_market",
+          "status": "identity_only",
+          "finding": "نوع فورت ۳۰ میلی‌لیتر و سرنگ مدرج؛ مهلت بازشدن مشخص نشد."
+        }
+      ],
+      "decision": "فورت جدا از مدل معمولی؛ شرایط پس از بازشدن و بازهٔ دما تا همان بروشور مشخص نشود؛ عدد برحسب قطره تولید نشود."
+    }
+  ]
+}
