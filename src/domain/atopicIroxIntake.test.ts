@@ -1,3 +1,4 @@
+import { supplementPublishedVisualFor } from './supplementPublishedVisual.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -39,4 +40,13 @@ test('Atopix legacy visual maps only the reviewed tube on web and Android', () =
   assert.match(read('src/data/iranianPediatricHygieneExtended.ts').toString(), /id: 'hyg_irox_atopix',[\s\S]{1,420}photoPath: '\/assets\/images\/products\/irox-atopix-75g-archive\.webp'/);
   assert.match(read('app/src/main/java/com/example/ui/components/PediatricHygieneExtendedCatalogData.kt').toString(), /id = "hyg_irox_atopix",[\s\S]{1,420}photoResId = R\.drawable\.img_hyg_irox_atopix_archive/);
   assert.equal(receipt.photo.clinicalApproved, false);
+});
+
+test('Irox Atopix archive is admitted to the exact card display gate only', () => {
+  const match = supplementPublishedVisualFor('hyg_irox_atopix');
+  assert.ok(match);
+  assert.equal(match.visual.path, receipt.photo.webPath.replace(/^public/, ''));
+  assert.equal(match.visual.sha256, receipt.photo.webSha256);
+  assert.equal(match.visual.clinicalApprovalGranted, false);
+  assert.equal(supplementPublishedVisualFor('hyg_irox_atopix-other'), undefined);
 });
