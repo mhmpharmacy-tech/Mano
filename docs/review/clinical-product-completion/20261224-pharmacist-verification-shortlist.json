@@ -96,6 +96,24 @@
       "storage": "دمای نگهداری و دوره پس از بازشدن از بروشور انتشار عمومی یا تصویر خوانای حنان تأیید نشده‌اند؛ عدد از کیمیاگر وارد نشود.",
       "gap": "جعبه/برگه راهنمای جاری حنان برای دما، مهلت پس از بازشدن و دستور و سن؛ تأیید موردی پیش از انتشار.",
       "runtimeApproved": false
+    },
+    {
+      "key": "family:dentikid-barij",
+      "sources": [
+        "https://asamdaroo.com/product/bariessence-dentikid-gingival-gel-5-g/",
+        "https://asamdaroo.com/wp-content/uploads/2024/06/BariEssence-Dentikid-Gingival-Gel-150x150.jpg",
+        "https://ebneyamin.ir/Store/bariessence-dentikid-gingival-gel-5-g/",
+        "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-and-Your-Baby.aspx",
+        "https://www.healthychildren.org/English/tips-tools/Symptom-Checker/Pages/symptomviewer.aspx?symptom=Teething"
+      ],
+      "composition": "گزارش داروخانه ایرانی: بابونه، مریم گلی و پروویتامین B5. حداقل رزمارینیک اسید از فروشنده دیگری نشانگر استانداردسازی است، نه مقدار کل عصاره یا تأیید ترکیب؛ بروشور سازنده پیدا نشد.",
+      "pack": "نمای جعبه و تیوب باریج در بازار برای ژل موضعی لثه ۵ g؛ برچسب پشت تصویر خوانا نیست.",
+      "eligibility": "سن رویش دندان که فروشندگان ذکر می‌کنند، حداقل سن مصرف ژل نیست. سن، محدودیت مصرف و مقدار از بروشور جاری.",
+      "warnings": "ادعاهای کاهش تب یا اینکه تب یا اسهال نشانه طبیعی رویش است به متن عمومی منتقل نشوند؛ راهنمای آکادمی اطفال آمریکا این دو را از رویش ساده جدا می‌داند. حساسیت به اجزا بررسی شود.",
+      "administration": "محصول موضعی لثه به قرینه بسته؛ دستور فروشنده به عنوان توصیه مصرف انتقال داده نشود.",
+      "storage": "۱۵ تا ۳۰ و دور از نور در متن فروشنده، نه موعد و دستور تأییدشده بسته.",
+      "gap": "بروشور دقیق باریج برای مقدار/مخرج، سن، دستور، هشدار و مدت پس از بازکردن؛ بدون ادعای درمان تب.",
+      "runtimeApproved": false
     }
   ]
 }
