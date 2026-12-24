@@ -2667,6 +2667,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1081"
       ],
       "note": "Exact main-target 14/14 incl. Android; published-site marker not yet at this merge."
+    },
+    {
+      "id": "pr1081-production-verified-02cd32e2",
+      "type": "deployment",
+      "observed_main": "02cd32e2fce4e639db34d4881707e8716e1e90a5",
+      "status": "live_verified",
+      "evidence": [
+        "https://manokid.com/mano-release.json",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1081"
+      ],
+      "note": "Exact public build, 8/8 main tests, Sandrous Pineapple 200 mL original decoded 1600 square; concentration and dosing held."
     }
   ]
 }
