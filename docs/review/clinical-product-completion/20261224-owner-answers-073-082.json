@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 73,
+      "key": "pack:apovital-new-calciumsoft-200",
+      "selection": "هر ۵ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 5
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 74,
+      "key": "family:bebelac-ha-400",
+      "selection": "یک پیمانه در ۳۰ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "scoops": 1,
+        "waterMl": 30
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 75,
+      "key": "pack:facedoux-keratosome-urea-5-75",
+      "selection": "۷۵ گرم",
+      "ownerReportedLabelReading": {
+        "netWeightG": 75
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 76,
+      "key": "family:fexofenadine-amin-120",
+      "selection": "یک ماه در یخچال",
+      "ownerReportedLabelReading": {
+        "durationMonths": 1,
+        "refrigerate": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 77,
+      "key": "family:cefixigen-behestan",
+      "selection": "آب تا خط بطری",
+      "ownerReportedLabelReading": {
+        "waterToBottleMark": true,
+        "addedWaterMl": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 78,
+      "key": "pack:bio-basics-children-30",
+      "selection": "هر یک واحد",
+      "ownerReportedLabelReading": {
+        "units": 1
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 79,
+      "key": "family:bebjunior-400",
+      "selection": "فعلاً رد",
+      "ownerReportedLabelReading": null,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 80,
+      "key": "base:firooz-baby-lotion",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 81,
+      "key": "family:fexofenadine-kharazmi-120",
+      "selection": "یک ماه در یخچال",
+      "ownerReportedLabelReading": {
+        "durationMonths": 1,
+        "refrigerate": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 82,
+      "key": "family:clavicillin-kowsar",
+      "selection": "آب تا خط بطری",
+      "ownerReportedLabelReading": {
+        "waterToBottleMark": true,
+        "addedWaterMl": null
+      },
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Readback of selections only; #79 intentionally left unresolved. Formula ratio only exact named can. No runtime or public changes."
+}
