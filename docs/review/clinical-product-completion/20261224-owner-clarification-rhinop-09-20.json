@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:rhinop-09-20",
+  "market": "Iran",
+  "variant": "Iran Avand Far RhinoP nasal spray 0.9%, 20 mL",
+  "field": "afterOpeningDuration",
+  "ownerReportedPackagingReading": {
+    "durationMonths": 1
+  },
+  "basis": "Owner confirmed on exact 0.9% package separately; not inferred from 0.65%. Current print version and exact conditions during use not independently verified.",
+  "eligibleForPublicRelease": false
+}
