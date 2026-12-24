@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "scope": "catalog preparation; no runtime defaults",
+  "oralSuspensions": {
+    "scope": "powder requiring reconstitution; ready-made suspension is distinct",
+    "rule": "Use fill-to-mark only when exact package or current manufacturer instructions explicitly say so. If they specify a measured volume or multiple additions, preserve these. Neither final volume nor strength determines water added. Product-specific owner responses remain review evidence."
+  },
+  "powderedInfantFormula": {
+    "rule": "No universal scoop-to-water ratio. Require exact market package, stage, pack/edition, its supplied scoop and water ratio. If uncertain, do not publish. Read manufacturer safety advisory when it supersedes label. Cereal and pediatric nutrition powder remain separate.",
+    "sources": [
+      "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+      "https://www.nestle.ir/fa/media/public-advisory-note-nestl%C3%A9-pre-nan"
+    ],
+    "blanketRatioApplied": false
+  },
+  "workflow": "Resolve matching records in cohorts; ask owner only when label evidence is unavailable or conflicts. Keep original packet numbering."
+}
