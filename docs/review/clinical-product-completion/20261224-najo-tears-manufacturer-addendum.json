@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "scope": "review_only_no_clinical_activation",
+  "date": "2026-12-24",
+  "relatedPullRequest": "https://github.com/mhmpharmacy-tech/Mano/pull/1073",
+  "manufacturerProductPage": "https://irannajo.ir/fa/CatalogProduct?ID=155",
+  "manufacturerPageFindings": "Product page confirms both 5 g and 10 g tubes, sterile ocular gel and dry-eye lubrication; does not give verified current-pack formula, child age, storage or after-opening duration.",
+  "rows": [
+    {
+      "key": "pack:najo-tears-gel-10g",
+      "source": "https://ticaret.gov.tr/data/620ccbd713b87642c457ec20/Iranain%20Pharmaceutical2024%20%20ompanies%20DIrectory_240308_082255.pdf#page=22",
+      "sourceScope": "Historical company profile for 10 g tube, not current leaflet",
+      "sourceFormula": [
+        {
+          "name": "Dexpanthenol",
+          "strength": "5%"
+        },
+        {
+          "name": "Carbomer 980",
+          "strength": "0.2%"
+        }
+      ],
+      "assessment": "Historical company profile directly supports the carbomer listing over an isolated reseller's polyvinyl alcohol claim. Keep historical evidence distinct from the current pictured pack; confirm the current panel before public concentration and retain the other clinical holds."
+    },
+    {
+      "key": "pack:najo-tears-gel-5g",
+      "assessment": "The official product page confirms identity and size. Do not copy the 10 g formula or any retailer 28-day statement without the same-pack panel."
+    }
+  ],
+  "stillNeeded": [
+    "Current 5 g and 10 g carton ingredient side or leaflet",
+    "Exact storage and after-opening wording, minimum pediatric age if stated",
+    "Pharmacist review before first family-facing clinical release"
+  ],
+  "publicFieldsChanged": false,
+  "clinicalRuntime": false
+}
