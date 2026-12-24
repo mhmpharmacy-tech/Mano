@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "ordinal": 1,
+      "key": "base:aptamil-1",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 2,
+      "key": "base:aptamil-2",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 3,
+      "key": "base:aptamil-3",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 4,
+      "key": "base:aptamil-pepti-2",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "netWeightOfExactCan",
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 5,
+      "key": "base:nan-optipro-1",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 6,
+      "key": "base:nan-optipro-2",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 7,
+      "key": "base:nan-optipro-3",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 8,
+      "key": "base:nan-ha-1",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 9,
+      "key": "base:bebelac-1",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 10,
+      "key": "base:bebelac-2",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 11,
+      "key": "base:bebelac-3",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 12,
+      "key": "base:bebelac-ar",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 13,
+      "key": "base:bebelac-lf",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 14,
+      "key": "base:bebelac-comfort",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 15,
+      "key": "base:biomil-plus-1",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 16,
+      "key": "base:biomil-2",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 17,
+      "key": "base:biomil-soy",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 18,
+      "key": "base:supramil-1",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 19,
+      "key": "base:supramil-2",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 20,
+      "key": "base:guigoz-1",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 21,
+      "key": "family:guigoz-2-400",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 22,
+      "key": "family:guigoz-3-400",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 23,
+      "key": "family:biomil-plus-3-400",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 24,
+      "key": "family:truvital-1-400",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 25,
+      "key": "family:truvital-2-400",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 26,
+      "key": "family:biomil-plus-2-400",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 27,
+      "key": "family:sma-pro-1-400",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 28,
+      "key": "family:sma-pro-2-400",
+      "ownerInspectedEachCan": true,
+      "ownerReportedLabel": {
+        "scoops": 1,
+        "waterMl": 30,
+        "waterDescriptionFa": "آب جوشیدهٔ سردشده",
+        "openedCanDuration": "one month"
+      },
+      "scopeNotes": [
+        "Numeric preparation temperature not supplied",
+        "No cross-stage or cross-size use"
+      ],
+      "openFields": [
+        "exactPrintOrPhoto"
+      ],
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 29,
+      "key": "family:clotrimazole-hydrocortisone-tolid-15",
+      "ownerReportedLabel": {
+        "pediatricSectionStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 37,
+      "key": "base:irox-sweet-sleep-shampoo",
+      "ownerReportedLabel": {
+        "netWeightG": 200
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 38,
+      "key": "pack:facedoux-keratosome-urea-5-75",
+      "ownerReportedLabel": {
+        "netWeightG": 75
+      },
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Owner explicitly confirmed individual can inspection for 28 named formulas. Phrase may not be presented as a single universal formula rule, or treated as a numeric water temperature or high-risk infant instruction. Rows 29, 37, 38 are separate non-formula answers."
+}
