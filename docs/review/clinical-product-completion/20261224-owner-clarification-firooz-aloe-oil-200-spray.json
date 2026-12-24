@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "intake:firooz-oil-aloe-200-spray",
+  "relatedHeldKey": "pack:firooz-oil-aloe-200",
+  "market": "Iran",
+  "variant": "Firooz Aloe Vera Baby Oil 200 mL, spray bottle",
+  "field": "packagePresentation",
+  "ownerConfirmedInventory": {
+    "volumeMl": 200,
+    "presentation": "spray bottle"
+  },
+  "basis": "Owner confirmed both 200 mL forms exist and should be kept separate. Exact photos, ingredient panels, warnings and storage are not interchanged or verified by this response. Mapped as independent review candidate, not an active/released catalog key.",
+  "eligibleForPublicRelease": false
+}
