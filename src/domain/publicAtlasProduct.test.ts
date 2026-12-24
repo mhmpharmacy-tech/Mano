@@ -237,11 +237,11 @@ test('Persian package spelling variants find the corresponding intake records', 
   assert.ok(searchPublicAtlasProducts('ساپو زینک').some(p => p.key === 'pack:saponine-sapo-zinc-200'));
 });
 
-test('Kid3 Forte keeps disputed source strength out of public identity without changing ordinary Kid3',()=>{
+test('Kid3 Forte projects carton-confirmed mL strength while leaving raw history and ordinary Kid3 unchanged',()=>{
   const forte='family:bsk-kid3-fort-15';
   assert.equal(unifiedCatalog.items.find(row=>row.key===forte)?.reportedIdentity?.strength,'400 IU/drop');
-  assert.equal(findActiveAtlasProduct(forte)?.reportedIdentity?.strength,null);
-  assert.equal(publicAtlasProducts.find(row=>row.key===forte)?.reportedIdentity?.strength,null);
+  assert.equal(findActiveAtlasProduct(forte)?.reportedIdentity?.strength,'12,000 IU/mL');
+  assert.equal(publicAtlasProducts.find(row=>row.key===forte)?.reportedIdentity?.strength,'12,000 IU/mL');
   assert.equal(findActiveAtlasProduct('family:bsk-kid3-15')?.reportedIdentity?.strength,'400 IU/mL');
 });
 
