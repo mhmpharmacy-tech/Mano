@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 123,
+      "key": "pack:hihealth-camvit-fort-30",
+      "selection": "هر ۱ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 1
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 124,
+      "key": "family:truvital-1-400",
+      "selection": "یک پیمانه در ۳۰ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "scoops": 1,
+        "waterMl": 30
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 125,
+      "key": "base:seagull-kids-sunscreen-spray-spf50",
+      "selection": "فقط عنوان کودک داره",
+      "ownerReportedLabelReading": {
+        "childLabel": true,
+        "numericMinimumAge": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 126,
+      "key": "family:ravizone-raha-nasal-20",
+      "selection": "یک ماه",
+      "ownerReportedLabelReading": {
+        "durationMonths": 1,
+        "starts": "first use"
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 127,
+      "key": "pack:iramox-bd-kosar-400",
+      "selection": "آب تا خط بطری",
+      "ownerReportedLabelReading": {
+        "waterToBottleMark": true,
+        "addedWaterMl": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 128,
+      "key": "pack:kharazmi-calcium-200",
+      "selection": "هر ۵ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 5
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 129,
+      "key": "base:bebelac-ar",
+      "selection": "شیر ذکر شده؛ سویا نه",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "soyNotMentionedNotFreeOfClaim": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 130,
+      "key": "base:sudocrem-125g",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 131,
+      "key": "family:salbutamol-jaber-mdi-200",
+      "selection": "بله، سالبوترکس جابر",
+      "ownerReportedLabelReading": {
+        "brand": "Salbutrex Jaber",
+        "possibleAlias": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 132,
+      "key": "pack:iramox-kosar-125",
+      "selection": "آب تا خط بطری",
+      "ownerReportedLabelReading": {
+        "waterToBottleMark": true,
+        "addedWaterMl": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 133,
+      "key": "pack:nora-calci-plus",
+      "selection": "هر ۵ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 5
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 134,
+      "key": "base:biomil-2",
+      "selection": "شیر و سویا هر دو ذکر شدن",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "soyListed": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 135,
+      "key": "family:adra-baby-gel-250",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 136,
+      "key": "family:sina-icough-kids-60",
+      "selection": "یک ماه",
+      "ownerReportedLabelReading": {
+        "durationMonths": 1
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 137,
+      "key": "pack:kidizol-ddp-90",
+      "selection": "تمام ساشه با تمام حلال همراه",
+      "ownerReportedLabelReading": {
+        "fullSachets": 1,
+        "allSuppliedDiluent": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 138,
+      "key": "pack:osteo-healthimin-200",
+      "selection": "هر ۵ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 5
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 139,
+      "key": "base:biomil-plus-1",
+      "selection": "شیر ذکر شده؛ سویا نه",
+      "ownerReportedLabelReading": {
+        "milkListed": true,
+        "soyNotMentionedNotFreeOfClaim": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 140,
+      "key": "family:ardene-solaris-newgen-kids-100",
+      "selection": "فقط عنوان کودک داره",
+      "ownerReportedLabelReading": {
+        "childLabel": true,
+        "numericMinimumAge": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 141,
+      "key": "pack:salbutamol-alborz-120",
+      "selection": "یک ماه",
+      "ownerReportedLabelReading": {
+        "durationMonths": 1
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 142,
+      "key": "pack:pepsomid-omid-50",
+      "selection": "سوسپانسیون آماده‌ست",
+      "ownerReportedLabelReading": {
+        "readyToUseSuspension": true,
+        "waterAdditionNotApplicable": true
+      },
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Readback of selections only; ingredient listing is not a free-from claim; ready suspensions do not inherit reconstitution. No runtime or public changes."
+}
