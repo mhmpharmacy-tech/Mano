@@ -2529,6 +2529,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1078"
       ],
       "note": "Two owner-authorized direct package photo crops, Ipranasal 21 mcg per spray in 25 mL and 42 mcg per spray in 15 mL. Checksums and image geometry verified; no clinical promotion."
+    },
+    {
+      "id": "20261224-four-sachets-pr1076-live-08322cc",
+      "type": "deployment",
+      "observed_main": "08322ccf573d7cd19b934bc45cb9f22ea679ba82",
+      "status": "verified-live",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1076",
+        "https://manokid.com/mano-release.json"
+      ],
+      "note": "Live checkout is a verified descendant of the #1076 merge. Four ten-sachet cards display their individual strengths and decoded 1600-square photo; combination card explicitly labels side-panel image. No clinical promotion."
     }
   ]
 }
