@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:farabiotic-ramnoflor-sachet-10",
+  "market": "Iran",
+  "variant": "Farabiotic Ramnoflor 10 sachets; not drops",
+  "field": "storageTemperatureAndExcursion",
+  "ownerReportedCartonReading": {
+    "refrigerate": true,
+    "minC": 2,
+    "maxC": 8,
+    "excursionDurationStated": false
+  },
+  "basis": "Owner confirmed the exact carton says only 2–8 C. This corroborates manufacturer sachet-specific storage. Do not copy the liquid-drop excursion or infer no excursion is physically possible.",
+  "eligibleForPublicRelease": false
+}
