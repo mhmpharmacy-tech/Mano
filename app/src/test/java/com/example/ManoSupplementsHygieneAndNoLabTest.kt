@@ -408,7 +408,12 @@ class ManoSupplementsHygieneAndNoLabTest {
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("variant_card_hyg_irox_diaper").performScrollTo().assertIsDisplayed()
     composeTestRule.onNodeWithTag("variant_ingredients_hyg_irox_diaper").performScrollTo().assertIsDisplayed()
-    composeTestRule.onNodeWithTag("variant_compare_btn_hyg_irox_diaper").performScrollTo().performClick()
+    // Use the exposed modal Button action, as in the pharmacist sheet test above.
+    // Robolectric pointer injection at the scrolled dialog edge already failed to
+    // dispatch; the subsequent assertions verify a real selection and navigation.
+    val compareIrox = composeTestRule.onNodeWithTag("variant_compare_btn_hyg_irox_diaper")
+    compareIrox.performScrollTo().assertIsDisplayed().assertHasClickAction()
+    compareIrox.performSemanticsAction(SemanticsActions.OnClick)
     composeTestRule.waitForIdle()
 
     // Finding the always-present hub must not depend on a drawer animation.
