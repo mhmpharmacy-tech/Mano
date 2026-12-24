@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 251,
+      "product": "Ofogh Darou Domperion 120 mL oral suspension",
+      "domperidoneMgPerMl": 1,
+      "source": "https://ofoghdarou.com/_m/545649690fe2fdb3.pdf",
+      "sourceScope": "Treatment indication wording in manufacturer leaflet",
+      "conflictingManufacturerWeb": "https://ofoghdarou.com/medical/allergy/domperion/",
+      "decision": "owner selected stricter leaflet boundary for this exact product",
+      "ageYears": {
+        "operator": ">",
+        "threshold": 12
+      },
+      "weightKg": {
+        "operator": ">",
+        "threshold": 35
+      },
+      "comparisonJoin": "AND",
+      "notATreatmentRecommendation": true,
+      "doseCalculationEligible": false,
+      "eligibleForPublicRelease": false
+    }
+  ]
+}
