@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "key": "family:misswake-labubu-50",
+      "n": 23,
+      "selection": "فقط وجود فلوراید نوشته",
+      "ownerReportedLabelReading": {
+        "fluorideListed": true,
+        "fluoridePpm": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "key": "pack:minoo-gripe-mixture-120",
+      "n": 24,
+      "selection": "هر ۵ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 5
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 25,
+      "key": "family:ivoramy-kids-ahura",
+      "selection": "مدل کودکان ۶۰ میلی‌لیتره",
+      "ownerReportedLabelReading": {
+        "kidsVariant": true,
+        "netVolumeMl": 60
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 26,
+      "key": "family:amoxicillin-farabi",
+      "selection": "صریحاً در دو مرحله",
+      "ownerReportedLabelReading": {
+        "waterToBottleMarkPreviouslyReported": true,
+        "additionStages": 2
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 27,
+      "key": "base:multi-sanostol",
+      "selection": "به‌ازای ۵ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 5
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 28,
+      "key": "base:bebelac-3",
+      "selection": "یک پیمانه در ۳۰ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "scoops": 1,
+        "waterMl": 30
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 29,
+      "key": "family:hydroderm-diaper-75",
+      "selection": "فقط اسم ترکیب داره",
+      "ownerReportedLabelReading": {
+        "numericalAmountStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 30,
+      "key": "family:vione-bubblegum-60",
+      "selection": "فقط اسم ترکیب یا فاقد فلوراید",
+      "ownerReportedLabelReading": {
+        "fluoridePresence": null,
+        "reason": "Picker option combined ingredient present and fluoride-free; separate clarification required."
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 31,
+      "key": "family:bsk-colief-30",
+      "selection": "یک ماه در یخچال",
+      "ownerReportedLabelReading": {
+        "durationMonths": 1,
+        "refrigerate": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 32,
+      "key": "family:apo-fluticasone-osveh-nasal-120",
+      "selection": "یک ماه بعد از اولین استفاده",
+      "ownerReportedLabelReading": {
+        "durationMonths": 1,
+        "starts": "first use"
+      },
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Readback of selections only; #30 unresolved; #24/#27 amounts missing, #29 only name. No changes to runtime or release."
+}
