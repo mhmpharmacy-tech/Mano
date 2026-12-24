@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 188,
+      "key": "family:astalin-rayan-neb-2p5",
+      "selection": "ویال بسته در پاکت بازشده تا ۱۲ ساعت در یخچال؛ ویال بازشده تک‌مصرف",
+      "ownerReportedLabelReading": {
+        "singleUseVial": true,
+        "discardOpenedVialRemainder": true,
+        "unopenedVialsInOpenedOuterPouchDurationHours": 12,
+        "unopenedVialsInOpenedOuterPouchStorage": "refrigerated"
+      },
+      "eligibleForPublicRelease": false,
+      "supersedesPriorAnswer": true
+    }
+  ],
+  "note": "Owner-reported refrigeration only for unopened exact-pack Astalin vials in the opened outer pouch. No numerical refrigeration range inferred, not independent verification."
+}
