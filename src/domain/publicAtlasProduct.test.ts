@@ -240,8 +240,8 @@ test('Persian package spelling variants find the corresponding intake records', 
 test('Kid3 Forte projects carton-confirmed mL strength while leaving raw history and ordinary Kid3 unchanged',()=>{
   const forte='family:bsk-kid3-fort-15';
   assert.equal(unifiedCatalog.items.find(row=>row.key===forte)?.reportedIdentity?.strength,'400 IU/drop');
-  assert.equal(findActiveAtlasProduct(forte)?.reportedIdentity?.strength,'12,000 IU/mL');
-  assert.equal(publicAtlasProducts.find(row=>row.key===forte)?.reportedIdentity?.strength,'12,000 IU/mL');
+  assert.equal(findActiveAtlasProduct(forte)?.reportedIdentity?.strength,'12000 IU/mL');
+  assert.equal(publicAtlasProducts.find(row=>row.key===forte)?.reportedIdentity?.strength,'12000 IU/mL');
   assert.equal(findActiveAtlasProduct('family:bsk-kid3-15')?.reportedIdentity?.strength,'400 IU/mL');
 });
 
