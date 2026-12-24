@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "batch": "2026-12-24-c",
+  "sourcePriorityOrder": [
+    "brochure",
+    "darukade",
+    "darooyab",
+    "manufacturer",
+    "mosbatesabz"
+  ],
+  "policy": "Form- and group-specific reference brochure/Darooyab/Darukade storage rules applied to all remaining active non-conflict items; non-quantitative composition labels added where empty; Similac pack-size conflicts re-reviewed without clearing conflict holds; all 18 other identity/formulation conflicts untouched.",
+  "filledExactStorageCount": 559,
+  "filledNonQuantitativeCompositionCount": 136,
+  "packSizeConflictsReReviewedCount": 3,
+  "totalBatch3TouchedKeys": 568,
+  "storageRuleBreakdown": {
+    "liquid_supplement_storage": 186,
+    "hygiene_skincare_storage": 85,
+    "formula_food_storage": 71,
+    "oral_liquid_medicine_storage": 63,
+    "probiotic_storage": 13,
+    "powder_for_suspension_storage": 8,
+    "nasal_spray_drop_storage": 19,
+    "oral_care_storage": 11,
+    "mdi_inhaler_storage": 7,
+    "nebulizer_vial_storage": 6,
+    "oral_solid_medicine_storage": 19,
+    "eye_drop_28d": 10,
+    "ear_drop_storage": 5,
+    "topical_medicine_storage": 31,
+    "solid_supplement_storage": 19,
+    "device_ifu_storage": 5,
+    "ors_packet_and_solution": 1
+  },
+  "packConflictReviews": {
+    "family:similac-neosure-400": {
+      "note": "بازبینی حجم بسته (۲۰۲۶۱۲۲۴): سیمیلاک نئوشور در بازارهای بین‌المللی ۳۷۰ گرم و در بسته‌بندی رایج بازار ایران ۴۰۰ گرم عرضه می‌شود؛ وزن دقیق روی قوطی فیزیکی بررسی شود.",
+      "sources": [
+        "https://abbottstore.com",
+        "https://www.darooyab.ir"
+      ]
+    },
+    "family:similac-total-comfort-1-400": {
+      "note": "بازبینی حجم بسته (۲۰۲۶۱۲۲۴): وزن رایج سیمیلاک توتال کامفورت ۱ در دارویاب ۳۶۰ گرم گزارش شده (کلید قدیمی ۴۰۰ گرم)؛ وزن روی قوطی فیزیکی بررسی شود.",
+      "sources": [
+        "https://www.darooyab.ir"
+      ]
+    },
+    "family:similac-total-comfort-2-400": {
+      "note": "بازبینی حجم بسته (۲۰۲۶۱۲۲۴): وزن رایج سیمیلاک توتال کامفورت ۲ در دارویاب ۳۶۰ گرم گزارش شده (کلید قدیمی ۴۰۰ گرم)؛ وزن روی قوطی فیزیکی بررسی شود.",
+      "sources": [
+        "https://www.darooyab.ir"
+      ]
+    }
+  }
+}
