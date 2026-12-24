@@ -66,6 +66,7 @@ test('owner-confirmed Kid3 Forte package projects only the mL label strength', (
   assert.ok(r);
   assert.equal(r.reportedStrengthFa, '12,000 IU/mL');
   assert.equal(r.nutrientFacts.length, 1);
+  assert.equal(r.identityConflictFa, null);
   assert.equal(r.nutrientFacts[0].servingUnit, '1 mL');
   assert.match(r.warningsFa, /نه دوز مصرف/);
   assert.doesNotMatch(JSON.stringify(r), /400 IU\/drop|1200 IU\/mL/);

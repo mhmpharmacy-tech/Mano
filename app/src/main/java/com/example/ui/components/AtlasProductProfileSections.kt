@@ -303,7 +303,7 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             storageExact = obj.optBoolean("storageExact", false),
             recallNoticeFa = optNullableString(obj, "recallNoticeFa"),
             g6pdRiskFa = optNullableString(obj, "g6pdRiskFa"),
-            identityConflictFa = optNullableString(obj, "identityConflictFa"),
+            identityConflictFa = if (ownerConfirmedFort) null else optNullableString(obj, "identityConflictFa"),
             missingFields = optStringList(obj, "missingFields"),
             completenessScore = obj.optInt("completenessScore", 0).coerceIn(0, 100),
             completenessTier = obj.optString("completenessTier", "basic_reference"),

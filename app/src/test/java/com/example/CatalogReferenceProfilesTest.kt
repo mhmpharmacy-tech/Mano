@@ -352,6 +352,7 @@ class CatalogReferenceProfilesTest {
         val fort = requireNotNull(profiles["family:bsk-kid3-fort-15"])
         assertEquals("12,000 IU/mL", fort.reportedStrengthFa)
         assertEquals("1 mL", fort.nutrientFacts.single().servingUnit)
+        assertNull(fort.identityConflictFa)
         assertTrue(fort.warningsFa.contains("نه دوز مصرف"))
         assertFalse(fort.warningsFa.contains("400 IU/drop"))
         assertFalse(fort.warningsFa.contains("1200 IU/mL"))

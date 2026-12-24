@@ -184,7 +184,7 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       storageExact: obj.storageExact === true,
       recallNoticeFa: asNonEmptyString(obj.recallNoticeFa),
       g6pdRiskFa: asNonEmptyString(obj.g6pdRiskFa),
-      identityConflictFa: asNonEmptyString(obj.identityConflictFa),
+      identityConflictFa: ownerConfirmedFort ? null : asNonEmptyString(obj.identityConflictFa),
       missingFields: asStringArray(obj.missingFields),
       completenessScore: score,
       completenessTier: tier,
