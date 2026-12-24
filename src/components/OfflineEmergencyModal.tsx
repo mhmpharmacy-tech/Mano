@@ -102,7 +102,7 @@ export const OfflineEmergencyModal: React.FC<OfflineEmergencyModalProps> = ({ op
         {/* Copy Child Summary Action (no 115 dial link) */}
         <div className="flex flex-col gap-2.5">
           <div className="rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-4 py-3 text-center text-sm font-extrabold text-[var(--mano-danger-ink)]">
-            در علائم خطر فوری، بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال یا بیمارستان مراجعه کنید.
+            در علائم خطر فوری، در ایران با اورژانس ۱۱۵ تماس بگیرید و طبق راهنمای اورژانس عمل کنید. منتظر پاسخ آنلاین نمانید.
           </div>
 
           <button
