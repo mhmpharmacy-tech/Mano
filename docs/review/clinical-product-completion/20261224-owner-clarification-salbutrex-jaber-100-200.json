@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:salbutrex-jaber-mdi-100-200",
+  "market": "Iran",
+  "variant": "Jaber Ebne Hayyan Salbutrex pMDI salbutamol 100 mcg/actuation, 200 actuations",
+  "field": "afterFirstUseDuration",
+  "ownerReported": {
+    "durationMonths": 1
+  },
+  "basis": "Owner stated one month in response to exact device question. Specific printed source, trigger wording and leaflet image were not independently verified. Not inferred from another inhaler, no clinical use changes.",
+  "eligibleForPublicRelease": false
+}
