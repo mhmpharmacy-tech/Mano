@@ -16,9 +16,22 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.ui.components.AtlasCompareItem
+import com.example.ui.components.AtlasFloatingCompareBar
+import com.example.ui.components.AtlasMultiCompareDialog
+import com.example.ui.components.AtlasProfileCardColorBlocks
+import com.example.ui.components.AtlasProfileDetailSections
+import com.example.ui.components.AtlasSelectablePhotoStage
+import com.example.ui.components.CatalogReferenceProfile
+import com.example.ui.components.MAX_ATLAS_COMPARE_ITEMS
 import com.example.ui.components.PublishedNativePackagePhoto
+import com.example.ui.components.parseCatalogReferenceProfiles
 import com.example.ui.components.readPublishedNativeVisual
 import com.example.ui.components.PublishedNativeVisual
+import com.example.ui.components.toggleAtlasCompareSelection
+import androidx.compose.ui.Alignment
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -72,7 +85,9 @@ private val categoryLabels = linkedMapOf(
     "appetite_growth" to "رشد و اشتها", "baby_cleanser" to "شوینده کودک",
     "teething" to "دندان درآوردن", "diaper_care" to "مراقبت پوشک",
     "sun_care" to "ضدآفتاب", "oral_care" to "دهان و دندان",
-    "colic_support" to "کولیک", "special_nutrition" to "تغذیه تخصصی"
+    "colic_support" to "کولیک", "special_nutrition" to "تغذیه تخصصی",
+    "feeding_device" to "لوازم تغذیه", "care_device" to "لوازم مراقبتی",
+    "oral_rehydration" to "محلول‌های جبران آب (ORS)"
 )
 private const val RETIRED_NAN_AL110 = "base:nan-al110"
 private const val ACTIVE_NAN_LF = "family:nan-expertpro-lf"
@@ -140,6 +155,7 @@ private data class AtlasData(
     val rows: List<AtlasRow>,
     val retiredNan: Boolean,
     val compositionByKey: Map<String, IranianCompositionEvidence> = emptyMap(),
+    val profilesByKey: Map<String, CatalogReferenceProfile> = emptyMap(),
 ) {
     fun search(query: String, category: String, lookup: AtlasLookup = atlasLookup(query, retiredNan)): List<AtlasRow> {
         if (lookup == AtlasLookup.RETIRED_NAN) return emptyList()
@@ -160,7 +176,7 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
     val byKey = (0 until products.length()).mapNotNull { products.optJSONObject(it) }.associateBy { it.optString("key") }
     val exclusions = JSONObject(read("owner-catalog-scope-v71.json")).getJSONArray("excludedKeys")
     val excluded = (0 until exclusions.length()).map { exclusions.getString(it) }.toSet()
-    val rows = byKey.values.mapNotNull { product ->
+    val baseRows = byKey.values.mapNotNull { product ->
         val key = product.optString("key")
         val name = publicNativePackageName(key, product.optString("name"))
         if (key in excluded || name.isBlank() || !(key.startsWith("base:") || key.startsWith("family:"))) return@mapNotNull null
@@ -170,10 +186,31 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
         val strength = if (key == "family:bsk-kid3-fort-15" || key == "base:sanostol-plus-iron") "" else field("strength")
         val active = if (key == "family:arta-baby-synbiotic-30") "سین‌بیوتیک؛ سویه‌های بسته نیازمند تطبیق" else field("active")
         AtlasRow(key, name, product.optString("group"), active, field("form"), strength, field("pack"), field("manufacturer"))
-    }.sortedBy { it.name }
+    }
     val compositionByKey = runCatching { parseCompositionEvidence(read("iranian-composition-evidence.json")) }
         .getOrDefault(emptyMap())
-    return AtlasData(registry, rows, RETIRED_NAN_AL110 in excluded, compositionByKey)
+    val profilesByKey = runCatching { parseCatalogReferenceProfiles(read("catalog-reference-profiles.json")) }
+        .getOrDefault(emptyMap())
+    val existingKeys = baseRows.map { it.key }.toSet()
+    val packRows = profilesByKey.values.mapNotNull { profile ->
+        if (profile.catalogScope != "active" || profile.key in excluded || profile.key in existingKeys || !profile.key.startsWith("pack:")) {
+            return@mapNotNull null
+        }
+        val name = publicNativePackageName(profile.key, profile.name)
+        if (name.isBlank()) return@mapNotNull null
+        AtlasRow(
+            key = profile.key,
+            name = name,
+            category = profile.group,
+            active = profile.genericOrActiveFa.orEmpty(),
+            form = profile.dosageFormFa.orEmpty(),
+            strength = profile.reportedStrengthFa.orEmpty(),
+            pack = profile.reportedPackFa.orEmpty(),
+            manufacturer = profile.manufacturerFa ?: profile.authorizationHolderFa.orEmpty(),
+        )
+    }
+    val rows = (baseRows + packRows).sortedBy { it.name }
+    return AtlasData(registry, rows, RETIRED_NAN_AL110 in excluded, compositionByKey, profilesByKey)
 }
 
 @Composable
@@ -198,6 +235,8 @@ fun ProductAtlasNativeScreen(
     var selected by remember { mutableStateOf<List<String>>(emptyList()) }
     var compareOpen by remember { mutableStateOf(false) }
     var detailKey by remember { mutableStateOf<String?>(null) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
     val picked = selected.mapNotNull { key -> data?.rows?.find { it.key == key } }
     val detail = data?.rows?.find { it.key == detailKey }
     val lookup = remember(data, query) { atlasLookup(query, data?.retiredNan == true) }
@@ -207,116 +246,204 @@ fun ProductAtlasNativeScreen(
                 com.example.domain.util.HomePriorityEngine.matchesConservativeAtlasAgeCue(row.searchText, childAgeMonths)
         }
     }
-    if (compareOpen && picked.size == 2) {
-        AtlasCompareDialog(picked[0], picked[1], data?.registry, onClose = { compareOpen = false })
+    val pickedVisuals by produceState<Map<String, PublishedNativeVisual?>>(emptyMap(), selected, data?.registry) {
+        val reg = data?.registry ?: return@produceState
+        value = withContext(Dispatchers.IO) {
+            selected.associateWith { key ->
+                readAtlasVisual(reg, key) { path -> assets.open(path).use { input -> input.readBytes() } }
+            }
+        }
+    }
+    val pickedCompareItems = remember(picked, pickedVisuals, data?.profilesByKey) {
+        picked.map { row ->
+            AtlasCompareItem(
+                key = row.key,
+                name = row.name,
+                categoryLabel = categoryLabels[row.category] ?: row.category,
+                visual = pickedVisuals[row.key],
+                profile = data?.profilesByKey?.get(row.key),
+                fallbackActive = row.active,
+                fallbackForm = row.form,
+                fallbackStrength = row.strength,
+                fallbackPack = row.pack,
+                fallbackMaker = row.manufacturer,
+            )
+        }
+    }
+    val onToggleCompare: (String) -> Unit = { key ->
+        val (updated, accepted) = toggleAtlasCompareSelection(selected, key, MAX_ATLAS_COMPARE_ITEMS)
+        if (accepted) {
+            selected = updated
+        } else {
+            scope.launch {
+                snackbarHostState.showSnackbar("حداکثر ۳ محصول را می‌توان هم‌زمان مقایسه کرد؛ ابتدا یکی را حذف کنید.")
+            }
+        }
+    }
+    if (compareOpen && pickedCompareItems.size >= 2) {
+        AtlasMultiCompareDialog(
+            items = pickedCompareItems,
+            normalizeText = ::normalizeAtlasSearch,
+            onClose = { compareOpen = false },
+            onRemove = { key ->
+                selected = selected - key
+                if (selected.size < 2) compareOpen = false
+            },
+        )
     }
     if (detail != null) {
-        AtlasDetailDialog(detail, data?.registry, data?.compositionByKey?.get(detail.key), onClose = { detailKey = null }, onAskPharmacist = { detailKey = null; onAskAboutProduct(detail.key) }, onCareCards = { detailKey = null; onCareCards() })
+        AtlasDetailDialog(
+            row = detail,
+            registry = data?.registry,
+            composition = data?.compositionByKey?.get(detail.key),
+            profile = data?.profilesByKey?.get(detail.key),
+            onClose = { detailKey = null },
+            onAskPharmacist = { detailKey = null; onAskAboutProduct(detail.key) },
+            onCareCards = { detailKey = null; onCareCards() },
+        )
     }
-    LazyColumn(
-        modifier = Modifier.fillMaxSize().testTag("native_product_atlas"),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        item {
-            OutlinedButton(onClick = onBack) { Text("بازگشت") }
-            Text("MANO ATLAS", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-            Text("اطلس شناسایی محصولات", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Text("تصویر برای شناخت بسته است؛ مبنای انتخاب، جایگزینی یا تعیین دوز نیست.", style = MaterialTheme.typography.bodySmall)
-            Text("همه محصولات فعال قابل جست‌وجو هستند؛ فقط تصاویر مجاز در APK نمایش داده می‌شوند. اطلاعات کاتالوگ و موجودی تأیید نشده‌اند.", style = MaterialTheme.typography.bodySmall)
-            OutlinedTextField(
-                value = query, onValueChange = { query = it.take(100) },
-                label = { Text("نام، برند یا غلظت") }, singleLine = true,
-                modifier = Modifier.fillMaxWidth().testTag("native_atlas_search")
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box {
-                    OutlinedButton(onClick = { expanded = true }) { Text(categoryLabels[category] ?: category) }
-                    DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                        categoryLabels.forEach { (key, label) ->
-                            DropdownMenuItem(text = { Text(label) }, onClick = { category = key; expanded = false })
+    Box(modifier = Modifier.fillMaxSize()) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize().testTag("native_product_atlas"),
+            contentPadding = PaddingValues(
+                start = 16.dp,
+                end = 16.dp,
+                top = 16.dp,
+                bottom = if (pickedCompareItems.isNotEmpty()) 196.dp else 24.dp,
+            ),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            item {
+                OutlinedButton(onClick = onBack) { Text("بازگشت") }
+                Text("MANO ATLAS", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Text("اطلس شناسایی محصولات", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                Text("تصویر برای شناخت بسته است؛ با لمس عکس تا ۳ محصول را برای مقایسه انتخاب کنید.", style = MaterialTheme.typography.bodySmall)
+                Text("همه ۷۱۱ قلم فعال (شامل بسته‌های ورودی جدید ۲۰۲۶۱۲۲۳) قابل جست‌وجو هستند؛ اطلاعات کاتالوگ و موجودی تأیید نشده‌اند.", style = MaterialTheme.typography.bodySmall)
+                OutlinedTextField(
+                    value = query, onValueChange = { query = it.take(100) },
+                    label = { Text("نام، برند یا غلظت") }, singleLine = true,
+                    modifier = Modifier.fillMaxWidth().testTag("native_atlas_search")
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box {
+                        OutlinedButton(onClick = { expanded = true }) { Text(categoryLabels[category] ?: category) }
+                        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                            categoryLabels.forEach { (key, label) ->
+                                DropdownMenuItem(text = { Text(label) }, onClick = { category = key; expanded = false })
+                            }
+                        }
+                    }
+                    FilterChip(
+                        selected = matchChildAge,
+                        onClick = { matchChildAge = !matchChildAge },
+                        label = {
+                            val suffix = childAgeMonths?.let { " (${com.example.domain.util.PersianNormalizer.toPersianDigits(it.toString())} ماه)" }.orEmpty()
+                            Text("متناسب با سن کودک من$suffix")
+                        },
+                        modifier = Modifier.minimumInteractiveComponentSize().testTag("native_atlas_match_child_age_chip"),
+                    )
+                }
+                if (matchChildAge) {
+                    if (childAgeMonths == null) {
+                        TextButton(onClick = onOpenChildProfile) {
+                            Text("برای فیلتر دقیق، ابتدا سن کودک را در پرونده ثبت کنید.")
+                        }
+                    } else {
+                        Text(
+                            "فیلتر مروری فقط بر پایه برچسب‌های سنی صریح روی نام/مرحله محصول است؛ تأیید ایمنی بالینی نیست.",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                }
+                TextButton(onClick = { query = ""; category = ""; matchChildAge = false }) { Text("پاک کردن فیلتر") }
+                if (lookup == AtlasLookup.RETIRED_NAN) {
+                    Text(
+                        "این محصول در فهرست فعال اطلس نیست. اطلس محصول دیگری را به‌عنوان جایگزین نشان نمی‌دهد.",
+                        modifier = Modifier.testTag("native_atlas_retired_search").semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                } else {
+                    Text(
+                        if (data == null) "فهرست عمومی هنوز در دسترس نیست."
+                        else "${com.example.domain.util.PersianNormalizer.toPersianDigits(results.size.toString())} محصول در کاتالوگ مرور"
+                    )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = onCareCards, modifier = Modifier.weight(1f)) { Text("کارت مراقبت") }
+                    OutlinedButton(onClick = onAskPharmacist, modifier = Modifier.weight(1f)) { Text("پرسش از داروساز") }
+                }
+            }
+            items(results, key = { it.key }) { row ->
+                val registry = data?.registry
+                val visual by produceState<PublishedNativeVisual?>(null, row.key, registry) {
+                    value = withContext(Dispatchers.IO) {
+                        registry?.let { readAtlasVisual(it, row.key) { path -> assets.open(path).use { input -> input.readBytes() } } }
+                    }
+                }
+                val isSelected = row.key in selected
+                val selectionOrder = selected.indexOf(row.key).takeIf { it >= 0 }?.plus(1)
+                val profile = data?.profilesByKey?.get(row.key)
+                OutlinedCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(row.name, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                        Text(categoryLabels[row.category] ?: row.category, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        AtlasSelectablePhotoStage(
+                            productName = row.name,
+                            productKey = row.key,
+                            visual = visual,
+                            isSelected = isSelected,
+                            selectionOrder = selectionOrder,
+                            onToggleSelect = { onToggleCompare(row.key) },
+                        )
+                        if (profile != null) {
+                            AtlasProfileCardColorBlocks(profile = profile)
+                        } else {
+                            if (row.strength.isNotBlank()) {
+                                Text("غلظت ثبت‌شده (تأیید برچسب نیست)", style = MaterialTheme.typography.labelSmall)
+                                Text(row.strength, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                            }
+                            listOf("ترکیب" to row.active, "شکل" to row.form, "حجم" to row.pack, "شرکت" to row.manufacturer).forEach { (label, value) ->
+                                if (value.isNotBlank()) Text("$label: $value", style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                        if (data?.compositionByKey?.containsKey(row.key) == true) {
+                            Text(
+                                "ترکیبات گزارش‌شده بسته ایرانی در دسترس است (تأیید برچسب نیست)",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                        Text("نام و غلظت روی بسته واقعی را مستقل بررسی کنید.", style = MaterialTheme.typography.bodySmall)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedButton(
+                                onClick = { detailKey = row.key },
+                                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                            ) {
+                                Text("مشخصات کامل")
+                            }
+                            OutlinedButton(
+                                onClick = { onToggleCompare(row.key) },
+                                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                            ) {
+                                Text(if (isSelected) "حذف از مقایسه" else "انتخاب مقایسه")
+                            }
                         }
                     }
                 }
-                FilterChip(
-                    selected = matchChildAge,
-                    onClick = { matchChildAge = !matchChildAge },
-                    label = {
-                        val suffix = childAgeMonths?.let { " (${com.example.domain.util.PersianNormalizer.toPersianDigits(it.toString())} ماه)" }.orEmpty()
-                        Text("متناسب با سن کودک من$suffix")
-                    },
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("native_atlas_match_child_age_chip"),
-                )
-            }
-            if (matchChildAge) {
-                if (childAgeMonths == null) {
-                    TextButton(onClick = onOpenChildProfile) {
-                        Text("برای فیلتر دقیق، ابتدا سن کودک را در پرونده ثبت کنید.")
-                    }
-                } else {
-                    Text(
-                        "فیلتر مروری فقط بر پایه برچسب‌های سنی صریح روی نام/مرحله محصول است؛ تأیید ایمنی بالینی نیست.",
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-            }
-            TextButton(onClick = { query = ""; category = ""; matchChildAge = false }) { Text("پاک کردن فیلتر") }
-            if (lookup == AtlasLookup.RETIRED_NAN) {
-                Text(
-                    "این محصول در فهرست فعال اطلس نیست. اطلس محصول دیگری را به‌عنوان جایگزین نشان نمی‌دهد.",
-                    modifier = Modifier.testTag("native_atlas_retired_search").semantics { liveRegion = LiveRegionMode.Polite },
-                )
-            } else {
-                Text(if (data == null) "فهرست عمومی هنوز در دسترس نیست." else "${results.size} محصول در کاتالوگ مرور")
-            }
-            Text("برای مقایسه، دو محصول را انتخاب کنید؛ انتخاب‌ها هنگام تغییر فیلتر باقی می‌مانند.", style = MaterialTheme.typography.bodySmall)
-            picked.forEach { Text(it.name, style = MaterialTheme.typography.bodySmall) }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { compareOpen = true }, enabled = picked.size == 2, modifier = Modifier.weight(1f).testTag("native_atlas_compare")) { Text("مقایسه دو محصول") }
-                TextButton(onClick = { selected = emptyList() }, enabled = selected.isNotEmpty()) { Text("پاک کردن انتخاب") }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = onCareCards, modifier = Modifier.weight(1f)) { Text("کارت مراقبت") }
-                OutlinedButton(onClick = onAskPharmacist, modifier = Modifier.weight(1f)) { Text("پرسش از داروساز") }
             }
         }
-        items(results, key = { it.key }) { row ->
-            val registry = data?.registry
-            val visual by produceState<PublishedNativeVisual?>(null, row.key, registry) {
-                value = withContext(Dispatchers.IO) {
-                    registry?.let { readAtlasVisual(it, row.key) { path -> assets.open(path).use { input -> input.readBytes() } } }
-                }
-            }
-            OutlinedCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(row.name, fontWeight = FontWeight.Bold)
-                    Text(categoryLabels[row.category] ?: row.category, style = MaterialTheme.typography.labelSmall)
-                    val photo = visual
-                    if (photo == null) Text("مرجع تصویری در این نسخه در دسترس نیست", style = MaterialTheme.typography.bodySmall)
-                    else {
-                        if (!PublishedNativePackagePhoto(photo)) Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
-                        if (photo.productKey != row.key) Text("مرجع تصویری مرتبط: " + photo.name + "؛ عکس دقیق محصول انتخابی نیست.", style = MaterialTheme.typography.bodySmall)
-                    }
-                    if (row.strength.isNotBlank()) {
-                        Text("غلظت ثبت‌شده (تأیید برچسب نیست)", style = MaterialTheme.typography.labelSmall)
-                        Text(row.strength, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    }
-                    listOf("ترکیب" to row.active, "شکل" to row.form, "حجم" to row.pack, "شرکت" to row.manufacturer).forEach { (label, value) ->
-                        if (value.isNotBlank()) Text("$label: $value", style = MaterialTheme.typography.bodySmall)
-                    }
-                    if (data?.compositionByKey?.containsKey(row.key) == true) {
-                        Text(
-                            "ترکیبات گزارش‌شده بسته ایرانی در دسترس است (تأیید برچسب نیست)",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                    Text("نام و غلظت روی بسته واقعی را مستقل بررسی کنید.", style = MaterialTheme.typography.bodySmall)
-                    OutlinedButton(onClick = { detailKey = row.key }, modifier = Modifier.fillMaxWidth()) { Text("مشخصات محصول") }
-                    OutlinedButton(onClick = { selected = if (row.key in selected) selected - row.key else selected + row.key }, enabled = row.key in selected || selected.size < 2, modifier = Modifier.fillMaxWidth()) { Text(if (row.key in selected) "حذف از مقایسه" else "انتخاب برای مقایسه") }
-                }
-            }
-        }
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = if (pickedCompareItems.isNotEmpty()) 176.dp else 16.dp),
+        )
+        AtlasFloatingCompareBar(
+            pickedItems = pickedCompareItems,
+            onRemove = { key -> selected = selected - key },
+            onClearAll = { selected = emptyList() },
+            onCompare = { compareOpen = true },
+            modifier = Modifier.align(Alignment.BottomCenter),
+        )
     }
 }
 
@@ -358,6 +485,7 @@ private fun AtlasDetailDialog(
     row: AtlasRow,
     registry: JSONObject?,
     composition: IranianCompositionEvidence?,
+    profile: CatalogReferenceProfile?,
     onClose: () -> Unit,
     onAskPharmacist: () -> Unit,
     onCareCards: () -> Unit,
@@ -372,7 +500,7 @@ private fun AtlasDetailDialog(
     }
     Dialog(onDismissRequest = onClose) {
         Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface) {
-            Column(Modifier.fillMaxWidth().heightIn(max = 560.dp).verticalScroll(rememberScrollState()).padding(16.dp).testTag("native_atlas_product_detail"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.fillMaxWidth().heightIn(max = 620.dp).verticalScroll(rememberScrollState()).padding(16.dp).testTag("native_atlas_product_detail"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(row.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 val photo = visual
                 if (photo == null) Text("مرجع تصویری در این نسخه در دسترس نیست")
@@ -381,9 +509,13 @@ private fun AtlasDetailDialog(
                     if (photo.productKey != row.key) Text("مرجع تصویری مرتبط: " + photo.name + "؛ عکس دقیق محصول انتخابی نیست.", style = MaterialTheme.typography.bodySmall)
                 }
                 Text("اطلاعات ثبت‌شده؛ متن برچسب تأیید نشده است.", style = MaterialTheme.typography.bodySmall)
-                row.fields().forEach { (label, value) ->
-                    Text(label, style = MaterialTheme.typography.labelMedium)
-                    Text(value.ifBlank { "نامشخص" }, fontWeight = FontWeight.Bold)
+                if (profile != null) {
+                    AtlasProfileDetailSections(profile = profile)
+                } else {
+                    row.fields().forEach { (label, value) ->
+                        Text(label, style = MaterialTheme.typography.labelMedium)
+                        Text(value.ifBlank { "نامشخص" }, fontWeight = FontWeight.Bold)
+                    }
                 }
                 if (composition != null) {
                     HorizontalDivider()

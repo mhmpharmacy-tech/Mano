@@ -104,6 +104,7 @@ import com.example.ui.components.ManoInput
 import com.example.BuildConfig
 import com.example.ui.components.CatalogIntakeReviewCard
 import com.example.ui.components.IranianBrandComparatorCard
+import com.example.ui.components.IronVitaminD3ComparatorSection
 import com.example.ui.components.PediatricIconKind
 import com.example.ui.components.PediatricPharmacyProductVariantsCard
 import com.example.ui.components.PediatricSupplementCatalog
@@ -1071,6 +1072,13 @@ fun SupplementsHygieneScreen(
           SupplementTimingSummaryCard(
             selectedTopicId = selectedSupplementTopicId,
             onSelectTopic = { selectedSupplementTopicId = it },
+          )
+        }
+        item(key = "iron_d3_age_interaction_comparator") {
+          IronVitaminD3ComparatorSection(
+            childAgeMonths = effectiveChildAgeMonths,
+            childAliasFa = childDisplayName,
+            onNavigateAskPharmacist = onNavigateAskPharmacist,
           )
         }
       }

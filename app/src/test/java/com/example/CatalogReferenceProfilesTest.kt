@@ -1,0 +1,215 @@
+package com.example
+
+import android.app.Application
+import com.example.ui.components.AtlasInfoDomain
+import com.example.ui.components.MAX_ATLAS_COMPARE_ITEMS
+import com.example.ui.components.parseCatalogReferenceProfiles
+import com.example.ui.components.toggleAtlasCompareSelection
+import org.json.JSONArray
+import org.json.JSONObject
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.io.File
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
+class CatalogReferenceProfilesTest {
+    private fun readText(path: String): String =
+        listOf(File("../$path"), File(path)).first { it.isFile }.readText()
+
+    @Test
+    fun all732ProductsHaveCompleteStructuredReferenceProfilesAndSafeGates() {
+        val rawProfiles = readText("src/data/clinical-rules/catalog-reference-profiles.json")
+        val root = JSONObject(rawProfiles)
+        val profiles = parseCatalogReferenceProfiles(rawProfiles)
+
+        val upr = JSONObject(readText("src/data/clinical-rules/unified-product-review.json")).getJSONArray("items")
+        val uprKeys = (0 until upr.length()).map { upr.getJSONObject(it).getString("key") }.toSet()
+        val pkgRefs = JSONObject(readText("src/data/catalog-review/owner-intake-package-references.json")).getJSONArray("items")
+        val pkgKeys = (0 until pkgRefs.length()).map { pkgRefs.getJSONObject(it).getString("key") }.toSet()
+        val marketIds = JSONObject(readText("src/data/catalog-review/20261221-pediatric-market-identities.json")).getJSONArray("items")
+        val marketKeys = (0 until marketIds.length()).map { marketIds.getJSONObject(it).getString("key") }.toSet()
+        val allExpectedKeys = uprKeys + pkgKeys + marketKeys
+
+        val excludedArr = JSONObject(readText("src/data/clinical-rules/owner-catalog-scope-v71.json")).getJSONArray("excludedKeys")
+        val excludedKeys = (0 until excludedArr.length()).map { excludedArr.getString(it) }.toSet()
+        val audit = JSONObject(readText("docs/review/catalog-reference-profiles-audit-20261223.json"))
+        val counts = audit.getJSONObject("counts")
+
+        assertEquals(548, uprKeys.size)
+        assertEquals(165, pkgKeys.size)
+        assertEquals(19, marketKeys.size)
+        assertEquals(732, allExpectedKeys.size)
+        assertEquals(732, profiles.size)
+        assertEquals(allExpectedKeys, profiles.keys)
+
+        assertEquals(711, profiles.values.count { it.catalogScope == "active" })
+        assertEquals(21, profiles.values.count { it.catalogScope == "excluded" })
+        assertEquals(excludedKeys, profiles.values.filter { it.catalogScope == "excluded" }.map { it.key }.toSet())
+        assertTrue(profiles.values.filter { it.catalogScope == "active" }.none { it.key in excludedKeys })
+
+        assertEquals(548, profiles.values.count { it.registryOrigin == "upr" })
+        assertEquals(165, profiles.values.count { it.registryOrigin == "package_ref" })
+        assertEquals(19, profiles.values.count { it.registryOrigin == "market_id" })
+        assertEquals(60, profiles.values.count { it.hasBatch20261223 })
+        assertEquals(58, profiles.values.count { it.hasLabelFacts })
+
+        // Match 2026-12-23 audit counts
+        assertEquals(counts.getInt("totalProfiles"), profiles.size)
+        assertEquals(counts.getInt("activeProfiles"), profiles.values.count { it.catalogScope == "active" })
+        assertEquals(counts.getInt("excludedProfiles"), profiles.values.count { it.catalogScope == "excluded" })
+        assertEquals(counts.getInt("uprProfiles"), profiles.values.count { it.registryOrigin == "upr" })
+        assertEquals(counts.getInt("packageRefProfiles"), profiles.values.count { it.registryOrigin == "package_ref" })
+        assertEquals(counts.getInt("marketIdProfiles"), profiles.values.count { it.registryOrigin == "market_id" })
+        assertEquals(counts.getInt("withBatch20261223"), profiles.values.count { it.hasBatch20261223 })
+        assertEquals(counts.getInt("withLabelFacts"), profiles.values.count { it.hasLabelFacts })
+        assertEquals(counts.getInt("withExactStorage"), profiles.values.count { it.storageExact })
+        assertEquals(counts.getInt("withRecallNotice"), profiles.values.count { it.recallNoticeFa != null })
+        assertEquals(counts.getInt("withG6pdRisk"), profiles.values.count { it.g6pdRiskFa != null })
+        assertEquals(counts.getInt("withIdentityConflict"), profiles.values.count { it.identityConflictFa != null })
+
+        // Verify zero unsafe URLs and all core Darooyab/Darukade sections populated
+        profiles.values.forEach { p ->
+            assertTrue("classNameFa blank for ${p.key}", p.classNameFa.isNotBlank())
+            assertTrue("indicationSummaryFa blank for ${p.key}", p.indicationSummaryFa.isNotBlank())
+            assertTrue("administrationFa blank for ${p.key}", p.administrationFa.isNotBlank())
+            assertTrue("doseReferenceFa blank for ${p.key}", p.doseReferenceFa.isNotBlank())
+            assertTrue("interactionsFa blank for ${p.key}", p.interactionsFa.isNotBlank())
+            assertTrue("warningsFa blank for ${p.key}", p.warningsFa.isNotBlank())
+            assertTrue("storageFa blank for ${p.key}", p.storageFa.isNotBlank())
+            assertTrue("irc must be in missingFields for ${p.key}", "irc" in p.missingFields)
+            assertTrue("completenessScore out of range for ${p.key}", p.completenessScore in 0..100)
+            p.sources.forEach { url ->
+                assertTrue("URL must be https for ${p.key}: $url", url.startsWith("https://"))
+                assertFalse("vertexaisearch forbidden for ${p.key}", url.contains("vertexaisearch"))
+            }
+        }
+
+        // Verify 2026-12-22 verified brand/owner distinctions & conflict preservation
+        val hydro = requireNotNull(profiles["family:hydroderm-kids-spf30"])
+        assertEquals("داروسازی پارس حیان", hydro.manufacturerFa)
+        assertTrue(hydro.reportedPackFa?.contains("50 mL") == true)
+
+        val proderma = requireNotNull(profiles["family:proderma-cicavest"])
+        assertEquals("آراشیمی پارس", proderma.manufacturerFa)
+
+        val babyFirst = requireNotNull(profiles["family:seagull-babyfirst-nappy"])
+        assertEquals("لابراتوار دکتر اخوی", babyFirst.manufacturerFa)
+        assertTrue(babyFirst.reportedPackFa?.contains("75 mL") == true)
+
+        val aptamil = requireNotNull(profiles["base:aptamil-1"])
+        assertNull(aptamil.manufacturerFa)
+        assertTrue(aptamil.authorizationHolderFa?.contains("Nutricia") == true)
+
+        val conflict = requireNotNull(profiles["base:irox-sweet-sleep-shampoo"])
+        assertNull(conflict.manufacturerFa)
+        assertNull(conflict.authorizationHolderFa)
+        assertNull(conflict.reportedPackFa)
+        assertNotNull(conflict.identityConflictFa)
+
+        // Verify raw file safety assertions
+        val rawArr = root.getJSONArray("profiles")
+        for (i in 0 until rawArr.length()) {
+            val obj = rawArr.getJSONObject(i)
+            assertFalse(obj.getBoolean("clinicalApproved"))
+            assertFalse(obj.getBoolean("labelVerified"))
+            assertFalse(obj.getBoolean("photoApproved"))
+            assertFalse(obj.getBoolean("doseCalculationEligible"))
+            assertTrue(obj.isNull("irc"))
+            assertTrue(obj.isNull("gtin"))
+            assertEquals("unknown", obj.getString("stock"))
+        }
+    }
+
+    @Test
+    fun fixedInfoDomainsCoverSixStandardizedFamilies() {
+        assertEquals(6, AtlasInfoDomain.entries.size)
+        assertEquals(
+            setOf(
+                AtlasInfoDomain.ACTIVE,
+                AtlasInfoDomain.STRENGTH,
+                AtlasInfoDomain.USAGE,
+                AtlasInfoDomain.SAFETY,
+                AtlasInfoDomain.WARNINGS,
+                AtlasInfoDomain.STORAGE
+            ),
+            AtlasInfoDomain.entries.toSet()
+        )
+    }
+
+    @Test
+    fun compareSelectionEnforcesMaxThreeAndPreservesOrder() {
+        assertEquals(3, MAX_ATLAS_COMPARE_ITEMS)
+
+        val (one, ok1) = toggleAtlasCompareSelection(emptyList(), "family:a")
+        assertTrue(ok1)
+        assertEquals(listOf("family:a"), one)
+
+        val (two, ok2) = toggleAtlasCompareSelection(one, "family:b")
+        assertTrue(ok2)
+        assertEquals(listOf("family:a", "family:b"), two)
+
+        val (three, ok3) = toggleAtlasCompareSelection(two, "pack:c")
+        assertTrue(ok3)
+        assertEquals(listOf("family:a", "family:b", "pack:c"), three)
+
+        // 4th distinct item must be rejected without mutating existing selection
+        val (rejected, ok4) = toggleAtlasCompareSelection(three, "base:d")
+        assertFalse(ok4)
+        assertEquals(listOf("family:a", "family:b", "pack:c"), rejected)
+
+        // Toggling an existing item removes it and preserves the remaining order
+        val (afterRemove, okRemove) = toggleAtlasCompareSelection(three, "family:b")
+        assertTrue(okRemove)
+        assertEquals(listOf("family:a", "pack:c"), afterRemove)
+
+        // After removing one, a new 3rd item can be added
+        val (reFilled, okRefill) = toggleAtlasCompareSelection(afterRemove, "base:d")
+        assertTrue(okRefill)
+        assertEquals(listOf("family:a", "pack:c", "base:d"), reFilled)
+    }
+
+    @Test
+    fun parserRejectsTamperedApprovalOrRedirectSources() {
+        val validObj = JSONObject()
+            .put("key", "family:ok")
+            .put("name", "نمونه مجاز")
+            .put("group", "medicine")
+            .put("sourceCategory", "medicine")
+            .put("classNameFa", "گروه دارویی")
+            .put("indicationSummaryFa", "کاربرد")
+            .put("ageGroupFa", "نامشخص")
+            .put("administrationFa", "نحوه مصرف")
+            .put("doseReferenceFa", "نامشخص")
+            .put("interactionsFa", "تداخل")
+            .put("warningsFa", "هشدار")
+            .put("storageFa", "نگهداری")
+            .put("clinicalApproved", false)
+            .put("labelVerified", false)
+            .put("photoApproved", false)
+            .put("doseCalculationEligible", false)
+            .put("irc", JSONObject.NULL)
+            .put("sources", JSONArray().put("https://www.darooyab.ir").put("https://vertexaisearch.cloud.google.com/bad").put("http://insecure.example"))
+        val badApproved = JSONObject(validObj.toString()).put("key", "family:bad1").put("clinicalApproved", true)
+        val badDose = JSONObject(validObj.toString()).put("key", "family:bad2").put("doseCalculationEligible", true)
+        val badIrc = JSONObject(validObj.toString()).put("key", "family:bad3").put("irc", "123456")
+
+        val payload = JSONObject()
+            .put("schemaVersion", 1)
+            .put("profileModel", "darooyab_darukade_reference_v1")
+            .put("clinicalApprovalGranted", false)
+            .put("labelVerificationGranted", false)
+            .put("profiles", JSONArray().put(validObj).put(badApproved).put(badDose).put(badIrc))
+
+        val parsed = parseCatalogReferenceProfiles(payload.toString())
+        assertEquals(setOf("family:ok"), parsed.keys)
+        assertEquals(listOf("https://www.darooyab.ir"), parsed.getValue("family:ok").sources)
+
+        // Root-level approval flag must reject the entire payload
+        payload.put("clinicalApprovalGranted", true)
+        assertTrue(parseCatalogReferenceProfiles(payload.toString()).isEmpty())
+    }
+}
