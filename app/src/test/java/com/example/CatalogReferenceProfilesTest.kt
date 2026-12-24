@@ -60,12 +60,24 @@ class CatalogReferenceProfilesTest {
         assertEquals(1, enrichmentB5.getInt("filledManufacturerCount"))
         assertEquals(6, enrichmentB5.getInt("conflictHoldsReReviewedCount"))
         assertEquals(6, enrichmentB5.getInt("upgradedToHighCount"))
+        val enrichmentB6 = JSONObject(readText("docs/review/catalog-brochure-enrichment-20261224-f.json"))
+        val b6Summary = enrichmentB6.getJSONObject("summary")
+        assertEquals(711, b6Summary.getInt("activeProfilesBranchEnriched"))
+        assertEquals(254, b6Summary.getInt("activeSupplementsWithNutrientFacts"))
+        assertEquals(139, b6Summary.getInt("supplementsWithVerifiedNumericFacts"))
+        assertEquals(115, b6Summary.getInt("supplementsNeedingLabelCheck"))
+        assertEquals(644, b6Summary.getInt("totalNutrientFactRows"))
+        assertEquals(386, b6Summary.getInt("verifiedReferenceRows"))
+        assertEquals(258, b6Summary.getInt("needsLabelCheckRows"))
         val reviewQueue = JSONObject(readText("docs/review/pharmacist-review-queue-20261224.json"))
         val queueSummary = reviewQueue.getJSONObject("summaryCounts")
         assertEquals(22, queueSummary.getInt("activeConflictsCount"))
         assertEquals(390, queueSummary.getInt("missingNumericStrengthActiveCount"))
         assertEquals(11, queueSummary.getInt("missingReportedPackActiveCount"))
         assertEquals(233, queueSummary.getInt("needsFactoryVsHolderDistinctionActiveCount"))
+        assertEquals(254, queueSummary.getInt("activeSupplementsTotal"))
+        assertEquals(139, queueSummary.getInt("supplementsWithVerifiedNumericFacts"))
+        assertEquals(115, queueSummary.getInt("supplementsNeedingLabelCheckCount"))
         assertEquals(650, counts.getInt("brochureEnriched20261224"))
         assertEquals(703, counts.getInt("withExactStorage"))
         assertEquals(705, counts.getInt("highCompleteness"))
@@ -82,6 +94,10 @@ class CatalogReferenceProfilesTest {
         assertEquals(3, counts.getInt("packSizeConflictsReviewed20261224"))
         assertEquals(9, counts.getInt("conflictHoldsReReviewedTotal20261224"))
         assertEquals(707, counts.getInt("activeWithActiveOrComposition"))
+        assertEquals(711, counts.getInt("activeProfilesWithExtendedBranches"))
+        assertEquals(254, counts.getInt("activeSupplementsWithNutrientFacts"))
+        assertEquals(139, counts.getInt("supplementsWithVerifiedNumericFacts"))
+        assertEquals(115, counts.getInt("supplementsNeedingLabelCheck"))
 
         assertEquals(548, uprKeys.size)
         assertEquals(165, pkgKeys.size)
@@ -234,6 +250,51 @@ class CatalogReferenceProfilesTest {
             }
         )
 
+        // Verify Batch 6 extended branch fields on all 711 active profiles
+        val activeProfiles = profiles.values.filter { it.catalogScope == "active" }
+        assertEquals(711, activeProfiles.count { !it.excipientNoteFa.isNullOrBlank() })
+        assertEquals(711, activeProfiles.count { !it.timingNoteFa.isNullOrBlank() })
+        assertEquals(711, activeProfiles.count { !it.redFlagsFa.isNullOrBlank() })
+        assertEquals(711, activeProfiles.count { !it.afterOpeningNoteFa.isNullOrBlank() })
+
+        // Verify all 254 active supplement-family profiles carry structured nutrientFacts
+        val supGroups = setOf("supplement", "appetite_growth", "colic_support")
+        val activeSupplements = activeProfiles.filter { it.group in supGroups }
+        assertEquals(254, activeSupplements.size)
+        assertTrue(activeSupplements.all { it.nutrientFacts.isNotEmpty() })
+        assertEquals(
+            644,
+            activeSupplements.sumOf { it.nutrientFacts.size }
+        )
+        assertEquals(
+            386,
+            activeSupplements.sumOf { p -> p.nutrientFacts.count { it.isVerifiedReference } }
+        )
+        assertEquals(
+            258,
+            activeSupplements.sumOf { p -> p.nutrientFacts.count { !it.isVerifiedReference } }
+        )
+
+        // Spot-check verified supplement doses & honestly locked ambiguous supplements
+        val dayonixAd = requireNotNull(profiles["base:dayonix-kidssi-ad"])
+        assertEquals(2, dayonixAd.nutrientFacts.size)
+        assertTrue(dayonixAd.nutrientFacts.any { it.ingredientFa == "ویتامین A" && it.amountText == "1500 IU" && it.isVerifiedReference })
+        val bioprosyn = requireNotNull(profiles["pack:bioprosyn-liposomal-iron-30"])
+        assertTrue(bioprosyn.nutrientFacts.any { it.amountText == "7 mg" && it.servingUnit == "هر 1 mL" && it.isVerifiedReference })
+        val immunace = requireNotNull(profiles["pack:vitabiotics-immunace-liquid-200"])
+        assertEquals(18, immunace.nutrientFacts.size)
+        assertTrue(immunace.nutrientFacts.all { it.isVerifiedReference })
+        val kidybiome = requireNotNull(profiles["pack:vivakids-kidybiome-inulin-baby-15"])
+        assertTrue(kidybiome.nutrientFacts.any { it.amountText.contains("2.5 × 10^9 CFU") && it.isVerifiedReference })
+        val lipokid = requireNotNull(profiles["pack:bioformula-lipokid-15"])
+        assertTrue(lipokid.nutrientFacts.all { !it.isVerifiedReference })
+        val osticapLiquid = requireNotNull(profiles["pack:vivatune-osticap-liquid-200"])
+        assertTrue(osticapLiquid.nutrientFacts.all { !it.isVerifiedReference })
+        // Conflicted supplements must never expose unflagged verified_reference rows
+        activeSupplements.filter { it.identityConflictFa != null }.forEach { conflicted ->
+            assertTrue("Conflict item ${conflicted.key} has verified row", conflicted.nutrientFacts.none { it.isVerifiedReference })
+        }
+
         // Verify raw file safety assertions and Batch 3 rule markers
         val rawArr = root.getJSONArray("profiles")
         var eyeDrop28dCount = 0
@@ -335,6 +396,20 @@ class CatalogReferenceProfilesTest {
             .put("photoApproved", false)
             .put("doseCalculationEligible", false)
             .put("irc", JSONObject.NULL)
+            .put("excipientNoteFa", "بررسی قند و آلرژن")
+            .put("timingNoteFa", "همراه غذا")
+            .put("redFlagsFa", "کهیر یا تنگی نفس")
+            .put("afterOpeningNoteFa", "ثبت تاریخ بازشدن")
+            .put(
+                "nutrientFacts",
+                JSONArray().put(
+                    JSONObject()
+                        .put("ingredientFa", "ویتامین D3")
+                        .put("amountText", "400 IU")
+                        .put("servingUnit", "هر 1 mL")
+                        .put("status", "verified_reference")
+                )
+            )
             .put("sources", JSONArray().put("https://www.darooyab.ir").put("https://vertexaisearch.cloud.google.com/bad").put("http://insecure.example"))
         val badApproved = JSONObject(validObj.toString()).put("key", "family:bad1").put("clinicalApproved", true)
         val badDose = JSONObject(validObj.toString()).put("key", "family:bad2").put("doseCalculationEligible", true)
@@ -349,7 +424,15 @@ class CatalogReferenceProfilesTest {
 
         val parsed = parseCatalogReferenceProfiles(payload.toString())
         assertEquals(setOf("family:ok"), parsed.keys)
-        assertEquals(listOf("https://www.darooyab.ir"), parsed.getValue("family:ok").sources)
+        val okProfile = parsed.getValue("family:ok")
+        assertEquals(listOf("https://www.darooyab.ir"), okProfile.sources)
+        assertEquals("بررسی قند و آلرژن", okProfile.excipientNoteFa)
+        assertEquals("همراه غذا", okProfile.timingNoteFa)
+        assertEquals("کهیر یا تنگی نفس", okProfile.redFlagsFa)
+        assertEquals("ثبت تاریخ بازشدن", okProfile.afterOpeningNoteFa)
+        assertEquals(1, okProfile.nutrientFacts.size)
+        assertEquals("400 IU", okProfile.nutrientFacts.first().amountText)
+        assertTrue(okProfile.nutrientFacts.first().isVerifiedReference)
 
         // Root-level approval flag must reject the entire payload
         payload.put("clinicalApprovalGranted", true)

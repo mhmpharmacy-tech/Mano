@@ -1,18 +1,24 @@
 package com.example.ui.components
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Factory
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Inventory2
@@ -32,17 +38,26 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.example.domain.util.PersianNormalizer
 import com.example.ui.theme.ManoColorFamily
+import com.example.ui.theme.ManoMotion
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoCardSurface
@@ -72,6 +87,20 @@ fun atlasDomainColor(domain: AtlasInfoDomain): ManoColorFamily = when (domain) {
 }
 
 /**
+ * Single structured nutrient or active-ingredient row rendered inside Block 1
+ * (ACTIVE / sage) for supplements and active pediatric products.
+ */
+data class AtlasNutrientFact(
+    val ingredientFa: String,
+    val amountText: String,
+    val servingUnit: String?,
+    val status: String,
+) {
+    val isVerifiedReference: Boolean
+        get() = status == "verified_reference"
+}
+
+/**
  * Structured product reference profile modeled after Iranian pharmacy directories
  * (Darooyab / Darukade). Strictly read-only, non-prescriptive, and unapproved.
  */
@@ -96,13 +125,18 @@ data class CatalogReferenceProfile(
     val authorizationHolderFa: String?,
     val brandOriginNoteFa: String?,
     val compositionItems: List<String>,
+    val nutrientFacts: List<AtlasNutrientFact> = emptyList(),
+    val excipientNoteFa: String? = null,
     val indicationSummaryFa: String,
     val ageGroupFa: String,
     val administrationFa: String,
+    val timingNoteFa: String? = null,
     val doseReferenceFa: String,
     val interactionsFa: String,
     val warningsFa: String,
+    val redFlagsFa: String? = null,
     val storageFa: String,
+    val afterOpeningNoteFa: String? = null,
     val storageExact: Boolean,
     val recallNoticeFa: String?,
     val g6pdRiskFa: String?,
@@ -152,6 +186,27 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
         return (0 until list.length()).mapNotNull { list.optString(it).trim().takeIf(String::isNotEmpty) }
     }
 
+    fun optNutrientFacts(obj: JSONObject): List<AtlasNutrientFact> {
+        val list = obj.optJSONArray("nutrientFacts") ?: return emptyList()
+        val items = mutableListOf<AtlasNutrientFact>()
+        for (idx in 0 until list.length()) {
+            val row = list.optJSONObject(idx) ?: continue
+            val ingredient = optNullableString(row, "ingredientFa") ?: continue
+            val amount = optNullableString(row, "amountText") ?: "نامشخص — برچسب بررسی شود"
+            val serving = optNullableString(row, "servingUnit")
+            val status = optNullableString(row, "status") ?: "needs_label_check"
+            items.add(
+                AtlasNutrientFact(
+                    ingredientFa = ingredient,
+                    amountText = amount,
+                    servingUnit = serving,
+                    status = status,
+                ),
+            )
+        }
+        return items
+    }
+
     for (i in 0 until arr.length()) {
         val obj = arr.optJSONObject(i) ?: continue
         if (
@@ -190,13 +245,18 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             authorizationHolderFa = optNullableString(obj, "authorizationHolderFa"),
             brandOriginNoteFa = optNullableString(obj, "brandOriginNoteFa"),
             compositionItems = optStringList(obj, "compositionItems"),
+            nutrientFacts = optNutrientFacts(obj),
+            excipientNoteFa = optNullableString(obj, "excipientNoteFa"),
             indicationSummaryFa = obj.optString("indicationSummaryFa"),
             ageGroupFa = obj.optString("ageGroupFa"),
             administrationFa = obj.optString("administrationFa"),
+            timingNoteFa = optNullableString(obj, "timingNoteFa"),
             doseReferenceFa = obj.optString("doseReferenceFa"),
             interactionsFa = obj.optString("interactionsFa"),
             warningsFa = obj.optString("warningsFa"),
+            redFlagsFa = optNullableString(obj, "redFlagsFa"),
             storageFa = obj.optString("storageFa"),
+            afterOpeningNoteFa = optNullableString(obj, "afterOpeningNoteFa"),
             storageExact = obj.optBoolean("storageExact", false),
             recallNoticeFa = optNullableString(obj, "recallNoticeFa"),
             g6pdRiskFa = optNullableString(obj, "g6pdRiskFa"),
@@ -486,7 +546,14 @@ fun AtlasProfileDetailSections(
         ) {
             AtlasFieldLine("نام ژنریک / ماده مؤثره", profile.genericOrActiveFa)
             profile.nameEn?.let { AtlasFieldLine("نام لاتین بسته", it) }
-            if (profile.compositionItems.isNotEmpty()) {
+            if (profile.nutrientFacts.isNotEmpty()) {
+                HorizontalDivider(color = activeFam.border)
+                AtlasNutrientFactsTable(
+                    facts = profile.nutrientFacts,
+                    family = activeFam,
+                    warningFamily = safetyFam,
+                )
+            } else if (profile.compositionItems.isNotEmpty()) {
                 HorizontalDivider(color = activeFam.border)
                 profile.compositionItems.forEach { item ->
                     Text(
@@ -495,6 +562,10 @@ fun AtlasProfileDetailSections(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                 }
+            }
+            profile.excipientNoteFa?.let { excipient ->
+                HorizontalDivider(color = activeFam.border)
+                AtlasFieldLine("ترکیبات جانبی / قند و آلرژن (مرجع)", excipient)
             }
         }
 
@@ -528,6 +599,9 @@ fun AtlasProfileDetailSections(
             AtlasFieldLine("مورد مصرف / کاربرد کلی", profile.indicationSummaryFa)
             AtlasFieldLine("رده سنی / مخاطب", profile.ageGroupFa)
             AtlasFieldLine("نحوه و زمان مصرف", profile.administrationFa)
+            profile.timingNoteFa?.let { timing ->
+                AtlasFieldLine("نسبت به غذا، فاصله و ابزار اندازه‌گیری", timing)
+            }
             AtlasFieldLine("وضعیت دوز در کاتالوگ", profile.doseReferenceFa)
         }
 
@@ -552,6 +626,10 @@ fun AtlasProfileDetailSections(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface,
             )
+            profile.redFlagsFa?.let { redFlags ->
+                HorizontalDivider(color = warnFam.border)
+                AtlasFieldLine("علائم هشدار نیازمند ارزیابی فوری پزشک", redFlags)
+            }
         }
 
         // 6. Storage & Post-Opening Conditions (Muted Iris-Plum / lavender)
@@ -565,6 +643,10 @@ fun AtlasProfileDetailSections(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface,
             )
+            profile.afterOpeningNoteFa?.let { afterOpen ->
+                HorizontalDivider(color = storageFam.border)
+                AtlasFieldLine("ماندگاری و نکات پس از بازشدن", afterOpen)
+            }
         }
 
         // Missing fields checklist
@@ -736,6 +818,208 @@ fun AtlasFamilyPill(label: String, family: ManoColorFamily) {
             fontWeight = FontWeight.SemiBold,
             color = family.accentInk,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+        )
+    }
+}
+
+/**
+ * Clean Supplement / Drug Facts table rendered inside Block 1 (ACTIVE / sage).
+ * Uses tabular numerals for amount alignment, explicit LTR isolation for mixed
+ * Latin units, and a damped spring expand/collapse when rows exceed 6 entries.
+ */
+@Composable
+private fun AtlasNutrientFactsTable(
+    facts: List<AtlasNutrientFact>,
+    family: ManoColorFamily,
+    warningFamily: ManoColorFamily,
+) {
+    val collapseThreshold = 6
+    var expanded by remember(facts) { mutableStateOf(false) }
+    val visibleFacts = if (expanded || facts.size <= collapseThreshold) facts else facts.take(collapseThreshold)
+    val verifiedCount = remember(facts) { facts.count { it.isVerifiedReference } }
+    val needsCheckCount = facts.size - verifiedCount
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .animateContentSize(animationSpec = ManoMotion.DrawerSizeSpring)
+            .testTag("atlas_nutrient_facts_table"),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "جدول ترکیبات و مقدار در هر وعده",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = family.accentInk,
+            )
+            Text(
+                text = "${PersianNormalizer.toPersianDigits(verifiedCount.toString())} مرجع" +
+                    if (needsCheckCount > 0) " • ${PersianNormalizer.toPersianDigits(needsCheckCount.toString())} بررسی برچسب" else "",
+                style = MaterialTheme.typography.labelSmall,
+                color = if (needsCheckCount > 0) warningFamily.accentInk else family.accentInk,
+            )
+        }
+
+        Surface(
+            shape = RoundedCornerShape(10.dp),
+            color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(0.9.dp, family.border),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                // Header row
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(family.container.copy(alpha = 0.65f))
+                        .padding(horizontal = 10.dp, vertical = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = "ترکیب",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = family.accentInk,
+                        modifier = Modifier.weight(1.45f),
+                    )
+                    Text(
+                        text = "مقدار و واحد",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = family.accentInk,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.weight(1.05f),
+                    )
+                    Text(
+                        text = "وعده مرجع",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = family.accentInk,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.weight(0.85f),
+                    )
+                }
+
+                visibleFacts.forEachIndexed { index, fact ->
+                    HorizontalDivider(color = family.border.copy(alpha = 0.6f))
+                    val rowBg = if (!fact.isVerifiedReference) {
+                        warningFamily.container.copy(alpha = 0.42f)
+                    } else if (index % 2 == 1) {
+                        family.container.copy(alpha = 0.25f)
+                    } else {
+                        MaterialTheme.colorScheme.surface
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(rowBg)
+                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1.45f)) {
+                            Text(
+                                text = fact.ingredientFa,
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            if (!fact.isVerifiedReference) {
+                                Text(
+                                    text = "نیازمند بررسی برچسب",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = warningFamily.accentInk,
+                                )
+                            }
+                        }
+
+                        Box(
+                            modifier = Modifier.weight(1.05f),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            val isLatinAmount = fact.isVerifiedReference &&
+                                fact.amountText.any { it in 'A'..'Z' || it in 'a'..'z' } &&
+                                fact.amountText.none { it in '\u0600'..'\u06FF' }
+                            if (isLatinAmount) {
+                                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                                    Text(
+                                        text = fact.amountText,
+                                        style = MaterialTheme.typography.bodySmall.copy(
+                                            fontFeatureSettings = "tnum",
+                                        ),
+                                        fontWeight = FontWeight.Bold,
+                                        color = family.accentInk,
+                                        textAlign = TextAlign.Center,
+                                    )
+                                }
+                            } else {
+                                Text(
+                                    text = fact.amountText,
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        fontFeatureSettings = "tnum",
+                                    ),
+                                    fontWeight = if (fact.isVerifiedReference) FontWeight.Bold else FontWeight.Normal,
+                                    color = if (fact.isVerifiedReference) family.accentInk else warningFamily.accentInk,
+                                    textAlign = TextAlign.Center,
+                                )
+                            }
+                        }
+
+                        Text(
+                            text = fact.servingUnit ?: "طبق برچسب",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontFeatureSettings = "tnum",
+                            ),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.End,
+                            modifier = Modifier.weight(0.85f),
+                        )
+                    }
+                }
+            }
+        }
+
+        if (facts.size > collapseThreshold) {
+            TextButton(
+                onClick = { expanded = !expanded },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("atlas_nutrient_facts_toggle"),
+            ) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = if (expanded) {
+                            "نمایش خلاصه ترکیبات"
+                        } else {
+                            "مشاهده همه ${PersianNormalizer.toPersianDigits(facts.size.toString())} ترکیب"
+                        },
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = family.accentInk,
+                    )
+                    Icon(
+                        imageVector = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                        contentDescription = if (expanded) "بستن جدول ترکیبات" else "باز کردن کل جدول ترکیبات",
+                        tint = family.accentInk,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+        }
+
+        Text(
+            text = "مقادیر بالا مرجع اطلاعاتی منابع رسمی هستند و پیش از مصرف باید با جدول روی جعبه فیزیکی تطبیق داده شوند.",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

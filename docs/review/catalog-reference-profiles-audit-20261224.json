@@ -7,7 +7,8 @@
     "docs/review/catalog-brochure-enrichment-20261224-b.json",
     "docs/review/catalog-brochure-enrichment-20261224-c.json",
     "docs/review/catalog-brochure-enrichment-20261224-d.json",
-    "docs/review/catalog-brochure-enrichment-20261224-e.json"
+    "docs/review/catalog-brochure-enrichment-20261224-e.json",
+    "docs/review/catalog-brochure-enrichment-20261224-f.json"
   ],
   "pharmacistReviewQueueFile": "docs/review/pharmacist-review-queue-20261224.json",
   "sourcePriorityOrder": [
@@ -48,7 +49,15 @@
     "activeIdentityConflicts": 22,
     "packSizeConflictsReviewed20261224": 3,
     "conflictHoldsReReviewedTotal20261224": 9,
-    "withValidSources": 732
+    "withValidSources": 732,
+    "activeProfilesWithExtendedBranches": 711,
+    "activeSupplementsTotal": 254,
+    "activeSupplementsWithNutrientFacts": 254,
+    "supplementsWithVerifiedNumericFacts": 139,
+    "supplementsNeedingLabelCheck": 115,
+    "totalNutrientFactRows": 644,
+    "verifiedNutrientFactRows": 386,
+    "needsLabelCheckNutrientFactRows": 258
   },
   "safetyAssertions": {
     "allClinicalApprovedFalse": true,
