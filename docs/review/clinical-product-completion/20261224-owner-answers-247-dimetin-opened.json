@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 247,
+      "key": "family:dimetin-toliddaru",
+      "ownerReportedLabelReading": {
+        "packVolumeMl": 30,
+        "afterOpeningDuration": "one month",
+        "inUseStorage": "refrigerated"
+      },
+      "eligibleForPublicRelease": false,
+      "note": "Owner-reported printed label/leaflet, exact source type unconfirmed; no refrigeration range inferred."
+    }
+  ]
+}
