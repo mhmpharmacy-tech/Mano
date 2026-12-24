@@ -8,7 +8,7 @@ import provenance from '../../docs/review/catalog-photo-discovery/20261221-pedia
 
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 test('shelf identities are searchable identification-only records', () => {
-  assert.equal(atlasShelfPackageEntries.length, 55);
+  assert.equal(atlasShelfPackageEntries.length, 59);
   for (const row of atlasShelfPackageEntries) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
@@ -141,4 +141,15 @@ test('remaining owner shelf batch adds oral Zynacort but no adult Atlas variants
   assert.equal(x.photo?.sha256, '2083eda2afda7360670372e44a38ed81407c204dfc39af015215c21574c8ceab');
   assert.ok(!atlasShelfPackageEntries.some(x => /ribosan-adult|barij-appetizer-pomegranate/.test(x.key)));
   assert.equal(atlasShelfPackageEntries.filter(x => x.key === 'pack:recolic-knowtechphar-120').length,1);
+});
+
+test('acetylcysteine boxes retain distinct strengths, formula and ten-sachet packaging', () => {
+  const keys = ["pack:zymucil-zisttakhmir-100mg-10","pack:zymucil-zisttakhmir-200mg-10","pack:actoverco-acetylcysteine-600mg-10","pack:actoverco-acetylcysteine-600mg-vitc-75mg-10"];
+  const rows = keys.map(key => atlasShelfPackageEntries.find(item => item.key === key));
+  assert.ok(rows.every(x => x && x.group === 'medicine' && x.pack === '۱۰ ساشه'));
+  assert.ok(rows.every(x => x?.photo));
+  assert.match(rows[0]?.ingredients ?? '', /۱۰۰/);
+  assert.match(rows[1]?.ingredients ?? '', /۲۰۰/);
+  assert.doesNotMatch(rows[2]?.ingredients ?? '', /ویتامین/);
+  assert.match(rows[3]?.ingredients ?? '', /ویتامین C، ۷۵/);
 });

@@ -1126,6 +1126,86 @@
         "originalSha256": "ff3560cad6a2f169f4c634d4886bac327eb3762d85a45305104b340b00f3ae71",
         "rights": "owner_supplied_original"
       }
+    },
+    {
+      "key": "pack:zymucil-zisttakhmir-100mg-10",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "زیموسیل زیست‌تخمیر ۱۰۰ میلی‌گرم",
+      "nameEn": "Zymucil 100 mg",
+      "brand": "زیست‌تخمیر",
+      "form": "گرانول برای تهیهٔ محلول خوراکی",
+      "pack": "۱۰ ساشه",
+      "ingredients": "استیل‌سیستئین ۱۰۰ میلی‌گرم در هر ساشه.",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://pillix.ir/medicine/med-403b",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-zymucil-zisttakhmir-100mg-10.webp",
+        "sha256": "5714895e0b782c43bf0c92861c3bce236d8d016053381405440fc09a65b39067",
+        "originalSha256": "79c9ada035da961ad5169ff37cbab8a3b22de8bd8f7ab95809d2a3f94a70aba1",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:zymucil-zisttakhmir-200mg-10",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "زیموسیل زیست‌تخمیر ۲۰۰ میلی‌گرم",
+      "nameEn": "Zymucil 200 mg",
+      "brand": "زیست‌تخمیر",
+      "form": "گرانول برای تهیهٔ محلول خوراکی",
+      "pack": "۱۰ ساشه",
+      "ingredients": "استیل‌سیستئین ۲۰۰ میلی‌گرم در هر ساشه.",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://pillix.ir/medicine/med-5x2h",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-zymucil-zisttakhmir-200mg-10.webp",
+        "sha256": "012f09ad726c55eb18feb434d37b38bb1d7f4a30d02d9c84b584e049c33407cb",
+        "originalSha256": "a648c1b54bef15c85030e3b192b2a9e4a29329d8c3ad2f8967a991164da91f4b",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:actoverco-acetylcysteine-600mg-10",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "استیل‌سیستئین اکتوورکو ۶۰۰ میلی‌گرم؛ ساده",
+      "nameEn": "Actoverco Acetylcysteine 600 mg",
+      "brand": "اکتوورکو",
+      "form": "پودر برای تهیهٔ محلول خوراکی",
+      "pack": "۱۰ ساشه",
+      "ingredients": "استیل‌سیستئین ۶۰۰ میلی‌گرم در هر ساشه.",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://pillix.ir/medicine/med-lv8j",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-actoverco-acetylcysteine-600mg-10.webp",
+        "sha256": "14fcee31cfe23280b50829c9bfd61227f4d5b465b764faff32ad5107b2211222",
+        "originalSha256": "420da861ccd4fb041c4ec905c4fd288e9cedfb00ba96d4465dcc59eced2d5d12",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:actoverco-acetylcysteine-600mg-vitc-75mg-10",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "استیل‌سیستئین اکتوورکو ۶۰۰ + ویتامین C ۷۵ میلی‌گرم",
+      "nameEn": "Actoverco Acetylcysteine 600 mg + Vitamin C 75 mg",
+      "brand": "اکتوورکو",
+      "form": "پودر برای تهیهٔ محلول خوراکی",
+      "pack": "۱۰ ساشه",
+      "ingredients": "استیل‌سیستئین ۶۰۰ میلی‌گرم در هر ساشه. ویتامین C، ۷۵ میلی‌گرم در هر ساشه.",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D8%B3%DB%8C%D8%B3%D8%AA%D8%A6%DB%8C%D9%86-600-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AB-75-%D8%A7%DA%A9%D8%AA%D9%88%D9%88%D8%B1%DA%A9/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-actoverco-acetylcysteine-600mg-vitc-75mg-10.webp",
+        "sha256": "9d877f6a543533f7a1da3ee249e94b16d7bf1e5c7cde47c172fc369bc3baa610",
+        "originalSha256": "8752ecf8fc60469c93e011864188ffac64d4ca7d748092665fca8b357a8fdfe5",
+        "rights": "owner_supplied_original"
+      }
     }
   ]
 }
