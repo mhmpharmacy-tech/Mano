@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "pack:salmex-sina-mdi-25-200",
+  "market": "Iran",
+  "variant": "Sina Darou Salmex pMDI salmeterol 25 mcg/actuation, 200 actuations",
+  "field": "afterFirstUseDuration",
+  "ownerReported": {
+    "durationMonths": 1
+  },
+  "basis": "Owner stated one month in response to exact Salmex device question. Specific printed source, trigger wording and leaflet image were not independently verified. Not inferred from Catosin Plus, no clinical use changes.",
+  "eligibleForPublicRelease": false
+}
