@@ -17,6 +17,10 @@
     "amountMg": 0.45,
     "basisMl": 30
   },
-  "basis": "Owner prioritizes MosbatSabz among retailers. This is not a carton reading or product approval. Keep the conflict and independently verify exact Iranian manufacturer/label before publication.",
-  "eligibleForPublicRelease": false
+  "basis": "Owner prioritized MosbatSabz among retailers and then confirmed its number for Ahura Nini. This is owner approval of the field value as transcribed from secondary evidence, not a local carton reading. Significant retailer discrepancy remains documented. Do not infer pediatric dose or public release.",
+  "eligibleForPublicRelease": false,
+  "ownerPharmacistFieldApproval": {
+    "scope": "selected numeric secondary finding: 0.11 mg carvone per 1 mL only",
+    "productLevelApproval": false
+  }
 }
