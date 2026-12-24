@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "ordinal": 1,
+      "key": "base:aptamil-1",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 2,
+      "key": "base:aptamil-2",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 3,
+      "key": "base:aptamil-3",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 4,
+      "key": "base:aptamil-pepti-2",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 5,
+      "key": "base:nan-optipro-1",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 6,
+      "key": "base:nan-optipro-2",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 7,
+      "key": "base:nan-optipro-3",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 8,
+      "key": "base:nan-ha-1",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 9,
+      "key": "base:bebelac-1",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 10,
+      "key": "base:bebelac-2",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 11,
+      "key": "base:bebelac-3",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 12,
+      "key": "base:bebelac-ar",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 13,
+      "key": "base:bebelac-lf",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 14,
+      "key": "base:bebelac-comfort",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 15,
+      "key": "base:biomil-plus-1",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 16,
+      "key": "base:biomil-2",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 17,
+      "key": "base:biomil-soy",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 18,
+      "key": "base:supramil-1",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 19,
+      "key": "base:supramil-2",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 20,
+      "key": "base:guigoz-1",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 21,
+      "key": "family:guigoz-2-400",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 22,
+      "key": "family:guigoz-3-400",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 23,
+      "key": "family:biomil-plus-3-400",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 24,
+      "key": "family:truvital-1-400",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 25,
+      "key": "family:truvital-2-400",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 26,
+      "key": "family:biomil-plus-2-400",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 27,
+      "key": "family:sma-pro-1-400",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "ordinal": 28,
+      "key": "family:sma-pro-2-400",
+      "ownerAggregateResponse": {
+        "scoopCount": 1,
+        "waterMl": 30,
+        "waterDescription": "boiled then cooled",
+        "openedCanDuration": "one month"
+      },
+      "sameCanIndividuallyInspectedNotEstablished": true,
+      "waterTemperatureNumericNotEstablished": true,
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "excludedOrdinals": [
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+  ],
+  "note": "Group response retained as provisional and cannot overwrite already traced exact product labels, establish hot-water handling for high-risk infants, or add formula instructions to non-formula products."
+}
