@@ -50,5 +50,26 @@
       "notes": "بروشور به‌صراحت مربوط به ۲۸ ساشه است؛ برای پرونده ۱۰ ساشه فقط مقایسه، نه مرجع همان بسته.",
       "releaseApproved": false
     }
+  ],
+  "fallbackChecks": [
+    {
+      "key": "family:dentikid-barij",
+      "source": "https://mosbatesabz.com/product/bariessence-dentikid-gingival-gel/",
+      "sourceTier": "secondary_pharmacy",
+      "use": "تطبیق نام و بسته ۵ گرمی، نه تأیید سن، دستور یا ادعای کاهش تب.",
+      "runtimeApproved": false
+    },
+    {
+      "key": "family:cefixime-tehranchemie",
+      "sourceTier": "no_exact_named_fallback_located",
+      "use": "جست‌وجوی دارویاب، تطابق قطعی نسخه ۵۰ و ۱۰۰ تهران‌شیمی برای دستور تهیه نداد؛ مقدار آب وارد نشود.",
+      "runtimeApproved": false
+    },
+    {
+      "key": "family:nystatin-emad",
+      "sourceTier": "no_exact_named_fallback_located",
+      "use": "جست‌وجوی دارویاب، برچسب همین بسته با دستور آماده‌سازی نداد.",
+      "runtimeApproved": false
+    }
   ]
 }
