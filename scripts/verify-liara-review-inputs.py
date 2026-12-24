@@ -69,6 +69,82 @@ def inventory(root):
             original = f"{base}/{path}"
             if resolve_inside(root, original).is_file():
                 paths.add(original)
+    # The current residual-photo validator reads these files dynamically.
+    residual_folder = "docs/review/packshots/20261220-owner-authorized-residual-photos"
+    residual_path = f"{residual_folder}/manifest.json"
+    if residual_path in paths:
+        residual = json.loads(resolve_inside(root, residual_path).read_text(encoding="utf-8"))
+        for row in residual["entries"]:
+            for field in ("originalFile", "file"):
+                name = row[field]
+                if not isinstance(name, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+[.](?:jpg|jpeg|png|webp)", name):
+                    raise ValueError(f"Invalid reviewed photo filename in {residual_path}")
+                paths.add(f"{residual_folder}/{name}")
+        for row in residual["retiredPublicAssets"]:
+            for field in ("archiveSource", "archiveDisplay"):
+                archive = row[field]
+                allowed = re.escape(residual_folder) + r"/retired-public/(?:family-representatives|related-form-references|normalized-display)/[a-f0-9]{64}[.]webp"
+                if not isinstance(archive, str) or not re.fullmatch(allowed, archive):
+                    raise ValueError(f"Invalid retired photo archive path in {residual_path}")
+                paths.add(archive)
+    # Pin only the three dynamic source inputs consumed by the Jaber validator.
+    jaber_path = "docs/review/catalog-photo-discovery/20261220-jaber-250-owner-approved-reconstruction.json"
+    if jaber_path in paths:
+        jaber = json.loads(resolve_inside(root, jaber_path).read_text(encoding="utf-8"))
+        folder = "docs/review/assets/kephalex-jaber-250-reconstruction"
+        for field, name in (("original", "source-original-watermarked.jpeg"),
+                            ("generatedOriginal", "generated-original.png"),
+                            ("normalized", "normalized-candidate.webp")):
+            expected = f"{folder}/{name}"
+            if jaber.get(field) != expected:
+                raise ValueError(f"Unexpected {field} path in {jaber_path}")
+            paths.add(expected)
+    # Only the three published domestic entries are consumed by the validator.
+    # Do not stage the unrelated foreignReference or the entire review folder.
+    four_path = "docs/review/catalog-photo-discovery/20261220-owner-four-packshots.json"
+    if four_path in paths:
+        four = json.loads(resolve_inside(root, four_path).read_text(encoding="utf-8"))
+        folder = "docs/review/assets/20261220-owner-four-packshots"
+        allowed = {"tehranchemie": ("family:coamoxiclav-tehranchemie-125", "png"),
+                   "kowsar": ("family:cephalexin-kowsar-250", "jpeg"),
+                   "loghman": ("family:cephalexin-loghman-250", "webp")}
+        seen = set()
+        for row in four["entries"]:
+            slug = row.get("slug")
+            if slug not in allowed or slug in seen or row.get("productKey") != allowed[slug][0]:
+                raise ValueError(f"Unexpected or duplicate entry in {four_path}")
+            seen.add(slug)
+            for field, name in (
+                ("sourceOriginal", f"{slug}-source.{allowed[slug][1]}"),
+                ("generatedOriginal", f"{slug}-generated.png"),
+                ("normalized", f"{slug}-normalized.webp"),
+            ):
+                expected = f"{folder}/{name}"
+                if row.get(field) != expected:
+                    raise ValueError(f"Unexpected {field} path in {four_path}")
+                paths.add(expected)
+        if seen != set(allowed):
+            raise ValueError(f"Missing published entry in {four_path}")
+    flubaan_path = "docs/review/catalog-photo-discovery/20261221-flubaan-30-photo.json"
+    if flubaan_path in paths:
+        flubaan = json.loads(resolve_inside(root, flubaan_path).read_text(encoding="utf-8"))
+        expected = "docs/review/source-originals/20261221-flubaan/1c1031b93cb416133c14aca1aadc93c1277851c3da37db1542a7f42ab096b888.webp"
+        if flubaan.get("sourceOriginal") != expected:
+            raise ValueError(f"Unexpected sourceOriginal path in {flubaan_path}")
+        paths.add(expected)
+    # The public Atlas imports this exact JSON from two production modules.
+    atlas_provenance = (
+        "docs/review/catalog-photo-discovery/20261221-pediatric-shelf-photo-provenance.json",
+        "docs/review/catalog-photo-discovery/20261222-public-market-photo-provenance.json",
+    )
+    for consumer in ("src/domain/atlasOwnerPackageIntake.ts", "src/domain/publicAtlasProduct.ts"):
+        module = resolve_inside(root, consumer)
+        if not module.is_file():
+            continue
+        source = module.read_text(encoding="utf-8")
+        for manifest in atlas_provenance:
+            if f'"../../{manifest}"' in source or f"'../../{manifest}'" in source:
+                paths.add(manifest)
     return sorted(paths)
 
 
