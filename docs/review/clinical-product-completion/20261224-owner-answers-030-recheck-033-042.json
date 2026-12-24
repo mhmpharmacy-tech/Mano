@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 30,
+      "key": "family:vione-bubblegum-60",
+      "selection": "نام ترکیب فلوراید هست، بدون عدد",
+      "ownerReportedLabelReading": {
+        "fluorideCompoundListed": true,
+        "fluoridePpm": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 33,
+      "key": "family:amoxicillin-kowsar",
+      "selection": "آب تا خط بطری",
+      "ownerReportedLabelReading": {
+        "waterToBottleMark": true,
+        "addedWaterMl": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 34,
+      "key": "base:pediabest-sleep",
+      "selection": "به‌ازای ۵ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 5
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 35,
+      "key": "base:guigoz-1",
+      "selection": "یک پیمانه در ۳۰ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "scoops": 1,
+        "waterMl": 30
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 36,
+      "key": "pack:ardene-baby-moisturizing-75",
+      "selection": "فقط اسم ترکیب داره",
+      "ownerReportedLabelReading": {
+        "numericAmountStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 37,
+      "key": "pack:misswake-kids-snowman-50",
+      "selection": "فقط اسم ترکیب فلوراید نوشته",
+      "ownerReportedLabelReading": {
+        "fluorideCompoundListed": true,
+        "fluoridePpm": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 38,
+      "key": "family:pediabest-colic-mint-30",
+      "selection": "یک ماه در یخچال",
+      "ownerReportedLabelReading": {
+        "durationMonths": 1,
+        "refrigerate": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 39,
+      "key": "family:behestan-prospan-menthol-100",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false,
+        "generalStorageTemperatureNumeric": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 40,
+      "key": "family:amoxicillin-loghman",
+      "selection": "آب تا خط بطری",
+      "ownerReportedLabelReading": {
+        "waterToBottleMark": true,
+        "addedWaterMl": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 41,
+      "key": "family:apovital-multivitamin-tropfen-30",
+      "selection": "به‌ازای هر ۱ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 1
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 42,
+      "key": "base:supramil-1",
+      "selection": "یک پیمانه در ۳۰ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "scoops": 1,
+        "waterMl": 30
+      },
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Readback of owner selections only. Row 30 clarification supersedes ambiguous earlier selection. Exact per-pack outputs only and no water-scoop transfer. No release."
+}
