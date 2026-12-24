@@ -2366,6 +2366,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/c8b073afe712182b1415aa789b572b1790e60a02"
       ],
       "note": "Authorized safety-only atomic merge after five completed successful exact-head workflows. No new clinical eligibility or dose activation. Verify public targets separately."
+    },
+    {
+      "id": "20261224-web-typescript-pr1070",
+      "type": "test",
+      "observed_main": "eb084cd15c4a3b76036219fa9e877b87090f9c60",
+      "status": "fix_pr_open_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51616243281/job/159540537355",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1070"
+      ],
+      "note": "TS1005 in eye education. One separator added; no clinical text or review state changed."
     }
   ]
 }
