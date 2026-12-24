@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 249,
+      "ownerReportedLeafletAgeText": "بالای ۱۲ سال",
+      "sourceType": "leaflet text as reported by owner",
+      "originalLeafletIndependentlyInspected": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 251,
+      "ownerReportedLeafletAgeText": "بالای ۱۲ سال",
+      "sourceType": "leaflet text as reported by owner",
+      "originalLeafletIndependentlyInspected": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 253,
+      "ownerReportedLeafletAgeText": "بالای ۱۲ سال",
+      "sourceType": "leaflet text as reported by owner",
+      "originalLeafletIndependentlyInspected": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 294,
+      "ownerReportedLeafletAgeText": "بالای یک سال",
+      "sourceType": "leaflet text as reported by owner",
+      "originalLeafletIndependentlyInspected": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 295,
+      "ownerReportedLeafletAgeText": "بالای یک سال",
+      "sourceType": "leaflet text as reported by owner",
+      "originalLeafletIndependentlyInspected": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 296,
+      "ownerReportedLeafletAgeText": "بالای یک سال",
+      "sourceType": "leaflet text as reported by owner",
+      "originalLeafletIndependentlyInspected": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 297,
+      "ownerReportedLeafletAgeText": "بالای یک سال",
+      "sourceType": "leaflet text as reported by owner",
+      "originalLeafletIndependentlyInspected": false,
+      "pediatricUseApproved": false,
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Provenance correction only. The independently sourced Ofogh Domperion 120 mL specification remains >=12 years and >=35 kg; no inferred indication, dose, weight criteria, or broad approval."
+}
