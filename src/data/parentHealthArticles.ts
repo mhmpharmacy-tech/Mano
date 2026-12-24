@@ -1,3 +1,4 @@
+import { PARENT_HEALTH_BATCH_4 } from './parentHealthBatch4.ts';
 import type { Article } from '../domain/models.ts';
 import { PARENT_HEALTH_BATCH_3 } from './parentHealthBatch3.ts';
 
@@ -147,4 +148,5 @@ export const PARENT_HEALTH_ARTICLES: Article[] = [
     reviewStatus: 'NEEDS_CLINICAL_REVIEW', lastReviewedFa: 'پیش‌نویس تحریریه؛ در انتظار بازبینی بالینی',
   },
   ...PARENT_HEALTH_BATCH_3,
+  ...PARENT_HEALTH_BATCH_4,
 ];
