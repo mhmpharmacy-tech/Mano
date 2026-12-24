@@ -250,6 +250,8 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
         }
         val key = optNullableString(obj, "key") ?: continue
         val strengthHeld = key == "base:sanostol-plus-iron"
+        val storageHeld = key in setOf("base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200", "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids")
+        val storageLabelPending = "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است."
         val ownerConfirmedFort = key == "family:bsk-kid3-fort-15"
         val heldStrengthNote = "مقدار و مبنای اندازه‌گیری این بسته هنوز تأیید نشده است."
         val safeSources = optStringList(obj, "sources").filter { url ->
@@ -298,9 +300,9 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             interactionsFa = obj.optString("interactionsFa"),
             warningsFa = if (ownerConfirmedFort) "این عدد غلظت درج‌شده روی همین بسته است، نه دوز مصرف. به تعداد قطره تبدیل نکنید. احتمال دریافت هم‌زمان ویتامین D از سایر مکمل‌ها بررسی شود؛ مصرف بیش از حد ممکن است هیپرکلسمی و آسیب کلیوی ایجاد کند." else obj.optString("warningsFa"),
             redFlagsFa = optNullableString(obj, "redFlagsFa"),
-            storageFa = if (ownerConfirmedFort) "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." else obj.optString("storageFa"),
-            afterOpeningNoteFa = if (ownerConfirmedFort) "مهلت اختصاصی پس از بازکردن تأیید نشده است." else optNullableString(obj, "afterOpeningNoteFa"),
-            storageExact = obj.optBoolean("storageExact", false),
+            storageFa = if (storageHeld) storageLabelPending else if (ownerConfirmedFort) "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." else obj.optString("storageFa"),
+            afterOpeningNoteFa = if (storageHeld) storageLabelPending else if (ownerConfirmedFort) "مهلت اختصاصی پس از بازکردن تأیید نشده است." else optNullableString(obj, "afterOpeningNoteFa"),
+            storageExact = !storageHeld && obj.optBoolean("storageExact", false),
             recallNoticeFa = optNullableString(obj, "recallNoticeFa"),
             g6pdRiskFa = optNullableString(obj, "g6pdRiskFa"),
             identityConflictFa = if (ownerConfirmedFort) null else optNullableString(obj, "identityConflictFa"),
