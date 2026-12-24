@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "observedMain": "57b9ebc0002f31fc03ec61091bb73c78a1a0b88e",
+  "counts": {
+    "medicine": 1,
+    "supplements": 2,
+    "colic_ors": 3,
+    "skin": 3,
+    "nutrition": 2,
+    "respiratory": 1,
+    "dental_devices": 2
+  },
+  "records": [
+    {
+      "track": "medicine",
+      "key": "family:domperidone-ofogh-200",
+      "variant": "سوسپانسیون خوراکی دومپریدون افق ۱ mg/mL، بطری ۲۰۰ mL",
+      "sources": [
+        "https://ofoghdarou.com/_m/545649690fe2fdb3.pdf",
+        "https://pillix.ir/medicine/med-2tvv",
+        "https://ofoghdarou.com/medical/allergy/domperion/"
+      ],
+      "evidence": {
+        "generalStorageFamilyReference": "زیر ۳۰ °C، دور از نور و رطوبت، در بسته اصلی؛ منبع: بروشور حجم ۱۲۰ mL از همان سازنده، ماده، قوت و شکل.",
+        "inUse200mL": null
+      },
+      "hold": "برچسب دقیق ۲۰۰، مهلت پس از بازشدن و تأیید بالینی باز. یک ماه و پیمانه ۱۲۰ mL منتقل نشده. منبع ۲۰۰ mL: آینه ثبت ایران؛ این ردیف تأیید روی بطری ۲۰۰ نیست.",
+      "publicationApproved": false
+    },
+    {
+      "track": "supplements",
+      "key": "family:bsk-klevikids-30",
+      "variant": "کلوی‌کیدز، قطره خوراکی ۳۰ mL",
+      "sources": [
+        "https://bsk.ir/products/کلوی-کیدز/",
+        "https://bsk.ir/پرسش-و-پاسخ/"
+      ],
+      "evidence": {
+        "usualStorage": "زیر ۲۵ °C، دور از نور، رطوبت و یخ‌زدگی.",
+        "inUse": null
+      },
+      "hold": "پرسش‌وپاسخ سازنده آغازِ مهلت سه ماهه را مشخص نکرده. مقدار EPA، سن و تأیید بالینی باز.",
+      "publicationApproved": false
+    },
+    {
+      "track": "supplements",
+      "key": "family:bsk-adzofer-30",
+      "variant": "آدزوفر، قطره خوراکی ۳۰ mL",
+      "sources": [
+        "https://bsk.ir/products/قطره-آدزوفر/"
+      ],
+      "evidence": {
+        "usualStorage": "زیر ۲۵ °C، دور از نور، رطوبت و یخ‌زدگی.",
+        "inUse": null
+      },
+      "hold": "مهلت پس از بازشدن ذکر نشده. مقدار آهن/زینک بر اساس واحد خود منبع و سن پس از بازبینی مستقل.",
+      "publicationApproved": false
+    },
+    {
+      "track": "colic_ors",
+      "key": "family:bsk-colief-30",
+      "variant": "کولیف BSK، قطره خوراکی نعنا ۳۰ mL",
+      "sources": [
+        "https://bsk.ir/products/کولیف/"
+      ],
+      "evidence": {
+        "usualStorage": "زیر ۲۵ °C، دور از نور، رطوبت و یخ‌زدگی.",
+        "inUse": null
+      },
+      "hold": "با Colief لاکتاز یکی نیست. مهلت پس از بازشدن ذکر نشده و تأیید بالینی باز است.",
+      "publicationApproved": false
+    },
+    {
+      "track": "skin",
+      "key": "base:irox-nappy-cream-20",
+      "variant": "ایروکس کرم پیش‌محافظ پای کودک ۲۰٪، ۹۰ g، SKU 0504011",
+      "sources": [
+        "https://iroxcare.com/product/کرم-پیش-محافظ-پای-کودک/",
+        "https://iranavandfar.com/en/product/irox-baby-pre-nappy-cream/"
+      ],
+      "evidence": {
+        "usualStorage": "دمای اتاق، دور از دسترس کودکان.",
+        "inUse": null
+      },
+      "hold": "دمای عددی، مدت پس از بازشدن و سن دقیق اعلام نشده.",
+      "publicationApproved": false
+    },
+    {
+      "track": "skin",
+      "key": "pack:irox-baby-moisturizer-50",
+      "variant": "کرم مرطوب‌کننده بچه ایروکس ۵۰ g، SKU 0504008",
+      "sources": [
+        "https://iroxcare.com/product/کرم-مرطوب-کننده-ی-بچه/",
+        "https://iranavandfar.com/en/product/baby-moisturizing-cream/"
+      ],
+      "evidence": {
+        "usualStorage": "دمای اتاق، دور از نور خورشید و دور از دسترس کودکان؛ از نمایه صفحه رسمی.",
+        "inUse": null
+      },
+      "hold": "دمای عددی، مدت پس از بازشدن و سن مشخص نیست. کرم با لوسیون یکی نیست.",
+      "publicationApproved": false
+    },
+    {
+      "track": "skin",
+      "key": "base:irox-sweet-sleep-hair-body",
+      "variant": "شامپو سر و بدن سوییت‌اسلیپ ایروکس ۲۰۰ g، SKU 0501005",
+      "sources": [
+        "https://iroxcare.com/product/شامپو-سر-و-بدن-بچه-سوییت-اسلیپ-ایروکس/"
+      ],
+      "evidence": {
+        "usualStorage": "دمای اتاق، دور از دسترس کودکان.",
+        "inUse": null
+      },
+      "hold": "دمای عددی و مدت پس از بازشدن ذکر نشده. با شامپو بدن کرمی 0501006 یکی نیست.",
+      "publicationApproved": false
+    },
+    {
+      "track": "nutrition",
+      "key": "family:trulac-wheat-milk",
+      "variant": "ترولاک گندم با شیر، قوطی ۴۰۰ g",
+      "sources": [
+        "https://niksanpharma.com/ترولاک/",
+        "https://niksanpharma.com/wp-content/uploads/2022/10/truelac2.png"
+      ],
+      "evidence": {
+        "manufacturerWebsitePreparation": "صفحه سری ترولاک ۵۰ گرم پودر در ۲۰۰ mL آب را آورده؛ مرجع وب برای بازبینی، نه دستور نهایی و نه پیمانه استاندارد."
+      },
+      "hold": "برچسب پشت قوطی، دمای آب، نگهداری پس از بازشدن و ماندهٔ غذا باز است. به ساشه Truvital برنج منتقل نشود.",
+      "publicationApproved": false
+    },
+    {
+      "track": "nutrition",
+      "key": "family:cerelac-rice-milk",
+      "variant": "سرلاک برنج و شیر؛ راهنمای کل خانواده محصول",
+      "sources": [
+        "https://www.nestle.ir/fa/از-این-اشتباهات-در-تهیه-سرلاک-کودک-خود-بپرهیزید"
+      ],
+      "evidence": {
+        "familyPreparationHandling": "نستله ایران مصرف بلافاصله پس از آماده‌سازی طبق بسته و نگه نداشتن غذای آماده برای وعده بعد را ذکر می‌کند."
+      },
+      "hold": "این راهنمای عمومیِ سازنده است؛ مقدار آب، میزان پودر و مهلت بازبودن قوطی این محصول هنوز تأیید نشده.",
+      "publicationApproved": false
+    },
+    {
+      "track": "respiratory",
+      "key": "family:ivoramy-kids-ahura",
+      "variant": "ایورامی کیدز اهورا، شربت ۶۰ mL",
+      "sources": [
+        "https://darunex.com/wp-content/uploads/2024/11/IMG_3500.jpg",
+        "https://asamdaroo.com/product/ahura-darou-ivora-kids-cough-syrup-60-ml/",
+        "https://ahuradarou.com/product/22/"
+      ],
+      "evidence": {
+        "inUse": "۳ ماه پس از بازشدن، طبق پنل دقیق قبلاً راستی‌آزمایی‌شده.",
+        "sourceTier": "exact_market_carton_with_historical_manufacturer_support"
+      },
+      "hold": "جدول مشترک سایت قبلاً ۶ ماه نوشته و اکنون قابل بازخوانی نیست؛ دما، سن، دوز و شاخص ترکیب باز. به اندازه ۱۲۰ mL تعمیم داده نشود.",
+      "publicationApproved": false
+    },
+    {
+      "track": "colic_ors",
+      "key": "family:farabiotic-ramnoflor-sachet-10",
+      "variant": "رامنوفلور، بسته ۱۰ ساشه",
+      "sources": [
+        "https://farabiotic.com/fa_ir/ساشه-رامنوفلور/"
+      ],
+      "evidence": {
+        "usualStorage": "یخچال ۲ تا ۸ °C، دور از نور مستقیم و رطوبت.",
+        "handling": "طبق صفحه سازنده مخلوط آماده بلافاصله مصرف می‌شود؛ حد ذکر شده براتاب‌آوریِ مخلوط است نه مهلت نگهداری بسته."
+      },
+      "hold": "با قطره رامنوفلور یکی نیست. پنل جاری و تأیید بالینی باز.",
+      "publicationApproved": false
+    },
+    {
+      "track": "colic_ors",
+      "key": "family:farabiotic-sabular-sachet-10",
+      "variant": "سابولار، بسته ۱۰ ساشه",
+      "sources": [
+        "https://farabiotic.com/fa_ir/ساشه-سابولار/",
+        "https://farabiotic.com/wp-content/uploads/2022/08/Sabular-Sachet-Leaflet-1400-12.pdf"
+      ],
+      "evidence": {
+        "officialSourceConflict": "هر دو منبع رسمی بسته ۱۰ ساشه‌اند: وب یخچال ۲–۸ °C و امکان یک هفته زیر ۲۵ °C؛ PDF نگهداری معمول زیر ۲۵ °C. نگهداری نهایی نامشخص."
+      },
+      "hold": "برچسب نسخه جاری یا تأیید سازنده برای حل تعارض لازم؛ بدون انتشار.",
+      "publicationApproved": false
+    },
+    {
+      "track": "dental_devices",
+      "key": "pack:rejoy-reborn-toothbrush-202",
+      "variant": "مسواک ریجوی ReBorn +۲، مدل ۲۰۲ در فهرست بازار",
+      "sources": [
+        "https://rejoy.com/Fa/Categories/Detail/40",
+        "https://rejoy.com/Upload/Redesign/pink-reborn.png"
+      ],
+      "evidence": {
+        "manufacturerDeviceDesign": "برس بسیار نرم، سر کوچک و بخش رنگی برای راهنمای مقدار خمیردندان؛ هویت خانواده محصول تأیید شده."
+      },
+      "hold": "کد چاپی ۲۰۲ در عکس سازنده خوانا نیست؛ روش تمیزکردن، تعویض و هشدار بسته باز.",
+      "publicationApproved": false
+    },
+    {
+      "track": "dental_devices",
+      "key": "pack:dr-browns-options-plus-narrow-120",
+      "variant": "شیشه شیر Dr. Brown’s Options+ دهانه باریک ۱۲۰ mL",
+      "sources": [
+        "https://drbrownsbaby.com/collections/baby-bottles/products/dr-browns-natural-flow-anti-colic-options-baby-bottle-4oz-120ml"
+      ],
+      "evidence": {
+        "foreignManufacturerComparator": "نسخه آمریکایی SB41005: سرشیشه Level 1، شست‌وشو فقط طبقه بالای ماشین؛ امکان استفاده از استریل‌کننده مناسب، نه تأیید دستور بسته وارداتی ایران."
+      },
+      "hold": "شناسه بسته وارداتی ایران، مواد و دستور همان جعبه هنوز تأیید نشده.",
+      "publicationApproved": false
+    }
+  ],
+  "readyForPublication": []
+}
