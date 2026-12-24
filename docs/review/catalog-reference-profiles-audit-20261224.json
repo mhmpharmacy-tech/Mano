@@ -6,8 +6,10 @@
     "docs/review/catalog-brochure-enrichment-20261224.json",
     "docs/review/catalog-brochure-enrichment-20261224-b.json",
     "docs/review/catalog-brochure-enrichment-20261224-c.json",
-    "docs/review/catalog-brochure-enrichment-20261224-d.json"
+    "docs/review/catalog-brochure-enrichment-20261224-d.json",
+    "docs/review/catalog-brochure-enrichment-20261224-e.json"
   ],
+  "pharmacistReviewQueueFile": "docs/review/pharmacist-review-queue-20261224.json",
   "sourcePriorityOrder": [
     "brochure",
     "darukade",
@@ -25,8 +27,9 @@
     "withBatch20261223": 60,
     "withLabelFacts": 58,
     "brochureEnriched20261224": 650,
-    "highCompleteness": 699,
-    "mediumCompleteness": 8,
+    "highCompleteness": 705,
+    "mediumCompleteness": 2,
+    "mediumCompletenessNonConflict": 0,
     "basicReference": 4,
     "withManufacturerOrHolder": 700,
     "missingBothMakerAndHolderActive": 11,
@@ -37,11 +40,14 @@
     "activeWithGenericOrActive": 707,
     "activeWithActiveOrComposition": 707,
     "activeMissingActiveOrComposition": 4,
+    "activeWithReportedPack": 700,
+    "activeWithReportedStrength": 321,
     "withRecallNotice": 2,
     "withG6pdRisk": 7,
     "withIdentityConflict": 24,
     "activeIdentityConflicts": 22,
     "packSizeConflictsReviewed20261224": 3,
+    "conflictHoldsReReviewedTotal20261224": 9,
     "withValidSources": 732
   },
   "safetyAssertions": {

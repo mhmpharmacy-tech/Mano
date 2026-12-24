@@ -54,17 +54,33 @@ class CatalogReferenceProfilesTest {
         assertEquals(93, enrichmentB4.getInt("filledDosageFormCount"))
         assertEquals(65, enrichmentB4.getInt("syncedGenericOrActiveFromCompositionCount"))
         assertEquals(20, enrichmentB4.getInt("upgradedToHighCount"))
+        val enrichmentB5 = JSONObject(readText("docs/review/catalog-brochure-enrichment-20261224-e.json"))
+        assertEquals(15, enrichmentB5.getInt("filledReportedPackCount"))
+        assertEquals(13, enrichmentB5.getInt("filledReportedStrengthCount"))
+        assertEquals(1, enrichmentB5.getInt("filledManufacturerCount"))
+        assertEquals(6, enrichmentB5.getInt("conflictHoldsReReviewedCount"))
+        assertEquals(6, enrichmentB5.getInt("upgradedToHighCount"))
+        val reviewQueue = JSONObject(readText("docs/review/pharmacist-review-queue-20261224.json"))
+        val queueSummary = reviewQueue.getJSONObject("summaryCounts")
+        assertEquals(22, queueSummary.getInt("activeConflictsCount"))
+        assertEquals(390, queueSummary.getInt("missingNumericStrengthActiveCount"))
+        assertEquals(11, queueSummary.getInt("missingReportedPackActiveCount"))
+        assertEquals(233, queueSummary.getInt("needsFactoryVsHolderDistinctionActiveCount"))
         assertEquals(650, counts.getInt("brochureEnriched20261224"))
         assertEquals(703, counts.getInt("withExactStorage"))
-        assertEquals(699, counts.getInt("highCompleteness"))
-        assertEquals(8, counts.getInt("mediumCompleteness"))
+        assertEquals(705, counts.getInt("highCompleteness"))
+        assertEquals(2, counts.getInt("mediumCompleteness"))
+        assertEquals(0, counts.getInt("mediumCompletenessNonConflict"))
         assertEquals(4, counts.getInt("basicReference"))
         assertEquals(0, counts.getInt("activeMissingExactStorageNonConflict"))
         assertEquals(701, counts.getInt("activeWithDosageForm"))
         assertEquals(0, counts.getInt("activeMissingDosageFormNonConflict"))
         assertEquals(707, counts.getInt("activeWithGenericOrActive"))
+        assertEquals(700, counts.getInt("activeWithReportedPack"))
+        assertEquals(321, counts.getInt("activeWithReportedStrength"))
         assertEquals(22, counts.getInt("activeIdentityConflicts"))
         assertEquals(3, counts.getInt("packSizeConflictsReviewed20261224"))
+        assertEquals(9, counts.getInt("conflictHoldsReReviewedTotal20261224"))
         assertEquals(707, counts.getInt("activeWithActiveOrComposition"))
 
         assertEquals(548, uprKeys.size)
@@ -187,6 +203,25 @@ class CatalogReferenceProfilesTest {
         assertEquals(
             "بیسکوئیت کودک",
             profiles["family:cerelac-nutribiscuit"]?.dosageFormFa
+        )
+        // Verify Batch 5 final pack, maker, strength, and conflict re-review notes
+        assertEquals("200 میلی‌لیتر", profiles["family:matilda-atopic-cleanser"]?.reportedPackFa)
+        assertEquals("50 میلی‌لیتر", profiles["family:matilda-kids-roll-spf50plus"]?.reportedPackFa)
+        assertEquals("70 گرم", profiles["pack:frice-kids-gel"]?.reportedPackFa)
+        assertEquals("لابراتوار دکتر اخوی", profiles["pack:frice-kids-gel"]?.manufacturerFa)
+        assertEquals("400 گرم", profiles["family:nan-expertpro-lf"]?.reportedPackFa)
+        assertEquals("400 گرم", profiles["family:nan-comfort"]?.reportedPackFa)
+        assertEquals("400 گرم", profiles["family:cerelac-wheat-date-pieces"]?.reportedPackFa)
+        assertTrue(profiles["pack:children-advalgin-abidi-120"]?.reportedStrengthFa?.contains("100 میلی‌گرم") == true)
+        assertTrue(profiles["pack:hydroxyzine-alborz-120"]?.reportedStrengthFa?.contains("10 میلی‌گرم") == true)
+        assertTrue(profiles["pack:kidizol-ddp-90"]?.reportedStrengthFa?.contains("2 میلی‌گرم") == true)
+        assertTrue(profiles["pack:colda-maris-plus-20"]?.reportedStrengthFa?.contains("0.4 میلی‌گرم") == true)
+        assertTrue(profiles["base:eurhovital-kinder-multivitamin"]?.identityConflictFa?.contains("حکیمان طب کار") == true)
+        assertTrue(profiles["base:vitabiotics-osteocare"]?.identityConflictFa?.contains("مداوا") == true)
+        assertTrue(profiles["base:osteo-quinone-syrup"]?.identityConflictFa?.contains("آرین سلامت سینا") == true)
+        assertEquals(
+            0,
+            profiles.values.count { it.catalogScope == "active" && it.completenessTier != "high" && it.identityConflictFa == null }
         )
         assertEquals(
             22,

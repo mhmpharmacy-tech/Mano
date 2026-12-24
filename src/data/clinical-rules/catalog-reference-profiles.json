@@ -346,7 +346,7 @@
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
-      "identityConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+      "identityConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): برند یوروویتال تحت لیسانس Euro OTC Pharma آلمان و تولید/پروانه شرکت حکیمان طب کار در ایران گزارش شده است؛ به دلیل حفظ تعارض اولیه، برچسب فیزیکی بطری ملاک است.",
       "missingFields": [
         "form",
         "strength",
@@ -365,7 +365,8 @@
         "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
         "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
         "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
-        "https://reference.medscape.com/drug/multivitamins-pediatric-999457"
+        "https://reference.medscape.com/drug/multivitamins-pediatric-999457",
+        "https://www.darukade.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -374,7 +375,8 @@
       "irc": null,
       "gtin": null,
       "stock": "unknown",
-      "activeSyncedFromComposition20261224d": true
+      "activeSyncedFromComposition20261224d": true,
+      "conflictReReviewed20261224e": true
     },
     {
       "key": "base:eurhovital-baby-juice",
@@ -914,7 +916,7 @@
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
-      "identityConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+      "identityConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): قطره فروکیدز یوروویتال تحت لیسانس Euro OTC Pharma آلمان و تولید شرکت حکیمان طب کار در ایران گزارش شده است؛ برچسب فیزیکی بسته و غلظت آهن المنتال پیش از مصرف بررسی شود.",
       "missingFields": [
         "form",
         "strength",
@@ -933,7 +935,8 @@
         "https://darunet.com/product/eurho-vital-ferrokids-drops/",
         "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
         "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.17",
-        "https://reference.medscape.com/drug/feosol-ferrous-sulfate-342160"
+        "https://reference.medscape.com/drug/feosol-ferrous-sulfate-342160",
+        "https://www.darooyab.ir"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -942,7 +945,8 @@
       "irc": null,
       "gtin": null,
       "stock": "unknown",
-      "activeSyncedFromComposition20261224d": true
+      "activeSyncedFromComposition20261224d": true,
+      "conflictReReviewed20261224e": true
     },
     {
       "key": "base:kimiakala-lipiferr-forte",
@@ -3349,7 +3353,7 @@
       "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
-      "identityConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+      "identityConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۲۰۰ میلی‌لیتری تحت لیسانس Euro OTC Pharma آلمان و دارنده پروانه شرکت حکیمان طب کار در ایران گزارش شده است؛ به دلیل حفظ تعارض اولیه، قفل بالینی باز نمی‌شود.",
       "missingFields": [
         "form",
         "strength",
@@ -3366,7 +3370,8 @@
         "https://darunex.com/wp-content/uploads/2024/12/ترکیبات-شربت-امگا-3-پلاس-زینک-کیدز-یوروویتال.webp",
         "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
         "https://hakimanteb.com/products/%D8%A8%D9%87%D8%A8%D9%88%D8%AF-%D8%B9%D9%85%D9%84%DA%A9%D8%B1%D8%AF-%D8%B4%D9%86%D8%A7%D8%AE%D8%AA%DB%8C/",
-        "https://pubmed.ncbi.nlm.nih.gov/38742535/"
+        "https://pubmed.ncbi.nlm.nih.gov/38742535/",
+        "https://www.darukade.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -3375,7 +3380,8 @@
       "irc": null,
       "gtin": null,
       "stock": "unknown",
-      "activeSyncedFromComposition20261224d": true
+      "activeSyncedFromComposition20261224d": true,
+      "conflictReReviewed20261224e": true
     },
     {
       "key": "base:sanostol-omega3",
@@ -3414,7 +3420,7 @@
       "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
-      "identityConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+      "identityConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۱۵۵ میلی‌لیتری پرتقالی سانستول امگا ۳ به نام روژین فارمد در داروکده ثبت شده است؛ به دلیل حفظ تعارض اولیه، برچسب فیزیکی بسته بررسی شود.",
       "missingFields": [
         "form",
         "strength",
@@ -3432,7 +3438,8 @@
         "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%B1%D9%88%DA%98%DB%8C%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%AF/",
         "https://daroohome.com/p/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-155-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
         "https://digionlinepharmacy.com/product/sanostol-omega-3/",
-        "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/"
+        "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/",
+        "https://www.darukade.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -3441,7 +3448,8 @@
       "irc": null,
       "gtin": null,
       "stock": "unknown",
-      "activeSyncedFromComposition20261224d": true
+      "activeSyncedFromComposition20261224d": true,
+      "conflictReReviewed20261224e": true
     },
     {
       "key": "base:pediabest-omega3",
@@ -3620,7 +3628,7 @@
       "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
-      "identityConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+      "identityConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۲۰۰ میلی‌لیتری تحت لیسانس Vitabiotics انگلستان (ویتا آریا / داروسازی مداوا) در داروکده گزارش شده است؛ قفل تعارض بالینی تا تأیید جعبه فیزیکی فعال می‌ماند.",
       "missingFields": [
         "form",
         "strength",
@@ -3638,7 +3646,8 @@
         "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/",
         "https://www.davacenter.com/product/vitane-calcicare-syrup-200ml/",
         "https://hivaj.com/product/holistica-osteo-quinone-syrup-300-ml/",
-        "https://shafacenter.com/product/osteokinon-syrup/"
+        "https://shafacenter.com/product/osteokinon-syrup/",
+        "https://www.darukade.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -3647,7 +3656,8 @@
       "irc": null,
       "gtin": null,
       "stock": "unknown",
-      "activeSyncedFromComposition20261224d": true
+      "activeSyncedFromComposition20261224d": true,
+      "conflictReReviewed20261224e": true
     },
     {
       "key": "base:eurhovital-osteo-juice",
@@ -3895,7 +3905,7 @@
       "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
-      "identityConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+      "identityConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۳۰۰ میلی‌لیتری ساخت ایران توسط شرکت آرین سلامت سینا در داروکده ثبت شده است؛ قفل تعارض تا تطبیق برچسب فیزیکی باقی می‌ماند.",
       "missingFields": [
         "form",
         "strength",
@@ -3913,7 +3923,8 @@
         "https://www.vitabiotics.com/products/osteocare-liquid",
         "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/",
         "https://www.davacenter.com/product/vitane-calcicare-syrup-200ml/",
-        "https://hivaj.com/product/holistica-osteo-quinone-syrup-300-ml/"
+        "https://hivaj.com/product/holistica-osteo-quinone-syrup-300-ml/",
+        "https://www.darukade.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -3922,7 +3933,8 @@
       "irc": null,
       "gtin": null,
       "stock": "unknown",
-      "activeSyncedFromComposition20261224d": true
+      "activeSyncedFromComposition20261224d": true,
+      "conflictReReviewed20261224e": true
     },
     {
       "key": "base:healthaid-argitall",
@@ -6418,7 +6430,7 @@
       "classNameFa": "شیر خشک معمولی نوزاد و کودک",
       "dosageFormFa": "پودر شیر خشک",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
+      "reportedPackFa": "400 گرم",
       "packOrigin": null,
       "manufacturerFa": "داروسازی بهداشت کار",
       "authorizationHolderFa": "فاسکا بلژیک (Fasska) / تولید قراردادی داخل",
@@ -6445,7 +6457,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%B3%D9%88%DB%8C-biomil-soy-milk-powder/",
@@ -6467,7 +6479,8 @@
       "brochureEnriched20261224": true,
       "storageRule20261224c": "formula_food_storage",
       "compositionTypeFilled20261224c": true,
-      "dosageFormFilled20261224d": true
+      "dosageFormFilled20261224d": true,
+      "packFilled20261224e": true
     },
     {
       "key": "base:supramil-1",
@@ -7078,7 +7091,7 @@
       "genericOrActiveFa": "عصاره ریشه پلارگونیوم + عسل",
       "classNameFa": "فرآورده گیاهی سرفه؛ همراه عسل",
       "dosageFormFa": "شربت خوراکی",
-      "reportedStrengthFa": null,
+      "reportedStrengthFa": "227.5 میلی‌گرم عصاره پلارگونیوم در 100 میلی‌لیتر (حدود 11.4 میلی‌گرم در 5 میلی‌لیتر)",
       "reportedPackFa": "120 میلی‌لیتر",
       "packOrigin": "catalog_reported",
       "manufacturerFa": "پارس گیتا دارو",
@@ -7105,7 +7118,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 95,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://sabads.com/product/pars-gita-darou-pelargin-kids-syrup-120-ml/",
@@ -7125,7 +7138,8 @@
       "stock": "unknown",
       "storageRule20261224c": "liquid_supplement_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "strengthFilled20261224e": true
     },
     {
       "key": "family:pediabest-cough",
@@ -8036,7 +8050,7 @@
       "genericOrActiveFa": "عصاره برگ عشقه + بیوفلاونوئیدهای مرکبات + ویتامین‌های D3، E، C، B12 + سلنیوم + منگنز",
       "classNameFa": "فرآورده‌های سرفه و سرماخوردگی کودکان (گیاهی و ترکیبی: آویشن، پیچک، پلارگونیوم و شربت‌های سرفه)",
       "dosageFormFa": "شربت",
-      "reportedStrengthFa": null,
+      "reportedStrengthFa": "15 میلی‌گرم عصاره برگ پیچک در 5 میلی‌لیتر (همراه ویتامین‌ها)",
       "reportedPackFa": "200 میلی‌لیتر",
       "packOrigin": "catalog_reported",
       "manufacturerFa": "داروسازی امین",
@@ -8069,7 +8083,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 90,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
@@ -8081,7 +8095,8 @@
         "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba",
         "https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx",
         "https://www.darukade.com",
-        "https://mosbatesabz.com"
+        "https://mosbatesabz.com",
+        "https://sepehrdarou.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -8092,7 +8107,8 @@
       "stock": "unknown",
       "storageRule20261224c": "liquid_supplement_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "strengthFilled20261224e": true
     },
     {
       "key": "family:cerelac-wheat-fruit-milk",
@@ -13395,7 +13411,7 @@
       "classNameFa": "کرم و محافظ ناحیه پوشک",
       "dosageFormFa": "کرم",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
+      "reportedPackFa": "40 میلی‌لیتر",
       "packOrigin": null,
       "manufacturerFa": "آراشیمی پارس",
       "authorizationHolderFa": "آراشیمی پارس",
@@ -13420,7 +13436,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://sabads.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D9%BE%D8%B1%D9%88%D8%AF%D8%B1%D9%85%D8%A7-%D9%85%D8%AF%D9%84-%D8%B3%DB%8C%DA%A9%D8%A7%D9%88%D8%B3/",
@@ -13439,7 +13455,8 @@
       "storageRule20261224c": "hygiene_skincare_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "packFilled20261224e": true
     },
     {
       "key": "family:seagull-babyfirst-nappy",
@@ -13771,7 +13788,7 @@
       "classNameFa": "شوینده و شامپو کودک",
       "dosageFormFa": "کرم",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
+      "reportedPackFa": "200 میلی‌لیتر",
       "packOrigin": null,
       "manufacturerFa": null,
       "authorizationHolderFa": "آریا زیبا سلامت",
@@ -13797,8 +13814,8 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://sabads.com/product/%D9%BE%D8%A7%DA%A9-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%A9%D8%B1%D9%85%DB%8C-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7-%D9%85%D8%AF%D9%84-%D8%A2%D8%AA%D9%88%D9%BE%DB%8C%DA%A9/",
         "https://shirazbaby.ir/shop/baby-bath-accessories/shampoo-lotion-cream/atopic-cream-cleanser/",
@@ -13816,7 +13833,8 @@
       "storageRule20261224c": "hygiene_skincare_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "packFilled20261224e": true
     },
     {
       "key": "family:matilda-gentle-shampoo",
@@ -14025,7 +14043,7 @@
       "classNameFa": "ضدآفتاب کودک",
       "dosageFormFa": "لوسیون",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
+      "reportedPackFa": "50 میلی‌لیتر",
       "packOrigin": null,
       "manufacturerFa": null,
       "authorizationHolderFa": "آریا زیبا سلامت",
@@ -14051,8 +14069,8 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://sabads.com/product/d984d988d8b3db8cd988d986-d8b1d988d984db8c-d8b6d8af-d8a2d981d8aad8a7d8a8-daa9d988d8afdaa9-d985d8a7d8aadb8cd984d8afd8a7-d8a8d8a7-spf50/",
         "https://asamdaroo.com/product/matilda-baby-sun-lotion-spf50-50-ml/",
@@ -14070,7 +14088,8 @@
       "storageRule20261224c": "hygiene_skincare_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "packFilled20261224e": true
     },
     {
       "key": "family:hydroderm-kids-spf30",
@@ -14723,7 +14742,7 @@
       "classNameFa": "غذای کمکی کودک",
       "dosageFormFa": "پوره غذایی کودک",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
+      "reportedPackFa": "135 گرم",
       "packOrigin": null,
       "manufacturerFa": "صنایع غذایی سولیکو (ماجان کاله)",
       "authorizationHolderFa": "صنایع غذایی سولیکو (ماجان کاله)",
@@ -14749,14 +14768,15 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://www.highshop.ir/index.aspx?act=view&catid=&fid=7730&subcatid=&tabid=1",
         "https://asamdaroo.com/product/kale-majan-multigrain-with-date-puree-135-g/",
         "https://majan-food.com",
         "https://www.darukade.com",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://mosbatesabz.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -14769,7 +14789,8 @@
       "brochureEnriched20261224": true,
       "storageRule20261224c": "formula_food_storage",
       "compositionTypeFilled20261224c": true,
-      "dosageFormFilled20261224d": true
+      "dosageFormFilled20261224d": true,
+      "packFilled20261224e": true
     },
     {
       "key": "family:zadiron-30",
@@ -14925,7 +14946,7 @@
       "classNameFa": "شوینده و شامپو کودک",
       "dosageFormFa": "صابون",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
+      "reportedPackFa": "120 گرم",
       "packOrigin": null,
       "manufacturerFa": "گروه بهداشتی فیروز",
       "authorizationHolderFa": "گروه بهداشتی فیروز",
@@ -14950,7 +14971,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://firooz.com/product/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d8%a8%da%86%d9%87-%d8%ad%d8%a7%d9%88%db%8c-%d8%b9%d8%b5%d8%a7%d8%b1%d9%87-%d8%a2%d9%84%d9%88%d8%a6%d9%87-%d9%88%d8%b1%d8%a7/",
@@ -14969,7 +14990,8 @@
       "storageRule20261224c": "hygiene_skincare_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "packFilled20261224e": true
     },
     {
       "key": "family:firooz-shampoo-tropical",
@@ -14988,7 +15010,7 @@
       "classNameFa": "شوینده و شامپو کودک",
       "dosageFormFa": "شامپو",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
+      "reportedPackFa": "300 میلی‌لیتر",
       "packOrigin": null,
       "manufacturerFa": "گروه بهداشتی فیروز",
       "authorizationHolderFa": "گروه بهداشتی فیروز",
@@ -15013,7 +15035,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://firooz.com/product/%d8%b4%d8%a7%d9%85%d9%be%d9%88-%d9%88%db%8c%d8%aa%d8%a7%d9%85%db%8c%d9%86%d9%87-%da%a9%d9%88%d8%af%da%a9-%d8%a8%d8%a7-%d8%b1%d8%a7%db%8c%d8%ad%d9%87-%d9%85%db%8c%d9%88%d9%87%d9%87%d8%a7%db%8c-2/",
@@ -15033,7 +15055,8 @@
       "storageRule20261224c": "hygiene_skincare_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "packFilled20261224e": true
     },
     {
       "key": "family:firooz-soap-blueberry",
@@ -31409,7 +31432,7 @@
       "classNameFa": "بهداشت دهان و دندان کودک",
       "dosageFormFa": "ژل دندان",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
+      "reportedPackFa": "80 گرم",
       "packOrigin": null,
       "manufacturerFa": "ایران آوندفر",
       "authorizationHolderFa": "ایران آوندفر",
@@ -31434,13 +31457,14 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://iroxcare.com/product/%DA%98%D9%84-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3-%D8%AA%D9%88%D8%AA-%D9%81%D8%B1%D9%86%DA%AF%DB%8C/",
         "https://iroxcare.com/product/ژل-دندان-بچه-ایروکس-توت-فرنگی/",
         "https://iranavandfar.com/product/ژل-دندان-بچه-ایروکس-توت-فرنگی/",
-        "https://www.darukade.com"
+        "https://www.darukade.com",
+        "https://mosbatesabz.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -31452,7 +31476,8 @@
       "storageRule20261224c": "oral_care_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "packFilled20261224e": true
     },
     {
       "key": "family:irox-kids-dental-banana",
@@ -31471,7 +31496,7 @@
       "classNameFa": "بهداشت دهان و دندان کودک",
       "dosageFormFa": "ژل دندان",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
+      "reportedPackFa": "80 گرم",
       "packOrigin": null,
       "manufacturerFa": "ایران آوندفر",
       "authorizationHolderFa": "ایران آوندفر",
@@ -31496,13 +31521,14 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://iroxcare.com/product-category/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D9%85%D8%A7%D8%AF%D8%B1-%D9%88-%DA%A9%D9%88%D8%AF%DA%A9/?orderby=price",
         "https://mer30daru.com/product/3027/irox-kids-tooth-gel/",
         "https://darumika.com/product/ژل-دندان-بچه-kids-tooth-gel/",
-        "https://www.darukade.com"
+        "https://www.darukade.com",
+        "https://mosbatesabz.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -31514,7 +31540,8 @@
       "storageRule20261224c": "oral_care_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "packFilled20261224e": true
     },
     {
       "key": "family:cerelac-wheat-date-pieces",
@@ -31533,7 +31560,7 @@
       "classNameFa": "غذای کمکی کودک",
       "dosageFormFa": "غذای غله‌ای کودک",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
+      "reportedPackFa": "400 گرم",
       "packOrigin": null,
       "manufacturerFa": null,
       "authorizationHolderFa": "نستله (Nestlé)",
@@ -31559,15 +31586,17 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://www.nestle.ir/fa/brands/cerelac-8months",
         "https://digionlinepharmacy.com/product/cerelac-wheat-and-date-pieces-with-milk/",
         "https://www.davacenter.com/product/سرلاک-گندم-و-تکه-های-خرما-با-شیر-از-پایا/",
         "https://www.davacenter.com/product-category/childcare/baby-foods/cerelac/",
         "https://www.darooyab.ir",
-        "https://www.darukade.com"
+        "https://www.darukade.com",
+        "https://www.nestle.ir",
+        "https://www.digikala.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -31579,7 +31608,8 @@
       "storageRule20261224c": "formula_food_storage",
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "packFilled20261224e": true
     },
     {
       "key": "family:lactulose-kimazi-120",
@@ -32573,7 +32603,7 @@
       "classNameFa": "شیر خشک تخصصی",
       "dosageFormFa": "پودر",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
+      "reportedPackFa": "400 گرم",
       "packOrigin": null,
       "manufacturerFa": null,
       "authorizationHolderFa": "نستله (Nestlé)",
@@ -32598,13 +32628,15 @@
         "manufacturer",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://www.nestle.ir/fa/brands/nan-comfort",
         "https://onlinelibrary.wiley.com/doi/full/10.1002/jpn3.12240",
         "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://www.nestle.ir",
+        "https://www.digikala.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -32613,7 +32645,8 @@
       "irc": null,
       "gtin": null,
       "stock": "unknown",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "packFilled20261224e": true
     },
     {
       "key": "family:nan-expertpro-lf",
@@ -32632,7 +32665,7 @@
       "classNameFa": "شیر خشک تخصصی",
       "dosageFormFa": "پودر",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
+      "reportedPackFa": "400 گرم",
       "packOrigin": null,
       "manufacturerFa": null,
       "authorizationHolderFa": "نستله (Nestlé)",
@@ -32657,15 +32690,16 @@
         "manufacturer",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%DA%A9%D8%B3%D9%BE%D8%B1%D8%AA-%D9%BE%D8%B1%D9%88-%D8%A7%D9%84-%D8%A7%D9%81-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A7%DA%A9%D8%AA%D9%88/",
         "https://onlinelibrary.wiley.com/doi/full/10.1097/MPG.0000000000003897",
         "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/Choosing-an-Infant-Formula.aspx",
         "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
         "https://www.nestle.ir/fa/brands/nan-lf",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://www.nestle.ir"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -32674,7 +32708,8 @@
       "irc": null,
       "gtin": null,
       "stock": "unknown",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "packFilled20261224e": true
     },
     {
       "key": "family:sam-health-colostrum-lysine-30",
@@ -38808,7 +38843,7 @@
       "classNameFa": "مکمل تغذیه‌ای کودکان",
       "dosageFormFa": "قطره خوراکی",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
+      "reportedPackFa": "30 میلی‌لیتر",
       "packOrigin": null,
       "manufacturerFa": "دارو افشان شایگان",
       "authorizationHolderFa": "دارو افشان شایگان",
@@ -38835,11 +38870,12 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://mosbatesabz.com/product/shaygan-darou-afshan-pedia-a-d-plus-k-oral-drops/",
-        "https://www.darukade.com"
+        "https://www.darukade.com",
+        "https://mosbatesabz.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -38849,7 +38885,8 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "darukade",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "packFilled20261224e": true
     },
     {
       "key": "pack:osteo-healthimin-200",
@@ -39233,7 +39270,7 @@
       "classNameFa": "شوینده و شامپو کودک",
       "dosageFormFa": "شامپو",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
+      "reportedPackFa": "200 میلی‌لیتر",
       "packOrigin": null,
       "manufacturerFa": "ایران آوندفر",
       "authorizationHolderFa": "ایران آوندفر",
@@ -39259,7 +39296,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 75,
+      "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
         "https://iroxcare.com/product/%d8%b4%d8%a7%d9%85%d9%be%d9%88-%d8%a8%da%86%d9%87-%d8%a7%db%8c%d8%b1%d9%88%da%a9%d8%b3/",
@@ -39276,7 +39313,8 @@
       "sourcePriorityTier": "darooyab",
       "brochureEnriched20261224": true,
       "storageRule20261224c": "hygiene_skincare_storage",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "packFilled20261224e": true
     },
     {
       "key": "pack:irox-kids-anti-dandruff-200",
@@ -40873,9 +40911,9 @@
       "classNameFa": "بهداشت دهان و دندان کودک",
       "dosageFormFa": "خمیردندان ژلی",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
+      "reportedPackFa": "70 گرم",
       "packOrigin": null,
-      "manufacturerFa": null,
+      "manufacturerFa": "لابراتوار دکتر اخوی",
       "authorizationHolderFa": "برند فریس (نیازمند تطبیق نام شرکت روی تیوپ)",
       "manufacturerOrigin": "catalog_reported",
       "brandOriginNoteFa": "برند/عرضه‌کننده ثبت‌شده در بسته ورودی: فریس (نقش دقیق کارخانه سازنده روی بسته فیزیکی بررسی شود).",
@@ -40899,11 +40937,13 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 70,
-      "completenessTier": "medium",
+      "completenessScore": 90,
+      "completenessTier": "high",
       "sources": [
         "https://www.ramin24.com/products/87255",
-        "https://www.darukade.com"
+        "https://www.darukade.com",
+        "https://mosbatesabz.com",
+        "https://akhavilab.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -40915,7 +40955,9 @@
       "sourcePriorityTier": "darukade",
       "brochureEnriched20261224": true,
       "storageRule20261224c": "oral_care_storage",
-      "compositionTypeFilled20261224c": true
+      "compositionTypeFilled20261224c": true,
+      "packFilled20261224e": true,
+      "makerFilled20261224e": true
     },
     {
       "key": "pack:bioprosyn-liposomal-iron-30",
@@ -42017,7 +42059,7 @@
       "genericOrActiveFa": "Ursodeoxycholic acid",
       "classNameFa": "داروهای کودکان",
       "dosageFormFa": "سوسپانسیون خوراکی ۲۵۰ mg/5 mL",
-      "reportedStrengthFa": null,
+      "reportedStrengthFa": "250 میلی‌گرم در 5 میلی‌لیتر (اورسودوکسی‌کولیک اسید)",
       "reportedPackFa": "۲۵۰ میلی‌لیتر",
       "packOrigin": "catalog_reported",
       "manufacturerFa": null,
@@ -42044,11 +42086,12 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://github.com/mhmpharmacy-tech/Mano/blob/catalog/owner-shelf-mct-pediatric-20261221/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6520.png",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://rahapharm.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -42059,7 +42102,8 @@
       "stock": "unknown",
       "storageRule20261224c": "oral_liquid_medicine_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "strengthFilled20261224e": true
     },
     {
       "key": "pack:joyfast-ofogh-120",
@@ -42077,7 +42121,7 @@
       "genericOrActiveFa": "Fexofenadine hydrochloride",
       "classNameFa": "داروهای کودکان",
       "dosageFormFa": "سوسپانسیون خوراکی ۳۰ mg/5 mL",
-      "reportedStrengthFa": null,
+      "reportedStrengthFa": "30 میلی‌گرم در 5 میلی‌لیتر (فکسوفنادین)",
       "reportedPackFa": "۱۲۰ میلی‌لیتر",
       "packOrigin": "catalog_reported",
       "manufacturerFa": null,
@@ -42104,7 +42148,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://ofoghdarou.com/medical/allergy/joyfast/",
@@ -42119,7 +42163,8 @@
       "stock": "unknown",
       "storageRule20261224c": "oral_liquid_medicine_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "strengthFilled20261224e": true
     },
     {
       "key": "pack:children-advalgin-abidi-120",
@@ -42137,7 +42182,7 @@
       "genericOrActiveFa": "Ibuprofen",
       "classNameFa": "داروهای کودکان",
       "dosageFormFa": "سوسپانسیون خوراکی ۱۰۰ mg/5 mL",
-      "reportedStrengthFa": null,
+      "reportedStrengthFa": "100 میلی‌گرم در 5 میلی‌لیتر (ایبوپروفن)",
       "reportedPackFa": "۱۲۰ میلی‌لیتر",
       "packOrigin": "catalog_reported",
       "manufacturerFa": null,
@@ -42164,7 +42209,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://github.com/mhmpharmacy-tech/Mano/blob/catalog/owner-shelf-mct-pediatric-20261221/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6514.webp",
@@ -42179,7 +42224,8 @@
       "stock": "unknown",
       "storageRule20261224c": "oral_liquid_medicine_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "strengthFilled20261224e": true
     },
     {
       "key": "pack:colda-maris-pro-20",
@@ -42197,7 +42243,7 @@
       "genericOrActiveFa": "محلول بینی حاوی کاراژینان (از جلبک قرمز؛ تطبیق تیپ دقیق روی جعبه)",
       "classNameFa": "داروهای کودکان",
       "dosageFormFa": "اسپری بینی",
-      "reportedStrengthFa": null,
+      "reportedStrengthFa": "1.2 میلی‌گرم در 1 میلی‌لیتر (یوتاکاراژینان)",
       "reportedPackFa": "۲۰ میلی‌لیتر",
       "packOrigin": "catalog_reported",
       "manufacturerFa": "سیگمافارم (اتریش)",
@@ -42223,7 +42269,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 85,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://darunet.com/product/colda-maris-prophylactic/",
@@ -42238,7 +42284,8 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "mosbatesabz",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "strengthFilled20261224e": true
     },
     {
       "key": "pack:sivand-calendula-vitamin-e-baby-soap",
@@ -42874,7 +42921,7 @@
       "genericOrActiveFa": "محلول بینی حاوی کاراژینان (از جلبک قرمز؛ تطبیق تیپ دقیق روی جعبه)",
       "classNameFa": "داروهای کودکان",
       "dosageFormFa": "اسپری بینی",
-      "reportedStrengthFa": null,
+      "reportedStrengthFa": "1.2 میلی‌گرم یوتاکاراژینان + 0.4 میلی‌گرم کاپاکاراژینان در 1 میلی‌لیتر",
       "reportedPackFa": "۲۰ میلی‌لیتر",
       "packOrigin": "catalog_reported",
       "manufacturerFa": "سیگمافارم (اتریش)",
@@ -42900,7 +42947,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 85,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://coldamaris.at/",
@@ -42915,7 +42962,8 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "mosbatesabz",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "strengthFilled20261224e": true
     },
     {
       "key": "pack:flutizox-jaber-mdi-125-120",
@@ -42933,7 +42981,7 @@
       "genericOrActiveFa": "فلوتیکازون پروپیونات ۱۲۵ میکروگرم در پاف",
       "classNameFa": "داروهای کودکان",
       "dosageFormFa": "اسپری استنشاقی",
-      "reportedStrengthFa": null,
+      "reportedStrengthFa": "125 میکروگرم در هر پاف (فلوتیکازون پروپیونات)",
       "reportedPackFa": "۱۲۰ پاف",
       "packOrigin": "catalog_reported",
       "manufacturerFa": "داروسازی جابربن حیان",
@@ -42959,7 +43007,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 85,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/flutizox-jaber-mdi-125-120-scene.webp",
@@ -42974,7 +43022,8 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "brochure",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "strengthFilled20261224e": true
     },
     {
       "key": "pack:salmex-sina-mdi-25-200",
@@ -42992,7 +43041,7 @@
       "genericOrActiveFa": "سالمترول زینافوات ۲۵ میکروگرم در پاف",
       "classNameFa": "داروهای کودکان",
       "dosageFormFa": "اسپری استنشاقی",
-      "reportedStrengthFa": null,
+      "reportedStrengthFa": "25 میکروگرم در هر پاف (سالمترول)",
       "reportedPackFa": "۲۰۰ پاف",
       "packOrigin": "catalog_reported",
       "manufacturerFa": "داروسازی سینادارو",
@@ -43018,7 +43067,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 85,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp",
@@ -43033,7 +43082,8 @@
       "gtin": null,
       "stock": "unknown",
       "sourcePriorityTier": "brochure",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "strengthFilled20261224e": true
     },
     {
       "key": "pack:pepsomid-omid-50",
@@ -43051,7 +43101,7 @@
       "genericOrActiveFa": "Famotidine",
       "classNameFa": "داروهای کودکان",
       "dosageFormFa": "پودر برای تهیه سوسپانسیون خوراکی ۴۰ mg/5 mL",
-      "reportedStrengthFa": null,
+      "reportedStrengthFa": "40 میلی‌گرم در 5 میلی‌لیتر (فاموتیدین)",
       "reportedPackFa": "۵۰ میلی‌لیتر",
       "packOrigin": "catalog_reported",
       "manufacturerFa": null,
@@ -43078,7 +43128,7 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6527.webp",
@@ -43093,7 +43143,8 @@
       "stock": "unknown",
       "storageRule20261224c": "powder_for_suspension_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "strengthFilled20261224e": true
     },
     {
       "key": "pack:hydroxyzine-alborz-120",
@@ -43111,7 +43162,7 @@
       "genericOrActiveFa": "Hydroxyzine hydrochloride",
       "classNameFa": "داروهای کودکان",
       "dosageFormFa": "شربت خوراکی ۱۰ mg/5 mL",
-      "reportedStrengthFa": null,
+      "reportedStrengthFa": "10 میلی‌گرم در 5 میلی‌لیتر (هیدروکسی‌زین)",
       "reportedPackFa": "۱۲۰ میلی‌لیتر",
       "packOrigin": "catalog_reported",
       "manufacturerFa": null,
@@ -43138,11 +43189,12 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6527.webp",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://alborzdarouco.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -43153,7 +43205,8 @@
       "stock": "unknown",
       "storageRule20261224c": "oral_liquid_medicine_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "strengthFilled20261224e": true
     },
     {
       "key": "pack:kidizol-ddp-90",
@@ -43171,7 +43224,7 @@
       "genericOrActiveFa": "Omeprazole",
       "classNameFa": "داروهای کودکان",
       "dosageFormFa": "پودر و حلال برای تهیه سوسپانسیون خوراکی",
-      "reportedStrengthFa": null,
+      "reportedStrengthFa": "2 میلی‌گرم در 1 میلی‌لیتر (امپرازول؛ پس از آماده‌سازی ساشه 180 میلی‌گرمی)",
       "reportedPackFa": "۹۰ میلی‌لیتر حلال و یک ساشه",
       "packOrigin": "catalog_reported",
       "manufacturerFa": null,
@@ -43198,11 +43251,12 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6513.webp",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://ddp-group.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -43213,7 +43267,8 @@
       "stock": "unknown",
       "storageRule20261224c": "powder_for_suspension_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "strengthFilled20261224e": true
     },
     {
       "key": "pack:ardene-baby-moisturizing-75",
@@ -44799,7 +44854,7 @@
       "genericOrActiveFa": "کاراژلوز",
       "classNameFa": "داروهای کودکان",
       "dosageFormFa": "اسپری دهانی و حلقی",
-      "reportedStrengthFa": null,
+      "reportedStrengthFa": "1.2 میلی‌گرم در 1 میلی‌لیتر (یوتاکاراژینان)",
       "reportedPackFa": "۲۰ میلی‌لیتر",
       "packOrigin": "catalog_reported",
       "manufacturerFa": null,
@@ -44826,11 +44881,12 @@
         "storageExact",
         "irc"
       ],
-      "completenessScore": 80,
+      "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
         "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/colda-maris-throat-carragelose-20-front.webp",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://www.darukade.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -44841,7 +44897,8 @@
       "stock": "unknown",
       "storageRule20261224c": "mdi_inhaler_storage",
       "sourcePriorityTier": "darooyab",
-      "brochureEnriched20261224": true
+      "brochureEnriched20261224": true,
+      "strengthFilled20261224e": true
     }
   ],
   "lastEnrichedDate": "2026-12-24",
