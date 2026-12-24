@@ -2420,6 +2420,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/145eb58894f52c45c35e49205f596ff17af497d5"
       ],
       "note": "Exact PR head b5c32500 passed five hosted workflows. Main checks pending; observed manokid.com still served 4df0c490."
+    },
+    {
+      "id": "20261224-owner-shelf-pr1073-ci-13of14-1fd5d73e",
+      "type": "test",
+      "observed_main": "b5440051c142b10e05f892876af2d7b0060d168a",
+      "status": "pr_open_android_pending_not_published",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1073",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51633093571"
+      ],
+      "note": "Thymian Mina, Behestamol and Najo-Tears 5 g/10 g are four separate package records with identification-only photos. Exact PR head 1fd5d73e had 13 successful workflows; Android remained in progress. Allegrax was not duplicated; clinical evidence is review-only."
     }
   ]
 }
