@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:bebelac-premature",
+  "market": "Iran",
+  "variant": "Bebelac Premature powder; exact can size not given",
+  "field": "afterOpeningDuration",
+  "ownerReported": {
+    "durationMonths": 1,
+    "scope": "dry powder in opened can only"
+  },
+  "basis": "Owner said the named Premature presentation also has one month, in direct conversational context of the product question. Current carton, lot and temperature unverified. No transfer or release.",
+  "eligibleForPublicRelease": false
+}
