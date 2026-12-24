@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:bebelac-lf",
+  "market": "Iran",
+  "variant": "Bebelac LF lactose-free powder; exact can size not given",
+  "field": "afterOpeningDuration",
+  "ownerReported": {
+    "durationMonths": 1,
+    "scope": "dry powder in opened can only"
+  },
+  "basis": "Owner confirmed one month for dry Bebelac LF powder, not prepared formula. Exact Iranian package weight, lot, label and storage temperature are not independently verified. Do not extrapolate to other variants.",
+  "eligibleForPublicRelease": false
+}
