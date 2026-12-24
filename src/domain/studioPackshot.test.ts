@@ -13,7 +13,8 @@ test('studio packshots standardize all published, family representative, and ref
 
   for (const entry of publishedPhotos.entries) {
     const resolved = resolveStudioPackshotPath(entry.path);
-    assert.ok(resolved?.startsWith('/assets/images/studio-packshots/'), `Missing studio path for ${entry.path}`);
+    assert.ok(resolved, `Missing studio path for ${entry.path}`);
+    assert.ok(resolved.startsWith('/assets/images/studio-packshots/'));
     assert.ok(resolved.endsWith('.webp'));
     const meta = resolveStudioPackshotMeta(entry.path);
     assert.equal(meta?.width, 800);
