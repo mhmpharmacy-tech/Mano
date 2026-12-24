@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "scope": "visual_only_no_clinical_change",
+  "baseline": "eb084cd15c4a3b76036219fa9e877b87090f9c60",
+  "photo": {
+    "existingProductId": "hyg_irox_atopix",
+    "sourcePage": "https://ebneyamin.ir/Store/atopix-eucerine-ure-3/",
+    "sourceImageUrl": "https://ebneyamin.ir/wp-content/uploads/2024/07/121267328.webp",
+    "archiveEvidence": "https://github.com/mhmpharmacy-tech/Mano/blob/3a03c1be946b2fec7f4b2a5b2781760310a29420/docs/review/catalog-photo-discovery/20261206-sivand-irox-exact-packshots.json",
+    "archivedReviewSha256": "55906ed8b0252ae77078ccd5c14c7060719406250b58c37df825d1f11b1e0f11",
+    "upstreamOriginalSha256FromArchive": "2bfc7fcc3f87802bb2bfba99d38f2be69b550f4d05f7847acac5beb55b1f0330",
+    "webPath": "public/assets/images/products/irox-atopix-75g-archive.webp",
+    "webSha256": "9ffe5292cd87797e3a787bd677d6f8adbe5bc93ec98a031150c711dee5ee83a5",
+    "androidPath": "app/src/main/res/drawable/img_hyg_irox_atopix_archive.webp",
+    "androidSha256": "6d96a9a3359235915177281ce51c1e837f286d39ceaf77c81c789e1dc7a3337e",
+    "origin": "retailer photo from previously reviewed archive; deterministic crop/scale/white canvas, no generative edits",
+    "publicationBasis": "owner explicitly requested the archived photo on existing record; publisher authorization is not independently verified",
+    "labelVerified": false,
+    "clinicalApproved": false,
+    "note": "The tube front identifies Atopix, Eucerin, and 3% urea. Size is from listing/archive, not visible on this front."
+  },
+  "rows": [
+    {
+      "key": "pack:elvina-atopic-emollient-cream-100ml",
+      "photoAttached": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "market": "iran-pack"
+    },
+    {
+      "key": "pack:elvina-atopic-emollient-balm-30ml",
+      "photoAttached": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "market": "iran-pack"
+    },
+    {
+      "key": "pack:elvina-atopic-cleansing-cream-gel-200ml",
+      "photoAttached": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "market": "iran-pack"
+    },
+    {
+      "key": "pack:matilda-baby-atopic-emollient-50ml",
+      "photoAttached": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "market": "iran-pack"
+    },
+    {
+      "key": "pack:dermagor-atopicalm-visage-8h-40ml",
+      "photoAttached": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "market": "foreign"
+    },
+    {
+      "key": "pack:dermagor-atopicalm-corps-250ml",
+      "photoAttached": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "market": "iran-pack"
+    }
+  ]
+}

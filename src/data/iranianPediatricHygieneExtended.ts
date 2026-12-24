@@ -453,7 +453,7 @@ export const EXTENDED_HYGIENE_CATALOGS: Record<
         brandMakerFa: 'ایران آوندفر (ایروکس) • ایران',
         dosageFormFa: 'کرم نرم‌کننده تخصصی پوست خشک و آتوپیک',
         ageRangeFa: 'نوزادان و کودکان با خشکی شدید یا اگزما',
-        photoPath: '',
+        photoPath: '/assets/images/products/irox-atopix-75g-archive.webp',
         servingUnitFa: 'ترکیبات کلیدی در فرمولاسیون',
         ingredients: [
           { nameFa: 'اوره (Urea) و اوسرین (Eucerin)', amountPerDoseFa: 'اوره ۳٪ + پایه اوسرین', roleOrNoteFa: 'جذب و قفل طولانی رطوبت در لایه شاخی پوست‌های خشک و پوسته‌پوسته' },
