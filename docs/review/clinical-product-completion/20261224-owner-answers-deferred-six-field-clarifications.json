@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 217,
+      "field": "217-temp",
+      "selection": "زیر ۲۵ درجه",
+      "ownerReportedLabelReading": {
+        "storageBelowC": 25
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 223,
+      "field": "223-vial",
+      "selection": "مصرف فوری؛ دور ریختن باقیمانده",
+      "ownerReportedLabelReading": {
+        "openedVialUseImmediately": true,
+        "discardOpenedVialRemainder": true
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 223,
+      "field": "223-holder",
+      "selection": "نوشته نشده یا در دسترسم نیست",
+      "ownerReportedLabelReading": {
+        "localLicenseHolderStatus": "not_confirmed"
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 249,
+      "field": "249-strength",
+      "selection": "بله، ۱ میلی‌گرم در هر ۱ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "domperidoneMgPerMl": 1
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 249,
+      "field": "249-temp",
+      "selection": "زیر ۲۵ درجه",
+      "ownerReportedLabelReading": {
+        "storageBelowC": 25
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 253,
+      "field": "253-temp",
+      "selection": "زیر ۲۵ درجه",
+      "ownerReportedLabelReading": {
+        "storageBelowC": 25
+      },
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "secondaryLead": {
+    "n": 223,
+    "name": "Pars Behrouzan Jam",
+    "source": "https://pillix.ir/medicine/med-xuit",
+    "status": "registry mirror only; exact-package holder not verified"
+  },
+  "note": "No pediatric clinical signoff or public release. The Combiprasal opened-vial instruction does not apply to unopened vials after opening an outer pouch."
+}
