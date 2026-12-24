@@ -1,0 +1,62 @@
+{
+  "scope": "Identification only — no clinical promotion",
+  "rows": [
+    {
+      "key": "pack:seagull-bite-pro-repellent-100ml",
+      "observed": {
+        "nameFa": "اسپری دافع حشرات بایت‌پرو سی‌گل",
+        "form": "اسپری موضعی دافع حشرات",
+        "pack": "۱۰۰ میلی‌لیتر"
+      },
+      "sourceUrl": "https://seagullskincare.com/wp-content/uploads/2025/04/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%20%D8%B3%DB%8C%20%DA%AF%D9%84.pdf#page=34",
+      "originalSha256": "2b489afd592d49fc19f4f43542273e69459af0ddacf9ef72f2f9474889c235ef",
+      "displaySha256": "5fe09e8767b3a66db6e2ff42bd67dab3f4ba52f36dd8ae96c9ff69b3b2d98b16",
+      "exactPackFactsOnly": true,
+      "clinicalApproved": false
+    },
+    {
+      "key": "pack:seagull-after-bite-30ml",
+      "observed": {
+        "nameFa": "لوسیون پس از گزش بایت‌پرو سی‌گل",
+        "form": "لوسیون موضعی پس از گزش",
+        "pack": "۳۰ میلی‌لیتر"
+      },
+      "sourceUrl": "https://ebneyamin.ir/Store/seagull-after-bite-lotion/",
+      "originalSha256": "6b0950435f10f3608c9251b7a15b8b5af4ca8d099ceefbed54b6b2b7da2bfa4c",
+      "displaySha256": "401371ec6ee59e79d0a1dabb894246dfabf910f7192cec6e597c64cb0bb5f195",
+      "exactPackFactsOnly": true,
+      "clinicalApproved": false
+    },
+    {
+      "key": "pack:smarty-max-appetite-150ml",
+      "observed": {
+        "nameFa": "شربت اپتایت اسمارتی‌مکس",
+        "form": "شربت خوراکی، طعم میوه‌ای",
+        "pack": "۱۵۰ میلی‌لیتر"
+      },
+      "sourceUrl": "https://smartymax.com/product/appetite-syrup/",
+      "originalSha256": "5b05e4d1959311b3edcc26f430ed782ee14410b97efd3e4f0d451bec9b662c72",
+      "displaySha256": "b59b391f65e38397dcc677322a5d938f59966735bf6b81c855323d7847071043",
+      "exactPackFactsOnly": true,
+      "clinicalApproved": false
+    }
+  ],
+  "held": [
+    {
+      "name": "Celeard Before Bite",
+      "reason": "Volume on photographed front is not readable; no exact match or age data promoted."
+    },
+    {
+      "name": "Sandrous Vitamin D3",
+      "reason": "Strength and pack size not visible on the photographed panel; don't infer concentration."
+    },
+    {
+      "name": "EurhoVital Kinder Multivitaminsaft",
+      "reason": "Existing identity; do not copy vitamin K front printing into ingredients or override current verified distinction without lot-specific back panel."
+    },
+    {
+      "name": "Vitargin and Dayonix Kidssi Appetite",
+      "reason": "Existing distinct catalog identities; not duplicated."
+    }
+  ]
+}

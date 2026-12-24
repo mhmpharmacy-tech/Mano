@@ -8,7 +8,7 @@ import provenance from '../../docs/review/catalog-photo-discovery/20261221-pedia
 
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 test('shelf identities are searchable identification-only records', () => {
-  assert.equal(atlasShelfPackageEntries.length, 64);
+  assert.equal(atlasShelfPackageEntries.length, 67);
   for (const row of atlasShelfPackageEntries) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
@@ -182,6 +182,24 @@ test('Phitokid carton photos match shampoo, rinse-off cleanser and nappy cream s
     assert.ok(row?.photo);
     assert.equal(row.group, group);
     assert.equal(row.pack, pack);
+    assert.equal(row.ingredients, null);
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+  }
+});
+
+test('Bite Pro formats and Smarty Max Appetite remain exact package-only entries', () => {
+  for (const [slug, group, pack, form] of [
+    ['seagull-bite-pro-repellent-100ml', 'skin_care', '۱۰۰ میلی‌لیتر', /اسپری/],
+    ['seagull-after-bite-30ml', 'skin_care', '۳۰ میلی‌لیتر', /لوسیون/],
+    ['smarty-max-appetite-150ml', 'appetite_growth', '۱۵۰ میلی‌لیتر', /شربت/],
+  ] as const) {
+    const key = 'pack:' + slug;
+    const row = atlasShelfPackageEntries.find(item => item.key === key);
+    assert.ok(row?.photo);
+    assert.equal(row.group, group);
+    assert.equal(row.pack, pack);
+    assert.match(row.form, form);
     assert.equal(row.ingredients, null);
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
     assert.equal(atlasProductPhotoState(key).kind, 'available');
