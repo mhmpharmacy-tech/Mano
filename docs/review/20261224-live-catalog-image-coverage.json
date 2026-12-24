@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "purpose": "audit_only",
+  "main": "c8b073afe712182b1415aa789b572b1790e60a02",
+  "observedLive": "42a3a38bd88f9ee151a9c08435176e6b82cb4725",
+  "liveMarker": {
+    "normalizedDisplayAssets": 392,
+    "registrySha256": "e17fed79ce089f5faf3789f49bc2f4547ea228dea44946a6b81daeeb8c87dfda"
+  },
+  "repositoryAssetCheck": {
+    "gitTreeTruncated": false,
+    "normalizedRegistryAssetsFound": 392,
+    "missing": 0
+  },
+  "inventory": {
+    "workflow": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51601020620",
+    "activeKeys": 527,
+    "activeImageGroups": 381,
+    "groupsWithPublishedRegistryCoverageIncludingAliases": 325,
+    "groupsWithGalleryImageOrReference": 378,
+    "residualGroups": [
+      {
+        "key": "family:alfamino-400-recall-review",
+        "disposition": "recall identification only; don't promote"
+      },
+      {
+        "key": "family:alltone-folimax-30",
+        "disposition": "general reference only; exact current 30 mL pack review remains",
+        "candidateSource": "https://darunex.com/product/folimax-alton-folic-acid-drops/"
+      },
+      {
+        "key": "family:vitabiotics-feroglobin-plus-liquid-200",
+        "disposition": "general reference only; exact current Plus 200 mL pack review remains",
+        "candidateSource": "https://genesabz.com/product/956/vitabiotics-ferroglobin-plus"
+      }
+    ]
+  },
+  "runtimeBrowser": {
+    "nutritionDecodedFigures": 81,
+    "nutritionBrokenFiguresObserved": 0,
+    "detailDecoded": [
+      "family:ciplex-sina-5 (representative different volume)",
+      "family:pulmicort-cobel-neb-025 (foreign reference)",
+      "family:catosin-plus-sina-mdi-25-125 (representative low-res source)",
+      "pack:babyland-kids-toothbrush-379 (dedicated)"
+    ],
+    "publicAtlasVisualRecordCount": 402,
+    "note": "Page figure counts, visual records, display files, canonical image groups and exact current-package verification have different denominators."
+  },
+  "skinRepo": {
+    "active": 109,
+    "photographicReference": 58,
+    "packageReference": 44,
+    "reconstructed": 7,
+    "mainBlobAndMagicVerified": 109,
+    "liveAllVerified": false
+  },
+  "changesToPublishedArtwork": 0
+}
