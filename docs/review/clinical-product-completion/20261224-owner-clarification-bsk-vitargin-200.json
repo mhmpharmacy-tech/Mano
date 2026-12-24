@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:bsk-vitargin-200",
+  "market": "Iran",
+  "variant": "BSK Vitargin syrup 200 mL",
+  "field": "zincSaltConcentration",
+  "ownerReportedCartonReading": {
+    "literalIngredient": "zinc gluconate",
+    "saltMg": 5,
+    "basisMl": 5,
+    "elementalZincMg": null
+  },
+  "basis": "Owner confirmed physical package wording and amount, consistent with manufacturer table. Salt mass is not treated as elemental mass. No dosing or release approval.",
+  "eligibleForPublicRelease": false
+}
