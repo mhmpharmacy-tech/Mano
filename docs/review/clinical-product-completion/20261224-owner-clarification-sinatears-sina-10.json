@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:sinatears-sina-10",
+  "market": "Iran",
+  "variant": "Sina Darou Sina Tears artificial tears 10 mL",
+  "field": "afterOpeningDuration",
+  "ownerReported": {
+    "durationWeeks": 3,
+    "equivalentDays": 21
+  },
+  "basis": "Owner answered three weeks in conversational context of the Sina Tears question; not copied from another eye drop. Exact label revision, temperature and any concentration discrepancy remain separate.",
+  "eligibleForPublicRelease": false
+}
