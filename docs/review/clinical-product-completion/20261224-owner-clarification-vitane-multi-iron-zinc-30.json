@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:vitane-multi-iron-zinc-30",
+  "market": "Iran",
+  "variant": "Vitane Multi-Iron-Zinc drops 30 mL, not IroVit",
+  "field": "afterOpeningStorage",
+  "ownerReportedPackagingReading": {
+    "durationMonths": 1,
+    "refrigerate": true
+  },
+  "basis": "Owner confirmed named package after-opening storage. Exact carton revision and numeric fridge range not independently verified; no other Vitamin/iron SKU inherits this.",
+  "eligibleForPublicRelease": false
+}
