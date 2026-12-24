@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "records": [
+    {
+      "n": 253,
+      "key": "family:domperidone-sinapishgam-120",
+      "ownerReportedLabelReading": {
+        "volumeMl": 120,
+        "storageTemperatureStated": true,
+        "afterOpeningDurationStated": false
+      },
+      "openFields": [
+        "exactStorageTemperature",
+        "clinicalEligibility"
+      ],
+      "eligibleForPublicRelease": false
+    }
+  ]
+}
