@@ -2323,6 +2323,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/18f75eb5366c01f4a707a8ee9da6779130f81f1a"
       ],
       "note": "Iranian Cerelac rice with milk package photo found, but instructions are unreadable. Retail unit inconsistency cannot establish the exact directions. Held pending clear same-pack label."
+    },
+    {
+      "id": "catalog-fteco-spacer-compatibility-hold-20261224",
+      "type": "blocker",
+      "observed_main": "114f81901712c5c08e8bba31855654129e4b62ad",
+      "catalog_id": "pack:fteco-pediatric-spacer",
+      "status": "review_only_no_release",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/50db07c3100151515f20f268e721ca9d38e6d5b8"
+      ],
+      "note": "Retail package photo checked; universal inhaler compatibility claim excluded. Manufacturer model-specific instructions, compatibility, mask fit and cleaning remain unverified."
     }
   ]
 }
