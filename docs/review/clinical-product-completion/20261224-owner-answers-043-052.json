@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "packet": "owner-questions-001-300",
+  "records": [
+    {
+      "n": 43,
+      "key": "pack:ardene-healing-soothing-50",
+      "selection": "فقط اسم ترکیب داره",
+      "ownerReportedLabelReading": {
+        "numericalAmountStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 44,
+      "key": "pack:misswake-labubu-mouthwash-blue",
+      "selection": "فقط عنوان کودک داره",
+      "ownerReportedLabelReading": {
+        "childLabel": true,
+        "numericMinimumAge": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 45,
+      "key": "pack:artiman-sega-nose-syrup-200",
+      "selection": "زیر ۳۰ درجه",
+      "ownerReportedLabelReading": {
+        "generalStorageBelowCelsius": 30
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 46,
+      "key": "family:bronchotidi-toliddaru",
+      "selection": "فقط دمای نگهداری نوشته",
+      "ownerReportedLabelReading": {
+        "afterOpeningDurationStated": false,
+        "generalStorageNumeric": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 47,
+      "key": "family:amoxicillin-loghman-125",
+      "selection": "آب تا خط بطری",
+      "ownerReportedLabelReading": {
+        "waterToBottleMark": true,
+        "addedWaterMl": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 48,
+      "key": "family:eurhovital-argi-plus-200",
+      "selection": "هر ۵ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "basisMl": 5
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 49,
+      "key": "base:supramil-2",
+      "selection": "یک پیمانه در ۳۰ میلی‌لیتر",
+      "ownerReportedLabelReading": {
+        "scoops": 1,
+        "waterMl": 30
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 50,
+      "key": "pack:babyland-vitamin-e-200",
+      "selection": "فقط اسم ویتامین رو نوشته",
+      "ownerReportedLabelReading": {
+        "vitaminEListed": true,
+        "numericalAmountStated": false
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 51,
+      "key": "pack:misswake-labubu-mouthwash-pink",
+      "selection": "فقط عنوان کودک داره",
+      "ownerReportedLabelReading": {
+        "childLabel": true,
+        "numericMinimumAge": null
+      },
+      "eligibleForPublicRelease": false
+    },
+    {
+      "n": 52,
+      "key": "pack:barij-baby-colic-120",
+      "selection": "زیر ۳۰ درجه",
+      "ownerReportedLabelReading": {
+        "generalStorageBelowCelsius": 30
+      },
+      "eligibleForPublicRelease": false
+    }
+  ],
+  "note": "Readback of selections only; generic child label is not age eligibility; 45 lot-specific recall is separate and not changed. Formula ratio only exact named can. No runtime or public changes."
+}
