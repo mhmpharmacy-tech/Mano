@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:farabi-amoxicillin-250-100",
+  "market": "Iran",
+  "variant": "Farabi amoxicillin powder for oral suspension 250 mg/5 mL, final 100 mL",
+  "field": "preparation",
+  "ownerReported": {
+    "waterToBottleMark": true,
+    "addedWaterMl": null
+  },
+  "basis": "Owner confirmed fill to mark for exact presentation. Final volume is not amount of water; no water preparation, number of steps or dosage inferred.",
+  "eligibleForPublicRelease": false
+}
