@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "family:cerelac-wheat-date-pieces",
+  "market": "Iran",
+  "variant": "Wheat and Date Pieces with Milk",
+  "field": "preparationRatio",
+  "ownerReportedCartonReading": {
+    "powderGrams": 50,
+    "waterMilliliters": 150
+  },
+  "basis": "Owner confirmed reading on carton; photograph, pack revision, storage and opening period not independently verified. Conflicting secondary 130 mL not used for this reported carton.",
+  "eligibleForPublicRelease": false
+}
