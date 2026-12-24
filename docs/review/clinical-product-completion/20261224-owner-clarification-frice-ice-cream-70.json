@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "key": "pack:frice-kids-gel",
+  "market": "Iran",
+  "variant": "Frice Ice Cream dental gel 70 g; not bubble-gum or liquid 100 g",
+  "field": "fluorideConcentration",
+  "ownerReportedTubeReading": {
+    "ppm": 100
+  },
+  "basis": "Owner confirmed the printed ppm specifically for the ice-cream tube. No independent readable rear-label photo or chemical basis verified; other variant's 1000 ppm is not transferred. Do not infer pediatric recommendation.",
+  "eligibleForPublicRelease": false
+}
