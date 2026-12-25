@@ -2,10 +2,10 @@ import { ChevronDown } from 'lucide-react';
 import { type ReactNode } from 'react';
 
 const tones = {
-  identity: 'border-teal-200 bg-teal-50 text-teal-950 dark:border-teal-800 dark:bg-teal-950 dark:text-teal-100',
-  composition: 'border-indigo-200 bg-indigo-50 text-indigo-950 dark:border-indigo-800 dark:bg-indigo-950 dark:text-indigo-100',
-  guidance: 'border-sky-200 bg-sky-50 text-sky-950 dark:border-sky-800 dark:bg-sky-950 dark:text-sky-100',
-  source: 'border-slate-300 bg-slate-50 text-slate-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100',
+  identity: 'border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-ink)]',
+  composition: 'border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum-ink)]',
+  guidance: 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]',
+  source: 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-ink)]',
 } as const;
 
 export function AtlasDisclosure({title,tone,children}:{title:string;tone:keyof typeof tones;children:ReactNode}) {

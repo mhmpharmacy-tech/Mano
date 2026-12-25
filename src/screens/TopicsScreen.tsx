@@ -9,6 +9,20 @@ import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { resolveClinicalAge } from '../domain/clinicalAge.ts';
 import { ageBandFromExactMonths } from '../domain/homePriority.ts';
 
+// Parent-facing navigation labels; source article metadata stays unchanged.
+const TOPIC_BY_SLUG: Record<string, string> = {
+  'fever-in-children': 'تب و درد',
+  'when-to-see-doctor': 'علائم خطر و مراجعه',
+  'prolonged-cough': 'سرفه و تنفس',
+  'constipation-in-children': 'گوارش',
+  'diaper-rash-care': 'پوست و پوشک',
+  'safe-liquid-medicine': 'ایمنی دارو',
+  'formula-selection-guide': 'رشد و تغذیه',
+  'growth-and-development': 'رشد و تغذیه',
+  'safe-sleep-and-routine': 'خواب و روتین',
+};
+const parentTopic = (article: typeof ALL_ARTICLES[number]) => TOPIC_BY_SLUG[article.slug] ?? article.categoryFa;
+
 export const TopicsScreen: React.FC = () => {
   const { navigate, childProfile, vaccineBirthDateEpochMs, bookmarkedSlugs } = useMano();
   const [query, setQuery] = useState('');
@@ -22,17 +36,17 @@ export const TopicsScreen: React.FC = () => {
   const childAgeBand = childAgeMonths !== null ? ageBandFromExactMonths(childAgeMonths) : null;
 
   const categories = useMemo(
-    () => ['همه', ...Array.from(new Set(ALL_ARTICLES.map((a) => a.categoryFa)))],
+    () => ['همه', ...Array.from(new Set(ALL_ARTICLES.map(parentTopic)))],
     [],
   );
 
   const visible = useMemo(() => {
     return ALL_ARTICLES.filter((a) => {
-      const catOk = selectedCategory === 'همه' || a.categoryFa === selectedCategory;
+      const catOk = selectedCategory === 'همه' || parentTopic(a) === selectedCategory;
       const ageOk = !matchChildAge || (childAgeBand !== null && a.ageBands.includes(childAgeBand));
       const queryOk =
         !query.trim() ||
-        scoreMatch(query, [a.titleFa, a.subtitleFa, a.categoryFa, ...a.keyTakeawaysFa]) > 0;
+        scoreMatch(query, [a.titleFa, a.subtitleFa, a.categoryFa, parentTopic(a), ...a.keyTakeawaysFa]) > 0;
       return catOk && ageOk && queryOk && (!savedOnly || bookmarkedSlugs.includes(a.slug));
     });
   }, [query, selectedCategory, matchChildAge, childAgeBand, savedOnly, bookmarkedSlugs]);
@@ -49,37 +63,15 @@ export const TopicsScreen: React.FC = () => {
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      {!query && selectedCategory === 'همه' && !matchChildAge && !savedOnly && spotlight && (
-        <MagazineLead slug={spotlight.slug} title={spotlight.titleFa} category={spotlight.categoryFa}
-          onOpen={() => navigate({ name: 'topic-detail', slug: spotlight.slug })} />
-      )}
-      {!query && selectedCategory === 'همه' && !matchChildAge && !savedOnly && spotlight?.keyTakeawaysFa[1] && (
-        <aside className="flex items-start gap-3 rounded-[18px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-4 text-[var(--mano-ink)]">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-surface)] text-[var(--mano-gold)]">
-            <BookOpen size={20} aria-hidden="true" />
-          </span>
-          <div className="space-y-2">
-            <h2 className="text-sm font-extrabold">دانستنی کوتاه والدین</h2>
-            <p className="text-sm leading-7">{spotlight.keyTakeawaysFa[1]}</p>
-            <button type="button" onClick={() => navigate({ name: 'topic-detail', slug: spotlight.slug })}
-              className="min-h-[44px] text-xs font-bold text-[var(--mano-primary)] underline">
-              ادامه مطلب و منابع
-            </button>
-          </div>
-        </aside>
-      )}
-      <div className="mano-sheet-section space-y-2"><MagazineGuide /></div>
-      <div className="mano-sheet-section"><a className="text-sm font-bold underline" href="/magazine/">فهرست وب مجله والدین</a></div>
-
       <div className="mano-sheet-section mano-sheet-band-warm flex flex-wrap items-center justify-between gap-3">
-        <div role="group" aria-label="دسته‌بندی مطالب" className="flex w-full gap-2 overflow-x-auto px-1 py-2">
+        <div role="group" aria-label="دسته‌بندی مطالب" className="flex w-full flex-wrap gap-2 px-1 py-2" data-testid="topics-category-filters">
           {categories.map((cat) => (
             <button
               key={cat}
               type="button"
               aria-pressed={selectedCategory === cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-sm font-bold transition-colors ${
+              className={`min-h-[44px] max-w-full rounded-full border px-4 py-2 text-sm font-bold transition-colors ${
                 selectedCategory === cat
                   ? 'border-[var(--mano-gold)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)] hover:border-[var(--mano-primary-border)]'
@@ -132,6 +124,28 @@ export const TopicsScreen: React.FC = () => {
         </div>
       </div>
 
+      {!query && selectedCategory === 'همه' && !matchChildAge && !savedOnly && spotlight && (
+        <MagazineLead slug={spotlight.slug} title={spotlight.titleFa} category={parentTopic(spotlight)}
+          onOpen={() => navigate({ name: 'topic-detail', slug: spotlight.slug })} />
+      )}
+      {!query && selectedCategory === 'همه' && !matchChildAge && !savedOnly && spotlight?.keyTakeawaysFa[1] && (
+        <aside className="flex items-start gap-3 rounded-[18px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-4 text-[var(--mano-ink)]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-surface)] text-[var(--mano-gold)]">
+            <BookOpen size={20} aria-hidden="true" />
+          </span>
+          <div className="space-y-2">
+            <h2 className="text-sm font-extrabold">دانستنی کوتاه والدین</h2>
+            <p className="text-sm leading-7">{spotlight.keyTakeawaysFa[1]}</p>
+            <button type="button" onClick={() => navigate({ name: 'topic-detail', slug: spotlight.slug })}
+              className="min-h-[44px] text-xs font-bold text-[var(--mano-primary)] underline">
+              ادامه مطلب و منابع
+            </button>
+          </div>
+        </aside>
+      )}
+      <div className="mano-sheet-section space-y-2"><MagazineGuide /></div>
+      <div className="mano-sheet-section"><a className="text-sm font-bold underline" href="/magazine/">فهرست وب مجله والدین</a></div>
+
       <p role="status" className="mano-sheet-section text-xs text-[var(--mano-muted)]">{toPersianDigits(visible.length)} مقاله یافت شد.{visible.length === 0 ? (matchChildAge && childAgeBand === null ? ' ابتدا سن کودک را در پرونده ثبت کنید.' : ' عبارت جست‌وجو یا دسته را تغییر دهید.') : ''}</p>
       {visible.length === 0 && (
         <div className="space-y-3 p-4">
@@ -155,7 +169,7 @@ export const TopicsScreen: React.FC = () => {
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--mano-gold-soft)] text-[var(--mano-gold)]">
                   <BookOpen className="h-4 w-4 shrink-0" />
                 </span>
-                <span className="font-semibold">{article.categoryFa}</span>
+                <span className="font-semibold">{parentTopic(article)}</span>
                 <span>·</span>
                 <Clock className="h-4 w-4 shrink-0" />
                 <span className="tabular-nums">{toPersianDigits(article.readingTimeMin)} دقیقه مطالعه</span>

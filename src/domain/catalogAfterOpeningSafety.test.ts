@@ -4,7 +4,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfileSections.tsx';
 import { readFileSync } from 'node:fs';
-import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa } from './catalogReferenceProfiles.ts';
+import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
 test('Atlas quarantines exactly 246 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
@@ -41,4 +41,78 @@ test('Atlas neutralizes only the 28 exact Batch F formula preparation timing tem
   const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey: 'base:aptamil-1' }));
   assert.match(html, /روش آماده‌سازی این بسته هنوز تأیید نشده است/);
   assert.doesNotMatch(html, /آب جوشیده ولرم|پس از یک ساعت/);
+});
+
+
+test('Iranian Sanostol Iron shows one carton composition fact without a generic strength or dose', () => {
+  const key = 'base:sanostol-plus-iron';
+  const r = getCatalogReferenceProfile(key);
+  assert.ok(r);
+  assert.equal(r.reportedStrengthFa, null);
+  assert.match(r.reportedStrengthDisplayFa ?? '', /۱۰ میلی‌گرم در هر ۵ میلی‌لیتر.*۱۵۵ میلی‌لیتری.*نه دوز مصرف/);
+  assert.deepEqual(r.nutrientFacts.map(({ingredientFa,amountText,servingUnit,status}) =>
+    [ingredientFa,amountText,servingUnit,status]), [['آهن','10 mg','5 mL','verified_reference']]);
+  assert.match(r.doseReferenceFa, /بدون دوز محاسبه‌پذیر/);
+  assert.equal(r.storageExact, false);
+  assert.match(r.sources[0], /Multi-Sanostol-With-Iron-Syrup/);
+  const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey: key }));
+  assert.match(html, /۱۰ میلی‌گرم در هر ۵ میلی‌لیتر/);
+  assert.doesNotMatch(html, /ظاهراً ۵ mg/);
+  for (const sibling of ['base:multi-sanostol', 'base:sanostol-plus-zinc']) {
+    assert.doesNotMatch(getCatalogReferenceProfile(sibling)?.reportedStrengthDisplayFa ?? '', /آهن: ۱۰ میلی‌گرم/);
+  }
+});
+
+test('owner-confirmed Kid3 Forte package projects only the mL label strength', () => {
+  const r = getCatalogReferenceProfile('family:bsk-kid3-fort-15');
+  assert.ok(r);
+  assert.equal(r.reportedStrengthFa, '12,000 IU/mL');
+  assert.equal(r.nutrientFacts.length, 1);
+  assert.match(r.identityConflictFa ?? '', /۱۲٬۰۰۰.*۱٬۲۰۰/);
+  assert.match(r.identityConflictFa ?? '', /تعداد قطره استفاده نکنید/);
+  assert.equal(r.nutrientFacts[0].status, 'needs_label_check');
+  assert.equal(r.nutrientFacts[0].servingUnit, '1 mL');
+  assert.match(r.warningsFa, /نه دوز مصرف/);
+  assert.doesNotMatch(JSON.stringify(r), /400 IU\/drop|1200 IU\/mL/);
+});
+
+test('conflicting storage never borrows another market or formulation instructions', () => {
+  for (const key of ["base:vitabiotics-osteocare","family:vitabiotics-feroglobin-plus-liquid-200","family:arta-baby-synbiotic-30","base:eurhovital-ferrokids"]) {
+    const profile = getCatalogReferenceProfile(key);
+    assert.ok(profile, key);
+    assert.equal(profile.storageExact, false, key);
+    assert.match(profile.storageFa, /بروشور همین بسته تأیید نشده/);
+    assert.doesNotMatch(profile.storageFa, /یخچال|۲۵|۳ ماه|۸ هفته/);
+  }
+  assert.equal(getCatalogReferenceProfile('family:acetaminophen-daroupakhsh-rectal-325')?.storageExact, true);
+});
+
+test('held vitamin facts stay unverified without removing unaffected facts', () => {
+  const calci = getCatalogReferenceProfile('family:eurhovital-calcikid-200');
+  const baby = getCatalogReferenceProfile('base:eurhovital-baby-juice');
+  assert.ok(calci && baby);
+  assert.equal(calci.reportedStrengthFa, null);
+  assert.match(calci.genericOrActiveFa ?? '', /D3/);
+  assert.doesNotMatch(calci.genericOrActiveFa ?? '', /D2/);
+  assert.ok(calci.nutrientFacts.some(row => row.ingredientFa === 'کلسیم' && row.status === 'verified_reference'));
+  assert.ok(calci.nutrientFacts.some(row => row.ingredientFa === 'ویتامین K2' && row.status === 'verified_reference'));
+  const vitaminD = calci.nutrientFacts.find(row => row.ingredientFa.startsWith('ویتامین D'));
+  assert.ok(vitaminD);
+  assert.equal(vitaminD.status, 'needs_label_check');
+  assert.equal(vitaminD.servingUnit, null);
+  assert.doesNotMatch(baby.compositionItems.join(' '), /۱۳ ویتامین/);
+  assert.ok(baby.nutrientFacts.some(row => row.ingredientFa === 'ویتامین A' && row.status === 'verified_reference'));
+});
+
+test('reviewed package storage is scoped and does not become an exact general-storage flag', () => {
+  const fort = getCatalogReferenceProfile('family:bsk-kid3-fort-15');
+  const ferro = getCatalogReferenceProfile('base:eurhovital-ferrokids');
+  assert.match(fort?.afterOpeningNoteFa ?? '', /یک ماه پس از بازکردن/);
+  assert.match(ferro?.afterOpeningNoteFa ?? '', /یک ماه پس از بازکردن/);
+  assert.equal(ferro?.storageExact, false);
+  assert.doesNotMatch(ferro?.afterOpeningNoteFa ?? '', /یخچال|۳ ماه/);
+  for (const key of ['family:nan-comfort', 'base:nan-ha-1', 'family:nan-ha-2', 'family:pre-nan-400']) {
+    assert.match(getCatalogReferenceProfile(key)?.afterOpeningNoteFa ?? '', /سه هفته.*مهلت برای شیر آماده نیست/, key);
+  }
+  assert.match(getCatalogReferenceProfile('family:hydroderm-diaper-75')?.reportedPackFa ?? '', /۷۵ گرم/);
 });

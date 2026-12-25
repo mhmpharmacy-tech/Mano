@@ -22,15 +22,27 @@ test('approved identity-only rows are unique, traceable and available in exactly
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length + marketIdentities.items.length);
   const originalKeys = ledger.entries.flatMap(x => x.catalogKey ? [x.catalogKey] : []);
   assert.equal(new Set(originalKeys).size, originalKeys.length);
-  assert.equal(new Set([...originalKeys, ...ownerRows.keys()]).size + 3, intake.items.length);
-  assert.deepEqual(new Set(originalKeys), new Set(intake.items.filter(row => !['pack:iramox-kosar-125','pack:iramox-bd-kosar-200','pack:iramox-bd-kosar-400'].includes(row.key)).map(row => row.key)));
+  const manufacturerTextOnlyKey = 'pack:irox-milk-tooth-gel-vanilla-80g-0508003';
+  const rowsWithoutPhotoReceipt = new Set([
+    'pack:iramox-kosar-125',
+    'pack:iramox-bd-kosar-200',
+    'pack:iramox-bd-kosar-400',
+    manufacturerTextOnlyKey,
+  ]);
+  assert.equal(new Set([...originalKeys, ...ownerRows.keys()]).size + rowsWithoutPhotoReceipt.size, intake.items.length);
+  assert.deepEqual(new Set(originalKeys), new Set(intake.items.filter(row => !rowsWithoutPhotoReceipt.has(row.key)).map(row => row.key)));
   for (const row of intake.items) {
     assert.ok(isAtlasOwnerPackageEntry(row));
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
     assert.equal(findActiveAtlasProduct(row.key)?.reportedIdentity?.strength, null);
     assert.ok(searchPublicAtlasProducts(row.nameEn, row.group).some(p => p.key === row.key), row.key);
     assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key), row.key);
-    if (row.key === 'pack:iramox-kosar-125' || row.key.startsWith('pack:iramox-bd-kosar-')) continue;
+    if (row.key === manufacturerTextOnlyKey) {
+      assert.equal(row.evidenceType, 'manufacturer');
+      assert.equal(new URL(row.sourceUrl).hostname, 'iranavandfar.com');
+      assert.equal(row.photo, null);
+    }
+    if (rowsWithoutPhotoReceipt.has(row.key)) continue;
     const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
     assert.equal(receipt.evidenceUrl, row.sourceUrl);
     const review = ownerRows.get(row.key);
@@ -506,7 +518,7 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(intake.items.length, 165);
+  assert.equal(intake.items.length, 166);
   assert.equal(intake.items.filter(item => item.photo).length, 162);
   for (const entry of intake.items) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
@@ -1016,4 +1028,15 @@ test('Colda Maris throat crop remains identification-only and separate from nasa
   assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
   assert.equal(findActiveAtlasProduct(key)?.reportedIdentity?.strength, null);
   assert.notEqual(atlasProductPhotoState('pack:colda-maris-pro-20').kind, 'different-strength');
+});
+
+test('Irox Vanilla 0508003 is a distinct manufacturer reference without a substitute photo', () => {
+  const key = 'pack:irox-milk-tooth-gel-vanilla-80g-0508003';
+  const entry = atlasOwnerPackageEntries.find(row => row.key === key)!;
+  assert.equal(entry.evidenceType, 'manufacturer');
+  assert.equal(entry.group, 'oral_care');
+  assert.equal(entry.pack, '۸۰ گرم');
+  assert.equal(entry.photo, null);
+  assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  assert.equal(atlasProductPhotoState(key).kind, 'missing');
 });

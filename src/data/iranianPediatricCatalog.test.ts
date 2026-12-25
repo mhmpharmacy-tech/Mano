@@ -177,3 +177,53 @@ test('V8 hygiene identities remain separate and only the reviewed Atopix archive
  }
  for(const id of ["hyg_firooz_plain_oil_200","hyg_babyland_bottle_cleanser_500","hyg_babyland_toy_cleanser_500"])assert.equal(variants.find(v=>v.id===id)!.ingredients.length,0);
 });
+
+test('Irox 20% Pre-Nappy comparator uses the Iranian manufacturer net weight, not volume', () => {
+  const candidates = Object.values(IRANIAN_GUIDE_CATALOGS).flatMap(category => category.variants);
+  const matches = candidates.filter(v => v.id === 'hyg_irox_pre_nappy_20');
+  assert.equal(matches.length, 1);
+  const variant = matches[0];
+  assert.match(variant.nameFa, /۹۰ گرم/);
+  assert.match(variant.dosageFormFa, /۹۰ گرم/);
+  assert.match(variant.searchAliases ?? '', /90g/);
+  assert.doesNotMatch(JSON.stringify(variant), /۹۰ میلی|90\s*ml|۹۰\s*mL/u);
+  assert.match(variant.ingredients[0]?.amountPerDoseFa ?? '', /۲۰٪/);
+  assert.match(variant.ageRangeFa, /بالای یک سال.*همین بسته/);
+  assert.ok(candidates.some(v => v.id === 'hyg_irox_diaper'));
+});
+
+
+test('Babyland 378 separates the product age range from first-tooth brushing guidance', () => {
+  const all = Object.values(IRANIAN_GUIDE_CATALOGS).flatMap((entry) => entry.variants);
+  const baby = all.find((row) => row.id === 'hyg_babyland_brush_0_2');
+  assert.ok(baby);
+  assert.equal(baby.ageRangeFa, '۰ تا ۲ سال (ردهٔ مسواک)');
+  assert.match(baby.howToUseFa ?? '', /با رویش اولین دندان شیری، نه در یک سن ثابت/);
+  assert.equal(all.find((row) => row.id === 'hyg_babyland_brush_2_5')?.ageRangeFa, '۳ تا ۵ سال');
+});
+
+
+test('nasal saline guide does not equate a named pack with general spray or drop advice', () => {
+  const guide = IRANIAN_GUIDE_CATALOGS.hyg_nose_eye_ear;
+  assert.equal(IRANIAN_COMPARE_CATEGORIES.find(row => row.id === 'cmp_saline')?.labelFa, 'سالین بینی');
+  assert.deepEqual(guide.variants.map(row => row.id), ['hyg_saline_drops', 'hyg_saline_spray']);
+  for (const row of guide.variants) {
+    assert.equal(row.ageRangeFa, 'به دستور همان فرآورده بستگی دارد');
+    assert.match(row.howToUseFa ?? '', /دستور مصرف همان بسته/);
+    assert.equal(row.ingredients[0]?.amountPerDoseFa, 'طبق برچسب محصول');
+  }
+  assert.doesNotMatch(JSON.stringify(guide), /رینوسالتین|نوزالین|سپتومار|سینادارو|فاقد مواد نگهدارنده|۰٫۹٪|از بدو تولد|۳۰ روز|۱ پاف/);
+});
+
+
+test('skin comparators do not imply a verified age or free-from composition', () => {
+  const all = Object.values(IRANIAN_GUIDE_CATALOGS).flatMap(row => row.variants);
+  const hydro = all.find(row => row.id === 'hyg_hydroderm_diaper');
+  const matilda = all.find(row => row.id === 'hyg_matilda_atopic_cleansing');
+  assert.ok(hydro && matilda);
+  assert.equal(hydro.ageRangeFa, 'حداقل سن روی بستهٔ فعلی تأیید نشده است');
+  assert.doesNotMatch(JSON.stringify(hydro), /فاقد لانولین|Bioecolia|بدو تولد/);
+  assert.equal(matilda.ageRangeFa, 'حداقل سن روی بستهٔ فعلی تأیید نشده است');
+  assert.match(matilda.dosageFormFa, /آبکشی‌شدنی/);
+  assert.doesNotMatch(JSON.stringify(matilda), /۲ تا ۳ بار در هفته|ظرف ۳ دقیقه/);
+});

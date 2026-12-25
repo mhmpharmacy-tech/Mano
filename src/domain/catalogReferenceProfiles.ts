@@ -1,5 +1,19 @@
 import rawProfiles from '../data/clinical-rules/catalog-reference-profiles.json';
 
+import reviewedDisplay from '../data/catalog-review/20261225-reviewed-profile-display.json';
+
+type ReviewedDisplay = Partial<Pick<CatalogReferenceProfile, 'indicationSummaryFa' | 'administrationFa' | 'warningsFa' | 'doseReferenceFa' |
+  'name' | 'reportedPackFa' | 'reportedPackDisplayFa' | 'excipientNoteFa' |
+  'ageGroupFa' | 'storageFa' | 'afterOpeningNoteFa'>> & { source?: string; vitaminD3TypeOnly?: true };
+const reviewedFor = reviewedDisplay as Record<string, ReviewedDisplay | undefined>;
+
+const PUBLIC_PROFILE_STRENGTH_HOLDS = new Set(['base:sanostol-plus-iron']);
+const STORAGE_LABEL_HOLDS = new Set(["base:vitabiotics-osteocare","family:vitabiotics-feroglobin-plus-liquid-200","family:arta-baby-synbiotic-30","base:eurhovital-ferrokids"]);
+const STORAGE_LABEL_PENDING_FA = 'شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.';
+const sanostolIronCartonSource = 'https://mosbatesabz.com/wp-content/uploads/2019/01/Multi-Sanostol-With-Iron-Syrup-150-Ml.jpg';
+const sanostolIronCartonFactFa = 'آهن: ۱۰ میلی‌گرم در هر ۵ میلی‌لیتر، طبق جدول جعبهٔ ایرانی ۱۵۵ میلی‌لیتری. این مقدار ترکیب شربت است، نه دوز مصرف.';
+const PROFILE_STRENGTH_PENDING_FA = 'مقدار و مبنای اندازه‌گیری این بسته هنوز تأیید نشده است.';
+
 export type LabelScriptPriority =
   | 'persian_primary'
   | 'non_persian_reference'
@@ -103,6 +117,8 @@ function parseNutrientFacts(value: unknown): AtlasNutrientFact[] {
   return rows;
 }
 
+const kid3FortConflictFa = 'طبق خوانش داروساز، روی جعبهٔ ۱۵ میلی‌لیتری ۱۲٬۰۰۰ واحد در هر ۱ میلی‌لیتر درج شده؛ جدول آنلاین سازنده برای همین نام ۱٬۲۰۰ واحد در هر ۱ میلی‌لیتر نوشته است. از عدد سایت یا یک تبدیل فرضی برای تعیین مقدار مصرف یا تعداد قطره استفاده نکنید.';
+
 let cachedMap: Map<string, CatalogReferenceProfile> | null = null;
 
 function buildProfileMap(): Map<string, CatalogReferenceProfile> {
@@ -133,6 +149,17 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
     }
     const key = asNonEmptyString(obj.key);
     if (!key) continue;
+    const reviewed = reviewedFor[key];
+    const calciKid = key === 'family:eurhovital-calcikid-200';
+    const babyJuice = key === 'base:eurhovital-baby-juice';
+    const calciKidNote = reviewed?.vitaminD3TypeOnly ? 'نوع D3 طبق خوانش همین بسته تأیید شده است؛ مقدار و مبنای آن هنوز تأیید نشده‌اند.' : 'نوع و مقدار ویتامین D برای این بسته تأیید نشده‌اند.';
+    const babyJuiceNote = 'فهرست کامل ویتامین‌ها و وجود ویتامین K باید روی همین جعبه بررسی شود.';
+    const heldComposition = calciKid ? (reviewed?.vitaminD3TypeOnly ? 'کلسیم، ویتامین D3 و ویتامین K2' : 'کلسیم، ویتامین D (نوع نامشخص) و ویتامین K2') : babyJuice ? 'مولتی‌ویتامین حاوی ویتامین‌های A و D؛ فهرست کامل طبق جعبه' : null;
+    const strengthHeld = PUBLIC_PROFILE_STRENGTH_HOLDS.has(key);
+    // Keep the generic strength gated; only this exact carton label is displayable.
+    const exactIranSanostolIron = strengthHeld && obj.reportedPackFa === '155 mL';
+    const storageHeld = STORAGE_LABEL_HOLDS.has(key);
+    const ownerConfirmedFort = key === 'family:bsk-kid3-fort-15';
     const scoreRaw = typeof obj.completenessScore === 'number' ? obj.completenessScore : 0;
     const score = Math.max(0, Math.min(100, Math.round(scoreRaw)));
     const tier =
@@ -142,45 +169,50 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
 
     map.set(key, {
       key,
-      name: asNonEmptyString(obj.name) ?? key,
+      name: reviewed?.name ?? (ownerConfirmedFort ? "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر" : (asNonEmptyString(obj.name) ?? key)),
       nameEn: asNonEmptyString(obj.nameEn),
       group: asNonEmptyString(obj.group) ?? '',
       sourceCategory: asNonEmptyString(obj.sourceCategory) ?? '',
       catalogScope: asNonEmptyString(obj.catalogScope) ?? 'active',
-      genericOrActiveFa: asNonEmptyString(obj.genericOrActiveFa),
-      genericOrActiveDisplayFa: asNonEmptyString(obj.genericOrActiveDisplayFa),
+      genericOrActiveFa: heldComposition ?? asNonEmptyString(obj.genericOrActiveFa),
+      genericOrActiveDisplayFa: heldComposition ?? asNonEmptyString(obj.genericOrActiveDisplayFa),
       classNameFa: asNonEmptyString(obj.classNameFa) ?? 'نامشخص',
       dosageFormFa: asNonEmptyString(obj.dosageFormFa),
-      reportedStrengthFa: asNonEmptyString(obj.reportedStrengthFa),
-      reportedStrengthDisplayFa: asNonEmptyString(obj.reportedStrengthDisplayFa),
-      reportedPackFa: asNonEmptyString(obj.reportedPackFa),
-      reportedPackDisplayFa: asNonEmptyString(obj.reportedPackDisplayFa),
+      reportedStrengthFa: ownerConfirmedFort ? "12,000 IU/mL" : (strengthHeld || calciKid) ? null : asNonEmptyString(obj.reportedStrengthFa),
+      reportedStrengthDisplayFa: ownerConfirmedFort ? "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" : calciKid ? calciKidNote : exactIranSanostolIron ? sanostolIronCartonFactFa : strengthHeld ? PROFILE_STRENGTH_PENDING_FA : asNonEmptyString(obj.reportedStrengthDisplayFa),
+      reportedPackFa: reviewed?.reportedPackFa ?? asNonEmptyString(obj.reportedPackFa),
+      reportedPackDisplayFa: reviewed?.reportedPackDisplayFa ?? asNonEmptyString(obj.reportedPackDisplayFa),
       labelScriptPriority: parseLabelScriptPriority(obj.labelScriptPriority),
       labelScriptNoteFa: asNonEmptyString(obj.labelScriptNoteFa),
       manufacturerFa: asNonEmptyString(obj.manufacturerFa),
       authorizationHolderFa: asNonEmptyString(obj.authorizationHolderFa),
       brandOriginNoteFa: asNonEmptyString(obj.brandOriginNoteFa),
-      compositionItems: asStringArray(obj.compositionItems),
-      nutrientFacts: parseNutrientFacts(obj.nutrientFacts),
-      excipientNoteFa: asNonEmptyString(obj.excipientNoteFa),
-      indicationSummaryFa: asNonEmptyString(obj.indicationSummaryFa) ?? 'نامشخص',
-      ageGroupFa: asNonEmptyString(obj.ageGroupFa) ?? 'نامشخص',
-      administrationFa: asNonEmptyString(obj.administrationFa) ?? 'نامشخص',
+      compositionItems: ownerConfirmedFort ? ["ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)"] : asStringArray(obj.compositionItems).map(row =>
+        calciKid && row.startsWith('ویتامین D') ? calciKidNote : babyJuice && row.includes('گروه B') ? babyJuiceNote : row),
+      nutrientFacts: ownerConfirmedFort ? [{ ingredientFa: 'ویتامین D3', amountText: '12000 IU', servingUnit: '1 mL', amountDisplayFa: '۱۲٬۰۰۰ واحد بین‌المللی', servingUnitDisplayFa: 'هر ۱ میلی‌لیتر', status: 'needs_label_check' }] : exactIranSanostolIron ? [{ingredientFa: 'آهن', amountText: '10 mg', servingUnit: '5 mL', amountDisplayFa: '۱۰ میلی‌گرم (mg)', servingUnitDisplayFa: 'هر ۵ میلی‌لیتر (5 mL)', status: 'verified_reference'}] : parseNutrientFacts(obj.nutrientFacts).map(row => strengthHeld || (calciKid && row.ingredientFa.startsWith('ویتامین D')) || (babyJuice && row.ingredientFa.includes('گروه B')) ? {
+        ...row, ingredientFa: calciKid ? (reviewed?.vitaminD3TypeOnly ? 'ویتامین D3' : 'ویتامین D (نوع نامشخص)') : babyJuice ? 'فهرست کامل ویتامین‌ها' : row.ingredientFa,
+        amountText: calciKid ? calciKidNote : babyJuice ? babyJuiceNote : PROFILE_STRENGTH_PENDING_FA, servingUnit: null,
+        amountDisplayFa: null, servingUnitDisplayFa: null, status: 'needs_label_check' as const,
+      } : row),
+      excipientNoteFa: reviewed?.excipientNoteFa ?? asNonEmptyString(obj.excipientNoteFa),
+      indicationSummaryFa: reviewed?.indicationSummaryFa ?? (exactIranSanostolIron ? 'این مدل مکمل مولتی‌ویتامین همراه آهن است و جایگزین درمان کم‌خونی فقر آهن نیست.' : ownerConfirmedFort ? "مکمل ویتامین D3 با غلظت درج‌شده روی بسته؛ دستور مصرف فردی از این مقدار به‌دست نمی‌آید." : (asNonEmptyString(obj.indicationSummaryFa) ?? 'نامشخص')),
+      ageGroupFa: reviewed?.ageGroupFa ?? asNonEmptyString(obj.ageGroupFa) ?? 'نامشخص',
+      administrationFa: reviewed?.administrationFa ?? asNonEmptyString(obj.administrationFa) ?? 'نامشخص',
       timingNoteFa: asNonEmptyString(obj.timingNoteFa),
-      doseReferenceFa: asNonEmptyString(obj.doseReferenceFa) ?? 'نامشخص',
+      doseReferenceFa: reviewed?.doseReferenceFa ?? asNonEmptyString(obj.doseReferenceFa) ?? 'نامشخص',
       interactionsFa: asNonEmptyString(obj.interactionsFa) ?? 'نامشخص',
-      warningsFa: asNonEmptyString(obj.warningsFa) ?? 'نامشخص',
+      warningsFa: reviewed?.warningsFa ?? (exactIranSanostolIron ? 'از وزن نمک آهن برای محاسبهٔ دوز استفاده نکنید. پیش از مصرف هم‌زمان با مکمل‌های دیگر، مجموع آهن و ویتامین‌های A و D را با داروساز بررسی کنید. در صورت شک به مصرف اتفاقی بیش از مقدار تجویزشده، فوراً ارزیابی سم‌شناسی لازم است.' : ownerConfirmedFort ? `${kid3FortConflictFa} این اعداد غلظت‌اند، نه دوز مصرف. دریافت هم‌زمان ویتامین D از سایر مکمل‌ها باید بررسی شود.` : (asNonEmptyString(obj.warningsFa) ?? 'نامشخص')),
       redFlagsFa: asNonEmptyString(obj.redFlagsFa),
-      storageFa: asNonEmptyString(obj.storageFa) ?? 'نامشخص',
-      afterOpeningNoteFa: asNonEmptyString(obj.afterOpeningNoteFa),
-      storageExact: obj.storageExact === true,
+      storageFa: reviewed?.storageFa ?? (storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." : (asNonEmptyString(obj.storageFa) ?? 'نامشخص')),
+      afterOpeningNoteFa: reviewed?.afterOpeningNoteFa ?? (storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? 'مهلت اختصاصی پس از بازکردن تأیید نشده است.' : asNonEmptyString(obj.afterOpeningNoteFa)),
+      storageExact: !storageHeld && obj.storageExact === true,
       recallNoticeFa: asNonEmptyString(obj.recallNoticeFa),
       g6pdRiskFa: asNonEmptyString(obj.g6pdRiskFa),
-      identityConflictFa: asNonEmptyString(obj.identityConflictFa),
+      identityConflictFa: ownerConfirmedFort ? kid3FortConflictFa : exactIranSanostolIron ? 'این مقدار فقط برای بستهٔ ایرانی ۱۵۵ میلی‌لیتری با همین جدول تأیید شده و به طرح‌ها یا حجم‌های دیگر تعمیم ندارد.' : asNonEmptyString(obj.identityConflictFa),
       missingFields: asStringArray(obj.missingFields),
       completenessScore: score,
       completenessTier: tier,
-      sources: asStringArray(obj.sources).filter(isSafeHttpsSource),
+      sources: [...new Set([...(exactIranSanostolIron ? [sanostolIronCartonSource] : []), ...(reviewed?.source ? [reviewed.source] : []), ...asStringArray(obj.sources)])].filter(isSafeHttpsSource),
     });
   }
   return map;

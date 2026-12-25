@@ -43,10 +43,19 @@ const retiredFromPublicAtlas = new Set<string>(['family:oseltamivir-mahhakim-60'
 // Owner confirmed this identity for public package identification only. Clinical review scope remains unchanged.
 const publicIdentityExceptions = new Set<string>(['family:tamavir-60-75']);
 // Preserve the conflicting source figures in the review registry, not as public package strength.
-const publicStrengthHolds = new Set<string>(['family:bsk-kid3-fort-15', 'base:sanostol-plus-iron']);
+const publicStrengthHolds = new Set<string>(['base:sanostol-plus-iron']);
 const products = new Map((catalog.items as AtlasProduct[]).filter(p=>(!excluded.has(p.key)||publicIdentityExceptions.has(p.key))&&!retiredFromPublicAtlas.has(p.key)).map(p=>[
   p.key,
   p.key === NAN_LF_KEY ? {...p, name: atlasVisibleProductName(p.key,p.name)}
+    : p.key === 'family:bsk-kid3-fort-15' && p.reportedIdentity ? {
+      ...p, name: 'قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر',
+      reportedIdentity: {...p.reportedIdentity, strength: '12000 IU/mL'},
+    }
+    : p.key === 'family:eurhovital-calcikid-200' && p.reportedIdentity ? {
+      ...p, ingredients: ['کلسیم', 'ویتامین D3 (نوع طبق خوانش بسته؛ مقدار تأیید نشده)', 'ویتامین K2'],
+      reportedIdentity: {...p.reportedIdentity, active: 'کلسیم، ویتامین D3 و ویتامین K2', strength: null},
+    }
+    : p.key === 'base:eurhovital-baby-juice' ? {...p, ingredients: ['ویتامین A','ویتامین D','فهرست کامل طبق برچسب همین بسته']}
     : publicStrengthHolds.has(p.key) && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, strength: null}}
     : p.key === 'base:sanostol-omega3' ? {...p, ingredients:['روغن ماهی','مجموع اسیدهای چرب امگا ۳']}
     : p.key === 'family:farabiotic-reuteflor-sachet-10' && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, active:'Lactobacillus reuteri؛ سویه دقیق تأیید نشده'}}
@@ -612,6 +621,9 @@ export function isRetiredAtlasPackageSearch(query: string): boolean {
 
 // Search on the active product name only; the excluded SKU is never an alias.
 export function atlasSearchableName(key: string, name: string): string {
+  // Written Latin names identify specific formula stages, never equivalents.
+  if (key === 'base:nan-ha-1') return name+' NAN HA1 NAN HA 1 NAN-HA1';
+  if (key === 'family:nan-ha-2') return name+' NAN HA2 NAN HA 2 NAN-HA2';
   // A transliteration of this exact written brand variant, not a supplement equivalence.
   if (key === 'family:vitabiotics-feroglobin-plus-liquid-200') return name+' Feroglobin Plus فروگلوبین پلاس فروگلوبین لیکوئید پلاس فروگلوبین لیکویید پلاس';
   const intake = atlasOwnerPackageEntry(key) ?? zilineWeeCare.items.find(row => row.key === key && isAtlasOwnerPackageEntry(row));
@@ -657,9 +669,17 @@ export function findLensLabelCandidates(nameOrBrand:string,observed:AtlasIdentit
  if(query.length<2||query.length>160||!/[\p{L}]/u.test(query))return {total:0,candidates:[]};
  const matches=createPackageSearchMatcher(query);
  const exactNanLf=isExactNanLfSearch(query);
- const matched=publicAtlasProducts.filter(product=>!product.packageIdentificationOnly && (exactNanLf
-   ? product.key===NAN_LF_KEY
-   : matches([atlasSearchableName(product.key, product.name),product.company??''].join(' '))));
+ const matched=publicAtlasProducts.filter(product=>{
+   if (product.packageIdentificationOnly) return false;
+   if (exactNanLf) return product.key===NAN_LF_KEY;
+   const strength=product.reportedIdentity?.strength?.trim();
+   const pack=product.reportedIdentity?.pack?.trim();
+   const writtenLabel=[strength,pack].filter((value): value is string=>!!value);
+   // A transliteration for these two exact active presentations only.
+   const alias=product.key==='family:pulmicort-cobel-neb-025'||product.key==='family:pulmicort-cobel-neb-05'?'Pulmicort':'';
+   return matches([atlasSearchableName(product.key,product.name),product.company??'',alias,...writtenLabel].join(' '),
+     writtenLabel.length?writtenLabel:[product.name]);
+ });
  return {total:matched.length,candidates:matched.slice(0,20).map(product=>{
    const photo=atlasProductPhotoState(product.key);
    const visual=photo.kind==='available'?photo.entry:undefined;

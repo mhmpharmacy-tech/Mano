@@ -20,8 +20,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.draw.clip
+import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.manoBorderColor
-import com.example.ui.theme.manoCardSurface
 import java.security.MessageDigest
 import org.json.JSONObject
 
@@ -74,11 +75,24 @@ internal fun readPublishedNativeVisual(
     } else {
         require(Regex("/assets/images/published-products/$hash\\.(webp|jpg|png)").matches(path))
     }
-    val assetPath = "published-package-visuals/" + path.removePrefix("/assets/images/")
+    val hasStudio = entry.has("studioPath") && entry.has("studioSha256")
+    val assetPath: String
+    val expectedAssetSha: String
+    if (hasStudio) {
+        val studioPath = entry.getString("studioPath")
+        val studioHash = entry.getString("studioSha256")
+        require(Regex("[a-f0-9]{64}").matches(studioHash))
+        require(Regex("/assets/images/studio-packshots/(?:published|products|representatives)/$hash\\.webp").matches(studioPath))
+        assetPath = "published-package-visuals/" + studioPath.removePrefix("/assets/images/")
+        expectedAssetSha = studioHash
+    } else {
+        assetPath = "published-package-visuals/" + path.removePrefix("/assets/images/")
+        expectedAssetSha = hash
+    }
     val bytes = read(assetPath)
     require(bytes.isNotEmpty())
     val actual = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it.toInt() and 255) }
-    require(actual == hash)
+    require(actual == expectedAssetSha)
     PublishedNativeVisual(entry.getString("productKey"), name, kind, hash, assetPath, bytes)
 }.getOrNull()
 
@@ -94,16 +108,25 @@ private fun decodePublishedVisual(bytes: ByteArray, target: Int): android.graphi
 /** Returns false on an unreadable image so the existing text-first fallback remains available. */
 @Composable
 internal fun PublishedNativePackagePhoto(visual: PublishedNativeVisual): Boolean {
-    val bitmap = remember(visual.sha256) { decodePublishedVisual(visual.bytes, 192)?.asImageBitmap() } ?: return false
+    val bitmap = remember(visual.sha256) { decodePublishedVisual(visual.bytes, 384)?.asImageBitmap() } ?: return false
     var opened by remember(visual.sha256) { mutableStateOf(false) }
     var zoomed by remember(visual.sha256) { mutableStateOf(false) }
+    val colors = ManoTheme.colors
     Column(Modifier.width(92.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Surface(color = manoCardSurface(), shape = RoundedCornerShape(14.dp),
-            border = BorderStroke(1.dp, manoBorderColor()),
-            modifier = Modifier.size(84.dp).clickable(onClickLabel = "بزرگ‌نمایی تصویر") { zoomed = false; opened = true }) {
-            Box(contentAlignment = Alignment.Center) {
-                Image(bitmap, contentDescription = "تصویر بسته‌بندی " + visual.name,
-                    contentScale = ContentScale.Fit, modifier = Modifier.size(76.dp))
+        Surface(
+            color = colors.packshotStage,
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.dp, manoBorderColor().copy(alpha = 0.72f)),
+            shadowElevation = 2.dp,
+            modifier = Modifier.size(84.dp).clickable(onClickLabel = "بزرگ‌نمایی تصویر") { zoomed = false; opened = true },
+        ) {
+            Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().padding(4.dp)) {
+                Image(
+                    bitmap,
+                    contentDescription = "تصویر بسته‌بندی " + visual.name,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)),
+                )
             }
         }
         Text(visual.caption, style = MaterialTheme.typography.labelSmall,
@@ -120,11 +143,21 @@ internal fun PublishedNativePackagePhoto(visual: PublishedNativeVisual): Boolean
                     if (full != null) {
                         ManoButton(text = if (zoomed) "نمایش متناسب با صفحه" else "بزرگ‌نمایی جزئیات",
                             onClick = { zoomed = !zoomed }, variant = ManoButtonVariant.Outlined)
-                        if (zoomed) {
-                            Box(Modifier.fillMaxWidth().heightIn(max = 320.dp).verticalScroll(rememberScrollState()).horizontalScroll(rememberScrollState())) {
-                                Image(full, contentDescription = visual.name, contentScale = ContentScale.Fit, modifier = Modifier.size(640.dp))
+                        Surface(
+                            color = colors.packshotStage,
+                            shape = RoundedCornerShape(14.dp),
+                            border = BorderStroke(1.dp, manoBorderColor().copy(alpha = 0.72f)),
+                            shadowElevation = 2.dp,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            if (zoomed) {
+                                Box(Modifier.fillMaxWidth().heightIn(max = 320.dp).padding(6.dp).verticalScroll(rememberScrollState()).horizontalScroll(rememberScrollState())) {
+                                    Image(full, contentDescription = visual.name, contentScale = ContentScale.Fit, modifier = Modifier.size(720.dp))
+                                }
+                            } else {
+                                Image(full, contentDescription = visual.name, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp).padding(6.dp))
                             }
-                        } else Image(full, contentDescription = visual.name, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp))
+                        }
                     }
                     ManoButton(text = "بستن تصویر", onClick = { opened = false },
                         variant = ManoButtonVariant.Outlined, modifier = Modifier.align(Alignment.End))

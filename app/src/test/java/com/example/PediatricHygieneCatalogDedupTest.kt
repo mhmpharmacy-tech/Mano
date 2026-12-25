@@ -11,6 +11,45 @@ import org.junit.Test
 class PediatricHygieneCatalogDedupTest {
 
   @Test
+  fun skinComparatorDoesNotBorrowClaimsFromOtherPacks() {
+    val all = PediatricSupplementCatalog.allCompareCategories().flatMap { it.variants }
+    val hydro = all.single { it.id == "hyg_hydroderm_diaper" }
+    val matilda = all.single { it.id == "hyg_matilda_atopic_cleansing" }
+    assertEquals("حداقل سن روی بستهٔ فعلی تأیید نشده است", hydro.ageRangeFa)
+    assertFalse(hydro.highlightsFa.any { it.contains("فاقد لانولین") })
+    assertFalse(hydro.ingredients.any { it.nameFa.contains("Bioecolia") })
+    assertEquals("حداقل سن روی بستهٔ فعلی تأیید نشده است", matilda.ageRangeFa)
+    assertTrue(matilda.dosageFormFa.contains("آبکشی‌شدنی"))
+    assertFalse(matilda.howToUseFa.contains("ظرف ۳ دقیقه"))
+  }
+
+  @Test
+  fun nasalSalineDoesNotAssignGenericAdviceToAnyNamedPack() {
+    assertEquals("سالین بینی", PediatricSupplementCatalog.allCompareCategories().single { it.id == "cmp_saline" }.labelFa)
+    val variants = PediatricSupplementCatalog.allCompareCategories().flatMap { it.variants }
+    val nasal = listOf("hyg_saline_drops", "hyg_saline_spray").map { id ->
+      variants.single { it.id == id }
+    }
+    nasal.forEach { variant ->
+      assertEquals("به دستور همان فرآورده بستگی دارد", variant.ageRangeFa)
+      assertTrue(variant.howToUseFa.orEmpty().contains("دستور مصرف همان بسته"))
+      val displayed = listOf(variant.nameFa, variant.brandMakerFa, variant.searchAliases.orEmpty()).joinToString()
+      listOf("رینوسالتین", "نوزالین", "سپتومار", "سینادارو", "۰٫۹٪").forEach { name ->
+        assertFalse(displayed.contains(name))
+      }
+    }
+  }
+
+  @Test
+  fun babyland378SeparatesPositioningFromFirstToothBrushing() {
+    val variants = PediatricSupplementCatalog.allCompareCategories().flatMap { it.variants }
+    val infant = variants.single { it.id == "hyg_babyland_brush_0_2" }
+    assertEquals("۰ تا ۲ سال (ردهٔ مسواک)", infant.ageRangeFa)
+    assertTrue(infant.howToUseFa.orEmpty().contains("با رویش اولین دندان شیری، نه در یک سن ثابت"))
+    assertEquals("۳ تا ۵ سال", variants.single { it.id == "hyg_babyland_brush_2_5" }.ageRangeFa)
+  }
+
+  @Test
   fun allCatalogVariantsAcrossCompareCategoriesHaveZeroDuplicates() {
     val compareCategories = PediatricSupplementCatalog.allCompareCategories()
     val categoryIds = compareCategories.map { it.id }

@@ -3,6 +3,8 @@ import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
 import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
 import { atlasResidualReference, atlasResidualSearchNotice, atlasDisplayableIdentificationReference } from '../domain/atlasResidualReference.ts';
 import { useContext, useEffect, useId, useState, type ReactNode } from 'react';
+import { atlasDeviceGuideSearch } from '../domain/atlasDeviceGuideSearch.ts';
+import { routeToHash } from '../navigation/routes.ts';
 import { AtlasBrowseSession } from './atlasBrowseSession.ts';
 import { ManoFeatureGlyph } from './ManoFeatureGlyph.tsx';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, atlasSearchableName, atlasVisibleProductName, findActiveAtlasProduct, isExactNanLfSearch, isRetiredAtlasPackageSearch, publicAtlasProducts, searchPublicAtlasProducts } from '../domain/publicAtlasProduct.ts';
@@ -107,6 +109,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const searchScope = [category ? ATLAS_CATEGORIES[category] : 'همهٔ دسته‌ها', activeSubcategoryLabel].filter(Boolean).join('، ');
   const focusSearch = () => document.getElementById(searchId)?.focus({ preventScroll: true });
   const catalogMatches = atlasMode ? activeProducts : [];
+  const deviceGuide = atlasMode && catalogMatches.length === 0 ? atlasDeviceGuideSearch(query) : undefined;
   const hasIntakeReference = catalogMatches.some(product => product.packageIdentificationOnly);
   const catalogPageCount=Math.max(1,Math.ceil(catalogMatches.length/20));
   const activeCatalogPage=Math.min(catalogPage,catalogPageCount-1);
@@ -148,6 +151,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
           !entry.visual.regionalPhotographicReference && entry.visual.imageOrigin !== 'manufacturer_pack_render'
           ? entry.visual.path : undefined;
         const thumbnail = browsePackshot ?? ((isIdentificationSearch || product.packageIdentificationOnly) && entry && (entry.familyIdentityReference || entry.visual.regionalPhotographicReference || entry.visual.imageOrigin === 'manufacturer_pack_render' || !entry.representative) && !entry.visual.identityConflictReferenceOnly ? entry.visual.path : (isIdentificationSearch || product.packageIdentificationOnly) && identification && atlasDisplayableIdentificationReference(product.key) ? identificationPath : undefined);
+        const photoStatus = entry?(entry.visual.imageOrigin==='manufacturer_pack_render'?'طرح دیجیتال بسته برند مرجع؛ بسته دقیق این محصول نیست.':entry.familyIdentityReference?'نماینده از بستهٔ مرجع: '+entry.visual.sourceName+'؛ عکس دقیق این محصول نیست.':entry.representative?'تصویر نماینده؛ عکس دقیق این فرآورده نیست.':entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork'?'بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.':null):photo.kind==='different-strength'?([ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE,residualNotice].filter(Boolean).join(' ')):residualNotice??'مرجع تصویری عمومی ثبت نشده است.';
         return <li key={product.key} className="min-w-0 break-words rounded-xl border border-[var(--mano-border)] p-3 text-sm">
           <div className={thumbnail ? 'flex flex-wrap items-start gap-3' : ''}>
           {thumbnail && <div className="w-14 shrink-0"><AtlasResultThumbnail key={thumbnail} path={thumbnail}/></div>}
@@ -157,12 +161,12 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
             {product.reportedIdentity?.strength&&<span data-testid="atlas-result-strength" className="min-w-0 max-w-full [overflow-wrap:anywhere] rounded-md bg-[var(--mano-primary-soft)] px-2 py-1 font-extrabold tabular-nums text-[var(--mano-primary)]" dir="auto">{product.reportedIdentity.strength}</span>}
             {product.reportedIdentity?.form&&<span className="break-words rounded-md border border-[var(--mano-border)] px-2 py-1">{product.reportedIdentity.form}</span>}
           </div>
-          <p className="text-xs" data-testid="atlas-result-photo-status">{entry?(entry.visual.imageOrigin==='manufacturer_pack_render'?'طرح دیجیتال بسته برند مرجع؛ بسته دقیق این محصول نیست.':entry.familyIdentityReference?'نماینده از بستهٔ مرجع: '+entry.visual.sourceName+'؛ عکس دقیق این محصول نیست.':entry.representative?'تصویر نماینده؛ عکس دقیق این فرآورده نیست.':entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork'?'بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.':'مرجع تصویری عمومی'):photo.kind==='different-strength'?([ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE,residualNotice].filter(Boolean).join(' ')):residualNotice??'مرجع تصویری عمومی ثبت نشده است.'}</p>{thumbnail && identificationPath && thumbnail===identificationPath && <p className="rounded-lg border border-amber-300 bg-amber-50 p-2 text-xs font-semibold text-amber-950 dark:bg-amber-950 dark:text-amber-100">{identification?.warning}</p>}<AtlasDetailLink productKey={product.key}/>
+          {photoStatus && <p className="text-xs" data-testid="atlas-result-photo-status">{photoStatus}</p>}{thumbnail && identificationPath && thumbnail===identificationPath && <p className="rounded-lg border border-amber-300 bg-amber-50 p-2 text-xs font-semibold text-amber-950 dark:bg-amber-950 dark:text-amber-100">{identification?.warning}</p>}<AtlasDetailLink productKey={product.key}/>
           </div>
           </div>
         </li>;
       })}</ul>
-      {catalogMatches.length===0&&<div className="space-y-1 text-sm"><p>محصول فعالی با این جست‌وجو پیدا نشد.</p><p className="text-xs leading-6">املای نام یا عدد و واحد روی بسته را بررسی کنید. محصول دیگری به‌عنوان جایگزین نشان داده نمی‌شود.</p></div>}
+      {catalogMatches.length===0&&<div className="space-y-1 text-sm"><p>محصول فعالی با این جست‌وجو پیدا نشد.</p>{deviceGuide ? <a data-testid="atlas-device-guide" className="mano-btn-outline inline-flex min-h-[44px] items-center px-3" href={routeToHash({ name: 'devices', initialGuideId: deviceGuide.id })}>{deviceGuide.labelFa}</a> : <p className="text-xs leading-6">املای نام یا عدد و واحد روی بسته را بررسی کنید. محصول دیگری به‌عنوان جایگزین نشان داده نمی‌شود.</p>}</div>}
       {catalogPageCount>1&&<nav aria-label="صفحات کاتالوگ محصولات" className="flex flex-wrap items-center gap-3 text-sm">
         <button type="button" disabled={activeCatalogPage===0} onClick={()=>setCatalogPage(activeCatalogPage-1)} className="mano-btn-outline min-h-[44px] disabled:opacity-40">قبلی</button>
         <span>صفحه {(activeCatalogPage+1).toLocaleString('fa-IR')} از {catalogPageCount.toLocaleString('fa-IR')}</span>
@@ -289,7 +293,11 @@ function PublicPackagePhoto({ photo, atlasMode, compact=false }: { photo: (typeo
       <a href={photo.path} target="_blank" rel="noopener noreferrer" aria-label={'بزرگ‌نمایی ' + galleryTitle(photo) + ' (پنجره جدید)'} className="block aspect-square w-full overflow-hidden rounded-lg bg-white p-2 focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]">
         <img src={normalizedPackshotPath(photo.path,photo.sha256)} alt={galleryTitle(photo)} width={1600} height={1600} loading="lazy" decoding="async" onError={event=>{if(!recoverPackshotImage(event.currentTarget,photo.path,photo.sha256))setFailed(true);}} className="block h-full w-full object-contain object-center" />
       </a>}
-    <figcaption className={(compact?"min-w-0":"mt-2")+" space-y-1 text-sm leading-6"}><p className="break-words font-medium">{galleryTitle(photo)}</p><p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[photo.category] ?? photo.category}</p><PackageIdentity photo={photo}/><p className="text-[var(--mano-muted)]">{photo.visualKind === 'manufacturer_visual' ? 'تصویر رسمی سازنده' : photo.visualKind === 'reference_reconstruction' ? 'بازسازی تصویری بسته · متن برچسب قابل استناد نیست' : photo.productKey === 'family:salbutamol-jaber-mdi-200' ? 'مرجع تصویری بسته · اصالت تصویر و متن برچسب تأیید نشده' : photo.visualKind === 'package_reference' ? 'مرجع تصویری بسته' : 'عکس بسته‌بندی'}</p></figcaption>
+    <figcaption className={(compact?"min-w-0":"mt-2")+" space-y-1 text-sm leading-6"}>
+      <p className="break-words font-medium">{galleryTitle(photo)}</p><p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[photo.category] ?? photo.category}</p><PackageIdentity photo={photo}/>
+      {photo.visualKind === 'reference_reconstruction' && <p className="text-[var(--mano-muted)]">بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.</p>}
+      {photo.productKey === 'family:salbutamol-jaber-mdi-200' && <p className="text-[var(--mano-muted)]">اصالت تصویر و متن برچسب تأیید نشده است.</p>}
+    </figcaption>
     {atlasMode&&<div className={compact?"col-span-full":""}><AtlasDetailLink productKey={photo.productKey}/></div>}
   </figure>;
 }
@@ -299,14 +307,14 @@ function FamilyRepresentativePhoto({photo,atlasMode,compact=false}: {photo: Fami
   return <figure className={"m-0 min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-[var(--mano-ink)] "+(compact?"grid grid-cols-[96px_minmax(0,1fr)] items-start gap-3":"")} data-representative-key={photo.productKey}>
     <figcaption className={"min-w-0 space-y-1 text-sm leading-6 "+(compact?"col-start-2 row-start-1":"")}>
       <p className="font-bold break-words">{galleryTitle(photo)}</p><p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[photo.category] ?? photo.category}</p><PackageIdentity photo={photo}/>
-      <p className="text-xs">{photo.displayScope === "general_reference" ? "مرجع تصویری عمومی؛ توصیه مصرف کودک نیست." : "تصویر نماینده خانواده؛ عکس دقیق فرآورده نیست."}</p>
+      <p className="text-xs">{photo.displayScope === "general_reference" ? "این تصویر توصیهٔ مصرف برای کودک نیست." : "تصویر نماینده خانواده؛ عکس دقیق فرآورده نیست."}</p>
       {'imageOrigin' in photo && photo.imageOrigin === 'manufacturer_pack_render' && <p className="text-xs font-bold">طرح بسته‌بندی تولیدکننده؛ متن برچسب تأیید نشده است.</p>}
       {'imageOrigin' in photo && photo.imageOrigin === 'reference_artwork' && <p className="text-xs font-bold">طرح مرجع بسته؛ متن برچسب قابل استناد نیست.</p>}
       <p className="text-xs">{photo.limitation}</p>
       {photo.category === 'medicine' && <p className="text-xs">تصویر فقط برای شناخت ظاهر بسته است؛ متن برچسب و دوز را از تصویر تعیین نکنید.</p>}
     </figcaption>
     {failed ? <p role="status" className={"flex aspect-square w-full items-center justify-center rounded-lg border border-[var(--mano-border)] p-2 text-center text-xs leading-5 "+(compact?"col-start-1 row-start-1":"mt-2")}>تصویر در دسترس نیست</p> : <div className={"aspect-square w-full overflow-hidden rounded-lg bg-white p-2 "+(compact?"col-start-1 row-start-1":"mt-2")}><img src={normalizedPackshotPath(photo.path,photo.sha256)} alt={'نمای بسته مرجع: '+galleryTitle(photo)} loading="lazy" decoding="async" onError={event=>{if(!recoverPackshotImage(event.currentTarget,photo.path,photo.sha256))setFailed(true);}} className="block h-full w-full object-contain object-center"/></div>}
-    <p className={"mt-1 text-xs leading-6 "+(compact?"col-span-full":"")}>بسته مرجع: {photo.sourceName} · متن برچسب و اطلاعات بالینی تأیید نشده‌اند.</p>
+    <p className={"mt-1 text-xs leading-6 "+(compact?"col-span-full":"")}>متن برچسب و اطلاعات بالینی تأیید نشده‌اند.</p>
     {'otherBrandNames' in photo && Array.isArray(photo.otherBrandNames) && photo.otherBrandNames.length > 0 && <p className={"mt-1 text-xs leading-6 "+(compact?"col-span-full":"")}>{photo.productKey === 'family:cephalexin-dana-125' ? 'غلظت‌های ۱۲۵ و ۲۵۰ mg/5 mL؛ سایر برندها (فقط متن): ' : photo.productKey === 'family:pulmicort-cobel-neb-05' ? 'غلظت دیگر (فقط متن، نه عکس بسته): ' : 'برندهای دیگر این شکل دارویی (فقط نام، نه تصویر بسته): '}{photo.otherBrandNames.join('، ')}</p>}
     {atlasMode&&<div className={compact?"col-span-full":""}><AtlasDetailLink productKey={photo.productKey}/></div>}
   </figure>;
@@ -326,7 +334,7 @@ function PackageIdentity({ photo }: { photo: GalleryPhoto }) {
 function AtlasResultThumbnail({path}:{path:string}) {
   const [failed,setFailed] = useState(false);
   return <div aria-hidden="true" className="flex aspect-square items-center justify-center rounded-lg border border-[var(--mano-border)] bg-white p-1">
-    {failed ? <span className="text-center text-[10px] text-[var(--mano-ink)]">عکس باز نشد</span> : <img alt="" src={normalizedPackshotPath(path)} loading="lazy" decoding="async" onError={event=>{if(!recoverPackshotImage(event.currentTarget,path))setFailed(true);}} className="h-full w-full object-contain"/>}
+    {failed ? <span className="text-center text-[11px] text-[var(--mano-ink)]">عکس باز نشد</span> : <img alt="" src={normalizedPackshotPath(path)} loading="lazy" decoding="async" onError={event=>{if(!recoverPackshotImage(event.currentTarget,path))setFailed(true);}} className="h-full w-full object-contain"/>}
   </div>;
 }
 

@@ -9285,9 +9285,9 @@
     {
       "id": "hydroderm-diaper-75",
       "category": "diaper_care",
-      "name": "کرم سوختگی پای کودک هیدرودرم — 75 میلی‌لیتر",
+      "name": "کرم سوختگی پای کودک هیدرودرم — ۷۵ گرم",
       "brand": "هیدرودرم",
-      "source": "https://www.davacenter.com/product/%DA%A9%D8%B1%D9%85-%D8%B3%D9%88%D8%AE%D8%AA%DA%AF%DB%8C-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9/",
+      "source": "https://www.hydroderm.co/product/diaper-rash-cream/",
       "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
       "irc": null,
       "verifiedLabel": null,
@@ -9300,7 +9300,7 @@
         "active": "ترکیب دقیق نیازمند برچسب",
         "form": "کرم موضعی",
         "strength": null,
-        "pack": "75 میلی‌لیتر",
+        "pack": "۷۵ گرم",
         "manufacturer": null,
         "authorizationHolder": null
       }

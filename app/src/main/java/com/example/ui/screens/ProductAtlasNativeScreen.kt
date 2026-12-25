@@ -165,7 +165,10 @@ internal fun parseCompositionEvidence(raw: String): Map<String, IranianCompositi
         if (obj.optBoolean("labelVerified", true)) continue
         val key = obj.optString("productKey").takeIf { it.isNotBlank() } ?: continue
         val ingArr = obj.optJSONArray("ingredients") ?: continue
-        val ingredients = (0 until ingArr.length()).mapNotNull { ingArr.optString(it).takeIf(String::isNotBlank) }
+        val ingredients = (0 until ingArr.length()).mapNotNull { ingArr.optString(it).takeIf(String::isNotBlank) }.map { row ->
+            if (key == "family:eurhovital-calcikid-200" && row.startsWith("ویتامین D")) "کلسی‌کید: نوع و مقدار ویتامین D به‌دلیل تعارض منابع برای این بسته تأیید نشده است."
+            else if (key == "base:eurhovital-baby-juice" && row.contains("گروه B")) "فهرست کامل ویتامین‌ها و وجود ویتامین K باید روی همین جعبه بررسی شود." else row
+        }
         val srcArr = obj.optJSONArray("sources")
         val sources = if (srcArr == null) emptyList() else (0 until srcArr.length())
             .mapNotNull { srcArr.optString(it).takeIf { u -> u.startsWith("https://") } }
@@ -236,10 +239,14 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
         val profile = profilesByKey[key]
         fun field(name: String): String = if (identity == null || identity.isNull(name)) "" else identity.optString(name)
         // Keep the source figure in the review registry, not in public package identification.
-        val strength = if (key == "family:bsk-kid3-fort-15" || key == "base:sanostol-plus-iron") ""
+        val strength = if (key == "family:bsk-kid3-fort-15" || key == "base:sanostol-plus-iron" || key == "family:eurhovital-calcikid-200") ""
         else field("strength").ifBlank { profile?.reportedStrengthDisplayFa ?: profile?.reportedStrengthFa.orEmpty() }
-        val active = if (key == "family:arta-baby-synbiotic-30") "سین‌بیوتیک؛ سویه‌های بسته نیازمند تطبیق"
-        else field("active").ifBlank { profile?.genericOrActiveDisplayFa ?: profile?.genericOrActiveFa.orEmpty() }
+        val active = when (key) {
+            "family:arta-baby-synbiotic-30" -> "سین‌بیوتیک؛ سویه‌های بسته نیازمند تطبیق"
+            "family:eurhovital-calcikid-200" -> "کلسیم، ویتامین D (نوع نامشخص) و ویتامین K2"
+            "base:eurhovital-baby-juice" -> "مولتی‌ویتامین حاوی ویتامین‌های A و D؛ فهرست کامل طبق جعبه"
+            else -> field("active").ifBlank { profile?.genericOrActiveDisplayFa ?: profile?.genericOrActiveFa.orEmpty() }
+        }
         val form = field("form").ifBlank { profile?.dosageFormFa.orEmpty() }
         val pack = field("pack").ifBlank { profile?.reportedPackDisplayFa ?: profile?.reportedPackFa.orEmpty() }
         val maker = field("manufacturer").ifBlank { profile?.manufacturerFa ?: profile?.authorizationHolderFa.orEmpty() }

@@ -27,8 +27,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.BabyChangingStation
@@ -61,6 +59,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -103,8 +102,7 @@ import com.example.ui.components.ManoIconButton
 import com.example.ui.components.ManoInput
 import com.example.BuildConfig
 import com.example.ui.components.CatalogIntakeReviewCard
-import com.example.ui.components.IranianBrandComparatorCard
-import com.example.ui.components.IronVitaminD3ComparatorSection
+import com.example.ui.components.UnifiedComparisonHub
 import com.example.ui.components.PediatricIconKind
 import com.example.ui.components.PediatricPharmacyProductVariantsCard
 import com.example.ui.components.PediatricSupplementCatalog
@@ -648,7 +646,11 @@ fun SupplementsHygieneScreen(
   var compareCategoryId by rememberSaveable { mutableStateOf<String?>(null) }
   var compareLeftVariantId by rememberSaveable { mutableStateOf<String?>(null) }
   val listState = rememberLazyListState()
-  val coroutineScope = rememberCoroutineScope()
+  var compareRequestId by rememberSaveable { mutableIntStateOf(0) }
+  LaunchedEffect(compareRequestId) {
+    // Run after composition closes the sheet and applies the selection.
+    if (compareRequestId != 0) listState.scrollToItem(index = 2)
+  }
 
   val effectiveChildAgeMonths = remember(childProfile, childBirthDateEpochMs) {
     LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(childProfile, childBirthDateEpochMs)
@@ -835,6 +837,27 @@ fun SupplementsHygieneScreen(
               }
             }
           }
+        }
+      }
+
+      // Stable third list item, shared by supplements and hygiene variant compare actions.
+      item(key = "unified_comparison_hub") {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+          Text(
+            text = "گام ۳ از ۳ · مرکز یکپارچه مقایسه محصولات",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
+          )
+          UnifiedComparisonHub(
+            childAgeMonths = effectiveChildAgeMonths,
+            childAliasFa = childDisplayName,
+            onNavigateAskPharmacist = onNavigateAskPharmacist,
+            preferredCategoryId = compareCategoryId,
+            preferredLeftVariantId = compareLeftVariantId,
+            compareRequestId = compareRequestId,
+            showHygieneByDefault = activeTab == CareGuideTab.HYGIENE,
+          )
         }
       }
 
@@ -1074,13 +1097,6 @@ fun SupplementsHygieneScreen(
             onSelectTopic = { selectedSupplementTopicId = it },
           )
         }
-        item(key = "iron_d3_age_interaction_comparator") {
-          IronVitaminD3ComparatorSection(
-            childAgeMonths = effectiveChildAgeMonths,
-            childAliasFa = childDisplayName,
-            onNavigateAskPharmacist = onNavigateAskPharmacist,
-          )
-        }
       }
 
       // 4. Visual Flowchart Connector (Step 2 of 3)
@@ -1178,23 +1194,6 @@ fun SupplementsHygieneScreen(
           supplements = popularSupplements,
           onMoreInfoClick = { guide -> selectedGuide = guide },
         )
-      }
-
-      // 5C. Step 3: Interactive Iranian Brand Comparator (Supplements & Hygiene Per-Dose Comparison)
-      item(key = "iranian_brand_comparator") {
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-          Text(
-            text = "گام ۳ از ۳ · مقایسه کنارهم برندهای ایرانی",
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary,
-          )
-          IranianBrandComparatorCard(
-            preferredCategoryId = compareCategoryId,
-            preferredLeftVariantId = compareLeftVariantId,
-            showHygieneByDefault = activeTab == CareGuideTab.HYGIENE,
-          )
-        }
       }
 
       item(key = "verified_formula_guide") {
@@ -1350,14 +1349,7 @@ fun SupplementsHygieneScreen(
               compareCategoryId = cmpCat.id
               compareLeftVariantId = variant.id
               selectedGuide = null
-              val targetIndex =
-                listState.layoutInfo.visibleItemsInfo
-                  .firstOrNull { it.key == "iranian_brand_comparator" }
-                  ?.index
-                  ?: 6
-              coroutineScope.launch {
-                listState.animateScrollToItem(index = targetIndex)
-              }
+              compareRequestId += 1
             }
           },
         )

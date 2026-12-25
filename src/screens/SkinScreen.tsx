@@ -4,7 +4,7 @@ import { useMano } from '../state/ManoStore.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
-import { ProductComparisonSection } from '../components/ProductComparisonSection.tsx';
+import { UnifiedComparisonHub } from '../components/UnifiedComparisonHub.tsx';
 import { AtlasDisclosure } from '../components/AtlasDisclosure.tsx';
 import { DisclosureSection } from '../components/DisclosureSection.tsx';
 
@@ -262,12 +262,12 @@ export const SkinScreen: React.FC = () => {
       </section>
 
       <DisclosureSection
-        titleFa="مقایسه علمی محصولات و ابزارهای مراقبت کودک"
-        subtitleFa="مقایسه بی‌طرفانه بر پایه دستورالعمل‌های AAP، WHO و FDA"
+        titleFa="مرکز یکپارچه مقایسه محصولات و ابزارهای مراقبت کودک"
+        subtitleFa="مقایسه علمی اشکال دارویی، برندهای ایرانی و تطبیق ظاهر بسته‌ها"
         tone="sage"
         icon={<Sparkles className="h-4 w-4 shrink-0" />}
       >
-        <ProductComparisonSection embedded />
+        <UnifiedComparisonHub embedded initialTab="scientific" />
       </DisclosureSection>
 
       <SourceBadge sourceIds={['applied12_diaper', 'nelson_22_general']} reviewStatus="VERIFIED" embedded />

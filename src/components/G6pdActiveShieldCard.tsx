@@ -38,22 +38,22 @@ export const G6pdActiveShieldCard: React.FC<{ embedded?: boolean }> = ({ embedde
   const resultStyles =
     lookup.tier === 'HIGH_AVOID' || lookup.tier === 'HOUSEHOLD_TRIGGER_AVOID'
       ? {
-          box: 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]',
-          ink: 'text-[var(--mano-danger)]',
+          box: 'border-[var(--mano-danger-border)] border-r-[4px] border-r-[var(--mano-danger)] bg-[var(--mano-danger-soft)]',
+          ink: 'text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]',
         }
       : lookup.tier === 'CAUTION_REGIMEN_DEPENDENT' || lookup.tier === 'UNKNOWN_REQUIRE_REVIEW'
         ? {
-            box: 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)]',
-            ink: 'text-[var(--mano-gold-ink)]',
+            box: 'border-[var(--mano-gold-border)] border-r-[4px] border-r-[var(--mano-gold)] bg-[var(--mano-gold-soft)]',
+            ink: 'text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]',
           }
         : lookup.tier === 'CPIC_LOW_TO_NO_REVIEW'
           ? {
-              box: 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]',
-              ink: 'text-[var(--mano-info-ink)]',
+              box: 'border-[var(--mano-info-border)] border-r-[4px] border-r-[var(--mano-info)] bg-[var(--mano-info-soft)]',
+              ink: 'text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]',
             }
           : {
-              box: 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)]',
-              ink: 'text-[var(--mano-success-ink)]',
+              box: 'border-[var(--mano-success-border)] border-r-[4px] border-r-[var(--mano-success)] bg-[var(--mano-success-soft)]',
+              ink: 'text-[var(--mano-success-ink)] dark:text-[var(--mano-success)]',
             };
 
   return (
@@ -184,11 +184,11 @@ export const G6pdActiveShieldCard: React.FC<{ embedded?: boolean }> = ({ embedde
 
       <div
         data-testid="g6pd-hemolysis-red-flags"
-        className="space-y-2 rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/75 p-4"
+        className="space-y-2 rounded-[14px] border border-[var(--mano-danger-border)] border-r-[4px] border-r-[var(--mano-danger)] bg-[var(--mano-danger-soft)]/85 p-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--mano-danger)]">
-            <AlertTriangle className="h-4 w-4 shrink-0" />
+          <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-[var(--mano-danger)]" />
             <span>علائم خطر حمله همولیز حاد — مراجعه فوری به اورژانس</span>
           </div>
           <span

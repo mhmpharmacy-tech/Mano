@@ -5,7 +5,21 @@ import ownerCatalogScope from '../data/clinical-rules/owner-catalog-scope-v71.js
 import unifiedCatalog from '../data/clinical-rules/unified-product-review.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 import { isRetiredAtlasPackageSearch, findLensLabelCandidates, findActiveAtlasProduct, atlasProductPhotoState, atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
+
+test('Latin NAN HA stage names match only the same active package', () => {
+  for (const [queries, key] of [
+    [['NAN HA2', 'NAN HA ۲', 'NAN-HA2', 'NANHA2', 'NAN HA2 400 g'], 'family:nan-ha-2'],
+    [['NAN HA1', 'NAN HA ۱', 'NAN-HA1'], 'base:nan-ha-1'],
+  ] as const) {
+    for (const query of queries) {
+      assert.deepEqual(searchPublicAtlasProducts(query).map(product => product.key), [key], query);
+      assert.deepEqual(searchPublicAtlasProducts(query, 'medicine'), [], query);
+    }
+  }
+  assert.deepEqual(searchPublicAtlasProducts('NAN HA2 370 g'), []);
+});
 
 test('known public visual has a product detail and editable question draft',()=>{
   const key='base:kharazmi-adsol';
@@ -127,6 +141,20 @@ test('local Lens leaves unentered identity unknown and does not infer a photo fr
   assert.ok(c.rows.every(x=>x.status==='unknown'));
 });
 
+test('Lens English and Persian Pulmicort queries honor the written strength and basis',()=>{
+  const lower='family:pulmicort-cobel-neb-025', higher='family:pulmicort-cobel-neb-05';
+  for(const q of ['Pulmicort 0.25 mg/mL','PULMICORT .25 mg/mL','پالمیکورت ۰٫۲۵ میلی‌گرم/میلی‌لیتر']){
+    const result=findLensLabelCandidates(q);
+    assert.deepEqual(result.candidates.map(c=>c.product.key),[lower],q);
+    assert.equal(result.candidates[0]?.referenceKind,'representative');
+    assert.ok(result.candidates[0]?.rows.every(x=>x.status==='unknown'));
+  }
+  assert.deepEqual(findLensLabelCandidates('Pulmicort 0.5 mg/mL').candidates.map(c=>c.product.key),[higher]);
+  for(const q of ['Pulmicort 0.25 mg/2 mL','Pulmicort 25','250']){
+    assert.deepEqual(findLensLabelCandidates(q),{total:0,candidates:[]},q);
+  }
+});
+
  test('retired NAN AL110 is not an active product; NAN LF retains its own photo', () => {
   const old = 'base:nan-al110';
   const current = 'family:nan-expertpro-lf';
@@ -237,11 +265,11 @@ test('Persian package spelling variants find the corresponding intake records', 
   assert.ok(searchPublicAtlasProducts('ساپو زینک').some(p => p.key === 'pack:saponine-sapo-zinc-200'));
 });
 
-test('Kid3 Forte keeps disputed source strength out of public identity without changing ordinary Kid3',()=>{
+test('Kid3 Forte projects carton-confirmed mL strength while leaving raw history and ordinary Kid3 unchanged',()=>{
   const forte='family:bsk-kid3-fort-15';
   assert.equal(unifiedCatalog.items.find(row=>row.key===forte)?.reportedIdentity?.strength,'400 IU/drop');
-  assert.equal(findActiveAtlasProduct(forte)?.reportedIdentity?.strength,null);
-  assert.equal(publicAtlasProducts.find(row=>row.key===forte)?.reportedIdentity?.strength,null);
+  assert.equal(findActiveAtlasProduct(forte)?.reportedIdentity?.strength,'12000 IU/mL');
+  assert.equal(publicAtlasProducts.find(row=>row.key===forte)?.reportedIdentity?.strength,'12000 IU/mL');
   assert.equal(findActiveAtlasProduct('family:bsk-kid3-15')?.reportedIdentity?.strength,'400 IU/mL');
 });
 
@@ -249,4 +277,38 @@ test('Arta Baby public identity does not assert a disputed probiotic strain',()=
   const key='family:arta-baby-synbiotic-30';
   assert.match(unifiedCatalog.items.find(row=>row.key===key)?.reportedIdentity?.active??'',/BB-12/);
   assert.equal(findActiveAtlasProduct(key)?.reportedIdentity?.active,'سین‌بیوتیک؛ سویه‌های بسته نیازمند تطبیق');
+});
+
+test('public package lookup does not promote held CalciKid or Baby Juice label facts', () => {
+  const calcium = publicAtlasProducts.find(row=>row.key==='family:eurhovital-calcikid-200');
+  const baby = publicAtlasProducts.find(row=>row.key==='base:eurhovital-baby-juice');
+  assert.ok(calcium && baby);
+  assert.equal(calcium.reportedIdentity?.strength, null);
+  assert.match(calcium.reportedIdentity?.active ?? '', /D3/);
+  assert.doesNotMatch(calcium.reportedIdentity?.active ?? '', /D2|10 µg/);
+  assert.ok(calcium.ingredients?.includes('ویتامین K2'));
+  assert.ok(!baby.ingredients?.includes('ویتامین K'));
+});
+
+test('exact reference warnings keep Kid3 concentration conflict and Catosin age boundary',()=>{
+ const fort=getCatalogReferenceProfile('family:bsk-kid3-fort-15');
+ assert.ok(fort);
+ assert.match(fort.reportedStrengthDisplayFa??'', /۱۲٬۰۰۰/);
+ assert.match(fort.identityConflictFa??'', /۱٬۲۰۰/);
+ assert.match(fort.warningsFa, /تعداد قطره/);
+ assert.match(fort.doseReferenceFa, /بدون دوز محاسبه‌پذیر/);
+ assert.doesNotMatch(getCatalogReferenceProfile('family:bsk-kid3-15')?.warningsFa??'', /۱۲٬۰۰۰/);
+ assert.match(getCatalogReferenceProfile('family:catosin-plus-sina-mdi-25-125')?.ageGroupFa??'', /۱۲ سال و کمتر/);
+ assert.doesNotMatch(getCatalogReferenceProfile('family:seroflo-koushan-mdi-25-125')?.ageGroupFa??'', /۱۲ سال و کمتر/);
+});
+
+test('specific oral-care product facts never transfer fluoride quantities to a flavor or instructions to a brush',()=>{
+ const banana=getCatalogReferenceProfile('family:irox-kids-dental-banana');
+ assert.ok(banana); assert.match(banana.indicationSummaryFa,/حاوی فلوراید/);
+ assert.doesNotMatch(banana.indicationSummaryFa,/۰٫۳۵/);
+ for(const key of ['pack:babyland-kids-toothbrush-379','pack:rejoy-reborn-toothbrush-202']){
+  const brush=getCatalogReferenceProfile(key); assert.ok(brush);
+  assert.match(brush.doseReferenceFa,/دوز دارویی ندارد/);
+  assert.doesNotMatch(brush.administrationFa,/فلوراید/);
+ }
 });

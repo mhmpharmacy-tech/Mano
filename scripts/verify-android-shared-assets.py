@@ -66,6 +66,8 @@ def verify_standard(apk, source):
     restricted_hashes = {entry['sha256'] for entry in reference['entries']}
     archived = source.parents[2] / 'docs/review/packshots'
     restricted_hashes.update(hashlib.sha256(p.read_bytes()).hexdigest() for p in archived.glob('*/*') if p.is_file())
+    retired = source.parents[2] / 'docs/review/retired-public-assets'
+    restricted_hashes.update(hashlib.sha256(p.read_bytes()).hexdigest() for p in retired.rglob('*.webp') if p.is_file())
     if not restricted_hashes:
         raise ValueError('Missing review-only reference checksums')
     with zipfile.ZipFile(apk) as archive:
@@ -92,25 +94,51 @@ def verify_standard(apk, source):
         }
         if public.get('schemaVersion') != 1 or public.get('publicationScope') != 'package_visual_only':
             raise ValueError('Invalid public registry')
+        studio = json.loads((source / 'studio-packshots-manifest.json').read_text())
+        if studio.get('schemaVersion') != 1 or studio.get('canvasSize') != 800:
+            raise ValueError('Invalid studio derivative manifest')
+        by_digest = studio['bySourceSha256']
         expected = []
+        selected_payloads = {}
         for entry in public['entries']:
             key, path, digest = entry['productKey'], entry['path'], entry['sha256']
             if not re.fullmatch('[a-f0-9]{64}', digest):
                 raise ValueError('Invalid public hash')
             canonical = key.startswith(('base:', 'family:')) and re.fullmatch(
                 rf'/assets/images/published-products/{digest}[.](webp|jpg|png)', path)
-            if digest not in blocked and (canonical or aliases.get(key) == path):
-                expected.append(entry)
+            if digest in blocked or not (canonical or aliases.get(key) == path):
+                continue
+            original = (source.parents[2] / ('public' + path)).read_bytes()
+            if hashlib.sha256(original).hexdigest() != digest:
+                raise ValueError('Original public visual bytes changed: ' + path)
+            derivative = by_digest.get(digest)
+            asset_path, payload = path, original
+            if derivative is not None:
+                studio_path, studio_digest = derivative['studioPath'], derivative['studioSha256']
+                if (derivative.get('sourceSha256') != digest
+                        or derivative.get('width') != 800 or derivative.get('height') != 800
+                        or not re.fullmatch(rf'/assets/images/studio-packshots/(?:published|representatives|products|catalog|references)/{digest}[.]webp', studio_path)
+                        or not re.fullmatch('[a-f0-9]{64}', studio_digest)
+                        or studio_digest in blocked):
+                    raise ValueError('Invalid derivative binding for public visual: ' + key)
+                payload = (source.parents[2] / ('public' + studio_path)).read_bytes()
+                if hashlib.sha256(payload).hexdigest() != studio_digest:
+                    raise ValueError('Public studio derivative bytes changed: ' + studio_path)
+                asset_path = studio_path
+                entry = dict(entry, studioPath=studio_path, studioSha256=studio_digest)
+            expected.append(entry)
+            previous = selected_payloads.setdefault(asset_path, payload)
+            if previous != payload:
+                raise ValueError('Conflicting public visual payload: ' + asset_path)
         prefix = 'assets/published-package-visuals/'
         expected_names = {prefix + 'registry.json'}
         names = archive.namelist()
         registry_path = prefix + 'registry.json'
         if names.count(registry_path) != 1 or json.loads(archive.read(registry_path)) != dict(public, entries=expected):
             raise ValueError('Incorrect public visual registry projection')
-        for entry in expected:
-            name = prefix + entry['path'].removeprefix('/assets/images/')
-            data = (source.parents[2] / ('public' + entry['path'])).read_bytes()
-            if hashlib.sha256(data).hexdigest() != entry['sha256'] or names.count(name) != 1 or archive.read(name) != data:
+        for path, payload in selected_payloads.items():
+            name = prefix + path.removeprefix('/assets/images/')
+            if names.count(name) != 1 or archive.read(name) != payload:
                 raise ValueError(f'Public visual missing or changed: {name}')
             expected_names.add(name)
         if {name for name in names if name.startswith(prefix) and not name.endswith('/')} != expected_names:

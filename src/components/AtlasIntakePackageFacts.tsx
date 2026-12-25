@@ -18,7 +18,7 @@ export function AtlasIntakePackageFacts({ productKey }: { productKey: string }) 
   return <section className="min-w-0 space-y-3 rounded-xl border border-[var(--mano-border)] p-3" aria-labelledby="atlas-intake-facts-heading" data-testid="atlas-intake-facts">
     <h2 id="atlas-intake-facts-heading" className="font-bold">مشخصات و برچسب همین بسته</h2>
     {scope && <p className="text-xs leading-6">{scope}</p>}
-    {warnings.length>0&&<div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100" aria-label="نکات مهم روی برچسب">
+    {warnings.length>0&&<div className="rounded-lg border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-3 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]" aria-label="نکات مهم روی برچسب">
       <ul className="list-disc space-y-1 ps-5 text-sm font-semibold leading-7">{warnings.map(warning=><li key={warning}>{warning}</li>)}</ul>
     </div>}
     <AtlasDisclosure title="ترکیبات و حساسیت‌ها" tone="composition">

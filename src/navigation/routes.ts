@@ -1,3 +1,9 @@
+export const FAMILY_GUIDE_IDS = ['fever', 'nutrition', 'medicines'] as const;
+export type FamilyGuideId = typeof FAMILY_GUIDE_IDS[number];
+function isFamilyGuideId(value: string | null): value is FamilyGuideId {
+  return FAMILY_GUIDE_IDS.some(id => id === value);
+}
+
 export type AppRoute =
   | { name: 'home' }
   | { name: 'product-atlas'; productKey?: string }
@@ -12,7 +18,7 @@ export type AppRoute =
   | { name: 'medicine-detail'; slug: string }
   | { name: 'topics' }
   | { name: 'topic-detail'; slug: string }
-  | { name: 'faq'; initialQuery?: string }
+  | { name: 'faq'; initialQuery?: string; guide?: FamilyGuideId }
   | { name: 'supplements-hygiene'; initialTab?: 'supplements' | 'hygiene' | 'food_supplements' | 'formula'; initialGuideId?: string; initialVariantId?: string }
   | { name: 'skin' }
   | { name: 'devices'; initialGuideId?: string }
@@ -59,6 +65,7 @@ export function routeToHash(route: AppRoute): string {
     case 'growth':
       return route.initialTab === 'milestones' ? '#/growth?tab=milestones' : '#/growth';
     case 'faq':
+      if (route.guide) return `#/faq?guide=${route.guide}`;
       return route.initialQuery
         ? `#/faq?q=${encodeURIComponent(route.initialQuery)}`
         : '#/faq';
@@ -123,6 +130,8 @@ export function parseHashToRoute(hash: string): AppRoute {
           ? { name: 'topic-detail', slug: decodeURIComponent(segs[1]) }
           : { name: 'topics' };
       case 'faq': {
+        const guide = query.get('guide');
+        if (isFamilyGuideId(guide)) return { name: 'faq', guide };
         const initialQuery = query.get('q') || undefined;
         return initialQuery ? { name: 'faq', initialQuery } : { name: 'faq' };
       }

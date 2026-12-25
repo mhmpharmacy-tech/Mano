@@ -5,6 +5,14 @@ import { publishedPackageVisualCaption, type PublishedPackageVisual } from './pu
 
 // Explicit visual-only associations. Never infer product identity from names or photo paths.
 const pins: Record<string,{productKey:string;sha256:string;path:string}> = {
+  "hyg_hydroderm_diaper": {"productKey":"family:hydroderm-diaper-75","sha256":"197ece27d2b4ec1112e3ca4f2815a5efbcfd243e8fa8bc0ad3e99798c26854d7","path":"/assets/images/published-products/197ece27d2b4ec1112e3ca4f2815a5efbcfd243e8fa8bc0ad3e99798c26854d7.png"},
+  "hyg_hydroderm_sunblock_spray": {"productKey":"family:hydroderm-baby-sun-spray-100","sha256":"2737f9bb85b6304e44530f8cf871854b499478e2597d0a1af9387472ac1fafec","path":"/assets/images/published-products/2737f9bb85b6304e44530f8cf871854b499478e2597d0a1af9387472ac1fafec.png"},
+  "hyg_misswake_kids_toothpaste": {"productKey":"family:misswake-kitty-50","sha256":"433104c6f9ac3200fc9ca281ba5d2ad939a63d00f8d0fb4bbf4a2f7e77726611","path":"/assets/images/published-products/433104c6f9ac3200fc9ca281ba5d2ad939a63d00f8d0fb4bbf4a2f7e77726611.webp"},
+  "hyg_ardene_solaris_kids": {"productKey":"family:ardene-solaris-newgen-kids-100","sha256":"337d09b04c1f69f649e20932ce38d96c87d88b3d2a2d167fb2108c17e69ed319","path":"/assets/images/published-products/337d09b04c1f69f649e20932ce38d96c87d88b3d2a2d167fb2108c17e69ed319.png"},
+  "hyg_irox_body_lotion_100": {"productKey":"base:irox-baby-body-lotion","sha256":"274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50","path":"/assets/images/published-products/274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50.webp"},
+  "hyg_matilda_gentle_shampoo": {"productKey":"family:matilda-gentle-shampoo","sha256":"302f981ac532ec05ddeafbd5d51c2601d522153707a95f78d0f7a7511f22a4f0","path":"/assets/images/published-products/302f981ac532ec05ddeafbd5d51c2601d522153707a95f78d0f7a7511f22a4f0.webp"},
+  "hyg_matilda_sun_rollon": {"productKey":"family:matilda-kids-roll-spf50plus","sha256":"418d6a06e4f453087d5a948cd4ca9923c6f3502bb5c3d917db4414678efe2cfb","path":"/assets/images/published-products/418d6a06e4f453087d5a948cd4ca9923c6f3502bb5c3d917db4414678efe2cfb.webp"},
+  "hyg_matilda_atopic_cleansing": {"productKey":"family:matilda-atopic-cleanser","sha256":"474f4e44027cff7bc3e7c530ff0797a3b33c848b5c9f9560f9636a8a12e86330","path":"/assets/images/published-products/474f4e44027cff7bc3e7c530ff0797a3b33c848b5c9f9560f9636a8a12e86330.webp"},
   "var_vit_ad_hph": {
     "productKey": "base:hegmatan-ad-drops",
     "path": "/assets/images/published-products/858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5.webp",

@@ -79,7 +79,7 @@ function ProductChoice({product,selected,onSelect}:{product:Product;selected:boo
       <span className="flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-lg bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]"><ImageOff aria-hidden="true" className="h-6 w-6"/><span className="text-xs">تصویر موجود نیست</span></span>}
     <span className="mt-2 block text-xs font-bold leading-6"><ProductName product={product}/></span>
     {product.reportedIdentity?.strength && <span className="block break-words text-xs" dir="auto">{product.reportedIdentity.strength}</span>}
-    {identification && <span className="mt-1 block text-xs font-bold text-amber-900 dark:text-amber-200">{identification.warning}</span>}
+    {identification && <span className="mt-1 block text-xs font-bold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">{identification.warning}</span>}
     {entry?.representative && <span className="block text-xs font-bold">{entry.familyIdentityReference ? "نماینده از بستهٔ مرجع: " + entry.visual.sourceName : "تصویر نماینده"}</span>}
     {selected && <span className="mt-1 flex items-center gap-1 text-xs font-bold text-[var(--mano-primary)]"><Check aria-hidden="true" className="h-4 w-4"/>انتخاب شده</span>}
   </button>;
@@ -89,7 +89,7 @@ function SelectedPackage({ product }: { product: Product }) {
   const photo = atlasProductPhotoState(product.key);
   const [failed, setFailed] = useState(false);
   const identification=photo.kind!=='available'?atlasDisplayableIdentificationReference(product.key):undefined;
-  if (identification) return <div className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-2 text-amber-950 dark:bg-amber-950 dark:text-amber-100">
+  if (identification) return <div className="space-y-2 rounded-xl border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-2 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
     <img src={normalizedPackshotPath(identification.path)} decoding="async" loading="lazy" alt={identification.title} className="h-32 w-full rounded-lg bg-white object-contain"/>
     <p className="text-xs font-bold">{identification.title}</p><p className="text-xs leading-6">{identification.warning}</p>
   </div>;
@@ -99,7 +99,7 @@ function SelectedPackage({ product }: { product: Product }) {
   return <div className="rounded-xl border border-[var(--mano-border)] p-2">
     {!failed && <img src={normalizedPackshotPath(entry.visual.path)} decoding="async" onError={() => setFailed(true)} alt={'مرجع ظاهر بسته: ' + entry.visual.name} loading="lazy" className="h-32 w-full rounded-lg bg-white object-contain"/>}
     {failed && <p className="text-xs">تصویر در دسترس نیست</p>}
-    <p className="mt-1 text-xs leading-6">{entry.familyIdentityReference ? 'نماینده از بستهٔ مرجع: ' + entry.visual.sourceName + '؛ عکس دقیق این محصول نیست.' : entry.visual.identityConflictReferenceOnly ? 'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده' : entry.representative ? 'تصویر نماینده؛ ممکن است با محصول انتخابی متفاوت باشد.' : 'مرجع ظاهری؛ متن برچسب تأیید نشده است.'}</p>
+    <p className="mt-1 text-xs leading-6">{entry.familyIdentityReference ? 'نماینده از بستهٔ مرجع: ' + entry.visual.sourceName + '؛ عکس دقیق این محصول نیست.' : entry.visual.identityConflictReferenceOnly ? 'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده' : entry.representative ? 'تصویر نماینده؛ ممکن است با محصول انتخابی متفاوت باشد.' : 'متن برچسب تأیید نشده است.'}</p>
   </div>;
 }
 
