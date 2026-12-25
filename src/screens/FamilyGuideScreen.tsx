@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { NonDrugFeverCareSheet } from '../components/NonDrugFeverCareSheet.tsx';
 import { OfflineEmergencyModal } from '../components/OfflineEmergencyModal.tsx';
