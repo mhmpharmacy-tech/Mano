@@ -1,0 +1,5 @@
+# Source exclusion: tedizolid pediatric dosing
+
+**Status: BLOCKED for manual and automated import.** Antibiotics Basics for Clinicians, 4th edition, review-copy PDF p. 459, row `Tedizolid`: the printed dose unit incorrectly presents a weight-based amount shared across oral and IV administration. This is visible in the PDF itself, not an OCR artifact. Do not quote the value, correct it by guessing, or use adjacent rows as a substitute.
+
+[Current US SIVEXTRO labeling, §§2.1–2.3](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=75672079-589f-451a-bdbf-eaebcfcc80a9) separates weight-banded injectable dosing and oral tablet eligibility. Use this source only as a corroborating comparator. It does not establish Iranian product identity, eligibility, or dosing. Any future exact-product rule requires separate current primary evidence, explicit route/indication/age and weight bounds, units and maximum checked, and pharmacist review. This record is provenance only; no catalog, dose engine, or public counseling changes.
