@@ -2805,6 +2805,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1104"
       ],
       "note": "Exact NAN stage aliases and educational device navigation only. Typecheck and 34 focused tests passed locally; full PR CI pending. No clinical or deployment claim."
+    },
+    {
+      "id": "pr-1102-deployment-8a994c7b",
+      "type": "deployment",
+      "observed_main": "8a994c7bc5e1f4fda83532298c5dfc58b97c6323",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1102",
+        "https://manokid.com/mano-release.json"
+      ],
+      "note": "Exact public checkout marker, verified index hash and HTTP 200 JavaScript. All eight main workflow runs passed; no change to medical data or image library."
     }
   ]
 }
