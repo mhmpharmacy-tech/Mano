@@ -1271,7 +1271,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
       },
       {
         id: 'hyg_hydroderm_diaper',
-        nameFa: 'کرم محافظ ناحیهٔ پوشک هیدرودرم بیبی (Hydroderm Baby)',
+        nameFa: 'کرم محافظ ناحیهٔ پوشک هیدرودرم بیبی، ۷۵ گرم (Hydroderm Baby)',
         brandMakerFa: 'لابراتوار پارس حیان • ایران',
         dosageFormFa: 'کرم محافظ ناحیهٔ پوشک',
         ageRangeFa: 'حداقل سن روی بستهٔ فعلی تأیید نشده است',
