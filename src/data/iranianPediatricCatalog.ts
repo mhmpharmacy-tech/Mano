@@ -1551,7 +1551,7 @@ export const IRANIAN_COMPARE_CATEGORIES: IranianCompareCategory[] = [
   { id: 'cmp_bath', labelFa: 'شامپو، سیندت و مو', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_bath_skin.variants },
   { id: 'cmp_oral', labelFa: 'مسواک و خمیردندان', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_oral_teeth.variants },
   { id: 'cmp_feeding_gear', labelFa: 'شیشه‌شیر و پستانک', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_feeding_baby_gear.variants },
-  { id: 'cmp_saline', labelFa: 'بینی و سالین ۰٫۹٪', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_nose_eye_ear.variants },
+  { id: 'cmp_saline', labelFa: 'سالین بینی', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_nose_eye_ear.variants },
   { id: 'cmp_bottle', labelFa: 'شیشه‌شوی و دست', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_hands_nails_bottles.variants },
 ];
 
