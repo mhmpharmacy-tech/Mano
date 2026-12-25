@@ -2890,6 +2890,16 @@
         "https://manokid.com/#/product-atlas"
       ],
       "note": "8/8 main push CI. Exact public marker and served index SHA. Live Atlas JS HTTP 200, Vary Accept-Encoding, 4,582,633 identity bytes, 388,522 gzip, 293,495 Brotli; both decoded variants byte-identical. Browser NAN HA2 search shows exactly 1 match, 400 g. No latency claim."
+    },
+    {
+      "id": "pr-1106-merge-fe64e220",
+      "type": "merge",
+      "observed_main": "fe64e2203f86b0bebdc0c7bbe12b4459a1a6f05a",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1106"
+      ],
+      "note": "5/5 exact-head PR workflows passed; Firefox and Chromium both passed after rerun of initially canceled Firefox. Compared intervening #1105 on main: no overlap, server-only compression. Normal exact-head merge verified on main; push checks and public validation pending."
     }
   ]
 }
