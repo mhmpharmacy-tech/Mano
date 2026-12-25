@@ -2985,6 +2985,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51808542265"
       ],
       "note": "14 exact-head workflows passed. Guarded merge with manufacturer-confirmed vanilla fluoride-free wording; approved scope only; public parity pending."
+    },
+    {
+      "id": "20261225-1110-interaction-deployed",
+      "type": "deployment",
+      "observed_main": "a1f253abe53431dc35b7c89191bc28d0a9748f34",
+      "status": "verified_public",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1110",
+        "https://manokid.com/mano-release.json",
+        "https://manokid.com/#/medicines"
+      ],
+      "note": "8/8 exact push workflows for merge and for currently served descendant. Index SHA-256 7180966a796119b2c5e4df5f113b2576b204638cf1674a02d38b7cb83f095a37. Three live browser scenarios: broad antibiotic+iron no universal interval; antibiotic+ORS no interaction clearance; identical acetaminophen retains duplicate alert. No dosage changes, no Android store claim."
     }
   ]
 }
