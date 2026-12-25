@@ -5,6 +5,7 @@ import ownerCatalogScope from '../data/clinical-rules/owner-catalog-scope-v71.js
 import unifiedCatalog from '../data/clinical-rules/unified-product-review.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 import { isRetiredAtlasPackageSearch, findLensLabelCandidates, findActiveAtlasProduct, atlasProductPhotoState, atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
 
 test('known public visual has a product detail and editable question draft',()=>{
@@ -274,4 +275,16 @@ test('public package lookup does not promote held CalciKid or Baby Juice label f
   assert.doesNotMatch(calcium.reportedIdentity?.active ?? '', /D2|10 µg/);
   assert.ok(calcium.ingredients?.includes('ویتامین K2'));
   assert.ok(!baby.ingredients?.includes('ویتامین K'));
+});
+
+test('exact reference warnings keep Kid3 concentration conflict and Catosin age boundary',()=>{
+ const fort=getCatalogReferenceProfile('family:bsk-kid3-fort-15');
+ assert.ok(fort);
+ assert.match(fort.reportedStrengthDisplayFa??'', /۱۲٬۰۰۰/);
+ assert.match(fort.identityConflictFa??'', /۱٬۲۰۰/);
+ assert.match(fort.warningsFa, /تعداد قطره/);
+ assert.equal(fort.doseCalculationEligible,false);
+ assert.doesNotMatch(getCatalogReferenceProfile('family:bsk-kid3-15')?.warningsFa??'', /۱۲٬۰۰۰/);
+ assert.match(getCatalogReferenceProfile('family:catosin-plus-sina-mdi-25-125')?.ageGroupFa??'', /۱۲ سال و کمتر/);
+ assert.doesNotMatch(getCatalogReferenceProfile('family:seroflo-koushan-mdi-25-125')?.ageGroupFa??'', /۱۲ سال و کمتر/);
 });
