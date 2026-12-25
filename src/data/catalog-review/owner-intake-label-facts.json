@@ -1496,6 +1496,23 @@
       "reviewHoldFa": "دوز، حداقل سن، نگهداری و مهلت پس از بازکردن از برچسب همین بسته تأیید نشده‌اند.",
       "labelPopulationFa": null,
       "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:irox-milk-tooth-gel-vanilla-80g-0508003",
+      "sourceUrl": "https://iranavandfar.com/product/ژل-دندان-شیری/",
+      "labelScopeFa": "طبق صفحهٔ رسمی ایران‌آوندفر، ژل دندان شیری ایروکس وانیلی ۸۰ گرمی با کد 0508003 فاقد فلوراید است.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "فلوراید: فاقد فلوراید، طبق اعلام سازنده برای همین مدل."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "این مشخصه فقط برای مدل دندان شیری وانیلی است؛ به ژل دندان بچهٔ ایروکس موزی یا توت‌فرنگی تعمیم ندارد.",
+      "reviewHoldFa": "درصد یا ppm، سن عددی، دستور مصرف و نگهداری در این کارت درج نشده‌اند. این رکورد تصویر تطبیق‌یافته ندارد.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     }
   ]
 }

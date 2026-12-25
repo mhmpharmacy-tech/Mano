@@ -43,7 +43,17 @@ class CatalogReferenceProfilesTest {
         val upr = JSONObject(readText("src/data/clinical-rules/unified-product-review.json")).getJSONArray("items")
         val uprKeys = (0 until upr.length()).map { upr.getJSONObject(it).getString("key") }.toSet()
         val pkgRefs = JSONObject(readText("src/data/catalog-review/owner-intake-package-references.json")).getJSONArray("items")
-        val pkgKeys = (0 until pkgRefs.length()).map { pkgRefs.getJSONObject(it).getString("key") }.toSet()
+        val intakeByKey = (0 until pkgRefs.length()).map { pkgRefs.getJSONObject(it) }.associateBy { it.getString("key") }
+        // The Web-only Irox label is package identification, not part of this frozen clinical-profile batch.
+        val manufacturerTextOnlyKey = "pack:irox-milk-tooth-gel-vanilla-80g-0508003"
+        val manufacturerTextOnly = intakeByKey.getValue(manufacturerTextOnlyKey)
+        assertEquals("manufacturer", manufacturerTextOnly.getString("evidenceType"))
+        assertEquals("oral_care", manufacturerTextOnly.getString("group"))
+        assertEquals("۸۰ گرم", manufacturerTextOnly.getString("pack"))
+        assertTrue(manufacturerTextOnly.getString("sourceUrl").startsWith("https://iranavandfar.com/"))
+        assertTrue(manufacturerTextOnly.has("photo") && manufacturerTextOnly.isNull("photo"))
+        assertFalse(profiles.containsKey(manufacturerTextOnlyKey))
+        val pkgKeys = intakeByKey.keys - manufacturerTextOnlyKey
         val marketIds = JSONObject(readText("src/data/catalog-review/20261221-pediatric-market-identities.json")).getJSONArray("items")
         val marketKeys = (0 until marketIds.length()).map { marketIds.getJSONObject(it).getString("key") }.toSet()
         val allExpectedKeys = uprKeys + pkgKeys + marketKeys
