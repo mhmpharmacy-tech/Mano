@@ -292,10 +292,11 @@ export const SYMPTOM_FLOWS: SymptomFlow[] = [
       'نوشابه، آب‌میوه صنعتی و محلول‌های خیلی شیرین',
       'قطع شیر مادر در طول اسهال',
       'دادن داروهای ضداسهال بزرگسالان به کودک',
+      'اگر در مدفوع خون دیدید، آنتی‌بیوتیک باقی‌مانده را خودسرانه شروع نکنید و داروهای کندکنندهٔ روده مثل لوپرامید ندهید؛ برای معاینهٔ فوری اقدام کنید.',
     ],
     relatedArticleSlug: 'when-to-see-doctor',
     relatedMedicationSlugs: ['ors-oral-rehydration'],
-    sourceIds: ['nelson8_gastroenteritis', 'applied12_gastroenteritis'],
+    sourceIds: ['nelson8_gastroenteritis', 'applied12_gastroenteritis', 'cdc_ecoli_clinical'],
     reviewStatus: 'NEEDS_CLINICAL_REVIEW',
   },
   {
