@@ -70,3 +70,13 @@ test('opened bottle discard tracker requires leaflet confirmation and evaluates 
   assert.equal(expiredEval.status, 'expired');
   assert.ok(expiredEval.remainingDays < 0);
 });
+
+test('masked spacer seals before actuation and does not offer universal timers', () => {
+  const guide = MEDICATION_ACADEMY_GUIDES.find((item) => item.id === 'inhaler_spacer');
+  assert.ok(guide);
+  const seal = guide.checklistStepsFa.findIndex((step) => step.includes('بدون نشت'));
+  const puff = guide.checklistStepsFa.findIndex((step) => step.includes('یک پاف بزنید'));
+  assert.ok(seal >= 0 && puff > seal);
+  assert.deepEqual(guide.timers, []);
+  assert.ok(guide.cautionsFa.some((note) => note.includes('ارزیابی فوری')));
+});
