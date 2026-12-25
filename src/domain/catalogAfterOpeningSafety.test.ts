@@ -44,21 +44,23 @@ test('Atlas neutralizes only the 28 exact Batch F formula preparation timing tem
 });
 
 
-test('disputed product strengths stay out of Atlas profile text and nutrient amounts', () => {
-  for (const key of ['base:sanostol-plus-iron']) {
-    const r = getCatalogReferenceProfile(key);
-    assert.ok(r);
-    assert.equal(r.reportedStrengthFa, null);
-    assert.match(r.reportedStrengthDisplayFa ?? '', /تأیید نشده/);
-    assert.ok(r.nutrientFacts.length > 0);
-    for (const n of r.nutrientFacts) {
-      assert.match(n.amountText, /تأیید نشده/);
-      assert.equal(n.servingUnit, null);
-      assert.equal(n.amountDisplayFa, null);
-      assert.equal(n.status, 'needs_label_check');
-    }
+test('Iranian Sanostol Iron shows one carton composition fact without a generic strength or dose', () => {
+  const key = 'base:sanostol-plus-iron';
+  const r = getCatalogReferenceProfile(key);
+  assert.ok(r);
+  assert.equal(r.reportedStrengthFa, null);
+  assert.match(r.reportedStrengthDisplayFa ?? '', /۱۰ میلی‌گرم در هر ۵ میلی‌لیتر.*۱۵۵ میلی‌لیتری.*نه دوز مصرف/);
+  assert.deepEqual(r.nutrientFacts.map(({ingredientFa,amountText,servingUnit,status}) =>
+    [ingredientFa,amountText,servingUnit,status]), [['آهن','10 mg','5 mL','verified_reference']]);
+  assert.match(r.doseReferenceFa, /بدون دوز محاسبه‌پذیر/);
+  assert.equal(r.storageExact, false);
+  assert.match(r.sources[0], /Multi-Sanostol-With-Iron-Syrup/);
+  const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey: key }));
+  assert.match(html, /۱۰ میلی‌گرم در هر ۵ میلی‌لیتر/);
+  assert.doesNotMatch(html, /ظاهراً ۵ mg/);
+  for (const sibling of ['base:multi-sanostol', 'base:sanostol-plus-zinc']) {
+    assert.doesNotMatch(getCatalogReferenceProfile(sibling)?.reportedStrengthDisplayFa ?? '', /آهن: ۱۰ میلی‌گرم/);
   }
-  assert.notEqual(getCatalogReferenceProfile('family:bsk-kid3-15')?.reportedStrengthFa, null);
 });
 
 test('owner-confirmed Kid3 Forte package projects only the mL label strength', () => {
