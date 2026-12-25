@@ -95,6 +95,7 @@ test('audited comparator references have their actual hash-bound public bytes', 
   'var_omega3_syrup',
   'var_omega3_liposomeg',
   'hyg_irox_sweet_sleep',
+  'hyg_ardene_solaris_kids',
   'hyg_irox_body_lotion_100',
   'hyg_matilda_gentle_shampoo',
   'hyg_matilda_sun_rollon',
@@ -118,7 +119,6 @@ test('comparator items awaiting exact photos do not resolve to another product r
   'hyg_misswake_kids_toothpaste',
   'hyg_hydroderm_sunblock_cream',
   'hyg_hydroderm_sunblock_spray',
-  'hyg_ardene_solaris_kids',
   'hyg_hydroderm_diaper',
  ];
  for (const id of ids) {

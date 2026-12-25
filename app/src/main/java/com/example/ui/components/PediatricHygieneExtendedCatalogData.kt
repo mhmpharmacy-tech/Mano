@@ -560,7 +560,7 @@ object PediatricHygieneExtendedCatalogData {
           ),
           PediatricPharmacyProductVariant(
             id = "hyg_ardene_solaris_kids",
-            nameFa = "لوسیون ضدآفتاب کودک سولاریس آردن SPF 50 (Ardene Solaris Kids — ۱۰۰ میلی‌لیتر)",
+            nameFa = "لوسیون ضدآفتاب کودک سولاریس آردن SPF 50 (Ardene Solaris Milk Newgen — ۱۰۰ میلی‌لیتر)",
             brandMakerFa = "پارس حیان (آردن سولاریس) • ایران (۱۰۰ میلی‌لیتر)",
             dosageFormFa = "لوسیون ضدآفتاب کودک SPF 50",
             ageRangeFa = "کودکان ۶ ماه به بالا",
@@ -574,7 +574,7 @@ object PediatricHygieneExtendedCatalogData {
             howToUseFa = "۱۵ دقیقه قبل از آفتاب مقدار کافی روی پوست کودک بمالید و هر ۲ ساعت یا پس از شنا و تعریق تمدید کنید.",
             timingFa = "در ساعات آفتابی روز (۱۰ تا ۱۶) همراه کلاه و عینک مناسب.",
             storageOrSafetyNoteFa = "در زیر ۶ ماه اولویت اصلی سایه و لباس نخی پوشیده است؛ از تماس با چشم پرهیز شود.",
-            searchAliases = "آردن سولاریس Ardene Solaris Kids SPF 50 ضدآفتاب کودک ۱۰۰ میل",
+            searchAliases = "آردن سولاریس Ardene Solaris Milk Newgen SPF 50 ضدآفتاب کودک ۱۰۰ میل",
           ),
           PediatricPharmacyProductVariant(
             id = "hyg_matilda_atopic_cleansing",
