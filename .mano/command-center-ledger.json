@@ -3010,6 +3010,19 @@
         "https://manokid.com/#/product-atlas/pack%3Airox-milk-tooth-gel-vanilla-80g-0508003"
       ],
       "note": "8/8 exact push workflows; live release marker and served index SHA-256 7180966a796119b2c5e4df5f113b2576b204638cf1674a02d38b7cb83f095a37. Atlas returns one exact Vanilla item, text manufacturer-confirmed fluoride-free, no public image or quantitative or clinical fields. Separate live banana and strawberry search results."
+    },
+    {
+      "id": "20261225-1109-sanostol-iron-deployed",
+      "type": "deployment",
+      "observed_main": "876d69252ab677073e8f30fd48e58b2e8ba8e0f6",
+      "status": "verified_public",
+      "catalog_id": "base:sanostol-plus-iron",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1109",
+        "https://manokid.com/mano-release.json",
+        "https://manokid.com/#/product-atlas/base%3Asanostol-plus-iron"
+      ],
+      "note": "8/8 exact push workflows. Marker checkout and served index SHA-256 dd07cf7007943a6e6bce26d39f993d1bbfde233326b5a3259e6ed828f8ee0d69 match. Live Iranian Iron Plus 155 mL shows 10 mg iron per 5 mL from carton, not a dose; plain and zinc detail pages did not inherit amount. No Android public release claimed."
     }
   ]
 }
