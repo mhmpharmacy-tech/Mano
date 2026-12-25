@@ -240,7 +240,7 @@ export const HomeScreen: React.FC = () => {
             </div>
 
             {/* Start by family need, not a medication name */}
-            <div className="mano-stagger-grid grid grid-cols-2 gap-3 pt-1">
+            <div className="mano-stagger-grid grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => navigate(FEATURES.symptoms.route)}
