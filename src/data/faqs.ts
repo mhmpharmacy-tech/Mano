@@ -130,7 +130,7 @@ export const FAQS_CATALOG: FaqItem[] = [
     whenToSeeDoctorFa: ['در صورت تاول، ترشح چرکی، تب یا بهبود نیافتن پس از ۳ روز.'],
     ageRelevanceFa: 'نوزاد تا ۳ سال',
     ageBands: ['NEWBORN', 'INFANT_3_12M', 'TODDLER_1_3Y'],
-    sourceIds: ['aap_fever'],
+    sourceIds: ['aap_fever', 'aad_diaper_rash'],
     keywords: ['سوختگی پوشک', 'پوشک', 'پوست', 'زینک اکساید'],
   },
   {
@@ -609,7 +609,7 @@ export const FAQS_CATALOG: FaqItem[] = [
     whenToSeeDoctorFa: ['عدم بهبود طی ۳ روز، درگیری چین‌ها یا ضایعات اطراف راش نیاز به بررسی دارد؛ تب، تاول یا حال عمومی بد را فوری پیگیری کنید.'],
     ageRelevanceFa: 'نوزاد تا ۳ سال',
     ageBands: ['NEWBORN', 'INFANT_3_12M', 'TODDLER_1_3Y'],
-    sourceIds: ['applied12_diaper'],
+    sourceIds: ['applied12_diaper', 'aad_diaper_rash'],
     keywords: ['پوشک', 'زینک', 'پوست', 'کرم'],
   },
 ];
