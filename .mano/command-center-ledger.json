@@ -2878,6 +2878,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1105"
       ],
       "note": "8/8 exact-head CI passed on patched ec0d0118; guarded normal merge verified on main. Push CI and live encoding verification pending."
+    },
+    {
+      "id": "pr-1105-deployment-99fd68cb",
+      "type": "deployment",
+      "observed_main": "99fd68cb27600a6d12ae58c36aff8452ed08db98",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1105",
+        "https://manokid.com/mano-release.json",
+        "https://manokid.com/#/product-atlas"
+      ],
+      "note": "8/8 main push CI. Exact public marker and served index SHA. Live Atlas JS HTTP 200, Vary Accept-Encoding, 4,582,633 identity bytes, 388,522 gzip, 293,495 Brotli; both decoded variants byte-identical. Browser NAN HA2 search shows exactly 1 match, 400 g. No latency claim."
     }
   ]
 }
