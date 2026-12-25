@@ -11,6 +11,22 @@ import org.junit.Test
 class PediatricHygieneCatalogDedupTest {
 
   @Test
+  fun nasalSalineDoesNotAssignGenericAdviceToAnyNamedPack() {
+    val variants = PediatricSupplementCatalog.allCompareCategories().flatMap { it.variants }
+    val nasal = listOf("hyg_saline_drops", "hyg_saline_spray").map { id ->
+      variants.single { it.id == id }
+    }
+    nasal.forEach { variant ->
+      assertEquals("به دستور همان فرآورده بستگی دارد", variant.ageRangeFa)
+      assertTrue(variant.howToUseFa.orEmpty().contains("دستور مصرف همان بسته"))
+      val displayed = listOf(variant.nameFa, variant.brandMakerFa, variant.searchAliases.orEmpty()).joinToString()
+      listOf("رینوسالتین", "نوزالین", "سپتومار", "سینادارو", "۰٫۹٪").forEach { name ->
+        assertFalse(displayed.contains(name))
+      }
+    }
+  }
+
+  @Test
   fun babyland378SeparatesPositioningFromFirstToothBrushing() {
     val variants = PediatricSupplementCatalog.allCompareCategories().flatMap { it.variants }
     val infant = variants.single { it.id == "hyg_babyland_brush_0_2" }
