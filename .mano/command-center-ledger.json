@@ -3031,6 +3031,22 @@
       "status": "draft",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/1114",
       "note": "Read back FAQ-only draft ae66f2177227f0da7593ae8e03f232987b00fe40; exact-pack instructions unchanged. No clinical approval, merge or deployment."
+    },
+    {
+      "id": "20261225-wave5-1115-draft",
+      "type": "system-check",
+      "observed_main": "876d69252ab677073e8f30fd48e58b2e8ba8e0f6",
+      "status": "draft",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/1115",
+      "note": "Family airway wording and choking guidance; scoped draft with readback; no merge."
+    },
+    {
+      "id": "20261225-wave5-1116-draft",
+      "type": "system-check",
+      "observed_main": "876d69252ab677073e8f30fd48e58b2e8ba8e0f6",
+      "status": "draft",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/1116",
+      "note": "Web and Android spacer mask order and device-specific guidance; regression cases added, results pending; no merge."
     }
   ]
 }
