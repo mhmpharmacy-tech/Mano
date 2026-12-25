@@ -2972,6 +2972,19 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51807797743"
       ],
       "note": "Approved exact interaction-only changes passed six PR workflows and were merged; no dose or age changes. Main push gates and public scenarios remain pending."
+    },
+    {
+      "id": "20261225-irox-1108-merged",
+      "type": "merge",
+      "observed_main": "a1f253abe53431dc35b7c89191bc28d0a9748f34",
+      "status": "merged_pending_live_verification",
+      "catalog_id": "pack:irox-milk-tooth-gel-vanilla-80g-0508003",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1108",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/a1f253abe53431dc35b7c89191bc28d0a9748f34",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51808542265"
+      ],
+      "note": "14 exact-head workflows passed. Guarded merge with manufacturer-confirmed vanilla fluoride-free wording; approved scope only; public parity pending."
     }
   ]
 }
