@@ -30,6 +30,20 @@ import { OfflineEmergencyModal } from '../components/OfflineEmergencyModal.tsx';
 import { ExpectedRecoveryCard } from '../components/ExpectedRecoveryCard.tsx';
 import { DisclosureSection } from '../components/DisclosureSection.tsx';
 
+// UI grouping only: each symptom keeps its existing triage rules and deep link.
+const SYMPTOM_GROUPS = [
+  { id: 'fever', titleFa: 'تب', ids: ['fever'] },
+  { id: 'breathing', titleFa: 'سرفه، تنفس و بینی', ids: ['cough', 'wet_cough', 'runny_nose'] },
+  { id: 'digestion', titleFa: 'گوارش', ids: ['diarrhea_vomiting', 'abdominal_pain', 'constipation'] },
+  { id: 'skin', titleFa: 'پوست و پوشک', ids: ['skin_rash', 'diaper_rash'] },
+  { id: 'eye-ear', titleFa: 'چشم و گوش', ids: ['eye', 'ear'] },
+];
+const assignedSymptoms = new Set(SYMPTOM_GROUPS.flatMap(group => group.ids));
+const symptomGroups = [...SYMPTOM_GROUPS, {
+  id: 'other', titleFa: 'سایر علائم', ids: SYMPTOM_FLOWS.filter(flow => !assignedSymptoms.has(flow.id)).map(flow => flow.id),
+}].map(group => ({ ...group, flows: group.ids.flatMap(id => SYMPTOM_FLOWS.filter(flow => flow.id === id)) }))
+  .filter(group => group.flows.length > 0);
+
 export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ initialFlowId }) => {
   const { childProfile, vaccineBirthDateEpochMs, navigate } = useMano();
   const profileAge = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
@@ -208,40 +222,45 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
           <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
             ۱. علامت اصلی کودک را انتخاب کنید
           </h2>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-            {SYMPTOM_FLOWS.map((f) => {
-              const active = f.id === flow.id;
-              return (
-                <button
-                  key={f.id}
-                  type="button"
-                  data-testid={`symptom-flow-btn-${f.id}`}
-                  aria-pressed={active}
-                  onClick={() => {
-                    resetChecklist();
-                    setSelectedFlowId(f.id);
-                    setCheckedFlags(new Set());
-                  }}
-                  className={`flex min-h-[48px] min-w-0 items-start gap-3 rounded-[16px] border p-3.5 text-start transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
-                    active
-                      ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] ring-1 ring-[var(--mano-primary)]'
-                      : 'border-transparent bg-[var(--mano-surface-soft)]/55 hover:bg-[var(--mano-primary-soft)]/40'
-                  }`}
-                >
-                  <Stethoscope aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[var(--mano-primary)]" />
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                      <span className="text-sm font-bold text-[var(--mano-ink)]">{f.titleFa}</span>
-                      {active && <span aria-hidden="true" className="text-xs font-bold text-[var(--mano-primary)]">انتخاب‌شده</span>}
-                    </div>
-                    <div className="mt-0.5 break-words text-xs leading-6 text-[var(--mano-muted)]">
-                      {f.shortDescFa}
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+          {symptomGroups.map(group => (
+            <section key={group.id} aria-labelledby={`symptom-group-${group.id}`} className="space-y-2">
+              <h3 id={`symptom-group-${group.id}`} className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">{group.titleFa}</h3>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                {group.flows.map((f) => {
+                  const active = f.id === flow.id;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      data-testid={`symptom-flow-btn-${f.id}`}
+                      aria-pressed={active}
+                      onClick={() => {
+                        resetChecklist();
+                        setSelectedFlowId(f.id);
+                        setCheckedFlags(new Set());
+                      }}
+                      className={`flex min-h-[48px] min-w-0 items-start gap-3 rounded-[16px] border p-3.5 text-start transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
+                        active
+                          ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] ring-1 ring-[var(--mano-primary)]'
+                          : 'border-transparent bg-[var(--mano-surface-soft)]/55 hover:bg-[var(--mano-primary-soft)]/40'
+                      }`}
+                    >
+                      <Stethoscope aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[var(--mano-primary)]" />
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                          <span className="text-sm font-bold text-[var(--mano-ink)]">{f.titleFa}</span>
+                          {active && <span aria-hidden="true" className="text-xs font-bold text-[var(--mano-primary)]">انتخاب‌شده</span>}
+                        </div>
+                        <div className="mt-0.5 break-words text-xs leading-6 text-[var(--mano-muted)]">
+                          {f.shortDescFa}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
         </section>
 
         {flow.heroImageKey ? (

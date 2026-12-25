@@ -844,8 +844,17 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await page.getByLabel("داروی اول").waitFor({ state: "visible" });
   await page.getByTestId("medicine-family-safety-guide").click();
   await page.getByTestId("family-guide-medicines").getByText(/بی‌خطر بودن مصرف هم‌زمان را ثابت نمی‌کند/).waitFor();
+  await page.goto(`${origin}/?autostart=1#/topics`, { waitUntil: "networkidle" });
+  const topics = page.getByTestId("topics-screen");
+  const groups = topics.getByTestId("topics-category-filters");
+  await groups.waitFor();
+  assert.ok(await groups.getByRole("button").count() > 2);
+  assert.equal(await groups.getByRole("button", { name: "همه", exact: true }).getAttribute("aria-pressed"), "true");
+  await groups.getByRole("button", { name: "خواب و روتین", exact: true }).click();
+  await topics.getByRole("heading", { name: /راهنمای جامع خواب ایمن/ }).waitFor();
+  assert.equal(await topics.getByRole("heading", { name: /رشد و تکامل کودک/ }).count(), 0);
+  await assertNoPageOverflow(page, "Topic categories");
   await page.goto(`${origin}/?autostart=1#/home`, { waitUntil: "networkidle" });
-  await page.getByTestId("home-screen").waitFor();
 
   const mainHash = new URL(page.url()).hash;
   await page.reload({ waitUntil: "networkidle" });
@@ -1978,6 +1987,16 @@ try {
 
   await page.getByRole("navigation", { name: "ناوبری موبایل" }).getByRole("button", { name: "خانه", exact: true }).click();
   await page.getByTestId("home-cta-symptoms").click();
+  const navigator = page.getByTestId("symptom-navigator-screen");
+  for (const [heading, ids] of [
+    ["تب", ["fever"]], ["سرفه، تنفس و بینی", ["cough", "wet_cough", "runny_nose"]],
+    ["گوارش", ["diarrhea_vomiting", "abdominal_pain", "constipation"]],
+    ["پوست و پوشک", ["skin_rash", "diaper_rash"]], ["چشم و گوش", ["eye", "ear"]],
+  ]) {
+    const group = navigator.getByRole("region", { name: heading, exact: true });
+    for (const id of ids) await group.getByTestId(`symptom-flow-btn-${id}`).waitFor();
+  }
+  assert.equal(await navigator.locator('[data-testid^="symptom-flow-btn-"]').count(), 11);
   assert.equal(await page.getByTestId("triage-temp-input").inputValue(), "", "Triage must not invent a measured temperature");
   assert.equal(await page.getByTestId("triage-duration-input").inputValue(), "", "Triage must not invent symptom duration");
   assert.equal(await page.getByTestId("triage-result-GENERAL_EDUCATIONAL").count(), 0, "Unknown age and measurements must not produce a home-care conclusion");
