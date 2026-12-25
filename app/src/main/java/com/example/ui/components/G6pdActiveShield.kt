@@ -462,6 +462,17 @@ object G6pdActiveShieldEngine {
             ),
           )
         }
+        lookup.tier == G6pdShieldRiskTier.UNKNOWN_REQUIRE_REVIEW -> {
+          flags.add(
+            G6pdCabinetFlag(
+              itemId = item.id,
+              productNameFa = item.productNameFa,
+              isCritical = false,
+              titleFa = "فاویسم: نام فرآورده هنوز تطبیق نشده است: ${item.productNameFa}",
+              bodyFa = "از روی نام ثبت‌شده نمی‌توان وضعیت این فرآورده را تعیین کرد. برچسب و همهٔ مواد مؤثره را با داروساز تطبیق دهید.",
+            ),
+          )
+        }
       }
     }
     return flags

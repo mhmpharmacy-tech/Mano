@@ -77,6 +77,11 @@ test('auditCabinetForG6pd scans cabinet bottles only when G6PD shield is enabled
   assert.equal(flags.length, 3);
   assert.equal(flags.filter((f) => f.severity === 'critical').length, 1);
   assert.ok(flags.some((f) => f.itemId === 'i3' && f.severity === 'critical'));
+  const unknown = {...items[0], id: 'unknown', productNameFa: 'acetaminophen + unknown'};
+  const unknownFlag = auditCabinetForG6pd([unknown], true)[0];
+  assert.equal(unknownFlag.severity, 'warning');
+  assert.match(unknownFlag.titleFa, /هنوز تطبیق نشده/);
+  assert.deepEqual(auditCabinetForG6pd([unknown], false), []);
 });
 
 test('buildClinicVisitSheet includes prominent G6PD alert in plain text and HTML when enabled', () => {

@@ -91,6 +91,11 @@ class G6pdActiveShieldTest {
     val flags = G6pdActiveShieldEngine.auditCabinet(items, g6pdEnabled = true)
     assertEquals(2, flags.size)
     assertTrue(flags.any { it.itemId == "g1" && it.isCritical })
+    val unknown = items.first().copy(id = "unknown", productNameFa = "acetaminophen + unknown")
+    val unknownFlag = G6pdActiveShieldEngine.auditCabinet(listOf(unknown), g6pdEnabled = true).single()
+    assertFalse(unknownFlag.isCritical)
+    assertTrue(unknownFlag.titleFa.contains("هنوز تطبیق نشده"))
+    assertTrue(G6pdActiveShieldEngine.auditCabinet(listOf(unknown), g6pdEnabled = false).isEmpty())
   }
 
   @Test

@@ -387,6 +387,14 @@ export function auditCabinetForG6pd(
         bodyFa:
           'شربت‌های ترکیبی سرماخوردگی چند ماده مؤثره دارند؛ در کودک مبتلا به فاویسم پیش از مصرف، برچسب تمام اجزا را با داروساز بررسی کنید.',
       });
+    } else if (lookup.tier === 'UNKNOWN_REQUIRE_REVIEW') {
+      flags.push({
+        itemId: item.id,
+        productNameFa: item.productNameFa,
+        severity: 'warning',
+        titleFa: `فاویسم: نام فرآورده هنوز تطبیق نشده است: ${item.productNameFa}`,
+        bodyFa: 'از روی نام ثبت‌شده نمی‌توان وضعیت این فرآورده را تعیین کرد. برچسب و همهٔ مواد مؤثره را با داروساز تطبیق دهید.',
+      });
     }
   }
 
