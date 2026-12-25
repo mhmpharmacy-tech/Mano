@@ -1,0 +1,121 @@
+{
+  "checkedOn": "2026-12-25",
+  "mode": "review_only",
+  "approvedForPublic": false,
+  "doseRulesEnabled": false,
+  "track": "oral_care",
+  "clinicalContext": {
+    "status": "primary_professional_general_guidance_not_product_license",
+    "notes": "ADA and AAPD distinguish toothpaste from mouthrinses and professional gels. General supervision, avoiding ingestion, and brushing education must not be mistaken for product-specific instructions or permission to extend labelled age. No usable exact Iranian instructions found via Medscape, WebMD, UpToDate, Daruyab or Darukade in this pass."
+  },
+  "entries": [
+    {
+      "key": "family:irox-kids-dental-strawberry",
+      "name": "ژل دندان بچه ایروکس توت‌فرنگی ۸۰ گرم",
+      "fields": {
+        "identity": {
+          "status": "exact_manufacturer_sku",
+          "notes": "0508001, 80 g; no mL conversion; not manufacturer BAS 0108004 or Irox milk-tooth gel."
+        },
+        "fluoride": {
+          "status": "brand_page_and_owner_label_read_compound_percent_only",
+          "notes": "0.35% sodium monofluorophosphate is the named compound figure; no verified elemental fluoride ppm or available-fluoride assay. No ppm derivation or generic fluoride claim."
+        },
+        "age": {
+          "status": "exact_maker_marketing_positioning",
+          "notes": "7–12 years on the exact manufacturer page; not an independently verified contraindication boundary."
+        },
+        "label": {
+          "status": "current_label_needed",
+          "notes": "Same-SKU rear carton/tube needed for complete warnings, metric and basis of any fluoride claim, and explicit storage and PAO; do not infer or transfer between flavours."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://iranavandfar.com/en/product/irox-baby-tooth-gel-strawberry/",
+          "role": "exact_manufacturer"
+        },
+        {
+          "url": "https://iroxcare.com/product/%DA%98%D9%84-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3-%D8%AA%D9%88%D8%AA-%D9%81%D8%B1%D9%86%DA%AF%DB%8C/",
+          "role": "exact_brand_compound_list"
+        },
+        {
+          "url": "https://mosbatesabz.com/product/irox-kids-tooth-gel-with-strawberry-flavour-fluoridee-and-b5-vitamins-80-g/",
+          "role": "secondary_confirmation_only"
+        },
+        {
+          "url": "https://www.ada.org/resources/ada-library/oral-health-topics/fluoride-topical-and-systemic-supplements/",
+          "role": "general_clinical_guidance"
+        }
+      ]
+    },
+    {
+      "key": "family:irox-kids-dental-banana",
+      "name": "ژل دندان بچه ایروکس موزی ۸۰ گرم",
+      "fields": {
+        "identity": {
+          "status": "exact_manufacturer_sku",
+          "notes": "0508002, 80 g; do not take 100 g or 80 mL from retail."
+        },
+        "fluoride": {
+          "status": "presence_only_on_exact_maker_page",
+          "notes": "No numeric value or compound verified in this source; do not inherit 0.35% from strawberry or generic two-flavour retail descriptions."
+        },
+        "age": {
+          "status": "exact_maker_marketing_positioning",
+          "notes": "7–12 years; secondary 2–12 or 6–12 not adopted."
+        },
+        "label": {
+          "status": "current_label_needed",
+          "notes": "Same-SKU rear carton/tube needed for complete warnings, metric and basis of any fluoride claim, and explicit storage and PAO; do not infer or transfer between flavours."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://iranavandfar.com/en/product/irox-baby-tooth-gel-banana/",
+          "role": "exact_manufacturer"
+        },
+        {
+          "url": "https://www.ada.org/resources/ada-library/oral-health-topics/fluoride-topical-and-systemic-supplements/",
+          "role": "general_clinical_guidance"
+        }
+      ]
+    },
+    {
+      "key": "lead:irox-milk-tooth-gel-vanilla-80g-0508003",
+      "name": "ژل دندان شیری ایروکس وانیل ۸۰ گرم",
+      "fields": {
+        "identity": {
+          "status": "exact_manufacturer_sku_unbound_in_census",
+          "notes": "Iran Avandfar 0508003, 80 g, vanilla; no exact active key located in current source-coverage inventory. A separate pack lead, not a substitute photo or alias for the other two."
+        },
+        "fluoride": {
+          "status": "manufacturer_explicit_fluoride_free",
+          "notes": "Do not present as equivalent to fluoride toothpaste for caries prevention or as a teething pain product."
+        },
+        "age": {
+          "status": "no_exact_numeric_age_observed",
+          "notes": "Milk-tooth positioning only; do not inherit either retailer age or the 7–12 from the other two."
+        },
+        "label": {
+          "status": "current_label_needed",
+          "notes": "Same-SKU rear carton/tube needed for complete warnings, metric and basis of any fluoride claim, and explicit storage and PAO; do not infer or transfer between flavours."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://iranavandfar.com/product/%DA%98%D9%84-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%D8%B4%DB%8C%D8%B1%DB%8C/",
+          "role": "exact_manufacturer"
+        },
+        {
+          "url": "https://www.ada.org/resources/ada-library/oral-health-topics/fluoride-topical-and-systemic-supplements/",
+          "role": "general_clinical_guidance"
+        },
+        {
+          "url": "https://www.aapd.org/research/oral-health-policies--recommendations/use-of-fluoride",
+          "role": "independent_primary_policy"
+        }
+      ]
+    }
+  ]
+}
