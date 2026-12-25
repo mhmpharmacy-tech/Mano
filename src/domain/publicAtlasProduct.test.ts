@@ -5,7 +5,21 @@ import ownerCatalogScope from '../data/clinical-rules/owner-catalog-scope-v71.js
 import unifiedCatalog from '../data/clinical-rules/unified-product-review.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 import { isRetiredAtlasPackageSearch, findLensLabelCandidates, findActiveAtlasProduct, atlasProductPhotoState, atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
+
+test('Latin NAN HA stage names match only the same active package', () => {
+  for (const [queries, key] of [
+    [['NAN HA2', 'NAN HA ۲', 'NAN-HA2', 'NANHA2', 'NAN HA2 400 g'], 'family:nan-ha-2'],
+    [['NAN HA1', 'NAN HA ۱', 'NAN-HA1'], 'base:nan-ha-1'],
+  ] as const) {
+    for (const query of queries) {
+      assert.deepEqual(searchPublicAtlasProducts(query).map(product => product.key), [key], query);
+      assert.deepEqual(searchPublicAtlasProducts(query, 'medicine'), [], query);
+    }
+  }
+  assert.deepEqual(searchPublicAtlasProducts('NAN HA2 370 g'), []);
+});
 
 test('known public visual has a product detail and editable question draft',()=>{
   const key='base:kharazmi-adsol';
@@ -274,4 +288,27 @@ test('public package lookup does not promote held CalciKid or Baby Juice label f
   assert.doesNotMatch(calcium.reportedIdentity?.active ?? '', /D2|10 µg/);
   assert.ok(calcium.ingredients?.includes('ویتامین K2'));
   assert.ok(!baby.ingredients?.includes('ویتامین K'));
+});
+
+test('exact reference warnings keep Kid3 concentration conflict and Catosin age boundary',()=>{
+ const fort=getCatalogReferenceProfile('family:bsk-kid3-fort-15');
+ assert.ok(fort);
+ assert.match(fort.reportedStrengthDisplayFa??'', /۱۲٬۰۰۰/);
+ assert.match(fort.identityConflictFa??'', /۱٬۲۰۰/);
+ assert.match(fort.warningsFa, /تعداد قطره/);
+ assert.match(fort.doseReferenceFa, /بدون دوز محاسبه‌پذیر/);
+ assert.doesNotMatch(getCatalogReferenceProfile('family:bsk-kid3-15')?.warningsFa??'', /۱۲٬۰۰۰/);
+ assert.match(getCatalogReferenceProfile('family:catosin-plus-sina-mdi-25-125')?.ageGroupFa??'', /۱۲ سال و کمتر/);
+ assert.doesNotMatch(getCatalogReferenceProfile('family:seroflo-koushan-mdi-25-125')?.ageGroupFa??'', /۱۲ سال و کمتر/);
+});
+
+test('specific oral-care product facts never transfer fluoride quantities to a flavor or instructions to a brush',()=>{
+ const banana=getCatalogReferenceProfile('family:irox-kids-dental-banana');
+ assert.ok(banana); assert.match(banana.indicationSummaryFa,/حاوی فلوراید/);
+ assert.doesNotMatch(banana.indicationSummaryFa,/۰٫۳۵/);
+ for(const key of ['pack:babyland-kids-toothbrush-379','pack:rejoy-reborn-toothbrush-202']){
+  const brush=getCatalogReferenceProfile(key); assert.ok(brush);
+  assert.match(brush.doseReferenceFa,/دوز دارویی ندارد/);
+  assert.doesNotMatch(brush.administrationFa,/فلوراید/);
+ }
 });

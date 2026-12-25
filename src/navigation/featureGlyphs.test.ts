@@ -44,9 +44,13 @@ test('home copy reflects current educational functionality without unsupported c
   const android = readFileSync(new URL('../../app/src/main/java/com/example/ui/screens/ManoCareHomeScreen.kt', import.meta.url), 'utf8');
   for (const source of [web, android]) {
     assert.match(source, /مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم/);
-    assert.match(source, /نمایش حجم تب‌بر/);
     assert.doesNotMatch(source, /محاسبه‌گر ایمن دوز تب‌بر|بر پایه شواهد بالینی|شواهد‌محور کودک/);
   }
+  assert.match(android, /نمایش حجم تب‌بر/);
+  assert.match(web, /guide: 'fever'/);
+  assert.match(web, /guide: 'nutrition'/);
+  assert.doesNotMatch(web, /نمایش حجم تب‌بر/);
+
 });
 
 test('five supplement artworks share one production asset without replacing detail photos', () => {
@@ -112,7 +116,7 @@ test('editorial finish preserves original brand assets and clinical actions', ()
   assert.doesNotMatch(home, /data-testid="hero-quick-call-115-btn"|href="tel:115"/);
   assert.match(home, /data-testid="hero-quick-emergency-btn"/);
   assert.match(home, /data-testid="home-continue-care"/);
-  assert.match(home, /home-cta-fever-dose/);
+  assert.match(home, /home-cta-fever-guide/);
   assert.match(home, /home-child-profile-btn/);
   assert.match(home, /home-child-age/);
   assert.match(home, /home-vaccine-next-summary/);

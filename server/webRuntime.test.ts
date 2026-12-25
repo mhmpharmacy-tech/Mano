@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
+import { brotliDecompressSync, gunzipSync } from 'node:zlib';
 import path from 'node:path';
 import test, { type TestContext } from 'node:test';
 import express from 'express';
@@ -119,6 +120,69 @@ test('production static files preserve entrypoints, prevent stale HTML, and neve
   }
   assert.doesNotMatch((await fetch(`${origin}/`)).headers.get('content-security-policy') ?? '', /script-src[^;]*'unsafe-inline'/);
   assert.match((await fetch(`${origin}/preview/`)).headers.get('content-security-policy') ?? '', /script-src[^;]*'unsafe-inline'/);
+});
+
+test('production compresses only large hashed browser bundles with safe identity and range fallbacks', async (t) => {
+  const dist = await mkdtemp(path.join(os.tmpdir(), 'mano-web-compression-'));
+  t.after(() => rm(dist, { recursive: true, force: true }));
+  await mkdir(path.join(dist, 'assets'));
+  const fixtures = {
+    '/assets/ProductAtlasScreen-AbCd1234.js': 'export const catalog = [];'.repeat(2_000),
+    '/assets/app-AbCd1234.css': 'body { color: black; }'.repeat(2_000),
+    '/assets/minimal-AbCd1234.js': 'export {};',
+    '/assets/unversioned.js': 'export const data = [];'.repeat(2_000),
+    '/index.html': '<p>Document</p>'.repeat(2_000),
+    '/assets/package.webp': 'synthetic image fixture'.repeat(2_000),
+  };
+  for (const [file, contents] of Object.entries(fixtures)) await writeFile(path.join(dist, file), contents);
+  const app = express();
+  app.get('/api/synthetic', (_req, res) => res.json({ sample: 'example'.repeat(2_000) }));
+  serveProductionWeb(app, dist);
+  const { origin } = await listen(t, app);
+  const request = (file: string, headers: http.OutgoingHttpHeaders, method = 'GET') =>
+    new Promise<{ status: number | undefined; headers: http.IncomingHttpHeaders; body: Buffer }>((resolve, reject) => {
+      http.request(origin + file, { method, headers }, response => {
+        const chunks: Buffer[] = [];
+        response.on('data', chunk => chunks.push(chunk));
+        response.on('error', reject);
+        response.on('end', () => resolve({ status: response.statusCode, headers: response.headers, body: Buffer.concat(chunks) }));
+      }).once('error', reject).end();
+    });
+
+  const js = '/assets/ProductAtlasScreen-AbCd1234.js';
+  for (const file of [js, '/assets/app-AbCd1234.css'] as const) {
+    for (const [encoding, decompress] of [['br', brotliDecompressSync], ['gzip', gunzipSync]] as const) {
+      const result = await request(file, { 'Accept-Encoding': encoding });
+      assert.equal(result.status, 200);
+      assert.equal(result.headers['content-encoding'], encoding);
+      assert.equal(result.headers.vary, 'Accept-Encoding');
+      assert.equal(result.headers['cache-control'], 'public, max-age=31536000, immutable');
+      assert.match(result.headers['content-type'] ?? '', /javascript|css/);
+      assert.equal(decompress(result.body).toString(), fixtures[file]);
+      assert.ok(result.body.length < Buffer.byteLength(fixtures[file]));
+    }
+  }
+
+  for (const headers of [{}, { 'Accept-Encoding': 'br;q=0, gzip;q=0' }] as http.OutgoingHttpHeaders[]) {
+    const identity = await request(js, headers);
+    assert.equal(identity.status, 200);
+    assert.equal(identity.headers['content-encoding'], undefined);
+    assert.equal(identity.headers.vary, 'Accept-Encoding');
+    assert.equal(identity.body.toString(), fixtures[js]);
+  }
+  const head = await request(js, { 'Accept-Encoding': 'br' }, 'HEAD');
+  assert.equal(head.status, 200);
+  assert.equal(head.body.length, 0);
+  assert.equal(head.headers.vary, 'Accept-Encoding');
+  const range = await request(js, { 'Accept-Encoding': 'br, gzip', Range: 'bytes=0-5' });
+  assert.equal(range.status, 206);
+  assert.equal(range.headers['content-encoding'], undefined);
+  assert.equal(range.body.toString(), fixtures[js].slice(0, 6));
+  for (const file of ['/assets/minimal-AbCd1234.js', '/assets/unversioned.js', '/', '/assets/package.webp', '/api/synthetic', '/assets/missing-AbCd1234.js']) {
+    const result = await request(file, { 'Accept-Encoding': 'br, gzip' });
+    assert.equal(result.status, file.includes('missing') ? 404 : 200);
+    assert.equal(result.headers['content-encoding'], undefined, file);
+  }
 });
 
 test('only content-addressed top-level Vite JS/CSS receives immutable cache policy', () => {

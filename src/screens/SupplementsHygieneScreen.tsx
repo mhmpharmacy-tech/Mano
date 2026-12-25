@@ -294,6 +294,12 @@ export const SupplementsHygieneScreen: React.FC<{
           onBackHome={() => navigate({ name: 'home' })}
         />
 
+        {activeTab === 'supplements' && (
+          <nav className="mano-sheet-section" aria-label="راهنمای خانواده درباره مکمل">
+            <a href="#/faq?guide=nutrition" className="mano-btn-outline min-h-[44px]" data-testid="nutrition-family-guide">آیا کودک به مکمل نیاز دارد؟</a>
+          </nav>
+        )}
+
         {/* Step 1: Tabs + Age Filter + Search */}
         <section className="mano-sheet-section mano-sheet-band-sage space-y-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">

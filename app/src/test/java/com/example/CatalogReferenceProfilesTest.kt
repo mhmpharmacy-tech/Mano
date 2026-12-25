@@ -36,14 +36,24 @@ class CatalogReferenceProfilesTest {
             "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids"
         )
         val ownerConfirmedFort = "family:bsk-kid3-fort-15"
-        val disputedIron = "base:sanostol-plus-iron"
+        val confirmedIronCarton = "base:sanostol-plus-iron"
         fun hasArchiveConflict(p: JSONObject) =
             !p.isNull("identityConflictFa") && p.optString("identityConflictFa").isNotBlank()
 
         val upr = JSONObject(readText("src/data/clinical-rules/unified-product-review.json")).getJSONArray("items")
         val uprKeys = (0 until upr.length()).map { upr.getJSONObject(it).getString("key") }.toSet()
         val pkgRefs = JSONObject(readText("src/data/catalog-review/owner-intake-package-references.json")).getJSONArray("items")
-        val pkgKeys = (0 until pkgRefs.length()).map { pkgRefs.getJSONObject(it).getString("key") }.toSet()
+        val intakeByKey = (0 until pkgRefs.length()).map { pkgRefs.getJSONObject(it) }.associateBy { it.getString("key") }
+        // The Web-only Irox label is package identification, not part of this frozen clinical-profile batch.
+        val manufacturerTextOnlyKey = "pack:irox-milk-tooth-gel-vanilla-80g-0508003"
+        val manufacturerTextOnly = intakeByKey.getValue(manufacturerTextOnlyKey)
+        assertEquals("manufacturer", manufacturerTextOnly.getString("evidenceType"))
+        assertEquals("oral_care", manufacturerTextOnly.getString("group"))
+        assertEquals("۸۰ گرم", manufacturerTextOnly.getString("pack"))
+        assertTrue(manufacturerTextOnly.getString("sourceUrl").startsWith("https://iranavandfar.com/"))
+        assertTrue(manufacturerTextOnly.has("photo") && manufacturerTextOnly.isNull("photo"))
+        assertFalse(profiles.containsKey(manufacturerTextOnlyKey))
+        val pkgKeys = intakeByKey.keys - manufacturerTextOnlyKey
         val marketIds = JSONObject(readText("src/data/catalog-review/20261221-pediatric-market-identities.json")).getJSONArray("items")
         val marketKeys = (0 until marketIds.length()).map { marketIds.getJSONObject(it).getString("key") }.toSet()
         val allExpectedKeys = uprKeys + pkgKeys + marketKeys
@@ -302,10 +312,10 @@ class CatalogReferenceProfilesTest {
         assertEquals(258, archiveNutrients.values.sumOf { rows -> rows.count { it.optString("status") != "verified_reference" } })
         for (profile in activeSupplements) {
             val rawRows = archiveNutrients.getValue(profile.key)
-            val expectedSize = if (profile.key == ownerConfirmedFort) 1 else rawRows.size
+            val expectedSize = if (profile.key == ownerConfirmedFort || profile.key == confirmedIronCarton) 1 else rawRows.size
             val expectedVerified = when (profile.key) {
                 ownerConfirmedFort -> 1
-                disputedIron -> 0
+                confirmedIronCarton -> 1
                 "family:eurhovital-calcikid-200" -> rawRows.count { it.optString("status") == "verified_reference" && !it.optString("ingredientFa").startsWith("ویتامین D") }
                 else -> rawRows.count { it.optString("status") == "verified_reference" }
             }
@@ -328,9 +338,21 @@ class CatalogReferenceProfilesTest {
         assertTrue(lipokid.nutrientFacts.all { !it.isVerifiedReference })
         val osticapLiquid = requireNotNull(profiles["pack:vivatune-osticap-liquid-200"])
         assertTrue(osticapLiquid.nutrientFacts.all { !it.isVerifiedReference })
-        // Conflicted supplements must never expose unflagged verified_reference rows
+        // Keep numeric rows blocked for every unresolved conflict. The Sanostol carton has
+        // one independently confirmed composition fact while other presentations remain gated.
         activeSupplements.filter { it.identityConflictFa != null }.forEach { conflicted ->
-            assertTrue("Conflict item ${conflicted.key} has verified row", conflicted.nutrientFacts.none { it.isVerifiedReference })
+            val verified = conflicted.nutrientFacts.filter { it.isVerifiedReference }
+            if (conflicted.key == confirmedIronCarton) {
+                assertEquals("155 mL", conflicted.reportedPackFa)
+                assertEquals(1, verified.size)
+                assertEquals("آهن", verified.single().ingredientFa)
+                assertEquals("10 mg", verified.single().amountText)
+                assertEquals("5 mL", verified.single().servingUnit)
+                assertNull(conflicted.reportedStrengthFa)
+                assertTrue(conflicted.doseReferenceFa.contains("بدون دوز محاسبه‌پذیر"))
+            } else {
+                assertTrue("Conflict item ${conflicted.key} has verified row", verified.isEmpty())
+            }
         }
 
         // Verify Batch 7 Persian-first dual-unit display & honest 3-state pack label script priority
@@ -360,16 +382,16 @@ class CatalogReferenceProfilesTest {
         assertEquals("۷ میلی‌گرم (mg)", bioprosyn.nutrientFacts.first().amountDisplayFa)
         assertEquals("هر ۱ میلی‌لیتر (1 mL)", bioprosyn.nutrientFacts.first().servingUnitDisplayFa)
         assertEquals("ال‌آرژنین (L-Arginine)", profiles["pack:vita-khosh-arginine-200"]?.genericOrActiveDisplayFa)
-        for (key in listOf("base:sanostol-plus-iron")) {
-            val held = requireNotNull(profiles[key])
-            assertNull(held.reportedStrengthFa)
-            assertTrue(held.reportedStrengthDisplayFa.orEmpty().contains("تأیید نشده"))
-            assertTrue(held.nutrientFacts.isNotEmpty())
-            assertTrue(held.nutrientFacts.all { n ->
-                n.amountText.contains("تأیید نشده") && n.servingUnit == null &&
-                    n.amountDisplayFa == null && !n.isVerifiedReference
-            })
-        }
+        val ironCarton = requireNotNull(profiles[confirmedIronCarton])
+        assertNull(ironCarton.reportedStrengthFa)
+        assertTrue(ironCarton.reportedStrengthDisplayFa.orEmpty().contains("۱۰ میلی‌گرم در هر ۵ میلی‌لیتر"))
+        assertTrue(ironCarton.reportedStrengthDisplayFa.orEmpty().contains("نه دوز مصرف"))
+        assertEquals("آهن", ironCarton.nutrientFacts.single().ingredientFa)
+        assertEquals("10 mg", ironCarton.nutrientFacts.single().amountText)
+        assertEquals("5 mL", ironCarton.nutrientFacts.single().servingUnit)
+        assertTrue(ironCarton.doseReferenceFa.contains("بدون دوز محاسبه‌پذیر"))
+        assertFalse(ironCarton.storageExact)
+        assertTrue(ironCarton.sources.first().contains("Multi-Sanostol-With-Iron-Syrup"))
         val fort = requireNotNull(profiles["family:bsk-kid3-fort-15"])
         assertEquals("12,000 IU/mL", fort.reportedStrengthFa)
         assertEquals("1 mL", fort.nutrientFacts.single().servingUnit)

@@ -355,17 +355,17 @@ object MedicationOverlapEngine {
         ),
       )
       pairText.contains("antibiotic") || medA.category.id == "antibiotics" || medB.category.id == "antibiotics" -> MedicationOverlapResult(
-        severity = AlertSeverity.INFO,
-        titleFa = "بررسی تکمیل دوره و فاصله مصرف با کارشناس",
-        summaryFa = "آنتی‌بیوتیک باید سر ساعت و تا پایان دوره کامل با فاصله مناسب از مکمل‌ها (مثل آهن یا زینک در برخی موارد) مصرف شود.",
-        actionStepsFa = listOf("فاصله زمانی با لبنیات یا مکمل‌ها را روی برچسب داروخانه بخوانید."),
+        severity = AlertSeverity.CAUTION,
+        titleFa = "زمان‌بندی آنتی‌بیوتیک و فرآوردهٔ همراه نیازمند بررسی است",
+        summaryFa = "نام این گروه برای تأیید نبود تداخل یا تعیین فاصلهٔ مصرف کافی نیست. مادهٔ مؤثره و شکل هر دو فرآورده باید بررسی شود.",
+        actionStepsFa = listOf("نام و برچسب هر دو فرآورده را با داروساز بررسی کنید؛ برنامهٔ تجویزشده را خودسرانه تغییر ندهید."),
       )
       else -> MedicationOverlapResult(
-        severity = AlertSeverity.SUCCESS,
-        titleFa = "هم‌پوشانی تکراری آشکار شناسایی نشد (تأیید نهایی با داروساز)",
-        summaryFa = "در مقایسه اولیه دو نام، ماده مؤثر مشابهی دیده نشد؛ با این حال همیشه برچسب ترکیبات جانبی شربت‌ها را چک کنید.",
+        severity = AlertSeverity.CAUTION,
+        titleFa = "این زوج دارویی بررسی جامع نشده است",
+        summaryFa = "پیدا نشدن قاعده در فهرست محدود مانو به معنی نبود تداخل نیست.",
         actionStepsFa = listOf(
-          "نام برند تجاری روی جعبه را در صورت ابهام در بخش «پرسش از داروساز» ارسال کنید.",
+          "نام دقیق و برچسب هر دو فرآورده را با داروساز بررسی کنید.",
         ),
       )
     }
