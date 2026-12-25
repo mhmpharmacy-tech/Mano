@@ -67,25 +67,25 @@ object PediatricHygieneCatalogData {
           ),
           PediatricPharmacyProductVariant(
             id = "hyg_hydroderm_diaper",
-            nameFa = "کرم سوختگی پای هیدرودرم بیبی (Hydroderm Baby)",
+            nameFa = "کرم محافظ ناحیهٔ پوشک هیدرودرم بیبی (Hydroderm Baby)",
             brandMakerFa = "لابراتوار پارس حیان • ایران",
-            dosageFormFa = "کرم محافظ پری‌بیوتیک",
-            ageRangeFa = "بدو تولد تا ۳ سال",
+            dosageFormFa = "کرم محافظ ناحیهٔ پوشک",
+            ageRangeFa = "حداقل سن روی بستهٔ فعلی تأیید نشده است",
             photoResId = R.drawable.img_hyg_diaper_cream,
-            servingUnitFa = "ترکیبات فعال کلیدی در فرمولاسیون",
+            servingUnitFa = "فهرست ترکیبات روی بسته",
             ingredients =
               listOf(
-                PediatricIngredientRow("زینک اکساید (Zinc Oxide)", "درصد وابسته به فرآورده؛ برچسب دقیق بررسی شود", "عایق تنفس‌پذیر در برابر ادرار و مدفوع"),
-                PediatricIngredientRow("کمپلکس پری‌بیوتیک (Bioecolia)", "حمایت از میکروبیوم پوست", "کمک به کاهش رشد باکتری‌ها و قارچ‌های فرصت‌طلب"),
-                PediatricIngredientRow("عصاره کالاندولا و پانتنول", "ضد التهاب ملایم", "تسریع ترمیم پوست ملتهب"),
+                PediatricIngredientRow(
+                  "زینک اکساید",
+                  "طبق برچسب محصول",
+                  "از روی این کارت نمی‌توان دربارهٔ وجود یا نبود لانولین نتیجه گرفت.",
+                ),
               ),
-            highlightsFa = listOf("حاوی پری‌بیوتیک پوستی", "فاقد لانولین و پارابن", "بدون کورتون"),
-            howToUseFa =
-              "لایه نازک و یکدست روی پوست خشک پوشک قرار دهید و روزانه چند نوبت کوتاه اجازه هواخوری بدون پوشک بدهید.",
-            timingFa = "در هر تعویض پوشک (به‌ویژه در دوره دندان‌درآوردن یا اسهال خفیف).",
-            storageOrSafetyNoteFa =
-              "پس از باز شدن در تیوب محکم بسته شود؛ برای عفونت قارچی تاییدشده جایگزین ضدقارچ تجویزی پزشک نیست.",
-            searchAliases = "هیدرودرم Hydroderm Baby کرم سوختگی پوشک پری بیوتیک",
+            highlightsFa = listOf("مراقبت محافظتی ناحیهٔ پوشک"),
+            howToUseFa = "دستور مصرف همان بسته را رعایت کنید. در صورت شک به عفونت یا شدید یا ماندگار بودن علائم، با پزشک مشورت کنید.",
+            timingFa = "طبق دستور همان بسته",
+            storageOrSafetyNoteFa = "ترکیبات و شرایط نگهداری را از روی همان بسته بررسی کنید.",
+            searchAliases = "هیدرودرم Hydroderm Baby کرم محافظ سوختگی پوشک",
           ),
         ) + PediatricHygieneExtendedCatalogData.EXTENDED_DIAPER_VARIANTS,
     )

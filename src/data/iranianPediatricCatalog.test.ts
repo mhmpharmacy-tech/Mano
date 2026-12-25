@@ -214,3 +214,16 @@ test('nasal saline guide does not equate a named pack with general spray or drop
   }
   assert.doesNotMatch(JSON.stringify(guide), /رینوسالتین|نوزالین|سپتومار|سینادارو|فاقد مواد نگهدارنده|۰٫۹٪|از بدو تولد|۳۰ روز|۱ پاف/);
 });
+
+
+test('skin comparators do not imply a verified age or free-from composition', () => {
+  const all = Object.values(IRANIAN_GUIDE_CATALOGS).flatMap(row => row.variants);
+  const hydro = all.find(row => row.id === 'hyg_hydroderm_diaper');
+  const matilda = all.find(row => row.id === 'hyg_matilda_atopic_cleansing');
+  assert.ok(hydro && matilda);
+  assert.equal(hydro.ageRangeFa, 'حداقل سن روی بستهٔ فعلی تأیید نشده است');
+  assert.doesNotMatch(JSON.stringify(hydro), /فاقد لانولین|Bioecolia|بدو تولد/);
+  assert.equal(matilda.ageRangeFa, 'حداقل سن روی بستهٔ فعلی تأیید نشده است');
+  assert.match(matilda.dosageFormFa, /آبکشی‌شدنی/);
+  assert.doesNotMatch(JSON.stringify(matilda), /۲ تا ۳ بار در هفته|ظرف ۳ دقیقه/);
+});

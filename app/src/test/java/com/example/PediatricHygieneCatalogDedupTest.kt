@@ -11,6 +11,19 @@ import org.junit.Test
 class PediatricHygieneCatalogDedupTest {
 
   @Test
+  fun skinComparatorDoesNotBorrowClaimsFromOtherPacks() {
+    val all = PediatricSupplementCatalog.allCompareCategories().flatMap { it.variants }
+    val hydro = all.single { it.id == "hyg_hydroderm_diaper" }
+    val matilda = all.single { it.id == "hyg_matilda_atopic_cleansing" }
+    assertEquals("حداقل سن روی بستهٔ فعلی تأیید نشده است", hydro.ageRangeFa)
+    assertFalse(hydro.highlightsFa.any { it.contains("فاقد لانولین") })
+    assertFalse(hydro.ingredients.any { it.nameFa.contains("Bioecolia") })
+    assertEquals("حداقل سن روی بستهٔ فعلی تأیید نشده است", matilda.ageRangeFa)
+    assertTrue(matilda.dosageFormFa.contains("آبکشی‌شدنی"))
+    assertFalse(matilda.howToUseFa.contains("ظرف ۳ دقیقه"))
+  }
+
+  @Test
   fun nasalSalineDoesNotAssignGenericAdviceToAnyNamedPack() {
     assertEquals("سالین بینی", PediatricSupplementCatalog.allCompareCategories().single { it.id == "cmp_saline" }.labelFa)
     val variants = PediatricSupplementCatalog.allCompareCategories().flatMap { it.variants }
