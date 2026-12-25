@@ -95,6 +95,7 @@ test('audited comparator references have their actual hash-bound public bytes', 
   'var_omega3_syrup',
   'var_omega3_liposomeg',
   'hyg_irox_sweet_sleep',
+  'hyg_misswake_kids_toothpaste',
   'hyg_ardene_solaris_kids',
   'hyg_irox_body_lotion_100',
   'hyg_matilda_gentle_shampoo',
@@ -116,7 +117,6 @@ test('comparator items awaiting exact photos do not resolve to another product r
  const ids = [
   'var_calc_osteocare_liquid',
   'var_omega3_eurhovital_kids_zink',
-  'hyg_misswake_kids_toothpaste',
   'hyg_hydroderm_sunblock_cream',
   'hyg_hydroderm_sunblock_spray',
   'hyg_hydroderm_diaper',
@@ -133,4 +133,10 @@ test('atopic wash does not use either Matilda emollient photo', () => {
  const emollient = registry.entries.find(x => x.productKey === 'family:matilda-atopic-200');
  assert.ok(emollient);
  assert.notEqual(row.visual.sha256, emollient.sha256);
+});
+
+test('Misswake strawberry selects the Kitty pack, not other character packs', () => {
+ const row = supplementPublishedVisualFor('hyg_misswake_kids_toothpaste');
+ assert.equal(row?.visual.productKey, 'family:misswake-kitty-50');
+ assert.notEqual(row?.visual.sha256, registry.entries.find(x => x.productKey === 'family:misswake-labubu-50')?.sha256);
 });

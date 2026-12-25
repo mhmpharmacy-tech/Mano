@@ -300,7 +300,7 @@ export const EXTENDED_ORAL_TEETH_VARIANTS: IranianPharmacyProductVariant[] = [
   },
   {
     id: 'hyg_misswake_kids_toothpaste',
-    nameFa: 'خمیردندان کودک میسویک طعم توت‌فرنگی (Misswake For Kids Calcium + Milky Protein)',
+    nameFa: 'خمیردندان کودک میسویک مدل کیتی توت‌فرنگی، ۵۰ میلی‌لیتر (Misswake Kitty Kids)',
     brandMakerFa: 'میسویک (Misswake) • داروخانه‌ای ایران',
     dosageFormFa: 'خمیردندان کودک حاوی کلسیم و پروتئین شیر',
     ageRangeFa: 'کودکان (مطابق رده سنی روی تیوب)',

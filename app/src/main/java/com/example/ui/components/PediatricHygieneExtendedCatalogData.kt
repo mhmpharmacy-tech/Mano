@@ -391,7 +391,7 @@ object PediatricHygieneExtendedCatalogData {
       ),
       PediatricPharmacyProductVariant(
         id = "hyg_misswake_kids_toothpaste",
-        nameFa = "خمیردندان کودک میسویک طعم توت‌فرنگی (Misswake Kids Toothpaste Strawberry)",
+        nameFa = "خمیردندان کودک میسویک مدل کیتی توت‌فرنگی، ۵۰ میلی‌لیتر (Misswake Kitty Kids)",
         brandMakerFa = "میسویک (Misswake) • ایران",
         dosageFormFa = "خمیردندان ژلی/کرمی کودک",
         ageRangeFa = "کودکان (میزان مصرف و فلوراید مطابق سن و برچسب)",
