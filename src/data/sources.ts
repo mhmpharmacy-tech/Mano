@@ -9,6 +9,7 @@ export const ALL_SOURCES: EvidenceSource[] = [
     id: 'aad_diaper_rash',
     titleFa: 'راهنمای مراقبت از سوختگی پوشک',
     organization: 'American Academy of Dermatology',
+    year: 'بدون تاریخ',
     categoryFa: 'مراقبت پوست کودک',
     summaryFa: 'تعویض پوشک، تمیزکردن ملایم، محافظ پوست و علائم نیازمند ارزیابی.',
     url: 'https://www.aad.org/public/everyday-care/itchy-skin/rash/treat-diaper-rash',
