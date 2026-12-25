@@ -29,6 +29,16 @@ class CatalogReferenceProfilesTest {
         val rawProfiles = readText("src/data/clinical-rules/catalog-reference-profiles.json")
         val root = JSONObject(rawProfiles)
         val profiles = parseCatalogReferenceProfiles(rawProfiles)
+        val rawArr = root.getJSONArray("profiles")
+        val rawByKey = (0 until rawArr.length()).map { rawArr.getJSONObject(it) }.associateBy { it.getString("key") }
+        val storageHolds = setOf(
+            "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
+            "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids"
+        )
+        val ownerConfirmedFort = "family:bsk-kid3-fort-15"
+        val disputedIron = "base:sanostol-plus-iron"
+        fun hasArchiveConflict(p: JSONObject) =
+            !p.isNull("identityConflictFa") && p.optString("identityConflictFa").isNotBlank()
 
         val upr = JSONObject(readText("src/data/clinical-rules/unified-product-review.json")).getJSONArray("items")
         val uprKeys = (0 until upr.length()).map { upr.getJSONObject(it).getString("key") }.toSet()
@@ -143,10 +153,14 @@ class CatalogReferenceProfilesTest {
         assertEquals(counts.getInt("marketIdProfiles"), profiles.values.count { it.registryOrigin == "market_id" })
         assertEquals(counts.getInt("withBatch20261223"), profiles.values.count { it.hasBatch20261223 })
         assertEquals(counts.getInt("withLabelFacts"), profiles.values.count { it.hasLabelFacts })
-        assertEquals(counts.getInt("withExactStorage"), profiles.values.count { it.storageExact })
+        val archivedExactStorage = rawByKey.filterValues { it.optBoolean("storageExact", false) }.keys
+        assertEquals(counts.getInt("withExactStorage"), archivedExactStorage.size)
+        assertEquals(archivedExactStorage - storageHolds, profiles.values.filter { it.storageExact }.map { it.key }.toSet())
         assertEquals(counts.getInt("withRecallNotice"), profiles.values.count { it.recallNoticeFa != null })
         assertEquals(counts.getInt("withG6pdRisk"), profiles.values.count { it.g6pdRiskFa != null })
-        assertEquals(counts.getInt("withIdentityConflict"), profiles.values.count { it.identityConflictFa != null })
+        val archivedConflicts = rawByKey.filterValues(::hasArchiveConflict).keys
+        assertEquals(counts.getInt("withIdentityConflict"), archivedConflicts.size)
+        assertEquals(archivedConflicts - ownerConfirmedFort, profiles.values.filter { it.identityConflictFa != null }.map { it.key }.toSet())
         assertEquals(
             counts.getInt("withManufacturerOrHolder"),
             profiles.values.count { it.catalogScope == "active" && (it.manufacturerFa != null || it.authorizationHolderFa != null) }
@@ -227,7 +241,7 @@ class CatalogReferenceProfilesTest {
         // Verify zero active non-conflict items lack exact storage rules or dosageFormFa and 22 conflicts remain active
         assertEquals(
             counts.getInt("activeMissingExactStorageNonConflict"),
-            profiles.values.count { it.catalogScope == "active" && !it.storageExact && it.identityConflictFa == null }
+            rawByKey.values.count { it.optString("catalogScope", "active") == "active" && !it.optBoolean("storageExact", false) && !hasArchiveConflict(it) }
         )
         assertEquals(
             0,
@@ -254,11 +268,11 @@ class CatalogReferenceProfilesTest {
         assertTrue(profiles["base:osteo-quinone-syrup"]?.identityConflictFa?.contains("آرین سلامت سینا") == true)
         assertEquals(
             counts.getInt("mediumCompletenessNonConflict"),
-            profiles.values.count { it.catalogScope == "active" && it.completenessTier == "medium" && it.identityConflictFa == null }
+            rawByKey.values.count { it.optString("catalogScope", "active") == "active" && it.optString("completenessTier") == "medium" && !hasArchiveConflict(it) }
         )
         assertEquals(
             22,
-            profiles.values.count { it.catalogScope == "active" && it.identityConflictFa != null }
+            rawByKey.values.count { it.optString("catalogScope", "active") == "active" && hasArchiveConflict(it) }
         )
         assertEquals(
             707,
@@ -279,18 +293,24 @@ class CatalogReferenceProfilesTest {
         val activeSupplements = activeProfiles.filter { it.group in supGroups }
         assertEquals(254, activeSupplements.size)
         assertTrue(activeSupplements.all { it.nutrientFacts.isNotEmpty() })
-        assertEquals(
-            644,
-            activeSupplements.sumOf { it.nutrientFacts.size }
-        )
-        assertEquals(
-            386,
-            activeSupplements.sumOf { p -> p.nutrientFacts.count { it.isVerifiedReference } }
-        )
-        assertEquals(
-            258,
-            activeSupplements.sumOf { p -> p.nutrientFacts.count { !it.isVerifiedReference } }
-        )
+        val archiveNutrients = activeSupplements.associate { profile ->
+            val rows = rawByKey.getValue(profile.key).getJSONArray("nutrientFacts")
+            profile.key to (0 until rows.length()).map { rows.getJSONObject(it) }
+        }
+        assertEquals(644, archiveNutrients.values.sumOf { it.size })
+        assertEquals(386, archiveNutrients.values.sumOf { rows -> rows.count { it.optString("status") == "verified_reference" } })
+        assertEquals(258, archiveNutrients.values.sumOf { rows -> rows.count { it.optString("status") != "verified_reference" } })
+        for (profile in activeSupplements) {
+            val rawRows = archiveNutrients.getValue(profile.key)
+            val expectedSize = if (profile.key == ownerConfirmedFort) 1 else rawRows.size
+            val expectedVerified = when (profile.key) {
+                ownerConfirmedFort -> 1
+                disputedIron -> 0
+                else -> rawRows.count { it.optString("status") == "verified_reference" }
+            }
+            assertEquals("Projected nutrient row count for ${profile.key}", expectedSize, profile.nutrientFacts.size)
+            assertEquals("Projected verified nutrient count for ${profile.key}", expectedVerified, profile.nutrientFacts.count { it.isVerifiedReference })
+        }
 
         // Spot-check verified supplement doses & honestly locked ambiguous supplements
         val dayonixAd = requireNotNull(profiles["base:dayonix-kidssi-ad"])
@@ -357,7 +377,7 @@ class CatalogReferenceProfilesTest {
         assertFalse(fort.warningsFa.contains("400 IU/drop"))
         assertFalse(fort.warningsFa.contains("1200 IU/mL"))
         assertNotNull(profiles["family:bsk-kid3-15"]?.reportedStrengthFa)
-        for (key in listOf("base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200", "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids")) {
+        for (key in storageHolds) {
             val r = requireNotNull(profiles[key])
             assertFalse(r.storageExact)
             assertTrue(r.storageFa.contains("بروشور همین بسته تأیید نشده"))
@@ -366,7 +386,6 @@ class CatalogReferenceProfilesTest {
         assertTrue(requireNotNull(profiles["family:acetaminophen-daroupakhsh-rectal-325"]).storageExact)
 
         // Verify raw file safety assertions and Batch 3 rule markers
-        val rawArr = root.getJSONArray("profiles")
         var storageQuarantinedCount = 0
         var eyeDrop28dCount = 0
         var orsStorageCount = 0
@@ -409,8 +428,10 @@ class CatalogReferenceProfilesTest {
 
     @Test
     fun onlyKnownBatchFAfterOpeningDefaultsAreNeutralizedInDisplay() {
-        val profiles = parseCatalogReferenceProfiles(readText("src/data/clinical-rules/catalog-reference-profiles.json"))
-        val notes = profiles.values.mapNotNull { it.afterOpeningNoteFa }
+        val rows = JSONObject(readText("src/data/clinical-rules/catalog-reference-profiles.json")).getJSONArray("profiles")
+        val notes = (0 until rows.length()).mapNotNull { index ->
+            rows.getJSONObject(index).let { if (it.isNull("afterOpeningNoteFa")) null else it.getString("afterOpeningNoteFa") }
+        }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
         assertEquals(246, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
