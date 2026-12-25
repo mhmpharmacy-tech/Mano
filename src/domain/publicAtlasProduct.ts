@@ -621,6 +621,9 @@ export function isRetiredAtlasPackageSearch(query: string): boolean {
 
 // Search on the active product name only; the excluded SKU is never an alias.
 export function atlasSearchableName(key: string, name: string): string {
+  // Written Latin names identify specific formula stages, never equivalents.
+  if (key === 'base:nan-ha-1') return name+' NAN HA1 NAN HA 1 NAN-HA1';
+  if (key === 'family:nan-ha-2') return name+' NAN HA2 NAN HA 2 NAN-HA2';
   // A transliteration of this exact written brand variant, not a supplement equivalence.
   if (key === 'family:vitabiotics-feroglobin-plus-liquid-200') return name+' Feroglobin Plus فروگلوبین پلاس فروگلوبین لیکوئید پلاس فروگلوبین لیکویید پلاس';
   const intake = atlasOwnerPackageEntry(key) ?? zilineWeeCare.items.find(row => row.key === key && isAtlasOwnerPackageEntry(row));

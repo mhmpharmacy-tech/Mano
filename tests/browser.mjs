@@ -1196,6 +1196,16 @@ async function verifyRetiredAtlasSearch(browser, errors) {
       await catalog.getByText(/NAN Expertpro LF/).waitFor();
       assert.equal(await catalog.locator("ul > li").count(), 1, "Only the active LF record should match an exact LF query");
     }
+    await search.fill("NAN HA2");
+    await catalog.locator('[data-atlas-product-link="family:nan-ha-2"]').waitFor();
+    assert.equal(await catalog.locator("ul > li").count(), 1);
+    for (const [query, guideId] of [["تب‌سنج", "thermometry"], ["ترمومتر", "thermometry"], ["سرنگ", "oral_syringe_liquid"]]) {
+      await search.fill(query);
+      const guide = catalog.getByTestId("atlas-device-guide");
+      await guide.waitFor();
+      assert.equal(await guide.getAttribute("href"), "#/devices?guide=" + guideId);
+      assert.equal(await catalog.locator("ul > li").count(), 0, "A device guide is not a product");
+    }
     for (const [q, key] of [
       ["فولیمکس", "family:alltone-folimax-30"],
       ["فروگلوبین پلاس", "family:vitabiotics-feroglobin-plus-liquid-200"],
