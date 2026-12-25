@@ -854,10 +854,14 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await topics.getByRole("heading", { name: /راهنمای جامع خواب ایمن/ }).waitFor();
   assert.equal(await topics.getByRole("heading", { name: /رشد و تکامل کودک/ }).count(), 0);
   await assertNoPageOverflow(page, "Topic categories");
-  await page.goto(`${origin}/?autostart=1#/home`, { waitUntil: "networkidle" });
-
-  const mainHash = new URL(page.url()).hash;
+  // Use a fresh document for the cold-start keyboard check. A fragment-only
+  // goto can resolve before Firefox commits the route/history entry.
+  await page.goto(`${origin}/?autostart=1&qa=keyboard#/home`, { waitUntil: "networkidle" });
+  await page.getByTestId("home-screen").waitFor();
   await page.reload({ waitUntil: "networkidle" });
+  await page.getByTestId("home-screen").waitFor();
+  const mainHash = new URL(page.url()).hash;
+  assert.equal(mainHash, "#/home", "Keyboard test must start on the home route after reload");
   await page.keyboard.press("Tab");
   const skip = page.getByTestId("skip-to-main-link");
   assert.equal(await skip.evaluate(element => element === document.activeElement), true, "The first keyboard stop must offer a visible skip link");
