@@ -191,3 +191,13 @@ test('Irox 20% Pre-Nappy comparator uses the Iranian manufacturer net weight, no
   assert.match(variant.ageRangeFa, /بازهٔ سنی عددی.*ذکر نشده/);
   assert.ok(candidates.some(v => v.id === 'hyg_irox_diaper'));
 });
+
+
+test('Babyland 378 separates the product age range from first-tooth brushing guidance', () => {
+  const all = Object.values(IRANIAN_GUIDE_CATALOGS).flatMap((entry) => entry.variants);
+  const baby = all.find((row) => row.id === 'hyg_babyland_brush_0_2');
+  assert.ok(baby);
+  assert.equal(baby.ageRangeFa, '۰ تا ۲ سال (ردهٔ مسواک)');
+  assert.match(baby.howToUseFa ?? '', /با رویش اولین دندان شیری، نه در یک سن ثابت/);
+  assert.equal(all.find((row) => row.id === 'hyg_babyland_brush_2_5')?.ageRangeFa, '۳ تا ۵ سال');
+});
