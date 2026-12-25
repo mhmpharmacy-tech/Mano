@@ -28,7 +28,7 @@ import { NonDrugFeverCareSheet } from '../components/NonDrugFeverCareSheet.tsx';
 import { OfflineEmergencyModal } from '../components/OfflineEmergencyModal.tsx';
 import { OrbitCareHeroTrustStrip } from '../components/OrbitCareDashboardSections.tsx';
 
-// Curated 6 high-frequency daily essentials (Hero already spotlights Symptoms, Fever Dose & Ask Pharmacist).
+// Curated 6 high-frequency daily essentials (Hero already groups symptom, fever, nutrition and pharmacist entry).
 const PRACTICAL_TOOL_IDS: readonly FeatureId[] = [
   'syrup-scanner',
   'medicines',
@@ -43,6 +43,8 @@ const VISIBLE_FEATURE_IDS = new Set<FeatureId>([
   'symptoms',
   'fever-dose',
   'ask-pharmacist',
+  'nutrition',
+  'growth',
   ...PRACTICAL_TOOL_IDS,
 ]);
 const GUIDE_GROUPS = FEATURE_GROUPS.map((group) => ({
@@ -237,8 +239,8 @@ export const HomeScreen: React.FC = () => {
               </div>
             </div>
 
-            {/* 3 Primary Highlighted Soft-Glass Hero Actions */}
-            <div className="mano-stagger-grid grid grid-cols-2 gap-3 pt-1 sm:grid-cols-3">
+            {/* Start by family need, not a medication name */}
+            <div className="mano-stagger-grid grid grid-cols-2 gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => navigate(FEATURES.symptoms.route)}
@@ -248,26 +250,36 @@ export const HomeScreen: React.FC = () => {
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-white/16">
                   <ManoFeatureGlyph iconKey="Stethoscope" className="h-[18px] w-[18px] shrink-0" />
                 </span>
-                <span className="min-w-0 break-words text-center leading-5">بررسی علائم کودک</span>
+                <span className="min-w-0 break-words text-center leading-5">علائم و بیماری‌ها</span>
               </button>
 
               <button
                 type="button"
-                onClick={() => navigate(FEATURES['fever-dose'].route)}
-                data-testid="home-cta-fever-dose"
+                onClick={() => navigate({ name: 'faq', guide: 'fever' })}
+                data-testid="home-cta-fever-guide"
                 className="group flex min-h-[54px] min-w-0 items-center justify-center gap-2.5 rounded-[18px] border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-3.5 py-3.5 text-xs font-bold text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-glass)] backdrop-blur-md transition-all duration-150 hover:-translate-y-0.5 hover:bg-[var(--mano-surface)] dark:border-white/20 dark:bg-white/12 dark:hover:bg-white/18 sm:px-4 sm:text-sm"
               >
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-white/15 dark:text-[var(--mano-hero-glow)]">
-                  <ManoFeatureGlyph iconKey="Calculator" className="h-[18px] w-[18px] shrink-0" />
+                  <ManoFeatureGlyph iconKey="Thermometer" className="h-[18px] w-[18px] shrink-0" />
                 </span>
-                <span className="min-w-0 break-words text-center leading-5">نمایش حجم تب‌بر</span>
+                <span className="min-w-0 break-words text-center leading-5">تب و درد</span>
               </button>
 
+
+              <button
+                type="button"
+                onClick={() => navigate({ name: 'faq', guide: 'nutrition' })}
+                data-testid="home-cta-nutrition-guide"
+                className="flex min-h-[54px] min-w-0 items-center justify-center gap-2.5 rounded-[18px] border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-3 py-3.5 text-xs font-bold text-[var(--mano-family-hero-ink)] transition-colors hover:bg-[var(--mano-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] sm:text-sm"
+              >
+                <ManoFeatureGlyph iconKey="Utensils" className="h-[18px] w-[18px] shrink-0" />
+                <span className="min-w-0 break-words text-center leading-5">رشد، تغذیه و مکمل</span>
+              </button>
               <button
                 type="button"
                 onClick={() => navigate(FEATURES['ask-pharmacist'].route)}
                 data-testid="home-tool-ask-pharmacist"
-                className="col-span-2 group flex min-h-[54px] min-w-0 items-center justify-center gap-2.5 rounded-[18px] border border-[var(--mano-plum)] bg-[var(--mano-plum)] px-4 py-3.5 text-xs font-extrabold text-[var(--mano-on-plum)] shadow-[var(--mano-shadow-elevated)] transition-all duration-150 hover:-translate-y-0.5 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mano-plum)] sm:col-span-1 sm:text-sm"
+                className="group flex min-h-[54px] min-w-0 items-center justify-center gap-2.5 rounded-[18px] border border-[var(--mano-plum)] bg-[var(--mano-plum)] px-4 py-3.5 text-xs font-extrabold text-[var(--mano-on-plum)] shadow-[var(--mano-shadow-elevated)] transition-all duration-150 hover:-translate-y-0.5 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mano-plum)] sm:text-sm"
               >
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-white/18">
                   <ManoFeatureGlyph iconKey="NotebookPen" className="h-[18px] w-[18px] shrink-0" />
@@ -282,7 +294,7 @@ export const HomeScreen: React.FC = () => {
                 className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-l from-transparent via-white/85 to-transparent dark:via-white/30"
               />
               <p className="max-w-xl pe-1 text-[14px] font-medium leading-[1.92] tracking-normal text-[var(--mano-family-hero-ink)]/95 sm:text-[15.5px] sm:leading-[1.9]">
-                مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم؛ پایش درمان، نمایش آموزشی حجم دارو و بررسی علائم هشدار در کنار پزشک و داروساز.
+                مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم؛ از علائم و مراقبت امروز تا رشد و تغذیه، در کنار پزشک و داروساز.
               </p>
               <div className="grid grid-cols-1 gap-2.5 pt-1 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
                 <button

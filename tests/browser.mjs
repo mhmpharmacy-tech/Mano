@@ -823,13 +823,29 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     await page.setViewportSize({ width, height: 820 });
     await page.evaluate(() => window.scrollTo(0, 0));
     const navTop = (await page.getByRole("navigation", { name: "ناوبری موبایل" }).boundingBox()).y;
-    for (const id of ["home-cta-symptoms", "home-cta-fever-dose"]) {
+    for (const id of ["home-cta-symptoms", "home-cta-fever-guide"]) {
       const rect = await page.getByTestId(id).boundingBox();
       assert.ok(rect && rect.y >= 0 && rect.y + rect.height <= navTop, `${id} must be reachable in the first ${width}px viewport`);
       assert.ok(rect.height >= 44, "Primary touch targets must remain usable on mobile");
     }
     await assertNoPageOverflow(page, `Task-first home ${width}px`);
   }
+
+  await page.getByTestId("home-cta-nutrition-guide").click();
+  const nutrition = page.getByTestId("family-guide-nutrition");
+  await nutrition.waitFor();
+  await assertNoPageOverflow(page, "Family nutrition guide");
+  assert.match(await nutrition.textContent(), /مولتی‌ویتامین اضافه نیاز ندارند/);
+  await nutrition.getByRole("link", { name: "مشاهدهٔ برچسب و اطلاعات مکمل‌ها" }).click();
+  await page.getByTestId("nutrition-family-guide").click();
+  await nutrition.waitFor();
+  await page.goto(`${origin}/?autostart=1#/medicines`, { waitUntil: "networkidle" });
+  await page.getByTestId("medicine-overlap-open").click();
+  await page.getByLabel("داروی اول").waitFor({ state: "visible" });
+  await page.getByTestId("medicine-family-safety-guide").click();
+  await page.getByTestId("family-guide-medicines").getByText(/بی‌خطر بودن مصرف هم‌زمان را ثابت نمی‌کند/).waitFor();
+  await page.goto(`${origin}/?autostart=1#/home`, { waitUntil: "networkidle" });
+  await page.getByTestId("home-screen").waitFor();
 
   const mainHash = new URL(page.url()).hash;
   await page.reload({ waitUntil: "networkidle" });
@@ -1855,7 +1871,15 @@ try {
     await page.screenshot({ path: `web-artifacts/react-home-${width}.png`, fullPage: true });
   }
 
-  await page.getByTestId("home-cta-fever-dose").click();
+
+  await page.getByTestId("home-cta-fever-guide").click();
+  const familyFever = page.getByTestId("family-guide-fever");
+  await familyFever.waitFor();
+  await familyFever.getByRole("button", { name: "علائم خطر و مراجعهٔ فوری" }).click();
+  await page.locator("#mano-offline-emergency-dialog").waitFor();
+  await page.keyboard.press("Escape");
+  assert.match(await familyFever.textContent(), /دو فرآوردهٔ حاوی استامینوفن/);
+  await familyFever.getByTestId("family-guide-fever-dose").click();
   const age = page.getByTestId("dose-age-input");
   const weight = page.getByTestId("dose-weight-input");
   const checkbox = page.getByTestId("dose-label-confirm-checkbox");

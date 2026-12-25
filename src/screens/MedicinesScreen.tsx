@@ -182,6 +182,61 @@ export const MedicinesScreen: React.FC = () => {
         onBackHome={() => navigate({ name: 'home' })}
       />
 
+      <nav className="mano-sheet-section flex flex-wrap gap-2.5" aria-label="راهنمای ایمنی دارو برای خانواده">
+        <a className="mano-btn-outline min-h-[44px]" href="#/faq?guide=medicines" data-testid="medicine-family-safety-guide">پرسش‌های مصرف هم‌زمان داروها</a>
+        <a className="mano-btn-outline min-h-[44px]" href="#/faq?guide=fever">راهنمای تب و درد</a>
+      </nav>
+
+      <DisclosureSection
+        titleFa="بررسی‌گر سریع هم‌پوشانی و تداخل دو دارو"
+        summaryTestId="medicine-overlap-open"
+        subtitleFa="مقایسه دو داروی کودک برای کشف تداخل یا مصرف هم‌زمان ماده مؤثره یکسان"
+        icon={<ArrowLeftRight className="h-4 w-4" />}
+        tone="sage"
+      >
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="medicine-overlap-first" className="block text-xs font-bold">داروی اول</label>
+              <select
+                id="medicine-overlap-first"
+                value={firstSlug}
+                onChange={(e) => setFirstSlug(e.target.value)}
+                className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm"
+              >
+                {ALL_MEDICATIONS.map((m) => (
+                  <option key={m.slug} value={m.slug}>
+                    {m.nameFa}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="medicine-overlap-second" className="block text-xs font-bold">داروی دوم</label>
+              <select
+                id="medicine-overlap-second"
+                value={secondSlug}
+                onChange={(e) => setSecondSlug(e.target.value)}
+                className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm"
+              >
+                {ALL_MEDICATIONS.map((m) => (
+                  <option key={m.slug} value={m.slug}>
+                    {m.nameFa}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <SeverityAlert
+            severity={overlapResult.severity}
+            title={overlapResult.titleFa}
+            body={overlapResult.summaryFa}
+            bullets={overlapResult.actionStepsFa}
+          />
+        </div>
+      </DisclosureSection>
+
       <PublicProductPhotos category="medicine" />
 
       {/* Calm Anti-Self-Medication Editorial Note */}
@@ -423,54 +478,6 @@ export const MedicinesScreen: React.FC = () => {
 
       {/* Active G6PD / Favism Shield — permanent safety shield band */}
       <G6pdActiveShieldCard embedded />
-
-      {/* Progressive Disclosure Tools */}
-      <DisclosureSection
-        titleFa="بررسی‌گر سریع هم‌پوشانی و تداخل دو دارو"
-        subtitleFa="مقایسه دو داروی کودک برای کشف تداخل یا مصرف هم‌زمان ماده مؤثره یکسان"
-        icon={<ArrowLeftRight className="h-4 w-4" />}
-        tone="sage"
-      >
-        <div className="space-y-4">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label className="block text-xs font-bold">داروی اول</label>
-              <select
-                value={firstSlug}
-                onChange={(e) => setFirstSlug(e.target.value)}
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm"
-              >
-                {ALL_MEDICATIONS.map((m) => (
-                  <option key={m.slug} value={m.slug}>
-                    {m.nameFa}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs font-bold">داروی دوم</label>
-              <select
-                value={secondSlug}
-                onChange={(e) => setSecondSlug(e.target.value)}
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm"
-              >
-                {ALL_MEDICATIONS.map((m) => (
-                  <option key={m.slug} value={m.slug}>
-                    {m.nameFa}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <SeverityAlert
-            severity={overlapResult.severity}
-            title={overlapResult.titleFa}
-            body={overlapResult.summaryFa}
-            bullets={overlapResult.actionStepsFa}
-          />
-        </div>
-      </DisclosureSection>
 
       <DisclosureSection
         titleFa="مرجع سوسپانسیون‌های رایج اطفال و عمر یخچالی"

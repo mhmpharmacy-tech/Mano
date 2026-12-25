@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertOctagon,
-  Calculator,
   Loader2,
   Pill,
   Sparkles,
@@ -457,24 +456,17 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                 ) : null}
 
                 <div className="flex flex-wrap gap-2 pt-1">
-                  {flow.id === 'fever' && ageBand !== 'NEWBORN' ? (
+                  {flow.id === 'fever' ? (
+                    <a href="#/faq?guide=fever" className="mano-btn-outline text-xs" data-testid="symptom-fever-guide">راهنمای تب و درد</a>
+                  ) : (
                     <button
                       type="button"
-                      onClick={() => navigate({ name: 'fever-dose' })}
-                      className="mano-btn-primary text-xs"
+                      onClick={() => navigate({ name: 'topic-detail', slug: flow.relatedArticleSlug })}
+                      className="mano-btn-outline text-xs"
                     >
-                      <Calculator className="h-4 w-4 shrink-0" />
-                      <span>محاسبه دوز ایمن تب‌بر</span>
+                      <span>مطالعه مقاله مرتبط</span>
                     </button>
-                  ) : null}
-
-                  <button
-                    type="button"
-                    onClick={() => navigate({ name: 'topic-detail', slug: flow.relatedArticleSlug })}
-                    className="mano-btn-outline text-xs"
-                  >
-                    <span>مطالعه مقاله مرتبط</span>
-                  </button>
+                  )}
 
                   {evaluation.showPharmacistOption ? (
                     <button
@@ -487,7 +479,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                   ) : null}
                 </div>
 
-                {flow.relatedMedicationSlugs.length > 0 ? (
+                {flow.id !== 'fever' && flow.relatedMedicationSlugs.length > 0 ? (
                   <div className="border-t border-[var(--mano-hairline)] pt-3">
                     <div className="mb-2 text-xs font-bold text-[var(--mano-muted)]">
                       داروها و راهنماهای دارویی مرتبط (با عکس نمونه‌های ایران):
