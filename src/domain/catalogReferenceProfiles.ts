@@ -2,7 +2,7 @@ import rawProfiles from '../data/clinical-rules/catalog-reference-profiles.json'
 
 import reviewedDisplay from '../data/catalog-review/20261225-reviewed-profile-display.json';
 
-type ReviewedDisplay = Partial<Pick<CatalogReferenceProfile,
+type ReviewedDisplay = Partial<Pick<CatalogReferenceProfile, 'indicationSummaryFa' | 'administrationFa' | 'warningsFa' | 'doseReferenceFa' |
   'name' | 'reportedPackFa' | 'reportedPackDisplayFa' | 'excipientNoteFa' |
   'ageGroupFa' | 'storageFa' | 'afterOpeningNoteFa'>> & { source?: string; vitaminD3TypeOnly?: true };
 const reviewedFor = reviewedDisplay as Record<string, ReviewedDisplay | undefined>;
@@ -191,13 +191,13 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
         amountDisplayFa: null, servingUnitDisplayFa: null, status: 'needs_label_check' as const,
       } : row),
       excipientNoteFa: reviewed?.excipientNoteFa ?? asNonEmptyString(obj.excipientNoteFa),
-      indicationSummaryFa: ownerConfirmedFort ? "مکمل ویتامین D3 با غلظت درج‌شده روی بسته؛ دستور مصرف فردی از این مقدار به‌دست نمی‌آید." : (asNonEmptyString(obj.indicationSummaryFa) ?? 'نامشخص'),
+      indicationSummaryFa: reviewed?.indicationSummaryFa ?? (ownerConfirmedFort ? "مکمل ویتامین D3 با غلظت درج‌شده روی بسته؛ دستور مصرف فردی از این مقدار به‌دست نمی‌آید." : (asNonEmptyString(obj.indicationSummaryFa) ?? 'نامشخص')),
       ageGroupFa: reviewed?.ageGroupFa ?? asNonEmptyString(obj.ageGroupFa) ?? 'نامشخص',
-      administrationFa: asNonEmptyString(obj.administrationFa) ?? 'نامشخص',
+      administrationFa: reviewed?.administrationFa ?? asNonEmptyString(obj.administrationFa) ?? 'نامشخص',
       timingNoteFa: asNonEmptyString(obj.timingNoteFa),
-      doseReferenceFa: asNonEmptyString(obj.doseReferenceFa) ?? 'نامشخص',
+      doseReferenceFa: reviewed?.doseReferenceFa ?? asNonEmptyString(obj.doseReferenceFa) ?? 'نامشخص',
       interactionsFa: asNonEmptyString(obj.interactionsFa) ?? 'نامشخص',
-      warningsFa: ownerConfirmedFort ? `${kid3FortConflictFa} این اعداد غلظت‌اند، نه دوز مصرف. دریافت هم‌زمان ویتامین D از سایر مکمل‌ها باید بررسی شود.` : (asNonEmptyString(obj.warningsFa) ?? 'نامشخص'),
+      warningsFa: reviewed?.warningsFa ?? (ownerConfirmedFort ? `${kid3FortConflictFa} این اعداد غلظت‌اند، نه دوز مصرف. دریافت هم‌زمان ویتامین D از سایر مکمل‌ها باید بررسی شود.` : (asNonEmptyString(obj.warningsFa) ?? 'نامشخص')),
       redFlagsFa: asNonEmptyString(obj.redFlagsFa),
       storageFa: reviewed?.storageFa ?? (storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." : (asNonEmptyString(obj.storageFa) ?? 'نامشخص')),
       afterOpeningNoteFa: reviewed?.afterOpeningNoteFa ?? (storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? 'مهلت اختصاصی پس از بازکردن تأیید نشده است.' : asNonEmptyString(obj.afterOpeningNoteFa)),
