@@ -1168,12 +1168,17 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const catalog = section.getByTestId("atlas-catalog-results");
     // No query: opening the catalog shows a registered product image on the first page.
     if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
-    const ordinaryRow = catalog.locator("ul > li").filter({ hasText: "مرجع تصویری عمومی" })
-      .filter({ hasNotText: "فقط شناسایی بسته" }).filter({ has: page.locator("img") }).first();
+    const ordinaryRow = catalog.locator("ul > li")
+      .filter({ hasNotText: "فقط شناسایی بسته" }).filter({ has: page.locator("img") })
+      .filter({ hasNot: page.getByTestId("atlas-result-photo-status") }).first();
     const browsePhoto = ordinaryRow.locator("img");
     await browsePhoto.scrollIntoViewIfNeeded();
     await browsePhoto.evaluate(image => image.decode());
     assert.equal(await search.inputValue(), "");
+    assert.doesNotMatch(await ordinaryRow.innerText(), /مرجع تصویری عمومی/);
+    const gallery = section.getByTestId("atlas-public-results");
+    await gallery.locator("figure[data-product-key]").first().waitFor();
+    assert.doesNotMatch(await gallery.innerText(), /مرجع تصویری بسته|تصویر رسمی سازنده|عکس بسته‌بندی/);
     for (const q of ["NAN AL 110", "نان ال ۱۱۰"]) {
       await search.fill(q);
       await notice.waitFor();
