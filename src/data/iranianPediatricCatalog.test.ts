@@ -205,6 +205,7 @@ test('Babyland 378 separates the product age range from first-tooth brushing gui
 
 test('nasal saline guide does not equate a named pack with general spray or drop advice', () => {
   const guide = IRANIAN_GUIDE_CATALOGS.hyg_nose_eye_ear;
+  assert.equal(IRANIAN_COMPARE_CATEGORIES.find(row => row.id === 'cmp_saline')?.labelFa, 'سالین بینی');
   assert.deepEqual(guide.variants.map(row => row.id), ['hyg_saline_drops', 'hyg_saline_spray']);
   for (const row of guide.variants) {
     assert.equal(row.ageRangeFa, 'به دستور همان فرآورده بستگی دارد');
