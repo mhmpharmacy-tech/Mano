@@ -2937,6 +2937,18 @@
         "https://manokid.com/#/faq?guide=fever"
       ],
       "note": "Six applicable exact main push workflows successful. Live public marker matched checkout and served index SHA-256 1f0f3d03a6a6439e9ada647c0985d3906b300a7ce3139a8f9b52aa0ee8f79d78. Live Chrome confirmed symptom groups, fever warning before dose link, growth/nutrition/supplement links, medication safety FAQ and interaction checker entry, and separate sleep filtering."
+    },
+    {
+      "id": "20261225-irox-1108-android-native-fixture",
+      "type": "test",
+      "observed_main": "f1930c10d7d6ac9db0b378575fae68deeb2c0e3e",
+      "catalog_id": "pack:irox-milk-tooth-gel-vanilla-80g-0508003",
+      "status": "fixture_repaired_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51804592915",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/6c636c6b555929fb6f076781c29225d1a715d3d4"
+      ],
+      "note": "PR #1108 previous head passed 13/14; Android failed the frozen native profile fixture count. A test-only change accounts for one independently asserted Web-only reference, preserving existing Android counts and runtime. Await exact new CI."
     }
   ]
 }
