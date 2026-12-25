@@ -99,7 +99,7 @@ function SelectedPackage({ product }: { product: Product }) {
   return <div className="rounded-xl border border-[var(--mano-border)] p-2">
     {!failed && <img src={normalizedPackshotPath(entry.visual.path)} decoding="async" onError={() => setFailed(true)} alt={'مرجع ظاهر بسته: ' + entry.visual.name} loading="lazy" className="h-32 w-full rounded-lg bg-white object-contain"/>}
     {failed && <p className="text-xs">تصویر در دسترس نیست</p>}
-    <p className="mt-1 text-xs leading-6">{entry.familyIdentityReference ? 'نماینده از بستهٔ مرجع: ' + entry.visual.sourceName + '؛ عکس دقیق این محصول نیست.' : entry.visual.identityConflictReferenceOnly ? 'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده' : entry.representative ? 'تصویر نماینده؛ ممکن است با محصول انتخابی متفاوت باشد.' : 'مرجع ظاهری؛ متن برچسب تأیید نشده است.'}</p>
+    <p className="mt-1 text-xs leading-6">{entry.familyIdentityReference ? 'نماینده از بستهٔ مرجع: ' + entry.visual.sourceName + '؛ عکس دقیق این محصول نیست.' : entry.visual.identityConflictReferenceOnly ? 'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده' : entry.representative ? 'تصویر نماینده؛ ممکن است با محصول انتخابی متفاوت باشد.' : 'متن برچسب تأیید نشده است.'}</p>
   </div>;
 }
 
