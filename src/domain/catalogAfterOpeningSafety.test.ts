@@ -82,3 +82,19 @@ test('conflicting storage never borrows another market or formulation instructio
   }
   assert.equal(getCatalogReferenceProfile('family:acetaminophen-daroupakhsh-rectal-325')?.storageExact, true);
 });
+
+test('held vitamin facts stay unverified without removing unaffected facts', () => {
+  const calci = getCatalogReferenceProfile('family:eurhovital-calcikid-200');
+  const baby = getCatalogReferenceProfile('base:eurhovital-baby-juice');
+  assert.ok(calci && baby);
+  assert.equal(calci.reportedStrengthFa, null);
+  assert.doesNotMatch(calci.genericOrActiveFa ?? '', /D[23]/);
+  assert.ok(calci.nutrientFacts.some(row => row.ingredientFa === 'کلسیم' && row.status === 'verified_reference'));
+  assert.ok(calci.nutrientFacts.some(row => row.ingredientFa === 'ویتامین K2' && row.status === 'verified_reference'));
+  const vitaminD = calci.nutrientFacts.find(row => row.ingredientFa.startsWith('ویتامین D'));
+  assert.ok(vitaminD);
+  assert.equal(vitaminD.status, 'needs_label_check');
+  assert.equal(vitaminD.servingUnit, null);
+  assert.doesNotMatch(baby.compositionItems.join(' '), /۱۳ ویتامین/);
+  assert.ok(baby.nutrientFacts.some(row => row.ingredientFa === 'ویتامین A' && row.status === 'verified_reference'));
+});

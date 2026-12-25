@@ -51,6 +51,11 @@ const products = new Map((catalog.items as AtlasProduct[]).filter(p=>(!excluded.
       ...p, name: 'قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر',
       reportedIdentity: {...p.reportedIdentity, strength: '12000 IU/mL'},
     }
+    : p.key === 'family:eurhovital-calcikid-200' && p.reportedIdentity ? {
+      ...p, ingredients: ['کلسیم', 'ویتامین D (نوع نامشخص)', 'ویتامین K2'],
+      reportedIdentity: {...p.reportedIdentity, active: 'کلسیم، ویتامین D (نوع نامشخص) و ویتامین K2', strength: null},
+    }
+    : p.key === 'base:eurhovital-baby-juice' ? {...p, ingredients: ['ویتامین A','ویتامین D','فهرست کامل طبق برچسب همین بسته']}
     : publicStrengthHolds.has(p.key) && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, strength: null}}
     : p.key === 'base:sanostol-omega3' ? {...p, ingredients:['روغن ماهی','مجموع اسیدهای چرب امگا ۳']}
     : p.key === 'family:farabiotic-reuteflor-sachet-10' && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, active:'Lactobacillus reuteri؛ سویه دقیق تأیید نشده'}}

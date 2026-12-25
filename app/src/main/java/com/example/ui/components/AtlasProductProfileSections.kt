@@ -249,6 +249,11 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             continue
         }
         val key = optNullableString(obj, "key") ?: continue
+        val calciKid = key == "family:eurhovital-calcikid-200"
+        val babyJuice = key == "base:eurhovital-baby-juice"
+        val calciKidNote = "کلسی‌کید: نوع و مقدار ویتامین D به‌دلیل تعارض منابع برای این بسته تأیید نشده است."
+        val babyJuiceNote = "فهرست کامل ویتامین‌ها و وجود ویتامین K باید روی همین جعبه بررسی شود."
+        val heldComposition = if (calciKid) "کلسیم، ویتامین D (نوع نامشخص) و ویتامین K2" else if (babyJuice) "مولتی‌ویتامین حاوی ویتامین‌های A و D؛ فهرست کامل طبق جعبه" else null
         val strengthHeld = key == "base:sanostol-plus-iron"
         val storageHeld = key in setOf("base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200", "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids")
         val storageLabelPending = "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است."
@@ -271,12 +276,12 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             reviewBadge20261223Fa = optNullableString(obj, "reviewBadge20261223Fa"),
             hasBatch20261223 = obj.optBoolean("hasBatch20261223", false),
             hasLabelFacts = obj.optBoolean("hasLabelFacts", false),
-            genericOrActiveFa = optNullableString(obj, "genericOrActiveFa"),
-            genericOrActiveDisplayFa = optNullableString(obj, "genericOrActiveDisplayFa"),
+            genericOrActiveFa = heldComposition ?: optNullableString(obj, "genericOrActiveFa"),
+            genericOrActiveDisplayFa = heldComposition ?: optNullableString(obj, "genericOrActiveDisplayFa"),
             classNameFa = obj.optString("classNameFa"),
             dosageFormFa = optNullableString(obj, "dosageFormFa"),
-            reportedStrengthFa = if (ownerConfirmedFort) "12,000 IU/mL" else if (strengthHeld) null else optNullableString(obj, "reportedStrengthFa"),
-            reportedStrengthDisplayFa = if (ownerConfirmedFort) "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" else if (strengthHeld) heldStrengthNote else optNullableString(obj, "reportedStrengthDisplayFa"),
+            reportedStrengthFa = if (ownerConfirmedFort) "12,000 IU/mL" else if (strengthHeld || calciKid) null else optNullableString(obj, "reportedStrengthFa"),
+            reportedStrengthDisplayFa = if (ownerConfirmedFort) "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" else if (calciKid) calciKidNote else if (strengthHeld) heldStrengthNote else optNullableString(obj, "reportedStrengthDisplayFa"),
             reportedPackFa = optNullableString(obj, "reportedPackFa"),
             reportedPackDisplayFa = optNullableString(obj, "reportedPackDisplayFa"),
             labelScriptPriority = optNullableString(obj, "labelScriptPriority") ?: "needs_script_check",
@@ -284,10 +289,14 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             manufacturerFa = optNullableString(obj, "manufacturerFa"),
             authorizationHolderFa = optNullableString(obj, "authorizationHolderFa"),
             brandOriginNoteFa = optNullableString(obj, "brandOriginNoteFa"),
-            compositionItems = if (ownerConfirmedFort) listOf("ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)") else optStringList(obj, "compositionItems"),
+            compositionItems = if (ownerConfirmedFort) listOf("ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)") else optStringList(obj, "compositionItems").map { row ->
+                if (calciKid && row.startsWith("ویتامین D")) calciKidNote
+                else if (babyJuice && row.contains("گروه B")) babyJuiceNote else row
+            },
             nutrientFacts = if (ownerConfirmedFort) listOf(AtlasNutrientFact("ویتامین D3", "12000 IU", "1 mL", "verified_reference", "۱۲٬۰۰۰ واحد بین‌المللی", "هر ۱ میلی‌لیتر")) else optNutrientFacts(obj).map { row ->
-                if (strengthHeld) row.copy(
-                    amountText = heldStrengthNote, servingUnit = null, amountDisplayFa = null,
+                if (strengthHeld || (calciKid && row.ingredientFa.startsWith("ویتامین D")) || (babyJuice && row.ingredientFa.contains("گروه B"))) row.copy(
+                    ingredientFa = if (calciKid) "ویتامین D (نوع نامشخص)" else if (babyJuice) "فهرست کامل ویتامین‌ها" else row.ingredientFa,
+                    amountText = if (calciKid) calciKidNote else if (babyJuice) babyJuiceNote else heldStrengthNote, servingUnit = null, amountDisplayFa = null,
                     servingUnitDisplayFa = null, status = "needs_label_check",
                 ) else row
             },

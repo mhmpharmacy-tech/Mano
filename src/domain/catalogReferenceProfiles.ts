@@ -138,6 +138,11 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
     }
     const key = asNonEmptyString(obj.key);
     if (!key) continue;
+    const calciKid = key === 'family:eurhovital-calcikid-200';
+    const babyJuice = key === 'base:eurhovital-baby-juice';
+    const calciKidNote = 'کلسی‌کید: نوع و مقدار ویتامین D به‌دلیل تعارض منابع برای این بسته تأیید نشده است.';
+    const babyJuiceNote = 'فهرست کامل ویتامین‌ها و وجود ویتامین K باید روی همین جعبه بررسی شود.';
+    const heldComposition = calciKid ? 'کلسیم، ویتامین D (نوع نامشخص) و ویتامین K2' : babyJuice ? 'مولتی‌ویتامین حاوی ویتامین‌های A و D؛ فهرست کامل طبق جعبه' : null;
     const strengthHeld = PUBLIC_PROFILE_STRENGTH_HOLDS.has(key);
     const storageHeld = STORAGE_LABEL_HOLDS.has(key);
     const ownerConfirmedFort = key === 'family:bsk-kid3-fort-15';
@@ -155,12 +160,12 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       group: asNonEmptyString(obj.group) ?? '',
       sourceCategory: asNonEmptyString(obj.sourceCategory) ?? '',
       catalogScope: asNonEmptyString(obj.catalogScope) ?? 'active',
-      genericOrActiveFa: asNonEmptyString(obj.genericOrActiveFa),
-      genericOrActiveDisplayFa: asNonEmptyString(obj.genericOrActiveDisplayFa),
+      genericOrActiveFa: heldComposition ?? asNonEmptyString(obj.genericOrActiveFa),
+      genericOrActiveDisplayFa: heldComposition ?? asNonEmptyString(obj.genericOrActiveDisplayFa),
       classNameFa: asNonEmptyString(obj.classNameFa) ?? 'نامشخص',
       dosageFormFa: asNonEmptyString(obj.dosageFormFa),
-      reportedStrengthFa: ownerConfirmedFort ? "12,000 IU/mL" : strengthHeld ? null : asNonEmptyString(obj.reportedStrengthFa),
-      reportedStrengthDisplayFa: ownerConfirmedFort ? "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" : strengthHeld ? PROFILE_STRENGTH_PENDING_FA : asNonEmptyString(obj.reportedStrengthDisplayFa),
+      reportedStrengthFa: ownerConfirmedFort ? "12,000 IU/mL" : (strengthHeld || calciKid) ? null : asNonEmptyString(obj.reportedStrengthFa),
+      reportedStrengthDisplayFa: ownerConfirmedFort ? "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" : calciKid ? calciKidNote : strengthHeld ? PROFILE_STRENGTH_PENDING_FA : asNonEmptyString(obj.reportedStrengthDisplayFa),
       reportedPackFa: asNonEmptyString(obj.reportedPackFa),
       reportedPackDisplayFa: asNonEmptyString(obj.reportedPackDisplayFa),
       labelScriptPriority: parseLabelScriptPriority(obj.labelScriptPriority),
@@ -168,9 +173,11 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       manufacturerFa: asNonEmptyString(obj.manufacturerFa),
       authorizationHolderFa: asNonEmptyString(obj.authorizationHolderFa),
       brandOriginNoteFa: asNonEmptyString(obj.brandOriginNoteFa),
-      compositionItems: ownerConfirmedFort ? ["ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)"] : asStringArray(obj.compositionItems),
-      nutrientFacts: ownerConfirmedFort ? [{ ingredientFa: 'ویتامین D3', amountText: '12000 IU', servingUnit: '1 mL', amountDisplayFa: '۱۲٬۰۰۰ واحد بین‌المللی', servingUnitDisplayFa: 'هر ۱ میلی‌لیتر', status: 'verified_reference' }] : parseNutrientFacts(obj.nutrientFacts).map(row => strengthHeld ? {
-        ...row, amountText: PROFILE_STRENGTH_PENDING_FA, servingUnit: null,
+      compositionItems: ownerConfirmedFort ? ["ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)"] : asStringArray(obj.compositionItems).map(row =>
+        calciKid && row.startsWith('ویتامین D') ? calciKidNote : babyJuice && row.includes('گروه B') ? babyJuiceNote : row),
+      nutrientFacts: ownerConfirmedFort ? [{ ingredientFa: 'ویتامین D3', amountText: '12000 IU', servingUnit: '1 mL', amountDisplayFa: '۱۲٬۰۰۰ واحد بین‌المللی', servingUnitDisplayFa: 'هر ۱ میلی‌لیتر', status: 'verified_reference' }] : parseNutrientFacts(obj.nutrientFacts).map(row => strengthHeld || (calciKid && row.ingredientFa.startsWith('ویتامین D')) || (babyJuice && row.ingredientFa.includes('گروه B')) ? {
+        ...row, ingredientFa: calciKid ? 'ویتامین D (نوع نامشخص)' : babyJuice ? 'فهرست کامل ویتامین‌ها' : row.ingredientFa,
+        amountText: calciKid ? calciKidNote : babyJuice ? babyJuiceNote : PROFILE_STRENGTH_PENDING_FA, servingUnit: null,
         amountDisplayFa: null, servingUnitDisplayFa: null, status: 'needs_label_check' as const,
       } : row),
       excipientNoteFa: asNonEmptyString(obj.excipientNoteFa),

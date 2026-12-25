@@ -264,3 +264,13 @@ test('Arta Baby public identity does not assert a disputed probiotic strain',()=
   assert.match(unifiedCatalog.items.find(row=>row.key===key)?.reportedIdentity?.active??'',/BB-12/);
   assert.equal(findActiveAtlasProduct(key)?.reportedIdentity?.active,'سین‌بیوتیک؛ سویه‌های بسته نیازمند تطبیق');
 });
+
+test('public package lookup does not promote held CalciKid or Baby Juice label facts', () => {
+  const calcium = publicAtlasProducts.find(row=>row.key==='family:eurhovital-calcikid-200');
+  const baby = publicAtlasProducts.find(row=>row.key==='base:eurhovital-baby-juice');
+  assert.ok(calcium && baby);
+  assert.equal(calcium.reportedIdentity?.strength, null);
+  assert.doesNotMatch(calcium.reportedIdentity?.active ?? '', /D[23]/);
+  assert.ok(calcium.ingredients?.includes('ویتامین K2'));
+  assert.ok(!baby.ingredients?.includes('ویتامین K'));
+});

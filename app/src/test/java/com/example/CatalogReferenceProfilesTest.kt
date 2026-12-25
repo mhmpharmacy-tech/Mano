@@ -306,6 +306,7 @@ class CatalogReferenceProfilesTest {
             val expectedVerified = when (profile.key) {
                 ownerConfirmedFort -> 1
                 disputedIron -> 0
+                "family:eurhovital-calcikid-200" -> rawRows.count { it.optString("status") == "verified_reference" && !it.optString("ingredientFa").startsWith("ویتامین D") }
                 else -> rawRows.count { it.optString("status") == "verified_reference" }
             }
             assertEquals("Projected nutrient row count for ${profile.key}", expectedSize, profile.nutrientFacts.size)
@@ -384,6 +385,18 @@ class CatalogReferenceProfilesTest {
             assertFalse(r.storageFa.contains("یخچال"))
         }
         assertTrue(requireNotNull(profiles["family:acetaminophen-daroupakhsh-rectal-325"]).storageExact)
+        val calciKid = requireNotNull(profiles["family:eurhovital-calcikid-200"])
+        assertNull(calciKid.reportedStrengthFa)
+        assertTrue(calciKid.nutrientFacts.any { it.ingredientFa == "کلسیم" && it.isVerifiedReference })
+        assertTrue(calciKid.nutrientFacts.any { it.ingredientFa == "ویتامین K2" && it.isVerifiedReference })
+        val heldD = calciKid.nutrientFacts.single { it.ingredientFa.startsWith("ویتامین D") }
+        assertFalse(heldD.isVerifiedReference)
+        assertNull(heldD.servingUnit)
+        assertTrue(heldD.amountText.contains("تأیید نشده"))
+        val baby = requireNotNull(profiles["base:eurhovital-baby-juice"])
+        assertTrue(baby.nutrientFacts.any { it.ingredientFa == "ویتامین A" && it.isVerifiedReference })
+        assertTrue(baby.compositionItems.none { it.contains("۱۳ ویتامین") })
+        assertTrue(baby.compositionItems.any { it.contains("همین جعبه") })
 
         // Verify raw file safety assertions and Batch 3 rule markers
         var storageQuarantinedCount = 0
