@@ -2753,6 +2753,16 @@
         "https://manokid.com/mano-release.json"
       ],
       "note": "8/8 push workflows successful; exact public checkout marker, matching served index SHA-256, and entry JS HTTP 200 confirmed. No new dose activation."
+    },
+    {
+      "id": "pr1103-merge-a752274e",
+      "type": "merge",
+      "observed_main": "a752274e4bf9543c981d858dc493786ab46ffbde",
+      "status": "merged",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1103"
+      ],
+      "note": "6/6 PR workflows passed and both files unchanged in newer base before merge. Public deployment not yet verified."
     }
   ]
 }
