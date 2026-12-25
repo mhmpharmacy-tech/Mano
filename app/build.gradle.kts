@@ -16,10 +16,12 @@ val studioVisualManifest = rootProject.file("src/data/catalog-review/studio-pack
 val privateReferenceRegistry = rootProject.file("src/data/catalog-review/family-reference-photos.json")
 val excludedPhotoRegistry = rootProject.file("src/data/catalog-review/photo-exclusions.json")
 val archivedReviewPackshots = rootProject.file("docs/review/packshots")
+val retiredPublicPackshots = rootProject.file("docs/review/retired-public-assets")
 val generatedPublicVisuals = layout.buildDirectory.dir("generated/manoPublishedPackageAssets")
 val publishedPackageAssets = tasks.register("preparePublishedPackageAssets") {
     inputs.files(publicVisualRegistry, studioVisualManifest, privateReferenceRegistry, excludedPhotoRegistry)
     inputs.dir(archivedReviewPackshots)
+    inputs.dir(retiredPublicPackshots)
     inputs.dir(rootProject.file("public/assets/images/published-products"))
     inputs.dir(rootProject.file("public/assets/images/studio-packshots"))
     inputs.files(listOf("sideral-gocce.webp", "irofix-syrup-150.webp").map {
@@ -37,6 +39,8 @@ val publishedPackageAssets = tasks.register("preparePublishedPackageAssets") {
         archivedReviewPackshots.listFiles().orEmpty().filter { it.isDirectory }.forEach { dir ->
             dir.listFiles().orEmpty().filter { it.isFile }.forEach { blocked.add(sha(it)) }
         }
+        retiredPublicPackshots.walkTopDown().filter { it.isFile && it.extension == "webp" }
+            .forEach { blocked.add(sha(it)) }
         require(blocked.isNotEmpty())
         val exclusions = read(excludedPhotoRegistry)
         require(exclusions["schemaVersion"] == 1)
@@ -70,6 +74,11 @@ val publishedPackageAssets = tasks.register("preparePublishedPackageAssets") {
                 if (studioEntry != null) {
                     val studioPath = studioEntry["studioPath"] as String
                     val studioHash = studioEntry["studioSha256"] as String
+                    require(studioEntry["sourceSha256"] == hash &&
+                        studioEntry["width"] == 800 && studioEntry["height"] == 800 &&
+                        Regex("/assets/images/studio-packshots/(published|representatives|products|catalog|references)/$hash[.]webp").matches(studioPath) &&
+                        Regex("[a-f0-9]{64}").matches(studioHash) && studioHash !in blocked
+                    ) { "Studio packshot has invalid or restricted provenance for $key" }
                     val studioSource = publicVisualRoot.resolve("public" + studioPath)
                     require(studioSource.isFile && sha(studioSource) == studioHash) {
                         "Studio packshot checksum mismatch: $studioPath"
