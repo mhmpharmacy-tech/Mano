@@ -2858,6 +2858,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1105"
       ],
       "note": "Supersedes pr-1105-local-test-122699d7. Initial production dependency audit failed. Patched exact head ec0d0118 uses compression 1.8.2; local production audit found zero vulnerabilities, 10/10 runtime tests, typecheck and build passed, exact Atlas replay byte counts and decoded equivalence unchanged. PR CI pending."
+    },
+    {
+      "id": "pr-1106-local-test-b29145e6",
+      "type": "test",
+      "observed_main": "4857bed747c4f73569b1f02d0bc77a251e08749e",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1106"
+      ],
+      "note": "PR head b29145e6d2de3d8d0e05a5b47f226d24fdc629be focused production-build browser checks pass at 320, 360 (including 200% root text), and 1280 px for home, symptom grouping, fever guidance/urgent access, blank-profile dose block, growth and supplement cross-links, medicines overlap, separate magazine sleep filter. No clinical algorithm, dose, product data or native-screen changes. Exact-head full CI and deployment pending."
     }
   ]
 }
