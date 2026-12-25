@@ -506,7 +506,7 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(intake.items.length, 165);
+  assert.equal(intake.items.length, 166);
   assert.equal(intake.items.filter(item => item.photo).length, 162);
   for (const entry of intake.items) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
@@ -1016,4 +1016,15 @@ test('Colda Maris throat crop remains identification-only and separate from nasa
   assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
   assert.equal(findActiveAtlasProduct(key)?.reportedIdentity?.strength, null);
   assert.notEqual(atlasProductPhotoState('pack:colda-maris-pro-20').kind, 'different-strength');
+});
+
+test('Irox Vanilla 0508003 is a distinct manufacturer reference without a substitute photo', () => {
+  const key = 'pack:irox-milk-tooth-gel-vanilla-80g-0508003';
+  const entry = atlasOwnerPackageEntries.find(row => row.key === key)!;
+  assert.equal(entry.evidenceType, 'manufacturer');
+  assert.equal(entry.group, 'oral_care');
+  assert.equal(entry.pack, '۸۰ گرم');
+  assert.equal(entry.photo, null);
+  assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  assert.equal(atlasProductPhotoState(key).kind, 'missing');
 });

@@ -126,3 +126,13 @@ test('approved atopic notes remain exact-pack, with no imported age or opening i
   assert.equal(by.get('pack:dermagor-atopicalm-visage-8h-40ml')!.labelPopulationFa, null);
   assert.match(by.get('pack:dermagor-atopicalm-corps-250ml')!.labelPopulationFa!, /۳ سالگی/);
 });
+
+test('manufacturer fluoride wording is restricted to Irox Vanilla without invented age or ppm', () => {
+  const row = facts.items.find(item => item.key === 'pack:irox-milk-tooth-gel-vanilla-80g-0508003')!;
+  assert.match(row.labelScopeFa, /0508003.*فاقد فلوراید/);
+  assert.deepEqual(row.compositionFa, ['فلوراید: فاقد فلوراید، طبق اعلام سازنده برای همین مدل.']);
+  assert.equal(row.compositionBasisFa, null);
+  assert.equal(row.labelPopulationFa, null);
+  assert.equal(row.storageFa, null);
+  assert.equal(row.handlingFa, null);
+});
