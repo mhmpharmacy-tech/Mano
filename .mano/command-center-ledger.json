@@ -2732,6 +2732,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/806"
       ],
       "note": "Only one test file, 9/9 local and exact web CI passed. No operational, clinical or deployment changes."
+    },
+    {
+      "id": "pr1099-merge-4306161c",
+      "type": "merge",
+      "observed_main": "4306161c7a7a527961da9bfdb61bbea708fa3e50",
+      "status": "merged",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1099"
+      ],
+      "note": "14/14 PR workflows passed. 25 Web label rows; clinical dosing not activated. Public deployment not yet verified."
     }
   ]
 }
