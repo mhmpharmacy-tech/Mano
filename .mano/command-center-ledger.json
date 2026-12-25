@@ -3023,6 +3023,14 @@
         "https://manokid.com/#/product-atlas/base%3Asanostol-plus-iron"
       ],
       "note": "8/8 exact push workflows. Marker checkout and served index SHA-256 dd07cf7007943a6e6bce26d39f993d1bbfde233326b5a3259e6ed828f8ee0d69 match. Live Iranian Iron Plus 155 mL shows 10 mg iron per 5 mL from carton, not a dose; plain and zinc detail pages did not inherit amount. No Android public release claimed."
+    },
+    {
+      "id": "20261225-formula-faq-1114-draft",
+      "type": "system-check",
+      "observed_main": "876d69252ab677073e8f30fd48e58b2e8ba8e0f6",
+      "status": "draft",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/1114",
+      "note": "Read back FAQ-only draft ae66f2177227f0da7593ae8e03f232987b00fe40; exact-pack instructions unchanged. No clinical approval, merge or deployment."
     }
   ]
 }
