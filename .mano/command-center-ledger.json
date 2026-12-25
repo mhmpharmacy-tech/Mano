@@ -2838,6 +2838,16 @@
         "https://manokid.com/#/product-atlas"
       ],
       "note": "8/8 main workflows passed; exact deployed marker, index hash and JS 200. Public browser returned one exact NAN HA2 400 g row, and both device queries opened the intended educational guides without a substitute product."
+    },
+    {
+      "id": "pr-1105-local-test-122699d7",
+      "type": "test",
+      "observed_main": "4857bed747c4f73569b1f02d0bc77a251e08749e",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1105"
+      ],
+      "note": "PR head 122699d7: 10 runtime tests, targeted lint, typecheck and build passed locally. Simulated production server replay tested the exact old live Atlas bundle: 4,582,633 identity bytes, 388,522 gzip, 293,495 Brotli; decoded bytes match. Exact-head CI and public deployment pending."
     }
   ]
 }
