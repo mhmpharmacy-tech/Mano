@@ -23,6 +23,7 @@ on:
       - "scripts/iran-packshot-review.ts"
       - "scripts/iran-visual-review.ts"
       - "src/**"
+      - "docs/review/**"
       - "tests/**"
       - "tsconfig.json"
       - "vite.config.ts"
