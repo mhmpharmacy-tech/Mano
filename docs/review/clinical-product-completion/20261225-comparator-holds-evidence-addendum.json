@@ -27,12 +27,16 @@
     {
       "variantId": "hyg_hydroderm_diaper",
       "evidence": "https://www.ramin24.com/products/79325",
-      "hold": "Safe & Pure front visually matches, but no readable nominal amount; seller title says mL while image description says grams. Keep exact unit and binding held."
+      "hold": "Manufacturer confirms the named product weight, not the individual photo's printed weight or exact revision. Preserve prior conflicting listing as evidence. Verify existing photo provenance/current label and correct the display metadata separately.",
+      "maker": "https://www.hydroderm.co/product/diaper-rash-cream/",
+      "makerObservation": "Pars Hayan lists 75 g and 10% zinc oxide for its infant diaper cream, not 75 mL. Archived Safe & Pure front also reads 10% zinc oxide."
     },
     {
       "variantId": "hyg_hydroderm_sunblock_cream",
       "evidence": "https://www.davacenter.com/product/hydroderm-sunblock-cream-50g-2/",
-      "hold": "Existing composite shows 5-star UVA on carton and 3-star on tube, and sources disagree g/mL. Find a consistent pack revision, not the SPF30 spray."
+      "hold": "Existing photo still shows differing UVA grades on box and tube. Require a consistent exact photo with reusable rights; do not infer UVA grade or use the spray photo.",
+      "maker": "https://www.hydroderm.co/product/total-sunblock-cream-spf30-kids/",
+      "makerObservation": "Pars Hayan identifies its children's SPF30 cream as 50 g, not 50 mL."
     }
   ]
 }
