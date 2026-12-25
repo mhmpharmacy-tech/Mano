@@ -95,6 +95,10 @@ test('audited comparator references have their actual hash-bound public bytes', 
   'var_omega3_syrup',
   'var_omega3_liposomeg',
   'hyg_irox_sweet_sleep',
+  'hyg_irox_body_lotion_100',
+  'hyg_matilda_gentle_shampoo',
+  'hyg_matilda_sun_rollon',
+  'hyg_matilda_atopic_cleansing',
  ];
  for (const id of ids) {
    const row = supplementPublishedVisualFor(id);
@@ -111,17 +115,22 @@ test('comparator items awaiting exact photos do not resolve to another product r
  const ids = [
   'var_calc_osteocare_liquid',
   'var_omega3_eurhovital_kids_zink',
-  'hyg_irox_body_lotion_100',
-  'hyg_matilda_gentle_shampoo',
   'hyg_misswake_kids_toothpaste',
   'hyg_hydroderm_sunblock_cream',
   'hyg_hydroderm_sunblock_spray',
-  'hyg_matilda_sun_rollon',
   'hyg_ardene_solaris_kids',
-  'hyg_matilda_atopic_cleansing',
   'hyg_hydroderm_diaper',
  ];
  for (const id of ids) {
    assert.equal(supplementPublishedVisualFor(id), undefined, id);
  }
+});
+
+test('atopic wash does not use either Matilda emollient photo', () => {
+ const row = supplementPublishedVisualFor('hyg_matilda_atopic_cleansing');
+ assert.ok(row);
+ assert.equal(row.visual.productKey, 'family:matilda-atopic-cleanser');
+ const emollient = registry.entries.find(x => x.productKey === 'family:matilda-atopic-200');
+ assert.ok(emollient);
+ assert.notEqual(row.visual.sha256, emollient.sha256);
 });

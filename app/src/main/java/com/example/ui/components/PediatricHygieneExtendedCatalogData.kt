@@ -264,21 +264,21 @@ object PediatricHygieneExtendedCatalogData {
       ),
       PediatricPharmacyProductVariant(
         id = "hyg_irox_body_lotion_100",
-        nameFa = "لوسیون مرطوب‌کننده بدن کودک ایروکس (Irox Baby Body Lotion — ۱۰۰ میلی‌لیتر)",
-        brandMakerFa = "ایران آوندفر (ایروکس) • ایران (۱۰۰ میلی‌لیتر)",
+        nameFa = "لوسیون مرطوب‌کننده بدن کودک ایروکس (Irox Baby Body Lotion — ۱۰۰ گرم)",
+        brandMakerFa = "ایران آوندفر (ایروکس) • ایران (۱۰۰ گرم)",
         dosageFormFa = "لوسیون مرطوب‌کننده سبک بدن کودک",
         ageRangeFa = "نوزادان و کودکان (بدو تولد+)",
         photoResId = 0,
         servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
         ingredients =
           listOf(
-            PediatricIngredientRow("مرطوب‌کننده‌های ملایم کودک (طبق برچسب)", "حجم ۱۰۰ میلی‌لیتر", "حفظ رطوبت پوست نازک کودک پس از حمام بدون ایجاد چربی سنگین"),
+            PediatricIngredientRow("مرطوب‌کننده‌های ملایم کودک (طبق برچسب)", "وزن ۱۰۰ گرم", "حفظ رطوبت پوست نازک کودک پس از حمام بدون ایجاد چربی سنگین"),
           ),
-        highlightsFa = listOf("تیوپ ۱۰۰ میلی‌لیتری ایروکس", "مصرف ظرف ۳ دقیقه پس از حمام"),
+        highlightsFa = listOf("تیوپ ۱۰۰ گرمی ایروکس", "مصرف ظرف ۳ دقیقه پس از حمام"),
         howToUseFa = "پس از خشک‌کردن ضربه‌ای پوست کودک با حوله نرم، لایه نازکی از لوسیون را به آرامی روی بدن ماساژ دهید.",
         timingFa = "ظرف ۳ دقیقه پس از حمام و در هوای خشک برای جلوگیری از پوسته‌ریزی.",
         storageOrSafetyNoteFa = "فقط برای مصرف خارجی؛ از تماس با چشم و دهان کودک خودداری شود.",
-        searchAliases = "ایروکس لوسیون بدن کودک ۱۰۰ میل Irox Baby Body Lotion",
+        searchAliases = "ایروکس لوسیون بدن کودک ۱۰۰ گرم Irox Baby Body Lotion",
       ),
       PediatricPharmacyProductVariant(
         id = "hyg_matilda_gentle_shampoo",
