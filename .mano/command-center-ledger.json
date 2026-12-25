@@ -2816,6 +2816,16 @@
         "https://manokid.com/mano-release.json"
       ],
       "note": "Exact public checkout marker, verified index hash and HTTP 200 JavaScript. All eight main workflow runs passed; no change to medical data or image library."
+    },
+    {
+      "id": "pr-1104-merge-4857bed7",
+      "type": "merge",
+      "observed_main": "4857bed747c4f73569b1f02d0bc77a251e08749e",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1104"
+      ],
+      "note": "Six exact-head PR workflows passed; normal merge verified on main. Search-only; public deployment pending."
     }
   ]
 }
