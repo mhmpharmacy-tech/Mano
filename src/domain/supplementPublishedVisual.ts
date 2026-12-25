@@ -5,6 +5,7 @@ import { publishedPackageVisualCaption, type PublishedPackageVisual } from './pu
 
 // Explicit visual-only associations. Never infer product identity from names or photo paths.
 const pins: Record<string,{productKey:string;sha256:string;path:string}> = {
+  "hyg_hydroderm_sunblock_spray": {"productKey":"family:hydroderm-baby-sun-spray-100","sha256":"2737f9bb85b6304e44530f8cf871854b499478e2597d0a1af9387472ac1fafec","path":"/assets/images/published-products/2737f9bb85b6304e44530f8cf871854b499478e2597d0a1af9387472ac1fafec.png"},
   "hyg_misswake_kids_toothpaste": {"productKey":"family:misswake-kitty-50","sha256":"433104c6f9ac3200fc9ca281ba5d2ad939a63d00f8d0fb4bbf4a2f7e77726611","path":"/assets/images/published-products/433104c6f9ac3200fc9ca281ba5d2ad939a63d00f8d0fb4bbf4a2f7e77726611.webp"},
   "hyg_ardene_solaris_kids": {"productKey":"family:ardene-solaris-newgen-kids-100","sha256":"337d09b04c1f69f649e20932ce38d96c87d88b3d2a2d167fb2108c17e69ed319","path":"/assets/images/published-products/337d09b04c1f69f649e20932ce38d96c87d88b3d2a2d167fb2108c17e69ed319.png"},
   "hyg_irox_body_lotion_100": {"productKey":"base:irox-baby-body-lotion","sha256":"274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50","path":"/assets/images/published-products/274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50.webp"},

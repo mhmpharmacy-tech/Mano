@@ -95,6 +95,7 @@ test('audited comparator references have their actual hash-bound public bytes', 
   'var_omega3_syrup',
   'var_omega3_liposomeg',
   'hyg_irox_sweet_sleep',
+  'hyg_hydroderm_sunblock_spray',
   'hyg_misswake_kids_toothpaste',
   'hyg_ardene_solaris_kids',
   'hyg_irox_body_lotion_100',
@@ -118,7 +119,6 @@ test('comparator items awaiting exact photos do not resolve to another product r
   'var_calc_osteocare_liquid',
   'var_omega3_eurhovital_kids_zink',
   'hyg_hydroderm_sunblock_cream',
-  'hyg_hydroderm_sunblock_spray',
   'hyg_hydroderm_diaper',
  ];
  for (const id of ids) {
@@ -139,4 +139,10 @@ test('Misswake strawberry selects the Kitty pack, not other character packs', ()
  const row = supplementPublishedVisualFor('hyg_misswake_kids_toothpaste');
  assert.equal(row?.visual.productKey, 'family:misswake-kitty-50');
  assert.notEqual(row?.visual.sha256, registry.entries.find(x => x.productKey === 'family:misswake-labubu-50')?.sha256);
+});
+
+test('Hydroderm physical SPF30 spray cannot borrow the SPF30 cream photo', () => {
+ const row = supplementPublishedVisualFor('hyg_hydroderm_sunblock_spray');
+ assert.equal(row?.visual.productKey, 'family:hydroderm-baby-sun-spray-100');
+ assert.notEqual(row?.visual.sha256, registry.entries.find(x => x.productKey === 'family:hydroderm-kids-spf30')?.sha256);
 });
