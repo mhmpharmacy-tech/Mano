@@ -2742,6 +2742,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1099"
       ],
       "note": "14/14 PR workflows passed. 25 Web label rows; clinical dosing not activated. Public deployment not yet verified."
+    },
+    {
+      "id": "pr1099-public-4306161c",
+      "type": "deployment",
+      "observed_main": "4306161c7a7a527961da9bfdb61bbea708fa3e50",
+      "status": "verified_public_web",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1099",
+        "https://manokid.com/mano-release.json"
+      ],
+      "note": "8/8 push workflows successful; exact public checkout marker, matching served index SHA-256, and entry JS HTTP 200 confirmed. No new dose activation."
     }
   ]
 }
