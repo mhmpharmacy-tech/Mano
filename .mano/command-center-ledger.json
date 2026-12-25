@@ -2960,6 +2960,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51807797682"
       ],
       "note": "Reviewed interaction-only safeguards marked ready. 5/6 exact-head PR workflows passed; Android pending. Dose calculations and weight limits untouched."
+    },
+    {
+      "id": "20261225-1110-interaction-merged",
+      "type": "merge",
+      "observed_main": "6cdf5d37e02a6bf9c7de03b9afefc5401b5fcef6",
+      "status": "merged_pending_live_verification",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1110",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/6cdf5d37e02a6bf9c7de03b9afefc5401b5fcef6",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51807797743"
+      ],
+      "note": "Approved exact interaction-only changes passed six PR workflows and were merged; no dose or age changes. Main push gates and public scenarios remain pending."
     }
   ]
 }
