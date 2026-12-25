@@ -183,15 +183,8 @@ export const HomeScreen: React.FC = () => {
       <section
         aria-labelledby="home-heading"
         data-testid="home-hero-banner"
-        className="mano-card-reveal relative isolate overflow-hidden rounded-[28px] border border-[var(--mano-glass-border)] bg-gradient-to-br from-[var(--mano-family-hero-start)] via-[var(--mano-family-hero-mid)] to-[var(--mano-family-hero-end)] p-5 text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-focal),var(--mano-glass-rim)] sm:p-7"
+        className="relative isolate overflow-hidden rounded-[28px] border border-[var(--mano-glass-border)] bg-gradient-to-br from-[var(--mano-family-hero-start)] via-[var(--mano-family-hero-mid)] to-[var(--mano-family-hero-end)] p-5 text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-focal),var(--mano-glass-rim)] sm:p-7"
       >
-        <img
-          src="/assets/images/img_mano_hero_banner.jpg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.045] dark:opacity-[0.1] mix-blend-luminosity [mask-image:linear-gradient(to_bottom,black_22%,transparent_100%)]"
-        />
-
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[var(--mano-hero-glow)]/14 via-transparent to-[var(--mano-hero-halo)]/14 dark:from-[var(--mano-hero-glow)]/18 dark:via-transparent dark:to-[var(--mano-hero-halo)]/12"

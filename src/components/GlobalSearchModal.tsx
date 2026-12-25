@@ -10,7 +10,7 @@ import {
   Stethoscope,
   X,
 } from 'lucide-react';
-import { runGlobalSearch } from '../data/contentRepository.ts';
+type RunGlobalSearch = typeof import('../data/contentRepository.ts').runGlobalSearch;
 import { scoreMatch, toPersianDigits } from '../domain/persianNormalizer.ts';
 import { FEATURES, type FeatureId } from '../navigation/featureCatalog.ts';
 import { useMano } from '../state/ManoStore.tsx';
@@ -41,6 +41,9 @@ const QUICK_LAUNCH_IDS: readonly FeatureId[] = [
 export const GlobalSearchModal: React.FC = () => {
   const { searchOpen, setSearchOpen, navigate, onboardingSeen, activeHighFeverAlert } = useMano();
   const [query, setQuery] = useState('');
+  const [searchEngine, setSearchEngine] = useState<RunGlobalSearch | null>(null);
+  const [searchLoadFailed, setSearchLoadFailed] = useState(false);
+  const [searchAttempt, setSearchAttempt] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -59,6 +62,25 @@ export const GlobalSearchModal: React.FC = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [searchOpen, setSearchOpen, onboardingSeen, activeHighFeverAlert]);
 
+  // Keep the search form and keyboard shortcut ready; download the index only
+  // when the user opens search, not on initial home or catalog navigation.
+  useEffect(() => {
+    if (!searchOpen || !onboardingSeen || activeHighFeverAlert || searchEngine) return;
+    let active = true;
+    void import('../data/contentRepository.ts').then(
+      module => {
+        if (active) {
+          setSearchEngine(() => module.runGlobalSearch);
+          setSearchLoadFailed(false);
+        }
+      },
+      () => {
+        if (active) setSearchLoadFailed(true);
+      },
+    );
+    return () => { active = false; };
+  }, [searchOpen, onboardingSeen, activeHighFeverAlert, searchEngine, searchAttempt]);
+
   const trimmedQuery = query.trim();
 
   const matchedTools = useMemo(() => {
@@ -75,9 +97,9 @@ export const GlobalSearchModal: React.FC = () => {
   }, [trimmedQuery]);
 
   const results = useMemo(() => {
-    if (!trimmedQuery) return null;
-    return runGlobalSearch(trimmedQuery);
-  }, [trimmedQuery]);
+    if (!trimmedQuery || !searchEngine) return null;
+    return searchEngine(trimmedQuery);
+  }, [trimmedQuery, searchEngine]);
 
   if (!searchOpen || !onboardingSeen || activeHighFeverAlert) return null;
 
@@ -110,7 +132,7 @@ export const GlobalSearchModal: React.FC = () => {
         جست‌وجو در ابزارها، علائم، داروها، مکمل‌ها و پرسش‌های متداول مانو کید. برای بستن، کلید Escape را بزنید.
       </p>
       <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
-        {results ? `${toPersianDigits(totalHits)} نتیجه برای ${trimmedQuery}` : 'برای جست‌وجو، یک عبارت وارد کنید.'}
+        {results ? `${toPersianDigits(totalHits)} نتیجه برای ${trimmedQuery}` : trimmedQuery ? (searchLoadFailed ? 'جست‌وجو بارگیری نشد.' : 'جست‌وجو در حال آماده‌شدن است.') : 'برای جست‌وجو، یک عبارت وارد کنید.'}
       </p>
 
       <div className="flex items-center gap-2.5 border-b border-[var(--mano-border)] bg-[var(--mano-surface-soft)]/55 px-4 py-3">
@@ -148,7 +170,12 @@ export const GlobalSearchModal: React.FC = () => {
       </div>
 
       <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4 sm:p-5">
-        {!results ? (
+        {trimmedQuery && !results ? (
+          <div className="space-y-3 py-6 text-center">
+            <p className="text-sm">{searchLoadFailed ? 'جست‌وجو بارگیری نشد.' : 'در حال آماده‌کردن جست‌وجو…'}</p>
+            {searchLoadFailed && <button type="button" className="mano-btn-outline rounded-full text-xs" onClick={() => { setSearchLoadFailed(false); setSearchAttempt(value => value + 1); inputRef.current?.focus(); }}>دوباره تلاش کنید</button>}
+          </div>
+        ) : !results ? (
           <div className="space-y-5">
             <div className="space-y-2.5">
               <p className="text-xs font-bold text-[var(--mano-muted)]">پیشنهادهای پرتکرار والدین</p>
