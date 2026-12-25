@@ -12,6 +12,7 @@ class PediatricHygieneCatalogDedupTest {
 
   @Test
   fun nasalSalineDoesNotAssignGenericAdviceToAnyNamedPack() {
+    assertEquals("سالین بینی", PediatricSupplementCatalog.allCompareCategories().single { it.id == "cmp_saline" }.labelFa)
     val variants = PediatricSupplementCatalog.allCompareCategories().flatMap { it.variants }
     val nasal = listOf("hyg_saline_drops", "hyg_saline_spray").map { id ->
       variants.single { it.id == id }
