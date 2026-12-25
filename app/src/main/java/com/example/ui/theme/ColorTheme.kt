@@ -95,17 +95,17 @@ object ManoIdentityPalette {
   val InfoSurface = IntelligentCyan
   val InfoBorder = Color(0xFFBCDCE9)
   // 3. Terracotta-Coral
-  val Danger = Color(0xFFAD3626)
+  val Danger = Color(0xFFB84231)
   val DangerCrimson = Danger
   val DangerSurface = Color(0xFFFDF0EC)
   val DangerBorder = Color(0xFFEDC4B9)
   // 4. Warm Honey-Amber
-  val Caution = Color(0xFF87500B)
+  val Caution = Color(0xFF945B10)
   val CautionAmber = Caution
   val CautionInk = Color(0xFF74450A)
   val CautionSurface = Color(0xFFFBF1DC)
   // 5. Botanical Olive-Sage
-  val Success = Color(0xFF226340)
+  val Success = Color(0xFF266B45)
   val SuccessSage = Success
   val SuccessSurface = Color(0xFFE7F3E8)
   val SuccessBorder = Color(0xFFBFE0C3)

@@ -307,7 +307,7 @@ object PediatricHygieneExtendedCatalogData {
         nameFa = "مسواک کودک بیبی‌لند ۰ تا ۲ سال (Babyland Kids 0–2 Soft)",
         brandMakerFa = "بیبی‌لند (Babyland) • ایران (کد ۳۷۸)",
         dosageFormFa = "مسواک فوق‌نرم اولین دندان‌های شیری",
-        ageRangeFa = "۶ ماه (اولین دندان) تا ۲ سال",
+        ageRangeFa = "۰ تا ۲ سال (ردهٔ مسواک)",
         photoResId = R.drawable.img_hyg_babyland_toothbrush,
         servingUnitFa = "ویژگی‌های طراحی ایمن",
         ingredients =
@@ -325,7 +325,7 @@ object PediatricHygieneExtendedCatalogData {
           ),
         highlightsFa = listOf("مخصوص اولین دندان تا ۲ سال", "برس بسیار نرم با سر کوچک", "دسته ایمن کوتاه ضدلغزش"),
         howToUseFa =
-          "روزی ۲ بار (صبح و شب پیش از خواب) با مقدار خمیردندان فلورایددار به اندازه «یک دانه برنج» به‌آرامی روی تمام سطوح دندان‌های شیری بکشید.",
+          "با رویش اولین دندان شیری، نه در یک سن ثابت، مسواک‌زدن را شروع کنید. روزی ۲ بار (صبح و شب پیش از خواب) با مقدار خمیردندان فلورایددار به اندازه «یک دانه برنج» به‌آرامی روی تمام سطوح دندان‌های شیری بکشید.",
         timingFa = "صبح و شب درست پیش از خواب (پس از مسواک شبانه فقط آب داده شود).",
         storageOrSafetyNoteFa =
           "مسواک کودک را هر ۳ ماه یک‌بار، یا زودتر در صورت دفرمه‌شدن برس یا پس از بیماری عفونی دهان/گلو تعویض کنید.",
@@ -578,21 +578,25 @@ object PediatricHygieneExtendedCatalogData {
           ),
           PediatricPharmacyProductVariant(
             id = "hyg_matilda_atopic_cleansing",
-            nameFa = "کرم شوینده پوست آتوپیک و خشک ماتیلدا (Matilda Atopic Cleansing Cream — ۲۰۰ میلی‌لیتر)",
+            nameFa = "کرم شویندهٔ آتوپیک کودک ماتیلدا، ۲۰۰ میلی‌لیتر (Matilda Baby Atopic Cleansing Cream)",
             brandMakerFa = "ماتیلدا (Matilda) • عرضه داروخانه‌ای ایران (۲۰۰ میلی‌لیتر)",
-            dosageFormFa = "کرم شوینده غیرصابونی پوست خشک و مستعد اگزما",
-            ageRangeFa = "نوزادان و کودکان با پوست خشک و آتوپیک",
+            dosageFormFa = "کرم شویندهٔ آبکشی‌شدنی",
+            ageRangeFa = "حداقل سن روی بستهٔ فعلی تأیید نشده است",
             photoResId = 0,
-            servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
+            servingUnitFa = "فهرست ترکیبات روی بسته",
             ingredients =
               listOf(
-                PediatricIngredientRow("پایه کرمی شوینده غیرصابونی محافظ سد پوستی", "۲۰۰ میلی‌لیتر • فاقد صابون خشن", "پاکسازی ملایم پوست خشک و حساس بدون تشدید خارش پس از حمام"),
+                PediatricIngredientRow(
+                  "پایهٔ شوینده",
+                  "طبق برچسب محصول",
+                  "این محصول با کرم مرطوب‌کنندهٔ ماندگار روی پوست فرق دارد.",
+                ),
               ),
-            highlightsFa = listOf("مخصوص پوست خشک و آتوپیک (۲۰۰ میل)", "مرطوب‌سازی فوری پس از حمام"),
-            howToUseFa = "مقدار مناسبی را روی پوست مرطوب کودک با آب ولرم (نه داغ) به آرامی بشویید، کامل آبکشی کنید و ظرف ۳ دقیقه مرطوب‌کننده بدون عطر بزنید.",
-            timingFa = "در حمام‌های کوتاه ولرم (۵ تا ۱۰ دقیقه) ویژه پوست خشک و اگزمایی.",
-            storageOrSafetyNoteFa = "جایگزین درمان پزشکی در شعله‌وری شدید یا عفونت پوستی اگزما نیست.",
-            searchAliases = "ماتیلدا آتوپیک کرم شوینده Matilda Atopic Cleansing Cream ۲۰۰ میل اگزما پوست خشک",
+            highlightsFa = listOf("شویندهٔ آبکشی‌شدنی؛ نه کرم مرطوب‌کننده"),
+            howToUseFa = "این محصول شوینده است. طبق دستور همان بسته استفاده و آبکشی کنید.",
+            timingFa = "طبق دستور همان بسته",
+            storageOrSafetyNoteFa = "ترکیبات و شرایط نگهداری را از روی همان بسته بررسی کنید.",
+            searchAliases = "ماتیلدا آتوپیک کرم شوینده Matilda Atopic Cleansing Cream 200mL",
           ),
         ),
     )

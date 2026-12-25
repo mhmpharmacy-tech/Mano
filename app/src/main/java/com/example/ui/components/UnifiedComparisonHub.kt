@@ -74,13 +74,15 @@ fun UnifiedComparisonHub(
   initialTab: UnifiedComparisonTab = UnifiedComparisonTab.BRANDS,
   defaultExpanded: Boolean = false,
   modifier: Modifier = Modifier,
+  compareRequestId: Int = 0,
 ) {
-  var isExpanded by rememberSaveable { mutableStateOf(defaultExpanded) }
+  val hasPreferredVariant = !preferredCategoryId.isNullOrBlank() || !preferredLeftVariantId.isNullOrBlank()
+  var isExpanded by rememberSaveable { mutableStateOf(defaultExpanded || hasPreferredVariant) }
   var activeTabId by rememberSaveable { mutableStateOf(initialTab.id) }
 
   // Open automatically to the Brands tab whenever a user triggers compare on a specific variant.
-  LaunchedEffect(preferredCategoryId, preferredLeftVariantId) {
-    if (!preferredCategoryId.isNullOrBlank() || !preferredLeftVariantId.isNullOrBlank()) {
+  LaunchedEffect(preferredCategoryId, preferredLeftVariantId, compareRequestId) {
+    if (hasPreferredVariant) {
       activeTabId = UnifiedComparisonTab.BRANDS.id
       isExpanded = true
     }
@@ -233,6 +235,7 @@ fun UnifiedComparisonHub(
                 IranianBrandComparatorCard(
                   preferredCategoryId = preferredCategoryId,
                   preferredLeftVariantId = preferredLeftVariantId,
+                  compareRequestId = compareRequestId,
                   showHygieneByDefault = showHygieneByDefault,
                 )
               }
