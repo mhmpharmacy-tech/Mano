@@ -2763,6 +2763,38 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1103"
       ],
       "note": "6/6 PR workflows passed and both files unchanged in newer base before merge. Public deployment not yet verified."
+    },
+    {
+      "id": "pr-1101-deployment-a752274e",
+      "type": "deployment",
+      "observed_main": "a752274e4bf9543c981d858dc493786ab46ffbde",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1101",
+        "https://manokid.com/mano-release.json"
+      ],
+      "note": "Public release verified by index digest and actual entry asset; GitHub first parent is the #1101 merge. No dose activation."
+    },
+    {
+      "id": "pr-1103-deployment-a752274e",
+      "type": "deployment",
+      "observed_main": "a752274e4bf9543c981d858dc493786ab46ffbde",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1103",
+        "https://manokid.com/mano-release.json"
+      ],
+      "note": "Public release marker, matching served index and entry 200; live homepage global search returned five acetaminophen results. No latency claim."
+    },
+    {
+      "id": "pr-1102-merge-8a994c7b",
+      "type": "merge",
+      "observed_main": "8a994c7bc5e1f4fda83532298c5dfc58b97c6323",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1102"
+      ],
+      "note": "Authorized caption cleanup merged after six exact-head PR checks. Representative packaging identity and safety notice retained; public deploy not yet verified."
     }
   ]
 }
