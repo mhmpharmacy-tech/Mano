@@ -17,7 +17,10 @@
         "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=40e37c2f-a2c0-419b-8451-1aa0458bc420",
         "scope": "foreign_reference_only",
         "doseCalculationEnabled": false,
-        "note": "Ipratropium nasal 21 mcg per spray, 0.03%, US label for perennial rhinitis, age 6 years and up. Drug, route and reported per-spray amount match; local pack/device/indication and pediatric instructions are not independently matched."
+        "note": "Ipratropium nasal 21 mcg per spray, 0.03%, US label for perennial rhinitis, age 6 years and up. Drug, route and reported per-spray amount match; local pack/device/indication and pediatric instructions are not independently matched.",
+        "corroboratingGuidelines": [
+          "https://www.aaaai.org/Aaaai/media/MediaLibrary/PDF%20Documents/Practice%20and%20Parameters/Rhinitis-2020-A-practice-parameter-update.pdf#page=26"
+        ]
       }
     },
     {
@@ -29,7 +32,10 @@
         "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e8fdd92-1e55-47e2-aa85-e48cfebbb8d7",
         "scope": "foreign_reference_only",
         "doseCalculationEnabled": false,
-        "note": "Ipratropium nasal 42 mcg per spray, 0.06%, US label for cold-associated or seasonal-allergic rhinorrhea, age 5 years and up. Cold and seasonal allergy have different schedules. Local pump and pediatrics not independently matched."
+        "note": "Ipratropium nasal 42 mcg per spray, 0.06%, US label for cold-associated or seasonal-allergic rhinorrhea, age 5 years and up. Cold and seasonal allergy have different schedules. Local pump and pediatrics not independently matched.",
+        "corroboratingGuidelines": [
+          "https://www.aaaai.org/Aaaai/media/MediaLibrary/PDF%20Documents/Practice%20and%20Parameters/Rhinitis-2020-A-practice-parameter-update.pdf#page=26"
+        ]
       }
     },
     {
@@ -182,7 +188,17 @@
         "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfaca6f9-3277-47b2-319d-1377917cb54c",
         "scope": "foreign_reference_only",
         "doseCalculationEnabled": false,
-        "note": "Advair HFA reports delivered fluticasone/salmeterol 45/21, 115/21 and 230/21 mcg from the actuator, and is labeled for asthma at age 12 years and older. Catosin reports metered amounts, with no verified actuator-equivalence/device match; UK Seretide pediatric 4–11 strength is 25/50, not either Catosin strength under review."
+        "note": "Advair HFA says age 12 years and older. Its valve-metered fluticasone/salmeterol 50/25, 125/25 and 250/25 mcg differ from its own mouthpiece-delivered 45/21, 115/21 and 230/21 mcg. Catosin nominal 125/25 or 250/25 matches the corresponding valve values numerically, not proven device equivalence. Follow the Iranian manufacturer age wording; do not infer under-12 use. GINA and WHO distinguish maintenance ICS-LABA from formoterol-containing reliever approaches.",
+        "corroboratingGuidelines": [
+          "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=29",
+          "https://www.ncbi.nlm.nih.gov/books/NBK622554/"
+        ]
+      },
+      "localManufacturerReference": {
+        "source": "https://sinadarou.com/product/%DA%A9%D8%A7%D8%AA%D9%88%D8%B3%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3-125-%D9%81%D9%84%D9%88%D8%AA%DB%8C%DA%A9%D8%A7%D8%B2%D9%88%D9%86%D8%B3%D8%A7%D9%84%D9%85%D8%AA%D8%B1%D9%88%D9%84/",
+        "scope": "exact manufacturer product page; not an activated dose rule",
+        "ageBoundary": "strictly older than 12 years, as worded by the Iranian manufacturer",
+        "notes": "Asthma maintenance, not relief of a sudden attack. The manufacturer label describes 2 oral inhalations about every 12 hours in the stated eligible age group. No under-12 regimen or automatic calculation activated."
       }
     },
     {
@@ -194,7 +210,17 @@
         "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfaca6f9-3277-47b2-319d-1377917cb54c",
         "scope": "foreign_reference_only",
         "doseCalculationEnabled": false,
-        "note": "Same medicine class as Advair HFA, but the meter/delivery conventions and devices have not been independently reconciled; do not activate Catosin 25/250 dosing in children."
+        "note": "Advair HFA says age 12 years and older. Its valve-metered fluticasone/salmeterol 50/25, 125/25 and 250/25 mcg differ from its own mouthpiece-delivered 45/21, 115/21 and 230/21 mcg. Catosin nominal 125/25 or 250/25 matches the corresponding valve values numerically, not proven device equivalence. Follow the Iranian manufacturer age wording; do not infer under-12 use. GINA and WHO distinguish maintenance ICS-LABA from formoterol-containing reliever approaches.",
+        "corroboratingGuidelines": [
+          "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=29",
+          "https://www.ncbi.nlm.nih.gov/books/NBK622554/"
+        ]
+      },
+      "localManufacturerReference": {
+        "source": "https://sinadarou.com/product/%DA%A9%D8%A7%D8%AA%D9%88%D8%B3%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3-250-%D9%81%D9%84%D9%88%D8%AA%DB%8C%DA%A9%D8%A7%D8%B2%D9%88%D9%86%D8%B3%D8%A7%D9%84%D9%85%D8%AA%D8%B1%D9%88%D9%84/",
+        "scope": "exact manufacturer product page; not an activated dose rule",
+        "ageBoundary": "strictly older than 12 years, as worded by the Iranian manufacturer",
+        "notes": "Asthma maintenance, not relief of a sudden attack. The manufacturer label describes 2 oral inhalations about every 12 hours in the stated eligible age group. No under-12 regimen or automatic calculation activated."
       }
     },
     {

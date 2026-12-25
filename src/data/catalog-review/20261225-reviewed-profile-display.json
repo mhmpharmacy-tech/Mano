@@ -57,8 +57,9 @@
   },
   "family:catosin-plus-sina-mdi-25-125": {
     "afterOpeningNoteFa": "طبق خوانش بروشور همین مدل توسط داروساز: تا یک ماه پس از اولین مصرف.",
-    "ageGroupFa": "برای کودک فقط با نظر پزشک طبق خوانش بروشور این مدل؛ حداقل سن عددی و دوز هنوز تأیید نشده‌اند. DailyMed به قدرت‌ها و فرآوردهٔ آمریکایی متفاوت مربوط است.",
-    "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfaca6f9-3277-47b2-319d-1377917cb54c"
+    "ageGroupFa": "طبق سینادارو، برای بیماران بزرگ‌تر از ۱۲ سال؛ برای مصرف زیر ۱۲ سال به این فرآورده یا دوز آن استناد نکنید.",
+    "source": "https://sinadarou.com/product/%DA%A9%D8%A7%D8%AA%D9%88%D8%B3%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3-125-%D9%81%D9%84%D9%88%D8%AA%DB%8C%DA%A9%D8%A7%D8%B2%D9%88%D9%86%D8%B3%D8%A7%D9%84%D9%85%D8%AA%D8%B1%D9%88%D9%84/",
+    "storageFa": "طبق سینادارو به یخچال نیاز ندارد؛ مهلت یک ماه پس از اولین مصرف طبق خوانش بروشور همین مدل توسط داروساز."
   },
   "family:eurhovital-calcikid-200": {
     "source": "https://hakimanteb.com/products/سلامت-استخوانها-و-دندانها-در-کودکا/",
