@@ -1,5 +1,12 @@
 import rawProfiles from '../data/clinical-rules/catalog-reference-profiles.json';
 
+import reviewedDisplay from '../data/catalog-review/20261225-reviewed-profile-display.json';
+
+type ReviewedDisplay = Partial<Pick<CatalogReferenceProfile,
+  'name' | 'reportedPackFa' | 'reportedPackDisplayFa' | 'excipientNoteFa' |
+  'ageGroupFa' | 'storageFa' | 'afterOpeningNoteFa'>> & { source?: string; vitaminD3TypeOnly?: true };
+const reviewedFor = reviewedDisplay as Record<string, ReviewedDisplay | undefined>;
+
 const PUBLIC_PROFILE_STRENGTH_HOLDS = new Set(['base:sanostol-plus-iron']);
 const STORAGE_LABEL_HOLDS = new Set(["base:vitabiotics-osteocare","family:vitabiotics-feroglobin-plus-liquid-200","family:arta-baby-synbiotic-30","base:eurhovital-ferrokids"]);
 const STORAGE_LABEL_PENDING_FA = 'شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.';
@@ -138,11 +145,12 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
     }
     const key = asNonEmptyString(obj.key);
     if (!key) continue;
+    const reviewed = reviewedFor[key];
     const calciKid = key === 'family:eurhovital-calcikid-200';
     const babyJuice = key === 'base:eurhovital-baby-juice';
-    const calciKidNote = 'کلسی‌کید: نوع و مقدار ویتامین D به‌دلیل تعارض منابع برای این بسته تأیید نشده است.';
+    const calciKidNote = reviewed?.vitaminD3TypeOnly ? 'نوع D3 طبق خوانش همین بسته تأیید شده است؛ مقدار و مبنای آن هنوز تأیید نشده‌اند.' : 'نوع و مقدار ویتامین D برای این بسته تأیید نشده‌اند.';
     const babyJuiceNote = 'فهرست کامل ویتامین‌ها و وجود ویتامین K باید روی همین جعبه بررسی شود.';
-    const heldComposition = calciKid ? 'کلسیم، ویتامین D (نوع نامشخص) و ویتامین K2' : babyJuice ? 'مولتی‌ویتامین حاوی ویتامین‌های A و D؛ فهرست کامل طبق جعبه' : null;
+    const heldComposition = calciKid ? (reviewed?.vitaminD3TypeOnly ? 'کلسیم، ویتامین D3 و ویتامین K2' : 'کلسیم، ویتامین D (نوع نامشخص) و ویتامین K2') : babyJuice ? 'مولتی‌ویتامین حاوی ویتامین‌های A و D؛ فهرست کامل طبق جعبه' : null;
     const strengthHeld = PUBLIC_PROFILE_STRENGTH_HOLDS.has(key);
     const storageHeld = STORAGE_LABEL_HOLDS.has(key);
     const ownerConfirmedFort = key === 'family:bsk-kid3-fort-15';
@@ -155,7 +163,7 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
 
     map.set(key, {
       key,
-      name: ownerConfirmedFort ? "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر" : (asNonEmptyString(obj.name) ?? key),
+      name: reviewed?.name ?? (ownerConfirmedFort ? "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر" : (asNonEmptyString(obj.name) ?? key)),
       nameEn: asNonEmptyString(obj.nameEn),
       group: asNonEmptyString(obj.group) ?? '',
       sourceCategory: asNonEmptyString(obj.sourceCategory) ?? '',
@@ -166,8 +174,8 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       dosageFormFa: asNonEmptyString(obj.dosageFormFa),
       reportedStrengthFa: ownerConfirmedFort ? "12,000 IU/mL" : (strengthHeld || calciKid) ? null : asNonEmptyString(obj.reportedStrengthFa),
       reportedStrengthDisplayFa: ownerConfirmedFort ? "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" : calciKid ? calciKidNote : strengthHeld ? PROFILE_STRENGTH_PENDING_FA : asNonEmptyString(obj.reportedStrengthDisplayFa),
-      reportedPackFa: asNonEmptyString(obj.reportedPackFa),
-      reportedPackDisplayFa: asNonEmptyString(obj.reportedPackDisplayFa),
+      reportedPackFa: reviewed?.reportedPackFa ?? asNonEmptyString(obj.reportedPackFa),
+      reportedPackDisplayFa: reviewed?.reportedPackDisplayFa ?? asNonEmptyString(obj.reportedPackDisplayFa),
       labelScriptPriority: parseLabelScriptPriority(obj.labelScriptPriority),
       labelScriptNoteFa: asNonEmptyString(obj.labelScriptNoteFa),
       manufacturerFa: asNonEmptyString(obj.manufacturerFa),
@@ -176,21 +184,21 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       compositionItems: ownerConfirmedFort ? ["ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)"] : asStringArray(obj.compositionItems).map(row =>
         calciKid && row.startsWith('ویتامین D') ? calciKidNote : babyJuice && row.includes('گروه B') ? babyJuiceNote : row),
       nutrientFacts: ownerConfirmedFort ? [{ ingredientFa: 'ویتامین D3', amountText: '12000 IU', servingUnit: '1 mL', amountDisplayFa: '۱۲٬۰۰۰ واحد بین‌المللی', servingUnitDisplayFa: 'هر ۱ میلی‌لیتر', status: 'verified_reference' }] : parseNutrientFacts(obj.nutrientFacts).map(row => strengthHeld || (calciKid && row.ingredientFa.startsWith('ویتامین D')) || (babyJuice && row.ingredientFa.includes('گروه B')) ? {
-        ...row, ingredientFa: calciKid ? 'ویتامین D (نوع نامشخص)' : babyJuice ? 'فهرست کامل ویتامین‌ها' : row.ingredientFa,
+        ...row, ingredientFa: calciKid ? (reviewed?.vitaminD3TypeOnly ? 'ویتامین D3' : 'ویتامین D (نوع نامشخص)') : babyJuice ? 'فهرست کامل ویتامین‌ها' : row.ingredientFa,
         amountText: calciKid ? calciKidNote : babyJuice ? babyJuiceNote : PROFILE_STRENGTH_PENDING_FA, servingUnit: null,
         amountDisplayFa: null, servingUnitDisplayFa: null, status: 'needs_label_check' as const,
       } : row),
-      excipientNoteFa: asNonEmptyString(obj.excipientNoteFa),
+      excipientNoteFa: reviewed?.excipientNoteFa ?? asNonEmptyString(obj.excipientNoteFa),
       indicationSummaryFa: ownerConfirmedFort ? "مکمل ویتامین D3 با غلظت درج‌شده روی بسته؛ دستور مصرف فردی از این مقدار به‌دست نمی‌آید." : (asNonEmptyString(obj.indicationSummaryFa) ?? 'نامشخص'),
-      ageGroupFa: asNonEmptyString(obj.ageGroupFa) ?? 'نامشخص',
+      ageGroupFa: reviewed?.ageGroupFa ?? asNonEmptyString(obj.ageGroupFa) ?? 'نامشخص',
       administrationFa: asNonEmptyString(obj.administrationFa) ?? 'نامشخص',
       timingNoteFa: asNonEmptyString(obj.timingNoteFa),
       doseReferenceFa: asNonEmptyString(obj.doseReferenceFa) ?? 'نامشخص',
       interactionsFa: asNonEmptyString(obj.interactionsFa) ?? 'نامشخص',
       warningsFa: ownerConfirmedFort ? "این عدد غلظت درج‌شده روی همین بسته است، نه دوز مصرف. به تعداد قطره تبدیل نکنید. احتمال دریافت هم‌زمان ویتامین D از سایر مکمل‌ها بررسی شود؛ مصرف بیش از حد ممکن است هیپرکلسمی و آسیب کلیوی ایجاد کند." : (asNonEmptyString(obj.warningsFa) ?? 'نامشخص'),
       redFlagsFa: asNonEmptyString(obj.redFlagsFa),
-      storageFa: storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." : (asNonEmptyString(obj.storageFa) ?? 'نامشخص'),
-      afterOpeningNoteFa: storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? 'مهلت اختصاصی پس از بازکردن تأیید نشده است.' : asNonEmptyString(obj.afterOpeningNoteFa),
+      storageFa: reviewed?.storageFa ?? (storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." : (asNonEmptyString(obj.storageFa) ?? 'نامشخص')),
+      afterOpeningNoteFa: reviewed?.afterOpeningNoteFa ?? (storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? 'مهلت اختصاصی پس از بازکردن تأیید نشده است.' : asNonEmptyString(obj.afterOpeningNoteFa)),
       storageExact: !storageHeld && obj.storageExact === true,
       recallNoticeFa: asNonEmptyString(obj.recallNoticeFa),
       g6pdRiskFa: asNonEmptyString(obj.g6pdRiskFa),
@@ -198,7 +206,7 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       missingFields: asStringArray(obj.missingFields),
       completenessScore: score,
       completenessTier: tier,
-      sources: asStringArray(obj.sources).filter(isSafeHttpsSource),
+      sources: [...new Set([...(reviewed?.source ? [reviewed.source] : []), ...asStringArray(obj.sources)])].filter(isSafeHttpsSource),
     });
   }
   return map;

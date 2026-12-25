@@ -188,7 +188,7 @@ test('Irox 20% Pre-Nappy comparator uses the Iranian manufacturer net weight, no
   assert.match(variant.searchAliases ?? '', /90g/);
   assert.doesNotMatch(JSON.stringify(variant), /۹۰ میلی|90\s*ml|۹۰\s*mL/u);
   assert.match(variant.ingredients[0]?.amountPerDoseFa ?? '', /۲۰٪/);
-  assert.match(variant.ageRangeFa, /بازهٔ سنی عددی.*ذکر نشده/);
+  assert.match(variant.ageRangeFa, /بالای یک سال.*همین بسته/);
   assert.ok(candidates.some(v => v.id === 'hyg_irox_diaper'));
 });
 

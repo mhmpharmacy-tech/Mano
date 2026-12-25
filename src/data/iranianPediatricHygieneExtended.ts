@@ -69,7 +69,7 @@ export const EXTENDED_DIAPER_VARIANTS: IranianPharmacyProductVariant[] = [
     nameFa: 'کرم پیش‌محافظ پای کودک ایروکس، زینک اکساید ۲۰٪ — ۹۰ گرم',
     brandMakerFa: 'ایران آوندفر (ایروکس) • ایران',
     dosageFormFa: 'کرم محافظ ناحیه پوشک (تیوب ۹۰ گرم)',
-    ageRangeFa: 'کودک؛ بازهٔ سنی عددی در صفحهٔ سازنده ذکر نشده',
+    ageRangeFa: 'بالای یک سال، طبق خوانش برچسب همین بسته توسط داروساز',
     photoPath: '',
     servingUnitFa: 'ترکیبات کلیدی در فرمولاسیون',
     ingredients: [

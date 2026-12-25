@@ -52,8 +52,8 @@ const products = new Map((catalog.items as AtlasProduct[]).filter(p=>(!excluded.
       reportedIdentity: {...p.reportedIdentity, strength: '12000 IU/mL'},
     }
     : p.key === 'family:eurhovital-calcikid-200' && p.reportedIdentity ? {
-      ...p, ingredients: ['کلسیم', 'ویتامین D (نوع نامشخص)', 'ویتامین K2'],
-      reportedIdentity: {...p.reportedIdentity, active: 'کلسیم، ویتامین D (نوع نامشخص) و ویتامین K2', strength: null},
+      ...p, ingredients: ['کلسیم', 'ویتامین D3 (نوع طبق خوانش بسته؛ مقدار تأیید نشده)', 'ویتامین K2'],
+      reportedIdentity: {...p.reportedIdentity, active: 'کلسیم، ویتامین D3 و ویتامین K2', strength: null},
     }
     : p.key === 'base:eurhovital-baby-juice' ? {...p, ingredients: ['ویتامین A','ویتامین D','فهرست کامل طبق برچسب همین بسته']}
     : publicStrengthHolds.has(p.key) && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, strength: null}}

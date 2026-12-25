@@ -1353,7 +1353,7 @@
     {
       "key": "pack:ipranasal-21mcg-25ml",
       "sourceUrl": "https://pillix.ir/medicine/med-y7c4",
-      "labelScopeFa": "اطلاعات هویت، قدرت و حجم از روی عکس همین جعبه و بطری.",
+      "labelScopeFa": "اطلاعات هویت، قدرت و حجم از روی عکس همین جعبه و بطری. DailyMed مرجع علمی فرآوردهٔ آمریکاییِ هم‌مسیر و هم‌قدرت است، نه بروشور همین برند ایرانی.",
       "compositionBasisFa": "مقدار ماده در هر پاف؛ نه دوز کودک.",
       "compositionFa": [
         "ایپراتروپیوم بروماید ۲۱ میکروگرم در هر پاف."
@@ -1365,14 +1365,14 @@
         "قدرت درج‌شده روی بسته دستور مصرف کودک نیست."
       ],
       "distinctionFa": "این بسته ۲۵ میلی‌لیتر است. مدل ۴۲ میکروگرم در هر پاف بستهٔ جداگانه است.",
-      "reviewHoldFa": "دوز، سن، نگهداری و مهلت پس از بازکردن بدون بروشور همین بسته تأیید نشده‌اند.",
-      "labelPopulationFa": null,
-      "secondarySourceUrl": null
+      "reviewHoldFa": "حداقل سن عددی، تعداد پاف، فاصلهٔ مصرف، نگهداری و مهلت پس از بازکردن هنوز تأیید نشده‌اند.",
+      "labelPopulationFa": "مصرف در کودک فقط با تجویز پزشک، طبق خوانش بروشور همین مدل توسط داروساز.",
+      "secondarySourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=40e37c2f-a2c0-419b-8451-1aa0458bc420"
     },
     {
       "key": "pack:ipranasal-42mcg-15ml",
       "sourceUrl": "https://pillix.ir/medicine/med-oad7",
-      "labelScopeFa": "اطلاعات هویت، قدرت و حجم از روی عکس همین جعبه و بطری.",
+      "labelScopeFa": "اطلاعات هویت، قدرت و حجم از روی عکس همین جعبه و بطری. DailyMed مرجع علمی فرآوردهٔ آمریکاییِ هم‌مسیر و هم‌قدرت است، نه بروشور همین برند ایرانی.",
       "compositionBasisFa": "مقدار ماده در هر پاف؛ نه دوز کودک.",
       "compositionFa": [
         "ایپراتروپیوم بروماید ۴۲ میکروگرم در هر پاف."
@@ -1384,9 +1384,9 @@
         "قدرت درج‌شده روی بسته دستور مصرف کودک نیست."
       ],
       "distinctionFa": "این بسته ۱۵ میلی‌لیتر است. مدل ۲۱ میکروگرم در هر پاف بستهٔ جداگانه است.",
-      "reviewHoldFa": "دوز، سن، نگهداری و مهلت پس از بازکردن بدون بروشور همین بسته تأیید نشده‌اند.",
-      "labelPopulationFa": null,
-      "secondarySourceUrl": null
+      "reviewHoldFa": "حداقل سن عددی، تعداد پاف، فاصلهٔ مصرف، نگهداری و مهلت پس از بازکردن هنوز تأیید نشده‌اند.",
+      "labelPopulationFa": "مصرف در کودک فقط با تجویز پزشک، طبق خوانش بروشور همین مدل توسط داروساز.",
+      "secondarySourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e8fdd92-1e55-47e2-aa85-e48cfebbb8d7"
     },
     {
       "key": "pack:phitokid-baby-shampoo-200ml",
@@ -1395,11 +1395,11 @@
       "compositionBasisFa": null,
       "compositionFa": [],
       "allergensFa": null,
-      "storageFa": null,
+      "storageFa": "۲۰ تا ۳۰ درجهٔ سانتی‌گراد، طبق خوانش بسته توسط داروساز.",
       "handlingFa": null,
       "visibleWarningsFa": [],
       "distinctionFa": null,
-      "reviewHoldFa": "ترکیبات کامل، حداقل سن، نگهداری و مهلت پس از بازکردن بدون پشت جعبهٔ همین بسته تأیید نشده‌اند.",
+      "reviewHoldFa": "ترکیبات کامل، حداقل سن و مهلت پس از بازکردن هنوز تأیید نشده‌اند.",
       "labelPopulationFa": null,
       "secondarySourceUrl": null
     },
@@ -1423,13 +1423,15 @@
       "sourceUrl": "https://mosbatesabz.com/product/phitokid-baby-nappy-cream/",
       "labelScopeFa": "نام، شکل و حجم روی نمای جلوی همین جعبه خواناست.",
       "compositionBasisFa": null,
-      "compositionFa": [],
+      "compositionFa": [
+        "زینک اکساید (نام ترکیب طبق مثبت سبز و بازبینی داروساز؛ درصد تأیید نشده است)."
+      ],
       "allergensFa": null,
       "storageFa": null,
       "handlingFa": null,
       "visibleWarningsFa": [],
       "distinctionFa": null,
-      "reviewHoldFa": "ترکیبات کامل، حداقل سن، نگهداری و مهلت پس از بازکردن بدون پشت جعبهٔ همین بسته تأیید نشده‌اند.",
+      "reviewHoldFa": "ترکیبات کامل، درصد ماده، حداقل سن، نگهداری و مهلت پس از بازکردن هنوز تأیید نشده‌اند.",
       "labelPopulationFa": null,
       "secondarySourceUrl": null
     },
@@ -1482,16 +1484,16 @@
       "key": "pack:sandrous-vitamin-d3-pineapple-200ml",
       "sourceUrl": "https://mosbatesabz.com/product/sandrous-vitamin-d3-syrup/",
       "labelScopeFa": "نام و طعم روی نمای جلوی جعبه خواناست. حجم بر اساس مرجع بازار با نمای همین جعبه ثبت شده، نه از این عکس.",
-      "compositionBasisFa": null,
+      "compositionBasisFa": "در هر ۵ میلی‌لیتر؛ غلظت محصول، نه دوز کودک.",
       "compositionFa": [
-        "ویتامین D3؛ مقدار عددی روی عکس جعبه خوانا نیست."
+        "ویتامین D3 — ۱٬۰۰۰ واحد بین‌المللی در هر ۵ میلی‌لیتر (مرجع فروشگاهی مثبت سبز؛ بازبینی‌شده توسط داروساز)."
       ],
       "allergensFa": null,
       "storageFa": null,
       "handlingFa": null,
       "visibleWarningsFa": [],
       "distinctionFa": "جدا از مولتی‌ویتامین و زینک سندروس و از قطره‌های ویتامین D3.",
-      "reviewHoldFa": "غلظت، دوز، سن و نگهداری بدون جدول خوانای همین بسته تأیید نشده‌اند.",
+      "reviewHoldFa": "دوز، حداقل سن، نگهداری و مهلت پس از بازکردن از برچسب همین بسته تأیید نشده‌اند.",
       "labelPopulationFa": null,
       "secondarySourceUrl": null
     }
