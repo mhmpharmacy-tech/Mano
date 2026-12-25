@@ -76,7 +76,7 @@ export const HeroG6pdShieldStrip: React.FC<HeroG6pdShieldStripProps> = ({
                 </span>
                 <span
                   dir="ltr"
-                  className="rounded-md border border-current/40 bg-[var(--mano-surface)] px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide"
+                  className="rounded-md border border-current/40 bg-[var(--mano-surface)] px-1.5 py-0.5 text-[11px] font-extrabold tracking-wide"
                 >
                   G6PD ACTIVE
                 </span>

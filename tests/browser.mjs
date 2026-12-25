@@ -823,7 +823,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     await page.setViewportSize({ width, height: 820 });
     await page.evaluate(() => window.scrollTo(0, 0));
     const navTop = (await page.getByRole("navigation", { name: "ناوبری موبایل" }).boundingBox()).y;
-    for (const id of ["home-cta-symptoms", "home-cta-fever-dose"]) {
+    for (const id of ["home-cta-symptoms", "home-cta-fever-guide"]) {
       const rect = await page.getByTestId(id).boundingBox();
       assert.ok(rect && rect.y >= 0 && rect.y + rect.height <= navTop, `${id} must be reachable in the first ${width}px viewport`);
       assert.ok(rect.height >= 44, "Primary touch targets must remain usable on mobile");
@@ -831,8 +831,37 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     await assertNoPageOverflow(page, `Task-first home ${width}px`);
   }
 
-  const mainHash = new URL(page.url()).hash;
+  await page.getByTestId("home-cta-nutrition-guide").click();
+  const nutrition = page.getByTestId("family-guide-nutrition");
+  await nutrition.waitFor();
+  await assertNoPageOverflow(page, "Family nutrition guide");
+  assert.match(await nutrition.textContent(), /مولتی‌ویتامین اضافه نیاز ندارند/);
+  await nutrition.getByRole("link", { name: "مشاهدهٔ برچسب و اطلاعات مکمل‌ها" }).click();
+  await page.getByTestId("nutrition-family-guide").click();
+  await nutrition.waitFor();
+  await page.goto(`${origin}/?autostart=1#/medicines`, { waitUntil: "networkidle" });
+  await page.getByTestId("medicine-overlap-open").click();
+  await page.getByLabel("داروی اول").waitFor({ state: "visible" });
+  await page.getByTestId("medicine-family-safety-guide").click();
+  await page.getByTestId("family-guide-medicines").getByText(/بی‌خطر بودن مصرف هم‌زمان را ثابت نمی‌کند/).waitFor();
+  await page.goto(`${origin}/?autostart=1#/topics`, { waitUntil: "networkidle" });
+  const topics = page.getByTestId("topics-screen");
+  const groups = topics.getByTestId("topics-category-filters");
+  await groups.waitFor();
+  assert.ok(await groups.getByRole("button").count() > 2);
+  assert.equal(await groups.getByRole("button", { name: "همه", exact: true }).getAttribute("aria-pressed"), "true");
+  await groups.getByRole("button", { name: "خواب و روتین", exact: true }).click();
+  await topics.getByRole("heading", { name: /راهنمای جامع خواب ایمن/ }).waitFor();
+  assert.equal(await topics.getByRole("heading", { name: /رشد و تکامل کودک/ }).count(), 0);
+  await assertNoPageOverflow(page, "Topic categories");
+  // Use a fresh document for the cold-start keyboard check. A fragment-only
+  // goto can resolve before Firefox commits the route/history entry.
+  await page.goto(`${origin}/?autostart=1&qa=keyboard#/home`, { waitUntil: "networkidle" });
+  await page.getByTestId("home-screen").waitFor();
   await page.reload({ waitUntil: "networkidle" });
+  await page.getByTestId("home-screen").waitFor();
+  const mainHash = new URL(page.url()).hash;
+  assert.equal(mainHash, "#/home", "Keyboard test must start on the home route after reload");
   await page.keyboard.press("Tab");
   const skip = page.getByTestId("skip-to-main-link");
   assert.equal(await skip.evaluate(element => element === document.activeElement), true, "The first keyboard stop must offer a visible skip link");
@@ -1168,12 +1197,17 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const catalog = section.getByTestId("atlas-catalog-results");
     // No query: opening the catalog shows a registered product image on the first page.
     if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
-    const ordinaryRow = catalog.locator("ul > li").filter({ hasText: "مرجع تصویری عمومی" })
-      .filter({ hasNotText: "فقط شناسایی بسته" }).filter({ has: page.locator("img") }).first();
+    const ordinaryRow = catalog.locator("ul > li")
+      .filter({ hasNotText: "فقط شناسایی بسته" }).filter({ has: page.locator("img") })
+      .filter({ hasNot: page.getByTestId("atlas-result-photo-status") }).first();
     const browsePhoto = ordinaryRow.locator("img");
     await browsePhoto.scrollIntoViewIfNeeded();
     await browsePhoto.evaluate(image => image.decode());
     assert.equal(await search.inputValue(), "");
+    assert.doesNotMatch(await ordinaryRow.innerText(), /مرجع تصویری عمومی/);
+    const gallery = section.getByTestId("atlas-public-results");
+    await gallery.locator("figure[data-product-key]").first().waitFor();
+    assert.doesNotMatch(await gallery.innerText(), /مرجع تصویری بسته|تصویر رسمی سازنده|عکس بسته‌بندی/);
     for (const q of ["NAN AL 110", "نان ال ۱۱۰"]) {
       await search.fill(q);
       await notice.waitFor();
@@ -1190,6 +1224,16 @@ async function verifyRetiredAtlasSearch(browser, errors) {
       await notice.waitFor({ state: "detached" });
       await catalog.getByText(/NAN Expertpro LF/).waitFor();
       assert.equal(await catalog.locator("ul > li").count(), 1, "Only the active LF record should match an exact LF query");
+    }
+    await search.fill("NAN HA2");
+    await catalog.locator('[data-atlas-product-link="family:nan-ha-2"]').waitFor();
+    assert.equal(await catalog.locator("ul > li").count(), 1);
+    for (const [query, guideId] of [["تب‌سنج", "thermometry"], ["ترمومتر", "thermometry"], ["سرنگ", "oral_syringe_liquid"]]) {
+      await search.fill(query);
+      const guide = catalog.getByTestId("atlas-device-guide");
+      await guide.waitFor();
+      assert.equal(await guide.getAttribute("href"), "#/devices?guide=" + guideId);
+      assert.equal(await catalog.locator("ul > li").count(), 0, "A device guide is not a product");
     }
     for (const [q, key] of [
       ["فولیمکس", "family:alltone-folimax-30"],
@@ -1840,7 +1884,15 @@ try {
     await page.screenshot({ path: `web-artifacts/react-home-${width}.png`, fullPage: true });
   }
 
-  await page.getByTestId("home-cta-fever-dose").click();
+
+  await page.getByTestId("home-cta-fever-guide").click();
+  const familyFever = page.getByTestId("family-guide-fever");
+  await familyFever.waitFor();
+  await familyFever.getByRole("button", { name: "علائم خطر و مراجعهٔ فوری" }).click();
+  await page.locator("#mano-offline-emergency-dialog").waitFor();
+  await page.keyboard.press("Escape");
+  assert.match(await familyFever.textContent(), /دو فرآوردهٔ حاوی استامینوفن/);
+  await familyFever.getByTestId("family-guide-fever-dose").click();
   const age = page.getByTestId("dose-age-input");
   const weight = page.getByTestId("dose-weight-input");
   const checkbox = page.getByTestId("dose-label-confirm-checkbox");
@@ -1939,6 +1991,16 @@ try {
 
   await page.getByRole("navigation", { name: "ناوبری موبایل" }).getByRole("button", { name: "خانه", exact: true }).click();
   await page.getByTestId("home-cta-symptoms").click();
+  const navigator = page.getByTestId("symptom-navigator-screen");
+  for (const [heading, ids] of [
+    ["تب", ["fever"]], ["سرفه، تنفس و بینی", ["cough", "wet_cough", "runny_nose"]],
+    ["گوارش", ["diarrhea_vomiting", "abdominal_pain", "constipation"]],
+    ["پوست و پوشک", ["skin_rash", "diaper_rash"]], ["چشم و گوش", ["eye", "ear"]],
+  ]) {
+    const group = navigator.getByRole("region", { name: heading, exact: true });
+    for (const id of ids) await group.getByTestId(`symptom-flow-btn-${id}`).waitFor();
+  }
+  assert.equal(await navigator.locator('[data-testid^="symptom-flow-btn-"]').count(), 11);
   assert.equal(await page.getByTestId("triage-temp-input").inputValue(), "", "Triage must not invent a measured temperature");
   assert.equal(await page.getByTestId("triage-duration-input").inputValue(), "", "Triage must not invent symptom duration");
   assert.equal(await page.getByTestId("triage-result-GENERAL_EDUCATIONAL").count(), 0, "Unknown age and measurements must not produce a home-care conclusion");

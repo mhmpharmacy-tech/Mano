@@ -39,7 +39,7 @@ import { SourceBadge } from '../components/SourceBadge.tsx';
 import { AccessibleDialog } from '../components/AccessibleDialog.tsx';
 import { IranianProductVariantsSection } from '../components/IranianProductVariantsSection.tsx';
 import { CatalogIntakeReview } from '../components/CatalogIntakeReview.tsx';
-import { IranianBrandComparator } from '../components/IranianBrandComparator.tsx';
+import { UnifiedComparisonHub } from '../components/UnifiedComparisonHub.tsx';
 import { VerifiedInfantFormulaGuideCard } from '../components/VerifiedInfantFormulaGuideCard.tsx';
 import {
   buildIranianCatalogSearchText,
@@ -189,6 +189,7 @@ export const SupplementsHygieneScreen: React.FC<{
   const [checklistModalOpen, setChecklistModalOpen] = useState(false);
   const [compareCategoryId, setCompareCategoryId] = useState<string | null>(null);
   const [compareLeftVariantId, setCompareLeftVariantId] = useState<string | null>(null);
+  const [compareHubOpen, setCompareHubOpen] = useState(false);
   const guideTitleRef = useRef<HTMLHeadingElement>(null);
   const previousCategoryTrigger = useRef<string | null>(null);
   useEffect(() => {
@@ -217,9 +218,10 @@ export const SupplementsHygieneScreen: React.FC<{
     if (!cmpCat) return;
     setCompareCategoryId(cmpCat.id);
     setCompareLeftVariantId(variant.id);
+    setCompareHubOpen(true);
     setSelectedGuide(null);
     window.setTimeout(() => {
-      document.getElementById('mano-iranian-brand-comparator')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('mano-unified-comparison-hub')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 80);
   };
 
@@ -291,6 +293,12 @@ export const SupplementsHygieneScreen: React.FC<{
           className="mano-page-intro"
           onBackHome={() => navigate({ name: 'home' })}
         />
+
+        {activeTab === 'supplements' && (
+          <nav className="mano-sheet-section" aria-label="راهنمای خانواده درباره مکمل">
+            <a href="#/faq?guide=nutrition" className="mano-btn-outline min-h-[44px]" data-testid="nutrition-family-guide">آیا کودک به مکمل نیاز دارد؟</a>
+          </nav>
+        )}
 
         {/* Step 1: Tabs + Age Filter + Search */}
         <section className="mano-sheet-section mano-sheet-band-sage space-y-3.5">
@@ -652,12 +660,15 @@ export const SupplementsHygieneScreen: React.FC<{
         ) : null}
 
         <DisclosureSection
-          titleFa="مقایسه کنارهم برندهای ایرانی مکمل و محصولات بهداشتی"
-          subtitleFa="مقایسه ترکیبات بر اساس واحد درج‌شده، نگهداری و هشدار هم‌پوشانی"
+          titleFa="مرکز یکپارچه مقایسه محصولات و برندها"
+          subtitleFa="برندهای ایرانی، مقایسه علمی اشکال دارویی و تطبیق ظاهر بسته‌ها"
           tone="default"
+          open={compareHubOpen}
+          onOpenChange={setCompareHubOpen}
         >
-          <IranianBrandComparator
+          <UnifiedComparisonHub
             embedded
+            initialTab="brands"
             preferredCategoryId={compareCategoryId}
             preferredLeftVariantId={compareLeftVariantId}
             defaultHygiene={activeTab === 'hygiene'}

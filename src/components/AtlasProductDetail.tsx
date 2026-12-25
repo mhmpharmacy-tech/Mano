@@ -87,7 +87,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
           <a href={manufacturerReference.source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-sm underline">صفحه رسمی سازنده</a>
         </div>
       </details>}
-      {pediatricNote&&<section aria-label="ملاحظات سن و پروانه" className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+      {pediatricNote&&<section aria-label="ملاحظات سن و پروانه" className="space-y-2 rounded-xl border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-3 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
         <h2 className="font-bold">ملاحظات سنی کودکان و پروانه</h2>
         <p className="text-sm leading-7">{pediatricNote.age}</p>
         <p className="text-sm leading-7">{pediatricNote.license}</p>
@@ -138,7 +138,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" data-testid="atlas-detail-identity-layout">
       <div id="atlas-package" tabIndex={-1} className="min-w-0 space-y-3 scroll-mt-20">
       {!regionalPack&&!adultPack&&photo.kind==='different-strength'?<p data-testid="atlas-detail-strength-photo-hold" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm font-semibold leading-7">{ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE}</p>:entry?<>
-      <p data-testid="atlas-detail-photo-status" className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-sm font-semibold leading-7">{productKey==='pack:fteco-pediatric-spacer'?'نمای دمیار اطفال، فقط برای شناسایی دستگاه.':entry.visual.imageOrigin==='manufacturer_pack_render'?'طرح دیجیتال بسته سازنده برای برند مرجع؛ بسته دقیق محصول تأیید نشده است.':entry.familyIdentityReference?'تصویر نماینده از بستهٔ مرجع متفاوت؛ عکس دقیق این محصول نیست. معادل‌بودن بالینی تأیید نشده است.':entry.visual.identityConflictReferenceOnly?'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده است.':entry.representative?'تصویر نماینده خانواده؛ عکس دقیق این فرآورده نیست.':'مرجع ظاهری بسته؛ اصالت و متن برچسب را مستقل بررسی کنید.'}</p>
+      <p data-testid="atlas-detail-photo-status" className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-sm font-semibold leading-7">{productKey==='pack:fteco-pediatric-spacer'?'نمای دمیار اطفال، فقط برای شناسایی دستگاه.':entry.visual.imageOrigin==='manufacturer_pack_render'?'طرح دیجیتال بسته سازنده برای برند مرجع؛ بسته دقیق محصول تأیید نشده است.':entry.familyIdentityReference?'تصویر نماینده از بستهٔ مرجع متفاوت؛ عکس دقیق این محصول نیست. معادل‌بودن بالینی تأیید نشده است.':entry.visual.identityConflictReferenceOnly?'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده است.':entry.representative?'تصویر نماینده خانواده؛ عکس دقیق این فرآورده نیست.':'اصالت بسته و متن برچسب را مستقل بررسی کنید.'}{(entry.representative || entry.familyIdentityReference || entry.visual.regionalPhotographicReference) && entry.visual.sourceName && <span className="mt-1 block text-xs" dir="auto">{entry.visual.sourceName}</span>}</p>
       {entry.visual.imageOrigin==='manufacturer_pack_render'&&<p className="text-sm font-bold">طرح دیجیتال بسته سازنده؛ متن برچسب قابل استناد نیست.</p>}
       {(entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork')&&<p className="text-sm font-bold">بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.</p>}
       {failed?<p role="status" className="mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center rounded-xl border border-[var(--mano-border)] p-3 text-center">تصویر در دسترس نیست</p>:<a href={entry.visual.path} target="_blank" rel="noopener noreferrer" aria-label="بزرگ‌نمایی تصویر بسته در پنجره جدید" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={normalizedPackshotPath(entry.visual.path)} decoding="async" alt={productKey==='pack:fteco-pediatric-spacer'?'نمای دمیار اطفال و ماسک':('مرجع ظاهری '+(entry.visual.sourceName??entry.visual.name))} className="block h-full w-full object-contain" onError={event=>{if(!recoverPackshotImage(event.currentTarget,entry.visual.path,entry.visual.sha256))setFailed(true);}}/></a>}
@@ -149,7 +149,6 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
           <figcaption className="text-sm leading-7">{revision.caption} · فقط برای شناسایی ظاهری؛ متن برچسب تأیید نشده است.</figcaption>
         </figure>
       </details>)}
-      {(entry.representative||entry.visual.sourceName)&&<p className="text-xs">بسته مرجع: {entry.visual.sourceName??entry.visual.name}</p>}
       {entry.visual.limitation&&<p className="text-xs leading-6">{entry.visual.limitation}</p>}
       {productKey===proFlorReconstruction.productKey&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="proflor-reconstruction">
         <summary className="cursor-pointer font-bold">نمای بازسازی‌شده جلوی بسته</summary>
@@ -224,19 +223,19 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       {!packageReference && <AtlasNutritionCounseling productKey={product.key} />}
       {babyCare&&<section data-testid="atlas-baby-care-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">پرسش متداول این فرآورده مراقبتی</h2>
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm font-semibold leading-7 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">{babyCare.warning}</p>
+        <p className="rounded-lg border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-3 text-sm font-semibold leading-7 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">{babyCare.warning}</p>
         <AtlasDisclosure title={babyCare.question} tone="guidance"><p className="break-words text-sm leading-7">{babyCare.answer}</p></AtlasDisclosure>
         <p className="text-xs leading-6 text-[var(--mano-muted)]">{babyCare.limitation}</p>
       </section>}
       {dermatology&&<section data-testid="atlas-dermatology-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">پرسش متداول این فرآورده پوستی</h2>
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm font-semibold leading-7 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">{dermatology.warning}</p>
+        <p className="rounded-lg border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-3 text-sm font-semibold leading-7 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">{dermatology.warning}</p>
         <AtlasDisclosure title={dermatology.question} tone="guidance"><p className="break-words text-sm leading-7">{dermatology.answer}</p></AtlasDisclosure>
         <p className="text-xs leading-6 text-[var(--mano-muted)]">{dermatology.limitation}</p>
       </section>}
       {respiratory&&<section data-testid="atlas-respiratory-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">پرسش متداول این فرآورده تنفسی</h2>
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm font-semibold leading-7 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">{respiratory.warning}</p>
+        <p className="rounded-lg border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-3 text-sm font-semibold leading-7 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">{respiratory.warning}</p>
         <AtlasDisclosure title={respiratory.question} tone="guidance"><p className="break-words text-sm leading-7">{respiratory.answer}</p></AtlasDisclosure>
         <p className="text-xs leading-6 text-[var(--mano-muted)]">{respiratory.limitation}</p>
       </section>}

@@ -73,6 +73,7 @@ class PublishedNativePackageVisualTest {
         assertNotNull("Missing owner-authorized regular Irofix visual", regular)
         assertEquals("family:dayonix-irofix-drops-30", regular!!.productKey)
         assertEquals("0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2", regular.sha256)
+        assertTrue(regular.assetPath.startsWith("published-package-visuals/studio-packshots/"))
         assertEquals("reference_reconstruction", regular.kind)
         assertTrue(regular.caption.contains("متن برچسب معتبر نیست"))
         assertNull(lookup("base", "dayonix-irofix-drops-30"))

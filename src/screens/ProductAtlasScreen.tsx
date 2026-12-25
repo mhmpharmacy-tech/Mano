@@ -56,16 +56,16 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
       {([
         ['search','جست‌وجو','نام یا غلظت'],
         ['categories','دسته‌ها','مرور تصویری'],
-        ['compare','مقایسه','انتخاب دو بسته'],
+        ['compare','مقایسه','تطبیق کنارهم بسته‌ها'],
       ] as const).map(([step,title,hint],index)=><button key={step} type="button" onClick={()=>goToAtlasStep(step)}
-        className={'min-w-0 rounded-xl border p-2 text-start focus-visible:outline-2 focus-visible:outline-offset-2 '+[
-          'border-teal-200 bg-teal-50 text-teal-950 dark:border-teal-800 dark:bg-teal-950 dark:text-teal-100',
-          'border-sky-200 bg-sky-50 text-sky-950 dark:border-sky-800 dark:bg-sky-950 dark:text-sky-100',
-          'border-indigo-200 bg-indigo-50 text-indigo-950 dark:border-indigo-800 dark:bg-indigo-950 dark:text-indigo-100',
+        className={'min-h-[48px] min-w-0 rounded-xl border p-2 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] '+[
+          'border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-ink)]',
+          'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]',
+          'border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum-ink)]',
         ][index]}>
-        <span className="block text-xs">{(index+1).toLocaleString('fa-IR')}</span>
+        <span className="block text-xs tabular-nums text-[var(--mano-muted)]">{(index+1).toLocaleString('fa-IR')}</span>
         <span className="block text-sm font-bold">{title}</span>
-        <span className="block text-xs leading-5">{hint}</span>
+        <span className="block text-xs leading-5 text-[var(--mano-muted)]">{hint}</span>
       </button>)}
     </nav>
     <AtlasBrowseSession.Provider value={{snapshot, remember}}>

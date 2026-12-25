@@ -5,7 +5,7 @@ import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { InteractiveOralSyringeLabCard, InteractiveThermometerLabCard } from '../components/PediatricLabComponents.tsx';
-import { ProductComparisonSection } from '../components/ProductComparisonSection.tsx';
+import { UnifiedComparisonHub } from '../components/UnifiedComparisonHub.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { DisclosureSection } from '../components/DisclosureSection.tsx';
 import { MedicationUseAcademyPanel } from '../components/MedicationUseAcademyPanel.tsx';
@@ -148,11 +148,11 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
       </DisclosureSection>
 
       <DisclosureSection
-        titleFa="مقایسه علمی تجهیزات و اشکال دارویی کودک"
-        subtitleFa="مقایسه بی‌طرفانه ابزارهای اندازه‌گیری، دماسنج و وسایل تنفسی"
+        titleFa="مرکز یکپارچه مقایسه تجهیزات، برندها و بسته‌ها"
+        subtitleFa="مقایسه بی‌طرفانه ابزارهای اندازه‌گیری، دماسنج و وسایل تنفسی همراه برندهای ایرانی"
         tone="warm"
       >
-        <ProductComparisonSection embedded />
+        <UnifiedComparisonHub embedded initialTab="scientific" />
       </DisclosureSection>
     </div>
   );

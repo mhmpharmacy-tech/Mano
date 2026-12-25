@@ -142,7 +142,7 @@ export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
               {privateCareEnabled ? 'ایجاد و مرور پرونده در حساب مستقل' : `${ageLabel}${weightKgText.trim() ? ` · ${toPersianDigits(weightKgText.trim())} کیلو` : ''}`}
             </span>
             {!privateCareEnabled && g6pdShieldEnabled ? (
-              <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[var(--mano-danger-soft)] px-2 py-0.5 text-[10px] font-bold text-[var(--mano-danger-ink)]">
+              <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[var(--mano-danger-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--mano-danger-ink)]">
                 <ShieldAlert aria-hidden="true" className="h-3 w-3 shrink-0 text-[var(--mano-danger)]" />
                 <span>سپر فاویسم فعال</span>
               </span>
@@ -188,7 +188,7 @@ export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
               {item.active ? (
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--mano-primary)]" aria-hidden="true" />
               ) : isPharmacist ? (
-                <span className="rounded-full bg-[var(--mano-plum)] px-2 py-0.5 text-[10px] font-bold text-[var(--mano-on-plum)]">
+                <span className="rounded-full bg-[var(--mano-plum)] px-2 py-0.5 text-[11px] font-bold text-[var(--mano-on-plum)]">
                   ارتباط
                 </span>
               ) : null}

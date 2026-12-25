@@ -235,7 +235,7 @@ private fun rememberHomeCardMotionState(
  * MANO Kid Care Home — Editorial Pediatric Sanctuary.
  *
  * - Bespoke Illustrated Deep-Gradient Hero Banner with floating MANO robot mascot on BOTH
- *   mobile and tablet/desktop layouts, Readex Pro display typography, frosted glass child
+ *   mobile and tablet/desktop layouts, Vazirmatn display typography, frosted glass child
  *   profile strip, and instant clinical action buttons.
  * - Curated 6-family harmonic icon tiles (distinct yet refined — never monochrome, never garish).
  * - Live 24-hour fever & antipyretic timeline card, supplements catalog, and emergency safety summary.
@@ -896,7 +896,7 @@ fun ManoCareHomeScreen(
 
 /**
  * Custom Illustrated Atmospheric Deep-Gradient Hero Banner with MANO Mascot.
- * Adapts cleanly between Compact Mobile (mascot medallion + Readex Pro headline + CTAs + glass profile strip)
+ * Adapts cleanly between Compact Mobile (mascot medallion + Vazirmatn headline + CTAs + glass profile strip)
  * and Expanded Desktop/Tablet (cinematic 2-column hero with radiant floating MANO mascot).
  */
 @Composable

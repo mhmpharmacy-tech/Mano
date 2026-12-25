@@ -154,6 +154,12 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
         onBackHome={() => navigate({ name: 'home' })}
       />
 
+      <nav className="mano-sheet-section flex flex-wrap gap-2.5" aria-label="راهنماهای کوتاه خانواده">
+        <a className="mano-btn-outline min-h-[44px]" href="#/faq?guide=fever">تب و درد کودک</a>
+        <a className="mano-btn-outline min-h-[44px]" href="#/faq?guide=nutrition">رشد، تغذیه و مکمل</a>
+        <a className="mano-btn-outline min-h-[44px]" href="#/faq?guide=medicines">مصرف هم‌زمان داروها</a>
+      </nav>
+
       {/* Grounded Documented AI Q&A Band */}
       <section className="mano-sheet-section mano-sheet-band-sage space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--mano-hairline)] pb-3.5">

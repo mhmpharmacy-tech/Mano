@@ -17,6 +17,15 @@ describe('Hash routes', () => {
     }
   });
 
+  it('round-trips only named family guides without breaking FAQ search', () => {
+    for (const guide of ['fever', 'nutrition', 'medicines'] as const) {
+      const expected = { name: 'faq', guide } as const;
+      assert.deepEqual(parseHashToRoute(routeToHash(expected)), expected);
+    }
+    assert.deepEqual(parseHashToRoute('#/faq?guide=unknown&q=تب'), { name: 'faq', initialQuery: 'تب' });
+    assert.deepEqual(parseHashToRoute('#/faq?guide=unknown'), { name: 'faq' });
+  });
+
   it('round-trips encoded path and query parameters without splitting their content', () => {
     const parameter = 'تب / کودک?dose=2&note=خواب#شب+۱';
     const routes: AppRoute[] = [

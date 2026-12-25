@@ -48,6 +48,27 @@ def verify(mode, require_fixtures=False):
         elif path.suffix in ('.js', '.html', '.css'):
             for encoded in re.findall(rb'data:image/(?:webp|png|jpe?g);base64,([A-Za-z0-9+/=]+)', content):
                 bundled.setdefault(hashlib.sha256(base64.b64decode(encoded)).hexdigest(), []).append(str(path) + ' (data URL)')
+    # Retired derivatives are audit evidence only, not review-build candidates.
+    retired = Path('docs/review/retired-public-assets/20261225')
+    manifest = json.loads((retired / 'manifest.json').read_text())
+    if manifest.get('schemaVersion') != 1 or manifest.get('mode') != 'retired_public_regression_archive':
+        raise ValueError('Unexpected retired asset archive schema')
+    retired_paths = set()
+    for entry in manifest['entries']:
+        file, digest = entry['file'], entry['sha256']
+        if (not re.fullmatch(r'(?:lusidamin-normalized|lusidamin-studio|normalized|studio)/[a-f0-9]{64}\.webp', file)
+                or not re.fullmatch(r'[a-f0-9]{64}', digest)
+                or file in retired_paths or entry['productKey'] is not None
+                or any(entry.get(flag) is not False for flag in ('photoApproved', 'labelVerified', 'clinicalApproved', 'runtimeImported'))):
+            raise ValueError('Invalid retired asset archive entry')
+        image = retired / file
+        if image.is_symlink() or not image.is_file() or hashlib.sha256(image.read_bytes()).hexdigest() != digest:
+            raise ValueError('Retired asset archive checksum mismatch: ' + file)
+        if digest in bundled:
+            raise ValueError('Retired derivative appears in web build: ' + file)
+        retired_paths.add(file)
+    if retired_paths != {p.relative_to(retired).as_posix() for p in retired.rglob('*.webp')} or not retired_paths:
+        raise ValueError('Retired asset archive inventory mismatch')
     present = set(hashes) & set(bundled)
     central = json.loads((root / 'central-asset-registry.json').read_text())
     production_allowed = {

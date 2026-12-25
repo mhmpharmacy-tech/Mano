@@ -86,6 +86,7 @@ fun IronVitaminD3ComparatorSection(
   childAgeMonths: Int?,
   childAliasFa: String,
   onNavigateAskPharmacist: (categoryId: String) -> Unit,
+  defaultExpanded: Boolean = false,
   modifier: Modifier = Modifier,
 ) {
   val context = LocalContext.current
@@ -103,7 +104,7 @@ fun IronVitaminD3ComparatorSection(
   val ironItems = remember(catalog) { catalog.filter { it.kind == DropCatalogKind.IRON } }
   val d3Items = remember(catalog) { catalog.filter { it.kind == DropCatalogKind.VITAMIN_D3 } }
 
-  var isExpanded by rememberSaveable { mutableStateOf(true) }
+  var isExpanded by rememberSaveable(defaultExpanded) { mutableStateOf(defaultExpanded) }
   var activeKindId by rememberSaveable { mutableStateOf(DropCatalogKind.IRON.id) }
   val initialAgeBandId = remember(childAgeMonths) { DropAgeBand.fromMonths(childAgeMonths).id }
   var selectedAgeBandId by rememberSaveable(initialAgeBandId) { mutableStateOf(initialAgeBandId) }

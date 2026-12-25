@@ -286,7 +286,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </div>
         <span
           dir="ltr"
-          className="shrink-0 rounded-full border border-current/30 bg-[var(--mano-surface)]/80 px-2 py-0.5 text-[10px] font-extrabold tracking-wide"
+          className="shrink-0 rounded-full border border-current/30 bg-[var(--mano-surface)]/80 px-2 py-0.5 text-[11px] font-extrabold tracking-wide"
         >
           {visitSheet.allergyBadge.codeEn}
         </span>
