@@ -249,6 +249,11 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             continue
         }
         val key = optNullableString(obj, "key") ?: continue
+        val strengthHeld = key == "base:sanostol-plus-iron"
+        val storageHeld = key in setOf("base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200", "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids")
+        val storageLabelPending = "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است."
+        val ownerConfirmedFort = key == "family:bsk-kid3-fort-15"
+        val heldStrengthNote = "مقدار و مبنای اندازه‌گیری این بسته هنوز تأیید نشده است."
         val safeSources = optStringList(obj, "sources").filter { url ->
             url.startsWith("https://") &&
                 !url.contains("vertexaisearch") &&
@@ -256,7 +261,7 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
         }
         result[key] = CatalogReferenceProfile(
             key = key,
-            name = obj.optString("name"),
+            name = if (ownerConfirmedFort) "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر" else obj.optString("name"),
             nameEn = optNullableString(obj, "nameEn"),
             registryOrigin = obj.optString("registryOrigin", "upr"),
             group = obj.optString("group"),
@@ -270,8 +275,8 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             genericOrActiveDisplayFa = optNullableString(obj, "genericOrActiveDisplayFa"),
             classNameFa = obj.optString("classNameFa"),
             dosageFormFa = optNullableString(obj, "dosageFormFa"),
-            reportedStrengthFa = optNullableString(obj, "reportedStrengthFa"),
-            reportedStrengthDisplayFa = optNullableString(obj, "reportedStrengthDisplayFa"),
+            reportedStrengthFa = if (ownerConfirmedFort) "12,000 IU/mL" else if (strengthHeld) null else optNullableString(obj, "reportedStrengthFa"),
+            reportedStrengthDisplayFa = if (ownerConfirmedFort) "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" else if (strengthHeld) heldStrengthNote else optNullableString(obj, "reportedStrengthDisplayFa"),
             reportedPackFa = optNullableString(obj, "reportedPackFa"),
             reportedPackDisplayFa = optNullableString(obj, "reportedPackDisplayFa"),
             labelScriptPriority = optNullableString(obj, "labelScriptPriority") ?: "needs_script_check",
@@ -279,23 +284,28 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             manufacturerFa = optNullableString(obj, "manufacturerFa"),
             authorizationHolderFa = optNullableString(obj, "authorizationHolderFa"),
             brandOriginNoteFa = optNullableString(obj, "brandOriginNoteFa"),
-            compositionItems = optStringList(obj, "compositionItems"),
-            nutrientFacts = optNutrientFacts(obj),
+            compositionItems = if (ownerConfirmedFort) listOf("ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)") else optStringList(obj, "compositionItems"),
+            nutrientFacts = if (ownerConfirmedFort) listOf(AtlasNutrientFact("ویتامین D3", "12000 IU", "1 mL", "verified_reference", "۱۲٬۰۰۰ واحد بین‌المللی", "هر ۱ میلی‌لیتر")) else optNutrientFacts(obj).map { row ->
+                if (strengthHeld) row.copy(
+                    amountText = heldStrengthNote, servingUnit = null, amountDisplayFa = null,
+                    servingUnitDisplayFa = null, status = "needs_label_check",
+                ) else row
+            },
             excipientNoteFa = optNullableString(obj, "excipientNoteFa"),
-            indicationSummaryFa = obj.optString("indicationSummaryFa"),
+            indicationSummaryFa = if (ownerConfirmedFort) "مکمل ویتامین D3 با غلظت درج‌شده روی بسته؛ دستور مصرف فردی از این مقدار به‌دست نمی‌آید." else obj.optString("indicationSummaryFa"),
             ageGroupFa = obj.optString("ageGroupFa"),
             administrationFa = obj.optString("administrationFa"),
             timingNoteFa = optNullableString(obj, "timingNoteFa"),
             doseReferenceFa = obj.optString("doseReferenceFa"),
             interactionsFa = obj.optString("interactionsFa"),
-            warningsFa = obj.optString("warningsFa"),
+            warningsFa = if (ownerConfirmedFort) "این عدد غلظت درج‌شده روی همین بسته است، نه دوز مصرف. به تعداد قطره تبدیل نکنید. احتمال دریافت هم‌زمان ویتامین D از سایر مکمل‌ها بررسی شود؛ مصرف بیش از حد ممکن است هیپرکلسمی و آسیب کلیوی ایجاد کند." else obj.optString("warningsFa"),
             redFlagsFa = optNullableString(obj, "redFlagsFa"),
-            storageFa = obj.optString("storageFa"),
-            afterOpeningNoteFa = optNullableString(obj, "afterOpeningNoteFa"),
-            storageExact = obj.optBoolean("storageExact", false),
+            storageFa = if (storageHeld) storageLabelPending else if (ownerConfirmedFort) "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." else obj.optString("storageFa"),
+            afterOpeningNoteFa = if (storageHeld) storageLabelPending else if (ownerConfirmedFort) "مهلت اختصاصی پس از بازکردن تأیید نشده است." else optNullableString(obj, "afterOpeningNoteFa"),
+            storageExact = !storageHeld && obj.optBoolean("storageExact", false),
             recallNoticeFa = optNullableString(obj, "recallNoticeFa"),
             g6pdRiskFa = optNullableString(obj, "g6pdRiskFa"),
-            identityConflictFa = optNullableString(obj, "identityConflictFa"),
+            identityConflictFa = if (ownerConfirmedFort) null else optNullableString(obj, "identityConflictFa"),
             missingFields = optStringList(obj, "missingFields"),
             completenessScore = obj.optInt("completenessScore", 0).coerceIn(0, 100),
             completenessTier = obj.optString("completenessTier", "basic_reference"),

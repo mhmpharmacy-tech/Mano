@@ -4,7 +4,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfileSections.tsx';
 import { readFileSync } from 'node:fs';
-import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa } from './catalogReferenceProfiles.ts';
+import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
 test('Atlas quarantines exactly 246 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
@@ -41,4 +41,44 @@ test('Atlas neutralizes only the 28 exact Batch F formula preparation timing tem
   const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey: 'base:aptamil-1' }));
   assert.match(html, /روش آماده‌سازی این بسته هنوز تأیید نشده است/);
   assert.doesNotMatch(html, /آب جوشیده ولرم|پس از یک ساعت/);
+});
+
+
+test('disputed product strengths stay out of Atlas profile text and nutrient amounts', () => {
+  for (const key of ['base:sanostol-plus-iron']) {
+    const r = getCatalogReferenceProfile(key);
+    assert.ok(r);
+    assert.equal(r.reportedStrengthFa, null);
+    assert.match(r.reportedStrengthDisplayFa ?? '', /تأیید نشده/);
+    assert.ok(r.nutrientFacts.length > 0);
+    for (const n of r.nutrientFacts) {
+      assert.match(n.amountText, /تأیید نشده/);
+      assert.equal(n.servingUnit, null);
+      assert.equal(n.amountDisplayFa, null);
+      assert.equal(n.status, 'needs_label_check');
+    }
+  }
+  assert.notEqual(getCatalogReferenceProfile('family:bsk-kid3-15')?.reportedStrengthFa, null);
+});
+
+test('owner-confirmed Kid3 Forte package projects only the mL label strength', () => {
+  const r = getCatalogReferenceProfile('family:bsk-kid3-fort-15');
+  assert.ok(r);
+  assert.equal(r.reportedStrengthFa, '12,000 IU/mL');
+  assert.equal(r.nutrientFacts.length, 1);
+  assert.equal(r.identityConflictFa, null);
+  assert.equal(r.nutrientFacts[0].servingUnit, '1 mL');
+  assert.match(r.warningsFa, /نه دوز مصرف/);
+  assert.doesNotMatch(JSON.stringify(r), /400 IU\/drop|1200 IU\/mL/);
+});
+
+test('conflicting storage never borrows another market or formulation instructions', () => {
+  for (const key of ["base:vitabiotics-osteocare","family:vitabiotics-feroglobin-plus-liquid-200","family:arta-baby-synbiotic-30","base:eurhovital-ferrokids"]) {
+    const profile = getCatalogReferenceProfile(key);
+    assert.ok(profile, key);
+    assert.equal(profile.storageExact, false, key);
+    assert.match(profile.storageFa, /بروشور همین بسته تأیید نشده/);
+    assert.doesNotMatch(profile.storageFa, /یخچال|۲۵|۳ ماه|۸ هفته/);
+  }
+  assert.equal(getCatalogReferenceProfile('family:acetaminophen-daroupakhsh-rectal-325')?.storageExact, true);
 });

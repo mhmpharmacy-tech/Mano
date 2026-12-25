@@ -339,7 +339,31 @@ class CatalogReferenceProfilesTest {
         assertEquals("۷ میلی‌گرم (mg)", bioprosyn.nutrientFacts.first().amountDisplayFa)
         assertEquals("هر ۱ میلی‌لیتر (1 mL)", bioprosyn.nutrientFacts.first().servingUnitDisplayFa)
         assertEquals("ال‌آرژنین (L-Arginine)", profiles["pack:vita-khosh-arginine-200"]?.genericOrActiveDisplayFa)
-        assertTrue(profiles["base:sanostol-plus-iron"]?.reportedStrengthDisplayFa?.contains("۱۰ میلی‌گرم (mg)") == true)
+        for (key in listOf("base:sanostol-plus-iron")) {
+            val held = requireNotNull(profiles[key])
+            assertNull(held.reportedStrengthFa)
+            assertTrue(held.reportedStrengthDisplayFa.orEmpty().contains("تأیید نشده"))
+            assertTrue(held.nutrientFacts.isNotEmpty())
+            assertTrue(held.nutrientFacts.all { n ->
+                n.amountText.contains("تأیید نشده") && n.servingUnit == null &&
+                    n.amountDisplayFa == null && !n.isVerifiedReference
+            })
+        }
+        val fort = requireNotNull(profiles["family:bsk-kid3-fort-15"])
+        assertEquals("12,000 IU/mL", fort.reportedStrengthFa)
+        assertEquals("1 mL", fort.nutrientFacts.single().servingUnit)
+        assertNull(fort.identityConflictFa)
+        assertTrue(fort.warningsFa.contains("نه دوز مصرف"))
+        assertFalse(fort.warningsFa.contains("400 IU/drop"))
+        assertFalse(fort.warningsFa.contains("1200 IU/mL"))
+        assertNotNull(profiles["family:bsk-kid3-15"]?.reportedStrengthFa)
+        for (key in listOf("base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200", "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids")) {
+            val r = requireNotNull(profiles[key])
+            assertFalse(r.storageExact)
+            assertTrue(r.storageFa.contains("بروشور همین بسته تأیید نشده"))
+            assertFalse(r.storageFa.contains("یخچال"))
+        }
+        assertTrue(requireNotNull(profiles["family:acetaminophen-daroupakhsh-rectal-325"]).storageExact)
 
         // Verify raw file safety assertions and Batch 3 rule markers
         val rawArr = root.getJSONArray("profiles")

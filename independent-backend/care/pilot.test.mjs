@@ -258,6 +258,10 @@ try{
   const desk=s.getByTestId('private-care-desk');
   await profile.getByText('ایجاد اولین پرونده کودک',{exact:true}).waitFor();
   await profile.getByText('هنوز پرونده‌ای در این حساب ثبت نشده است.',{exact:true}).waitFor();
+  const pilotWarning=createChildForm.getByTestId('private-care-pilot-warning');
+  await pilotWarning.waitFor({state:'visible'});
+  assert.match(await pilotWarning.innerText(),/فقط دادهٔ ساختگی وارد کنید/);
+  assert.equal(await createChildForm.getAttribute('aria-describedby'),'private-care-pilot-warning');
   const privacy=profile.getByTestId('private-care-privacy-notice');
   await privacy.locator('summary').click();
   await privacy.getByText(/حذف دائمی داده، مدت نگهداری/).waitFor();

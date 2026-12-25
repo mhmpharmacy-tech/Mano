@@ -895,8 +895,9 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <h3 className="text-base font-extrabold">پرونده‌های فرزندان</h3><p className="text-xs leading-6 text-[var(--mano-muted)]">سن نمایش‌داده‌شده مربوط به زمان ایجاد پرونده است، نه سن فعلی. برای هر ارزیابی، سن و وزن فعلی باید جداگانه تأیید شود.</p>
             {data.children.length > 0 ? <ul className="mano-list-divided">{data.children.map(c => <li key={c.id} className="break-words py-2.5"><span className="font-bold">{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</span><p className="mt-1 text-xs text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}</p></li>)}</ul> : <p className="text-sm text-[var(--mano-muted)]">هنوز پرونده‌ای در این حساب ثبت نشده است.</p>}
           </section>
-          <form data-testid="private-child-create-form" key={'create-child:'+user.context} className={'no-print ' + section} onSubmit={e => send(e, 'children')}>
+          <form data-testid="private-child-create-form" aria-describedby="private-care-pilot-warning" key={'create-child:'+user.context} className={'no-print ' + section} onSubmit={e => send(e, 'children')}>
             <h3 className="text-base font-extrabold">{data.children.length ? 'افزودن فرزند دیگر' : 'ایجاد اولین پرونده کودک'}</h3>
+            <p id="private-care-pilot-warning" data-testid="private-care-pilot-warning" className="rounded-[12px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-sm font-semibold leading-6 text-[var(--mano-danger-ink)]">فقط دادهٔ ساختگی وارد کنید. این حساب آزمایشی است؛ نام، تاریخ تولد، وزن، حساسیت یا سابقهٔ واقعی کودک را اینجا وارد نکنید.</p>
             <p className="text-xs leading-6 text-[var(--mano-muted)]">نام مستعار و سن کودک را در زمان ثبت وارد کنید. پس از ثبت کودک، می‌توانید سن دقیق، وزن، حساسیت‌های دارویی و سابقه بیماری‌های قبلی را در بخش پرونده تکمیلی پایین ثبت کنید.</p>
             <Field name="alias" max={80} placeholder="مثلاً نازنین یا کودک اول" /><Field name="ageMonths" max={3} placeholder="مثلاً ۱۸" />
             <button type="submit" className={button}>ثبت کودک در حساب</button>
