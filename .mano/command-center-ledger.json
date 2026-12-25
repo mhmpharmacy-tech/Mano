@@ -2848,6 +2848,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1105"
       ],
       "note": "PR head 122699d7: 10 runtime tests, targeted lint, typecheck and build passed locally. Simulated production server replay tested the exact old live Atlas bundle: 4,582,633 identity bytes, 388,522 gzip, 293,495 Brotli; decoded bytes match. Exact-head CI and public deployment pending."
+    },
+    {
+      "id": "pr-1105-local-test-ec0d0118",
+      "type": "test",
+      "observed_main": "4857bed747c4f73569b1f02d0bc77a251e08749e",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1105"
+      ],
+      "note": "Supersedes pr-1105-local-test-122699d7. Initial production dependency audit failed. Patched exact head ec0d0118 uses compression 1.8.2; local production audit found zero vulnerabilities, 10/10 runtime tests, typecheck and build passed, exact Atlas replay byte counts and decoded equivalence unchanged. PR CI pending."
     }
   ]
 }
