@@ -14,6 +14,7 @@ const MedicinesScreen = React.lazy(() => import('./screens/MedicinesScreen.tsx')
 const MedicineDetailScreen = React.lazy(() => import('./screens/MedicineDetailScreen.tsx').then((module) => ({ default: module.MedicineDetailScreen })));
 const TopicsScreen = React.lazy(() => import('./screens/TopicsScreen.tsx').then((module) => ({ default: module.TopicsScreen })));
 const TopicDetailScreen = React.lazy(() => import('./screens/TopicDetailScreen.tsx').then((module) => ({ default: module.TopicDetailScreen })));
+const FamilyGuideScreen = React.lazy(() => import('./screens/FamilyGuideScreen.tsx').then((module) => ({ default: module.FamilyGuideScreen })));
 const FaqScreen = React.lazy(() => import('./screens/FaqScreen.tsx').then((module) => ({ default: module.FaqScreen })));
 const SupplementsHygieneScreen = React.lazy(() => import('./screens/SupplementsHygieneScreen.tsx').then((module) => ({ default: module.SupplementsHygieneScreen })));
 const SkinScreen = React.lazy(() => import('./screens/SkinScreen.tsx').then((module) => ({ default: module.SkinScreen })));
@@ -63,6 +64,7 @@ const RouteView: React.FC = () => {
     case 'topic-detail':
       return <TopicDetailScreen key={route.slug} slug={route.slug} />;
     case 'faq':
+      if (route.guide) return <FamilyGuideScreen key={route.guide} guide={route.guide} />;
       return <FaqScreen key={route.initialQuery || 'default'} initialQuery={route.initialQuery} />;
     case 'supplements-hygiene':
       return (

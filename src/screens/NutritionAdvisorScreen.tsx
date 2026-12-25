@@ -142,6 +142,10 @@ export const NutritionAdvisorScreen: React.FC = () => {
         onBackHome={() => navigate({ name: 'home' })}
       />
 
+      <nav className="mano-sheet-section" aria-label="راهنمای خانواده درباره مکمل">
+        <a href="#/faq?guide=nutrition" className="mano-btn-outline min-h-[44px]" data-testid="nutrition-family-guide">آیا کودک به مکمل نیاز دارد؟</a>
+      </nav>
+
       <div
         className="mano-sheet-section grid grid-cols-1 gap-2 sm:grid-cols-3"
         role="tablist"
