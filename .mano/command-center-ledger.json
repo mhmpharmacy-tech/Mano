@@ -2923,6 +2923,20 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/41cd0544d57c9d75f891b0e5586b667cc7ffd3eb"
       ],
       "note": "Current Iranian 155 mL carton evidence supports display-only 10 mg iron per 5 mL. TypeScript and 24 focused Web tests passed; GitHub CI, merge and public deployment pending."
+    },
+    {
+      "id": "20261225-family-1106-1107-deployed",
+      "type": "deployment",
+      "observed_main": "f1930c10d7d6ac9db0b378575fae68deeb2c0e3e",
+      "status": "verified_public",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1106",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1107",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51804552902",
+        "https://manokid.com/mano-release.json",
+        "https://manokid.com/#/faq?guide=fever"
+      ],
+      "note": "Six applicable exact main push workflows successful. Live public marker matched checkout and served index SHA-256 1f0f3d03a6a6439e9ada647c0985d3906b300a7ce3139a8f9b52aa0ee8f79d78. Live Chrome confirmed symptom groups, fever warning before dose link, growth/nutrition/supplement links, medication safety FAQ and interaction checker entry, and separate sleep filtering."
     }
   ]
 }
