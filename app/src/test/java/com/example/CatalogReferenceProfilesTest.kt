@@ -328,9 +328,21 @@ class CatalogReferenceProfilesTest {
         assertTrue(lipokid.nutrientFacts.all { !it.isVerifiedReference })
         val osticapLiquid = requireNotNull(profiles["pack:vivatune-osticap-liquid-200"])
         assertTrue(osticapLiquid.nutrientFacts.all { !it.isVerifiedReference })
-        // Conflicted supplements must never expose unflagged verified_reference rows
+        // Keep numeric rows blocked for every unresolved conflict. The Sanostol carton has
+        // one independently confirmed composition fact while other presentations remain gated.
         activeSupplements.filter { it.identityConflictFa != null }.forEach { conflicted ->
-            assertTrue("Conflict item ${conflicted.key} has verified row", conflicted.nutrientFacts.none { it.isVerifiedReference })
+            val verified = conflicted.nutrientFacts.filter { it.isVerifiedReference }
+            if (conflicted.key == confirmedIronCarton) {
+                assertEquals("155 mL", conflicted.reportedPackFa)
+                assertEquals(1, verified.size)
+                assertEquals("آهن", verified.single().ingredientFa)
+                assertEquals("10 mg", verified.single().amountText)
+                assertEquals("5 mL", verified.single().servingUnit)
+                assertNull(conflicted.reportedStrengthFa)
+                assertTrue(conflicted.doseReferenceFa.contains("بدون دوز محاسبه‌پذیر"))
+            } else {
+                assertTrue("Conflict item ${conflicted.key} has verified row", verified.isEmpty())
+            }
         }
 
         // Verify Batch 7 Persian-first dual-unit display & honest 3-state pack label script priority
