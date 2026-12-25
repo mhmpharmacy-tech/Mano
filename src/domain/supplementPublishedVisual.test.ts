@@ -95,6 +95,7 @@ test('audited comparator references have their actual hash-bound public bytes', 
   'var_omega3_syrup',
   'var_omega3_liposomeg',
   'hyg_irox_sweet_sleep',
+  'hyg_hydroderm_diaper',
   'hyg_hydroderm_sunblock_spray',
   'hyg_misswake_kids_toothpaste',
   'hyg_ardene_solaris_kids',
@@ -119,7 +120,6 @@ test('comparator items awaiting exact photos do not resolve to another product r
   'var_calc_osteocare_liquid',
   'var_omega3_eurhovital_kids_zink',
   'hyg_hydroderm_sunblock_cream',
-  'hyg_hydroderm_diaper',
  ];
  for (const id of ids) {
    assert.equal(supplementPublishedVisualFor(id), undefined, id);
@@ -145,4 +145,14 @@ test('Hydroderm physical SPF30 spray cannot borrow the SPF30 cream photo', () =>
  const row = supplementPublishedVisualFor('hyg_hydroderm_sunblock_spray');
  assert.equal(row?.visual.productKey, 'family:hydroderm-baby-sun-spray-100');
  assert.notEqual(row?.visual.sha256, registry.entries.find(x => x.productKey === 'family:hydroderm-kids-spf30')?.sha256);
+});
+
+test('Hydroderm Baby diaper reference retains corrected 75 g identity without clinical upgrade', () => {
+ const row = supplementPublishedVisualFor('hyg_hydroderm_diaper');
+ assert.ok(row);
+ assert.equal(row.visual.productKey, 'family:hydroderm-diaper-75');
+ assert.match(row.visual.name, /۷۵ گرم/);
+ assert.doesNotMatch(row.visual.name, /میلی‌لیتر/);
+ assert.equal(row.visual.clinicalApprovalGranted, false);
+ assert.notEqual(row.visual.sha256, registry.entries.find(x => x.productKey === 'family:hydroderm-kids-spf30')?.sha256);
 });
