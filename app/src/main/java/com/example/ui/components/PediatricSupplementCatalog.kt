@@ -782,7 +782,7 @@ object PediatricSupplementCatalog {
       IranianCompareCategory("cmp_bath", "شامپو، سیندت و مو", true, PediatricHygieneCatalogData.HYGIENE_BATH_SHAMPOO.variants),
       IranianCompareCategory("cmp_oral", "مسواک و خمیردندان", true, PediatricHygieneCatalogData.HYGIENE_ORAL_TEETH.variants),
       IranianCompareCategory("cmp_feeding_gear", "شیشه‌شیر و پستانک", true, PediatricHygieneExtendedCatalogData.HYGIENE_FEEDING_BABY_GEAR.variants),
-      IranianCompareCategory("cmp_saline", "بینی و سالین ۰٫۹٪", true, PediatricHygieneCatalogData.HYGIENE_NOSE_EYE_EAR.variants),
+      IranianCompareCategory("cmp_saline", "سالین بینی", true, PediatricHygieneCatalogData.HYGIENE_NOSE_EYE_EAR.variants),
       IranianCompareCategory("cmp_bottle", "شیشه‌شوی و دست", true, PediatricHygieneCatalogData.HYGIENE_HANDS_BOTTLES.variants),
     )
 
