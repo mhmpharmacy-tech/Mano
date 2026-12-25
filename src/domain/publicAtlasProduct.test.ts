@@ -283,8 +283,19 @@ test('exact reference warnings keep Kid3 concentration conflict and Catosin age 
  assert.match(fort.reportedStrengthDisplayFa??'', /۱۲٬۰۰۰/);
  assert.match(fort.identityConflictFa??'', /۱٬۲۰۰/);
  assert.match(fort.warningsFa, /تعداد قطره/);
- assert.equal(fort.doseCalculationEligible,false);
+ assert.match(fort.doseReferenceFa, /بدون دوز محاسبه‌پذیر/);
  assert.doesNotMatch(getCatalogReferenceProfile('family:bsk-kid3-15')?.warningsFa??'', /۱۲٬۰۰۰/);
  assert.match(getCatalogReferenceProfile('family:catosin-plus-sina-mdi-25-125')?.ageGroupFa??'', /۱۲ سال و کمتر/);
  assert.doesNotMatch(getCatalogReferenceProfile('family:seroflo-koushan-mdi-25-125')?.ageGroupFa??'', /۱۲ سال و کمتر/);
+});
+
+test('specific oral-care product facts never transfer fluoride quantities to a flavor or instructions to a brush',()=>{
+ const banana=getCatalogReferenceProfile('family:irox-kids-dental-banana');
+ assert.ok(banana); assert.match(banana.indicationSummaryFa,/حاوی فلوراید/);
+ assert.doesNotMatch(banana.indicationSummaryFa,/۰٫۳۵/);
+ for(const key of ['pack:babyland-kids-toothbrush-379','pack:rejoy-reborn-toothbrush-202']){
+  const brush=getCatalogReferenceProfile(key); assert.ok(brush);
+  assert.match(brush.doseReferenceFa,/دوز دارویی ندارد/);
+  assert.doesNotMatch(brush.administrationFa,/فلوراید/);
+ }
 });
