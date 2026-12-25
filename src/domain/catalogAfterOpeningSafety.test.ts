@@ -88,7 +88,8 @@ test('held vitamin facts stay unverified without removing unaffected facts', () 
   const baby = getCatalogReferenceProfile('base:eurhovital-baby-juice');
   assert.ok(calci && baby);
   assert.equal(calci.reportedStrengthFa, null);
-  assert.doesNotMatch(calci.genericOrActiveFa ?? '', /D[23]/);
+  assert.match(calci.genericOrActiveFa ?? '', /D3/);
+  assert.doesNotMatch(calci.genericOrActiveFa ?? '', /D2/);
   assert.ok(calci.nutrientFacts.some(row => row.ingredientFa === 'کلسیم' && row.status === 'verified_reference'));
   assert.ok(calci.nutrientFacts.some(row => row.ingredientFa === 'ویتامین K2' && row.status === 'verified_reference'));
   const vitaminD = calci.nutrientFacts.find(row => row.ingredientFa.startsWith('ویتامین D'));
@@ -97,4 +98,17 @@ test('held vitamin facts stay unverified without removing unaffected facts', () 
   assert.equal(vitaminD.servingUnit, null);
   assert.doesNotMatch(baby.compositionItems.join(' '), /۱۳ ویتامین/);
   assert.ok(baby.nutrientFacts.some(row => row.ingredientFa === 'ویتامین A' && row.status === 'verified_reference'));
+});
+
+test('reviewed package storage is scoped and does not become an exact general-storage flag', () => {
+  const fort = getCatalogReferenceProfile('family:bsk-kid3-fort-15');
+  const ferro = getCatalogReferenceProfile('base:eurhovital-ferrokids');
+  assert.match(fort?.afterOpeningNoteFa ?? '', /یک ماه پس از بازکردن/);
+  assert.match(ferro?.afterOpeningNoteFa ?? '', /یک ماه پس از بازکردن/);
+  assert.equal(ferro?.storageExact, false);
+  assert.doesNotMatch(ferro?.afterOpeningNoteFa ?? '', /یخچال|۳ ماه/);
+  for (const key of ['family:nan-comfort', 'base:nan-ha-1', 'family:nan-ha-2', 'family:pre-nan-400']) {
+    assert.match(getCatalogReferenceProfile(key)?.afterOpeningNoteFa ?? '', /سه هفته.*مهلت برای شیر آماده نیست/, key);
+  }
+  assert.match(getCatalogReferenceProfile('family:hydroderm-diaper-75')?.reportedPackFa ?? '', /۷۵ گرم/);
 });
