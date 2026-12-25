@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-25",
+  "batch": 11,
+  "state": "evidence_only_not_clinically_approved_or_runtime",
+  "baseline": "a37811e7d6a00bf5854bea2371bbb592022ab2ae",
+  "reviewedPackages": [
+    {
+      "variant": "Restanex nasal suspension spray 20 mL — Sinadarou",
+      "atlasKey": null,
+      "sources": [
+        {
+          "kind": "Iran manufacturer",
+          "url": "https://sinadarou.com/product/%D8%B1%D8%B3%D8%AA%D8%A7%D9%86%DA%A9%D8%B3-%D9%85%D9%88%D9%85%D8%AA%D8%A7%D8%B2%D9%88%D9%86/",
+          "facts": "Product code 47914080, mometasone furoate 50 µg per actuation explicitly stated, benzalkonium chloride, no refrigerator, different age and indication sections."
+        },
+        {
+          "kind": "Iran registration mirror, not primary",
+          "url": "https://pillix.ir/medicine/med-l5gp",
+          "facts": "0.05%, 20 mL."
+        },
+        {
+          "kind": "foreign primary US label, context only",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/020762s056lbl.pdf",
+          "facts": "Nasal injury/wound healing, bleeding and local infection; growth monitoring review, not Iran indication or directions."
+        },
+        {
+          "kind": "secondary clinical context",
+          "url": "https://www.webmd.com/drugs/mometasone-nasonex",
+          "facts": "Ocular/infectious/local warnings. No exact Iranian Restanex evidence from Medscape/UpToDate retrieved in this run."
+        }
+      ],
+      "hold": "Manufacturer's bulk 0.50 g/100 mL = 0.5% w/v, tenfold relative to registry mirror 0.05%; distinct from explicitly printed per-actuation figure. Do not derive pump volume, bottle drug content or public dose; confirm exact Iranian carton and leaflet. PAO, priming, licensed age/indication with pharmacist review pending."
+    },
+    {
+      "variant": "Rinosaltin nasal spray 0.65% 20 mL — Sinadarou",
+      "atlasKey": null,
+      "relatedComparator": "hyg_saline_spray",
+      "sources": [
+        {
+          "kind": "Iran manufacturer",
+          "url": "https://sinadarou.com/product/%D8%B1%D9%8A%D9%86%D9%88%D8%B3%D8%A7%D9%84%D8%AA%D9%8A%D9%86-%D8%B3%D8%AF%DB%8C%D9%85-%DA%A9%D9%84%D8%B1%D8%A7%DB%8C%D8%AF/",
+          "facts": "Product code 47914030, sodium chloride 0.65%, benzalkonium chloride, no refrigerator, usage section addresses ages 2 and older. No numeric PAO or measured temperature."
+        },
+        {
+          "kind": "Iran registration mirror, separate drops",
+          "url": "https://pillix.ir/medicine/med-7xlz",
+          "facts": "Drops are a separate presentation; neither spray age nor use transfers."
+        }
+      ],
+      "hold": "No claim of use from birth, preservative-free, 0.9%, or spray nozzle design for this SKU. Active Web grouped comparator hyg_saline_spray names Rinosaltin in title and aliases but represents it as 0.9%, preservative-free and age 6m+/birth for neonatal version, contrary to exact primary maker. Fix generic-to-brand association, do not rewrite reviewed dose, age or add new intervention."
+    },
+    {
+      "variant": "RhinoP sodium chloride nasal spray 0.65% 20 mL — Iran Avandfar",
+      "atlasKey": null,
+      "sources": [
+        {
+          "kind": "Iran manufacturer patient leaflet visual verification",
+          "url": "https://iranavandfarpharma.com/wp-content/uploads/file/Rhinop0.65.pdf",
+          "facts": "0.65 g NaCl per 100 mL, 20-mL bottle, nasal only, below 30°C, keep out of children's reach; joint leaflet also includes 0.65% and says protect from freezing."
+        }
+      ],
+      "hold": "Maker HTML structured fields conflict (at least 0.65% page falsely shows permethrin and 20g). Use signed/traceable exact leaflet evidence over HTML; two concentrations and 0.65% drops are distinct. PAO, numeric age and exact product photo not established; no public dosing."
+    },
+    {
+      "variant": "RhinoP sodium chloride nasal spray 0.9% 20 mL — Iran Avandfar",
+      "atlasKey": null,
+      "sources": [
+        {
+          "kind": "Iran manufacturer patient leaflet visual verification",
+          "url": "https://iranavandfarpharma.com/wp-content/uploads/file/Rhnop0.9.pdf",
+          "facts": "0.9 g NaCl per 100 mL, 20-mL bottle, nasal only, below 30°C, keep out of children's reach; joint leaflet says protect from freezing."
+        }
+      ],
+      "hold": "Maker HTML structured fields conflict (at least 0.65% page falsely shows permethrin and 20g). Use signed/traceable exact leaflet evidence over HTML; two concentrations and 0.65% drops are distinct. PAO, numeric age and exact product photo not established; no public dosing."
+    }
+  ],
+  "notes": "null means no verified exact active Atlas binding established this check. Cross-category shared pages are not SKU facts."
+}
