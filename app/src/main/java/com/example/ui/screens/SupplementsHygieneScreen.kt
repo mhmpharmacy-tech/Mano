@@ -27,8 +27,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.BabyChangingStation
@@ -61,6 +59,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -647,7 +646,11 @@ fun SupplementsHygieneScreen(
   var compareCategoryId by rememberSaveable { mutableStateOf<String?>(null) }
   var compareLeftVariantId by rememberSaveable { mutableStateOf<String?>(null) }
   val listState = rememberLazyListState()
-  val coroutineScope = rememberCoroutineScope()
+  var compareRequestId by rememberSaveable { mutableIntStateOf(0) }
+  LaunchedEffect(compareRequestId) {
+    // Run after composition closes the sheet and applies the selection.
+    if (compareRequestId != 0) listState.scrollToItem(index = 2)
+  }
 
   val effectiveChildAgeMonths = remember(childProfile, childBirthDateEpochMs) {
     LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(childProfile, childBirthDateEpochMs)
@@ -834,6 +837,27 @@ fun SupplementsHygieneScreen(
               }
             }
           }
+        }
+      }
+
+      // Stable third list item, shared by supplements and hygiene variant compare actions.
+      item(key = "unified_comparison_hub") {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+          Text(
+            text = "گام ۳ از ۳ · مرکز یکپارچه مقایسه محصولات",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
+          )
+          UnifiedComparisonHub(
+            childAgeMonths = effectiveChildAgeMonths,
+            childAliasFa = childDisplayName,
+            onNavigateAskPharmacist = onNavigateAskPharmacist,
+            preferredCategoryId = compareCategoryId,
+            preferredLeftVariantId = compareLeftVariantId,
+            compareRequestId = compareRequestId,
+            showHygieneByDefault = activeTab == CareGuideTab.HYGIENE,
+          )
         }
       }
 
@@ -1172,26 +1196,6 @@ fun SupplementsHygieneScreen(
         )
       }
 
-      // 5C. Step 3: Unified Tabbed Comparison Hub (Iranian Brands, Iron/D3 & Scientific Antipyretics)
-      item(key = "unified_comparison_hub") {
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-          Text(
-            text = "گام ۳ از ۳ · مرکز یکپارچه مقایسه محصولات",
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary,
-          )
-          UnifiedComparisonHub(
-            childAgeMonths = effectiveChildAgeMonths,
-            childAliasFa = childDisplayName,
-            onNavigateAskPharmacist = onNavigateAskPharmacist,
-            preferredCategoryId = compareCategoryId,
-            preferredLeftVariantId = compareLeftVariantId,
-            showHygieneByDefault = activeTab == CareGuideTab.HYGIENE,
-          )
-        }
-      }
-
       item(key = "verified_formula_guide") {
         VerifiedInfantFormulaGuideCard(
           childAgeMonths = effectiveChildAgeMonths,
@@ -1345,14 +1349,7 @@ fun SupplementsHygieneScreen(
               compareCategoryId = cmpCat.id
               compareLeftVariantId = variant.id
               selectedGuide = null
-              val targetIndex =
-                listState.layoutInfo.visibleItemsInfo
-                  .firstOrNull { it.key == "iranian_brand_comparator" }
-                  ?.index
-                  ?: 6
-              coroutineScope.launch {
-                listState.animateScrollToItem(index = targetIndex)
-              }
+              compareRequestId += 1
             }
           },
         )

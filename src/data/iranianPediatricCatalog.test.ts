@@ -177,3 +177,17 @@ test('V8 hygiene identities remain separate and only the reviewed Atopix archive
  }
  for(const id of ["hyg_firooz_plain_oil_200","hyg_babyland_bottle_cleanser_500","hyg_babyland_toy_cleanser_500"])assert.equal(variants.find(v=>v.id===id)!.ingredients.length,0);
 });
+
+test('Irox 20% Pre-Nappy comparator uses the Iranian manufacturer net weight, not volume', () => {
+  const candidates = Object.values(IRANIAN_GUIDE_CATALOGS).flatMap(category => category.variants);
+  const matches = candidates.filter(v => v.id === 'hyg_irox_pre_nappy_20');
+  assert.equal(matches.length, 1);
+  const variant = matches[0];
+  assert.match(variant.nameFa, /۹۰ گرم/);
+  assert.match(variant.dosageFormFa, /۹۰ گرم/);
+  assert.match(variant.searchAliases ?? '', /90g/);
+  assert.doesNotMatch(JSON.stringify(variant), /۹۰ میلی|90\s*ml|۹۰\s*mL/u);
+  assert.match(variant.ingredients[0]?.amountPerDoseFa ?? '', /۲۰٪/);
+  assert.match(variant.ageRangeFa, /بازهٔ سنی عددی.*ذکر نشده/);
+  assert.ok(candidates.some(v => v.id === 'hyg_irox_diaper'));
+});

@@ -82,7 +82,7 @@ object VazirmatnClinicalStyles {
     val h2 = displayHeadingStyle(FontWeight.Bold, 19.sp, 28.sp)
     val h3 = displayHeadingStyle(FontWeight.Bold, 17.5.sp, 26.sp)
     val h4 = displayHeadingStyle(FontWeight.SemiBold, 16.5.sp, 24.sp)
-    val topBarTitle = displayHeadingStyle(FontWeight.Bold, 17.5.sp, 24.sp)
+    val topBarTitle = displayHeadingStyle(FontWeight.Bold, 17.sp, 24.sp)
     val cardTitle = displayHeadingStyle(FontWeight.SemiBold, 15.sp, 22.5.sp)
     val compactTitle = displayHeadingStyle(FontWeight.SemiBold, 14.sp, 21.sp)
     val sectionTitle = displayHeadingStyle(FontWeight.Bold, 16.5.sp, 24.5.sp)

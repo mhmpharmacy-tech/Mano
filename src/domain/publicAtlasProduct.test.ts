@@ -127,6 +127,20 @@ test('local Lens leaves unentered identity unknown and does not infer a photo fr
   assert.ok(c.rows.every(x=>x.status==='unknown'));
 });
 
+test('Lens English and Persian Pulmicort queries honor the written strength and basis',()=>{
+  const lower='family:pulmicort-cobel-neb-025', higher='family:pulmicort-cobel-neb-05';
+  for(const q of ['Pulmicort 0.25 mg/mL','PULMICORT .25 mg/mL','پالمیکورت ۰٫۲۵ میلی‌گرم/میلی‌لیتر']){
+    const result=findLensLabelCandidates(q);
+    assert.deepEqual(result.candidates.map(c=>c.product.key),[lower],q);
+    assert.equal(result.candidates[0]?.referenceKind,'representative');
+    assert.ok(result.candidates[0]?.rows.every(x=>x.status==='unknown'));
+  }
+  assert.deepEqual(findLensLabelCandidates('Pulmicort 0.5 mg/mL').candidates.map(c=>c.product.key),[higher]);
+  for(const q of ['Pulmicort 0.25 mg/2 mL','Pulmicort 25','250']){
+    assert.deepEqual(findLensLabelCandidates(q),{total:0,candidates:[]},q);
+  }
+});
+
  test('retired NAN AL110 is not an active product; NAN LF retains its own photo', () => {
   const old = 'base:nan-al110';
   const current = 'family:nan-expertpro-lf';
@@ -237,11 +251,11 @@ test('Persian package spelling variants find the corresponding intake records', 
   assert.ok(searchPublicAtlasProducts('ساپو زینک').some(p => p.key === 'pack:saponine-sapo-zinc-200'));
 });
 
-test('Kid3 Forte keeps disputed source strength out of public identity without changing ordinary Kid3',()=>{
+test('Kid3 Forte projects carton-confirmed mL strength while leaving raw history and ordinary Kid3 unchanged',()=>{
   const forte='family:bsk-kid3-fort-15';
   assert.equal(unifiedCatalog.items.find(row=>row.key===forte)?.reportedIdentity?.strength,'400 IU/drop');
-  assert.equal(findActiveAtlasProduct(forte)?.reportedIdentity?.strength,null);
-  assert.equal(publicAtlasProducts.find(row=>row.key===forte)?.reportedIdentity?.strength,null);
+  assert.equal(findActiveAtlasProduct(forte)?.reportedIdentity?.strength,'12000 IU/mL');
+  assert.equal(publicAtlasProducts.find(row=>row.key===forte)?.reportedIdentity?.strength,'12000 IU/mL');
   assert.equal(findActiveAtlasProduct('family:bsk-kid3-15')?.reportedIdentity?.strength,'400 IU/mL');
 });
 
@@ -249,4 +263,14 @@ test('Arta Baby public identity does not assert a disputed probiotic strain',()=
   const key='family:arta-baby-synbiotic-30';
   assert.match(unifiedCatalog.items.find(row=>row.key===key)?.reportedIdentity?.active??'',/BB-12/);
   assert.equal(findActiveAtlasProduct(key)?.reportedIdentity?.active,'سین‌بیوتیک؛ سویه‌های بسته نیازمند تطبیق');
+});
+
+test('public package lookup does not promote held CalciKid or Baby Juice label facts', () => {
+  const calcium = publicAtlasProducts.find(row=>row.key==='family:eurhovital-calcikid-200');
+  const baby = publicAtlasProducts.find(row=>row.key==='base:eurhovital-baby-juice');
+  assert.ok(calcium && baby);
+  assert.equal(calcium.reportedIdentity?.strength, null);
+  assert.doesNotMatch(calcium.reportedIdentity?.active ?? '', /D[23]/);
+  assert.ok(calcium.ingredients?.includes('ویتامین K2'));
+  assert.ok(!baby.ingredients?.includes('ویتامین K'));
 });
