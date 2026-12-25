@@ -385,14 +385,18 @@ object G6pdActiveShieldEngine {
       )
     }
 
-    val exact = ENTRIES.firstOrNull { entry ->
-      (listOf(entry.nameFa, entry.nameEn) + entry.aliases).any { normalize(it) == norm }
-    }
-    val matched = exact ?: ENTRIES.firstOrNull { entry ->
-      (listOf(entry.nameFa, entry.nameEn) + entry.aliases)
-        .map { normalize(it) }
-        .any { c -> c.length >= 3 && (norm.contains(c) || c.contains(norm)) }
-    }
+    // Match a reviewed name, not an arbitrary fragment or a combination.
+    // Only a single recognized dosage-form prefix may be stripped.
+    val withoutForm = norm.replaceFirst(
+      Regex("^(?:قرص|کپسول|شربت|قطره|سوسپانسیون|tablet|capsule|syrup|drops|suspension) "),
+      "",
+    )
+    val matched = ENTRIES.filter { entry ->
+      (listOf(entry.nameFa, entry.nameEn) + entry.aliases).any {
+        val canonical = normalize(it)
+        canonical == norm || canonical == withoutForm
+      }
+    }.singleOrNull()
 
     if (matched != null) {
       return G6pdLookupResult(

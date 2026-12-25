@@ -305,18 +305,16 @@ export function evaluateG6pdQuery(rawQuery: string): G6pdLookupResult {
     };
   }
 
-  // Exact match first, then substring match across aliases/names
-  let match = G6PD_SHIELD_ENTRIES.find((entry) => {
-    const candidates = [entry.nameFa, entry.nameEn, ...entry.aliases].map(normalizeG6pdText);
-    return candidates.some((c) => c === norm);
-  });
-
-  if (!match) {
-    match = G6PD_SHIELD_ENTRIES.find((entry) => {
-      const candidates = [entry.nameFa, entry.nameEn, ...entry.aliases].map(normalizeG6pdText);
-      return candidates.some((c) => c.length >= 3 && (norm.includes(c) || c.includes(norm)));
-    });
-  }
+  // Match a reviewed name, not an arbitrary fragment or a combination.
+  // A single recognized dosage-form prefix may describe an otherwise exact name.
+  const withoutForm = norm.replace(/^(?:قرص|کپسول|شربت|قطره|سوسپانسیون|tablet|capsule|syrup|drops|suspension) /u, '');
+  const matches = G6PD_SHIELD_ENTRIES.filter((entry) =>
+    [entry.nameFa, entry.nameEn, ...entry.aliases].some((candidate) => {
+      const canonical = normalizeG6pdText(candidate);
+      return canonical === norm || canonical === withoutForm;
+    }),
+  );
+  const match = matches.length === 1 ? matches[0] : null;
 
   if (match) {
     return {

@@ -26,7 +26,7 @@ class G6pdHeroShieldAuditTest {
     val cabinet = listOf(
       HomeCabinetItem(
         id = "c1",
-        productNameFa = "استامینوفن کودکان",
+        productNameFa = "شربت استامینوفن",
         ingredientGroup = CabinetIngredientGroup.ACETAMINOPHEN,
         expiryJalaliYear = 1406,
         expiryJalaliMonth = 6,
