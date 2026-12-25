@@ -2900,6 +2900,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1106"
       ],
       "note": "5/5 exact-head PR workflows passed; Firefox and Chromium both passed after rerun of initially canceled Firefox. Compared intervening #1105 on main: no overlap, server-only compression. Normal exact-head merge verified on main; push checks and public validation pending."
+    },
+    {
+      "id": "pr-1107-merge-f1930c10",
+      "type": "merge",
+      "observed_main": "f1930c10d7d6ac9db0b378575fae68deeb2c0e3e",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1107",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/51803663917"
+      ],
+      "note": "Tests-only Firefox navigation check fix merged after exact PR Web 4/4 jobs, including Chromium and Firefox; confirmed main. Final push CI and public category navigation pending."
     }
   ]
 }
