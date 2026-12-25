@@ -25,6 +25,9 @@ test('Sanostol exact records preserve distinct ingredients and do not reuse anot
  const zinc=buildAtlasNutritionCounseling('base:sanostol-plus-zinc')!;
  assert.ok(!plain.ingredients.some(v=>v.includes('آهن —')));
  assert.ok(iron.ingredients.some(v=>v.includes('آهن —')));
+ assert.ok(iron.faqs.some(q=>/۱۰ میلی‌گرم در هر ۵ میلی‌لیتر.*۱۵۵ میلی‌لیتری.*نه دوز مصرف/.test(q.answer)));
+ assert.match(iron.source.url,/Multi-Sanostol-With-Iron-Syrup/);
+ for (const sibling of [plain,zinc]) assert.ok(!sibling.faqs.some(q=>q.answer.includes('آهن: ۱۰ میلی‌گرم')));
  assert.ok(zinc.ingredients.some(v=>v.includes('روی —')));
 });
 test('conflicting strength is not shown as a quantitative table and specialty products remain cautious',()=>{

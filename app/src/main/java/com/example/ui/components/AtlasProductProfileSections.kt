@@ -255,6 +255,7 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
         val babyJuiceNote = "فهرست کامل ویتامین‌ها و وجود ویتامین K باید روی همین جعبه بررسی شود."
         val heldComposition = if (calciKid) "کلسیم، ویتامین D (نوع نامشخص) و ویتامین K2" else if (babyJuice) "مولتی‌ویتامین حاوی ویتامین‌های A و D؛ فهرست کامل طبق جعبه" else null
         val strengthHeld = key == "base:sanostol-plus-iron"
+        val exactIranSanostolIron = strengthHeld && optNullableString(obj, "reportedPackFa") == "155 mL"
         val storageHeld = key in setOf("base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200", "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids")
         val storageLabelPending = "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است."
         val ownerConfirmedFort = key == "family:bsk-kid3-fort-15"
@@ -281,7 +282,7 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             classNameFa = obj.optString("classNameFa"),
             dosageFormFa = optNullableString(obj, "dosageFormFa"),
             reportedStrengthFa = if (ownerConfirmedFort) "12,000 IU/mL" else if (strengthHeld || calciKid) null else optNullableString(obj, "reportedStrengthFa"),
-            reportedStrengthDisplayFa = if (ownerConfirmedFort) "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" else if (calciKid) calciKidNote else if (strengthHeld) heldStrengthNote else optNullableString(obj, "reportedStrengthDisplayFa"),
+            reportedStrengthDisplayFa = if (ownerConfirmedFort) "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" else if (calciKid) calciKidNote else if (exactIranSanostolIron) "آهن: ۱۰ میلی‌گرم در هر ۵ میلی‌لیتر، طبق جدول جعبهٔ ایرانی ۱۵۵ میلی‌لیتری. این مقدار ترکیب شربت است، نه دوز مصرف." else if (strengthHeld) heldStrengthNote else optNullableString(obj, "reportedStrengthDisplayFa"),
             reportedPackFa = optNullableString(obj, "reportedPackFa"),
             reportedPackDisplayFa = optNullableString(obj, "reportedPackDisplayFa"),
             labelScriptPriority = optNullableString(obj, "labelScriptPriority") ?: "needs_script_check",
@@ -293,7 +294,7 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
                 if (calciKid && row.startsWith("ویتامین D")) calciKidNote
                 else if (babyJuice && row.contains("گروه B")) babyJuiceNote else row
             },
-            nutrientFacts = if (ownerConfirmedFort) listOf(AtlasNutrientFact("ویتامین D3", "12000 IU", "1 mL", "verified_reference", "۱۲٬۰۰۰ واحد بین‌المللی", "هر ۱ میلی‌لیتر")) else optNutrientFacts(obj).map { row ->
+            nutrientFacts = if (ownerConfirmedFort) listOf(AtlasNutrientFact("ویتامین D3", "12000 IU", "1 mL", "verified_reference", "۱۲٬۰۰۰ واحد بین‌المللی", "هر ۱ میلی‌لیتر")) else if (exactIranSanostolIron) listOf(AtlasNutrientFact("آهن", "10 mg", "5 mL", "verified_reference", "۱۰ میلی‌گرم (mg)", "هر ۵ میلی‌لیتر (5 mL)")) else optNutrientFacts(obj).map { row ->
                 if (strengthHeld || (calciKid && row.ingredientFa.startsWith("ویتامین D")) || (babyJuice && row.ingredientFa.contains("گروه B"))) row.copy(
                     ingredientFa = if (calciKid) "ویتامین D (نوع نامشخص)" else if (babyJuice) "فهرست کامل ویتامین‌ها" else row.ingredientFa,
                     amountText = if (calciKid) calciKidNote else if (babyJuice) babyJuiceNote else heldStrengthNote, servingUnit = null, amountDisplayFa = null,
@@ -301,24 +302,24 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
                 ) else row
             },
             excipientNoteFa = optNullableString(obj, "excipientNoteFa"),
-            indicationSummaryFa = if (ownerConfirmedFort) "مکمل ویتامین D3 با غلظت درج‌شده روی بسته؛ دستور مصرف فردی از این مقدار به‌دست نمی‌آید." else obj.optString("indicationSummaryFa"),
+            indicationSummaryFa = if (ownerConfirmedFort) "مکمل ویتامین D3 با غلظت درج‌شده روی بسته؛ دستور مصرف فردی از این مقدار به‌دست نمی‌آید." else if (exactIranSanostolIron) "این مدل مکمل مولتی‌ویتامین همراه آهن است و جایگزین درمان کم‌خونی فقر آهن نیست." else obj.optString("indicationSummaryFa"),
             ageGroupFa = obj.optString("ageGroupFa"),
             administrationFa = obj.optString("administrationFa"),
             timingNoteFa = optNullableString(obj, "timingNoteFa"),
             doseReferenceFa = obj.optString("doseReferenceFa"),
             interactionsFa = obj.optString("interactionsFa"),
-            warningsFa = if (ownerConfirmedFort) "این عدد غلظت درج‌شده روی همین بسته است، نه دوز مصرف. به تعداد قطره تبدیل نکنید. احتمال دریافت هم‌زمان ویتامین D از سایر مکمل‌ها بررسی شود؛ مصرف بیش از حد ممکن است هیپرکلسمی و آسیب کلیوی ایجاد کند." else obj.optString("warningsFa"),
+            warningsFa = if (ownerConfirmedFort) "این عدد غلظت درج‌شده روی همین بسته است، نه دوز مصرف. به تعداد قطره تبدیل نکنید. احتمال دریافت هم‌زمان ویتامین D از سایر مکمل‌ها بررسی شود؛ مصرف بیش از حد ممکن است هیپرکلسمی و آسیب کلیوی ایجاد کند." else if (exactIranSanostolIron) "از وزن نمک آهن برای محاسبهٔ دوز استفاده نکنید. پیش از مصرف هم‌زمان با مکمل‌های دیگر، مجموع آهن و ویتامین‌های A و D را با داروساز بررسی کنید. در صورت شک به مصرف اتفاقی بیش از مقدار تجویزشده، فوراً ارزیابی سم‌شناسی لازم است." else obj.optString("warningsFa"),
             redFlagsFa = optNullableString(obj, "redFlagsFa"),
             storageFa = if (storageHeld) storageLabelPending else if (ownerConfirmedFort) "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." else obj.optString("storageFa"),
             afterOpeningNoteFa = if (storageHeld) storageLabelPending else if (ownerConfirmedFort) "مهلت اختصاصی پس از بازکردن تأیید نشده است." else optNullableString(obj, "afterOpeningNoteFa"),
             storageExact = !storageHeld && obj.optBoolean("storageExact", false),
             recallNoticeFa = optNullableString(obj, "recallNoticeFa"),
             g6pdRiskFa = optNullableString(obj, "g6pdRiskFa"),
-            identityConflictFa = if (ownerConfirmedFort) null else optNullableString(obj, "identityConflictFa"),
+            identityConflictFa = if (ownerConfirmedFort) null else if (exactIranSanostolIron) "این مقدار فقط برای بستهٔ ایرانی ۱۵۵ میلی‌لیتری با همین جدول تأیید شده و به طرح‌ها یا حجم‌های دیگر تعمیم ندارد." else optNullableString(obj, "identityConflictFa"),
             missingFields = optStringList(obj, "missingFields"),
             completenessScore = obj.optInt("completenessScore", 0).coerceIn(0, 100),
             completenessTier = obj.optString("completenessTier", "basic_reference"),
-            sources = safeSources,
+            sources = if (exactIranSanostolIron) (listOf("https://mosbatesabz.com/wp-content/uploads/2019/01/Multi-Sanostol-With-Iron-Syrup-150-Ml.jpg") + safeSources).distinct() else safeSources,
         )
     }
     return result
