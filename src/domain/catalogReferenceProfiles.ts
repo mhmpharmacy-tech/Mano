@@ -2,7 +2,7 @@ import rawProfiles from '../data/clinical-rules/catalog-reference-profiles.json'
 
 import reviewedDisplay from '../data/catalog-review/20261225-reviewed-profile-display.json';
 
-type ReviewedDisplay = Partial<Pick<CatalogReferenceProfile,
+type ReviewedDisplay = Partial<Pick<CatalogReferenceProfile, 'indicationSummaryFa' | 'administrationFa' | 'warningsFa' | 'doseReferenceFa' |
   'name' | 'reportedPackFa' | 'reportedPackDisplayFa' | 'excipientNoteFa' |
   'ageGroupFa' | 'storageFa' | 'afterOpeningNoteFa'>> & { source?: string; vitaminD3TypeOnly?: true };
 const reviewedFor = reviewedDisplay as Record<string, ReviewedDisplay | undefined>;
@@ -115,6 +115,8 @@ function parseNutrientFacts(value: unknown): AtlasNutrientFact[] {
   return rows;
 }
 
+const kid3FortConflictFa = 'طبق خوانش داروساز، روی جعبهٔ ۱۵ میلی‌لیتری ۱۲٬۰۰۰ واحد در هر ۱ میلی‌لیتر درج شده؛ جدول آنلاین سازنده برای همین نام ۱٬۲۰۰ واحد در هر ۱ میلی‌لیتر نوشته است. از عدد سایت یا یک تبدیل فرضی برای تعیین مقدار مصرف یا تعداد قطره استفاده نکنید.';
+
 let cachedMap: Map<string, CatalogReferenceProfile> | null = null;
 
 function buildProfileMap(): Map<string, CatalogReferenceProfile> {
@@ -183,26 +185,26 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       brandOriginNoteFa: asNonEmptyString(obj.brandOriginNoteFa),
       compositionItems: ownerConfirmedFort ? ["ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)"] : asStringArray(obj.compositionItems).map(row =>
         calciKid && row.startsWith('ویتامین D') ? calciKidNote : babyJuice && row.includes('گروه B') ? babyJuiceNote : row),
-      nutrientFacts: ownerConfirmedFort ? [{ ingredientFa: 'ویتامین D3', amountText: '12000 IU', servingUnit: '1 mL', amountDisplayFa: '۱۲٬۰۰۰ واحد بین‌المللی', servingUnitDisplayFa: 'هر ۱ میلی‌لیتر', status: 'verified_reference' }] : parseNutrientFacts(obj.nutrientFacts).map(row => strengthHeld || (calciKid && row.ingredientFa.startsWith('ویتامین D')) || (babyJuice && row.ingredientFa.includes('گروه B')) ? {
+      nutrientFacts: ownerConfirmedFort ? [{ ingredientFa: 'ویتامین D3', amountText: '12000 IU', servingUnit: '1 mL', amountDisplayFa: '۱۲٬۰۰۰ واحد بین‌المللی', servingUnitDisplayFa: 'هر ۱ میلی‌لیتر', status: 'needs_label_check' }] : parseNutrientFacts(obj.nutrientFacts).map(row => strengthHeld || (calciKid && row.ingredientFa.startsWith('ویتامین D')) || (babyJuice && row.ingredientFa.includes('گروه B')) ? {
         ...row, ingredientFa: calciKid ? (reviewed?.vitaminD3TypeOnly ? 'ویتامین D3' : 'ویتامین D (نوع نامشخص)') : babyJuice ? 'فهرست کامل ویتامین‌ها' : row.ingredientFa,
         amountText: calciKid ? calciKidNote : babyJuice ? babyJuiceNote : PROFILE_STRENGTH_PENDING_FA, servingUnit: null,
         amountDisplayFa: null, servingUnitDisplayFa: null, status: 'needs_label_check' as const,
       } : row),
       excipientNoteFa: reviewed?.excipientNoteFa ?? asNonEmptyString(obj.excipientNoteFa),
-      indicationSummaryFa: ownerConfirmedFort ? "مکمل ویتامین D3 با غلظت درج‌شده روی بسته؛ دستور مصرف فردی از این مقدار به‌دست نمی‌آید." : (asNonEmptyString(obj.indicationSummaryFa) ?? 'نامشخص'),
+      indicationSummaryFa: reviewed?.indicationSummaryFa ?? (ownerConfirmedFort ? "مکمل ویتامین D3 با غلظت درج‌شده روی بسته؛ دستور مصرف فردی از این مقدار به‌دست نمی‌آید." : (asNonEmptyString(obj.indicationSummaryFa) ?? 'نامشخص')),
       ageGroupFa: reviewed?.ageGroupFa ?? asNonEmptyString(obj.ageGroupFa) ?? 'نامشخص',
-      administrationFa: asNonEmptyString(obj.administrationFa) ?? 'نامشخص',
+      administrationFa: reviewed?.administrationFa ?? asNonEmptyString(obj.administrationFa) ?? 'نامشخص',
       timingNoteFa: asNonEmptyString(obj.timingNoteFa),
-      doseReferenceFa: asNonEmptyString(obj.doseReferenceFa) ?? 'نامشخص',
+      doseReferenceFa: reviewed?.doseReferenceFa ?? asNonEmptyString(obj.doseReferenceFa) ?? 'نامشخص',
       interactionsFa: asNonEmptyString(obj.interactionsFa) ?? 'نامشخص',
-      warningsFa: ownerConfirmedFort ? "این عدد غلظت درج‌شده روی همین بسته است، نه دوز مصرف. به تعداد قطره تبدیل نکنید. احتمال دریافت هم‌زمان ویتامین D از سایر مکمل‌ها بررسی شود؛ مصرف بیش از حد ممکن است هیپرکلسمی و آسیب کلیوی ایجاد کند." : (asNonEmptyString(obj.warningsFa) ?? 'نامشخص'),
+      warningsFa: reviewed?.warningsFa ?? (ownerConfirmedFort ? `${kid3FortConflictFa} این اعداد غلظت‌اند، نه دوز مصرف. دریافت هم‌زمان ویتامین D از سایر مکمل‌ها باید بررسی شود.` : (asNonEmptyString(obj.warningsFa) ?? 'نامشخص')),
       redFlagsFa: asNonEmptyString(obj.redFlagsFa),
       storageFa: reviewed?.storageFa ?? (storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." : (asNonEmptyString(obj.storageFa) ?? 'نامشخص')),
       afterOpeningNoteFa: reviewed?.afterOpeningNoteFa ?? (storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? 'مهلت اختصاصی پس از بازکردن تأیید نشده است.' : asNonEmptyString(obj.afterOpeningNoteFa)),
       storageExact: !storageHeld && obj.storageExact === true,
       recallNoticeFa: asNonEmptyString(obj.recallNoticeFa),
       g6pdRiskFa: asNonEmptyString(obj.g6pdRiskFa),
-      identityConflictFa: ownerConfirmedFort ? null : asNonEmptyString(obj.identityConflictFa),
+      identityConflictFa: ownerConfirmedFort ? kid3FortConflictFa : asNonEmptyString(obj.identityConflictFa),
       missingFields: asStringArray(obj.missingFields),
       completenessScore: score,
       completenessTier: tier,

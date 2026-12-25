@@ -158,3 +158,14 @@ test('omega-3 and Osteo Quinone counseling preserves exact label table bases',()
  assert.match(san.faqs[0].answer,/فهرست کامل ویتامین‌ها.*همان بطری/);
  assert.match(osteo.faqs[0].answer,/هر ۵ میلی‌لیتر.*نه هر قرص یا دستور مصرف/);
 });
+
+test('exact Iranian NAN HA2 and AR counseling separates stages and cites the matching instructions',()=>{
+ const ha=buildAtlasNutritionCounseling('family:nan-ha-2');
+ const ar=buildAtlasNutritionCounseling('family:nan-ar-iran-370');
+ assert.ok(ha); assert.ok(ar);
+ assert.equal(ha.source.url,'https://www.nestle.ir/fa/brands/nan-ha2');
+ assert.equal(ar.source.url,'https://www.nestle.ir/fa/brands/nan-ar');
+ assert.ok(ha.faqs.some(row=>row.answer.includes('۶ ماهگی') && row.answer.includes('همین قوطی')));
+ assert.ok(ar.faqs.some(row=>row.answer.includes('بدو تولد') && row.answer.includes('تحت نظر پزشک')));
+ assert.ok(!ha.faqs.some(row=>row.answer.includes('بدو تولد')));
+});

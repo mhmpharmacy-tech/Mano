@@ -35,7 +35,13 @@ const exactGroups:Record<string,readonly string[]>={
  growing_milk:['base:aptamil-3','base:nan-optipro-3','base:bebelac-3','family:guigoz-3-400','family:biomil-plus-3-400','family:majan-kid-350','family:truvital-3-400','family:bebjunior-400','family:supramil-3-400','family:aptakid-pronutra-3plus-400','family:biomil-plus-junior-400'],
 };
 guides.growing_milk={audience:'این رکورد مربوط به مرحله بالاتر یا شیر کودکان در حال رشد است. سن درج‌شده و نیاز غذایی کودک باید بررسی شود؛ برای تغذیه شیرخوار کم‌سن به عنوان فرمول مرحله اول استفاده نشود.',faq:q('آیا می‌توان به جای شیرخشک مرحله یک استفاده کرد؟','خیر؛ مرحله و نوع محصول باید با سن و نیاز کودک تطابق داشته باشد.'),source:who};
+const exactFormulaSources:Record<string,Source>={
+ 'family:nan-ha-2':{label:'نستله ایران — نان HA2، قوطی ۴۰۰ گرم',url:'https://www.nestle.ir/fa/brands/nan-ha2'},
+ 'family:nan-ar-iran-370':{label:'نستله ایران — نان AR، قوطی ۳۷۰ گرم',url:'https://www.nestle.ir/fa/brands/nan-ar'},
+};
 const exactFaq:Record<string,FAQ>={
+ 'family:nan-ha-2':q('نان اچ‌آ ۲ از چه سنی و چگونه آماده می‌شود؟','طبق راهنمای نستله ایران، این مدل از ۶ ماهگی به بعد و تحت نظر پزشک است. برای هر وعده طبق جدول همین قوطی به مقدار لازم آماده کنید، فوراً بدهید و باقی‌مانده را دور بریزید.'),
+ 'family:nan-ar-iran-370':q('نان AR از چه سنی و چگونه آماده می‌شود؟','طبق راهنمای نستله ایران، این مدل از بدو تولد فقط تحت نظر پزشک قابل استفاده است. هر وعده را طبق جدول همین قوطی آماده و فوراً مصرف کنید؛ باقی‌مانده را دور بریزید.'),
  "base:zisttakhmir-pedilact":q("آیا پدی لاکت با پدی لاکت ۳ پلاس یکسان است؟","خیر؛ شناسه سویه‌ها، مقدار و ترکیبات همراه هر نسخه باید مستقل بررسی شوند."),
  "base:zisttakhmir-kidilact":q("آیا تعداد سویه‌های کیدی لاکت قطعی است؟","منابع درباره تعداد و ترکیب سویه‌ها متعارض‌اند؛ جدول بسته واقعی و CFU هر سویه لازم است."),
  "base:zisttakhmir-kidilact-zinc":q("آیا کیدی لاکت زینک جایگزین مکمل روی است؟","مقدار روی عنصری و ترکیب سویه‌ها تأیید نشده‌اند؛ مجموع دریافت روی باید بررسی شود."),
@@ -204,7 +210,7 @@ export function buildAtlasNutritionCounseling(key:string){
  const ingredients=!conflict && (r.sourceStatus==='manufacturer_reference'||r.sourceStatus==='retail_reference') ? (product.ingredients??[]).filter(v=>typeof v==='string'&&v.trim()) : [];
  const isReuteflor10=key==='family:farabiotic-reuteflor-sachet-10' && !conflict;
  const visibleIdentity=product.reportedIdentity;
- return {key,name:product.name,audience:guide.audience,source:isReuteflor10?reuteflorSource:guide.source,conflict,ingredients,
+ return {key,name:product.name,audience:guide.audience,source:isReuteflor10?reuteflorSource:(!conflict && Object.hasOwn(exactFormulaSources,key)?exactFormulaSources[key]:guide.source),conflict,ingredients,
  evidenceStatus:r.sourceStatus==='manufacturer_reference'?'مرجع اولیه سازنده؛ برچسب تأیید نشده':r.sourceStatus==='retail_reference'?'مرجع اولیه فروشگاهی؛ برچسب تأیید نشده':conflict?'تعارض منابع؛ ترکیبات کمی قابل استناد نیست':'مرجع شناسایی بازار؛ اطلاعات بالینی کافی نیست',
  faqs:[...(specific?[specific]:[]),guide.faq,
  q('ترکیب و غلظت ثبت‌شده همین محصول چیست؟',conflict?'منابع متعارض‌اند؛ تا تطبیق برچسب واقعی عددی برای مصرف ارائه نمی‌شود.':(visibleIdentity?.active||visibleIdentity?.strength)?[visibleIdentity?.active,visibleIdentity?.strength].filter(Boolean).join('؛ ')+' — اطلاعات اولیه، نه تأیید برچسب.':'ترکیب یا غلظت دقیق هنوز احراز نشده است؛ برچسب محصول را به داروساز نشان دهید.'),
