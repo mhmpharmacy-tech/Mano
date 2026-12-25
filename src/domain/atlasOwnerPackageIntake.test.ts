@@ -22,15 +22,27 @@ test('approved identity-only rows are unique, traceable and available in exactly
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length + marketIdentities.items.length);
   const originalKeys = ledger.entries.flatMap(x => x.catalogKey ? [x.catalogKey] : []);
   assert.equal(new Set(originalKeys).size, originalKeys.length);
-  assert.equal(new Set([...originalKeys, ...ownerRows.keys()]).size + 3, intake.items.length);
-  assert.deepEqual(new Set(originalKeys), new Set(intake.items.filter(row => !['pack:iramox-kosar-125','pack:iramox-bd-kosar-200','pack:iramox-bd-kosar-400'].includes(row.key)).map(row => row.key)));
+  const manufacturerTextOnlyKey = 'pack:irox-milk-tooth-gel-vanilla-80g-0508003';
+  const rowsWithoutPhotoReceipt = new Set([
+    'pack:iramox-kosar-125',
+    'pack:iramox-bd-kosar-200',
+    'pack:iramox-bd-kosar-400',
+    manufacturerTextOnlyKey,
+  ]);
+  assert.equal(new Set([...originalKeys, ...ownerRows.keys()]).size + rowsWithoutPhotoReceipt.size, intake.items.length);
+  assert.deepEqual(new Set(originalKeys), new Set(intake.items.filter(row => !rowsWithoutPhotoReceipt.has(row.key)).map(row => row.key)));
   for (const row of intake.items) {
     assert.ok(isAtlasOwnerPackageEntry(row));
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
     assert.equal(findActiveAtlasProduct(row.key)?.reportedIdentity?.strength, null);
     assert.ok(searchPublicAtlasProducts(row.nameEn, row.group).some(p => p.key === row.key), row.key);
     assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key), row.key);
-    if (row.key === 'pack:iramox-kosar-125' || row.key.startsWith('pack:iramox-bd-kosar-')) continue;
+    if (row.key === manufacturerTextOnlyKey) {
+      assert.equal(row.evidenceType, 'manufacturer');
+      assert.equal(new URL(row.sourceUrl).hostname, 'iranavandfar.com');
+      assert.equal(row.photo, null);
+    }
+    if (rowsWithoutPhotoReceipt.has(row.key)) continue;
     const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
     assert.equal(receipt.evidenceUrl, row.sourceUrl);
     const review = ownerRows.get(row.key);
