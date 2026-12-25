@@ -80,5 +80,28 @@
   },
   "family:lactulose-alborz": {
     "afterOpeningNoteFa": "روی بستهٔ بررسی‌شده مهلت عددی پس از بازکردن ذکر نشده است."
+  },
+  "family:irox-kids-dental-banana": {
+    "source": "https://iranavandfar.com/en/product/irox-baby-tooth-gel-banana/",
+    "indicationSummaryFa": "طبق سازنده، ژل مسواک موزی ایروکس ۸۰ گرمی حاوی فلوراید است. ترکیب شیمیایی و غلظت عددی فلوراید برای این بسته تأیید نشده است.",
+    "ageGroupFa": "سن عددی روی بستهٔ بررسی‌شده تأیید نشده است؛ رده‌بندی طعم‌های دیگر قابل انتقال نیست.",
+    "administrationFa": "این صفحه مقدار اختصاصی این ژل را تعیین نمی‌کند؛ راهنمای همان تیوب و نظر دندان‌پزشک را ملاک قرار دهید.",
+    "warningsFa": "مقدار فلوراید را از طعم دیگر یا منبع مشترک چند طعم به این تیوب منتقل نکنید."
+  },
+  "pack:babyland-kids-toothbrush-379": {
+    "source": "https://shekofa.com/productGuide/BABYLAND.pdf#page=29",
+    "ageGroupFa": "طبق راهنمای بیبی‌لند، کد ۳۷۹ برای گروه سنی ۳ تا ۵ سال معرفی شده است.",
+    "indicationSummaryFa": "مسواک کودک با سر کوچک و برس نرم، یک عدد.",
+    "administrationFa": "روش استفاده و مراقبت را از راهنمای همین مدل بررسی کنید.",
+    "warningsFa": "شرایط استریل یا زمان تعویض اختصاصی برای این مدل تأیید نشده است.",
+    "doseReferenceFa": "مسواک است؛ دوز دارویی ندارد."
+  },
+  "pack:rejoy-reborn-toothbrush-202": {
+    "source": "https://www.rejoy.com/FA/Categories/Detail/40",
+    "ageGroupFa": "مدل ری‌بورن +۲؛ رده‌بندی مدل سازنده و کد ۲۰۲ طبق بستهٔ بررسی‌شده.",
+    "indicationSummaryFa": "مسواک کودک با سر کوچک و الیاف بسیار نرم؛ نه خمیردندان یا ژل فلوراید.",
+    "administrationFa": "روش استفاده و مراقبت را از راهنمای همین مدل بررسی کنید.",
+    "warningsFa": "شرایط استریل یا زمان تعویض اختصاصی برای این مدل تأیید نشده است.",
+    "doseReferenceFa": "مسواک است؛ دوز دارویی ندارد."
   }
 }
