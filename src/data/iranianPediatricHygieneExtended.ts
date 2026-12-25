@@ -249,7 +249,7 @@ export const EXTENDED_ORAL_TEETH_VARIANTS: IranianPharmacyProductVariant[] = [
     nameFa: 'مسواک کودک بیبی‌لند ۰ تا ۲ سال (Babyland Kids 0–2 Soft)',
     brandMakerFa: 'بیبی‌لند (Babyland) • ایران (کد ۳۷۸)',
     dosageFormFa: 'مسواک فوق‌نرم اولین دندان‌های شیری',
-    ageRangeFa: '۶ ماه (اولین دندان) تا ۲ سال',
+    ageRangeFa: '۰ تا ۲ سال (ردهٔ مسواک)',
     photoPath: '/assets/images/img_hyg_babyland_toothbrush.jpg',
     servingUnitFa: 'ویژگی‌های طراحی ایمن',
     ingredients: [
@@ -257,7 +257,7 @@ export const EXTENDED_ORAL_TEETH_VARIANTS: IranianPharmacyProductVariant[] = [
       { nameFa: 'دسته کوتاه ارگونومیک با حلقه/گیره ضدلغزش', amountPerDoseFa: 'مناسب دست کودک و والد', roleOrNoteFa: 'پیشگیری از ورود عمیق مسواک به حلق و کمک به عادت‌پذیری کودک' },
     ],
     highlightsFa: ['مخصوص اولین دندان تا ۲ سال', 'برس بسیار نرم با سر کوچک', 'دسته ایمن کوتاه ضدلغزش'],
-    howToUseFa: 'روزی ۲ بار (صبح و شب پیش از خواب) با مقدار خمیردندان فلورایددار به اندازه «یک دانه برنج» به‌آرامی روی تمام سطوح دندان‌های شیری بکشید.',
+    howToUseFa: 'با رویش اولین دندان شیری، نه در یک سن ثابت، مسواک‌زدن را شروع کنید. روزی ۲ بار (صبح و شب پیش از خواب) با مقدار خمیردندان فلورایددار به اندازه «یک دانه برنج» به‌آرامی روی تمام سطوح دندان‌های شیری بکشید.',
     timingFa: 'صبح و شب درست پیش از خواب (پس از مسواک شبانه فقط آب داده شود).',
     storageOrSafetyNoteFa: 'مسواک کودک را هر ۳ ماه یک‌بار، یا زودتر در صورت دفرمه‌شدن برس یا پس از بیماری عفونی دهان/گلو تعویض کنید.',
     searchAliases: 'مسواک بیبی لند ۰ تا ۲ سال Babyland Kids 0-2 Soft کد ۳۷۸ اولین دندان شیرخوار',

@@ -11,6 +11,15 @@ import org.junit.Test
 class PediatricHygieneCatalogDedupTest {
 
   @Test
+  fun babyland378SeparatesPositioningFromFirstToothBrushing() {
+    val variants = PediatricSupplementCatalog.allCompareCategories().flatMap { it.variants }
+    val infant = variants.single { it.id == "hyg_babyland_brush_0_2" }
+    assertEquals("۰ تا ۲ سال (ردهٔ مسواک)", infant.ageRangeFa)
+    assertTrue(infant.howToUseFa.orEmpty().contains("با رویش اولین دندان شیری، نه در یک سن ثابت"))
+    assertEquals("۳ تا ۵ سال", variants.single { it.id == "hyg_babyland_brush_2_5" }.ageRangeFa)
+  }
+
+  @Test
   fun allCatalogVariantsAcrossCompareCategoriesHaveZeroDuplicates() {
     val compareCategories = PediatricSupplementCatalog.allCompareCategories()
     val categoryIds = compareCategories.map { it.id }
