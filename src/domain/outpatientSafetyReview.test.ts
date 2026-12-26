@@ -146,3 +146,35 @@ test('804 | missing or malformed age cannot turn a poisoning concern into routin
     assert.equal(reviewOutpatientExposure(drug, 0, ['ingestion:accidental']).disposition, 'URGENT');
   }
 });
+
+test('804 | P0 exposure boundaries remain review-only', async t => {
+  type Boundary = Pick<Scenario, 'id' | 'ageMonths' | 'facts'> & {
+    drug: string;
+    disposition: 'HOLD' | 'URGENT';
+    requiredCodes: string[];
+    forbiddenCodes: string[];
+  };
+
+  const fixture = read<{ status: string; controls: Boundary[] }>('p0-boundaries');
+  assert.equal(fixture.status, 'REVIEW_ONLY');
+  assert.deepEqual(new Set(fixture.controls.map(row => row.drug)), new Set(safetyIds));
+  assert.equal(new Set(fixture.controls.map(row => row.id)).size, fixture.controls.length);
+
+  for (const row of fixture.controls) {
+    await t.test(row.id, () => {
+      const actual = reviewOutpatientExposure(row.drug, row.ageMonths, row.facts);
+      assert.equal(actual.disposition, row.disposition);
+      assert.equal(actual.clinicalApproved, false);
+      assert.equal(actual.doseCalculationEligible, false);
+      assert.deepEqual(Object.keys(actual).sort(), [
+        'clinicalApproved', 'codes', 'disposition', 'doseCalculationEligible',
+      ]);
+      for (const code of row.requiredCodes) assert.ok(actual.codes.includes(code), code);
+      for (const code of row.forbiddenCodes) assert.ok(!actual.codes.includes(code), code);
+      assert.deepEqual(
+        reviewOutpatientExposure(row.drug, row.ageMonths, [...row.facts, ...row.facts].reverse()),
+        actual,
+      );
+    });
+  }
+});

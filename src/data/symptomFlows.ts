@@ -190,13 +190,14 @@ export const SYMPTOM_FLOWS: SymptomFlow[] = [
       'سرفه‌ای که بیش از ۲ هفته طول بکشد یا با خس‌خس مداوم همراه باشد',
     ],
     avoidActionsFa: [
+      'برای سرفه یا سرماخوردگی آنتی‌بیوتیک را خودسرانه شروع نکنید و از باقی‌ماندهٔ نسخهٔ قبلی یا داروی فرد دیگر استفاده نکنید.',
       'عسل برای کودک زیر ۱۲ ماه',
       'شربت‌های ضدسرفه و سرماخوردگی ترکیبی بدون تجویز پزشک در خردسالان',
       'بخور داغ در نزدیکی کودک',
     ],
     relatedArticleSlug: 'prolonged-cough',
     relatedMedicationSlugs: ['saline-nasal-drops-spray', 'cetirizine-antihistamine-pediatric', 'otc-cough-cold-caution'],
-    sourceIds: ['applied12_cold'],
+    sourceIds: ['applied12_cold', 'cdc_antibiotic_use'],
     reviewStatus: 'NEEDS_CLINICAL_REVIEW',
   },
   {
@@ -408,11 +409,12 @@ export const SYMPTOM_FLOWS: SymptomFlow[] = [
       'اگر سرفه بدتر می‌شود، شیر خوردن را مختل کرده یا دو هفته ادامه یافته، برای معاینه اقدام کنید.',
     ],
     avoidActionsFa: [
+      'برای سرفه یا سرماخوردگی آنتی‌بیوتیک را خودسرانه شروع نکنید و از باقی‌ماندهٔ نسخهٔ قبلی یا داروی فرد دیگر استفاده نکنید.',
       'دادن خلط‌آور یا سرکوب‌کننده سرفه بدون تجویز پزشک در خردسالان',
     ],
     relatedArticleSlug: 'prolonged-cough',
     relatedMedicationSlugs: ['saline-nasal-drops-spray', 'otc-cough-cold-caution'],
-    sourceIds: ['nhsCold', 'applied12_cold'],
+    sourceIds: ['nhsCold', 'applied12_cold', 'cdc_antibiotic_use'],
     reviewStatus: 'NEEDS_CLINICAL_REVIEW',
   },
   {
