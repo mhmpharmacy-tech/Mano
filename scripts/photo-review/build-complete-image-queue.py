@@ -407,7 +407,7 @@ def build(root=ROOT):
         recovered_reviewed=(recovered_pins.get(key)==v["sha256"] and v.get("visualApprovalBasis")=="owner_matrix_recovered_reference" and v["ownerVisualApproved"] is False)
         replacement_pins={"family:alltone-folimax-30":"afb399c407735b6bc5016305953691a0276c7dc4d93bdaacb39c67ef702748fc","family:vitabiotics-feroglobin-plus-liquid-200":"51cfc87aa08415b74c6c82e6faef035b7d75f9ae07e4b8c0cd54ea8c975ea8ba"}
         replacement_reviewed=(general_only and replacement_pins.get(key)==v["sha256"] and v.get("visualApprovalBasis")=="owner_reuse_attested_ai_visual_review" and v["ownerVisualApproved"] is False)
-        sourced_pins={"family:thymex-plus-irandarouk-140":"902a18e46c22e76ab75469521040eec03280f20ffa46eac3f8fcc4267c9cc310","family:asmavit-vitabiotics":"c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4"}
+        sourced_pins={"family:thymex-plus-irandarouk-140":"902a18e46c22e76ab75469521040eec03280f20ffa46eac3f8fcc4267c9cc310"}
         sourced_manifest=read(data/"20261226-issue-698-source-review.json")
         sourced_records={r["key"]:r for r in sourced_manifest["records"]}
         sourced_reviewed=(sourced_pins.get(key)==v["sha256"] and v.get("visualApprovalBasis")=="source_review" and v["ownerVisualApproved"] is False and sourced_records.get(key,{}).get("sourceSha256")==v["sha256"] and sourced_records[key].get("clinicalApprovalGranted") is False and bool(sourced_records[key].get("sourceURL")))

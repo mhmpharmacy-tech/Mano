@@ -123,33 +123,6 @@
       "previousSourceManifest": "published-v16-source.json"
     },
     {
-      "key": "family:asmavit-vitabiotics",
-      "sourceSha256": "c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4",
-      "extension": "jpg",
-      "displaySha256": "5238b14db5ac955d39805420045700e1c81abd3d470dd6923832cbac8d5d2b94",
-      "sourceURL": "https://darunex.com/wp-content/uploads/2025/01/a0a048a588f681ab544554c7d00f558be567cba9_1685458672.jpg",
-      "productPage": "https://www.medicib.com/product/2722/آسماویت",
-      "sourceDescription": "As­ma­vit Dr Meyer 200 mL box and bottle; legacy key name retained, not manufacturer assertion",
-      "originalSize": [
-        800,
-        800
-      ],
-      "foregroundBBox": [
-        97,
-        33,
-        704,
-        787
-      ],
-      "status": "candidate",
-      "rights": "Owner stated usage rights for all items; independent license not verified.",
-      "clinicalApprovalGranted": false,
-      "previousSourceSha256": "f245184fbd9785d35e6b0caae9d8624da07a1043bf9e45f77dc39e8eec97c416",
-      "previousDisplaySha256": "42ac14ceed6d15e7de73471a44f4ae4bed58d014f632e3b281fb305411444219",
-      "previousFlags": [
-        "inspect_low_resolution"
-      ]
-    },
-    {
       "key": "family:dana-omega3-plus-kids-100",
       "sourceSha256": "b083c5e5053b18c6f1711d654caf62687e6639c4ab903ef26143283c4dfea6e4",
       "extension": "webp",

@@ -401,24 +401,6 @@
       "ownerVisualPublicationScope": "standalone_gallery_only"
     },
     {
-      "productKey": "family:asmavit-vitabiotics",
-      "name": "سوسپانسیون آسماویت ۲۰۰ میلی‌لیتر",
-      "category": "cough",
-      "path": "/assets/images/published-products/c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4.jpg",
-      "sha256": "c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4",
-      "visualKind": "family_representative",
-      "sourceProductKey": "family:asmavit-vitabiotics",
-      "sourceName": "As­ma­vit Dr Meyer 200 mL box and bottle; legacy key name retained, not manufacturer assertion",
-      "sourceArchive": "public/assets/images/published-products/c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4.jpg",
-      "clinicalApprovalGranted": false,
-      "labelTextVerified": false,
-      "ownerVisualApproved": false,
-      "visualApprovalBasis": "source_review",
-      "limitation": "تصویر شناسایی نماینده با منبع ثبت‌شده؛ تأیید بالینی مستقل است. سابقه مجوز تصویر قبلی در سند بازبینی حفظ شده است.",
-      "ownerVisualPublicationAuthorizedOn": "2026-12-15",
-      "ownerVisualPublicationScope": "standalone_gallery_only"
-    },
-    {
       "productKey": "family:thymex-plus-irandarouk-140",
       "name": "شربت تیمکس پلاس ایران داروک — ۱۴۰ میلی‌لیتر",
       "category": "cough",
