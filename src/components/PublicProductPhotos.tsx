@@ -6,9 +6,9 @@ import { useContext, useEffect, useId, useState, type ReactNode } from 'react';
 import { atlasDeviceBrowseGuides, atlasDeviceGuideSearch } from '../domain/atlasDeviceGuideSearch.ts';
 import { routeToHash } from '../navigation/routes.ts';
 import { AtlasBrowseSession } from './atlasBrowseSession.ts';
-import { ManoFeatureGlyph } from './ManoFeatureGlyph.tsx';
+import { AtlasCategoryBrowser } from './AtlasCategoryBrowser.tsx';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, atlasSearchableName, atlasVisibleProductName, findActiveAtlasProduct, isExactNanLfSearch, isRetiredAtlasPackageSearch, publicAtlasProducts, searchPublicAtlasProducts } from '../domain/publicAtlasProduct.ts';
-import { ATLAS_CATEGORIES, ATLAS_CATEGORY_SHELVES, countAtlasCategories } from '../domain/atlasBrowseTaxonomy.ts';
+import { ATLAS_CATEGORIES, countAtlasCategories } from '../domain/atlasBrowseTaxonomy.ts';
 import photos from '../data/catalog-review/published-product-photos.json';
 import ownerVisual from '../data/catalog-review/owner-visual-reference-three.json';
 import formulaGallery from '../data/catalog-review/owner-formula-gallery.json';
@@ -63,6 +63,13 @@ function galleryTitle(photo: GalleryPhoto): string {
 
 
 const atlasCategoryCounts = countAtlasCategories(publicAtlasProducts);
+// Use only existing visible package references for category previews.
+const categoryPreviews = new Map<string, string>();
+for (const photo of [...photos.entries, ...displayedRepresentatives]) {
+  if (isOwnerCatalogVisible(photo.productKey) && !categoryPreviews.has(photo.category)) {
+    categoryPreviews.set(photo.category, normalizedPackshotPath(photo.path, photo.sha256));
+  }
+}
 function atlasSearchText(photo: GalleryPhoto, extras: string[] = []): string {
   return [atlasSearchableName(photo.productKey, photo.name), atlasSearchableName(photo.productKey, galleryTitle(photo)), photo.productKey.replace(/[:_0-9-]/g, ' '), ...extras].join(' ');
 }
@@ -90,9 +97,9 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const missingUnits = new Map(activeProducts.filter(p => !coveredUnits.has(unitKey(p))).map(p => [unitKey(p), p]));
   const missingProducts = [...missingUnits.values()];
   const [page, setPage] = useState(saved?.page ?? 0);
-  const [layout, setLayout] = useState<'compact'|'grid'>(saved?.layout ?? (atlasMode ? 'grid' : 'compact'));
+  const [layout, setLayout] = useState<'compact'|'grid'>(saved?.layout ?? 'compact');
   const compact = atlasMode && layout === 'compact';
-  const galleryGrid = compact ? 'grid grid-cols-1 gap-3 lg:grid-cols-2' : 'grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3';
+  const galleryGrid = compact ? 'grid grid-cols-1 gap-2 lg:grid-cols-2' : 'grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3';
   const [catalogPage,setCatalogPage] = useState(saved?.catalogPage ?? 0);
   const [familyLimit,setFamilyLimit] = useState(saved?.familyLimit ?? 12);
   useEffect(() => {
@@ -136,7 +143,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const updateQuery = (value: string) => {
     setQuery(value); setPage(0); setCatalogPage(0); setFamilyLimit(12); setShowMissing(false);
   };
-  const catalogResultPanel = (<details key={isIdentificationSearch ? 'typed-results' : noVisualResults ? 'text-first' : 'visual-first'} open={isIdentificationSearch || noVisualResults || Boolean(category && hasIntakeReference)} className="space-y-2 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3" aria-label="نتایج کاتالوگ" data-testid="atlas-catalog-results">
+  const catalogResultPanel = (<details key={isIdentificationSearch ? 'typed-results' : noVisualResults ? 'text-first' : 'visual-first'} open={isIdentificationSearch || noVisualResults || Boolean(category && (hasIntakeReference || atlasMode))} className="space-y-2 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3" aria-label="نتایج کاتالوگ" data-testid="atlas-catalog-results">
       <summary className="min-h-[44px] cursor-pointer font-bold leading-7 text-[var(--mano-primary)] focus-visible:outline-2 focus-visible:outline-offset-2">{isIdentificationSearch ? 'محصولات پیدا شده' : 'فهرست همه محصولات'} ({catalogMatches.length.toLocaleString('fa-IR')})</summary>
       <p className="text-xs leading-6">نتایج متنی و تصویری از کاتالوگ مرور محصولات؛ موجودی، برچسب و کاربرد بالینی تأیید نشده‌اند.</p>
       <ul className="space-y-2">{catalogMatches.slice(activeCatalogPage*20,(activeCatalogPage+1)*20).map(product=>{
@@ -200,32 +207,14 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       {catalogResultPanel}
     </>}
     {afterSearch}
-    {atlasMode && !fixedCategory && <div className="space-y-2" role="group" aria-label="دسترسی سریع به دسته‌های محصولات" data-testid="atlas-quick-categories">
-      <button type="button" aria-pressed={!filter} onClick={() => selectCategory('')} className="mano-btn-outline inline-flex min-h-[44px] items-center gap-2 aria-pressed:ring-2 aria-pressed:ring-[var(--mano-primary)]">
-        <ManoFeatureGlyph iconKey="GridView" className="h-5 w-5 shrink-0" />
-        همه محصولات <span className="text-xs">({publicAtlasProducts.length.toLocaleString('fa-IR')})</span>
-      </button>
-      {ATLAS_CATEGORY_SHELVES.map(shelf => <details key={shelf.id} open={shelf.categories.includes(filter) || undefined} name={'atlas-categories-'+searchId} className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)]">
-        <summary className="min-h-[44px] cursor-pointer break-words p-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]">
-          {shelf.label}
-          {shelf.categories.includes(filter) && <span className="ms-2 text-xs font-medium text-[var(--mano-primary)]">· {ATLAS_CATEGORIES[filter]}</span>}
-        </summary>
-        <div className="grid grid-cols-2 gap-2 border-t border-[var(--mano-hairline)] p-2 sm:grid-cols-3">
-          {shelf.categories.map(id => <button key={id} type="button" aria-pressed={filter === id} onClick={() => selectCategory(id)}
-            className={'flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-1 break-words rounded-xl border px-2 py-2 text-sm font-bold leading-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ' +
-              (filter === id ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] ring-1 ring-[var(--mano-primary)]' : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]')}>
-            <span className="max-w-full break-words">{ATLAS_CATEGORIES[id]}</span>
-            <span className="text-xs font-medium">{(atlasCategoryCounts.get(id) ?? 0).toLocaleString('fa-IR')} محصول</span>
-          </button>)}
-        </div>
-      </details>)}
-    </div>}
-    {atlasMode && !fixedCategory && <div className="flex flex-wrap items-end gap-2">
-      <label className="min-w-0 flex-1 text-sm">دسته‌بندی<select aria-label="دسته‌بندی" value={filter} onChange={e => selectCategory(e.target.value)} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
-        <option value="">همه محصولات</option>{ATLAS_CATEGORY_SHELVES.map(shelf => <optgroup key={shelf.id} label={shelf.label}>{shelf.categories.map(id => <option key={id} value={id}>{ATLAS_CATEGORIES[id]}</option>)}</optgroup>)}
-      </select></label>
-      <button type="button" disabled={!filter && !subCategory} onClick={() => { selectCategory(''); focusSearch(); }} className="mano-btn-outline min-h-[44px] disabled:opacity-40">پاک‌کردن فیلتر</button>
-    </div>}
+    {atlasMode && !fixedCategory && <>
+      <AtlasCategoryBrowser selected={filter} counts={atlasCategoryCounts} previews={categoryPreviews} onSelect={selectCategory} />
+      {<div className="flex flex-wrap items-center gap-2">
+        <button type="button" disabled={!category && !subCategory} className="mano-btn-outline min-h-[44px] disabled:opacity-40" onClick={() => { selectCategory(''); focusSearch(); }}>پاک‌کردن فیلتر</button>
+        {category && <p className="text-sm font-bold text-[var(--mano-ink)]">دسته انتخاب‌شده · {ATLAS_CATEGORIES[category]}</p>}
+        {category && <a href="#atlas-browse-results" onClick={event => { event.preventDefault(); document.getElementById('atlas-browse-results')?.focus(); document.getElementById('atlas-browse-results')?.scrollIntoView({block:'start'}); }} className="mano-btn-outline inline-flex min-h-[44px] items-center">رفتن به نتایج</a>}
+      </div>}
+    </>}
     {subcategories && <div className="space-y-2" data-testid="atlas-subcategory-filters">
       <label className="block text-sm font-bold">زیرگروه {category === 'medicine' ? 'دارو' : 'مکمل'}
         <select value={subCategory} onChange={e => selectSubcategory(e.target.value)} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
@@ -238,7 +227,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       {missingProducts.length > 0 && <><button type="button" className="mano-btn-outline min-h-[44px]" aria-expanded={showMissing} onClick={() => setShowMissing(v => !v)}>{showMissing ? 'بستن فهرست گروه‌ها' : 'مشاهده گروه‌های بدون نگاشت'}</button>
       {showMissing && <ul className="space-y-2 text-sm">{missingProducts.map(p => <li key={p.key} className="rounded-lg border border-[var(--mano-border)] p-2"><p>{p.name}</p><AtlasDetailLink productKey={p.key}/></li>)}</ul>}</>}
     </div>}
-    {atlasMode && !isIdentificationSearch && catalogResultPanel}
+    {atlasMode && !isIdentificationSearch && <div id="atlas-browse-results" tabIndex={-1} className="scroll-mt-4 focus:outline-none">{catalogResultPanel}</div>}
     {!isIdentificationSearch && <>
     {atlasMode && <div role="group" aria-label="چیدمان نمایش محصولات" className="flex flex-wrap items-center gap-2" data-testid="atlas-layout-controls">
       <button type="button" aria-pressed={layout==='compact'} onClick={()=>setLayout('compact')} className={'mano-btn-outline min-h-[44px] '+(compact?'ring-2 ring-[var(--mano-primary)]':'')}>فهرست فشرده</button>
