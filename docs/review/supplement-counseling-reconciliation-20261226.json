@@ -6729,7 +6729,7 @@
     {
       "key": "pack:simosed-sleep-120",
       "nameFa": "سیموسد سیمرغ دارو عطار",
-      "topicScreening": "sleep",
+      "topicScreening": "identityHold",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6740,18 +6740,12 @@
         "storageFa",
         "afterOpeningNoteFa"
       ],
-      "education": {
-        "indication": "برای مشکلات خواب ابتدا علت و عادات خواب ارزیابی شود. شواهد برای همه فرآورده‌های خواب یکسان نیست.",
-        "doseReference": "بدون ارزیابی بالینی و هویت ترکیب دوز پیشنهاد نشود.",
-        "timing": "وابسته به ماده و تشخیص؛ زمان عمومی ثبت نشود.",
-        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
-        "sources": [
-          "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"
-        ]
-      },
+      "education": null,
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "identity_unresolved",
+      "identityConflict": "منبع فروشگاهی سیموسد را شربت سرفه معرفی می‌کند؛ هویت رکورد sleep با بسته احراز نشده است."
     },
     {
       "key": "pack:nutri-fizz-calcium-forte-500",
