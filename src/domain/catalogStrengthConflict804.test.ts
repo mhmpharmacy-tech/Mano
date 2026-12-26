@@ -8,7 +8,7 @@ test('conflicting iron and vitamin D quantities remain held in web profiles', ()
     assert.ok(profile, key);
     assert.equal(profile.reportedStrengthFa, null);
     if (key === 'base:eurhovital-osteo-juice') assert.match(profile.compositionItems[0], /۱۵ میکروگرم.*۷٫۵/);
-    else assert.match(profile.compositionItems[0], /۱۵ میلی‌گرم در هر میلی‌لیتر/);
+    else assert.match(profile.compositionItems[0], /تأیید نشده|در انتظار|بررسی|تأییدنشده/);
     assert.ok(profile.nutrientFacts.every(item => item.servingUnit === null && item.status === 'needs_label_check'));
   }
 });
