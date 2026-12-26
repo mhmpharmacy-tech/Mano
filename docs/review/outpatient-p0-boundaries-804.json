@@ -1,0 +1,372 @@
+{
+  "status": "REVIEW_ONLY",
+  "scope": "Synthetic bridge behavior. A HOLD result never establishes indication, age eligibility or product identity. The unresolved doxycycline age code is intentionally not asserted in these controls.",
+  "controls": [
+    {
+      "id": "codeine-cough-and-postoperative-215",
+      "drug": "codeine",
+      "ageMonths": 215,
+      "facts": [
+        "route:oral",
+        "product:rx-cough-cold",
+        "pain:post-adenoidectomy"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [
+        "OPIOID_COUGH",
+        "POST_OPERATIVE"
+      ],
+      "forbiddenCodes": []
+    },
+    {
+      "id": "codeine-postoperative-216",
+      "drug": "codeine",
+      "ageMonths": 216,
+      "facts": [
+        "route:oral",
+        "pain:post-adenoidectomy"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [
+        "AGE_UNKNOWN"
+      ],
+      "forbiddenCodes": [
+        "POST_OPERATIVE"
+      ]
+    },
+    {
+      "id": "codeine-acute-unknown-age-and-strength",
+      "drug": "codeine",
+      "ageMonths": null,
+      "facts": [
+        "breathing:acute",
+        "strength:unknown"
+      ],
+      "disposition": "URGENT",
+      "requiredCodes": [
+        "ACUTE_BREATHING",
+        "AGE_UNKNOWN",
+        "UNVERIFIED_PRODUCT"
+      ],
+      "forbiddenCodes": []
+    },
+    {
+      "id": "tramadol-injection-not-oral",
+      "drug": "tramadol",
+      "ageMonths": 143,
+      "facts": [
+        "route:injection",
+        "pain:post-tonsillectomy"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [],
+      "forbiddenCodes": [
+        "OPIOID_AGE",
+        "POST_OPERATIVE"
+      ]
+    },
+    {
+      "id": "tramadol-accidental-unverified-form",
+      "drug": "tramadol",
+      "ageMonths": null,
+      "facts": [
+        "ingestion:accidental",
+        "form:unknown"
+      ],
+      "disposition": "URGENT",
+      "requiredCodes": [
+        "POSSIBLE_POISONING",
+        "AGE_UNKNOWN",
+        "UNVERIFIED_PRODUCT"
+      ],
+      "forbiddenCodes": []
+    },
+    {
+      "id": "tramadol-postoperative-216",
+      "drug": "tramadol",
+      "ageMonths": 216,
+      "facts": [
+        "route:oral",
+        "pain:post-tonsillectomy"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [
+        "AGE_UNKNOWN"
+      ],
+      "forbiddenCodes": [
+        "POST_OPERATIVE"
+      ]
+    },
+    {
+      "id": "promethazine-oral-solution-24-held",
+      "drug": "promethazine",
+      "ageMonths": 24,
+      "facts": [
+        "product:oral-solution"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [],
+      "forbiddenCodes": [
+        "AGE_RESTRICTION"
+      ]
+    },
+    {
+      "id": "promethazine-tablet-distinct-from-oral-solution",
+      "drug": "promethazine",
+      "ageMonths": 23,
+      "facts": [
+        "product:oral-tablet",
+        "co:respiratory-depressant"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [],
+      "forbiddenCodes": [
+        "AGE_RESTRICTION",
+        "RESPIRATORY_RISK"
+      ]
+    },
+    {
+      "id": "promethazine-acute-unknown-form",
+      "drug": "promethazine",
+      "ageMonths": 23,
+      "facts": [
+        "form:unknown",
+        "breathing:acute"
+      ],
+      "disposition": "URGENT",
+      "requiredCodes": [
+        "ACUTE_BREATHING",
+        "UNVERIFIED_PRODUCT"
+      ],
+      "forbiddenCodes": []
+    },
+    {
+      "id": "benzocaine-oral-teething-23",
+      "drug": "benzocaine",
+      "ageMonths": 23,
+      "facts": [
+        "product:oral-topical",
+        "indication:teething"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [
+        "TEETHING"
+      ],
+      "forbiddenCodes": []
+    },
+    {
+      "id": "benzocaine-oral-teething-24",
+      "drug": "benzocaine",
+      "ageMonths": 24,
+      "facts": [
+        "product:oral-topical",
+        "indication:teething"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [
+        "TEETHING"
+      ],
+      "forbiddenCodes": []
+    },
+    {
+      "id": "benzocaine-oral-other-23",
+      "drug": "benzocaine",
+      "ageMonths": 23,
+      "facts": [
+        "product:oral-topical"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [],
+      "forbiddenCodes": [
+        "TEETHING"
+      ]
+    },
+    {
+      "id": "benzocaine-oral-other-24",
+      "drug": "benzocaine",
+      "ageMonths": 24,
+      "facts": [
+        "product:oral-topical"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [],
+      "forbiddenCodes": [
+        "TEETHING"
+      ]
+    },
+    {
+      "id": "benzocaine-cutaneous-not-oral",
+      "drug": "benzocaine",
+      "ageMonths": 23,
+      "facts": [
+        "product:cutaneous",
+        "indication:teething"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [],
+      "forbiddenCodes": [
+        "TEETHING"
+      ]
+    },
+    {
+      "id": "lidocaine-viscous-teething-35",
+      "drug": "lidocaine",
+      "ageMonths": 35,
+      "facts": [
+        "product:oral-viscous",
+        "indication:teething"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [
+        "TEETHING"
+      ],
+      "forbiddenCodes": []
+    },
+    {
+      "id": "lidocaine-viscous-teething-36",
+      "drug": "lidocaine",
+      "ageMonths": 36,
+      "facts": [
+        "product:oral-viscous",
+        "indication:teething"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [
+        "TEETHING"
+      ],
+      "forbiddenCodes": []
+    },
+    {
+      "id": "lidocaine-viscous-other-35",
+      "drug": "lidocaine",
+      "ageMonths": 35,
+      "facts": [
+        "product:oral-viscous"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [],
+      "forbiddenCodes": [
+        "TEETHING"
+      ]
+    },
+    {
+      "id": "lidocaine-viscous-other-36",
+      "drug": "lidocaine",
+      "ageMonths": 36,
+      "facts": [
+        "product:oral-viscous"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [],
+      "forbiddenCodes": [
+        "TEETHING"
+      ]
+    },
+    {
+      "id": "lidocaine-accidental-unverified-route",
+      "drug": "lidocaine",
+      "ageMonths": null,
+      "facts": [
+        "ingestion:accidental",
+        "route:unknown"
+      ],
+      "disposition": "URGENT",
+      "requiredCodes": [
+        "POSSIBLE_POISONING",
+        "UNVERIFIED_PRODUCT",
+        "AGE_UNKNOWN"
+      ],
+      "forbiddenCodes": []
+    },
+    {
+      "id": "lidocaine-route-unknown-held",
+      "drug": "lidocaine",
+      "ageMonths": 35,
+      "facts": [
+        "route:unknown",
+        "indication:teething"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [
+        "UNVERIFIED_PRODUCT"
+      ],
+      "forbiddenCodes": [
+        "TEETHING"
+      ]
+    },
+    {
+      "id": "doxycycline-rmsf-97",
+      "drug": "doxycycline",
+      "ageMonths": 97,
+      "facts": [
+        "product:oral-tablet",
+        "indication:suspected-rmsf"
+      ],
+      "disposition": "URGENT",
+      "requiredCodes": [
+        "RMSF_URGENT"
+      ],
+      "forbiddenCodes": []
+    },
+    {
+      "id": "doxycycline-rmsf-age-unknown",
+      "drug": "doxycycline",
+      "ageMonths": null,
+      "facts": [
+        "product:oral-tablet",
+        "indication:suspected-rmsf"
+      ],
+      "disposition": "URGENT",
+      "requiredCodes": [
+        "RMSF_URGENT",
+        "AGE_UNKNOWN"
+      ],
+      "forbiddenCodes": []
+    },
+    {
+      "id": "doxycycline-rmsf-different-oral-form",
+      "drug": "doxycycline",
+      "ageMonths": 95,
+      "facts": [
+        "product:oral-suspension",
+        "indication:suspected-rmsf"
+      ],
+      "disposition": "URGENT",
+      "requiredCodes": [
+        "RMSF_URGENT"
+      ],
+      "forbiddenCodes": []
+    },
+    {
+      "id": "pseudoephedrine-nasal-not-oral-otc",
+      "drug": "pseudoephedrine",
+      "ageMonths": 23,
+      "facts": [
+        "product:nasal"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [],
+      "forbiddenCodes": [
+        "DECONGESTANT_WARNING",
+        "OTC_LABEL"
+      ]
+    },
+    {
+      "id": "pseudoephedrine-unidentified-product-48",
+      "drug": "pseudoephedrine",
+      "ageMonths": 48,
+      "facts": [
+        "form:unknown",
+        "route:unknown"
+      ],
+      "disposition": "HOLD",
+      "requiredCodes": [
+        "UNVERIFIED_PRODUCT"
+      ],
+      "forbiddenCodes": [
+        "DECONGESTANT_WARNING",
+        "OTC_LABEL"
+      ]
+    }
+  ]
+}
