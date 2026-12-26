@@ -6,7 +6,7 @@
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 17,
+    "withCandidateEvidence": 18,
     "exactPackageVerified": 0,
     "pendingExactPackage": 75,
     "currentExactStorage": 69,
@@ -99,10 +99,12 @@
         ]
       },
       "status": "identity_conflict",
-      "candidateEvidenceFa": "منابع ۳۰ میلی‌لیتری مقدار ویتامین D متفاوت گزارش می‌کنند؛ مهلت و یخچال تا تطبیق فرمول تعمیم داده نشود.",
+      "candidateEvidenceFa": "منابع ۳۰ میلی‌لیتری مقدار ویتامین D متفاوت گزارش می‌کنند؛ مهلت و یخچال تا تطبیق فرمول تعمیم داده نشود. | صفحه رسمی حکیمان طب بسته ۳۰ میلی‌لیتر را معرفی می‌کند؛ پاسخ شرکت به پرسش خروج از یخچال (۲۲ اوت ۲۰۲۶) بدون بیان بازه دمایی یا فرمول دقیق است و جایگزین بروشور نیست. آسام دارو ۶۰۰ واحد D و زیر ۲۵ درجه، هگمتان داروی غرب؛ دارونکس ۴۰۰ واحد D و حکیمان طب کار را گزارش می‌کند و اظهارات مدت مصرف یک بطری به معنی مهلت معتبر پس از بازکردن نیست. عکس‌های بندانگشتی آسام خوانایی کافی ندارند.",
       "candidateSources": [
         "https://www.davacenter.com/product/eurho-vital-ad-drops-30-ml/",
-        "https://asamdaroo.com/product/eurho-vital-a-d-drops-30-ml/"
+        "https://asamdaroo.com/product/eurho-vital-a-d-drops-30-ml/",
+        "https://hakimanteb.com/products/%D9%82%D8%B7%D8%B1%D9%87-a-d-drops-a-d/",
+        "https://darunex.com/product/eurovital-drops/"
       ],
       "releaseApproved": false
     },
@@ -593,9 +595,14 @@
           "https://mosbatesabz.com"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "source_conflict",
+      "candidateEvidenceFa": "فهرست ایرانی بهستان دارو/Hexal/Salutas Pharma GmbH آلمان، شربت ۱ mg/5 mL بطری ۱۰۰ mL؛ تاریخ اعتبار ثبت قدیمی است (۱۳۹۵/۱۰/۲۲). PIL رومانی (نوامبر ۲۰۲۵، بخش ۵ و ۶) همین برند/سازنده/حجم را با کمتر از ۲۵ درجه قبل و بعد از باز کردن در بسته اصلی نشان می‌دهد. SmPC رومانی (ژوئیه ۲۰۱۷، بخش ۶.۳–۶.۵): ۴ هفته پس از بازکردن. بروشور آلمان (ژوئیه ۲۰۱۵، بخش ۵–۶، همین سازنده و حجم‌های ۱۰۰ و ۲۰۰) سقف ۲۵ درجه و ۲۴ ماه بعد از بازکردن گزارش می‌کند. اختلاف جدی بازار/نسخه؛ هیچ مهلت یا شرایطی برای ایران تصویب نشود تا بروشور همان بسته/سری ساخت دریافت شود. بروشور هم‌نام بنگلادش به علت سازنده متفاوت رد شد.",
+      "candidateSources": [
+        "https://pillix.ir/medicine/med-uzeh",
+        "https://www.anm.ro/_/_PRO/PRO_9184_02.08.16.pdf",
+        "https://www.anm.ro/_/_RCP/RCP_9184_02.08.16.pdf",
+        "https://static.shop-apotheke.com/pdf/beipackzettel-ketof-sirup-200-ml-03910263-bz.pdf"
+      ],
       "releaseApproved": false
     },
     {
@@ -1602,11 +1609,12 @@
         ]
       },
       "status": "market_label_conflict",
-      "candidateEvidenceFa": "بروشور اتریش ۲۰ میلی‌لیتر: ۵ تا ۳۰ درجه، حفاظت از نور، استفاده تا انقضای درج‌شده پس از بازشدن؛ مرجع ایرانی زیر ۲۵ درجه ذکر می‌کند. نسخه بازار ایران لازم است.",
+      "candidateEvidenceFa": "بروشور اتریش ۲۰ میلی‌لیتر: ۵ تا ۳۰ درجه، حفاظت از نور، استفاده تا انقضای درج‌شده پس از بازشدن؛ مرجع ایرانی زیر ۲۵ درجه ذکر می‌کند. نسخه بازار ایران لازم است. | تچرا دارو، واردکننده ایرانی: MoNo Chem-Pharm، اتریش، یک اسپری ۲۰ میلی‌لیتر، یوتاکاراژینان؛ بخش نگهداری: کمتر از ۲۵ درجه و دور از نور؛ IRC 262611614364235. مهلت پس از بازشدن در صفحه واردکننده مشخص نیست. بروشور ایرانی لازم است؛ عدم تعمیم بازه/مهلت اتریش.",
       "candidateSources": [
         "https://sigmapharm.at/de/wp-content/uploads/sites/3/2023/06/coldamaris-pro-cdmp-at20-bp-03.pdf",
         "https://mosbatesabz.com/product/sigma-pharm-coldamaris-prophylactic-nasal-spray/",
-        "https://darunet.com/product/colda-maris-prophylactic/"
+        "https://darunet.com/product/colda-maris-prophylactic/",
+        "https://tachra.com/fa/%DA%A9%D9%84%D8%AF%D8%A7%D9%85%D8%A7%D8%B1%DB%8C%D8%B3-%D9%BE%D8%B1%D9%88"
       ],
       "releaseApproved": false
     },
@@ -1627,10 +1635,11 @@
         ]
       },
       "status": "market_label_conflict",
-      "candidateEvidenceFa": "بروشور اتریش ۲۰ میلی‌لیتر: ۵ تا ۳۰ درجه، حفاظت از نور، استفاده تا انقضا پس از بازشدن؛ مرجع ایرانی کمتر از ۲۵ درجه ذکر می‌کند. تطبیق نسخه ایران لازم است.",
+      "candidateEvidenceFa": "بروشور اتریش ۲۰ میلی‌لیتر: ۵ تا ۳۰ درجه، حفاظت از نور، استفاده تا انقضا پس از بازشدن؛ مرجع ایرانی کمتر از ۲۵ درجه ذکر می‌کند. تطبیق نسخه ایران لازم است. | صفحه رسمی تچرا دارو: Coldamaris Flu (Plus)، یوتا و کاپاکاراژینان، MoNo Chem-Pharm اتریش، ۲۰ میلی‌لیتر، IRC 105503881578588؛ کمتر از ۲۵ درجه و محافظت از نور. صفحه واردکننده مهلت پس از بازشدن را مشخص نکرده است. عدم تعمیم متن اتریش.",
       "candidateSources": [
         "https://sigmapharm.at/de/wp-content/uploads/sites/3/2023/06/coldamaris-plus-cdpl-at20-bp-07.pdf",
-        "https://digionlinepharmacy.com/product/coldamaris-plus/"
+        "https://digionlinepharmacy.com/product/coldamaris-plus/",
+        "https://tachra.com/en/coldamaris-flu-plus"
       ],
       "releaseApproved": false
     },
@@ -1717,6 +1726,13 @@
           "url": "https://www.dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec&setid=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec",
           "locator": "Section 2, reconstitution directions",
           "findingFa": "در این فراورده پس از تهیه، ۱۴ روز در دمای اتاق یا یخچال؛ ظرف دربسته. برای بسته ایرانی ۵۰ یا ۱۰۰ میلی‌لیتری قابل تعمیم نیست."
+        },
+        {
+          "market": "Turkey",
+          "product": "FIXEF 100 mg/5 mL DEVA",
+          "url": "https://devaholding.com.tr/uploads/product_files/0IhSnHM6mmey2MAEVCdm.pdf",
+          "locator": "Package leaflet, p. 4",
+          "findingFa": "این فرآورده مشخص، پس از تهیه ۱۴ روز زیر ۲۵ درجه و صراحتاً بدون یخچال؛ در تضاد با اجازه یخچال در بعضی فرآورده‌های دیگر. صرفاً comparator؛ به هیچ‌یک از سه رکورد ایرانی تعمیم داده نشود."
         }
       ],
       "coamoxiclav": [
@@ -2241,5 +2257,73 @@
         }
       ]
     }
+  },
+  "followupEvidenceReview": {
+    "date": "2026-12-26",
+    "scope": "review_only",
+    "policyFa": "حفظ تمام ۷۵ قفل انتشار؛ تأیید بخشی از نگهداری توسط واردکننده با تکمیل بروشور و تأیید نهایی یکسان نیست. منابع هویتی بدون نگهداری در شمارش نامزد نگهداری وارد نشوند.",
+    "strongerStorageEvidenceKeys": [
+      "pack:colda-maris-pro-20",
+      "pack:colda-maris-plus-20",
+      "base:eurhovital-ad-drops",
+      "family:ketof-behestan"
+    ],
+    "identityOnly": [
+      {
+        "key": "pack:flutizox-jaber-mdi-125-120",
+        "url": "https://pillix.ir/medicine/med-a82z",
+        "findingFa": "فلوتیزوکس ۱۲۵ میکروگرم/دوز ۱۲۰ پاف جابر در فهرست ثانویه؛ شرایط نگهداری بازیابی نشد. رکورد ۵۰ میکروگرم جایگزین نیست."
+      },
+      {
+        "key": "pack:salmex-sina-mdi-25-200",
+        "url": "https://www.daroosazi.com/drug-brands/salmex-25mcg-dose-200dose-inhaler/",
+        "findingFa": "سالمکس سینادارو ۲۵ میکروگرم/دوز ۲۰۰ دوز در فهرست ثانویه؛ اطلاعات نگهداری ندارد."
+      },
+      {
+        "key": "pack:prodentine-kids-icecream-70",
+        "url": "https://www.technolife.com/product-167691/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87-%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85",
+        "findingFa": "مدل Brave بستنی ۷۰ گرم، پروانه 38/11106؛ متن نگهداری ندارد. داده خمیر دندان حساس بزرگسال به آن منتقل نشود."
+      },
+      {
+        "key": "family:cetirizine-abidi-60",
+        "url": "https://pillix.ir/medicine/med-hy50",
+        "findingFa": "همان قدرت ۱ mg/mL و ۶۰ mL؛ نه منبع نگهداری."
+      },
+      {
+        "key": "family:stadin-dc-raha-200",
+        "url": "https://pillix.ir/medicine/med-t782",
+        "findingFa": "چهار جزء و حجم ۲۰۰ mL مطابق؛ متن نگهداری یافت نشد."
+      },
+      {
+        "key": "family:cefixigen-behestan",
+        "url": "https://www.daroosazi.com/drug-brands/cefixigen-100mg-5ml-100ml-susp/",
+        "findingFa": "فهرست ثانویه دیگری ژنیان فارمد را کارخانه معرفی می‌کند؛ پیلیکس صاحب پروانه بهستان فارمد را ذکر کرده ولی کارخانه ندارد. مسیر جستجوی جدید فقط؛ سازنده قطعی نشده و نگهداری تعیین نشده."
+      }
+    ],
+    "requestedNextEvidence": [
+      {
+        "keys": [
+          "pack:colda-maris-pro-20",
+          "pack:colda-maris-plus-20"
+        ],
+        "contactUrl": "https://tachra.com/fa/contact",
+        "requestFa": "بروشور بازار ایران به تفکیک دو IRC بالا، دمای نگهداری، مهلت بازشدن، نسخه بروشور."
+      },
+      {
+        "keys": [
+          "family:ketof-behestan"
+        ],
+        "contactUrl": "https://behestandarou.com/contact/",
+        "requestFa": "بروشور بازار ایران و سری ساخت ۱۰۰ mL از Salutas/Hexal، رفع اختلاف ۴ هفته در مقابل ۲۴ ماه."
+      },
+      {
+        "keys": [
+          "base:eurhovital-ad-drops"
+        ],
+        "contactUrl": "https://hakimanteb.com/products/%D9%82%D8%B7%D8%B1%D9%87-a-d-drops-a-d/",
+        "requestFa": "تصویر خوانای جدول ترکیبات و نگهداری ۳۰ mL برای فرمول و سازنده فعلی؛ دما و مهلت بعد از بازکردن."
+      }
+    ],
+    "outreachSent": false
   }
 }
