@@ -3,7 +3,7 @@ import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
 import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
 import { atlasResidualReference, atlasResidualSearchNotice, atlasDisplayableIdentificationReference } from '../domain/atlasResidualReference.ts';
 import { useContext, useEffect, useId, useState, type ReactNode } from 'react';
-import { atlasDeviceGuideSearch } from '../domain/atlasDeviceGuideSearch.ts';
+import { atlasDeviceBrowseGuides, atlasDeviceGuideSearch } from '../domain/atlasDeviceGuideSearch.ts';
 import { routeToHash } from '../navigation/routes.ts';
 import { AtlasBrowseSession } from './atlasBrowseSession.ts';
 import { ManoFeatureGlyph } from './ManoFeatureGlyph.tsx';
@@ -131,6 +131,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const currentPage = Math.min(page, pageCount - 1);
   const visualCount = rows.length + familyRows.length + generalRows.length;
   const noVisualResults = visualCount === 0 && !showAlfaminoRecall && !showTriamcinoloneRelatedForm;
+  const careDeviceGuides = atlasMode ? atlasDeviceBrowseGuides(category, query, visualCount) : [];
   const isIdentificationSearch = atlasMode && query.trim().length > 0;
   const updateQuery = (value: string) => {
     setQuery(value); setPage(0); setCatalogPage(0); setFamilyLimit(12); setShowMissing(false);
@@ -244,7 +245,10 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       <button type="button" aria-pressed={layout==='grid'} onClick={()=>setLayout('grid')} className={'mano-btn-outline min-h-[44px] '+(!compact?'ring-2 ring-[var(--mano-primary)]':'')}>شبکه تصویری</button>
     </div>}
     <p role="status" className="text-xs">{visualCount.toLocaleString('fa-IR')} رکورد تصویری</p>
-    {noVisualResults && !retiredQuery && <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.</p>}
+    {noVisualResults && !retiredQuery && (careDeviceGuides.length ? <section aria-label="راهنمای تجهیزات مراقبتی" className="space-y-2 rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6" data-testid="atlas-care-device-guides">
+      <p>برای این دسته عکس بسته‌بندی نمایش داده نمی‌شود. فهرست متنی بالاست. این راهنماها برای آموزش‌اند، نه شناسایی یا تأیید یک مدل.</p>
+      <div className="flex flex-wrap gap-2">{careDeviceGuides.map(guide => <a key={guide.id} href={routeToHash({ name: 'devices', initialGuideId: guide.id })} className="mano-btn-outline inline-flex min-h-[44px] max-w-full items-center whitespace-normal px-3">{guide.labelFa}</a>)}</div>
+    </section> : <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">{query.trim() ? 'تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.' : 'برای این دسته تصویری نمایش داده نمی‌شود؛ نبود تصویر به معنی نبود محصول نیست.'}</p>)}
     <div className={galleryGrid} data-testid="atlas-public-results" data-layout={compact?"compact":"grid"}>
       {rows.slice(currentPage * 24, (currentPage + 1) * 24).map(p => <PublicPackagePhoto key={p.productKey} photo={p} atlasMode={atlasMode} compact={compact} />)}
     </div>
