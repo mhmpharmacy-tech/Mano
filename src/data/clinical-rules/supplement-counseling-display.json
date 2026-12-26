@@ -2104,6 +2104,26 @@
       "sources": [
         "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
       ]
+    },
+    "pack:biofant-baby-15": {
+      "topic": "probiotic",
+      "indicationFa": "پروبیوتیک و پری‌بیوتیک؛ اثر بالینی به سویه، مقدار و اندیکاسیون وابسته است.",
+      "timingFa": "طبق بروشور همان بسته؛ روی جعبه زیر ۲۵ درجه و پس از بازشدن در یخچال درج شده.",
+      "toothFa": "آهن روی نمای جلو ذکر نشده؛ ترکیب کامل را بررسی کنید.",
+      "doseNoteFa": "سویه، CFU و سن مجاز از بروشور بررسی شود؛ دوز تأیید نشده.",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6398.jpeg"
+      ]
+    },
+    "pack:osteo-healthimin-200": {
+      "topic": "calcium",
+      "indicationFa": "تأمین کلسیم، منیزیم، روی و ویتامین D در صورت نیاز تغذیه‌ای.",
+      "timingFa": "طبق برچسب؛ کلسیم با لووتیروکسین و برخی آنتی‌بیوتیک‌ها فاصله لازم دارد.",
+      "toothFa": "آهن روی نمای جلو ذکر نشده؛ ترکیب کامل را بررسی کنید.",
+      "doseNoteFa": "مقدار عناصر و ویتامین D در هر حجم و سن مجاز از بروشور بررسی شود.",
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/6a37fbdadf66198075adc72b57da65c8635abef3/docs/review/care-packshot-originals/20261220-6437-6446/IMG_6438.jpeg"
+      ]
     }
   }
 }
