@@ -1,0 +1,1 @@
+const fs=require('node:fs');const {score}=require('./core.cjs');const args=process.argv.slice(2);if(args.length===0||args.length>2){console.log(JSON.stringify({status:'incomplete'}));process.exit(0)}try{console.log(JSON.stringify(score(args.map(p=>JSON.parse(fs.readFileSync(p,'utf8')))),null,2))}catch{console.log(JSON.stringify({status:'invalid'}));process.exitCode=1}
