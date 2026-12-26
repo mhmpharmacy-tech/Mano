@@ -209,9 +209,10 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     {afterSearch}
     {atlasMode && !fixedCategory && <>
       <AtlasCategoryBrowser selected={filter} counts={atlasCategoryCounts} previews={categoryPreviews} onSelect={selectCategory} />
-      {category && <div className="flex flex-wrap items-center gap-2">
-        <p className="text-sm font-bold text-[var(--mano-ink)]">دسته انتخاب‌شده · {ATLAS_CATEGORIES[category]}</p>
-        <a href="#atlas-browse-results" onClick={event => { event.preventDefault(); document.getElementById('atlas-browse-results')?.focus(); document.getElementById('atlas-browse-results')?.scrollIntoView({block:'start'}); }} className="mano-btn-outline inline-flex min-h-[44px] items-center">رفتن به نتایج</a>
+      {<div className="flex flex-wrap items-center gap-2">
+        <button type="button" disabled={!category && !subCategory} className="mano-btn-outline min-h-[44px] disabled:opacity-40" onClick={() => { selectCategory(''); focusSearch(); }}>پاک‌کردن فیلتر</button>
+        {category && <p className="text-sm font-bold text-[var(--mano-ink)]">دسته انتخاب‌شده · {ATLAS_CATEGORIES[category]}</p>}
+        {category && <a href="#atlas-browse-results" onClick={event => { event.preventDefault(); document.getElementById('atlas-browse-results')?.focus(); document.getElementById('atlas-browse-results')?.scrollIntoView({block:'start'}); }} className="mano-btn-outline inline-flex min-h-[44px] items-center">رفتن به نتایج</a>}
       </div>}
     </>}
     {subcategories && <div className="space-y-2" data-testid="atlas-subcategory-filters">
