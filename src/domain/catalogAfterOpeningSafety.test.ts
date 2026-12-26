@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines exactly 246 known Batch F after-opening templates', () => {
+test('Atlas quarantines exactly 516 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 246);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 465);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 516);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 195);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -124,4 +124,17 @@ test('reviewed age for OsteoJuice does not activate a dose or clear FerroKids ho
   assert.match(osteo?.doseReferenceFa ?? '', /بدون دوز محاسبه‌پذیر/);
   assert.match(ferro?.administrationFa ?? '', /مقدار آهن یکسان نیست/);
   assert.equal(ferro?.storageExact, false);
+});
+
+test('OsteoJuice syrup does not present a shared dropper note as verified labeling', () => {
+  const key = 'base:eurhovital-osteo-juice';
+  const p = getCatalogReferenceProfile(key);
+  assert.match(p?.afterOpeningNoteFa ?? '', /سر قطره‌چکان/);
+  assert.equal(atlasAfterOpeningDisplayNoteFa(p?.afterOpeningNoteFa ?? null), ATLAS_AFTER_OPENING_UNVERIFIED_FA);
+  const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey: key }));
+  assert.match(html, /۴ سال به بالا/);
+  assert.match(html, /مدت و شرایط نگهداری پس از بازشدن یا آماده‌سازی برای همین بسته تأیید نشده است/);
+  assert.doesNotMatch(html, /سر قطره‌چکان|مستند بروشوری:/);
+  const ferro = getCatalogReferenceProfile('base:eurhovital-ferrokids');
+  assert.match(atlasAfterOpeningDisplayNoteFa(ferro?.afterOpeningNoteFa ?? null) ?? '', /یک ماه پس از بازکردن/);
 });
