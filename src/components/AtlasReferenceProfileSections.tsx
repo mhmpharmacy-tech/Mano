@@ -291,12 +291,12 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
                 ['رده سنی', profile.ageGroupFa],
                 ['نحوه مصرف', profile.administrationFa],
                 ['وضعیت دوز', profile.doseReferenceFa],
-                ['نسبت به غذا', profile.classNameFa.includes('مکمل آهن') || profile.name.includes('قطره آهن') || profile.name.includes('شربت آهن')
-                  ? 'آهن خوراکی معمولاً با معده خالی بهتر جذب می‌شود. در ناراحتی گوارشی یا برای فرمولاسیون‌های ویژه، برچسب همان محصول را بررسی کنید.'
-                  : (timingDisplayNoteFa || 'طبق برچسب همین فرآورده بررسی شود.')],
-                ['تغییر رنگ دندان', profile.classNameFa.includes('مکمل آهن') || profile.name.includes('قطره آهن') || profile.name.includes('شربت آهن')
-                  ? 'آهن مایع ممکن است دندان را موقتاً تیره کند. قطره را با قطره‌چکان به داخل گونه بدهید و پس از مصرف دهان را تمیز کنید.'
-                  : 'برای این فرآورده شواهد اختصاصی تغییر رنگ دندان ثبت نشده است.'],
+                ['نسبت به غذا', profile.supplementCounseling?.timingFa || timingDisplayNoteFa || 'طبق برچسب همین فرآورده بررسی شود.'],
+                ['تغییر رنگ دندان', profile.supplementCounseling?.toothFa || 'برای این فرآورده شواهد اختصاصی تغییر رنگ دندان ثبت نشده است.'],
+                ...(profile.supplementCounseling ? [
+                  ['راهنمای عمومی دسته', profile.supplementCounseling.indicationFa],
+                  ['ملاحظات دوز', profile.supplementCounseling.doseNoteFa],
+                ] : []),
               ].map(([label, value]) => (
                 <tr key={label} className="border-b border-[var(--mano-border)]">
                   <th scope="row" className="w-28 align-top font-semibold">{label}</th>
