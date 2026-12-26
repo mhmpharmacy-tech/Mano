@@ -3134,6 +3134,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/0f423c0905957b1d79a69d0c0234b86c2647e163"
       ],
       "note": "Readback verified 75 preserved historical rows, 75 release holds, 18 evidence candidates, 0 exact Iranian leaflets. Two official Tachra local-importer temperature statements, Ketof market/version hold, EurhoVital identity evidence, six identity-only locators and independent cefixime comparator. Review JSON only; PR current 0f423c0 CI pending (3 in progress); no merge, clinical approval, outreach or deployment."
+    },
+    {
+      "id": "liposofer-1155-merge-3fece04",
+      "type": "merge",
+      "observed_main": "3fece04522572131a8b7d78d1cd661f235ea3b39",
+      "catalog_id": "base:bsk-liposofer",
+      "status": "merged",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1155",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/3fece04522572131a8b7d78d1cd661f235ea3b39"
+      ],
+      "note": "Product-specific manufacturer directions for ordinary 30 mL only. All seven PR workflows passed. Public deployment not yet verified."
     }
   ]
 }
