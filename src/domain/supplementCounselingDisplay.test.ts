@@ -50,3 +50,26 @@ test('remaining products have educational cautions without executable doses', ()
     assert.ok(!('doseMl' in display.entries[key]));
   }
 });
+
+test('family-facing iron counseling has no generic numerical doses; exact BSK directions stay isolated', () => {
+  const ironEntries = Object.entries(display.entries).filter(([, entry]) => entry.topic === 'iron' || entry.topic === 'ironMulti');
+  assert.ok(ironEntries.length >= 25, 'iron counseling entries');
+  for (const [key, entry] of ironEntries) {
+    assert.doesNotMatch(entry.doseNoteFa, /mg\s*\/\s*kg|میلی.گرم\s*(?:\/|به.ازای|در هر)\s*کیلو/iu, key);
+    if (key !== 'base:bsk-liposofer') assert.doesNotMatch(entry.doseNoteFa, /[0-9۰-۹٠-٩]/u, key);
+  }
+  for (const key of ['base:sanostol-plus-iron']) {
+    const note = getCatalogReferenceProfile(key)?.supplementCounseling?.doseNoteFa ?? '';
+    assert.match(note, /آهن المنتال روی همین بسته/);
+    assert.match(note, /داروساز/);
+  }
+});
+
+test('ordinary Liposofer displays only its manufacturer-reported directions', () => {
+  const entry = getCatalogReferenceProfile('base:bsk-liposofer')?.supplementCounseling;
+  assert.ok(entry);
+  assert.match(entry.doseNoteFa, /سازنده.*معمولی.*۷ میلی‌گرم.*روزانه ۱ میلی‌لیتر.*نظر پزشک/);
+  assert.match(entry.doseNoteFa, /پیشنهاد درمان کم‌خونی/);
+  assert.match(entry.doseNoteFa, /به فورت یا مولتی تعمیم داده نشود/);
+  assert.ok(display.entries['base:bsk-liposofer'].sources.includes('https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/'));
+});
