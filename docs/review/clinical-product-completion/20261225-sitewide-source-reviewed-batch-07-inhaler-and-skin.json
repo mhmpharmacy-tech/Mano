@@ -1,0 +1,102 @@
+{
+  "checkedOn": "2026-12-25",
+  "mode": "review_only",
+  "approvedForPublic": false,
+  "doseRulesEnabled": false,
+  "entries": [
+    {
+      "key": "family:catosin-plus-sina-mdi-25-125",
+      "name": "کاتوسین پلاس سینادارو ۲۵/۱۲۵، ۱۲۰ پاف",
+      "fields": {
+        "identity": {
+          "status": "Iranian_secondary_registry_exact_variant",
+          "notes": "25 µg salmeterol (as xinafoate) and 125 µg fluticasone propionate per actuation, 120 metered doses. Iranian registry mirror distinguishes 25/250 and single-agent Catosin."
+        },
+        "afterFirstUse": {
+          "status": "owner_reported_from_leaflet_not_independently_matched",
+          "months": 1,
+          "notes": "Starts at first use as reported, not at pharmacy purchase, and not an expiry rule transferable to other inhalers or strengths."
+        },
+        "clinical": {
+          "status": "licensed_age_and_indication_pending_current_Iranian_leaflet",
+          "notes": "Maintenance is not acute rescue, and this salmeterol combination is not a formoterol reliever. Foreign ADVAIR HFA strength/age and priming are not transferable. Retain clinical source for review of corticosteroid mouth-rinse advice, paradoxical bronchospasm and avoiding duplicate LABAs; no child dosing."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://pillix.ir/medicine/med-buxr",
+          "role": "Iranian_registry_mirror_secondary"
+        },
+        {
+          "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=23",
+          "role": "GINA_clinical_context_no_local_licensed_age"
+        },
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfaca6f9-3277-47b2-319d-1377917cb54c",
+          "role": "foreign_reference_do_not_transfer_age_strength_dose_device_or_priming"
+        }
+      ]
+    },
+    {
+      "key": null,
+      "name": "کاتوسین پلاس سینادارو ۲۵/۲۵۰، ۱۲۰ پاف",
+      "catalogStatus": "Iranian_listed_variant_not_bound_to_active_Atlas_key",
+      "fields": {
+        "identity": {
+          "status": "Iranian_secondary_registry_separate_strength",
+          "notes": "25 µg salmeterol and 250 µg fluticasone propionate per actuation. No transfer of storage, age, images, dose or package after-use expiry from 25/125."
+        },
+        "afterFirstUse": {
+          "status": "current_same_pack_leaflet_needed",
+          "months": null
+        },
+        "clinical": {
+          "status": "clinical_review_pending",
+          "notes": "Same safety distinction from rescue; product-specific local age, device guidance and licensed indications remain unverified and should not be inferred."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://pillix.ir/medicine/med-6stb",
+          "role": "Iranian_registry_mirror_secondary"
+        },
+        {
+          "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=23",
+          "role": "GINA_clinical_context_no_local_licensed_age"
+        },
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfaca6f9-3277-47b2-319d-1377917cb54c",
+          "role": "foreign_reference_do_not_transfer_age_strength_dose_device_or_priming"
+        }
+      ]
+    },
+    {
+      "key": "hyg_irox_pre_nappy_20",
+      "namespace": "web_comparator_not_Atlas",
+      "name": "کرم پیش‌محافظ پای کودک ایروکس ۲۰٪، ۹۰ گرم",
+      "fields": {
+        "identity": {
+          "status": "Iranian_manufacturer_page_confirmed",
+          "sku": "0504011",
+          "notes": "20% zinc oxide and net mass 90 g, not a 90 mL fill or the regular Irox diaper/vaseline row. Manufacturer names allantoin, wheat germ oil and castor oil, not amounts."
+        },
+        "age": {
+          "status": "numeric_age_not_stated_on_exact_product_page"
+        },
+        "afterOpening": {
+          "status": "same_package_panel_needed"
+        },
+        "clinical": {
+          "status": "review_only",
+          "notes": "Keep prevention/barrier purpose separate from treatment of persistent rash; no unsupported 3-year cutoff or bedtime/resistant-rash claim."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://iranavandfar.com/en/product/irox-baby-pre-nappy-cream/",
+          "role": "exact_Iranian_manufacturer"
+        }
+      ]
+    }
+  ]
+}

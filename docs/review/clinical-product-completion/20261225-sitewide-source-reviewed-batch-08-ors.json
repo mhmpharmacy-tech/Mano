@@ -1,0 +1,126 @@
+{
+  "checkedOn": "2026-12-25",
+  "mode": "review_only",
+  "approvedForPublic": false,
+  "doseRulesEnabled": false,
+  "track": "GI/oral_rehydration",
+  "entries": [
+    {
+      "key": "pack:hihealth-orix-ors-orange-12",
+      "name": "اوریکس او آر اس های هلث پرتقالی ۱۲ عدد",
+      "fields": {
+        "identity": {
+          "status": "Iranian_secondary_exact_count_form_flavour",
+          "notes": "Orange effervescent 12-count, Darou Salamat Pharmed. Keep separate from 10-tablet lemon and ORIX Plus Zinc."
+        },
+        "preparation": {
+          "status": "secondary_same_sku_current_carton_pending",
+          "notes": "Two same-count retail references independently surface the 1 tablet/100 mL ratio; this is a preparation ratio candidate, not a child's administered volume. Do not derive pediatric dosing from retail tables or borrow a sachet ratio."
+        },
+        "afterPreparation": {
+          "status": "owner_reported_same_pack_current_leaflet_pending",
+          "notes": "Owner selected 12 hours refrigerated after preparation. Accessible 12-count Positive Green page contains no 12-hour statement. A 10-count outside source prints a different window; cannot transfer it."
+        },
+        "clinical": {
+          "status": "age_dose_and_claims_held",
+          "notes": "Exact current leaflet needed for allowed pediatric population and composition/basis. Avoid promotion of adult sports electrolyte products as pediatric ORS."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://mosbatesabz.com/product/hi-health-orix-ors-12-effervescent-tablets/",
+          "role": "secondary_Iranian_identification_only"
+        },
+        {
+          "url": "https://asamdaroo.com/product/hi-health-orix-ors-12-effervescent-tablets/",
+          "role": "secondary_same_variant_ratio_corroboration_not_clinical_approval"
+        },
+        {
+          "url": "https://asamdaroo.com/product/hi-health-orix-ors-10-effervescent-tablets/",
+          "role": "different_variant_do_not_transfer"
+        }
+      ]
+    },
+    {
+      "key": null,
+      "name": "ساشه او آر اس داروپخش ۲۰٫۵۷ گرم، بسته ۱۵ ساشه",
+      "catalogStatus": "manufacturer_verified_variant_not_bound_to_active_Atlas_key_in_910_row_census",
+      "fields": {
+        "identity": {
+          "status": "exact_Iranian_manufacturer",
+          "notes": "20.57 g/sachet; manufacturer lists 15 sachets/carton. Salt forms and quantities per sachet are not amounts of the corresponding free ions."
+        },
+        "preparation": {
+          "status": "official_leaflet_and_product_page",
+          "notes": "Whole sachet to 1 L drinking water as in exact Darou Pakhsh instructions, apart from all other products; no milk, juice or soda dilution."
+        },
+        "storage": {
+          "status": "official_leaflet_with_official_product_page",
+          "notes": "Dry sachets below 30°C and away from moisture, heat and direct light. Prefer immediately before use. Official product page gives within one hour when freshly prepared or up to 24 hours refrigerated; leaflet sets upper limit 24 hours after mixing. Distinguish dry storage from mixed-solution expiry."
+        },
+        "clinical": {
+          "status": "product_leaflet_review_only",
+          "notes": "Leaflet restricts use under one year to physician determination and supervision. Severe dehydration/altered consciousness/aspiration concern, obstruction/ileus and persistent inability to keep down fluids are not a home-use pathway. No pediatric quantities transcribed or activated."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.dppharma.com/products/detail/o.r.s-%28oral-rehydration-salts%29/",
+          "role": "exact_manufacturer_page"
+        },
+        {
+          "url": "https://www.dppharma.com/content/uploads/files/leaflet%2F%D9%85%DA%A9%D9%85%D9%84%2FORS%20leaflet.pdf",
+          "role": "linked_official_Iranian_leaflet"
+        }
+      ]
+    },
+    {
+      "key": null,
+      "name": "او آر اس روز دارو، بسته ۱۰ ساشه",
+      "catalogStatus": "unbound_Iranian_variant_secondary_only",
+      "fields": {
+        "identity": {
+          "status": "secondary_exact_count_manufacturer_listing",
+          "notes": "10-sachet Rouz Darou listing is distinct from 15-sachet Darou Pakhsh; current Iranian manufacturer leaflet not located."
+        },
+        "preparation": {
+          "status": "secondary_candidate_unapproved",
+          "notes": "Retailer states whole sachet to 1 L, pending current carton. Do not copy household-cup equivalents or any now-published retail infant regimen."
+        },
+        "afterPreparation": {
+          "status": "current_exact_pack_not_verified",
+          "notes": "No cross-brand transfer from Darou Pakhsh or Hi Health."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://asamdaroo.com/product/rouz-darou-ors-powder-10-sachets/",
+          "role": "secondary_variant_listing"
+        },
+        {
+          "url": "https://mosbatesabz.com/product/rouz-darou-ors-powder-sachets/",
+          "role": "secondary_only_not_licensed_age_or_dose"
+        }
+      ]
+    }
+  ],
+  "clinicalContext": {
+    "monographSlug": "ors-oral-rehydration",
+    "notes": "UNICEF enumerates multiple sachet sizes, not a one-size-fits-all ratio. Keep child hydration severity and ability to drink separate from pack preparation; pediatric protocols not copied from consumer or retail texts.",
+    "sources": [
+      {
+        "url": "https://www.unicef.org/supply/market-update-oral-rehydration-salts-ors-and-zinc",
+        "role": "UNICEF_multiple_sachet_volumes"
+      },
+      {
+        "url": "https://www.uptodate.com/contents/acute-diarrhea-in-children",
+        "role": "accessible_patient_education_not_local_product_label"
+      },
+      {
+        "url": "https://www.webmd.com/first-aid/diarrhea-treatment-in-children",
+        "role": "accessible_consumer_education_not_technical_label"
+      }
+    ],
+    "unavailable": "No directly relevant Medscape full reference or exact Daruyab/Darukade match was retrieved for these variants in this search. Do not count as cited approval."
+  }
+}

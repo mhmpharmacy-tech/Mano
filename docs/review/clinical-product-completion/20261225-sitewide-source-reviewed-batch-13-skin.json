@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-25",
+  "batch": 13,
+  "status": "evidence_only_no_approval",
+  "baseline": "9e9cda529f26930ce53cb1e3d4eb96a1766a09cf",
+  "records": [
+    {
+      "id": "hyg_hydroderm_diaper",
+      "namespace": "comparator",
+      "product": "Hydroderm Baby diaper barrier cream, owner read 75 g",
+      "sources": [
+        {
+          "type": "owner prior same-pack reading",
+          "text": "75 g; previously reported zinc oxide 10%. No new exact INCI here."
+        },
+        {
+          "type": "secondary same-product",
+          "url": "https://mosbatesabz.com/product/hydroderm-safe-and-pure-baby-cream/",
+          "text": "Title 75 mL, structured field 75 g, lists lanolin and not Bioecolia."
+        },
+        {
+          "type": "independent retail listing",
+          "url": "https://asamdaroo.com/product/hydroderm-safe-and-pure-baby-cream-75-g/",
+          "text": "Same unit discrepancy and lists lanolin; verify current INCI, do not claim definitive presence from copied listing."
+        },
+        {
+          "type": "clinical context only",
+          "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Diaper-Rash.aspx",
+          "text": "Separates irritant care from possible infection or allergy; a barrier cream is not an antifungal."
+        }
+      ],
+      "finding": "Existing comparator claims lanolin-free, proprietary prebiotic, microbial effect and fixed birth-through-3 age with no exact source. Lanolin-free specifically conflicts with market INCI lists. Remove only unsupported identity/absence/age and associated marketing pending exact current panel; do not substitute definitive lanolin-positive claim or a different product photo. Existing visual is generic."
+    },
+    {
+      "id": "hyg_matilda_atopic_cleansing",
+      "namespace": "comparator",
+      "product": "Matilda Baby Atopic Cleansing Cream 200 mL, rinse-off category",
+      "sources": [
+        {
+          "type": "secondary and prior front-panel reading",
+          "url": "https://digionlinepharmacy.com/product/baby-atopic-cleansing-cream/",
+          "text": "Cleansing cream 200 mL; visible front panel separately matched in prior review, not exact reverse panel."
+        },
+        {
+          "type": "clinical context only",
+          "url": "https://www.nice.org.uk/guidance/cg57/chapter/Recommendations",
+          "text": "Separates leave-on emollients and soap substitutes; class advice not exact manufacturer schedule."
+        }
+      ],
+      "finding": "Current comparator publishes newborn suitability and fixed 2–3/week, with no same-pack confirmation. Keep cleansing separate; no confirmed numeric minimum age, PAO, exact INCI or product-specific schedule."
+    },
+    {
+      "id": null,
+      "namespace": "unbound package evidence",
+      "product": "Matilda Baby Atopic Emollient Cream 200 mL, leave-on",
+      "sources": [
+        {
+          "type": "secondary",
+          "url": "https://ebneyamin.ir/Store/matilda-baby-atopic-emollient-cream-200-ml/",
+          "text": "Separate leave-on 200 mL pack."
+        },
+        {
+          "type": "secondary",
+          "url": "https://www.davacenter.com/product/matilda-baby-atopic-emollient-cream-200ml/",
+          "text": "Distinct listing; newborn, preservative-free and allergy claims not established as exact label facts."
+        },
+        {
+          "type": "clinical safety source",
+          "url": "https://www.gov.uk/government/news/emollient-cream-build-up-in-fabric-can-lead-to-fire-deaths",
+          "text": "General emollient residue warning; not an Iranian product label."
+        }
+      ],
+      "finding": "Do not transfer from the existing owner-reviewed 50 mL, or from same-volume rinse-off product. Exact reverse panel/storage/PAO/age not established."
+    }
+  ],
+  "note": "The existing seven-product pharmacist-approved subset was not reopened. No exact product monograph from UpToDate, WebMD or Medscape retrieved for these Iranian packs; no runtime edit or new dose rule."
+}

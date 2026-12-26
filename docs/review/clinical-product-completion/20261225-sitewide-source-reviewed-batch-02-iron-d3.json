@@ -1,0 +1,96 @@
+{
+  "checkedOn": "2026-12-25",
+  "mode": "review_only",
+  "approvedForPublic": false,
+  "doseRulesEnabled": false,
+  "entries": [
+    {
+      "key": "family:bsk-kid3-fort-15",
+      "name": "کید۳ فورت BSK، ۱۵ میلی‌لیتر",
+      "packageOwnerEvidence": "عدد برحسب میلی‌لیتر روی جعبه طبق گزارش داروساز مالک: ۱۲۰۰۰ IU/mL. کل فرمولاسیون و تاریخ چاپ ارائه نشده است.",
+      "sources": [
+        {
+          "url": "https://bsk.ir/en/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/",
+          "role": "manufacturer_listing",
+          "status": "indexed_conflict_direct_read_unavailable",
+          "finding": "نسخهٔ نمایه‌شدهٔ جدول سازنده ۱۲۰۰ واحد نشان می‌دهد؛ متن کامل مستقیم بازیابی نشد."
+        }
+      ],
+      "decision": "برای همین بستهٔ ۱۵ میلی‌لیتری، غلظتِ درج‌شده روی جعبه به تأیید داروساز مالک ۱۲۰۰۰ واحد در هر میلی‌لیتر است؛ این فیلد از صف ابهام خارج شود. اختلاف نسخهٔ نمایه‌شده صرفاً در تاریخچه بماند. دوز یا تبدیل قطره استنتاج نشود.",
+      "runtimeCheck": "اصلاح پیشنهادی #1085 برای این کلید با تأیید تازهٔ بسته جایگزین شده؛ تغییر نمایشِ پیشنهادی آن برای کید۳ فورت به شکل فعلی ادغام نشود.",
+      "fieldDecisions": {
+        "strength": {
+          "value": 12000,
+          "unit": "IU/mL",
+          "source": "current Iranian carton confirmed by owner pharmacist",
+          "status": "resolved_for_this_package"
+        },
+        "openFields": [
+          "تطبیق شرایط نگهداری با همین نسخهٔ جعبه",
+          "مهلت پس از اولین بازکردن"
+        ],
+        "storage": {
+          "status": "manufacturer_page_only_package_revision_unverified",
+          "text": "زیر ۲۵ درجه، دور از نور و رطوبت؛ از یخ‌زدگی محافظت شود.",
+          "source": "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/"
+        },
+        "clinicalPrecautions": {
+          "status": "review_only",
+          "text": "هیپرکلسمی در مصرف بیش از حد؛ مصرف هم‌زمان تیازیدها نیازمند بررسی به‌علت خطر افزایش کلسیم خون. سایر منابع دریافت ویتامین D نیز بررسی شوند.",
+          "source": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        }
+      }
+    },
+    {
+      "key": "family:fefolipo-chocolate-14",
+      "name": "ففولیپو شکلاتی ۱۴",
+      "packageOwnerEvidence": "۱۴ میلی‌گرم آهن لیپوزومال در هر میلی‌لیتر طبق پنل خوانده‌شده، نه در هر قطره؛ یخچال تا یک ماه بعد از بازشدن گزارش داروساز مالک است، نه متن سازندهٔ این طعم.",
+      "sources": [
+        {
+          "url": "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolipo-14mg-drops/",
+          "role": "Iranian_manufacturer_different_flavor",
+          "status": "variant_not_matched",
+          "finding": "صفحهٔ سازنده بستنی/وانیل را توصیف می‌کند، بنابراین دستور و نگهداری را نمی‌توان به شکلات منتقل کرد."
+        },
+        {
+          "url": "https://mosbatesabz.com/product/intrapharm-fefolipo-14-mg/",
+          "role": "secondary_market",
+          "status": "denominator_conflict_within_page",
+          "finding": "سطر مشخصات می‌گوید هر قطره، اما جدول همان صفحه مقدار را به ازای هر میلی‌لیتر می‌دهد. سطر مشخصات قابل استفاده بالینی نیست."
+        }
+      ],
+      "decision": "۱۴ میلی‌گرم آهن لیپوزومال در هر میلی‌لیتر، نه هر قطره؛ برای همین مدل شکلاتی قطعی و از صف ابهام خارج شد. مدل ۷ مستقل است. فقط فیلدهای واقعاً خالی بررسی شوند.",
+      "fieldDecisions": {
+        "strength": {
+          "value": 14,
+          "unit": "mg/mL",
+          "source": "current Iranian carton confirmed by owner pharmacist",
+          "status": "resolved_for_this_package"
+        },
+        "openFields": [
+          "label-verified storage range and after-opening period"
+        ]
+      }
+    },
+    {
+      "key": "family:dayonix-irofix-forte-drops-30",
+      "name": "ایروفیکس فورت ۳۰ میلی‌لیتر",
+      "packageOwnerEvidence": "۱۵ میلی‌گرم آهن لیپوزومال به ازای هر ۱ میلی‌لیتر روی بستهٔ فورت گزارش شده؛ یخچال تا یک ماه بعد از بازشدن گزارش داروساز مالک است.",
+      "sources": [
+        {
+          "url": "https://dayonixpharma.com/irofix-forte/",
+          "role": "licensor_listing",
+          "status": "redirect_or_index_scope_only",
+          "finding": "نسخهٔ نمایه ۱۵ میلی‌گرم و جدول برحسب mL را ذکر می‌کند؛ نسخهٔ مقصد جاری دقیقاً همان جدول/بسته ایران را اثبات نکرد."
+        },
+        {
+          "url": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-%D9%85%DB%8C/",
+          "role": "secondary_market",
+          "status": "identity_only",
+          "finding": "نوع فورت ۳۰ میلی‌لیتر و سرنگ مدرج؛ مهلت بازشدن مشخص نشد."
+        }
+      ],
+      "decision": "فورت جدا از مدل معمولی؛ شرایط پس از بازشدن و بازهٔ دما تا همان بروشور مشخص نشود؛ عدد برحسب قطره تولید نشود."
+    }
+  ]
+}
