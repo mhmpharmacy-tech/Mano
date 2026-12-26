@@ -21,6 +21,24 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
 class CatalogReferenceProfilesTest {
+    @Test
+    fun supplementGuidanceIsEducationalAndExactKeyOnly() {
+        val raw = readText("src/data/clinical-rules/catalog-reference-profiles.json")
+        val guidance = readText("src/data/clinical-rules/supplement-counseling-display.json")
+        val root = JSONObject(guidance)
+        assertEquals("educational_only", root.getString("scope"))
+        val entries = root.getJSONObject("entries")
+        val profiles = parseCatalogReferenceProfiles(raw, guidance)
+        val key = "base:bsk-liposofer"
+        assertEquals("iron", profiles.getValue(key).supplementCounseling?.topic)
+        for (held in listOf("base:eurhovital-ferrokids", "base:eurhovital-osteo-juice",
+            "family:alltone-folimax-30", "pack:simosed-sleep-120", "pack:biofant-baby-15")) {
+            assertFalse(entries.has(held))
+            assertNull(profiles[held]?.supplementCounseling)
+        }
+        assertNull(parseCatalogReferenceProfiles(raw, "invalid json")[key]?.supplementCounseling)
+    }
+
     private fun readText(path: String): String =
         listOf(File("../$path"), File(path)).first { it.isFile }.readText()
 
