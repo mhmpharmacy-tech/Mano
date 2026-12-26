@@ -260,6 +260,7 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
         val storageHeld = key in setOf("base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200", "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids") ||
             (obj.optBoolean("storageExact", false) && "storageExact" in optStringList(obj, "missingFields"))
         val storageLabelPending = "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است."
+        val osteoAttested = key == "base:eurhovital-osteo-juice"
         val ownerConfirmedFort = key == "family:bsk-kid3-fort-15"
         val heldStrengthNote = "مقدار و مبنای اندازه‌گیری این بسته هنوز تأیید نشده است."
         val safeSources = optStringList(obj, "sources").filter { url ->
@@ -292,11 +293,11 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             manufacturerFa = optNullableString(obj, "manufacturerFa"),
             authorizationHolderFa = optNullableString(obj, "authorizationHolderFa"),
             brandOriginNoteFa = optNullableString(obj, "brandOriginNoteFa"),
-            compositionItems = if (ownerConfirmedFort) listOf("ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)") else optStringList(obj, "compositionItems").map { row ->
+            compositionItems = if (osteoAttested) listOf("ویتامین D — ۱۵ میکروگرم در هر ۷٫۵ میلی‌لیتر، طبق تأیید داروساز برای بسته ایران؛ غلظت، نه دوز مصرف.") else if (ownerConfirmedFort) listOf("ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)") else optStringList(obj, "compositionItems").map { row ->
                 if (calciKid && row.startsWith("ویتامین D")) calciKidNote
                 else if (babyJuice && row.contains("گروه B")) babyJuiceNote else row
             },
-            nutrientFacts = if (ownerConfirmedFort) listOf(AtlasNutrientFact("ویتامین D3", "12000 IU", "1 mL", "verified_reference", "۱۲٬۰۰۰ واحد بین‌المللی", "هر ۱ میلی‌لیتر")) else if (exactIranSanostolIron) listOf(AtlasNutrientFact("آهن", "10 mg", "5 mL", "verified_reference", "۱۰ میلی‌گرم (mg)", "هر ۵ میلی‌لیتر (5 mL)")) else optNutrientFacts(obj).map { row ->
+            nutrientFacts = if (osteoAttested) emptyList() else if (ownerConfirmedFort) listOf(AtlasNutrientFact("ویتامین D3", "12000 IU", "1 mL", "verified_reference", "۱۲٬۰۰۰ واحد بین‌المللی", "هر ۱ میلی‌لیتر")) else if (exactIranSanostolIron) listOf(AtlasNutrientFact("آهن", "10 mg", "5 mL", "verified_reference", "۱۰ میلی‌گرم (mg)", "هر ۵ میلی‌لیتر (5 mL)")) else optNutrientFacts(obj).map { row ->
                 if (strengthHeld || (calciKid && row.ingredientFa.startsWith("ویتامین D")) || (babyJuice && row.ingredientFa.contains("گروه B"))) row.copy(
                     ingredientFa = if (calciKid) "ویتامین D (نوع نامشخص)" else if (babyJuice) "فهرست کامل ویتامین‌ها" else row.ingredientFa,
                     amountText = if (calciKid) calciKidNote else if (babyJuice) babyJuiceNote else heldStrengthNote, servingUnit = null, amountDisplayFa = null,
@@ -312,8 +313,8 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             interactionsFa = obj.optString("interactionsFa"),
             warningsFa = if (ownerConfirmedFort) "این عدد غلظت درج‌شده روی همین بسته است، نه دوز مصرف. به تعداد قطره تبدیل نکنید. احتمال دریافت هم‌زمان ویتامین D از سایر مکمل‌ها بررسی شود؛ مصرف بیش از حد ممکن است هیپرکلسمی و آسیب کلیوی ایجاد کند." else if (exactIranSanostolIron) "از وزن نمک آهن برای محاسبهٔ دوز استفاده نکنید. پیش از مصرف هم‌زمان با مکمل‌های دیگر، مجموع آهن و ویتامین‌های A و D را با داروساز بررسی کنید. در صورت شک به مصرف اتفاقی بیش از مقدار تجویزشده، فوراً ارزیابی سم‌شناسی لازم است." else obj.optString("warningsFa"),
             redFlagsFa = optNullableString(obj, "redFlagsFa"),
-            storageFa = if (storageHeld) storageLabelPending else if (ownerConfirmedFort) "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." else obj.optString("storageFa"),
-            afterOpeningNoteFa = if (storageHeld) storageLabelPending else if (ownerConfirmedFort) "مهلت اختصاصی پس از بازکردن تأیید نشده است." else optNullableString(obj, "afterOpeningNoteFa"),
+            storageFa = if (osteoAttested) "پس از بازکردن در یخچال نگهداری شود؛ طبق تأیید داروساز برای بسته ایران تا یک ماه." else if (storageHeld) storageLabelPending else if (ownerConfirmedFort) "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." else obj.optString("storageFa"),
+            afterOpeningNoteFa = if (osteoAttested) "طبق تأیید داروساز برای بسته ایران، یک ماه پس از بازکردن در یخچال." else if (storageHeld) storageLabelPending else if (ownerConfirmedFort) "مهلت اختصاصی پس از بازکردن تأیید نشده است." else optNullableString(obj, "afterOpeningNoteFa"),
             storageExact = !storageHeld && obj.optBoolean("storageExact", false),
             recallNoticeFa = optNullableString(obj, "recallNoticeFa"),
             g6pdRiskFa = optNullableString(obj, "g6pdRiskFa"),
