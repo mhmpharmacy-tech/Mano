@@ -71,7 +71,7 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
     <AtlasBrowseSession.Provider value={{snapshot, remember}}>
       <PublicProductPhotos atlasMode afterSearch={<LensLabelLookup />} />
     </AtlasBrowseSession.Provider>
-    <div ref={compareRef} className="scroll-mt-4"><AtlasCompare /></div>
+    <div ref={compareRef} className="scroll-mt-4"><AtlasCompare initialCategory={snapshot?.filter} /></div>
     <section className="space-y-2 rounded-2xl border border-[var(--mano-border)] p-4">
       <h2 className="font-bold">برای تطبیق با دستور مصرف نیاز به کمک دارید؟</h2>
       <div className="flex flex-wrap gap-2">
