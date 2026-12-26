@@ -6,6 +6,24 @@ export const CLINICAL_REVIEWER_IDENTITY_FA = 'دکتر محمدحسین محمد
 
 export const ALL_SOURCES: EvidenceSource[] = [
   {
+    id: 'aad_diaper_rash',
+    titleFa: 'راهنمای مراقبت از سوختگی پوشک',
+    organization: 'American Academy of Dermatology',
+    year: 'بدون تاریخ',
+    categoryFa: 'مراقبت پوست کودک',
+    summaryFa: 'تعویض پوشک، تمیزکردن ملایم، محافظ پوست و علائم نیازمند ارزیابی.',
+    url: 'https://www.aad.org/public/everyday-care/itchy-skin/rash/treat-diaper-rash',
+  },
+  {
+    id: 'cdc_ecoli_clinical',
+    titleFa: 'ملاحظات بالینی اسهال ناشی از ای‌کولای',
+    organization: 'CDC',
+    year: '۲۰۲۶',
+    categoryFa: 'اسهال و ایمنی دارو',
+    summaryFa: 'پرهیز از داروهای کندکنندهٔ حرکت روده در اسهال خونی و احتیاط با آنتی‌بیوتیک در شک به STEC.',
+    url: 'https://www.cdc.gov/ecoli/hcp/guidance/index.html',
+  },
+  {
     id: 'aap_fever',
     titleFa: 'When to Call the Pediatrician: Fever',
     organization: 'AAP / HealthyChildren',
