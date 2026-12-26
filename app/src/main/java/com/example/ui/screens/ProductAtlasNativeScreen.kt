@@ -80,7 +80,7 @@ private fun differenceLabel(status: AtlasTextDifference) = when(status) {
     AtlasTextDifference.DIFFERENT_TEXT -> "متفاوت؛ نیازمند بررسی"
     AtlasTextDifference.UNKNOWN -> "اطلاعات کافی نیست"
 }
-private val categoryLabels = linkedMapOf(
+internal val categoryLabels = linkedMapOf(
     "" to "همه محصولات", "medicine" to "داروها", "supplement" to "مکمل‌ها",
     "formula" to "شیر خشک معمولی", "special_formula" to "شیر خشک تخصصی",
     "food" to "غذای کمکی", "cough" to "سرفه", "skin_care" to "پوست",
@@ -328,7 +328,7 @@ fun ProductAtlasNativeScreen(
     var category by remember { mutableStateOf("") }
     var matchChildAge by remember { mutableStateOf(false) }
     var preferPersianLabel by remember { mutableStateOf(true) }
-    var expanded by remember { mutableStateOf(false) }
+    var atlasShelf by remember { mutableIntStateOf(0) }
     var selected by remember { mutableStateOf<List<String>>(emptyList()) }
     var compareOpen by remember { mutableStateOf(false) }
     var detailKey by remember { mutableStateOf<String?>(null) }
@@ -435,21 +435,32 @@ fun ProductAtlasNativeScreen(
                     label = { Text("نام، برند یا غلظت") }, singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag("native_atlas_search")
                 )
+                val shelves = nativeAtlasShelves
+                Column(Modifier.fillMaxWidth().testTag("native_atlas_categories"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("دسته‌بندی فشرده", style = MaterialTheme.typography.titleMedium)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        FilterChip(selected = category.isEmpty(), onClick = { category = "" }, label = { Text("همه محصولات") })
+                        shelves.forEachIndexed { index, shelf ->
+                            FilterChip(selected = atlasShelf == index, onClick = { atlasShelf = index }, label = { Text(shelf.first) })
+                        }
+                    }
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        shelves[atlasShelf].second.forEach { id ->
+                            FilterChip(
+                                selected = category == id,
+                                onClick = { category = if (category == id) "" else id },
+                                leadingIcon = { Text(nativeAtlasCategoryIcons[id].orEmpty()) },
+                                label = { Text(categoryLabels[id] ?: id) },
+                                modifier = Modifier.testTag("native_atlas_category_$id"),
+                            )
+                        }
+                    }
+                    Text("دسته انتخاب‌شده · ${categoryLabels[category] ?: "همه محصولات"}", style = MaterialTheme.typography.bodySmall)
+                }
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Box {
-                        OutlinedButton(
-                            onClick = { expanded = true },
-                            modifier = Modifier.heightIn(min = 48.dp),
-                        ) { Text(categoryLabels[category] ?: category) }
-                        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                            categoryLabels.forEach { (key, label) ->
-                                DropdownMenuItem(text = { Text(label) }, onClick = { category = key; expanded = false })
-                            }
-                        }
-                    }
                     FilterChip(
                         selected = preferPersianLabel,
                         onClick = { preferPersianLabel = !preferPersianLabel },
@@ -716,3 +727,18 @@ internal fun readAtlasVisual(registry: JSONObject, key: String, read: (String) -
         it.productKey == "family:faramox-bd-200" && it.sha256 == "4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9" && it.kind == "package_reference"
     }
 }
+
+internal val nativeAtlasShelves = listOf(
+    "دارو و مکمل" to listOf("medicine", "supplement"),
+    "تغذیه و رشد" to listOf("formula", "special_formula", "food", "special_nutrition", "appetite_growth", "feeding_device"),
+    "پوست و بهداشت" to listOf("skin_care", "baby_cleanser", "diaper_care", "sun_care", "oral_care", "teething"),
+    "تجهیزات مراقبتی" to listOf("care_device"),
+    "سرفه و گوارش" to listOf("cough", "colic_support", "oral_rehydration"),
+)
+internal val nativeAtlasCategoryIcons = mapOf(
+    "medicine" to "💊", "supplement" to "🧴", "formula" to "🍼", "special_formula" to "🍼",
+    "food" to "🥣", "special_nutrition" to "🥣", "appetite_growth" to "📏", "feeding_device" to "🍼",
+    "skin_care" to "🧴", "baby_cleanser" to "🫧", "diaper_care" to "🧴", "sun_care" to "☀️",
+    "oral_care" to "🦷", "teething" to "🦷", "care_device" to "🩺", "cough" to "🥄",
+    "colic_support" to "🥄", "oral_rehydration" to "💧",
+)

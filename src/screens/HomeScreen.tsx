@@ -262,18 +262,6 @@ export const HomeScreen: React.FC = () => {
             </div>
 
             {/* Start by family need, not a medication name */}
-            <div className="flex flex-wrap items-center gap-3 border-t border-[var(--mano-primary-border)]/60 pt-4 dark:border-white/15">
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                data-testid="home-search-btn" data-reference-search
-                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-5 py-2.5 text-xs font-bold text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-glass)] backdrop-blur-md transition-all hover:bg-[var(--mano-surface)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] sm:w-auto"
-              >
-                <Search aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
-                <span>جست‌وجوی سریع در داروها، علائم و راهنماها</span>
-              </button>
-            </div>
-          </div>
             <div className="mano-stagger-grid grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3 pt-1">
               <button
                 type="button"
@@ -395,8 +383,19 @@ export const HomeScreen: React.FC = () => {
                 </button>
 
             </div>
-            {/* Universal Quick Search Pill */}
-
+            {/* Universal Quick Search Pill, after task-first and emergency actions. */}
+            <div className="flex flex-wrap items-center gap-3 border-t border-[var(--mano-primary-border)]/60 pt-4 dark:border-white/15">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                data-testid="home-search-btn" data-reference-search
+                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-5 py-2.5 text-xs font-bold text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-glass)] backdrop-blur-md transition-all hover:bg-[var(--mano-surface)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] sm:w-auto"
+              >
+                <Search aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
+                <span>جست‌وجوی سریع در داروها، علائم و راهنماها</span>
+              </button>
+            </div>
+          </div>
 
           {/* Floating MANO Mascot on Desktop */}
           <div className="relative hidden items-center justify-center md:col-span-5 md:flex">
