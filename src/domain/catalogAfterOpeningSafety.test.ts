@@ -148,14 +148,13 @@ test('all 75 reconciled storage records remain held until exact-package evidence
   assert.equal(getCatalogReferenceProfile('family:chymublock-kimazi-10')?.storageExact, true);
 });
 
-test('OsteoJuice syrup does not present a shared dropper note as verified labeling', () => {
+test('OsteoJuice displays owner-reviewed Iranian storage without generic dropper guidance', () => {
   const key = 'base:eurhovital-osteo-juice';
   const p = getCatalogReferenceProfile(key);
-  assert.match(p?.afterOpeningNoteFa ?? '', /سر قطره‌چکان/);
-  assert.equal(atlasAfterOpeningDisplayNoteFa(p?.afterOpeningNoteFa ?? null), ATLAS_AFTER_OPENING_UNVERIFIED_FA);
+  assert.match(p?.afterOpeningNoteFa ?? '', /یک ماه پس از بازکردن در یخچال/);
   const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey: key }));
   assert.match(html, /۴ سال به بالا/);
-  assert.match(html, /مدت و شرایط نگهداری پس از بازشدن یا آماده‌سازی برای همین بسته تأیید نشده است/);
+  assert.match(html, /یک ماه پس از بازکردن در یخچال/);
   assert.doesNotMatch(html, /سر قطره‌چکان|مستند بروشوری:/);
   const ferro = getCatalogReferenceProfile('base:eurhovital-ferrokids');
   assert.match(atlasAfterOpeningDisplayNoteFa(ferro?.afterOpeningNoteFa ?? null) ?? '', /یک ماه پس از بازکردن/);
