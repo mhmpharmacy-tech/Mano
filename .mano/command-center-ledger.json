@@ -3047,6 +3047,37 @@
       "status": "draft",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/1116",
       "note": "Web and Android spacer mask order and device-specific guidance; regression cases added, results pending; no merge."
+    },
+    {
+      "id": "20261226-pr1130-public-verified",
+      "type": "deployment",
+      "observed_main": "c661a5e2877d7447d3ba76d320ae4b67e53ad3b8",
+      "status": "verified",
+      "evidence": [
+        "https://manokid.com/mano-release.json",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1130"
+      ],
+      "note": "8 successful push workflows, served index hash matched; opened both exact public profiles; no dosing."
+    },
+    {
+      "id": "20261226-pr1131-docs-integrated",
+      "type": "merge",
+      "observed_main": "e34792c90b1d1f9b16d615522748e55de473c2a9",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1131"
+      ],
+      "note": "Seven dated audit documents only, all required checks passed; historical evidence is not current coverage."
+    },
+    {
+      "id": "20261226-pr1133-dropper-template",
+      "type": "blocker",
+      "observed_main": "e34792c90b1d1f9b16d615522748e55de473c2a9",
+      "status": "pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1133"
+      ],
+      "note": "Live syrup exposed generic dropper note. Match 270 raw templates only, preserve reviewed overrides. Await PR checks and live verification."
     }
   ]
 }
