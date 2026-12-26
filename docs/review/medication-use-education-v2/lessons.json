@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "revision": "2026-12-16",
+  "reviewStatus": "PHARMACIST_REVIEW_REQUIRED",
+  "familyPublicationAllowed": false,
+  "clinicalApprovalGranted": false,
+  "lessons": [
+    {
+      "id": "eye-drops",
+      "titleFa": "قطره چشمی",
+      "route": "ophthalmic",
+      "sources": [
+        "https://www.medicinesforchildren.org.uk/advice-guides/giving-medicines/how-to-give-medicines-eye-ointment/",
+        "https://medlineplus.gov/druginfo/meds/a601171.html"
+      ],
+      "steps": [
+        {
+          "titleFa": "تطبیق فرآورده",
+          "textFa": "نام دارو، مسیر چشمی، چشم مورد درمان و دستور داروساز را بررسی کنید؛ دست‌ها را بشویید.",
+          "visual": "label-and-hands"
+        },
+        {
+          "titleFa": "قرار گرفتن کودک",
+          "textFa": "کودک در وضعیت آرام قرار گیرد. در کودک بزرگ‌تر، پلک پایین را به‌آرامی پایین بکشید تا فضای کوچکی ایجاد شود.",
+          "visual": "lower-eyelid-pocket-older-child"
+        },
+        {
+          "titleFa": "چکاندن بدون تماس",
+          "textFa": "مقدار تجویزشده را طبق روش آموزش‌داده‌شده برای سن کودک استفاده کنید؛ نوک ظرف نباید با چشم یا مژه تماس پیدا کند.",
+          "visual": "dropper-no-contact"
+        },
+        {
+          "titleFa": "پایان کار",
+          "textFa": "کودک چشم را به‌آرامی ببندد؛ در ظرف را ببندید و دست‌ها را بشویید. زمان بین داروهای چشمی و مهلت مصرف بعد از باز شدن باید اختصاصی بررسی شود.",
+          "visual": "close-cap"
+        }
+      ],
+      "reviewQuestions": [
+        "تکنیک اختصاصی شیرخوار و کودک کم‌سن جداگانه بررسی شود.",
+        "زمان انسداد مجرای اشکی و فاصله داروها بر اساس دارو و دستور تأیید شود.",
+        "برای تماس نوک ظرف یا نامشخص بودن ورود قطره، تکرار خودکار پیشنهاد نشود."
+      ]
+    },
+    {
+      "id": "ear-drops",
+      "titleFa": "قطره گوشی",
+      "route": "otic",
+      "sources": [
+        "https://www.medicinesforchildren.org.uk/advice-guides/giving-medicines/how-to-give-medicines-ear-drops/",
+        "https://medlineplus.gov/druginfo/meds/a601169.html"
+      ],
+      "steps": [
+        {
+          "titleFa": "تطبیق فرآورده و گوش",
+          "textFa": "نام و مسیر گوشی و گوش مورد درمان را با دستور داروساز تطبیق دهید و دست‌ها را بشویید.",
+          "visual": "label-and-hands"
+        },
+        {
+          "titleFa": "وضعیت کودک",
+          "textFa": "کودک به پهلو قرار گیرد یا سر را به طرف مقابل متمایل کند تا گوش مورد درمان رو به بالا باشد.",
+          "visual": "ear-up"
+        },
+        {
+          "titleFa": "استفاده بدون تماس",
+          "textFa": "قطره‌ها را مطابق دستور تأییدشده وارد گوش کنید؛ نوک ظرف با گوش تماس نداشته باشد و داخل مجرا فرو نرود.",
+          "visual": "dropper-no-contact"
+        },
+        {
+          "titleFa": "پایان کار",
+          "textFa": "مدت حفظ وضعیت و شیوه نگهداری مطابق دستور همان فرآورده باشد؛ ظرف را ببندید و دست‌ها را بشویید.",
+          "visual": "close-cap"
+        }
+      ],
+      "reviewQuestions": [
+        "در صورت سوراخ پرده گوش، لوله تهویه، سابقه جراحی یا ترشح، مناسب بودن فرآورده با داروساز/پزشک بررسی شود.",
+        "کشیدن لاله گوش و مدت وضعیت بر اساس سن و دستور دارو بازبینی شود.",
+        "در صورت نامشخص بودن مقدار واردشده تکرار خودکار ممنوع."
+      ]
+    },
+    {
+      "id": "oral-suspension-preparation",
+      "titleFa": "آماده‌سازی پودر سوسپانسیون خوراکی",
+      "route": "oral",
+      "sources": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=575f97d5-ea44-481f-977d-7a28300b2a5f",
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0d1212c9-604f-4999-8f7d-e7cf300705ef"
+      ],
+      "steps": [
+        {
+          "titleFa": "تشخیص بسته دقیق",
+          "textFa": "برند، سازنده، غلظت، حجم نهایی و آماده یا خشک بودن محصول باید مشخص باشد.",
+          "visual": "exact-package-fields"
+        },
+        {
+          "titleFa": "دستور ساخت اختصاصی",
+          "textFa": "تا وقتی نوع و مقدار مایع و روش افزودن از برچسب همان محصول و داروساز تأیید نشده است، آماده‌سازی انجام نشود. به سوسپانسیون آماده دوباره آب اضافه نکنید.",
+          "visual": "locked-water-amount"
+        },
+        {
+          "titleFa": "ثبت نگهداری",
+          "textFa": "تاریخ آماده‌سازی، شرایط نگهداری قبل و بعد و مهلت دورریزی طبق همان فرآورده ثبت شود.",
+          "visual": "storage-calendar"
+        },
+        {
+          "titleFa": "تحویل و آموزش",
+          "textFa": "روش تکان دادن در صورت نیاز و وسیله اندازه‌گیری مطابق دستور داروساز همان محصول مشخص شود.",
+          "visual": "pharmacist-check"
+        }
+      ],
+      "reviewQuestions": [
+        "برچسب‌های DailyMed فقط شاهد تفاوت فرمولاسیون هستند؛ مرجع محصول ایرانی محسوب نمی‌شوند.",
+        "برای هر SKU ایرانی، منبع برچسب، نوع و حجم مایع، روش افزودن، نگهداری و مهلت دورریزی لازم است.",
+        "حجم نهایی بطری معادل حجم آب نیست."
+      ],
+      "productSpecificFields": {
+        "catalogKey": null,
+        "manufacturer": null,
+        "strength": null,
+        "finalVolumeMl": null,
+        "waterVolumeMl": null,
+        "waterType": null,
+        "mixingInstructions": null,
+        "storageBefore": null,
+        "storageAfter": null,
+        "discardAfter": null,
+        "iranianLabelSource": null,
+        "pharmacistApproval": null
+      }
+    }
+  ]
+}
