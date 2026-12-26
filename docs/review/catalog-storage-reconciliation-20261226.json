@@ -2,15 +2,17 @@
   "schemaVersion": 1,
   "date": "2026-12-26",
   "basisCommit": "12e8d45fb5c29e78b5b47a7cfb696bb06310ee39",
-  "policyFa": "تمام متن‌های پیشین برای ردیابی حفظ شده‌اند؛ شواهد ثانویه و نسخه بازار خارجی فقط نامزد بررسی‌اند. هیچ داده بالینی یا دستور مصرف تأیید نشده است. محدوده این پرونده صرفاً ۷۵ تناقض شناخته‌شده است.",
+  "policyFa": "تمام متن‌های پیشین برای ردیابی حفظ شده‌اند؛ شواهد ثانویه و نسخه بازار خارجی فقط نامزد بررسی‌اند. هیچ داده بالینی یا دستور مصرف تأیید نشده است. محدوده این پرونده صرفاً ۷۵ تناقض شناخته‌شده است. تأیید فیلد storageExact فقط برای شرایط عمومی خوانا روی برچسب است؛ مهلت پس از بازشدن یا تهیه مستقل است و بدون مدرک همان عرضه تأیید نمی‌شود. تمام releaseApproved همچنان false است.",
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 16,
+    "withCandidateEvidence": 18,
     "exactPackageVerified": 0,
     "pendingExactPackage": 75,
-    "currentExactStorage": 69,
-    "currentActiveMissingExactStorageNonConflict": 634
+    "currentExactStorage": 71,
+    "currentActiveMissingExactStorageNonConflict": 632,
+    "exactGeneralStorageVerified": 2,
+    "pendingGeneralStorageVerification": 73
   },
   "records": [
     {
@@ -1261,9 +1263,11 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "retail_candidate",
+      "candidateEvidenceFa": "دارونت غلظت ۵ میلی‌گرم/۵ میلی‌لیتر، حجم ۶۰ میلی‌لیتر و سازنده عبیدی را مشخص کرده؛ کمتر از ۳۰ درجه، محافظت از نور و یخ‌زدگی گزارش شده است. مهلت پس از بازشدن درج نشده؛ تأیید برچسب لازم است.",
+      "candidateSources": [
+        "https://darunet.com/drugs/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%AA%DB%8C%D8%B1%DB%8C%D8%B2%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C/"
+      ],
       "releaseApproved": false
     },
     {
@@ -1327,9 +1331,10 @@
         ]
       },
       "status": "retail_candidate",
-      "candidateEvidenceFa": "زیر ۳۰ درجه، داخل جعبه، محافظت از نور و رطوبت و یخ‌زدگی گزارش شده؛ مهلت پس از بازشدن مشخص نیست.",
+      "candidateEvidenceFa": "داروخانه‌ها کمتر از ۳۰ درجه، در جعبه و حفاظت از رطوبت/نور و یخ‌زدگی گزارش کرده‌اند. در بررسی قبلی دیجـی آنلاین یک ماه پس از بازشدن و بستن درپوش گزارش شد؛ دسترسی مجدد به آن صفحه ممکن نشد. این مهلت تا رؤیت بروشور همین بسته قطعی نیست.",
       "candidateSources": [
-        "https://shafacenter.com/product/syrup-zyngaman/"
+        "https://shafacenter.com/product/syrup-zyngaman/",
+        "https://digionlinepharmacy.com/product/zingaman-apptizer/"
       ],
       "releaseApproved": false
     },
@@ -1349,10 +1354,11 @@
         ]
       },
       "status": "source_conflict",
-      "candidateEvidenceFa": "دو مرجع دمای کمتر از ۲۵ یا ۳۰ درجه را گزارش کرده‌اند؛ یک مرجع چهار هفته پس از بازشدن را ذکر می‌کند. تطبیق برچسب لازم است.",
+      "candidateEvidenceFa": "مثبت سبز برای گرایپ میکسچر مینو ۱۲۰ میلی‌لیتر (کد مجوز 1228006128) زیر ۲۵ درجه، دور از نور مستقیم، عدم یخ‌زدگی، حداکثر چهار هفته بعد از بازکردن و بستن در بطری و نگهداری در جعبه را گزارش کرده است. دارومیکا نیز چهار هفته گزارش کرده؛ منبع دیگر کمتر از ۳۰ درجه ذکر کرده. تعارض حد دما باز است؛ شاهد ثانویه، نه تأیید بروشور.",
       "candidateSources": [
         "https://sabads.com/product/minoo-pharmaceutical-company-gripe-mixture-syrup/",
-        "https://darumika.com/product/گرایپ-میکسچر-gripe-mixture/"
+        "https://darumika.com/product/گرایپ-میکسچر-gripe-mixture/",
+        "https://mosbatesabz.com/product/minoo-pharmaceutical-company-gripe-mixture-syrup-120-ml/"
       ],
       "releaseApproved": false
     },
@@ -1595,14 +1601,25 @@
           "https://www.darukade.com"
         ]
       },
-      "status": "market_label_conflict",
-      "candidateEvidenceFa": "بروشور اتریش ۲۰ میلی‌لیتر: ۵ تا ۳۰ درجه، حفاظت از نور، استفاده تا انقضای درج‌شده پس از بازشدن؛ مرجع ایرانی زیر ۲۵ درجه ذکر می‌کند. نسخه بازار ایران لازم است.",
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "پنل جانبی بسته دارای برچسب اصالت ایران (GTIN نمایان 09003751906349) محدوده ۵–۳۰ درجه و حفاظت از نور را نشان می‌دهد؛ بروشور رسمی اتریشی CDMP-AT20-BP-03، ژوئن ۲۰۲۳، ص ۱، همین محدوده و حجم ۲۰ میلی‌لیتر را تأیید می‌کند. گزارش داروخانه ایرانی کمتر از ۲۵ درجه با برچسب تصویری ناسازگار است. تطبیق نسخه بروشور داخل جعبه برای مهلت بعد از بازکردن باقی است.",
       "candidateSources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/colda-maris-pro-20.original",
         "https://sigmapharm.at/de/wp-content/uploads/sites/3/2023/06/coldamaris-pro-cdmp-at20-bp-03.pdf",
         "https://mosbatesabz.com/product/sigma-pharm-coldamaris-prophylactic-nasal-spray/",
         "https://darunet.com/product/colda-maris-prophylactic/"
       ],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "verifiedGeneralStorage": {
+        "textFa": "طبق نمادهای روی بسته کلداماریس پرو دارای برچسب اصالت ایران و بروشور سازنده، در دمای ۵ تا ۳۰ درجه سانتی‌گراد و محافظت‌شده از نور نگهداری شود؛ دور از دسترس کودکان.",
+        "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/colda-maris-pro-20.original",
+        "scope": "visible_pack_label",
+        "checkedDate": "2026-12-26"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "بروشور اتریشی همین مدل ۲۰ میلی‌لیتری استفاده پس از بازشدن تا تاریخ انقضای درج‌شده را گزارش می‌کند؛ مهلت اختصاصی نسخه وارداتی ایران هنوز از بروشور همین بسته تأیید نشده است."
+      }
     },
     {
       "key": "pack:colda-maris-plus-20",
@@ -1665,10 +1682,22 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
-      "releaseApproved": false
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "تصویر اصلی جعبه ایرانی، پنل فارسی؛ حد دما و هشدارهای قوطی خوانا. مهلت پس از شروع مصرف در تصویر خوانا نیست.",
+      "candidateSources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp"
+      ],
+      "releaseApproved": false,
+      "verifiedGeneralStorage": {
+        "textFa": "طبق نوشته روی جعبه سالمکس ۲۵ میکروگرم/پاف سینادارو (۲۰۰ پاف)، در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور مستقیم خورشید و گرما و محافظت‌شده از یخ‌زدگی نگهداری شود. قوطی تحت فشار است؛ حتی پس از خالی‌شدن ضربه، سوراخ یا گرم نشود. دور از دسترس کودکان.",
+        "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp",
+        "scope": "visible_pack_label",
+        "checkedDate": "2026-12-26"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "مهلت اختصاصی پس از شروع مصرف از تصویر موجود تأیید نشده است؛ بروشور همین بسته بررسی شود."
+      }
     }
   ],
   "p0ReconstitutionEvidenceReview": {
