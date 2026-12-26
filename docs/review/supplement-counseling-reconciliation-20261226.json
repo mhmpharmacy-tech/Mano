@@ -191,7 +191,7 @@
     {
       "key": "base:eurhovital-baby-juice",
       "nameFa": "قطره مولتی ویتامین بیبی جویس یوروویتال",
-      "topicScreening": "other",
+      "topicScreening": "multi",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -214,11 +214,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران دریافت ناکافی مواد مشخص پس از بررسی رژیم و ترکیب محصول؛ افزایش قد یا اشتها تضمین نمی‌شود.",
+        "doseReference": "دوز از جدول سن همان برچسب؛ مجموع آهن، A، D و روی سایر محصولات بررسی شود.",
+        "timing": "طبق برچسب و ترکیبات؛ محصولات دارای آهن نیازمند بررسی جدا هستند.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -227,7 +229,7 @@
     {
       "key": "base:alhavi-vitokid",
       "nameFa": "قطره مولتی ویتامین ویتوکید الحاوی",
-      "topicScreening": "other",
+      "topicScreening": "multi",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -247,11 +249,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران دریافت ناکافی مواد مشخص پس از بررسی رژیم و ترکیب محصول؛ افزایش قد یا اشتها تضمین نمی‌شود.",
+        "doseReference": "دوز از جدول سن همان برچسب؛ مجموع آهن، A، D و روی سایر محصولات بررسی شود.",
+        "timing": "طبق برچسب و ترکیبات؛ محصولات دارای آهن نیازمند بررسی جدا هستند.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -296,7 +300,7 @@
     {
       "key": "base:meyer-mim-syrup",
       "nameFa": "شربت مولتی ویتامین میم اورنج میر",
-      "topicScreening": "other",
+      "topicScreening": "multi",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -317,11 +321,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران دریافت ناکافی مواد مشخص پس از بررسی رژیم و ترکیب محصول؛ افزایش قد یا اشتها تضمین نمی‌شود.",
+        "doseReference": "دوز از جدول سن همان برچسب؛ مجموع آهن، A، D و روی سایر محصولات بررسی شود.",
+        "timing": "طبق برچسب و ترکیبات؛ محصولات دارای آهن نیازمند بررسی جدا هستند.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -936,7 +942,7 @@
     {
       "key": "base:alhavi-adokid",
       "nameFa": "قطره ویتامین آ د آدوکید الحاوی",
-      "topicScreening": "other",
+      "topicScreening": "ad",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -957,11 +963,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین A و D در صورت نیاز و طبق برنامه مراقبت؛ مجموع دریافت از منابع دیگر کنترل شود.",
+        "doseReference": "مقدار A و D در هر واحد و سن مجاز از برچسب همان بسته بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ برچسب فرآورده ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -970,7 +978,7 @@
     {
       "key": "base:eurhovital-ad-drops",
       "nameFa": "قطره خوراکی ویتامین آ د یوروویتال (۳۰ میلی‌لیتر)",
-      "topicScreening": "other",
+      "topicScreening": "ad",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -990,11 +998,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین A و D در صورت نیاز و طبق برنامه مراقبت؛ مجموع دریافت از منابع دیگر کنترل شود.",
+        "doseReference": "مقدار A و D در هر واحد و سن مجاز از برچسب همان بسته بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ برچسب فرآورده ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1003,7 +1013,7 @@
     {
       "key": "base:vivakids-ad-drops",
       "nameFa": "قطره ویتامین آ د ویوا کیدز (۳۰ میلی‌لیتر)",
-      "topicScreening": "multi",
+      "topicScreening": "ad",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1023,11 +1033,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین A و D در صورت نیاز و طبق برنامه مراقبت؛ مجموع دریافت از منابع دیگر کنترل شود.",
+        "doseReference": "مقدار A و D در هر واحد و سن مجاز از برچسب همان بسته بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ برچسب فرآورده ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1036,7 +1048,7 @@
     {
       "key": "base:pediabest-ad-drops",
       "nameFa": "قطره ویتامین آ د پدیابست",
-      "topicScreening": "other",
+      "topicScreening": "ad",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1056,11 +1068,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین A و D در صورت نیاز و طبق برنامه مراقبت؛ مجموع دریافت از منابع دیگر کنترل شود.",
+        "doseReference": "مقدار A و D در هر واحد و سن مجاز از برچسب همان بسته بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ برچسب فرآورده ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1069,7 +1083,7 @@
     {
       "key": "base:hihealth-camvit-ad",
       "nameFa": "قطره ویتامین آ د کامویت های هلث",
-      "topicScreening": "other",
+      "topicScreening": "ad",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1088,11 +1102,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین A و D در صورت نیاز و طبق برنامه مراقبت؛ مجموع دریافت از منابع دیگر کنترل شود.",
+        "doseReference": "مقدار A و D در هر واحد و سن مجاز از برچسب همان بسته بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ برچسب فرآورده ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1101,7 +1117,7 @@
     {
       "key": "base:hegmatan-ad-drops",
       "nameFa": "قطره ویتامین آ د هگمتان داروی غرب (۳۰ میلی‌لیتر)",
-      "topicScreening": "other",
+      "topicScreening": "ad",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1120,11 +1136,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین A و D در صورت نیاز و طبق برنامه مراقبت؛ مجموع دریافت از منابع دیگر کنترل شود.",
+        "doseReference": "مقدار A و D در هر واحد و سن مجاز از برچسب همان بسته بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ برچسب فرآورده ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1133,7 +1151,7 @@
     {
       "key": "base:kharazmi-adsol",
       "nameFa": "قطره ویتامین آ د آدسول خوارزمی (۳۰ میلی‌لیتر)",
-      "topicScreening": "other",
+      "topicScreening": "ad",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1153,11 +1171,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین A و D در صورت نیاز و طبق برنامه مراقبت؛ مجموع دریافت از منابع دیگر کنترل شود.",
+        "doseReference": "مقدار A و D در هر واحد و سن مجاز از برچسب همان بسته بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ برچسب فرآورده ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1166,7 +1186,7 @@
     {
       "key": "base:dayonix-kidssi-ad",
       "nameFa": "قطره ویتامین آ د کیدزی دایونیکس فارما",
-      "topicScreening": "other",
+      "topicScreening": "ad",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1185,11 +1205,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین A و D در صورت نیاز و طبق برنامه مراقبت؛ مجموع دریافت از منابع دیگر کنترل شود.",
+        "doseReference": "مقدار A و D در هر واحد و سن مجاز از برچسب همان بسته بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ برچسب فرآورده ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1198,7 +1220,7 @@
     {
       "key": "base:zisttakhmir-pedilact",
       "nameFa": "قطره پروبیوتیک پدی لاکت زیست تخمیر (۱۵ میلی‌لیتر)",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1217,11 +1239,13 @@
         "administrationFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1230,7 +1254,7 @@
     {
       "key": "base:zisttakhmir-kidilact",
       "nameFa": "ساشه پروبیوتیک کیدی لاکت زیست تخمیر (۱۵ عددی)",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1249,11 +1273,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1297,7 +1323,7 @@
     {
       "key": "base:zisttakhmir-kidiguard",
       "nameFa": "ساشه پروبیوتیک کیدی گارد زیست تخمیر",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1317,11 +1343,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1330,7 +1358,7 @@
     {
       "key": "base:biogaia-drops",
       "nameFa": "قطره پروبیوتیک بیوگایا پروتکتیس بیبی (۵ میلی‌لیتر)",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1352,11 +1380,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1365,7 +1395,7 @@
     {
       "key": "base:takgene-biolact",
       "nameFa": "قطره پروبیوتیک بایو لاکت تک ژن فارما (۱۵ میلی‌لیتر)",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1383,11 +1413,13 @@
         "administrationFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1396,7 +1428,7 @@
     {
       "key": "base:takgene-biokid",
       "nameFa": "پودر پروبیوتیک بایوکید تک ژن فارما",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1415,11 +1447,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1428,7 +1462,7 @@
     {
       "key": "base:gmp-prokid-drops",
       "nameFa": "قطره پروبیوتیک پروکید پویا گسترش میلاد فارمد (۱۵ میلی‌لیتر)",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1446,11 +1480,13 @@
         "administrationFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1459,7 +1495,7 @@
     {
       "key": "base:gmp-prokid-sachet",
       "nameFa": "ساشه پروبیوتیک پروکید گسترش میلاد فارمد",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1478,11 +1514,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1491,7 +1529,7 @@
     {
       "key": "base:gmp-protect-pouya",
       "nameFa": "قطره پروبیوتیک پروتکت پویا گسترش میلاد فارمد",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1510,11 +1548,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1523,7 +1563,7 @@
     {
       "key": "base:parsilact-kidiflora",
       "nameFa": "ساشه پروبیوتیک کیدی فلورا پارسی لاکت",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1543,11 +1583,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1556,7 +1598,7 @@
     {
       "key": "base:yomogi-capsule",
       "nameFa": "کپسول پروبیوتیک یوموگی آیریانیک",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1577,11 +1619,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1590,7 +1634,7 @@
     {
       "key": "base:eurhovital-omega3-plus",
       "nameFa": "شربت امگا ۳ پلاس ۲۰۰ میلی‌لیتر یوروویتال",
-      "topicScreening": "other",
+      "topicScreening": "omega",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1611,11 +1655,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین اسیدهای چرب امگا۳ در صورت نیاز؛ شواهد به هدف و ترکیب وابسته است.",
+        "doseReference": "EPA و DHA در هر وعده و سن بررسی شود؛ مقدار روغن معادل EPA+DHA نیست.",
+        "timing": "همراه غذا معمولاً قابل تحمل‌تر است؛ دستور محصول ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1624,7 +1670,7 @@
     {
       "key": "base:eurhovital-omega3-zinc-kids",
       "nameFa": "شربت امگا ۳ پلاس زینک کیدز یوروویتال",
-      "topicScreening": "zinc",
+      "topicScreening": "omega",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1644,12 +1690,12 @@
         "storageFa"
       ],
       "education": {
-        "indication": "کمبود روی یا کاربرد مشخص طبق راهنمای بالینی؛ از ادعای افزایش تضمینی قد پرهیز شود.",
-        "doseReference": "مقدار روی المنتال، سن و اندیکاسیون باید جداگانه تطبیق داده شوند.",
-        "timing": "طبق برچسب؛ در تهوع مصرف همراه غذا ممکن است کمک کند.",
-        "toothStaining": "از روی نام محصول قابل تعیین نیست؛ ترکیبات همراه را بررسی کنید.",
+        "indication": "تأمین اسیدهای چرب امگا۳ در صورت نیاز؛ شواهد به هدف و ترکیب وابسته است.",
+        "doseReference": "EPA و DHA در هر وعده و سن بررسی شود؛ مقدار روغن معادل EPA+DHA نیست.",
+        "timing": "همراه غذا معمولاً قابل تحمل‌تر است؛ دستور محصول ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
         "sources": [
-          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
         ]
       },
       "productDoseMl": null,
@@ -1659,7 +1705,7 @@
     {
       "key": "base:sanostol-omega3",
       "nameFa": "شربت سانستول امگا ۳",
-      "topicScreening": "multi",
+      "topicScreening": "omega",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1679,11 +1725,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین اسیدهای چرب امگا۳ در صورت نیاز؛ شواهد به هدف و ترکیب وابسته است.",
+        "doseReference": "EPA و DHA در هر وعده و سن بررسی شود؛ مقدار روغن معادل EPA+DHA نیست.",
+        "timing": "همراه غذا معمولاً قابل تحمل‌تر است؛ دستور محصول ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1692,7 +1740,7 @@
     {
       "key": "base:pediabest-omega3",
       "nameFa": "شربت امگا ۳ پدیابست (طعم لیمو)",
-      "topicScreening": "other",
+      "topicScreening": "omega",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1709,11 +1757,13 @@
         "doseReferenceFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین اسیدهای چرب امگا۳ در صورت نیاز؛ شواهد به هدف و ترکیب وابسته است.",
+        "doseReference": "EPA و DHA در هر وعده و سن بررسی شود؛ مقدار روغن معادل EPA+DHA نیست.",
+        "timing": "همراه غذا معمولاً قابل تحمل‌تر است؛ دستور محصول ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1722,7 +1772,7 @@
     {
       "key": "base:eternivit-omega3",
       "nameFa": "شربت امگا ۳ اترنیویت",
-      "topicScreening": "other",
+      "topicScreening": "omega",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1740,11 +1790,13 @@
         "administrationFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین اسیدهای چرب امگا۳ در صورت نیاز؛ شواهد به هدف و ترکیب وابسته است.",
+        "doseReference": "EPA و DHA در هر وعده و سن بررسی شود؛ مقدار روغن معادل EPA+DHA نیست.",
+        "timing": "همراه غذا معمولاً قابل تحمل‌تر است؛ دستور محصول ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1753,7 +1805,7 @@
     {
       "key": "base:vitabiotics-osteocare",
       "nameFa": "شربت استئوکر ۲۰۰ میلی‌لیتر ویتابیوتیکس",
-      "topicScreening": "calcium",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1772,12 +1824,12 @@
         "storageFa"
       ],
       "education": {
-        "indication": "تکمیل دریافت ناکافی کلسیم یا اندیکاسیون مشخص.",
-        "doseReference": "مقدار کلسیم المنتال و دریافت غذایی و نوع نمک بررسی شود.",
-        "timing": "کربنات کلسیم معمولاً همراه غذا؛ سیترات وابستگی کمتری دارد. برچسب ملاک است.",
-        "toothStaining": "لکه آهن فقط در صورت وجود آهن مطرح است.",
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
         "sources": [
-          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
         ]
       },
       "productDoseMl": null,
@@ -1916,7 +1968,7 @@
     {
       "key": "base:pediabest-sleep",
       "nameFa": "شربت پدیابست اسلیپ (۱۵۰ میلی‌لیتر)",
-      "topicScreening": "other",
+      "topicScreening": "sleep",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1939,11 +1991,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "برای مشکلات خواب ابتدا علت و عادات خواب ارزیابی شود. شواهد برای همه فرآورده‌های خواب یکسان نیست.",
+        "doseReference": "بدون ارزیابی بالینی و هویت ترکیب دوز پیشنهاد نشود.",
+        "timing": "وابسته به ماده و تشخیص؛ زمان عمومی ثبت نشود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1952,7 +2006,7 @@
     {
       "key": "base:arsham-baby-sleep",
       "nameFa": "شربت گیاهی بی بی اسلیپ آرشام دارو (۱۲۰ میلی‌لیتر)",
-      "topicScreening": "other",
+      "topicScreening": "sleep",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1974,11 +2028,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "برای مشکلات خواب ابتدا علت و عادات خواب ارزیابی شود. شواهد برای همه فرآورده‌های خواب یکسان نیست.",
+        "doseReference": "بدون ارزیابی بالینی و هویت ترکیب دوز پیشنهاد نشود.",
+        "timing": "وابسته به ماده و تشخیص؛ زمان عمومی ثبت نشود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -1987,7 +2043,7 @@
     {
       "key": "base:kharazmi-meldox",
       "nameFa": "قطره ملداکس (ملاتونین و ویتامین B6) خوارزمی (۳۰ میلی‌لیتر)",
-      "topicScreening": "other",
+      "topicScreening": "sleep",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -2008,11 +2064,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "برای مشکلات خواب ابتدا علت و عادات خواب ارزیابی شود. شواهد برای همه فرآورده‌های خواب یکسان نیست.",
+        "doseReference": "بدون ارزیابی بالینی و هویت ترکیب دوز پیشنهاد نشود.",
+        "timing": "وابسته به ماده و تشخیص؛ زمان عمومی ثبت نشود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -2021,7 +2079,7 @@
     {
       "key": "base:amivital-melatonin-25",
       "nameFa": "قطره ملاتونین ۲.۵ میلی‌گرم امی ویتال",
-      "topicScreening": "other",
+      "topicScreening": "sleep",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -2043,11 +2101,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "برای مشکلات خواب ابتدا علت و عادات خواب ارزیابی شود. شواهد برای همه فرآورده‌های خواب یکسان نیست.",
+        "doseReference": "بدون ارزیابی بالینی و هویت ترکیب دوز پیشنهاد نشود.",
+        "timing": "وابسته به ماده و تشخیص؛ زمان عمومی ثبت نشود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -2056,7 +2116,7 @@
     {
       "key": "base:vitaviva-melatonight",
       "nameFa": "قطره ملاتونایت ۱ میلی‌گرم ویتاویوا (۳۰ میلی‌لیتر)",
-      "topicScreening": "other",
+      "topicScreening": "sleep",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -2078,11 +2138,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "برای مشکلات خواب ابتدا علت و عادات خواب ارزیابی شود. شواهد برای همه فرآورده‌های خواب یکسان نیست.",
+        "doseReference": "بدون ارزیابی بالینی و هویت ترکیب دوز پیشنهاد نشود.",
+        "timing": "وابسته به ماده و تشخیص؛ زمان عمومی ثبت نشود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -2459,7 +2521,7 @@
     {
       "key": "family:vitabiotics-wellbaby-iron-30",
       "nameFa": "قطره آهن ول بیبی ویتابیوتیکس — 30 میلی‌لیتر",
-      "topicScreening": "iron",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -2480,13 +2542,12 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "پیشگیری در گروه واجد شرایط یا درمان فقر آهن با ارزیابی؛ فرآورده ترکیبی لزوماً برای درمان کافی نیست.",
-        "doseReference": "راهنمای عمومی RCH برای آهن خوراکی المنتال ۱–۲ mg/kg/day پیشگیری و ۳–۶ mg/kg/day درمان؛ برچسب و نوع فرآورده و وضعیت کودک تعیین‌کننده‌اند. برای فرآورده لیپوزومال خودکار تبدیل نشود.",
-        "timing": "نمک‌های معمول آهن با معده خالی بهتر جذب می‌شوند؛ در عدم تحمل با غذا طبق برچسب. با شیر، کلسیم و آنتی‌اسید هم‌زمان مصرف نشود. برای فرمول‌های دیگر برچسب بررسی شود.",
-        "toothStaining": "آهن مایع ممکن است لکه سطحی بدهد؛ تماس با دندان را کم کنید و پس از مصرف بهداشت دهان رعایت شود. برای هیچ برند تضمین عدم لکه ثبت نشود.",
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
         "sources": [
-          "https://www.rch.org.au/clinicalguide/guideline_index/iron_deficiency/",
-          "https://medlineplus.gov/ency/article/007478.htm"
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
         ]
       },
       "productDoseMl": null,
@@ -2747,7 +2808,7 @@
     {
       "key": "family:vitabiotics-ultra-d3-30",
       "nameFa": "قطره اولترا ویتامین D3 ویتابیوتیکس — ۳۰ میلی‌لیتر",
-      "topicScreening": "vitaminD",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -2769,12 +2830,12 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "تأمین نیاز و پیشگیری یا درمان کمبود طبق سن و ارزیابی؛ مجموع D سایر مکمل‌ها بررسی شود.",
-        "doseReference": "نیاز تغذیه‌ای با دوز درمان یکسان نیست؛ IU در هر mL یا قطره باید از همان برچسب استخراج شود.",
-        "timing": "طبق برچسب؛ همراه غذا قابل مصرف است.",
-        "toothStaining": "ارتباط شناخته‌شده‌ای با لکه آهن ندارد؛ ترکیبات همراه بررسی شود.",
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
         "sources": [
-          "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/"
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
         ]
       },
       "productDoseMl": null,
@@ -3110,7 +3171,7 @@
     {
       "key": "family:vitabiotics-wellkid-liposomal-iron-200",
       "nameFa": "شربت ول کید آهن لیپوزومال ویتابیوتیکس ۲۰۰ میلی‌لیتر",
-      "topicScreening": "iron",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3132,13 +3193,12 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "پیشگیری در گروه واجد شرایط یا درمان فقر آهن با ارزیابی؛ فرآورده ترکیبی لزوماً برای درمان کافی نیست.",
-        "doseReference": "راهنمای عمومی RCH برای آهن خوراکی المنتال ۱–۲ mg/kg/day پیشگیری و ۳–۶ mg/kg/day درمان؛ برچسب و نوع فرآورده و وضعیت کودک تعیین‌کننده‌اند. برای فرآورده لیپوزومال خودکار تبدیل نشود.",
-        "timing": "نمک‌های معمول آهن با معده خالی بهتر جذب می‌شوند؛ در عدم تحمل با غذا طبق برچسب. با شیر، کلسیم و آنتی‌اسید هم‌زمان مصرف نشود. برای فرمول‌های دیگر برچسب بررسی شود.",
-        "toothStaining": "آهن مایع ممکن است لکه سطحی بدهد؛ تماس با دندان را کم کنید و پس از مصرف بهداشت دهان رعایت شود. برای هیچ برند تضمین عدم لکه ثبت نشود.",
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
         "sources": [
-          "https://www.rch.org.au/clinicalguide/guideline_index/iron_deficiency/",
-          "https://medlineplus.gov/ency/article/007478.htm"
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
         ]
       },
       "productDoseMl": null,
@@ -3148,7 +3208,7 @@
     {
       "key": "family:farabiotic-ramnoflor-drops-5",
       "nameFa": "قطره رامنوفلور فرابیوتیک — 5 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3168,11 +3228,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -3181,7 +3243,7 @@
     {
       "key": "family:farabiotic-ramnoflor-sachet-10",
       "nameFa": "ساشه رامنوفلور فرابیوتیک — 10 ساشه",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3200,11 +3262,13 @@
         "administrationFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -3213,7 +3277,7 @@
     {
       "key": "family:farabiotic-atoflor-drops-5",
       "nameFa": "قطره آتوفلور فرابیوتیک — 5 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3234,11 +3298,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -3247,7 +3313,7 @@
     {
       "key": "family:farabiotic-sabular-sachet-10",
       "nameFa": "ساشه سابولار فرابیوتیک — 10 ساشه",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3266,11 +3332,13 @@
         "administrationFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -3279,7 +3347,7 @@
     {
       "key": "family:farabiotic-reuteflor-sachet-10",
       "nameFa": "ساشه روتفلور فرابیوتیک — 10 ساشه",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3300,11 +3368,13 @@
         "administrationFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -3313,7 +3383,7 @@
     {
       "key": "family:arta-baby-synbiotic-30",
       "nameFa": "آرتا بیوتیک بی بی سین‌بیوتیک — 30 ساشه",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3334,11 +3404,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -3381,7 +3453,7 @@
     {
       "key": "family:zist-wellgut-d3-15",
       "nameFa": "ول گات D3 زیست تخمیر — 15 میلی‌لیتر",
-      "topicScreening": "vitaminD",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3402,12 +3474,12 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "تأمین نیاز و پیشگیری یا درمان کمبود طبق سن و ارزیابی؛ مجموع D سایر مکمل‌ها بررسی شود.",
-        "doseReference": "نیاز تغذیه‌ای با دوز درمان یکسان نیست؛ IU در هر mL یا قطره باید از همان برچسب استخراج شود.",
-        "timing": "طبق برچسب؛ همراه غذا قابل مصرف است.",
-        "toothStaining": "ارتباط شناخته‌شده‌ای با لکه آهن ندارد؛ ترکیبات همراه بررسی شود.",
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
         "sources": [
-          "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/"
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
         ]
       },
       "productDoseMl": null,
@@ -3417,7 +3489,7 @@
     {
       "key": "family:zist-wellgut-one-15",
       "nameFa": "ول گات وان زیست تخمیر — 15 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3438,11 +3510,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -3451,7 +3525,7 @@
     {
       "key": "family:zist-wellgut-eczema-30",
       "nameFa": "ول گات اگزما پروزیست — 30 ساشه",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3471,11 +3545,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -3484,7 +3560,7 @@
     {
       "key": "family:zist-wellgut-gum-gut-30",
       "nameFa": "ول گات گام و گات پروزیست — 30 قرص",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3505,11 +3581,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -3518,7 +3596,7 @@
     {
       "key": "family:zist-wellgut-multi-kids-30",
       "nameFa": "ول گات مولتی کیدز — 30 قرص",
-      "topicScreening": "multi",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3538,11 +3616,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -3761,7 +3841,7 @@
     {
       "key": "family:apovital-omega3-150",
       "nameFa": "امگا ۳ آپوویتال — 150 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "omega",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3782,11 +3862,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین اسیدهای چرب امگا۳ در صورت نیاز؛ شواهد به هدف و ترکیب وابسته است.",
+        "doseReference": "EPA و DHA در هر وعده و سن بررسی شود؛ مقدار روغن معادل EPA+DHA نیست.",
+        "timing": "همراه غذا معمولاً قابل تحمل‌تر است؛ دستور محصول ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -3795,7 +3877,7 @@
     {
       "key": "family:bioformula-megakid-200",
       "nameFa": "مگاکید امگا ۳ بایو فرمولا — 200 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "omega",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3816,11 +3898,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین اسیدهای چرب امگا۳ در صورت نیاز؛ شواهد به هدف و ترکیب وابسته است.",
+        "doseReference": "EPA و DHA در هر وعده و سن بررسی شود؛ مقدار روغن معادل EPA+DHA نیست.",
+        "timing": "همراه غذا معمولاً قابل تحمل‌تر است؛ دستور محصول ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -3829,7 +3913,7 @@
     {
       "key": "family:dana-omega3-plus-kids-100",
       "nameFa": "امگا ۳ پلاس کودکان و نوجوانان دانا — 100 کپسول",
-      "topicScreening": "other",
+      "topicScreening": "omega",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3849,11 +3933,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین اسیدهای چرب امگا۳ در صورت نیاز؛ شواهد به هدف و ترکیب وابسته است.",
+        "doseReference": "EPA و DHA در هر وعده و سن بررسی شود؛ مقدار روغن معادل EPA+DHA نیست.",
+        "timing": "همراه غذا معمولاً قابل تحمل‌تر است؛ دستور محصول ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -3862,7 +3948,7 @@
     {
       "key": "family:eurhovital-omega3-max-200",
       "nameFa": "امگا ۳ مکس یوروویتال — 200 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "omega",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3883,11 +3969,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین اسیدهای چرب امگا۳ در صورت نیاز؛ شواهد به هدف و ترکیب وابسته است.",
+        "doseReference": "EPA و DHA در هر وعده و سن بررسی شود؛ مقدار روغن معادل EPA+DHA نیست.",
+        "timing": "همراه غذا معمولاً قابل تحمل‌تر است؛ دستور محصول ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -3896,7 +3984,7 @@
     {
       "key": "family:vitabiotics-ultra-omega-d-250",
       "nameFa": "اولترا امگا ۳ همراه ویتامین D ویتابیوتیکس — 250 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3917,11 +4005,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -3930,7 +4020,7 @@
     {
       "key": "family:nova-liposomag-omega3-120",
       "nameFa": "لیپوزومگ امگا ۳ نوا هلث — 120 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "omega",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3951,11 +4041,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین اسیدهای چرب امگا۳ در صورت نیاز؛ شواهد به هدف و ترکیب وابسته است.",
+        "doseReference": "EPA و DHA در هر وعده و سن بررسی شود؛ مقدار روغن معادل EPA+DHA نیست.",
+        "timing": "همراه غذا معمولاً قابل تحمل‌تر است؛ دستور محصول ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -4699,7 +4791,7 @@
     {
       "key": "family:vitabiotics-feroglobin-b12-liquid-200",
       "nameFa": "شربت فروگلوبین B12 ویتابیوتیکس — ۲۰۰ میلی‌لیتر",
-      "topicScreening": "iron",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -4720,13 +4812,12 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "پیشگیری در گروه واجد شرایط یا درمان فقر آهن با ارزیابی؛ فرآورده ترکیبی لزوماً برای درمان کافی نیست.",
-        "doseReference": "راهنمای عمومی RCH برای آهن خوراکی المنتال ۱–۲ mg/kg/day پیشگیری و ۳–۶ mg/kg/day درمان؛ برچسب و نوع فرآورده و وضعیت کودک تعیین‌کننده‌اند. برای فرآورده لیپوزومال خودکار تبدیل نشود.",
-        "timing": "نمک‌های معمول آهن با معده خالی بهتر جذب می‌شوند؛ در عدم تحمل با غذا طبق برچسب. با شیر، کلسیم و آنتی‌اسید هم‌زمان مصرف نشود. برای فرمول‌های دیگر برچسب بررسی شود.",
-        "toothStaining": "آهن مایع ممکن است لکه سطحی بدهد؛ تماس با دندان را کم کنید و پس از مصرف بهداشت دهان رعایت شود. برای هیچ برند تضمین عدم لکه ثبت نشود.",
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
         "sources": [
-          "https://www.rch.org.au/clinicalguide/guideline_index/iron_deficiency/",
-          "https://medlineplus.gov/ency/article/007478.htm"
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
         ]
       },
       "productDoseMl": null,
@@ -4736,7 +4827,7 @@
     {
       "key": "family:vitabiotics-feroglobin-plus-liquid-200",
       "nameFa": "فروگلوبین Liquid Plus ویتابیوتیکس — ۲۰۰ میلی‌لیتر؛ مرجع بریتانیا برای کودک مناسب نمی‌داند",
-      "topicScreening": "iron",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -4757,13 +4848,12 @@
         "storageFa"
       ],
       "education": {
-        "indication": "پیشگیری در گروه واجد شرایط یا درمان فقر آهن با ارزیابی؛ فرآورده ترکیبی لزوماً برای درمان کافی نیست.",
-        "doseReference": "راهنمای عمومی RCH برای آهن خوراکی المنتال ۱–۲ mg/kg/day پیشگیری و ۳–۶ mg/kg/day درمان؛ برچسب و نوع فرآورده و وضعیت کودک تعیین‌کننده‌اند. برای فرآورده لیپوزومال خودکار تبدیل نشود.",
-        "timing": "نمک‌های معمول آهن با معده خالی بهتر جذب می‌شوند؛ در عدم تحمل با غذا طبق برچسب. با شیر، کلسیم و آنتی‌اسید هم‌زمان مصرف نشود. برای فرمول‌های دیگر برچسب بررسی شود.",
-        "toothStaining": "آهن مایع ممکن است لکه سطحی بدهد؛ تماس با دندان را کم کنید و پس از مصرف بهداشت دهان رعایت شود. برای هیچ برند تضمین عدم لکه ثبت نشود.",
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
         "sources": [
-          "https://www.rch.org.au/clinicalguide/guideline_index/iron_deficiency/",
-          "https://medlineplus.gov/ency/article/007478.htm"
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
         ]
       },
       "productDoseMl": null,
@@ -4814,7 +4904,7 @@
     {
       "key": "pack:babyeast-zist-takhmir-15",
       "nameFa": "بیبی‌ایست زیست‌تخمیر",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -4824,11 +4914,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -4909,7 +5001,7 @@
     {
       "key": "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
       "nameFa": "ول‌بیبی مولتی‌ویتامین مایع ویتابیوتیکس",
-      "topicScreening": "multi",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -4919,11 +5011,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -4978,7 +5072,7 @@
     {
       "key": "pack:eurho-vital-b12-folic-c-30",
       "nameFa": "قطره ب۱۲، فولیک‌اسید و ویتامین ث یوروویتال",
-      "topicScreening": "other",
+      "topicScreening": "vitaminC",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -4989,11 +5083,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران کمبود ویتامین C؛ برای پیشگیری از سرماخوردگی در عموم کودکان تضمین اثر وجود ندارد.",
+        "doseReference": "سن و مقدار اسکوربیک اسید همان محصول بررسی شود.",
+        "timing": "با یا بدون غذا؛ در ناراحتی معده همراه غذا.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -5002,7 +5098,7 @@
     {
       "key": "pack:vitabiotics-wellkid-multivitamin-liquid-150",
       "nameFa": "ول‌کید مولتی‌ویتامین مایع ویتابیوتیکس",
-      "topicScreening": "multi",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5012,11 +5108,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -5098,7 +5196,7 @@
     {
       "key": "pack:bebewink-ad-dha-30",
       "nameFa": "قطره آ+د و دی‌اچ‌ای بب‌وینک",
-      "topicScreening": "other",
+      "topicScreening": "ad",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5108,11 +5206,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین A و D در صورت نیاز و طبق برنامه مراقبت؛ مجموع دریافت از منابع دیگر کنترل شود.",
+        "doseReference": "مقدار A و D در هر واحد و سن مجاز از برچسب همان بسته بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ برچسب فرآورده ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -5144,7 +5244,7 @@
     {
       "key": "pack:neo-peques-probiotic-eight-vials",
       "nameFa": "نئو پکس پروبیوتیک توتی‌فروتی",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5154,11 +5254,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -5403,7 +5505,7 @@
     {
       "key": "pack:alltone-and-infants-30",
       "nameFa": "قطره آ و د نوزادان آل‌تون",
-      "topicScreening": "other",
+      "topicScreening": "ad",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5413,11 +5515,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین A و D در صورت نیاز و طبق برنامه مراقبت؛ مجموع دریافت از منابع دیگر کنترل شود.",
+        "doseReference": "مقدار A و D در هر واحد و سن مجاز از برچسب همان بسته بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ برچسب فرآورده ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -5522,7 +5626,7 @@
     {
       "key": "pack:dana-omega3-plus-acde-60",
       "nameFa": "امگا۳ پلاس آ، ث، د و ای دانا",
-      "topicScreening": "other",
+      "topicScreening": "omega",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5532,11 +5636,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین اسیدهای چرب امگا۳ در صورت نیاز؛ شواهد به هدف و ترکیب وابسته است.",
+        "doseReference": "EPA و DHA در هر وعده و سن بررسی شود؛ مقدار روغن معادل EPA+DHA نیست.",
+        "timing": "همراه غذا معمولاً قابل تحمل‌تر است؛ دستور محصول ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -5693,7 +5799,7 @@
     {
       "key": "pack:gmp-prokid-capsules-10",
       "nameFa": "پروکید گسترش میلاد فارمد، کپسول",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5703,11 +5809,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -5768,7 +5876,7 @@
     {
       "key": "pack:bio-sleep-melatonin-180",
       "nameFa": "بایو اسلیپ ملاتونین",
-      "topicScreening": "other",
+      "topicScreening": "sleep",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5780,11 +5888,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "برای مشکلات خواب ابتدا علت و عادات خواب ارزیابی شود. شواهد برای همه فرآورده‌های خواب یکسان نیست.",
+        "doseReference": "بدون ارزیابی بالینی و هویت ترکیب دوز پیشنهاد نشود.",
+        "timing": "وابسته به ماده و تشخیص؛ زمان عمومی ثبت نشود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -5947,7 +6057,7 @@
     {
       "key": "pack:eurho-vital-gelee-royal-plus-200",
       "nameFa": "ژله رویال پلاس مولتی‌ویتامین یوروویتال",
-      "topicScreening": "other",
+      "topicScreening": "multi",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5959,11 +6069,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران دریافت ناکافی مواد مشخص پس از بررسی رژیم و ترکیب محصول؛ افزایش قد یا اشتها تضمین نمی‌شود.",
+        "doseReference": "دوز از جدول سن همان برچسب؛ مجموع آهن، A، D و روی سایر محصولات بررسی شود.",
+        "timing": "طبق برچسب و ترکیبات؛ محصولات دارای آهن نیازمند بررسی جدا هستند.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -5997,7 +6109,7 @@
     {
       "key": "pack:simosed-sleep-120",
       "nameFa": "سیموسد سیمرغ دارو عطار",
-      "topicScreening": "other",
+      "topicScreening": "sleep",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6009,11 +6121,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "برای مشکلات خواب ابتدا علت و عادات خواب ارزیابی شود. شواهد برای همه فرآورده‌های خواب یکسان نیست.",
+        "doseReference": "بدون ارزیابی بالینی و هویت ترکیب دوز پیشنهاد نشود.",
+        "timing": "وابسته به ماده و تشخیص؛ زمان عمومی ثبت نشود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -6124,7 +6238,7 @@
     {
       "key": "pack:daymond-pediamond-dha-vitamin-d-30",
       "nameFa": "قطره پدیاموند DHA + ویتامین D دیموند",
-      "topicScreening": "vitaminD",
+      "topicScreening": "omega",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6136,12 +6250,12 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "تأمین نیاز و پیشگیری یا درمان کمبود طبق سن و ارزیابی؛ مجموع D سایر مکمل‌ها بررسی شود.",
-        "doseReference": "نیاز تغذیه‌ای با دوز درمان یکسان نیست؛ IU در هر mL یا قطره باید از همان برچسب استخراج شود.",
-        "timing": "طبق برچسب؛ همراه غذا قابل مصرف است.",
-        "toothStaining": "ارتباط شناخته‌شده‌ای با لکه آهن ندارد؛ ترکیبات همراه بررسی شود.",
+        "indication": "تأمین اسیدهای چرب امگا۳ در صورت نیاز؛ شواهد به هدف و ترکیب وابسته است.",
+        "doseReference": "EPA و DHA در هر وعده و سن بررسی شود؛ مقدار روغن معادل EPA+DHA نیست.",
+        "timing": "همراه غذا معمولاً قابل تحمل‌تر است؛ دستور محصول ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
         "sources": [
-          "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/"
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
         ]
       },
       "productDoseMl": null,
@@ -6408,7 +6522,7 @@
     {
       "key": "pack:bioformula-ad3-strawberry-15",
       "nameFa": "بایوفرمولا آ و د۳ توت‌فرنگی",
-      "topicScreening": "vitaminD",
+      "topicScreening": "ad",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6420,12 +6534,12 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "تأمین نیاز و پیشگیری یا درمان کمبود طبق سن و ارزیابی؛ مجموع D سایر مکمل‌ها بررسی شود.",
-        "doseReference": "نیاز تغذیه‌ای با دوز درمان یکسان نیست؛ IU در هر mL یا قطره باید از همان برچسب استخراج شود.",
-        "timing": "طبق برچسب؛ همراه غذا قابل مصرف است.",
-        "toothStaining": "ارتباط شناخته‌شده‌ای با لکه آهن ندارد؛ ترکیبات همراه بررسی شود.",
+        "indication": "تأمین A و D در صورت نیاز و طبق برنامه مراقبت؛ مجموع دریافت از منابع دیگر کنترل شود.",
+        "doseReference": "مقدار A و D در هر واحد و سن مجاز از برچسب همان بسته بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ برچسب فرآورده ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
         "sources": [
-          "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/"
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
         ]
       },
       "productDoseMl": null,
@@ -6537,7 +6651,7 @@
     {
       "key": "pack:vitabiotics-ultra-vitamin-d-30",
       "nameFa": "اولترا ویتامین دی ویتابیوتیکس",
-      "topicScreening": "vitaminD",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6549,12 +6663,12 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "تأمین نیاز و پیشگیری یا درمان کمبود طبق سن و ارزیابی؛ مجموع D سایر مکمل‌ها بررسی شود.",
-        "doseReference": "نیاز تغذیه‌ای با دوز درمان یکسان نیست؛ IU در هر mL یا قطره باید از همان برچسب استخراج شود.",
-        "timing": "طبق برچسب؛ همراه غذا قابل مصرف است.",
-        "toothStaining": "ارتباط شناخته‌شده‌ای با لکه آهن ندارد؛ ترکیبات همراه بررسی شود.",
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
         "sources": [
-          "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/"
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
         ]
       },
       "productDoseMl": null,
@@ -6564,7 +6678,7 @@
     {
       "key": "pack:eurhovital-ad3k2-30",
       "nameFa": "آ د۳ کا۲ یوروویتال کودکان",
-      "topicScreening": "vitaminD",
+      "topicScreening": "ad",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6576,12 +6690,12 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "تأمین نیاز و پیشگیری یا درمان کمبود طبق سن و ارزیابی؛ مجموع D سایر مکمل‌ها بررسی شود.",
-        "doseReference": "نیاز تغذیه‌ای با دوز درمان یکسان نیست؛ IU در هر mL یا قطره باید از همان برچسب استخراج شود.",
-        "timing": "طبق برچسب؛ همراه غذا قابل مصرف است.",
-        "toothStaining": "ارتباط شناخته‌شده‌ای با لکه آهن ندارد؛ ترکیبات همراه بررسی شود.",
+        "indication": "تأمین A و D در صورت نیاز و طبق برنامه مراقبت؛ مجموع دریافت از منابع دیگر کنترل شود.",
+        "doseReference": "مقدار A و D در هر واحد و سن مجاز از برچسب همان بسته بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ برچسب فرآورده ملاک است.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
         "sources": [
-          "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/"
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
         ]
       },
       "productDoseMl": null,
@@ -6670,7 +6784,7 @@
     {
       "key": "pack:vitabiotics-immunace-liquid-200",
       "nameFa": "ایمیونس مایع ویتابیوتیکس",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6682,11 +6796,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -6695,7 +6811,7 @@
     {
       "key": "pack:baby-and-dad-royal-sleep-30",
       "nameFa": "رویال اسلیپ بیبی اند دد",
-      "topicScreening": "other",
+      "topicScreening": "sleep",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6707,11 +6823,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "برای مشکلات خواب ابتدا علت و عادات خواب ارزیابی شود. شواهد برای همه فرآورده‌های خواب یکسان نیست.",
+        "doseReference": "بدون ارزیابی بالینی و هویت ترکیب دوز پیشنهاد نشود.",
+        "timing": "وابسته به ماده و تشخیص؛ زمان عمومی ثبت نشود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -6797,7 +6915,7 @@
     {
       "key": "pack:gmp-proflor-pouya-10",
       "nameFa": "کپسول پروفلور پویا",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6808,11 +6926,13 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "فایده در برخی وضعیت‌های گوارشی وابسته به سویه و مقدار است؛ نام برند کافی نیست.",
+        "doseReference": "سویه، CFU، سن و اندیکاسیون همان فرآورده بررسی شود؛ دوز عمومی تعیین نشود.",
+        "timing": "شرایط مصرف و نگهداری طبق برچسب؛ دمای مایع و پایداری بررسی شود.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
@@ -6821,7 +6941,7 @@
     {
       "key": "pack:vitaland-vitamin-c-syrup-200",
       "nameFa": "شربت ویتامین C ویتالند",
-      "topicScreening": "other",
+      "topicScreening": "vitaminC",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6833,11 +6953,13 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران کمبود ویتامین C؛ برای پیشگیری از سرماخوردگی در عموم کودکان تضمین اثر وجود ندارد.",
+        "doseReference": "سن و مقدار اسکوربیک اسید همان محصول بررسی شود.",
+        "timing": "با یا بدون غذا؛ در ناراحتی معده همراه غذا.",
+        "toothStaining": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
