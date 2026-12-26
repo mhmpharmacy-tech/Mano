@@ -3739,17 +3739,15 @@
       "name": "سوسپانسیون آسماویت دکتر مایر ۲۰۰ میلی‌لیتر",
       "group": "cough",
       "sourceCategory": "cough",
-      "company": "داروسازی بهامین فرابر پارس",
+      "company": "دکتر مایر",
       "pack": null,
       "ingredients": [],
       "sources": [
-        "https://baladdaroo.com/product/dr-meyer-asmavit-suspension/",
-        "https://baladdaroo.com/wp-content/uploads/2026/09/Dr-Meyer-Asmavit-Suspension-3.webp",
-        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+        "https://baladdaroo.com/product/dr-meyer-asmavit-suspension/"
       ],
       "sourceStatus": "market_reference",
       "photoReference": null,
-      "note": "برند درج‌شده روی بسته: دکتر مایر. محل ساخت: کارخانه داروسازی بهامین فرابر پارس. دارندهٔ پروانهٔ ساخت: ویتا آریا. تصویر برای شناسایی بسته است، نه تأیید بالینی.",
+      "note": null,
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
