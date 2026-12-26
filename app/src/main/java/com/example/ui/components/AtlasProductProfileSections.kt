@@ -285,8 +285,8 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             genericOrActiveDisplayFa = heldComposition ?: optNullableString(obj, "genericOrActiveDisplayFa"),
             classNameFa = obj.optString("classNameFa"),
             dosageFormFa = optNullableString(obj, "dosageFormFa"),
-            reportedStrengthFa = if (ownerConfirmedFort) "12,000 IU/mL" else if (strengthHeld || calciKid) null else optNullableString(obj, "reportedStrengthFa"),
-            reportedStrengthDisplayFa = if (ferroAttested) "آهن پیروفسفات: ۱۵ میلی‌گرم در هر میلی‌لیتر، طبق تأیید داروساز برای بسته ایران." else if (osteoAttested) "ویتامین D: ۱۵ میکروگرم در هر ۷٫۵ میلی‌لیتر، طبق تأیید داروساز برای بسته ایران." else if (ownerConfirmedFort) "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" else if (calciKid) calciKidNote else if (exactIranSanostolIron) "آهن: ۱۰ میلی‌گرم در هر ۵ میلی‌لیتر، طبق جدول جعبهٔ ایرانی ۱۵۵ میلی‌لیتری. این مقدار ترکیب شربت است، نه دوز مصرف." else if (strengthHeld) heldStrengthNote else optNullableString(obj, "reportedStrengthDisplayFa"),
+            reportedStrengthFa = if (ownerConfirmedFort) "12,000 IU/mL" else if (strengthHeld || calciKid || key == "base:eurhovital-ferrokids" || key == "base:eurhovital-osteo-juice") null else optNullableString(obj, "reportedStrengthFa"),
+            reportedStrengthDisplayFa = if (ferroAttested) heldStrengthNote else if (osteoAttested) "ویتامین D: ۱۵ میکروگرم در هر ۷٫۵ میلی‌لیتر، طبق تأیید داروساز برای بسته ایران." else if (ownerConfirmedFort) "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" else if (calciKid) calciKidNote else if (exactIranSanostolIron) "آهن: ۱۰ میلی‌گرم در هر ۵ میلی‌لیتر، طبق جدول جعبهٔ ایرانی ۱۵۵ میلی‌لیتری. این مقدار ترکیب شربت است، نه دوز مصرف." else if (strengthHeld) heldStrengthNote else optNullableString(obj, "reportedStrengthDisplayFa"),
             reportedPackFa = optNullableString(obj, "reportedPackFa"),
             reportedPackDisplayFa = optNullableString(obj, "reportedPackDisplayFa"),
             labelScriptPriority = optNullableString(obj, "labelScriptPriority") ?: "needs_script_check",
@@ -294,7 +294,7 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
             manufacturerFa = optNullableString(obj, "manufacturerFa"),
             authorizationHolderFa = optNullableString(obj, "authorizationHolderFa"),
             brandOriginNoteFa = optNullableString(obj, "brandOriginNoteFa"),
-            compositionItems = if (ferroAttested) listOf("آهن پیروفسفات — ۱۵ میلی‌گرم در هر میلی‌لیتر، طبق تأیید داروساز؛ غلظت، نه دوز مصرف.") else if (osteoAttested) listOf("ویتامین D — ۱۵ میکروگرم در هر ۷٫۵ میلی‌لیتر، طبق تأیید داروساز برای بسته ایران؛ غلظت، نه دوز مصرف.") else if (ownerConfirmedFort) listOf("ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)") else optStringList(obj, "compositionItems").map { row ->
+            compositionItems = if (ferroAttested) listOf(heldStrengthNote) else if (osteoAttested) listOf("ویتامین D — ۱۵ میکروگرم در هر ۷٫۵ میلی‌لیتر، طبق تأیید داروساز برای بسته ایران؛ غلظت، نه دوز مصرف.") else if (ownerConfirmedFort) listOf("ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)") else optStringList(obj, "compositionItems").map { row ->
                 if (calciKid && row.startsWith("ویتامین D")) calciKidNote
                 else if (babyJuice && row.contains("گروه B")) babyJuiceNote else row
             },
