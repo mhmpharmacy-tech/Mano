@@ -5,6 +5,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'docs/review/**'
       - 'scripts/photo-review/build-complete-image-queue.py'
       - 'scripts/photo-review/recover-v133-private-bundle.mjs'
       - 'docs/review/encrypted-private-assets/**'
