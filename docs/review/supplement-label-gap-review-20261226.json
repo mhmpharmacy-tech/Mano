@@ -1,0 +1,2724 @@
+{
+  "schemaVersion": 1,
+  "scope": "Raw active supplement profiles, heuristic screening only. Existing reviewed overlays may resolve some fields. Verify exact Iranian label and clinical evidence before approval.",
+  "total": 221,
+  "rows": [
+    {
+      "key": "base:multi-sanostol",
+      "name": "شربت مولتی سانستول (ساده)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "base:sanostol-plus-iron",
+      "name": "شربت مولتی ویتامین سانستول پلاس آهن",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "base:sanostol-plus-zinc",
+      "name": "شربت مولتی ویتامین سانستول پلاس زینک",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "base:vivakids-multivitamin-liquid",
+      "name": "لیکوئید مولتی ویتامین ویواکیدز",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 7
+    },
+    {
+      "key": "base:eurhovital-kinder-multivitamin",
+      "name": "شربت کیندر مولتی ویتامین یوروویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa"
+      ],
+      "sourceCount": 9
+    },
+    {
+      "key": "base:eurhovital-baby-juice",
+      "name": "قطره مولتی ویتامین بیبی جویس یوروویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:alhavi-vitokid",
+      "name": "قطره مولتی ویتامین ویتوکید الحاوی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 11
+    },
+    {
+      "key": "base:meyer-mim-drops",
+      "name": "قطره میم مایر، مولتی‌ویتامین و مینرال حاوی آهن (۳۰ میلی‌لیتر)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:meyer-mim-syrup",
+      "name": "شربت مولتی ویتامین میم اورنج میر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:sandrous-multivitamin-zinc",
+      "name": "شربت مولتی ویتامین پلاس زینک سندروس",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:bsk-liposofer",
+      "name": "قطره آهن لیپوزوفر بنیان سلامت کسری",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "base:pharmanutra-sideral-gocce",
+      "name": "قطره آهن سیدرال گوچه فارمانوترا (۳۰ میلی‌لیتر همراه ساشه)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:eurhovital-ferrokids",
+      "name": "قطره آهن فروکیدز یوروویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa"
+      ],
+      "sourceCount": 9
+    },
+    {
+      "key": "base:kimiakala-lipiferr-forte",
+      "name": "قطره آهن لیپیفر فورت کیمیا کالای رازی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 7
+    },
+    {
+      "key": "base:abidi-ferro-fort-children",
+      "name": "قطره آهن فروفورت کودکان عبیدی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "base:intrapharm-fefol-kids",
+      "name": "قطره آهن ففول کیدز اینترافارم",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 8
+    },
+    {
+      "key": "base:freshmorning-lipoferrous",
+      "name": "قطره آهن لیپوفروس فرش مورنینگ",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:vivakids-ferosis-liposomal",
+      "name": "شربت آهن فروسیس لیپوزومال ویوا کیدز",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:eurhovital-zinc-plus",
+      "name": "شربت زینک پلاس یوروویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 7
+    },
+    {
+      "key": "base:vivakids-zinc-plus",
+      "name": "شربت زینک پلاس ویوا کیدز (۲۰۰ میلی‌لیتر)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:alhavi-neo-zinc",
+      "name": "شربت نئوزینک الحاوی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 11
+    },
+    {
+      "key": "base:alborzdarou-zinc-sulfate",
+      "name": "شربت زینک سولفات البرز دارو (۱۲۰ میلی‌لیتر)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 11
+    },
+    {
+      "key": "base:razak-zinc-sulfate-5",
+      "name": "شربت زینک سولفات ۵ میلی‌گرم رازک",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 11
+    },
+    {
+      "key": "base:razak-zinc-sulfate-10",
+      "name": "شربت زینک سولفات ۱۰ میلی‌گرم رازک",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 11
+    },
+    {
+      "key": "base:abyan-liqo-zinc",
+      "name": "شربت لیکو زینک ابیان فارمد",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:hihealth-zinc-sulfate-drops",
+      "name": "قطره زینک سولفات ۳۰ میلی‌لیتر های هلث",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:alhavi-adokid",
+      "name": "قطره ویتامین آ د آدوکید الحاوی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 11
+    },
+    {
+      "key": "base:eurhovital-ad-drops",
+      "name": "قطره خوراکی ویتامین آ د یوروویتال (۳۰ میلی‌لیتر)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 9
+    },
+    {
+      "key": "base:vivakids-ad-drops",
+      "name": "قطره ویتامین آ د ویوا کیدز (۳۰ میلی‌لیتر)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "base:pediabest-ad-drops",
+      "name": "قطره ویتامین آ د پدیابست",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:hihealth-camvit-ad",
+      "name": "قطره ویتامین آ د کامویت های هلث",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:hegmatan-ad-drops",
+      "name": "قطره ویتامین آ د هگمتان داروی غرب (۳۰ میلی‌لیتر)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:kharazmi-adsol",
+      "name": "قطره ویتامین آ د آدسول خوارزمی (۳۰ میلی‌لیتر)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 11
+    },
+    {
+      "key": "base:dayonix-kidssi-ad",
+      "name": "قطره ویتامین آ د کیدزی دایونیکس فارما",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "base:zisttakhmir-pedilact",
+      "name": "قطره پروبیوتیک پدی لاکت زیست تخمیر (۱۵ میلی‌لیتر)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa"
+      ],
+      "sourceCount": 11
+    },
+    {
+      "key": "base:zisttakhmir-kidilact",
+      "name": "ساشه پروبیوتیک کیدی لاکت زیست تخمیر (۱۵ عددی)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:zisttakhmir-kidilact-zinc",
+      "name": "ساشه کیدی لاکت زینک زیست تخمیر (۱۵ عددی)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:zisttakhmir-kidiguard",
+      "name": "ساشه پروبیوتیک کیدی گارد زیست تخمیر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:biogaia-drops",
+      "name": "قطره پروبیوتیک بیوگایا پروتکتیس بیبی (۵ میلی‌لیتر)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 7
+    },
+    {
+      "key": "base:takgene-biolact",
+      "name": "قطره پروبیوتیک بایو لاکت تک ژن فارما (۱۵ میلی‌لیتر)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa"
+      ],
+      "sourceCount": 11
+    },
+    {
+      "key": "base:takgene-biokid",
+      "name": "پودر پروبیوتیک بایوکید تک ژن فارما",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:gmp-prokid-drops",
+      "name": "قطره پروبیوتیک پروکید پویا گسترش میلاد فارمد (۱۵ میلی‌لیتر)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:gmp-prokid-sachet",
+      "name": "ساشه پروبیوتیک پروکید گسترش میلاد فارمد",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 9
+    },
+    {
+      "key": "base:gmp-protect-pouya",
+      "name": "قطره پروبیوتیک پروتکت پویا گسترش میلاد فارمد",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 9
+    },
+    {
+      "key": "base:parsilact-kidiflora",
+      "name": "ساشه پروبیوتیک کیدی فلورا پارسی لاکت",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "base:yomogi-capsule",
+      "name": "کپسول پروبیوتیک یوموگی آیریانیک",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 9
+    },
+    {
+      "key": "base:eurhovital-omega3-plus",
+      "name": "شربت امگا ۳ پلاس ۲۰۰ میلی‌لیتر یوروویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 7
+    },
+    {
+      "key": "base:eurhovital-omega3-zinc-kids",
+      "name": "شربت امگا ۳ پلاس زینک کیدز یوروویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 8
+    },
+    {
+      "key": "base:sanostol-omega3",
+      "name": "شربت سانستول امگا ۳",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 9
+    },
+    {
+      "key": "base:pediabest-omega3",
+      "name": "شربت امگا ۳ پدیابست (طعم لیمو)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa"
+      ],
+      "sourceCount": 7
+    },
+    {
+      "key": "base:eternivit-omega3",
+      "name": "شربت امگا ۳ اترنیویت",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa"
+      ],
+      "sourceCount": 7
+    },
+    {
+      "key": "base:vitabiotics-osteocare",
+      "name": "شربت استئوکر ۲۰۰ میلی‌لیتر ویتابیوتیکس",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 9
+    },
+    {
+      "key": "base:eurhovital-osteo-juice",
+      "name": "شربت استئو جویس یوروویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 7
+    },
+    {
+      "key": "base:kharazmi-calcicare",
+      "name": "شربت کلسی کر خوارزمی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:vitalogic-osteo-wellchild",
+      "name": "شربت استئو ول چایلد ویتالوجیک",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 7
+    },
+    {
+      "key": "base:osteo-quinone-syrup",
+      "name": "شربت استئوکینون آرین سلامت سینا",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa"
+      ],
+      "sourceCount": 9
+    },
+    {
+      "key": "base:pediabest-sleep",
+      "name": "شربت پدیابست اسلیپ (۱۵۰ میلی‌لیتر)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:arsham-baby-sleep",
+      "name": "شربت گیاهی بی بی اسلیپ آرشام دارو (۱۲۰ میلی‌لیتر)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:kharazmi-meldox",
+      "name": "قطره ملداکس (ملاتونین و ویتامین B6) خوارزمی (۳۰ میلی‌لیتر)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:amivital-melatonin-25",
+      "name": "قطره ملاتونین ۲.۵ میلی‌گرم امی ویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "base:vitaviva-melatonight",
+      "name": "قطره ملاتونایت ۱ میلی‌گرم ویتاویوا (۳۰ میلی‌لیتر)",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "family:pediabest-iron",
+      "name": "قطره آهن پدیابست",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 8
+    },
+    {
+      "key": "family:pediabest-multivitamin",
+      "name": "شربت مولتی ویتامین پدیابست ۱۵۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:zadiron-30",
+      "name": "قطره خوراکی زادیرون ۳۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:liposofer-multi",
+      "name": "قطره لیپوزوفر مولتی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:vivakids-ferosis-drops-30",
+      "name": "قطره فروسیس ویواکیدز — 30 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:kimazi-lipiferr-drops-30",
+      "name": "قطره لیپیفر کیمازی — 30 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:hihealth-felip-fort-30",
+      "name": "قطره فلیپ فورت های هلث — 30 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:hihealth-felip-30",
+      "name": "قطره فلیپ های هلث — 30 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:shayegan-quatrekids-zinc-30",
+      "name": "قطره کواترکیدز زینک — 30 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 7
+    },
+    {
+      "key": "family:simorgh-ferrosomal-30",
+      "name": "قطره فروزومال سیمرغ داروی عطار — 30 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:vitabiotics-wellbaby-iron-30",
+      "name": "قطره آهن ول بیبی ویتابیوتیکس — 30 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:pediabest-multivitamin-drops-30",
+      "name": "قطره مولتی ویتامین پدیابست — 30 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "family:vitane-vitaglobin-drops-30",
+      "name": "قطره ویتاگلوبین ویتان — 30 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:bsk-adzofer-30",
+      "name": "قطره آدزوفر بنیان سلامت کسری — 30 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:apovital-multivitamin-tropfen-30",
+      "name": "قطره مولتی ویتامین تروفن آپوویتال — 30 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:eadeh-sunactin-forte-30",
+      "name": "قطره سان اکتین فورت ایده دارو طب — 30 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:vitane-kids-plus-drops-30",
+      "name": "قطره کیدز پلاس ویتان — 30 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:pediabest-d3-30",
+      "name": "قطره ویتامین D3 پدیابست — ۳۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "administrationFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "family:vitabiotics-ultra-d3-30",
+      "name": "قطره اولترا ویتامین D3 ویتابیوتیکس — ۳۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:bsk-kid3-15",
+      "name": "قطره کید۳ BSK — ۱۵ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:bsk-kid3-fort-15",
+      "name": "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر؛ غلظت بر حسب میلی‌لیتر نیازمند رفع تعارض",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "family:vitane-d-trol-30",
+      "name": "قطره دی ترول ویتان — ۳۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:vitane-immusense-30",
+      "name": "قطره ایمیوسنس ویتان — ۳۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:alhavi-zitokid-15",
+      "name": "قطره زیتوکید الحاوی — ۱۵ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:pediabest-zinc-plus-multi-150",
+      "name": "شربت زینک پلاس مولتی پدیابست — ۱۵۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:vitane-multi-iron-zinc-30",
+      "name": "قطره مولتی‌ویتامین آهن و زینک ویتان — ۳۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:magnum-immumax-200",
+      "name": "شربت ایمیومکس مگنوم ویتامینز ۲۰۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:vitalogic-immune-wellchild-200",
+      "name": "شربت ایمیون ول چایلد ویتالوجیک ۲۰۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:vitabiotics-wellkid-liposomal-iron-200",
+      "name": "شربت ول کید آهن لیپوزومال ویتابیوتیکس ۲۰۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-drops-5",
+      "name": "قطره رامنوفلور فرابیوتیک — 5 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-sachet-10",
+      "name": "ساشه رامنوفلور فرابیوتیک — 10 ساشه",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "family:farabiotic-atoflor-drops-5",
+      "name": "قطره آتوفلور فرابیوتیک — 5 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "family:farabiotic-sabular-sachet-10",
+      "name": "ساشه سابولار فرابیوتیک — 10 ساشه",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:farabiotic-reuteflor-sachet-10",
+      "name": "ساشه روتفلور فرابیوتیک — 10 ساشه",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa"
+      ],
+      "sourceCount": 7
+    },
+    {
+      "key": "family:arta-baby-synbiotic-30",
+      "name": "آرتا بیوتیک بی بی سین‌بیوتیک — 30 ساشه",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:zist-bbcare-15",
+      "name": "بی بی کر زیست تخمیر — 15 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:zist-wellgut-d3-15",
+      "name": "ول گات D3 زیست تخمیر — 15 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:zist-wellgut-one-15",
+      "name": "ول گات وان زیست تخمیر — 15 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:zist-wellgut-eczema-30",
+      "name": "ول گات اگزما پروزیست — 30 ساشه",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:zist-wellgut-gum-gut-30",
+      "name": "ول گات گام و گات پروزیست — 30 قرص",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:zist-wellgut-multi-kids-30",
+      "name": "ول گات مولتی کیدز — 30 قرص",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:eurhovital-calcikid-200",
+      "name": "کلسی کید جویس یوروویتال — 200 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:alltone-albone-150",
+      "name": "آلبون آلتون — 150 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:vitane-calcisure-200",
+      "name": "کلسی شور ویتان — 200 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:vanda-bonizom-plus-150",
+      "name": "بنییزوم پلاس وندا فارمد — 150 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:kharazmi-calcicare-200",
+      "name": "کلسی کر خوارزمی — 200 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:arian-calcipower-300",
+      "name": "کلسی پاور آرین سلامت سینا — 300 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:apovital-omega3-150",
+      "name": "امگا ۳ آپوویتال — 150 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:bioformula-megakid-200",
+      "name": "مگاکید امگا ۳ بایو فرمولا — 200 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:dana-omega3-plus-kids-100",
+      "name": "امگا ۳ پلاس کودکان و نوجوانان دانا — 100 کپسول",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:eurhovital-omega3-max-200",
+      "name": "امگا ۳ مکس یوروویتال — 200 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:vitabiotics-ultra-omega-d-250",
+      "name": "اولترا امگا ۳ همراه ویتامین D ویتابیوتیکس — 250 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:nova-liposomag-omega3-120",
+      "name": "لیپوزومگ امگا ۳ نوا هلث — 120 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:kasra-vitargin-200",
+      "name": "ویتارژین بنیان سلامت کسری — 200 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:apovital-calcium-saft-150",
+      "name": "کلسیم سافت آپوویتال — 150 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:coral-calcium-d-citrate-180",
+      "name": "کلسیم سیترات و ویتامین D کورال ال ال سی — 180 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:abian-liquo-up-250",
+      "name": "لیکو آپ ابیان فارمد — 250 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:vitamediq-tallfactor-240",
+      "name": "تالفکتور ویتامدیک — 240 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:buddy-baby-arginine-multi-200",
+      "name": "آرژینین پلاس مولتی ویتامین و مینرال بادی بیبی — 200 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:eurhovital-argi-plus-200",
+      "name": "آرژی پلاس یوروویتال — 200 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:smartymax-arginine-lysine-150",
+      "name": "ال آرژینین پلاس لیزین اسمارتی مکس — 150 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:meyer-kidicare-200",
+      "name": "کیدی کر مایر — 200 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:supplex-multivitamin-mineral-300",
+      "name": "مولتی ویتامین و مینرال ساپلکس — 300 میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:bsk-klevikids-30",
+      "name": "قطره کلوی کیدز — ۳۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:bsk-dear-bear-multi-60",
+      "name": "پاستیل خرسی مولتی‌ویتامین دیر بیر — ۶۰ عدد",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "family:bsk-dear-bear-d3-60",
+      "name": "پاستیل خرسی ویتامین D3 دیر بیر — ۶۰ عدد",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:bsk-liposofer-forte-30",
+      "name": "قطره لیپوزوفر فورت BSK — ۳۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 6
+    },
+    {
+      "key": "family:vivakids-multivitamin-drops-30",
+      "name": "قطره مولتی‌ویتامین ویواکیدز — ۳۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 10
+    },
+    {
+      "key": "family:alltone-folimax-30",
+      "name": "قطره فولیمکس آلتون — ۳۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "family:dayonix-irofix-drops-30",
+      "name": "قطره آیروفیکس معمولی دایونیکس — ۳۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 8
+    },
+    {
+      "key": "family:sam-health-colostrum-lysine-30",
+      "name": "ساشه کلستروم + ال‌لایزین سام هلس — ۳۰ عدد، طعم شکلاتی گزارش شده",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 8
+    },
+    {
+      "key": "family:fefol-kids-immunity-120",
+      "name": "شربت ففول کیدز پلاس ایمیونیتی — ۱۲۰ میلی‌لیتر؛ ترکیب آهن نیازمند تطبیق",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 8
+    },
+    {
+      "key": "family:dayonix-irofix-syrup-150",
+      "name": "شربت آیروفیکس دایونیکس — ۱۵۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 8
+    },
+    {
+      "key": "family:vitane-vitaglobin-tonic-200",
+      "name": "تونیک ویتاگلوبین ویتان — ۲۰۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 8
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "name": "شربت فروگلوبین B12 ویتابیوتیکس — ۲۰۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 8
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "name": "فروگلوبین Liquid Plus ویتابیوتیکس — ۲۰۰ میلی‌لیتر؛ مرجع بریتانیا برای کودک مناسب نمی‌داند",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 8
+    },
+    {
+      "key": "family:dayonix-irofix-forte-drops-30",
+      "name": "قطره آیروفیکس فورت دایونیکس — ۳۰ میلی‌لیتر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 8
+    },
+    {
+      "key": "pack:babyeast-zist-takhmir-15",
+      "name": "بیبی‌ایست زیست‌تخمیر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:eurho-vital-minajuice-200",
+      "name": "میناجویس یوروویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:eurho-vital-multiplus-kids-60",
+      "name": "مولتی‌پلاس کیدز یوروویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:fisher-kinder-multi-zinc-200",
+      "name": "مولتی‌زینک فیشر کیندر",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
+      "name": "ول‌بیبی مولتی‌ویتامین مایع ویتابیوتیکس",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:eurho-vital-fokusplus-kids-60",
+      "name": "فوکوس‌پلاس کیدز یوروویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:apovital-immu-aktiv-family-200",
+      "name": "ایمیو اکتیو فمیلی آپوویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:eurho-vital-b12-folic-c-30",
+      "name": "قطره ب۱۲، فولیک‌اسید و ویتامین ث یوروویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:vitabiotics-wellkid-multivitamin-liquid-150",
+      "name": "ول‌کید مولتی‌ویتامین مایع ویتابیوتیکس",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:magnum-zincomax-200",
+      "name": "زینکو‌مکس مگنوم",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "pack:eurho-vital-argizink-plus-30",
+      "name": "آرگی‌زینک پلاس یوروویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:ams-pedia-well-multi-30",
+      "name": "پدیا ول مولتی ای‌ام‌اس",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "pack:bebewink-ad-dha-30",
+      "name": "قطره آ+د و دی‌اچ‌ای بب‌وینک",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "pack:biocol-kids-ctr-orange-150",
+      "name": "بایوکل کیدز سی‌تی‌آر پرتقالی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "pack:neo-peques-probiotic-eight-vials",
+      "name": "نئو پکس پروبیوتیک توتی‌فروتی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:vivakids-kidybiome-inulin-baby-15",
+      "name": "کیدی‌بایوم بیبی با اینولین ویواکیدز",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "pack:bebewink-defense-strawberry-150",
+      "name": "دفنس توت‌فرنگی بب‌وینک",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "pack:arian-dr-kids-orange-300",
+      "name": "دکتر کیدز پرتقالی آریان سلامت سینا",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "pack:vanda-hemosom-plus-150",
+      "name": "هموسام پلاس واندا",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "pack:pediamond-lactoferrin-orange-30",
+      "name": "قطره لاکتوفرین پرتقالی پدیاموند",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "pack:abian-liqo-mune-250",
+      "name": "لیکو میون پرتقالی ابیان",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:abian-liqo-multi-strawberry-250",
+      "name": "لیکو مولتی توت‌فرنگی ابیان",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:abian-liqo-royal-jelly-250",
+      "name": "لیکو رویال ژلی ابیان",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "pack:natures-plenty-teens-multi-30",
+      "name": "مولتی‌ویتامین تینز نیچرز پلنتی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:smarty-max-attention-focus-150",
+      "name": "اتنشن و فوکوس اسمارتیمکس",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "pack:alltone-and-infants-30",
+      "name": "قطره آ و د نوزادان آل‌تون",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "pack:vana-bd-vitamin-e-30",
+      "name": "قطره ویتامین ای بی‌انددی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 5
+    },
+    {
+      "key": "pack:gummy-galaxy-multi-60",
+      "name": "مولتی‌ویتامین گامی گلکسی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:intrapharm-folico-15",
+      "name": "قطره فولیکو اینترافارم",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "pack:bsk-clever-kids-200-30",
+      "name": "کلور کیدز ۲۰۰ بی‌اس‌کی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:dana-omega3-plus-acde-60",
+      "name": "امگا۳ پلاس آ، ث، د و ای دانا",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:simorgh-simovit-multivitamin-30",
+      "name": "قطره مولتی‌ویتامین سیموویت سیمرغ دارو",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:behestan-zinc-gluconate-orange-120",
+      "name": "شربت زینک گلوکونات پرتقالی بهستان",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:sanostol-immuno-orange-155",
+      "name": "سانستول ایمونو پرتقالی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:shayegan-quatrekids-multivitamins-30",
+      "name": "قطره کواترکیدز مولتی‌ویتامین شایگان",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:natures-plenty-kids-multi-effervescent-strawberry-20",
+      "name": "مولتی‌ویتامین جوشان توت‌فرنگی کودک نیچرز پلنتی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "administrationFa",
+        "storageFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "pack:bioformula-zincokid-chocolate-200",
+      "name": "شربت زینکوکید شکلاتی بایوفرمول",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:gmp-prokid-capsules-10",
+      "name": "پروکید گسترش میلاد فارمد، کپسول",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "pack:pediabest-multi-iron-zinc-30",
+      "name": "قطره مولتی‌ویتامین، آهن و روی پدیابست",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "pack:biofant-baby-15",
+      "name": "بیوفنت بیبی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:bio-sleep-melatonin-180",
+      "name": "بایو اسلیپ ملاتونین",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:bio-basics-children-30",
+      "name": "بایوبیسیکس چیلدرن",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:vitarol-kharazmi-d3-30",
+      "name": "ویتارول خوارزمی D3",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:apovital-new-calciumsoft-200",
+      "name": "نیو کلسیم سافت آپوویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:vivakids-calcijoy-200",
+      "name": "کلسی‌جوی لیکوئید ویواکیدز",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:kharazmi-calcium-200",
+      "name": "کلسیم خوارزمی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:nora-calci-plus",
+      "name": "نورا کلسی پلاس",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:eurho-vital-gelee-royal-plus-200",
+      "name": "ژله رویال پلاس مولتی‌ویتامین یوروویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:suprabion-calcitra-200",
+      "name": "کلسیترا سوپرابیون",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:simosed-sleep-120",
+      "name": "سیموسد سیمرغ دارو عطار",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:nutri-fizz-calcium-forte-500",
+      "name": "کلسیم فورت نوتری فیز",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:calciren-kharazmi-200",
+      "name": "کلسی‌رن خوارزمی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:vitokid-alhavi-multivitamin-30",
+      "name": "قطره ویتوکید مولتی‌ویتامین الحاوی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:supplex-calcium-300",
+      "name": "شربت کلسیم ساپلکس",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:daymond-pediamond-dha-vitamin-d-30",
+      "name": "قطره پدیاموند DHA + ویتامین D دیموند",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:bioformula-vitamin-d3-babies-15",
+      "name": "قطره ویتامین D3 بایوفرمولا برای کودکان",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:darou-afshan-pedia-ad-plus-k",
+      "name": "قطره پدیا آ د پلاس کا",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:osteo-healthimin-200",
+      "name": "استئو هلثی مین",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:hakim-multikim-120",
+      "name": "شربت مولتی‌کیم حکیم",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:vivatune-osticap-liquid-200",
+      "name": "اوستی‌کپ مایع ویواتیون",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:alhavi-trid3-120-white-cap",
+      "name": "شربت تری‌دی‌تری الحاوی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:arti-cold-kids-artiman-60",
+      "name": "شربت آرتی‌کلد کودکان سلامت گستر آرتیمان",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:healthimin-zinc-gluconate-120",
+      "name": "شربت زینک گلوکونات هلثی‌مین",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:eurhovital-kids-fizz-cola-20",
+      "name": "قرص جوشان کیدز فیز یوروویتال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:bioprosyn-liposomal-iron-30",
+      "name": "بیوپروسین آهن لیپوزومال",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 4
+    },
+    {
+      "key": "pack:bioformula-ad3-strawberry-15",
+      "name": "بایوفرمولا آ و د۳ توت‌فرنگی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:bioformula-lipokid-15",
+      "name": "لیپوکید بایوفرمولا",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:ams-pediawell-d800-30",
+      "name": "پدیاول دی ۸۰۰ آ ام اس",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:hihealth-camvit-fort-30",
+      "name": "کامویت فورت های‌هلث",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:optimum-vitamin-d3-30",
+      "name": "اپتیموم ویتامین د۳",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:vitabiotics-ultra-vitamin-d-30",
+      "name": "اولترا ویتامین دی ویتابیوتیکس",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:eurhovital-ad3k2-30",
+      "name": "آ د۳ کا۲ یوروویتال کودکان",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+      "name": "ویتامین د۳ هلثی کیدز هلند اند بارت",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:pedia-d3-30",
+      "name": "پدیا د۳ قطره خوراکی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:vivakids-lacinfant-baby-15",
+      "name": "لاکت اینفنت بیبی ویواکیدز",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 2
+    },
+    {
+      "key": "pack:vitabiotics-immunace-liquid-200",
+      "name": "ایمیونس مایع ویتابیوتیکس",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:baby-and-dad-royal-sleep-30",
+      "name": "رویال اسلیپ بیبی اند دد",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 2
+    },
+    {
+      "key": "pack:vitane-irovit-lipo-forte-30",
+      "name": "آیروویت لیپو فورت ویتان",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 2
+    },
+    {
+      "key": "pack:simorgh-attentalin-120",
+      "name": "اتنتالین سیمرغ دارو عطار",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 2
+    },
+    {
+      "key": "pack:gmp-prodigest-30",
+      "name": "کپسول پرودایجست گسترش میلاد فارمد",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:gmp-proflor-pouya-10",
+      "name": "کپسول پروفلور پویا",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:vitaland-vitamin-c-syrup-200",
+      "name": "شربت ویتامین C ویتالند",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    },
+    {
+      "key": "pack:simorgh-calmerz-orange-syrup-200",
+      "name": "شربت کالمرز پرتقالی",
+      "reviewStatus": "needs_product_label_review",
+      "clinicalApprovalGranted": false,
+      "missingOrUnclearFields": [
+        "indicationSummaryFa",
+        "doseReferenceFa",
+        "storageFa",
+        "afterOpeningNoteFa"
+      ],
+      "sourceCount": 3
+    }
+  ]
+}
