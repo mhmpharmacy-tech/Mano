@@ -172,9 +172,11 @@ class CatalogReferenceProfilesTest {
             row.getString("key")
         }.toSet()
         assertEquals(75, reviewedKeys.size)
-        val verifiedGeneralKeys = setOf("pack:colda-maris-pro-20", "pack:salmex-sina-mdi-25-200")
+        val inUsePendingKeys = setOf("family:stadin-d-raha-200", "family:stadin-dc-raha-200", "family:stadin-g-raha-200", "pack:colda-maris-pro-20", "pack:salmex-sina-mdi-25-200")
+        val verifiedInUseKeys = setOf("family:amoxicillin-farabi", "family:azithromycin-farabi")
+        val verifiedGeneralKeys = inUsePendingKeys + verifiedInUseKeys
         assertEquals(counts.getInt("withExactStorage") - reviewedKeys.size + verifiedGeneralKeys.size, archivedExactStorage.size)
-        assertEquals(71, root.getJSONObject("counts").getInt("withExactStorage"))
+        assertEquals(76, root.getJSONObject("counts").getInt("withExactStorage"))
         val contradictoryStorage = rawByKey.filterValues { row ->
             row.optBoolean("storageExact", false) && row.optJSONArray("missingFields")?.let { fields ->
                 (0 until fields.length()).any { fields.optString(it) == "storageExact" }
@@ -182,14 +184,20 @@ class CatalogReferenceProfilesTest {
         }.keys
         assertEquals(0, contradictoryStorage.size)
         assertEquals(archivedExactStorage - storageHolds, profiles.values.filter { it.storageExact }.map { it.key }.toSet())
-        val reconciled = rawByKey.filterValues { it.optString("storageReconciliation20261226") in setOf("exact_package_source_required", "exact_general_storage_verified_in_use_pending") }.keys
+        val reconciled = rawByKey.filterValues { it.optString("storageReconciliation20261226") in setOf("exact_package_source_required", "exact_general_storage_verified_in_use_pending", "manufacturer_storage_and_in_use_verified") }.keys
         assertEquals(reviewedKeys, reconciled)
         for (key in reconciled) {
             val profile = requireNotNull(profiles[key])
             if (key in verifiedGeneralKeys) {
                 assertTrue(profile.storageExact)
                 assertFalse("storageExact" in profile.missingFields)
-                assertTrue(profile.afterOpeningNoteFa?.contains("تأیید نشده است") == true)
+                if (key in inUsePendingKeys) {
+                    assertTrue(profile.afterOpeningNoteFa?.contains("تأیید نشده است") == true)
+                } else {
+                    assertTrue(profile.afterOpeningNoteFa?.contains("۷ روز") == true)
+                    assertTrue(profile.afterOpeningNoteFa?.contains("۲۰ تا ۲۵") == true)
+                    assertFalse(profile.afterOpeningNoteFa?.contains("تأیید نشده است") == true)
+                }
             } else {
                 assertFalse(profile.storageExact)
                 assertTrue(profile.storageFa.contains("بروشور همین بسته تأیید نشده"))
