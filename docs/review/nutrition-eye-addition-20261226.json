@@ -311,15 +311,6 @@
       "publicCatalogEnabled": false,
       "photoVerified": false,
       "note": "تزریقی؛ مناسب پیشنهاد خودکار کودک نیست"
-    },
-    {
-      "name": "Folimax",
-      "action": "review_existing_candidate",
-      "existingId": "candidate_folimax",
-      "reference": "https://digionlinepharmacy.com/product/folimax/",
-      "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false,
-      "photoVerified": false
     }
   ],
   "existingClinicalApprovalPreserved": true,
@@ -333,6 +324,46 @@
       "name": "استئو‌جویس",
       "status": "resolved_by_owner",
       "reopen": false
+    },
+    {
+      "name": "فولیمکس آلتون ۳۰ میلی‌لیتر",
+      "existingKey": "family:alltone-folimax-30",
+      "status": "owner_approved_existing_product",
+      "reopen": false,
+      "scope": "تأیید اعلام‌شده مالک؛ بدون تغییر دوز یا هویت موجود"
+    }
+  ],
+  "existingCatalogMatches": [
+    {
+      "key": "family:alltone-folimax-30",
+      "decision": "preserve_owner_approved",
+      "source": "src/data/clinical-rules/iranian-composition-evidence.json"
+    },
+    {
+      "key": "family:bsk-kid3-15",
+      "decision": "reuse_existing",
+      "reportedStrength": "400 IU / 1 mL",
+      "source": "https://bsk.ir/products/کید3/",
+      "labelVerified": false
+    },
+    {
+      "key": "family:bsk-kid3-fort-15",
+      "decision": "preserve_existing_owner_review",
+      "reportedStrength": null,
+      "note": "اختلاف متن سایت و جعبه قبلاً ثبت شده؛ تبدیل قطره انجام نشود.",
+      "source": "docs/review/clinical-product-completion/20261225-irox-vanilla-kid3-carton-resolution.md"
+    },
+    {
+      "key": "family:vitane-d-trol-30",
+      "decision": "reuse_existing",
+      "reportedStrength": "400 IU / 1 mL",
+      "labelVerified": false
+    },
+    {
+      "key": "family:vitabiotics-ultra-d3-30",
+      "decision": "reuse_existing",
+      "reportedStrength": "1000 IU / 1 mL",
+      "labelVerified": false
     }
   ]
 }
