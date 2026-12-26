@@ -1,3 +1,4 @@
+import supplementDisplay from '../data/clinical-rules/supplement-counseling-display.json';
 import rawProfiles from '../data/clinical-rules/catalog-reference-profiles.json';
 
 import reviewedDisplay from '../data/catalog-review/20261225-reviewed-profile-display.json';
@@ -28,7 +29,18 @@ export interface AtlasNutrientFact {
   servingUnitDisplayFa?: string | null;
 }
 
+export interface SupplementCounselingDisplay {
+  topic: string;
+  indicationFa: string;
+  timingFa: string;
+  toothFa: string;
+  doseNoteFa: string;
+  sources: string[];
+}
+const supplementGuidance = supplementDisplay.entries as Record<string, SupplementCounselingDisplay>;
+
 export interface CatalogReferenceProfile {
+  supplementCounseling?: SupplementCounselingDisplay | null;
   key: string;
   name: string;
   nameEn: string | null;
@@ -171,6 +183,7 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
 
     map.set(key, {
       key,
+      supplementCounseling: obj.group === 'supplement' ? (supplementGuidance[key] ?? null) : null,
       name: reviewed?.name ?? (ownerConfirmedFort ? "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر" : (asNonEmptyString(obj.name) ?? key)),
       nameEn: asNonEmptyString(obj.nameEn),
       group: asNonEmptyString(obj.group) ?? '',
