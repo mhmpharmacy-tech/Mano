@@ -357,8 +357,16 @@ export const NutritionAdvisorScreen: React.FC = () => {
       {!isBlocked && ageMonths !== null && ageMonths < 12 ? (
         <div className="mano-sheet-section mano-sheet-band-danger flex items-center gap-2 text-xs font-bold">
           <ShieldAlert className="h-4 w-4 shrink-0" />
-          <span>محدودیت زیر ۱۲ ماه: عسل، شیر گاو به عنوان نوشیدنی، نمک افزوده، انگور و آجیل کامل اکیداً ممنوع هستند.</span>
+          <span>محدودیت زیر ۱۲ ماه: عسل و شیر گاو به‌عنوان نوشیدنی ندهید و به غذای کودک نمک اضافه نکنید.</span>
         </div>
+      ) : null}
+
+      {!isBlocked ? (
+        <SeverityAlert
+          severity="caution"
+          title="پیشگیری از خفگی هنگام غذا خوردن"
+          body="خطر خفگی با یک‌سالگی تمام نمی‌شود. به کودک خردسال انگور کامل یا مغز کامل ندهید. اندازه، شکل و نرمی غذا را با توان جویدن و بلع کودک هماهنگ کنید و هنگام غذا خوردن، کودک را نشسته و زیر نظر نگه دارید."
+        />
       ) : null}
 
       {activePlan && !isBlocked ? (
