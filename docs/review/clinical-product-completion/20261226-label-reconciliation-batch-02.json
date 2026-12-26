@@ -11,19 +11,21 @@
         "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/",
         "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
         "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/",
-        "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
+        "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+        "https://en.bsk.ir/products/liposofer-multi-drops/",
+        "https://darunet.com/product/bsk-liposofer-multi-drop/"
       ],
       "evidence": {
         "ingredient": "در هر mL: آهن 10 mg، A 1500 IU، D 400 IU، E 3 IU، اسید فولیک 80 µg، B12 2 µg، B1 0.5 mg، B2 0.5 mg، B3 4 mg، B6 0.4 mg؛ بطری 30 mL.",
-        "manufacturerAge": "سازنده: زیر ۲ سال؛ حداقل سن عددی مشخص نیست.",
+        "manufacturerAge": "سازنده: شیرخواران و کودکان زیر ۲ سال؛ حداقل سن عددی تعیین نشده.",
         "manufacturerServing": "گزارش سازنده: حداکثر 1 mL/day یا طبق نظر پزشک؛ تکان دادن و استفاده از قطره‌چکان مدرج؛ نه دوز درمانی.",
         "storageBefore": "کمتر از 25°C، خشک و دور از نور.",
-        "storageAfter": "گزارش سازنده: سه ماه پس از بازشدن.",
+        "storageAfter": "سازنده انگلیسی مخصوص همین قطره: حداکثر سه ماه پس از بازشدن، کمتر از 25°C، دور از نور؛ مدت بعد بازشدن محصول فورت/معمولی قابل تعمیم نیست.",
         "indication": "مکمل آهن و ویتامین‌ها.",
         "safety": "خطر مصرف بیش‌ازحد آهن؛ مجموع آهن و A و D بررسی شود. اضافه‌بار آهن، هموکروماتوز، هموسیدروز، کم‌خونی همولیتیک و حساسیت نیازمند ارزیابی‌اند."
       },
       "holds": [
-        "تطبیق بروشور ایران، سن شروع، نوع شیمیایی A و مقدار آهن المنتال؛ محدودیت مصرف در شرایط خاص."
+        "حداقل سن، شکل شیمیایی A و تأیید مبنای آهن المنتال از بروشور جاری."
       ],
       "reviewStatus": "evidence_pending_exact_label_and_pharmacist",
       "ageEligibility": null,
@@ -32,16 +34,26 @@
       "clinicalApproved": false,
       "approvedForRuntime": false,
       "publishAllowed": false,
-      "doseCalculationEligible": false
+      "doseCalculationEligible": false,
+      "fieldReconciliation": {
+        "storageAfter": "manufacturer_product_specific_corroborated",
+        "ingredient": "manufacturer_reported",
+        "minimumAge": "unknown",
+        "vitaminAForm": "unknown",
+        "ironElementalBasis": "not_explicit",
+        "reviewDate": "2026-12-26",
+        "exactLabelRequired": true
+      }
     },
     {
       "key": "family:bsk-kid3-15",
       "sources": [
         "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3/",
-        "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/"
+        "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/",
+        "https://asamdaroo.com/product/bsk-kid3-drops-15-ml/"
       ],
       "evidence": {
-        "ingredient": "D3 400 IU/mL؛ 15 mL؛ با KiD3 Forte متفاوت است.",
+        "ingredient": "D3 400 IU/mL (10 µg/mL)؛ 15 mL؛ سازنده و داروخانه ایرانی هم‌خوان‌اند. KiD3 Forte محصول جداگانه است؛ واحد هر قطره یا مدت مصرف فورت به این محصول منتقل نمی‌شود.",
         "manufacturerAge": "سازنده: شیرخوار و کودک؛ حداقل سن عددی ذکر نشده.",
         "manufacturerServing": "گزارش سازنده 1 mL/day؛ نه دوز فردی.",
         "storageBefore": "کمتر از 25°C، خشک و دور از نور؛ از انجماد محافظت شود.",
@@ -50,7 +62,7 @@
         "safety": "هایپرکلسمی، افزایش ویتامین D و حساسیت؛ مجموع مکمل‌ها، بیماری کلیه و مصرف تیازید یا دیگوکسین نیازمند بررسی."
       },
       "holds": [
-        "مدت پس از بازشدن، سن شروع و تطبیق بسته دقیق."
+        "بروشور همین نسخه برای حداقل سن و مهلت پس از بازشدن؛ عدم انتقال اطلاعات Forte."
       ],
       "reviewStatus": "evidence_pending_exact_label_and_pharmacist",
       "ageEligibility": null,
@@ -59,26 +71,35 @@
       "clinicalApproved": false,
       "approvedForRuntime": false,
       "publishAllowed": false,
-      "doseCalculationEligible": false
+      "doseCalculationEligible": false,
+      "fieldReconciliation": {
+        "concentration": "manufacturer_and_local_market_corroborated",
+        "minimumAge": "unknown",
+        "afterOpeningDuration": "unknown",
+        "reviewDate": "2026-12-26",
+        "exactLabelRequired": true
+      }
     },
     {
       "key": "family:bsk-klevikids-30",
       "sources": [
         "https://bsk.ir/products/%DA%A9%D9%84%D9%88%DB%8C-%DA%A9%DB%8C%D8%AF%D8%B2/",
         "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
-        "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/"
+        "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/",
+        "https://bsk.ir/پرسش-و-پاسخ/",
+        "https://darunet.com/product/قطره-کلوی-کیدز-بی-اس-کی/"
       ],
       "evidence": {
         "ingredient": "در هر mL: DHA 40 mg، A 1500 IU، D3 600 IU، E 10 IU؛ 30 mL.",
         "manufacturerAge": "سازنده: شیرخوار و کودک؛ بدون حداقل سن عددی.",
         "manufacturerServing": "گزارش سازنده 1 mL یا طبق دستور پزشک؛ قطره‌چکان مدرج.",
         "storageBefore": "کمتر از 25°C، خشک و دور از نور؛ جلوگیری از انجماد.",
-        "storageAfter": null,
+        "storageAfter": "FAQ رسمی BSK برای کلوی کیدز: تا سه ماه قابل استفاده در دمای محیط به دلیل پایه روغنی؛ عبارت صریح «بعد بازشدن» در سؤال نیست؛ این مهلت به عنوان مدت قطعی پس از بازشدن فعال نمی‌شود.",
         "indication": "تکمیل دریافت DHA و ویتامین‌ها.",
         "safety": "مجموع ویتامین‌های محلول در چربی بررسی شود؛ ادعاهای درمان ADHD تأیید نمی‌شوند."
       },
       "holds": [
-        "تطبیق بسته و مدت بعد بازشدن، حداقل سن، شکل ویتامین A."
+        "تأیید کتبی اینکه سه ماه از تاریخ بازشدن است، حداقل سن و نوع A."
       ],
       "reviewStatus": "evidence_pending_exact_label_and_pharmacist",
       "ageEligibility": null,
@@ -87,7 +108,15 @@
       "clinicalApproved": false,
       "approvedForRuntime": false,
       "publishAllowed": false,
-      "doseCalculationEligible": false
+      "doseCalculationEligible": false,
+      "fieldReconciliation": {
+        "storageGeneral": "manufacturer_faq_ambient_stability",
+        "afterOpeningDuration": "not_explicitly_tied_to_opening",
+        "minimumAge": "unknown",
+        "vitaminAForm": "unknown",
+        "reviewDate": "2026-12-26",
+        "exactLabelRequired": true
+      }
     },
     {
       "key": "family:bsk-dear-bear-multi-60",
@@ -95,19 +124,22 @@
         "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AF%DB%8C%D8%B1-%D8%A8%D8%B1/",
         "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html",
         "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
-        "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/"
+        "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/",
+        "https://en.bsk.ir/products/multi-vitamin-delayed-release-lozenges/",
+        "https://ebneyamin.ir/Store/bsk-dear-bear-multivitamin-gummies-60-count/",
+        "https://digionlinepharmacy.com/product/childrens-multivitamin-dear-bear-gummies/"
       ],
       "evidence": {
         "ingredient": "جدول سازنده با عنوان «هر یک ساشه»: D3 400 IU، A 200 IU، E 5 mg، B1 0.24 mg، B3 4.8 mg، B6 1 mg، B9 0.15 mg، B7 75 µg، B12 3 µg؛ بسته 60 پاستیل؛ مقدار هر پاستیل قابل استنتاج نیست.",
-        "manufacturerAge": "صفحه سازنده عبارت کلی همه سنین دارد؛ سن مجاز عددی یا توان جویدن تثبیت نشده.",
-        "manufacturerServing": "عبارت ۱ تا ۲ واحد در سایت سازنده؛ به علت اختلاف واحد، قابل استفاده برای دوز نیست.",
+        "manufacturerAge": "دو داروخانه ایرانی برای محصول 60 عددی بالای ۳ سال گزارش کرده‌اند؛ عبارت کلی همه سنین سازنده برای تعیین سن مجاز معتبر نیست. توانایی ایمن جویدن مستقل از سن بررسی شود.",
+        "manufacturerServing": "سازنده ۱ تا ۲ واحد روزانه گزارش کرده است؛ جدول فارسی و انگلیسی هر دو اشتباهاً/به‌طور مبهم ساشه را ذکر می‌کنند. مقدار هر پاستیل از جدول قابل تأیید نیست.",
         "storageBefore": "کمتر از 25°C، خشک و دور از نور.",
         "storageAfter": null,
         "indication": "مکمل مولتی‌ویتامین.",
         "safety": "خطر خفگی پاستیل در کودک خردسال؛ خطر مصرف چند واحد به عنوان شیرینی؛ مجموع A و D."
       },
       "holds": [
-        "P0: رفع ناسازگاری ساشه/پاستیل با برچسب واقعی؛ سن مجاز، تعداد واحد و شرایط بعد بازشدن."
+        "P0: تصویر واضح جدول Supplement Facts بسته 60 عددی؛ سن دقیق و مدت پس از بازشدن."
       ],
       "reviewStatus": "evidence_pending_exact_label_and_pharmacist",
       "ageEligibility": null,
@@ -116,7 +148,14 @@
       "clinicalApproved": false,
       "approvedForRuntime": false,
       "publishAllowed": false,
-      "doseCalculationEligible": false
+      "doseCalculationEligible": false,
+      "fieldReconciliation": {
+        "minimumAge": "local_market_corroborated_not_label_approved",
+        "servingUnit": "unresolved_manufacturer_bilingual_conflict",
+        "afterOpeningDuration": "unknown",
+        "reviewDate": "2026-12-26",
+        "exactLabelRequired": true
+      }
     },
     {
       "key": "family:bsk-dear-bear-d3-60",
@@ -124,11 +163,14 @@
         "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AF3-%D8%AF%DB%8C%D8%B1-%D8%A8%D8%B1/",
         "https://ebneyamin.ir/Store/bsk-dear-bear-vitamin-d3-gummies-60-count/",
         "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html",
-        "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/"
+        "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/",
+        "https://en.bsk.ir/products/vitamin-d3-delayed-release-lozenges/",
+        "https://mosbatesabz.com/product/bsk-vitamin-d3-dear-bear-pcs/",
+        "https://asamdaroo.com/product/پاستیل-خرسی-ویتامین-d3-دیر-بر-بی-اس-کی-60-عد/"
       ],
       "evidence": {
-        "ingredient": "جدول سازنده 600 IU با عنوان «هر یک ساشه»؛ بسته 60 پاستیل. گزارش فروشنده مقدار را به پاستیل نسبت می‌دهد؛ واحد قطعی نیست.",
-        "manufacturerAge": "گزارش فروشنده ۳ سال به بالا؛ سازنده/بروشور ایران تأیید نشده.",
+        "ingredient": "600 IU D3 (15 µg) در هر پاستیل: گزارش هم‌خوان دو داروخانه برای بسته 60 عددی؛ جدول رسمی فارسی/انگلیسی عنوان ساشه دارد. مقدار فوق فقط کاندید اصلاح بر اساس بازار است و هنوز نمی‌توان آن را به موتور دوز فرستاد.",
+        "manufacturerAge": "گزارش بازار بالای ۳ سال؛ عبارت همه سنین سازنده با خطر خفگی سازگار نیست و سن قطعی نیازمند برچسب است.",
         "manufacturerServing": "گزارش فروشنده یک پاستیل؛ قابل تبدیل به دوز قطعی نیست.",
         "storageBefore": "گزارش فروشنده محل خشک، خنک، تاریک و دربسته؛ دمای عددی معتبر نامشخص.",
         "storageAfter": null,
@@ -136,7 +178,7 @@
         "safety": "خطر خفگی؛ مصرف اتفاقی چند پاستیل و تجمع D."
       },
       "holds": [
-        "P0: واحد ساشه/پاستیل، سن و serving، دمای عددی و مدت بعد بازشدن."
+        "P0: تصویر جدول مقدار در هر پاستیل و سن/تعداد مصرف روی بسته؛ نگهداری بعد بازشدن."
       ],
       "reviewStatus": "evidence_pending_exact_label_and_pharmacist",
       "ageEligibility": null,
@@ -145,25 +187,34 @@
       "clinicalApproved": false,
       "approvedForRuntime": false,
       "publishAllowed": false,
-      "doseCalculationEligible": false
+      "doseCalculationEligible": false,
+      "fieldReconciliation": {
+        "concentration": "market_corroborated_per_gummy_manufacturer_unit_conflict",
+        "minimumAge": "market_reported",
+        "afterOpeningDuration": "unknown",
+        "reviewDate": "2026-12-26",
+        "exactLabelRequired": true
+      }
     },
     {
       "key": "family:bsk-liposofer-forte-30",
       "sources": [
         "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/",
-        "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
+        "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+        "https://bsk.ir/پرسش-و-پاسخ/",
+        "https://davadoni.com/product/dm-3671/لیپوزوفر-فورت-30-میلی-لیتر"
       ],
       "evidence": {
-        "ingredient": "آهن 14 mg/mL؛ 30 mL؛ با لیپوزوفر معمولی و مولتی یکسان نیست.",
+        "ingredient": "آهن لیپوزومال 14 mg/mL (سازنده: 1 mL معادل 14 mg آهن)؛ سوسپانسیون قطره خوراکی 30 mL؛ جدا از معمولی و مولتی.",
         "manufacturerAge": "شیرخوار و کودک؛ سن آغاز عددی تثبیت نشده.",
         "manufacturerServing": "گزارش سازنده 1 mL یا طبق نظر پزشک؛ تکان دادن و قطره‌چکان مدرج؛ نه دوز درمانی.",
         "storageBefore": "کمتر از 25°C، خشک و دور از نور، عدم انجماد؛ مکمل رکورد قبلی نگهداری.",
-        "storageAfter": null,
+        "storageAfter": "FAQ رسمی BSK دو ماه پس از بازشدن برای لیپوزوفر و لیپوزوفر قرمز گزارش می‌کند؛ نام Forte و غلظت در سؤال ذکر نشده، بنابراین به عنوان مدت قطعی این SKU ثبت نمی‌شود.",
         "indication": "مکمل آهن.",
-        "safety": "خطر مسمومیت با آهن؛ اضافه‌بار آهن، هموکروماتوز، هموسیدروز، کم‌خونی همولیتیک و حساسیت."
+        "safety": "خطر مسمومیت با آهن؛ اضافه‌بار آهن، هموکروماتوز، هموسیدروز، کم‌خونی همولیتیک و حساسیت.؛ سازنده در نوزاد نارس با E پایین، مشورت پزشک را ضروری می‌داند."
       },
       "holds": [
-        "تطبیق مقدار آهن المنتال و سن آغاز؛ مدت پس از بازشدن مخصوص همین محصول."
+        "بروشور Forte با غلظت 14 mg/mL برای تأیید مهلت بعد بازشدن و سن شروع؛ مبنای المنتال صریح."
       ],
       "reviewStatus": "evidence_pending_exact_label_and_pharmacist",
       "ageEligibility": null,
@@ -172,26 +223,34 @@
       "clinicalApproved": false,
       "approvedForRuntime": false,
       "publishAllowed": false,
-      "doseCalculationEligible": false
+      "doseCalculationEligible": false,
+      "fieldReconciliation": {
+        "concentration": "manufacturer_and_market_corroborated",
+        "afterOpeningDuration": "brand_variant_not_confirmed",
+        "minimumAge": "unknown",
+        "reviewDate": "2026-12-26",
+        "exactLabelRequired": true
+      }
     },
     {
       "key": "base:eurhovital-ferrokids",
       "sources": [
         "https://hakimanteb.com/products/فرو-كيدز/",
         "https://hakimanteb.com/en/products/ferrokids-drops/",
-        "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
+        "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+        "https://mosbatesabz.com/product/eurho-vital-ferrokids-drops-30-ml/"
       ],
       "evidence": {
-        "ingredient": "تعارض مستقیم سازنده محلی: فارسی 10 mg/mL آهن میکروانکپسوله پیروفسفات؛ انگلیسی 15 mg/mL؛ بسته 30 mL.",
+        "ingredient": "کاندید اولیه بازار ایران: 10 mg/mL آهن؛ صفحه فارسی سازنده 10 mg/mL و جدول داروخانه 10 mg در وعده را گزارش می‌کنند؛ انگلیسی سازنده 15 mg/mL. واحد وعده داروخانه با mL قطعی نیست. انتخاب نهایی غلظت ممنوع تا رؤیت برچسب جاری.",
         "manufacturerAge": "هر دو صفحه زیر ۲ سال؛ حداقل سن عددی قطعی نیست.",
-        "manufacturerServing": "فارسی سازنده 1 mL/day؛ به دلیل تعارض غلظت غیرقابل استفاده برای محاسبه.",
-        "storageBefore": null,
-        "storageAfter": "پاسخ‌های تاریخی سازنده متفاوت: یک ماه (2023)، سه ماه (2019)، 40 روز (2017)؛ هیچ‌یک به عنوان زمان قطعی انتخاب نشد.",
+        "manufacturerServing": "سازنده فارسی 1 mL/day؛ پاسخ قدیمی داروخانه 0.5 mL/15 قطره؛ اختلاف غلظت و حجم مصرف، هر دو نیازمند برچسب جاری.",
+        "storageBefore": "بازار: محیط خنک و دور نور؛ دمای عددی نامشخص.",
+        "storageAfter": "بازار ایران: یخچال بعد بازشدن؛ پاسخ تاریخی سازنده 40 روز/یک ماه/سه ماه متفاوت است. مهلت عددی و بازه دمایی قطعی نیست.",
         "indication": "مکمل آهن.",
         "safety": "خطای بالقوه 50٪ اختلاف غلظت و خطر مصرف بیش‌ازحد آهن؛ برچسب جاری لازم است."
       },
       "holds": [
-        "P0: تطبیق غلظت 10/15 mg/mL، مقدار آهن المنتال، مهلت بعد بازشدن، دما و سن با بسته جاری."
+        "P0: عکس خوانای جدول آهن المنتال، مقدار در mL، دستور مصرف، مدت و دمای پس از بازشدن از بسته جاری."
       ],
       "reviewStatus": "evidence_pending_exact_label_and_pharmacist",
       "ageEligibility": null,
@@ -200,7 +259,15 @@
       "clinicalApproved": false,
       "approvedForRuntime": false,
       "publishAllowed": false,
-      "doseCalculationEligible": false
+      "doseCalculationEligible": false,
+      "fieldReconciliation": {
+        "concentration": "critical_unresolved_authoritative_conflict",
+        "serving": "critical_unresolved",
+        "coldStorage": "market_reported",
+        "afterOpeningDuration": "conflicting_historical_manufacturer_responses",
+        "reviewDate": "2026-12-26",
+        "exactLabelRequired": true
+      }
     },
     {
       "key": "base:eurhovital-baby-juice",
@@ -208,19 +275,21 @@
         "https://hakimanteb.com/products/بیبی-جویس/comment-page-1/",
         "https://hakimanteb.com/en/products/babyjuice-drops/",
         "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
-        "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/"
+        "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/",
+        "https://ebneyamin.ir/Store/eurho-vital-new-baby-juice-drops-30-ml/",
+        "https://www.davacenter.com/product/eurho-vital-babyjuice-drops-30-ml/"
       ],
       "evidence": {
-        "ingredient": "جدول انگلیسی محلی در هر mL: C40 mg، E6 mg، نیاسین4 mg، B5 1.8 mg، B2 0.7 mg، B1 0.6 mg، B6 0.4 mg، A450 µg/1500 IU، فولیک150 µg، D10 µg/400 IU، B12 1 µg؛ 30 mL. K و بیوتین در جدول مشاهده‌شده نیستند؛ کاتالوگ/بازار اختلاف دارد.",
+        "ingredient": "جدول انگلیسی محلی در هر mL: C40 mg، E6 mg، نیاسین4 mg، B5 1.8 mg، B2 0.7 mg، B1 0.6 mg، B6 0.4 mg، A450 µg/1500 IU، فولیک150 µg، D10 µg/400 IU، B12 1 µg؛ 30 mL. K و بیوتین در جدول مشاهده‌شده نیستند؛ کاتالوگ/بازار اختلاف دارد. منابع بازار نسخه New وجود K و B7 را در فهرست اجزا گزارش کرده‌اند؛ مقدارشان نامعلوم و فرمول دقیق نسخه جدید در مقابل نسخه قدیمی قابل تفکیک نیست.",
         "manufacturerAge": "سازنده محلی زیر ۲ سال؛ حداقل سن نامشخص.",
         "manufacturerServing": "گزارش سازنده محلی 1 mL/day؛ نه دوز فردی.",
-        "storageBefore": null,
-        "storageAfter": null,
+        "storageBefore": "بازار: زیر 25°C، خشک، تاریک.",
+        "storageAfter": "دو داروخانه: یخچال؛ دواسنتر حداکثر یک ماه گزارش کرده است. مهلت و دمای عددی به تأیید بروشور نیاز دارد.",
         "indication": "مکمل مولتی‌ویتامین شیرخوار.",
         "safety": "تجمع A و D؛ عدم نتیجه‌گیری از فهرست ناقص درباره وجود/عدم وجود K و بیوتین."
       },
       "holds": [
-        "تطبیق ترکیبات K/بیوتین، شکل A، شرایط قبل/بعد بازشدن و سن آغاز."
+        "بروشور نسخه New برای K/B7 و مقدارشان، فرم A، سن آغاز و تأیید مهلت یخچال."
       ],
       "reviewStatus": "evidence_pending_exact_label_and_pharmacist",
       "ageEligibility": null,
@@ -229,7 +298,16 @@
       "clinicalApproved": false,
       "approvedForRuntime": false,
       "publishAllowed": false,
-      "doseCalculationEligible": false
+      "doseCalculationEligible": false,
+      "fieldReconciliation": {
+        "storageBefore": "local_market_reported",
+        "refrigeration": "local_market_corroborated",
+        "afterOpeningDuration": "single_market_source_one_month",
+        "vitaminKBiotin": "presence_reported_new_variant_amount_unknown",
+        "minimumAge": "unknown",
+        "reviewDate": "2026-12-26",
+        "exactLabelRequired": true
+      }
     },
     {
       "key": "base:eurhovital-kinder-multivitamin",
@@ -237,19 +315,20 @@
         "https://hakimanteb.com/products/شربت-کیندر-مولتی-ویتامین-new-kinder-multivitaminsaft/",
         "https://www.eurho-vital.com/produkte/eurho-vital-kinder-multivitaminsaft/",
         "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
-        "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/"
+        "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/",
+        "https://asamdaroo.com/product/eurho-vital-new-kinder-multivitaminsaft-200-ml/"
       ],
       "evidence": {
-        "ingredient": "مرجع آلمان در هر 5 mL: C40 mg، E4.6 mg α-TE، نیاسین6 mg NE، A450 µg RE، B5 2 mg، B2/B1/B6 هرکدام 0.5 mg، فولات200 µg، K15 µg، B12 1.2 µg، بیوتین8 µg، D10 µg، Zn5 mg؛ 200 mL. پاسخ سازنده ایران K را خطای چاپ اعلام کرده؛ فرمول محلی قطعی نیست.",
+        "ingredient": "مرجع آلمان در 5 mL: C40 mg، E4.6 mg α-TE، نیاسین6 mg NE، A450 µg RE، B5 2 mg، B2/B1/B6 هرکدام 0.5 mg، فولات200 µg، K15 µg، B12 1.2 µg، بیوتین8 µg، D10 µg، Zn5 mg؛ 200 mL. اصلاح مختص ایران: حکیمان طب در پاسخ رسمی 2025-09-30 اعلام کرده این محصول K ندارد و نوشته روی جعبه خطای چاپی است؛ بنابراین K15 µg از رکورد فرمول ایرانی حذف و فقط در مقایسه آلمان حفظ می‌شود. تأیید عدم وجود در هر سری جدید همچنان نیازمند بروشور است.",
         "manufacturerAge": "آلمان ۴ سال به بالا؛ به ایران تعمیم داده نشود.",
-        "manufacturerServing": null,
-        "storageBefore": null,
-        "storageAfter": null,
+        "manufacturerServing": "گزارش بازار ایران 5 mL روزانه؛ سن عددی محلی نیازمند بررسی؛ نسخه آلمان ۴+.",
+        "storageBefore": "بازار ایران: محل خنک و دور نور.",
+        "storageAfter": "آسام دارو: یخچال بعد بازشدن، مدت عددی ذکر نشده؛ قبل مصرف تکان داده شود.",
         "indication": "مکمل ویتامین و روی.",
         "safety": "تجمع A/D و روی؛ در مصرف‌کننده آنتاگونیست ویتامین K، فرمول دقیق حیاتی است."
       },
       "holds": [
-        "تطبیق K و سایر اجزا با بسته ایران؛ سن، مقدار مصرف و نگهداری محلی."
+        "تأیید فرمول کامل و عدم وجود K در سری فعلی، سن و مهلت بعد بازشدن."
       ],
       "reviewStatus": "evidence_pending_exact_label_and_pharmacist",
       "ageEligibility": null,
@@ -258,7 +337,15 @@
       "clinicalApproved": false,
       "approvedForRuntime": false,
       "publishAllowed": false,
-      "doseCalculationEligible": false
+      "doseCalculationEligible": false,
+      "fieldReconciliation": {
+        "vitaminK": "local_manufacturer_explicit_correction_2025_09_30",
+        "foreignFormula": "not_imported_to_local",
+        "refrigeration": "local_market_reported",
+        "minimumAge": "unknown",
+        "reviewDate": "2026-12-26",
+        "exactLabelRequired": true
+      }
     },
     {
       "key": "base:eurhovital-zinc-plus",
@@ -266,19 +353,21 @@
         "https://www.eurho-vital.com/produkte/eurho-vital-zink-plus-juice/",
         "https://hakimanteb.com/products/شربت-زینک-پلاس/",
         "https://hakimanteb.com/en/products/zinc-plus-juice/",
-        "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
+        "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+        "https://shabnamfaridfar.org/eurho-vital-zink-plus-juice-200ml/",
+        "https://www.davacenter.com/product/eurho-vital-zink-plus-juice-200-ml/"
       ],
       "evidence": {
-        "ingredient": "مرجع آلمان در هر 5 mL: Zn5 mg، C40 mg، نیاسین4 mg NE، B5 2 mg، B2/B6 هرکدام 0.65 mg، B1 0.6 mg، فولیک150 µg، بیوتین20 µg، B12 2 µg؛ 200 mL. انگلیسی سازنده ایران عنوان 1 mL و واحد روی «5 ml» دارد؛ مبنای محلی قابل اتکا نیست.",
-        "manufacturerAge": null,
-        "manufacturerServing": null,
+        "ingredient": "اصلاح مبنای جدول: در هر 5 mL روی 5 mg (=1 mg/mL)، C40 mg، نیاسین4 mg NE، B5 2 mg، B2/B6 هرکدام 0.65 mg، B1 0.6 mg، فولیک150 µg، بیوتین20 µg، B12 2 µg؛ جدول آلمان و مرجع ایرانی با GTIN 06260661801109 و بچ 01080 (انقضای 01/2025) کاملاً هم‌خوان. عنوان 1 mL و واحد 5 ml روی در انگلیسی سازنده محلی خطای محتمل ثبت شده؛ بسته جاری هنوز لازم است.",
+        "manufacturerAge": "منبع ایرانی با بچ تاریخی: بالای ۳ سال؛ سازنده محلی در پاسخ 2022 مصرف زیر ۳ سال را منوط به تجویز پزشک/داروساز می‌داند. سن مجاز و مرز ۱۰ سال نیازمند بروشور فعلی.",
+        "manufacturerServing": "منبع بازار تاریخی ۴–۱۰ سال 5 mL و ۱۰ سال به بالا 5 mL دوبار؛ مرز ۱۰ سال همپوشانی دارد، بنابراین انتخاب خودکار ممنوع.",
         "storageBefore": null,
-        "storageAfter": null,
+        "storageAfter": "دواسنتر: یخچال و حداکثر یک ماه؛ تأیید برچسب فعلی لازم.",
         "indication": "مکمل روی و ویتامین‌ها.",
         "safety": "کاهش جذب برخی تتراسایکلین‌ها و کینولون‌ها؛ مصرف بیش‌ازحد طولانی روی ممکن است کمبود مس ایجاد کند."
       },
       "holds": [
-        "P0: تعیین مبنای 1/5 mL و واحد mg/mL روی، تطبیق سن، serving و شرایط نگهداری ایران."
+        "بروشور جاری برای تأیید غلظت اصلاح‌شده، سن دقیق و حداقل، مرز ۱۰ سال، دما و مدت بازشدن."
       ],
       "reviewStatus": "evidence_pending_exact_label_and_pharmacist",
       "ageEligibility": null,
@@ -287,7 +376,14 @@
       "clinicalApproved": false,
       "approvedForRuntime": false,
       "publishAllowed": false,
-      "doseCalculationEligible": false
+      "doseCalculationEligible": false,
+      "fieldReconciliation": {
+        "concentration": "normalized_corroborated_german_and_identified_historical_iran_pack",
+        "servingAgeBoundary": "unresolved_overlap_age_10",
+        "afterOpeningDuration": "market_reported",
+        "reviewDate": "2026-12-26",
+        "exactLabelRequired": true
+      }
     },
     {
       "key": "base:eurhovital-omega3-plus",
@@ -295,19 +391,23 @@
         "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-plus/",
         "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-omega-3-plus/",
         "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
-        "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/"
+        "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/",
+        "https://hakimanteb.com/en/products/omega-3-plus-2/",
+        "https://shabnamfaridfar.org/eurho-vital-omega-3-plus-200ml/",
+        "https://darunet.com/product/شربت-امگا3-پلاس-یوروویتال/",
+        "https://digitandorost.com/product/شربت-امگا-3-پلاس-یوروویتال/"
       ],
       "evidence": {
-        "ingredient": "مرجع آلمان در هر 5 mL: امگا۳ مجموع1200 mg، EPA450 mg، DHA590 mg، A250 µg RE، D10 µg، E10 mg α-TE؛ 200 mL. تطبیق فرمول ایران هنوز لازم است.",
+        "ingredient": "به ازای 5 mL جدول سازنده آلمان و مرجع ایرانی هم‌خوان: امگا۳ 1200 mg، EPA450 mg، DHA590 mg، A250 µg RE، D10 µg، E10 mg α-TE. دارونت EPA/DHA را جابه‌جا نوشته؛ آن جدول برای مقدار استفاده نشود. حکیمان طب منشأ روغن کبد ماهی کاد نروژی را گزارش می‌کند.",
         "manufacturerAge": "صفحه محلی ۲ سال به بالا؛ نه سن مجاز نهایی.",
         "manufacturerServing": "صفحه محلی 5 mL با غذا؛ گزارش سازنده، نه دستور فردی.",
-        "storageBefore": null,
-        "storageAfter": null,
+        "storageBefore": "بازار: زیر 25°C، خشک، دور از کودک.",
+        "storageAfter": "دو مرجع بازار: یخچال؛ مهلت یک ماه در دیجی تندرست و سه ماه در دارونت؛ عدد نهایی نامعلوم.",
         "indication": "مکمل امگا۳ و ویتامین‌ها.",
         "safety": "حساسیت به اجزای ماهی/منبع روغن بررسی شود؛ تجمع A/D؛ ادعای درمان ADHD یا آسم پذیرفته نشده."
       },
       "holds": [
-        "فرمول محلی، منشأ روغن، شرایط نگهداری و مدت پس از بازشدن."
+        "برچسب ایران برای تأیید جدول دقیق، دمای یخچال و مهلت یک/سه ماه."
       ],
       "reviewStatus": "evidence_pending_exact_label_and_pharmacist",
       "ageEligibility": null,
@@ -316,7 +416,15 @@
       "clinicalApproved": false,
       "approvedForRuntime": false,
       "publishAllowed": false,
-      "doseCalculationEligible": false
+      "doseCalculationEligible": false,
+      "fieldReconciliation": {
+        "epaDha": "manufacturer_and_local_market_corroborated_correct_order",
+        "oilSource": "local_manufacturer_reported_cod_liver_oil",
+        "refrigeration": "local_market_corroborated",
+        "afterOpeningDuration": "market_conflict_one_vs_three_months",
+        "reviewDate": "2026-12-26",
+        "exactLabelRequired": true
+      }
     },
     {
       "key": "base:eurhovital-osteo-juice",
@@ -324,19 +432,22 @@
         "https://www.eurho-vital.com/produkte/eurho-vital-osteojuice/",
         "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88-%D8%AC%D9%88%DB%8C%D8%B3-osteojuice-2/comment-page-1/",
         "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/",
-        "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
+        "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+        "https://hakimanteb.com/en/products/osteojuice-2/",
+        "https://ebneyamin.ir/Store/eurho-vital-osteo-juice-200-ml/",
+        "https://daroocheh.com/Product/eurho-vital-osteo-juice-200-ml/"
       ],
       "evidence": {
         "ingredient": "مرجع آلمان در 7.5 mL: Ca375 mg، Mg75 mg، Zn6.8 mg، D1.9 µg؛ در 20 mL: Ca1000 mg، Mg200 mg، Zn18 mg، D5 µg؛ 200 mL. مقادیر گرد شده؛ فرمول ایران قطعی نیست.",
-        "manufacturerAge": "محلی ۴–۱۰ سال و بالاتر از ۱۱ سال؛ آلمان ≥۱۱ سال برای serving دوم؛ سن دقیق ۱۱ در متن محلی مبهم.",
-        "manufacturerServing": "محلی 7.5 mL برای ۴–۱۰ و 20 mL برای بالاتر از ۱۱؛ نه دستور بالینی.",
-        "storageBefore": null,
-        "storageAfter": null,
+        "manufacturerAge": "صفحه محلی ۴–۱۰ سال و بالاتر از ۱۱؛ آلمان ۱۱+؛ دو داروخانه ایرانی دستور متفاوت ۱–۷ و ۷–۱۲ دارند. پاسخ رسمی محلی 2022 مصرف در ۱ سالگی را جز با تجویز متخصص توصیه نمی‌کند. سن ۱۱، زیر ۴ و مرز ۷ برای دستور خودکار مسدودند.",
+        "manufacturerServing": "سازنده محلی 7.5 mL برای ۴–۱۰ و 20 mL بالاتر از ۱۱؛ داروخانه‌ها 5 mL برای ۱–۷ و 5 mL دو بار برای ۷–۱۲ گزارش می‌کنند. فرمول/نسخه یا دستور متفاوت؛ هیچ دستور بر مبنای سن فعال نشود.",
+        "storageBefore": "دو داروخانه ایران: خنک و دور نور.",
+        "storageAfter": "دو داروخانه ایران: یخچال بعد بازشدن؛ مدت و بازه دما نامعلوم؛ پیش از مصرف تکان داده شود.",
         "indication": "مکمل کلسیم، منیزیم، روی و D.",
         "safety": "تداخل جذب با لووتیروکسین، تتراسایکلین‌ها و کینولون‌ها؛ بررسی بیماری کلیه و مجموع مواد معدنی/D."
       },
       "holds": [
-        "رفع ابهام دقیق ۱۱ سال، فرمول ایران، سقف دریافت سن‌محور، نگهداری قبل/بعد بازشدن."
+        "P0: دستور دقیق سن‌بندی، غلظت مواد معدنی و بروشور نسخه ایران؛ مهلت بعد بازشدن."
       ],
       "reviewStatus": "evidence_pending_exact_label_and_pharmacist",
       "ageEligibility": null,
@@ -345,7 +456,20 @@
       "clinicalApproved": false,
       "approvedForRuntime": false,
       "publishAllowed": false,
-      "doseCalculationEligible": false
+      "doseCalculationEligible": false,
+      "fieldReconciliation": {
+        "ageServing": "critical_local_manufacturer_vs_market_conflict",
+        "refrigeration": "local_market_corroborated",
+        "afterOpeningDuration": "unknown",
+        "reviewDate": "2026-12-26",
+        "exactLabelRequired": true
+      }
     }
-  ]
+  ],
+  "reconciliationRevision": {
+    "date": "2026-12-26",
+    "previousBlobSha": "f9a94e4ee9c115f316289ed7aafbcd404a01e493",
+    "scope": "12 records; field-level reported corrections and conflicts; no authorization or runtime changes",
+    "policy": "Manufacturer product-specific statement > documented local label > market text; conflicting primary sources stay null for actionable fields. No inference from related products. Historical pack evidence marked separately. All ageEligibility and pediatricDose remain null."
+  }
 }
