@@ -725,6 +725,8 @@ fun AtlasProfileDetailSections(
                 val isIron = profile.classNameFa.contains("مکمل آهن") ||
                     profile.name.contains("قطره آهن") || profile.name.contains("شربت آهن")
                 AtlasFieldLine("کاربرد علمی", profile.indicationSummaryFa)
+                AtlasFieldLine("رده سنی", profile.ageGroupFa)
+                AtlasFieldLine("نحوه مصرف", profile.administrationFa)
                 AtlasFieldLine("وضعیت دوز", profile.doseReferenceFa)
                 AtlasFieldLine("نسبت به غذا", if (isIron)
                     "آهن خوراکی معمولاً با معده خالی بهتر جذب می‌شود. در ناراحتی گوارشی یا برای فرمولاسیون‌های ویژه، برچسب همان محصول را بررسی کنید."
