@@ -173,10 +173,10 @@ class CatalogReferenceProfilesTest {
         }.toSet()
         assertEquals(75, reviewedKeys.size)
         val inUsePendingKeys = setOf("family:stadin-d-raha-200", "family:stadin-dc-raha-200", "family:stadin-g-raha-200", "pack:colda-maris-pro-20", "pack:salmex-sina-mdi-25-200")
-        val verifiedInUseKeys = setOf("family:amoxicillin-farabi", "family:azithromycin-farabi")
+        val verifiedInUseKeys = setOf("family:amoxicillin-farabi", "family:azithromycin-farabi", "family:amoxicillin-kowsar", "family:clavicillin-kowsar", "family:amoxil-jaber", "family:coamoxiclav-jaber")
         val verifiedGeneralKeys = inUsePendingKeys + verifiedInUseKeys
         assertEquals(counts.getInt("withExactStorage") - reviewedKeys.size + verifiedGeneralKeys.size, archivedExactStorage.size)
-        assertEquals(76, root.getJSONObject("counts").getInt("withExactStorage"))
+        assertEquals(80, root.getJSONObject("counts").getInt("withExactStorage"))
         val contradictoryStorage = rawByKey.filterValues { row ->
             row.optBoolean("storageExact", false) && row.optJSONArray("missingFields")?.let { fields ->
                 (0 until fields.length()).any { fields.optString(it) == "storageExact" }
@@ -194,8 +194,13 @@ class CatalogReferenceProfilesTest {
                 if (key in inUsePendingKeys) {
                     assertTrue(profile.afterOpeningNoteFa?.contains("تأیید نشده است") == true)
                 } else {
-                    assertTrue(profile.afterOpeningNoteFa?.contains("۷ روز") == true)
-                    assertTrue(profile.afterOpeningNoteFa?.contains("۲۰ تا ۲۵") == true)
+                    val expectedInUse = when (key) {
+                        "family:clavicillin-kowsar" -> listOf("۱۰ روز", "یخچال")
+                        "family:amoxicillin-kowsar", "family:coamoxiclav-jaber" -> listOf("۷ روز", "یخچال")
+                        "family:amoxil-jaber" -> listOf("۷ روز", "۱۴ روز", "دمای اتاق", "یخچال")
+                        else -> listOf("۷ روز", "۲۰ تا ۲۵")
+                    }
+                    assertTrue(expectedInUse.all { profile.afterOpeningNoteFa?.contains(it) == true })
                     assertFalse(profile.afterOpeningNoteFa?.contains("تأیید نشده است") == true)
                 }
             } else {
