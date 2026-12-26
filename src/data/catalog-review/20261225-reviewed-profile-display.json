@@ -109,5 +109,17 @@
     "administrationFa": "روش استفاده و مراقبت را از راهنمای همین مدل بررسی کنید.",
     "warningsFa": "شرایط استریل یا زمان تعویض اختصاصی برای این مدل تأیید نشده است.",
     "doseReferenceFa": "مسواک است؛ دوز دارویی ندارد."
+  },
+  "base:eurhovital-omega3-plus": {
+    "ageGroupFa": "طبق صفحه دارنده پروانه برای شربت امگا ۳ پلاس، کودکان ۲ سال به بالا ذکر شده‌اند. پیش از مصرف با برچسب همین بسته تطبیق دهید.",
+    "source": "https://hakimanteb.com/products/شربت-امگا-3-پلاس-omega-3-plus/"
+  },
+  "base:eurhovital-omega3-zinc-kids": {
+    "ageGroupFa": "طبق صفحه دارنده پروانه برای پلاس زینک کیدز، ۴ سال به بالا ذکر شده است. با برچسب همین مدل تطبیق شود.",
+    "source": "https://hakimanteb.com/products/بهبود-عملکرد-شناختی/"
+  },
+  "family:eurhovital-omega3-max-200": {
+    "ageGroupFa": "صفحه دارنده پروانه برای امگا ۳ مکس ۲۰۰ میلی‌لیتری فقط بزرگسالان را ذکر می‌کند. سن مجاز کودکان تأیید نشده است.",
+    "source": "https://hakimanteb.com/products/شربت-امگا-3-مکس-omega-3-max/"
   }
 }
