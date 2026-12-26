@@ -787,6 +787,8 @@ async function verifyAtlasComparePicker(browser, errors) {
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(`${origin}/?autostart=1#/product-atlas`, { waitUntil: "networkidle" });
     const panel = page.getByTestId("atlas-comparison");
+    await page.getByTestId("product-atlas-screen").waitFor();
+    await page.screenshot({ path: "web-artifacts/reference-atlas-360.png" });
     await panel.locator("summary").first().click();
     const search = panel.getByRole("searchbox", { name: "جست‌وجوی محصول برای مقایسه", exact: true });
     const picker = panel.getByRole("group", { name: "انتخاب تصویری محصولات", exact: true });
@@ -1064,6 +1066,13 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
       (atlas.compareDocumentPosition(toolbox) & Node.DOCUMENT_POSITION_FOLLOWING));
   });
   assert.equal(homeOrder, true, "Role access, primary care, atlas and extended tools follow the intended reading order");
+  await page.getByTestId("home-apothecary-toolbox").screenshot({ path: "web-artifacts/reference-toolbox-412.png" });
+  await page.getByTestId("fever-dose-timeline-card").screenshot({ path: "web-artifacts/reference-timeline-412.png" });
+  await openRoute(page, "my-child", "my-child-screen");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await assertNoPageOverflow(page, "Reference child profile 412px");
+  await page.screenshot({ path: "web-artifacts/reference-child-profile-412.png" });
+  await openRoute(page, "home", "home-screen");
   assert.equal(await page.getByTestId("reference-care-tiles").getByRole("button").count(), 4);
   await page.getByTestId("reference-care-symptoms").click();
   await page.getByTestId("symptom-category-breathing").click();
