@@ -107,8 +107,8 @@ class SupplementCoughManufacturerHoldersTest {
         }
 
         // Verify global counts
-        assertEquals(216, rows.count { it.optJSONObject("reportedIdentity")?.isNull("manufacturer") != false })
-        assertEquals(20, rows.count { it.getString("group") == "cough" && it.optJSONObject("reportedIdentity")?.isNull("manufacturer") == false })
+        assertEquals(215, rows.count { it.optJSONObject("reportedIdentity")?.isNull("manufacturer") != false })
+        assertEquals(21, rows.count { it.getString("group") == "cough" && it.optJSONObject("reportedIdentity")?.isNull("manufacturer") == false })
         assertEquals(75, rows.count { it.getString("group") == "supplement" && it.optJSONObject("reportedIdentity")?.isNull("manufacturer") == false })
     }
 }
