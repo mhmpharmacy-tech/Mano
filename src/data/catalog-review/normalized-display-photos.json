@@ -168,19 +168,17 @@
       "clinicalApprovalGranted": false
     },
     {
-      "sourcePath": "/assets/images/family-representatives/1e41681a24eaf620b94ad6cbd01157faa6b661b4ff1afe7974f074ea5bc74758.jpg",
-      "sourceSha256": "1e41681a24eaf620b94ad6cbd01157faa6b661b4ff1afe7974f074ea5bc74758",
-      "displayPath": "/assets/images/normalized-display/1e41681a24eaf620b94ad6cbd01157faa6b661b4ff1afe7974f074ea5bc74758.webp",
-      "displaySha256": "a211d194471a819a2ff7325411c6539d2e9bd94b3efe0f926b0eb2b5fc822dab",
+      "sourcePath": "/assets/images/published-products/902a18e46c22e76ab75469521040eec03280f20ffa46eac3f8fcc4267c9cc310.webp",
+      "sourceSha256": "902a18e46c22e76ab75469521040eec03280f20ffa46eac3f8fcc4267c9cc310",
+      "displayPath": "/assets/images/normalized-display/902a18e46c22e76ab75469521040eec03280f20ffa46eac3f8fcc4267c9cc310.webp",
+      "displaySha256": "759da0e5a593758e7d83de9f67884d78fc4224c317e5c2b0edb1a81864ece934",
       "productKeys": [
         "family:thymex-plus-irandarouk-140"
       ],
       "width": 1600,
       "height": 1600,
       "longSide": 1312,
-      "sourceFlags": [
-        "inspect_low_resolution"
-      ],
+      "sourceFlags": [],
       "backgroundMethod": "white_canvas_only",
       "displayAllowed": true,
       "clinicalApprovalGranted": false
@@ -2303,19 +2301,17 @@
       }
     },
     {
-      "sourcePath": "/assets/images/published-products/2737f9bb85b6304e44530f8cf871854b499478e2597d0a1af9387472ac1fafec.png",
-      "sourceSha256": "2737f9bb85b6304e44530f8cf871854b499478e2597d0a1af9387472ac1fafec",
-      "displayPath": "/assets/images/normalized-display/2737f9bb85b6304e44530f8cf871854b499478e2597d0a1af9387472ac1fafec.webp",
-      "displaySha256": "3a77d268089bb11c7d7e2841a280be1ca3071627f56d32a28e30e67a441ca935",
+      "sourcePath": "/assets/images/published-products/fa3fbc46db77d251f72c6318e0192a6f9897517ef2564f0b4ec0cf8729434d78.jpg",
+      "sourceSha256": "fa3fbc46db77d251f72c6318e0192a6f9897517ef2564f0b4ec0cf8729434d78",
+      "displayPath": "/assets/images/normalized-display/fa3fbc46db77d251f72c6318e0192a6f9897517ef2564f0b4ec0cf8729434d78.webp",
+      "displaySha256": "69b3acf7d60ee533c9fee19364ad61d0049c744e54247caf0d23c07fb7436810",
       "productKeys": [
         "family:hydroderm-baby-sun-spray-100"
       ],
       "width": 1600,
       "height": 1600,
       "longSide": 1312,
-      "sourceFlags": [
-        "inspect_low_resolution"
-      ],
+      "sourceFlags": [],
       "backgroundMethod": "white_canvas_only",
       "displayAllowed": true,
       "clinicalApprovalGranted": false
@@ -6550,19 +6546,17 @@
       "clinicalApprovalGranted": false
     },
     {
-      "sourcePath": "/assets/images/published-products/d9005e4158cb864a091395852b5e8a686691b8eff9aed2a695ffe06f3057ee9b.webp",
-      "sourceSha256": "d9005e4158cb864a091395852b5e8a686691b8eff9aed2a695ffe06f3057ee9b",
-      "displayPath": "/assets/images/normalized-display/d9005e4158cb864a091395852b5e8a686691b8eff9aed2a695ffe06f3057ee9b.webp",
-      "displaySha256": "760cd590cf3a80b2289e17d914b55a0ce6e9cfbb722938ff77bbe20cca7996d5",
+      "sourcePath": "/assets/images/published-products/fae55b06a8798d5e416a63435b0428eb73de2830bf111aa8717e5e3555531499.png",
+      "sourceSha256": "fae55b06a8798d5e416a63435b0428eb73de2830bf111aa8717e5e3555531499",
+      "displayPath": "/assets/images/normalized-display/fae55b06a8798d5e416a63435b0428eb73de2830bf111aa8717e5e3555531499.webp",
+      "displaySha256": "fc63e75e0500cc8340f2f452e38a5a25f3bbeccc07775a5c8d05730b460e0f02",
       "productKeys": [
         "family:ardene-nappy"
       ],
       "width": 1600,
       "height": 1600,
       "longSide": 1312,
-      "sourceFlags": [
-        "inspect_low_resolution"
-      ],
+      "sourceFlags": [],
       "backgroundMethod": "white_canvas_only",
       "displayAllowed": true,
       "clinicalApprovalGranted": false
@@ -6915,19 +6909,17 @@
       "clinicalApprovalGranted": false
     },
     {
-      "sourcePath": "/assets/images/published-products/e78c81604bfe211a106175c8efbe88a68babb66610c9f94e5a468cfb8b433d00.png",
-      "sourceSha256": "e78c81604bfe211a106175c8efbe88a68babb66610c9f94e5a468cfb8b433d00",
-      "displayPath": "/assets/images/normalized-display/e78c81604bfe211a106175c8efbe88a68babb66610c9f94e5a468cfb8b433d00.webp",
-      "displaySha256": "355bb72b23384ed6f310afba152da576884a67a678f52a79c4eee1538d9819ac",
+      "sourcePath": "/assets/images/published-products/eecda46fc58fed6243a5e2ec804f4adc5532bc6292a5fe58053e8ae1115980d0.webp",
+      "sourceSha256": "eecda46fc58fed6243a5e2ec804f4adc5532bc6292a5fe58053e8ae1115980d0",
+      "displayPath": "/assets/images/normalized-display/eecda46fc58fed6243a5e2ec804f4adc5532bc6292a5fe58053e8ae1115980d0.webp",
+      "displaySha256": "3132c75b45981a244d5a59914616fcd182d28ca0e71346640d307ad14e493a78",
       "productKeys": [
         "family:eczacin-atopy-control-50"
       ],
       "width": 1600,
       "height": 1600,
       "longSide": 1312,
-      "sourceFlags": [
-        "inspect_low_resolution"
-      ],
+      "sourceFlags": [],
       "backgroundMethod": "white_canvas_only",
       "displayAllowed": true,
       "clinicalApprovalGranted": false
