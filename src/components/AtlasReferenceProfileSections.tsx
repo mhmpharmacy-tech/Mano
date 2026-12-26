@@ -288,6 +288,8 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
             <tbody>
               {[
                 ['کاربرد علمی', profile.indicationSummaryFa],
+                ['رده سنی', profile.ageGroupFa],
+                ['نحوه مصرف', profile.administrationFa],
                 ['وضعیت دوز', profile.doseReferenceFa],
                 ['نسبت به غذا', profile.classNameFa.includes('مکمل آهن') || profile.name.includes('قطره آهن') || profile.name.includes('شربت آهن')
                   ? 'آهن خوراکی معمولاً با معده خالی بهتر جذب می‌شود. در ناراحتی گوارشی یا برای فرمولاسیون‌های ویژه، برچسب همان محصول را بررسی کنید.'
