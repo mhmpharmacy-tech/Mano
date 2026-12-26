@@ -2,7 +2,8 @@ import { atlasDisplayableIdentificationReference } from '../domain/atlasResidual
 import { ImageOff, Check } from 'lucide-react';
 import { useId, useMemo, useRef, useState, type Ref } from 'react';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
-import { compareAtlasIdentities } from '../domain/atlasComparison.ts';
+import { atlasComparisonTip, compareAtlasField, MAX_ATLAS_COMPARE_PRODUCTS, summarizeAtlasComparison, toggleAtlasSelection } from '../domain/atlasComparison.ts';
+import { ATLAS_CATEGORIES } from '../domain/atlasBrowseTaxonomy.ts';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, publicAtlasProducts, searchPublicAtlasProducts, type AtlasProduct as Product } from '../domain/publicAtlasProduct.ts';
 const productByKey = new Map(publicAtlasProducts.filter(p => !p.packageIdentificationOnly).map(p => [p.key, p]));
 const PICKER_PAGE_SIZE = 12;
@@ -12,50 +13,37 @@ function focusComparisonTarget(target: HTMLElement | null) {
   target?.scrollIntoView({ block: 'center', behavior: 'instant' });
 }
 
-function ProductPicker({ label, value, onChange, excluded, group, searchRef, resultsJump }: {
-  label: string;
-  value: string;
-  onChange: (key: string) => void;
-  excluded: string;
+function ProductPicker({ selected, onToggle, group, searchRef }: {
+  selected: readonly Product[];
+  onToggle: (product: Product) => void;
   group?: string;
   searchRef: Ref<HTMLInputElement>;
-  resultsJump?: { controls: string; show: () => void };
 }) {
   const id = useId();
-  const [query, setQuery] = useState('');
-  const [expansion, setExpansion] = useState<{ group?: string; limit: number }>({ limit: PICKER_PAGE_SIZE });
-  const results = useMemo(() => searchPublicAtlasProducts(query, group).filter(p => !p.packageIdentificationOnly && p.key !== excluded), [query, group, excluded]);
-  const limit = expansion.group === group ? expansion.limit : PICKER_PAGE_SIZE;
+  const [search, setSearch] = useState({ group, query: '', limit: PICKER_PAGE_SIZE });
+  const query = search.group === group ? search.query : '';
+  const limit = search.group === group ? search.limit : PICKER_PAGE_SIZE;
+  const results = useMemo(() => searchPublicAtlasProducts(query, group).filter(p => !p.packageIdentificationOnly), [query, group]);
   const visible = results.slice(0, limit);
-  const selected = productByKey.get(value);
-  const retainedOutsideSearch = selected && !results.some(p => p.key === selected.key);
+  const atLimit = selected.length >= MAX_ATLAS_COMPARE_PRODUCTS;
   return <div className="min-w-0 space-y-2">
-    <label htmlFor={id} className="block font-bold text-sm">{label}</label>
-    <input id={id} ref={searchRef} type="search" dir="auto" value={query} onChange={e => { setQuery(e.target.value); setExpansion({ group, limit: PICKER_PAGE_SIZE }); }} placeholder="نام، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3" />
-    <div role="group" aria-label={label + ' — انتخاب تصویری'} className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-      {visible.map(p => <ProductChoice key={p.key} product={p} selected={p.key===value} onSelect={()=>onChange(p.key)} />)}
-    </div>
-    {selected && !visible.some(p=>p.key===selected.key) && <ProductChoice product={selected} selected onSelect={()=>onChange(selected.key)} />}
-    {selected && <button type="button" onClick={()=>onChange('')} className="mano-btn-outline min-h-[44px] text-sm">پاک‌کردن انتخاب</button>}
-    {resultsJump && <button type="button" aria-controls={resultsJump.controls} onClick={resultsJump.show} className="mano-btn-primary min-h-[44px] w-full text-sm">مشاهده نتیجهٔ مقایسه</button>}
+    <label htmlFor={id} className="block text-sm font-bold">جست‌وجوی محصول برای مقایسه</label>
+    <input id={id} ref={searchRef} type="search" dir="auto" value={query}
+      onChange={e => setSearch({ group, query: e.target.value, limit: PICKER_PAGE_SIZE })}
+      placeholder="نام، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3" />
     <p role="status" className="text-xs leading-6 text-[var(--mano-muted)]">
-      {results.length === 0 ? 'محصولی با این جست‌وجو پیدا نشد.' :
-        results.length > visible.length ? `${visible.length.toLocaleString('fa-IR')} از ${results.length.toLocaleString('fa-IR')} نتیجه` :
-          `${results.length.toLocaleString('fa-IR')} نتیجه`}
+      {results.length ? `${visible.length.toLocaleString('fa-IR')} از ${results.length.toLocaleString('fa-IR')} نتیجه` : 'محصولی با این جست‌وجو پیدا نشد.'}
+      {atLimit && ' · برای افزودن محصول دیگر، یکی از چهار انتخاب را بردارید.'}
     </p>
-    {results.length > visible.length && <button type="button" onClick={() => setExpansion({ group, limit: limit + PICKER_PAGE_SIZE })} className="mano-btn-outline min-h-[44px]">نمایش گزینه‌های بیشتر</button>}
-    {retainedOutsideSearch && <p className="text-xs leading-6">انتخاب فعلی حفظ شده و جزو نتایج این جست‌وجو نیست.</p>}
-    {selected && <>
-      <div className="min-w-0 rounded-xl bg-[var(--mano-surface-soft)] p-2.5 text-sm leading-6" data-testid="atlas-compare-selected-identity">
-        <p className="text-xs font-bold text-[var(--mano-muted)]">انتخاب فعلی</p>
-        <ProductName product={selected}/>
-        {selected.reportedIdentity?.strength && <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5 text-xs">
-          <span className="text-[var(--mano-muted)]">غلظت ثبت‌شده:</span>
-          <bdi dir="auto" className="min-w-0 max-w-full font-bold [overflow-wrap:anywhere]">{selected.reportedIdentity.strength}</bdi>
-        </p>}
-      </div>
-      <SelectedPackage key={selected.key} product={selected}/>
-    </>}
+    <div role="group" aria-label="انتخاب تصویری محصولات" className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+      {visible.map(product => {
+        const picked = selected.some(item => item.key === product.key);
+        return <ProductChoice key={product.key} product={product} selected={picked}
+          disabled={atLimit && !picked} onSelect={() => onToggle(product)} />;
+      })}
+    </div>
+    {results.length > visible.length && <button type="button" onClick={() => setSearch({ group, query, limit: limit + PICKER_PAGE_SIZE })}
+      className="mano-btn-outline min-h-[44px]">نمایش گزینه‌های بیشتر</button>}
   </div>;
 }
 
@@ -68,13 +56,15 @@ function ProductName({ product }: { product: Product }) {
   </> : name}</bdi>;
 }
 
-function ProductChoice({product,selected,onSelect}:{product:Product;selected:boolean;onSelect:()=>void}) {
+function ProductChoice({ product, selected, disabled, onSelect }: {
+  product: Product; selected: boolean; disabled: boolean; onSelect: () => void;
+}) {
   const photo = atlasProductPhotoState(product.key);
   const [failed,setFailed] = useState(false);
   const entry = photo.kind==='available' ? photo.entry : undefined;
   const identification = !entry ? atlasDisplayableIdentificationReference(product.key) : undefined;
-  return <button type="button" data-atlas-choice={product.key} aria-pressed={selected} onClick={onSelect}
-    className={'min-w-0 rounded-xl border p-2 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] '+(selected?'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] ring-2 ring-[var(--mano-primary)]':'border-[var(--mano-border)] bg-[var(--mano-surface)]')}>
+  return <button type="button" data-atlas-choice={product.key} aria-pressed={selected} disabled={disabled} onClick={onSelect}
+    className={'min-w-0 rounded-xl border p-2 text-start disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] '+(selected?'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] ring-2 ring-[var(--mano-primary)]':'border-[var(--mano-border)] bg-[var(--mano-surface)]')}>
     {(entry || identification) && !failed ? <img src={normalizedPackshotPath(entry?.visual.path ?? identification!.path)} decoding="async" loading="lazy" onError={()=>setFailed(true)} alt="" className="aspect-square w-full rounded-lg bg-white object-contain"/> :
       <span className="flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-lg bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]"><ImageOff aria-hidden="true" className="h-6 w-6"/><span className="text-xs">تصویر موجود نیست</span></span>}
     <span className="mt-2 block text-xs font-bold leading-6"><ProductName product={product}/></span>
@@ -103,79 +93,88 @@ function SelectedPackage({ product }: { product: Product }) {
   </div>;
 }
 
-export function AtlasCompare() {
+const availableGroups = Array.from(new Set(Array.from(productByKey.values(), product => product.group)));
+const groupTitle = (group: string) => ATLAS_CATEGORIES[group] ?? group;
+
+export function AtlasCompare({ initialCategory }: { initialCategory?: string } = {}) {
   const [hasOpened, setHasOpened] = useState(false);
-  const [first, setFirst] = useState('');
-  const [second, setSecond] = useState('');
-  const [resetRevision, setResetRevision] = useState(0);
-  const firstSearchRef = useRef<HTMLInputElement>(null);
-  const secondSearchRef = useRef<HTMLInputElement>(null);
+  const [category, setCategory] = useState('');
+  const [selected, setSelected] = useState<readonly Product[]>([]);
+  const [revision, resetSearch] = useState(0);
+  const searchRef = useRef<HTMLInputElement>(null);
   const resultHeadingRef = useRef<HTMLHeadingElement>(null);
+  const categoryId = useId();
   const resultId = useId();
-  const a = productByKey.get(first);
-  const b = productByKey.get(second);
-  const acceptedSelection = (key: string, other: Product | undefined) => {
-    if (!key) return true;
-    const candidate = productByKey.get(key);
-    return !!candidate && (!other || (candidate.key !== other.key && candidate.group === other.group));
-  };
-  const resultsJump = a && b && a.group === b.group ? { controls: resultId, show: () => focusComparisonTarget(resultHeadingRef.current) } : undefined;
-  const rows = a && b && a.group === b.group ? compareAtlasIdentities(a.reportedIdentity ?? {}, b.reportedIdentity ?? {}) : [];
-  const differences = rows.filter(row => row.status === 'different_text');
-  const unknown = rows.filter(row => row.status === 'unknown');
-  const same = rows.filter(row => row.status === 'same_text');
-  return <details className="rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4" data-testid="atlas-comparison" onToggle={event=>{if(event.currentTarget.open)setHasOpened(true);}}>
-    <summary className="min-h-[44px] cursor-pointer font-bold text-[var(--mano-primary)]">مقایسه مشخصات دو محصول</summary>
-    {hasOpened && <>
-    <p className="mb-3 text-xs leading-6">فقط برای شناخت تفاوت مشخصات ثبت‌شده؛ داده‌ها ممکن است تأیید نشده باشند. یکسان بودن متن، معادل‌بودن یا مجوز جایگزینی نیست.</p>
-    <p className="mb-3 text-sm font-bold" data-testid="atlas-compare-category-hint">دو محصول از یک دسته انتخاب کنید. با انتخاب یکی، فهرست مقابل به همان دسته محدود می‌شود.</p>
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <ProductPicker key={`first:${resetRevision}`} label="محصول اول" searchRef={firstSearchRef} resultsJump={resultsJump} value={first} group={b?.group} onChange={key=>{if(acceptedSelection(key,b))setFirst(key);}} excluded={second}/>
-      <ProductPicker key={`second:${resetRevision}`} label="محصول دوم" searchRef={secondSearchRef} resultsJump={resultsJump} value={second} group={a?.group} onChange={key=>{if(acceptedSelection(key,a))setSecond(key);}} excluded={first}/>
-    </div>
-    {a && b && a.group === b.group && <section id={resultId} className="mt-4 space-y-3" aria-labelledby={resultId + '-heading'} data-testid="atlas-difference-first-results">
-      <h2 id={resultId + '-heading'} ref={resultHeadingRef} tabIndex={-1} className="rounded-sm text-base font-extrabold focus-visible:outline-2 focus-visible:outline-offset-2">نتیجهٔ مقایسه</h2>
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 rounded-xl bg-[var(--mano-primary-soft)] p-3 text-sm font-bold" aria-label="محصولات مورد مقایسه">
-        <p className="min-w-0"><span className="block text-xs text-[var(--mano-muted)]">محصول اول</span><ProductName product={a}/></p>
-        <p className="min-w-0"><span className="block text-xs text-[var(--mano-muted)]">محصول دوم</span><ProductName product={b}/></p>
+  const group = category || selected[0]?.group;
+  const fields = summarizeAtlasComparison(selected.map(product => product.reportedIdentity ?? {}));
+  const differences = fields.filter(field => field.differs);
+  const incomplete = fields.filter(field => field.incomplete);
+  const reset = () => { setSelected([]); resetSearch(n => n + 1); };
+  return <details className="mano-card rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4"
+    data-testid="atlas-comparison" onToggle={event => {
+      if (!event.currentTarget.open) return;
+      if (!hasOpened && initialCategory && availableGroups.includes(initialCategory)) setCategory(initialCategory);
+      setHasOpened(true);
+    }}>
+    <summary className="min-h-[44px] cursor-pointer font-extrabold text-[var(--mano-primary)]">مقایسهٔ کارت‌محور محصولات</summary>
+    {hasOpened && <div className="space-y-4">
+      <p className="text-sm leading-6" data-testid="atlas-compare-category-hint">از یک دسته، دو تا چهار محصول انتخاب کنید. یکسان بودن متن، معادل‌بودن یا مجوز جایگزینی نیست.</p>
+      <div className="space-y-1">
+        <label htmlFor={categoryId} className="block text-sm font-bold">دستهٔ مقایسه</label>
+        <select id={categoryId} value={group ?? ''} onChange={e => { setCategory(e.target.value); reset(); }}
+          className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
+          <option value="">همهٔ دسته‌ها برای انتخاب اول</option>
+          {availableGroups.map(value => <option key={value} value={value}>{groupTitle(value)}</option>)}
+        </select>
+        <p className="text-xs text-[var(--mano-muted)]">تغییر دسته، انتخاب‌های فعلی را پاک می‌کند.</p>
       </div>
-      <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => focusComparisonTarget(firstSearchRef.current)} className="mano-btn-outline min-h-[44px] text-sm">تغییر محصول اول</button>
-        <button type="button" onClick={() => focusComparisonTarget(secondSearchRef.current)} className="mano-btn-outline min-h-[44px] text-sm">تغییر محصول دوم</button>
-      </div>
-      <p className="rounded-xl border border-[var(--mano-border)] p-2.5 text-sm font-bold" role="status">
-        {differences.length.toLocaleString('fa-IR')} تفاوت ثبت‌شده · {unknown.length.toLocaleString('fa-IR')} مورد با اطلاعات ناکافی
-      </p>
-      <section className="space-y-2" aria-label="تفاوت‌های ثبت‌شده" data-testid="atlas-compare-differences">
-        <h3 className="text-sm font-extrabold">تفاوت‌ها</h3>
-        {differences.length ? differences.map(row => <ComparisonRow key={row.key} row={row}/>) :
-          <p className="text-sm leading-6">در اطلاعات ثبت‌شده تفاوتی دیده نشد؛ این به معنی معادل‌بودن نیست.</p>}
-      </section>
-      {unknown.length>0&&<section className="space-y-2" aria-label="اطلاعات ناکافی" data-testid="atlas-compare-unknown">
-        <h3 className="text-sm font-extrabold">اطلاعات ناکافی</h3>
-        {unknown.map(row => <ComparisonRow key={row.key} row={row}/>)}
+      {selected.length > 0 && <div className="space-y-2 rounded-2xl bg-[var(--mano-primary-soft)] p-3">
+        <p role="status" className="text-sm font-bold">{selected.length.toLocaleString('fa-IR')} از ۴ محصول انتخاب شده</p>
+        <div className="flex flex-wrap gap-2">
+          {selected.map(product => <button key={product.key} type="button" aria-label={'برداشتن ' + product.name}
+            onClick={() => { setSelected(previous => previous.filter(item => item.key !== product.key)); focusComparisonTarget(searchRef.current); }}
+            className="mano-btn-outline min-h-[44px] max-w-full whitespace-normal px-3 text-start text-xs">
+            <span aria-hidden="true">× </span><bdi dir="auto" className="[overflow-wrap:anywhere]">{product.name}</bdi>
+          </button>)}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {selected.length >= 2 && <button type="button" aria-controls={resultId} onClick={() => focusComparisonTarget(resultHeadingRef.current)}
+            className="mano-btn-primary min-h-[44px] text-sm">مشاهده نتیجهٔ مقایسه</button>}
+          <button type="button" onClick={reset} className="mano-btn-outline min-h-[44px] text-sm">پاک‌کردن انتخاب‌ها</button>
+        </div>
+      </div>}
+      {selected.length >= 2 && <section id={resultId} aria-labelledby={resultId + '-heading'}
+        data-testid="atlas-difference-first-results" className="space-y-3">
+        <h2 id={resultId + '-heading'} ref={resultHeadingRef} tabIndex={-1}
+          className="rounded-sm text-base font-extrabold focus-visible:outline-2 focus-visible:outline-offset-2">نتیجهٔ مقایسه</h2>
+        <div className="rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3 text-sm leading-6">
+          <p className="font-bold">{differences.length ? 'تفاوت‌های ثبت‌شده: ' + differences.map(field => field.label).join('، ') : 'در داده‌های موجود تفاوتی ثبت نشده؛ این به معنی معادل‌بودن نیست.'}</p>
+          {incomplete.length > 0 && <p>دادهٔ ناکافی: {incomplete.map(field => field.label).join('، ')}</p>}
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" data-testid="atlas-compare-differences">
+          {selected.map((product, index) => <article key={product.key} data-testid="atlas-compare-card"
+            className="flex min-w-0 flex-col gap-3 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 shadow-sm">
+            <h3 className="text-sm font-extrabold" data-testid="atlas-compare-selected-identity"><ProductName product={product}/></h3>
+            <SelectedPackage product={product}/>
+            <dl className="space-y-1.5 text-sm">
+              {[...differences, ...fields.filter(field => !field.differs && (field.key === 'strength' || field.key === 'form'))].slice(0, 3).map(field => {
+                const value = field.values[index];
+                return <div key={field.key} className="rounded-xl bg-[var(--mano-surface-soft)] px-3 py-2">
+                  <dt className="text-xs font-bold text-[var(--mano-muted)]">{field.label}</dt>
+                  <dd className="font-bold [overflow-wrap:anywhere]" dir="auto">{compareAtlasField(value, value) === 'unknown' ? 'نامشخص' : value}</dd>
+                </div>;
+              })}
+            </dl>
+            <div className="mt-auto rounded-xl border-s-4 border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-3 py-2 text-xs leading-6">
+              <p className="font-bold">قبل از انتخاب</p><p>{atlasComparisonTip(product.group, product.reportedIdentity ?? {})}</p>
+            </div>
+          </article>)}
+        </div>
+        <button type="button" onClick={() => focusComparisonTarget(searchRef.current)}
+          className="mano-btn-outline min-h-[44px] text-sm">بازگشت به جست‌وجو</button>
       </section>}
-      {same.length>0&&<details key={first+':'+second} className="rounded-xl border border-[var(--mano-border)]" data-testid="atlas-compare-same-text">
-        <summary className="min-h-[44px] cursor-pointer p-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2">متن یکسان ({same.length.toLocaleString('fa-IR')}) · نه تأیید معادل‌بودن</summary>
-        <div className="space-y-2 p-2">{same.map(row => <ComparisonRow key={row.key} row={row}/>)}</div>
-      </details>}
-      <p className="text-xs leading-6">برای مصرف، غلظت و شکل واقعی روی بسته را با دستور داروساز بررسی کنید.</p>
-    </section>}
-    <button type="button" onClick={() => {setFirst(''); setSecond(''); setResetRevision(n=>n+1);}} className="mano-btn-outline mt-3 min-h-[44px]">پاک‌کردن انتخاب‌ها</button>
-    </>}
+      <ProductPicker key={revision} selected={selected} group={group} searchRef={searchRef}
+        onToggle={product => setSelected(previous => toggleAtlasSelection(previous, product, group))}/>
+    </div>}
   </details>;
 }
-
-function ComparisonRow({row}:{row:ReturnType<typeof compareAtlasIdentities>[number]}) {
-  return <article className={'min-w-0 rounded-xl border p-3 '+(row.status==='different_text'?'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]':'border-[var(--mano-border)]')} data-field={row.key}>
-    <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-      <h4 className="font-bold">{row.label}</h4>
-      <span className="text-xs font-bold">{row.status === 'different_text' ? 'متفاوت؛ بررسی شود' : row.status === 'same_text' ? 'متن یکسان؛ تأیید نشده' : 'اطلاعات کافی نیست'}</span>
-    </div>
-    <div className="mt-2 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
-      <div className="min-w-0"><span className="block text-xs text-[var(--mano-muted)]">محصول اول</span><p className="break-words [overflow-wrap:anywhere]" dir="auto">{row.left || 'نامشخص'}</p></div>
-      <div className="min-w-0"><span className="block text-xs text-[var(--mano-muted)]">محصول دوم</span><p className="break-words [overflow-wrap:anywhere]" dir="auto">{row.right || 'نامشخص'}</p></div>
-    </div>
-  </article>;
-}
-
