@@ -405,7 +405,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                 {flow.redFlags.map((rf) => (
                   <label
                     key={rf.id}
-                    className="flex cursor-pointer items-start gap-2.5 py-2.5 text-xs leading-5"
+                    className="flex min-h-[44px] cursor-pointer items-start gap-2.5 py-1.5 text-xs leading-5"
                   >
                     <input
                       type="checkbox"
