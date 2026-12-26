@@ -125,3 +125,20 @@ test('reviewed age for OsteoJuice does not activate a dose or clear FerroKids ho
   assert.match(ferro?.administrationFa ?? '', /مقدار آهن یکسان نیست/);
   assert.equal(ferro?.storageExact, false);
 });
+
+test('all 75 contradictory archive storage flags fail closed without changing raw metadata', () => {
+  const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
+    profiles: Array<{ key: string; storageExact: boolean; missingFields: string[] }>;
+  };
+  const contradictory = profiles.filter(row => row.storageExact && row.missingFields.includes('storageExact'));
+  assert.equal(contradictory.length, 75);
+  for (const row of contradictory) {
+    const profile = getCatalogReferenceProfile(row.key);
+    assert.ok(profile, row.key);
+    assert.equal(profile.storageExact, false, row.key);
+    assert.match(profile.storageFa, /بروشور همین بسته تأیید نشده/, row.key);
+    assert.equal(profile.afterOpeningNoteFa, profile.storageFa, row.key);
+    assert.ok(profile.missingFields.includes('storageExact'), row.key);
+  }
+  assert.equal(getCatalogReferenceProfile('family:chymublock-kimazi-10')?.storageExact, true);
+});
