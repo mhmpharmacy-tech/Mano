@@ -937,22 +937,6 @@
       "clinicalApprovalGranted": false
     },
     {
-      "sourcePath": "/assets/images/published-products/c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4.jpg",
-      "sourceSha256": "c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4",
-      "displayPath": "/assets/images/normalized-display/c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4.webp",
-      "displaySha256": "5238b14db5ac955d39805420045700e1c81abd3d470dd6923832cbac8d5d2b94",
-      "productKeys": [
-        "family:asmavit-vitabiotics"
-      ],
-      "width": 1600,
-      "height": 1600,
-      "longSide": 1312,
-      "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": true,
-      "clinicalApprovalGranted": false
-    },
-    {
       "sourcePath": "/assets/images/family-representatives/fe090b3a0a1d164b337c0c788238c1e972e9cd4d317d49ad49ba1b6189c206e6.webp",
       "sourceSha256": "fe090b3a0a1d164b337c0c788238c1e972e9cd4d317d49ad49ba1b6189c206e6",
       "displayPath": "/assets/images/normalized-display/fe090b3a0a1d164b337c0c788238c1e972e9cd4d317d49ad49ba1b6189c206e6.webp",
