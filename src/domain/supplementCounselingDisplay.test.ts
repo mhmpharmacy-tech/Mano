@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
+
+const display = JSON.parse(readFileSync(new URL('../data/clinical-rules/supplement-counseling-display.json', import.meta.url), 'utf8')) as {
+  schemaVersion: number;
+  scope: string;
+  entries: Record<string, { topic: string; indicationFa: string; timingFa: string; toothFa: string; doseNoteFa: string; sources: string[] }>;
+};
+
+test('supplement guidance is educational and contains no executable dose', () => {
+  assert.equal(display.schemaVersion, 1);
+  assert.equal(display.scope, 'educational_only');
+  for (const [key, entry] of Object.entries(display.entries)) {
+    assert.match(key, /^(base|family|pack|variant):/);
+    for (const field of ['topic', 'indicationFa', 'timingFa', 'toothFa', 'doseNoteFa'] as const) assert.ok(entry[field].trim(), key);
+    assert.ok(entry.sources.every(url => url.startsWith('https://')), key);
+    assert.ok(!('doseMl' in entry) && !('clinicalApproved' in entry), key);
+  }
+});
+
+test('held and owner-resolved packages are not overridden', () => {
+  for (const key of ['base:eurhovital-ferrokids', 'base:eurhovital-osteo-juice', 'family:alltone-folimax-30', 'pack:biofant-baby-15', 'pack:calciren-kharazmi-200', 'pack:osteo-healthimin-200', 'pack:arti-cold-kids-artiman-60']) {
+    assert.equal(display.entries[key], undefined, key);
+  }
+});
+
+test('exact-key guidance is attached only to supplement profiles', () => {
+  const key = 'base:bsk-liposofer';
+  const profile = getCatalogReferenceProfile(key);
+  assert.ok(profile, 'existing product profile');
+  assert.equal(profile.group, 'supplement');
+  assert.equal(profile.supplementCounseling?.topic, 'iron');
+  assert.equal(getCatalogReferenceProfile('missing:product'), null);
+});
