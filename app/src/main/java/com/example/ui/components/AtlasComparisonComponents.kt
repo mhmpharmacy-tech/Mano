@@ -217,7 +217,7 @@ internal fun AtlasSelectablePhotoStage(
                     modifier = Modifier.size(14.dp),
                 )
                 val badgeText = if (isSelected && selectionOrder != null) {
-                    "انتخاب ${PersianNormalizer.toPersianDigits(selectionOrder.toString())"
+                    "انتخاب ${PersianNormalizer.toPersianDigits(selectionOrder.toString())}"
                 } else {
                     "مقایسه با عکس"
                 }
