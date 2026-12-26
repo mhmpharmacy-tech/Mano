@@ -144,7 +144,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
   };
 
   return (
-    <div className="mano-sheet" data-testid="fever-dose-screen">
+    <div className="mano-sheet mano-reference-route" data-testid="fever-dose-screen">
       <ManoPageHeader
         variant="sheet"
         accentTone="emerald"
@@ -399,6 +399,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
       )}
 
       {/* Step 4: Visual Syringe & Numeric Output */}
+      <div className="mano-reference-volume">
       <VisualSyringeCanvas
         formulation={formulation}
         result={result}
@@ -484,6 +485,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         </section>
       ) : null}
 
+      </div>
       <FeverDoseTimelineCard embedded />
 
       <SourceBadge embedded sourceIds={['aap_med_safety', 'aap_fever', 'applied12_medication']} />

@@ -1064,6 +1064,16 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
       (atlas.compareDocumentPosition(toolbox) & Node.DOCUMENT_POSITION_FOLLOWING));
   });
   assert.equal(homeOrder, true, "Role access, primary care, atlas and extended tools follow the intended reading order");
+  assert.equal(await page.getByTestId("reference-care-tiles").getByRole("button").count(), 4);
+  await page.getByTestId("reference-care-symptoms").click();
+  await page.getByTestId("symptom-category-breathing").click();
+  assert.equal(await page.getByTestId("symptom-category-breathing").getAttribute("aria-pressed"), "true");
+  assert.ok(await page.getByTestId("symptom-flow-btn-cough").isVisible());
+  assert.equal(await page.getByTestId("symptom-flow-btn-fever").count(), 0);
+  assert.ok(await page.getByTestId("symptom-emergency-guide-btn").isVisible());
+  await page.getByTestId("symptom-category-all").click();
+  assert.ok(await page.getByTestId("symptom-flow-btn-fever").isVisible());
+  await openRoute(page, "home", "home-screen");
   for (const id of ["care", "tracking", "learn", "profile"]) {
     const rail = page.getByTestId(`home-hero-category-${id}`);
     await rail.focus();
