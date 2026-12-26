@@ -164,20 +164,51 @@ class CatalogReferenceProfilesTest {
         assertEquals(counts.getInt("withBatch20261223"), profiles.values.count { it.hasBatch20261223 })
         assertEquals(counts.getInt("withLabelFacts"), profiles.values.count { it.hasLabelFacts })
         val archivedExactStorage = rawByKey.filterValues { it.optBoolean("storageExact", false) }.keys
-        assertEquals(counts.getInt("withExactStorage"), archivedExactStorage.size)
+        val storageReconciliation = JSONObject(readText("docs/review/catalog-storage-reconciliation-20261226.json"))
+        val reconciliationRows = storageReconciliation.getJSONArray("records")
+        val reviewedKeys = (0 until reconciliationRows.length()).map { index ->
+            val row = reconciliationRows.getJSONObject(index)
+            assertFalse(row.getBoolean("releaseApproved"))
+            row.getString("key")
+        }.toSet()
+        assertEquals(75, reviewedKeys.size)
+        val inUsePendingKeys = setOf("family:stadin-d-raha-200", "family:stadin-dc-raha-200", "family:stadin-g-raha-200", "pack:colda-maris-pro-20", "pack:salmex-sina-mdi-25-200")
+        val verifiedInUseKeys = setOf("family:amoxicillin-farabi", "family:azithromycin-farabi", "family:amoxicillin-kowsar", "family:clavicillin-kowsar", "family:amoxil-jaber", "family:coamoxiclav-jaber")
+        val verifiedGeneralKeys = inUsePendingKeys + verifiedInUseKeys
+        assertEquals(counts.getInt("withExactStorage") - reviewedKeys.size + verifiedGeneralKeys.size, archivedExactStorage.size)
+        assertEquals(80, root.getJSONObject("counts").getInt("withExactStorage"))
         val contradictoryStorage = rawByKey.filterValues { row ->
             row.optBoolean("storageExact", false) && row.optJSONArray("missingFields")?.let { fields ->
                 (0 until fields.length()).any { fields.optString(it) == "storageExact" }
             } == true
         }.keys
-        assertEquals(75, contradictoryStorage.size)
-        assertEquals(archivedExactStorage - storageHolds - contradictoryStorage, profiles.values.filter { it.storageExact }.map { it.key }.toSet())
-        for (key in contradictoryStorage) {
+        assertEquals(0, contradictoryStorage.size)
+        assertEquals(archivedExactStorage - storageHolds, profiles.values.filter { it.storageExact }.map { it.key }.toSet())
+        val reconciled = rawByKey.filterValues { it.optString("storageReconciliation20261226") in setOf("exact_package_source_required", "exact_general_storage_verified_in_use_pending", "manufacturer_storage_and_in_use_verified") }.keys
+        assertEquals(reviewedKeys, reconciled)
+        for (key in reconciled) {
             val profile = requireNotNull(profiles[key])
-            assertFalse(profile.storageExact)
-            assertTrue(profile.storageFa.contains("بروشور همین بسته تأیید نشده"))
-            assertEquals(profile.storageFa, profile.afterOpeningNoteFa)
-            assertTrue("storageExact" in profile.missingFields)
+            if (key in verifiedGeneralKeys) {
+                assertTrue(profile.storageExact)
+                assertFalse("storageExact" in profile.missingFields)
+                if (key in inUsePendingKeys) {
+                    assertTrue(profile.afterOpeningNoteFa?.contains("تأیید نشده است") == true)
+                } else {
+                    val expectedInUse = when (key) {
+                        "family:clavicillin-kowsar" -> listOf("۱۰ روز", "یخچال")
+                        "family:amoxicillin-kowsar", "family:coamoxiclav-jaber" -> listOf("۷ روز", "یخچال")
+                        "family:amoxil-jaber" -> listOf("۷ روز", "۱۴ روز", "دمای اتاق", "یخچال")
+                        else -> listOf("۷ روز", "۲۰ تا ۲۵")
+                    }
+                    assertTrue(expectedInUse.all { profile.afterOpeningNoteFa?.contains(it) == true })
+                    assertFalse(profile.afterOpeningNoteFa?.contains("تأیید نشده است") == true)
+                }
+            } else {
+                assertFalse(profile.storageExact)
+                assertTrue(profile.storageFa.contains("بروشور همین بسته تأیید نشده"))
+                assertEquals(profile.storageFa, profile.afterOpeningNoteFa)
+                assertTrue("storageExact" in profile.missingFields)
+            }
         }
         assertEquals(counts.getInt("withRecallNotice"), profiles.values.count { it.recallNoticeFa != null })
         assertEquals(counts.getInt("withG6pdRisk"), profiles.values.count { it.g6pdRiskFa != null })
@@ -203,7 +234,7 @@ class CatalogReferenceProfilesTest {
         assertEquals("داروسازی جابربن حیان", profiles["pack:flutizox-jaber-mdi-125-120"]?.manufacturerFa)
         assertEquals(false, profiles["pack:flutizox-jaber-mdi-125-120"]?.storageExact)
         assertEquals("داروسازی سینادارو", profiles["pack:salmex-sina-mdi-25-200"]?.manufacturerFa)
-        assertEquals(false, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
+        assertEquals(true, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
         assertEquals("وانا دارو گستر", profiles["pack:baby-and-dad-royal-sleep-30"]?.manufacturerFa)
         assertEquals(false, profiles["pack:baby-and-dad-royal-sleep-30"]?.storageExact)
         assertEquals(false, profiles["family:coamoxiclav-jaber"]?.storageExact)
@@ -263,7 +294,7 @@ class CatalogReferenceProfilesTest {
 
         // Verify zero active non-conflict items lack exact storage rules or dosageFormFa and 22 conflicts remain active
         assertEquals(
-            counts.getInt("activeMissingExactStorageNonConflict"),
+            counts.getInt("activeMissingExactStorageNonConflict") + reviewedKeys.size - verifiedGeneralKeys.size,
             rawByKey.values.count { it.optString("catalogScope", "active") == "active" && !it.optBoolean("storageExact", false) && !hasArchiveConflict(it) }
         )
         assertEquals(
@@ -482,8 +513,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(246, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(465, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(211, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(500, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             4,
             notes.zip(displayNotes)
