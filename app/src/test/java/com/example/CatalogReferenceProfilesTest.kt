@@ -32,10 +32,12 @@ class CatalogReferenceProfilesTest {
         val key = "base:bsk-liposofer"
         assertEquals("iron", profiles.getValue(key).supplementCounseling?.topic)
         for (held in listOf("base:eurhovital-ferrokids", "base:eurhovital-osteo-juice",
-            "family:alltone-folimax-30", "pack:simosed-sleep-120", "pack:biofant-baby-15")) {
+            "family:alltone-folimax-30", "pack:simosed-sleep-120", "pack:calciren-kharazmi-200", "pack:arti-cold-kids-artiman-60")) {
             assertFalse(entries.has(held))
             assertNull(profiles[held]?.supplementCounseling)
         }
+        assertEquals("probiotic", profiles.getValue("pack:biofant-baby-15").supplementCounseling?.topic)
+        assertEquals("calcium", profiles.getValue("pack:osteo-healthimin-200").supplementCounseling?.topic)
         assertNull(parseCatalogReferenceProfiles(raw, "invalid json")[key]?.supplementCounseling)
     }
 
