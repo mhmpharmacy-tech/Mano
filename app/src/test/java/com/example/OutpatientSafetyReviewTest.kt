@@ -1,6 +1,7 @@
 package com.example
 
 import android.app.Application
+import android.content.res.Resources
 import com.example.domain.util.MedicationClinicalBridge
 import java.io.File
 import kotlinx.serialization.json.*
@@ -167,5 +168,45 @@ class OutpatientSafetyReviewTest {
       assertTrue(assess(drug, JsonPrimitive(120), emptyList()).codes.isEmpty())
       assertTrue(assess(drug, JsonPrimitive(0), listOf("ingestion:accidental")).urgent)
     }
+  }
+
+  @Test
+  fun p0ExposureBoundariesRemainReviewOnly() {
+    val assets = RuntimeEnvironment.getApplication().assets
+    val fixture = read("p0-boundaries")
+    assertEquals("REVIEW_ONLY", fixture.text("status"))
+    val controls = fixture.rows("controls")
+    assertEquals(safetyIds, controls.map { it.text("drug") }.toSet())
+    assertEquals(controls.size, controls.map { it.text("id") }.toSet().size)
+
+    for (row in controls) {
+      val id = row.text("id")
+      val drug = row.text("drug")
+      val age = row.getValue("ageMonths").jsonPrimitive.intOrNull
+      val facts = row.strings("facts")
+      val actual = MedicationClinicalBridge.reviewOutpatientExposure(assets, drug, age, facts)
+      assertEquals(id, row.text("disposition"), actual.disposition)
+      assertEquals(id, false, actual.clinicalApproved)
+      assertEquals(id, false, actual.doseCalculationEligible)
+      for (code in row.strings("requiredCodes")) {
+        assertTrue("$id: missing $code", code in actual.codes)
+      }
+      for (code in row.strings("forbiddenCodes")) {
+        assertTrue("$id: unexpected $code", code !in actual.codes)
+      }
+      val repeated = MedicationClinicalBridge.reviewOutpatientExposure(assets, drug, age, (facts + facts).reversed())
+      assertEquals(id, actual, repeated)
+    }
+  }
+
+  @Test
+  fun missingPackagedReviewBookReturnsUnavailable() {
+    val actual = MedicationClinicalBridge.reviewOutpatientExposure(
+      Resources.getSystem().assets, "codeine", null, listOf("ingestion:accidental"),
+    )
+    assertEquals("UNAVAILABLE", actual.disposition)
+    assertEquals(listOf("REVIEW_UNAVAILABLE"), actual.codes)
+    assertEquals(false, actual.clinicalApproved)
+    assertEquals(false, actual.doseCalculationEligible)
   }
 }

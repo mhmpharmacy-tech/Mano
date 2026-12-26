@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-26",
+  "supersedesFieldObservationsIn": [
+    {
+      "path": "docs/review/clinical-product-completion/20261226-label-reconciliation-batch.json",
+      "blobSha": "62acc88ab9065303e2642df73441bf86a83ca1ef"
+    },
+    {
+      "path": "docs/review/clinical-product-completion/20261226-label-reconciliation-batch-02.json",
+      "blobSha": "c702ea2fcbc3b105bfc5bcb6075b5eaca756d804"
+    }
+  ],
+  "policy": "Field-specific review addendum. Preserve historical source observations. A product-specific current leaflet and exact Iranian pack outrank historical replies and market pages; no cross-variant transfer, no runtime fields populated. TTAC search returned no publicly indexed exact record for FerroKids; lack of result is not proof of absence.",
+  "records": [
+    {
+      "key": "base:eurhovital-ferrokids",
+      "findings": [
+        {
+          "field": "strength",
+          "status": "critical_variant_or_revision_conflict",
+          "observation": "فارسی سازنده: 10 mg/mL آهن پیروفسفات میکروانکپسوله؛ انگلیسی سازنده: 15 mg/mL آهن. پاسخ رسمی در صفحه زینک 2023-07-11 صراحتاً نام فروکیدز 15 را آورده است. بنابراین 15 صرفاً خطای فروشگاهی نیست. منبع بازار دیگر 15 mg/mL به همراه آهن سولفات ذکر می‌کند؛ احتمال فرمول/نسخه متفاوت، نه اثبات دو SKU.",
+          "sources": [
+            {
+              "url": "https://hakimanteb.com/products/فرو-كيدز/",
+              "type": "local_manufacturer_product",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://hakimanteb.com/en/products/ferrokids-drops/",
+              "type": "local_manufacturer_product",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://hakimanteb.com/products/شربت-زینک-پلاس/",
+              "type": "local_manufacturer_reply",
+              "statementDate": "2023-07-11",
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://baladdaroo.com/product/erho-vital-ferrokids-drops/",
+              "type": "secondary_market",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            }
+          ],
+          "decision": "اولویت 10 به عنوان گزینه قطعی لغو می‌شود؛ دو کاندید 10 و 15 جدا در شواهد، بدون ایجاد SKU یا تبدیل دوز؛ concentration canonical=null."
+        },
+        {
+          "field": "storageAfter",
+          "status": "newer_manufacturer_reply_and_older_conflict",
+          "observation": "پاسخ اختصاصی سازنده 2023-04-24: یک ماه. پاسخ مشاوره 2013-03-03: یک ماه، ترجیحاً یخچال. پاسخ 2017: 40 روز و 2019: سه ماه؛ نسخه‌محور بودن تاریخ‌ها حل نشده.",
+          "sources": [
+            {
+              "url": "https://hakimanteb.com/products/فرو-كيدز/",
+              "type": "local_manufacturer_reply",
+              "statementDate": "2023-04-24",
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://hakimanteb.com/moshavereh/comment-page-1/",
+              "type": "local_manufacturer_reply",
+              "statementDate": "2013-03-03",
+              "accessed": "2026-12-26"
+            }
+          ],
+          "decision": "یک ماه کاندید محافظه‌کارانه برای بررسی داروساز است؛ تا تأیید برچسب فعلی هیچ مدت قطعی یا دستور بعد بازشدن در runtime فعال نشود."
+        }
+      ],
+      "excludedEvidence": [
+        {
+          "url": "https://shop.apotal.de/images/products/apotal/lmiv/05396184_lmiv.pdf#page=1",
+          "reason": "برگه آلمان 2015: 8 mg در 0.5 mL، آهن سولفات، سن 4+؛ نسخه تاریخی خارجی و غیرقابل انتقال به ایران."
+        }
+      ],
+      "remainingHolds": [
+        "برچسب خوانا همراه GTIN/بچ و مقدار آهن المنتال، ترکیب شیمیایی، دما/مهلت، حجم و سن. "
+      ],
+      "reviewStatus": "evidence_only_reconciliation",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:eurhovital-baby-juice",
+      "findings": [
+        {
+          "field": "formulaRevision",
+          "status": "manufacturer_explicit_revision",
+          "observation": "سازنده 2016-08-28 تأیید کرده حدود یک سال پیش از آن فرمول تغییر کرده و A به 1500 IU و D به 400 IU رسیده است. جدول فعلی انگلیسی همین مقادیر را در 1 mL دارد.",
+          "sources": [
+            {
+              "url": "https://hakimanteb.com/products/بیبی-جویس/comment-page-1/",
+              "type": "local_manufacturer_reply",
+              "statementDate": "2016-08-28",
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://hakimanteb.com/en/products/babyjuice-drops/",
+              "type": "local_manufacturer_product",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            }
+          ],
+          "decision": "مقادیر A/D به عنوان شواهد سازنده برای فرمول اصلاح‌شده ثبت شوند؛ K/B7 از فهرست ناقص یا نسخه دیگر استنتاج نشود."
+        },
+        {
+          "field": "storageAfter",
+          "status": "newer_manufacturer_reply_corroborated",
+          "observation": "پاسخ اختصاصی 2022-06-28: یک ماه پس از بازشدن؛ در مقابل پاسخ 2019-05-19: سه ماه. داروخانه ایرانی یخچال و یک ماه را گزارش می‌کند.",
+          "sources": [
+            {
+              "url": "https://hakimanteb.com/products/بیبی-جویس/comment-page-1/",
+              "type": "local_manufacturer_reply",
+              "statementDate": "2022-06-28",
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://hakimanteb.com/products/بیبی-جویس/comment-page-1/",
+              "type": "local_manufacturer_reply",
+              "statementDate": "2019-05-19",
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://www.davacenter.com/product/eurho-vital-babyjuice-drops-30-ml/",
+              "type": "secondary_market",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            }
+          ],
+          "decision": "یک ماه به عنوان شواهد جدیدتر سازنده جایگزین وضعیت صرفاً فروشگاهی می‌شود؛ یخچال بازار، بازه دمایی و برچسب نسخه فعلی هنوز لازم است."
+        }
+      ],
+      "excludedEvidence": [],
+      "remainingHolds": [
+        "جدول K/B7 با مقدار، نوع A، حداقل سن عددی، دما و برچسب جاری."
+      ],
+      "reviewStatus": "evidence_only_reconciliation",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:eurhovital-zinc-plus",
+      "findings": [
+        {
+          "field": "strength",
+          "status": "manufacturer_and_local_historical_pack_corroborated",
+          "observation": "جدول دارنده برند 5 mg Zn در 5 mL، و جدول ایرانی بچ تاریخی همان مقدار؛ جدول انگلیسی محلی 5 ml Zn و سرستون 1 mL نامعتبر است.",
+          "sources": [
+            {
+              "url": "https://www.eurho-vital.com/produkte/eurho-vital-zink-plus-juice/",
+              "type": "brand_owner",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://hakimanteb.com/en/products/zinc-plus-juice/",
+              "type": "local_manufacturer_product",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://shabnamfaridfar.org/eurho-vital-zink-plus-juice-200ml/",
+              "type": "identified_historical_market_pack",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            }
+          ],
+          "decision": "نمایش شواهد: 5 mg/5 mL=1 mg/mL؛ منبع محلی دارای خطای ابعادی از محاسبه حذف شود."
+        },
+        {
+          "field": "storageAfter",
+          "status": "local_manufacturer_historical_conflict_recent_label_report",
+          "observation": "پاسخ‌های سازنده: 2016 حداکثر 30–40 روز در یخچال؛ 2020 سه ماه؛ گزارش کاربر از برچسب یک‌ماهه در 2022-11-13 و پاسخ سازنده که مصرف پس از پنج ماه را رد کرد (تأیید صریح یک ماه نیست). پاسخ 2025-01-29 نگهداری قبل بازشدن در یخچال را بلامانع می‌داند.",
+          "sources": [
+            {
+              "url": "https://hakimanteb.com/products/شربت-زینک-پلاس/",
+              "type": "local_manufacturer_reply",
+              "statementDate": "2022-11-13",
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://hakimanteb.com/products/شربت-زینک-پلاس/",
+              "type": "local_manufacturer_reply",
+              "statementDate": "2025-01-29",
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://hakimanteb.com/products/شربت-زینک-پلاس/comment-page-2/",
+              "type": "local_manufacturer_reply",
+              "statementDate": "2016-10-26",
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://hakimanteb.com/products/شربت-زینک-پلاس/comment-page-6/",
+              "type": "local_manufacturer_reply",
+              "statementDate": "2020-09-30",
+              "accessed": "2026-12-26"
+            }
+          ],
+          "decision": "یک ماه صرفاً حد کاندید جهت بازبینی با پشتوانه گزارش برچسب؛ 40 روز یا سه ماه به طور عمومی توصیه نشود. برچسب واقعی اولویت دارد."
+        }
+      ],
+      "excludedEvidence": [],
+      "remainingHolds": [
+        "بسته جاری برای مدت یخچال، دما، سن، مرز 10 سال و مقدار مصرف."
+      ],
+      "reviewStatus": "evidence_only_reconciliation",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:eurhovital-kinder-multivitamin",
+      "findings": [
+        {
+          "field": "vitaminK",
+          "status": "local_manufacturer_explicit_correction",
+          "observation": "سازنده محلی 2025-09-30 وجود K را رد کرده و نوشته جعبه را خطای چاپی دانسته؛ دارنده برند آلمانی فرمول دیگری دارد.",
+          "sources": [
+            {
+              "url": "https://hakimanteb.com/products/شربت-کیندر-مولتی-ویتامین-new-kinder-multivitaminsaft/",
+              "type": "local_manufacturer_reply",
+              "statementDate": "2025-09-30",
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://www.eurho-vital.com/produkte/eurho-vital-kinder-multivitaminsaft/",
+              "type": "brand_owner",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            }
+          ],
+          "decision": "K15 µg نسخه آلمان نباید به نسخه ایران منتقل شود؛ تأیید سری جدید لازم است."
+        },
+        {
+          "field": "manufacturerAge",
+          "status": "local_manufacturer_historical_age_statement_foreign_differs",
+          "observation": "پاسخ سازنده محلی 2020-12-28 و 2021-06-26 مصرف برای بالای یک سال را ذکر می‌کنند؛ نسخه آلمان 4+؛ پاسخ 2025 درباره K پرسش سن را پاسخ نداده است.",
+          "sources": [
+            {
+              "url": "https://hakimanteb.com/products/بیبی-جویس/comment-page-1/",
+              "type": "local_manufacturer_reply",
+              "statementDate": "2020-12-28",
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://hakimanteb.com/products/شربت-زینک-پلاس/comment-page-6/",
+              "type": "local_manufacturer_reply",
+              "statementDate": "2021-06-26",
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://hakimanteb.com/products/شربت-کیندر-مولتی-ویتامین-new-kinder-multivitaminsaft/",
+              "type": "local_manufacturer_reply",
+              "statementDate": "2025-09-30",
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://eurhovital.de/",
+              "type": "brand_owner",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            }
+          ],
+          "decision": "محدوده تاریخی ایران در شواهد جدا شود؛ نه سن مجاز فرمول جاری، نه انتقال مستقیم 4+ آلمان."
+        }
+      ],
+      "excludedEvidence": [],
+      "remainingHolds": [
+        "سن دقیق سری فعلی و فرمول کامل/نگهداری."
+      ],
+      "reviewStatus": "evidence_only_reconciliation",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:eurhovital-osteo-juice",
+      "findings": [
+        {
+          "field": "ageServing",
+          "status": "local_manufacturer_consistent_for_4_10_and_over_11",
+          "observation": "صفحه محصول و پاسخ مستقیم 2022-03-26: گروه 4–10 سال با مقدار گزارش‌شده 7.5 mL؛ پاسخ 2022-01-24 و صفحه رسمی برای بالاتر از 11 سال 20 mL. دو نسخه صفحه محصول هم‌خوان‌اند؛ سن دقیق 11 و زیر 4 حل نشده؛ متن داروخانه 1–7 و 7–12 در اولویت پایین‌تر است.",
+          "sources": [
+            {
+              "url": "https://hakimanteb.com/products/شربت-استئوجویس-osteojuice-2/",
+              "type": "local_manufacturer_product_and_reply",
+              "statementDate": "2022-03-26",
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://hakimanteb.com/products/شربت-استئوجویس-osteojuice-2/",
+              "type": "local_manufacturer_reply",
+              "statementDate": "2022-01-24",
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://hakimanteb.com/products/شربت-استئوجویس-osteojuice/",
+              "type": "local_manufacturer_product",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            }
+          ],
+          "decision": "مقادیر سازنده در evidence نگه داشته شود؛ جدول فروشگاهی به عنوان منبع سن حذف از اولویت، بدون اجرای دوز خودکار؛ سن 11 مسدود."
+        }
+      ],
+      "excludedEvidence": [],
+      "remainingHolds": [
+        "بروشور ایران برای مرز 11، سن کمتر از 4، غلظت و مهلت یخچال."
+      ],
+      "reviewStatus": "evidence_only_reconciliation",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:eurhovital-omega3-plus",
+      "findings": [
+        {
+          "field": "manufacturerAgeServing",
+          "status": "local_manufacturer_product",
+          "observation": "سازنده محلی محصول Plus 200 mL را برای 2+ و مقدار گزارش‌شده 5 mL همراه غذا مشخص کرده؛ دستور قاشق غذاخوری معادل 5 mL در متن بازار نادرست است.",
+          "sources": [
+            {
+              "url": "https://hakimanteb.com/products/شربت-امگا-3-پلاس-omega-3-plus/",
+              "type": "local_manufacturer_product",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            }
+          ],
+          "decision": "واحد mL حفظ شود، تبدیل به قاشق خانگی ممنوع."
+        },
+        {
+          "field": "storageAfter",
+          "status": "unresolved_exact_sku",
+          "observation": "در صفحه مستقیم Plus پاسخ روشن درباره یخچال یا مدت پیدا نشد. توضیح 2021 درباره اختلاف یک/سه ماه در صفحه Omega-3 Max است و قابل تعمیم نیست.",
+          "sources": [
+            {
+              "url": "https://hakimanteb.com/products/شربت-امگا-3-پلاس-omega-3-plus/",
+              "type": "local_manufacturer_product",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://hakimanteb.com/products/شربت-امگا-3-مکس-omega-3-max/comment-page-2/",
+              "type": "excluded_related_variant_reply",
+              "statementDate": "2021-09-13",
+              "accessed": "2026-12-26"
+            }
+          ],
+          "decision": "همچنان یخچال گزارش بازار و مهلت عددی نامشخص؛ Max نباید به Plus منتقل شود."
+        }
+      ],
+      "excludedEvidence": [
+        {
+          "url": "https://hakimanteb.com/products/شربت-امگا-3-مکس-omega-3-max/comment-page-2/",
+          "reason": "پاسخ مستقیم سازنده وجود دارد، اما SKU مکس است نه پلاس؛ برای پلاس منبع معتبر نیست."
+        }
+      ],
+      "remainingHolds": [
+        "بروشور Plus 200 mL برای مهلت و دما."
+      ],
+      "reviewStatus": "evidence_only_reconciliation",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-drops-5",
+      "findings": [
+        {
+          "field": "storageAfter",
+          "status": "explicit_two_primary_sources",
+          "observation": "صفحه فعلی انگلیسی سازنده صریحاً مصرف بطری بازشده طی یک ماه را ذکر کرده (خطوط 58 و 115). PDF بروشور 1400/12 صفحه 2 نیز همین جمله را دارد. اصلاح ادعای قبلی که در PDF صریح نبود.",
+          "sources": [
+            {
+              "url": "https://farabiotic.com/en/ramnoflor-drops/",
+              "type": "manufacturer_current_product",
+              "statementDate": "",
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://farabiotic.com/wp-content/uploads/2022/08/Ramnoflor-Drop-Leaflet-1400-12.pdf#page=2",
+              "type": "manufacturer_published_leaflet",
+              "statementDate": "1400-12",
+              "accessed": "2026-12-26"
+            }
+          ],
+          "decision": "مدت پس از بازشدن یک ماه در شواهد قطعی سازنده ثبت؛ دمای 2–8°C در صفحه جاری."
+        },
+        {
+          "field": "concentrationAgeExcursion",
+          "status": "current_bilingual_manufacturer_vs_old_leaflet",
+          "observation": "صفحات فارسی و انگلیسی جاری: 50 میلیارد CFU در 10 قطره، بدو تولد تا 2 سال؛ صفحه انگلیسی 2–8°C و یک هفته زیر 25°C بیرون یخچال. PDF فارسی قدیمی مقدار در 1 mL و سن تا 3 سال/دمای 30°C دارد.",
+          "sources": [
+            {
+              "url": "https://farabiotic.com/en/ramnoflor-drops/",
+              "type": "manufacturer_current_product",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://farabiotic.com/fa_ir/ramnoflor/",
+              "type": "manufacturer_current_product",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://farabiotic.com/wp-content/uploads/2022/08/Ramnoflor-Drop-Leaflet-1400-12.pdf",
+              "type": "manufacturer_published_leaflet",
+              "statementDate": "1400-12",
+              "accessed": "2026-12-26"
+            }
+          ],
+          "decision": "نسخه جاری وب به عنوان شواهد جدیدتر برای ثبت، بدون تبدیل قطره به mL، بدون تعمیم سویه LGG و بدون فعال‌سازی در نوزاد پرخطر."
+        }
+      ],
+      "excludedEvidence": [],
+      "remainingHolds": [
+        "تطبیق بسته جاری، سویه/CFU، سن و سیاست زنجیره سرد با نسخه بروشور واقعی."
+      ],
+      "reviewStatus": "evidence_only_reconciliation",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:abidi-ferro-fort-children",
+      "findings": [
+        {
+          "field": "strength",
+          "status": "manufacturer_communication_corroborated",
+          "observation": "کانال عمومی منتسب به داروسازی عبیدی با پیوند مستقیم به وب‌سایت رسمی محصول: 15 mg آهن لیپوزومال در 1 cc؛ دو داروخانه همان مقدار و حجم 30 mL را گزارش می‌کنند. سایت رسمی خود محصول را تأیید می‌کند ولی متن جدول آن قابل دسترسی نبود.",
+          "sources": [
+            {
+              "url": "https://telegram.me/s/dr_abidipharma?after=1236",
+              "type": "manufacturer_linked_public_announcement",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://abidipharma.com/new-children-ferro-fort-iron-drop/",
+              "type": "manufacturer_product",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            },
+            {
+              "url": "https://drahmadipharmacy.com/product/ghatre-ferrofort-kudakan-abidi-30-m-l/",
+              "type": "secondary_market",
+              "statementDate": null,
+              "accessed": "2026-12-26"
+            }
+          ],
+          "decision": "15 mg/mL از سطح صرفاً دو فروشنده به ارتباطات سازنده ارتقا می‌یابد؛ نوع نمک، مقدار المنتال و بروشور همچنان لازم است."
+        },
+        {
+          "field": "manufacturerAge",
+          "status": "manufacturer_context_not_authorized_minimum",
+          "observation": "ارتباطات سازنده به نیاز آهن شیرخواران 6–24 ماه اشاره دارد؛ این به معنای حداقل سن مجاز روی برچسب نیست.",
+          "sources": [
+            {
+              "url": "https://t.me/s/dr_abidipharma?before=1039",
+              "type": "manufacturer_public_announcement",
+              "statementDate": "2022-04-22",
+              "accessed": "2026-12-26"
+            }
+          ],
+          "decision": "سن مجاز و دوز فردی null باقی بماند."
+        }
+      ],
+      "excludedEvidence": [],
+      "remainingHolds": [
+        "بروشور برای آهن المنتال، سن مجاز، دستور مصرف و نگهداری قبل/بعد بازشدن."
+      ],
+      "reviewStatus": "evidence_only_reconciliation",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "unchangedKeys": [
+    "base:dayonix-kidssi-ad",
+    "base:bsk-liposofer",
+    "family:liposofer-multi",
+    "family:bsk-kid3-15",
+    "family:bsk-klevikids-30",
+    "family:bsk-dear-bear-multi-60",
+    "family:bsk-dear-bear-d3-60",
+    "family:bsk-liposofer-forte-30"
+  ]
+}
