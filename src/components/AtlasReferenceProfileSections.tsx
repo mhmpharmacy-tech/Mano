@@ -283,7 +283,27 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
       {/* 3. Usage, Indication & Age Group (Olive) */}
       <article className="space-y-2.5 rounded-xl border border-[var(--mano-success-border)] bg-[var(--mano-success-soft)]/50 p-3">
         <h3 className="text-sm font-bold text-[var(--mano-success)]">کاربرد، نحوه مصرف و رده سنی</h3>
-        <dl className="space-y-2">
+        {profile.group === 'supplement' ? (
+          <table className="w-full text-right text-sm leading-6">
+            <tbody>
+              {[
+                ['کاربرد علمی', profile.indicationSummaryFa],
+                ['وضعیت دوز', profile.doseReferenceFa],
+                ['نسبت به غذا', profile.classNameFa.includes('مکمل آهن') || profile.name.includes('قطره آهن') || profile.name.includes('شربت آهن')
+                  ? 'آهن خوراکی معمولاً با معده خالی بهتر جذب می‌شود. در ناراحتی گوارشی یا برای فرمولاسیون‌های ویژه، برچسب همان محصول را بررسی کنید.'
+                  : (timingDisplayNoteFa || 'طبق برچسب همین فرآورده بررسی شود.')],
+                ['تغییر رنگ دندان', profile.classNameFa.includes('مکمل آهن') || profile.name.includes('قطره آهن') || profile.name.includes('شربت آهن')
+                  ? 'آهن مایع ممکن است دندان را موقتاً تیره کند. قطره را با قطره‌چکان به داخل گونه بدهید و پس از مصرف دهان را تمیز کنید.'
+                  : 'برای این فرآورده شواهد اختصاصی تغییر رنگ دندان ثبت نشده است.'],
+              ].map(([label, value]) => (
+                <tr key={label} className="border-b border-[var(--mano-border)]">
+                  <th scope="row" className="w-28 align-top font-semibold">{label}</th>
+                  <td className="py-1">{value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : <dl className="space-y-2">
           <FieldLine label="مورد مصرف / کاربرد کلی" value={profile.indicationSummaryFa} />
           <FieldLine label="رده سنی / مخاطب" value={profile.ageGroupFa} />
           <FieldLine label="نحوه و زمان مصرف" value={profile.administrationFa} />
@@ -291,7 +311,7 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
             <FieldLine label="نسبت به غذا، فاصله و ابزار اندازه‌گیری" value={timingDisplayNoteFa} />
           )}
           <FieldLine label="وضعیت دوز در کاتالوگ" value={profile.doseReferenceFa} />
-        </dl>
+        </dl>}
       </article>
 
       {/* 4. Safety & Interactions (Honey-Amber) */}
