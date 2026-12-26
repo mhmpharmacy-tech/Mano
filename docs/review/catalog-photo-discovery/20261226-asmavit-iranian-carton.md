@@ -1,0 +1,5 @@
+# Asmavit 200 mL Iranian carton identity
+
+- [Front carton and bottle](https://www.medicib.com/product/2722/آسماویت) and [independent front image](https://asamdaroo.com/wp-content/uploads/2024/06/Vitabiotics-Asmavit-Suspension-200-ml.jpg): Asmavit suspension, Dr. Meyer branding, 200 mL; no visual substitution for tablets or another market.
+- [Iranian marketed carton set](https://baladdaroo.com/product/dr-meyer-asmavit-suspension/) and [photograph of Persian side panel](https://baladdaroo.com/wp-content/uploads/2026/09/Dr-Meyer-Asmavit-Suspension-3.webp): orange-flavoured suspension, 200 mL; manufacturing site is Behamin Farabar Pars and manufacturing authorization holder is Vita Arya. This is a reading of the photographed package, not a general claim for all lots or variants.
+- Use the existing original and its normalized derivative under stable family key `family:asmavit-vitabiotics`, as representative packaging only. Legacy key is not a manufacturer claim. No exact IRC claim, clinical approval, dosing, treatment indication or other product change.
