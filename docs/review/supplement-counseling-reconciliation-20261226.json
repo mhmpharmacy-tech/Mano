@@ -6450,10 +6450,18 @@
     {
       "key": "pack:biofant-baby-15",
       "nameFa": "بیوفنت بیبی",
-      "topicScreening": "identityHold",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
-      "compositionEvidence": null,
+      "compositionEvidence": {
+        "reportedStrength": null,
+        "pack": "15 mL",
+        "sourceUrls": [
+          "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6398.jpeg"
+        ],
+        "note": "تصویر بسته بیوفنت بیبی ۱۵ میلی‌لیتر قطره پروبیوتیک و پری‌بیوتیک را نشان می‌دهد. روی جعبه نگهداری زیر ۲۵ درجه و در یخچال پس از بازشدن درج شده است. سویه، CFU و مدت پس از بازشدن احراز نشده.",
+        "labelVerified": false
+      },
       "existingReviewedDisplay": null,
       "gapFields": [
         "indicationSummaryFa",
@@ -6462,18 +6470,22 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "هویت دقیق بسته یا شکل دارویی از منابع فعلی احراز نشده است.",
-        "doseReference": "دوز تعیین نشود.",
-        "timing": "زمان و نگهداری از برچسب دقیق استخراج شود.",
-        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
-        "sources": []
+        "indication": "پروبیوتیک و پری‌بیوتیک؛ اثر بالینی به سویه، مقدار و اندیکاسیون وابسته است.",
+        "doseReference": "سویه، CFU و سن مجاز از بروشور بررسی شود؛ دوز تأیید نشده.",
+        "timing": "طبق بروشور همان بسته؛ روی جعبه زیر ۲۵ درجه و پس از بازشدن در یخچال درج شده.",
+        "toothStaining": "آهن روی نمای جلو ذکر نشده؛ ترکیب کامل را بررسی کنید.",
+        "sources": [
+          "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6398.jpeg"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
       "publicCatalogEnabled": false,
-      "reviewDisposition": "identity_unresolved",
-      "additionalIdentityReferences": [],
-      "identityConflict": "نام بیوفنت بیبی ۱۵ میلی‌لیتر با نتیجه مشابه Beneffect Baby 10 mL تطبیق ندارد."
+      "reviewDisposition": "identity_evidence_reviewed",
+      "additionalIdentityReferences": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6398.jpeg"
+      ],
+      "identityConflict": "تصویر بسته بیوفنت بیبی ۱۵ میلی‌لیتر قطره پروبیوتیک و پری‌بیوتیک را نشان می‌دهد. روی جعبه نگهداری زیر ۲۵ درجه و در یخچال پس از بازشدن درج شده است. سویه، CFU و مدت پس از بازشدن احراز نشده."
     },
     {
       "key": "pack:bio-sleep-melatonin-180",
@@ -6729,10 +6741,20 @@
     {
       "key": "pack:simosed-sleep-120",
       "nameFa": "سیموسد سیمرغ دارو عطار",
-      "topicScreening": "identityHold",
+      "topicScreening": "sleep",
       "screeningOnly": true,
       "ownerResolved": false,
-      "compositionEvidence": null,
+      "compositionEvidence": {
+        "reportedStrength": null,
+        "pack": "120 mL",
+        "sourceUrls": [
+          "https://asamdaroo.com/product/simosed-sleep-relax/",
+          "https://daroomaroo.com/product/شربت-سیموسد-simosed-syrup/",
+          "https://ebneyamin.ir/Store/simosed-sleep-relax/"
+        ],
+        "note": "آسام دارو و دارومارو سیموسد سیمرغ دارو عطار را گل ساعتی، بادرنجبویه و بابونه معرفی می‌کنند. شرح سرفه در ابن یمین با این منابع تعارض دارد و برای دوز یا سن قابل اتکا نیست. بروشور سازنده لازم است.",
+        "labelVerified": false
+      },
       "existingReviewedDisplay": null,
       "gapFields": [
         "indicationSummaryFa",
@@ -6740,12 +6762,27 @@
         "storageFa",
         "afterOpeningNoteFa"
       ],
-      "education": null,
+      "education": {
+        "indication": "فرآورده گیاهی با کاربرد گزارش‌شده برای آرامش و خواب؛ اثربخشی و ایمنی کودکان به‌طور قطعی احراز نشده است.",
+        "doseReference": "سن مجاز و دوز به علت تعارض منابع تعیین نشده؛ خوددرمانی کودک توصیه نشود.",
+        "timing": "فقط طبق بروشور و ارزیابی داروساز؛ احتمال خواب‌آلودگی و تداخل با داروهای آرام‌بخش بررسی شود.",
+        "toothStaining": "بدون بررسی ترکیبات کامل و مواد جانبی نتیجه قطعی داده نشود.",
+        "sources": [
+          "https://asamdaroo.com/product/simosed-sleep-relax/",
+          "https://daroomaroo.com/product/شربت-سیموسد-simosed-syrup/",
+          "https://ebneyamin.ir/Store/simosed-sleep-relax/"
+        ]
+      },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
       "publicCatalogEnabled": false,
-      "reviewDisposition": "identity_unresolved",
-      "identityConflict": "منبع فروشگاهی سیموسد را شربت سرفه معرفی می‌کند؛ هویت رکورد sleep با بسته احراز نشده است."
+      "reviewDisposition": "identity_evidence_reviewed",
+      "identityConflict": "آسام دارو و دارومارو سیموسد سیمرغ دارو عطار را گل ساعتی، بادرنجبویه و بابونه معرفی می‌کنند. شرح سرفه در ابن یمین با این منابع تعارض دارد و برای دوز یا سن قابل اتکا نیست. بروشور سازنده لازم است.",
+      "additionalIdentityReferences": [
+        "https://asamdaroo.com/product/simosed-sleep-relax/",
+        "https://daroomaroo.com/product/شربت-سیموسد-simosed-syrup/",
+        "https://ebneyamin.ir/Store/simosed-sleep-relax/"
+      ]
     },
     {
       "key": "pack:nutri-fizz-calcium-forte-500",
@@ -6776,10 +6813,18 @@
     {
       "key": "pack:calciren-kharazmi-200",
       "nameFa": "کلسی‌رن خوارزمی",
-      "topicScreening": "identityHold",
+      "topicScreening": "calcium",
       "screeningOnly": true,
       "ownerResolved": false,
-      "compositionEvidence": null,
+      "compositionEvidence": {
+        "reportedStrength": null,
+        "pack": "200 mL",
+        "sourceUrls": [
+          "https://daroomaroo.com/product/سوسپانسیون-خوراکی-کلسی-رن-calciren-oral-suspension/"
+        ],
+        "note": "دارومارو کلسی‌رن خوراکی خوارزمی را کلسیم، منیزیم، روی و D3 معرفی می‌کند؛ تطبیق نام و حجم ۲۰۰ با بروشور اختصاصی هنوز لازم است. کلسی‌کر نام مشابه است و جایگزین هویتی محسوب نمی‌شود.",
+        "labelVerified": false
+      },
       "existingReviewedDisplay": null,
       "gapFields": [
         "indicationSummaryFa",
@@ -6787,18 +6832,22 @@
         "storageFa"
       ],
       "education": {
-        "indication": "هویت دقیق بسته یا شکل دارویی از منابع فعلی احراز نشده است.",
-        "doseReference": "دوز تعیین نشود.",
-        "timing": "زمان و نگهداری از برچسب دقیق استخراج شود.",
-        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
-        "sources": []
+        "indication": "ترکیب گزارش‌شده کلسیم، منیزیم، روی و D3 برای تأمین نیاز تغذیه‌ای در صورت کمبود؛ هویت دقیق بسته باید بررسی شود.",
+        "doseReference": "دوز کلسی‌کر به کلسی‌رن تعمیم داده نشود؛ غلظت و سن از بروشور احراز شود.",
+        "timing": "طبق برچسب همان بسته؛ تداخل کلسیم با لووتیروکسین و برخی آنتی‌بیوتیک‌ها بررسی شود.",
+        "toothStaining": "ترکیب کامل بررسی شود؛ آهن روی فهرست گزارش‌شده ذکر نشده.",
+        "sources": [
+          "https://daroomaroo.com/product/سوسپانسیون-خوراکی-کلسی-رن-calciren-oral-suspension/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
       "publicCatalogEnabled": false,
-      "reviewDisposition": "identity_unresolved",
-      "additionalIdentityReferences": [],
-      "identityConflict": "کلسی‌رن ۲۰۰ با نتیجه جست‌وجوی کلسی کر قرص متفاوت است."
+      "reviewDisposition": "identity_evidence_reviewed",
+      "additionalIdentityReferences": [
+        "https://daroomaroo.com/product/سوسپانسیون-خوراکی-کلسی-رن-calciren-oral-suspension/"
+      ],
+      "identityConflict": "دارومارو کلسی‌رن خوراکی خوارزمی را کلسیم، منیزیم، روی و D3 معرفی می‌کند؛ تطبیق نام و حجم ۲۰۰ با بروشور اختصاصی هنوز لازم است. کلسی‌کر نام مشابه است و جایگزین هویتی محسوب نمی‌شود."
     },
     {
       "key": "pack:vitokid-alhavi-multivitamin-30",
@@ -6940,10 +6989,18 @@
     {
       "key": "pack:osteo-healthimin-200",
       "nameFa": "استئو هلثی مین",
-      "topicScreening": "identityHold",
+      "topicScreening": "calcium",
       "screeningOnly": true,
       "ownerResolved": false,
-      "compositionEvidence": null,
+      "compositionEvidence": {
+        "reportedStrength": null,
+        "pack": "200 mL",
+        "sourceUrls": [
+          "https://github.com/mhmpharmacy-tech/Mano/blob/6a37fbdadf66198075adc72b57da65c8635abef3/docs/review/care-packshot-originals/20261220-6437-6446/IMG_6438.jpeg"
+        ],
+        "note": "نمای جلوی بسته استئو هلثی مین ۲۰۰ میلی‌لیتر کلسیم، منیزیم، زینک و ویتامین D را نشان می‌دهد. نتیجه قرص جوشان با این بسته یکسان نیست. مقادیر و سن مجاز خوانا و تأیید نشده‌اند.",
+        "labelVerified": false
+      },
       "existingReviewedDisplay": null,
       "gapFields": [
         "indicationSummaryFa",
@@ -6951,18 +7008,22 @@
         "storageFa"
       ],
       "education": {
-        "indication": "هویت دقیق بسته یا شکل دارویی از منابع فعلی احراز نشده است.",
-        "doseReference": "دوز تعیین نشود.",
-        "timing": "زمان و نگهداری از برچسب دقیق استخراج شود.",
-        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
-        "sources": []
+        "indication": "تأمین کلسیم، منیزیم، روی و ویتامین D در صورت نیاز تغذیه‌ای.",
+        "doseReference": "مقدار عناصر و ویتامین D در هر حجم و سن مجاز از بروشور بررسی شود.",
+        "timing": "طبق برچسب؛ کلسیم با لووتیروکسین و برخی آنتی‌بیوتیک‌ها فاصله لازم دارد.",
+        "toothStaining": "آهن روی نمای جلو ذکر نشده؛ ترکیب کامل را بررسی کنید.",
+        "sources": [
+          "https://github.com/mhmpharmacy-tech/Mano/blob/6a37fbdadf66198075adc72b57da65c8635abef3/docs/review/care-packshot-originals/20261220-6437-6446/IMG_6438.jpeg"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
       "publicCatalogEnabled": false,
-      "reviewDisposition": "identity_unresolved",
-      "additionalIdentityReferences": [],
-      "identityConflict": "استئو هلثی‌مین ۲۰۰ با نتیجه قرص جوشان هلثی‌مین تطبیق ندارد."
+      "reviewDisposition": "identity_evidence_reviewed",
+      "additionalIdentityReferences": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/6a37fbdadf66198075adc72b57da65c8635abef3/docs/review/care-packshot-originals/20261220-6437-6446/IMG_6438.jpeg"
+      ],
+      "identityConflict": "نمای جلوی بسته استئو هلثی مین ۲۰۰ میلی‌لیتر کلسیم، منیزیم، زینک و ویتامین D را نشان می‌دهد. نتیجه قرص جوشان با این بسته یکسان نیست. مقادیر و سن مجاز خوانا و تأیید نشده‌اند."
     },
     {
       "key": "pack:hakim-multikim-120",
@@ -7053,7 +7114,15 @@
       "topicScreening": "identityHold",
       "screeningOnly": true,
       "ownerResolved": false,
-      "compositionEvidence": null,
+      "compositionEvidence": {
+        "reportedStrength": null,
+        "pack": "60 mL",
+        "sourceUrls": [
+          "https://github.com/mhmpharmacy-tech/Mano/blob/a4e7d1e23fa6b4d4f7c87d2088360381a21a89c9/docs/review/care-packshot-originals/20261220-6487/IMG_6487.jpeg"
+        ],
+        "note": "نمای جلوی بسته آرتی‌کلد کودکان ۶۰ میلی‌لیتر حاوی بره‌موم و عسل و بدون شکر است. ادعای کاهش علائم روی بسته آمده و تأیید بالینی اختصاصی نیست. محدودیت سنی و مقادیر احراز نشده.",
+        "labelVerified": false
+      },
       "existingReviewedDisplay": null,
       "gapFields": [
         "indicationSummaryFa",
@@ -7062,18 +7131,22 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "هویت دقیق بسته یا شکل دارویی از منابع فعلی احراز نشده است.",
-        "doseReference": "دوز تعیین نشود.",
-        "timing": "زمان و نگهداری از برچسب دقیق استخراج شود.",
-        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
-        "sources": []
+        "indication": "فرآورده حاوی عسل و بره‌موم طبق نمای بسته؛ اثربخشی اختصاصی در سرماخوردگی احراز نشده.",
+        "doseReference": "سن مجاز، مقدار و مدت نگهداری پس از بازشدن از بروشور بررسی شود.",
+        "timing": "بره‌موم و عسل می‌توانند حساسیت ایجاد کنند. عسل برای زیر ۱۲ ماه ممنوع است.",
+        "toothStaining": "بدون برچسب کامل تعیین نشود.",
+        "sources": [
+          "https://github.com/mhmpharmacy-tech/Mano/blob/a4e7d1e23fa6b4d4f7c87d2088360381a21a89c9/docs/review/care-packshot-originals/20261220-6487/IMG_6487.jpeg"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
       "publicCatalogEnabled": false,
-      "reviewDisposition": "identity_unresolved",
-      "additionalIdentityReferences": [],
-      "identityConflict": "آرتی‌کلد کودکان ۶۰ با زینگاویش ۱۲۰ میلی‌لیتر متفاوت است."
+      "reviewDisposition": "label_identity_reviewed",
+      "additionalIdentityReferences": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/a4e7d1e23fa6b4d4f7c87d2088360381a21a89c9/docs/review/care-packshot-originals/20261220-6487/IMG_6487.jpeg"
+      ],
+      "identityConflict": "نمای جلوی بسته آرتی‌کلد کودکان ۶۰ میلی‌لیتر حاوی بره‌موم و عسل و بدون شکر است. ادعای کاهش علائم روی بسته آمده و تأیید بالینی اختصاصی نیست. محدودیت سنی و مقادیر احراز نشده."
     },
     {
       "key": "pack:healthimin-zinc-gluconate-120",
