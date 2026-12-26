@@ -721,6 +721,18 @@ fun AtlasProfileDetailSections(
             icon = Icons.Rounded.Medication,
             family = usageFam,
         ) {
+            if (profile.group == "supplement") {
+                val isIron = profile.classNameFa.contains("مکمل آهن") ||
+                    profile.name.contains("قطره آهن") || profile.name.contains("شربت آهن")
+                AtlasFieldLine("کاربرد علمی", profile.indicationSummaryFa)
+                AtlasFieldLine("وضعیت دوز", profile.doseReferenceFa)
+                AtlasFieldLine("نسبت به غذا", if (isIron)
+                    "آهن خوراکی معمولاً با معده خالی بهتر جذب می‌شود. در ناراحتی گوارشی یا برای فرمولاسیون‌های ویژه، برچسب همان محصول را بررسی کنید."
+                    else atlasTimingDisplayNoteFa(profile.timingNoteFa) ?: "طبق برچسب همین فرآورده بررسی شود.")
+                AtlasFieldLine("تغییر رنگ دندان", if (isIron)
+                    "آهن مایع ممکن است دندان را موقتاً تیره کند. قطره را به داخل گونه بدهید و پس از مصرف دهان را تمیز کنید."
+                    else "برای این فرآورده شواهد اختصاصی تغییر رنگ دندان ثبت نشده است.")
+            } else {
             AtlasFieldLine("مورد مصرف / کاربرد کلی", profile.indicationSummaryFa)
             AtlasFieldLine("رده سنی / مخاطب", profile.ageGroupFa)
             AtlasFieldLine("نحوه و زمان مصرف", profile.administrationFa)
@@ -728,6 +740,7 @@ fun AtlasProfileDetailSections(
                 AtlasFieldLine("نسبت به غذا، فاصله و ابزار اندازه‌گیری", timing)
             }
             AtlasFieldLine("وضعیت دوز در کاتالوگ", profile.doseReferenceFa)
+            }
         }
 
         // 4. Safety & Interactions (Warm Honey-Amber / gold)
