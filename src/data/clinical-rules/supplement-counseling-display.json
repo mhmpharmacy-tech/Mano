@@ -1811,16 +1811,6 @@
         "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
       ]
     },
-    "pack:simosed-sleep-120": {
-      "topic": "sleep",
-      "indicationFa": "برای مشکلات خواب ابتدا علت و عادات خواب ارزیابی شود. شواهد برای همه فرآورده‌های خواب یکسان نیست.",
-      "timingFa": "وابسته به ماده و تشخیص؛ زمان عمومی ثبت نشود.",
-      "toothFa": "وجود آهن مایع و سایر ترکیبات همین بسته بررسی شود؛ بدون برچسب نتیجه قطعی داده نشود.",
-      "doseNoteFa": "بدون ارزیابی بالینی و هویت ترکیب دوز پیشنهاد نشود.",
-      "sources": [
-        "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"
-      ]
-    },
     "pack:nutri-fizz-calcium-forte-500": {
       "topic": "calcium",
       "indicationFa": "تکمیل دریافت ناکافی کلسیم یا اندیکاسیون مشخص.",
