@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "baseSha": "a90ab3fc291c3c1ecd6ec3a747afa32429d3f0e3",
+  "clinicalApprovalGranted": false,
+  "publicCatalogEnabled": false,
+  "deduplication": "Resolve against live catalog by canonical active, form, strength, pack, manufacturer. Do not create duplicates or substitute brands.",
+  "nutrients": [
+    {
+      "key": "D3",
+      "fa": "کوله‌کلسیفرول",
+      "indication": "پیشگیری و درمان کمبود طبق سن و اندیکاسیون",
+      "reference": "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "iron",
+      "fa": "آهن المنتال",
+      "indication": "پیشگیری در گروه واجد شرایط و درمان فقر آهن",
+      "reference": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "B12",
+      "fa": "کوبالامین",
+      "indication": "درمان کمبود B12",
+      "reference": "https://ods.od.nih.gov/factsheets/Vitaminb12-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "B9",
+      "fa": "فولیک اسید",
+      "indication": "درمان کمبود فولات؛ پیشگیری از نقص لوله عصبی در دوره پیرامون بارداری",
+      "reference": "https://ods.od.nih.gov/factsheets/folate-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "A",
+      "fa": "ویتامین A",
+      "indication": "درمان کمبود و گزروفتالمی تحت نظر",
+      "reference": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "C",
+      "fa": "اسکوربیک اسید",
+      "indication": "درمان کمبود و اسکوروی",
+      "reference": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "K",
+      "fa": "فیتونادیون",
+      "indication": "پیشگیری خونریزی ناشی از کمبود در نوزاد طبق پروتکل",
+      "reference": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/vitamin-k.html",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "B1",
+      "fa": "تیامین",
+      "indication": "درمان کمبود تیامین",
+      "reference": "https://ods.od.nih.gov/factsheets/Thiamin-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "B2",
+      "fa": "ریبوفلاوین",
+      "indication": "درمان کمبود ریبوفلاوین",
+      "reference": "https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "B3",
+      "fa": "نیاسین",
+      "indication": "درمان پلاگر",
+      "reference": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "B6",
+      "fa": "پیریدوکسین",
+      "indication": "درمان کمبود و موارد منتخب پزشکی",
+      "reference": "https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "B7",
+      "fa": "بیوتین",
+      "indication": "درمان کمبود نادر",
+      "reference": "https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "B5",
+      "fa": "پانتوتنیک اسید",
+      "indication": "درمان کمبود نادر",
+      "reference": "https://ods.od.nih.gov/factsheets/PantothenicAcid-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "E",
+      "fa": "ویتامین E",
+      "indication": "درمان کمبود در شرایط منتخب",
+      "reference": "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "zinc",
+      "fa": "روی",
+      "indication": "درمان کمبود؛ کاربرد اسهال کودکان طبق پروتکل معتبر",
+      "reference": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "calcium",
+      "fa": "کلسیم",
+      "indication": "اصلاح دریافت ناکافی یا کمبود با ارزیابی",
+      "reference": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "magnesium",
+      "fa": "منیزیم",
+      "indication": "درمان کمبود مشخص",
+      "reference": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "iodine",
+      "fa": "ید",
+      "indication": "پیشگیری از کمبود در چارچوب برنامه تغذیه‌ای",
+      "reference": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/",
+      "referenceScope": "general_nutrition",
+      "productIdentityVerified": false,
+      "clinicalApprovalGranted": false
+    }
+  ],
+  "eye": [
+    {
+      "name": "Hye",
+      "active": "هیالورونات سدیم",
+      "strength": "0.4%",
+      "pack": "10 mL",
+      "form": "ophthalmic",
+      "indication": "اشک مصنوعی",
+      "identityReference": "https://pillix.ir/medicine/med-e40a",
+      "identityScope": "iran_secondary_listing",
+      "clinicalReference": "https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023",
+      "clinicalApprovalGranted": false,
+      "autoRecommendation": false,
+      "photoStatus": "reconcile_existing_assets"
+    },
+    {
+      "name": "Chlobiotic",
+      "active": "کلرامفنیکل",
+      "strength": "0.5%",
+      "pack": "5 / 10 mL",
+      "form": "ophthalmic",
+      "indication": "کونژکتیویت باکتریایی حساس با ارزیابی",
+      "identityReference": "https://pillix.ir/medicine/med-31kb",
+      "identityScope": "iran_secondary_listing",
+      "clinicalReference": "https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023",
+      "clinicalApprovalGranted": false,
+      "autoRecommendation": false,
+      "photoStatus": "reconcile_existing_assets"
+    },
+    {
+      "name": "Betasonate",
+      "active": "بتامتازون دی سدیم فسفات",
+      "strength": "0.1%",
+      "pack": "5 mL",
+      "form": "ophthalmic",
+      "indication": "التهاب پاسخ‌دهنده به استروئید با معاینه",
+      "identityReference": "https://pillix.ir/medicine/med-7ic0",
+      "identityScope": "iran_secondary_listing",
+      "clinicalReference": "https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023",
+      "clinicalApprovalGranted": false,
+      "autoRecommendation": false,
+      "photoStatus": "reconcile_existing_assets"
+    },
+    {
+      "name": "Flucort",
+      "active": "فلورومتولون",
+      "strength": "0.1%",
+      "pack": "5 mL",
+      "form": "ophthalmic",
+      "indication": "التهاب پاسخ‌دهنده به استروئید با معاینه",
+      "identityReference": "https://pillix.ir/medicine/med-ejx6",
+      "identityScope": "iran_secondary_listing",
+      "clinicalReference": "https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023",
+      "clinicalApprovalGranted": false,
+      "autoRecommendation": false,
+      "photoStatus": "reconcile_existing_assets"
+    },
+    {
+      "name": "Tirluz",
+      "active": "هیپروملوز",
+      "strength": "0.3%",
+      "pack": "10 mL",
+      "form": "ophthalmic",
+      "indication": "اشک مصنوعی",
+      "identityReference": "https://pillix.ir/medicine/med-53od",
+      "identityScope": "iran_secondary_listing",
+      "clinicalReference": "https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023",
+      "clinicalApprovalGranted": false,
+      "autoRecommendation": false,
+      "photoStatus": "reconcile_existing_assets"
+    },
+    {
+      "name": "Azithromycin",
+      "active": "آزیترومایسین",
+      "strength": "1%",
+      "pack": null,
+      "form": "ophthalmic",
+      "indication": "کونژکتیویت باکتریایی حساس",
+      "identityReference": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14ae4c07-b042-452a-b069-2b41bc646e04",
+      "identityScope": "foreign_label",
+      "clinicalReference": "https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023",
+      "clinicalApprovalGranted": false,
+      "autoRecommendation": false,
+      "photoStatus": "reconcile_existing_assets"
+    }
+  ],
+  "existingReviewFiles": [
+    "src/data/catalog-review/20261222-owner-eye-packages.json",
+    "docs/product-candidates.json",
+    "docs/review/iron-guideline-reconciliation-20261204.json"
+  ],
+  "requiredBeforeActivation": [
+    "Verify exact Iranian label and strength per unit",
+    "Confirm age, route, storage and after-opening period from product label",
+    "Resolve existing catalog keys and open PR conflicts",
+    "Verify image identity, provenance and rights",
+    "Pharmacist review of indication and product-specific dosing",
+    "Run catalog and web/android tests"
+  ]
+}
