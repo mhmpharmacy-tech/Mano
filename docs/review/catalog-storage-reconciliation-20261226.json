@@ -6,7 +6,7 @@
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 15,
+    "withCandidateEvidence": 16,
     "exactPackageVerified": 0,
     "pendingExactPackage": 75,
     "currentExactStorage": 69,
@@ -828,9 +828,14 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "source_conflict",
+      "candidateEvidenceFa": "نامزد قوی اختصاصی با تطابق نام تجاری، سازنده Atabay Kimya، غلظت ۴۰۰/۵۷ در ۵ میلی‌لیتر و حجم ۱۰۰ میلی‌لیتر در رکورد پیلیکس و بروشور رسمی TİTCK ترکیه (بخش ۵، ص ۱۱): پودر خشک زیر ۲۵ درجه در محیط خشک؛ پس از تهیه ۲–۸ درجه، عدم انجماد؛ ۱۰۰ میلی‌لیتر تا ۱۰ روز، ۷۰ میلی‌لیتر تا ۷ روز. متن آرشیوی ۷ روز را بدون تفکیک حجم ذکر می‌کرد. بروشور قدیمی سازنده (۲۰۰۵) برای بسته ۷۰ میلی‌لیتر ۷ روز درج کرده است. تاریخ اعتبار پروانه رکورد ایران در پیلیکس ۱۴۰۲/۰۳/۱۸ است؛ وجود و نسخه بروشور بسته واردشده به ایران و تطابق سری ساخت/فرمول هنوز احراز نشده. این صرفاً شاهد پیشنهادی است و نباید در دستور خانواده یا فیلد exact فعال شود.",
+      "candidateSources": [
+        "https://pillix.ir/medicine/med-f53m",
+        "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/KlavunatBID400mgkt_ddf03e9b-520d-4e1d-85cd-c7d0ef9982b4.pdf#page=11",
+        "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/KlavunatBID400mgkb_608a0f1b-7059-4985-88e0-7dc13da5cb3e.pdf#page=1",
+        "https://www.atabay.com/wp-content/uploads/2019/01/klavunatbid2_file_3620_20133743529.pdf#page=6"
+      ],
       "releaseApproved": false
     },
     {
@@ -1665,5 +1670,265 @@
       "candidateSources": [],
       "releaseApproved": false
     }
-  ]
+  ],
+  "p0ReconstitutionEvidenceReview": {
+    "date": "2026-12-26",
+    "scope": "review_only",
+    "policyFa": "شواهد مقایسه‌ای بازار خارجی معیار ریسک و یافتن بروشور هستند، نه دستور قابل استفاده برای محصول ایرانی. هیچ storageExact، دوز، توصیه خانواده یا تأیید انتشار تغییر نکرده است. شواهد اختصاصی فقط برای کلاوونات افزوده شده؛ سایر موارد هنوز منبع دقیق نیاز دارند.",
+    "counts": {
+      "reviewed": 21,
+      "withNewBrandManufacturerStrengthPackCandidate": 1,
+      "pendingWithoutProductSpecificStorageSource": 20,
+      "exactIranianPackVerified": 0,
+      "groupCounts": {
+        "amoxicillin": 9,
+        "cefixime": 3,
+        "coamoxiclav": 6,
+        "azithromycin": 3
+      }
+    },
+    "comparatorSources": {
+      "amoxicillin": [
+        {
+          "market": "UK",
+          "product": "Flamingo Pharma sugar-free amoxicillin 125/250 mg per 5 mL, 100 mL",
+          "url": "https://www.medicines.org.uk/emc/product/14146/pil",
+          "locator": "Section 5; revised November 2024",
+          "findingFa": "پودر خشک حداکثر ۲۵ درجه؛ سوسپانسیون آماده‌شده ۷ روز در ۲ تا ۸ درجه."
+        },
+        {
+          "market": "US",
+          "product": "Amoxicillin (RemedyRepack)",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=81fe142e-a163-4632-93fb-7cd8d80c50bd&type=display",
+          "locator": "Storage and Special Handling Instructions",
+          "findingFa": "یخچال ترجیح دارد اما الزامی نیست؛ دورریزی پس از ۱۴ روز."
+        }
+      ],
+      "cefixime": [
+        {
+          "market": "US",
+          "product": "Lupin cefixime oral suspension, 100/200 mg per 5 mL",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec&setid=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec",
+          "locator": "Section 2, reconstitution directions",
+          "findingFa": "در این فراورده پس از تهیه، ۱۴ روز در دمای اتاق یا یخچال؛ ظرف دربسته. برای بسته ایرانی ۵۰ یا ۱۰۰ میلی‌لیتری قابل تعمیم نیست."
+        }
+      ],
+      "coamoxiclav": [
+        {
+          "market": "US",
+          "product": "AUGMENTIN FDA label (includes 125/31.25 and 400/57 mg per 5 mL)",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/050575s053lbl.pdf",
+          "locator": "Section 16, pp. 41–42",
+          "findingFa": "پودر حداکثر ۲۵ درجه؛ سوسپانسیون آماده در ظرف اصلی در یخچال و دورریزی پس از ۱۰ روز. نسخه بازار آمریکا."
+        }
+      ],
+      "azithromycin": [
+        {
+          "market": "UK",
+          "product": "Zithromax 200 mg/5 mL, 30 mL among listed sizes",
+          "url": "https://www.medicines.org.uk/emc/product/3006/smpc",
+          "locator": "Sections 6.3–6.5",
+          "findingFa": "مهلت پس از تهیه ۵ روز؛ برای این محصول احتیاط اختصاصی نگهداری ذکر نشده است."
+        },
+        {
+          "market": "UK",
+          "product": "Azithromycin 200 mg/5 mL, different formulation",
+          "url": "https://www.medicines.org.uk/emc/product/441/smpc",
+          "locator": "Sections 6.3–6.4",
+          "findingFa": "مهلت پس از تهیه ۱۰ روز؛ بطری بازنشده حداکثر ۳۰ درجه. اختلاف مهلت با زیتروماکس."
+        }
+      ]
+    },
+    "items": [
+      {
+        "key": "family:amoxicillin-kowsar",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-oo0p",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:amoxicillin-farabi",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-mys7",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:amoxicillin-loghman",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-1qgb",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:amorax-dana",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-xlhx",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:afamox-afachemi",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-69x5",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:amoxil-jaber",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-i6sn",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:cefixime-tehranchemie",
+        "comparatorGroup": "cefixime",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-csf6",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:afaxim-afachemi",
+        "comparatorGroup": "cefixime",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-5auk",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:cefixigen-behestan",
+        "comparatorGroup": "cefixime",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-wxp4",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:clavicillin-kowsar",
+        "comparatorGroup": "coamoxiclav",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-g30o",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:clavonate-arad",
+        "comparatorGroup": "coamoxiclav",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-f53m",
+        "assessment": "foreign_brand_manufacturer_pack_match_pending_iran_label",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور داخل جعبه وارداتی ایران، نسخه/سری ساخت و تطابق ۱۰۰ میلی‌لیتر با بروشور TİTCK."
+      },
+      {
+        "key": "family:coamoxiclav-jaber",
+        "comparatorGroup": "coamoxiclav",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-skpz",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:zimexir-exir",
+        "comparatorGroup": "azithromycin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-0lic",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:azithromycin-toliddaru",
+        "comparatorGroup": "azithromycin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-bvdj",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:azithromycin-farabi",
+        "comparatorGroup": "azithromycin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-wjia",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:amorax-dana-125",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-wk0f",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:amoxicillin-tehranchemie-125",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-wu33",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:coamoxiclav-tehranchemie-125",
+        "comparatorGroup": "coamoxiclav",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-hy2i",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:amoxicillin-loghman-125",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-ejo8",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:coamoxiclav-shafa-125",
+        "comparatorGroup": "coamoxiclav",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-1kf5",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:coamoxiclav-afachemi-125",
+        "comparatorGroup": "coamoxiclav",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-nped",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      }
+    ]
+  }
 }
