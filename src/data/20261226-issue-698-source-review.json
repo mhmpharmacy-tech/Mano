@@ -57,7 +57,10 @@
       "previousDisplaySha256": "3a77d268089bb11c7d7e2841a280be1ca3071627f56d32a28e30e67a441ca935",
       "previousFlags": [
         "inspect_low_resolution"
-      ]
+      ],
+      "previousPublishedPath": "/assets/images/published-products/2737f9bb85b6304e44530f8cf871854b499478e2597d0a1af9387472ac1fafec.png",
+      "previousSourcePage": null,
+      "previousSourceManifest": "published-v16-source.json"
     },
     {
       "key": "family:ardene-nappy",
@@ -84,7 +87,10 @@
       "previousDisplaySha256": "760cd590cf3a80b2289e17d914b55a0ce6e9cfbb722938ff77bbe20cca7996d5",
       "previousFlags": [
         "inspect_low_resolution"
-      ]
+      ],
+      "previousPublishedPath": "/assets/images/published-products/d9005e4158cb864a091395852b5e8a686691b8eff9aed2a695ffe06f3057ee9b.webp",
+      "previousSourcePage": "https://sabads.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A2%D8%B1%D8%AF%D9%86/",
+      "previousSourceManifest": "published-v16-source.json"
     },
     {
       "key": "family:eczacin-atopy-control-50",
@@ -111,7 +117,10 @@
       "previousDisplaySha256": "355bb72b23384ed6f310afba152da576884a67a678f52a79c4eee1538d9819ac",
       "previousFlags": [
         "inspect_low_resolution"
-      ]
+      ],
+      "previousPublishedPath": "/assets/images/published-products/e78c81604bfe211a106175c8efbe88a68babb66610c9f94e5a468cfb8b433d00.png",
+      "previousSourcePage": null,
+      "previousSourceManifest": "published-v16-source.json"
     },
     {
       "key": "family:asmavit-vitabiotics",
@@ -165,7 +174,10 @@
       "previousDisplaySha256": "c0c51e751d86844d260ccc61d374ede2cb5c7fcffc340b58b955af5e9cc2cbba",
       "previousFlags": [
         "inspect_low_resolution"
-      ]
+      ],
+      "previousPublishedPath": "/assets/images/published-products/a7906d8df9b25f112da98034378b6dbe3ae383992c5f474c96f3755b96d9a428.png",
+      "previousSourcePage": null,
+      "previousSourceManifest": "published-v16-source.json"
     }
   ],
   "remaining": [
