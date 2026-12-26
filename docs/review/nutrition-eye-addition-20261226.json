@@ -182,7 +182,8 @@
       "clinicalReference": "https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023",
       "clinicalApprovalGranted": false,
       "autoRecommendation": false,
-      "photoStatus": "reconcile_existing_assets"
+      "photoStatus": "reconcile_existing_assets",
+      "note": "رکورد پیلیکس سازنده Farmigea و صاحب پروانه تدبیر کالای جم را ذکر می‌کند؛ اعتبار مجوز درج‌شده قدیمی است. وضعیت فعلی بسته تأیید نشده."
     },
     {
       "name": "Chlobiotic",
@@ -193,7 +194,7 @@
       "indication": "کونژکتیویت باکتریایی حساس با ارزیابی",
       "identityReference": "https://pillix.ir/medicine/med-31kb",
       "identityScope": "iran_secondary_listing",
-      "clinicalReference": "https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023",
+      "clinicalReference": "https://www.medicines.org.uk/emc/product/9662/smpc",
       "clinicalApprovalGranted": false,
       "autoRecommendation": false,
       "photoStatus": "reconcile_existing_assets"
@@ -221,7 +222,7 @@
       "indication": "التهاب پاسخ‌دهنده به استروئید با معاینه",
       "identityReference": "https://pillix.ir/medicine/med-ejx6",
       "identityScope": "iran_secondary_listing",
-      "clinicalReference": "https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023",
+      "clinicalReference": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e7988a3b-e432-4d42-a8d2-63ca017e6a01",
       "clinicalApprovalGranted": false,
       "autoRecommendation": false,
       "photoStatus": "reconcile_existing_assets"
@@ -241,15 +242,15 @@
       "photoStatus": "reconcile_existing_assets"
     },
     {
-      "name": "Azithromycin",
+      "name": "آزیترکس",
       "active": "آزیترومایسین",
       "strength": "1%",
-      "pack": null,
+      "pack": "2.5 mL",
       "form": "ophthalmic",
       "indication": "کونژکتیویت باکتریایی حساس",
-      "identityReference": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14ae4c07-b042-452a-b069-2b41bc646e04",
-      "identityScope": "foreign_label",
-      "clinicalReference": "https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023",
+      "identityReference": "https://pillix.ir/medicine/med-nljl",
+      "identityScope": "iran_secondary_listing",
+      "clinicalReference": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14ae4c07-b042-452a-b069-2b41bc646e04",
       "clinicalApprovalGranted": false,
       "autoRecommendation": false,
       "photoStatus": "reconcile_existing_assets"
@@ -308,16 +309,8 @@
       "pediatricDoseEnabled": false,
       "clinicalApprovalGranted": false,
       "publicCatalogEnabled": false,
-      "photoVerified": false
-    },
-    {
-      "name": "FerroKids",
-      "reference": "https://hakimanteb.com/en/products/ferrokids-drops/",
-      "action": "review_existing_candidate",
-      "existingId": "candidate_ferrokids",
-      "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false,
-      "photoVerified": false
+      "photoVerified": false,
+      "note": "تزریقی؛ مناسب پیشنهاد خودکار کودک نیست"
     },
     {
       "name": "Folimax",
@@ -329,5 +322,17 @@
       "photoVerified": false
     }
   ],
-  "existingClinicalApprovalPreserved": true
+  "existingClinicalApprovalPreserved": true,
+  "ownerResolvedExclusions": [
+    {
+      "name": "فروکیدز",
+      "status": "resolved_by_owner",
+      "reopen": false
+    },
+    {
+      "name": "استئو‌جویس",
+      "status": "resolved_by_owner",
+      "reopen": false
+    }
+  ]
 }
