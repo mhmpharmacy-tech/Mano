@@ -2,17 +2,17 @@
   "schemaVersion": 1,
   "date": "2026-12-26",
   "basisCommit": "12e8d45fb5c29e78b5b47a7cfb696bb06310ee39",
-  "policyFa": "تمام متن‌های پیشین برای ردیابی حفظ شده‌اند؛ شواهد ثانویه و نسخه بازار خارجی فقط نامزد بررسی‌اند. هیچ داده بالینی یا دستور مصرف تأیید نشده است. محدوده این پرونده صرفاً ۷۵ تناقض شناخته‌شده است. تأیید فیلد storageExact فقط برای شرایط عمومی خوانا روی برچسب است؛ مهلت پس از بازشدن یا تهیه مستقل است و بدون مدرک همان عرضه تأیید نمی‌شود. تمام releaseApproved همچنان false است.",
+  "policyFa": "تمام متن‌های پیشین برای ردیابی حفظ شده‌اند؛ شواهد ثانویه و نسخه بازار خارجی فقط نامزد بررسی‌اند. هیچ داده بالینی یا دستور مصرف تأیید نشده است. محدوده این پرونده صرفاً ۷۵ تناقض شناخته‌شده است. تأیید فیلد storageExact فقط برای شرایط عمومی خوانا روی برچسب است؛ مهلت پس از بازشدن یا تهیه مستقل است و بدون مدرک همان عرضه تأیید نمی‌شود. تمام releaseApproved همچنان false است. صفحه رسمی اختصاصی سازنده با تطابق تولیدکننده، غلظت و حجم نیز مدرک پذیرفتنی شرایط نگهداری است؛ برای دو سوسپانسیون فارابی بخش نگهداری پیش و پس از تهیه از فایل راهنمای رسمی خوانده شد.",
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 18,
-    "exactPackageVerified": 0,
-    "pendingExactPackage": 75,
-    "currentExactStorage": 71,
-    "currentActiveMissingExactStorageNonConflict": 632,
-    "exactGeneralStorageVerified": 2,
-    "pendingGeneralStorageVerification": 73
+    "withCandidateEvidence": 26,
+    "exactPackageVerified": 2,
+    "pendingExactPackage": 73,
+    "currentExactStorage": 76,
+    "currentActiveMissingExactStorageNonConflict": 627,
+    "exactGeneralStorageVerified": 7,
+    "pendingGeneralStorageVerification": 68
   },
   "records": [
     {
@@ -315,9 +315,13 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "manufacturer_leaflet_candidate",
+      "candidateEvidenceFa": "بروشور خود شرکت حکیم، استامینوفن سوسپانسیون ۱۲۰ میلی‌گرم/۵ میلی‌لیتر، صفحه دارای عنوان شرایط نگهداری: ظرف دربسته، کمتر از ۳۰ درجه، محافظت از نور/رطوبت/یخ‌زدگی؛ پس از هر مصرف در بطری محکم بسته شود. در صفحه رسمی و تصویر بروشور حجم ۱۲۰ میلی‌لیتر تصریح نشده؛ پیلیکس حجم ۱۲۰ میلی‌لیتر همین محصول را ثبت کرده است. مهلت پس از بازکردن مشخص نیست.",
+      "candidateSources": [
+        "https://hakimpharm.com/wp-content/uploads/2023/07/Acetaminophen.pdf",
+        "https://hakimpharm.com/product/سوسپانسیون-استامینوفن/",
+        "https://pillix.ir/medicine/med-u0ji"
+      ],
       "releaseApproved": false
     },
     {
@@ -358,9 +362,13 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "manufacturer_product_candidate",
+      "candidateEvidenceFa": "صفحه رسمی ایبوکیم حکیم ۱۰۰ میلی‌گرم/۵ میلی‌لیتر: زیر ۳۰ درجه، حفاظت از نور و یخ‌زدگی؛ دور از دید و دسترس کودک. حجم ۱۲۰ میلی‌لیتر در پایگاه پیلیکس ثبت شده اما در بخش خوانای رسمی سازنده تصریح نشده؛ فایل راهنما لینک دارد ولی تصویر آن در ابزار قابل بازیابی نبود. مهلت پس از بازکردن مشخص نیست.",
+      "candidateSources": [
+        "https://hakimpharm.com/product/سوسپانسیون-ایبوکیم/",
+        "https://hakimpharm.com/wp-content/uploads/2025/09/Ibukim-syrup.pdf",
+        "https://pillix.ir/medicine/med-bbmc"
+      ],
       "releaseApproved": false
     },
     {
@@ -637,10 +645,25 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
-      "releaseApproved": false
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "بروشور فاراموکس فارسی، صفحه ۲؛ صفحه رسمی آموکسی‌سیلین فارابی بسته ۱۰۰ میلی‌لیتر و غلظت ۲۵۰/۵ را مشخص کرده است. رکورد پیلیکس با نام ژنریک همین تولیدکننده و حجم مطابقت دارد.",
+      "candidateSources": [
+        "https://farabipharma.ir/wp-content/uploads/brochures/faramox-brochure.pdf",
+        "https://farabipharma.ir/آموکسی-سیلین/",
+        "https://pillix.ir/medicine/med-mys7"
+      ],
+      "releaseApproved": false,
+      "verifiedGeneralStorage": {
+        "textFa": "طبق بروشور رسمی آموکسی‌سیلین فارابی ۲۵۰ میلی‌گرم/۵ میلی‌لیتر، ۱۰۰ میلی‌لیتر: پودر خشک: در محل خشک، دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور؛ از یخ‌زدگی محافظت شود.",
+        "sourceUrl": "https://farabipharma.ir/wp-content/uploads/brochures/faramox-brochure.pdf",
+        "scope": "manufacturer_leaflet_and_pack_listing",
+        "checkedDate": "2026-12-26"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_leaflet_verified",
+        "textFa": "پس از آماده‌سازی، در یخچال (۲ تا ۸ درجه سانتی‌گراد) حداکثر ۱۴ روز یا در دمای اتاق (۲۰ تا ۲۵ درجه سانتی‌گراد) حداکثر ۷ روز؛ بعد از مهلت مربوطه یا تاریخ انقضای زودتر، باقی‌مانده مصرف نشود.",
+        "sourceUrl": "https://farabipharma.ir/wp-content/uploads/brochures/faramox-brochure.pdf"
+      }
     },
     {
       "key": "family:amoxicillin-loghman",
@@ -922,10 +945,25 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
-      "releaseApproved": false
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "بروشور زیتروفار فارسی، صفحه ۲؛ صفحه رسمی آزیترومایسین فارابی پودر ۲۰۰/۵ و حجم ۳۰ میلی‌لیتر را ذکر کرده است. رکورد پیلیکس با نام ژنریک همین تولیدکننده و حجم مطابقت دارد.",
+      "candidateSources": [
+        "https://farabipharma.ir/wp-content/uploads/brochures/zitrofar-brochure.pdf",
+        "https://farabipharma.ir/آزيترومايسين-azithromyicin/",
+        "https://pillix.ir/medicine/med-wjia"
+      ],
+      "releaseApproved": false,
+      "verifiedGeneralStorage": {
+        "textFa": "طبق بروشور رسمی آزیترومایسین فارابی ۲۰۰ میلی‌گرم/۵ میلی‌لیتر، ۳۰ میلی‌لیتر: پودر خشک: دمای کمتر از ۳۰ درجه سانتی‌گراد، حفاظت از نور مستقیم و رطوبت.",
+        "sourceUrl": "https://farabipharma.ir/wp-content/uploads/brochures/zitrofar-brochure.pdf",
+        "scope": "manufacturer_leaflet_and_pack_listing",
+        "checkedDate": "2026-12-26"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_leaflet_verified",
+        "textFa": "پس از آماده‌سازی، حداکثر ۷ روز در دمای اتاق (۲۰ تا ۲۵ درجه سانتی‌گراد)؛ پس از مهلت یا تاریخ انقضای زودتر، باقی‌مانده مصرف نشود.",
+        "sourceUrl": "https://farabipharma.ir/wp-content/uploads/brochures/zitrofar-brochure.pdf"
+      }
     },
     {
       "key": "family:ondansetron-exir",
@@ -1136,10 +1174,23 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
-      "releaseApproved": false
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "صفحه رسمی سازنده، غلظت 125/50/2.5 mg/5 mL، حجم ۲۰۰ میلی‌لیتر و شرایط عمومی اختصاصی را مشخص کرده است؛ مهلت پس از بازشدن در بخش نگهداری ذکر نشده.",
+      "candidateSources": [
+        "https://www.rahapharm.com/product/cetadin-g-syrup-acetaminophen-guaifenesin-phenylephrine/",
+        "https://pillix.ir/medicine/med-20sw"
+      ],
+      "releaseApproved": false,
+      "verifiedGeneralStorage": {
+        "textFa": "طبق صفحه رسمی سازنده برای ستادین جی رها، بطری ۲۰۰ میلی‌لیتری: کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و رطوبت و محافظت از یخ‌زدگی.",
+        "sourceUrl": "https://www.rahapharm.com/product/cetadin-g-syrup-acetaminophen-guaifenesin-phenylephrine/",
+        "scope": "manufacturer_exact_product_page",
+        "checkedDate": "2026-12-26"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "مهلت اختصاصی پس از بازکردن از بروشور همین بسته تأیید نشده است؛ به بروشور داخل جعبه مراجعه شود."
+      }
     },
     {
       "key": "family:tidiflu-toliddaru-120",
@@ -1178,10 +1229,23 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
-      "releaseApproved": false
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "صفحه رسمی سازنده، غلظت 160/1/5/2.5 mg/5 mL، حجم ۲۰۰ میلی‌لیتر و شرایط عمومی اختصاصی را مشخص کرده است؛ مهلت پس از بازشدن در بخش نگهداری ذکر نشده.",
+      "candidateSources": [
+        "https://www.rahapharm.com/product/cetadin-dc-syrup-acetaminophen-chlorpheniramine-dextrometorphan-phenylephrine/",
+        "https://pillix.ir/medicine/med-t782"
+      ],
+      "releaseApproved": false,
+      "verifiedGeneralStorage": {
+        "textFa": "طبق صفحه رسمی سازنده برای ستادین دی‌سی رها، بطری ۲۰۰ میلی‌لیتری: کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و رطوبت و محافظت از یخ‌زدگی.",
+        "sourceUrl": "https://www.rahapharm.com/product/cetadin-dc-syrup-acetaminophen-chlorpheniramine-dextrometorphan-phenylephrine/",
+        "scope": "manufacturer_exact_product_page",
+        "checkedDate": "2026-12-26"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "مهلت اختصاصی پس از بازکردن از بروشور همین بسته تأیید نشده است؛ به بروشور داخل جعبه مراجعه شود."
+      }
     },
     {
       "key": "family:stadin-d-raha-200",
@@ -1199,10 +1263,23 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
-      "releaseApproved": false
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "صفحه رسمی سازنده، غلظت 160/12.5/2.5 mg/5 mL، حجم ۲۰۰ میلی‌لیتر و شرایط عمومی اختصاصی را مشخص کرده است؛ مهلت پس از بازشدن در بخش نگهداری ذکر نشده.",
+      "candidateSources": [
+        "https://www.rahapharm.com/product/cetadin-d-syrup-acetaminophen-diphenhydramine-phe-nylephrine/",
+        "https://pillix.ir/medicine/med-sf57"
+      ],
+      "releaseApproved": false,
+      "verifiedGeneralStorage": {
+        "textFa": "طبق صفحه رسمی سازنده برای ستادین دی رها، بطری ۲۰۰ میلی‌لیتری: کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و رطوبت و محافظت از یخ‌زدگی.",
+        "sourceUrl": "https://www.rahapharm.com/product/cetadin-d-syrup-acetaminophen-diphenhydramine-phe-nylephrine/",
+        "scope": "manufacturer_exact_product_page",
+        "checkedDate": "2026-12-26"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "مهلت اختصاصی پس از بازکردن از بروشور همین بسته تأیید نشده است؛ به بروشور داخل جعبه مراجعه شود."
+      }
     },
     {
       "key": "family:dextacold-c-amin-60",
@@ -1447,9 +1524,12 @@
           "https://www.darukade.com"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "retail_candidate",
+      "candidateEvidenceFa": "دارومیکا برای سری ژلی کودک پارس حیان ۷۰ گرم با طعم‌های شامل بستنی، محدوده ۱۵ تا ۳۰ درجه و محافظت از آفتاب گزارش کرده است. شماره پروانه 38/11106 با صفحه مدل بستنی طرح Brave در تکنولایف منطبق است؛ برچسب فیزیکی همین مدل و مهلت پس از بازکردن هنوز تأیید نشده.",
+      "candidateSources": [
+        "https://darumika.com/product/خمیر-دندان-ژله-ای-بچه-طعم-آبنبات-چوبی-d-22259-loll/",
+        "https://www.technolife.com/product-167691/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87-%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85"
+      ],
       "releaseApproved": false
     },
     {
@@ -1703,12 +1783,12 @@
   "p0ReconstitutionEvidenceReview": {
     "date": "2026-12-26",
     "scope": "review_only",
-    "policyFa": "شواهد مقایسه‌ای بازار خارجی معیار ریسک و یافتن بروشور هستند، نه دستور قابل استفاده برای محصول ایرانی. هیچ storageExact، دوز، توصیه خانواده یا تأیید انتشار تغییر نکرده است. شواهد اختصاصی فقط برای کلاوونات افزوده شده؛ سایر موارد هنوز منبع دقیق نیاز دارند.",
+    "policyFa": "شواهد مقایسه‌ای بازار خارجی معیار ریسک و یافتن بروشور هستند، نه دستور قابل استفاده برای محصول ایرانی. هیچ storageExact، دوز، توصیه خانواده یا تأیید انتشار تغییر نکرده است. شواهد اختصاصی فقط برای کلاوونات افزوده شده؛ سایر موارد هنوز منبع دقیق نیاز دارند. در مرحله پیگیری، دو محصول فارابی از طریق بروشور رسمی و فهرست حجم/غلظت سازنده مستند شدند؛ تطابق نسخه فیزیکی همان سری ساخت بررسی انتشار است. هیچ releaseApproved فعال نشده است.",
     "counts": {
       "reviewed": 21,
-      "withNewBrandManufacturerStrengthPackCandidate": 1,
-      "pendingWithoutProductSpecificStorageSource": 20,
-      "exactIranianPackVerified": 0,
+      "withNewBrandManufacturerStrengthPackCandidate": 3,
+      "pendingWithoutProductSpecificStorageSource": 18,
+      "exactIranianPackVerified": 2,
       "groupCounts": {
         "amoxicillin": 9,
         "cefixime": 3,
@@ -1782,10 +1862,14 @@
         "key": "family:amoxicillin-farabi",
         "comparatorGroup": "amoxicillin",
         "iranianIdentityLocator": "https://pillix.ir/medicine/med-mys7",
-        "assessment": "no_exact_iranian_storage_label_found",
-        "exactPackVerified": false,
+        "assessment": "manufacturer_leaflet_storage_and_pack_listing_matched",
+        "exactPackVerified": true,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "شرایط نگهداری مستند تکمیل شد؛ تأیید نهایی انتشار و کنترل تطابق بروشور موجود در جعبه برای تغییر احتمالی سری ساخت باقی است.",
+        "sourceUrls": [
+          "https://farabipharma.ir/wp-content/uploads/brochures/faramox-brochure.pdf",
+          "https://farabipharma.ir/آموکسی-سیلین/"
+        ]
       },
       {
         "key": "family:amoxicillin-loghman",
@@ -1899,10 +1983,14 @@
         "key": "family:azithromycin-farabi",
         "comparatorGroup": "azithromycin",
         "iranianIdentityLocator": "https://pillix.ir/medicine/med-wjia",
-        "assessment": "no_exact_iranian_storage_label_found",
-        "exactPackVerified": false,
+        "assessment": "manufacturer_leaflet_storage_and_pack_listing_matched",
+        "exactPackVerified": true,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "شرایط نگهداری مستند تکمیل شد؛ تأیید نهایی انتشار و کنترل تطابق بروشور موجود در جعبه برای تغییر احتمالی سری ساخت باقی است.",
+        "sourceUrls": [
+          "https://farabipharma.ir/wp-content/uploads/brochures/zitrofar-brochure.pdf",
+          "https://farabipharma.ir/آزيترومايسين-azithromyicin/"
+        ]
       },
       {
         "key": "family:amorax-dana-125",
