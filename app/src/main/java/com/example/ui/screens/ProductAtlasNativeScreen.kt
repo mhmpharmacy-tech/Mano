@@ -80,7 +80,7 @@ private fun differenceLabel(status: AtlasTextDifference) = when(status) {
     AtlasTextDifference.DIFFERENT_TEXT -> "متفاوت؛ نیازمند بررسی"
     AtlasTextDifference.UNKNOWN -> "اطلاعات کافی نیست"
 }
-private val categoryLabels = linkedMapOf(
+internal val categoryLabels = linkedMapOf(
     "" to "همه محصولات", "medicine" to "داروها", "supplement" to "مکمل‌ها",
     "formula" to "شیر خشک معمولی", "special_formula" to "شیر خشک تخصصی",
     "food" to "غذای کمکی", "cough" to "سرفه", "skin_care" to "پوست",
