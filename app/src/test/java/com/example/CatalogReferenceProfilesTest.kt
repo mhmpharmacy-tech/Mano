@@ -172,8 +172,9 @@ class CatalogReferenceProfilesTest {
             row.getString("key")
         }.toSet()
         assertEquals(75, reviewedKeys.size)
-        assertEquals(counts.getInt("withExactStorage") - reviewedKeys.size, archivedExactStorage.size)
-        assertEquals(69, root.getJSONObject("counts").getInt("withExactStorage"))
+        val verifiedGeneralKeys = setOf("pack:colda-maris-pro-20", "pack:salmex-sina-mdi-25-200")
+        assertEquals(counts.getInt("withExactStorage") - reviewedKeys.size + verifiedGeneralKeys.size, archivedExactStorage.size)
+        assertEquals(71, root.getJSONObject("counts").getInt("withExactStorage"))
         val contradictoryStorage = rawByKey.filterValues { row ->
             row.optBoolean("storageExact", false) && row.optJSONArray("missingFields")?.let { fields ->
                 (0 until fields.length()).any { fields.optString(it) == "storageExact" }
@@ -181,14 +182,20 @@ class CatalogReferenceProfilesTest {
         }.keys
         assertEquals(0, contradictoryStorage.size)
         assertEquals(archivedExactStorage - storageHolds, profiles.values.filter { it.storageExact }.map { it.key }.toSet())
-        val reconciled = rawByKey.filterValues { it.optString("storageReconciliation20261226") == "exact_package_source_required" }.keys
+        val reconciled = rawByKey.filterValues { it.optString("storageReconciliation20261226") in setOf("exact_package_source_required", "exact_general_storage_verified_in_use_pending") }.keys
         assertEquals(reviewedKeys, reconciled)
         for (key in reconciled) {
             val profile = requireNotNull(profiles[key])
-            assertFalse(profile.storageExact)
-            assertTrue(profile.storageFa.contains("بروشور همین بسته تأیید نشده"))
-            assertEquals(profile.storageFa, profile.afterOpeningNoteFa)
-            assertTrue("storageExact" in profile.missingFields)
+            if (key in verifiedGeneralKeys) {
+                assertTrue(profile.storageExact)
+                assertFalse("storageExact" in profile.missingFields)
+                assertTrue(profile.afterOpeningNoteFa?.contains("تأیید نشده است") == true)
+            } else {
+                assertFalse(profile.storageExact)
+                assertTrue(profile.storageFa.contains("بروشور همین بسته تأیید نشده"))
+                assertEquals(profile.storageFa, profile.afterOpeningNoteFa)
+                assertTrue("storageExact" in profile.missingFields)
+            }
         }
         assertEquals(counts.getInt("withRecallNotice"), profiles.values.count { it.recallNoticeFa != null })
         assertEquals(counts.getInt("withG6pdRisk"), profiles.values.count { it.g6pdRiskFa != null })
@@ -214,7 +221,7 @@ class CatalogReferenceProfilesTest {
         assertEquals("داروسازی جابربن حیان", profiles["pack:flutizox-jaber-mdi-125-120"]?.manufacturerFa)
         assertEquals(false, profiles["pack:flutizox-jaber-mdi-125-120"]?.storageExact)
         assertEquals("داروسازی سینادارو", profiles["pack:salmex-sina-mdi-25-200"]?.manufacturerFa)
-        assertEquals(false, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
+        assertEquals(true, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
         assertEquals("وانا دارو گستر", profiles["pack:baby-and-dad-royal-sleep-30"]?.manufacturerFa)
         assertEquals(false, profiles["pack:baby-and-dad-royal-sleep-30"]?.storageExact)
         assertEquals(false, profiles["family:coamoxiclav-jaber"]?.storageExact)
@@ -274,7 +281,7 @@ class CatalogReferenceProfilesTest {
 
         // Verify zero active non-conflict items lack exact storage rules or dosageFormFa and 22 conflicts remain active
         assertEquals(
-            counts.getInt("activeMissingExactStorageNonConflict") + reviewedKeys.size,
+            counts.getInt("activeMissingExactStorageNonConflict") + reviewedKeys.size - verifiedGeneralKeys.size,
             rawByKey.values.count { it.optString("catalogScope", "active") == "active" && !it.optBoolean("storageExact", false) && !hasArchiveConflict(it) }
         )
         assertEquals(
