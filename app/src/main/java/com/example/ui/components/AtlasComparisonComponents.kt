@@ -623,7 +623,8 @@ internal fun AtlasMultiCompareDialog(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Icon(Icons.AutoMirrored.Rounded.CompareArrows, contentDescription = null, tint = activeFam.accent, modifier = Modifier.size(24.dp))
+                    Column(modifier = Modifier.weight(1f).padding(horizontal = 8.dp)) {
                         Text(
                             text = "مقایسه کنارهم (${PersianNormalizer.toPersianDigits(items.size.toString())} محصول)",
                             style = MaterialTheme.typography.titleMedium,
