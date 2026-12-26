@@ -2,17 +2,17 @@
   "schemaVersion": 1,
   "date": "2026-12-26",
   "basisCommit": "12e8d45fb5c29e78b5b47a7cfb696bb06310ee39",
-  "policyFa": "تمام متن‌های پیشین برای ردیابی حفظ شده‌اند؛ شواهد ثانویه و نسخه بازار خارجی فقط نامزد بررسی‌اند. هیچ داده بالینی یا دستور مصرف تأیید نشده است. محدوده این پرونده صرفاً ۷۵ تناقض شناخته‌شده است. تأیید فیلد storageExact فقط برای شرایط عمومی خوانا روی برچسب است؛ مهلت پس از بازشدن یا تهیه مستقل است و بدون مدرک همان عرضه تأیید نمی‌شود. تمام releaseApproved همچنان false است. صفحه رسمی اختصاصی سازنده با تطابق تولیدکننده، غلظت و حجم نیز مدرک پذیرفتنی شرایط نگهداری است؛ برای دو سوسپانسیون فارابی بخش نگهداری پیش و پس از تهیه از فایل راهنمای رسمی خوانده شد.",
+  "policyFa": "تمام متن‌های پیشین برای ردیابی حفظ شده‌اند؛ شواهد ثانویه و نسخه بازار خارجی فقط نامزد بررسی‌اند. هیچ داده بالینی یا دستور مصرف تأیید نشده است. محدوده این پرونده صرفاً ۷۵ تناقض شناخته‌شده است. تأیید فیلد storageExact فقط برای شرایط عمومی خوانا روی برچسب است؛ مهلت پس از بازشدن یا تهیه مستقل است و بدون مدرک همان عرضه تأیید نمی‌شود. تمام releaseApproved همچنان false است. صفحه رسمی اختصاصی سازنده با تطابق تولیدکننده، غلظت و حجم نیز مدرک پذیرفتنی شرایط نگهداری است؛ برای دو سوسپانسیون فارابی بخش نگهداری پیش و پس از تهیه از فایل راهنمای رسمی خوانده شد. در پیگیری بعدی چهار بروشور رسمی کوثر و جابر ابن حیان و تطابق غلظت/حجم بررسی شدند؛ ارقام دمایی یا مهلت ذکرنشده به متن افزوده نشده است. فلوتیزوکس تنها شاهد نامزد بررسی است و به دلیل درخواست قبلی حذف/جایگزینی تأیید نشده است.",
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 26,
-    "exactPackageVerified": 2,
-    "pendingExactPackage": 73,
-    "currentExactStorage": 76,
-    "currentActiveMissingExactStorageNonConflict": 627,
-    "exactGeneralStorageVerified": 7,
-    "pendingGeneralStorageVerification": 68
+    "withCandidateEvidence": 31,
+    "exactPackageVerified": 6,
+    "pendingExactPackage": 69,
+    "currentExactStorage": 80,
+    "currentActiveMissingExactStorageNonConflict": 623,
+    "exactGeneralStorageVerified": 11,
+    "pendingGeneralStorageVerification": 64
   },
   "records": [
     {
@@ -624,10 +624,25 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
-      "releaseApproved": false
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "بروشور AW.LIF.IRAM.00 مورخ ۱۴۰۴/۰۲/۱۷، تصویر صفحه ۱؛ بخش شرایط نگهداری و بسته‌بندی، ۲۵۰ mg/5 mL و ۱۰۰ mL را تصریح می‌کند. رکورد ژنریک کوثر با آن مطابق است.",
+      "candidateSources": [
+        "https://cosarpharm.com/wp-content/uploads/2025/05/AW.LIF_.IRAM_.00-qr-code-1404-02-17.pdf",
+        "https://cosarpharm.com/iramox/",
+        "https://pillix.ir/medicine/med-oo0p"
+      ],
+      "releaseApproved": false,
+      "verifiedGeneralStorage": {
+        "textFa": "طبق بروشور رسمی ایراموکس ۲۵۰ کوثر، ۱۰۰ میلی‌لیتر: پودر خشک را زیر ۳۰ درجه سانتی‌گراد، محافظت‌شده از نور مستقیم و رطوبت نگهداری کنید.",
+        "sourceUrl": "https://cosarpharm.com/wp-content/uploads/2025/05/AW.LIF_.IRAM_.00-qr-code-1404-02-17.pdf",
+        "scope": "manufacturer_leaflet_and_pack_listing",
+        "checkedDate": "2026-12-26"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_leaflet_verified",
+        "textFa": "سوسپانسیون آماده‌شده در یخچال نگهداری شود، از یخ‌زدگی محافظت شود و پس از ۷ روز دور ریخته شود.",
+        "sourceUrl": "https://cosarpharm.com/wp-content/uploads/2025/05/AW.LIF_.IRAM_.00-qr-code-1404-02-17.pdf"
+      }
     },
     {
       "key": "family:amoxicillin-farabi",
@@ -745,10 +760,25 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
-      "releaseApproved": false
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "تصویر بروشور رسمی Amoxcill 250، بخش شرایط نگهداری و شکل دارویی: ۲۵۰ mg/5 mL، ۱۰۰ mL؛ صفحه رسمی سازنده همان شرایط را تأیید می‌کند.",
+      "candidateSources": [
+        "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C%20%D8%B3%DB%8C%D9%84%DB%8C%D9%86.png",
+        "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/114",
+        "https://pillix.ir/medicine/med-i6sn"
+      ],
+      "releaseApproved": false,
+      "verifiedGeneralStorage": {
+        "textFa": "طبق بروشور رسمی آموکسیل ۲۵۰ جابر ابن حیان، ۱۰۰ میلی‌لیتر: پودر خشک را زیر ۳۰ درجه سانتی‌گراد و محافظت‌شده از نور نگهداری کنید.",
+        "sourceUrl": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C%20%D8%B3%DB%8C%D9%84%DB%8C%D9%86.png",
+        "scope": "manufacturer_leaflet_and_pack_listing",
+        "checkedDate": "2026-12-26"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_leaflet_verified",
+        "textFa": "پس از تهیه، ۷ روز در دمای اتاق یا ۱۴ روز در یخچال قابل نگهداری است؛ از یخ‌زدگی محافظت و درب بطری پس از هر بار مصرف بسته شود.",
+        "sourceUrl": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C%20%D8%B3%DB%8C%D9%84%DB%8C%D9%86.png"
+      }
     },
     {
       "key": "family:cefixime-tehranchemie",
@@ -831,10 +861,25 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
-      "releaseApproved": false
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "بروشور AW.LIF.SUS.CLAV.01 مورخ ۱۴۰۴/۰۱/۲۷، تصویر صفحه ۱؛ جدول ۴۰۰+۵۷ mg/5 mL، شیشه ۱۰۰ mL و تفاوت مهلت ۷ روز برای ۱۵۶/۳۱۲ با ۱۰ روز برای ۲۲۸/۴۵۷ ثبت شده است.",
+      "candidateSources": [
+        "https://cosarpharm.com/wp-content/uploads/2025/04/AW.LIF_.SUS_.CLAV_.01-1404-01-27-1.pdf",
+        "https://cosarpharm.com/clavicillin/",
+        "https://pillix.ir/medicine/med-g30o"
+      ],
+      "releaseApproved": false,
+      "verifiedGeneralStorage": {
+        "textFa": "طبق بروشور رسمی کلاویسیلین ۴۵۷ کوثر، ۱۰۰ میلی‌لیتر: پودر خشک را زیر ۳۰ درجه سانتی‌گراد، دور از تابش مستقیم و رطوبت نگهداری کنید.",
+        "sourceUrl": "https://cosarpharm.com/wp-content/uploads/2025/04/AW.LIF_.SUS_.CLAV_.01-1404-01-27-1.pdf",
+        "scope": "manufacturer_leaflet_and_pack_listing",
+        "checkedDate": "2026-12-26"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_leaflet_verified",
+        "textFa": "پس از تهیه، بطری در یخچال نگهداری شود، یخ نزند و باقی‌مانده همین غلظت ۴۵۷ پس از ۱۰ روز دور ریخته شود.",
+        "sourceUrl": "https://cosarpharm.com/wp-content/uploads/2025/04/AW.LIF_.SUS_.CLAV_.01-1404-01-27-1.pdf"
+      }
     },
     {
       "key": "family:clavonate-arad",
@@ -880,10 +925,26 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
-      "releaseApproved": false
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "بروشور رسمی Colactam، بخش شرایط نگهداری و چهار غلظت از جمله ۴۰۰+۵۷ mg/5 mL؛ عکس رسمی بسته ۴۵۷، ۱۰۰ mL را تأیید می‌کند.",
+      "candidateSources": [
+        "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%DA%A9%D9%88%D9%84%D8%A7%DA%A9%D8%AA%D8%A7%D9%85.png",
+        "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/116",
+        "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/15504/Modules/Media/Download/c5799519-5bba-4afd-b27d-f8613a88e65c",
+        "https://pillix.ir/medicine/med-skpz"
+      ],
+      "releaseApproved": false,
+      "verifiedGeneralStorage": {
+        "textFa": "طبق بروشور رسمی کوآموکسی‌کلاو ۴۵۷ جابر ابن حیان، ۱۰۰ میلی‌لیتر: پودر خشک را زیر ۲۵ درجه سانتی‌گراد، دور از حرارت و تابش مستقیم، در ظرف بسته نگهداری کنید.",
+        "sourceUrl": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%DA%A9%D9%88%D9%84%D8%A7%DA%A9%D8%AA%D8%A7%D9%85.png",
+        "scope": "manufacturer_leaflet_and_pack_listing",
+        "checkedDate": "2026-12-26"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_leaflet_verified",
+        "textFa": "سوسپانسیون آماده در یخچال نگهداری شود و یخ نزند؛ باقیمانده پس از ۷ روز دور ریخته شود.",
+        "sourceUrl": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%DA%A9%D9%88%D9%84%D8%A7%DA%A9%D8%AA%D8%A7%D9%85.png"
+      }
     },
     {
       "key": "family:zimexir-exir",
@@ -1742,8 +1803,11 @@
         ]
       },
       "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "candidateEvidenceFa": "صفحه رسمی فلوتیزوکس ۵۰/۱۲۵/۲۵۰ جابر ابن حیان بخش نگهداری: دمای زیر ۳۰ درجه، محیط کم‌رطوبت، محافظت از یخ‌زدگی و قوطی تحت فشار. با توجه به دستور پیشین حذف/جایگزینی فلوتیزوکس، فعال‌سازی یا تغییر پروفایل انجام نشده و وضعیت عرضه و نسخه ۱۲۰ پاف نیازمند بررسی است.",
+      "candidateSources": [
+        "https://www.jaber-pharma.com/fa-IR/DouranPortal/5205/ModuleViewer/view/15472/18",
+        "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/inhaler/flutizox/flutizox125.jpg"
+      ],
       "releaseApproved": false
     },
     {
@@ -1783,12 +1847,12 @@
   "p0ReconstitutionEvidenceReview": {
     "date": "2026-12-26",
     "scope": "review_only",
-    "policyFa": "شواهد مقایسه‌ای بازار خارجی معیار ریسک و یافتن بروشور هستند، نه دستور قابل استفاده برای محصول ایرانی. هیچ storageExact، دوز، توصیه خانواده یا تأیید انتشار تغییر نکرده است. شواهد اختصاصی فقط برای کلاوونات افزوده شده؛ سایر موارد هنوز منبع دقیق نیاز دارند. در مرحله پیگیری، دو محصول فارابی از طریق بروشور رسمی و فهرست حجم/غلظت سازنده مستند شدند؛ تطابق نسخه فیزیکی همان سری ساخت بررسی انتشار است. هیچ releaseApproved فعال نشده است.",
+    "policyFa": "شواهد مقایسه‌ای بازار خارجی معیار ریسک و یافتن بروشور هستند، نه دستور قابل استفاده برای محصول ایرانی. هیچ storageExact، دوز، توصیه خانواده یا تأیید انتشار تغییر نکرده است. شواهد اختصاصی فقط برای کلاوونات افزوده شده؛ سایر موارد هنوز منبع دقیق نیاز دارند. در مرحله پیگیری، دو محصول فارابی از طریق بروشور رسمی و فهرست حجم/غلظت سازنده مستند شدند؛ تطابق نسخه فیزیکی همان سری ساخت بررسی انتشار است. هیچ releaseApproved فعال نشده است. چهار مورد دیگر (دو کوثر و دو جابر) به‌صورت اختصاصی مستند شدند؛ هیچ پرچم تأیید انتشار تغییر نکرد.",
     "counts": {
       "reviewed": 21,
-      "withNewBrandManufacturerStrengthPackCandidate": 3,
-      "pendingWithoutProductSpecificStorageSource": 18,
-      "exactIranianPackVerified": 2,
+      "withNewBrandManufacturerStrengthPackCandidate": 7,
+      "pendingWithoutProductSpecificStorageSource": 14,
+      "exactIranianPackVerified": 6,
       "groupCounts": {
         "amoxicillin": 9,
         "cefixime": 3,
@@ -1853,10 +1917,14 @@
         "key": "family:amoxicillin-kowsar",
         "comparatorGroup": "amoxicillin",
         "iranianIdentityLocator": "https://pillix.ir/medicine/med-oo0p",
-        "assessment": "no_exact_iranian_storage_label_found",
-        "exactPackVerified": false,
+        "assessment": "manufacturer_leaflet_storage_and_pack_listing_matched",
+        "exactPackVerified": true,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "شرایط پیش و پس از تهیه مستند شد؛ نسخه بروشور داخل جعبه و تأیید انتشار همچنان مستقل است.",
+        "sourceUrls": [
+          "https://cosarpharm.com/wp-content/uploads/2025/05/AW.LIF_.IRAM_.00-qr-code-1404-02-17.pdf",
+          "https://cosarpharm.com/iramox/"
+        ]
       },
       {
         "key": "family:amoxicillin-farabi",
@@ -1902,10 +1970,14 @@
         "key": "family:amoxil-jaber",
         "comparatorGroup": "amoxicillin",
         "iranianIdentityLocator": "https://pillix.ir/medicine/med-i6sn",
-        "assessment": "no_exact_iranian_storage_label_found",
-        "exactPackVerified": false,
+        "assessment": "manufacturer_leaflet_storage_and_pack_listing_matched",
+        "exactPackVerified": true,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "شرایط پیش و پس از تهیه مستند شد؛ نسخه بروشور داخل جعبه و تأیید انتشار همچنان مستقل است.",
+        "sourceUrls": [
+          "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C%20%D8%B3%DB%8C%D9%84%DB%8C%D9%86.png",
+          "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/114"
+        ]
       },
       {
         "key": "family:cefixime-tehranchemie",
@@ -1938,10 +2010,14 @@
         "key": "family:clavicillin-kowsar",
         "comparatorGroup": "coamoxiclav",
         "iranianIdentityLocator": "https://pillix.ir/medicine/med-g30o",
-        "assessment": "no_exact_iranian_storage_label_found",
-        "exactPackVerified": false,
+        "assessment": "manufacturer_leaflet_storage_and_pack_listing_matched",
+        "exactPackVerified": true,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "شرایط پیش و پس از تهیه مستند شد؛ نسخه بروشور داخل جعبه و تأیید انتشار همچنان مستقل است.",
+        "sourceUrls": [
+          "https://cosarpharm.com/wp-content/uploads/2025/04/AW.LIF_.SUS_.CLAV_.01-1404-01-27-1.pdf",
+          "https://cosarpharm.com/clavicillin/"
+        ]
       },
       {
         "key": "family:clavonate-arad",
@@ -1956,10 +2032,15 @@
         "key": "family:coamoxiclav-jaber",
         "comparatorGroup": "coamoxiclav",
         "iranianIdentityLocator": "https://pillix.ir/medicine/med-skpz",
-        "assessment": "no_exact_iranian_storage_label_found",
-        "exactPackVerified": false,
+        "assessment": "manufacturer_leaflet_storage_and_pack_listing_matched",
+        "exactPackVerified": true,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "شرایط پیش و پس از تهیه مستند شد؛ نسخه بروشور داخل جعبه و تأیید انتشار همچنان مستقل است.",
+        "sourceUrls": [
+          "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%DA%A9%D9%88%D9%84%D8%A7%DA%A9%D8%AA%D8%A7%D9%85.png",
+          "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/116",
+          "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/15504/Modules/Media/Download/c5799519-5bba-4afd-b27d-f8613a88e65c"
+        ]
       },
       {
         "key": "family:zimexir-exir",
