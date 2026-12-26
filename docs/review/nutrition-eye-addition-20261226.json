@@ -267,5 +267,67 @@
     "Verify image identity, provenance and rights",
     "Pharmacist review of indication and product-specific dosing",
     "Run catalog and web/android tests"
-  ]
+  ],
+  "productCandidates": [
+    {
+      "name": "فروس سولفات خوارزمی",
+      "form": "قطره خوراکی",
+      "strength": "۲۵ mg/mL در رکورد؛ مبنای آهن المنتال روی برچسب بررسی شود",
+      "reference": "https://pillix.ir/medicine/med-ulzr",
+      "action": "match_existing",
+      "clinicalApprovalGranted": false,
+      "publicCatalogEnabled": false,
+      "photoVerified": false
+    },
+    {
+      "name": "فروس سولفات شهردارو",
+      "form": "قطره خوراکی",
+      "strength": "۲۵ mg آهن/mL",
+      "reference": "https://pillix.ir/medicine/med-7qvf",
+      "action": "match_existing",
+      "clinicalApprovalGranted": false,
+      "publicCatalogEnabled": false,
+      "photoVerified": false
+    },
+    {
+      "name": "اسیدفولیک جالینوس",
+      "form": "قرص",
+      "strength": "1 mg",
+      "reference": "https://pillix.ir/medicine/med-czy1",
+      "action": "match_existing",
+      "clinicalApprovalGranted": false,
+      "publicCatalogEnabled": false,
+      "photoVerified": false
+    },
+    {
+      "name": "سیانوویت اکسیر",
+      "form": "تزریقی",
+      "strength": "1000 mcg/mL",
+      "reference": "https://pillix.ir/medicine/med-2wla",
+      "action": "match_existing",
+      "pediatricDoseEnabled": false,
+      "clinicalApprovalGranted": false,
+      "publicCatalogEnabled": false,
+      "photoVerified": false
+    },
+    {
+      "name": "FerroKids",
+      "reference": "https://hakimanteb.com/en/products/ferrokids-drops/",
+      "action": "review_existing_candidate",
+      "existingId": "candidate_ferrokids",
+      "clinicalApprovalGranted": false,
+      "publicCatalogEnabled": false,
+      "photoVerified": false
+    },
+    {
+      "name": "Folimax",
+      "action": "review_existing_candidate",
+      "existingId": "candidate_folimax",
+      "reference": "https://digionlinepharmacy.com/product/folimax/",
+      "clinicalApprovalGranted": false,
+      "publicCatalogEnabled": false,
+      "photoVerified": false
+    }
+  ],
+  "existingClinicalApprovalPreserved": true
 }
