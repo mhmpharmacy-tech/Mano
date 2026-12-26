@@ -976,6 +976,14 @@ assert.equal(familyVisuals.schemaVersion,1);
 assert.equal(familyVisuals.scope,'standalone_gallery_only');
 assert.equal(familyVisuals.clinicalApprovalGranted,false);
 assert.equal(familyVisuals.entries.length,familyExpected.size);
+const asmavitPackage = catalog.items.find(x => x.key === 'family:asmavit-vitabiotics');
+const asmavitVisual = familyVisuals.entries.find(x => x.productKey === 'family:asmavit-vitabiotics');
+assert.equal(asmavitPackage.company, 'داروسازی بهامین فرابر پارس');
+assert.equal(asmavitPackage.reportedIdentity.authorizationHolder, 'ویتا آریا');
+assert.equal(asmavitPackage.clinicalApproved, false);
+assert.equal(asmavitVisual.name, asmavitPackage.name);
+assert.equal(asmavitVisual.sha256, 'c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4');
+assert.equal(asmavitVisual.clinicalApprovalGranted, false);
 assert.equal(new Set(familyVisuals.entries.map(e=>e.productKey)).size,familyExpected.size);
 for(const v of familyVisuals.entries){
   const pin=familyExpected.get(v.productKey);
