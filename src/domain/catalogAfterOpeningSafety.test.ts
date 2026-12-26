@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines exactly 246 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 211 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 246);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 465);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 211);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 500);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -126,13 +126,18 @@ test('reviewed age for OsteoJuice does not activate a dose or clear FerroKids ho
   assert.equal(ferro?.storageExact, false);
 });
 
-test('all 75 contradictory archive storage flags fail closed without changing raw metadata', () => {
+test('all 75 reconciled storage records remain held until exact-package evidence is available', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
-    profiles: Array<{ key: string; storageExact: boolean; missingFields: string[] }>;
+    profiles: Array<{ key: string; storageExact: boolean; missingFields: string[]; storageReconciliation20261226?: string }>;
   };
   const contradictory = profiles.filter(row => row.storageExact && row.missingFields.includes('storageExact'));
-  assert.equal(contradictory.length, 75);
-  for (const row of contradictory) {
+  assert.equal(contradictory.length, 0);
+  const reconciled = profiles.filter(row => row.storageReconciliation20261226 === 'exact_package_source_required');
+  assert.equal(reconciled.length, 75);
+  const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
+  assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
+  assert.ok(review.records.every(row => row.releaseApproved === false));
+  for (const row of reconciled) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
