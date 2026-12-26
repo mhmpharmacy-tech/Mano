@@ -21,7 +21,7 @@ test('supplement guidance is educational and contains no executable dose', () =>
 });
 
 test('held and owner-resolved packages are not overridden', () => {
-  for (const key of ['base:eurhovital-ferrokids', 'base:eurhovital-osteo-juice', 'family:alltone-folimax-30', 'pack:calciren-kharazmi-200', 'pack:arti-cold-kids-artiman-60', 'pack:simosed-sleep-120']) {
+  for (const key of ['base:eurhovital-ferrokids', 'base:eurhovital-osteo-juice', 'family:alltone-folimax-30']) {
     assert.equal(display.entries[key], undefined, key);
   }
 });
@@ -40,6 +40,13 @@ test('label-grounded entries remain educational only', () => {
   assert.equal(display.entries['pack:osteo-healthimin-200']?.topic, 'calcium');
   for (const key of ['pack:biofant-baby-15', 'pack:osteo-healthimin-200']) {
     assert.ok(display.entries[key].sources.length > 0);
+    assert.ok(!('doseMl' in display.entries[key]));
+  }
+});
+
+test('remaining products have educational cautions without executable doses', () => {
+  for (const [key, topic] of [['pack:simosed-sleep-120', 'sleep'], ['pack:calciren-kharazmi-200', 'calcium'], ['pack:arti-cold-kids-artiman-60', 'herbal']]) {
+    assert.equal(display.entries[key]?.topic, topic);
     assert.ok(!('doseMl' in display.entries[key]));
   }
 });
