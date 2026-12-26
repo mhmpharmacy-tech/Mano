@@ -912,7 +912,18 @@ for (const p of corrections.entries) {
   const dimensions = bytes.readUInt32LE(21);
   assert.deepEqual([1 + (dimensions & 0x3fff), 1 + ((dimensions >>> 14) & 0x3fff)], [1600,1600]);
 }
-const publishedPaths = new Set([...registry.entries.map(p => p.path), ...corrections.entries.map(p => p.path)]);
+const sourceReview698 = read('src/data/catalog-review/20261226-issue-698-source-review.json');
+const reviewedPaths698 = [];
+for (const e of sourceReview698.records) {
+  const path = '/assets/images/published-products/' + e.sourceSha256 + '.' + e.extension;
+  assert.equal(createHash('sha256').update(readFileSync(resolve(root, 'public' + path))).digest('hex'), e.sourceSha256);
+  reviewedPaths698.push(path);
+  if (e.previousPublishedPath) {
+    assert.equal(createHash('sha256').update(readFileSync(resolve(root, 'public' + e.previousPublishedPath))).digest('hex'), e.previousSourceSha256);
+    reviewedPaths698.push(e.previousPublishedPath);
+  }
+}
+const publishedPaths = new Set([...registry.entries.map(p => p.path), ...corrections.entries.map(p => p.path), ...reviewedPaths698]);
 for (const name of readdirSync(resolve(root, 'public/assets/images/published-products'))) {
   assert(publishedPaths.has('/assets/images/published-products/' + name), 'Unlisted public image');
 }
