@@ -181,7 +181,7 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       classNameFa: asNonEmptyString(obj.classNameFa) ?? 'نامشخص',
       dosageFormFa: asNonEmptyString(obj.dosageFormFa),
       reportedStrengthFa: ownerConfirmedFort ? "12,000 IU/mL" : (strengthHeld || calciKid) ? null : asNonEmptyString(obj.reportedStrengthFa),
-      reportedStrengthDisplayFa: ownerConfirmedFort ? "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" : calciKid ? calciKidNote : exactIranSanostolIron ? sanostolIronCartonFactFa : strengthHeld ? PROFILE_STRENGTH_PENDING_FA : asNonEmptyString(obj.reportedStrengthDisplayFa),
+      reportedStrengthDisplayFa: key === 'base:eurhovital-osteo-juice' ? 'ویتامین D: ۱۵ میکروگرم در هر ۷٫۵ میلی‌لیتر، طبق تأیید داروساز برای بسته ایران.' : ownerConfirmedFort ? "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" : calciKid ? calciKidNote : exactIranSanostolIron ? sanostolIronCartonFactFa : strengthHeld ? PROFILE_STRENGTH_PENDING_FA : asNonEmptyString(obj.reportedStrengthDisplayFa),
       reportedPackFa: reviewed?.reportedPackFa ?? asNonEmptyString(obj.reportedPackFa),
       reportedPackDisplayFa: reviewed?.reportedPackDisplayFa ?? asNonEmptyString(obj.reportedPackDisplayFa),
       labelScriptPriority: parseLabelScriptPriority(obj.labelScriptPriority),
