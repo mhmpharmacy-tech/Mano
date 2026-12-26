@@ -126,20 +126,28 @@ test('reviewed age for OsteoJuice does not activate a dose or clear FerroKids ho
   assert.equal(ferro?.storageExact, false);
 });
 
-test('all 75 reconciled storage records remain held until exact-package evidence is available', () => {
+test('all 75 storage records distinguish verified general storage from unresolved in-use evidence', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ key: string; storageExact: boolean; missingFields: string[]; storageReconciliation20261226?: string }>;
   };
   const contradictory = profiles.filter(row => row.storageExact && row.missingFields.includes('storageExact'));
   assert.equal(contradictory.length, 0);
-  const reconciled = profiles.filter(row => row.storageReconciliation20261226 === 'exact_package_source_required');
+  const reconciled = profiles.filter(row => ['exact_package_source_required', 'exact_general_storage_verified_in_use_pending'].includes(row.storageReconciliation20261226 ?? ''));
   assert.equal(reconciled.length, 75);
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
+  const verified = reconciled.filter(row => row.storageReconciliation20261226 === 'exact_general_storage_verified_in_use_pending');
+  assert.deepEqual(verified.map(row => row.key).sort(), ['pack:colda-maris-pro-20', 'pack:salmex-sina-mdi-25-200']);
   for (const row of reconciled) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
+    if (verified.includes(row)) {
+      assert.equal(profile.storageExact, true, row.key);
+      assert.ok(!profile.missingFields.includes('storageExact'), row.key);
+      assert.match(profile.afterOpeningNoteFa ?? '', /تأیید نشده است/, row.key);
+      continue;
+    }
     assert.equal(profile.storageExact, false, row.key);
     assert.match(profile.storageFa, /بروشور همین بسته تأیید نشده/, row.key);
     assert.equal(profile.afterOpeningNoteFa, profile.storageFa, row.key);
