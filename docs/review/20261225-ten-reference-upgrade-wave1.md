@@ -1,0 +1,17 @@
+# Ten-reference MANO upgrade: first evidence batch
+
+Baseline `f1930c10d7d6ac9db0b378575fae68deeb2c0e3e`, 25 December 2026. This is a bounded draft, not a statement that all documents or seven routes are clinically reviewed. No books, tables or uploaded files are redistributed.
+
+## Respiratory and medicines
+
+- Nelson’s Pediatric Antimicrobial Therapy 2026, PDF pp. 42–43 (printed pp. 26–27): distinguishes viral respiratory illness and establishes the limited role of antibacterials. [CDC appropriate use](https://www.cdc.gov/antibiotic-use/about/) supports no leftover, shared, or self-started antibiotics, and [NICE NG9 §1.4](https://www.nice.org.uk/guidance/ng9/chapter/Recommendations) covers diagnosed bronchiolitis. In this draft only the existing family cough/wet-cough “avoid” lists receive a practical reminder; no diagnoses, thresholds, medication rules or age recommendations change.
+- The supplied pharmacy preparation note, version 2 dated 1404/9/4, PDF pp. 1–6: the 6 mg/mL entry describes a specific compounded suspension, not a dose. The opening summary mentions approximate refrigerated stability for one studied formulation, while pp. 4–5 give a specific period. [The current US TAMIFLU label, §§2.5–2.6](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee3c9555-60f2-4f82-a760-11983c86e97b) distinguishes commercial-powder preparation from capsule compounding and ties stability to the tested vehicle and container. Do not import pharmacy preparation, shelf life or dosing for Iranian market packs; commercial powder, compounded liquid, and clinician-directed single administration are different. [CDC clinician Table 2](https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html) is a comparator for age/term status and indication, not an Iranian package leaflet. The existing product retirement and pharmacist-only assumptions are unchanged.
+- The generic antibiotic suspension card currently uses a one-size-fits-all water technique and storage range. The draft removes the technique/range only from the generic overview and instead requests exact-pack or dispensing-label instructions. Web and Android Academy guidance also removes generic mixing/shaking timers while retaining the package-specific discard tracker. See this [amoxicillin label, reconstitution table](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=81fe142e-a163-4632-93fb-7cd8d80c50bd) and a [separately labelled suspension](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=88e76bdd-39f2-48c4-91ca-609511afd382) as examples of label-bound volumes, not local recipe sources.
+- Acceptance: both cough routes show the reminder and retain immediate breathing warnings. No new compounding instructions, expiration, drug name, dose, or clinical approval is added to a public or native product.
+
+## Other routes, coverage and holds
+
+- Supplements: historic Iranian handbook and Goldaru product-specific evidence are leads, not release approval. Verify each brand, current carton, volume, active ingredient and dosage form.
+- Food/formula: no general preparation ratio or after-opening period follows from a medicine or supplement monograph; require exact can and approved instruction.
+- Skin/cleanser/diaper and oral care/devices: no evidence substitution or image changes from this batch. Confirm actual applicable pages, exact label and use.
+- Technical release: uploaded MIMS files are identical, not independent evidence; no G6PD risk level is changed here. Separate source review and change-level signoff from tests and live rollout.

@@ -6,7 +6,9 @@ test('atlas search precedes Lens and comparison, and shared Web role labels use 
   const atlas = readFileSync(new URL('../screens/ProductAtlasScreen.tsx', import.meta.url), 'utf8');
   const gallery = readFileSync(new URL('../components/PublicProductPhotos.tsx', import.meta.url), 'utf8');
   assert.match(atlas, /<PublicProductPhotos\s+atlasMode\s+afterSearch=\{<LensLabelLookup \/>\}\s*\/>/);
-  assert.ok(atlas.indexOf('<PublicProductPhotos') < atlas.indexOf('<AtlasCompare />'));
+  const comparisonIndex = atlas.search(/<AtlasCompare\b/);
+  assert.ok(comparisonIndex >= 0);
+  assert.ok(atlas.indexOf('<PublicProductPhotos') < comparisonIndex);
   assert.match(atlas, /aria-label="مسیر دسترسی به محصولات"/);
   assert.ok(gallery.indexOf('type="search"') >= 0 && gallery.indexOf('type="search"') < gallery.indexOf('{afterSearch}'));
   assert.match(atlas, /انتخاب دارو، جایگزینی و تعیین دوز نیازمند بررسی/);

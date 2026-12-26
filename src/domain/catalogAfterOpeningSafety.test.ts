@@ -116,3 +116,12 @@ test('reviewed package storage is scoped and does not become an exact general-st
   }
   assert.match(getCatalogReferenceProfile('family:hydroderm-diaper-75')?.reportedPackFa ?? '', /۷۵ گرم/);
 });
+
+test('reviewed age for OsteoJuice does not activate a dose or clear FerroKids holds', () => {
+  const osteo = getCatalogReferenceProfile('base:eurhovital-osteo-juice');
+  const ferro = getCatalogReferenceProfile('base:eurhovital-ferrokids');
+  assert.match(osteo?.ageGroupFa ?? '', /۴ سال به بالا/);
+  assert.match(osteo?.doseReferenceFa ?? '', /بدون دوز محاسبه‌پذیر/);
+  assert.match(ferro?.administrationFa ?? '', /مقدار آهن یکسان نیست/);
+  assert.equal(ferro?.storageExact, false);
+});
