@@ -73,6 +73,7 @@ export const HomeScreen: React.FC = () => {
   const knownAgeMonths = initialAgeMonthsFromProfile(childProfile, vaccineBirthDateEpochMs);
   const ageLabel = knownAgeMonths === null ? 'سن کودک ثبت نشده است' : `${toPersianDigits(knownAgeMonths)} ماه`;
   const profileHasDetails = knownAgeMonths !== null || Boolean(childProfile.weightKgText.trim()) || Boolean(childProfile.allergiesFa.trim());
+  const [railGroup, setRailGroup] = useState<string | null>(null);
   const [comfortSheetOpen, setComfortSheetOpen] = useState(false);
   const [emergencyOpen, setEmergencyOpen] = useState(false);
   const [activeSheet, setActiveSheet] = useState<ToolboxSheetKey | null>(null);
@@ -118,6 +119,24 @@ export const HomeScreen: React.FC = () => {
       </button>
     );
   };
+
+  const renderHeroRail = (ids: readonly string[], side: string) => (
+    <nav aria-label={side === 'start' ? 'دسته‌های آغاز' : 'دسته‌های پایان'} className="grid min-w-0 grid-cols-2 gap-2 xl:grid-cols-1 xl:content-center">
+      {FEATURE_GROUPS.filter(group => ids.includes(group.id)).map(group => {
+        const icons = { care: 'Stethoscope', tracking: 'ClipboardList', learn: 'BookOpen', profile: 'Baby' } as const;
+        return (
+          <button key={group.id} type="button" aria-haspopup="dialog" onClick={() => setRailGroup(group.id)}
+            data-testid={'home-hero-category-' + group.id}
+            className="flex min-h-[72px] min-w-0 items-center gap-2 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-2.5 text-start text-[var(--mano-ink)] shadow-[var(--mano-shadow-card)] hover:bg-[var(--mano-primary-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]">
+            <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]"><ManoFeatureGlyph iconKey={icons[group.id]} className="size-6" /></span>
+            <span className="min-w-0 flex-1 text-sm font-extrabold leading-6">{group.titleFa}</span>
+            <ChevronLeft aria-hidden="true" className="size-4 shrink-0 text-[var(--mano-muted)]" />
+          </button>
+        );
+      })}
+    </nav>
+  );
+  const selectedRailGroup = FEATURE_GROUPS.find(group => group.id === railGroup);
 
   return (
     <div
@@ -181,6 +200,9 @@ export const HomeScreen: React.FC = () => {
         )}
       </section>
 
+      <div className="grid min-w-0 grid-cols-1 items-stretch gap-3 xl:grid-cols-[minmax(9rem,1fr)_minmax(0,5fr)_minmax(9rem,1fr)]">
+        <div className="order-2 xl:order-1">{renderHeroRail(['care', 'tracking'], 'start')}</div>
+        <div className="order-1 min-w-0 xl:order-2">
       {/* 1. Luminous Soft-Glass Hero Sanctuary — Product Introduction & Quick Actions */}
       <section
         aria-labelledby="home-heading"
@@ -392,6 +414,23 @@ export const HomeScreen: React.FC = () => {
           </div>
         </div>
       </section>
+        </div>
+        <div className="order-3">{renderHeroRail(['learn', 'profile'], 'end')}</div>
+      </div>
+      {selectedRailGroup && (
+        <AccessibleDialog id="home-hero-category-dialog" label={selectedRailGroup.titleFa}
+          onClose={() => setRailGroup(null)} closeOnBackdrop
+          backdropClassName="fixed inset-0 z-50 flex items-end justify-center bg-[var(--mano-overlay)]/65 sm:items-center sm:p-4"
+          panelClassName="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-[var(--mano-surface)] p-5 shadow-[var(--mano-shadow-focal)] sm:rounded-3xl">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h2 className="font-display-fa text-lg font-extrabold">{selectedRailGroup.titleFa}</h2>
+            <button type="button" onClick={() => setRailGroup(null)} aria-label="بستن" className="mano-btn-outline min-h-[44px] min-w-[44px]"><X className="size-5" /></button>
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">{selectedRailGroup.featureIds.map(id => (
+            <div key={id} onClick={() => setRailGroup(null)}>{renderFeature(id)}</div>
+          ))}</div>
+        </AccessibleDialog>
+      )}
 
       {/* Product discovery follows the primary care actions; keep its direct entry. */}
       <button type="button" data-testid="home-product-atlas" onClick={() => navigate({ name: 'product-atlas' })} className="flex min-h-[64px] w-full items-center justify-between gap-[8px] rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-[12px] text-right focus-visible:outline-2 focus-visible:outline-offset-2">

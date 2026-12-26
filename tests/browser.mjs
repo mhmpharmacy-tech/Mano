@@ -1064,6 +1064,19 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
       (atlas.compareDocumentPosition(toolbox) & Node.DOCUMENT_POSITION_FOLLOWING));
   });
   assert.equal(homeOrder, true, "Role access, primary care, atlas and extended tools follow the intended reading order");
+  for (const id of ["care", "tracking", "learn", "profile"]) {
+    const rail = page.getByTestId(`home-hero-category-${id}`);
+    await rail.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.locator("#home-hero-category-dialog");
+    await dialog.waitFor({ state: "visible" });
+    assert.equal(await dialog.getAttribute("aria-modal"), "true");
+    assert.equal((await dialog.getAttribute("aria-label"))?.trim(), (await rail.textContent())?.trim());
+    assert.ok(await dialog.getByTestId(/^home-tool-/).count(), "Each category offers an actual destination");
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "detached" });
+    assert.equal(await rail.evaluate(el => document.activeElement === el), true);
+  }
   assert.equal(await page.getByTestId("hero-emergency-status").count(), 0);
   assert.equal(await page.getByTestId("hero-quick-call-115-btn").count(), 0);
   assert.ok(await page.getByTestId("hero-quick-emergency-btn").isVisible());
