@@ -3078,6 +3078,27 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1133"
       ],
       "note": "Live syrup exposed generic dropper note. Match 270 raw templates only, preserve reviewed overrides. Await PR checks and live verification."
+    },
+    {
+      "id": "20261226-pr1125-merged-verified",
+      "type": "merge",
+      "observed_main": "1fc32a86800a0fe065a49c6d32dad475916354d0",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1125",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/b16c5c410b895fc0b0b860787f250e67255cd677"
+      ],
+      "note": "Four evidence documents, 17 unique product keys; merged into main, 6 successful push workflows on exact merge SHA; no clinical activation."
+    },
+    {
+      "id": "20261226-pr1138-label-conflict-followup",
+      "type": "blocker",
+      "observed_main": "1fc32a86800a0fe065a49c6d32dad475916354d0",
+      "status": "pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1138"
+      ],
+      "note": "Added FerroKids historical sample exclusion and unverified marketplace identity leads; exact label needed; documentation only; auto-merge requested subject to checks."
     }
   ]
 }
