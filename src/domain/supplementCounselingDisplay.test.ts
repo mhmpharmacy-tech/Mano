@@ -21,7 +21,7 @@ test('supplement guidance is educational and contains no executable dose', () =>
 });
 
 test('held and owner-resolved packages are not overridden', () => {
-  for (const key of ['base:eurhovital-ferrokids', 'base:eurhovital-osteo-juice', 'family:alltone-folimax-30', 'pack:biofant-baby-15', 'pack:calciren-kharazmi-200', 'pack:osteo-healthimin-200', 'pack:arti-cold-kids-artiman-60']) {
+  for (const key of ['base:eurhovital-ferrokids', 'base:eurhovital-osteo-juice', 'family:alltone-folimax-30', 'pack:biofant-baby-15', 'pack:calciren-kharazmi-200', 'pack:osteo-healthimin-200', 'pack:arti-cold-kids-artiman-60', 'pack:simosed-sleep-120']) {
     assert.equal(display.entries[key], undefined, key);
   }
 });
