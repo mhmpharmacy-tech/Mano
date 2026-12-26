@@ -50,3 +50,16 @@ test('remaining products have educational cautions without executable doses', ()
     assert.ok(!('doseMl' in display.entries[key]));
   }
 });
+
+test('family-facing iron counseling never provides a numerical dose', () => {
+  const ironEntries = Object.entries(display.entries).filter(([, entry]) => entry.topic === 'iron' || entry.topic === 'ironMulti');
+  assert.ok(ironEntries.length >= 25, 'iron counseling entries');
+  for (const [key, entry] of ironEntries) {
+    assert.doesNotMatch(entry.doseNoteFa, /[0-9۰-۹٠-٩]/u, key);
+  }
+  for (const key of ['base:sanostol-plus-iron', 'base:bsk-liposofer']) {
+    const note = getCatalogReferenceProfile(key)?.supplementCounseling?.doseNoteFa ?? '';
+    assert.match(note, /آهن المنتال روی همین بسته/);
+    assert.match(note, /داروساز/);
+  }
+});
