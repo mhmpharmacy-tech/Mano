@@ -158,7 +158,9 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
     const strengthHeld = PUBLIC_PROFILE_STRENGTH_HOLDS.has(key);
     // Keep the generic strength gated; only this exact carton label is displayable.
     const exactIranSanostolIron = strengthHeld && obj.reportedPackFa === '155 mL';
-    const storageHeld = STORAGE_LABEL_HOLDS.has(key);
+    // Archive metadata can mark the same field both exact and missing. Fail closed until reconciled.
+    const storageHeld = STORAGE_LABEL_HOLDS.has(key) ||
+      (obj.storageExact === true && asStringArray(obj.missingFields).includes('storageExact'));
     const ownerConfirmedFort = key === 'family:bsk-kid3-fort-15';
     const scoreRaw = typeof obj.completenessScore === 'number' ? obj.completenessScore : 0;
     const score = Math.max(0, Math.min(100, Math.round(scoreRaw)));

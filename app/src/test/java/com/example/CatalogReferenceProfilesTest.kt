@@ -165,7 +165,20 @@ class CatalogReferenceProfilesTest {
         assertEquals(counts.getInt("withLabelFacts"), profiles.values.count { it.hasLabelFacts })
         val archivedExactStorage = rawByKey.filterValues { it.optBoolean("storageExact", false) }.keys
         assertEquals(counts.getInt("withExactStorage"), archivedExactStorage.size)
-        assertEquals(archivedExactStorage - storageHolds, profiles.values.filter { it.storageExact }.map { it.key }.toSet())
+        val contradictoryStorage = rawByKey.filterValues { row ->
+            row.optBoolean("storageExact", false) && row.optJSONArray("missingFields")?.let { fields ->
+                (0 until fields.length()).any { fields.optString(it) == "storageExact" }
+            } == true
+        }.keys
+        assertEquals(75, contradictoryStorage.size)
+        assertEquals(archivedExactStorage - storageHolds - contradictoryStorage, profiles.values.filter { it.storageExact }.map { it.key }.toSet())
+        for (key in contradictoryStorage) {
+            val profile = requireNotNull(profiles[key])
+            assertFalse(profile.storageExact)
+            assertTrue(profile.storageFa.contains("بروشور همین بسته تأیید نشده"))
+            assertEquals(profile.storageFa, profile.afterOpeningNoteFa)
+            assertTrue("storageExact" in profile.missingFields)
+        }
         assertEquals(counts.getInt("withRecallNotice"), profiles.values.count { it.recallNoticeFa != null })
         assertEquals(counts.getInt("withG6pdRisk"), profiles.values.count { it.g6pdRiskFa != null })
         val archivedConflicts = rawByKey.filterValues(::hasArchiveConflict).keys
@@ -188,12 +201,12 @@ class CatalogReferenceProfilesTest {
         assertEquals("داروسازی الحاوی", profiles["base:alhavi-adokid"]?.manufacturerFa)
         assertEquals("داروسازی بهداشت کار", profiles["base:biomil-soy"]?.manufacturerFa)
         assertEquals("داروسازی جابربن حیان", profiles["pack:flutizox-jaber-mdi-125-120"]?.manufacturerFa)
-        assertEquals(true, profiles["pack:flutizox-jaber-mdi-125-120"]?.storageExact)
+        assertEquals(false, profiles["pack:flutizox-jaber-mdi-125-120"]?.storageExact)
         assertEquals("داروسازی سینادارو", profiles["pack:salmex-sina-mdi-25-200"]?.manufacturerFa)
-        assertEquals(true, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
+        assertEquals(false, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
         assertEquals("وانا دارو گستر", profiles["pack:baby-and-dad-royal-sleep-30"]?.manufacturerFa)
-        assertEquals(true, profiles["pack:baby-and-dad-royal-sleep-30"]?.storageExact)
-        assertEquals(true, profiles["family:coamoxiclav-jaber"]?.storageExact)
+        assertEquals(false, profiles["pack:baby-and-dad-royal-sleep-30"]?.storageExact)
+        assertEquals(false, profiles["family:coamoxiclav-jaber"]?.storageExact)
         assertNull(profiles["family:lactulose-shahrdaru"]?.manufacturerFa)
         assertNull(profiles["family:lactulose-shahrdaru"]?.authorizationHolderFa)
 
