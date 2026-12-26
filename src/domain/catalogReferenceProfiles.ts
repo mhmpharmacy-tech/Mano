@@ -7,7 +7,7 @@ type ReviewedDisplay = Partial<Pick<CatalogReferenceProfile, 'indicationSummaryF
   'ageGroupFa' | 'storageFa' | 'afterOpeningNoteFa'>> & { source?: string; vitaminD3TypeOnly?: true };
 const reviewedFor = reviewedDisplay as Record<string, ReviewedDisplay | undefined>;
 
-const PUBLIC_PROFILE_STRENGTH_HOLDS = new Set(['base:sanostol-plus-iron']);
+const PUBLIC_PROFILE_STRENGTH_HOLDS = new Set(['base:sanostol-plus-iron', 'base:eurhovital-ferrokids', 'base:eurhovital-osteo-juice']);
 const STORAGE_LABEL_HOLDS = new Set(["base:vitabiotics-osteocare","family:vitabiotics-feroglobin-plus-liquid-200","family:arta-baby-synbiotic-30","base:eurhovital-ferrokids"]);
 const STORAGE_LABEL_PENDING_FA = 'شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.';
 const sanostolIronCartonSource = 'https://mosbatesabz.com/wp-content/uploads/2019/01/Multi-Sanostol-With-Iron-Syrup-150-Ml.jpg';
@@ -189,7 +189,7 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       manufacturerFa: asNonEmptyString(obj.manufacturerFa),
       authorizationHolderFa: asNonEmptyString(obj.authorizationHolderFa),
       brandOriginNoteFa: asNonEmptyString(obj.brandOriginNoteFa),
-      compositionItems: ownerConfirmedFort ? ["ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)"] : asStringArray(obj.compositionItems).map(row =>
+      compositionItems: strengthHeld && !exactIranSanostolIron ? [PROFILE_STRENGTH_PENDING_FA] : ownerConfirmedFort ? ["ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)"] : asStringArray(obj.compositionItems).map(row =>
         calciKid && row.startsWith('ویتامین D') ? calciKidNote : babyJuice && row.includes('گروه B') ? babyJuiceNote : row),
       nutrientFacts: ownerConfirmedFort ? [{ ingredientFa: 'ویتامین D3', amountText: '12000 IU', servingUnit: '1 mL', amountDisplayFa: '۱۲٬۰۰۰ واحد بین‌المللی', servingUnitDisplayFa: 'هر ۱ میلی‌لیتر', status: 'needs_label_check' }] : exactIranSanostolIron ? [{ingredientFa: 'آهن', amountText: '10 mg', servingUnit: '5 mL', amountDisplayFa: '۱۰ میلی‌گرم (mg)', servingUnitDisplayFa: 'هر ۵ میلی‌لیتر (5 mL)', status: 'verified_reference'}] : parseNutrientFacts(obj.nutrientFacts).map(row => strengthHeld || (calciKid && row.ingredientFa.startsWith('ویتامین D')) || (babyJuice && row.ingredientFa.includes('گروه B')) ? {
         ...row, ingredientFa: calciKid ? (reviewed?.vitaminD3TypeOnly ? 'ویتامین D3' : 'ویتامین D (نوع نامشخص)') : babyJuice ? 'فهرست کامل ویتامین‌ها' : row.ingredientFa,
