@@ -1868,7 +1868,7 @@
     {
       "key": "base:kharazmi-calcicare",
       "nameFa": "شربت کلسی کر خوارزمی",
-      "topicScreening": "other",
+      "topicScreening": "calcium",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1888,20 +1888,39 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تکمیل دریافت ناکافی کلسیم در صورت نیاز؛ ترکیبات همراه را بررسی کنید.",
+        "doseReference": "کلسیم المنتال در هر وعده و کل دریافت غذایی بررسی شود؛ دوز خودکار تعیین نشود.",
+        "timing": "کربنات معمولاً همراه غذا؛ سیترات وابستگی کمتری به غذا دارد. برچسب ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "کلسیم — 250 mg / وعده استاندارد سازنده (معادل 10 mL / دو قاشق چای‌خوری؛ نیازمند کنترل حجم مرجع جعبه)",
+          "منیزیم — 75 mg",
+          "زینک (روی) — 2 mg",
+          "ویتامین D3 — 200 IU"
+        ],
+        "reportedStrength": null,
+        "pack": "200 mL",
+        "sources": [
+          "https://www.darukade.com/",
+          "https://darukade.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "base:vitalogic-osteo-wellchild",
       "nameFa": "شربت استئو ول چایلد ویتالوجیک",
-      "topicScreening": "other",
+      "topicScreening": "calcium",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1924,20 +1943,41 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تکمیل دریافت ناکافی کلسیم در صورت نیاز؛ ترکیبات همراه را بررسی کنید.",
+        "doseReference": "کلسیم المنتال در هر وعده و کل دریافت غذایی بررسی شود؛ دوز خودکار تعیین نشود.",
+        "timing": "کربنات معمولاً همراه غذا؛ سیترات وابستگی کمتری به غذا دارد. برچسب ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "کلسیم — 500 mg / 10 mL (250 mg / 5 mL)",
+          "منیزیم — 150 mg / 10 mL (75 mg / 5 mL)",
+          "زینک (روی) — 6 mg / 10 mL (3 mg / 5 mL؛ در برخی منابع اولیه 5 mg)",
+          "ویتامین D3 — 400 IU / 10 mL (200 IU / 5 mL)"
+        ],
+        "reportedStrength": null,
+        "pack": "200 mL",
+        "sources": [
+          "https://digionlinepharmacy.com/product/osteo-wellchild-syrup/",
+          "https://asamdaroo.com/product/osteo-wellchild-syrup-vitalogic/",
+          "https://vitalogicpharma.ir/wellchild/osteo-wellchild/",
+          "https://darukade.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "base:osteo-quinone-syrup",
       "nameFa": "شربت استئوکینون آرین سلامت سینا",
-      "topicScreening": "other",
+      "topicScreening": "calcium",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -1955,15 +1995,33 @@
         "doseReferenceFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تکمیل دریافت ناکافی کلسیم در صورت نیاز؛ ترکیبات همراه را بررسی کنید.",
+        "doseReference": "کلسیم المنتال در هر وعده و کل دریافت غذایی بررسی شود؛ دوز خودکار تعیین نشود.",
+        "timing": "کربنات معمولاً همراه غذا؛ سیترات وابستگی کمتری به غذا دارد. برچسب ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "کلسیم — 125 mg / 5 mL",
+          "ویتامین D3 — 200 IU / 5 mL",
+          "ویتامین K2 — 22.5 mcg / 5 mL"
+        ],
+        "reportedStrength": null,
+        "pack": "300 mL",
+        "sources": [
+          "https://github.com/mhmpharmacy-tech/Mano/blob/5d25443479abb769766282bda69780dd1a5da812/docs/review/catalog-photo-discovery/20261208-v24-calcium-and-arta-rejection.json",
+          "https://darunet.com/product/osteo-quinone-liquid/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "base:pediabest-sleep",
@@ -2376,7 +2434,7 @@
     {
       "key": "family:hihealth-felip-fort-30",
       "nameFa": "قطره فلیپ فورت های هلث — 30 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "iron",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -2398,20 +2456,37 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "پیشگیری در گروه واجد شرایط یا درمان فقر آهن با ارزیابی.",
+        "doseReference": "دوز بر مبنای آهن المنتال و نوع فرآورده؛ دوز درمان با پیشگیری فرق دارد. دوز حجمی فعال نشود.",
+        "timing": "نمک‌های معمول با معده خالی بهتر جذب می‌شوند؛ در عدم تحمل طبق برچسب همراه غذا. از مصرف هم‌زمان با شیر و کلسیم پرهیز شود.",
+        "toothStaining": "آهن مایع ممکن است لکه سطحی ایجاد کند؛ از تماس طولانی با دندان پرهیز شود.",
+        "sources": [
+          "https://www.rch.org.au/clinicalguide/guideline_index/iron_deficiency/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "آهن لیپوزومال (فریک پیروفسفات) — 15 mg / 1 mL"
+        ],
+        "reportedStrength": "15 mg / 1 mL",
+        "pack": "30 mL",
+        "sources": [
+          "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D9%84%DB%8C%D9%BE-%D9%81%D9%88%D8%B1%D8%AA-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+          "https://darukade.com/",
+          "https://digidaroo.org/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:hihealth-felip-30",
       "nameFa": "قطره فلیپ های هلث — 30 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "iron",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -2433,15 +2508,32 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "پیشگیری در گروه واجد شرایط یا درمان فقر آهن با ارزیابی.",
+        "doseReference": "دوز بر مبنای آهن المنتال و نوع فرآورده؛ دوز درمان با پیشگیری فرق دارد. دوز حجمی فعال نشود.",
+        "timing": "نمک‌های معمول با معده خالی بهتر جذب می‌شوند؛ در عدم تحمل طبق برچسب همراه غذا. از مصرف هم‌زمان با شیر و کلسیم پرهیز شود.",
+        "toothStaining": "آهن مایع ممکن است لکه سطحی ایجاد کند؛ از تماس طولانی با دندان پرهیز شود.",
+        "sources": [
+          "https://www.rch.org.au/clinicalguide/guideline_index/iron_deficiency/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "آهن لیپوزومال (فریک پیروفسفات) — 7 mg / 1 mL"
+        ],
+        "reportedStrength": "7 mg / 1 mL",
+        "pack": "30 mL",
+        "sources": [
+          "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D9%84%DB%8C%D9%BE-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+          "https://darukade.com/",
+          "https://digidaroo.org/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:shayegan-quatrekids-zinc-30",
@@ -2592,7 +2684,7 @@
     {
       "key": "family:vitane-vitaglobin-drops-30",
       "nameFa": "قطره ویتاگلوبین ویتان — 30 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "ironMulti",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -2614,15 +2706,34 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین آهن و مواد همراه در صورت نیاز مشخص؛ مولتی‌ویتامین آهن‌دار جایگزین قطعی درمان فقر آهن نیست.",
+        "doseReference": "آهن المنتال و سایر ترکیبات در هر وعده بررسی شود؛ دوز اختصاصی فعال نشود.",
+        "timing": "طبق برچسب؛ مصرف هم‌زمان آهن با کلسیم یا شیر ممکن است جذب را کم کند.",
+        "toothStaining": "آهن مایع ممکن است لکه سطحی ایجاد کند؛ از تماس طولانی با دندان پرهیز شود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "آهن — 15 mg (در دوز استاندارد سازنده)",
+          "اسید فولیک — 500 mcg",
+          "ویتامین B12 — 2 mcg"
+        ],
+        "reportedStrength": null,
+        "pack": "30 mL",
+        "sources": [
+          "https://www.davacenter.com/product/vitaglobin-drop-vitane/",
+          "https://darukade.com/",
+          "https://mosbatesabz.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:bsk-adzofer-30",
@@ -2703,7 +2814,7 @@
     {
       "key": "family:eadeh-sunactin-forte-30",
       "nameFa": "قطره سان اکتین فورت ایده دارو طب — 30 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "iron",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -2724,20 +2835,36 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "پیشگیری در گروه واجد شرایط یا درمان فقر آهن با ارزیابی.",
+        "doseReference": "دوز بر مبنای آهن المنتال و نوع فرآورده؛ دوز درمان با پیشگیری فرق دارد. دوز حجمی فعال نشود.",
+        "timing": "نمک‌های معمول با معده خالی بهتر جذب می‌شوند؛ در عدم تحمل طبق برچسب همراه غذا. از مصرف هم‌زمان با شیر و کلسیم پرهیز شود.",
+        "toothStaining": "آهن مایع ممکن است لکه سطحی ایجاد کند؛ از تماس طولانی با دندان پرهیز شود.",
+        "sources": [
+          "https://www.rch.org.au/clinicalguide/guideline_index/iron_deficiency/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "آهن المنتال میکروانکپسوله (فریک پیروفسفات) — 15 mg / 1 mL"
+        ],
+        "reportedStrength": "15 mg / 1 mL",
+        "pack": "30 mL",
+        "sources": [
+          "https://www.davacenter.com/product/eadeh-forte-drop-30ml/",
+          "https://darukade.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:vitane-kids-plus-drops-30",
       "nameFa": "قطره کیدز پلاس ویتان — 30 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "ad",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -2759,15 +2886,34 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین ویتامین A و D طبق برنامه مراقبت در صورت نیاز.",
+        "doseReference": "واحد ویتامین‌ها در هر mL یا قطره و دریافت تجمعی بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ دستور همان بسته ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "ویتامین A — 1500 IU / 1 mL",
+          "ویتامین D3 — 400 IU / 1 mL",
+          "ویتامین C — 35 mg / 1 mL"
+        ],
+        "reportedStrength": null,
+        "pack": "30 mL",
+        "sources": [
+          "https://www.davacenter.com/product/vitane-kids-drops-30ml/",
+          "https://darukade.com/",
+          "https://mosbatesabz.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:pediabest-d3-30",
@@ -2960,7 +3106,7 @@
     {
       "key": "family:vitane-immusense-30",
       "nameFa": "قطره ایمیوسنس ویتان — ۳۰ میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "multi",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -2981,20 +3127,38 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران دریافت ناکافی مواد مشخص پس از بررسی رژیم؛ اثر تضمینی بر رشد، ایمنی یا تمرکز ثابت نیست.",
+        "doseReference": "سن و مقدار هر ماده از برچسب همان بسته؛ بدون آن دوز اختصاصی تعیین نشود.",
+        "timing": "بر اساس ترکیب و برچسب؛ در صورت داشتن آهن یا کلسیم تداخلات بررسی شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "ویتامین‌های A، D3، B1، E",
+          "ال-آرژینین و کولین (طبق برخی منابع فروشگاهی)",
+          "مواد معدنی (زینک، کروم و سلنیوم نیازمند تطبیق با برچسب)"
+        ],
+        "reportedStrength": null,
+        "pack": "30 mL",
+        "sources": [
+          "https://www.davacenter.com/product/immusense-drop-vitane/",
+          "https://darukade.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:alhavi-zitokid-15",
       "nameFa": "قطره زیتوکید الحاوی — ۱۵ میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "multi",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3015,15 +3179,36 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران دریافت ناکافی مواد مشخص پس از بررسی رژیم؛ اثر تضمینی بر رشد، ایمنی یا تمرکز ثابت نیست.",
+        "doseReference": "سن و مقدار هر ماده از برچسب همان بسته؛ بدون آن دوز اختصاصی تعیین نشود.",
+        "timing": "بر اساس ترکیب و برچسب؛ در صورت داشتن آهن یا کلسیم تداخلات بررسی شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "ویتامین A — 1500 IU / 1 mL",
+          "ویتامین D3 — 400 IU / 1 mL",
+          "ویتامین E — 5 IU / 1 mL",
+          "ویتامین C — 35 mg / 1 mL",
+          "ویتامین‌های گروه B: B1 0.5 mg، B2 0.6 mg، B3 8 mg، B6 0.4 mg، B12 1.5 mcg / 1 mL",
+          "زینک گلوکونات — 20.9 mg / 1 mL (وزن ملح؛ معادل حدود 3 mg روی المنتال نیازمند تطبیق)"
+        ],
+        "reportedStrength": null,
+        "pack": "15 mL",
+        "sources": [
+          "https://www.davacenter.com/product/alhavi-zitokid-drop-15ml/",
+          "https://darukade.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:pediabest-zinc-plus-multi-150",
@@ -3101,7 +3286,7 @@
     {
       "key": "family:magnum-immumax-200",
       "nameFa": "شربت ایمیومکس مگنوم ویتامینز ۲۰۰ میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "multi",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3123,20 +3308,39 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران دریافت ناکافی مواد مشخص پس از بررسی رژیم؛ اثر تضمینی بر رشد، ایمنی یا تمرکز ثابت نیست.",
+        "doseReference": "سن و مقدار هر ماده از برچسب همان بسته؛ بدون آن دوز اختصاصی تعیین نشود.",
+        "timing": "بر اساس ترکیب و برچسب؛ در صورت داشتن آهن یا کلسیم تداخلات بررسی شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "ویتامین‌های D3، C، بتاکاروتن و گروه B (B1، B3، B5، B6، B7، B12)",
+          "کولین و ال-کارنیتین",
+          "مواد معدنی (زینک، آهن، سلنیوم، منگنز، مس، منیزیم، ید و کروم — مقادیر دقیق نیازمند تطبیق با برچسب فیزیکی)"
+        ],
+        "reportedStrength": null,
+        "pack": "200 mL",
+        "sources": [
+          "https://www.ramin24.com/products/87599",
+          "https://darukade.com/",
+          "https://mosbatesabz.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:vitalogic-immune-wellchild-200",
       "nameFa": "شربت ایمیون ول چایلد ویتالوجیک ۲۰۰ میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "ironMulti",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3158,15 +3362,34 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین آهن و مواد همراه در صورت نیاز مشخص؛ مولتی‌ویتامین آهن‌دار جایگزین قطعی درمان فقر آهن نیست.",
+        "doseReference": "آهن المنتال و سایر ترکیبات در هر وعده بررسی شود؛ دوز اختصاصی فعال نشود.",
+        "timing": "طبق برچسب؛ مصرف هم‌زمان آهن با کلسیم یا شیر ممکن است جذب را کم کند.",
+        "toothStaining": "آهن مایع ممکن است لکه سطحی ایجاد کند؛ از تماس طولانی با دندان پرهیز شود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "زینک (روی) — 7 mg / 5 mL (14 mg / 10 mL)",
+          "آهن — 8 mg / 5 mL (16 mg / 10 mL)",
+          "ویتامین‌ها، مواد معدنی دیگر، بتاکاروتن طبیعی، ال-کارنیتین و کولین (مقادیر دقیق نیازمند تطبیق جعبه)"
+        ],
+        "reportedStrength": null,
+        "pack": "200 mL",
+        "sources": [
+          "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86-%D9%88%D9%84-%DA%86%D8%A7%DB%8C%D9%84%D8%AF-%D9%88%DB%8C%D8%AA%D8%A7%D9%84%D8%A7%D8%AC%DB%8C%DA%A9-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84/",
+          "https://darukade.com/",
+          "https://mosbatesabz.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:vitabiotics-wellkid-liposomal-iron-200",
@@ -3419,7 +3642,7 @@
     {
       "key": "family:zist-bbcare-15",
       "nameFa": "بی بی کر زیست تخمیر — 15 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3440,15 +3663,31 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "کاربرد وابسته به سویه و وضعیت بالینی؛ شواهد همه محصولات یکسان نیست.",
+        "doseReference": "سویه، CFU تا پایان عمر محصول و سن بررسی شود؛ دوز عمومی وجود ندارد.",
+        "timing": "شرایط نگهداری و مصرف طبق برچسب همان سویه و محصول.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "سین‌بیوتیک: سویه‌های لاکتوباسیل و بیفیدوباکتریوم (شامل Bifidobacterium lactis) + پری‌بیوتیک"
+        ],
+        "reportedStrength": null,
+        "pack": "15 mL",
+        "sources": [
+          "https://www.davacenter.com/product/zist-takhmir-bbcare-drop-15ml/",
+          "https://darooyab.ir/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:zist-wellgut-d3-15",
@@ -3670,7 +3909,7 @@
     {
       "key": "family:alltone-albone-150",
       "nameFa": "آلبون آلتون — 150 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "calcium",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3692,20 +3931,41 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تکمیل دریافت ناکافی کلسیم در صورت نیاز؛ ترکیبات همراه را بررسی کنید.",
+        "doseReference": "کلسیم المنتال در هر وعده و کل دریافت غذایی بررسی شود؛ دوز خودکار تعیین نشود.",
+        "timing": "کربنات معمولاً همراه غذا؛ سیترات وابستگی کمتری به غذا دارد. برچسب ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "کلسیم (سیترات) — 500 mg / 10 mL (گزارش فروشگاهی)",
+          "منیزیم",
+          "زینک",
+          "ویتامین D3",
+          "ویتامین K2 (در برخی نسخه‌های جدیدتر)"
+        ],
+        "reportedStrength": null,
+        "pack": "150 mL",
+        "sources": [
+          "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D9%84%D8%B3%DB%8C%D9%85-%D9%85%D9%86%DB%8C%D8%B2%DB%8C%D9%85-%D8%B1%D9%88%DB%8C-%D8%A2%D9%84%D8%A8%D9%88%D9%86-%D8%A2%D9%84%D8%AA%D9%88%D9%86-150-%D9%85%DB%8C%D9%84/",
+          "https://darukade.com/",
+          "https://darooyab.ir/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:vitane-calcisure-200",
       "nameFa": "کلسی شور ویتان — 200 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "calcium",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3726,20 +3986,39 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تکمیل دریافت ناکافی کلسیم در صورت نیاز؛ ترکیبات همراه را بررسی کنید.",
+        "doseReference": "کلسیم المنتال در هر وعده و کل دریافت غذایی بررسی شود؛ دوز خودکار تعیین نشود.",
+        "timing": "کربنات معمولاً همراه غذا؛ سیترات وابستگی کمتری به غذا دارد. برچسب ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "کلسیم — 500 mg / 10 mL (250 mg / 5 mL)",
+          "منیزیم — 150 mg / 10 mL (75 mg / 5 mL)",
+          "زینک (روی) — 4 mg / 10 mL (2 mg / 5 mL)",
+          "ویتامین D3 — 400 IU / 10 mL (200 IU / 5 mL)"
+        ],
+        "reportedStrength": null,
+        "pack": "200 mL",
+        "sources": [
+          "https://ebneyamin.ir/Store/vitane-calcisure-oral-liquid-%DB%B2%DB%B0%DB%B0-ml/",
+          "https://darukade.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:vanda-bonizom-plus-150",
       "nameFa": "بنییزوم پلاس وندا فارمد — 150 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "calcium",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3760,20 +4039,39 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تکمیل دریافت ناکافی کلسیم در صورت نیاز؛ ترکیبات همراه را بررسی کنید.",
+        "doseReference": "کلسیم المنتال در هر وعده و کل دریافت غذایی بررسی شود؛ دوز خودکار تعیین نشود.",
+        "timing": "کربنات معمولاً همراه غذا؛ سیترات وابستگی کمتری به غذا دارد. برچسب ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "کلسیم سوکرولیپوزومال — 160 mg / 10 mL (80 mg / 5 mL)",
+          "منیزیم (گلوکونات) — 65 mg / 10 mL (32.5 mg / 5 mL)",
+          "زینک (سیترات) — 5 mg / 10 mL (2.5 mg / 5 mL)",
+          "ویتامین D3 — 400 IU / 10 mL (200 IU / 5 mL)"
+        ],
+        "reportedStrength": null,
+        "pack": "150 mL",
+        "sources": [
+          "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A8%D9%86%DB%8C%DB%8C%D8%B2%D9%88%D9%85-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AD%D8%A7%D9%88%DB%8C-%DA%A9%D9%84%D8%B3%DB%8C%D9%88%D9%85%D8%8C%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C/",
+          "https://darukade.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:kharazmi-calcicare-200",
       "nameFa": "کلسی کر خوارزمی — 200 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "calcium",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3793,20 +4091,39 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تکمیل دریافت ناکافی کلسیم در صورت نیاز؛ ترکیبات همراه را بررسی کنید.",
+        "doseReference": "کلسیم المنتال در هر وعده و کل دریافت غذایی بررسی شود؛ دوز خودکار تعیین نشود.",
+        "timing": "کربنات معمولاً همراه غذا؛ سیترات وابستگی کمتری به غذا دارد. برچسب ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "کلسیم — 250 mg / وعده اعلام‌شده سازنده (معادل 10 mL / دو قاشق چای‌خوری؛ نیازمند کنترل حجم مرجع جعبه)",
+          "منیزیم — 75 mg",
+          "زینک (روی) — 2 mg",
+          "ویتامین D3 — 200 IU"
+        ],
+        "reportedStrength": null,
+        "pack": "200 mL",
+        "sources": [
+          "https://ebneyamin.ir/Store/calcicare-oral-suspension-200-ml/",
+          "https://darukade.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:arian-calcipower-300",
       "nameFa": "کلسی پاور آرین سلامت سینا — 300 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "calcium",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -3828,15 +4145,35 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تکمیل دریافت ناکافی کلسیم در صورت نیاز؛ ترکیبات همراه را بررسی کنید.",
+        "doseReference": "کلسیم المنتال در هر وعده و کل دریافت غذایی بررسی شود؛ دوز خودکار تعیین نشود.",
+        "timing": "کربنات معمولاً همراه غذا؛ سیترات وابستگی کمتری به غذا دارد. برچسب ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "کلسیم (کربنات) — 200 mg / 10 mL (100 mg / 5 mL)",
+          "منیزیم (دریایی) — 150 mg / 10 mL (75 mg / 5 mL)",
+          "زینک (روی) — 10 mg / 10 mL (5 mg / 5 mL)",
+          "ویتامین D3 — 250 IU / 10 mL (125 IU / 5 mL)"
+        ],
+        "reportedStrength": null,
+        "pack": "300 mL",
+        "sources": [
+          "https://ebneyamin.ir/Store/calci-power-syrup-300-ml/",
+          "https://darukade.com/",
+          "https://darooyab.ir/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:apovital-omega3-150",
@@ -4056,7 +4393,7 @@
     {
       "key": "family:kasra-vitargin-200",
       "nameFa": "ویتارژین بنیان سلامت کسری — 200 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "amino",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -4078,15 +4415,35 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "مکمل آمینواسید یا ترکیبی؛ افزایش تضمینی قد یا اشتها اثبات نشده است.",
+        "doseReference": "در نگرانی رشد ابتدا منحنی رشد ارزیابی شود؛ دوز برچسب نیازمند تطبیق است.",
+        "timing": "زمان طبق برچسب ترکیب؛ از توصیه عمومی خودداری شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/health-issues/conditions/glands-growth-disorders/Pages/When-a-Child-Is-Unusually-Short.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "ال-آرژینین — 500 mg / 5 mL",
+          "ال-لیزین — 100 mg / 5 mL",
+          "زینک — 5 mg / 5 mL",
+          "ویتامین‌های A، D3، B1، B3، B6 و B12 (مقدار هر ویتامین نیازمند تطبیق جعبه)"
+        ],
+        "reportedStrength": null,
+        "pack": "200 mL",
+        "sources": [
+          "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D8%B1%DA%98%DB%8C%D9%86-%D8%A8%D9%86%DB%8C%D8%A7%D9%86-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%A9%D8%B3%D8%B1%DB%8C-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84/",
+          "https://darukade.com/",
+          "https://darooyab.ir/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:apovital-calcium-saft-150",
@@ -4164,7 +4521,7 @@
     {
       "key": "family:abian-liquo-up-250",
       "nameFa": "لیکو آپ ابیان فارمد — 250 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "amino",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -4186,20 +4543,40 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "مکمل آمینواسید یا ترکیبی؛ افزایش تضمینی قد یا اشتها اثبات نشده است.",
+        "doseReference": "در نگرانی رشد ابتدا منحنی رشد ارزیابی شود؛ دوز برچسب نیازمند تطبیق است.",
+        "timing": "زمان طبق برچسب ترکیب؛ از توصیه عمومی خودداری شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/health-issues/conditions/glands-growth-disorders/Pages/When-a-Child-Is-Unusually-Short.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "ال-آرژینین — 500 mg / 5 mL",
+          "ال-لیزین",
+          "ویتامین‌های A، D3، E، C و گروه B (B1، B2، B3، B5، B6، B9، B12)",
+          "زینک، سلنیوم، کروم و فسفر"
+        ],
+        "reportedStrength": null,
+        "pack": "250 mL",
+        "sources": [
+          "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%84%DB%8C%DA%A9%D9%88-%D8%A2%D9%BE-%D8%A7%D8%A8%DB%8C%D8%A7%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%AF-250-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/",
+          "https://darukade.com/",
+          "https://digidaroo.org/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:vitamediq-tallfactor-240",
       "nameFa": "تالفکتور ویتامدیک — 240 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "amino",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -4220,15 +4597,31 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "مکمل آمینواسید یا ترکیبی؛ افزایش تضمینی قد یا اشتها اثبات نشده است.",
+        "doseReference": "در نگرانی رشد ابتدا منحنی رشد ارزیابی شود؛ دوز برچسب نیازمند تطبیق است.",
+        "timing": "زمان طبق برچسب ترکیب؛ از توصیه عمومی خودداری شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/health-issues/conditions/glands-growth-disorders/Pages/When-a-Child-Is-Unusually-Short.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "ال-آرژینین — 250 mg / 3 mL (معادل حدود 416 mg / 5 mL)"
+        ],
+        "reportedStrength": "250 mg / 3 mL",
+        "pack": "240 mL",
+        "sources": [
+          "https://ebneyamin.ir/Store/vitamediq-tallfactor-syrap-%DB%B2%DB%B4%DB%B0-ml/",
+          "https://darukade.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:buddy-baby-arginine-multi-200",
@@ -4267,7 +4660,7 @@
     {
       "key": "family:eurhovital-argi-plus-200",
       "nameFa": "آرژی پلاس یوروویتال — 200 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "amino",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -4289,20 +4682,41 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "مکمل آمینواسید یا ترکیبی؛ افزایش تضمینی قد یا اشتها اثبات نشده است.",
+        "doseReference": "در نگرانی رشد ابتدا منحنی رشد ارزیابی شود؛ دوز برچسب نیازمند تطبیق است.",
+        "timing": "زمان طبق برچسب ترکیب؛ از توصیه عمومی خودداری شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/health-issues/conditions/glands-growth-disorders/Pages/When-a-Child-Is-Unusually-Short.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "ال-آرژینین — 200 mg / 5 mL (400 mg / 10 mL)",
+          "کلسیم — 120 mg / 5 mL (240 mg / 10 mL)",
+          "زینک (روی) — 3 mg / 5 mL (6 mg / 10 mL)",
+          "ویتامین D3 — 400 IU (10 mcg) / 5 mL (800 IU / 10 mL)",
+          "فسفر، ید، ویتامین‌های A، B2 و K2 (مقادیر دقیق نیازمند تطبیق جعبه)"
+        ],
+        "reportedStrength": null,
+        "pack": "200 mL",
+        "sources": [
+          "https://ebneyamin.ir/Store/eurhovital-argi-plus-syrup-200-ml/",
+          "https://darukade.com/",
+          "https://mosbatesabz.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:smartymax-arginine-lysine-150",
       "nameFa": "ال آرژینین پلاس لیزین اسمارتی مکس — 150 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "amino",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -4323,20 +4737,42 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "مکمل آمینواسید یا ترکیبی؛ افزایش تضمینی قد یا اشتها اثبات نشده است.",
+        "doseReference": "در نگرانی رشد ابتدا منحنی رشد ارزیابی شود؛ دوز برچسب نیازمند تطبیق است.",
+        "timing": "زمان طبق برچسب ترکیب؛ از توصیه عمومی خودداری شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/health-issues/conditions/glands-growth-disorders/Pages/When-a-Child-Is-Unusually-Short.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "ال-آرژینین — 500 mg / 5 mL",
+          "ال-لیزین — 200 mg / 5 mL",
+          "ویتامین D — 600 IU / 5 mL",
+          "ویتامین B1 — 0.7 mg / 5 mL",
+          "ویتامین B2 — 0.8 mg / 5 mL",
+          "ویتامین B6 — 0.8 mg / 5 mL",
+          "سایر ویتامین‌های گروه B (B3، B5، B9، B12) و زینک"
+        ],
+        "reportedStrength": null,
+        "pack": "150 mL",
+        "sources": [
+          "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%84-%D8%A2%D8%B1%DA%98%D9%86%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3-%D9%84%DB%8C%D8%B2%DB%8C%D9%86-%D8%A7%D8%B3%D9%85%D8%A7%D8%B1%D8%AA%DB%8C-%D9%85%DA%A9%D8%B3-150/",
+          "https://darukade.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:meyer-kidicare-200",
       "nameFa": "کیدی کر مایر — 200 میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "multi",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -4357,15 +4793,33 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران دریافت ناکافی مواد مشخص پس از بررسی رژیم؛ اثر تضمینی بر رشد، ایمنی یا تمرکز ثابت نیست.",
+        "doseReference": "سن و مقدار هر ماده از برچسب همان بسته؛ بدون آن دوز اختصاصی تعیین نشود.",
+        "timing": "بر اساس ترکیب و برچسب؛ در صورت داشتن آهن یا کلسیم تداخلات بررسی شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "ویتامین‌های A، C، D3، E و گروه B",
+          "زینک (روی) و ال-لیزین (L-Lysine)",
+          "آهن در فرمول اصلی کیدی کر مایر گزارش نشده (برخلاف میم اورنج؛ مقادیر دقیق و عدم وجود آهن روی جعبه کنترل شود)"
+        ],
+        "reportedStrength": null,
+        "pack": "200 mL",
+        "sources": [
+          "https://www.davacenter.com/product/meyer-kidicare-syrup-200ml/",
+          "https://darukade.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:supplex-multivitamin-mineral-300",
@@ -4405,7 +4859,7 @@
     {
       "key": "family:bsk-klevikids-30",
       "nameFa": "قطره کلوی کیدز — ۳۰ میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "omega",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -4430,15 +4884,33 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین اسیدهای چرب در صورت نیاز؛ اثر قطعی بر هوش یا تمرکز ثابت نیست.",
+        "doseReference": "EPA و DHA و ترکیبات همراه در هر وعده بررسی شود؛ مقدار کل روغن معادل DHA نیست.",
+        "timing": "همراه غذا معمولاً قابل تحمل‌تر است؛ دستور برچسب ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "DHA — 40 mg / 1 mL",
+          "ویتامین A، ویتامین D3 و ویتامین E (مقادیر دقیق نیازمند تطبیق)"
+        ],
+        "reportedStrength": "DHA 40 mg / 1 mL",
+        "pack": "30 mL",
+        "sources": [
+          "https://bsk.ir/products/%DA%A9%D9%84%D9%88%DB%8C-%DA%A9%DB%8C%D8%AF%D8%B2/",
+          "https://darukade.com/",
+          "https://mosbatesabz.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:bsk-dear-bear-multi-60",
@@ -4649,7 +5121,7 @@
     {
       "key": "family:sam-health-colostrum-lysine-30",
       "nameFa": "ساشه کلستروم + ال‌لایزین سام هلس — ۳۰ عدد، طعم شکلاتی گزارش شده",
-      "topicScreening": "other",
+      "topicScreening": "colostrum",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -4670,15 +5142,31 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
+        "indication": "آغوز و ترکیبات همراه؛ ادعای پیشگیری از عفونت نیازمند شواهد اختصاصی است.",
+        "doseReference": "دوز بالینی استاندارد برای این ادعا احراز نشده؛ حساسیت پروتئین شیر بررسی شود.",
+        "timing": "طبق برچسب؛ در حساسیت به شیر گاو ارزیابی لازم است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
         "sources": []
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "کلستروم گاوی (آغوز) — 200 mg / ساشه 2 g",
+          "ال-لایزین مونوهیدروکلراید — 200 mg / ساشه 2 g"
+        ],
+        "reportedStrength": null,
+        "pack": "30 ساشه 2 گرمی",
+        "sources": [
+          "https://digionlinepharmacy.com/product/sam-health-2/",
+          "https://darukade.com/",
+          "https://mosbatesabz.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:fefol-kids-immunity-120",
@@ -4757,7 +5245,7 @@
     {
       "key": "family:vitane-vitaglobin-tonic-200",
       "nameFa": "تونیک ویتاگلوبین ویتان — ۲۰۰ میلی‌لیتر",
-      "topicScreening": "other",
+      "topicScreening": "ironMulti",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": {
@@ -4778,15 +5266,35 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین آهن و مواد همراه در صورت نیاز مشخص؛ مولتی‌ویتامین آهن‌دار جایگزین قطعی درمان فقر آهن نیست.",
+        "doseReference": "آهن المنتال و سایر ترکیبات در هر وعده بررسی شود؛ دوز اختصاصی فعال نشود.",
+        "timing": "طبق برچسب؛ مصرف هم‌زمان آهن با کلسیم یا شیر ممکن است جذب را کم کند.",
+        "toothStaining": "آهن مایع ممکن است لکه سطحی ایجاد کند؛ از تماس طولانی با دندان پرهیز شود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [],
+      "existingIngredientEvidence": {
+        "ingredients": [
+          "آهن — 10 mg / 5 mL (20 mg / 10 mL)",
+          "زینک (روی) — 3 mg / 5 mL (6 mg / 10 mL)",
+          "مس — 0.2 mg / 5 mL (0.4 mg / 10 mL)",
+          "ویتامین‌های گروه B، ویتامین C، منگنز و ال-لیزین (مقادیر دقیق نیازمند تطبیق جعبه)"
+        ],
+        "reportedStrength": null,
+        "pack": "200 mL",
+        "sources": [
+          "https://ebneyamin.ir/Store/vitane-pharma-vitaglobine-liquid-tonic-200-ml/",
+          "https://darukade.com/",
+          "https://mosbatesabz.com/"
+        ],
+        "labelVerified": false
+      }
     },
     {
       "key": "family:vitabiotics-feroglobin-b12-liquid-200",
@@ -4929,7 +5437,7 @@
     {
       "key": "pack:eurho-vital-minajuice-200",
       "nameFa": "میناجویس یوروویتال",
-      "topicScreening": "other",
+      "topicScreening": "ironMulti",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -4939,15 +5447,21 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین آهن و مواد همراه در صورت نیاز مشخص؛ مولتی‌ویتامین آهن‌دار جایگزین قطعی درمان فقر آهن نیست.",
+        "doseReference": "آهن المنتال و سایر ترکیبات در هر وعده بررسی شود؛ دوز اختصاصی فعال نشود.",
+        "timing": "طبق برچسب؛ مصرف هم‌زمان آهن با کلسیم یا شیر ممکن است جذب را کم کند.",
+        "toothStaining": "آهن مایع ممکن است لکه سطحی ایجاد کند؛ از تماس طولانی با دندان پرهیز شود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://www.davacenter.com/product/eurho-vital-minajuice-syrup-200-ml/"
+      ]
     },
     {
       "key": "pack:eurho-vital-multiplus-kids-60",
@@ -5026,7 +5540,7 @@
     {
       "key": "pack:eurho-vital-fokusplus-kids-60",
       "nameFa": "فوکوس‌پلاس کیدز یوروویتال",
-      "topicScreening": "other",
+      "topicScreening": "multi",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5036,20 +5550,26 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران دریافت ناکافی مواد مشخص پس از بررسی رژیم؛ اثر تضمینی بر رشد، ایمنی یا تمرکز ثابت نیست.",
+        "doseReference": "سن و مقدار هر ماده از برچسب همان بسته؛ بدون آن دوز اختصاصی تعیین نشود.",
+        "timing": "بر اساس ترکیب و برچسب؛ در صورت داشتن آهن یا کلسیم تداخلات بررسی شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://hakimanteb.com/products/%D8%AA%D9%82%D9%88%DB%8C%D8%AA-%D8%AD%D8%A7%D9%81%D8%B8%D9%87-%DB%8C%D8%A7%D8%AF%DA%AF%DB%8C%D8%B1%DB%8C/"
+      ]
     },
     {
       "key": "pack:apovital-immu-aktiv-family-200",
       "nameFa": "ایمیو اکتیو فمیلی آپوویتال",
-      "topicScreening": "other",
+      "topicScreening": "multi",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5059,15 +5579,21 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران دریافت ناکافی مواد مشخص پس از بررسی رژیم؛ اثر تضمینی بر رشد، ایمنی یا تمرکز ثابت نیست.",
+        "doseReference": "سن و مقدار هر ماده از برچسب همان بسته؛ بدون آن دوز اختصاصی تعیین نشود.",
+        "timing": "بر اساس ترکیب و برچسب؛ در صورت داشتن آهن یا کلسیم تداخلات بررسی شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%DB%8C%D9%85%D9%88-%D8%A7%DA%A9%D8%AA%DB%8C%D9%88-%D9%81%D9%85%DB%8C%D9%84%DB%8C-%D8%A2%D9%BE%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84/"
+      ]
     },
     {
       "key": "pack:eurho-vital-b12-folic-c-30",
@@ -5149,7 +5675,7 @@
     {
       "key": "pack:eurho-vital-argizink-plus-30",
       "nameFa": "آرگی‌زینک پلاس یوروویتال",
-      "topicScreening": "other",
+      "topicScreening": "amino",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5159,15 +5685,21 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "مکمل آمینواسید یا ترکیبی؛ افزایش تضمینی قد یا اشتها اثبات نشده است.",
+        "doseReference": "در نگرانی رشد ابتدا منحنی رشد ارزیابی شود؛ دوز برچسب نیازمند تطبیق است.",
+        "timing": "زمان طبق برچسب ترکیب؛ از توصیه عمومی خودداری شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/health-issues/conditions/glands-growth-disorders/Pages/When-a-Child-Is-Unusually-Short.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://hakimanteb.com/products/%D8%AA%D8%AD%D8%B1%DB%8C%DA%A9-%D8%AA%D8%B1%D8%B4%D8%AD-%D9%87%D9%88%D8%B1%D9%85%D9%88%D9%86-%D8%B1%D8%B4%D8%AF/"
+      ]
     },
     {
       "key": "pack:ams-pedia-well-multi-30",
@@ -5221,7 +5753,7 @@
     {
       "key": "pack:biocol-kids-ctr-orange-150",
       "nameFa": "بایوکل کیدز سی‌تی‌آر پرتقالی",
-      "topicScreening": "other",
+      "topicScreening": "multi",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5231,15 +5763,21 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران دریافت ناکافی مواد مشخص پس از بررسی رژیم؛ اثر تضمینی بر رشد، ایمنی یا تمرکز ثابت نیست.",
+        "doseReference": "سن و مقدار هر ماده از برچسب همان بسته؛ بدون آن دوز اختصاصی تعیین نشود.",
+        "timing": "بر اساس ترکیب و برچسب؛ در صورت داشتن آهن یا کلسیم تداخلات بررسی شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A8%D8%A7%DB%8C%D9%88%DA%A9%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2-%D8%B3%DB%8C-%D8%AA%DB%8C-%D8%A2%D8%B1-150-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ]
     },
     {
       "key": "pack:neo-peques-probiotic-eight-vials",
@@ -5292,7 +5830,7 @@
     {
       "key": "pack:bebewink-defense-strawberry-150",
       "nameFa": "دفنس توت‌فرنگی بب‌وینک",
-      "topicScreening": "other",
+      "topicScreening": "multi",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5302,20 +5840,26 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران دریافت ناکافی مواد مشخص پس از بررسی رژیم؛ اثر تضمینی بر رشد، ایمنی یا تمرکز ثابت نیست.",
+        "doseReference": "سن و مقدار هر ماده از برچسب همان بسته؛ بدون آن دوز اختصاصی تعیین نشود.",
+        "timing": "بر اساس ترکیب و برچسب؛ در صورت داشتن آهن یا کلسیم تداخلات بررسی شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://mosbatesabz.com/product/bebewink-defense-syrup/"
+      ]
     },
     {
       "key": "pack:arian-dr-kids-orange-300",
       "nameFa": "دکتر کیدز پرتقالی آریان سلامت سینا",
-      "topicScreening": "other",
+      "topicScreening": "zinc",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5325,20 +5869,26 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "درمان کمبود روی و کاربردهای مشخص طبق راهنما.",
+        "doseReference": "روی المنتال و سن از برچسب بررسی شود.",
+        "timing": "با غذا در صورت تهوع طبق برچسب؛ تداخل آنتی‌بیوتیک‌ها بررسی شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://mosbatesabz.com/product/dr-kids-zinc-liquid-supplement-300-ml/"
+      ]
     },
     {
       "key": "pack:vanda-hemosom-plus-150",
       "nameFa": "هموسام پلاس واندا",
-      "topicScreening": "other",
+      "topicScreening": "ironMulti",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5348,20 +5898,26 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین آهن و مواد همراه در صورت نیاز مشخص؛ مولتی‌ویتامین آهن‌دار جایگزین قطعی درمان فقر آهن نیست.",
+        "doseReference": "آهن المنتال و سایر ترکیبات در هر وعده بررسی شود؛ دوز اختصاصی فعال نشود.",
+        "timing": "طبق برچسب؛ مصرف هم‌زمان آهن با کلسیم یا شیر ممکن است جذب را کم کند.",
+        "toothStaining": "آهن مایع ممکن است لکه سطحی ایجاد کند؛ از تماس طولانی با دندان پرهیز شود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%87%D9%85%D9%88%D8%B2%D9%88%D9%85-%D9%BE%D9%84%D8%A7%D8%B3-%D9%88%D9%86%D8%AF%D8%A7-%D9%81%D8%A7%D8%B1%D9%85%D8%AF/"
+      ]
     },
     {
       "key": "pack:pediamond-lactoferrin-orange-30",
       "nameFa": "قطره لاکتوفرین پرتقالی پدیاموند",
-      "topicScreening": "other",
+      "topicScreening": "lactoferrin",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5372,20 +5928,24 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
+        "indication": "لاکتوفرین با آهن دارویی معادل نیست؛ شواهد هر اندیکاسیون جدا بررسی شود.",
+        "doseReference": "دوز آهن المنتال از لاکتوفرین محاسبه نشود.",
+        "timing": "طبق برچسب همان فرآورده؛ حساسیت به پروتئین شیر بررسی شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
         "sources": []
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://darunet.com/product/pedia-mond-lactoferrin-drop/"
+      ]
     },
     {
       "key": "pack:abian-liqo-mune-250",
       "nameFa": "لیکو میون پرتقالی ابیان",
-      "topicScreening": "other",
+      "topicScreening": "multi",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5396,15 +5956,21 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران دریافت ناکافی مواد مشخص پس از بررسی رژیم؛ اثر تضمینی بر رشد، ایمنی یا تمرکز ثابت نیست.",
+        "doseReference": "سن و مقدار هر ماده از برچسب همان بسته؛ بدون آن دوز اختصاصی تعیین نشود.",
+        "timing": "بر اساس ترکیب و برچسب؛ در صورت داشتن آهن یا کلسیم تداخلات بررسی شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://baladdaroo.com/product/lioqo-mune-syrup/"
+      ]
     },
     {
       "key": "pack:abian-liqo-multi-strawberry-250",
@@ -5433,7 +5999,7 @@
     {
       "key": "pack:abian-liqo-royal-jelly-250",
       "nameFa": "لیکو رویال ژلی ابیان",
-      "topicScreening": "other",
+      "topicScreening": "multi",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5444,15 +6010,21 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران دریافت ناکافی مواد مشخص پس از بررسی رژیم؛ اثر تضمینی بر رشد، ایمنی یا تمرکز ثابت نیست.",
+        "doseReference": "سن و مقدار هر ماده از برچسب همان بسته؛ بدون آن دوز اختصاصی تعیین نشود.",
+        "timing": "بر اساس ترکیب و برچسب؛ در صورت داشتن آهن یا کلسیم تداخلات بررسی شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://asamdaroo.com/product/abian-pharmed-liqo-royal-syrup-250-ml/"
+      ]
     },
     {
       "key": "pack:natures-plenty-teens-multi-30",
@@ -5481,7 +6053,7 @@
     {
       "key": "pack:smarty-max-attention-focus-150",
       "nameFa": "اتنشن و فوکوس اسمارتیمکس",
-      "topicScreening": "other",
+      "topicScreening": "focus",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5492,15 +6064,19 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
+        "indication": "ادعای درمان ADHD یا بهبود قطعی تمرکز از نام تجاری قابل استنتاج نیست.",
+        "doseReference": "دوز درمانی پیشنهاد نشود؛ ترکیبات و تداخل‌ها ارزیابی شوند.",
+        "timing": "طبق برچسب پس از بررسی متخصص، خصوصاً برای فرآورده گیاهی.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
         "sources": []
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://mosbatesabz.com/product/smarty-max-attention-and-focus-syrup/"
+      ]
     },
     {
       "key": "pack:alltone-and-infants-30",
@@ -5530,7 +6106,7 @@
     {
       "key": "pack:vana-bd-vitamin-e-30",
       "nameFa": "قطره ویتامین ای بی‌انددی",
-      "topicScreening": "other",
+      "topicScreening": "vitaminE",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5541,15 +6117,21 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "درمان کمبود ویتامین E در شرایط مشخص.",
+        "doseReference": "نوع و مقدار آلفا توکوفرول از برچسب بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ دوز بالا ممکن است خطر خونریزی را افزایش دهد.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://darunet.com/product/%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-e-%D8%A8%DB%8C%D8%A8%DB%8C-%D8%A7%D9%86%D8%AF-%D8%AF%D8%AF/"
+      ]
     },
     {
       "key": "pack:gummy-galaxy-multi-60",
@@ -5578,7 +6160,7 @@
     {
       "key": "pack:intrapharm-folico-15",
       "nameFa": "قطره فولیکو اینترافارم",
-      "topicScreening": "other",
+      "topicScreening": "folate",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5589,20 +6171,26 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "درمان کمبود فولات در شرایط مشخص؛ بررسی B12 در کم‌خونی.",
+        "doseReference": "مقدار اسیدفولیک در هر mL و سن تأیید شود.",
+        "timing": "با یا بدون غذا قابل مصرف است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://mosbatesabz.com/product/intrapharm-folico-oral-drops/"
+      ]
     },
     {
       "key": "pack:bsk-clever-kids-200-30",
       "nameFa": "کلور کیدز ۲۰۰ بی‌اس‌کی",
-      "topicScreening": "other",
+      "topicScreening": "omega",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5613,15 +6201,21 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین اسیدهای چرب در صورت نیاز؛ اثر قطعی بر هوش یا تمرکز ثابت نیست.",
+        "doseReference": "EPA و DHA و ترکیبات همراه در هر وعده بررسی شود؛ مقدار کل روغن معادل DHA نیست.",
+        "timing": "همراه غذا معمولاً قابل تحمل‌تر است؛ دستور برچسب ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://ebneyamin.ir/Store/klever-kids-dha-200mg-30ml/"
+      ]
     },
     {
       "key": "pack:dana-omega3-plus-acde-60",
@@ -5851,7 +6445,7 @@
     {
       "key": "pack:biofant-baby-15",
       "nameFa": "بیوفنت بیبی",
-      "topicScreening": "other",
+      "topicScreening": "identityHold",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5863,15 +6457,19 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
+        "indication": "هویت دقیق بسته یا شکل دارویی از منابع فعلی احراز نشده است.",
+        "doseReference": "دوز تعیین نشود.",
+        "timing": "زمان و نگهداری از برچسب دقیق استخراج شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
         "sources": []
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "identity_unresolved",
+      "additionalIdentityReferences": [
+        "https://www.benufarma.it/prodotti/beneffect-baby-fermenti-lattici-gocce-10-ml-p-935683437"
+      ]
     },
     {
       "key": "pack:bio-sleep-melatonin-180",
@@ -5903,7 +6501,7 @@
     {
       "key": "pack:bio-basics-children-30",
       "nameFa": "بایوبیسیکس چیلدرن",
-      "topicScreening": "other",
+      "topicScreening": "multi",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -5914,15 +6512,21 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران دریافت ناکافی مواد مشخص پس از بررسی رژیم؛ اثر تضمینی بر رشد، ایمنی یا تمرکز ثابت نیست.",
+        "doseReference": "سن و مقدار هر ماده از برچسب همان بسته؛ بدون آن دوز اختصاصی تعیین نشود.",
+        "timing": "بر اساس ترکیب و برچسب؛ در صورت داشتن آهن یا کلسیم تداخلات بررسی شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://www.naturesonly.ir/bio-basics-children-moh"
+      ]
     },
     {
       "key": "pack:vitarol-kharazmi-d3-30",
@@ -6032,7 +6636,7 @@
     {
       "key": "pack:nora-calci-plus",
       "nameFa": "نورا کلسی پلاس",
-      "topicScreening": "other",
+      "topicScreening": "calcium",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6044,15 +6648,21 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تکمیل دریافت ناکافی کلسیم در صورت نیاز؛ ترکیبات همراه را بررسی کنید.",
+        "doseReference": "کلسیم المنتال در هر وعده و کل دریافت غذایی بررسی شود؛ دوز خودکار تعیین نشود.",
+        "timing": "کربنات معمولاً همراه غذا؛ سیترات وابستگی کمتری به غذا دارد. برچسب ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://witalife.com/product/%D9%86%D9%88%D8%B1%D8%A7-%DA%A9%D9%84%D8%B3%DB%8C-%D9%BE%D9%84%D8%A7%D8%B3/"
+      ]
     },
     {
       "key": "pack:eurho-vital-gelee-royal-plus-200",
@@ -6084,7 +6694,7 @@
     {
       "key": "pack:suprabion-calcitra-200",
       "nameFa": "کلسیترا سوپرابیون",
-      "topicScreening": "other",
+      "topicScreening": "calcium",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6096,15 +6706,21 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تکمیل دریافت ناکافی کلسیم در صورت نیاز؛ ترکیبات همراه را بررسی کنید.",
+        "doseReference": "کلسیم المنتال در هر وعده و کل دریافت غذایی بررسی شود؛ دوز خودکار تعیین نشود.",
+        "timing": "کربنات معمولاً همراه غذا؛ سیترات وابستگی کمتری به غذا دارد. برچسب ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://darunet.com/product/suprabion-calcitra-syrup/"
+      ]
     },
     {
       "key": "pack:simosed-sleep-120",
@@ -6162,7 +6778,7 @@
     {
       "key": "pack:calciren-kharazmi-200",
       "nameFa": "کلسی‌رن خوارزمی",
-      "topicScreening": "other",
+      "topicScreening": "identityHold",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6173,15 +6789,19 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
+        "indication": "هویت دقیق بسته یا شکل دارویی از منابع فعلی احراز نشده است.",
+        "doseReference": "دوز تعیین نشود.",
+        "timing": "زمان و نگهداری از برچسب دقیق استخراج شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
         "sources": []
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "identity_unresolved",
+      "additionalIdentityReferences": [
+        "https://ebneyamin.ir/Store/kharazmi-calcicare-30-tablets/"
+      ]
     },
     {
       "key": "pack:vitokid-alhavi-multivitamin-30",
@@ -6292,7 +6912,7 @@
     {
       "key": "pack:darou-afshan-pedia-ad-plus-k",
       "nameFa": "قطره پدیا آ د پلاس کا",
-      "topicScreening": "other",
+      "topicScreening": "ad",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6304,20 +6924,26 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین ویتامین A و D طبق برنامه مراقبت در صورت نیاز.",
+        "doseReference": "واحد ویتامین‌ها در هر mL یا قطره و دریافت تجمعی بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ دستور همان بسته ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://mosbatesabz.com/product/shaygan-darou-afshan-pedia-a-d-plus-k-oral-drops/"
+      ]
     },
     {
       "key": "pack:osteo-healthimin-200",
       "nameFa": "استئو هلثی مین",
-      "topicScreening": "other",
+      "topicScreening": "identityHold",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6328,15 +6954,19 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
+        "indication": "هویت دقیق بسته یا شکل دارویی از منابع فعلی احراز نشده است.",
+        "doseReference": "دوز تعیین نشود.",
+        "timing": "زمان و نگهداری از برچسب دقیق استخراج شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
         "sources": []
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "identity_unresolved",
+      "additionalIdentityReferences": [
+        "https://salamdaro.ir/product/%D9%82%D8%B1%D8%B5-%D8%AC%D9%88%D8%B4%D8%A7%D9%86-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D9%87%D9%84%D8%AB%DB%8C-%D9%85%DB%8C%D9%86/"
+      ]
     },
     {
       "key": "pack:hakim-multikim-120",
@@ -6366,7 +6996,7 @@
     {
       "key": "pack:vivatune-osticap-liquid-200",
       "nameFa": "اوستی‌کپ مایع ویواتیون",
-      "topicScreening": "other",
+      "topicScreening": "calcium",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6378,15 +7008,21 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تکمیل دریافت ناکافی کلسیم در صورت نیاز؛ ترکیبات همراه را بررسی کنید.",
+        "doseReference": "کلسیم المنتال در هر وعده و کل دریافت غذایی بررسی شود؛ دوز خودکار تعیین نشود.",
+        "timing": "کربنات معمولاً همراه غذا؛ سیترات وابستگی کمتری به غذا دارد. برچسب ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://ebneyamin.ir/Store/viva-tune-osticap-liquid-200-ml/"
+      ]
     },
     {
       "key": "pack:alhavi-trid3-120-white-cap",
@@ -6418,7 +7054,7 @@
     {
       "key": "pack:arti-cold-kids-artiman-60",
       "nameFa": "شربت آرتی‌کلد کودکان سلامت گستر آرتیمان",
-      "topicScreening": "other",
+      "topicScreening": "identityHold",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6430,15 +7066,19 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
+        "indication": "هویت دقیق بسته یا شکل دارویی از منابع فعلی احراز نشده است.",
+        "doseReference": "دوز تعیین نشود.",
+        "timing": "زمان و نگهداری از برچسب دقیق استخراج شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
         "sources": []
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "identity_unresolved",
+      "additionalIdentityReferences": [
+        "https://www.davacenter.com/product/artiman-zingavish-syrup-120ml/"
+      ]
     },
     {
       "key": "pack:healthimin-zinc-gluconate-120",
@@ -6470,7 +7110,7 @@
     {
       "key": "pack:eurhovital-kids-fizz-cola-20",
       "nameFa": "قرص جوشان کیدز فیز یوروویتال",
-      "topicScreening": "other",
+      "topicScreening": "multi",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6481,15 +7121,21 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "جبران دریافت ناکافی مواد مشخص پس از بررسی رژیم؛ اثر تضمینی بر رشد، ایمنی یا تمرکز ثابت نیست.",
+        "doseReference": "سن و مقدار هر ماده از برچسب همان بسته؛ بدون آن دوز اختصاصی تعیین نشود.",
+        "timing": "بر اساس ترکیب و برچسب؛ در صورت داشتن آهن یا کلسیم تداخلات بررسی شود.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://asamdaroo.com/product/%D9%82%D8%B1%D8%B5-%D8%AC%D9%88%D8%B4%D8%A7%D9%86-%DA%A9%DB%8C%D8%AF%D8%B2-%D9%81%DB%8C%D8%B2-%DB%8C%D9%88%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-20-%D8%B9%D8%AF%D8%AF%DB%8C/"
+      ]
     },
     {
       "key": "pack:bioprosyn-liposomal-iron-30",
@@ -6549,7 +7195,7 @@
     {
       "key": "pack:bioformula-lipokid-15",
       "nameFa": "لیپوکید بایوفرمولا",
-      "topicScreening": "other",
+      "topicScreening": "iron",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6561,20 +7207,26 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "پیشگیری در گروه واجد شرایط یا درمان فقر آهن با ارزیابی.",
+        "doseReference": "دوز بر مبنای آهن المنتال و نوع فرآورده؛ دوز درمان با پیشگیری فرق دارد. دوز حجمی فعال نشود.",
+        "timing": "نمک‌های معمول با معده خالی بهتر جذب می‌شوند؛ در عدم تحمل طبق برچسب همراه غذا. از مصرف هم‌زمان با شیر و کلسیم پرهیز شود.",
+        "toothStaining": "آهن مایع ممکن است لکه سطحی ایجاد کند؛ از تماس طولانی با دندان پرهیز شود.",
+        "sources": [
+          "https://www.rch.org.au/clinicalguide/guideline_index/iron_deficiency/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-14-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85-%D8%A8%D8%A7/"
+      ]
     },
     {
       "key": "pack:ams-pediawell-d800-30",
       "nameFa": "پدیاول دی ۸۰۰ آ ام اس",
-      "topicScreening": "other",
+      "topicScreening": "vitaminD",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6586,20 +7238,26 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین ویتامین D و پیشگیری یا درمان کمبود طبق سن و ارزیابی.",
+        "doseReference": "IU در هر mL یا قطره و کل دریافت روزانه بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ برچسب همان بسته ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://asamdaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%AF%DB%8C%D8%A7%D9%88%D9%84-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AF-800-%D9%88%D8%A7%D8%AD%D8%AF-30-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85%DB%8C/"
+      ]
     },
     {
       "key": "pack:hihealth-camvit-fort-30",
       "nameFa": "کامویت فورت های‌هلث",
-      "topicScreening": "other",
+      "topicScreening": "vitaminD",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6611,15 +7269,21 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تأمین ویتامین D و پیشگیری یا درمان کمبود طبق سن و ارزیابی.",
+        "doseReference": "IU در هر mL یا قطره و کل دریافت روزانه بررسی شود.",
+        "timing": "همراه غذا قابل مصرف است؛ برچسب همان بسته ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://ebneyamin.ir/Store/hi-health-camvit-fort-drops-30-ml/"
+      ]
     },
     {
       "key": "pack:optimum-vitamin-d3-30",
@@ -6866,7 +7530,7 @@
     {
       "key": "pack:simorgh-attentalin-120",
       "nameFa": "اتنتالین سیمرغ دارو عطار",
-      "topicScreening": "other",
+      "topicScreening": "focus",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6878,20 +7542,24 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
+        "indication": "ادعای درمان ADHD یا بهبود قطعی تمرکز از نام تجاری قابل استنتاج نیست.",
+        "doseReference": "دوز درمانی پیشنهاد نشود؛ ترکیبات و تداخل‌ها ارزیابی شوند.",
+        "timing": "طبق برچسب پس از بررسی متخصص، خصوصاً برای فرآورده گیاهی.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
         "sources": []
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://asamdaroo.com/product/simorgh-darou-attar-attentalin-syrup-120-ml/"
+      ]
     },
     {
       "key": "pack:gmp-prodigest-30",
       "nameFa": "کپسول پرودایجست گسترش میلاد فارمد",
-      "topicScreening": "other",
+      "topicScreening": "probiotic",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6902,15 +7570,21 @@
         "storageFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "کاربرد وابسته به سویه و وضعیت بالینی؛ شواهد همه محصولات یکسان نیست.",
+        "doseReference": "سویه، CFU تا پایان عمر محصول و سن بررسی شود؛ دوز عمومی وجود ندارد.",
+        "timing": "شرایط نگهداری و مصرف طبق برچسب همان سویه و محصول.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://darunet.com/product/%DA%A9%D9%BE%D8%B3%D9%88%D9%84-%D9%BE%D8%B1%D9%88%D8%AF%D8%A7%DB%8C%D8%AC%D8%B3%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7%D8%B1%D9%85%D8%AF-30-%D8%B9%D8%AF%D8%AF/"
+      ]
     },
     {
       "key": "pack:gmp-proflor-pouya-10",
@@ -6968,7 +7642,7 @@
     {
       "key": "pack:simorgh-calmerz-orange-syrup-200",
       "nameFa": "شربت کالمرز پرتقالی",
-      "topicScreening": "other",
+      "topicScreening": "calcium",
       "screeningOnly": true,
       "ownerResolved": false,
       "compositionEvidence": null,
@@ -6980,15 +7654,21 @@
         "afterOpeningNoteFa"
       ],
       "education": {
-        "indication": "نیاز تغذیه‌ای و ترکیبات همین بسته بررسی شود؛ شواهد ماده به‌تنهایی ادعای محصول را اثبات نمی‌کند.",
-        "doseReference": "تعیین دوز اختصاصی نیازمند برچسب و سن است.",
-        "timing": "طبق ترکیبات و برچسب همان فرآورده.",
-        "toothStaining": "اگر آهن مایع دارد احتمال لکه وجود دارد؛ در غیر این صورت نامشخص.",
-        "sources": []
+        "indication": "تکمیل دریافت ناکافی کلسیم در صورت نیاز؛ ترکیبات همراه را بررسی کنید.",
+        "doseReference": "کلسیم المنتال در هر وعده و کل دریافت غذایی بررسی شود؛ دوز خودکار تعیین نشود.",
+        "timing": "کربنات معمولاً همراه غذا؛ سیترات وابستگی کمتری به غذا دارد. برچسب ملاک است.",
+        "toothStaining": "وجود آهن در ترکیب بررسی شود؛ تضمین عدم لکه بدون برچسب داده نشود.",
+        "sources": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+        ]
       },
       "productDoseMl": null,
       "clinicalApprovalGranted": false,
-      "publicCatalogEnabled": false
+      "publicCatalogEnabled": false,
+      "reviewDisposition": "category_evidence_only",
+      "additionalIdentityReferences": [
+        "https://darunex.com/product/calmers-syrup/"
+      ]
     }
   ]
 }
