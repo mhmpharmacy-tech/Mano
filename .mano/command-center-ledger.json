@@ -3099,6 +3099,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1138"
       ],
       "note": "Added FerroKids historical sample exclusion and unverified marketplace identity leads; exact label needed; documentation only; auto-merge requested subject to checks."
+    },
+    {
+      "id": "20261226-pr1134-p0-evidence-e1a4cff",
+      "type": "system-check",
+      "observed_main": "1fc32a86800a0fe065a49c6d32dad475916354d0",
+      "status": "pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1134",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/e1a4cff2545e0fdbd0c074a97cb63cf0e3c1902c",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1132"
+      ],
+      "note": "21 P0 reconstitution records triaged; matched Atabay Klavunat 400/57 mg per 5 mL 100 mL Turkish regulator label candidate documented, Iranian pack unverified. Candidate count 16/75; all 75 remain held. Prior PR head 5/5 workflows successful; new head awaits CI; parent PR not mergeable. No clinical or release changes."
     }
   ]
 }
