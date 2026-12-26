@@ -3123,6 +3123,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/fda7c8889266dd16f39a603d65ffa018193e3bc2"
       ],
       "note": "Verified existing main registry 75 holds, 0 contradictory flags, 69 exact storage. Recovered P0 candidate and added matched AllBone 200 mL + K2 product page/front image evidence, 17/75 candidate records. 12 P0 secondary registry identities reviewed, 11 manufacturer listed, 1 holder only, 9 inaccessible. PR 1148 one review-only file; no activation, exact Iran leaflet approval or deployment; CI pending."
+    },
+    {
+      "id": "20261226-pr1148-importer-ketof-evidence-followup",
+      "type": "system-check",
+      "observed_main": "f23e96753d8eec9dff8ad9246b2eaae8aba9bf9d",
+      "status": "pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1148",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/0f423c0905957b1d79a69d0c0234b86c2647e163"
+      ],
+      "note": "Readback verified 75 preserved historical rows, 75 release holds, 18 evidence candidates, 0 exact Iranian leaflets. Two official Tachra local-importer temperature statements, Ketof market/version hold, EurhoVital identity evidence, six identity-only locators and independent cefixime comparator. Review JSON only; PR current 0f423c0 CI pending (3 in progress); no merge, clinical approval, outreach or deployment."
     }
   ]
 }
