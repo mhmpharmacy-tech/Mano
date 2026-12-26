@@ -189,7 +189,7 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       manufacturerFa: asNonEmptyString(obj.manufacturerFa),
       authorizationHolderFa: asNonEmptyString(obj.authorizationHolderFa),
       brandOriginNoteFa: asNonEmptyString(obj.brandOriginNoteFa),
-      compositionItems: strengthHeld && !exactIranSanostolIron ? [PROFILE_STRENGTH_PENDING_FA] : ownerConfirmedFort ? ["ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)"] : asStringArray(obj.compositionItems).map(row =>
+      compositionItems: key === 'base:eurhovital-osteo-juice' ? ['ویتامین D — ۱۵ میکروگرم در هر ۷٫۵ میلی‌لیتر، طبق تأیید داروساز برای بسته ایران؛ غلظت، نه دوز مصرف.'] : strengthHeld && !exactIranSanostolIron ? [PROFILE_STRENGTH_PENDING_FA] : ownerConfirmedFort ? ["ویتامین D3؛ ۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)"] : asStringArray(obj.compositionItems).map(row =>
         calciKid && row.startsWith('ویتامین D') ? calciKidNote : babyJuice && row.includes('گروه B') ? babyJuiceNote : row),
       nutrientFacts: ownerConfirmedFort ? [{ ingredientFa: 'ویتامین D3', amountText: '12000 IU', servingUnit: '1 mL', amountDisplayFa: '۱۲٬۰۰۰ واحد بین‌المللی', servingUnitDisplayFa: 'هر ۱ میلی‌لیتر', status: 'needs_label_check' }] : exactIranSanostolIron ? [{ingredientFa: 'آهن', amountText: '10 mg', servingUnit: '5 mL', amountDisplayFa: '۱۰ میلی‌گرم (mg)', servingUnitDisplayFa: 'هر ۵ میلی‌لیتر (5 mL)', status: 'verified_reference'}] : parseNutrientFacts(obj.nutrientFacts).map(row => strengthHeld || (calciKid && row.ingredientFa.startsWith('ویتامین D')) || (babyJuice && row.ingredientFa.includes('گروه B')) ? {
         ...row, ingredientFa: calciKid ? (reviewed?.vitaminD3TypeOnly ? 'ویتامین D3' : 'ویتامین D (نوع نامشخص)') : babyJuice ? 'فهرست کامل ویتامین‌ها' : row.ingredientFa,
@@ -205,8 +205,8 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       interactionsFa: asNonEmptyString(obj.interactionsFa) ?? 'نامشخص',
       warningsFa: reviewed?.warningsFa ?? (exactIranSanostolIron ? 'از وزن نمک آهن برای محاسبهٔ دوز استفاده نکنید. پیش از مصرف هم‌زمان با مکمل‌های دیگر، مجموع آهن و ویتامین‌های A و D را با داروساز بررسی کنید. در صورت شک به مصرف اتفاقی بیش از مقدار تجویزشده، فوراً ارزیابی سم‌شناسی لازم است.' : ownerConfirmedFort ? `${kid3FortConflictFa} این اعداد غلظت‌اند، نه دوز مصرف. دریافت هم‌زمان ویتامین D از سایر مکمل‌ها باید بررسی شود.` : (asNonEmptyString(obj.warningsFa) ?? 'نامشخص')),
       redFlagsFa: asNonEmptyString(obj.redFlagsFa),
-      storageFa: reviewed?.storageFa ?? (storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." : (asNonEmptyString(obj.storageFa) ?? 'نامشخص')),
-      afterOpeningNoteFa: reviewed?.afterOpeningNoteFa ?? (storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? 'مهلت اختصاصی پس از بازکردن تأیید نشده است.' : asNonEmptyString(obj.afterOpeningNoteFa)),
+      storageFa: key === 'base:eurhovital-osteo-juice' ? 'پس از بازکردن در یخچال نگهداری شود؛ طبق تأیید داروساز برای بسته ایران تا یک ماه.' : reviewed?.storageFa ?? (storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." : (asNonEmptyString(obj.storageFa) ?? 'نامشخص')),
+      afterOpeningNoteFa: key === 'base:eurhovital-osteo-juice' ? 'طبق تأیید داروساز برای بسته ایران، یک ماه پس از بازکردن در یخچال.' : reviewed?.afterOpeningNoteFa ?? (storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? 'مهلت اختصاصی پس از بازکردن تأیید نشده است.' : asNonEmptyString(obj.afterOpeningNoteFa)),
       storageExact: !storageHeld && obj.storageExact === true,
       recallNoticeFa: asNonEmptyString(obj.recallNoticeFa),
       g6pdRiskFa: asNonEmptyString(obj.g6pdRiskFa),
