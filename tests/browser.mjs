@@ -1979,6 +1979,9 @@ try {
   const calculatorUrl = page.url();
   const preview = calculator.getByTestId("dose-syringe-preview");
   assert.ok(await preview.isVisible());
+  const emptySyringe = preview.getByTestId("empty-oral-syringe");
+  assert.ok(await emptySyringe.locator("svg").isVisible());
+  assert.equal(await emptySyringe.locator("text").count(), 0);
   assert.ok(await preview.evaluate(el => el.previousElementSibling?.tagName === "HEADER"), "Syringe preview is the first section");
   assert.equal(await calculator.getByTestId("dose-save-timeline-btn").count(), 0);
   assert.equal(await calculator.getByTestId("fever-dose-timeline-card").count(), 0);
@@ -2001,9 +2004,11 @@ try {
   const shownVolume = await numericVolume.innerText();
   const markerLabel = doseSchematic.locator("svg[aria-label]");
   const shownMarker = await markerLabel.getAttribute("aria-label");
+  assert.equal(await emptySyringe.count(), 0);
   await weight.fill("12");
   await result.waitFor({ state: "hidden" });
   assert.equal(await checkbox.isChecked(), false, "Weight changes invalidate confirmation");
+  assert.ok(await emptySyringe.isVisible());
   assert.equal(await calculator.getByTestId("educational-syringe-scale").count(), 0);
   await checkbox.check();
   assert.notEqual(await numericVolume.innerText(), shownVolume, "Changing weight updates the confirmed numeric volume");
