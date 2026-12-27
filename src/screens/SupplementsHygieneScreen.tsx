@@ -40,7 +40,6 @@ import { AccessibleDialog } from '../components/AccessibleDialog.tsx';
 import { IranianProductVariantsSection } from '../components/IranianProductVariantsSection.tsx';
 import { CatalogIntakeReview } from '../components/CatalogIntakeReview.tsx';
 import { UnifiedComparisonHub } from '../components/UnifiedComparisonHub.tsx';
-import { VerifiedInfantFormulaGuideCard } from '../components/VerifiedInfantFormulaGuideCard.tsx';
 import {
   buildIranianCatalogSearchText,
   findCompareCategoryByVariantId,
@@ -311,11 +310,11 @@ export const SupplementsHygieneScreen: React.FC<{
         <section className="mano-sheet-section mano-sheet-band-sage space-y-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center rounded-full bg-[var(--mano-primary-soft)] px-2.5 py-1 text-xs font-extrabold text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
-              انتخاب بخش، سن کودک و جست‌وجو
+              {activeTab === 'supplements' || activeTab === 'hygiene' ? 'انتخاب بخش، سن کودک و جست‌وجو' : 'انتخاب بخش کاتالوگ'}
             </span>
-            <span className="text-xs font-bold text-[var(--mano-muted)]">
+            {(activeTab === 'supplements' || activeTab === 'hygiene') && <span className="text-xs font-bold text-[var(--mano-muted)]">
               {toPersianDigits(filteredGuides.length)} راهنمای منطبق
-            </span>
+            </span>}
           </div>
 
           <div className="grid grid-cols-2 gap-2 lg:grid-cols-4" role="tablist" aria-label="بخش‌های مکمل، سرلاک، شیرخشک و بهداشت">
@@ -510,30 +509,11 @@ export const SupplementsHygieneScreen: React.FC<{
             </div>
           ) : null}
 
-          <div
-            data-testid="supplements-academy-quick-links"
-            className="flex flex-wrap items-center gap-1.5 border-t border-[var(--mano-hairline)] pt-2.5"
-          >
-            <span className="ml-1 text-xs font-extrabold text-[var(--mano-primary)]">آموزش تعاملی مصرف:</span>
-            {([
-              { id: 'inhaler_spacer', label: 'اسپری تنفسی و دمیار' },
-              { id: 'nasal_spray', label: 'اسپری بینی' },
-              { id: 'antibiotic_suspension', label: 'تهیه سوسپانسیون' },
-              { id: 'eye_drops', label: 'قطره چشمی' },
-              { id: 'ear_drops', label: 'قطره گوشی' },
-              { id: 'multivitamin_drops', label: 'مولتی‌ویتامین (جدا از زینک)' },
-            ] as const).map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                data-testid={`quick-academy-link-${item.id}`}
-                onClick={() => navigate({ name: 'devices', initialGuideId: item.id })}
-                className="inline-flex min-h-[44px] items-center rounded-[12px] border border-[var(--mano-primary-border)] bg-white px-3 text-xs font-bold text-[var(--mano-primary)] transition hover:bg-[var(--mano-primary-soft)] dark:bg-[var(--mano-surface-soft)]"
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+          {activeTab === 'supplements' && <div data-testid="supplements-academy-quick-links" className="border-t border-[var(--mano-hairline)] pt-2.5">
+            <button type="button" data-testid="quick-academy-link-multivitamin_drops"
+              onClick={() => navigate({ name: 'devices', initialGuideId: 'multivitamin_drops' })}
+              className="mano-btn-outline min-h-[44px]">آموزش استفاده از قطره‌چکان مکمل</button>
+          </div>}
         </section>
 
         {/* Quick Showcase of Most Popular Child Supplements + Instant Brand Comparison */}
@@ -680,21 +660,6 @@ export const SupplementsHygieneScreen: React.FC<{
             preferredCategoryId={compareCategoryId}
             preferredLeftVariantId={compareLeftVariantId}
             defaultHygiene={activeTab === 'hygiene'}
-          />
-        </DisclosureSection>
-        )}
-
-        {(activeTab === 'formula' || activeTab === 'food_supplements') && (
-        <DisclosureSection
-          titleFa="راهنمای رده‌های شیرخشک و غلات کمکی"
-          subtitleFa="تفکیک پایه‌های ۱ تا ۳، شیرخشک‌های تخصصی و سرلاک‌ها با تصاویر تأییدشده"
-          icon={<Baby className="h-4 w-4" />}
-          tone="sage"
-        >
-          <VerifiedInfantFormulaGuideCard
-            embedded
-            childAgeMonths={effectiveChildAgeMonths}
-            childAliasFa={childDisplayName}
           />
         </DisclosureSection>
         )}

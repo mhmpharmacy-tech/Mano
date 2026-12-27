@@ -24,7 +24,22 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
       assert.ok(photos.every(value => value === category), `Cross-category package leaked into ${category}`);
     };
 
+    await openRoute('symptoms', 'symptom-navigator-screen');
+    const activeSymptom = page.getByTestId('symptom-current-flow');
+    const beforeFilter = await activeSymptom.textContent();
+    await page.getByTestId('symptom-category-breathing').click();
+    assert.equal(await activeSymptom.textContent(), beforeFilter, 'Filtering symptoms cannot select a new clinical questionnaire');
+    await page.getByTestId('symptom-flow-btn-cough').click();
+    assert.notEqual(await activeSymptom.textContent(), beforeFilter);
+    await page.getByTestId('symptom-jump-to-questions').click();
+    assert.equal(await page.getByTestId('symptom-questions-heading').evaluate(el => el === document.activeElement), true);
+    assert.ok(await page.getByTestId('symptom-emergency-guide-btn').isVisible());
+
     await openRoute('medicines', 'medicines-screen');
+    const medicineSearch = page.getByRole('searchbox', { name: 'جست‌وجوی نام دارو' });
+    await medicineSearch.waitFor();
+    assert.equal(await medicineSearch.evaluate(input => Boolean(input.compareDocumentPosition(document.querySelector('[data-testid="scoped-photos-open"]')) & Node.DOCUMENT_POSITION_FOLLOWING)), true);
+    assert.ok(await page.getByTestId('parent-medication-guard-banner').isVisible());
     const medicine = await openPhotos();
     await assertShelf(medicine, 'medicine');
     assert.equal(await page.getByTestId('verified-otc-packaging-gallery').count(), 0, 'Do not repeat legacy mixed packaging');
@@ -33,7 +48,11 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
 
     await openRoute('supplements-hygiene', 'supplements-hygiene-screen');
     await assertShelf(await openPhotos(), 'supplement');
+    assert.ok(await page.getByTestId('quick-academy-link-multivitamin_drops').isVisible());
     await page.getByTestId('tab-formula').click();
+    assert.equal(await page.getByTestId('supplements-academy-quick-links').count(), 0);
+    assert.equal(await page.getByTestId('verified-infant-formula-guide-card').count(), 1);
+    assert.equal(await page.getByTestId('verified-baby-cereals-gallery').count(), 0);
     const formula = await openPhotos();
     await assertShelf(formula, 'formula');
     await formula.getByRole('button', { name: 'شیر خشک تخصصی', exact: true }).click();
@@ -47,11 +66,18 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     await openRoute('nutrition', 'nutrition-screen');
     assert.equal(await page.getByTestId('scoped-photos-open').count(), 0, 'The meal planner must not display formula packs');
     await page.getByTestId('nutrition-tab-food-cereal').click();
+    assert.equal(await page.getByTestId('nutrition-family-guide').count(), 0);
+    assert.equal(await page.getByTestId('verified-baby-cereals-gallery').count(), 1);
     await assertShelf(await openPhotos(), 'food');
 
     await openRoute('skin', 'skin-screen');
     await assertShelf(await openPhotos(), 'skin_care');
+    await page.getByTestId('skin-hygiene-catalog-btn').click();
+    await page.waitForURL(url => url.hash === '#/supplements-hygiene?tab=hygiene');
+    assert.equal(await page.getByTestId('tab-hygiene').getAttribute('aria-selected'), 'true');
+
     await openRoute('devices', 'devices-screen');
+    assert.equal(await page.getByTestId('devices-academy-open').getAttribute('aria-expanded'), 'false');
     const devicePhotos = await openPhotos();
     await assertShelf(devicePhotos, 'care_device', false);
     await devicePhotos.getByTestId('atlas-care-device-guides').waitFor();
@@ -61,6 +87,10 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     await thermometer.click();
     assert.equal(await syringe.getAttribute('aria-expanded'), 'false');
     assert.equal(await thermometer.getAttribute('aria-expanded'), 'true');
+
+    await openRoute('devices?guide=multivitamin_drops', 'devices-screen');
+    await page.getByTestId('academy-panel-multivitamin_drops').waitFor();
+    assert.equal(await page.getByTestId('devices-academy-open').count(), 0);
 
     await openRoute('product-atlas', 'product-atlas-screen');
     const atlas = page.getByTestId('published-product-photos');

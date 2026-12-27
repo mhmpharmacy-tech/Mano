@@ -246,7 +246,8 @@ export const SkinScreen: React.FC = () => {
 
         <button
           type="button"
-          onClick={() => navigate({ name: 'supplements-hygiene' })}
+          data-testid="skin-hygiene-catalog-btn"
+          onClick={() => navigate({ name: 'supplements-hygiene', initialTab: 'hygiene' })}
           className="mano-subrow rounded-none p-4 text-right sm:p-5"
         >
           <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)]">
@@ -254,7 +255,7 @@ export const SkinScreen: React.FC = () => {
             <span>کاتالوگ محصولات ایران</span>
           </div>
           <h3 className="font-display-fa mt-1.5 text-sm font-extrabold text-[var(--mano-ink)]">
-            مقایسه کرم‌ها و شوینده‌های کودک ایران
+            کاتالوگ پوست و بهداشت کودک
           </h3>
           <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">
             بررسی ترکیبات زینک، پانتنول، سرامید و ضدآفتاب مینرال برندهای ایرانی
