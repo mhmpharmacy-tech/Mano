@@ -559,15 +559,15 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           describedBy="mano-tools-description"
           onClose={() => setHubOpen(false)}
           closeOnBackdrop
-          backdropClassName="fixed inset-0 z-50 flex justify-end bg-[var(--mano-overlay)]/65 backdrop-blur-md"
-          panelClassName="mano-reference-tools mano-drawer-enter flex h-full w-full max-w-md flex-col border-r border-[var(--mano-glass-edge)] bg-[var(--mano-glass-strong)] shadow-[var(--mano-shadow-focal)] backdrop-blur-2xl outline-none"
+          backdropClassName="fixed inset-0 z-50 flex justify-end bg-[var(--mano-overlay)]/65 backdrop-blur-md lg:items-center lg:justify-center lg:p-6"
+          panelClassName="mano-reference-tools mano-drawer-enter flex h-full w-full max-w-md flex-col border-r border-[var(--mano-glass-edge)] bg-[var(--mano-glass-strong)] shadow-[var(--mano-shadow-focal)] backdrop-blur-2xl outline-none lg:h-[min(90vh,60rem)] lg:max-w-[88rem] lg:rounded-3xl lg:border"
         >
             <div className="flex items-center justify-between border-b border-[var(--mano-border)] px-5 py-4">
               <div>
                 <h2 className="font-display-fa text-base font-bold text-[var(--mano-ink)]">
-                  ابزارها و پرونده
+                  جعبه ابزار و پرونده کودک مانو کید
                 </h2>
-                <p id="mano-tools-description" className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">ابزارهای آموزشی و ثبت‌های همین دستگاه</p>
+                <p id="mano-tools-description" className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">دسترسی به ابزارهای آموزشی و ثبت‌های کودک در همین دستگاه</p>
               </div>
               <button
                 type="button"
