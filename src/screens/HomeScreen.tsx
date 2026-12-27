@@ -563,6 +563,11 @@ export const HomeScreen: React.FC = () => {
                   </div>
                 </div>
 
+                <button type="button" data-testid="home-open-toolbox" aria-haspopup="dialog"
+                  onClick={() => setActiveSheet('core')}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]">
+                  باز کردن ابزارهای کلیدی
+                </button>
                 <button
                   type="button"
                   onClick={() => setSearchOpen(true)}
