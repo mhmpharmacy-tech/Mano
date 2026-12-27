@@ -47,6 +47,9 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
   if (visibleGraduations && majorTicks[majorTicks.length - 1] !== maxScale) majorTicks.push(maxScale);
 
   const travel = targetX - (barrelX + barrelW);
+  const gripTravel = -48 * fillRatio;
+  const stemScale = (targetX - (58 + gripTravel)) / (barrelX + barrelW - 58);
+  const stemStyle = { transform: `translateX(${gripTravel}px) scaleX(${stemScale})`, transformOrigin: "58px 0" };
   const pistonStyle = { transform: `translateX(${travel}px)` };
   const animate = previewEmpty && canShowScale;
   return (
@@ -86,25 +89,29 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
             </linearGradient>)}
           </defs>
           <g transform="translate(440 0) scale(-1 1)">
-          <g data-testid="oral-syringe-piston" className={animate ? "mano-syringe-piston-moving" : undefined} style={pistonStyle} fill={`url(#${uid}glass)`} stroke="#aec3cc">
-            <rect x="268" y="43" width="105" height="30" rx="4"/>
-            <ellipse cx="268" cy="58" rx="7" ry="34"/>
+          <g fill={`url(#${uid}glass)`} stroke="#aec3cc">
+            <g className={animate ? "mano-syringe-piston-moving" : undefined} style={stemStyle}>
+              <rect x="58" y="39" width="315" height="38" rx="4"/>
+              <rect x="58" y="55" width="315" height="6" rx="3"/>
+            </g>
+            <ellipse cx="58" cy="58" rx="7" ry="34" className={animate ? "mano-syringe-piston-moving" : undefined}
+              style={{ transform: `translateX(${gripTravel}px)` }}/>
           </g>
           <g fill={`url(#${uid}glass)`} stroke="#aec3cc">
             <rect x="78" y={barrelY} width="302" height={barrelH} rx="9" fillOpacity=".78"/>
             <rect x="72" y="8" width="11" height="100" rx="5"/>
           </g>
-          <g fill={`url(#${uid}glass)`}>
-            <path d="M378 37 L391 48 H399 V68 H391 L378 79 Z"/>
+          <g fill={`url(#${uid}glass)`} stroke="#93abbc">
+            <path d="M378 31 L391 48 H399 V68 H391 L378 85 Z"/>
             <rect x="396" y="45" width="6" height="26" rx="2"/>
             <rect x="401" y="50" width="30" height="16" rx="4"/>
           </g>
           {canShowScale && <rect data-testid="oral-syringe-liquid" className={animate ? "mano-syringe-liquid-moving" : undefined}
             style={{ transform: `scaleX(${fillRatio})`, transformOrigin: `${barrelX + barrelW}px 0` }}
             fill={`url(#${uid}liquid)`} x={barrelX} y="33" width={barrelW} height="50"/>}
-          <rect className={animate ? "mano-syringe-piston-moving" : undefined} style={pistonStyle}
+          <rect data-testid="oral-syringe-piston" className={animate ? "mano-syringe-piston-moving" : undefined} style={pistonStyle}
             x={barrelX+barrelW-13} y="33" width="13" height="50" opacity=".72" rx="2" fill={`url(#${uid}seal)`}/>
-          <path d="M86 37H373" stroke="white" opacity=".65" strokeWidth="4"/>
+          <path d="M86 39H373" stroke="white" opacity=".65" strokeWidth="6"/>
           {visibleGraduations && Array.from({length:maxScale <= 5 ? maxScale*10+1 : maxScale*5+1},(_,i)=>{
             const x=barrelX+barrelW*(1-i/(maxScale <= 5 ? maxScale*10 : maxScale*5));
             return <path key={i} d={`M${x} 80v-${i%5===0?16:9}`} stroke="#263e49" strokeWidth=".8"/>;
@@ -116,7 +123,7 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
               <text data-testid="oral-syringe-graduation" transform={`translate(${2*x} 0) scale(-1 1)`} x={x} y="51" textAnchor="middle" stroke="#fff" strokeWidth="2" paintOrder="stroke" fontSize="13" fontWeight="700" fill="#162f38">{toPersianDigits(tick)}</text>
             </g>;
           })}
-          {canShowScale && <path d={`M${targetX} 26V106`} stroke="#007d76" strokeWidth="1.6"/>}
+          {canShowScale && <path d={`M${targetX} 26V106`} stroke="#009b89" strokeWidth="2"/>}
           </g>
           {canShowScale && <>
           <rect x={440-targetX-38} y="103" width="76" height="30" rx="6" fill="white" stroke="#60bcb4"/>

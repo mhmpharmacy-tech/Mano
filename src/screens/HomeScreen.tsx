@@ -3,7 +3,7 @@ import { MessageCircle, MessagesSquare } from 'lucide-react';
 import { privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useState } from 'react';
 import {
-  ArrowLeft,
+  ArrowLeft, BookOpen, ScanLine, Syringe, ChartLine, Pill,
   ChevronLeft,
   Search,
   Shield,
@@ -343,6 +343,15 @@ export const HomeScreen: React.FC = () => {
           </button>
         ))}
       </section>
+
+      <nav className="orbit-wide orbit-links" aria-label="دسترسی سریع به مراقبت">
+        <button type="button" aria-haspopup="dialog" onClick={()=>setEmergencyOpen(true)}><ShieldAlert aria-hidden="true"/>راهنمای اورژانس و علائم هشدار</button>
+        <button type="button" onClick={()=>navigate({name:'syrup-scanner'})}><ScanLine aria-hidden="true"/>اسکنر شربت و دارو</button>
+        <button type="button" onClick={()=>navigate({name:'vaccines'})}><Syringe aria-hidden="true"/>جدول واکسیناسیون</button>
+        <button type="button" onClick={()=>navigate({name:'medicines'})}><Pill aria-hidden="true"/>راهنمای داروها</button>
+        <button type="button" onClick={()=>navigate({name:'growth'})}><ChartLine aria-hidden="true"/>نمودار پایش رشد</button>
+        <button type="button" onClick={()=>navigate({name:'product-atlas'})}><BookOpen aria-hidden="true"/>اطلس محصولات کودک</button>
+      </nav>
 
       <section aria-label="علائم هشدار و نیاز به مراجعهٔ فوری به پزشک" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-xs leading-6 text-[var(--mano-danger-ink)]">
         <p data-testid="home-follow-up-safety" className="min-w-0 flex-1 basis-56">

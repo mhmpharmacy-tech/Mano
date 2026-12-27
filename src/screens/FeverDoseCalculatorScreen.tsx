@@ -136,7 +136,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
       >
         <h2 id="dose-syringe-heading" className="flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
           <Syringe aria-hidden="true" className="size-4 shrink-0" />
-          سرنگ مدرج و حجم دارو
+          سرنگ مدرج و حجم دارو · {formulation.shortLabelFa}
         </h2>
         <div data-testid={canRevealDose && !copyBlocked ? "dose-visual-result" : undefined} className="grid min-w-0 gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           {!copyBlocked && <VisualSyringeCanvas formulation={formulation} result={result} showExactValues={canRevealDose} previewEmpty embedded />}
@@ -184,7 +184,9 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
           ۱. نوع و غلظت دقیق دارو روی بطری را انتخاب کنید
         </h2>
         <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 lg:grid-cols-3">
-          {LIQUID_FORMULATION_LIST.map((item) => {
+          {[...LIQUID_FORMULATION_LIST].sort((a,b) =>
+            Number(b.id === 'acetaminophen_syrup_120_5') - Number(a.id === 'acetaminophen_syrup_120_5')
+          ).map((item) => {
             const active = item.id === formulation.id;
             return (
               <button
