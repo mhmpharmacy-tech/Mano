@@ -787,6 +787,8 @@ async function verifyAtlasComparePicker(browser, errors) {
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(`${origin}/?autostart=1#/product-atlas`, { waitUntil: "networkidle" });
     const panel = page.getByTestId("atlas-comparison");
+    await page.getByTestId("product-atlas-screen").waitFor();
+    await page.screenshot({ path: "web-artifacts/reference-atlas-360.png" });
     await panel.locator("summary").first().click();
     const search = panel.getByRole("searchbox", { name: "جست‌وجوی محصول برای مقایسه", exact: true });
     const picker = panel.getByRole("group", { name: "انتخاب تصویری محصولات", exact: true });
@@ -1064,6 +1066,40 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
       (atlas.compareDocumentPosition(toolbox) & Node.DOCUMENT_POSITION_FOLLOWING));
   });
   assert.equal(homeOrder, true, "Role access, primary care, atlas and extended tools follow the intended reading order");
+  await page.getByTestId("home-open-toolbox").click();
+  await page.getByRole("dialog", { name: "کشوی ابزارهای کلیدی مراقبت" }).waitFor();
+  await page.keyboard.press("Escape");
+  assert.equal(await page.getByRole("dialog", { name: "کشوی ابزارهای کلیدی مراقبت" }).count(), 0);
+  await page.getByTestId("home-apothecary-toolbox").screenshot({ path: "web-artifacts/reference-toolbox-412.png" });
+  await page.getByTestId("fever-dose-timeline-card").screenshot({ path: "web-artifacts/reference-timeline-412.png" });
+  await openRoute(page, "my-child", "my-child-screen");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await assertNoPageOverflow(page, "Reference child profile 412px");
+  await page.screenshot({ path: "web-artifacts/reference-child-profile-412.png" });
+  await openRoute(page, "home", "home-screen");
+  assert.equal(await page.getByTestId("reference-care-tiles").getByRole("button").count(), 4);
+  await page.getByTestId("reference-care-symptoms").click();
+  await page.getByTestId("symptom-category-breathing").click();
+  assert.equal(await page.getByTestId("symptom-category-breathing").getAttribute("aria-pressed"), "true");
+  assert.ok(await page.getByTestId("symptom-flow-btn-cough").isVisible());
+  assert.equal(await page.getByTestId("symptom-flow-btn-fever").count(), 0);
+  assert.ok(await page.getByTestId("symptom-emergency-guide-btn").isVisible());
+  await page.getByTestId("symptom-category-all").click();
+  assert.ok(await page.getByTestId("symptom-flow-btn-fever").isVisible());
+  await openRoute(page, "home", "home-screen");
+  for (const id of ["care", "tracking", "learn", "profile"]) {
+    const rail = page.getByTestId(`home-hero-category-${id}`);
+    await rail.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.locator("#home-hero-category-dialog");
+    await dialog.waitFor({ state: "visible" });
+    assert.equal(await dialog.getAttribute("aria-modal"), "true");
+    assert.equal((await dialog.getAttribute("aria-label"))?.trim(), (await rail.textContent())?.trim());
+    assert.ok(await dialog.getByTestId(/^home-tool-/).count(), "Each category offers an actual destination");
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "detached" });
+    assert.equal(await rail.evaluate(el => document.activeElement === el), true);
+  }
   assert.equal(await page.getByTestId("hero-emergency-status").count(), 0);
   assert.equal(await page.getByTestId("hero-quick-call-115-btn").count(), 0);
   assert.ok(await page.getByTestId("hero-quick-emergency-btn").isVisible());
@@ -1241,6 +1277,7 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     }
     await search.fill("NAN HA2");
     await catalog.locator('[data-atlas-product-link="family:nan-ha-2"]').waitFor();
+    assert.equal(await catalog.getByTestId("atlas-result-open").getAttribute("href"), "#/product-atlas/" + encodeURIComponent("family:nan-ha-2"));
     assert.equal(await catalog.locator("ul > li").count(), 1);
     for (const [query, guideId] of [["تب‌سنج", "thermometry"], ["ترمومتر", "thermometry"], ["سرنگ", "oral_syringe_liquid"]]) {
       await search.fill(query);
@@ -1282,14 +1319,13 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     const status = section.getByTestId("atlas-search-status");
-    const category = section.getByLabel("دسته‌بندی", { exact: true });
     const subcategory = section.getByTestId("atlas-subcategory-filters").getByRole("combobox");
     const shelves = section.getByTestId("atlas-quick-categories");
-    await shelves.locator("summary").filter({ hasText: "دارو و مکمل" }).click();
+    await shelves.getByRole("button", { name: "دارو و مکمل", exact: true }).click();
     const medicine = shelves.getByRole("button", { name: /^داروها/ });
     await medicine.click();
     assert.equal(await medicine.getAttribute("aria-pressed"), "true");
-    assert.equal(await category.inputValue(), "medicine");
+    assert.equal(await medicine.getAttribute("aria-pressed"), "true");
     await subcategory.selectOption("antiviral");
     const pulmicort = "پالمیکورت ۰٫۲۵ mg/mL";
     await search.fill(pulmicort);
@@ -1303,7 +1339,7 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     await catalog.locator('[data-atlas-product-link="family:pulmicort-cobel-neb-025"]').waitFor();
     assert.equal(await catalog.locator("ul > li").count(), 1);
     assert.equal(await search.inputValue(), pulmicort, "Widening the subcategory must keep the original query");
-    assert.equal(await category.inputValue(), "medicine");
+    assert.equal(await medicine.getAttribute("aria-pressed"), "true");
     assert.equal(await subcategory.inputValue(), "");
     assert.equal(await search.evaluate(element => element === document.activeElement), true);
     assert.doesNotMatch(await status.textContent(), /ضد ویروس/);
@@ -1317,13 +1353,13 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     await detail.getByRole("button", { name: "بازگشت به اطلس", exact: true }).click();
     await result.waitFor();
     assert.equal(await search.inputValue(), pulmicort);
-    assert.equal(await category.inputValue(), "medicine");
+    assert.equal(await medicine.getAttribute("aria-pressed"), "true");
     assert.equal(await subcategory.inputValue(), "respiratory");
     assert.equal(await result.evaluate(element => element === document.activeElement), true, "Returning should focus the opened product");
 
     const clearFilters = section.getByRole("button", { name: "پاک‌کردن فیلتر", exact: true });
     await clearFilters.click();
-    assert.equal(await category.inputValue(), "");
+    assert.equal(await shelves.getByRole("button", { name: "همه محصولات", exact: true }).getAttribute("aria-pressed"), "true");
     assert.equal(await subcategory.count(), 0);
     assert.ok(await clearFilters.isDisabled());
     assert.equal(await search.inputValue(), pulmicort, "Clearing filters must not erase the exact package query");

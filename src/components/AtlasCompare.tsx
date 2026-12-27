@@ -1,5 +1,5 @@
 import { atlasDisplayableIdentificationReference } from '../domain/atlasResidualReference.ts';
-import { ImageOff, Check } from 'lucide-react';
+import { ImageOff, Check, Scale, Layers3, Package, FlaskConical, Shapes, Ruler, Factory, X, Info } from 'lucide-react';
 import { useId, useMemo, useRef, useState, type Ref } from 'react';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
 import { atlasComparisonTip, compareAtlasField, MAX_ATLAS_COMPARE_PRODUCTS, summarizeAtlasComparison, toggleAtlasSelection } from '../domain/atlasComparison.ts';
@@ -7,6 +7,7 @@ import { ATLAS_CATEGORIES } from '../domain/atlasBrowseTaxonomy.ts';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, publicAtlasProducts, searchPublicAtlasProducts, type AtlasProduct as Product } from '../domain/publicAtlasProduct.ts';
 const productByKey = new Map(publicAtlasProducts.filter(p => !p.packageIdentificationOnly).map(p => [p.key, p]));
 const PICKER_PAGE_SIZE = 12;
+const fieldIcons = { active: FlaskConical, form: Shapes, strength: Ruler, pack: Package, manufacturer: Factory };
 
 function focusComparisonTarget(target: HTMLElement | null) {
   target?.focus({ preventScroll: true });
@@ -116,11 +117,11 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
       if (!hasOpened && initialCategory && availableGroups.includes(initialCategory)) setCategory(initialCategory);
       setHasOpened(true);
     }}>
-    <summary className="min-h-[44px] cursor-pointer font-extrabold text-[var(--mano-primary)]">مقایسهٔ کارت‌محور محصولات</summary>
+    <summary className="min-h-[44px] cursor-pointer rounded-lg font-extrabold text-[var(--mano-primary)] focus-visible:outline-2"><span className="inline-flex items-center gap-2"><span className="flex size-9 items-center justify-center rounded-xl bg-[var(--mano-primary-soft)]"><Scale aria-hidden="true" className="size-5"/></span>مقایسهٔ کارت‌محور محصولات</span></summary>
     {hasOpened && <div className="space-y-4">
       <p className="text-sm leading-6" data-testid="atlas-compare-category-hint">از یک دسته، دو تا چهار محصول انتخاب کنید. یکسان بودن متن، معادل‌بودن یا مجوز جایگزینی نیست.</p>
       <div className="space-y-1">
-        <label htmlFor={categoryId} className="block text-sm font-bold">دستهٔ مقایسه</label>
+        <label htmlFor={categoryId} className="flex items-center gap-2 text-sm font-bold"><Layers3 aria-hidden="true" className="size-4 text-[var(--mano-primary)]"/>دستهٔ مقایسه</label>
         <select id={categoryId} value={group ?? ''} onChange={e => { setCategory(e.target.value); reset(); }}
           className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
           <option value="">همهٔ دسته‌ها برای انتخاب اول</option>
@@ -134,7 +135,7 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
           {selected.map(product => <button key={product.key} type="button" aria-label={'برداشتن ' + product.name}
             onClick={() => { setSelected(previous => previous.filter(item => item.key !== product.key)); focusComparisonTarget(searchRef.current); }}
             className="mano-btn-outline min-h-[44px] max-w-full whitespace-normal px-3 text-start text-xs">
-            <span aria-hidden="true">× </span><bdi dir="auto" className="[overflow-wrap:anywhere]">{product.name}</bdi>
+            <X aria-hidden="true" className="inline size-4 shrink-0"/><bdi dir="auto" className="[overflow-wrap:anywhere]">{product.name}</bdi>
           </button>)}
         </div>
         <div className="flex flex-wrap gap-2">
@@ -148,7 +149,7 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
         <h2 id={resultId + '-heading'} ref={resultHeadingRef} tabIndex={-1}
           className="rounded-sm text-base font-extrabold focus-visible:outline-2 focus-visible:outline-offset-2">نتیجهٔ مقایسه</h2>
         <div className="rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3 text-sm leading-6">
-          <p className="font-bold">{differences.length ? 'تفاوت‌های ثبت‌شده: ' + differences.map(field => field.label).join('، ') : 'در داده‌های موجود تفاوتی ثبت نشده؛ این به معنی معادل‌بودن نیست.'}</p>
+          <p className="flex items-start gap-2 font-bold"><Info aria-hidden="true" className="mt-1 size-4 shrink-0"/>{differences.length ? 'تفاوت‌های ثبت‌شده: ' + differences.map(field => field.label).join('، ') : 'در داده‌های موجود تفاوتی ثبت نشده؛ این به معنی معادل‌بودن نیست.'}</p>
           {incomplete.length > 0 && <p>دادهٔ ناکافی: {incomplete.map(field => field.label).join('، ')}</p>}
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" data-testid="atlas-compare-differences">
@@ -159,14 +160,15 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
             <dl className="space-y-1.5 text-sm">
               {[...differences, ...fields.filter(field => !field.differs && (field.key === 'strength' || field.key === 'form'))].slice(0, 3).map(field => {
                 const value = field.values[index];
+                const FieldIcon = fieldIcons[field.key];
                 return <div key={field.key} className="rounded-xl bg-[var(--mano-surface-soft)] px-3 py-2">
-                  <dt className="text-xs font-bold text-[var(--mano-muted)]">{field.label}</dt>
+                  <dt className="flex items-center gap-2 text-xs font-bold text-[var(--mano-muted)]"><FieldIcon aria-hidden="true" className="size-4 shrink-0 text-[var(--mano-primary)]"/>{field.label}</dt>
                   <dd className="font-bold [overflow-wrap:anywhere]" dir="auto">{compareAtlasField(value, value) === 'unknown' ? 'نامشخص' : value}</dd>
                 </div>;
               })}
             </dl>
             <div className="mt-auto rounded-xl border-s-4 border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-3 py-2 text-xs leading-6">
-              <p className="font-bold">قبل از انتخاب</p><p>{atlasComparisonTip(product.group, product.reportedIdentity ?? {})}</p>
+              <p className="flex items-center gap-2 font-bold"><Info aria-hidden="true" className="size-4 shrink-0"/>قبل از انتخاب</p><p>{atlasComparisonTip(product.group, product.reportedIdentity ?? {})}</p>
             </div>
           </article>)}
         </div>
