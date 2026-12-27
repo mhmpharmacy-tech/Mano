@@ -1,3 +1,4 @@
+import { orbitPackageKeys } from './OrbitShelf.tsx';
 import { OrbitIndex } from './OrbitIndex.tsx';
 import { isOwnerCatalogVisible } from '../domain/unifiedProductReview.ts';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
@@ -128,6 +129,11 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     : matchesPackageSearch(searchText, query);
   const rows = retiredQuery ? [] : photos.entries.filter(p => isOwnerCatalogVisible(p.productKey) && (!category || p.category === category) && matchesSubcategory(p.productKey) &&
     matchesRequestedProduct(p.productKey, atlasSearchText(p))).map(p => p.productKey === 'family:nan-expertpro-lf' ? {...p, name: atlasVisibleProductName(p.productKey,p.name)} : p);
+  // Only promote records already visible in the public gallery.
+  const packageExamples = atlasMode && !fixedCategory && !category && !subCategory && !query.trim() && page === 0
+    ? orbitPackageKeys
+        .flatMap(key => rows.filter(photo => photo.productKey === key && findActiveAtlasProduct(key)))
+    : [];
   const matchingReferences = retiredQuery ? [] : displayedRepresentatives.filter(p => (!category || p.category === category) && matchesSubcategory(p.productKey) &&
     matchesRequestedProduct(p.productKey, atlasSearchText(p, [p.sourceName, ...('otherBrandNames' in p && Array.isArray(p.otherBrandNames) ? p.otherBrandNames : [])])));
   const familyRows = matchingReferences.filter(p => p.displayScope !== 'general_reference');
@@ -210,6 +216,16 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     {afterSearch}
     {atlasMode && !fixedCategory && <>
       <AtlasCategoryBrowser selected={filter} counts={atlasCategoryCounts} previews={categoryPreviews} onSelect={selectCategory} />
+      {packageExamples.length > 0 && <section className="orbit-pack-examples" aria-label="نمونه‌های بسته‌بندی">
+        <h2 className="font-bold">شناخت بسته‌بندی محصولات کودک</h2>
+        <div>{packageExamples.map(photo => (
+          <a key={photo.productKey} href={'#/product-atlas/'+encodeURIComponent(photo.productKey)}>
+            <AtlasResultThumbnail path={photo.path}/>
+            <strong>{galleryTitle(photo)}</strong>
+            <small>مشاهده مشخصات و تصویر بسته</small>
+          </a>
+        ))}</div>
+      </section>}
       <OrbitIndex search={term=>{selectCategory(''); updateQuery(term); document.getElementById(searchId)?.focus();}} />
       {<div className="flex flex-wrap items-center gap-2">
         <button type="button" disabled={!category && !subCategory} className="mano-btn-outline min-h-[44px] disabled:opacity-40" onClick={() => { selectCategory(''); focusSearch(); }}>پاک‌کردن فیلتر</button>

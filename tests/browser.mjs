@@ -2007,6 +2007,8 @@ try {
   await timeline.getByText("2.75 mL", { exact: true }).waitFor();
   const blockedCopy = page.getByRole("button", {name: /کپی متوقف است/});
   await blockedCopy.waitFor();
+  assert.equal(await page.getByTestId("educational-syringe-scale").count(), 0, "Recent administration hides the volume marker");
+  assert.equal(await result.locator("bdi").count(), 0, "Do not show a fresh calculated dose during the hold");
   assert.ok(await blockedCopy.isDisabled(), "Recent administration must block sharing a new dose");
   assert.ok(await actualVolume.isEnabled(), "A caregiver can still document actual intake");
   const expectedAdministeredAt = await page.evaluate(value => new Date(value).getTime(), localTime(new Date(past)));
