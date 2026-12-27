@@ -1993,6 +1993,10 @@ try {
   await save.click();
   const timeline = page.getByTestId("fever-dose-timeline-card");
   await timeline.getByText("2.75 mL", { exact: true }).waitFor();
+  const blockedCopy = page.getByRole("button", {name: /کپی متوقف است/});
+  await blockedCopy.waitFor();
+  assert.ok(await blockedCopy.isDisabled(), "Recent administration must block sharing a new dose");
+  assert.ok(await actualVolume.isEnabled(), "A caregiver can still document actual intake");
   const expectedAdministeredAt = await page.evaluate(value => new Date(value).getTime(), localTime(new Date(past)));
   await page.waitForFunction(expected => JSON.parse(localStorage.getItem("mano_kid_v2_store") || "null")?.doseLogs.some(log => log.volumeMlText === "2.75 mL" && log.timestampMs === expected), expectedAdministeredAt);
   const recorded = (await savedSnapshot(page)).doseLogs.find(log => log.volumeMlText === "2.75 mL");
