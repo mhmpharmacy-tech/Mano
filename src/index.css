@@ -1206,3 +1206,28 @@ details[open] > *:not(summary) {
   [data-testid=product-atlas-screen] [aria-label="تصاویر محصولات"] > div:has(>input[type=search]) {grid-column:1;background:var(--mano-reference-card);box-shadow:var(--mano-reference-shadow)}
   [data-testid=atlas-quick-categories] {background:transparent;border:none;padding-inline:0}
 }
+
+/* Detail cards in the family workspace */
+[data-orbit-report], .orbit-chart-summary {
+  background:linear-gradient(120deg,var(--mano-surface),var(--mano-info-soft));
+  border:1px solid var(--mano-hairline);border-radius:20px;
+  box-shadow:0 8px 22px #15394e14;
+}
+[data-orbit-report] h3 {font-size:1.1rem;line-height:1.65}
+[data-orbit-report] button {min-height:44px;padding-inline:14px;border-radius:12px}
+[data-orbit-report] :is([data-testid=pharmacy-clinic-copy-btn],[data-testid=pharmacy-clinic-print-btn],[aria-pressed=true]) {background:#08786f;color:#fff}
+[data-orbit-report] [data-testid=pharmacy-clinic-copy-btn] {background:#075653}
+[data-orbit-report] > .grid {padding:12px;border-radius:14px;background:var(--mano-info-soft)}
+.orbit-chart-summary {display:flex;flex-wrap:wrap;gap:10px;margin-block:12px;padding:12px;font-size:.88rem}
+.orbit-chart-summary span {flex:auto;overflow-wrap:anywhere;border-inline-start:4px solid #3989c7;padding-inline:10px}
+.orbit-chart-summary span:first-child {border-color:#ec7669}
+[data-testid=child-profile-overview-card] > .grid > div {background:var(--mano-info-soft);box-shadow:0 6px 14px #30567412;padding:18px}
+[data-testid=child-profile-overview-card] > .grid > div:last-child {background:var(--mano-danger-soft)}
+[data-testid=child-profile-overview-card] > div:first-child {background:var(--mano-primary-soft);padding:16px;border-radius:14px}
+[data-testid=child-g6pd-safety-hub] {background:var(--mano-plum-soft);border-radius:14px}
+@media(min-width:64rem){
+  [data-testid=fever-dose-screen] [data-testid^=formulation-btn-]:first-child {grid-column:1/-1}
+  [data-testid=fever-dose-screen] [data-testid^=formulation-btn-] {padding:12px 16px;box-shadow:0 3px 6px #1d32450b}
+  [data-testid=fever-dose-screen] [data-testid^=formulation-btn-][aria-pressed=true] {border:2px solid #319d9c}
+  [data-testid=home-hero-banner] .mano-stagger-grid button {min-height:44px;padding:6px}
+}

@@ -54,6 +54,7 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
         </span>
       </div>
 
+      {canShowScale && <div className="text-center text-3xl font-extrabold text-[var(--mano-primary)]">{toPersianDigits(displayMl.toFixed(1))} میلی‌لیتر <bdi>(mL)</bdi></div>}
       {canShowScale ? <div className="w-full min-w-0 overflow-x-auto" data-testid="educational-syringe-scale">
         <svg
           viewBox="0 0 440 144"
@@ -63,6 +64,9 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
           aria-label={`خط شماتیک حجم آموزشی ${displayMl.toFixed(1)} میلی‌لیتر؛ صفر در سمت خروج مایع`}
         >
           <defs>
+            <linearGradient id={uid+'liquid'}>
+              <stop stopColor="#47c7b8"/><stop offset="1" stopColor="#ff9374"/>
+            </linearGradient>
             {[
               ['glass','#b5c6ce','#ffffff','#dbe5ec','#aebbc8','#f3f9fc'],
               ['fluid','#3bafa5','#cef5ee','#86dad0','#56bdb5','#bce6df'],
@@ -71,6 +75,7 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
               {colors.map((color,i)=><stop key={i} offset={i/4} stopColor={color}/>)}
             </linearGradient>)}
           </defs>
+          <g transform="translate(440 0) scale(-1 1)">
           <g fill={`url(#${uid}glass)`} stroke="#aec3cc">
             <rect x="9" y="43" width={targetX-9} height="30" rx="4"/>
             <ellipse cx="10" cy="58" rx="7" ry="34"/>
@@ -81,7 +86,7 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
             <path d="M378 37 L391 48 H399 V68 H391 L378 79 Z"/>
             <rect x="396" y="45" width="6" height="26" rx="2"/>
             <rect x="401" y="50" width="30" height="16" rx="4"/>
-            <rect x={targetX} y="33" width={barrelX+barrelW-targetX} height="50"/>
+            <rect fill={`url(#${uid}liquid)`} x={targetX} y="33" width={barrelX+barrelW-targetX} height="50"/>
           </g>
           <rect x={targetX-11} y="55" width="11" height="29" rx="2" fill={`url(#${uid}seal)`}/>
           <path d="M86 37H373" stroke="white" opacity=".65" strokeWidth="4"/>
@@ -93,12 +98,13 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
             const x=barrelX+barrelW*(1-tick/maxScale);
             return <g key={tick}>
               <path d={`M${x} 80V56`} stroke="#203641"/>
-              <text x={x} y="51" textAnchor="middle" fontSize="12" fill="#162f38">{tick}</text>
+              <text transform={`translate(${2*x} 0) scale(-1 1)`} x={x} y="51" textAnchor="middle" fontSize="12" fill="#162f38">{tick}</text>
             </g>;
           })}
           <path d={`M${targetX} 26V106`} stroke="#007d76" strokeWidth="2"/>
-          <rect x={targetX-38} y="103" width="76" height="30" rx="6" fill="white" stroke="#60bcb4"/>
-          <text x={targetX} y="123" textAnchor="middle" fill="#144b50" fontSize="15" fontWeight="700">{displayMl.toFixed(1)} mL</text>
+          </g>
+          <rect x={440-targetX-38} y="103" width="76" height="30" rx="6" fill="white" stroke="#60bcb4"/>
+          <text x={440-targetX} y="123" textAnchor="middle" fill="#144b50" fontSize="15" fontWeight="700">{toPersianDigits(displayMl.toFixed(1))} mL</text>
         </svg>
       </div> : <p role="status" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm leading-6">{showExactValues ? 'این حجم روی مقیاس شماتیک موجود قابل نمایش نیست؛ وسیله مناسب را با داروساز تطبیق دهید.' : 'نمایش حجم و تصویر پس از تأیید سن، وزن و برچسب امکان‌پذیر است.'}</p>}
 

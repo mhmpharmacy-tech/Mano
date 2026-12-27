@@ -262,6 +262,54 @@ export const HomeScreen: React.FC = () => {
             </div>
 
             {/* Start by family need, not a medication name */}
+            <div className="mano-stagger-grid grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => navigate(FEATURES.symptoms.route)}
+                data-testid="home-cta-symptoms"
+                className="group flex min-h-[54px] min-w-0 items-center justify-center gap-2.5 rounded-[18px] bg-[var(--mano-primary)] px-3.5 py-3.5 text-xs font-bold text-[var(--mano-on-primary)] shadow-[var(--mano-shadow-elevated)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[var(--mano-primary-hover)] sm:px-4 sm:text-sm"
+              >
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-white/16">
+                  <ManoFeatureGlyph iconKey="Stethoscope" className="h-[18px] w-[18px] shrink-0" />
+                </span>
+                <span className="min-w-0 break-words text-center leading-5">علائم و بیماری‌ها</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigate({ name: 'faq', guide: 'fever' })}
+                data-testid="home-cta-fever-guide"
+                className="group flex min-h-[54px] min-w-0 items-center justify-center gap-2.5 rounded-[18px] border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-3.5 py-3.5 text-xs font-bold text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-glass)] backdrop-blur-md transition-all duration-150 hover:-translate-y-0.5 hover:bg-[var(--mano-surface)] dark:border-white/20 dark:bg-white/12 dark:hover:bg-white/18 sm:px-4 sm:text-sm"
+              >
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-white/15 dark:text-[var(--mano-hero-glow)]">
+                  <ManoFeatureGlyph iconKey="Thermometer" className="h-[18px] w-[18px] shrink-0" />
+                </span>
+                <span className="min-w-0 break-words text-center leading-5">تب و درد</span>
+              </button>
+
+
+              <button
+                type="button"
+                onClick={() => navigate({ name: 'faq', guide: 'nutrition' })}
+                data-testid="home-cta-nutrition-guide"
+                className="flex min-h-[54px] min-w-0 items-center justify-center gap-2.5 rounded-[18px] border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-3 py-3.5 text-xs font-bold text-[var(--mano-family-hero-ink)] transition-colors hover:bg-[var(--mano-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] sm:text-sm"
+              >
+                <ManoFeatureGlyph iconKey="Utensils" className="h-[18px] w-[18px] shrink-0" />
+                <span className="min-w-0 break-words text-center leading-5">رشد، تغذیه و مکمل</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate(FEATURES['ask-pharmacist'].route)}
+                data-testid="home-tool-ask-pharmacist"
+                className="group flex min-h-[54px] min-w-0 items-center justify-center gap-2.5 rounded-[18px] border border-[var(--mano-plum)] bg-[var(--mano-plum)] px-4 py-3.5 text-xs font-extrabold text-[var(--mano-on-plum)] shadow-[var(--mano-shadow-elevated)] transition-all duration-150 hover:-translate-y-0.5 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mano-plum)] sm:text-sm"
+              >
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-white/18">
+                  <ManoFeatureGlyph iconKey="NotebookPen" className="h-[18px] w-[18px] shrink-0" />
+                </span>
+                <span className="min-w-0 break-words text-center leading-5">پرسش غیرفوری از داروساز</span>
+              </button>
+            </div>
+
             <div className="hero-text relative overflow-hidden space-y-3 rounded-[22px] border border-white/70 bg-gradient-to-br from-white/75 via-white/55 to-[var(--mano-glass-tint-sage)] p-3.5 antialiased shadow-[var(--mano-shadow-glass),var(--mano-glass-rim)] backdrop-blur-xl sm:p-6 dark:border-white/15 dark:from-white/[0.12] dark:via-white/[0.07] dark:to-white/[0.03]">
               <div
                 aria-hidden="true"
@@ -399,54 +447,6 @@ export const HomeScreen: React.FC = () => {
         ))}
       </section>
       <div className="orbit-secondary">
-            <div className="mano-stagger-grid grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => navigate(FEATURES.symptoms.route)}
-                data-testid="home-cta-symptoms"
-                className="group flex min-h-[54px] min-w-0 items-center justify-center gap-2.5 rounded-[18px] bg-[var(--mano-primary)] px-3.5 py-3.5 text-xs font-bold text-[var(--mano-on-primary)] shadow-[var(--mano-shadow-elevated)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[var(--mano-primary-hover)] sm:px-4 sm:text-sm"
-              >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-white/16">
-                  <ManoFeatureGlyph iconKey="Stethoscope" className="h-[18px] w-[18px] shrink-0" />
-                </span>
-                <span className="min-w-0 break-words text-center leading-5">علائم و بیماری‌ها</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigate({ name: 'faq', guide: 'fever' })}
-                data-testid="home-cta-fever-guide"
-                className="group flex min-h-[54px] min-w-0 items-center justify-center gap-2.5 rounded-[18px] border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-3.5 py-3.5 text-xs font-bold text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-glass)] backdrop-blur-md transition-all duration-150 hover:-translate-y-0.5 hover:bg-[var(--mano-surface)] dark:border-white/20 dark:bg-white/12 dark:hover:bg-white/18 sm:px-4 sm:text-sm"
-              >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-white/15 dark:text-[var(--mano-hero-glow)]">
-                  <ManoFeatureGlyph iconKey="Thermometer" className="h-[18px] w-[18px] shrink-0" />
-                </span>
-                <span className="min-w-0 break-words text-center leading-5">تب و درد</span>
-              </button>
-
-
-              <button
-                type="button"
-                onClick={() => navigate({ name: 'faq', guide: 'nutrition' })}
-                data-testid="home-cta-nutrition-guide"
-                className="flex min-h-[54px] min-w-0 items-center justify-center gap-2.5 rounded-[18px] border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-3 py-3.5 text-xs font-bold text-[var(--mano-family-hero-ink)] transition-colors hover:bg-[var(--mano-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] sm:text-sm"
-              >
-                <ManoFeatureGlyph iconKey="Utensils" className="h-[18px] w-[18px] shrink-0" />
-                <span className="min-w-0 break-words text-center leading-5">رشد، تغذیه و مکمل</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate(FEATURES['ask-pharmacist'].route)}
-                data-testid="home-tool-ask-pharmacist"
-                className="group flex min-h-[54px] min-w-0 items-center justify-center gap-2.5 rounded-[18px] border border-[var(--mano-plum)] bg-[var(--mano-plum)] px-4 py-3.5 text-xs font-extrabold text-[var(--mano-on-plum)] shadow-[var(--mano-shadow-elevated)] transition-all duration-150 hover:-translate-y-0.5 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mano-plum)] sm:text-sm"
-              >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-white/18">
-                  <ManoFeatureGlyph iconKey="NotebookPen" className="h-[18px] w-[18px] shrink-0" />
-                </span>
-                <span className="min-w-0 break-words text-center leading-5">پرسش غیرفوری از داروساز</span>
-              </button>
-            </div>
-
             <OrbitCareHeroTrustStrip />
 
 
