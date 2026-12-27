@@ -29,10 +29,12 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
   const canShowScale = showExactValues && result?.isBlocked === false &&
     Number.isFinite(displayMl) && Number.isFinite(maxScale) && maxScale > 0 &&
     displayMl > 0 && displayMl <= maxScale && Number(displayMl.toFixed(1)) === displayMl;
+  const empty = previewEmpty && !showExactValues;
+  const visibleGraduations = canShowScale || (empty && Number.isFinite(maxScale) && maxScale > 0);
   const fillRatio = canShowScale ? displayMl / maxScale : 0;
   const majorTickStep = maxScale <= 3 ? 0.5 : maxScale <= 10 ? 1 : 2;
   const majorTicks: number[] = [];
-  for (let v = 0; canShowScale && v <= maxScale + 0.001; v += majorTickStep) {
+  for (let v = 0; visibleGraduations && v <= maxScale + 0.001; v += majorTickStep) {
     majorTicks.push(Math.round(v * 10) / 10);
   }
 
@@ -42,9 +44,11 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
   const barrelY = 30;
   const barrelH = 56;
   const targetX = barrelX + barrelW * (1 - fillRatio);
-  if (canShowScale && majorTicks[majorTicks.length - 1] !== maxScale) majorTicks.push(maxScale);
+  if (visibleGraduations && majorTicks[majorTicks.length - 1] !== maxScale) majorTicks.push(maxScale);
 
-  const empty = previewEmpty && !showExactValues;
+  const travel = targetX - (barrelX + barrelW);
+  const pistonStyle = { transform: `translateX(${travel}px)` };
+  const animate = previewEmpty && canShowScale;
   return (
     <div
       data-testid="visual-syringe-canvas"
@@ -55,19 +59,19 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
           <Droplets className="h-4 w-4" />
           <span>نمای شماتیک حجم دارو ({formulation.shortLabelFa})</span>
         </div>
-        {canShowScale && <span className="tabular-nums text-xs font-semibold text-[var(--mano-muted)]">
+        {visibleGraduations && <span className="tabular-nums text-xs font-semibold text-[var(--mano-muted)]">
           مقیاس سرنگ: ۰ تا {toPersianDigits(maxScale)} mL
         </span>}
       </div>
 
       {canShowScale && <div className="text-center text-3xl font-extrabold text-[var(--mano-primary)]">{toPersianDigits(displayMl.toFixed(1))} میلی‌لیتر <bdi>(mL)</bdi></div>}
-      {(canShowScale || empty) && <div className="w-full min-w-0 overflow-x-auto" data-testid={empty ? 'empty-oral-syringe' : 'educational-syringe-scale'}>
+      {visibleGraduations && <div className="w-full min-w-0 overflow-x-auto" data-testid={empty ? 'empty-oral-syringe' : 'educational-syringe-scale'}>
         <svg
-          viewBox={empty ? "0 0 440 116" : "0 0 440 144"}
+          viewBox="0 0 440 144"
           className="h-auto w-full max-w-[580px] mx-auto"
           role="img"
           direction="ltr"
-          aria-label={empty ? "سرنگ خوراکی خالی، بدون مقدار پیشنهادی" : `خط شماتیک حجم آموزشی ${displayMl.toFixed(1)} میلی‌لیتر؛ صفر در سمت خروج مایع`}
+          aria-label={empty ? "سرنگ خوراکی مدرج، خالی و بدون مقدار پیشنهادی" : `خط شماتیک حجم آموزشی ${displayMl.toFixed(1)} میلی‌لیتر؛ صفر در سمت خروج مایع`}
         >
           <defs>
             <linearGradient id={uid+'liquid'}>
@@ -82,21 +86,26 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
             </linearGradient>)}
           </defs>
           <g transform="translate(440 0) scale(-1 1)">
+          <g data-testid="oral-syringe-piston" className={animate ? "mano-syringe-piston-moving" : undefined} style={pistonStyle} fill={`url(#${uid}glass)`} stroke="#aec3cc">
+            <rect x="268" y="43" width="105" height="30" rx="4"/>
+            <ellipse cx="268" cy="58" rx="7" ry="34"/>
+          </g>
           <g fill={`url(#${uid}glass)`} stroke="#aec3cc">
-            <rect x="9" y="43" width={targetX-9} height="30" rx="4"/>
-            <ellipse cx="10" cy="58" rx="7" ry="34"/>
             <rect x="78" y={barrelY} width="302" height={barrelH} rx="9" fillOpacity=".78"/>
             <rect x="72" y="8" width="11" height="100" rx="5"/>
           </g>
-          <g fill={empty ? `url(#${uid}glass)` : `url(#${uid}fluid)`}>
+          <g fill={`url(#${uid}glass)`}>
             <path d="M378 37 L391 48 H399 V68 H391 L378 79 Z"/>
             <rect x="396" y="45" width="6" height="26" rx="2"/>
             <rect x="401" y="50" width="30" height="16" rx="4"/>
-            {canShowScale && <rect fill={`url(#${uid}liquid)`} x={targetX} y="33" width={barrelX+barrelW-targetX} height="50"/>}
           </g>
-          <rect x={targetX-13} y="33" width="13" height="50" opacity=".72" rx="2" fill={`url(#${uid}seal)`}/>
+          {canShowScale && <rect data-testid="oral-syringe-liquid" className={animate ? "mano-syringe-liquid-moving" : undefined}
+            style={{ transform: `scaleX(${fillRatio})`, transformOrigin: `${barrelX + barrelW}px 0` }}
+            fill={`url(#${uid}liquid)`} x={barrelX} y="33" width={barrelW} height="50"/>}
+          <rect className={animate ? "mano-syringe-piston-moving" : undefined} style={pistonStyle}
+            x={barrelX+barrelW-13} y="33" width="13" height="50" opacity=".72" rx="2" fill={`url(#${uid}seal)`}/>
           <path d="M86 37H373" stroke="white" opacity=".65" strokeWidth="4"/>
-          {canShowScale && Array.from({length:maxScale <= 5 ? maxScale*10+1 : maxScale*5+1},(_,i)=>{
+          {visibleGraduations && Array.from({length:maxScale <= 5 ? maxScale*10+1 : maxScale*5+1},(_,i)=>{
             const x=barrelX+barrelW*(1-i/(maxScale <= 5 ? maxScale*10 : maxScale*5));
             return <path key={i} d={`M${x} 80v-${i%5===0?16:9}`} stroke="#263e49" strokeWidth=".8"/>;
           })}
@@ -104,7 +113,7 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
             const x=barrelX+barrelW*(1-tick/maxScale);
             return <g key={tick}>
               <path d={`M${x} 80V56`} stroke="#203641"/>
-              <text transform={`translate(${2*x} 0) scale(-1 1)`} x={x} y="51" textAnchor="middle" stroke="#fff" strokeWidth="2" paintOrder="stroke" fontSize="12" fill="#162f38">{tick}</text>
+              <text data-testid="oral-syringe-graduation" transform={`translate(${2*x} 0) scale(-1 1)`} x={x} y="51" textAnchor="middle" stroke="#fff" strokeWidth="2" paintOrder="stroke" fontSize="13" fontWeight="700" fill="#162f38">{toPersianDigits(tick)}</text>
             </g>;
           })}
           {canShowScale && <path d={`M${targetX} 26V106`} stroke="#007d76" strokeWidth="1.6"/>}
@@ -136,7 +145,7 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
         <div className="flex items-center gap-2 py-2 sm:pr-3">
           <Eye className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
           <span className="leading-5 text-[var(--mano-muted)]">
-            این تصویر فقط خط شماتیک حجم را نشان می‌دهد، نه اندازه واقعی یا موقعیت پیستون. روش خواندن درجات وسیله واقعی را از داروساز بپرسید.
+            این نمایش شماتیک است؛ اندازهٔ واقعی سرنگ نیست. روش خواندن درجه‌های سرنگ خودتان را از داروساز بپرسید.
           </span>
         </div>
       </div>

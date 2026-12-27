@@ -138,35 +138,33 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
           <Syringe aria-hidden="true" className="size-4 shrink-0" />
           سرنگ مدرج و حجم دارو
         </h2>
-        {copyBlocked ? (
-          <div className="orbit-dose-hold" role="alert">
-            <strong>{countdown.headlineFa}</strong>
-            <p>{countdown.sublineFa}</p>
-            <p>برای بررسی نوبت مصرف با داروساز تماس بگیرید.</p>
-          </div>
-        ) : canRevealDose ? (
-            <div data-testid="dose-visual-result" className="grid min-w-0 gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-              <VisualSyringeCanvas formulation={formulation} result={result} showExactValues />
-              <div className="min-w-0 self-start">
-                <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-success)]">
-                  <ShieldCheck className="h-4 w-4 shrink-0" />
-                  <span>{result.alertTitleFa}</span>
-                </div>
-                <div className="font-display-fa mt-1 flex flex-wrap items-baseline gap-2 tabular-nums text-3xl font-extrabold text-[var(--mano-ink)]">
-                  <bdi data-testid="confirmed-dose-volume">{toPersianDigits(result.recommendedMl.toFixed(1))} mL</bdi>{' '}
-                  <span className="text-sm font-semibold text-[var(--mano-muted)]">
-                    (معادل {toPersianDigits(result.recommendedMg)} میلی‌گرم)
-                  </span>
-                </div>
-                <div className="mt-1 text-xs text-[var(--mano-success-ink)]">
-                  بازه محاسبه‌شده آموزشی: {toPersianDigits(result.minSafeMl.toFixed(1))} تا{' '}
-                  {toPersianDigits(result.maxSafeMl.toFixed(1))} mL · {formulation.intervalFa}
-                </div>
+        <div data-testid={canRevealDose && !copyBlocked ? "dose-visual-result" : undefined} className="grid min-w-0 gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+          {!copyBlocked && <VisualSyringeCanvas formulation={formulation} result={result} showExactValues={canRevealDose} previewEmpty embedded />}
+          {copyBlocked ? (
+            <div className="orbit-dose-hold" role="alert">
+              <strong>{countdown.headlineFa}</strong>
+              <p>{countdown.sublineFa}</p>
+              <p>برای بررسی نوبت مصرف با داروساز تماس بگیرید.</p>
+            </div>
+          ) : canRevealDose ? (
+            <div className="min-w-0 self-start">
+              <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-success)]">
+                <ShieldCheck className="h-4 w-4 shrink-0" />
+                <span>{result.alertTitleFa}</span>
+              </div>
+              <div className="font-display-fa mt-1 flex flex-wrap items-baseline gap-2 tabular-nums text-3xl font-extrabold text-[var(--mano-ink)]">
+                <bdi data-testid="confirmed-dose-volume">{toPersianDigits(result.recommendedMl.toFixed(1))} mL</bdi>{' '}
+                <span className="text-sm font-semibold text-[var(--mano-muted)]">
+                  (معادل {toPersianDigits(result.recommendedMg)} میلی‌گرم)
+                </span>
+              </div>
+              <div className="mt-1 text-xs text-[var(--mano-success-ink)]">
+                بازه محاسبه‌شده آموزشی: {toPersianDigits(result.minSafeMl.toFixed(1))} تا{' '}
+                {toPersianDigits(result.maxSafeMl.toFixed(1))} mL · {formulation.intervalFa}
               </div>
             </div>
-        ) : (
-          <VisualSyringeCanvas formulation={formulation} result={result} showExactValues={false} previewEmpty embedded />
-        )}
+          ) : null}
+        </div>
         {canRevealDose && (
           <button type="button" disabled={copyBlocked} onClick={handleCopyCaregiverShare}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-primary)] disabled:opacity-60">
