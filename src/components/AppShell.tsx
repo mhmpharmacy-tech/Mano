@@ -31,9 +31,23 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const isPharmacistWorkspace = workspaceRole === 'pharmacist';
   const [hubOpen, setHubOpen] = useState(false);
   const [hubGroup, setHubGroup] = useState('all');
+  const [hoverTools, setHoverTools] = useState(false);
+  const toolsTrigger = React.useRef<HTMLButtonElement>(null);
   const [emergencyOpen, setEmergencyOpen] = useState(false);
   const [previewNoticeDismissed, setPreviewNoticeDismissed] = useState(false);
   const hubVisible = hubOpen && onboardingSeen && !searchOpen && !activeHighFeverAlert;
+  const toolsFlyoutVisible = hoverTools && !hubOpen && onboardingSeen && !searchOpen && !activeHighFeverAlert;
+
+  React.useEffect(() => {
+    if (!toolsFlyoutVisible) return;
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      if (document.getElementById('mano-tools-flyout')?.contains(document.activeElement)) toolsTrigger.current?.focus();
+      setHoverTools(false);
+    };
+    document.addEventListener('keydown', dismissOnEscape);
+    return () => document.removeEventListener('keydown', dismissOnEscape);
+  }, [toolsFlyoutVisible]);
 
   // Native focus scrolling can leave controls behind sticky/fixed chrome,
   // particularly in Firefox when text is enlarged. Use actual viewport
@@ -329,18 +343,50 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             <DayNightCapsule theme={theme} onToggle={toggleTheme} />
 
             {!isPharmacistWorkspace ? (
+              <div className="relative"
+                onPointerEnter={event => {
+                  if (event.pointerType === 'mouse' && window.matchMedia('(min-width: 64rem) and (hover: hover) and (pointer: fine)').matches) setHoverTools(true);
+                }}
+                onPointerLeave={event => {
+                  if (!event.currentTarget.querySelector('[data-testid="header-tools-flyout"]')?.contains(document.activeElement)) setHoverTools(false);
+                }}
+                onBlur={event => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) setHoverTools(false);
+                }}>
               <button
+                ref={toolsTrigger}
                 type="button"
-                onClick={() => { setHubGroup('all'); setHubOpen(true); }}
+                onClick={() => { setHoverTools(false); setHubGroup('all'); setHubOpen(true); }}
                 data-testid="open-hub-drawer-btn"
                 aria-haspopup="dialog"
-                aria-expanded={Boolean(hubVisible)}
-                aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
+                aria-expanded={Boolean(hubVisible || toolsFlyoutVisible)}
+                aria-controls={hubVisible ? 'mano-tools-dialog' : toolsFlyoutVisible ? 'mano-tools-flyout' : undefined}
                 className="inline-flex min-h-[44px] min-w-[44px] max-w-full shrink-0 items-center gap-[6px] rounded-full bg-[var(--mano-primary)] px-[12px] text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
               >
                 <ManoFeatureGlyph iconKey="GridView" className="h-[17px] w-[17px] shrink-0" />
                 <span className="sr-only sm:not-sr-only">ابزارها</span>
               </button>
+              {toolsFlyoutVisible && (
+                <div id="mano-tools-flyout" data-testid="header-tools-flyout"
+                  className="absolute end-0 top-full z-40 hidden w-[min(44rem,calc(100vw-3rem))] pt-2 lg:block">
+                  <nav aria-label="دسته‌بندی ابزارهای مانو"
+                    className="grid max-h-[min(64vh,36rem)] grid-cols-2 gap-4 overflow-y-auto rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-[var(--mano-shadow-focal)] xl:grid-cols-4">
+                    {FEATURE_GROUPS.map(group => (
+                      <section key={group.id} aria-label={group.titleFa}>
+                        <h2 className="mb-1 text-xs font-extrabold text-[var(--mano-primary)]">{group.titleFa}</h2>
+                        {group.featureIds.map(id => (
+                          <button key={id} type="button" data-testid={`header-tool-${id}`}
+                            className="block min-h-[44px] w-full rounded-lg px-2 text-start text-xs font-bold leading-5 hover:bg-[var(--mano-primary-soft)] focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]"
+                            onClick={() => { setHoverTools(false); navigate(FEATURES[id].route); }}>
+                            {FEATURES[id].labelFa}
+                          </button>
+                        ))}
+                      </section>
+                    ))}
+                  </nav>
+                </div>
+              )}
+              </div>
             ) : null}
           </div>
         </div>
