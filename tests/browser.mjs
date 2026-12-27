@@ -392,7 +392,7 @@ async function verifyRemainingFormDialogs(browser, errors) {
   await page.keyboard.press("Escape");
 
   await page.getByTestId("tab-supplements").click();
-  await openChildDisclosure(page, "مرور سریع مکمل‌ها و محصولات بهداشتی داروخانه‌ای ایران (۱۰ دسته)");
+  await openChildDisclosure(page, "مرور سریع مکمل‌های کودک");
   const productTrigger = page.locator('[data-testid^="supplement-product-"]').first();
   await productTrigger.click();
   const product = page.locator("#mano-supplement-product-dialog");
