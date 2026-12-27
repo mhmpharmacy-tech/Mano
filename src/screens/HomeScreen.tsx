@@ -1,5 +1,5 @@
 import { OrbitShelf } from '../components/OrbitShelf.tsx';
-import { MessageCircle, MessagesSquare } from 'lucide-react';
+import { MessageCircle, MessagesSquare, ScanLine, CalendarDays, Pill, ChartNoAxesCombined, BookOpen } from 'lucide-react';
 import { privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useMemo, useState } from 'react';
 import {
@@ -466,9 +466,10 @@ export const HomeScreen: React.FC = () => {
         ))}
       </section>
       <nav className="orbit-wide orbit-links" aria-label="میان‌برهای مراقبت">
-        <button type="button" onClick={()=>setEmergencyOpen(true)}>⚠ راهنمای اورژانس و علائم هشدار</button>
+        <button type="button" onClick={()=>setEmergencyOpen(true)}><ShieldAlert aria-hidden="true" /> راهنمای اورژانس و علائم هشدار</button>
         {(['syrup-scanner','vaccines','medicines','growth','product-atlas'] as const).map((name,i)=>
           <button type="button" key={name} onClick={()=>navigate({name})}>
+            {React.createElement([ScanLine,CalendarDays,Pill,ChartNoAxesCombined,BookOpen][i],{'aria-hidden':true})}
             {['اسکنر شربت و دارو','جدول واکسیناسیون','راهنمای داروها','نمودار پایش رشد','اطلس محصولات کودک'][i]}
           </button>)}
       </nav>

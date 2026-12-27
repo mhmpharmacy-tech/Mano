@@ -23,7 +23,10 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
   const displayMl = showExactValues
     ? confirmedDoseMl ?? (result && !result.isBlocked ? result.recommendedMl : 0)
     : 0;
-  const canShowScale = showExactValues && Number.isFinite(displayMl) && Number.isFinite(maxScale) && maxScale > 0 && displayMl > 0 && displayMl <= maxScale;
+  // Never turn a blocked result into a zero dose or round a marker to another value.
+  const canShowScale = showExactValues && result?.isBlocked === false &&
+    Number.isFinite(displayMl) && Number.isFinite(maxScale) && maxScale > 0 &&
+    displayMl > 0 && displayMl <= maxScale && Number(displayMl.toFixed(1)) === displayMl;
   const fillRatio = canShowScale ? displayMl / maxScale : 0;
   const majorTickStep = maxScale <= 3 ? 0.5 : maxScale <= 10 ? 1 : 2;
   const majorTicks: number[] = [];
@@ -58,7 +61,7 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
       {canShowScale ? <div className="w-full min-w-0 overflow-x-auto" data-testid="educational-syringe-scale">
         <svg
           viewBox="0 0 440 144"
-          className="h-auto w-full max-w-[540px] mx-auto"
+          className="h-auto w-full max-w-[580px] mx-auto"
           role="img"
           direction="ltr"
           aria-label={`خط شماتیک حجم آموزشی ${displayMl.toFixed(1)} میلی‌لیتر؛ صفر در سمت خروج مایع`}
@@ -88,20 +91,20 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
             <rect x="401" y="50" width="30" height="16" rx="4"/>
             <rect fill={`url(#${uid}liquid)`} x={targetX} y="33" width={barrelX+barrelW-targetX} height="50"/>
           </g>
-          <rect x={targetX-11} y="55" width="11" height="29" rx="2" fill={`url(#${uid}seal)`}/>
+          <rect x={targetX-13} y="33" width="13" height="50" opacity=".72" rx="2" fill={`url(#${uid}seal)`}/>
           <path d="M86 37H373" stroke="white" opacity=".65" strokeWidth="4"/>
-          {Array.from({length:maxScale <= 3 ? 31 : maxScale*5+1},(_,i)=>{
-            const x=barrelX+barrelW*(1-i/(maxScale <= 3 ? 30 : maxScale*5));
+          {Array.from({length:maxScale <= 5 ? maxScale*10+1 : maxScale*5+1},(_,i)=>{
+            const x=barrelX+barrelW*(1-i/(maxScale <= 5 ? maxScale*10 : maxScale*5));
             return <path key={i} d={`M${x} 80v-${i%5===0?16:9}`} stroke="#263e49" strokeWidth=".8"/>;
           })}
           {majorTicks.map(tick=>{
             const x=barrelX+barrelW*(1-tick/maxScale);
             return <g key={tick}>
               <path d={`M${x} 80V56`} stroke="#203641"/>
-              <text transform={`translate(${2*x} 0) scale(-1 1)`} x={x} y="51" textAnchor="middle" fontSize="12" fill="#162f38">{tick}</text>
+              <text transform={`translate(${2*x} 0) scale(-1 1)`} x={x} y="51" textAnchor="middle" stroke="#fff" strokeWidth="2" paintOrder="stroke" fontSize="12" fill="#162f38">{tick}</text>
             </g>;
           })}
-          <path d={`M${targetX} 26V106`} stroke="#007d76" strokeWidth="2"/>
+          <path d={`M${targetX} 26V106`} stroke="#007d76" strokeWidth="1.6"/>
           </g>
           <rect x={440-targetX-38} y="103" width="76" height="30" rx="6" fill="white" stroke="#60bcb4"/>
           <text x={440-targetX} y="123" textAnchor="middle" fill="#144b50" fontSize="15" fontWeight="700">{toPersianDigits(displayMl.toFixed(1))} mL</text>
@@ -112,7 +115,7 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
         <div className="py-2 sm:pl-3">
           <div className="text-[var(--mano-muted)]">حجم محاسبه‌شده آموزشی</div>
           <div className="mt-0.5 tabular-nums text-base font-extrabold text-[var(--mano-primary)]">
-            {showExactValues ? `${toPersianDigits(displayMl.toFixed(1))} سی‌سی (mL)` : 'منتظر تأیید برچسب'}
+            {canShowScale ? `${toPersianDigits(displayMl.toFixed(1))} سی‌سی (mL)` : 'حجم تأیید نشده'}
           </div>
         </div>
 

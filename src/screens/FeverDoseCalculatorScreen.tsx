@@ -196,6 +196,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
       {/* Live Next-Dose Interval Countdown & Cross-Formulation Overlap Guard */}
       <section
         data-testid="dose-countdown-card"
+        data-review-required={copyBlocked}
         className={`mano-sheet-section space-y-3 border-y ${
           countdown.state === 'waiting' || countdown.state === 'cap_reached' || countdown.state === 'overlap_review'
             ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/55'
@@ -404,20 +405,25 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
 
       {/* Step 4: Visual Syringe & Numeric Output */}
       <div className="mano-reference-volume">
+      {copyBlocked ? <div className="orbit-dose-hold" role="alert">
+        <strong>{countdown.headlineFa}</strong>
+        <p>{countdown.sublineFa}</p>
+        <p>برای بررسی نوبت مصرف با داروساز تماس بگیرید.</p>
+      </div> :
       <VisualSyringeCanvas
         formulation={formulation}
         result={result}
         showExactValues={canRevealDose}
         embedded
-      />
+      />}
 
       {canRevealDose ? (
         <section
           data-testid="dose-calculated-result"
-          className="mano-sheet-section bg-[var(--mano-success-soft)]/55 space-y-4"
+          className={copyBlocked ? "mano-sheet-section space-y-4" : "mano-sheet-section bg-[var(--mano-success-soft)]/55 space-y-4"}
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
+            {!copyBlocked && <div>
               <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-success)]">
                 <ShieldCheck className="h-4 w-4 shrink-0" />
                 <span>{result.alertTitleFa}</span>
@@ -432,7 +438,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
                 بازه محاسبه‌شده آموزشی: {toPersianDigits(result.minSafeMl.toFixed(1))} تا{' '}
                 {toPersianDigits(result.maxSafeMl.toFixed(1))} mL · {formulation.intervalFa}
               </div>
-            </div>
+            </div>}
 
             <div className="flex flex-wrap gap-2">
               <button
@@ -483,15 +489,15 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
             </label>
           </div>
 
-          <p className="text-xs leading-5 text-[var(--mano-success-ink)]">
+          {!copyBlocked && <p className="text-xs leading-5 text-[var(--mano-success-ink)]">
             <CheckSquare className="ml-1 inline h-4 w-4 shrink-0" />
             {result.alertBodyFa}
-          </p>
+          </p>}
         </section>
       ) : null}
 
       </div>
-      <DisclosureSection density="compact" titleFa="خط زمانی ۲۴ ساعته تب و داروها" subtitleFa="مشاهده و ثبت نوبت‌های واقعی" icon={<Clock className="size-4" />} tone="sage">
+      <DisclosureSection defaultOpen density="compact" titleFa="خط زمانی ۲۴ ساعته تب و داروها" subtitleFa="مشاهده و ثبت نوبت‌های واقعی" icon={<Clock className="size-4" />} tone="sage">
         <FeverDoseTimelineCard embedded />
       </DisclosureSection>
 
