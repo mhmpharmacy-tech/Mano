@@ -1066,6 +1066,10 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
       (atlas.compareDocumentPosition(toolbox) & Node.DOCUMENT_POSITION_FOLLOWING));
   });
   assert.equal(homeOrder, true, "Role access, primary care, atlas and extended tools follow the intended reading order");
+  await page.getByTestId("home-open-toolbox").click();
+  await page.getByRole("dialog", { name: "کشوی ابزارهای کلیدی مراقبت" }).waitFor();
+  await page.keyboard.press("Escape");
+  assert.equal(await page.getByRole("dialog", { name: "کشوی ابزارهای کلیدی مراقبت" }).count(), 0);
   await page.getByTestId("home-apothecary-toolbox").screenshot({ path: "web-artifacts/reference-toolbox-412.png" });
   await page.getByTestId("fever-dose-timeline-card").screenshot({ path: "web-artifacts/reference-timeline-412.png" });
   await openRoute(page, "my-child", "my-child-screen");
@@ -1273,6 +1277,7 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     }
     await search.fill("NAN HA2");
     await catalog.locator('[data-atlas-product-link="family:nan-ha-2"]').waitFor();
+    assert.equal(await catalog.getByTestId("atlas-result-open").getAttribute("href"), "#/product-atlas/" + encodeURIComponent("family:nan-ha-2"));
     assert.equal(await catalog.locator("ul > li").count(), 1);
     for (const [query, guideId] of [["تب‌سنج", "thermometry"], ["ترمومتر", "thermometry"], ["سرنگ", "oral_syringe_liquid"]]) {
       await search.fill(query);
