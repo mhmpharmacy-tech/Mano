@@ -16,7 +16,6 @@ import {
   PenLine,
   Pill,
   Plus,
-  Ruler,
   Save,
   Scale,
   ShieldAlert,
@@ -379,34 +378,26 @@ const LegacyMyChildScreen: React.FC = () => {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-2 border-y border-[var(--mano-hairline)] py-3 sm:grid-cols-2">
-            <div className="min-w-0 space-y-1 rounded-xl border border-[var(--mano-border)] p-3">
-              <div className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[var(--mano-muted)]">
-                <Scale aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
-                <span>وزن</span>
-              </div>
-              <div className="text-xs font-extrabold tabular-nums text-[var(--mano-ink)]">
-                {childProfile.weightKgText.trim() ? `${toPersianDigits(childProfile.weightKgText.trim())} کیلوگرم` : 'ثبت نشده'}
-              </div>
+          <div className="orbit-facts">
+            <div>
+              <strong><Baby aria-hidden="true"/>مشخصات کودک</strong>
+              <p>{childProfile.aliasFa.trim() || 'نام ثبت نشده'}</p>
+              <p>{summarySubtitleParts}</p>
             </div>
-            <div className="min-w-0 space-y-1 rounded-xl border border-[var(--mano-border)] p-3">
-              <div className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[var(--mano-muted)]">
-                <Ruler aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-info)]" />
-                <span>قد</span>
-              </div>
-              <div className="text-xs font-extrabold tabular-nums text-[var(--mano-ink)]">
-                {latestHeightCm !== null ? `${toPersianDigits(String(latestHeightCm))} سانتی‌متر` : 'ثبت نشده'}
-              </div>
+            <div>
+              <strong><Scale aria-hidden="true"/>وزن و قد</strong>
+              <p>وزن · {childProfile.weightKgText.trim() ? toPersianDigits(childProfile.weightKgText.trim())+' کیلوگرم' : 'ثبت نشده'}</p>
+              <p>قد · {latestHeightCm !== null ? toPersianDigits(String(latestHeightCm))+' سانتی‌متر' : 'ثبت نشده'}</p>
             </div>
-            <div className="min-w-0 space-y-1 rounded-xl border border-[var(--mano-border)] p-3 sm:col-span-2">
-              <div className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[var(--mano-muted)]">
-                <ShieldAlert aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-danger)]" />
-                <span>حساسیت</span>
-              </div>
-              <div className="break-words text-sm font-extrabold text-[var(--mano-ink)]">
-                {childProfile.allergiesFa.trim() || 'ثبت نشده'}
-              </div>
+            <div>
+              <strong><ShieldAlert aria-hidden="true"/>حساسیت‌ها</strong>
+              <p>{childProfile.allergiesFa.trim() || 'ثبت نشده'}</p>
             </div>
+            <button type="button" onClick={()=>setG6pdModalOpen(true)}>
+              <strong><ShieldAlert aria-hidden="true"/>سپر فاویسم (G6PD)</strong>
+              <span>{g6pdShieldEnabled ? 'پایش فعال است' : 'پایش غیرفعال است'}</span>
+              <span>مشاهدهٔ جزئیات</span>
+            </button>
           </div>
 
           {(childProfile.pastMedicalHistoryFa?.trim() || childProfile.currentMedsFa?.trim()) ? (
