@@ -344,7 +344,7 @@ export const HomeScreen: React.FC = () => {
         ))}
       </section>
 
-      <section aria-label="علائم هشدار" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-xs leading-6 text-[var(--mano-danger-ink)]">
+      <section aria-label="علائم هشدار و نیاز به مراجعهٔ فوری به پزشک" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-xs leading-6 text-[var(--mano-danger-ink)]">
         <p data-testid="home-follow-up-safety" className="min-w-0 flex-1 basis-56">
           در صورت بروز علائم خطر فوراً به اورژانس مراجعه کنید؛ برای تداوم یا تشدید علائم با پزشک مشورت کنید.
           تب ۳۸ درجه در نوزاد زیر ۳ ماه یا علائم شدید (تنگی نفس، بی‌حالی شدید، تشنج): مراجعه فوری به اورژانس.
