@@ -396,31 +396,29 @@ const LegacyMyChildScreen: React.FC = () => {
             </button>
           </div>
 
-          {(childProfile.pastMedicalHistoryFa?.trim() || childProfile.currentMedsFa?.trim()) ? (
-            <div
-              data-testid="child-overview-clinical-history"
-              className="grid grid-cols-1 gap-2 pt-1 text-xs sm:grid-cols-2"
-            >
-              <div className="flex items-start gap-2">
-                <Stethoscope aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--mano-plum)]" />
-                <div className="min-w-0">
-                  <span className="font-bold text-[var(--mano-muted)]">سابقه بیماری‌های قبلی: </span>
-                  <span className="font-semibold text-[var(--mano-ink)]">
-                    {childProfile.pastMedicalHistoryFa?.trim() || 'ثبت نشده'}
-                  </span>
-                </div>
-              </div>
-              <div className="flex items-start gap-2">
-                <Pill aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
-                <div className="min-w-0">
-                  <span className="font-bold text-[var(--mano-muted)]">داروهای فعلی: </span>
-                  <span className="font-semibold text-[var(--mano-ink)]">
-                    {childProfile.currentMedsFa?.trim() || 'ثبت نشده'}
-                  </span>
-                </div>
+          <div
+            data-testid="child-overview-clinical-history"
+            className="grid grid-cols-1 gap-2 pt-1 text-xs sm:grid-cols-2"
+          >
+            <div className="flex items-start gap-2">
+              <Pill aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
+              <div className="min-w-0">
+                <span className="font-bold text-[var(--mano-muted)]">داروهای فعلی: </span>
+                <span className="font-semibold text-[var(--mano-ink)]">
+                  {childProfile.currentMedsFa?.trim() || 'ثبت نشده'}
+                </span>
               </div>
             </div>
-          ) : null}
+            <div className="flex items-start gap-2">
+              <Stethoscope aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--mano-plum)]" />
+              <div className="min-w-0">
+                <span className="font-bold text-[var(--mano-muted)]">سابقه بیماری‌های قبلی: </span>
+                <span className="font-semibold text-[var(--mano-ink)]">
+                  {childProfile.pastMedicalHistoryFa?.trim() || 'ثبت نشده'}
+                </span>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* G6PD Favism Safety Hub */}
