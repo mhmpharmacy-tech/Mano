@@ -1,8 +1,10 @@
+import { useId } from 'react';
 import { formatTempC, type FeverDoseTimelineSnapshot } from '../domain/feverDoseTimelineEngine.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 
 export function RecordedFeverChart({ snapshot }: { snapshot: FeverDoseTimelineSnapshot }) {
   const { windowStartMs, windowEndMs, tempPoints, dosePoints } = snapshot;
+  const shade = useId();
   const span = windowEndMs - windowStartMs;
   const inWindow = (ts: number) => Number.isFinite(ts) && ts >= windowStartMs && ts <= windowEndMs;
   const temps = tempPoints.filter(point => inWindow(point.timestampMs) && Number.isFinite(point.tempCelsius));
@@ -15,7 +17,9 @@ export function RecordedFeverChart({ snapshot }: { snapshot: FeverDoseTimelineSn
   const high = Math.max(40, ...values);
   const x = (ts: number) => 38 + 332 * (ts - windowStartMs) / span;
   const y = (degrees: number) => 12 + 82 * (high - degrees) / (high - low);
-  const grid = [high, (high + low) / 2, low];
+  const grid = Array.from({length:5},(_,i)=>high-i*(high-low)/4);
+  const trace = temps.map(t=>x(t.timestampMs)+','+y(t.tempCelsius)).join(' ');
+  const times = Array.from({length:7},(_,i)=>windowStartMs+i*span/6);
 
   return (
     <figure className="mano-reference-chart" data-testid="recorded-fever-chart">
@@ -26,7 +30,20 @@ export function RecordedFeverChart({ snapshot }: { snapshot: FeverDoseTimelineSn
             {latest && <span>آخرین دما <b>{formatTempC(latest.tempCelsius)}</b> · {latest.timeLabelFa}</span>}
             {doses.slice(-2).reverse().map(d=><span key={d.id}><b>{d.medicationNameFa}</b> · {d.givenAtLabelFa}</span>)}
           </div>
-          <svg aria-hidden="true" viewBox="0 0 386 126" className="mt-2 block h-auto w-full max-h-[15rem]" style={{ direction: "ltr" }}>
+          <svg aria-hidden="true" viewBox="0 0 396 138" className="mt-2 block h-auto w-full max-h-[15rem]" style={{ direction: "ltr" }}>
+            <defs>
+              <linearGradient id={shade} x2="0" y2="1">
+                <stop stopColor="#279d95" stopOpacity=".25"/>
+                <stop offset="1" stopColor="#279d95" stopOpacity=".01"/>
+              </linearGradient>
+            </defs>
+            {times.map(ts=><g key={ts}>
+              <path d={'M'+x(ts)+' 12V114'} stroke="var(--mano-border)" strokeDasharray="2 3" strokeWidth=".6"/>
+              <text x={x(ts)} y="130" textAnchor="middle" fill="var(--mano-muted)" fontSize="9">
+                {new Date(ts).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit',hour12:false})}
+              </text>
+            </g>)}
+            {temps.length > 1 && <polygon points={x(temps[0].timestampMs)+',94 '+trace+' '+x(temps[temps.length-1].timestampMs)+',94'} fill={`url(#${shade})`}/>}
             {temps.length > 0 ? grid.map(value => (
               <g key={value}>
                 <path d={'M38 ' + y(value) + 'H370'} stroke="var(--mano-border)" />
@@ -35,7 +52,7 @@ export function RecordedFeverChart({ snapshot }: { snapshot: FeverDoseTimelineSn
                 </text>
               </g>
             )) : null}
-            {temps.length > 1 && <polyline points={temps.map(t=>x(t.timestampMs)+','+y(t.tempCelsius)).join(' ')} fill="none" stroke="#239a98" strokeWidth="1.6" strokeLinejoin="round"/>}
+            {temps.length > 1 && <polyline points={trace} fill="none" stroke="#239a98" strokeWidth="1.6" strokeLinejoin="round"/>}
             {temps.map(point => <circle key={point.id} data-testid="recorded-temperature-dot" cx={x(point.timestampMs)} cy={y(point.tempCelsius)} r="3.5"
               fill="var(--mano-primary)" stroke="var(--mano-surface)" strokeWidth="1.5"><title>{formatTempC(point.tempCelsius)}، {point.timeLabelFa}</title></circle>)}
             {doses.length > 0 ? <path d="M38 110H370" stroke="var(--mano-border)" strokeDasharray="3 3" /> : null}

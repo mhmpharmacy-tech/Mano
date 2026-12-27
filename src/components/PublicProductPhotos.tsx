@@ -1,3 +1,4 @@
+import { OrbitIndex } from './OrbitIndex.tsx';
 import { isOwnerCatalogVisible } from '../domain/unifiedProductReview.ts';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
 import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
@@ -209,6 +210,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     {afterSearch}
     {atlasMode && !fixedCategory && <>
       <AtlasCategoryBrowser selected={filter} counts={atlasCategoryCounts} previews={categoryPreviews} onSelect={selectCategory} />
+      <OrbitIndex search={term=>{selectCategory(''); updateQuery(term); document.getElementById(searchId)?.focus();}} />
       {<div className="flex flex-wrap items-center gap-2">
         <button type="button" disabled={!category && !subCategory} className="mano-btn-outline min-h-[44px] disabled:opacity-40" onClick={() => { selectCategory(''); focusSearch(); }}>پاک‌کردن فیلتر</button>
         {category && <p className="text-sm font-bold text-[var(--mano-ink)]">دسته انتخاب‌شده · {ATLAS_CATEGORIES[category]}</p>}
