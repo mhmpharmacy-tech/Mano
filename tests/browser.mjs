@@ -1986,7 +1986,10 @@ try {
   assert.equal(await page.getByTestId("educational-syringe-scale").count(), 0, "Unconfirmed volume must not reveal a syringe marker");
   await checkbox.check();
   await result.waitFor({ state: "visible" });
-  assert.ok(await page.getByTestId("educational-syringe-scale").isVisible(), "Confirmed in-range educational volume can show a schematic");
+  const visualResult = result.getByTestId("dose-visual-result");
+  const doseSchematic = visualResult.getByTestId("educational-syringe-scale");
+  assert.ok(await doseSchematic.isVisible(), "The confirmed marked syringe must be visible with the numeric result");
+  assert.ok(await visualResult.evaluate(el => !el.closest("details") && !!(el.compareDocumentPosition(document.querySelector('[data-testid="dose-actual-volume"]')) & Node.DOCUMENT_POSITION_FOLLOWING)), "The open visual result must come before the administration form");
   assert.ok(await page.getByTestId("oral-volume-units-guide").isVisible(), "Existing safe unit guide is reachable from calculator");
   assert.ok(await save.isVisible());
   assert.ok(await save.isDisabled(), "A calculated dose is not an administered dose until explicitly confirmed");
