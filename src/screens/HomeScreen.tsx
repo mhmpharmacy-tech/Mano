@@ -1,6 +1,4 @@
-import photos from '../data/catalog-review/published-product-photos.json';
-import { isOwnerCatalogVisible } from '../domain/unifiedProductReview.ts';
-import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
+import { OrbitShelf } from '../components/OrbitShelf.tsx';
 import { MessageCircle, MessagesSquare } from 'lucide-react';
 import { privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useMemo, useState } from 'react';
@@ -32,8 +30,6 @@ import { NonDrugFeverCareSheet } from '../components/NonDrugFeverCareSheet.tsx';
 import { OfflineEmergencyModal } from '../components/OfflineEmergencyModal.tsx';
 import { OrbitCareHeroTrustStrip } from '../components/OrbitCareDashboardSections.tsx';
 
-const shelfKeys = new Set(['base:alhavi-adokid','base:alhavi-neo-zinc','variant:var_iron_liposofer_forte','variant:var_multi_vivakids_drops']);
-const shelfPhotos = photos.entries.filter(p=>shelfKeys.has(p.productKey) && isOwnerCatalogVisible(p.productKey));
 
 // Curated 6 high-frequency daily essentials (Hero already groups symptom, fever, nutrition and pharmacist entry).
 const PRACTICAL_TOOL_IDS: readonly FeatureId[] = [
@@ -459,8 +455,7 @@ export const HomeScreen: React.FC = () => {
           <button key={item.id} type="button" className="mano-reference-tile" data-tone={item.tone}
             data-testid={'reference-care-' + item.id} onClick={() => navigate({ name: item.id })}>
             <span className="orbit-tile-art" aria-hidden="true">
-              {item.tone==='amber' ? <span className="orbit-shelf">{shelfPhotos.map(photo=>
-                <img key={photo.productKey} src={normalizedPackshotPath(photo.path,photo.sha256)} alt=""/>)}</span>
+              {item.tone==='amber' ? <OrbitShelf />
               : item.tone==='rose' ? <img src="/assets/orbit/fever.webp" alt=""/>
               : item.tone==='teal' ? <img src="/assets/orbit/care.webp" alt=""/>
               : <><MessagesSquare className="orbit-mobile"/><MessageCircle className="orbit-mobile"/><span className="orbit-wide orbit-dialogue"><span>پرسش از داروساز مانو کید</span><span>سلام، برای بررسی تداخل داروها چه اطلاعاتی لازم است؟</span></span></>}
