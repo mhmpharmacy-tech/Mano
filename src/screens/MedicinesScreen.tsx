@@ -178,10 +178,28 @@ export const MedicinesScreen: React.FC = () => {
         variant="sheet"
         accentTone="emerald"
         eyebrowFa="ایمنی مصرف · دارونامه و سوسپانسیون‌ها"
-        titleFa="دارونامه اطفال، سوسپانسیون‌ها، بررسی تداخل و چک‌لیست ایمنی"
-        descriptionFa="۱۰ راهنمای تخصصی داروی کودک همراه با مرجع سوسپانسیون‌های رایج، بررسی‌گر تداخل و ۸ گام ایمنی پیش از خوراندن دارو"
+        titleFa="دارونامه کودک"
+        descriptionFa="نام دارو را پیدا کنید، یا جداگانه تداخل و دستور نگهداری را بررسی کنید."
         onBackHome={() => navigate({ name: 'home' })}
       />
+
+      {/* Calm Anti-Self-Medication Editorial Note */}
+      <div
+        data-testid="parent-medication-guard-banner"
+        className="mano-sheet-section mano-sheet-band-sage text-xs leading-6 text-[var(--mano-ink)]"
+      >
+        <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
+          <ShieldCheck className="h-4 w-4 shrink-0" />
+          <span>این بخش برای آماده‌سازی ایمن است، نه تجویز خودسرانه</span>
+        </div>
+        <p className="mt-1 text-[var(--mano-muted)]">
+          توضیحات این فهرست به زبان ساده برای خواندن درست برچسب، تکان دادن سوسپانسیون، فاصله ساعت و پرهیز از اشتباهات خانگی نوشته شده است. داروهای دارای برچسب{' '}
+          <strong className="text-[var(--mano-ink)]">«نیازمند نسخه پزشک»</strong>{' '}
+          هرگز نباید بدون معاینه تجویز شوند؛ جزییات تخصصی فارماکولوژی در بخش{' '}
+          <strong className="text-[var(--mano-ink)]">میز داروساز (مرور بالینی)</strong>{' '}
+          نگهداری می‌شود.
+        </p>
+      </div>
 
       <nav className="mano-sheet-section flex flex-wrap gap-2.5" aria-label="راهنمای ایمنی دارو برای خانواده">
         <a className="mano-btn-outline min-h-[44px]" href="#/faq?guide=medicines" data-testid="medicine-family-safety-guide">پرسش‌های مصرف هم‌زمان داروها</a>
@@ -238,26 +256,6 @@ export const MedicinesScreen: React.FC = () => {
         </div>
       </DisclosureSection>
 
-      <ScopedPackageGallery title="تصاویر بسته‌بندی داروها" categories={['medicine']} />
-
-      {/* Calm Anti-Self-Medication Editorial Note */}
-      <div
-        data-testid="parent-medication-guard-banner"
-        className="mano-sheet-section mano-sheet-band-sage text-xs leading-6 text-[var(--mano-ink)]"
-      >
-        <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
-          <ShieldCheck className="h-4 w-4 shrink-0" />
-          <span>این بخش برای آماده‌سازی ایمن است، نه تجویز خودسرانه</span>
-        </div>
-        <p className="mt-1 text-[var(--mano-muted)]">
-          توضیحات این فهرست به زبان ساده برای خواندن درست برچسب، تکان دادن سوسپانسیون، فاصله ساعت و پرهیز از اشتباهات خانگی نوشته شده است. داروهای دارای برچسب{' '}
-          <strong className="text-[var(--mano-ink)]">«نیازمند نسخه پزشک»</strong>{' '}
-          هرگز نباید بدون معاینه تجویز شوند؛ جزییات تخصصی فارماکولوژی در بخش{' '}
-          <strong className="text-[var(--mano-ink)]">میز داروساز (مرور بالینی)</strong>{' '}
-          نگهداری می‌شود.
-        </p>
-      </div>
-
       {/* Searchable 10 Medications List */}
       <section className="mano-sheet-section space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -268,6 +266,7 @@ export const MedicinesScreen: React.FC = () => {
             <Search className="pointer-events-none absolute right-3 top-4 h-4 w-4 text-[var(--mano-muted)]" />
             <input
               type="search"
+              aria-label="جست‌وجوی نام دارو"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="جست‌وجو: استامینوفن، سیتیریزین، قطره آهن..."
@@ -476,6 +475,8 @@ export const MedicinesScreen: React.FC = () => {
           </div>
         ) : null}
       </section>
+
+      <ScopedPackageGallery title="تصاویر بسته‌بندی داروها" categories={['medicine']} />
 
       {/* Active G6PD / Favism Shield — permanent safety shield band */}
       <G6pdActiveShieldCard embedded />

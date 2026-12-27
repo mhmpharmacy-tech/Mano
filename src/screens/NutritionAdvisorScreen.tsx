@@ -142,12 +142,8 @@ export const NutritionAdvisorScreen: React.FC = () => {
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      <nav className="mano-sheet-section" aria-label="راهنمای خانواده درباره مکمل">
-        <a href="#/faq?guide=nutrition" className="mano-btn-outline min-h-[44px]" data-testid="nutrition-family-guide">آیا کودک به مکمل نیاز دارد؟</a>
-      </nav>
-
       <div
-        className="mano-sheet-section grid grid-cols-1 gap-2 sm:grid-cols-3"
+        className="mano-sheet-section grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-2"
         role="tablist"
         aria-label="بخش‌های تغذیه کودک"
         data-testid="nutrition-section-tabs"
@@ -199,6 +195,9 @@ export const NutritionAdvisorScreen: React.FC = () => {
         </button>
       </div>
 
+      {nutritionSection === 'planner' && <nav className="mano-sheet-section" aria-label="راهنمای خانواده درباره مکمل">
+        <a href="#/faq?guide=nutrition" className="mano-btn-outline min-h-[44px]" data-testid="nutrition-family-guide">آیا کودک به مکمل نیاز دارد؟</a>
+      </nav>}
       {nutritionSection === 'formula' ? (
         <section className="mano-sheet-section">
           <InfantFormulaHubAndComparatorSection

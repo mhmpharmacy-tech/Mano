@@ -5,6 +5,7 @@ import { BookOpen, CheckCircle2, Cpu, ShieldAlert, Wrench } from 'lucide-react';
 import { DEVICE_GUIDES } from '../data/contentRepository.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { DisclosureSection } from '../components/DisclosureSection.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { InteractiveOralSyringeLabCard, InteractiveThermometerLabCard } from '../components/PediatricLabComponents.tsx';
 import { UnifiedComparisonHub } from '../components/UnifiedComparisonHub.tsx';
@@ -29,8 +30,7 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      {/* Interactive Medication Use Academy (Checklists, Timers & Discard-Date Trackers) */}
-      <MedicationUseAcademyPanel initialGuideId={initialGuideId} />
+      {initialGuideId && <MedicationUseAcademyPanel initialGuideId={initialGuideId} />}
 
       {/* Intro Banner */}
       <section className="mano-sheet-section mano-sheet-band-sage grid grid-cols-1 items-center gap-5 md:grid-cols-3">
@@ -127,6 +127,10 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
           </div>
         </div>
       </section>
+
+      {!initialGuideId && <DisclosureSection titleFa="آموزش استفاده از دارو و وسایل" density="compact" summaryTestId="devices-academy-open">
+        <MedicationUseAcademyPanel />
+      </DisclosureSection>}
 
       <CompactToolGroup title="تمرین و مقایسه ابزارها" initial="syringe" tools={[
         { id: 'syringe', label: 'تمرین با سرنگ خوراکی', content: <InteractiveOralSyringeLabCard embedded /> },
