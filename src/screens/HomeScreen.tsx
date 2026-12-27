@@ -206,7 +206,7 @@ export const HomeScreen: React.FC = () => {
       {/* 1. Luminous Soft-Glass Hero Sanctuary — Product Introduction & Quick Actions */}
       <section
         aria-labelledby="home-heading"
-        data-testid="home-hero-banner"
+        data-testid="home-hero-banner" data-reference-hero
         className="relative isolate overflow-hidden rounded-[28px] border border-[var(--mano-glass-border)] bg-gradient-to-br from-[var(--mano-family-hero-start)] via-[var(--mano-family-hero-mid)] to-[var(--mano-family-hero-end)] p-5 text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-focal),var(--mano-glass-rim)] sm:p-7"
       >
         <div
@@ -383,12 +383,12 @@ export const HomeScreen: React.FC = () => {
                 </button>
 
             </div>
-            {/* Universal Quick Search Pill */}
+            {/* Universal Quick Search Pill, after task-first and emergency actions. */}
             <div className="flex flex-wrap items-center gap-3 border-t border-[var(--mano-primary-border)]/60 pt-4 dark:border-white/15">
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                data-testid="home-search-btn"
+                data-testid="home-search-btn" data-reference-search
                 className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-5 py-2.5 text-xs font-bold text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-glass)] backdrop-blur-md transition-all hover:bg-[var(--mano-surface)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] sm:w-auto"
               >
                 <Search aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
@@ -403,7 +403,7 @@ export const HomeScreen: React.FC = () => {
               aria-hidden="true"
               className="pointer-events-none absolute h-60 w-60 rounded-full bg-gradient-to-br from-[var(--mano-hero-glow)]/40 via-[var(--mano-hero-halo)]/24 to-transparent blur-2xl"
             />
-            <div className="relative z-10 flex h-40 w-40 max-w-full items-center justify-center rounded-full border border-white/40 bg-white/25 p-2 shadow-[var(--mano-shadow-focal)] backdrop-blur-md dark:border-white/15 dark:bg-white/5 lg:h-48 lg:w-48">
+            <div className="mano-reference-mascot relative z-10 flex h-40 w-40 max-w-full items-center justify-center rounded-full border border-white/40 bg-white/25 p-2 shadow-[var(--mano-shadow-focal)] backdrop-blur-md dark:border-white/15 dark:bg-white/5 lg:h-48 lg:w-48">
               <img
                 src="/assets/images/mano-orbit-transparent.png"
                 alt="دستیار دیجیتال سلامت کودک مانو کید"
@@ -431,6 +431,22 @@ export const HomeScreen: React.FC = () => {
           ))}</div>
         </AccessibleDialog>
       )}
+
+      <section aria-label="مسیرهای اصلی مراقبت" className="mano-reference-home-tiles" data-testid="reference-care-tiles">
+        {([
+          { id: 'fever-dose', title: 'دوز و ثبت تب', detail: 'حجم دارو، ثبت دما و مرور نوبت‌های ثبت‌شده', icon: 'Thermometer', tone: 'rose' },
+          { id: 'product-atlas', title: 'دارو و مکمل کودک', detail: 'جست‌وجو و مقایسه بر اساس نام، بسته و غلظت', icon: 'Pill', tone: 'amber' },
+          { id: 'symptoms', title: 'بررسی علائم و راهنمای مراقبت', detail: 'نشانه‌های خطر و قدم بعدی برای خانواده', icon: 'Stethoscope', tone: 'teal' },
+          { id: 'ask-pharmacist', title: 'گفت‌وگو با داروساز', detail: 'پرسش غیرفوری دربارهٔ مصرف و تداخل‌ها', icon: 'NotebookPen', tone: 'violet' },
+        ] as const).map(item => (
+          <button key={item.id} type="button" className="mano-reference-tile" data-tone={item.tone}
+            data-testid={'reference-care-' + item.id} onClick={() => navigate({ name: item.id })}>
+            <span className="mano-reference-tile-icon" aria-hidden="true"><ManoFeatureGlyph iconKey={item.icon} className="size-8" /></span>
+            <span className="min-w-0"><strong>{item.title}</strong><small>{item.detail}</small></span>
+            <ArrowLeft className="size-5 shrink-0" aria-hidden="true" />
+          </button>
+        ))}
+      </section>
 
       {/* Product discovery follows the primary care actions; keep its direct entry. */}
       <button type="button" data-testid="home-product-atlas" onClick={() => navigate({ name: 'product-atlas' })} className="flex min-h-[64px] w-full items-center justify-between gap-[8px] rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-[12px] text-right focus-visible:outline-2 focus-visible:outline-offset-2">

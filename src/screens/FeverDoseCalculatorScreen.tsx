@@ -145,7 +145,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
   };
 
   return (
-    <div className="mano-sheet" data-testid="fever-dose-screen">
+    <div className="mano-sheet mano-reference-route" data-testid="fever-dose-screen">
       <ManoPageHeader
         variant="sheet"
         accentTone="emerald"
@@ -400,6 +400,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
       )}
 
       {/* Step 4: Visual Syringe & Numeric Output */}
+      <div className="mano-reference-volume">
       <VisualSyringeCanvas
         formulation={formulation}
         result={result}
@@ -485,6 +486,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         </section>
       ) : null}
 
+      </div>
       <DisclosureSection density="compact" titleFa="خط زمانی ۲۴ ساعته تب و داروها" subtitleFa="مشاهده و ثبت نوبت‌های واقعی" icon={<Clock className="size-4" />} tone="sage">
         <FeverDoseTimelineCard embedded />
       </DisclosureSection>
