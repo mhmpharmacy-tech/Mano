@@ -3166,6 +3166,26 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1169"
       ],
       "note": "Typecheck, production build and Chromium scoped seven-path UI smoke passed. No clinical logic changed. Stacked on PR #1168; integration and deployment pending."
+    },
+    {
+      "id": "mano-ui-scoped-catalog-1168-merge-d8db334",
+      "type": "merge",
+      "observed_main": "d8db33425daa9aeffeccd368554794626859c56c",
+      "status": "merged",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1168"
+      ],
+      "note": "Eight PR workflows passed on f36858cf; squash merged. Push CI and deployment are independent."
+    },
+    {
+      "id": "mano-ui-primary-tasks-1169-main-sync-5bfa590",
+      "type": "system-check",
+      "observed_main": "d8db33425daa9aeffeccd368554794626859c56c",
+      "status": "pending-ci",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1169"
+      ],
+      "note": "Synchronized to main with exactly nine scoped files; head 5bfa59060b766945798c278bd31b424f9ee7e179."
     }
   ]
 }
