@@ -1,5 +1,5 @@
 import { AtlasDisclosure } from '../components/AtlasDisclosure.tsx';
-import { PublicProductPhotos } from '../components/PublicProductPhotos.tsx';
+import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
 import {ComplementaryFoodGuide} from '../components/FamilyCareIntake.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Baby, Loader2, ShieldAlert, Sparkles, Utensils, XCircle } from 'lucide-react';
@@ -207,6 +207,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
             childAliasFa={childProfile.aliasFa?.trim() || 'کودک'}
             onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
           />
+          <ScopedPackageGallery title="تصاویر بسته‌بندی شیر خشک" categories={['formula', 'special_formula']} />
         </section>
       ) : nutritionSection === 'food_cereal' ? (
         <section className="mano-sheet-section">
@@ -215,11 +216,10 @@ export const NutritionAdvisorScreen: React.FC = () => {
             childAgeMonths={hasValidAge ? ageMonths : null}
             onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
           />
+          <ScopedPackageGallery title="تصاویر بسته‌بندی غذا و غلات کودک" categories={['food', 'special_nutrition', 'appetite_growth']} />
         </section>
       ) : (
         <>
-          <PublicProductPhotos category="special_formula" />
-
           <ComplementaryFoodGuide embedded />
 
           <form

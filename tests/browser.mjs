@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 import assert from "node:assert/strict";
 import { verifyMagazine } from "./magazine-browser.mjs";
+import { verifyScopedCatalogNavigation } from "./catalog-navigation-browser.mjs";
 
 const browserName = process.env.MANO_BROWSER || "chromium";
 const browserType = new Map([["chromium", chromium], ["firefox", firefox], ["webkit", webkit]]).get(browserName);
@@ -392,7 +393,7 @@ async function verifyRemainingFormDialogs(browser, errors) {
   await page.keyboard.press("Escape");
 
   await page.getByTestId("tab-supplements").click();
-  await openChildDisclosure(page, "مرور سریع مکمل‌ها و محصولات بهداشتی داروخانه‌ای ایران (۱۰ دسته)");
+  await openChildDisclosure(page, "مرور سریع مکمل‌های کودک");
   const productTrigger = page.locator('[data-testid^="supplement-product-"]').first();
   await productTrigger.click();
   const product = page.locator("#mano-supplement-product-dialog");
@@ -1250,8 +1251,7 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     assert.equal(await search.inputValue(), "");
     assert.doesNotMatch(await ordinaryRow.innerText(), /مرجع تصویری عمومی/);
     const gallery = section.getByTestId("atlas-public-results");
-    await gallery.locator("figure[data-product-key]").first().waitFor();
-    assert.doesNotMatch(await gallery.innerText(), /مرجع تصویری بسته|تصویر رسمی سازنده|عکس بسته‌بندی/);
+    assert.equal(await gallery.count(), 0, "Unscoped atlas has no mixed photo gallery");
     for (const q of ["NAN AL 110", "نان ال ۱۱۰"]) {
       await search.fill(q);
       await notice.waitFor();
@@ -1888,6 +1888,7 @@ try {
 
   browser = await browserType.launch({ headless: true });
   await verifyMagazine(browser, origin);
+  await verifyScopedCatalogNavigation(browser, origin);
   await verifyLazyRouteFailureRecovery(browser);
   const context = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, locale: "fa-IR" });
   const page = await context.newPage();

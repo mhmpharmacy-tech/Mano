@@ -1,5 +1,7 @@
+import { CompactToolGroup } from '../components/CompactToolGroup.tsx';
+import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
 import React, { useState } from 'react';
-import { BookOpen, CheckCircle2, Cpu, ShieldAlert, SlidersHorizontal, Thermometer, Wrench } from 'lucide-react';
+import { BookOpen, CheckCircle2, Cpu, ShieldAlert, Wrench } from 'lucide-react';
 import { DEVICE_GUIDES } from '../data/contentRepository.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
@@ -7,7 +9,6 @@ import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { InteractiveOralSyringeLabCard, InteractiveThermometerLabCard } from '../components/PediatricLabComponents.tsx';
 import { UnifiedComparisonHub } from '../components/UnifiedComparisonHub.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
-import { DisclosureSection } from '../components/DisclosureSection.tsx';
 import { MedicationUseAcademyPanel } from '../components/MedicationUseAcademyPanel.tsx';
 
 export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideId}) => {
@@ -127,33 +128,13 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
         </div>
       </section>
 
-      {/* Collapsible Interactive Practice Labs & Scientific Comparison */}
-      <DisclosureSection
-        titleFa="آزمایشگاه بصری سرنگ خوراکی و غلظت مایعات"
-        subtitleFa="تمرین تبدیل سن، وزن و غلظت قطره یا شربت روی سرنگ مدرج"
-        tone="sage"
-        icon={<SlidersHorizontal className="h-4 w-4 shrink-0" />}
-        defaultOpen
-      >
-        <InteractiveOralSyringeLabCard embedded />
-      </DisclosureSection>
+      <CompactToolGroup title="تمرین و مقایسه ابزارها" initial="syringe" tools={[
+        { id: 'syringe', label: 'تمرین با سرنگ خوراکی', content: <InteractiveOralSyringeLabCard embedded /> },
+        { id: 'thermometer', label: 'تمرین با دماسنج', content: <InteractiveThermometerLabCard embedded /> },
+        { id: 'compare', label: 'مقایسه تجهیزات', content: <UnifiedComparisonHub embedded initialTab="scientific" /> },
+      ]} />
 
-      <DisclosureSection
-        titleFa="آزمایشگاه انتخاب دماسنج و روش صحیح تب‌سنجی"
-        subtitleFa="بررسی روش استاندارد اندازه‌گیری تب متناسب با سن کودک"
-        tone="info"
-        icon={<Thermometer className="h-4 w-4 shrink-0" />}
-      >
-        <InteractiveThermometerLabCard embedded />
-      </DisclosureSection>
-
-      <DisclosureSection
-        titleFa="مرکز یکپارچه مقایسه تجهیزات، برندها و بسته‌ها"
-        subtitleFa="مقایسه بی‌طرفانه ابزارهای اندازه‌گیری، دماسنج و وسایل تنفسی همراه برندهای ایرانی"
-        tone="warm"
-      >
-        <UnifiedComparisonHub embedded initialTab="scientific" />
-      </DisclosureSection>
+      <ScopedPackageGallery title="تصاویر و راهنمای تجهیزات مراقبتی" categories={['care_device', 'feeding_device']} />
     </div>
   );
 };
