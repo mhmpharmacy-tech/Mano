@@ -123,7 +123,6 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const focusSearch = () => document.getElementById(searchId)?.focus({ preventScroll: true });
   const catalogMatches = atlasMode ? activeProducts : [];
   const deviceGuide = atlasMode && catalogMatches.length === 0 ? atlasDeviceGuideSearch(query) : undefined;
-  const hasIntakeReference = catalogMatches.some(product => product.packageIdentificationOnly);
   const catalogPageCount=Math.max(1,Math.ceil(catalogMatches.length/20));
   const activeCatalogPage=Math.min(catalogPage,catalogPageCount-1);
   const retiredQuery = isRetiredAtlasPackageSearch(query);
@@ -155,7 +154,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const updateQuery = (value: string) => {
     setQuery(value); setPage(0); setCatalogPage(0); setFamilyLimit(12); setShowMissing(false);
   };
-  const catalogResultPanel = (<details key={isIdentificationSearch ? 'typed-results' : noVisualResults ? 'text-first' : 'visual-first'} open={isIdentificationSearch || Boolean(category && (noVisualResults || hasIntakeReference))} className="space-y-2 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3" aria-label="نتایج کاتالوگ" data-testid="atlas-catalog-results">
+  const catalogResultPanel = (<details key={isIdentificationSearch ? 'typed-results' : noVisualResults ? 'text-first' : 'visual-first'} open={isIdentificationSearch || Boolean(category && noVisualResults)} className="space-y-2 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3" aria-label="نتایج کاتالوگ" data-testid="atlas-catalog-results">
       <summary className="min-h-[44px] cursor-pointer font-bold leading-7 text-[var(--mano-primary)] focus-visible:outline-2 focus-visible:outline-offset-2">{isIdentificationSearch ? 'محصولات پیدا شده' : 'فهرست همه محصولات'} ({catalogMatches.length.toLocaleString('fa-IR')})</summary>
       <p className="text-xs leading-6">نتایج متنی و تصویری از کاتالوگ مرور محصولات؛ موجودی، برچسب و کاربرد بالینی تأیید نشده‌اند.</p>
       <ul className="space-y-2">{catalogMatches.slice(activeCatalogPage*20,(activeCatalogPage+1)*20).map(product=>{
