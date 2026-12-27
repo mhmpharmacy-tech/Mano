@@ -24,7 +24,7 @@ export function AtlasCategoryBrowser({ selected, counts, previews, onSelect }: P
         {ATLAS_CATEGORY_SHELVES.map(item => (
           <button key={item.id} type="button" aria-pressed={shelfId === item.id} onClick={() => setShelfId(item.id)}
             className="min-h-[44px] rounded-xl border border-[var(--mano-border)] px-3 text-sm font-bold text-[var(--mano-ink)] aria-pressed:border-[var(--mano-primary)] aria-pressed:bg-[var(--mano-primary-soft)] focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]">
-            {item.label}
+            <span className="orbit-symbol" aria-hidden="true">{({"medicine-supplements":"💊","feeding-growth":"🍼","skin-hygiene":"🧼","care-devices":"🌡️","cough-colic":"🫁"} as Record<string,string>)[item.id]}</span>{item.label}
           </button>
         ))}
       </div>

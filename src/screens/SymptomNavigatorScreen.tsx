@@ -4,7 +4,6 @@ import {
   Loader2,
   Pill,
   Sparkles,
-  Stethoscope,
   XCircle,
 } from 'lucide-react';
 import { SYMPTOM_FLOWS, getMedicationBySlug } from '../data/contentRepository.ts';
@@ -252,7 +251,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                           : 'border-transparent bg-[var(--mano-surface-soft)]/55 hover:bg-[var(--mano-primary-soft)]/40'
                       }`}
                     >
-                      <Stethoscope aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[var(--mano-primary)]" />
+                      <span aria-hidden="true" className="orbit-symbol">{({fever:"🌡️",constipation:"🍎",cough:"🫁",diaper_rash:"🧴",diarrhea_vomiting:"🤢",runny_nose:"🤧",wet_cough:"💧",eye:"👁️",ear:"👂",abdominal_pain:"🩹",skin_rash:"🩺"} as Record<string,string>)[f.id] ?? "🩺"}</span>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                           <span className="text-sm font-bold text-[var(--mano-ink)]">{f.titleFa}</span>

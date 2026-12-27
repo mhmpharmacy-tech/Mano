@@ -494,15 +494,18 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
     assert.equal(await glyph.count(), 1, "Each supplement category must have its own glyph");
     assert.equal(await glyph.getAttribute("aria-hidden"), "true");
     const categoryArt = {
-      rec_vit_d3: "img_supp_3d_vit_d3.jpg",
-      rec_iron_drops: "img_supp_3d_iron.jpg",
-      rec_zinc_multi: "img_supp_3d_zinc_multi.jpg",
-      rec_probiotic: "img_supp_3d_probiotic.jpg",
-      rec_omega3: "img_supp_3d_omega3.jpg",
+      rec_vit_d3: [290,330],
+      rec_iron_drops: [777,330],
+      rec_zinc_multi: [1758,330],
+      rec_probiotic: [290,975],
+      rec_omega3: [777,975],
     };
     const art = glyph.locator("img");
     if (await art.count()) {
-      assert.equal(await art.getAttribute("src"), "/assets/images/" + categoryArt[id], "Category art must use the exact generic illustration, not a package photo");
+      assert.equal(await art.getAttribute("src"), "/assets/images/orbit-supplement-sprite.webp", "Only the supplied category sheet belongs here");
+      const [x,y] = categoryArt[id];
+      const [left,top,width] = await art.evaluate(i => [i.style.left,i.style.top,i.style.width].map(parseFloat));
+      assert.ok(Math.abs(left-(230-x)/4.6)<0.01 && Math.abs(top-(230-y)/4.6)<0.01 && Math.abs(width-2048/4.6)<0.01, "Wrong illustration cell for "+id);
       assert.equal(await art.getAttribute("alt"), "");
       await art.scrollIntoViewIfNeeded();
       await page.waitForFunction(testId => {

@@ -133,7 +133,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
 
   return (
     <section
-      data-testid={testId}
+      data-testid={testId} data-orbit-report=""
       className={`${
         embedded
           ? 'bg-transparent'
@@ -192,7 +192,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
       <div className="flex flex-wrap items-center gap-1.5 text-xs">
         <button
           type="button"
-          data-testid="clinic-window-24h"
+          data-testid="clinic-window-24h" aria-pressed={windowHours===24}
           onClick={() => setWindowHours(24)}
           className={`min-h-[36px] rounded-xl border px-2.5 font-bold transition-colors ${
             windowHours === 24
@@ -204,7 +204,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </button>
         <button
           type="button"
-          data-testid="clinic-window-72h"
+          data-testid="clinic-window-72h" aria-pressed={windowHours===72}
           onClick={() => setWindowHours(72)}
           className={`min-h-[36px] rounded-xl border px-2.5 font-bold transition-colors ${
             windowHours === 72
