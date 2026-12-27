@@ -1016,6 +1016,19 @@ details[open] > *:not(summary) {
 .mano-reference-tile[data-tone="rose"] { --tile-accent: var(--mano-danger); }
 .mano-reference-tile[data-tone="amber"] { --tile-accent: #93600e; }
 .mano-reference-tile[data-tone="violet"] { --tile-accent: var(--mano-plum); }
+.mano-reference-tile[data-tone="rose"],
+.mano-reference-tile[data-tone="amber"],
+.mano-reference-tile[data-tone="teal"],
+.mano-reference-tile[data-tone="violet"] {
+  color: #fff;
+  border-color: transparent;
+}
+.mano-reference-tile[data-tone="rose"] { background: #a9313c; }
+.mano-reference-tile[data-tone="amber"] { background: #885400; }
+.mano-reference-tile[data-tone="teal"] { background: #075e58; }
+.mano-reference-tile[data-tone="violet"] { background: #56318a; }
+.mano-reference-tile[data-tone] small { color: #fff; }
+.mano-reference-tile[data-tone]:hover { filter: brightness(1.08); }
 .mano-reference-tile:hover { border-color: var(--tile-accent); }
 .mano-reference-tile :is(strong,small) { display: block; overflow-wrap: anywhere; }
 .mano-reference-tile strong { font-size: clamp(.95rem, 1.8vw, 1.13rem); line-height: 1.55; }
