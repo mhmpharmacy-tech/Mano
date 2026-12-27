@@ -119,7 +119,7 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
             <path d="M72 10v38M173 14H72v30h101a7 7 0 0 0 7-7V21a7 7 0 0 0-7-7ZM180 23h24l13 3h23v6h-23l-13 3h-24M72 29H23M22 18v22M15 18h14m-14 22h14" />
           </svg>
         )}
-        <p role="status" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm leading-6">{showExactValues ? 'این حجم روی مقیاس شماتیک موجود قابل نمایش نیست؛ وسیله مناسب را با داروساز تطبیق دهید.' : 'علامت حجم پس از تأیید سن، وزن و برچسب دارو روی سرنگ نمایش داده می‌شود.'}</p>
+        <p role="status" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm leading-6">{showExactValues ? 'این حجم روی مقیاس شماتیک موجود قابل نمایش نیست؛ وسیله مناسب را با داروساز تطبیق دهید.' : showNeutralPreview ? 'علامت حجم پس از تأیید سن، وزن و برچسب دارو روی سرنگ نمایش داده می‌شود.' : 'نمایش حجم و تصویر پس از تأیید سن، وزن و برچسب امکان‌پذیر است.'}</p>
       </>}
 
       <div className="mt-2 grid grid-cols-1 divide-y divide-[var(--mano-hairline)] border-t border-[var(--mano-hairline)] pt-2 text-xs sm:grid-cols-3 sm:divide-y-0 sm:divide-x sm:divide-x-reverse">
