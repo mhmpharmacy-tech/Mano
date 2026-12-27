@@ -1433,3 +1433,11 @@ details[open] > *:not(summary) {
   [data-testid=atlas-quick-categories] [aria-label="گروه‌های اصلی"] {grid-template-columns:repeat(5,minmax(0,1fr))}
   [data-testid=symptom-navigator-screen] section[aria-labelledby^=symptom-group-] > .grid:has(>button:nth-child(3):last-child) {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* The empty pose never animates; editing inputs clears the previous volume immediately. */
+@media (prefers-reduced-motion: no-preference) {
+  .mano-syringe-piston-moving { animation: mano-syringe-piston 320ms ease-out both; }
+  .mano-syringe-liquid-moving { animation: mano-syringe-liquid 320ms ease-out both; }
+}
+@keyframes mano-syringe-piston { from { transform: translateX(0); } }
+@keyframes mano-syringe-liquid { from { transform: scaleX(0); } }
