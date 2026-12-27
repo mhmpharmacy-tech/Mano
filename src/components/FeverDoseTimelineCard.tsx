@@ -20,6 +20,7 @@ import { clinicalRuleReviewStatus } from '../domain/clinicalRuleReview.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { AccessibleDialog } from './AccessibleDialog.tsx';
 import { PharmacyClinicSummaryCard } from './PharmacyClinicSummaryCard.tsx';
+import { RecordedFeverChart } from './RecordedFeverChart.tsx';
 
 interface FeverDoseTimelineCardProps {
   compact?: boolean;
@@ -148,7 +149,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
 
   return (
     <section
-      data-testid="fever-dose-timeline-card"
+      data-testid="fever-dose-timeline-card" data-reference-timeline
       className={embedded ? "min-w-0 p-4 sm:p-5" : compact ? "mano-flow-section min-w-0 p-3 sm:p-5" : "mano-card min-w-0 p-5"}
     >
       <div className="space-y-3">
@@ -194,6 +195,8 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
           ) : null}
         </div>
       </div>
+
+      {!compact && <RecordedFeverChart snapshot={timelineSnapshot} />}
 
       {/* Dual Visual Safety-Interval Tracks (Emerald Acetaminophen & Lagoon Ibuprofen) */}
       <div className={`mt-4 grid grid-cols-1 gap-2.5 ${compact ? '' : 'md:grid-cols-2'}`}>
