@@ -20,7 +20,7 @@ import { getIranianCatalogForGuideId } from '../data/iranianPediatricCatalog.ts'
 import type { SupplementOrHygieneGuide } from '../domain/models.ts';
 import { IranianProductVariantsSection } from './IranianProductVariantsSection.tsx';
 import { IranianBrandComparator } from './IranianBrandComparator.tsx';
-import { VerifiedInfantFormulaGuideCard } from './VerifiedInfantFormulaGuideCard.tsx';
+import { VerifiedBabyCerealsGallery, VerifiedInfantFormulaGuideCard } from './VerifiedInfantFormulaGuideCard.tsx';
 import { SeverityAlert } from './SeverityAlert.tsx';
 import { DisclosureSection } from './DisclosureSection.tsx';
 import { buildSupplementProductCounseling } from '../domain/supplementProductCounseling.ts';
@@ -493,6 +493,10 @@ export const FoodSupplementsHubSection: React.FC<{
           comparatorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }}
       />
+
+      {subFilter !== 'growth' && <DisclosureSection tone="sage" density="compact" titleFa="تصاویر بسته‌بندی سرلاک و غلات کمکی">
+        <VerifiedBabyCerealsGallery embedded />
+      </DisclosureSection>}
 
       <DisclosureSection tone="plum" titleFa="مقایسه مکمل‌های غذایی">
       <div ref={comparatorRef} data-testid="food-supplements-comparator-wrap">
