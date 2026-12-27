@@ -1134,7 +1134,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await page.mouse.move(720, 620);
   await toolbarTools.hover();
   await flyout.getByTestId("header-tool-vaccines").click();
-  await page.waitForURL("**/#/vaccines");
+  await page.waitForURL(url => url.hash === "#/vaccines");
   await flyout.waitFor({ state: "detached" });
   await openRoute(page, "home", "home-screen");
   await page.setViewportSize({ width: 360, height: 820 });
