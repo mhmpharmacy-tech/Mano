@@ -90,13 +90,20 @@ class SupplementCoughManufacturerHoldersTest {
         assertEquals("داروسازی روژین", sanostol.getString("manufacturer"))
         assertEquals("شرکت روژین فارمد", sanostol.getString("authorizationHolder"))
 
-        // Verify all 64 held supplement/cough rows keep manufacturer null
+        // Check the historical holds; Asmavit has since gained exact carton evidence in #1147.
         for (i in 0 until held.length()) {
             val h = held.getJSONObject(i)
             val key = h.getString("productKey")
             val row = requireNotNull(byKey[key]) { "Missing held product $key" }
             val rid = row.optJSONObject("reportedIdentity")
-            assertTrue("Held product $key must keep manufacturer null", rid == null || rid.isNull("manufacturer"))
+            if (key == "family:asmavit-vitabiotics") {
+                assertNotNull(rid)
+                assertEquals("داروسازی بهامین فرابر پارس", rid!!.getString("manufacturer"))
+                assertEquals("ویتا آریا", rid.getString("authorizationHolder"))
+                assertTrue(row.isNull("irc"))
+            } else {
+                assertTrue("Held product $key must keep manufacturer null", rid == null || rid.isNull("manufacturer"))
+            }
             assertFalse(row.getBoolean("clinicalApproved"))
             assertFalse(row.getBoolean("labelVerified"))
             assertFalse(row.getBoolean("photoApproved"))
@@ -107,8 +114,8 @@ class SupplementCoughManufacturerHoldersTest {
         }
 
         // Verify global counts
-        assertEquals(216, rows.count { it.optJSONObject("reportedIdentity")?.isNull("manufacturer") != false })
-        assertEquals(20, rows.count { it.getString("group") == "cough" && it.optJSONObject("reportedIdentity")?.isNull("manufacturer") == false })
+        assertEquals(215, rows.count { it.optJSONObject("reportedIdentity")?.isNull("manufacturer") != false })
+        assertEquals(21, rows.count { it.getString("group") == "cough" && it.optJSONObject("reportedIdentity")?.isNull("manufacturer") == false })
         assertEquals(75, rows.count { it.getString("group") == "supplement" && it.optJSONObject("reportedIdentity")?.isNull("manufacturer") == false })
     }
 }

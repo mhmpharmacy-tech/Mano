@@ -31,3 +31,49 @@ export function compareAtlasIdentities(a: AtlasIdentity, b: AtlasIdentity) {
     status: compareAtlasField(a[key], b[key]),
   }));
 }
+
+export const MAX_ATLAS_COMPARE_PRODUCTS = 4;
+
+export type AtlasSelection = { key: string; group: string; packageIdentificationOnly?: boolean };
+
+export function toggleAtlasSelection<T extends AtlasSelection>(
+  selected: readonly T[], candidate: T, group?: string,
+): readonly T[] {
+  if (selected.some(item => item.key === candidate.key)) return selected.filter(item => item.key !== candidate.key);
+  if (candidate.packageIdentificationOnly || selected.length >= MAX_ATLAS_COMPARE_PRODUCTS ||
+      (group && candidate.group !== group) || selected.some(item => item.group !== candidate.group)) return selected;
+  return [...selected, candidate];
+}
+
+export function summarizeAtlasComparison(identities: readonly AtlasIdentity[]) {
+  return ATLAS_IDENTITY_FIELDS.map(field => {
+    const values = identities.map(identity => identity[field.key]);
+    const known = values.filter(value => compareAtlasField(value, value) === 'same_text');
+    return {
+      ...field,
+      values,
+      differs: known.some(value => compareAtlasField(known[0], value) === 'different_text'),
+      incomplete: known.length < values.length,
+    };
+  });
+}
+
+export function atlasComparisonTip(group: string, identity: AtlasIdentity) {
+  if (group === 'formula' || group === 'special_formula' || group === 'special_nutrition')
+    return 'مرحله و دستور آماده‌سازی همین بسته را چک کنید. شیرخشک تخصصی را بدون نظر پزشک عوض نکنید.';
+  if (group === 'medicine' || group === 'cough' || group === 'colic_support') {
+    if (compareAtlasField(identity.strength, identity.strength) === 'unknown')
+      return 'غلظت ثبت نشده؛ بسته را به داروساز نشان دهید و بر اساس این مقایسه جایگزین نکنید.';
+    return 'نام ماده، شکل و غلظت روی بسته را با نسخه یا دستور داروساز تطبیق دهید.';
+  }
+  if (['supplement', 'appetite_growth'].includes(group))
+    return 'مقدار هر ترکیب را در واحد یکسان و روی همان برچسب چک کنید؛ حجم بیشتر یعنی مقدار مصرف بیشتر نیست.';
+  if (group === 'oral_rehydration')
+    return 'حجم آب و مهلت نگهداری محلول را فقط از دستور همان بسته بردارید.';
+  if (group === 'feeding_device' || group === 'care_device')
+    return 'اندازه و سازگاری مدل را با وسیله‌ای که دارید بررسی کنید.';
+  if (group === 'oral_care' || group === 'teething')
+    return 'گروه سنی و هشدارهای همین مدل را روی بسته بررسی کنید.';
+  if (group === 'food') return 'مرحلهٔ سنی و فهرست مواد حساسیت‌زا را روی بسته بررسی کنید.';
+  return 'ترکیبات و موارد احتیاط همین بسته را بررسی کنید؛ مشخصات مدل دیگر به این محصول تعمیم ندارد.';
+}

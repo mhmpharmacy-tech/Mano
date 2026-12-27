@@ -40,6 +40,18 @@ class G6pdActiveShieldTest {
   }
 
   @Test
+  fun evaluateQuery_rejectsUnreviewedFragmentsBrandsAndCombinations() {
+    for (q in listOf("para", "ras", "Asacol", "sulfasalazine", "acetaminophen + unknown",
+      "acetaminophen / ibuprofen", "dapsone + ibuprofen", "شربت کوتریموکسازول فارابی")) {
+      val result = G6pdActiveShieldEngine.evaluateQuery(q)
+      assertNull(result.matchedEntry)
+      assertEquals(q, G6pdShieldRiskTier.UNKNOWN_REQUIRE_REVIEW, result.tier)
+    }
+    assertEquals(G6pdShieldRiskTier.HIGH_AVOID, G6pdActiveShieldEngine.evaluateQuery("قرص داپسون").tier)
+    assertEquals(G6pdShieldRiskTier.CPIC_LOW_TO_NO_REVIEW, G6pdActiveShieldEngine.evaluateQuery("شربت کوتریموکسازول").tier)
+  }
+
+  @Test
   fun auditCabinetAndPreferences_flagUnsafeBottlesAndPersistShieldToggle() {
     val context = RuntimeEnvironment.getApplication()
     assertFalse(G6pdActiveShieldEngine.isEnabled(context))
@@ -79,6 +91,11 @@ class G6pdActiveShieldTest {
     val flags = G6pdActiveShieldEngine.auditCabinet(items, g6pdEnabled = true)
     assertEquals(2, flags.size)
     assertTrue(flags.any { it.itemId == "g1" && it.isCritical })
+    val unknown = items.first().copy(id = "unknown", productNameFa = "acetaminophen + unknown")
+    val unknownFlag = G6pdActiveShieldEngine.auditCabinet(listOf(unknown), g6pdEnabled = true).single()
+    assertFalse(unknownFlag.isCritical)
+    assertTrue(unknownFlag.titleFa.contains("هنوز تطبیق نشده"))
+    assertTrue(G6pdActiveShieldEngine.auditCabinet(listOf(unknown), g6pdEnabled = false).isEmpty())
   }
 
   @Test

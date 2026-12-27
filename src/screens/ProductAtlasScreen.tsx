@@ -41,18 +41,18 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
     target?.scrollIntoView({ block: 'center', behavior: 'instant' });
   }, [productKey]);
   if(productKey) return <AtlasProductDetail key={productKey} productKey={productKey}/>;
-  return <div ref={listRef} dir="rtl" className="mano-flow-page min-w-0 space-y-4" data-testid="product-atlas-screen">
+  return <div ref={listRef} dir="rtl" className="mano-reference-route mano-flow-page min-w-0 space-y-4" data-testid="product-atlas-screen">
     <ManoPageHeader
       density="compact"
       accentTone="emerald"
       eyebrowFa="شناخت بسته‌بندی"
-      titleFa="اطلس بسته‌بندی مانو"
+      titleFa="اطلس بسته‌بندی و محصولات دارویی مانو"
       descriptionFa="برای شناخت ظاهر بسته. انتخاب دارو، جایگزینی و تعیین دوز نیازمند بررسی با داروساز است."
       withMascot={false}
       testId="atlas-catalog-hero"
       onBackHome={() => navigate({ name: 'home' })}
     />
-    <nav aria-label="مسیر دسترسی به محصولات" className="grid grid-cols-3 gap-2">
+    <nav aria-label="مسیر دسترسی به محصولات" className="mano-reference-atlas-steps grid grid-cols-3 gap-2">
       {([
         ['search','جست‌وجو','نام یا غلظت'],
         ['categories','دسته‌ها','مرور تصویری'],
@@ -71,7 +71,7 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
     <AtlasBrowseSession.Provider value={{snapshot, remember}}>
       <PublicProductPhotos atlasMode afterSearch={<LensLabelLookup />} />
     </AtlasBrowseSession.Provider>
-    <div ref={compareRef} className="scroll-mt-4"><AtlasCompare /></div>
+    <div ref={compareRef} className="scroll-mt-4"><AtlasCompare initialCategory={snapshot?.filter} /></div>
     <section className="space-y-2 rounded-2xl border border-[var(--mano-border)] p-4">
       <h2 className="font-bold">برای تطبیق با دستور مصرف نیاز به کمک دارید؟</h2>
       <div className="flex flex-wrap gap-2">

@@ -30,6 +30,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   } = useMano();
   const isPharmacistWorkspace = workspaceRole === 'pharmacist';
   const [hubOpen, setHubOpen] = useState(false);
+  const [hubGroup, setHubGroup] = useState('all');
   const [emergencyOpen, setEmergencyOpen] = useState(false);
   const [previewNoticeDismissed, setPreviewNoticeDismissed] = useState(false);
   const hubVisible = hubOpen && onboardingSeen && !searchOpen && !activeHighFeverAlert;
@@ -138,7 +139,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     }`;
 
   return (
-    <div className="min-h-screen bg-transparent text-[var(--mano-ink)]">
+    <div className="mano-reference-shell min-h-screen bg-transparent text-[var(--mano-ink)]" data-reference-workspace={isPharmacistWorkspace ? 'professional' : 'family'}>
       <a
         href="#mano-main-content"
         data-testid="skip-to-main-link"
@@ -154,7 +155,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       {/* Luminous Frosted Soft-Glass Top Header Bar — Dual Family / Pharmacist Workspace Identity */}
       <header
         ref={headerRef}
-        data-workspace={workspaceRole}
+        data-workspace={workspaceRole} data-reference-nav
         className={`sticky top-0 z-30 border-b transition-colors duration-200 ${
           isPharmacistWorkspace
             ? 'border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/92 backdrop-blur-xl'
@@ -330,7 +331,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             {!isPharmacistWorkspace ? (
               <button
                 type="button"
-                onClick={() => setHubOpen(true)}
+                onClick={() => { setHubGroup('all'); setHubOpen(true); }}
                 data-testid="open-hub-drawer-btn"
                 aria-haspopup="dialog"
                 aria-expanded={Boolean(hubVisible)}
@@ -376,7 +377,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       ) : null}
 
       {/* Main Content Container */}
-      <main ref={mainRef} id="mano-main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-12 pt-5 outline-none sm:px-6">{children}</main>
+      <main ref={mainRef} id="mano-main-content" tabIndex={-1} className="mano-reference-main mx-auto max-w-6xl px-4 pb-12 pt-5 outline-none sm:px-6">{children}</main>
 
       {/* Calm Frosted Soft-Glass Site Footer */}
       <footer
@@ -527,7 +528,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             ))}
             <button
               type="button"
-              onClick={() => setHubOpen(true)}
+              onClick={() => { setHubGroup('all'); setHubOpen(true); }}
               aria-haspopup="dialog"
               aria-expanded={Boolean(hubVisible)}
               aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
@@ -558,15 +559,15 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           describedBy="mano-tools-description"
           onClose={() => setHubOpen(false)}
           closeOnBackdrop
-          backdropClassName="fixed inset-0 z-50 flex justify-end bg-[var(--mano-overlay)]/65 backdrop-blur-md"
-          panelClassName="mano-drawer-enter flex h-full w-full max-w-md flex-col border-r border-[var(--mano-glass-edge)] bg-[var(--mano-glass-strong)] shadow-[var(--mano-shadow-focal)] backdrop-blur-2xl outline-none"
+          backdropClassName="fixed inset-0 z-50 flex justify-end bg-[var(--mano-overlay)]/65 backdrop-blur-md lg:items-center lg:justify-center lg:p-6"
+          panelClassName="mano-reference-tools mano-drawer-enter flex h-full w-full max-w-md flex-col border-r border-[var(--mano-glass-edge)] bg-[var(--mano-glass-strong)] shadow-[var(--mano-shadow-focal)] backdrop-blur-2xl outline-none lg:h-[min(90vh,60rem)] lg:max-w-[88rem] lg:rounded-3xl lg:border"
         >
             <div className="flex items-center justify-between border-b border-[var(--mano-border)] px-5 py-4">
               <div>
                 <h2 className="font-display-fa text-base font-bold text-[var(--mano-ink)]">
-                  ابزارها و پرونده
+                  جعبه ابزار و پرونده کودک مانو کید
                 </h2>
-                <p id="mano-tools-description" className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">ابزارهای آموزشی و ثبت‌های همین دستگاه</p>
+                <p id="mano-tools-description" className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">دسترسی به ابزارهای آموزشی و ثبت‌های کودک در همین دستگاه</p>
               </div>
               <button
                 type="button"
@@ -620,7 +621,14 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 </span>
               </button>
 
-              {FEATURE_GROUPS.map((group) => (
+              <div role="group" aria-label="دسته‌بندی ابزارها" className="mano-reference-filter-row">
+                {[{ id: 'all', titleFa: 'همه ابزارها' }, ...FEATURE_GROUPS].map(group => (
+                  <button type="button" key={group.id} aria-pressed={hubGroup === group.id}
+                    data-testid={'tool-group-' + group.id} onClick={() => setHubGroup(group.id)}>{group.titleFa}</button>
+                ))}
+              </div>
+
+              {FEATURE_GROUPS.filter(group => hubGroup === 'all' || group.id === hubGroup).map((group) => (
                 <section key={group.id} aria-labelledby={`mano-tools-group-${group.id}`}>
                   <h3 id={`mano-tools-group-${group.id}`} className="mb-2 text-xs font-bold text-[var(--mano-muted)]">{group.titleFa}</h3>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">

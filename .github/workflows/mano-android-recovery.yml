@@ -22,6 +22,8 @@ on:
       - 'server/**'
       - 'independent-backend/**'
       - '.github/workflows/mano-android-recovery.yml'
+      - '.github/workflows/manokid-aistudio-web.yml'
+      - '.github/workflows/mano-package-photo-review.yml'
   workflow_dispatch:
 permissions:
   contents: read

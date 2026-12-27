@@ -136,3 +136,20 @@ test('manufacturer fluoride wording is restricted to Irox Vanilla without invent
   assert.equal(row.storageFa, null);
   assert.equal(row.handlingFa, null);
 });
+
+test('Goldaru Golgripe composition and opening duration stay limited to the Iranian 120 mL carton', () => {
+  const key = 'pack:goldaru-golgripe-120';
+  const row = facts.items.find(item => item.key === key)!;
+  const item = atlasOwnerPackageEntry(key);
+  assert.equal(item?.pack, '۱۲۰ میلی‌لیتر');
+  assert.match(item?.brand ?? '', /گل دارو/);
+  assert.match(row.compositionBasisFa!, /هر ۵ میلی‌لیتر.*نه مقدار مصرف/);
+  assert.match(row.compositionFa[0], /شوید.*۲٫۳ میلی‌گرم/);
+  assert.match(row.compositionFa[1], /۵۲٫۵ میلی‌گرم/);
+  assert.match(row.compositionFa[2], /استانداردسازی.*جداگانه نیست/);
+  assert.match(row.storageFa!, /۱۴ روز پس از اولین بازکردن/);
+  assert.doesNotMatch(row.storageFa!, /یخچال|۲۵ درجه/);
+  assert.equal(row.labelPopulationFa, null);
+  assert.equal(row.handlingFa, null);
+  assert.match(row.distinctionFa!, /هاروی ۱۴۵ میلی‌لیتری.*تعمیم داده نمی‌شود/);
+});

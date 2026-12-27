@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "issue": 698,
+  "baseline": "a90ab3fc291c3c1ecd6ec3a747afa32429d3f0e3",
+  "reviewDate": "2026-12-26",
+  "scope": "Image identification only; clinical approval remains false. Owner stated rights of use for all items. Independent licensing documents were not supplied.",
+  "records": [
+    {
+      "key": "family:thymex-plus-irandarouk-140",
+      "sourceSha256": "902a18e46c22e76ab75469521040eec03280f20ffa46eac3f8fcc4267c9cc310",
+      "extension": "webp",
+      "displaySha256": "759da0e5a593758e7d83de9f67884d78fc4224c317e5c2b0edb1a81864ece934",
+      "sourceURL": "https://irandarouk.com/wp-content/themes/irandarouk-theme/assets/images/sku-53506.webp",
+      "productPage": "https://irandarouk.com/?idk_route=products/thymex-plus-53506",
+      "sourceDescription": "official manufacturer carton, 140 mL",
+      "originalSize": [
+        333,
+        333
+      ],
+      "foregroundBBox": [
+        57,
+        23,
+        220,
+        309
+      ],
+      "status": "candidate",
+      "rights": "Owner stated usage rights for all items; independent license not verified.",
+      "clinicalApprovalGranted": false,
+      "previousSourceSha256": "1e41681a24eaf620b94ad6cbd01157faa6b661b4ff1afe7974f074ea5bc74758",
+      "previousDisplaySha256": "a211d194471a819a2ff7325411c6539d2e9bd94b3efe0f926b0eb2b5fc822dab",
+      "previousFlags": [
+        "inspect_low_resolution"
+      ]
+    },
+    {
+      "key": "family:hydroderm-baby-sun-spray-100",
+      "sourceSha256": "fa3fbc46db77d251f72c6318e0192a6f9897517ef2564f0b4ec0cf8729434d78",
+      "extension": "jpg",
+      "displaySha256": "69b3acf7d60ee533c9fee19364ad61d0049c744e54247caf0d23c07fb7436810",
+      "sourceURL": "https://mosbatesabz.com/wp-content/uploads/2022/08/Hydroderm-SPF30-Sunblock-Spray.jpg",
+      "productPage": "https://mosbatesabz.com/product/hydroderm-spf30-sunblock-spray/",
+      "sourceDescription": "retailer, Hydroderm Baby SPF30 spray 100 mL",
+      "originalSize": [
+        1024,
+        1024
+      ],
+      "foregroundBBox": [
+        354,
+        85,
+        669,
+        939
+      ],
+      "status": "candidate",
+      "rights": "Owner stated usage rights for all items; independent license not verified.",
+      "clinicalApprovalGranted": false,
+      "previousSourceSha256": "2737f9bb85b6304e44530f8cf871854b499478e2597d0a1af9387472ac1fafec",
+      "previousDisplaySha256": "3a77d268089bb11c7d7e2841a280be1ca3071627f56d32a28e30e67a441ca935",
+      "previousFlags": [
+        "inspect_low_resolution"
+      ],
+      "previousPublishedPath": "/assets/images/published-products/2737f9bb85b6304e44530f8cf871854b499478e2597d0a1af9387472ac1fafec.png",
+      "previousSourcePage": null,
+      "previousSourceManifest": "published-v16-source.json"
+    },
+    {
+      "key": "family:ardene-nappy",
+      "sourceSha256": "fae55b06a8798d5e416a63435b0428eb73de2830bf111aa8717e5e3555531499",
+      "extension": "png",
+      "displaySha256": "fc63e75e0500cc8340f2f452e38a5a25f3bbeccc07775a5c8d05730b460e0f02",
+      "sourceURL": "https://asamdaroo.com/wp-content/uploads/2024/07/0025881_0.png",
+      "productPage": "https://asamdaroo.com/product/ardene-nappy-cream-100-ml/",
+      "sourceDescription": "retailer, Ardene Baby Nappy Cream 100 mL",
+      "originalSize": [
+        1024,
+        1024
+      ],
+      "foregroundBBox": [
+        405,
+        181,
+        625,
+        845
+      ],
+      "status": "candidate",
+      "rights": "Owner stated usage rights for all items; independent license not verified.",
+      "clinicalApprovalGranted": false,
+      "previousSourceSha256": "d9005e4158cb864a091395852b5e8a686691b8eff9aed2a695ffe06f3057ee9b",
+      "previousDisplaySha256": "760cd590cf3a80b2289e17d914b55a0ce6e9cfbb722938ff77bbe20cca7996d5",
+      "previousFlags": [
+        "inspect_low_resolution"
+      ],
+      "previousPublishedPath": "/assets/images/published-products/d9005e4158cb864a091395852b5e8a686691b8eff9aed2a695ffe06f3057ee9b.webp",
+      "previousSourcePage": "https://sabads.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A2%D8%B1%D8%AF%D9%86/",
+      "previousSourceManifest": "published-v16-source.json"
+    },
+    {
+      "key": "family:eczacin-atopy-control-50",
+      "sourceSha256": "eecda46fc58fed6243a5e2ec804f4adc5532bc6292a5fe58053e8ae1115980d0",
+      "extension": "webp",
+      "displaySha256": "3132c75b45981a244d5a59914616fcd182d28ca0e71346640d307ad14e493a78",
+      "sourceURL": "https://mosbatesabz.com/wp-content/uploads/2022/06/Holistica-Eczacin-Atopy-Control-50-ml-1.jpg.webp",
+      "productPage": "https://mosbatesabz.com/product/holistica-eczacin-atopy-control/",
+      "sourceDescription": "retailer, Eczacin Atopy Control kids 50 mL",
+      "originalSize": [
+        1024,
+        1024
+      ],
+      "foregroundBBox": [
+        346,
+        87,
+        677,
+        940
+      ],
+      "status": "candidate",
+      "rights": "Owner stated usage rights for all items; independent license not verified.",
+      "clinicalApprovalGranted": false,
+      "previousSourceSha256": "e78c81604bfe211a106175c8efbe88a68babb66610c9f94e5a468cfb8b433d00",
+      "previousDisplaySha256": "355bb72b23384ed6f310afba152da576884a67a678f52a79c4eee1538d9819ac",
+      "previousFlags": [
+        "inspect_low_resolution"
+      ],
+      "previousPublishedPath": "/assets/images/published-products/e78c81604bfe211a106175c8efbe88a68babb66610c9f94e5a468cfb8b433d00.png",
+      "previousSourcePage": null,
+      "previousSourceManifest": "published-v16-source.json"
+    },
+    {
+      "key": "family:asmavit-vitabiotics",
+      "sourceSha256": "c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4",
+      "extension": "jpg",
+      "displaySha256": "5238b14db5ac955d39805420045700e1c81abd3d470dd6923832cbac8d5d2b94",
+      "sourceURL": "https://darunex.com/wp-content/uploads/2025/01/a0a048a588f681ab544554c7d00f558be567cba9_1685458672.jpg",
+      "productPage": "https://www.medicib.com/product/2722/آسماویت",
+      "sourceDescription": "As­ma­vit Dr Meyer 200 mL box and bottle; legacy key name retained, not manufacturer assertion",
+      "originalSize": [
+        800,
+        800
+      ],
+      "foregroundBBox": [
+        97,
+        33,
+        704,
+        787
+      ],
+      "status": "candidate",
+      "rights": "Owner stated usage rights for all items; independent license not verified.",
+      "clinicalApprovalGranted": false,
+      "previousSourceSha256": "f245184fbd9785d35e6b0caae9d8624da07a1043bf9e45f77dc39e8eec97c416",
+      "previousDisplaySha256": "42ac14ceed6d15e7de73471a44f4ae4bed58d014f632e3b281fb305411444219",
+      "previousFlags": [
+        "inspect_low_resolution"
+      ]
+    },
+    {
+      "key": "family:dana-omega3-plus-kids-100",
+      "sourceSha256": "b083c5e5053b18c6f1711d654caf62687e6639c4ab903ef26143283c4dfea6e4",
+      "extension": "webp",
+      "displaySha256": "d3df1307be61aff38d987d896a7d701d244179aecbd1b64d795a919cbd15b260",
+      "sourceURL": "https://asamdaroo.com/wp-content/uploads/2024/06/daana-omega-3-plus-kids-softgel100.webp",
+      "productPage": "https://asamdaroo.com/product/daana-omega-3-plus-softgels/",
+      "sourceDescription": "Dana Omega-3 Plus kids 100 softgels",
+      "originalSize": [
+        1024,
+        1024
+      ],
+      "foregroundBBox": [
+        48,
+        153,
+        1015,
+        880
+      ],
+      "status": "candidate",
+      "rights": "Owner stated usage rights for all items; independent license not verified.",
+      "clinicalApprovalGranted": false,
+      "previousSourceSha256": "a7906d8df9b25f112da98034378b6dbe3ae383992c5f474c96f3755b96d9a428",
+      "previousDisplaySha256": "c0c51e751d86844d260ccc61d374ede2cb5c7fcffc340b58b955af5e9cc2cbba",
+      "previousFlags": [
+        "inspect_low_resolution"
+      ],
+      "previousPublishedPath": "/assets/images/published-products/a7906d8df9b25f112da98034378b6dbe3ae383992c5f474c96f3755b96d9a428.png",
+      "previousSourcePage": null,
+      "previousSourceManifest": "published-v16-source.json"
+    }
+  ],
+  "remaining": [
+    {
+      "item": "Demitron",
+      "reason": "Official carton 60 mL, strength not legible; existing key represents a different manufacturer. Recognition only."
+    },
+    {
+      "item": "Bebelac HA",
+      "reason": "Stage and exact package unresolved."
+    },
+    {
+      "item": "Advikid",
+      "reason": "No verified improved original in this pass."
+    },
+    {
+      "item": "Emad creams",
+      "reason": "Exact-brand originals unresolved; retain representative attribution."
+    },
+    {
+      "item": "Tacril 0.03% and 0.1%",
+      "reason": "Recovered sources previously matched existing quality."
+    },
+    {
+      "item": "Rhinop and Baby First SPF50",
+      "reason": "No demonstrated quality improvement."
+    },
+    {
+      "item": "Liposic, Mustela, Elvina",
+      "reason": "Alternate packaging only."
+    },
+    {
+      "item": "Tamavir",
+      "reason": "Excluded from active substitution."
+    }
+  ]
+}
