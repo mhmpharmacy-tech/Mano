@@ -3218,6 +3218,16 @@
         "https://manokid.com/#/product-atlas"
       ],
       "note": "Exact release d8db33425daa9aeffeccd368554794626859c56c; HTML SHA matched. All eight push workflows passed. Browser checked medicine, supplement, formula and hygiene category photo isolation, and atlas no initial mixed photo wall."
+    },
+    {
+      "id": "mano-all-page-layout-1171-merge-987f3af",
+      "type": "merge",
+      "observed_main": "987f3af339c861655dabb369c41b31dbc1f10648",
+      "status": "merged",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1171"
+      ],
+      "note": "All six PR workflows and required jobs passed on 8bb15b5c; actual main verified. #1170 branch refreshed preserving both browser-test suites. Public deployment separate."
     }
   ]
 }
