@@ -153,6 +153,17 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         titleFa="نمایش آموزشی حجم داروی مایع کودک"
         descriptionFa="نمایش حجم بر پایه اطلاعات واردشده؛ این محاسبه صرفاً آموزشی است و توصیه مصرف یا جایگزین نسخه نیست."
         onBackHome={() => navigate({ name: 'home' })}
+        actions={
+          <button
+            type="button"
+            data-testid="dose-profile-timeline-link"
+            onClick={() => navigate({ name: 'my-child' })}
+            className="mano-secondary-action inline-flex min-h-[44px] items-center gap-2 px-3 text-sm font-bold"
+          >
+            <Clock aria-hidden="true" className="size-4 shrink-0" />
+            <span>سوابق تب و دارو</span>
+          </button>
+        }
       />
 
       {/* Step 1: Select Formulation */}
@@ -495,16 +506,6 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
           </p>}
         </section>
       ) : null}
-
-      <button
-        type="button"
-        data-testid="dose-profile-timeline-link"
-        onClick={() => navigate({ name: 'my-child' })}
-        className="mano-subrow flex min-h-[44px] w-full items-center gap-2 px-4 py-2 text-start text-sm font-bold"
-      >
-        <Clock aria-hidden="true" className="size-4 shrink-0" />
-        <span>خط زمانی ۲۴ ساعته و ثبت دما در پرونده کودک</span>
-      </button>
 
       <SourceBadge embedded sourceIds={['aap_med_safety', 'aap_fever', 'applied12_medication']} />
     </div>
