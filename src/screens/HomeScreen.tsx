@@ -1,3 +1,5 @@
+import { OrbitArt } from '../components/OrbitIndex.tsx';
+import { Stethoscope, Activity, MessageCircle, MessagesSquare } from 'lucide-react';
 import { privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useMemo, useState } from 'react';
 import {
@@ -200,9 +202,6 @@ export const HomeScreen: React.FC = () => {
         )}
       </section>
 
-      <div className="grid min-w-0 grid-cols-1 items-stretch gap-3 xl:grid-cols-[minmax(9rem,1fr)_minmax(0,5fr)_minmax(9rem,1fr)]">
-        <div className="order-2 xl:order-1">{renderHeroRail(['care', 'tracking'], 'start')}</div>
-        <div className="order-1 min-w-0 xl:order-2">
       {/* 1. Luminous Soft-Glass Hero Sanctuary — Product Introduction & Quick Actions */}
       <section
         aria-labelledby="home-heading"
@@ -374,9 +373,6 @@ export const HomeScreen: React.FC = () => {
           </div>
         </div>
       </section>
-        </div>
-        <div className="order-3">{renderHeroRail(['learn', 'profile'], 'end')}</div>
-      </div>
       <div className="orbit-profile-strip">
             <div className="flex flex-wrap gap-2">
                 <button
@@ -440,12 +436,21 @@ export const HomeScreen: React.FC = () => {
         ] as const).map(item => (
           <button key={item.id} type="button" className="mano-reference-tile" data-tone={item.tone}
             data-testid={'reference-care-' + item.id} onClick={() => navigate({ name: item.id })}>
-            <span className="mano-reference-tile-icon" aria-hidden="true"><img alt="" src={`/assets/images/ic_brand_${({rose:'fever',amber:'supplements',teal:'illness',violet:'faq'})[item.tone]}.png`} /><ManoFeatureGlyph iconKey={item.icon} className="size-8" /></span>
+            <span className="orbit-tile-art" aria-hidden="true">
+              {item.tone==='amber' ? <>{[290,777,1260,1758].map(x=><OrbitArt key={x} x={x} y={330}/>)}</>
+              : item.tone==='rose' ? <><img src="/assets/images/ic_brand_fever.png" alt=""/><OrbitArt x={777} y={1610}/></>
+              : item.tone==='teal' ? <><Stethoscope/><Activity/></>
+              : <><MessagesSquare/><MessageCircle/></>}
+            </span>
             <span className="min-w-0"><strong>{item.title}</strong><small>{item.detail}</small></span>
             <ArrowLeft className="size-5 shrink-0" aria-hidden="true" />
           </button>
         ))}
       </section>
+      <div className="grid gap-2 lg:grid-cols-2">
+        <div className="order-2 xl:order-1">{renderHeroRail(['care', 'tracking'], 'start')}</div>
+        <div className="order-3">{renderHeroRail(['learn', 'profile'], 'end')}</div>
+      </div>
       <div className="orbit-secondary">
             <OrbitCareHeroTrustStrip />
 
