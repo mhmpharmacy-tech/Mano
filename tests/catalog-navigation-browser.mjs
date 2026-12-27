@@ -62,6 +62,12 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     await assertShelf(hygiene, 'skin_care');
     await hygiene.getByRole('button', { name: 'دهان و دندان', exact: true }).click();
     await assertShelf(hygiene, 'oral_care');
+    const generalCompare = page.getByRole('button', { name: /مرکز یکپارچه مقایسه محصولات و برندها/ });
+    await generalCompare.click();
+    await page.getByTestId('tab-formula').click();
+    assert.equal(await generalCompare.count(), 0, 'Generic comparison must not leak across tabs');
+    await page.getByTestId('tab-hygiene').click();
+    assert.equal(await generalCompare.getAttribute('aria-expanded'), 'false');
 
     await openRoute('nutrition', 'nutrition-screen');
     assert.equal(await page.getByTestId('scoped-photos-open').count(), 0, 'The meal planner must not display formula packs');
@@ -71,6 +77,12 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     await assertShelf(await openPhotos(), 'food');
 
     await openRoute('skin', 'skin-screen');
+    const skinCompare = page.getByRole('button', { name: /مقایسه روش‌های محافظت از پوست/ });
+    assert.equal(await skinCompare.getAttribute('aria-expanded'), 'false');
+    await skinCompare.click();
+    const skinComparison = page.getByTestId('scientific-product-comparison-section');
+    await skinComparison.getByRole('heading', { name: 'مقایسه علمی مراقبت پوست' }).waitFor();
+    assert.equal(await skinComparison.getByRole('tab').count(), 0);
     await assertShelf(await openPhotos(), 'skin_care');
     await page.getByTestId('skin-hygiene-catalog-btn').click();
     await page.waitForURL(url => url.hash === '#/supplements-hygiene?tab=hygiene');
@@ -83,10 +95,17 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     await devicePhotos.getByTestId('atlas-care-device-guides').waitFor();
     const syringe = page.getByRole('button', { name: 'تمرین با سرنگ خوراکی', exact: true });
     const thermometer = page.getByRole('button', { name: 'تمرین با دماسنج', exact: true });
+    assert.equal(await syringe.getAttribute('aria-expanded'), 'false');
+    await syringe.click();
     assert.equal(await syringe.getAttribute('aria-expanded'), 'true');
     await thermometer.click();
     assert.equal(await syringe.getAttribute('aria-expanded'), 'false');
     assert.equal(await thermometer.getAttribute('aria-expanded'), 'true');
+    await page.getByRole('button', { name: 'مقایسه تجهیزات', exact: true }).click();
+    const deviceComparison = page.getByTestId('scientific-product-comparison-section');
+    await deviceComparison.getByRole('heading', { name: 'مقایسه علمی ابزارهای مراقبت خانگی' }).waitFor();
+    assert.equal(await deviceComparison.getByRole('tab').count(), 2);
+    assert.equal(await thermometer.getAttribute('aria-expanded'), 'false');
 
     await openRoute('devices?guide=multivitamin_drops', 'devices-screen');
     await page.getByTestId('academy-panel-multivitamin_drops').waitFor();
