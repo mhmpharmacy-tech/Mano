@@ -18,6 +18,7 @@ export function ManoFeatureGlyph({
 }) {
   const gradId = useId();
   const paths = spec.icons[iconKey];
+  const primaryPath = paths.findIndex(path => /[zZ]\s*$/.test(path));
   return (
     <svg
       aria-hidden="true"
@@ -35,11 +36,15 @@ export function ManoFeatureGlyph({
           <stop offset="0%" stopColor="currentColor" stopOpacity="0.24" />
           <stop offset="100%" stopColor="currentColor" stopOpacity="0.09" />
         </linearGradient>
+        <linearGradient id={`${gradId}-secondary`} x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="currentColor" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="currentColor" stopOpacity="0.05" />
+        </linearGradient>
       </defs>
       {paths.map((path, index) => {
         const isClosed = /[zZ]\s*$/.test(path);
-        const fill = !isClosed ? 'none' : index === 0 ? `url(#${gradId})` : 'currentColor';
-        const fillOpacity = !isClosed || index === 0 ? undefined : 0.26;
+        const fill = !isClosed ? 'none' : index === primaryPath ? `url(#${gradId})` : `url(#${gradId}-secondary)`;
+        const fillOpacity = undefined;
         return (
           <path
             key={path}

@@ -980,6 +980,15 @@ assert(!registry.entries.some(e => e.productKey === 'family:asmavit-vitabiotics'
 assert(!read('src/data/catalog-review/normalized-display-photos.json').entries.some(e => e.productKeys.includes('family:asmavit-vitabiotics')));
 for (const quarantinedPath of ["public/assets/images/normalized-display/c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4.webp","public/assets/images/published-products/c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4.jpg"]) assert(!existsSync(resolve(root, quarantinedPath)), 'Keep conflicted Asmavit image outside public assets');
 assert.equal(familyVisuals.entries.length,familyExpected.size);
+const asmavitPackage = catalog.items.find(x => x.key === 'family:asmavit-vitabiotics');
+const asmavitVisual = familyVisuals.entries.find(x => x.productKey === 'family:asmavit-vitabiotics');
+assert.equal(asmavitPackage.company, 'دکتر مایر');
+assert.equal(asmavitPackage.reportedIdentity.manufacturer, 'داروسازی بهامین فرابر پارس');
+assert.equal(asmavitPackage.reportedIdentity.authorizationHolder, 'ویتا آریا');
+assert.equal(asmavitPackage.clinicalApproved, false);
+assert.equal(asmavitVisual.name, asmavitPackage.name);
+assert.equal(asmavitVisual.sha256, 'c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4');
+assert.equal(asmavitVisual.clinicalApprovalGranted, false);
 assert.equal(new Set(familyVisuals.entries.map(e=>e.productKey)).size,familyExpected.size);
 for(const v of familyVisuals.entries){
   const pin=familyExpected.get(v.productKey);
