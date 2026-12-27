@@ -3156,6 +3156,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1168"
       ],
       "note": "Scoped package galleries tested in Chromium across atlas, medicines, supplements, nutrition, skin and devices. Typecheck and build passed. GitHub CI, merge and deployment not yet verified."
+    },
+    {
+      "id": "mano-ui-primary-tasks-1169-local-browser",
+      "type": "test",
+      "observed_main": "e2d37e919fe32cdaf0f189e5b653952286b07e98",
+      "status": "local-passed",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1169"
+      ],
+      "note": "Typecheck, production build and Chromium scoped seven-path UI smoke passed. No clinical logic changed. Stacked on PR #1168; integration and deployment pending."
     }
   ]
 }
