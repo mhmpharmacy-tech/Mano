@@ -10,6 +10,7 @@ interface VisualSyringeCanvasProps {
   confirmedDoseMl?: number | null;
   showExactValues: boolean;
   embedded?: boolean;
+  showNeutralPreview?: boolean;
 }
 
 export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
@@ -18,6 +19,7 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
   confirmedDoseMl,
   showExactValues,
   embedded = false,
+  showNeutralPreview = false,
 }) => {
   const maxScale = formulation.maxSyringeScaleMl;
   const displayMl = showExactValues
@@ -109,7 +111,16 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
           <rect x={440-targetX-38} y="103" width="76" height="30" rx="6" fill="white" stroke="#60bcb4"/>
           <text x={440-targetX} y="123" textAnchor="middle" fill="#144b50" fontSize="15" fontWeight="700">{toPersianDigits(displayMl.toFixed(1))} mL</text>
         </svg>
-      </div> : <p role="status" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm leading-6">{showExactValues ? 'این حجم روی مقیاس شماتیک موجود قابل نمایش نیست؛ وسیله مناسب را با داروساز تطبیق دهید.' : 'نمایش حجم و تصویر پس از تأیید سن، وزن و برچسب امکان‌پذیر است.'}</p>}
+      </div> : <>
+        {showNeutralPreview && !showExactValues && (
+          <svg data-testid="neutral-syringe-outline" aria-hidden="true" focusable="false"
+            viewBox="0 0 250 58" className="mx-auto h-16 w-full max-w-[17rem] text-[var(--mano-primary)]"
+            fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M72 10v38M173 14H72v30h101a7 7 0 0 0 7-7V21a7 7 0 0 0-7-7ZM180 23h24l13 3h23v6h-23l-13 3h-24M72 29H23M22 18v22M15 18h14m-14 22h14" />
+          </svg>
+        )}
+        <p role="status" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm leading-6">{showExactValues ? 'این حجم روی مقیاس شماتیک موجود قابل نمایش نیست؛ وسیله مناسب را با داروساز تطبیق دهید.' : 'علامت حجم پس از تأیید سن، وزن و برچسب دارو روی سرنگ نمایش داده می‌شود.'}</p>
+      </>}
 
       <div className="mt-2 grid grid-cols-1 divide-y divide-[var(--mano-hairline)] border-t border-[var(--mano-hairline)] pt-2 text-xs sm:grid-cols-3 sm:divide-y-0 sm:divide-x sm:divide-x-reverse">
         <div className="py-2 sm:pl-3">

@@ -1979,6 +1979,10 @@ try {
   const calculatorUrl = page.url();
   const preview = calculator.getByTestId("dose-syringe-preview");
   assert.ok(await preview.isVisible());
+  const blankSyringe = preview.getByTestId("neutral-syringe-outline");
+  assert.ok(await blankSyringe.isVisible(), "The syringe silhouette must be visible before inputs");
+  assert.equal(await blankSyringe.locator("text").count(), 0, "The silhouette must not display any values or marks");
+  assert.equal(await calculator.getByTestId("confirmed-dose-volume").count(), 0);
   assert.ok(await preview.evaluate(el => el.previousElementSibling?.tagName === "HEADER"), "Syringe preview is the first section");
   assert.equal(await calculator.getByTestId("dose-save-timeline-btn").count(), 0);
   assert.equal(await calculator.getByTestId("fever-dose-timeline-card").count(), 0);
@@ -1994,6 +1998,7 @@ try {
   const visualResult = result.getByTestId("dose-visual-result");
   const doseSchematic = visualResult.getByTestId("educational-syringe-scale");
   assert.ok(await doseSchematic.isVisible(), "The confirmed marked syringe must be visible with the numeric result");
+  assert.equal(await blankSyringe.count(), 0, "Only one syringe should be displayed after confirmation");
   assert.ok(await result.evaluate(el => el.previousElementSibling?.tagName === "HEADER" && !el.closest("details")), "The marked syringe and numeric result are at the top without disclosure");
   assert.ok(await page.getByTestId("oral-volume-units-guide").isVisible());
   assert.equal(await calculator.getByTestId("dose-actual-volume").count(), 0);
@@ -2004,6 +2009,7 @@ try {
   await weight.fill("12");
   await result.waitFor({ state: "hidden" });
   assert.equal(await checkbox.isChecked(), false, "Weight changes invalidate confirmation");
+  assert.ok(await blankSyringe.isVisible(), "Changing an input brings back only the neutral outline");
   assert.equal(await calculator.getByTestId("educational-syringe-scale").count(), 0);
   await checkbox.check();
   assert.notEqual(await numericVolume.innerText(), shownVolume, "Changing weight updates the confirmed numeric volume");
