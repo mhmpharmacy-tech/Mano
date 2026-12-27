@@ -936,7 +936,9 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.ok(await page.getByTestId("mobile-nav-pharmacist").isVisible());
   assert.equal(await page.getByTestId("mobile-nav-family").count(), 0);
   assert.equal(await page.getByTestId("pharmacist-portal-external-link").getAttribute("href"), "/pharmacist/", "The server-authenticated staff entry must remain reachable");
-  await page.getByTestId("pharmacist-portal-back-family-btn").click();
+  const familyReturn = page.getByTestId("pharmacist-portal-screen").getByRole("button", { name: "بازگشت به فضای خانواده", exact: true });
+  assert.equal(await familyReturn.count(), 1);
+  await familyReturn.click();
   await page.getByTestId("home-screen").waitFor();
   assert.ok(await page.getByTestId("mobile-nav-family").isVisible());
   assert.equal(await page.getByTestId("mobile-nav-pharmacist").count(), 0);
@@ -1096,7 +1098,9 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await openRoute(page, "my-child", "my-child-screen");
   const profileTimeline = page.getByTestId("profile-fever-timeline-section");
   await profileTimeline.getByTestId("fever-dose-timeline-card").screenshot({ path: "web-artifacts/reference-timeline-412.png" });
-  await page.getByTestId("profile-vaccine-tracking").waitFor();
+  const vaccineRow = page.getByTestId("child-hub-vaccines");
+  await vaccineRow.getByTestId("profile-vaccine-next-summary").waitFor();
+  assert.equal(await page.getByTestId("profile-vaccine-next-summary").count(), 1);
   await page.getByTestId("home-active-safety-digest").waitFor();
   await page.evaluate(() => window.scrollTo(0, 0));
   await assertNoPageOverflow(page, "Reference child profile 412px");
@@ -1828,6 +1832,9 @@ async function verifyClinicalPrivacyAndDeletion(browser, errors) {
 
   await openRoute(page, "faq", "faq-screen");
   const canonicalQuestion = await page.locator("article button[aria-expanded]").first().innerText();
+  const documentedQaToggle = page.getByTestId("faq-documented-qa-toggle");
+  assert.equal(await documentedQaToggle.getAttribute("aria-expanded"), "false");
+  await documentedQaToggle.click();
   await page.locator("#documented-qa-input").fill(canonicalQuestion);
   await page.getByRole("button", { name: "دریافت پاسخ مستند", exact: true }).click();
   await page.getByText(localAiError).first().waitFor();
