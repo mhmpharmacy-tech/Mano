@@ -1010,6 +1010,9 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.equal(await report.count(), 0);
 
   await openRoute(page, "fever-dose", "fever-dose-screen");
+  const countdownSafety = await page.getByTestId("dose-countdown-safety-note").textContent();
+  assert.match(countdownSafety, /فقط نوبت‌های ثبت‌شده/);
+  assert.match(countdownSafety, /مصرف بیش‌ازحد/);
   await page.getByTestId("dose-age-input").fill("18");
   await page.getByTestId("dose-weight-input").fill("11");
   await page.getByTestId("formulation-btn-acetaminophen_drops_100").click();
