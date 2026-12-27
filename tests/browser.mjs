@@ -1768,6 +1768,25 @@ async function verifyClinicalPrivacyAndDeletion(browser, errors) {
   await page.getByTestId("timeline-add-temp-btn").click();
   assert.equal(await page.getByTestId("timeline-temp-input").inputValue(), "", "A new record must not reuse a previous measured value");
   await tempDialog.getByRole("button", { name: "بستن", exact: true }).click();
+  // Use synthetic local records to confirm that compaction never hides earlier events permanently.
+  for (let index = 0; index < 4; index += 1) {
+    await page.getByTestId("timeline-add-temp-btn").click();
+    await page.getByTestId("timeline-temp-input").fill("36.5");
+    await page.getByTestId("timeline-temp-site-select").selectOption("زیر بغل (دیجیتال)");
+    await page.getByTestId("timeline-temp-time-input").fill(await recordedTime(page));
+    await page.getByTestId("timeline-temp-save-btn").click();
+    await tempDialog.waitFor({ state: "hidden" });
+  }
+  const historyCard = page.getByTestId("profile-fever-timeline-section");
+  const historyToggle = historyCard.getByTestId("timeline-expand-history");
+  const historyRows = historyCard.getByRole("button", { name: "حذف ثبت", exact: true });
+  assert.equal(await historyToggle.getAttribute("aria-expanded"), "false");
+  assert.equal(await historyRows.count(), 4);
+  await historyToggle.click();
+  assert.equal(await historyToggle.getAttribute("aria-expanded"), "true");
+  assert.equal(await historyRows.count(), 6);
+  await historyToggle.click();
+  assert.equal(await historyRows.count(), 4);
   console.log("Extended clinical browser checks passed: fractional age, DOB reconciliation, empty timeline forms, exact-age neonatal fever.");
 
   // Same-origin tabs must both forget saved records and dirty form drafts.
