@@ -360,7 +360,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             {!isPharmacistWorkspace ? (
               <div className="relative"
                 onPointerEnter={event => {
-                  if (event.pointerType !== 'mouse' || !window.matchMedia('(min-width: 64rem) and (hover: hover) and (pointer: fine)').matches) return;
+                  if (event.pointerType !== 'mouse' || !window.matchMedia('(min-width: 64rem)').matches) return;
                   const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
                   const viewportWidth = document.documentElement.clientWidth;
                   const panelWidth = Math.min(44 * rem, viewportWidth - 3 * rem);
