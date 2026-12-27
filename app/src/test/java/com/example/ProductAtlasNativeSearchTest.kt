@@ -1,5 +1,8 @@
 package com.example
 
+import com.example.ui.screens.categoryLabels
+import com.example.ui.screens.nativeAtlasCategoryIcons
+import com.example.ui.screens.nativeAtlasShelves
 import com.example.ui.screens.matchesAtlasSearch
 import com.example.ui.screens.resolveNativeAtlasName
 import com.example.ui.screens.compareAtlasText
@@ -17,6 +20,14 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class ProductAtlasNativeSearchTest {
+    @Test fun visualShelvesCoverEachRealCategoryExactlyOnce() {
+        val shelfCategories = nativeAtlasShelves.flatMap { it.second }
+        assertEquals(shelfCategories.size, shelfCategories.toSet().size)
+        assertEquals(categoryLabels.keys.filter { it.isNotEmpty() }.toSet(), shelfCategories.toSet())
+        assertEquals(shelfCategories.toSet(), nativeAtlasCategoryIcons.keys)
+        assertTrue(nativeAtlasCategoryIcons.values.all { it.isNotBlank() })
+    }
+
     @Test fun normalizesPersianArabicAndLatinVariants() {
         assertEquals("کودک 120", normalizeAtlasSearch("كودك ١٢٠"))
         assertTrue(matchesAtlasSearch("قطره آهن پدیا بست", "پدیابست"))

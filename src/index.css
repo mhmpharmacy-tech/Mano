@@ -974,3 +974,117 @@ details[open] > *:not(summary) {
   outline: 2px solid var(--mano-primary);
   outline-offset: 2px;
 }
+
+/* MANO family web: reference composition, retaining the clinical color system. */
+.mano-reference-shell[data-reference-workspace="family"] {
+  --mano-reference-edge: color-mix(in srgb, var(--mano-primary) 20%, var(--mano-border));
+  --mano-reference-card: color-mix(in srgb, var(--mano-surface) 94%, var(--mano-primary-soft));
+  --mano-reference-shadow: 0 8px 26px color-mix(in srgb, var(--mano-primary) 11%, transparent);
+  background: radial-gradient(ellipse at 92% 10%, color-mix(in srgb, var(--mano-primary-soft) 67%, transparent), transparent 49rem),
+              radial-gradient(ellipse at 3% 55%, color-mix(in srgb, var(--mano-primary-soft) 52%, transparent), transparent 46rem);
+}
+.mano-reference-shell[data-reference-workspace="family"] > [data-reference-nav] {
+  border-color: var(--mano-reference-edge);
+}
+.mano-reference-shell[data-reference-workspace="family"] > [data-reference-nav] > div,
+.mano-reference-shell[data-reference-workspace="family"] .mano-reference-main {
+  max-inline-size: 88rem;
+}
+[data-reference-hero] { box-shadow: var(--mano-reference-shadow); }
+[data-reference-hero] .mano-reference-mascot {
+  border: 0; background: transparent; box-shadow: none; backdrop-filter: none;
+  inline-size: clamp(9rem, 19vw, 18rem); block-size: clamp(9rem, 19vw, 18rem);
+}
+[data-reference-search] {
+  border: 1px solid var(--mano-reference-edge);
+  border-radius: .9rem;
+  justify-content: flex-start;
+  box-shadow: 0 3px 12px color-mix(in srgb, var(--mano-primary) 12%, transparent);
+}
+.mano-reference-home-tiles {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .9rem;
+}
+.mano-reference-tile {
+  --tile-accent: var(--mano-primary);
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center;
+  min-block-size: 6rem; padding: 1rem; gap: .8rem; text-align: start;
+  border: 1px solid color-mix(in srgb, var(--tile-accent) 32%, var(--mano-border));
+  border-radius: 1.15rem; color: var(--mano-ink);
+  background: linear-gradient(116deg, var(--mano-surface), color-mix(in srgb, var(--tile-accent) 13%, var(--mano-surface)));
+  box-shadow: var(--mano-reference-shadow);
+}
+.mano-reference-tile[data-tone="rose"] { --tile-accent: var(--mano-danger); }
+.mano-reference-tile[data-tone="amber"] { --tile-accent: #93600e; }
+.mano-reference-tile[data-tone="violet"] { --tile-accent: var(--mano-plum); }
+.mano-reference-tile[data-tone="rose"],
+.mano-reference-tile[data-tone="amber"],
+.mano-reference-tile[data-tone="teal"],
+.mano-reference-tile[data-tone="violet"] {
+  color: #fff;
+  border-color: transparent;
+}
+.mano-reference-tile[data-tone="rose"] { background: #a9313c; }
+.mano-reference-tile[data-tone="amber"] { background: #885400; }
+.mano-reference-tile[data-tone="teal"] { background: #075e58; }
+.mano-reference-tile[data-tone="violet"] { background: #56318a; }
+.mano-reference-tile[data-tone] small { color: #fff; }
+.mano-reference-tile[data-tone]:hover { filter: brightness(1.08); }
+.mano-reference-tile:hover { border-color: var(--tile-accent); }
+.mano-reference-tile :is(strong,small) { display: block; overflow-wrap: anywhere; }
+.mano-reference-tile strong { font-size: clamp(.95rem, 1.8vw, 1.13rem); line-height: 1.55; }
+.mano-reference-tile small { margin-block-start: .2rem; color: var(--mano-muted); font-size: .79rem; line-height: 1.65; }
+.mano-reference-tile-icon {
+  display: grid; place-items: center; inline-size: 3rem; block-size: 3rem;
+  border-radius: .8rem; background: var(--mano-surface); color: var(--mano-ink);
+  border: 1px solid color-mix(in srgb, var(--tile-accent) 28%, var(--mano-border));
+}
+.mano-reference-route, .mano-reference-route .mano-sheet-section { min-inline-size: 0; }
+.mano-reference-route .mano-page-intro-sheet {
+  background: linear-gradient(100deg,var(--mano-surface),var(--mano-reference-card));
+}
+.mano-reference-filter-row { display: flex; flex-wrap: wrap; gap: .45rem; }
+.mano-reference-filter-row button {
+  min-block-size: 44px; padding: .3rem .85rem; border: 1px solid var(--mano-reference-edge);
+  border-radius: 1.8rem; background: var(--mano-reference-card); color: var(--mano-ink); font-size: .85rem;
+}
+.mano-reference-filter-row button[aria-pressed="true"] { background:var(--mano-primary-soft); border-color:var(--mano-primary); font-weight: 750; }
+.mano-reference-tile:focus-visible, .mano-reference-filter-row button:focus-visible {
+  outline: 2px solid var(--mano-primary); outline-offset: 3px;
+}
+.mano-reference-symptom-tile { box-shadow: 0 3px 10px color-mix(in srgb, var(--mano-primary) 9%, transparent); }
+.mano-reference-symptom-tile[aria-pressed="false"] { background:var(--mano-reference-card); border-color:var(--mano-reference-edge); }
+.mano-reference-atlas-steps {
+  inline-size: min(100%, 53rem); padding: .35rem; border: 1px solid var(--mano-reference-edge);
+  border-radius: 1rem; background: var(--mano-reference-card);
+}
+.mano-reference-volume { min-inline-size:0; border-block: 1px solid var(--mano-reference-edge); background: var(--mano-reference-card); }
+[data-reference-timeline] { min-inline-size: 0; }
+.mano-reference-shell [data-testid="child-profile-overview-card"] { box-shadow: var(--mano-reference-shadow); }
+.mano-reference-tools { --mano-reference-edge: color-mix(in srgb, var(--mano-border) 80%, var(--mano-primary)); }
+@media (min-width: 62rem) {
+  .mano-reference-volume { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 26rem),1fr)); align-items: start; }
+  .mano-reference-tools [aria-labelledby^="mano-tools-group-"] > div { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (min-width: 80rem) {
+  .mano-reference-tools [aria-labelledby^="mano-tools-group-"] > div { grid-template-columns: repeat(5,minmax(0,1fr)); }
+}
+@media (max-width: 37rem) {
+  .mano-reference-home-tiles { grid-template-columns: minmax(0,1fr); gap:.65rem; }
+  .mano-reference-tile { padding: .75rem; min-block-size:5rem; gap:.6rem; }
+  .mano-reference-atlas-steps { grid-template-columns: minmax(0,1fr); }
+}
+.mano-reference-chart {
+  margin-block-start: 1rem; padding: clamp(.85rem,2vw,1.35rem);
+  border: 1px solid var(--mano-reference-edge,var(--mano-border));
+  border-radius: 1.15rem; background: var(--mano-reference-card,var(--mano-surface));
+  box-shadow: var(--mano-reference-shadow);
+}
+.mano-reference-tools [data-testid^="hub-destination-"] {
+  border: 1px solid var(--mano-reference-edge);
+  background: var(--mano-surface);
+  min-inline-size: 0;
+}
+.mano-reference-route [data-testid="child-quick-hub"] {
+  border-block: 1px solid var(--mano-reference-edge,var(--mano-border));
+  background: var(--mano-reference-card,var(--mano-surface));
+}

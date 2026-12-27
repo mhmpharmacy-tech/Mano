@@ -17,6 +17,7 @@ import { useMano } from '../state/ManoStore.tsx';
 import { VisualSyringeCanvas } from '../components/VisualSyringeCanvas.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
+import { DisclosureSection } from '../components/DisclosureSection.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { evaluateDoseCountdown } from '../domain/feverDoseCountdown.ts';
@@ -144,7 +145,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
   };
 
   return (
-    <div className="mano-sheet" data-testid="fever-dose-screen">
+    <div className="mano-sheet mano-reference-route" data-testid="fever-dose-screen">
       <ManoPageHeader
         variant="sheet"
         accentTone="emerald"
@@ -159,7 +160,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
           ۱. نوع و غلظت دقیق دارو روی بطری را انتخاب کنید
         </h2>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 lg:grid-cols-3">
           {LIQUID_FORMULATION_LIST.map((item) => {
             const active = item.id === formulation.id;
             return (
@@ -173,7 +174,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
                   setConfirmedInputKey(null);
                   clearAdministration();
                 }}
-                className={`min-h-[56px] min-w-0 rounded-[16px] p-3.5 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
+                className={`min-h-[56px] min-w-0 rounded-[14px] p-2.5 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                   active
                     ? 'bg-[var(--mano-primary-soft)] ring-1 ring-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
                     : 'bg-[var(--mano-surface-soft)]/55 hover:bg-[var(--mano-primary-soft)]/45'
@@ -264,7 +265,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         </div>
       ) : null}
 
-      <section className="mano-sheet-band-sage mano-split-grid">
+      <section className="mano-sheet-band-sage grid grid-cols-1 gap-3 md:grid-cols-2">
         <div className="mano-sheet-section space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">۲. سن دقیق کودک (به ماه)</h2>
@@ -399,6 +400,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
       )}
 
       {/* Step 4: Visual Syringe & Numeric Output */}
+      <div className="mano-reference-volume">
       <VisualSyringeCanvas
         formulation={formulation}
         result={result}
@@ -484,7 +486,10 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         </section>
       ) : null}
 
-      <FeverDoseTimelineCard embedded />
+      </div>
+      <DisclosureSection density="compact" titleFa="خط زمانی ۲۴ ساعته تب و داروها" subtitleFa="مشاهده و ثبت نوبت‌های واقعی" icon={<Clock className="size-4" />} tone="sage">
+        <FeverDoseTimelineCard embedded />
+      </DisclosureSection>
 
       <SourceBadge embedded sourceIds={['aap_med_safety', 'aap_fever', 'applied12_medication']} />
     </div>
