@@ -125,10 +125,12 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
     clearAdministration();
   };
 
+  const copyBlocked = ['waiting', 'overlap_review', 'cap_reached'].includes(countdown.state);
   const handleCopyCaregiverShare = async () => {
-    if (!canRevealDose) return;
+    if (!canRevealDose || copyBlocked) return;
     const text = [
-      `نمایش آموزشی حجم داروی مایع — مانو کید`,
+      `نمایش آموزشی حجم داروی مایع — مانو کید؛ مجوز مصرف نیست.`,
+      `وضعیت هنگام کپی: ${countdown.headlineFa} — ${countdown.sublineFa}`,
       `فرآورده: ${formulation.titleFa}`,
       `سن: ${formatAgeFa(ageMonths)} | وزن: ${formatKg(weightKg)}`,
       `حجم پیشنهادی آموزشی: ${result.recommendedMl.toFixed(1)} mL (${result.recommendedMg} mg)`,
@@ -197,9 +199,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         className={`mano-sheet-section space-y-3 border-y ${
           countdown.state === 'waiting' || countdown.state === 'cap_reached' || countdown.state === 'overlap_review'
             ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/55'
-            : countdown.state === 'elapsed'
-              ? 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)]/45'
-              : 'border-[var(--mano-hairline)] bg-[var(--mano-surface-soft)]/50'
+            : 'border-[var(--mano-hairline)] bg-[var(--mano-surface-soft)]/50'
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -234,6 +234,9 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
             </div>
           ) : null}
         </div>
+        <p data-testid="dose-countdown-safety-note" className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-xs font-semibold leading-6 text-[var(--mano-ink)]">
+          این شمارشگر فقط نوبت‌های ثبت‌شده را می‌بیند و پایان فاصله یا تعداد نوبت‌ها به‌تنهایی ایمنی مصرف بعدی را تأیید نمی‌کند. مقدار مصرف‌شده، همه داروهای حاوی همان ماده و دستور اختصاصی کودک را با پزشک یا داروساز بررسی کنید. اگر به مصرف بیش‌ازحد شک دارید، منتظر شمارشگر نمانید و فوراً با اورژانس یا مرکز اطلاع‌رسانی مسمومیت‌ها تماس بگیرید.
+        </p>
         {countdown.family !== 'other' && countdown.dosesLast24h > 0 ? (
           <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--mano-border)]/60">
             <div
@@ -444,11 +447,12 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
               </button>
               <button
                 type="button"
+                disabled={copyBlocked}
                 onClick={handleCopyCaregiverShare}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-primary)]"
               >
                 <ClipboardCopy className="h-4 w-4" />
-                <span>کپی برای مراقب / همسر</span>
+                <span>{copyBlocked ? 'کپی متوقف است؛ هشدار نوبت‌ها را بررسی کنید' : 'کپی برای مراقب / همسر'}</span>
               </button>
             </div>
           </div>

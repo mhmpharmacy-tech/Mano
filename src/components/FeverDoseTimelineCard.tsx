@@ -196,10 +196,10 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
         </div>
       </div>
 
-      {!compact && <RecordedFeverChart snapshot={timelineSnapshot} />}
+      <RecordedFeverChart snapshot={timelineSnapshot} />
 
       {/* Dual Visual Safety-Interval Tracks (Emerald Acetaminophen & Lagoon Ibuprofen) */}
-      <div className={`mt-4 grid grid-cols-1 gap-2.5 ${compact ? '' : 'md:grid-cols-2'}`}>
+      <div className={`mt-4 grid grid-cols-1 gap-2.5 ${compact ? 'lg:grid-cols-2' : 'md:grid-cols-2'}`}>
         {trackMeta.map(({ status: st, latinName, barClass, countClass }) => {
           const pct = st.maxDoses24h > 0 ? Math.min(100, Math.round((st.dosesLast24h / st.maxDoses24h) * 100)) : 0;
           const activeBarClass = st.severity === 'danger' ? 'bg-[var(--mano-danger)]' : barClass;
