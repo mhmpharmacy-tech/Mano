@@ -29,6 +29,7 @@ interface DisclosureSectionProps {
   onOpenChange?: (open: boolean) => void;
   tone?: DisclosureTone;
   variant?: 'sheet' | 'standalone';
+  density?: 'comfortable' | 'compact';
   className?: string;
   bodyClassName?: string;
   testId?: string;
@@ -46,6 +47,7 @@ export const DisclosureSection: React.FC<DisclosureSectionProps> = ({
   onOpenChange,
   tone = 'default',
   variant = 'sheet',
+  density = 'comfortable',
   className = '',
   bodyClassName = '',
   testId,
@@ -77,7 +79,7 @@ export const DisclosureSection: React.FC<DisclosureSectionProps> = ({
         aria-expanded={open}
         aria-controls={contentId}
         onClick={toggleOpen}
-        className={`flex min-h-[48px] w-full cursor-pointer select-none items-center justify-between gap-3 px-4 py-3 text-right transition-all duration-300 ease-[var(--mano-ease-spring)] active:scale-[0.992] sm:px-5 ${TONE_SUMMARY_MAP[tone]}`}
+        className={`flex ${density === 'compact' ? 'min-h-[44px] py-2' : 'min-h-[48px] py-3'} w-full cursor-pointer select-none items-center justify-between gap-3 px-4 text-right transition-all duration-300 ease-[var(--mano-ease-spring)] active:scale-[0.992] sm:px-5 ${TONE_SUMMARY_MAP[tone]}`}
       >
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           {icon ? (
