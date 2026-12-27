@@ -41,22 +41,27 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const isPharmacistWorkspace = workspaceRole === 'pharmacist';
   const [hubOpen, setHubOpen] = useState(false);
   const [hubGroup, setHubGroup] = useState('all');
-  const [hoverTools, setHoverTools] = useState(false);
+  const [toolsFlyoutLeft, setToolsFlyoutLeft] = useState<number | null>(null);
   const toolsTrigger = React.useRef<HTMLButtonElement>(null);
   const [emergencyOpen, setEmergencyOpen] = useState(false);
   const [previewNoticeDismissed, setPreviewNoticeDismissed] = useState(false);
   const hubVisible = hubOpen && onboardingSeen && !searchOpen && !activeHighFeverAlert;
-  const toolsFlyoutVisible = hoverTools && !hubOpen && onboardingSeen && !searchOpen && !activeHighFeverAlert;
+  const toolsFlyoutVisible = toolsFlyoutLeft !== null && !hubOpen && onboardingSeen && !searchOpen && !activeHighFeverAlert;
 
   React.useEffect(() => {
     if (!toolsFlyoutVisible) return;
     const dismissOnEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       if (document.getElementById('mano-tools-flyout')?.contains(document.activeElement)) toolsTrigger.current?.focus();
-      setHoverTools(false);
+      setToolsFlyoutLeft(null);
     };
+    const dismissOnResize = () => setToolsFlyoutLeft(null);
     document.addEventListener('keydown', dismissOnEscape);
-    return () => document.removeEventListener('keydown', dismissOnEscape);
+    window.addEventListener('resize', dismissOnResize);
+    return () => {
+      document.removeEventListener('keydown', dismissOnEscape);
+      window.removeEventListener('resize', dismissOnResize);
+    };
   }, [toolsFlyoutVisible]);
 
   // Native focus scrolling can leave controls behind sticky/fixed chrome,
@@ -355,18 +360,24 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             {!isPharmacistWorkspace ? (
               <div className="relative"
                 onPointerEnter={event => {
-                  if (event.pointerType === 'mouse' && window.matchMedia('(min-width: 64rem) and (hover: hover) and (pointer: fine)').matches) setHoverTools(true);
+                  if (event.pointerType !== 'mouse' || !window.matchMedia('(min-width: 64rem) and (hover: hover) and (pointer: fine)').matches) return;
+                  const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+                  const viewportWidth = document.documentElement.clientWidth;
+                  const panelWidth = Math.min(44 * rem, viewportWidth - 3 * rem);
+                  const triggerLeft = event.currentTarget.getBoundingClientRect().left;
+                  const left = Math.max(rem, Math.min(triggerLeft, viewportWidth - panelWidth - rem));
+                  setToolsFlyoutLeft(left - triggerLeft);
                 }}
                 onPointerLeave={event => {
-                  if (!event.currentTarget.querySelector('[data-testid="header-tools-flyout"]')?.contains(document.activeElement)) setHoverTools(false);
+                  if (!event.currentTarget.querySelector('[data-testid="header-tools-flyout"]')?.contains(document.activeElement)) setToolsFlyoutLeft(null);
                 }}
                 onBlur={event => {
-                  if (!event.currentTarget.contains(event.relatedTarget)) setHoverTools(false);
+                  if (!event.currentTarget.contains(event.relatedTarget)) setToolsFlyoutLeft(null);
                 }}>
               <button
                 ref={toolsTrigger}
                 type="button"
-                onClick={() => { setHoverTools(false); setHubGroup('all'); setHubOpen(true); }}
+                onClick={() => { setToolsFlyoutLeft(null); setHubGroup('all'); setHubOpen(true); }}
                 data-testid="open-hub-drawer-btn"
                 aria-haspopup="dialog"
                 aria-expanded={Boolean(hubVisible || toolsFlyoutVisible)}
@@ -378,7 +389,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               </button>
               {toolsFlyoutVisible && (
                 <div id="mano-tools-flyout" data-testid="header-tools-flyout"
-                  className="absolute end-0 top-full z-40 hidden w-[min(44rem,calc(100vw-3rem))] pt-2 lg:block">
+                  style={{ left: toolsFlyoutLeft ?? 0 }}
+                  className="absolute top-full z-40 hidden w-[min(44rem,calc(100vw-3rem))] pt-2 lg:block">
                   <nav aria-label="دسته‌بندی ابزارهای مانو"
                     className="grid max-h-[min(64vh,36rem)] grid-cols-2 gap-4 overflow-y-auto rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-[var(--mano-shadow-focal)] xl:grid-cols-4">
                     {FEATURE_GROUPS.map(group => (
@@ -387,7 +399,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                         {group.featureIds.map(id => (
                           <button key={id} type="button" data-testid={`header-tool-${id}`}
                             className="block min-h-[44px] w-full rounded-lg px-2 text-start text-xs font-bold leading-5 hover:bg-[var(--mano-primary-soft)] focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]"
-                            onClick={() => { setHoverTools(false); navigate(FEATURES[id].route); }}>
+                            onClick={() => { setToolsFlyoutLeft(null); navigate(FEATURES[id].route); }}>
                             {FEATURES[id].labelFa}
                           </button>
                         ))}

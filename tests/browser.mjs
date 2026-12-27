@@ -248,6 +248,7 @@ async function verifyRemainingFormDialogs(browser, errors) {
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(`${origin}/?autostart=1`, { waitUntil: "networkidle" });
 
+  await openRoute(page, "my-child", "my-child-screen");
   const tempTrigger = page.getByTestId("timeline-add-temp-btn");
   await tempTrigger.click();
   const temperature = page.locator("#mano-temperature-entry-dialog");
@@ -523,6 +524,7 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
   await supplementsDrawer.waitFor({ state: "hidden" });
   assert.equal(await page.locator("#root").evaluate(element => element.inert), false);
 
+  await openRoute(page, "my-child", "my-child-screen");
   await page.getByTestId("timeline-add-temp-btn").click();
   await page.getByTestId("timeline-temp-input").fill("37.3");
   await page.getByTestId("timeline-temp-site-select").selectOption("زیر بغل (دیجیتال)");
@@ -742,6 +744,7 @@ async function verifyShortScreenCareDialogs(browser, errors) {
   await comfort.waitFor({ state: "hidden" });
   assert.equal(await comfortTrigger.evaluate(element => element === document.activeElement), true, "The bottom acknowledgement must remain reachable and restore focus");
 
+  await openRoute(page, "my-child", "my-child-screen");
   await page.getByTestId("timeline-add-temp-btn").click();
   await page.getByTestId("timeline-temp-input").fill("38.1");
   await page.getByTestId("timeline-temp-site-select").selectOption("زیر بغل (دیجیتال)");
@@ -1111,6 +1114,15 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.equal(await page.getByTestId("hero-emergency-status").count(), 0);
   assert.equal(await page.getByTestId("hero-quick-call-115-btn").count(), 0);
   assert.ok(await page.getByTestId("hero-quick-emergency-btn").isVisible());
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await toolbarTools.hover();
+  const tabletFlyout = page.getByTestId("header-tools-flyout");
+  await tabletFlyout.waitFor({ state: "visible" });
+  const tabletPanel = await tabletFlyout.boundingBox();
+  assert.ok(tabletPanel && tabletPanel.x >= 0 && tabletPanel.x + tabletPanel.width <= 1025, "Flyout remains visible when tablet navigation wraps");
+  await page.keyboard.press("Escape");
+  await tabletFlyout.waitFor({ state: "detached" });
+  await page.mouse.move(500, 630);
   await page.setViewportSize({ width: 1440, height: 900 });
   await toolbarTools.hover();
   const flyout = page.getByTestId("header-tools-flyout");
@@ -1710,8 +1722,7 @@ async function verifyClinicalPrivacyAndDeletion(browser, errors) {
     localStorage.setItem("mano_kid_v2_store", JSON.stringify(state));
   });
   await page.reload({ waitUntil: "networkidle" });
-  await openRoute(page, "home", "home-screen");
-  await page.getByTestId("home-screen").waitFor();
+  await openRoute(page, "my-child", "my-child-screen");
   await page.getByTestId("timeline-add-temp-btn").click();
   const tempDialog = page.getByRole("dialog", { name: "ثبت دمای جدید کودک" });
   assert.equal(await page.getByTestId("timeline-temp-input").inputValue(), "", "Temperature must not be fabricated");
