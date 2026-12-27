@@ -165,7 +165,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
               </div>
             </div>
         ) : (
-          <VisualSyringeCanvas formulation={formulation} result={result} showExactValues={false} embedded />
+          <VisualSyringeCanvas formulation={formulation} result={result} showExactValues={false} previewEmpty embedded />
         )}
         {canRevealDose && (
           <button type="button" disabled={copyBlocked} onClick={handleCopyCaregiverShare}

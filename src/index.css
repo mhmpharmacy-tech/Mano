@@ -1391,3 +1391,15 @@ details[open] > *:not(summary) {
   [data-testid=symptom-navigator-screen] .mano-sheet-section > section {margin-block:9px}
   [data-testid=symptom-navigator-screen] .mano-sheet-section > section > h3 {margin-bottom:4px}
 }
+
+/* Keep the first dose section alongside its inputs on wide family screens. */
+@media(min-width:64rem) {
+  [data-testid=fever-dose-screen] > section[aria-labelledby=dose-syringe-heading] {
+    grid-column:2;
+    grid-row:2/4;
+    border-radius:16px;
+    background:var(--mano-reference-card);
+    box-shadow:var(--mano-reference-shadow);
+  }
+  [data-testid=fever-dose-screen] [data-testid=dose-visual-result] {grid-template-columns:minmax(0,1fr)}
+}
