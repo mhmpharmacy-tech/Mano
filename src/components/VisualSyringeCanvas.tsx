@@ -25,17 +25,18 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
     : 0;
   const canShowScale = showExactValues && Number.isFinite(displayMl) && Number.isFinite(maxScale) && maxScale > 0 && displayMl > 0 && displayMl <= maxScale;
   const fillRatio = canShowScale ? displayMl / maxScale : 0;
-  const majorTickStep = maxScale <= 3 ? 0.5 : maxScale <= 10 ? 2 : 5;
+  const majorTickStep = maxScale <= 3 ? 0.5 : maxScale <= 10 ? 1 : 2;
   const majorTicks: number[] = [];
   for (let v = 0; canShowScale && v <= maxScale + 0.001; v += majorTickStep) {
     majorTicks.push(Math.round(v * 10) / 10);
   }
 
-  const barrelX = 64;
-  const barrelW = 290;
-  const barrelY = 26;
+  const uid = React.useId().replace(/:/g, "");
+  const barrelX = 113;
+  const barrelW = 260;
+  const barrelY = 30;
   const barrelH = 56;
-  const targetX = barrelX + barrelW * fillRatio;
+  const targetX = barrelX + barrelW * (1 - fillRatio);
   if (canShowScale && majorTicks[majorTicks.length - 1] !== maxScale) majorTicks.push(maxScale);
 
   return (
@@ -53,73 +54,57 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
         </span>
       </div>
 
+      {canShowScale && <div className="text-center text-3xl font-extrabold text-[var(--mano-primary)]">{toPersianDigits(displayMl.toFixed(1))} میلی‌لیتر <bdi>(mL)</bdi></div>}
       {canShowScale ? <div className="w-full min-w-0 overflow-x-auto" data-testid="educational-syringe-scale">
         <svg
-          viewBox="0 0 420 124"
+          viewBox="0 0 440 144"
           className="h-auto w-full max-w-[540px] mx-auto"
           role="img"
           direction="ltr"
           aria-label={`خط شماتیک حجم آموزشی ${displayMl.toFixed(1)} میلی‌لیتر؛ صفر در سمت خروج مایع`}
         >
-          {/* Tip / Nozzle on the left */}
-          <rect
-            x="24"
-            y={barrelY + 18}
-            width="40"
-            height="20"
-            rx="4"
-            className="fill-[var(--mano-border)] stroke-[var(--mano-muted)] dark:fill-[var(--mano-surface-soft)]"
-            strokeWidth="1.5"
-          />
-          <rect
-            x="14"
-            y={barrelY + 23}
-            width="12"
-            height="10"
-            rx="2"
-            className="fill-[var(--mano-primary)]"
-          />
-
-          {/* Outer Glass/Polymer Barrel */}
-          <rect
-            x={barrelX}
-            y={barrelY}
-            width={barrelW}
-            height={barrelH}
-            rx="10"
-            className="fill-[var(--mano-surface)] stroke-[var(--mano-muted)] dark:fill-[var(--mano-bg)]"
-            strokeWidth="2"
-          />
-
-          {/* Fixed outline and target marker; not a physical plunger instruction. */}
-          <path d={`M${barrelX + barrelW} 20V88M${barrelX + barrelW} 54H396M396 39V69`} fill="none" strokeWidth="2" className="stroke-[var(--mano-muted)]" />
-          <line x1={targetX} x2={targetX} y1="14" y2={barrelY + barrelH - 2} strokeWidth="3" className="stroke-[var(--mano-primary)]" />
-          <path d={`M${targetX-5} 18L${targetX} 25L${targetX+5} 18`} fill="none" strokeWidth="2" className="stroke-[var(--mano-primary)]" />
-
-          {/* Tick Marks & Numbers */}
-          {majorTicks.map((tick) => {
-            const x = barrelX + (tick / maxScale) * barrelW;
-            return (
-              <g key={tick}>
-                <line
-                  x1={x}
-                  y1={barrelY + barrelH - 12}
-                  x2={x}
-                  y2={barrelY + barrelH}
-                  className="stroke-[var(--mano-ink)]"
-                  strokeWidth="1.6"
-                />
-                <text
-                  x={x}
-                  y={barrelY + barrelH + 17}
-                  textAnchor="middle"
-                  className="fill-[var(--mano-muted)] text-[11px] font-bold tabular-nums"
-                >
-                  {tick % 1 === 0 ? tick.toFixed(0) : tick.toFixed(1)}
-                </text>
-              </g>
-            );
+          <defs>
+            <linearGradient id={uid+'liquid'}>
+              <stop stopColor="#47c7b8"/><stop offset="1" stopColor="#ff9374"/>
+            </linearGradient>
+            {[
+              ['glass','#b5c6ce','#ffffff','#dbe5ec','#aebbc8','#f3f9fc'],
+              ['fluid','#3bafa5','#cef5ee','#86dad0','#56bdb5','#bce6df'],
+              ['seal','#435563','#99aab4','#455862','#192f3a','#56707b'],
+            ].map(([name,...colors])=><linearGradient key={name} id={uid+name} x2="0" y2="1">
+              {colors.map((color,i)=><stop key={i} offset={i/4} stopColor={color}/>)}
+            </linearGradient>)}
+          </defs>
+          <g transform="translate(440 0) scale(-1 1)">
+          <g fill={`url(#${uid}glass)`} stroke="#aec3cc">
+            <rect x="9" y="43" width={targetX-9} height="30" rx="4"/>
+            <ellipse cx="10" cy="58" rx="7" ry="34"/>
+            <rect x="78" y={barrelY} width="302" height={barrelH} rx="9" fillOpacity=".78"/>
+            <rect x="72" y="8" width="11" height="100" rx="5"/>
+          </g>
+          <g fill={`url(#${uid}fluid)`}>
+            <path d="M378 37 L391 48 H399 V68 H391 L378 79 Z"/>
+            <rect x="396" y="45" width="6" height="26" rx="2"/>
+            <rect x="401" y="50" width="30" height="16" rx="4"/>
+            <rect fill={`url(#${uid}liquid)`} x={targetX} y="33" width={barrelX+barrelW-targetX} height="50"/>
+          </g>
+          <rect x={targetX-11} y="55" width="11" height="29" rx="2" fill={`url(#${uid}seal)`}/>
+          <path d="M86 37H373" stroke="white" opacity=".65" strokeWidth="4"/>
+          {Array.from({length:maxScale <= 3 ? 31 : maxScale*5+1},(_,i)=>{
+            const x=barrelX+barrelW*(1-i/(maxScale <= 3 ? 30 : maxScale*5));
+            return <path key={i} d={`M${x} 80v-${i%5===0?16:9}`} stroke="#263e49" strokeWidth=".8"/>;
           })}
+          {majorTicks.map(tick=>{
+            const x=barrelX+barrelW*(1-tick/maxScale);
+            return <g key={tick}>
+              <path d={`M${x} 80V56`} stroke="#203641"/>
+              <text transform={`translate(${2*x} 0) scale(-1 1)`} x={x} y="51" textAnchor="middle" fontSize="12" fill="#162f38">{tick}</text>
+            </g>;
+          })}
+          <path d={`M${targetX} 26V106`} stroke="#007d76" strokeWidth="2"/>
+          </g>
+          <rect x={440-targetX-38} y="103" width="76" height="30" rx="6" fill="white" stroke="#60bcb4"/>
+          <text x={440-targetX} y="123" textAnchor="middle" fill="#144b50" fontSize="15" fontWeight="700">{toPersianDigits(displayMl.toFixed(1))} mL</text>
         </svg>
       </div> : <p role="status" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm leading-6">{showExactValues ? 'این حجم روی مقیاس شماتیک موجود قابل نمایش نیست؛ وسیله مناسب را با داروساز تطبیق دهید.' : 'نمایش حجم و تصویر پس از تأیید سن، وزن و برچسب امکان‌پذیر است.'}</p>}
 
