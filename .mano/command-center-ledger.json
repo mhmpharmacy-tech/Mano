@@ -3186,6 +3186,26 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1169"
       ],
       "note": "Synchronized to main with exactly nine scoped files; head 5bfa59060b766945798c278bd31b424f9ee7e179."
+    },
+    {
+      "id": "mano-compact-seven-1169-merge-b73d758",
+      "type": "merge",
+      "observed_main": "b73d7589334d1dcf89923be51995acaf8268ee32",
+      "status": "merged",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1169"
+      ],
+      "note": "All six PR workflows passed; deployment verification separate."
+    },
+    {
+      "id": "mano-all-page-layout-1171-local-8bb15b5",
+      "type": "test",
+      "observed_main": "b73d7589334d1dcf89923be51995acaf8268ee32",
+      "status": "local-pass-ci-pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1171"
+      ],
+      "note": "Typecheck, production build and 117 local viewport checks over 39 views passed, with focused scoped gallery, profile, FAQ and magazine tests. No clinical logic changed."
     }
   ]
 }
