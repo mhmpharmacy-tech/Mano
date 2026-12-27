@@ -3206,6 +3206,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1171"
       ],
       "note": "Typecheck, production build and 117 local viewport checks over 39 views passed, with focused scoped gallery, profile, FAQ and magazine tests. No clinical logic changed."
+    },
+    {
+      "id": "mano-scoped-photos-1168-live-d8db334",
+      "type": "deployment",
+      "observed_main": "b73d7589334d1dcf89923be51995acaf8268ee32",
+      "status": "public-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1168",
+        "https://manokid.com/mano-release.json",
+        "https://manokid.com/#/product-atlas"
+      ],
+      "note": "Exact release d8db33425daa9aeffeccd368554794626859c56c; HTML SHA matched. All eight push workflows passed. Browser checked medicine, supplement, formula and hygiene category photo isolation, and atlas no initial mixed photo wall."
     }
   ]
 }
