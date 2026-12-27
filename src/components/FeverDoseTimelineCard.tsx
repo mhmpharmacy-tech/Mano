@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import { Clock, Copy, Pill, Plus, Thermometer, Trash2, X } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
 import {
@@ -66,7 +66,9 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
   const [entryNowMs, setEntryNowMs] = useState(() => Date.now());
 
   const events = mergedChronologicalEvents(timelineSnapshot);
-  const displayEvents = compact ? events.slice(0, 4) : events;
+  const [showAllEvents, setShowAllEvents] = useState(false);
+  const feedId = useId();
+  const displayEvents = compact && !showAllEvents ? events.slice(0, 4) : events;
   const validTemperature = validateTimelineTemperature(tempInput, tempSite, tempTime, entryNowMs);
   const validDose = validateTimelineDose({ medication: doseMedSlug, formulation: doseForm, amount: doseMl, unit: doseUnit, dateTime: doseTime }, entryNowMs);
 
@@ -278,7 +280,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             هنوز دما یا دارویی در ۲۴ ساعت گذشته ثبت نشده است. با دکمه‌های بالا اولین نوبت را ثبت کنید.
           </div>
         ) : (
-          <ul className="divide-y divide-[var(--mano-border)]">
+          <ul id={feedId} className="divide-y divide-[var(--mano-border)]">
             {displayEvents.map((ev) => (
               <li key={ev.key} className="flex items-center justify-between gap-3 py-3 text-sm">
                 <div className="flex items-center gap-3">
@@ -344,6 +346,18 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             ))}
           </ul>
         )}
+        {compact && events.length > 4 ? (
+          <button
+            type="button"
+            aria-controls={feedId}
+            aria-expanded={showAllEvents}
+            onClick={() => setShowAllEvents(previous => !previous)}
+            data-testid="timeline-expand-history"
+            className="mano-btn-outline mt-2 min-h-[44px] text-xs"
+          >
+            {showAllEvents ? 'نمایش چهار ثبت اخیر' : `نمایش هر ${toPersianDigits(String(events.length))} ثبت در ۲۴ ساعت`}
+          </button>
+        ) : null}
       </div>
 
       {!compact ? (
