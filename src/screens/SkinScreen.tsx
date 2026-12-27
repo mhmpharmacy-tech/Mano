@@ -1,3 +1,4 @@
+import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
 import React from 'react';
 import { AlertTriangle, Baby, Pill, ShieldCheck, Sparkles, Stethoscope } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
@@ -271,6 +272,7 @@ export const SkinScreen: React.FC = () => {
       </DisclosureSection>
 
       <SourceBadge sourceIds={['applied12_diaper', 'nelson_22_general']} reviewStatus="VERIFIED" embedded />
+      <ScopedPackageGallery title="تصاویر بسته‌بندی محصولات پوست کودک" categories={['skin_care', 'baby_cleanser', 'diaper_care', 'sun_care']} />
     </div>
   );
 };

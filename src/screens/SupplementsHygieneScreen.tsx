@@ -1,4 +1,4 @@
-import { PublicProductPhotos } from '../components/PublicProductPhotos.tsx';
+import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
@@ -62,6 +62,7 @@ import {
   type SupplementTopicId,
 } from '../domain/supplementTimingCatalog.ts';
 import { SupplementTimingSummaryCard } from '../components/SupplementTimingSummaryCard.tsx';
+import type { AtlasCategory } from '../domain/atlasBrowseTaxonomy.ts';
 import { DisclosureSection } from '../components/DisclosureSection.tsx';
 import {
   DedicatedSupplementCategoryHub,
@@ -72,6 +73,12 @@ import { PopularSupplementsQuickShowcase } from '../components/PopularSupplement
 
 type AgeFilter = 'ALL' | '0_6m' | '6_24m' | '2_6y';
 type CareGuideTab = 'supplements' | 'food_supplements' | 'formula' | 'hygiene';
+const TAB_PHOTOS: Record<CareGuideTab, { title: string; categories: readonly [AtlasCategory, ...AtlasCategory[]] }> = {
+  supplements: { title: 'تصاویر بسته‌بندی مکمل‌ها', categories: ['supplement'] },
+  food_supplements: { title: 'تصاویر بسته‌بندی غذای کمکی', categories: ['food', 'special_nutrition', 'appetite_growth'] },
+  formula: { title: 'تصاویر بسته‌بندی شیر خشک', categories: ['formula', 'special_formula'] },
+  hygiene: { title: 'تصاویر بسته‌بندی پوست و بهداشت کودک', categories: ['skin_care', 'baby_cleanser', 'diaper_care', 'sun_care', 'oral_care', 'teething'] },
+};
 const CATALOG_HERO: Record<CareGuideTab, {title: string; description: string}> = {
   supplements: {title: 'مکمل و بهداشت کودک', description: 'مکمل‌ها را بر اساس نام یا دسته پیدا کنید.'},
   food_supplements: {title: 'غذا و سرلاک کودک', description: 'نام و نوع غذای کودک را برای دیدن بسته و اطلاعات آن پیدا کنید.'},
@@ -659,6 +666,7 @@ export const SupplementsHygieneScreen: React.FC<{
           </DisclosureSection>
         ) : null}
 
+        {(activeTab === 'supplements' || activeTab === 'hygiene' || compareHubOpen) && (
         <DisclosureSection
           titleFa="مرکز یکپارچه مقایسه محصولات و برندها"
           subtitleFa="برندهای ایرانی، مقایسه علمی اشکال دارویی و تطبیق ظاهر بسته‌ها"
@@ -674,7 +682,9 @@ export const SupplementsHygieneScreen: React.FC<{
             defaultHygiene={activeTab === 'hygiene'}
           />
         </DisclosureSection>
+        )}
 
+        {(activeTab === 'formula' || activeTab === 'food_supplements') && (
         <DisclosureSection
           titleFa="راهنمای رده‌های شیرخشک و غلات کمکی"
           subtitleFa="تفکیک پایه‌های ۱ تا ۳، شیرخشک‌های تخصصی و سرلاک‌ها با تصاویر تأییدشده"
@@ -687,14 +697,17 @@ export const SupplementsHygieneScreen: React.FC<{
             childAliasFa={childDisplayName}
           />
         </DisclosureSection>
+        )}
 
+        {(activeTab === 'supplements' || activeTab === 'hygiene') && <>
         <DisclosureSection
-          titleFa="مرور سریع مکمل‌ها و محصولات بهداشتی داروخانه‌ای ایران (۱۰ دسته)"
+          titleFa={activeTab === 'supplements' ? 'مرور سریع مکمل‌های کودک' : 'مرور سریع محصولات بهداشتی کودک'}
           subtitleFa="جدول ترکیبات هر دوز، سقف ایمنی و لینک پرسش از داروساز"
           tone="default"
         >
           <SupplementsHygieneRecommendedCard
             embedded
+            groupScope={activeTab}
             onAskPharmacist={(category) => navigate({ name: 'ask-pharmacist', initialTopic: category === 'skin' ? 'skin' : 'supplement' })}
           />
         </DisclosureSection>
@@ -734,9 +747,10 @@ export const SupplementsHygieneScreen: React.FC<{
             </button>
           </div>
         </section>
+        </>}
       </div>
 
-      {activeTab === 'supplements' ? <DisclosureSection titleFa="اطلس تصاویر محصولات"><PublicProductPhotos /></DisclosureSection> : <PublicProductPhotos />}
+      <ScopedPackageGallery key={activeTab} {...TAB_PHOTOS[activeTab]} />
 
       {import.meta.env.VITE_MANO_CATALOG_REVIEW === 'true' && (
         <CatalogIntakeReview />

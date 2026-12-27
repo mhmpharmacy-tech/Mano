@@ -1,12 +1,15 @@
 /** Browse shelves only. Product group, clinical meaning and image identity
  * continue to come from the canonical catalog and image registries. */
-export const ATLAS_CATEGORIES: Record<string, string> = {
+const atlasCategoryLabels = {
   medicine: 'داروها', supplement: 'مکمل‌ها', formula: 'شیر خشک معمولی',
   special_formula: 'شیر خشک تخصصی', food: 'غذای کمکی', cough: 'محصولات سرفه',
   care_device: 'تجهیزات مراقبتی', skin_care: 'پوست', appetite_growth: 'رشد و اشتها', baby_cleanser: 'شوینده کودک',
   teething: 'دندان درآوردن', diaper_care: 'مراقبت پوشک', sun_care: 'ضد آفتاب',
   oral_care: 'دهان و دندان', colic_support: 'کولیک', special_nutrition: 'تغذیه تخصصی', feeding_device: 'وسایل تغذیه شیرخوار', oral_rehydration: 'جبران آب و املاح',
-};
+} as const;
+
+export type AtlasCategory = keyof typeof atlasCategoryLabels;
+export const ATLAS_CATEGORIES: Record<string, string> = atlasCategoryLabels;
 
 export const ATLAS_CATEGORY_SHELVES = [
   { id: 'medicine-supplements', label: 'دارو و مکمل', categories: ['medicine', 'supplement'] },
