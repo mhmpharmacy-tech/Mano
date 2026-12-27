@@ -82,3 +82,12 @@ test('cap reached and elapsed states trigger deterministically', () => {
   assert.equal(elapsed.state, 'elapsed');
   assert.equal(elapsed.remainingMs, 0);
 });
+
+
+test('an empty dose log is not evidence that no medicine was given', () => {
+  const result = evaluateDoseCountdown('acetaminophen_syrup_120_5', 'شربت ۱۲۰mg/5mL', [], NOW);
+  assert.equal(result.state, 'no_recent_log');
+  assert.equal(result.dosesLast24h, 0);
+  assert.equal(result.earliestNextTimeMs, null);
+  assert.match(result.sublineFa, /نبود ثبت به معنی مصرف‌نشدن نیست/);
+});
