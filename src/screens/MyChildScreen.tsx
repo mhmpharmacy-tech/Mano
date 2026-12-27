@@ -330,7 +330,7 @@ const LegacyMyChildScreen: React.FC = () => {
   };
 
   return (
-    <div data-testid="my-child-screen">
+    <div data-testid="my-child-screen" className="mano-reference-route">
       <div className="mano-sheet">
         <ManoPageHeader
           variant="sheet"

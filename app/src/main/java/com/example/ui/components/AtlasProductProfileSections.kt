@@ -112,6 +112,14 @@ data class AtlasNutrientFact(
  * Structured product reference profile modeled after Iranian pharmacy directories
  * (Darooyab / Darukade). Strictly read-only, non-prescriptive, and unapproved.
  */
+data class SupplementCounselingDisplay(
+    val topic: String,
+    val indicationFa: String,
+    val timingFa: String,
+    val toothFa: String,
+    val doseNoteFa: String,
+)
+
 data class CatalogReferenceProfile(
     val key: String,
     val name: String,
@@ -158,6 +166,7 @@ data class CatalogReferenceProfile(
     val completenessScore: Int,
     val completenessTier: String,
     val sources: List<String>,
+    val supplementCounseling: SupplementCounselingDisplay? = null,
 ) {
     val activeSummaryText: String
         get() = genericOrActiveDisplayFa?.takeIf { it.isNotBlank() }
@@ -193,7 +202,10 @@ data class CatalogReferenceProfile(
         }
 }
 
-fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProfile> {
+fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}"): Map<String, CatalogReferenceProfile> {
+    val guidance = runCatching { JSONObject(counselingRaw) }.getOrNull()?.takeIf {
+        it.optInt("schemaVersion") == 1 && it.optString("scope") == "educational_only"
+    }?.optJSONObject("entries")
     val root = JSONObject(raw)
     if (
         root.optInt("schemaVersion") != 1 ||
@@ -269,6 +281,9 @@ fun parseCatalogReferenceProfiles(raw: String): Map<String, CatalogReferenceProf
         }
         result[key] = CatalogReferenceProfile(
             key = key,
+            supplementCounseling = if (obj.optString("group") == "supplement") guidance?.optJSONObject(key)?.let { g ->
+                SupplementCounselingDisplay(g.optString("topic"), g.optString("indicationFa"), g.optString("timingFa"), g.optString("toothFa"), g.optString("doseNoteFa"))
+            } else null,
             name = if (ownerConfirmedFort) "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر" else obj.optString("name"),
             nameEn = optNullableString(obj, "nameEn"),
             registryOrigin = obj.optString("registryOrigin", "upr"),
@@ -721,6 +736,19 @@ fun AtlasProfileDetailSections(
             icon = Icons.Rounded.Medication,
             family = usageFam,
         ) {
+            if (profile.group == "supplement") {
+                AtlasFieldLine("کاربرد علمی", profile.indicationSummaryFa)
+                AtlasFieldLine("رده سنی", profile.ageGroupFa)
+                AtlasFieldLine("نحوه مصرف", profile.administrationFa)
+                AtlasFieldLine("وضعیت دوز", profile.doseReferenceFa)
+                val guidance = profile.supplementCounseling
+                AtlasFieldLine("نسبت به غذا", guidance?.timingFa ?: atlasTimingDisplayNoteFa(profile.timingNoteFa) ?: "طبق برچسب همین فرآورده بررسی شود.")
+                AtlasFieldLine("تغییر رنگ دندان", guidance?.toothFa ?: "برای این فرآورده شواهد اختصاصی تغییر رنگ دندان ثبت نشده است.")
+                guidance?.let {
+                    AtlasFieldLine("راهنمای عمومی دسته", it.indicationFa)
+                    AtlasFieldLine("ملاحظات دوز", it.doseNoteFa)
+                }
+            } else {
             AtlasFieldLine("مورد مصرف / کاربرد کلی", profile.indicationSummaryFa)
             AtlasFieldLine("رده سنی / مخاطب", profile.ageGroupFa)
             AtlasFieldLine("نحوه و زمان مصرف", profile.administrationFa)
@@ -728,6 +756,7 @@ fun AtlasProfileDetailSections(
                 AtlasFieldLine("نسبت به غذا، فاصله و ابزار اندازه‌گیری", timing)
             }
             AtlasFieldLine("وضعیت دوز در کاتالوگ", profile.doseReferenceFa)
+            }
         }
 
         // 4. Safety & Interactions (Warm Honey-Amber / gold)

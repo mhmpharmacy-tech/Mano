@@ -73,6 +73,7 @@ export const HomeScreen: React.FC = () => {
   const knownAgeMonths = initialAgeMonthsFromProfile(childProfile, vaccineBirthDateEpochMs);
   const ageLabel = knownAgeMonths === null ? 'سن کودک ثبت نشده است' : `${toPersianDigits(knownAgeMonths)} ماه`;
   const profileHasDetails = knownAgeMonths !== null || Boolean(childProfile.weightKgText.trim()) || Boolean(childProfile.allergiesFa.trim());
+  const [railGroup, setRailGroup] = useState<string | null>(null);
   const [comfortSheetOpen, setComfortSheetOpen] = useState(false);
   const [emergencyOpen, setEmergencyOpen] = useState(false);
   const [activeSheet, setActiveSheet] = useState<ToolboxSheetKey | null>(null);
@@ -118,6 +119,24 @@ export const HomeScreen: React.FC = () => {
       </button>
     );
   };
+
+  const renderHeroRail = (ids: readonly string[], side: string) => (
+    <nav aria-label={side === 'start' ? 'دسته‌های آغاز' : 'دسته‌های پایان'} className="grid min-w-0 grid-cols-2 gap-2 xl:grid-cols-1 xl:content-center">
+      {FEATURE_GROUPS.filter(group => ids.includes(group.id)).map(group => {
+        const icons = { care: 'Stethoscope', tracking: 'ClipboardList', learn: 'BookOpen', profile: 'Baby' } as const;
+        return (
+          <button key={group.id} type="button" aria-haspopup="dialog" onClick={() => setRailGroup(group.id)}
+            data-testid={'home-hero-category-' + group.id}
+            className="flex min-h-[72px] min-w-0 items-center gap-2 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-2.5 text-start text-[var(--mano-ink)] shadow-[var(--mano-shadow-card)] hover:bg-[var(--mano-primary-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]">
+            <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]"><ManoFeatureGlyph iconKey={icons[group.id]} className="size-6" /></span>
+            <span className="min-w-0 flex-1 text-sm font-extrabold leading-6">{group.titleFa}</span>
+            <ChevronLeft aria-hidden="true" className="size-4 shrink-0 text-[var(--mano-muted)]" />
+          </button>
+        );
+      })}
+    </nav>
+  );
+  const selectedRailGroup = FEATURE_GROUPS.find(group => group.id === railGroup);
 
   return (
     <div
@@ -181,10 +200,13 @@ export const HomeScreen: React.FC = () => {
         )}
       </section>
 
+      <div className="grid min-w-0 grid-cols-1 items-stretch gap-3 xl:grid-cols-[minmax(9rem,1fr)_minmax(0,5fr)_minmax(9rem,1fr)]">
+        <div className="order-2 xl:order-1">{renderHeroRail(['care', 'tracking'], 'start')}</div>
+        <div className="order-1 min-w-0 xl:order-2">
       {/* 1. Luminous Soft-Glass Hero Sanctuary — Product Introduction & Quick Actions */}
       <section
         aria-labelledby="home-heading"
-        data-testid="home-hero-banner"
+        data-testid="home-hero-banner" data-reference-hero
         className="relative isolate overflow-hidden rounded-[28px] border border-[var(--mano-glass-border)] bg-gradient-to-br from-[var(--mano-family-hero-start)] via-[var(--mano-family-hero-mid)] to-[var(--mano-family-hero-end)] p-5 text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-focal),var(--mano-glass-rim)] sm:p-7"
       >
         <div
@@ -361,12 +383,12 @@ export const HomeScreen: React.FC = () => {
                 </button>
 
             </div>
-            {/* Universal Quick Search Pill */}
+            {/* Universal Quick Search Pill, after task-first and emergency actions. */}
             <div className="flex flex-wrap items-center gap-3 border-t border-[var(--mano-primary-border)]/60 pt-4 dark:border-white/15">
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                data-testid="home-search-btn"
+                data-testid="home-search-btn" data-reference-search
                 className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-5 py-2.5 text-xs font-bold text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-glass)] backdrop-blur-md transition-all hover:bg-[var(--mano-surface)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] sm:w-auto"
               >
                 <Search aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
@@ -381,7 +403,7 @@ export const HomeScreen: React.FC = () => {
               aria-hidden="true"
               className="pointer-events-none absolute h-60 w-60 rounded-full bg-gradient-to-br from-[var(--mano-hero-glow)]/40 via-[var(--mano-hero-halo)]/24 to-transparent blur-2xl"
             />
-            <div className="relative z-10 flex h-40 w-40 max-w-full items-center justify-center rounded-full border border-white/40 bg-white/25 p-2 shadow-[var(--mano-shadow-focal)] backdrop-blur-md dark:border-white/15 dark:bg-white/5 lg:h-48 lg:w-48">
+            <div className="mano-reference-mascot relative z-10 flex h-40 w-40 max-w-full items-center justify-center rounded-full border border-white/40 bg-white/25 p-2 shadow-[var(--mano-shadow-focal)] backdrop-blur-md dark:border-white/15 dark:bg-white/5 lg:h-48 lg:w-48">
               <img
                 src="/assets/images/mano-orbit-transparent.png"
                 alt="دستیار دیجیتال سلامت کودک مانو کید"
@@ -391,6 +413,39 @@ export const HomeScreen: React.FC = () => {
             </div>
           </div>
         </div>
+      </section>
+        </div>
+        <div className="order-3">{renderHeroRail(['learn', 'profile'], 'end')}</div>
+      </div>
+      {selectedRailGroup && (
+        <AccessibleDialog id="home-hero-category-dialog" label={selectedRailGroup.titleFa}
+          onClose={() => setRailGroup(null)} closeOnBackdrop
+          backdropClassName="fixed inset-0 z-50 flex items-end justify-center bg-[var(--mano-overlay)]/65 sm:items-center sm:p-4"
+          panelClassName="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-[var(--mano-surface)] p-5 shadow-[var(--mano-shadow-focal)] sm:rounded-3xl">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h2 className="font-display-fa text-lg font-extrabold">{selectedRailGroup.titleFa}</h2>
+            <button type="button" onClick={() => setRailGroup(null)} aria-label="بستن" className="mano-btn-outline min-h-[44px] min-w-[44px]"><X className="size-5" /></button>
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">{selectedRailGroup.featureIds.map(id => (
+            <div key={id} onClick={() => setRailGroup(null)}>{renderFeature(id)}</div>
+          ))}</div>
+        </AccessibleDialog>
+      )}
+
+      <section aria-label="مسیرهای اصلی مراقبت" className="mano-reference-home-tiles" data-testid="reference-care-tiles">
+        {([
+          { id: 'fever-dose', title: 'دوز و ثبت تب', detail: 'حجم دارو، ثبت دما و مرور نوبت‌های ثبت‌شده', icon: 'Thermometer', tone: 'rose' },
+          { id: 'product-atlas', title: 'دارو و مکمل کودک', detail: 'جست‌وجو و مقایسه بر اساس نام، بسته و غلظت', icon: 'Pill', tone: 'amber' },
+          { id: 'symptoms', title: 'بررسی علائم و راهنمای مراقبت', detail: 'نشانه‌های خطر و قدم بعدی برای خانواده', icon: 'Stethoscope', tone: 'teal' },
+          { id: 'ask-pharmacist', title: 'گفت‌وگو با داروساز', detail: 'پرسش غیرفوری دربارهٔ مصرف و تداخل‌ها', icon: 'NotebookPen', tone: 'violet' },
+        ] as const).map(item => (
+          <button key={item.id} type="button" className="mano-reference-tile" data-tone={item.tone}
+            data-testid={'reference-care-' + item.id} onClick={() => navigate({ name: item.id })}>
+            <span className="mano-reference-tile-icon" aria-hidden="true"><ManoFeatureGlyph iconKey={item.icon} className="size-8" /></span>
+            <span className="min-w-0"><strong>{item.title}</strong><small>{item.detail}</small></span>
+            <ArrowLeft className="size-5 shrink-0" aria-hidden="true" />
+          </button>
+        ))}
       </section>
 
       {/* Product discovery follows the primary care actions; keep its direct entry. */}
@@ -508,6 +563,11 @@ export const HomeScreen: React.FC = () => {
                   </div>
                 </div>
 
+                <button type="button" data-testid="home-open-toolbox" aria-haspopup="dialog"
+                  onClick={() => setActiveSheet('core')}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]">
+                  باز کردن ابزارهای کلیدی
+                </button>
                 <button
                   type="button"
                   onClick={() => setSearchOpen(true)}
