@@ -1050,8 +1050,10 @@ details[open] > *:not(summary) {
 .mano-reference-tools { --mano-reference-edge: color-mix(in srgb, var(--mano-border) 80%, var(--mano-primary)); }
 @media (min-width: 62rem) {
   .mano-reference-volume { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 26rem),1fr)); align-items: start; }
-  .mano-reference-tools { max-inline-size: 48rem; }
-  .mano-reference-tools [aria-labelledby^="mano-tools-group-"] > div { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .mano-reference-tools [aria-labelledby^="mano-tools-group-"] > div { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (min-width: 80rem) {
+  .mano-reference-tools [aria-labelledby^="mano-tools-group-"] > div { grid-template-columns: repeat(5,minmax(0,1fr)); }
 }
 @media (max-width: 37rem) {
   .mano-reference-home-tiles { grid-template-columns: minmax(0,1fr); gap:.65rem; }
