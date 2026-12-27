@@ -70,8 +70,6 @@ test('five supplement artworks share one production asset without replacing deta
     }
     assert.ok(layers.some(l => l.colors[0] !== l.colors[1]));
   }
-  const home = readFileSync(new URL('../screens/HomeScreen.tsx', import.meta.url), 'utf8');
-  assert.match(home, /ManoSupplementGlyph productId=\{item.id\}/);
   const web = readFileSync(new URL('../components/ManoSupplementGlyph.tsx', import.meta.url), 'utf8');
   assert.match(web, /supplement-glyphs\.json\?raw/);
   assert.match(web, /useId\(\)/);
@@ -84,21 +82,21 @@ test('five supplement artworks share one production asset without replacing deta
   assert.match(card, /recommended_sheet_photo_/);
   const webCard = readFileSync(new URL('../components/SupplementsHygieneRecommendedCard.tsx', import.meta.url), 'utf8');
   assert.match(webCard, /selectedProduct\.photoPath/);
+  assert.match(webCard, /ManoSupplementGlyph productId=\{product.id\}/);
 });
 
 test('home and supplement lists use open flow sections and preserve emergency and detail paths', () => {
   const home = readFileSync(new URL('../screens/HomeScreen.tsx', import.meta.url), 'utf8');
   const guides = readFileSync(new URL('../screens/SupplementsHygieneScreen.tsx', import.meta.url), 'utf8');
-  assert.match(home, /mano-editorial-open/);
   const styles = readFileSync(new URL('../index.css', import.meta.url), 'utf8');
   assert.match(styles, /\.mano-editorial-open\s*\{/);
-  assert.match(home, /aria-labelledby="home-daily-tools-heading"/);
-  assert.match(home, /PRACTICAL_TOOL_IDS\.map\(renderFeature\)/);
+  assert.match(home, /reference-care-tiles/);
+  assert.doesNotMatch(home, /PRACTICAL_TOOL_IDS/);
+  assert.match(home, /<HomeActiveSafetyDigestCard urgentOnly\s*\/>/);
   assert.match(home, /open-offline-emergency-btn/);
   assert.match(home, /mano-orbit-transparent\.png/);
   assert.match(guides, /src=\{guide\.photoPath\}/);
   assert.doesNotMatch(guides, /GUIDE_ARTWORK/);
-  assert.match(home, /ManoSupplementGlyph productId=\{item.id\}/);
   assert.match(guides, /selectedGuide\.photoPath/);
   assert.match(guides, /mano-flow-section/);
 });
@@ -106,10 +104,6 @@ test('home and supplement lists use open flow sections and preserve emergency an
 test('editorial finish preserves original brand assets and clinical actions', () => {
   const home = readFileSync(new URL('../screens/HomeScreen.tsx', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../index.css', import.meta.url), 'utf8');
-  const toolButton = home.match(/data-testid=\{\x60home-tool-\$\{id\}\x60\}\s+className="([^"]+)"/);
-  assert.ok(toolButton, 'Practical tool button must retain its dedicated style');
-  const minimumHeight = toolButton[1].match(/min-h-\[(\d+)px\]/);
-  assert.ok(minimumHeight && Number(minimumHeight[1]) >= 62, 'Preserve at least the previous 62px touch target');
   assert.match(home, /home-cta-symptoms/);
   assert.doesNotMatch(home, /data-testid="hero-emergency-status"/);
   assert.doesNotMatch(home, /آماده‌باش اورژانس ۲۴ ساعته|پاسخگویی سریع ۱۱۵|تماس فوری ۱۱۵/);
@@ -119,7 +113,7 @@ test('editorial finish preserves original brand assets and clinical actions', ()
   assert.match(home, /home-cta-fever-guide/);
   assert.match(home, /home-child-profile-btn/);
   assert.match(home, /home-child-age/);
-  assert.match(home, /home-vaccine-next-summary/);
+  assert.doesNotMatch(home, /home-vaccine-next-summary/);
   assert.match(home, /home-follow-up-safety/);
   assert.doesNotMatch(home, /OrbitCareSidebarCard/);
   assert.match(home, /open-offline-emergency-btn/);
@@ -127,6 +121,7 @@ test('editorial finish preserves original brand assets and clinical actions', ()
   const myChild = readFileSync(new URL('../screens/MyChildScreen.tsx', import.meta.url), 'utf8');
   assert.match(myChild, /HomeActiveSafetyDigestCard/);
   assert.match(myChild, /FeverDoseTimelineCard/);
+  assert.match(myChild, /profile-vaccine-next-summary/);
   assert.match(myChild, /PharmacyClinicSummaryCard/);
   assert.match(css, /\.mano-compact-summary/);
   for (const name of ['MyChildScreen','GrowthScreen','MedicineDetailScreen','AskPharmacistScreen','PharmacistPortalScreen','CareCardsScreen','SkinScreen','FaqScreen','DevicesScreen']) {
@@ -134,7 +129,7 @@ test('editorial finish preserves original brand assets and clinical actions', ()
   }
 });
 
-test('family and pharmacist workspaces stay cleanly separated alongside 3-drawer apothecary toolbox', () => {
+test('family and pharmacist workspaces stay cleanly separated with platform-specific tool navigation', () => {
   const androidApp = readFileSync(new URL('../../app/src/main/java/com/example/ui/ManoApp.kt', import.meta.url), 'utf8');
   const androidHome = readFileSync(new URL('../../app/src/main/java/com/example/ui/screens/ManoCareHomeScreen.kt', import.meta.url), 'utf8');
   const webShell = readFileSync(new URL('../components/AppShell.tsx', import.meta.url), 'utf8');
@@ -153,14 +148,13 @@ test('family and pharmacist workspaces stay cleanly separated alongside 3-drawer
   assert.match(webShell, /mobile-nav-pharmacist/);
   assert.match(webShell, /mobile-nav-family/);
 
-  // Signature 3-drawer Apothecary Toolbox on both platforms
+  // Native toolbox stays in place; web tools live in the navigation.
   assert.match(androidHome, /home_apothecary_toolbox/);
   assert.match(androidHome, /home_drawer_core_toggle/);
   assert.match(androidHome, /home_drawer_supplements_toggle/);
-  assert.match(webHome, /home-apothecary-toolbox/);
-  assert.match(webHome, /home-drawer-core-toggle/);
-  assert.match(webHome, /home-drawer-supplements-toggle/);
-  assert.match(webHome, /toolbox-chip-supplements/);
+  assert.doesNotMatch(webHome, /home-apothecary-toolbox|home-pharmacist-spotlight|FeverDoseTimelineCard/);
+  assert.match(webShell, /header-tools-flyout/);
+  assert.match(webShell, /open-hub-drawer-btn/);
 });
 
 test('toolbox bars start closed, open dedicated sheets, and render 5 bespoke Soft-3D supplement artworks', () => {
@@ -192,11 +186,10 @@ test('toolbox bars start closed, open dedicated sheets, and render 5 bespoke Sof
   assert.match(androidSuppCard, /R\.drawable\.img_supp_3d_vit_d3/);
   assert.match(androidSuppCard, /R\.drawable\.img_supp_3d_omega3/);
 
-  const webHome = readFileSync(new URL('../screens/HomeScreen.tsx', import.meta.url), 'utf8');
-  assert.match(webHome, /useState<ToolboxSheetKey \| null>\(null\)/);
-  assert.match(webHome, /AccessibleDialog/);
-  assert.match(webHome, /toolbox-sheet-close-btn/);
-  assert.match(webHome, /SUPPLEMENT_3D_ICON_PATHS/);
+  const webShell = readFileSync(new URL('../components/AppShell.tsx', import.meta.url), 'utf8');
+  assert.match(webShell, /useState\(false\)/);
+  assert.match(webShell, /mano-tools-dialog/);
+  assert.match(webShell, /FEATURE_GROUPS/);
 
   const webGlyph = readFileSync(new URL('../components/ManoSupplementGlyph.tsx', import.meta.url), 'utf8');
   assert.match(webGlyph, /img_supp_3d_vit_d3\.jpg/);
@@ -315,9 +308,9 @@ test('supplement category sliding bars, disclosures, and sheets use smooth frame
   assert.match(webDisclosure, /mano-disclosure-collapse/);
   assert.match(webDisclosure, /aria-expanded=\{open\}/);
 
-  const webHome = readFileSync(new URL('../screens/HomeScreen.tsx', import.meta.url), 'utf8');
-  assert.match(webHome, /mano-sheet-slide-up/);
-  assert.match(webHome, /mano-backdrop-fade/);
+  const webShell = readFileSync(new URL('../components/AppShell.tsx', import.meta.url), 'utf8');
+  assert.match(webShell, /mano-drawer-enter/);
+  assert.match(webShell, /mano-tools-dialog/);
 
   const webQuick = readFileSync(new URL('../components/PopularSupplementsQuickShowcase.tsx', import.meta.url), 'utf8');
   assert.match(webQuick, /mano-drawer-panel-in/);
