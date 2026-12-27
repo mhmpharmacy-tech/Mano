@@ -1997,7 +1997,7 @@ try {
   assert.ok(await result.evaluate(el => el.previousElementSibling?.tagName === "HEADER" && !el.closest("details")), "The marked syringe and numeric result are at the top without disclosure");
   assert.ok(await page.getByTestId("oral-volume-units-guide").isVisible());
   assert.equal(await calculator.getByTestId("dose-actual-volume").count(), 0);
-  const numericVolume = visualResult.locator("bdi").filter({ hasText: /[۰-۹]+.*mL/ });
+  const numericVolume = visualResult.getByTestId("confirmed-dose-volume");
   const shownVolume = await numericVolume.innerText();
   const markerLabel = doseSchematic.locator("svg[aria-label]");
   const shownMarker = await markerLabel.getAttribute("aria-label");

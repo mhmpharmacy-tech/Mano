@@ -153,7 +153,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
                   <span>{result.alertTitleFa}</span>
                 </div>
                 <div className="font-display-fa mt-1 flex flex-wrap items-baseline gap-2 tabular-nums text-3xl font-extrabold text-[var(--mano-ink)]">
-                  <bdi>{toPersianDigits(result.recommendedMl.toFixed(1))} mL</bdi>{' '}
+                  <bdi data-testid="confirmed-dose-volume">{toPersianDigits(result.recommendedMl.toFixed(1))} mL</bdi>{' '}
                   <span className="text-sm font-semibold text-[var(--mano-muted)]">
                     (معادل {toPersianDigits(result.recommendedMg)} میلی‌گرم)
                   </span>
