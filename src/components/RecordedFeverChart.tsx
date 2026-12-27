@@ -28,7 +28,15 @@ export function RecordedFeverChart({ snapshot }: { snapshot: FeverDoseTimelineSn
   const x = (ts: number) => 38 + (plotEnd - 38) * (ts - windowStartMs) / span;
   const y = (degrees: number) => 12 + 82 * (high - degrees) / (high - low);
   const grid = Array.from({length:5},(_,i)=>high-i*(high-low)/4);
-  const trace = temps.map(t=>x(t.timestampMs)+','+y(t.tempCelsius)).join(' ');
+  // Horizontal tangents keep each segment within its two observed temperatures.
+  const trace = temps.map((point,i)=>{
+    const end = x(point.timestampMs);
+    const level = y(point.tempCelsius);
+    if (!i) return `M${end} ${level}`;
+    const prev = temps[i-1];
+    const mid = (end+x(prev.timestampMs))/2;
+    return `C${mid} ${y(prev.tempCelsius)} ${mid} ${level} ${end} ${level}`;
+  }).join(' ');
   const times = Array.from({length:intervals+1},(_,i)=>windowStartMs+i*span/intervals);
 
   return (
@@ -56,7 +64,7 @@ export function RecordedFeverChart({ snapshot }: { snapshot: FeverDoseTimelineSn
                 {new Date(ts).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit',hour12:false})}
               </text>
             </g>)}
-            {temps.length > 1 && <polygon points={x(temps[0].timestampMs)+',94 '+trace+' '+x(temps[temps.length-1].timestampMs)+',94'} fill={`url(#${shade})`}/>}
+            {temps.length > 1 && <path d={trace+' L'+x(temps[temps.length-1].timestampMs)+' 94 H'+x(temps[0].timestampMs)+' Z'} fill={`url(#${shade})`}/>}
             {temps.length > 0 ? grid.map(value => (
               <g key={value}>
                 <path d={'M38 ' + y(value) + 'H' + plotEnd} stroke="var(--mano-border)" />
@@ -65,9 +73,18 @@ export function RecordedFeverChart({ snapshot }: { snapshot: FeverDoseTimelineSn
                 </text>
               </g>
             )) : null}
-            {temps.length > 1 && <polyline points={trace} fill="none" stroke={high > low && new Set(values).size > 1 && temps[0].timestampMs !== latest?.timestampMs ? `url(#${shade}line)` : "#239a98"} strokeWidth="1.6" strokeLinejoin="round"/>}
+            {temps.length > 1 && <path d={trace} fill="none" stroke={high > low && new Set(values).size > 1 && temps[0].timestampMs !== latest?.timestampMs ? `url(#${shade}line)` : "#239a98"} strokeWidth="2.4" strokeLinejoin="round"/>}
             {temps.map(point => <circle key={point.id} data-testid="recorded-temperature-dot" cx={x(point.timestampMs)} cy={y(point.tempCelsius)} r="3.5"
               fill="var(--mano-primary)" stroke="var(--mano-surface)" strokeWidth="1.5"><title>{formatTempC(point.tempCelsius)}، {point.timeLabelFa}</title></circle>)}
+            {temps.map((point,i)=>{
+              const cx = x(point.timestampMs);
+              if (i+1 < temps.length && x(temps[i+1].timestampMs)-cx < 45) return null;
+              const cy = y(point.tempCelsius);
+              return <g key={point.id} transform={`translate(${cx} ${cy < 28 ? cy+14 : cy-14})`}>
+                <rect x="-20" y="-8" width="40" height="16" rx="5" fill="var(--mano-surface)" stroke="var(--mano-border)"/>
+                <text textAnchor="middle" y="3" fontSize="9" fontWeight="bold" fill="var(--mano-ink)">{toPersianDigits(point.tempCelsius.toFixed(1))}°C</text>
+              </g>;
+            })}
             {doses.length > 0 ? <path d={"M38 110H"+plotEnd} stroke="var(--mano-border)" strokeDasharray="3 3" /> : null}
             {doses.map(point => <rect key={point.id} data-testid="recorded-dose-dot" x={x(point.timestampMs) - 2.5} y="107.5" width="5" height="5" rx="1" fill="var(--mano-plum)" />)}
           </svg>
