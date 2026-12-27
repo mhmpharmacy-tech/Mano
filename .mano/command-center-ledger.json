@@ -3146,6 +3146,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/3fece04522572131a8b7d78d1cd661f235ea3b39"
       ],
       "note": "Product-specific manufacturer directions for ordinary 30 mL only. All seven PR workflows passed. Public deployment not yet verified."
+    },
+    {
+      "id": "mano-ui-scoped-catalog-1168-local-build-test",
+      "type": "test",
+      "observed_main": "1977db6f414d4e01871478b4d0b22ea545730ec4",
+      "status": "local-passed",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1168"
+      ],
+      "note": "Scoped package galleries tested in Chromium across atlas, medicines, supplements, nutrition, skin and devices. Typecheck and build passed. GitHub CI, merge and deployment not yet verified."
     }
   ]
 }
