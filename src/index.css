@@ -1088,3 +1088,36 @@ details[open] > *:not(summary) {
   border-block: 1px solid var(--mano-reference-edge,var(--mano-border));
   background: var(--mano-reference-card,var(--mano-surface));
 }
+
+/* Family workspaces: keep the mobile reading order and clinical alerts. */
+.mano-reference-atlas-steps {inline-size:min(100%,37rem)}
+.mano-reference-atlas-steps button {display:grid;grid-template-columns:auto 1fr;column-gap:.5rem;align-items:center;border:0;background:transparent;color:var(--mano-ink)}
+.mano-reference-atlas-steps button span:first-child {grid-row:span 2}
+.mano-reference-atlas-steps button[aria-current=step],
+.mano-reference-atlas-steps button[aria-current=step] span {background:#11726c;color:white}
+[data-reference-timeline] .mano-reference-chart {margin-block:1rem;background:var(--mano-reference-card);border-radius:1rem}
+[data-reference-timeline] .mano-reference-chart svg {max-block-size:15rem}
+.mano-reference-symptom-tile {align-items:center;border-radius:.8rem}
+.mano-reference-filter-row button {font-weight:600}
+@media(min-width:64rem){
+  [data-testid=product-atlas-screen] {max-inline-size:77.5rem;margin-inline:auto}
+  [data-testid=atlas-public-results][data-layout=grid] {grid-template-columns:repeat(4,minmax(0,1fr))}
+  [data-testid=atlas-public-results][data-layout=grid] figure>a {aspect-ratio:1.8}
+  [data-testid=atlas-quick-categories] [role=group]:last-of-type {grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
+  [data-testid=atlas-quick-categories] [role=group]:last-of-type button {display:grid;grid-template-columns:3rem 1fr;column-gap:.65rem;align-items:center}
+  [data-testid=atlas-quick-categories] button span:first-child {grid-row:span 2;height:3rem;margin:0}
+  [data-testid=symptom-navigator-screen] div:has(>.mano-reference-symptom-tile) {gap:1rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+  .mano-reference-symptom-tile:only-child {max-inline-size:32rem}
+  [data-testid=fever-dose-screen] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;background:transparent;box-shadow:none;border:0;align-items:start}
+  [data-testid=fever-dose-screen] > * {grid-column:1/-1;min-width:0}
+  [data-testid=fever-dose-screen] > section:has([data-testid^=formulation-btn-]),
+  [data-testid=fever-dose-screen] > section:has([data-testid=dose-age-input]),
+  [data-testid=fever-dose-screen] > section:has([data-testid=dose-label-confirm-checkbox]),
+  [data-testid=fever-dose-screen] > .mano-reference-volume {background:var(--mano-reference-card);border-radius:1rem;box-shadow:var(--mano-reference-shadow)}
+  [data-testid=fever-dose-screen] > section:has([data-testid^=formulation-btn-]) {grid-column:1;grid-row:2}
+  [data-testid=fever-dose-screen] div:has(>button[data-testid^=formulation-btn-]) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-testid=fever-dose-screen] > [data-testid=dose-countdown-card] {grid-column:2;grid-row:2;border-radius:1rem}
+  [data-testid=fever-dose-screen] > .mano-reference-volume {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  [data-testid=fever-dose-screen] .mano-reference-volume > :only-child {grid-column:1/-1}
+  [data-testid=home-apothecary-toolbox] .mano-toolbox-trigger {min-block-size:5.2rem}
+}
