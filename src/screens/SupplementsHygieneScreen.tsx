@@ -196,6 +196,13 @@ export const SupplementsHygieneScreen: React.FC<{
   const [compareCategoryId, setCompareCategoryId] = useState<string | null>(null);
   const [compareLeftVariantId, setCompareLeftVariantId] = useState<string | null>(null);
   const [compareHubOpen, setCompareHubOpen] = useState(false);
+  const handleTabChange = (tab: CareGuideTab) => {
+    if (tab === activeTab) return;
+    setActiveTab(tab);
+    setCompareHubOpen(false);
+    setCompareCategoryId(null);
+    setCompareLeftVariantId(null);
+  };
   const guideTitleRef = useRef<HTMLHeadingElement>(null);
   const previousCategoryTrigger = useRef<string | null>(null);
   useEffect(() => {
@@ -323,7 +330,7 @@ export const SupplementsHygieneScreen: React.FC<{
               role="tab"
               data-testid="tab-supplements"
               aria-selected={activeTab === 'supplements'}
-              onClick={() => setActiveTab('supplements')}
+              onClick={() => handleTabChange('supplements')}
               className={`inline-flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[14px] border px-3 py-2 text-sm font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                 activeTab === 'supplements'
                   ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
@@ -338,7 +345,7 @@ export const SupplementsHygieneScreen: React.FC<{
               role="tab"
               data-testid="tab-food-supplements"
               aria-selected={activeTab === 'food_supplements'}
-              onClick={() => setActiveTab('food_supplements')}
+              onClick={() => handleTabChange('food_supplements')}
               className={`inline-flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[14px] border px-3 py-2 text-sm font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                 activeTab === 'food_supplements'
                   ? 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
@@ -353,7 +360,7 @@ export const SupplementsHygieneScreen: React.FC<{
               role="tab"
               data-testid="tab-formula"
               aria-selected={activeTab === 'formula'}
-              onClick={() => setActiveTab('formula')}
+              onClick={() => handleTabChange('formula')}
               className={`inline-flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[14px] border px-3 py-2 text-sm font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                 activeTab === 'formula'
                   ? 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
@@ -368,7 +375,7 @@ export const SupplementsHygieneScreen: React.FC<{
               role="tab"
               data-testid="tab-hygiene"
               aria-selected={activeTab === 'hygiene'}
-              onClick={() => setActiveTab('hygiene')}
+              onClick={() => handleTabChange('hygiene')}
               className={`inline-flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[14px] border px-3 py-2 text-sm font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                 activeTab === 'hygiene'
                   ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
@@ -646,7 +653,7 @@ export const SupplementsHygieneScreen: React.FC<{
           </DisclosureSection>
         ) : null}
 
-        {(activeTab === 'supplements' || activeTab === 'hygiene' || compareHubOpen) && (
+        {(activeTab === 'supplements' || activeTab === 'hygiene') && (
         <DisclosureSection
           titleFa="مرکز یکپارچه مقایسه محصولات و برندها"
           subtitleFa="برندهای ایرانی، مقایسه علمی اشکال دارویی و تطبیق ظاهر بسته‌ها"
