@@ -204,7 +204,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
         {activeSubcategoryLabel && <button type="button" className="mano-btn-outline min-h-[44px] max-w-full whitespace-normal text-start" onClick={() => { selectSubcategory(''); focusSearch(); }}>جست‌وجو در همهٔ زیرگروه‌های همین دسته</button>}
         {category && !fixedCategory && <button type="button" className="mano-btn-outline min-h-[44px] max-w-full whitespace-normal text-start" onClick={() => { selectCategory(''); focusSearch(); }}>جست‌وجو در همهٔ دسته‌ها</button>}
       </div>}
-      {catalogResultPanel}
+      <div id={atlasMode ? 'atlas-browse-results' : undefined} tabIndex={atlasMode ? -1 : undefined} className={atlasMode ? 'scroll-mt-4 focus:outline-none' : undefined}>{catalogResultPanel}</div>
     </>}
     {afterSearch}
     {atlasMode && !fixedCategory && <>
@@ -212,7 +212,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       {<div className="flex flex-wrap items-center gap-2">
         <button type="button" disabled={!category && !subCategory} className="mano-btn-outline min-h-[44px] disabled:opacity-40" onClick={() => { selectCategory(''); focusSearch(); }}>پاک‌کردن فیلتر</button>
         {category && <p className="text-sm font-bold text-[var(--mano-ink)]">دسته انتخاب‌شده · {ATLAS_CATEGORIES[category]}</p>}
-        {category && <a href="#atlas-browse-results" onClick={event => { event.preventDefault(); document.getElementById('atlas-browse-results')?.focus(); document.getElementById('atlas-browse-results')?.scrollIntoView({block:'start'}); }} className="mano-btn-outline inline-flex min-h-[44px] items-center">رفتن به نتایج</a>}
+        {category && !retiredQuery && <a href="#atlas-browse-results" onClick={event => { event.preventDefault(); document.getElementById('atlas-browse-results')?.focus(); document.getElementById('atlas-browse-results')?.scrollIntoView({block:'start'}); }} className="mano-btn-outline inline-flex min-h-[44px] items-center">رفتن به نتایج</a>}
       </div>}
     </>}
     {subcategories && <div className="space-y-2" data-testid="atlas-subcategory-filters">
@@ -306,7 +306,7 @@ function FamilyRepresentativePhoto({photo,atlasMode,compact=false}: {photo: Fami
       <p className="text-xs">{photo.limitation}</p>
       {photo.category === 'medicine' && <p className="text-xs">تصویر فقط برای شناخت ظاهر بسته است؛ متن برچسب و دوز را از تصویر تعیین نکنید.</p>}
     </figcaption>
-    {failed ? <p role="status" className={"flex aspect-square w-full items-center justify-center rounded-lg border border-[var(--mano-border)] p-2 text-center text-xs leading-5 "+(compact?"col-start-1 row-start-1":"mt-2")}>تصویر در دسترس نیست</p> : <a href={photo.path} target="_blank" rel="noopener noreferrer" aria-label={'بزرگ‌نمایی تصویر نماینده ' + galleryTitle(photo) + ' (پنجره جدید)'} className={"block aspect-square w-full overflow-hidden rounded-lg bg-white p-2 focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)] "+(compact?"col-start-1 row-start-1":"mt-2")}><img src={normalizedPackshotPath(photo.path,photo.sha256)} alt={'نمای بسته مرجع: '+galleryTitle(photo)} loading="lazy" decoding="async" onError={event=>{if(!recoverPackshotImage(event.currentTarget,photo.path,photo.sha256))setFailed(true);}} className="block h-full w-full object-contain object-center"/></a>}
+    {failed ? <p role="status" className={"flex aspect-square w-full items-center justify-center rounded-lg border border-[var(--mano-border)] p-2 text-center text-xs leading-5 "+(compact?"col-start-1 row-start-1":"mt-2")}>تصویر در دسترس نیست</p> : <a href={normalizedPackshotPath(photo.path,photo.sha256)} target="_blank" rel="noopener noreferrer" aria-label={'بزرگ‌نمایی تصویر نماینده ' + galleryTitle(photo) + ' (پنجره جدید)'} className={"block aspect-square w-full overflow-hidden rounded-lg bg-white p-2 focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)] "+(compact?"col-start-1 row-start-1":"mt-2")}><img src={normalizedPackshotPath(photo.path,photo.sha256)} alt={'نمای بسته مرجع: '+galleryTitle(photo)} loading="lazy" decoding="async" onError={event=>{if(!recoverPackshotImage(event.currentTarget,photo.path,photo.sha256))setFailed(true);}} className="block h-full w-full object-contain object-center"/></a>}
     <p className={"mt-1 text-xs leading-6 "+(compact?"col-span-full":"")}>متن برچسب و اطلاعات بالینی تأیید نشده‌اند.</p>
     {'otherBrandNames' in photo && Array.isArray(photo.otherBrandNames) && photo.otherBrandNames.length > 0 && <p className={"mt-1 text-xs leading-6 "+(compact?"col-span-full":"")}>{photo.productKey === 'family:cephalexin-dana-125' ? 'غلظت‌های ۱۲۵ و ۲۵۰ mg/5 mL؛ سایر برندها (فقط متن): ' : photo.productKey === 'family:pulmicort-cobel-neb-05' ? 'غلظت دیگر (فقط متن، نه عکس بسته): ' : 'برندهای دیگر این شکل دارویی (فقط نام، نه تصویر بسته): '}{photo.otherBrandNames.join('، ')}</p>}
     {atlasMode&&<div className={compact?"col-span-full":""}><AtlasDetailLink productKey={photo.productKey}/></div>}
