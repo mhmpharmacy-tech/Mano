@@ -1121,3 +1121,88 @@ details[open] > *:not(summary) {
   [data-testid=fever-dose-screen] .mano-reference-volume > :only-child {grid-column:1/-1}
   [data-testid=home-apothecary-toolbox] .mano-toolbox-trigger {min-block-size:5.2rem}
 }
+
+/* Orbit family workspace — desktop reference, preserve mobile flow and dark surfaces */
+.mano-reference-shell[data-reference-workspace=family]:not(.dark,.dark *) {
+  background:radial-gradient(ellipse at 89% 16%,#cfece8,transparent 34%),radial-gradient(ellipse at 7% 88%,#cee9e6,transparent 36%),linear-gradient(135deg,#fcfcfd,#eff6fa 48%,#e6f3f3);
+  background-attachment:fixed;
+  --mano-reference-card:#ffffffa8;
+  --mano-reference-shadow:0 3px 6px #22384010,0 11px 22px #2539470b;
+  --mano-ink:#12212b;
+}
+.orbit-symbol,.mano-reference-symptom-tile > .orbit-symbol {
+  display:grid;place-items:center;flex:none;width:40px;height:40px;font-size:22px;
+  background:var(--mano-surface);border:1px solid var(--mano-border);border-radius:9px;box-shadow:0 2px 4px #173b4412;
+}
+.mano-reference-tile-icon img {display:none}
+.mano-reference-tile[data-tone=rose]{background:linear-gradient(115deg,#ff6966,#bd3738)}
+.mano-reference-tile[data-tone=amber]{background:linear-gradient(115deg,#ffaf25,#a75b02)}
+.mano-reference-tile[data-tone=teal]{background:linear-gradient(115deg,#176f69,#08534e)}
+.mano-reference-tile[data-tone=violet]{background:linear-gradient(115deg,#633aa1,#492387)}
+.mano-reference-tile[data-tone] {border:3px solid #ffffff40;border-radius:15px}
+.mano-reference-tile[data-tone] small {font-weight:600;font-size:.85rem}
+.orbit-profile-strip {padding:10px 16px;background:var(--mano-reference-card);border-radius:14px;box-shadow:var(--mano-reference-shadow)}
+.orbit-profile-strip button {width:100%}
+[data-testid=educational-syringe-scale] svg {filter:drop-shadow(0 9px 8px #23454c24)}
+[data-testid=visual-syringe-canvas] > div:first-child {justify-content:center}
+[data-testid=visual-syringe-canvas] > div:first-child > div {font-size:1rem}
+@media(min-width:64rem){
+  .mano-reference-shell[data-reference-workspace=family] > [data-reference-nav] > div {gap:6px;min-height:68px}
+  [data-reference-workspace=family] [data-reference-nav] button {border-radius:9px;font-size:13px;padding-inline:10px}
+  [data-reference-workspace=family] [data-testid=header-pharmacist-btn] {background:linear-gradient(110deg,#7850cf,#674397);color:white}
+  [data-testid=home-screen] {max-width:1230px;margin-inline:auto}
+  [data-testid=home-screen] > * {margin-block:0 16px}
+  [data-testid=home-role-entry] {display:grid;grid-template-columns:1fr;gap:6px}
+  [data-testid=home-role-entry] > * {flex:auto;margin:0}
+  [data-testid=home-role-entry] button {padding:6px 12px;min-height:50px;border-radius:12px}
+  [data-testid=home-screen] > div:has([data-reference-hero]) {grid-template-columns:1fr 1fr;gap:8px}
+  [data-testid=home-screen] > div > div:has(>[data-reference-hero]) {grid-column:1/-1;order:0}
+  [data-testid=home-screen] nav[aria-label^=دسته] {grid-template-columns:1fr 1fr}
+  [data-testid=home-screen] nav[aria-label^=دسته] button {min-height:44px;padding:5px 10px}
+  [data-reference-hero], [data-reference-hero] .hero-text {background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none}
+  [data-reference-hero] > [aria-hidden=true] {background:none}
+  [data-reference-hero] .mano-reference-mascot {width:238px;height:238px}
+  [data-reference-hero] #home-heading {font-size:clamp(28px,2.28vw,36px)}
+  [data-reference-hero] .hero-text > div:last-child {padding:0}
+  [data-reference-hero] [data-reference-search] {width:100%;justify-content:space-between;flex-direction:row-reverse;border-radius:10px;padding:6px 12px;font-size:15px}
+  [data-reference-search] svg {width:35px;height:35px;padding:7px;border-radius:7px;color:white;background:#298f88}
+  .mano-reference-home-tiles {gap:18px}
+  .mano-reference-tile[data-tone] {grid-template-columns:1fr 34% auto;min-height:136px;text-shadow:0 1px 3px #0005}
+  .mano-reference-tile-icon {grid-column:2;grid-row:1;width:100%;height:98px;background:none;border:0}
+  .mano-reference-tile-icon img {display:block;height:96px;width:100%;object-fit:contain;clip-path:circle(46px)}
+  .mano-reference-tile-icon > :last-child {display:none}
+  .mano-reference-tile > svg {align-self:start;transform:rotate(135deg)}
+  .mano-reference-route > header,.mano-reference-route > .mano-sheet > header {background:transparent;border:0;box-shadow:none;padding:16px 0}
+  .mano-reference-route header span:has(>img) {width:88px;height:88px;background:none;border:0;padding:0}
+  .mano-reference-route header :is(h1,h2) {font-size:24px;line-height:1.6}
+  [data-testid=symptom-navigator-screen], [data-testid=my-child-screen] .mano-sheet {background:var(--mano-reference-card);box-shadow:var(--mano-reference-shadow);padding:18px;border-radius:20px}
+  [data-testid=my-child-screen] {max-width:1154px;margin-inline:auto}
+  .mano-reference-symptom-tile {padding:10px 12px;box-shadow:0 3px 6px #10293210;background:var(--mano-reference-card)}
+  .mano-reference-symptom-tile[aria-pressed=true] {background:var(--mano-primary-soft)}
+  [data-testid=fever-dose-screen] > .mano-reference-volume {display:contents}
+  [data-testid=fever-dose-screen] > .mano-reference-volume > * {grid-column:1/-1;min-width:0}
+  [data-testid=fever-dose-screen] > .mano-reference-volume > [data-testid=visual-syringe-canvas] {grid-column:2;grid-row:2/4;background:var(--mano-reference-card);border-radius:16px;box-shadow:var(--mano-reference-shadow)}
+  [data-testid=fever-dose-screen] > [data-testid=dose-countdown-card] {grid-column:1;grid-row:4}
+  [data-reference-timeline] > div:first-child {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+  [data-reference-timeline] :is([data-testid=timeline-add-temp-btn],[data-testid=timeline-add-dose-btn]) {border-radius:8px;background:#20837d;color:white;padding:8px 16px}
+  [data-reference-timeline] [data-testid=timeline-add-temp-btn] {background:#266fba}
+}
+@media(min-width:64rem) {
+  [data-testid=home-role-entry] > div.grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-testid=home-role-entry] p {text-align:center}
+  [data-testid=fever-dose-screen] > section:has([data-testid=dose-age-input]) {grid-column:1;grid-row:3;grid-template-columns:1fr}
+  [data-testid=fever-dose-screen] > [data-testid=dose-countdown-card] {grid-column:1/-1}
+  [data-testid=fever-dose-screen]:has([data-testid=age-profile-conflict]) > section:has([data-testid=dose-age-input]) {grid-row:auto;grid-column:1/-1}
+  [data-testid=fever-dose-screen]:has([data-testid=age-profile-conflict]) > div:has([data-testid=age-profile-conflict]) {grid-row:5}
+}
+[data-testid=atlas-quick-categories] [aria-label="گروه‌های اصلی"] button {display:flex;align-items:center;gap:8px;padding:8px}
+@media(min-width:64rem){
+  [data-testid=atlas-quick-categories] [aria-label="گروه‌های اصلی"] {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  [data-testid=atlas-quick-categories] [aria-label="گروه‌های اصلی"] button {min-height:68px;box-shadow:var(--mano-reference-shadow)}
+  [data-testid=product-atlas-screen] section[aria-label="تصاویر محصولات"]:has([data-testid=lens-label-lookup]:not([open])):has([data-testid=atlas-search-status].sr-only) {
+    display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:14px;align-items:center;padding:0
+  }
+  [data-testid=product-atlas-screen] [aria-label="تصاویر محصولات"] > :not([data-testid=lens-label-lookup]) {grid-column:1/-1}
+  [data-testid=product-atlas-screen] [aria-label="تصاویر محصولات"] > div:has(>input[type=search]) {grid-column:1;background:var(--mano-reference-card);box-shadow:var(--mano-reference-shadow)}
+  [data-testid=atlas-quick-categories] {background:transparent;border:none;padding-inline:0}
+}
