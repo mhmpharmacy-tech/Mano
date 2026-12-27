@@ -1343,6 +1343,12 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     assert.equal(await subcategory.inputValue(), "");
     assert.equal(await search.evaluate(element => element === document.activeElement), true);
     assert.doesNotMatch(await status.textContent(), /ضد ویروس/);
+    const atlasHash = await page.evaluate(() => location.hash);
+    await section.getByRole("link", { name: "رفتن به نتایج", exact: true }).click();
+    const resultJump = section.locator("#atlas-browse-results");
+    assert.equal(await resultJump.evaluate(node => node === document.activeElement), true);
+    assert.equal(await page.evaluate(() => location.hash), atlasHash);
+
     await assertNoPageOverflow(page, "320px Atlas query widening at 200% text size");
 
     // A detail round-trip belongs to the same mounted browse session.
