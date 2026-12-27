@@ -1010,6 +1010,9 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.equal(await report.count(), 0);
 
   await openRoute(page, "fever-dose", "fever-dose-screen");
+  const countdownSafety = await page.getByTestId("dose-countdown-safety-note").textContent();
+  assert.match(countdownSafety, /فقط نوبت‌های ثبت‌شده/);
+  assert.match(countdownSafety, /مصرف بیش‌ازحد/);
   await page.getByTestId("dose-age-input").fill("18");
   await page.getByTestId("dose-weight-input").fill("11");
   await page.getByTestId("formulation-btn-acetaminophen_drops_100").click();
@@ -1343,6 +1346,12 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     assert.equal(await subcategory.inputValue(), "");
     assert.equal(await search.evaluate(element => element === document.activeElement), true);
     assert.doesNotMatch(await status.textContent(), /ضد ویروس/);
+    const atlasHash = await page.evaluate(() => location.hash);
+    await section.getByRole("link", { name: "رفتن به نتایج", exact: true }).click();
+    const resultJump = section.locator("#atlas-browse-results");
+    assert.equal(await resultJump.evaluate(node => node === document.activeElement), true);
+    assert.equal(await page.evaluate(() => location.hash), atlasHash);
+
     await assertNoPageOverflow(page, "320px Atlas query widening at 200% text size");
 
     // A detail round-trip belongs to the same mounted browse session.
@@ -1993,6 +2002,10 @@ try {
   await save.click();
   const timeline = page.getByTestId("fever-dose-timeline-card");
   await timeline.getByText("2.75 mL", { exact: true }).waitFor();
+  const blockedCopy = page.getByRole("button", {name: /کپی متوقف است/});
+  await blockedCopy.waitFor();
+  assert.ok(await blockedCopy.isDisabled(), "Recent administration must block sharing a new dose");
+  assert.ok(await actualVolume.isEnabled(), "A caregiver can still document actual intake");
   const expectedAdministeredAt = await page.evaluate(value => new Date(value).getTime(), localTime(new Date(past)));
   await page.waitForFunction(expected => JSON.parse(localStorage.getItem("mano_kid_v2_store") || "null")?.doseLogs.some(log => log.volumeMlText === "2.75 mL" && log.timestampMs === expected), expectedAdministeredAt);
   const recorded = (await savedSnapshot(page)).doseLogs.find(log => log.volumeMlText === "2.75 mL");
