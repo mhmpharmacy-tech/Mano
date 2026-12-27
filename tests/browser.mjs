@@ -80,8 +80,8 @@ async function verifyLazyRouteFailureRecovery(browser) {
     await page.route(chunk, async route => { blocked++; await route.abort("failed"); });
     await page.goto(`${origin}/?autostart=1`, { waitUntil: "networkidle" });
     await page.getByTestId("home-screen").waitFor({ state: "visible" });
-    await page.getByTestId("home-drawer-supplements-toggle").click();
-    await page.getByTestId("home-supplement-rec_probiotic").click();
+    await page.getByTestId("open-hub-drawer-btn").click();
+    await page.getByTestId("toolbar-supplement-rec_probiotic").click();
     await page.getByTestId("route-load-error").waitFor({ state: "visible" });
     assert.ok(blocked > 0, "The test must actually fail a lazy route asset");
     assert.match(page.url(), /#\/supplements-hygiene\?guide=supp_probiotic$/);
@@ -248,6 +248,7 @@ async function verifyRemainingFormDialogs(browser, errors) {
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(`${origin}/?autostart=1`, { waitUntil: "networkidle" });
 
+  await openRoute(page, "my-child", "my-child-screen");
   const tempTrigger = page.getByTestId("timeline-add-temp-btn");
   await tempTrigger.click();
   const temperature = page.locator("#mano-temperature-entry-dialog");
@@ -484,11 +485,11 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
   await page.getByRole("button", { name: "ذخیره مشخصات کودک", exact: true }).click();
   await waitForSavedAge(page, 18);
   await openRoute(page, "home", "home-screen");
-  await page.getByTestId("home-drawer-supplements-toggle").click();
-  const supplementsDrawer = page.getByRole("dialog", { name: "کشوی قفسه مکمل‌ها و بهداشت کودک" });
+  await page.getByTestId("open-hub-drawer-btn").click();
+  const supplementsDrawer = page.locator("#mano-tools-dialog");
   await supplementsDrawer.waitFor({ state: "visible" });
   for (const id of ["rec_vit_d3", "rec_iron_drops", "rec_zinc_multi", "rec_probiotic", "rec_omega3"]) {
-    const card = page.getByTestId("home-supplement-" + id);
+    const card = page.getByTestId("toolbar-supplement-" + id);
     await card.waitFor();
     const glyph = card.getByTestId("supplement-glyph-" + id);
     assert.equal(await glyph.count(), 1, "Each supplement category must have its own glyph");
@@ -523,6 +524,7 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
   await supplementsDrawer.waitFor({ state: "hidden" });
   assert.equal(await page.locator("#root").evaluate(element => element.inert), false);
 
+  await openRoute(page, "my-child", "my-child-screen");
   await page.getByTestId("timeline-add-temp-btn").click();
   await page.getByTestId("timeline-temp-input").fill("37.3");
   await page.getByTestId("timeline-temp-site-select").selectOption("زیر بغل (دیجیتال)");
@@ -742,6 +744,7 @@ async function verifyShortScreenCareDialogs(browser, errors) {
   await comfort.waitFor({ state: "hidden" });
   assert.equal(await comfortTrigger.evaluate(element => element === document.activeElement), true, "The bottom acknowledgement must remain reachable and restore focus");
 
+  await openRoute(page, "my-child", "my-child-screen");
   await page.getByTestId("timeline-add-temp-btn").click();
   await page.getByTestId("timeline-temp-input").fill("38.1");
   await page.getByTestId("timeline-temp-site-select").selectOption("زیر بغل (دیجیتال)");
@@ -1064,21 +1067,36 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   const homeOrder = await page.getByTestId("home-screen").evaluate(root => {
     const role = root.querySelector('[data-testid="home-role-entry"]');
     const hero = root.querySelector('[data-testid="home-hero-banner"]');
-    const atlas = root.querySelector('[data-testid="home-product-atlas"]');
-    const toolbox = root.querySelector('[data-testid="home-apothecary-toolbox"]');
-    return Boolean(role && hero && atlas && toolbox &&
+    const tasks = root.querySelector('[data-testid="reference-care-tiles"]');
+    return Boolean(role && hero && tasks &&
       (role.compareDocumentPosition(hero) & Node.DOCUMENT_POSITION_FOLLOWING) &&
-      (hero.compareDocumentPosition(atlas) & Node.DOCUMENT_POSITION_FOLLOWING) &&
-      (atlas.compareDocumentPosition(toolbox) & Node.DOCUMENT_POSITION_FOLLOWING));
+      (hero.compareDocumentPosition(tasks) & Node.DOCUMENT_POSITION_FOLLOWING));
   });
-  assert.equal(homeOrder, true, "Role access, primary care, atlas and extended tools follow the intended reading order");
-  await page.getByTestId("home-open-toolbox").click();
-  await page.getByRole("dialog", { name: "کشوی ابزارهای کلیدی مراقبت" }).waitFor();
+  assert.equal(homeOrder, true, "Role access and primary care stay on the shortened homepage");
+  for (const id of ["home-product-atlas", "home-active-safety-digest", "home-vaccine-next-summary", "fever-dose-timeline-card", "home-pharmacist-spotlight", "home-apothecary-toolbox"]) {
+    assert.equal(await page.getByTestId(id).count(), 0, `Repeated homepage section must be removed: ${id}`);
+  }
+  assert.equal(await page.getByTestId("home-urgent-safety-strip").count(), 0, "No empty warnings panel on Home");
+  const toolbarTools = page.getByTestId("open-hub-drawer-btn");
+  await toolbarTools.focus();
+  await page.keyboard.press("Enter");
+  const toolsDialog = page.locator("#mano-tools-dialog");
+  await toolsDialog.waitFor();
+  await toolsDialog.screenshot({ path: "web-artifacts/reference-toolbox-412.png" });
+  for (const id of ["care", "tracking", "learn", "profile"]) {
+    const group = toolsDialog.getByTestId(`tool-group-${id}`);
+    await group.click();
+    assert.equal(await group.getAttribute("aria-pressed"), "true");
+    assert.ok(await toolsDialog.getByTestId(/^hub-destination-/).count(), "Each group retains actual destinations");
+  }
   await page.keyboard.press("Escape");
-  assert.equal(await page.getByRole("dialog", { name: "کشوی ابزارهای کلیدی مراقبت" }).count(), 0);
-  await page.getByTestId("home-apothecary-toolbox").screenshot({ path: "web-artifacts/reference-toolbox-412.png" });
-  await page.getByTestId("fever-dose-timeline-card").screenshot({ path: "web-artifacts/reference-timeline-412.png" });
+  await toolsDialog.waitFor({ state: "detached" });
+  assert.equal(await toolbarTools.evaluate(el => el === document.activeElement), true);
   await openRoute(page, "my-child", "my-child-screen");
+  const profileTimeline = page.getByTestId("profile-fever-timeline-section");
+  await profileTimeline.getByTestId("fever-dose-timeline-card").screenshot({ path: "web-artifacts/reference-timeline-412.png" });
+  await page.getByTestId("profile-vaccine-tracking").waitFor();
+  await page.getByTestId("home-active-safety-digest").waitFor();
   await page.evaluate(() => window.scrollTo(0, 0));
   await assertNoPageOverflow(page, "Reference child profile 412px");
   await page.screenshot({ path: "web-artifacts/reference-child-profile-412.png" });
@@ -1093,46 +1111,32 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await page.getByTestId("symptom-category-all").click();
   assert.ok(await page.getByTestId("symptom-flow-btn-fever").isVisible());
   await openRoute(page, "home", "home-screen");
-  for (const id of ["care", "tracking", "learn", "profile"]) {
-    const rail = page.getByTestId(`home-hero-category-${id}`);
-    await rail.focus();
-    await page.keyboard.press("Enter");
-    const dialog = page.locator("#home-hero-category-dialog");
-    await dialog.waitFor({ state: "visible" });
-    assert.equal(await dialog.getAttribute("aria-modal"), "true");
-    assert.equal((await dialog.getAttribute("aria-label"))?.trim(), (await rail.textContent())?.trim());
-    assert.ok(await dialog.getByTestId(/^home-tool-/).count(), "Each category offers an actual destination");
-    await page.keyboard.press("Escape");
-    await dialog.waitFor({ state: "detached" });
-    assert.equal(await rail.evaluate(el => document.activeElement === el), true);
-  }
   assert.equal(await page.getByTestId("hero-emergency-status").count(), 0);
   assert.equal(await page.getByTestId("hero-quick-call-115-btn").count(), 0);
   assert.ok(await page.getByTestId("hero-quick-emergency-btn").isVisible());
-  assert.doesNotMatch(await page.getByTestId("orbit-hero-trust-strip").textContent(), /پاسخ سریع/);
-  assert.match(await page.getByTestId("home-pharmacist-spotlight").textContent(), /برای علائم خطر منتظر پاسخ نمانید/);
-  const coreToggle = page.getByTestId("home-drawer-core-toggle");
-  assert.equal(await coreToggle.getAttribute("aria-expanded"), "false");
-  await coreToggle.click();
-  await page.getByTestId("home-tool-faq").waitFor({ state: "visible" });
-  await page.getByTestId("toolbox-sheet-close-btn").click();
-  const moreToggle = page.getByTestId("home-more-tools-toggle");
-  assert.equal(await moreToggle.getAttribute("aria-expanded"), "false", "Secondary tools drawer should initially reduce visual load");
-  await moreToggle.click();
-  const moreToolsDetails = page.getByTestId("home-more-tools-panel");
-  await moreToolsDetails.waitFor({ state: "visible" });
-  assert.equal(await moreToggle.getAttribute("aria-expanded"), "true");
-  assert.equal(await page.getByRole("dialog", { name: "کشوی سایر ابزارها و راهنماهای تخصصی" }).isVisible(), true);
-  for (const group of ["care", "tracking", "learn"]) {
-    assert.ok(await page.getByTestId(`home-guide-group-${group}`).isVisible());
-  }
-  const reduced = await moreToggle.locator("svg").last().evaluate(element => ({
-    matches: matchMedia('(prefers-reduced-motion: reduce)').matches,
-    duration: getComputedStyle(element).transitionDuration,
-  }));
-  assert.equal(reduced.matches, true);
-  assert.ok(reduced.duration.split(',').every(value => Number.parseFloat(value) <= 0.001), "Reduced-motion preference must suppress decorative transitions");
-
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await toolbarTools.hover();
+  const tabletFlyout = page.getByTestId("header-tools-flyout");
+  await tabletFlyout.waitFor({ state: "visible" });
+  const tabletPanel = await tabletFlyout.boundingBox();
+  assert.ok(tabletPanel && tabletPanel.x >= 0 && tabletPanel.x + tabletPanel.width <= 1025, "Flyout remains visible when tablet navigation wraps");
+  await page.keyboard.press("Escape");
+  await tabletFlyout.waitFor({ state: "detached" });
+  await page.mouse.move(500, 630);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await toolbarTools.hover();
+  const flyout = page.getByTestId("header-tools-flyout");
+  await flyout.waitFor({ state: "visible" });
+  const panelBounds = await flyout.boundingBox();
+  assert.ok(panelBounds && panelBounds.x >= 0 && panelBounds.x + panelBounds.width <= 1441, "RTL flyout stays inside the desktop viewport");
+  await page.keyboard.press("Escape");
+  await flyout.waitFor({ state: "detached" });
+  await page.mouse.move(720, 620);
+  await toolbarTools.hover();
+  await flyout.getByTestId("header-tool-vaccines").click();
+  await page.waitForURL(url => url.hash === "#/vaccines");
+  await flyout.waitFor({ state: "detached" });
+  await openRoute(page, "home", "home-screen");
   await page.setViewportSize({ width: 360, height: 820 });
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
   const roleLayout = await page.getByTestId('home-role-entry').evaluate(async section => {
@@ -1180,27 +1184,11 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     `Role cards must leave space for Persian text at 200% size: ${JSON.stringify(roleLayout)}`);
   assert.deepEqual(roleLayout.brokenWords, [], 'Persian role titles and descriptions must wrap between words at 200%');
   await assertNoPageOverflow(page, "200% text-size home reflow");
-  const atlasCopy = await page.getByTestId('home-atlas-copy').boundingBox();
-  assert.ok(atlasCopy && atlasCopy.width >= 160,
-    'Atlas text must retain at least 160px at 360px viewport with 200% text size');
+  assert.ok(await page.getByTestId('home-atlas-shortcut').isVisible(), 'Atlas remains directly accessible at 200%');
   for (const control of await page.locator('header button').all()) {
     const rect = await control.boundingBox();
     if (rect) assert.ok(rect.x >= 0 && rect.x + rect.width <= 361, "Header controls must not clip at 200% text size");
   }
-  // At 200% root text size, every expanded task must fit the unobscured
-  // viewport. Keep its entire title and description, including safety caveats.
-  const availableTaskHeight = await page.evaluate(() =>
-    document.querySelector('nav[aria-label="ناوبری موبایل"]').getBoundingClientRect().top -
-    document.querySelector('header').getBoundingClientRect().height - 14);
-  for (const task of await page.locator('[data-testid^="home-tool-"], [data-testid="home-more-tools-toggle"], [data-testid^="home-drawer-"][aria-haspopup="dialog"]').all()) {
-    if (!(await task.isVisible())) continue;
-    const bounds = await task.boundingBox();
-    assert.ok(bounds && bounds.height <= availableTaskHeight,
-      `Enlarged task must fit the unobscured viewport: ${await task.getAttribute("data-testid")} (${bounds?.height}px / ${availableTaskHeight}px)`);
-  }
-  await page.keyboard.press("Escape");
-  await moreToolsDetails.waitFor({ state: "hidden" });
-  assert.equal(await moreToggle.getAttribute("aria-expanded"), "false");
   await page.evaluate(() => { window.scrollTo(0, 0); document.activeElement?.blur(); });
   await page.keyboard.press("Control+Home");
   const assertVisibleKeyboardFocus = async (key, stops) => {
@@ -1734,8 +1722,7 @@ async function verifyClinicalPrivacyAndDeletion(browser, errors) {
     localStorage.setItem("mano_kid_v2_store", JSON.stringify(state));
   });
   await page.reload({ waitUntil: "networkidle" });
-  await openRoute(page, "home", "home-screen");
-  await page.getByTestId("home-screen").waitFor();
+  await openRoute(page, "my-child", "my-child-screen");
   await page.getByTestId("timeline-add-temp-btn").click();
   const tempDialog = page.getByRole("dialog", { name: "ثبت دمای جدید کودک" });
   assert.equal(await page.getByTestId("timeline-temp-input").inputValue(), "", "Temperature must not be fabricated");
@@ -1913,10 +1900,7 @@ try {
   assert.ok(await page.getByRole("navigation", { name: "ناوبری موبایل" }).isVisible());
   assert.equal(await page.locator(".shell").count(), 0, "Primary entry must mount React rather than the separate design demo");
   assert.match(await page.getByTestId("home-child-age").textContent(), /ثبت نشده|نامشخص/);
-  const vaccineHome = page.getByTestId("home-vaccine-next-summary");
-  assert.ok(await vaccineHome.isVisible());
-  assert.match(await vaccineHome.textContent(), /تاریخ تولد کودک/);
-  assert.doesNotMatch(await vaccineHome.textContent(), /موعد بعدی/);
+  assert.equal(await page.getByTestId("home-vaccine-next-summary").count(), 0);
   const followUpSafety = page.getByTestId("home-follow-up-safety");
   assert.ok(await followUpSafety.isVisible());
   assert.match(await followUpSafety.textContent(), /علائم خطر فوراً/);
