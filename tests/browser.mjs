@@ -80,8 +80,8 @@ async function verifyLazyRouteFailureRecovery(browser) {
     await page.route(chunk, async route => { blocked++; await route.abort("failed"); });
     await page.goto(`${origin}/?autostart=1`, { waitUntil: "networkidle" });
     await page.getByTestId("home-screen").waitFor({ state: "visible" });
-    await page.getByTestId("home-drawer-supplements-toggle").click();
-    await page.getByTestId("home-supplement-rec_probiotic").click();
+    await page.getByTestId("open-hub-drawer-btn").click();
+    await page.getByTestId("toolbar-supplement-rec_probiotic").click();
     await page.getByTestId("route-load-error").waitFor({ state: "visible" });
     assert.ok(blocked > 0, "The test must actually fail a lazy route asset");
     assert.match(page.url(), /#\/supplements-hygiene\?guide=supp_probiotic$/);
@@ -484,11 +484,11 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
   await page.getByRole("button", { name: "ذخیره مشخصات کودک", exact: true }).click();
   await waitForSavedAge(page, 18);
   await openRoute(page, "home", "home-screen");
-  await page.getByTestId("home-drawer-supplements-toggle").click();
-  const supplementsDrawer = page.getByRole("dialog", { name: "کشوی قفسه مکمل‌ها و بهداشت کودک" });
+  await page.getByTestId("open-hub-drawer-btn").click();
+  const supplementsDrawer = page.locator("#mano-tools-dialog");
   await supplementsDrawer.waitFor({ state: "visible" });
   for (const id of ["rec_vit_d3", "rec_iron_drops", "rec_zinc_multi", "rec_probiotic", "rec_omega3"]) {
-    const card = page.getByTestId("home-supplement-" + id);
+    const card = page.getByTestId("toolbar-supplement-" + id);
     await card.waitFor();
     const glyph = card.getByTestId("supplement-glyph-" + id);
     assert.equal(await glyph.count(), 1, "Each supplement category must have its own glyph");

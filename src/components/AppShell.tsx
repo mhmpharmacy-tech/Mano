@@ -14,6 +14,8 @@ import {
 import { useMano, type AppRoute } from '../state/ManoStore.tsx';
 import { FEATURES, FEATURE_GROUPS } from '../navigation/featureCatalog.ts';
 import { ManoFeatureGlyph } from './ManoFeatureGlyph.tsx';
+import { ManoSupplementGlyph } from './ManoSupplementGlyph.tsx';
+import { RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS } from '../data/supplementsHygiene.ts';
 import { getFeatureTheme, HARMONIC_FAMILIES } from './featureTheme.ts';
 import { AccessibleDialog } from './AccessibleDialog.tsx';
 import { GlobalSearchModal } from './GlobalSearchModal.tsx';
@@ -21,6 +23,14 @@ import { HighFeverUrgentAlertDialog } from './HighFeverUrgentAlertDialog.tsx';
 import { ManoOnboardingOverlay } from './ManoOnboardingOverlay.tsx';
 import { OfflineEmergencyModal } from './OfflineEmergencyModal.tsx';
 import { DayNightCapsule } from './DayNightCapsule.tsx';
+
+const supplementGuides: Readonly<Record<string, string>> = {
+  rec_vit_d3: 'supp_vit_ad_d3',
+  rec_iron_drops: 'supp_iron',
+  rec_zinc_multi: 'supp_zinc_multi',
+  rec_probiotic: 'supp_probiotic',
+  rec_omega3: 'supp_omega3',
+};
 
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const {
@@ -673,6 +683,25 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                     data-testid={'tool-group-' + group.id} onClick={() => setHubGroup(group.id)}>{group.titleFa}</button>
                 ))}
               </div>
+
+              {(hubGroup === 'all' || hubGroup === 'care') && (
+                <section aria-label="دسته‌های مکمل" data-testid="toolbar-supplement-guides">
+                  <h3 className="mb-2 text-xs font-bold text-[var(--mano-muted)]">دسته‌های مکمل</h3>
+                  <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+                    {RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS.filter(item => item.group === 'supplements' && supplementGuides[item.id]).map(item => (
+                      <button key={item.id} type="button" data-testid={`toolbar-supplement-${item.id}`}
+                        className="flex min-h-[48px] min-w-0 items-center gap-2 rounded-xl border border-[var(--mano-border)] px-2 py-2 text-start text-xs font-bold hover:bg-[var(--mano-primary-soft)] focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]"
+                        onClick={() => {
+                          setHubOpen(false);
+                          navigate({ name: 'supplements-hygiene', initialTab: 'supplements', initialGuideId: supplementGuides[item.id] });
+                        }}>
+                        <ManoSupplementGlyph productId={item.id} />
+                        <span>{item.categoryTagFa}</span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               {FEATURE_GROUPS.filter(group => hubGroup === 'all' || group.id === hubGroup).map((group) => (
                 <section key={group.id} aria-labelledby={`mano-tools-group-${group.id}`}>

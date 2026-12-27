@@ -3,7 +3,6 @@ import { MessageCircle, MessagesSquare } from 'lucide-react';
 import { privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useState } from 'react';
 import {
-  AlertOctagon,
   ArrowLeft,
   ChevronLeft,
   Search,
