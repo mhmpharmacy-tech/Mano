@@ -125,10 +125,12 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
     clearAdministration();
   };
 
+  const copyBlocked = ['waiting', 'overlap_review', 'cap_reached'].includes(countdown.state);
   const handleCopyCaregiverShare = async () => {
-    if (!canRevealDose) return;
+    if (!canRevealDose || copyBlocked) return;
     const text = [
-      `نمایش آموزشی حجم داروی مایع — مانو کید`,
+      `نمایش آموزشی حجم داروی مایع — مانو کید؛ مجوز مصرف نیست.`,
+      `وضعیت هنگام کپی: ${countdown.headlineFa} — ${countdown.sublineFa}`,
       `فرآورده: ${formulation.titleFa}`,
       `سن: ${formatAgeFa(ageMonths)} | وزن: ${formatKg(weightKg)}`,
       `حجم پیشنهادی آموزشی: ${result.recommendedMl.toFixed(1)} mL (${result.recommendedMg} mg)`,
@@ -445,11 +447,12 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
               </button>
               <button
                 type="button"
+                disabled={copyBlocked}
                 onClick={handleCopyCaregiverShare}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-primary)]"
               >
                 <ClipboardCopy className="h-4 w-4" />
-                <span>کپی برای مراقب / همسر</span>
+                <span>{copyBlocked ? 'کپی متوقف است؛ هشدار نوبت‌ها را بررسی کنید' : 'کپی برای مراقب / همسر'}</span>
               </button>
             </div>
           </div>
