@@ -1263,3 +1263,74 @@ details[open] > *:not(summary) {
   .orbit-profile-strip {padding-block:5px}
   .mano-reference-tile[data-tone] {min-height:130px}
 }
+
+/* Family landing composition, 1230px inside a 1536px viewport. */
+.orbit-wide {display:none}
+.orbit-shelf {display:flex;align-items:end;justify-content:center;border-bottom:5px ridge #daebeb;max-width:100%;width:100%}
+.orbit-shelf img {width:25%;aspect-ratio:1;object-fit:contain;background:white;border-radius:5px}
+.orbit-tile-art > img {max-width:100%;width:auto;max-height:116px;clip-path:none;mask-image:radial-gradient(ellipse closest-side,#000 78%,transparent 145%)}
+.mano-reference-tile[data-tone=amber] .orbit-tile-art > .orbit-shelf {max-width:100%}
+@media(min-width:75rem){
+  [data-reference-workspace=family]:has([data-testid=home-screen]) > [data-reference-nav] {
+    margin:24px auto 0;width:min(1230px,96%);border:1px solid var(--mano-hairline);border-radius:14px;box-shadow:var(--mano-reference-shadow)
+  }
+  [data-reference-workspace=family]:has([data-testid=home-screen]) > [data-reference-nav] > div {min-height:58px;padding:6px 12px;gap:4px}
+  [data-reference-workspace=family]:has([data-testid=home-screen]) [data-reference-nav] button {font-size:13px;padding-inline:8px}
+  [data-testid=home-screen] {display:flex;flex-direction:column;gap:18px}
+  [data-testid=home-screen] > * {margin:0}
+  [data-testid=home-screen] .orbit-wide {display:flex}
+  [data-reference-hero] {order:-5}
+  [data-reference-hero] > .grid {grid-template-columns:1fr 1fr;gap:0;min-height:255px}
+  [data-reference-hero] > .grid > div {grid-column:span 1}
+  [data-reference-hero] > .grid > div:first-child {display:flex;flex-direction:column;gap:11px}
+  [data-reference-hero] > .grid > div:first-child > * {margin:0}
+  [data-reference-hero] > .grid > div:first-child > :first-child,
+  [data-reference-hero] .orbit-mobile,[data-reference-hero] .mano-stagger-grid,[data-reference-hero] .hero-text {display:none}
+  [data-reference-hero] .orbit-intro {font-size:16px;line-height:1.9}
+  [data-reference-hero] #home-heading {font-size:clamp(27px,2.28vw,35px);font-weight:900}
+  [data-reference-hero] .mano-reference-mascot {width:258px;height:254px;padding:0;transform:translateX(-23%)}
+  [data-reference-hero] .mano-reference-mascot img {filter:none;mask-image:radial-gradient(ellipse closest-side,#000 76%,transparent 100%)}
+  .orbit-topics,.orbit-shortcuts,.orbit-links {align-items:center;flex-wrap:wrap;gap:9px}
+  .orbit-topics button,.orbit-shortcuts button {padding:5px 11px;color:var(--mano-ink);border:1px solid var(--mano-border);font-size:13px;border-radius:22px;background:var(--mano-reference-card)}
+  .orbit-profile-strip {display:flex;order:-4;align-items:center;justify-content:space-between;gap:12px;padding:10px 17px;min-height:66px}
+  .orbit-shortcuts button {border-radius:8px;min-height:38px}
+  .orbit-child-intro {flex-direction:column;gap:4px}
+  .orbit-child-intro small {color:var(--mano-muted)}
+  .orbit-profile-strip > :last-child {width:30%}
+  .orbit-profile-strip [data-testid=home-child-profile-btn] {min-height:42px;border-radius:9px;padding:3px 12px}
+  .mano-reference-home-tiles {order:-3;gap:19px}
+  .mano-reference-home-tiles .mano-reference-tile[data-tone] {min-height:136px;padding:8px 14px;grid-template-columns:minmax(0,1fr) 38% auto}
+  .mano-reference-home-tiles .mano-reference-tile[data-tone=amber] {grid-template-columns:minmax(0,1fr) 49% auto}
+  .mano-reference-tile[data-tone=rose] {background:linear-gradient(115deg,#ff6361 40%,#bc373a)}
+  .mano-reference-tile[data-tone=teal] {background:linear-gradient(110deg,#146660,#0e5956)}
+  .mano-reference-tile[data-tone=amber] {background:linear-gradient(110deg,#ffa823 40%,#9d5500)}
+  .mano-reference-tile > svg {margin-top:7px}
+  .orbit-links {order:-2;margin-inline:auto!important;padding:6px 12px;border-radius:12px;background:var(--mano-reference-card);box-shadow:var(--mano-reference-shadow)}
+  .orbit-links button {min-height:34px;font-size:13px;padding-inline:10px}
+  .orbit-links button:first-child {background:var(--mano-danger-soft);color:var(--mano-danger-ink);border-radius:8px}
+  .orbit-links button:hover,.orbit-shortcuts button:hover,.orbit-topics button:hover {text-decoration:underline}
+  [data-testid=home-role-entry]:has([data-testid=home-continue-care]) {order:-6}
+}
+@media(min-width:75rem){
+  .orbit-profile-strip .orbit-shortcuts button {width:auto}
+  [data-reference-workspace=family]:has([data-testid=home-screen]) [data-reference-nav] > div {flex-wrap:nowrap}
+  [data-reference-workspace=family]:has([data-testid=home-screen]) [data-reference-nav] > div > :is(nav,div) {flex-wrap:nowrap}
+  [data-reference-workspace=family]:has([data-testid=home-screen]) [data-reference-nav] button {white-space:nowrap;gap:5px;min-height:38px;padding:4px 6px}
+  [data-reference-workspace=family]:has([data-testid=home-screen]) [data-testid=preview-notice-banner] {background:transparent;border:none;padding:0}
+  [data-reference-workspace=family]:has([data-testid=home-screen]) .mano-reference-main {padding-top:0}
+  [data-testid=home-screen] {gap:14px}
+  [data-reference-hero] > .grid {min-height:242px}
+  [data-reference-hero] .mano-reference-mascot {height:240px}
+  .orbit-profile-strip [data-testid=home-child-profile-btn] {min-width:0}
+}
+@media(min-width:75rem){
+  .orbit-tile-art .orbit-mobile {display:none}
+  [data-testid=home-screen] .orbit-tile-art .orbit-dialogue {flex-direction:column;gap:7px;align-items:start;max-width:100%;font:inherit}
+  .orbit-dialogue span {background:#ffffff26;border:1px solid #ffffff3d;border-radius:12px 12px 3px;padding:4px 10px;font-size:12px;line-height:1.7}
+  .mano-reference-home-tiles .mano-reference-tile[data-tone=violet] {grid-template-columns:minmax(0,1fr) 44% auto}
+  [data-reference-hero] .mano-reference-mascot img {transform:scale(1.14)}
+  .mano-reference-home-tiles .mano-reference-tile[data-tone=amber] {background:linear-gradient(110deg,#ffa823 54%,#dd8208);color:#311c00}
+  .mano-reference-home-tiles .mano-reference-tile[data-tone=rose] {background:linear-gradient(110deg,#ff6361 45%,#d44445)}
+  .orbit-shelf img {height:92px;object-fit:contain;object-position:center}
+}
+@media(min-width:75rem){[data-testid=home-screen] .orbit-tile-art:has(.orbit-dialogue),[data-testid=home-screen] .orbit-dialogue,[data-testid=home-screen] .orbit-dialogue span {max-width:100%!important;width:100%!important;height:auto!important;white-space:normal}}

@@ -1,5 +1,7 @@
-import { OrbitArt } from '../components/OrbitIndex.tsx';
-import { Stethoscope, Activity, MessageCircle, MessagesSquare } from 'lucide-react';
+import photos from '../data/catalog-review/published-product-photos.json';
+import { isOwnerCatalogVisible } from '../domain/unifiedProductReview.ts';
+import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
+import { MessageCircle, MessagesSquare } from 'lucide-react';
 import { privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useMemo, useState } from 'react';
 import {
@@ -29,6 +31,9 @@ import { AccessibleDialog } from '../components/AccessibleDialog.tsx';
 import { NonDrugFeverCareSheet } from '../components/NonDrugFeverCareSheet.tsx';
 import { OfflineEmergencyModal } from '../components/OfflineEmergencyModal.tsx';
 import { OrbitCareHeroTrustStrip } from '../components/OrbitCareDashboardSections.tsx';
+
+const shelfKeys = new Set(['base:alhavi-adokid','base:alhavi-neo-zinc','variant:var_iron_liposofer_forte','variant:var_multi_vivakids_drops']);
+const shelfPhotos = photos.entries.filter(p=>shelfKeys.has(p.productKey) && isOwnerCatalogVisible(p.productKey));
 
 // Curated 6 high-frequency daily essentials (Hero already groups symptom, fever, nutrition and pharmacist entry).
 const PRACTICAL_TOOL_IDS: readonly FeatureId[] = [
@@ -247,7 +252,8 @@ export const HomeScreen: React.FC = () => {
                 id="home-heading"
                 className="font-display-fa min-w-0 flex-1 text-balance text-xl font-extrabold leading-[1.48] tracking-normal text-[var(--mano-family-hero-ink)] sm:text-3xl sm:leading-[1.42] lg:text-[1.95rem] lg:leading-[1.38]"
               >
-                مانو کید، همراه مراقبت دارویی کودک
+                <span className="orbit-mobile">مانو کید، همراه مراقبت دارویی کودک</span>
+                <span className="orbit-wide">مانو کید؛ مراقبت هوشمند دارویی کودک</span>
               </h1>
               <div className="relative flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-full p-1 md:hidden">
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full bg-[var(--mano-hero-glow)]/35 blur-xl" />
@@ -342,7 +348,7 @@ export const HomeScreen: React.FC = () => {
               </div>
             </div>
 
-            {/* Universal Quick Search Pill, after task-first and emergency actions. */}
+            <p className="orbit-wide orbit-intro">محاسبه حجم دارو، بررسی علائم و راهنمای مکمل‌های کودک در کنار پزشک و داروساز</p>
             <div className="flex flex-wrap items-center gap-3 border-t border-[var(--mano-primary-border)]/60 pt-4 dark:border-white/15">
               <button
                 type="button"
@@ -351,8 +357,15 @@ export const HomeScreen: React.FC = () => {
                 className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-5 py-2.5 text-xs font-bold text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-glass)] backdrop-blur-md transition-all hover:bg-[var(--mano-surface)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] sm:w-auto"
               >
                 <Search aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
-                <span>جست‌وجوی سریع در داروها، علائم و راهنماها</span>
+                <span>جست‌وجوی سریع علائم، دارو، مکمل یا بیماری کودک…</span>
               </button>
+            </div>
+            <div className="orbit-wide orbit-topics">
+              <button type="button" onClick={()=>navigate({name:'fever-dose'})}>💊 دوز تب‌بر</button>
+              <button type="button" onClick={()=>navigate({name:'supplements-hygiene'})}>☀️ ویتامین D3</button>
+              <button type="button" onClick={()=>navigate({name:'symptoms'})}>🌡️ بررسی تب</button>
+              <button type="button" onClick={()=>navigate({name:'product-atlas'})}>🧴 اطلس دارو</button>
+              <button type="button" onClick={()=>navigate({name:'vaccines'})}>📅 تقویم واکسن</button>
             </div>
           </div>
 
@@ -363,17 +376,26 @@ export const HomeScreen: React.FC = () => {
               className="pointer-events-none absolute h-60 w-60 rounded-full bg-gradient-to-br from-[var(--mano-hero-glow)]/40 via-[var(--mano-hero-halo)]/24 to-transparent blur-2xl"
             />
             <div className="mano-reference-mascot relative z-10 flex h-40 w-40 max-w-full items-center justify-center rounded-full border border-white/40 bg-white/25 p-2 shadow-[var(--mano-shadow-focal)] backdrop-blur-md dark:border-white/15 dark:bg-white/5 lg:h-48 lg:w-48">
+              <picture className="contents">
+                <source media="(min-width: 75rem) and (prefers-color-scheme: light)" srcSet="/assets/orbit/companion.webp"/>
               <img
                 src="/assets/images/mano-orbit-transparent.png"
                 alt="دستیار دیجیتال سلامت کودک مانو کید"
                 className="h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(8,37,41,0.38)]"
                 referrerPolicy="no-referrer"
               />
+              </picture>
             </div>
           </div>
         </div>
       </section>
       <div className="orbit-profile-strip">
+            <div className="orbit-wide orbit-child-intro"><b>پرونده کودک من</b><small>ثبت سن و وزن برای بررسی دارو، رشد و واکسن</small></div>
+            <div className="orbit-wide orbit-shortcuts">
+              <button type="button" onClick={()=>navigate({name:'my-child'})}>مشخصات کودک</button>
+              <button type="button" onClick={()=>navigate({name:'growth'})}>پایش رشد</button>
+              <button type="button" onClick={()=>navigate({name:'vaccines'})}>واکسن بعدی</button>
+            </div>
             <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
@@ -437,16 +459,24 @@ export const HomeScreen: React.FC = () => {
           <button key={item.id} type="button" className="mano-reference-tile" data-tone={item.tone}
             data-testid={'reference-care-' + item.id} onClick={() => navigate({ name: item.id })}>
             <span className="orbit-tile-art" aria-hidden="true">
-              {item.tone==='amber' ? <>{[290,777,1260,1758].map(x=><OrbitArt key={x} x={x} y={330}/>)}</>
-              : item.tone==='rose' ? <><img src="/assets/images/ic_brand_fever.png" alt=""/><OrbitArt x={777} y={1610}/></>
-              : item.tone==='teal' ? <><Stethoscope/><Activity/></>
-              : <><MessagesSquare/><MessageCircle/></>}
+              {item.tone==='amber' ? <span className="orbit-shelf">{shelfPhotos.map(photo=>
+                <img key={photo.productKey} src={normalizedPackshotPath(photo.path,photo.sha256)} alt=""/>)}</span>
+              : item.tone==='rose' ? <img src="/assets/orbit/fever.webp" alt=""/>
+              : item.tone==='teal' ? <img src="/assets/orbit/care.webp" alt=""/>
+              : <><MessagesSquare className="orbit-mobile"/><MessageCircle className="orbit-mobile"/><span className="orbit-wide orbit-dialogue"><span>پرسش از داروساز مانو کید</span><span>سلام، برای بررسی تداخل داروها چه اطلاعاتی لازم است؟</span></span></>}
             </span>
             <span className="min-w-0"><strong>{item.title}</strong><small>{item.detail}</small></span>
             <ArrowLeft className="size-5 shrink-0" aria-hidden="true" />
           </button>
         ))}
       </section>
+      <nav className="orbit-wide orbit-links" aria-label="میان‌برهای مراقبت">
+        <button type="button" onClick={()=>setEmergencyOpen(true)}>⚠ راهنمای اورژانس و علائم هشدار</button>
+        {(['syrup-scanner','vaccines','medicines','growth','product-atlas'] as const).map((name,i)=>
+          <button type="button" key={name} onClick={()=>navigate({name})}>
+            {['اسکنر شربت و دارو','جدول واکسیناسیون','راهنمای داروها','نمودار پایش رشد','اطلس محصولات کودک'][i]}
+          </button>)}
+      </nav>
       <div className="grid gap-2 lg:grid-cols-2">
         <div className="order-2 xl:order-1">{renderHeroRail(['care', 'tracking'], 'start')}</div>
         <div className="order-3">{renderHeroRail(['learn', 'profile'], 'end')}</div>
