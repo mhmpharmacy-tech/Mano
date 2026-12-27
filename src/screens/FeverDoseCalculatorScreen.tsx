@@ -16,8 +16,6 @@ import { resolveClinicalAge } from '../domain/clinicalAge.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { VisualSyringeCanvas } from '../components/VisualSyringeCanvas.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
-import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
-import { DisclosureSection } from '../components/DisclosureSection.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { evaluateDoseCountdown } from '../domain/feverDoseCountdown.ts';
@@ -497,9 +495,15 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
       ) : null}
 
       </div>
-      <DisclosureSection defaultOpen density="compact" titleFa="خط زمانی ۲۴ ساعته تب و داروها" subtitleFa="مشاهده و ثبت نوبت‌های واقعی" icon={<Clock className="size-4" />} tone="sage">
-        <FeverDoseTimelineCard embedded />
-      </DisclosureSection>
+      <button
+        type="button"
+        data-testid="dose-profile-timeline-link"
+        onClick={() => navigate({ name: 'my-child' })}
+        className="mano-subrow flex min-h-[44px] w-full items-center gap-2 px-4 py-2 text-start text-sm font-bold"
+      >
+        <Clock aria-hidden="true" className="size-4 shrink-0" />
+        <span>خط زمانی ۲۴ ساعته و ثبت دما در پرونده کودک</span>
+      </button>
 
       <SourceBadge embedded sourceIds={['aap_med_safety', 'aap_fever', 'applied12_medication']} />
     </div>

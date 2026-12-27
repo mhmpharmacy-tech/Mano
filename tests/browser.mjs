@@ -1988,8 +1988,7 @@ try {
   await administered.check();
   assert.equal(await save.isDisabled(), false);
   await save.click();
-  const timeline = page.getByTestId("fever-dose-timeline-card");
-  await timeline.getByText("2.75 mL", { exact: true }).waitFor();
+  assert.equal(await page.getByTestId("fever-dose-timeline-card").count(), 0, "The calculator must not duplicate the profile timeline");
   const blockedCopy = page.getByRole("button", {name: /کپی متوقف است/});
   await blockedCopy.waitFor();
   assert.equal(await page.getByTestId("educational-syringe-scale").count(), 0, "Recent administration hides the volume marker");
@@ -2041,6 +2040,11 @@ try {
     await assertNoPageOverflow(page, `React dose ${width}px`);
   }
   await page.screenshot({ path: "web-artifacts/react-dose-infant-locked.png", fullPage: true });
+  await page.getByTestId("dose-profile-timeline-link").click();
+  await page.getByTestId("my-child-screen").waitFor();
+  const profileTimeline = page.getByTestId("profile-fever-timeline-section");
+  await profileTimeline.getByText("2.75 mL", { exact: true }).waitFor();
+  assert.ok(await profileTimeline.getByTestId("timeline-add-temp-btn").isVisible(), "Actual temperature entry stays available in the profile");
 
   await page.getByRole("navigation", { name: "ناوبری موبایل" }).getByRole("button", { name: "خانه", exact: true }).click();
   await page.getByTestId("home-cta-symptoms").click();
