@@ -1449,7 +1449,17 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const targetRow = catalog.locator("ul > li").filter({ has: page.locator(`[data-atlas-product-link=${JSON.stringify(candidate.key)}]`) });
     const thumbnail = targetRow.locator(`img[src=${JSON.stringify(candidate.path)}]`);
     await thumbnail.evaluate(async image => { image.loading = "eager"; await image.decode(); });
-    assert.equal(await thumbnail.evaluate(image => image.naturalWidth), 1600);
+    const binding = registry.entries.find(row => row.displayPath === candidate.path);
+    const current = await thumbnail.evaluate(image => new URL(image.currentSrc).pathname);
+    const width = [320,640].find(size => current === '/assets/thumb-v1/'+size+'/'+binding.displaySha256+'.webp');
+    assert.ok(width, 'Thumbnail must match the registered display image digest');
+    const dimensions = await thumbnail.evaluate(async image => Promise.all([image.src,image.currentSrc].map(async src=>{
+      const decoded=new Image();
+      decoded.src=src;
+      await decoded.decode();
+      return [decoded.naturalWidth,decoded.naturalHeight];
+    })));
+    assert.deepEqual(dimensions,[[1600,1600],[width,width]]);
     assert.equal(await targetRow.locator("img").count(), 1, "The row must keep a single image");
 
   } finally {
@@ -1993,7 +2003,10 @@ try {
   await prescribed.fill("۲٫۵");
   await calculator.getByRole("combobox",{name:/ظرفیت سرنگ/}).selectOption("5");
   await calculator.getByRole("checkbox").check();
-  await calculator.locator('[data-volume-ul="2500"][data-selected="true"]').waitFor();
+  await calculator.getByTestId("oral-syringe-guide").locator("svg").waitFor();
+  const marked = calculator.locator('[data-volume-ul="2500"][data-selected="true"]');
+  assert.equal(await marked.getAttribute("x1"), "160");
+  assert.ok(await marked.evaluate(line=>line.getBoundingClientRect().height>0 && Number(line.getAttribute("stroke-width"))>0));
   await prescribed.fill("۲٫۶");
   assert.equal(await calculator.getByTestId("oral-syringe-guide").count(),0);
   await syrup.selectOption({index:2});
