@@ -115,10 +115,13 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     const atlas = page.getByTestId('published-product-photos');
     await atlas.getByTestId('atlas-choose-category').waitFor();
     assert.equal(await atlas.getByTestId('atlas-public-results').count(), 0, 'Atlas landing must not load a mixed image wall');
+    const examples = atlas.locator('.orbit-pack-examples a');
+    assert.equal(await examples.count(), 4, 'Show the four curated package links on landing');
     const scoped = atlas.getByTestId('atlas-quick-categories');
     await scoped.getByRole('button', { name: /^مکمل‌ها/ }).click();
     const photoGrid = atlas.getByTestId('atlas-public-results');
     await photoGrid.waitFor();
+    assert.equal(await examples.count(), 0, 'Do not duplicate examples in category results');
     assert.ok(await photoGrid.locator('figure[data-photo-category="supplement"]').count());
     assert.equal(await photoGrid.locator('figure:not([data-photo-category="supplement"])').count(), 0);
     await atlas.getByRole('button', { name: 'پاک‌کردن فیلتر', exact: true }).click();
