@@ -1,3 +1,4 @@
+import { exactProfilePack } from '../domain/medicineGuideVisuals.ts';
 import { LabRangeWorksheet } from '../components/FamilyCareIntake.tsx';
 import { PrivateCareScreen, privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useMemo, useRef, useState } from 'react';
@@ -253,6 +254,7 @@ const LegacyMyChildScreen: React.FC = () => {
         : `${toPersianDigits(currentAge.ageMonths)} ماه`
       : 'سن ثبت نشده';
   const sexSummary = childProfile.sex === 'boy' ? 'پسر' : childProfile.sex === 'girl' ? 'دختر' : null;
+  const reportedMeds = (childProfile.currentMedsFa ?? '').split(/\r?\n/).map(line => line.trim()).filter(Boolean);
   const summarySubtitleParts = [formattedAgeSummary, sexSummary].filter(Boolean).join(' · ');
 
   const scrollToProfileEditor = () => {
@@ -409,10 +411,17 @@ const LegacyMyChildScreen: React.FC = () => {
             <div className="flex items-start gap-2">
               <Pill aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
               <div className="min-w-0">
-                <span className="font-bold text-[var(--mano-muted)]">داروهای فعلی: </span>
-                <span className="font-semibold text-[var(--mano-ink)]">
-                  {childProfile.currentMedsFa?.trim() || 'ثبت نشده'}
-                </span>
+                <span className="font-bold text-[var(--mano-muted)]">داروها و مکمل‌های ثبت‌شده در پرونده</span>
+                {reportedMeds.length ? <ul className="profile-meds">
+                  {reportedMeds.map((name, i) => {
+                    const photo = exactProfilePack(name);
+                    return <li key={i}>
+                      {photo && <img src={photo.path} alt="" onError={e => {e.currentTarget.hidden=true;}}/>}
+                      <bdi>{name}</bdi>
+                    </li>;
+                  })}
+                </ul> : <p>دارو یا مکمل ثبت نشده</p>}
+                <button type="button" className="mano-btn-outline mt-2" onClick={() => navigate({name:'medicines'})}>راهنمای تصویری داروها</button>
               </div>
             </div>
             <div className="flex items-start gap-2">
