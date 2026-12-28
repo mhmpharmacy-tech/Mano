@@ -6,7 +6,7 @@ import type { DosageFormFilterId } from './productDisambiguation.ts';
 
 type Form = Exclude<DosageFormFilterId, 'all' | 'formula'> | 'spray';
 export const guideForms: Record<Form, string> = {
-  drops: 'قطره', syrup_suspension: 'شربت / سوسپانسیون', sachet_powder: 'ساشه / پودر',
+  drops: 'قطره', syrup_suspension: 'شربت / سوسپانسیون', sachet_powder: 'ساشه',
   spray: 'اسپری بینی', topical: 'کرم / پماد',
 };
 
@@ -16,7 +16,7 @@ export const medicineGuides: Record<string, { forms: Form[]; examples: Partial<R
   'ibuprofen-pediatric': { forms: ['syrup_suspension'], examples: { syrup_suspension: 'family:adwikid-alhavi' } },
   'ors-oral-rehydration': { forms: ['sachet_powder'], examples: {} },
   'otc-cough-cold-caution': { forms: ['syrup_suspension'], examples: { syrup_suspension: 'family:stadin-dc-raha-200' } },
-  'antibiotic-suspensions-pediatric': { forms: ['syrup_suspension','sachet_powder'], examples: { sachet_powder: 'family:loprax-exir', syrup_suspension: 'family:loprax-exir' } },
+  'antibiotic-suspensions-pediatric': { forms: ['syrup_suspension'], examples: { syrup_suspension: 'family:loprax-exir' } },
   'cetirizine-antihistamine-pediatric': { forms: ['syrup_suspension'], examples: { syrup_suspension: 'family:cetirizine-abidi-60' } },
   'saline-nasal-drops-spray': { forms: ['drops','spray'], examples: { drops: 'family:rinosaltin-sina', spray: 'family:rhinop-spray-09' } },
   'simethicone-dimethicone-drops': { forms: ['drops'], examples: {drops: 'family:simethicone-amin'} },
@@ -27,7 +27,11 @@ export const medicineGuides: Record<string, { forms: Form[]; examples: Partial<R
 export type GuideFilter = 'all' | Form;
 const catalog = [...photos.entries, ...representatives.entries.filter(p => p.ownerVisualApproved)];
 export function exactProfilePack(name: string) {
-  const matches = photos.entries.filter(p => p.name === name.trim() && isOwnerCatalogVisible(p.productKey));
+  const label = name.trim();
+  if (!label) return;
+  const matches = catalog.filter(p =>
+    ('sourceName' in p ? p.sourceName : p.name) === label && isOwnerCatalogVisible(p.productKey)
+  );
   return matches.length === 1 ? pack(matches[0].productKey) : undefined;
 }
 
@@ -40,9 +44,9 @@ function pack(key: string) {
 
 export function guidePacks(slug: string, filter: GuideFilter = 'all') {
   const examples = medicineGuides[slug]?.examples ?? {};
-  const keys = filter === 'all' ? Object.values(examples) : [examples[filter]];
-  return [...new Set(keys)].flatMap(key => {
-    const photo = key && pack(key);
-    return photo ? [photo] : [];
+  return Object.entries(examples).flatMap(([form, key]) => {
+    if (filter !== 'all' && form !== filter) return [];
+    const photo = pack(key);
+    return photo ? [{ ...photo, form: form as Form }] : [];
   });
 }

@@ -404,7 +404,7 @@ export const MedicinesScreen: React.FC = () => {
                           {bridge.safetyTierLabelFa}
                         </span>
                       ) : null}
-                      {medicineGuides[med.slug]?.forms.map(form => (
+                      {medicineGuides[med.slug]?.forms.filter(form => dosageFormFilter === 'all' || form === dosageFormFilter).map(form => (
                         <span key={form} className="rounded-md border border-[var(--mano-hairline)] px-2 py-0.5 text-xs">{guideForms[form]}</span>
                       ))}
                     </div>

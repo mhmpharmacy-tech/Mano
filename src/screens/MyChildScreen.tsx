@@ -415,8 +415,8 @@ const LegacyMyChildScreen: React.FC = () => {
                 {reportedMeds.length ? <ul className="profile-meds">
                   {reportedMeds.map((name, i) => {
                     const photo = exactProfilePack(name);
-                    return <li key={i}>
-                      {photo && <img src={photo.path} alt="" onError={e => {e.currentTarget.hidden=true;}}/>}
+                    return <li key={name + i}>
+                      {photo && <img src={photo.path} alt={photo.name} onError={e => {e.currentTarget.hidden=true;}}/>}
                       <bdi>{name}</bdi>
                     </li>;
                   })}

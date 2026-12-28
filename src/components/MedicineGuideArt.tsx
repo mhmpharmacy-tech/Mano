@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { PackageOpen, Pipette } from 'lucide-react';
-import { guidePacks, type GuideFilter } from '../domain/medicineGuideVisuals.ts';
+import { guideForms, guidePacks, type GuideFilter } from '../domain/medicineGuideVisuals.ts';
 
 export function MedicineGuideArt({slug, filter = 'all', detailed = false}: {
   slug: string; filter?: GuideFilter; detailed?: boolean;
@@ -13,7 +13,7 @@ export function MedicineGuideArt({slug, filter = 'all', detailed = false}: {
     {packs.length ? packs.map(p => <span key={p.key}>
       <img src={p.path} alt={p.name} loading="lazy" decoding="async"
         onError={() => setFailed(prev => [...prev,p.key])}/>
-      {detailed && <span>{p.name}</span>}
+      <span>{detailed ? p.name : guideForms[p.form]}</span>
     </span>) : slug === 'ors-oral-rehydration' ? <span>
       <svg viewBox="0 0 100 104" role="img" aria-label="طرح آموزشی ساشه او آر اس" className="guide-sachet">
         <rect x="14" y="4" width="72" height="96" rx="4" fill="#fff" stroke="#8dbebc" strokeWidth="2"/>
@@ -25,6 +25,6 @@ export function MedicineGuideArt({slug, filter = 'all', detailed = false}: {
       </svg>
       <small>طرح ساشه</small>
     </span> : <span><Icon aria-hidden="true"/>{detailed && 'عکس بسته در دسترس نیست'}</span>}
-    {packs.length > 0 && <small>{detailed ? 'نمونهٔ بسته‌بندی برای شناخت محصول' : 'نمونهٔ بسته'}</small>}
+    {packs.length > 0 && detailed && <small>نمونهٔ بسته‌بندی برای شناخت محصول</small>}
   </span>;
 }

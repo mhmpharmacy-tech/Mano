@@ -43,6 +43,13 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     const guide = page.getByTestId('medicines-screen');
     assert.equal(await guide.locator('.guide-group').count(), 6);
     await guide.getByTestId('med-form-filter-drops').click();
+    const acet = guide.getByTestId('med-card-acetaminophen-pediatric');
+    assert.equal(await acet.locator('.guide-art img').count(), 1);
+    assert.doesNotMatch(await acet.innerText(), /شربت \/ سوسپانسیون/);
+    await guide.getByTestId('med-form-filter-sachet_powder').click();
+    assert.equal(await guide.locator('.guide-group button').count(), 1);
+    assert.ok(await guide.getByTestId('med-card-ors-oral-rehydration').locator('.guide-sachet').isVisible());
+    await guide.getByTestId('med-form-filter-drops').click();
     const drop = guide.getByTestId('med-card-acetaminophen-pediatric').locator('img');
     await drop.scrollIntoViewIfNeeded();
     await drop.evaluate(img => img.decode());
