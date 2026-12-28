@@ -1,10 +1,12 @@
 import { atlasDisplayableIdentificationReference } from '../domain/atlasResidualReference.ts';
 import { ImageOff, Check, Scale, Layers3, Package, FlaskConical, Shapes, Ruler, Factory, X, Info } from 'lucide-react';
-import { useId, useMemo, useRef, useState, type Ref } from 'react';
+import { AtlasBrowseSession } from './atlasBrowseSession.ts';
+import { lazy, Suspense, useContext, useId, useMemo, useRef, useState, type Ref } from 'react';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
 import { atlasComparisonTip, compareAtlasField, MAX_ATLAS_COMPARE_PRODUCTS, summarizeAtlasComparison, toggleAtlasSelection } from '../domain/atlasComparison.ts';
 import { ATLAS_CATEGORIES } from '../domain/atlasBrowseTaxonomy.ts';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, publicAtlasProducts, searchPublicAtlasProducts, type AtlasProduct as Product } from '../domain/publicAtlasProduct.ts';
+const Notes=lazy(()=>import('./AtlasComparisonNotes.tsx'));
 const productByKey = new Map(publicAtlasProducts.filter(p => !p.packageIdentificationOnly).map(p => [p.key, p]));
 const PICKER_PAGE_SIZE = 12;
 const fieldIcons = { active: FlaskConical, form: Shapes, strength: Ruler, pack: Package, manufacturer: Factory };
@@ -101,13 +103,17 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
   const [expanded, setExpanded] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
   const [category, setCategory] = useState('');
-  const [selected, setSelected] = useState<readonly Product[]>([]);
+  const session = useContext(AtlasBrowseSession);
+  const [local, setLocal] = useState<readonly Product[]>([]);
+  const selected = session?.selected ?? local;
+  const setSelected = session?.setSelected ?? setLocal;
+  const [table,setTable] = useState(false);
   const [revision, resetSearch] = useState(0);
   const searchRef = useRef<HTMLInputElement>(null);
   const resultHeadingRef = useRef<HTMLHeadingElement>(null);
   const categoryId = useId();
   const resultId = useId();
-  const group = category || selected[0]?.group;
+  const group = selected[0]?.group || category;
   const fields = summarizeAtlasComparison(selected.map(product => product.reportedIdentity ?? {}));
   const differences = fields.filter(field => field.differs);
   const incomplete = fields.filter(field => field.incomplete);
@@ -157,7 +163,29 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
           onClick={() => setExpanded(value => !value)}>
           {expanded ? 'فقط تفاوت‌ها و داده‌های ناقص' : 'نمایش همه مشخصات'}
         </button>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" data-testid="atlas-compare-differences">
+        <button type="button" className="mano-btn-outline min-h-11" aria-pressed={table} onClick={()=>setTable(!table)}>
+          {table ? 'نمای کارت‌ها' : 'جدول کنار هم'}
+        </button>
+        {table ? <div className="max-h-[65dvh] overflow-auto rounded-xl border" tabIndex={0} role="region" aria-label="جدول مقایسه با پیمایش افقی">
+          <table className="w-full table-fixed text-start text-sm" style={{minWidth:88+selected.length*132}}>
+            <caption className="sr-only">مشخصات ثبت‌شده بسته‌ها</caption>
+            <thead className="sticky top-0 z-10 bg-[var(--mano-surface)]"><tr>
+              <th className="w-[88px]">مشخصات</th>
+              {selected.map(p=><th key={p.key} scope="col" className="p-2 [overflow-wrap:anywhere]"><ProductName product={p}/></th>)}
+            </tr></thead>
+            <tbody>
+              <tr><th scope="row">بسته</th>{selected.map(p=><td className="p-2 align-top" key={p.key}><SelectedPackage product={p}/></td>)}</tr>
+              {fields.filter(f=>expanded||!differences.length||f.differs||f.incomplete).map(f=><tr key={f.key} className={f.differs?'bg-[var(--mano-primary-soft)]':''}>
+                <th scope="row" className="sticky start-0 bg-[var(--mano-surface)] p-2 text-xs">{f.label}{f.differs?' · متفاوت':''}</th>
+                {selected.map((p,i)=><td key={p.key} className="border-t p-2 [overflow-wrap:anywhere]"><bdi dir="auto">{compareAtlasField(f.values[i],f.values[i])==='unknown'?'نامشخص':f.values[i]}</bdi></td>)}
+              </tr>)}
+              <Suspense fallback={<tr><td colSpan={selected.length+1}>در حال دریافت اطلاعات بسته‌ها…</td></tr>}>
+                <Notes keys={selected.map(p=>p.key)}/>
+              </Suspense>
+              <tr><th scope="row">قبل از انتخاب</th>{selected.map(p=><td key={p.key} className="p-2 align-top text-xs leading-6">{atlasComparisonTip(p.group,p.reportedIdentity??{})}</td>)}</tr>
+            </tbody>
+          </table>
+        </div> : <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" data-testid="atlas-compare-differences">
           {selected.map((product, index) => <article key={product.key} data-testid="atlas-compare-card"
             className="flex min-w-0 flex-col gap-3 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 shadow-sm">
             <h3 className="text-sm font-extrabold" data-testid="atlas-compare-selected-identity"><ProductName product={product}/></h3>
@@ -176,7 +204,7 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
               <p className="flex items-center gap-2 font-bold"><Info aria-hidden="true" className="size-4 shrink-0"/>قبل از انتخاب</p><p>{atlasComparisonTip(product.group, product.reportedIdentity ?? {})}</p>
             </div>
           </article>)}
-        </div>
+        </div>}
         <button type="button" onClick={() => focusComparisonTarget(searchRef.current)}
           className="mano-btn-outline min-h-[44px] text-sm">بازگشت به جست‌وجو</button>
       </section>}

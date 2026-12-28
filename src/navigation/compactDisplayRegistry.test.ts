@@ -21,9 +21,18 @@ test('browser projection preserves every authorized path and hash guard without 
     const projectedRow=bySource.get(row.sourcePath);
     if (projectedRow) assert.deepEqual(projectedRow.sourceFlags,row.sourceFlags);
   }
-  assert.ok(projected.entries.every(row=>Object.keys(row).length===5));
+  for (const row of projected.entries) assert.deepEqual(Object.keys(row).sort(), ['displayAllowed','displayPath','displaySha256','sourceFlags','sourcePath','sourceSha256']);
 });
 test('projection retains only permitted normalized WebP paths',()=>{
   const row=registry.entries[0];
   assert.deepEqual(compactDisplayRegistry({entries:[{...row,displayAllowed:false},{...row,displayPath:'/unapproved.webp'}]}),{entries:[]});
+});
+
+test('thumbnail cache key uses the approved display bytes, never arbitrary inputs', async()=>{
+  const {packshotSizes}=await import('../domain/normalizedPackshotPath.ts');
+  assert.equal(packshotSizes('/unknown.webp'),undefined);
+  for (const row of compactDisplayRegistry(registry).entries) {
+    const sizes=packshotSizes(row.sourcePath);
+    assert.equal(sizes,[320,640].map(w=>'/assets/thumb-v1/'+w+'/'+row.displaySha256+'.webp '+w+'w').join(', '));
+  }
 });

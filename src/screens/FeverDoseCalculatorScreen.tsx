@@ -442,6 +442,13 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
       )}
 
       </>}
+      <details className="mano-sheet-section">
+        <summary className="min-h-11 cursor-pointer font-bold">راهنمای وسایل و آماده‌سازی دارو</summary>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {([['oral_syringe_liquid','سرنگ و پیمانه مدرج'],['dropper_and_iron_dental_care','قطره‌چکان'],['inhaler_spacer','دمیار'],['antibiotic_suspension','تهیه سوسپانسیون'],['thermometry','اندازه‌گیری تب']] as const).map(([initialGuideId,label])=>
+            <button key={initialGuideId} type="button" className="mano-btn-outline min-h-11" onClick={()=>navigate({name:'devices',initialGuideId})}>{label}</button>)}
+        </div>
+      </details>
       <SourceBadge embedded sourceIds={['aap_med_safety', 'aap_fever', 'applied12_medication']} />
     </div>
   );

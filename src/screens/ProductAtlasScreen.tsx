@@ -2,7 +2,9 @@ import { Search, Package, Scale } from 'lucide-react';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { AtlasBrowseSession, type AtlasBrowseState } from '../components/atlasBrowseSession.ts';
-import { AtlasProductDetail } from '../components/AtlasProductDetail.tsx';
+import { lazy, Suspense } from 'react';
+import type { AtlasProduct } from '../domain/publicAtlasProduct.ts';
+const AtlasProductDetail = lazy(() => import('../components/AtlasProductDetail.tsx').then(m => ({default:m.AtlasProductDetail})));
 import { AtlasCompare } from '../components/AtlasCompare.tsx';
 import { LensLabelLookup } from '../components/LensLabelLookup.tsx';
 import { PublicProductPhotos } from '../components/PublicProductPhotos.tsx';
@@ -10,6 +12,7 @@ import { useMano } from '../state/ManoStore.tsx';
 
 export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
   const { navigate } = useMano();
+  const [selected,setSelected] = useState<readonly AtlasProduct[]>([]);
   const [snapshot, remember] = useState<AtlasBrowseState | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const compareRef = useRef<HTMLDivElement>(null);
@@ -43,7 +46,7 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({ block: 'center', behavior: 'instant' });
   }, [productKey]);
-  if(productKey) return <AtlasProductDetail key={productKey} productKey={productKey}/>;
+  if(productKey) return <Suspense fallback={<p role="status">در حال بازکردن مشخصات محصول…</p>}><AtlasProductDetail key={productKey} productKey={productKey}/></Suspense>;
   return <div ref={listRef} dir="rtl" className="mano-reference-route mano-flow-page min-w-0 space-y-4" data-testid="product-atlas-screen">
     <ManoPageHeader
       density="compact"
@@ -73,10 +76,10 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
         <span className="block text-xs leading-5 text-[var(--mano-muted)]">{hint}</span>
       </button>)}
     </nav>
-    <AtlasBrowseSession.Provider value={{snapshot, remember}}>
+    <AtlasBrowseSession.Provider value={{snapshot, remember, selected, setSelected, compare:()=>goToAtlasStep('compare')}}>
       <PublicProductPhotos atlasMode afterSearch={<LensLabelLookup />} />
-    </AtlasBrowseSession.Provider>
     <div ref={compareRef} className="scroll-mt-4"><AtlasCompare initialCategory={snapshot?.filter} /></div>
+    </AtlasBrowseSession.Provider>
     <section className="space-y-2 rounded-2xl border border-[var(--mano-border)] p-4">
       <h2 className="font-bold">برای تطبیق با دستور مصرف نیاز به کمک دارید؟</h2>
       <div className="flex flex-wrap gap-2">

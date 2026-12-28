@@ -1540,3 +1540,11 @@ details[open] > *:not(summary) {
   [data-testid=product-atlas-screen] .orbit-pack-examples > div {margin-top:5px}
   [data-testid=product-atlas-screen] .orbit-pack-examples {margin-block-start:0}
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mano-spacer-pass {
+    from { transform: translateX(-15px); opacity: .3; }
+    to { transform: translateX(22px); opacity: 1; }
+  }
+  .mano-spacer-flow { animation: mano-spacer-pass .9s ease-out both; }
+}

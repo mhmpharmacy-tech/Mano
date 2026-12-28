@@ -16,6 +16,7 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
   const { navigate } = useMano();
   const [selectedId, setSelectedId] = useState(DEVICE_GUIDES.find(d=>d.id===initialGuideId)?.id ?? DEVICE_GUIDES[0].id);
 
+  const showAcademy = initialGuideId && !['thermometry','weight_height_measurement','nebulizer_vs_spacer_humidifier'].includes(initialGuideId);
   const activeGuide = DEVICE_GUIDES.find((d) => d.id === selectedId) ?? DEVICE_GUIDES[0];
 
   return (
@@ -30,7 +31,7 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      {initialGuideId && <MedicationUseAcademyPanel initialGuideId={initialGuideId} />}
+      {showAcademy && <MedicationUseAcademyPanel initialGuideId={initialGuideId} />}
 
       {/* Device Guides Selector & Active Panel */}
       <section className="mano-sheet-section space-y-4">
@@ -114,7 +115,7 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
         </div>
       </section>
 
-      {!initialGuideId && <DisclosureSection titleFa="آموزش استفاده از دارو و وسایل" density="compact" summaryTestId="devices-academy-open">
+      {!showAcademy && <DisclosureSection titleFa="آموزش استفاده از دارو و وسایل" density="compact" summaryTestId="devices-academy-open">
         <MedicationUseAcademyPanel />
       </DisclosureSection>}
 

@@ -17,6 +17,15 @@ export default defineConfig(({ mode }) => {
     __MANO_V16_DISPLAY__: JSON.stringify(review ? readV16Display(process.cwd()) : []),
   },
   plugins: [{
+    name: 'responsive-packshots',
+    apply: 'build',
+    async writeBundle(options) {
+      if (options.dir) {
+        const { buildPackshotSizes } = await import('./scripts/build-packshot-sizes.mjs');
+        await buildPackshotSizes(options.dir);
+      }
+    },
+  }, {
     name: 'exclude-review-photo-assets',
     enforce: 'pre',
     resolveId(source) {

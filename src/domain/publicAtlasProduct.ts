@@ -638,6 +638,8 @@ const packageSearchAliases: Record<string, string> = {
   'pack:eviderm-evikids-head-body-200': 'ایویکیدز ایوی کیدز اوی کیدز',
   'pack:saponine-sapo-zinc-200': 'ساپو زینک ساپوزینک',
 };
+// Index only public product metadata. Never cache family searches.
+const searchIndex = new WeakMap<AtlasProduct,{text:string; fields:string[]}>();
 export function searchPublicAtlasProducts(query: string, category?: string) {
   if (isRetiredAtlasPackageSearch(query)) return [];
   if (!query.trim()) return publicAtlasProducts.filter(product => !category || product.group === category);
@@ -646,12 +648,16 @@ export function searchPublicAtlasProducts(query: string, category?: string) {
   return publicAtlasProducts.filter(product => {
     if (category && product.group !== category) return false;
     if (exactNanLf) return product.key === NAN_LF_KEY;
+    const cached=searchIndex.get(product);
+    if(cached) return matches(cached.text,cached.fields);
     const identity = product.reportedIdentity;
     // Keep typed quantities on this catalog record, never on a family photo alias.
     const fields = [identity?.strength, identity?.pack, ...(product.packageIdentificationOnly ? [product.name] : [])].filter((value): value is string => !!value?.trim());
     const searchText = [atlasSearchableName(product.key, product.name), packageSearchAliases[product.key] ?? '', product.key.replace(/[:_0-9-]/g, ' '),
       ...Object.values(identity ?? {}).filter(Boolean)].join(' ');
-    return matches(searchText, fields.length ? fields : [product.name]);
+    const row={text:searchText, fields:fields.length ? fields : [product.name]};
+    searchIndex.set(product,row);
+    return matches(row.text,row.fields);
   });
 }
 export function atlasQuestionDraft(topic?: string): string {
