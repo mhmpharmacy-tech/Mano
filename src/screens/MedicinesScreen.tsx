@@ -3,7 +3,7 @@ import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
 import React, { useMemo, useState } from 'react';
 import {
   ArrowLeftRight,
-  Baby,
+  SprayCan,
   CheckSquare,
   ChevronLeft,
   Droplets,
@@ -12,7 +12,6 @@ import {
   Layers,
   LayoutGrid,
   Package,
-  Pill,
   Pipette,
   Search,
   ShieldAlert,
@@ -24,7 +23,8 @@ import {
 } from 'lucide-react';
 import { ALL_MEDICATIONS } from '../data/contentRepository.ts';
 import { evaluateMedicationOverlap } from '../domain/medicationOverlapEngine.ts';
-import { resolveStudioPackshotPath } from '../domain/studioPackshot.ts';
+import { MedicineGuideArt } from '../components/MedicineGuideArt.tsx';
+import { guideForms, medicineGuides, guidePacks, type GuideFilter } from '../domain/medicineGuideVisuals.ts';
 import {
   MEDICATION_CHECK_CATEGORIES,
   MEDICATION_SAFETY_CHECKLIST_ITEMS,
@@ -39,13 +39,8 @@ import { G6pdActiveShieldCard } from '../components/G6pdActiveShieldCard.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { DisclosureSection } from '../components/DisclosureSection.tsx';
 import {
-  DOSAGE_FORM_FILTERS,
   MEDICATION_CLINICAL_CATEGORIES,
-  extractVariantDifferentiators,
-  matchesDosageFormFilter,
-  resolveAssetProvenance,
   resolveMedicationClinicalCategory,
-  type DosageFormFilterId,
   type MedicationClinicalCategoryId,
 } from '../domain/productDisambiguation.ts';
 import {
@@ -104,7 +99,7 @@ function DosageFormIcon({
   formId,
   className = 'h-4 w-4 shrink-0',
 }: {
-  formId: DosageFormFilterId;
+  formId: GuideFilter;
   className?: string;
 }) {
   switch (formId) {
@@ -118,8 +113,8 @@ function DosageFormIcon({
       return <Package className={className} aria-hidden="true" />;
     case 'topical':
       return <Sparkles className={className} aria-hidden="true" />;
-    case 'formula':
-      return <Baby className={className} aria-hidden="true" />;
+    case 'spray':
+      return <SprayCan className={className} aria-hidden="true" />;
   }
 }
 
@@ -127,7 +122,7 @@ export const MedicinesScreen: React.FC = () => {
   const { checkedMedSafetyIds, toggleMedSafetyItem, navigate } = useMano();
   const [query, setQuery] = useState('');
   const [clinicalCategoryFilter, setClinicalCategoryFilter] = useState<MedicationClinicalCategoryId>('all');
-  const [dosageFormFilter, setDosageFormFilter] = useState<DosageFormFilterId>('all');
+  const [dosageFormFilter, setDosageFormFilter] = useState<GuideFilter>('all');
   const [safetyTierFilter, setSafetyTierFilter] = useState<'all' | MedicationSafetyTier>('all');
   const [firstSlug, setFirstSlug] = useState(ALL_MEDICATIONS[0].slug);
   const [secondSlug, setSecondSlug] = useState(ALL_MEDICATIONS[2].slug);
@@ -144,12 +139,12 @@ export const MedicinesScreen: React.FC = () => {
       if (safetyTierFilter !== 'all' && bridge?.safetyTier !== safetyTierFilter) {
         return false;
       }
-      const formHaystack = `${m.nameFa} ${m.genericNameEn} ${m.categoryFa} ${m.shortSummaryFa} ${m.aliasesSearchTermsFa.join(' ')}`;
-      if (!matchesDosageFormFilter(formHaystack, dosageFormFilter)) return false;
+      if (dosageFormFilter !== 'all' && !medicineGuides[m.slug]?.forms.includes(dosageFormFilter)) return false;
       if (!query.trim()) return true;
       return (
         scoreMatch(query, [
           m.nameFa,
+          ...guidePacks(m.slug, dosageFormFilter).map(p => p.name),
           m.genericNameEn,
           m.categoryFa,
           ...m.aliasesSearchTermsFa,
@@ -276,11 +271,13 @@ export const MedicinesScreen: React.FC = () => {
         </div>
 
         <div className="space-y-2">
-          <div className="flex flex-wrap gap-1.5" data-testid="medicines-clinical-category-filters">
+          <div className="flex flex-wrap gap-1.5" data-testid="medicines-clinical-category-filters" role="group" aria-label="گروه دارویی">
+            <strong className="guide-filter-label">گروه دارویی</strong>
             {MEDICATION_CLINICAL_CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
+                aria-pressed={clinicalCategoryFilter === cat.id}
                 data-testid={`med-cat-filter-${cat.id}`}
                 onClick={() => setClinicalCategoryFilter(cat.id)}
                 className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border px-3 text-xs font-bold transition-colors ${
@@ -295,30 +292,34 @@ export const MedicinesScreen: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-1.5" data-testid="medicines-dosage-form-filters">
-            {DOSAGE_FORM_FILTERS.map((f) => (
+          <div className="flex flex-wrap gap-1.5" data-testid="medicines-dosage-form-filters" role="group" aria-label="شکل دارو">
+            <strong className="guide-filter-label">شکل دارو</strong>
+            {(['all', ...Object.keys(guideForms)] as GuideFilter[]).map((id) => (
               <button
-                key={f.id}
+                key={id}
                 type="button"
-                data-testid={`med-form-filter-${f.id}`}
-                onClick={() => setDosageFormFilter(f.id)}
+                aria-pressed={dosageFormFilter === id}
+                data-testid={`med-form-filter-${id}`}
+                onClick={() => setDosageFormFilter(id)}
                 className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border px-3 text-xs font-bold transition-colors ${
-                  dosageFormFilter === f.id
+                  dosageFormFilter === id
                     ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
                     : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)] hover:border-[var(--mano-primary)]/50'
                 }`}
               >
-                <DosageFormIcon formId={f.id} />
-                <span>{f.labelFa}</span>
+                <DosageFormIcon formId={id} />
+                <span>{id === 'all' ? 'همه شکل‌ها' : guideForms[id]}</span>
               </button>
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-1.5" data-testid="medicines-safety-tier-filters">
+          <div className="flex flex-wrap gap-1.5" data-testid="medicines-safety-tier-filters" role="group" aria-label="سطح ایمنی">
+            <strong className="guide-filter-label">سطح ایمنی</strong>
             {SAFETY_TIER_FILTERS.map((tier) => (
               <button
                 key={tier.id}
                 type="button"
+                aria-pressed={safetyTierFilter === tier.id}
                 data-testid={`med-tier-filter-${tier.id}`}
                 onClick={() => setSafetyTierFilter(tier.id)}
                 className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border px-3 text-xs font-bold transition-colors ${
@@ -333,11 +334,14 @@ export const MedicinesScreen: React.FC = () => {
           </div>
         </div>
 
-        <div className="mano-list-divided border-t border-[var(--mano-hairline)]">
-          {filteredMeds.map((med) => {
-            const clinicalCategory = resolveMedicationClinicalCategory(med.categoryFa, med.slug);
+        {MEDICATION_CLINICAL_CATEGORIES.map(({id: clinicalCategory, labelFa}) => {
+          if (clinicalCategory === 'all') return null;
+          const rows = filteredMeds.filter(m => resolveMedicationClinicalCategory(m.categoryFa,m.slug) === clinicalCategory);
+          if (!rows.length) return null;
+          return <section className="guide-group" key={clinicalCategory} aria-label={labelFa}>
+            <h3><ClinicalCategoryIcon categoryId={clinicalCategory}/>{labelFa} · {toPersianDigits(rows.length)}</h3>
+            {rows.map((med) => {
             const categoryAccent = clinicalCategoryAccent(clinicalCategory);
-            const provenance = resolveAssetProvenance(med.slug, med.photoPath);
             const bridge = getMedicationBridgeBySlug(med.slug);
             const isCritical = bridge?.safetyTier === 'CRITICAL';
             const isRx = med.prescriptionClass === 'RX_REQUIRED';
@@ -346,15 +350,6 @@ export const MedicinesScreen: React.FC = () => {
               : bridge?.safetyTier === 'CAUTION'
                 ? 'bg-[var(--mano-gold)]'
                 : categoryAccent.bar;
-            const differentiators = extractVariantDifferentiators(
-              `${med.nameFa} ${med.shortSummaryFa} ${med.aliasesSearchTermsFa.join(' ')}`,
-            ).slice(0, 3);
-            const provenanceDotClass =
-              provenance.kind === 'VERIFIED_PACKAGING'
-                ? 'bg-[var(--mano-success)]'
-                : provenance.kind === 'EDUCATIONAL_ILLUSTRATION'
-                  ? 'bg-[var(--mano-info)]'
-                  : 'bg-[var(--mano-gold)]';
             const tierBadgeClass =
               bridge?.safetyTier === 'CRITICAL'
                 ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]'
@@ -375,37 +370,19 @@ export const MedicinesScreen: React.FC = () => {
                     aria-hidden="true"
                     className={`mt-1 h-14 w-1 shrink-0 rounded-full ${leadingBarClass}`}
                   />
-                  {med.photoPath ? (
-                    <span className="mano-packshot-stage h-20 w-20 shrink-0 p-1.5">
-                      <img
-                        src={resolveStudioPackshotPath(med.photoPath)}
-                        alt={`تصویر نمونه داروی ${med.nameFa}`}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-contain"
-                      />
-                    </span>
-                  ) : (
-                    <span
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--mano-surface-soft)] ring-1 ring-[var(--mano-hairline)] ${
-                        isCritical ? 'text-[var(--mano-danger)]' : categoryAccent.icon
-                      }`}
-                    >
-                      <Pill className="h-5 w-5 shrink-0" />
-                    </span>
-                  )}
+                  <MedicineGuideArt key={dosageFormFilter} slug={med.slug} filter={dosageFormFilter}/>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--mano-muted)]">
                       <ClinicalCategoryIcon
                         categoryId={clinicalCategory}
                         className={`h-4 w-4 shrink-0 ${isCritical ? 'text-[var(--mano-danger)]' : categoryAccent.icon}`}
                       />
-                      <span>{med.categoryFa} · {med.genericNameEn}</span>
+                      <bdi>{med.genericNameEn}</bdi>
                     </div>
                     <h3 className="font-display-fa mt-1 text-base font-extrabold text-[var(--mano-ink)]">
                       {med.nameFa}
                     </h3>
-                    <p className="mt-1 line-clamp-2 text-xs leading-5 text-[var(--mano-muted)]">
+                    <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">
                       {med.parentPracticalTipFa ?? med.shortSummaryFa}
                     </p>
                     <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
@@ -427,24 +404,8 @@ export const MedicinesScreen: React.FC = () => {
                           {bridge.safetyTierLabelFa}
                         </span>
                       ) : null}
-                      <span
-                        data-testid={`med-provenance-${med.slug}`}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-[var(--mano-hairline)] bg-[var(--mano-surface-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--mano-muted)]"
-                      >
-                        <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${provenanceDotClass}`} />
-                        <span>{provenance.labelFa}</span>
-                      </span>
-                      {differentiators.map((diff) => (
-                        <span
-                          key={diff.code}
-                          className={`rounded-md px-2 py-0.5 text-xs font-semibold ${
-                            diff.caution
-                              ? 'border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
-                              : 'border border-[var(--mano-hairline)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
-                          }`}
-                        >
-                          {diff.labelFa}
-                        </span>
+                      {medicineGuides[med.slug]?.forms.map(form => (
+                        <span key={form} className="rounded-md border border-[var(--mano-hairline)] px-2 py-0.5 text-xs">{guideForms[form]}</span>
                       ))}
                     </div>
                   </div>
@@ -452,8 +413,9 @@ export const MedicinesScreen: React.FC = () => {
                 <ChevronLeft className="mt-1 h-4 w-4 shrink-0 text-[var(--mano-muted)]" />
               </button>
             );
-          })}
-        </div>
+            })}
+          </section>;
+        })}
         {filteredMeds.length === 0 ? (
           <div className="space-y-2 border-t border-[var(--mano-hairline)] py-6 text-center">
             <p className="text-xs font-bold text-[var(--mano-ink)]">
