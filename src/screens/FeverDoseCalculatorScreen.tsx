@@ -1,3 +1,4 @@
+const CoughSyrupGuide = React.lazy(() => import('../components/CoughSyrupGuide.tsx'));
 import React, { useEffect, useMemo, useState } from 'react';
 import { CheckSquare, ClipboardCopy, Clock, Minus, Plus, ShieldCheck, Syringe } from 'lucide-react';
 import {
@@ -57,6 +58,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
     const inferred = initialWeightKgFromProfile(childProfile);
     return inferred === null ? '' : String(inferred);
   });
+  const [coughMode, setCoughMode] = useState(false);
   const [confirmedInputKey, setConfirmedInputKey] = useState<string | null>(null);
   const ageMonths = profileAge.status === 'known' ? profileAge.ageMonths : parseClinicalDecimal(ageInput);
   const weightKg = parseClinicalDecimal(weightInput);
@@ -129,6 +131,14 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         }
       />
 
+      {coughMode ? <>
+      <button type="button" className="mano-btn-outline min-h-11" onClick={() => {
+        setConfirmedInputKey(null);
+        setCoughMode(false);
+      }}>بازگشت به محاسبه‌گر قطره و شربت</button>
+      <React.Suspense fallback={<p role="status">در حال دریافت فهرست شربت‌ها…</p>}>
+        <CoughSyrupGuide />
+      </React.Suspense></> : <>
       <section
         data-testid={canRevealDose ? "dose-calculated-result" : "dose-syringe-preview"}
         className={canRevealDose && !copyBlocked ? "mano-sheet-section space-y-3 bg-[var(--mano-success-soft)]/55" : "mano-sheet-section space-y-3"}
@@ -178,6 +188,13 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         </p>}
       </section>
 
+      {formulation.id === 'acetaminophen_drops_100' && <p className="text-sm leading-7">
+        واحد سرنگ میلی‌لیتر است. هر خط کوچک برابر ۰٫۱ میلی‌لیتر است. اگر دستور به تعداد قطره است، برای تبدیل از داروساز بپرسید.
+      </p>}
+      <button type="button" className="mano-btn-outline min-h-11" onClick={() => {
+        setConfirmedInputKey(null);
+        setCoughMode(true);
+      }}>شربت‌های سرفه · نمایش حجم تجویزشده</button>
       {/* Step 1: Select Formulation */}
       <section className="mano-sheet-section space-y-3">
         <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
@@ -424,6 +441,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         </section>
       )}
 
+      </>}
       <SourceBadge embedded sourceIds={['aap_med_safety', 'aap_fever', 'applied12_medication']} />
     </div>
   );

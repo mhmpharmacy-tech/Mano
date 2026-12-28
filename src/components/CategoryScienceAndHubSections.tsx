@@ -190,15 +190,15 @@ export const CategoryScienceBanner: React.FC<{
             <p className="text-xs leading-6 text-[var(--mano-ink)]">{spec.mechanismFa}</p>
           </div>
 
-          <div className="rounded-[18px] border border-[var(--mano-success-border)]/75 bg-[var(--mano-surface)]/70 p-3.5 backdrop-blur-md space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--mano-success)]">
+          <details className="rounded-[18px] border border-[var(--mano-success-border)]/75 bg-[var(--mano-surface)]/70 p-3.5 backdrop-blur-md space-y-1.5">
+            <summary className="min-h-11 cursor-pointer flex items-center gap-2 text-xs font-extrabold text-[var(--mano-success)]">
               <span className="flex h-6 w-6 items-center justify-center rounded-[9px] bg-[var(--mano-success-soft)]">
                 <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </span>
               <span>بازه سنی و نیاز علمی پایه</span>
-            </div>
+             ▾</summary>
             <p className="text-xs leading-6 text-[var(--mano-ink)]">{spec.ageAndDailyNeedFa}</p>
-          </div>
+          </details>
 
           <div className="rounded-[18px] border border-[var(--mano-danger-border)]/80 bg-[var(--mano-surface)]/70 p-3.5 backdrop-blur-md space-y-1.5">
             <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--mano-danger)]">
