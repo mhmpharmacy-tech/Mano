@@ -5,17 +5,21 @@ export function OralSyringeGuide({device,dose,instructions}:{device?:OralSyringe
   const displayed=issuedLiquidDoseDisplay(dose,instructions);
   const layout=displayed?oralSyringeScaleLayout(device,dose?.ml):null;
   if(!layout||!displayed)return null;
+  return <SyringeScale layout={layout} volume={displayed.ml} />;
+}
+
+export function SyringeScale({layout,volume}:{layout:NonNullable<ReturnType<typeof oralSyringeScaleLayout>>;volume:string}){
   const {scale,ticks,targetX}=layout;
   const number=(ul:number)=>(ul/1000).toLocaleString('fa-IR',{maximumFractionDigits:3,useGrouping:false});
   return <figure className="rounded-xl border bg-white p-3 text-slate-900" data-testid="oral-syringe-guide">
     <figcaption className="font-bold">راهنمای شماتیک سرنگ خوراکی</figcaption>
-    <p className="font-bold">حجم ثبت‌شده هر نوبت: <bdi>{displayed.ml} mL</bdi></p>
+    <p className="font-bold">حجم ثبت‌شده هر نوبت: <bdi>{volume} mL</bdi></p>
     <p className="text-sm">ظرفیت: {number(scale.capacityUl)} mL · هر فاصله: {number(scale.stepUl)} mL</p>
     <div dir="ltr" className="flex justify-between gap-2 text-xs font-medium">
       <span dir="rtl">سمت خروج مایع (صفر)</span>
       <span dir="rtl">سمت پیستون (ظرفیت)</span>
     </div>
-    <svg viewBox="0 0 320 118" className="h-auto w-full" role="img" aria-label={'خط حجم ثبت‌شده '+displayed.ml+' میلی‌لیتر؛ صفر در سمت خروج مایع و درجات افزایشی به سمت پیستون'} direction="ltr">
+    <svg viewBox="0 0 320 118" className="h-auto w-full" role="img" aria-label={'خط حجم ثبت‌شده '+volume+' میلی‌لیتر؛ صفر در سمت خروج مایع و درجات افزایشی به سمت پیستون'} direction="ltr">
       <path d="M36 40H24V48H8V62H24V70H36" fill="none" stroke="#334155" strokeWidth="2"/>
       <rect x="36" y="31" width="248" height="48" rx="4" fill="#f1f5f9" stroke="#334155" strokeWidth="2"/>
       <path d="M284 25V85M284 55H306M306 43V67" fill="none" stroke="#334155" strokeWidth="3"/>

@@ -1,4 +1,5 @@
-import { PublicProductPhotos } from '../components/PublicProductPhotos.tsx';
+import { CompactToolGroup } from '../components/CompactToolGroup.tsx';
+import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
 import React, { useMemo, useState } from 'react';
 import {
   ArrowLeftRight,
@@ -177,10 +178,28 @@ export const MedicinesScreen: React.FC = () => {
         variant="sheet"
         accentTone="emerald"
         eyebrowFa="ایمنی مصرف · دارونامه و سوسپانسیون‌ها"
-        titleFa="دارونامه اطفال، سوسپانسیون‌ها، بررسی تداخل و چک‌لیست ایمنی"
-        descriptionFa="۱۰ راهنمای تخصصی داروی کودک همراه با مرجع سوسپانسیون‌های رایج، بررسی‌گر تداخل و ۸ گام ایمنی پیش از خوراندن دارو"
+        titleFa="دارونامه کودک"
+        descriptionFa="نام دارو را پیدا کنید، یا جداگانه تداخل و دستور نگهداری را بررسی کنید."
         onBackHome={() => navigate({ name: 'home' })}
       />
+
+      {/* Calm Anti-Self-Medication Editorial Note */}
+      <div
+        data-testid="parent-medication-guard-banner"
+        className="mano-sheet-section mano-sheet-band-sage text-xs leading-6 text-[var(--mano-ink)]"
+      >
+        <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
+          <ShieldCheck className="h-4 w-4 shrink-0" />
+          <span>این بخش برای آماده‌سازی ایمن است، نه تجویز خودسرانه</span>
+        </div>
+        <p className="mt-1 text-[var(--mano-muted)]">
+          توضیحات این فهرست به زبان ساده برای خواندن درست برچسب، تکان دادن سوسپانسیون، فاصله ساعت و پرهیز از اشتباهات خانگی نوشته شده است. داروهای دارای برچسب{' '}
+          <strong className="text-[var(--mano-ink)]">«نیازمند نسخه پزشک»</strong>{' '}
+          هرگز نباید بدون معاینه تجویز شوند؛ جزییات تخصصی فارماکولوژی در بخش{' '}
+          <strong className="text-[var(--mano-ink)]">میز داروساز (مرور بالینی)</strong>{' '}
+          نگهداری می‌شود.
+        </p>
+      </div>
 
       <nav className="mano-sheet-section flex flex-wrap gap-2.5" aria-label="راهنمای ایمنی دارو برای خانواده">
         <a className="mano-btn-outline min-h-[44px]" href="#/faq?guide=medicines" data-testid="medicine-family-safety-guide">پرسش‌های مصرف هم‌زمان داروها</a>
@@ -237,26 +256,6 @@ export const MedicinesScreen: React.FC = () => {
         </div>
       </DisclosureSection>
 
-      <PublicProductPhotos category="medicine" />
-
-      {/* Calm Anti-Self-Medication Editorial Note */}
-      <div
-        data-testid="parent-medication-guard-banner"
-        className="mano-sheet-section mano-sheet-band-sage text-xs leading-6 text-[var(--mano-ink)]"
-      >
-        <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
-          <ShieldCheck className="h-4 w-4 shrink-0" />
-          <span>این بخش برای آماده‌سازی ایمن است، نه تجویز خودسرانه</span>
-        </div>
-        <p className="mt-1 text-[var(--mano-muted)]">
-          توضیحات این فهرست به زبان ساده برای خواندن درست برچسب، تکان دادن سوسپانسیون، فاصله ساعت و پرهیز از اشتباهات خانگی نوشته شده است. داروهای دارای برچسب{' '}
-          <strong className="text-[var(--mano-ink)]">«نیازمند نسخه پزشک»</strong>{' '}
-          هرگز نباید بدون معاینه تجویز شوند؛ جزییات تخصصی فارماکولوژی در بخش{' '}
-          <strong className="text-[var(--mano-ink)]">میز داروساز (مرور بالینی)</strong>{' '}
-          نگهداری می‌شود.
-        </p>
-      </div>
-
       {/* Searchable 10 Medications List */}
       <section className="mano-sheet-section space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -267,6 +266,7 @@ export const MedicinesScreen: React.FC = () => {
             <Search className="pointer-events-none absolute right-3 top-4 h-4 w-4 text-[var(--mano-muted)]" />
             <input
               type="search"
+              aria-label="جست‌وجوی نام دارو"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="جست‌وجو: استامینوفن، سیتیریزین، قطره آهن..."
@@ -476,136 +476,17 @@ export const MedicinesScreen: React.FC = () => {
         ) : null}
       </section>
 
+      <ScopedPackageGallery title="تصاویر بسته‌بندی داروها" categories={['medicine']} />
+
       {/* Active G6PD / Favism Shield — permanent safety shield band */}
       <G6pdActiveShieldCard embedded />
 
-      <DisclosureSection
-        titleFa="مرجع سوسپانسیون‌های رایج اطفال و عمر یخچالی"
-        subtitleFa="ردیاب تاریخ دورریزی شیشه آماده‌شده و مقایسه غلظت‌های رایج"
-        icon={<FlaskConical className="h-4 w-4" />}
-        tone="default"
-      >
-        <PediatricSuspensionReferenceCard embedded />
-      </DisclosureSection>
-
-      <DisclosureSection
-        titleFa="کمد داروی خانگی کودک و ممیز هم‌پوشانی"
-        subtitleFa="ثبت تاریخ انقضای شمسی، مهلت پس از بازشدن در و بررسی هم‌پوشانی"
-        tone="default"
-      >
-        <HomeMedicineCabinetCard embedded />
-      </DisclosureSection>
-
-      <DisclosureSection
-        titleFa="مرجع تصویری بسته‌بندی فرآورده‌های داروخانه‌ای کودک"
-        subtitleFa="صرفاً جهت آشنایی با ظاهر بسته‌بندی اصلی؛ به معنای توصیه مصرف یا تعیین دوز نیست"
-        badgeFa="۷ بسته‌بندی تأییدشده"
-        tone="default"
-      >
-        <section
-          data-testid="verified-otc-packaging-gallery"
-          className="space-y-3"
-        >
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {[
-              {
-                id: 'zingavish-syrup',
-                nameFa: 'شربت زینگاویش آرتیمان (۱۲۰ mL)',
-                noteFa: 'فرآورده گیاهی گوارشی/ضدتهوع • مشورت با داروساز',
-                rx: false,
-                photoPath: '/assets/images/products/zingavish-syrup-120.webp',
-              },
-              {
-                id: 'goldaru-tussian-kids',
-                nameFa: 'شربت توسیان اطفال گل‌دارو (۶۰ mL)',
-                noteFa: 'شربت گیاهی سرفه اطفال • کنترل سن مجاز روی جعبه',
-                rx: false,
-                photoPath: '/assets/images/products/goldaru-tussian-kids-60.webp',
-              },
-              {
-                id: 'pediabest-colic-drops',
-                nameFa: 'قطره کولیک پدیابست زیر ۲ سال (۳۰ mL)',
-                noteFa: 'کمک به آرامش نفخ و کولیک شیرخوار • با نظر پزشک',
-                rx: false,
-                photoPath: '/assets/images/products/pediabest-colic-drops-30.webp',
-              },
-              {
-                id: 'vitaviva-melatonight',
-                nameFa: 'قطره ملاتونایت ویتاویوا (۳۰ mL)',
-                noteFa: 'مکمل تنظیم خواب • مصرف در کودکان فقط با نظر پزشک',
-                rx: false,
-                photoPath: '/assets/images/products/vitaviva-melatonight-drops-30.webp',
-              },
-              {
-                id: 'restanex-mometasone-spray',
-                nameFa: 'اسپری بینی رستانکس مومتازون ۰٫۰۵٪',
-                noteFa: 'کورتون موضعی بینی سینادارو • صرفاً با نسخه پزشک',
-                rx: true,
-                photoPath: '/assets/images/products/restanex-mometasone-spray-20.webp',
-              },
-              {
-                id: 'hydrocortisone-1-ointment',
-                nameFa: 'پماد هیدروکورتیزون ۱٪ ایران‌دارو (۱۵g)',
-                noteFa: 'کورتون موضعی ضعیف • دوره کوتاه صرفاً با نظر پزشک',
-                rx: true,
-                photoPath: '/assets/images/products/hydrocortisone-1-ointment-15g.webp',
-              },
-              {
-                id: 'cetadin-dc-solution',
-                nameFa: 'محلول خوراکی ستادین-دی‌سی (۲۰۰ mL)',
-                noteFa: 'محلول دارویی • صرفاً مطابق نسخه و دستور پزشک',
-                rx: true,
-                photoPath: '/assets/images/products/cetadin-dc-solution-200.webp',
-              },
-            ].map((item) => {
-              const displayPath = resolveStudioPackshotPath(item.photoPath) ?? item.photoPath;
-              return (
-              <a
-                key={item.id}
-                href={displayPath}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid={`otc-packshot-${item.id}`}
-                className="flex flex-col justify-between gap-2 rounded-2xl border border-[var(--mano-hairline)] bg-[var(--mano-surface)] p-3 text-right transition-colors hover:border-[var(--mano-primary)]"
-              >
-                <div className="mano-packshot-stage w-full p-2">
-                  <img
-                    src={displayPath}
-                    alt={item.nameFa}
-                    loading="lazy"
-                    decoding="async"
-                    width={400}
-                    height={400}
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <span
-                    className={`inline-block rounded-md border px-2 py-0.5 text-[11px] font-bold ${
-                      item.rx
-                        ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]'
-                        : 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
-                    }`}
-                  >
-                    {item.rx ? 'نیازمند نسخه پزشک' : 'مرجع داروخانه‌ای / مشورت داروساز'}
-                  </span>
-                  <div className="text-xs font-extrabold leading-4 text-[var(--mano-ink)]">{item.nameFa}</div>
-                  <p className="text-[11px] leading-4 text-[var(--mano-muted)]">{item.noteFa}</p>
-                </div>
-              </a>
-              );
-            })}
-          </div>
-        </section>
-      </DisclosureSection>
-
-      <DisclosureSection
-        titleFa="چک‌لیست ۸ مرحله‌ای ایمنی مصرف دارو"
-        subtitleFa={`${checklistProgress.statusHeadlineFa} — ${checklistProgress.statusSublineFa}`}
-        badgeFa={`${toPersianDigits(checklistProgress.checkedCount)} از ${toPersianDigits(checklistProgress.totalCount)}`}
-        icon={<ShieldCheck className="h-4 w-4" />}
-        tone="warm"
-      >
+      <CompactToolGroup title="ابزارهای ایمنی دارو" tools={[
+        { id: 'suspensions', label: 'نگهداری و دورریزی سوسپانسیون', content: <PediatricSuspensionReferenceCard embedded /> },
+        { id: 'cabinet', label: 'کمد دارو و بررسی هم‌پوشانی', content: <HomeMedicineCabinetCard embedded /> },
+        { id: 'checklist', label: 'چک‌لیست مصرف ایمن', content: <>
+          <p className="mt-2 text-sm font-bold">{checklistProgress.statusHeadlineFa}</p>
+          <p className="mb-3 text-xs leading-6">{checklistProgress.statusSublineFa} · {toPersianDigits(checklistProgress.checkedCount)} از {toPersianDigits(checklistProgress.totalCount)}</p>
         <div className="space-y-4">
           <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--mano-border)]">
             <div
@@ -649,7 +530,8 @@ export const MedicinesScreen: React.FC = () => {
             ))}
           </div>
         </div>
-      </DisclosureSection>
+        </> },
+      ]} />
     </div>
   );
 };

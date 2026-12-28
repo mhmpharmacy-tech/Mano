@@ -4,6 +4,7 @@ on:
     branches: [main]
   pull_request:
     paths:
+      - 'docs/review/**'
       - 'independent-backend/**'
       - 'src/online/**'
       - 'app/src/main/java/com/example/data/IndependentStageClient.kt'

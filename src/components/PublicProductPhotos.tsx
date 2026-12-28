@@ -1,3 +1,5 @@
+import { orbitPackageKeys } from './OrbitShelf.tsx';
+import { OrbitIndex } from './OrbitIndex.tsx';
 import { isOwnerCatalogVisible } from '../domain/unifiedProductReview.ts';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
 import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
@@ -8,7 +10,7 @@ import { routeToHash } from '../navigation/routes.ts';
 import { AtlasBrowseSession } from './atlasBrowseSession.ts';
 import { AtlasCategoryBrowser } from './AtlasCategoryBrowser.tsx';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, atlasSearchableName, atlasVisibleProductName, findActiveAtlasProduct, isExactNanLfSearch, isRetiredAtlasPackageSearch, publicAtlasProducts, searchPublicAtlasProducts } from '../domain/publicAtlasProduct.ts';
-import { ATLAS_CATEGORIES, countAtlasCategories } from '../domain/atlasBrowseTaxonomy.ts';
+import { ATLAS_CATEGORIES, countAtlasCategories, type AtlasCategory } from '../domain/atlasBrowseTaxonomy.ts';
 import photos from '../data/catalog-review/published-product-photos.json';
 import ownerVisual from '../data/catalog-review/owner-visual-reference-three.json';
 import formulaGallery from '../data/catalog-review/owner-formula-gallery.json';
@@ -73,7 +75,10 @@ for (const photo of [...photos.entries, ...displayedRepresentatives]) {
 function atlasSearchText(photo: GalleryPhoto, extras: string[] = []): string {
   return [atlasSearchableName(photo.productKey, photo.name), atlasSearchableName(photo.productKey, galleryTitle(photo)), photo.productKey.replace(/[:_0-9-]/g, ' '), ...extras].join(' ');
 }
-export function PublicProductPhotos({ category: fixedCategory, atlasMode = false, afterSearch }: { category?: string; atlasMode?: boolean; afterSearch?: ReactNode }) {
+type GalleryProps = { category: AtlasCategory; atlasMode?: false; afterSearch?: never }
+  | { atlasMode: true; category?: never; afterSearch?: ReactNode };
+
+export function PublicProductPhotos({ category: fixedCategory, atlasMode = false, afterSearch }: GalleryProps) {
   const session = useContext(AtlasBrowseSession);
   const saved = session?.snapshot;
   const remember = session?.remember;
@@ -98,7 +103,8 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const missingProducts = [...missingUnits.values()];
   const [page, setPage] = useState(saved?.page ?? 0);
   const [layout, setLayout] = useState<'compact'|'grid'>(saved?.layout ?? 'compact');
-  const compact = atlasMode && layout === 'compact';
+  const compact = layout === 'compact';
+  const pageSize = atlasMode ? 24 : 12;
   const galleryGrid = compact ? 'grid grid-cols-1 gap-2 lg:grid-cols-2' : 'grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3';
   const [catalogPage,setCatalogPage] = useState(saved?.catalogPage ?? 0);
   const [familyLimit,setFamilyLimit] = useState(saved?.familyLimit ?? 12);
@@ -117,7 +123,6 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const focusSearch = () => document.getElementById(searchId)?.focus({ preventScroll: true });
   const catalogMatches = atlasMode ? activeProducts : [];
   const deviceGuide = atlasMode && catalogMatches.length === 0 ? atlasDeviceGuideSearch(query) : undefined;
-  const hasIntakeReference = catalogMatches.some(product => product.packageIdentificationOnly);
   const catalogPageCount=Math.max(1,Math.ceil(catalogMatches.length/20));
   const activeCatalogPage=Math.min(catalogPage,catalogPageCount-1);
   const retiredQuery = isRetiredAtlasPackageSearch(query);
@@ -127,23 +132,29 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     : matchesPackageSearch(searchText, query);
   const rows = retiredQuery ? [] : photos.entries.filter(p => isOwnerCatalogVisible(p.productKey) && (!category || p.category === category) && matchesSubcategory(p.productKey) &&
     matchesRequestedProduct(p.productKey, atlasSearchText(p))).map(p => p.productKey === 'family:nan-expertpro-lf' ? {...p, name: atlasVisibleProductName(p.productKey,p.name)} : p);
+  // Only promote records already visible in the public gallery.
+  const packageExamples = atlasMode && !category && !subCategory && !query.trim() && page === 0
+    ? orbitPackageKeys
+        .flatMap(key => rows.filter(photo => photo.productKey === key && findActiveAtlasProduct(key)))
+    : [];
   const matchingReferences = retiredQuery ? [] : displayedRepresentatives.filter(p => (!category || p.category === category) && matchesSubcategory(p.productKey) &&
     matchesRequestedProduct(p.productKey, atlasSearchText(p, [p.sourceName, ...('otherBrandNames' in p && Array.isArray(p.otherBrandNames) ? p.otherBrandNames : [])])));
   const familyRows = matchingReferences.filter(p => p.displayScope !== 'general_reference');
   const generalRows = matchingReferences.filter(p => p.displayScope === 'general_reference');
-  const visibleFamilyRows = atlasMode ? familyRows.slice(0,familyLimit) : familyRows;
-  const showAlfaminoRecall = (!category || category === 'special_formula' || category === 'formula') && ((atlasMode && !query.trim()) || matchesPackageSearch('آلفامینو ۴۰۰ گرم', query) || matchesPackageSearch('Alfamino Nestlé 400g', query));
+  const visibleFamilyRows = familyRows.slice(0,familyLimit);
+  const showAlfaminoRecall = (category === 'special_formula' || category === 'formula') && ((atlasMode && !query.trim()) || matchesPackageSearch('آلفامینو ۴۰۰ گرم', query) || matchesPackageSearch('Alfamino Nestlé 400g', query));
   const showTriamcinoloneRelatedForm = (!category || category === 'medicine') && (!subCategory || subCategory === 'dermatologic') && (matchesPackageSearch('تریامسینولون استوناید پماد تریلوتاپ سبحان دارو تریمیزان ایران دارو', query) || matchesPackageSearch('triamcinolone acetonide ointment Trilotop', query));
-  const pageCount = Math.max(1, Math.ceil(rows.length / 24));
+  const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
   const currentPage = Math.min(page, pageCount - 1);
   const visualCount = rows.length + familyRows.length + generalRows.length;
   const noVisualResults = visualCount === 0 && !showAlfaminoRecall && !showTriamcinoloneRelatedForm;
-  const careDeviceGuides = atlasMode ? atlasDeviceBrowseGuides(category, query, visualCount) : [];
+  const careDeviceGuides = atlasDeviceBrowseGuides(category, query, visualCount);
   const isIdentificationSearch = atlasMode && query.trim().length > 0;
+  const showGroupedVisuals = !isIdentificationSearch && Boolean(category);
   const updateQuery = (value: string) => {
     setQuery(value); setPage(0); setCatalogPage(0); setFamilyLimit(12); setShowMissing(false);
   };
-  const catalogResultPanel = (<details key={isIdentificationSearch ? 'typed-results' : noVisualResults ? 'text-first' : 'visual-first'} open={isIdentificationSearch || noVisualResults || Boolean(category && (hasIntakeReference || atlasMode))} className="space-y-2 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3" aria-label="نتایج کاتالوگ" data-testid="atlas-catalog-results">
+  const catalogResultPanel = (<details key={isIdentificationSearch ? 'typed-results' : noVisualResults ? 'text-first' : 'visual-first'} open={isIdentificationSearch || Boolean(category && noVisualResults)} className="space-y-2 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3" aria-label="نتایج کاتالوگ" data-testid="atlas-catalog-results">
       <summary className="min-h-[44px] cursor-pointer font-bold leading-7 text-[var(--mano-primary)] focus-visible:outline-2 focus-visible:outline-offset-2">{isIdentificationSearch ? 'محصولات پیدا شده' : 'فهرست همه محصولات'} ({catalogMatches.length.toLocaleString('fa-IR')})</summary>
       <p className="text-xs leading-6">نتایج متنی و تصویری از کاتالوگ مرور محصولات؛ موجودی، برچسب و کاربرد بالینی تأیید نشده‌اند.</p>
       <ul className="space-y-2">{catalogMatches.slice(activeCatalogPage*20,(activeCatalogPage+1)*20).map(product=>{
@@ -181,8 +192,8 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
         <button type="button" disabled={activeCatalogPage+1>=catalogPageCount} onClick={()=>setCatalogPage(activeCatalogPage+1)} className="mano-btn-outline min-h-[44px] disabled:opacity-40">بعدی</button>
       </nav>}
     </details>);
-  return <section className="mano-sheet-section space-y-3" dir="rtl" aria-label="تصاویر محصولات" data-testid="published-product-photos">
-    <h2 className={atlasMode ? 'sr-only' : 'font-display-fa text-base font-bold'}>{atlasMode ? 'بسته‌تان را پیدا کنید' : 'تصاویر بسته‌بندی محصولات'}</h2>
+  return <section className="mano-sheet-section space-y-3" dir="rtl" aria-label="تصاویر محصولات" data-testid="published-product-photos" data-photo-category={category}>
+    <h2 className={atlasMode ? 'sr-only' : 'font-display-fa text-base font-bold'}>{atlasMode ? 'بسته‌تان را پیدا کنید' : 'تصاویر بسته‌بندی ' + ATLAS_CATEGORIES[category ?? '']}</h2>
     {!atlasMode && <p className="text-xs leading-6 text-[var(--mano-muted)]">تصویر برای شناخت ظاهر بسته است؛ پیش از مصرف، نام، غلظت و دستور داروساز را روی بسته خود بررسی کنید.</p>}
     <div className={atlasMode ? 'space-y-2 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3 sm:p-4' : 'space-y-2'}>
       <div className="flex min-h-[44px] flex-wrap items-center justify-between gap-x-2">
@@ -191,7 +202,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       </div>
       <input id={searchId} type="search" dir="auto" value={query} onChange={e => updateQuery(e.target.value)}
         aria-describedby={atlasMode ? searchId+'-hint' : undefined}
-        placeholder={atlasMode?'مثلاً پالمیکورت ۰٫۲۵':'نام فارسی، انگلیسی، برند یا غلظت'}
+        placeholder={atlasMode?'جست‌وجوی دارو یا مکمل، مثلاً قطره آهن یا شربت استامینوفن':'نام فارسی، انگلیسی، برند یا غلظت'}
         className="min-h-[48px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
       {atlasMode && <p id={searchId+'-hint'} className="text-xs leading-6 text-[var(--mano-ink)]">نام یا غلظت روی بسته را بنویسید؛ عدد و واحد را با هم وارد کنید.</p>}
     </div>
@@ -209,6 +220,17 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     {afterSearch}
     {atlasMode && !fixedCategory && <>
       <AtlasCategoryBrowser selected={filter} counts={atlasCategoryCounts} previews={categoryPreviews} onSelect={selectCategory} />
+      {packageExamples.length > 0 && <section className="orbit-pack-examples" aria-label="نمونه‌های بسته‌بندی">
+        <h2 className="font-bold">شناخت بسته‌بندی محصولات کودک</h2>
+        <div>{packageExamples.map(photo => (
+          <a key={photo.productKey} href={'#/product-atlas/'+encodeURIComponent(photo.productKey)}>
+            <AtlasResultThumbnail path={photo.path}/>
+            <strong>{galleryTitle(photo)}</strong>
+            <small>مشاهده مشخصات و تصویر بسته</small>
+          </a>
+        ))}</div>
+      </section>}
+      <OrbitIndex search={term=>{selectCategory(''); updateQuery(term); document.getElementById(searchId)?.focus();}} />
       {<div className="flex flex-wrap items-center gap-2">
         <button type="button" disabled={!category && !subCategory} className="mano-btn-outline min-h-[44px] disabled:opacity-40" onClick={() => { selectCategory(''); focusSearch(); }}>پاک‌کردن فیلتر</button>
         {category && <p className="text-sm font-bold text-[var(--mano-ink)]">دسته انتخاب‌شده · {ATLAS_CATEGORIES[category]}</p>}
@@ -228,20 +250,21 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       {showMissing && <ul className="space-y-2 text-sm">{missingProducts.map(p => <li key={p.key} className="rounded-lg border border-[var(--mano-border)] p-2"><p>{p.name}</p><AtlasDetailLink productKey={p.key}/></li>)}</ul>}</>}
     </div>}
     {atlasMode && !isIdentificationSearch && <div id="atlas-browse-results" tabIndex={-1} className="scroll-mt-4 focus:outline-none">{catalogResultPanel}</div>}
-    {!isIdentificationSearch && <>
+    {atlasMode && !category && !isIdentificationSearch && <p data-testid="atlas-choose-category" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm leading-6">برای دیدن عکس بسته‌ها یک دسته را انتخاب کنید، یا نام محصول روی بسته را جست‌وجو کنید.</p>}
+    {showGroupedVisuals && <>
     {atlasMode && <div role="group" aria-label="چیدمان نمایش محصولات" className="flex flex-wrap items-center gap-2" data-testid="atlas-layout-controls">
       <button type="button" aria-pressed={layout==='compact'} onClick={()=>setLayout('compact')} className={'mano-btn-outline min-h-[44px] '+(compact?'ring-2 ring-[var(--mano-primary)]':'')}>فهرست فشرده</button>
       <button type="button" aria-pressed={layout==='grid'} onClick={()=>setLayout('grid')} className={'mano-btn-outline min-h-[44px] '+(!compact?'ring-2 ring-[var(--mano-primary)]':'')}>شبکه تصویری</button>
     </div>}
     <p role="status" className="text-xs">{visualCount.toLocaleString('fa-IR')} رکورد تصویری</p>
     {noVisualResults && !retiredQuery && (careDeviceGuides.length ? <section aria-label="راهنمای تجهیزات مراقبتی" className="space-y-2 rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6" data-testid="atlas-care-device-guides">
-      <p>برای این دسته عکس بسته‌بندی نمایش داده نمی‌شود. فهرست متنی بالاست. این راهنماها برای آموزش‌اند، نه شناسایی یا تأیید یک مدل.</p>
+      <p>برای این دسته عکس بسته‌بندی نمایش داده نمی‌شود. {atlasMode && 'فهرست متنی بالاست. '}این راهنماها برای آموزش‌اند، نه شناسایی یا تأیید یک مدل.</p>
       <div className="flex flex-wrap gap-2">{careDeviceGuides.map(guide => <a key={guide.id} href={routeToHash({ name: 'devices', initialGuideId: guide.id })} className="mano-btn-outline inline-flex min-h-[44px] max-w-full items-center whitespace-normal px-3">{guide.labelFa}</a>)}</div>
     </section> : <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">{query.trim() ? 'تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.' : 'برای این دسته تصویری نمایش داده نمی‌شود؛ نبود تصویر به معنی نبود محصول نیست.'}</p>)}
     <div className={galleryGrid} data-testid="atlas-public-results" data-layout={compact?"compact":"grid"}>
-      {rows.slice(currentPage * 24, (currentPage + 1) * 24).map(p => <PublicPackagePhoto key={p.productKey} photo={p} atlasMode={atlasMode} compact={compact} />)}
+      {rows.slice(currentPage * pageSize, (currentPage + 1) * pageSize).map(p => <PublicPackagePhoto key={p.productKey} photo={p} atlasMode={atlasMode} compact={compact} />)}
     </div>
-    {rows.length > 24 && <nav aria-label="صفحه‌های تصاویر محصولات" className="flex flex-wrap items-center gap-3 text-sm">
+    {rows.length > pageSize && <nav aria-label="صفحه‌های تصاویر محصولات" className="flex flex-wrap items-center gap-3 text-sm">
       <button type="button" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)} className="mano-btn-outline min-h-[44px] disabled:opacity-40">قبلی</button>
       <span>صفحه {(currentPage + 1).toLocaleString('fa-IR')} از {pageCount.toLocaleString('fa-IR')}</span>
       <button type="button" disabled={currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)} className="mano-btn-outline min-h-[44px] disabled:opacity-40">بعدی</button>
@@ -253,7 +276,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
         {visibleFamilyRows.map(photo => <FamilyRepresentativePhoto key={photo.productKey} photo={photo} atlasMode={atlasMode} compact={compact}/>)}
       </div>
       {atlasMode && <p className="text-xs leading-6" role="status" data-testid="atlas-family-reference-count">{visibleFamilyRows.length.toLocaleString('fa-IR')} از {familyRows.length.toLocaleString('fa-IR')} تصویر نماینده</p>}
-      {atlasMode && visibleFamilyRows.length < familyRows.length && <button type="button" data-testid="atlas-more-family-references" className="mano-btn-outline min-h-[44px]" onClick={()=>setFamilyLimit(n=>n+12)}>نمایش تصاویر نماینده بیشتر</button>}
+      {visibleFamilyRows.length < familyRows.length && <button type="button" data-testid="atlas-more-family-references" className="mano-btn-outline min-h-[44px]" onClick={()=>setFamilyLimit(n=>n+12)}>نمایش تصاویر نماینده بیشتر</button>}
     </section>}
     {generalRows.length > 0 && <section className="space-y-2 border-t border-[var(--mano-border)] pt-3" aria-label="مراجع تصویری عمومی" data-testid="general-reference-gallery">
       <h3 className="font-bold text-sm">مراجع تصویری عمومی خانواده</h3>
@@ -281,10 +304,11 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
 
 function PublicPackagePhoto({ photo, atlasMode, compact=false }: { photo: (typeof photos.entries)[number]; atlasMode?:boolean; compact?:boolean }) {
   const [failed, setFailed] = useState(false);
-  return <figure className={"m-0 min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-[var(--mano-ink)] "+(compact?"grid grid-cols-[96px_minmax(0,1fr)] items-start gap-3":"")} data-product-key={photo.productKey}>
+  const displayPath = normalizedPackshotPath(photo.path, photo.sha256);
+  return <figure className={"m-0 min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-[var(--mano-ink)] "+(compact?"grid grid-cols-[96px_minmax(0,1fr)] items-start gap-3":"")} data-product-key={photo.productKey} data-photo-category={photo.category}>
     {failed ? <p role="status" className="flex aspect-square w-full items-center justify-center rounded-lg border border-[var(--mano-border)] p-2 text-center text-xs leading-5">تصویر در دسترس نیست</p> :
-      <a href={photo.path} target="_blank" rel="noopener noreferrer" aria-label={'بزرگ‌نمایی ' + galleryTitle(photo) + ' (پنجره جدید)'} className="block aspect-square w-full overflow-hidden rounded-lg bg-white p-2 focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]">
-        <img src={normalizedPackshotPath(photo.path,photo.sha256)} alt={galleryTitle(photo)} width={1600} height={1600} loading="lazy" decoding="async" onError={event=>{if(!recoverPackshotImage(event.currentTarget,photo.path,photo.sha256))setFailed(true);}} className="block h-full w-full object-contain object-center" />
+      <a href={displayPath} target="_blank" rel="noopener noreferrer" aria-label={'بزرگ‌نمایی ' + galleryTitle(photo) + ' (پنجره جدید)'} className="block aspect-square w-full overflow-hidden rounded-lg bg-white p-2 focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]">
+        <img src={displayPath} alt={galleryTitle(photo)} width={1600} height={1600} loading="lazy" decoding="async" onError={event=>{if(!recoverPackshotImage(event.currentTarget,photo.path,photo.sha256))setFailed(true);}} className="block h-full w-full object-contain object-center" />
       </a>}
     <figcaption className={(compact?"min-w-0":"mt-2")+" space-y-1 text-sm leading-6"}>
       <p className="break-words font-medium">{galleryTitle(photo)}</p><p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[photo.category] ?? photo.category}</p><PackageIdentity photo={photo}/>
@@ -297,7 +321,7 @@ function PublicPackagePhoto({ photo, atlasMode, compact=false }: { photo: (typeo
 
 function FamilyRepresentativePhoto({photo,atlasMode,compact=false}: {photo: FamilyRepresentative; atlasMode?:boolean; compact?:boolean}) {
   const [failed,setFailed] = useState(false);
-  return <figure className={"m-0 min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-[var(--mano-ink)] "+(compact?"grid grid-cols-[96px_minmax(0,1fr)] items-start gap-3":"")} data-representative-key={photo.productKey}>
+  return <figure className={"m-0 min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-[var(--mano-ink)] "+(compact?"grid grid-cols-[96px_minmax(0,1fr)] items-start gap-3":"")} data-representative-key={photo.productKey} data-photo-category={photo.category}>
     <figcaption className={"min-w-0 space-y-1 text-sm leading-6 "+(compact?"col-start-2 row-start-1":"")}>
       <p className="font-bold break-words">{galleryTitle(photo)}</p><p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[photo.category] ?? photo.category}</p><PackageIdentity photo={photo}/>
       <p className="text-xs">{photo.displayScope === "general_reference" ? "این تصویر توصیهٔ مصرف برای کودک نیست." : "تصویر نماینده خانواده؛ عکس دقیق فرآورده نیست."}</p>

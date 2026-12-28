@@ -27,6 +27,7 @@ interface SupplementsHygieneRecommendedCardProps {
   onAskPharmacist: (categoryId: string) => void;
   onOpenAllGuides?: () => void;
   embedded?: boolean;
+  groupScope?: 'supplements' | 'hygiene';
 }
 
 function ProductIcon({ kind }: { kind: RecommendedChildCareProduct['iconKind'] }) {
@@ -50,12 +51,13 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
   onAskPharmacist,
   onOpenAllGuides,
   embedded = false,
+  groupScope,
 }) => {
   const [activeGroup, setActiveGroup] = useState<'supplements' | 'hygiene'>('supplements');
   const [selectedProduct, setSelectedProduct] = useState<RecommendedChildCareProduct | null>(null);
   const productTitleRef = useRef<HTMLHeadingElement>(null);
 
-  const visibleProducts = RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS.filter((p) => p.group === activeGroup);
+  const visibleProducts = RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS.filter((p) => p.group === (groupScope ?? activeGroup));
 
   return (
     <section
@@ -70,7 +72,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
           <div>
             <div className="flex items-center gap-1.5">
               <h3 className="text-sm font-extrabold text-[var(--mano-ink)]">
-                مکمل‌ها و محصولات بهداشتی داروخانه‌ای ایران
+                {groupScope === 'supplements' ? 'مکمل‌های داروخانه‌ای کودک' : groupScope === 'hygiene' ? 'محصولات بهداشتی کودک' : 'مکمل‌ها و محصولات بهداشتی داروخانه‌ای ایران'}
               </h3>
             </div>
             <p className="text-xs text-[var(--mano-muted)]">
@@ -90,7 +92,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
         ) : null}
       </div>
 
-      <div className="grid grid-cols-2 gap-2 px-4 pt-3">
+      {!groupScope && <div className="grid grid-cols-2 gap-2 px-4 pt-3">
         <button
           type="button"
           onClick={() => setActiveGroup('supplements')}
@@ -115,7 +117,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
           <Bath className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>بهداشت کودک (۵ دسته)</span>
         </button>
-      </div>
+      </div>}
 
       <div className="divide-y divide-[var(--mano-border)]/70 px-4 pt-2">
         {visibleProducts.map((product) => (

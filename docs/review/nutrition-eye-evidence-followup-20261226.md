@@ -25,3 +25,12 @@ Review-only evidence supplement to #1144. Owner-resolved Frokids, Osteojuyce and
 ## Release gates
 
 Retain existing catalog keys and avoid duplicate products. Separate identity, general evidence, local leaflet, photo rights and clinical review. Unknown storage, age, dose and after-opening duration remain unknown. Obtain manufacturer leaflet or verified carton for each exact formulation. No empirical dosing or treatment schedules inferred here. Eye pain, visual loss or marked photophobia require prompt professional assessment. No patient activation or clinical sign-off is recorded.
+
+## Additional local references — 2026-12-26
+
+- Flucort: [Darunet product page](https://darunet.com/drugs/%D9%82%D8%B7%D8%B1%D9%87-%D8%A7%D8%B3%D8%AA%D8%B1%DB%8C%D9%84-%DA%86%D8%B4%D9%85%DB%8C-%D9%81%D9%84%D9%88%DA%A9%D9%88%D8%B1%D8%AA-%D8%B3%DB%8C%D9%86%D8%A7-%D8%AF%D8%A7%D8%B1%D9%88-5-%D9%85%DB%8C%D9%84/) lists Sina Darou 5 mL and describes steroid eye precautions. This is a retailer transcription, not a manufacturer-issued leaflet. No local post-opening duration or pediatric regimen verified.
+- Tirluz: [Pillix](https://pillix.ir/medicine/med-53od) names Tirluz, artificial tears 0.3%, 10 mL, Sina Darou; [DavaCenter](https://www.davacenter.com/product/sina-sterile-drop-10ml/) lists storage below 30 C and one month after opening. Treat these as unverified secondary instructions until the exact carton and leaflet are checked. The registry does not identify the polymer. Do not map Tirlou by name alone.
+- Kharazmi iron: [Pillix](https://pillix.ir/medicine/med-ulzr) identifies 25 mg/mL iron oral drops, 15 mL. The same page inconsistently classifies the salt in ATC; verify salt and elemental content from the manufacturer before any conversion.
+- Shahrdarou iron: the existing listing is not a verified current leaflet. Keep salt mass and elemental iron distinct; no inferred drops per mL.
+
+No runtime changes or clinical approvals. Owner-resolved products remain excluded.

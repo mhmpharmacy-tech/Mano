@@ -156,6 +156,10 @@ try{
   await atlas.waitFor();
   const atlasLayout=atlas.getByTestId('atlas-layout-controls');
   const results=atlas.getByTestId('atlas-public-results');
+  assert.equal(await results.count(),0,'The landing page does not mount a mixed packshot list');
+  const medicineShelf=atlas.getByTestId('atlas-quick-categories').getByRole('button',{name:/^داروها/});
+  await medicineShelf.click();
+  await results.waitFor();
   assert.equal(await results.getAttribute('data-layout'),'compact');
   const catalogResults=atlas.getByTestId('atlas-catalog-results');
   assert.equal(await catalogResults.evaluate(el=>el.open),false,'Visual results are prioritized over the full textual list');
@@ -169,15 +173,15 @@ try{
   const ownerScope=JSON.parse(readFileSync(new URL('../../src/data/clinical-rules/owner-catalog-scope-v71.json',import.meta.url),'utf8'));
   const excludedFamilyKeys=new Set(ownerScope.excludedKeys);
   const historicalFamilyKeys=new Set(historicalFamilyRows.map(row=>row.productKey));
-  const expectedFamilyKeys=[...historicalFamilyRows,...approvedFamilyRows.filter(row=>!historicalFamilyKeys.has(row.productKey))]
-    .filter(row=>row.displayScope!=='general_reference'&&!excludedFamilyKeys.has(row.productKey)).map(row=>row.productKey);
+  const expectedFamilyKeys=[...historicalFamilyRows.map(row=>approvedFamilyRows.find(approved=>approved.productKey===row.productKey)??row),...approvedFamilyRows.filter(row=>!historicalFamilyKeys.has(row.productKey))]
+    .filter(row=>row.category==='medicine'&&row.displayScope!=='general_reference'&&!excludedFamilyKeys.has(row.productKey)).map(row=>row.productKey);
   assert.equal(await familyCards.count(),Math.min(12,expectedFamilyKeys.length),'Initial atlas family cards are bounded');
   const moreFamily=familyGallery.getByTestId('atlas-more-family-references');
   for(let i=12;i<expectedFamilyKeys.length;i+=12){
     await moreFamily.click();
     await familyCards.nth(Math.min(i+12,expectedFamilyKeys.length)-1).waitFor();
   }
-  assert.deepEqual(await familyCards.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-representative-key'))),expectedFamilyKeys,'Every representative is progressively reachable in original order');
+  assert.deepEqual(await familyCards.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-representative-key'))),expectedFamilyKeys,'Every medicine representative is progressively reachable in original order');
   assert.equal(await moreFamily.count(),0);
   const firstKey=await results.locator('[data-product-key]').first().getAttribute('data-product-key');
   assert.ok(firstKey);
