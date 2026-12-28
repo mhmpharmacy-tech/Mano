@@ -160,6 +160,7 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     await page.getByTestId('child-profile-save-btn').click();
     const shelf = page.locator('.profile-meds');
     await shelf.waitFor();
+    await page.getByText("مشخصات کودک در حافظه همین دستگاه ذخیره شد.", { exact: true }).first().waitFor();
     await page.reload();
     await shelf.waitFor();
     assert.equal(await shelf.locator('li').count(), 2);
