@@ -390,32 +390,16 @@ export const SupplementsHygieneScreen: React.FC<{
           {activeTab === 'supplements' || activeTab === 'hygiene' ? (
             <>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-2">
-                  {(
-                    [
-                      { id: 'ALL', label: 'همه سنین' },
-                      { id: '0_6m', label: '۰ تا ۶ ماه' },
-                      { id: '6_24m', label: '۶ تا ۲۴ ماه' },
-                      { id: '2_6y', label: '۲ تا ۶ سال' },
-                    ] as const
-                  ).map((f) => (
-                    <button
-                      key={f.id}
-                      type="button"
-                      aria-pressed={ageFilter === f.id}
-                      onClick={() => setAgeFilter(f.id)}
-                      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold ${
-                        ageFilter === f.id
-                          ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
-                          : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
-                      }`}
-                    >
-                      <AgeFilterIcon id={f.id} />
-                      <span>{f.label}</span>
-                    </button>
-                  ))}
-                </div>
-
+                <label className="flex w-full items-center gap-2 text-sm font-bold sm:w-auto">
+                  <AgeFilterIcon id={ageFilter} /> راهنمای سن
+                  <select className="min-h-11 min-w-0 flex-1 rounded-xl border bg-[var(--mano-surface)] px-3"
+                    value={ageFilter} onChange={event => setAgeFilter(event.target.value as AgeFilter)}>
+                    <option value="ALL">همه سنین</option>
+                    <option value="0_6m">۰ تا ۶ ماه</option>
+                    <option value="6_24m">۶ تا ۲۴ ماه</option>
+                    <option value="2_6y">۲ تا ۶ سال</option>
+                  </select>
+                </label>
                 <div className="relative w-full sm:w-72">
                   <Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--mano-muted)]" />
                   <input
