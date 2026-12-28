@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ALL_MEDICATIONS } from '../data/contentRepository.ts';
-import { medicineGuides, guidePacks, exactProfilePack, profilePacks } from './medicineGuideVisuals.ts';
+import { medicineGuides, guidePacks, exactProfilePack, profilePacks, profileGroups, type ProfileGroup } from './medicineGuideVisuals.ts';
 
 test('each guide declares its own forms and only published normalized examples', () => {
   assert.deepEqual(Object.keys(medicineGuides).sort(), ALL_MEDICATIONS.map(m=>m.slug).sort());
@@ -45,4 +45,12 @@ test('profile search separates groups and retains the exact selected package', (
   assert.ok(results.length > 1);
   for (const photo of results) assert.equal(exactProfilePack(photo.name)?.key, photo.key);
   assert.deepEqual(profilePacks('medicine', 'لیپوزوفر'), []);
+});
+
+test('all selectable packages retain their exact photo through a multiline profile round trip', () => {
+  const packs = (Object.keys(profileGroups) as ProfileGroup[]).flatMap(group => profilePacks(group, ''));
+  assert.ok(packs.length > 0);
+  const saved = JSON.stringify({ currentMedsFa: packs.map(p => p.name).join('\n') });
+  const lines: string[] = JSON.parse(saved).currentMedsFa.split(/\r?\n/);
+  assert.deepEqual(lines.map(name => exactProfilePack(name)?.key), packs.map(p => p.key));
 });

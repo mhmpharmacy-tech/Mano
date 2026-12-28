@@ -184,8 +184,21 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [timelineNowMs, setTimelineNowMs] = useState(() => Date.now());
   const currentEpochRef = useRef(state.storageEpoch);
 
+  const notify = useCallback((text: string, tone: ToastMessage['tone'] = 'info') => {
+    // A blocked save must never be followed by an apparent success toast.
+    if (recoveryIssueRef.current && tone !== 'danger') return;
+    const id = `t_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    setToasts((prev) => [...prev.slice(-2), { id, text, tone }]);
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((item) => item.id !== id));
+    }, 3600);
+  }, []);
+
+  const pendingProfile = useRef<ChildProfile | null>(null);
+
   const resetToEpoch = useCallback((epoch: string) => {
     if (currentEpochRef.current === epoch) return;
+    pendingProfile.current = null;
     const next = loadPersistedState({ fallbackEpoch: epoch });
     currentEpochRef.current = next.state.storageEpoch;
     recoveryIssueRef.current = next.issue;
@@ -223,13 +236,18 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const result = await persistLocalSnapshot(window.localStorage, browserStorageLock, state);
         if (!active) return;
         if (!result.saved) resetToEpoch(result.epoch);
+        else if (pendingProfile.current && pendingProfile.current !== state.childProfile &&
+                 currentEpochRef.current === result.epoch) {
+          pendingProfile.current = null;
+          notify('مشخصات کودک در حافظه همین دستگاه ذخیره شد.', 'success');
+        }
         setPersistenceIssue(null);
       } catch {
         if (active) setPersistenceIssue('ذخیرهٔ تغییرات در این مرورگر انجام نشد. پیش از بستن صفحه از اطلاعات موردنیاز نسخه بردارید.');
       }
     })();
     return () => { active = false; };
-  }, [state, recoveryIssue, resetToEpoch]);
+  }, [state, recoveryIssue, resetToEpoch, notify]);
 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
@@ -286,16 +304,6 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const notify = useCallback((text: string, tone: ToastMessage['tone'] = 'info') => {
-    // A blocked save must never be followed by an apparent success toast.
-    if (recoveryIssueRef.current && tone !== 'danger') return;
-    const id = `t_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-    setToasts((prev) => [...prev.slice(-2), { id, text, tone }]);
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((item) => item.id !== id));
-    }, 3600);
-  }, []);
-
   const navigate = useCallback((next: AppRoute) => {
     const targetHash = routeToHash(next);
     if (window.location.hash !== targetHash) {
@@ -336,6 +344,8 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const updateChildProfile = useCallback(
     (patch: Partial<ChildProfile>) => {
+      if (recoveryIssueRef.current) return;
+      pendingProfile.current = state.childProfile;
       setState((prev) => ({
         ...prev,
         childProfile: {
@@ -346,9 +356,8 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         vaccineBirthDateEpochMs:
           patch.birthDateEpochMs !== undefined ? patch.birthDateEpochMs : prev.vaccineBirthDateEpochMs,
       }));
-      notify('مشخصات کودک در حافظه همین دستگاه ذخیره شد.', 'success');
     },
-    [notify, setState],
+    [state.childProfile, setState],
   );
 
   const addTempLog = useCallback(
