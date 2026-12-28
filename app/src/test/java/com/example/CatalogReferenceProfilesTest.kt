@@ -166,14 +166,15 @@ class CatalogReferenceProfilesTest {
         val archivedExactStorage = rawByKey.filterValues { it.optBoolean("storageExact", false) }.keys
         val storageReconciliation = JSONObject(readText("docs/review/catalog-storage-reconciliation-20261226.json"))
         val reconciliationRows = storageReconciliation.getJSONArray("records")
+        val verifiedInUseKeys = setOf("family:amoxicillin-farabi", "family:azithromycin-farabi", "family:amoxicillin-kowsar", "family:clavicillin-kowsar", "family:amoxil-jaber", "family:coamoxiclav-jaber")
         val reviewedKeys = (0 until reconciliationRows.length()).map { index ->
             val row = reconciliationRows.getJSONObject(index)
-            assertFalse(row.getBoolean("releaseApproved"))
-            row.getString("key")
+            val key = row.getString("key")
+            assertEquals(key in verifiedInUseKeys, row.getBoolean("releaseApproved"))
+            key
         }.toSet()
         assertEquals(75, reviewedKeys.size)
         val inUsePendingKeys = setOf("family:stadin-d-raha-200", "family:stadin-dc-raha-200", "family:stadin-g-raha-200", "pack:colda-maris-pro-20", "pack:salmex-sina-mdi-25-200")
-        val verifiedInUseKeys = setOf("family:amoxicillin-farabi", "family:azithromycin-farabi", "family:amoxicillin-kowsar", "family:clavicillin-kowsar", "family:amoxil-jaber", "family:coamoxiclav-jaber")
         val verifiedGeneralKeys = inUsePendingKeys + verifiedInUseKeys
         assertEquals(counts.getInt("withExactStorage") - reviewedKeys.size + verifiedGeneralKeys.size, archivedExactStorage.size)
         assertEquals(80, root.getJSONObject("counts").getInt("withExactStorage"))
