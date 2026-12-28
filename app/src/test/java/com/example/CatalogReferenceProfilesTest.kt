@@ -237,7 +237,7 @@ class CatalogReferenceProfilesTest {
         assertEquals(true, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
         assertEquals("وانا دارو گستر", profiles["pack:baby-and-dad-royal-sleep-30"]?.manufacturerFa)
         assertEquals(false, profiles["pack:baby-and-dad-royal-sleep-30"]?.storageExact)
-        assertEquals(false, profiles["family:coamoxiclav-jaber"]?.storageExact)
+        assertEquals(true, profiles["family:coamoxiclav-jaber"]?.storageExact)
         assertNull(profiles["family:lactulose-shahrdaru"]?.manufacturerFa)
         assertNull(profiles["family:lactulose-shahrdaru"]?.authorizationHolderFa)
 
