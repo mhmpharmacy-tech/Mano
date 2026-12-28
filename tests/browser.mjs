@@ -1986,6 +1986,20 @@ try {
   const emptyPistonStyle = await emptySyringe.getByTestId("oral-syringe-piston").getAttribute("style");
   assert.match(emptyPistonStyle, /translateX\(0px\)/);
   assert.ok(await preview.evaluate(el => el.previousElementSibling?.tagName === "HEADER"), "Syringe preview is the first section");
+  await calculator.getByRole("button",{name:/شربت‌های سرفه/}).click();
+  const syrup = calculator.getByRole("combobox",{name:/شربت روی نسخه/});
+  await syrup.selectOption({index:1});
+  const prescribed = calculator.getByLabel(/حجم تجویزشده برای یک نوبت/);
+  await prescribed.fill("۲٫۵");
+  await calculator.getByRole("combobox",{name:/ظرفیت سرنگ/}).selectOption("5");
+  await calculator.getByRole("checkbox").check();
+  await calculator.locator('[data-volume-ul="2500"][data-selected="true"]').waitFor();
+  await prescribed.fill("۲٫۶");
+  assert.equal(await calculator.getByTestId("oral-syringe-guide").count(),0);
+  await syrup.selectOption({index:2});
+  assert.equal(await prescribed.inputValue(),"");
+  await calculator.getByRole("button",{name:/بازگشت به محاسبه‌گر/}).click();
+  await preview.waitFor();
   assert.equal(await calculator.getByTestId("dose-save-timeline-btn").count(), 0);
   assert.equal(await calculator.getByTestId("fever-dose-timeline-card").count(), 0);
 

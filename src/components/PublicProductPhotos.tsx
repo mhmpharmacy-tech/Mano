@@ -1,5 +1,5 @@
 import {useCatalogSearch} from './CatalogSearchScope.tsx';
-import { orbitPackageKeys } from './OrbitShelf.tsx';
+import { orbitPackageKeys } from '../domain/orbitShelfKeys.ts';
 import { OrbitIndex } from './OrbitIndex.tsx';
 import { isOwnerCatalogVisible } from '../domain/unifiedProductReview.ts';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
