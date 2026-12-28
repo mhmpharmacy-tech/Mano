@@ -1,3 +1,4 @@
+import { ProfilePackPicker } from "../components/ProfilePackPicker.tsx";
 import { exactProfilePack } from '../domain/medicineGuideVisuals.ts';
 import { LabRangeWorksheet } from '../components/FamilyCareIntake.tsx';
 import { PrivateCareScreen, privateCareEnabled } from '../components/PrivateCarePanel.tsx';
@@ -937,15 +938,16 @@ const LegacyMyChildScreen: React.FC = () => {
               <Pill aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
               <span>داروها و مکمل‌های مصرفی فعلی (اختیاری)</span>
             </label>
-            <input
+            <textarea
               id="child-current-meds"
               data-testid="child-current-meds-input"
-              type="text"
+              rows={3}
               value={currentMedsFa}
               onChange={(e) => setCurrentMedsFa(e.target.value)}
-              placeholder="مثلاً قطره آهن سیدرال، ویتامین D۳ یا اسپری سالبوتامول"
+              placeholder="هر دارو یا مکمل را در یک خط جدا بنویسید"
               className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm"
             />
+            <ProfilePackPicker value={currentMedsFa} onChange={setCurrentMedsFa}/>
           </div>
 
           <button

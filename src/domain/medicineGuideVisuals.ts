@@ -1,3 +1,4 @@
+import { normalizePersian } from "./persianNormalizer.ts";
 import photos from '../data/catalog-review/published-product-photos.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 import { normalizedPackshotPath } from './normalizedPackshotPath.ts';
@@ -48,5 +49,22 @@ export function guidePacks(slug: string, filter: GuideFilter = 'all') {
     if (filter !== 'all' && form !== filter) return [];
     const photo = pack(key);
     return photo ? [{ ...photo, form: form as Form }] : [];
+  });
+}
+
+export const profileGroups = {
+  medicine: 'دارو', supplement: 'مکمل', cough: 'سرفه', appetite_growth: 'رشد و اشتها', colic_support: 'کولیک',
+};
+export type ProfileGroup = keyof typeof profileGroups;
+
+export function profilePacks(group: ProfileGroup, query: string) {
+  const terms = normalizePersian(query).split(/\s+/).filter(Boolean);
+  return catalog.flatMap(item => {
+    if (item.category !== group) return [];
+    const name = 'sourceName' in item ? item.sourceName : item.name;
+    const label = normalizePersian(name);
+    if (!terms.every(term => label.includes(term))) return [];
+    const photo = exactProfilePack(name);
+    return photo?.key === item.productKey ? [photo] : [];
   });
 }

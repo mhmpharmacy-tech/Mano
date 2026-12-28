@@ -146,6 +146,25 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     assert.equal(await photoGrid.locator('figure:not([data-photo-category="supplement"])').count(), 0);
     await atlas.getByRole('button', { name: 'پاک‌کردن فیلتر', exact: true }).click();
     assert.equal(await photoGrid.count(), 0);
+    await openRoute('my-child', 'my-child-screen');
+    await page.getByTestId('child-overview-edit-btn').click();
+    const meds = page.getByTestId('child-current-meds-input');
+    await meds.fill('نمونه تست');
+    const picker = page.getByTestId('profile-pack-picker');
+    await picker.locator('summary').click();
+    await picker.locator('select').selectOption('supplement');
+    await picker.getByRole('searchbox').fill('لیپوزوفر');
+    const sample = picker.getByRole('button', { name: 'قطره آهن لیپوزوفر بنیان سلامت کسری', exact: true });
+    await sample.click();
+    assert.equal(await meds.inputValue(), 'نمونه تست\nقطره آهن لیپوزوفر بنیان سلامت کسری');
+    await page.getByTestId('child-profile-save-btn').click();
+    const shelf = page.locator('.profile-meds');
+    await shelf.waitFor();
+    await page.reload();
+    await shelf.waitFor();
+    assert.equal(await shelf.locator('li').count(), 2);
+    assert.equal(await shelf.locator('img').count(), 1);
+    await shelf.locator('img').evaluate(img => img.decode());
   } finally {
     await context.close();
   }

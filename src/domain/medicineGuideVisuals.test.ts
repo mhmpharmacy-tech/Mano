@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ALL_MEDICATIONS } from '../data/contentRepository.ts';
-import { medicineGuides, guidePacks, exactProfilePack } from './medicineGuideVisuals.ts';
+import { medicineGuides, guidePacks, exactProfilePack, profilePacks } from './medicineGuideVisuals.ts';
 
 test('each guide declares its own forms and only published normalized examples', () => {
   assert.deepEqual(Object.keys(medicineGuides).sort(), ALL_MEDICATIONS.map(m=>m.slug).sort());
@@ -38,4 +38,11 @@ test('approved representative resolves only by full display name in the profile'
   const [iron] = guidePacks('vitamin-d3-iron-drops');
   assert.equal(exactProfilePack(iron.name)?.key, 'base:bsk-liposofer');
   assert.equal(exactProfilePack('آهن'), undefined);
+});
+
+test('profile search separates groups and retains the exact selected package', () => {
+  const results = profilePacks('supplement', 'ليپوزوفر');
+  assert.ok(results.length > 1);
+  for (const photo of results) assert.equal(exactProfilePack(photo.name)?.key, photo.key);
+  assert.deepEqual(profilePacks('medicine', 'لیپوزوفر'), []);
 });
