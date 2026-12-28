@@ -45,7 +45,7 @@ export function RecordedFeverChart({ snapshot }: { snapshot: FeverDoseTimelineSn
       {span > 0 && (temps.length > 0 || doses.length > 0) ? (
         <>
           <div className="orbit-chart-summary">
-            {latest && <span>آخرین دما <b>{formatTempC(latest.tempCelsius)}</b> · {latest.timeLabelFa}</span>}
+            {latest && <span className="orbit-last-temperature">آخرین دما <b>{formatTempC(latest.tempCelsius)}</b> · {latest.timeLabelFa}</span>}
             {doses.slice(-2).reverse().map(d=><span key={d.id}><b>{d.medicationNameFa}</b> · <bdi>{toPersianDigits(d.volumeMlText)}</bdi> · {toPersianDigits(d.givenAtLabelFa)}</span>)}
           </div>
           <svg aria-hidden="true" viewBox={wide ? "0 0 716 138" : "0 0 396 138"} className="mt-2 block h-auto w-full max-h-[15rem]" style={{ direction: "ltr" }}>
@@ -74,7 +74,7 @@ export function RecordedFeverChart({ snapshot }: { snapshot: FeverDoseTimelineSn
               </g>
             )) : null}
             {temps.length > 1 && <path d={trace} fill="none" stroke={high > low && new Set(values).size > 1 && temps[0].timestampMs !== latest?.timestampMs ? `url(#${shade}line)` : "#239a98"} strokeWidth="2.4" strokeLinejoin="round"/>}
-            {temps.map(point => <circle key={point.id} data-testid="recorded-temperature-dot" cx={x(point.timestampMs)} cy={y(point.tempCelsius)} r="3.5"
+            {temps.map(point => <circle key={point.id} data-testid="recorded-temperature-dot" cx={x(point.timestampMs)} cy={y(point.tempCelsius)} r="4.2"
               fill="var(--mano-primary)" stroke="var(--mano-surface)" strokeWidth="1.5"><title>{formatTempC(point.tempCelsius)}، {point.timeLabelFa}</title></circle>)}
             {temps.map((point,i)=>{
               const cx = x(point.timestampMs);
@@ -86,7 +86,7 @@ export function RecordedFeverChart({ snapshot }: { snapshot: FeverDoseTimelineSn
               </g>;
             })}
             {doses.length > 0 ? <path d={"M38 110H"+plotEnd} stroke="var(--mano-border)" strokeDasharray="3 3" /> : null}
-            {doses.map(point => <rect key={point.id} data-testid="recorded-dose-dot" x={x(point.timestampMs) - 2.5} y="107.5" width="5" height="5" rx="1" fill="var(--mano-plum)"><title>{point.medicationNameFa} · {point.givenAtLabelFa}</title></rect>)}
+            {doses.map(point => <rect key={point.id} data-testid="recorded-dose-dot" x={x(point.timestampMs) - 2.5} y="107.5" width="5" height="5" rx="1.5" fill="var(--mano-plum)"><title>{point.medicationNameFa} · {point.givenAtLabelFa}</title></rect>)}
           </svg>
           <div className="flex justify-between gap-2 text-xs text-[var(--mano-muted)]" dir="ltr"><span dir="rtl">۲۴ ساعت قبل</span><span>اکنون</span></div>
           <p className="mt-2 text-xs leading-6 text-[var(--mano-muted)]">نقطهٔ سبز: دمای ثبت‌شده (°C)؛ مربع بنفش: نوبت ثبت‌شدهٔ دارو. خط رابط فقط روند ثبت‌ها را نشان می‌دهد. جزئیات در فهرست ثبت‌هاست.</p>

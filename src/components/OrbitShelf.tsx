@@ -5,13 +5,17 @@ import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normaliz
 export const orbitPackageKeys = [
   'base:alhavi-adokid', 'base:alhavi-neo-zinc', 'base:zisttakhmir-pedilact', 'base:bsk-liposofer',
 ];
+const shelfLabels = ['آدوکید', 'نئوزینک', 'پدی‌لاکت', 'لیپوزوفر'];
 const shelfPhotos = orbitPackageKeys.flatMap(key =>
   photos.entries.filter(photo => photo.productKey === key && isOwnerCatalogVisible(key)));
 
 export function OrbitShelf() {
   return <span className="orbit-shelf">{shelfPhotos.map(photo =>
-    <img key={photo.productKey} src={normalizedPackshotPath(photo.path, photo.sha256)} alt=""
+    <span key={photo.productKey}>
+    <img src={normalizedPackshotPath(photo.path, photo.sha256)} alt=""
       onError={event => {
         if (!recoverPackshotImage(event.currentTarget, photo.path)) event.currentTarget.hidden = true;
-      }} />)}</span>;
+      }} />
+    <small>{shelfLabels[orbitPackageKeys.indexOf(photo.productKey)]}</small>
+    </span>)}</span>;
 }
