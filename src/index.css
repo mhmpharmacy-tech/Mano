@@ -1441,3 +1441,17 @@ details[open] > *:not(summary) {
 }
 @keyframes mano-syringe-piston { from { transform: translateX(0); } }
 @keyframes mano-syringe-liquid { from { transform: scaleX(0); } }
+
+[data-orbit-report] .clinic-facts > div {min-width:0;overflow-wrap:anywhere;font-size:.875rem;line-height:1.8}
+[data-orbit-report] .clinic-facts > div > div {font-size:inherit}
+[data-testid=fever-dose-screen] [data-testid=visual-syringe-canvas] > div:first-child {justify-content:center}
+@media(min-width:64rem){
+  [data-orbit-report] .clinic-facts[data-expanded=true] {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .clinic-facts > div + div {border-inline-start:1px solid var(--mano-border)}
+  [data-testid=fever-dose-screen] > section:has([data-testid^=formulation-btn-]) {align-self:stretch}
+  [data-testid=fever-dose-screen] > section:has([data-testid=dose-age-input]) {align-self:stretch;align-content:start}
+  [data-testid=fever-dose-screen] [data-testid^=formulation-btn-] {min-height:82px}
+  [data-testid=fever-dose-screen] [data-testid^=formulation-btn-] > div {font-size:.94rem}
+  [data-testid=fever-dose-screen] [data-testid=empty-oral-syringe] {padding-block:32px 8px}
+  [data-testid=fever-dose-screen] [data-testid=visual-syringe-canvas] > [role=status] {text-align:center;line-height:2}
+}

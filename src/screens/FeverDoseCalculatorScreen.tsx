@@ -136,9 +136,9 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
       >
         <h2 id="dose-syringe-heading" className="flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
           <Syringe aria-hidden="true" className="size-4 shrink-0" />
-          سرنگ مدرج و حجم دارو · {formulation.shortLabelFa}
+          نمای شماتیک حجم دارو ({formulation.shortLabelFa})
         </h2>
-        <div data-testid={canRevealDose && !copyBlocked ? "dose-visual-result" : undefined} className="grid min-w-0 gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        <div data-testid={canRevealDose && !copyBlocked ? "dose-visual-result" : undefined} className="grid min-w-0 gap-3 sm:gap-4 grid-cols-1">
           {!copyBlocked && <VisualSyringeCanvas formulation={formulation} result={result} showExactValues={canRevealDose} previewEmpty embedded />}
           {copyBlocked ? (
             <div className="orbit-dose-hold" role="alert">

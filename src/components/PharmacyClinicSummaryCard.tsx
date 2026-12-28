@@ -312,17 +312,11 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 divide-y divide-[var(--mano-hairline)] border-t border-b border-[var(--mano-hairline)] sm:grid-cols-3 sm:divide-x sm:divide-x-reverse sm:divide-y-0">
+      <div className="clinic-facts grid grid-cols-1 gap-2 sm:grid-cols-2" data-expanded={Boolean(visitSheet.windowSummary)}>
         <div className="py-2.5 sm:px-3">
-          <div className="text-xs text-[var(--mano-muted)]">کودک و سن</div>
+          <div className="text-xs text-[var(--mano-muted)]">مشخصات کودک</div>
           <div className="mt-0.5 text-xs font-extrabold text-[var(--mano-ink)]">
-            {summary.childAliasFa} · {summary.ageLabelFa}
-          </div>
-        </div>
-        <div className="py-2.5 sm:px-3">
-          <div className="text-xs text-[var(--mano-muted)]">وزن ثبت‌شده</div>
-          <div className="mt-0.5 text-xs font-extrabold text-[var(--mano-primary)]">
-            {summary.weightLabelFa}
+            {summary.childAliasFa} · {summary.ageLabelFa} · {summary.weightLabelFa}
           </div>
         </div>
         <div className="py-2.5 sm:px-3">
@@ -331,6 +325,16 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
             {summary.allergiesFa}
           </div>
         </div>
+        {visitSheet.windowSummary && <>
+          <div className="py-2.5 sm:px-3">
+            <div>آخرین دمای ثبت‌شده</div>
+            <strong>{visitSheet.windowSummary.feverHeadlineFa}</strong>
+          </div>
+          <div className="py-2.5 sm:px-3">
+            <div>نوبت‌های دارویی ثبت‌شده</div>
+            <strong>{visitSheet.windowSummary.doseCount === null ? 'نامشخص' : toPersianDigits(visitSheet.windowSummary.doseCount)} در {toPersianDigits(windowHours)} ساعت</strong>
+          </div>
+        </>}
       </div>
 
       <div className="space-y-1.5 pt-1 text-xs leading-6">
@@ -342,24 +346,24 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
           <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">داروهای فعلی: </strong>
           <span className="text-[var(--mano-ink)]">{summary.currentMedsFa}</span>
         </div>
-        {includeFeverAndDoses ? (
+        {visitSheet.windowSummary ? (
           <>
             <div>
               <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
                 تب {toPersianDigits(windowHours)} ساعت اخیر:{' '}
               </strong>
               <span className="text-[var(--mano-ink)]">
-                {summary.latestFeverLabelFa}
-                {summary.peakFeverLabelFa ? ` (بیشینه: ${summary.peakFeverLabelFa})` : ''}
+                {visitSheet.windowSummary.feverHeadlineFa}
+                {visitSheet.windowSummary.peakHeadlineFa ? ` (بیشینه: ${visitSheet.windowSummary.peakHeadlineFa})` : ''}
               </span>
             </div>
             <div>
               <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
                 تب‌برهای {toPersianDigits(windowHours)}س:{' '}
               </strong>
-              {summary.recentDosesSummaryFa.length > 0 ? (
+              {visitSheet.windowSummary.doseRowsFa.length > 0 ? (
                 <ul className="mt-1 space-y-0.5 text-xs text-[var(--mano-muted)]">
-                  {summary.recentDosesSummaryFa.map((line, i) => (
+                  {visitSheet.windowSummary.doseRowsFa.map((line, i) => (
                     <li key={i}>• {line}</li>
                   ))}
                 </ul>

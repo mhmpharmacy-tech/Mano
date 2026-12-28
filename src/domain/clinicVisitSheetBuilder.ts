@@ -44,6 +44,12 @@ export interface ClinicSafetyBadge {
 }
 
 export interface ClinicVisitSheetBundle {
+  windowSummary: {
+    feverHeadlineFa: string;
+    peakHeadlineFa: string | null;
+    doseRowsFa: string[];
+    doseCount: number | null;
+  } | null;
   generatedJalaliFa: string;
   windowHours: 24 | 72;
   g6pdWarningFa: string | null;
@@ -480,6 +486,10 @@ export function buildClinicVisitSheet(input: ClinicVisitSheetInput): ClinicVisit
 </html>`;
 
   return {
+    windowSummary: includeFeverAndDoses ? {
+      feverHeadlineFa, peakHeadlineFa, doseRowsFa,
+      doseCount: filteredDoses?.length ?? null,
+    } : null,
     generatedJalaliFa,
     windowHours,
     g6pdWarningFa,
