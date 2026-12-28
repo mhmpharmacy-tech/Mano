@@ -25,3 +25,19 @@ test('existing age-based educational target does not imply unsupervised escalati
     assert.equal(result.recommendedMg, result.recommendedMl);
   }
 });
+
+test('100 mg/mL drops use exact tenth-mL ticks and reject ambiguous inputs or altered concentration', () => {
+  const drops = LIQUID_FORMULATIONS.ACETAMINOPHEN_DROPS_100;
+  for (const [age, kg] of [[2,5],[3.5,5],[12,8.04],[12,24.1]]) {
+    assert.equal(evaluateLiquidDose(drops,age,kg).isBlocked,true);
+  }
+  assert.equal(evaluateLiquidDose({...drops,mgPerMl:24},12,8).isBlocked,true);
+  for (let n=30;n<=240;n++) {
+    const kg=n/10;
+    const dose=evaluateLiquidDose(drops,36,kg);
+    assert.equal(dose.isBlocked,false);
+    assert.equal(dose.recommendedMg,Math.round(kg*12.5/10)*10);
+    assert.equal(dose.recommendedMl,dose.recommendedMg/100);
+    assert.ok(dose.recommendedMg>=kg*10 && dose.recommendedMg<=kg*15);
+  }
+});

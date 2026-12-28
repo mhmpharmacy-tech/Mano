@@ -63,7 +63,7 @@ export function CareCardPackagePhoto({photo,medicine,strength}:{photo?:CarePhoto
   if(!option||failed===option.sha256)return null;
   return <figure className="m-0 rounded-xl border bg-white p-3" data-testid="care-card-package-photo">
     <img src={option.path} alt={option.name} width={160} height={160} className="mx-auto h-36 w-full object-contain" referrerPolicy="no-referrer" onError={()=>setFailed(option.sha256)}/>
-    <figcaption className="text-xs leading-6 text-slate-700">مرجع تصویری بسته · {option.name}. نام و غلظت روی بسته واقعی را پیش از مصرف بررسی کنید؛ تصویر مبنای دستور مصرف نیست.</figcaption>
+    <figcaption className="text-xs leading-6 text-slate-700">{option.name}. نام و غلظت روی بسته واقعی را پیش از مصرف بررسی کنید؛ تصویر مبنای دستور مصرف نیست.</figcaption>
   </figure>;
 }
 
