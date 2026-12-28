@@ -136,11 +136,12 @@ test('all 75 storage records distinguish verified general storage from unresolve
   assert.equal(reconciled.length, 75);
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
-  assert.ok(review.records.every(row => row.releaseApproved === false));
+  const approvedKeys = ['family:amoxicillin-farabi', 'family:amoxicillin-kowsar', 'family:amoxil-jaber', 'family:azithromycin-farabi', 'family:clavicillin-kowsar', 'family:coamoxiclav-jaber'];
+  assert.ok(review.records.every(row => row.releaseApproved === approvedKeys.includes(row.key)));
   const pending = reconciled.filter(row => row.storageReconciliation20261226 === 'exact_general_storage_verified_in_use_pending');
   const complete = reconciled.filter(row => row.storageReconciliation20261226 === 'manufacturer_storage_and_in_use_verified');
   assert.deepEqual(pending.map(row => row.key).sort(), ["family:stadin-d-raha-200","family:stadin-dc-raha-200","family:stadin-g-raha-200","pack:colda-maris-pro-20","pack:salmex-sina-mdi-25-200"]);
-  assert.deepEqual(complete.map(row => row.key).sort(), ["family:amoxicillin-farabi","family:amoxicillin-kowsar","family:amoxil-jaber","family:azithromycin-farabi","family:clavicillin-kowsar","family:coamoxiclav-jaber"]);
+  assert.deepEqual(complete.map(row => row.key).sort(), approvedKeys.sort());
   for (const row of reconciled) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
