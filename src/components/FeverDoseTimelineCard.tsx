@@ -23,11 +23,12 @@ import { PharmacyClinicSummaryCard } from './PharmacyClinicSummaryCard.tsx';
 import { RecordedFeverChart } from './RecordedFeverChart.tsx';
 
 interface FeverDoseTimelineCardProps {
+  shieldEnabled?: boolean;
   compact?: boolean;
   embedded?: boolean;
 }
 
-export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ compact = false, embedded = false }) => {
+export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ compact = false, embedded = false, shieldEnabled }) => {
   const {
     timelineSnapshot,
     childProfile,
@@ -199,6 +200,12 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
       </div>
 
       <RecordedFeverChart snapshot={timelineSnapshot} />
+      {shieldEnabled !== undefined && (
+        <div className="orbit-chart-facts">
+          <span>پایش فاویسم (G6PD) · {shieldEnabled ? 'فعال' : 'غیرفعال'}</span>
+          <span>حساسیت دارویی · {childProfile.allergiesFa.trim() || 'ثبت نشده'}</span>
+        </div>
+      )}
 
       {/* Dual Visual Safety-Interval Tracks (Emerald Acetaminophen & Lagoon Ibuprofen) */}
       <div className={`mt-4 grid grid-cols-1 gap-2.5 ${compact ? 'lg:grid-cols-2' : 'md:grid-cols-2'}`}>

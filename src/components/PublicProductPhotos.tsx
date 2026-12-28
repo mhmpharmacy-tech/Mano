@@ -133,7 +133,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const rows = retiredQuery ? [] : photos.entries.filter(p => isOwnerCatalogVisible(p.productKey) && (!category || p.category === category) && matchesSubcategory(p.productKey) &&
     matchesRequestedProduct(p.productKey, atlasSearchText(p))).map(p => p.productKey === 'family:nan-expertpro-lf' ? {...p, name: atlasVisibleProductName(p.productKey,p.name)} : p);
   // Only promote records already visible in the public gallery.
-  const packageExamples = atlasMode && category && !subCategory && !query.trim() && page === 0
+  const packageExamples = atlasMode && !category && !subCategory && !query.trim() && page === 0
     ? orbitPackageKeys
         .flatMap(key => rows.filter(photo => photo.productKey === key && findActiveAtlasProduct(key)))
     : [];
@@ -202,7 +202,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       </div>
       <input id={searchId} type="search" dir="auto" value={query} onChange={e => updateQuery(e.target.value)}
         aria-describedby={atlasMode ? searchId+'-hint' : undefined}
-        placeholder={atlasMode?'مثلاً پالمیکورت ۰٫۲۵':'نام فارسی، انگلیسی، برند یا غلظت'}
+        placeholder={atlasMode?'جست‌وجوی دارو یا مکمل، مثلاً قطره آهن یا شربت استامینوفن':'نام فارسی، انگلیسی، برند یا غلظت'}
         className="min-h-[48px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
       {atlasMode && <p id={searchId+'-hint'} className="text-xs leading-6 text-[var(--mano-ink)]">نام یا غلظت روی بسته را بنویسید؛ عدد و واحد را با هم وارد کنید.</p>}
     </div>

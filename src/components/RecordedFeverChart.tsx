@@ -46,13 +46,13 @@ export function RecordedFeverChart({ snapshot }: { snapshot: FeverDoseTimelineSn
         <>
           <div className="orbit-chart-summary">
             {latest && <span>آخرین دما <b>{formatTempC(latest.tempCelsius)}</b> · {latest.timeLabelFa}</span>}
-            {doses.slice(-2).reverse().map(d=><span key={d.id}><b>{d.medicationNameFa}</b> · {d.givenAtLabelFa}</span>)}
+            {doses.slice(-2).reverse().map(d=><span key={d.id}><b>{d.medicationNameFa}</b> · <bdi>{toPersianDigits(d.volumeMlText)}</bdi> · {toPersianDigits(d.givenAtLabelFa)}</span>)}
           </div>
           <svg aria-hidden="true" viewBox={wide ? "0 0 716 138" : "0 0 396 138"} className="mt-2 block h-auto w-full max-h-[15rem]" style={{ direction: "ltr" }}>
             <defs>
               <linearGradient id={shade} x2="0" y2="1">
-                <stop stopColor="#279d95" stopOpacity=".25"/>
-                <stop offset="1" stopColor="#279d95" stopOpacity=".01"/>
+                <stop stopColor="#f38475" stopOpacity=".32"/>
+                <stop offset="1" stopColor="#498cd7" stopOpacity=".04"/>
               </linearGradient>
               <linearGradient id={shade+'line'}>
                 <stop stopColor="#239a98"/><stop offset=".5" stopColor="#ec7868"/><stop offset="1" stopColor="#3486c9"/>
@@ -86,7 +86,7 @@ export function RecordedFeverChart({ snapshot }: { snapshot: FeverDoseTimelineSn
               </g>;
             })}
             {doses.length > 0 ? <path d={"M38 110H"+plotEnd} stroke="var(--mano-border)" strokeDasharray="3 3" /> : null}
-            {doses.map(point => <rect key={point.id} data-testid="recorded-dose-dot" x={x(point.timestampMs) - 2.5} y="107.5" width="5" height="5" rx="1" fill="var(--mano-plum)" />)}
+            {doses.map(point => <rect key={point.id} data-testid="recorded-dose-dot" x={x(point.timestampMs) - 2.5} y="107.5" width="5" height="5" rx="1" fill="var(--mano-plum)"><title>{point.medicationNameFa} · {point.givenAtLabelFa}</title></rect>)}
           </svg>
           <div className="flex justify-between gap-2 text-xs text-[var(--mano-muted)]" dir="ltr"><span dir="rtl">۲۴ ساعت قبل</span><span>اکنون</span></div>
           <p className="mt-2 text-xs leading-6 text-[var(--mano-muted)]">نقطهٔ سبز: دمای ثبت‌شده (°C)؛ مربع بنفش: نوبت ثبت‌شدهٔ دارو. خط رابط فقط روند ثبت‌ها را نشان می‌دهد. جزئیات در فهرست ثبت‌هاست.</p>

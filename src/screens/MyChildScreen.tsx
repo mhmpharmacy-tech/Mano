@@ -364,6 +364,10 @@ const LegacyMyChildScreen: React.FC = () => {
                 </h2>
               </div>
             </div>
+            <div className="flex flex-wrap items-center gap-2">
+            <button type="button" className="mano-btn-outline min-h-[44px]" onClick={() => navigate({ name: 'visit-sheet' })}>
+              <FileText aria-hidden="true" className="size-4"/> برگه ویزیت و PDF
+            </button>
             <button
               type="button"
               onClick={scrollToProfileEditor}
@@ -373,6 +377,7 @@ const LegacyMyChildScreen: React.FC = () => {
               <PenLine aria-hidden="true" className="h-4 w-4 shrink-0" />
               <span>ویرایش پروفایل</span>
             </button>
+            </div>
           </div>
 
           <div className="orbit-facts">
@@ -555,7 +560,7 @@ const LegacyMyChildScreen: React.FC = () => {
 
         {/* 24-Hour Fever & Medication Timeline */}
         <div data-testid="profile-fever-timeline-section" className="min-w-0 bg-[var(--mano-surface-soft)]/35">
-          <FeverDoseTimelineCard compact embedded />
+          <FeverDoseTimelineCard compact embedded shieldEnabled={g6pdShieldEnabled} />
         </div>
 
         {/* Pharmacy & Clinic Visit Summary Card */}
