@@ -58,10 +58,10 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
       className={embedded ? 'mano-sheet-section space-y-3' : 'rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface-soft)] p-4'}
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)]">
+        {!previewEmpty && <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)]">
           <Droplets className="h-4 w-4" />
           <span>نمای شماتیک حجم دارو ({formulation.shortLabelFa})</span>
-        </div>
+        </div>}
         {visibleGraduations && <span className="tabular-nums text-xs font-semibold text-[var(--mano-muted)]">
           مقیاس سرنگ: ۰ تا {toPersianDigits(maxScale)} mL
         </span>}
