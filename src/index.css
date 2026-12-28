@@ -1267,7 +1267,9 @@ details[open] > *:not(summary) {
 /* Family landing composition, 1230px inside a 1536px viewport. */
 .orbit-wide {display:none}
 .orbit-shelf {display:flex;align-items:end;justify-content:center;border-bottom:5px ridge #daebeb;max-width:100%;width:100%}
-.orbit-shelf img {width:25%;aspect-ratio:1;object-fit:contain;background:white;border-radius:5px}
+.orbit-shelf > span {width:25%;min-width:0}
+.orbit-shelf small {display:none}
+.orbit-shelf img {width:100%;aspect-ratio:1;object-fit:contain;background:white;border-radius:5px}
 .orbit-tile-art > img {max-width:100%;width:auto;max-height:116px;clip-path:none;mask-image:radial-gradient(ellipse closest-side,#000 78%,transparent 145%)}
 .mano-reference-tile[data-tone=amber] .orbit-tile-art > .orbit-shelf {max-width:100%}
 @media(min-width:75rem){
@@ -1331,7 +1333,6 @@ details[open] > *:not(summary) {
   [data-reference-hero] .mano-reference-mascot img {transform:scale(1.14)}
   .mano-reference-home-tiles .mano-reference-tile[data-tone=amber] {background:linear-gradient(110deg,#ffa823 54%,#dd8208);color:#311c00}
   .mano-reference-home-tiles .mano-reference-tile[data-tone=rose] {background:linear-gradient(110deg,#ff6361 45%,#d44445)}
-  .orbit-shelf img {height:92px;object-fit:contain;object-position:center}
 }
 @media(min-width:75rem){[data-testid=home-screen] .orbit-tile-art:has(.orbit-dialogue),[data-testid=home-screen] .orbit-dialogue,[data-testid=home-screen] .orbit-dialogue span {max-width:100%!important;width:100%!important;height:auto!important;white-space:normal}}
 
@@ -1385,9 +1386,6 @@ details[open] > *:not(summary) {
   [data-reference-workspace=family]:has([data-testid=home-screen]) [data-reference-nav] > div {justify-content:space-between}
   [data-testid=product-atlas-screen] .mano-reference-atlas-steps {margin-block:8px}
   [data-testid=product-atlas-screen] section[aria-label="تصاویر محصولات"] > div:has(>input[type=search]) {padding:10px 14px}
-  [data-testid=atlas-quick-categories] [role=group]:last-of-type {display:flex;flex-wrap:wrap;gap:10px}
-  [data-testid=atlas-quick-categories] [role=group]:last-of-type button {display:flex;align-items:center;gap:8px;padding:4px 10px}
-  [data-testid=atlas-quick-categories] [role=group]:last-of-type button > span:first-child {width:32px;height:32px;margin:0}
   [data-testid=symptom-navigator-screen] .mano-sheet-section > section {margin-block:9px}
   [data-testid=symptom-navigator-screen] .mano-sheet-section > section > h3 {margin-bottom:4px}
 }
@@ -1414,7 +1412,7 @@ details[open] > *:not(summary) {
 [data-orbit-report] > div:nth-child(2) button {border-color:var(--mano-primary)}
 [data-orbit-report] > .grid + div {padding:14px;background:var(--mano-info-soft);border-radius:14px;overflow-wrap:anywhere}
 [data-testid=fever-dose-screen] div:has(>input[inputmode=decimal]) {direction:ltr}
-[data-testid=visual-syringe-canvas] svg[role=img] {filter:drop-shadow(0 7px 6px #15506218)}
+
 @media(min-width:64rem){
   .orbit-index > div {grid-template-columns:repeat(4,minmax(0,1fr))}
   .orbit-index .orbit-art {width:clamp(94px,9vw,144px)}
@@ -1491,4 +1489,54 @@ details[open] > *:not(summary) {
   [data-testid=my-child-screen] .orbit-facts strong {font-size:1.1rem;margin-block-end:6px}
   [data-testid=my-child-screen] .orbit-facts > :nth-child(3) strong {color:var(--mano-danger-ink)}
   [data-testid=my-child-screen] .orbit-facts > :nth-child(4) strong {color:var(--mano-plum-ink)}
+}
+
+/* Keep package labels separate from the original packshots. */
+@media(min-width:75rem){
+  [data-reference-hero] [data-reference-search] {font-weight:500;padding-inline:15px 7px}
+  [data-reference-hero] [data-reference-search] svg {background:linear-gradient(#51b9b0,#208e86);box-shadow:0 2px 6px #126e6944}
+  .mano-reference-home-tiles .mano-reference-tile[data-tone] {position:relative;box-shadow:inset 0 0 0 3px #ffffff2b,0 7px 16px #24365124}
+  .mano-reference-home-tiles .mano-reference-tile[data-tone] > svg {position:absolute;left:14px;top:8px;width:26px;height:26px;padding:4px;border-radius:7px;background:#ffffff24;border:1px solid #ffffff38;transform:rotate(135deg)}
+  .mano-reference-home-tiles .mano-reference-tile[data-tone=amber] {grid-template-columns:minmax(0,1fr) 58%;background:linear-gradient(110deg,#ffad2c,#ffa223)}
+  .mano-reference-home-tiles .mano-reference-tile[data-tone=amber] small {color:#452600}
+  .mano-reference-home-tiles .mano-reference-tile[data-tone=amber] .orbit-shelf {gap:4px;padding-inline:8px 28px;position:relative;border:none;align-items:end}
+  .orbit-shelf::before {content:"";position:absolute;inset:auto 0 12px;height:9px;background:linear-gradient(#edf9f9,#9daaaa 70%,#657c7f);clip-path:polygon(3% 0,97% 0,100% 80%,100% 100%,0 100%,0 80%)}
+  .orbit-shelf > span {position:relative;text-align:center}
+  .orbit-shelf img {margin:auto;border-radius:4px;box-shadow:0 3px 4px #663e1833}
+  .mano-reference-tile .orbit-shelf small {display:block;font-size:11px;line-height:18px;background:#fff1d4;border-radius:6px;margin:2px auto 0}
+  .mano-reference-home-tiles .mano-reference-tile[data-tone=rose] {grid-template-columns:minmax(0,1fr) 41%;background:linear-gradient(110deg,#ff6562 40%,#d74547)}
+}
+[data-testid=visual-syringe-canvas] svg[role=img] {filter:drop-shadow(0 6px 6px #12354e1a)}
+.orbit-facts strong svg {background:color-mix(in srgb,currentColor 11%,transparent)}
+@media(min-width:64rem){
+  [data-testid=my-child-screen] [data-testid=child-overview-clinical-history] > div {padding:20px;font-size:1rem;line-height:2}
+  [data-testid=child-overview-clinical-history] > div > svg {width:38px;height:38px;padding:7px;border-radius:10px;background:var(--mano-info-soft)}
+  [data-testid=child-overview-clinical-history] span:first-child {display:block;font-size:1.1rem;color:var(--mano-ink);margin-bottom:10px}
+  [data-testid=product-atlas-screen] .orbit-pack-examples strong {font-size:.9rem;line-height:1.6}
+  [data-testid=product-atlas-screen] .orbit-pack-examples a {gap:4px}
+}
+
+.orbit-chart-summary span {border:0;display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.orbit-chart-summary span::before {content:"";width:12px;height:12px;border-radius:50%;background:#3787c5}
+.orbit-chart-summary .orbit-last-temperature::before {background:#e6514d}
+.orbit-chart-summary .orbit-last-temperature b {color:var(--mano-danger-ink)}
+.orbit-chart-summary span + span {border-inline-start:1px solid var(--mano-border)}
+[data-orbit-report] > div:nth-child(2) button[aria-pressed=false] {background:var(--mano-reference-card);color:var(--mano-ink)}
+[data-orbit-report] > div:nth-child(2) button[aria-pressed=true] {background:#097970;color:white}
+@media(min-width:64rem){
+  [data-orbit-report] > div:nth-child(2) {gap:10px;font-size:.94rem}
+  [data-orbit-report] > div:first-child button {min-height:52px;font-size:1rem;padding-inline:20px}
+  [data-orbit-report] .clinic-facts + div {font-size:.93rem;line-height:1.85;margin-top:0;border-radius:0 0 16px 16px;border-top:1px solid var(--mano-border)}
+  [data-orbit-report] .clinic-facts {border-radius:16px 16px 0 0}
+  [data-testid=symptom-navigator-screen] section:has(>[data-testid=symptom-category-filters]) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-testid=symptom-navigator-screen] section:has(>[data-testid=symptom-category-filters]) > :is([aria-labelledby=symptom-group-skin]:has(+[aria-labelledby=symptom-group-eye-ear]),[aria-labelledby=symptom-group-skin]+[aria-labelledby=symptom-group-eye-ear]) {grid-column:auto}
+  [data-testid=symptom-navigator-screen] :is([aria-labelledby=symptom-group-skin],[aria-labelledby=symptom-group-eye-ear]) > .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-testid=product-atlas-screen] [data-testid=atlas-quick-categories] {display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:center}
+  [data-testid=product-atlas-screen] [data-testid=atlas-quick-categories] > * {margin:0}
+  [data-testid=atlas-quick-categories] [aria-label="گروه‌های اصلی"] {grid-column:1/-1;grid-row:2}
+  [data-testid=atlas-quick-categories] > p {grid-column:1/-1}
+  [data-testid=product-atlas-screen] [data-testid=atlas-quick-categories] [role=group]:last-of-type {grid-row:1;grid-column:2;justify-content:flex-end}
+  [data-testid=product-atlas-screen] .orbit-pack-examples a > div {height:clamp(115px,9vw,140px)}
+  [data-testid=product-atlas-screen] .orbit-pack-examples > div {margin-top:5px}
+  [data-testid=product-atlas-screen] .orbit-pack-examples {margin-block-start:0}
 }

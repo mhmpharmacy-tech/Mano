@@ -216,6 +216,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </button>
         <button
           type="button"
+          aria-pressed={includeFeverAndDoses}
           onClick={() => setIncludeFeverAndDoses((v) => !v)}
           className={`min-h-[36px] rounded-xl border px-2.5 font-bold ${
             includeFeverAndDoses
@@ -227,6 +228,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </button>
         <button
           type="button"
+          aria-pressed={includeSuspensionsAndCabinet}
           onClick={() => setIncludeSuspensionsAndCabinet((v) => !v)}
           className={`min-h-[36px] rounded-xl border px-2.5 font-bold ${
             includeSuspensionsAndCabinet
@@ -238,6 +240,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </button>
         <button
           type="button"
+          aria-pressed={includeOrs}
           onClick={() => setIncludeOrs((v) => !v)}
           className={`min-h-[36px] rounded-xl border px-2.5 font-bold ${
             includeOrs
@@ -249,6 +252,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </button>
         <button
           type="button"
+          aria-pressed={includeDevelopmental}
           onClick={() => setIncludeDevelopmental((v) => !v)}
           className={`min-h-[36px] rounded-xl border px-2.5 font-bold ${
             includeDevelopmental

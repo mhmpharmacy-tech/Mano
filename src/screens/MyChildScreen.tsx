@@ -3,6 +3,7 @@ import { PrivateCareScreen, privateCareEnabled } from '../components/PrivateCare
 import React, { useMemo, useRef, useState } from 'react';
 import {
   AlertOctagon,
+  Ban,
   Baby,
   Bookmark,
   BookOpen,
@@ -382,7 +383,7 @@ const LegacyMyChildScreen: React.FC = () => {
 
           <div className="orbit-facts">
             <div>
-              <strong><Baby aria-hidden="true"/>سن و جنسیت</strong>
+              <strong><Baby aria-hidden="true"/>مشخصات کودک</strong>
               <p>{summarySubtitleParts}</p>
             </div>
             <div>
@@ -391,7 +392,7 @@ const LegacyMyChildScreen: React.FC = () => {
               <p>قد · {latestHeightCm !== null ? toPersianDigits(String(latestHeightCm))+' سانتی‌متر' : 'ثبت نشده'}</p>
             </div>
             <div>
-              <strong><ShieldAlert aria-hidden="true"/>حساسیت‌ها</strong>
+              <strong><Ban aria-hidden="true"/>حساسیت‌ها و آلرژی</strong>
               <p>{childProfile.allergiesFa.trim() || 'ثبت نشده'}</p>
             </div>
             <button type="button" onClick={()=>setG6pdModalOpen(true)}>
