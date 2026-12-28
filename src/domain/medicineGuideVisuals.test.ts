@@ -27,3 +27,15 @@ test('free text and different strengths cannot select a profile pack', () => {
   assert.equal(exactProfilePack('ایبوپروفن'),undefined);
   assert.equal(exactProfilePack(sample.name+' 200'),undefined);
 });
+
+test('sachet filtering excludes bottles for reconstitution', () => {
+  assert.deepEqual(Object.keys(medicineGuides).filter(k => medicineGuides[k].forms.includes('sachet_powder')), ['ors-oral-rehydration']);
+  assert.deepEqual(guidePacks('antibiotic-suspensions-pediatric', 'sachet_powder'), []);
+  assert.deepEqual(guidePacks('saline-nasal-drops-spray').map(p => p.form), ['drops', 'spray']);
+});
+
+test('approved representative resolves only by full display name in the profile', () => {
+  const [iron] = guidePacks('vitamin-d3-iron-drops');
+  assert.equal(exactProfilePack(iron.name)?.key, 'base:bsk-liposofer');
+  assert.equal(exactProfilePack('آهن'), undefined);
+});
