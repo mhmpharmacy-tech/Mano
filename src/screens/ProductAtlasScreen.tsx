@@ -1,3 +1,4 @@
+import { Search, Package, Scale } from 'lucide-react';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { AtlasBrowseSession, type AtlasBrowseState } from '../components/atlasBrowseSession.ts';
@@ -65,8 +66,10 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
           'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]',
           'border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum-ink)]',
         ][index]}>
-        <span className="block text-xs tabular-nums text-[var(--mano-muted)]">{(index+1).toLocaleString('fa-IR')}</span>
-        <span className="block text-sm font-bold">{title}</span>
+        <span className="orbit-step-icon" aria-hidden="true">
+          {step === 'search' ? <Search/> : step === 'categories' ? <Package/> : <Scale/>}
+        </span>
+        <span className="block text-sm font-bold">{(index+1).toLocaleString('fa-IR')}. {title}</span>
         <span className="block text-xs leading-5 text-[var(--mano-muted)]">{hint}</span>
       </button>)}
     </nav>
