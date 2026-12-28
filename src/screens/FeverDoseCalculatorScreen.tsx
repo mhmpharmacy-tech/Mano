@@ -131,13 +131,14 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         }
       />
 
+      {coughMode ? <>
       <button type="button" className="mano-btn-outline min-h-11" onClick={() => {
         setConfirmedInputKey(null);
-        setCoughMode(!coughMode);
-      }}>{coughMode ? 'بازگشت به محاسبه‌گر قطره و شربت' : 'شربت‌های سرفه · نمایش حجم تجویزشده'}</button>
-      {coughMode ? <React.Suspense fallback={<p role="status">در حال دریافت فهرست شربت‌ها…</p>}>
+        setCoughMode(false);
+      }}>بازگشت به محاسبه‌گر قطره و شربت</button>
+      <React.Suspense fallback={<p role="status">در حال دریافت فهرست شربت‌ها…</p>}>
         <CoughSyrupGuide />
-      </React.Suspense> : <>
+      </React.Suspense></> : <>
       <section
         data-testid={canRevealDose ? "dose-calculated-result" : "dose-syringe-preview"}
         className={canRevealDose && !copyBlocked ? "mano-sheet-section space-y-3 bg-[var(--mano-success-soft)]/55" : "mano-sheet-section space-y-3"}
@@ -190,6 +191,10 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
       {formulation.id === 'acetaminophen_drops_100' && <p className="text-sm leading-7">
         واحد سرنگ میلی‌لیتر است. هر خط کوچک برابر ۰٫۱ میلی‌لیتر است. اگر دستور به تعداد قطره است، برای تبدیل از داروساز بپرسید.
       </p>}
+      <button type="button" className="mano-btn-outline min-h-11" onClick={() => {
+        setConfirmedInputKey(null);
+        setCoughMode(true);
+      }}>شربت‌های سرفه · نمایش حجم تجویزشده</button>
       {/* Step 1: Select Formulation */}
       <section className="mano-sheet-section space-y-3">
         <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
