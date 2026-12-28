@@ -4,6 +4,7 @@ on:
     types: [opened, synchronize, reopened]
     branches: [main, fix/release-build-recovery-20261202]
     paths:
+      - 'public/pharmacist/**'
       - 'scripts/photo-review/**'
       - 'docs/review/packshots/**'
       - 'docs/review/**'
