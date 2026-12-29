@@ -127,6 +127,11 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     await thermometer.click();
     assert.equal(await syringe.getAttribute('aria-expanded'), 'false');
     assert.equal(await thermometer.getAttribute('aria-expanded'), 'true');
+    const temperature = page.getByLabel('دمای تمرینی', { exact: true });
+    await temperature.press('End');
+    assert.equal(await page.locator('.practice-tube span').evaluate(el => el.style.transform), 'scaleX(1)');
+    await temperature.press('Home');
+    assert.equal(await page.locator('.practice-tube span').evaluate(el => el.style.transform), 'scaleX(0)');
     await page.getByRole('button', { name: 'مقایسه تجهیزات', exact: true }).click();
     const deviceComparison = page.getByTestId('scientific-product-comparison-section');
     await deviceComparison.getByRole('heading', { name: 'مقایسه علمی ابزارهای مراقبت خانگی' }).waitFor();

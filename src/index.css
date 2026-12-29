@@ -1646,3 +1646,33 @@ details[open] > *:not(summary) {
   }
   .syringe-zoom + [data-magnified=true] > svg {min-width:640px;max-width:none}
 }
+.practice-thermometer {padding-inline:18px 6px}
+.practice-tube {
+  position:relative;
+  margin-block:14px;
+  height:16px;
+  border:2px solid #92b6be;
+  border-radius:0 12px 12px 0;
+  background:linear-gradient(#c0d3de,#fff,#d5e5ea);
+}
+.practice-tube::before {
+  content:"";
+  position:absolute;
+  left:-19px;
+  top:-9px;
+  width:30px;
+  height:30px;
+  border:2px solid #92b6be;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffc1b5,#df5048 55%,#a83035);
+}
+.practice-tube span {
+  display:block;
+  height:100%;
+  border-radius:0 10px 10px 0;
+  background:linear-gradient(#fa8981,#df5048,#b23532);
+  transform-origin:left;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .practice-tube span {transition:transform 120ms ease-out}
+}
