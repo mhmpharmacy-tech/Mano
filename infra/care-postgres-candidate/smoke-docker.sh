@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# Disposable isolated integration check; never uses a live DB or real records.
+set -euo pipefail
+cd "$(dirname "$0")"
+sh test-config.sh
+command -v docker >/dev/null
+command -v openssl >/dev/null
+work=$(mktemp -d)
+suffix=$(openssl rand -hex 5)
+net="mano-pg-ci-$suffix"
+db="mano-pg-ci-$suffix"
+image="mano-pg-ci:$suffix"
+cleanup() {
+  docker rm -f "$db" >/dev/null 2>&1 || true
+  docker network rm "$net" >/dev/null 2>&1 || true
+  docker image rm "$image" >/dev/null 2>&1 || true
+  sudo rm -rf -- "$work"
+}
+trap cleanup EXIT
+mkdir "$work/data" "$work/secrets" "$work/client" "$work/ca"
+chmod 0700 "$work/secrets" "$work/ca"
+docker build -t "$image" .
+uid=$(docker run --rm --network none --entrypoint id "$image" -u postgres)
+gid=$(docker run --rm --network none --entrypoint id "$image" -g postgres)
+openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=MANO disposable CA' -keyout "$work/ca/ca.key" -out "$work/client/ca.crt" >/dev/null 2>&1
+openssl req -new -newkey rsa:2048 -nodes -subj '/CN=mano-db-ci' -keyout "$work/secrets/server.key" -out "$work/ca/request.csr" >/dev/null 2>&1
+printf 'subjectAltName=DNS:mano-db-ci\nextendedKeyUsage=serverAuth\n' > "$work/ca/extensions"
+openssl x509 -req -in "$work/ca/request.csr" -CA "$work/client/ca.crt" -CAkey "$work/ca/ca.key" -CAcreateserial -days 1 -extfile "$work/ca/extensions" -out "$work/secrets/server.crt" >/dev/null 2>&1
+openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=Wrong disposable CA' -keyout "$work/ca/wrong.key" -out "$work/client/wrong.crt" >/dev/null 2>&1
+openssl rand -hex 32 > "$work/secrets/bootstrap-password"
+chmod 0644 "$work/client/"*.crt "$work/secrets/server.crt"
+chmod 0600 "$work/secrets/server.key" "$work/secrets/bootstrap-password"
+sudo chown -R "$uid:$gid" "$work/secrets" "$work/data"
+# No published ports; exact client source IP fixed in an isolated CI network.
+docker network create --internal --subnet=172.30.248.0/24 "$net" >/dev/null
+start() {
+  docker run -d --name "$db" --network "$net" --ip 172.30.248.2 --network-alias mano-db-ci \
+    -e MANO_DB_SYNTHETIC_CANDIDATE=true -e MANO_DB_APP_CIDR=172.30.248.10/32 -e MANO_DB_OWNER_CIDR=172.30.248.11/32 \
+    -e PGDATA=/var/lib/postgresql/18/docker -e POSTGRES_PASSWORD_FILE=/run/mano-db-secrets/bootstrap-password \
+    --mount "type=bind,src=$work/data,dst=/var/lib/postgresql" \
+    --mount "type=bind,src=$work/secrets,dst=/run/mano-db-secrets,readonly" "$image" >/dev/null
+}
+wait_db() {
+  for i in $(seq 1 60); do
+    # Ensure server listens on TCP, not just initdb temporary unix socket.
+    if docker exec "$db" pg_isready -h 127.0.0.1 -p 5432 >/dev/null 2>&1; then return; fi
+    if [ "$(docker inspect -f '{{.State.Running}}' "$db")" != true ]; then echo 'Candidate database startup failed.' >&2; return 1; fi
+    sleep 1
+  done
+  echo 'Candidate database readiness timed out.' >&2; return 1
+}
+start; wait_db
+app_password=$(openssl rand -hex 32)
+owner_password=$(openssl rand -hex 32)
+# All accounts and values here are disposable. Do not print their passwords.
+docker exec -i -u postgres "$db" psql -X -v ON_ERROR_STOP=1 -d postgres -v app_password="$app_password" -v owner_password="$owner_password" >/dev/null <<'SQL'
+CREATE ROLE mano_care_owner LOGIN PASSWORD :'owner_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
+CREATE ROLE mano_care_app LOGIN PASSWORD :'app_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
+CREATE DATABASE mano_care OWNER mano_care_owner;
+REVOKE CONNECT ON DATABASE mano_care FROM PUBLIC;
+GRANT CONNECT ON DATABASE mano_care TO mano_care_app;
+SQL
+docker exec -i -u postgres "$db" psql -X -v ON_ERROR_STOP=1 -d mano_care >/dev/null <<'SQL'
+CREATE TABLE public.synthetic_connection_receipt(id integer PRIMARY KEY);
+INSERT INTO public.synthetic_connection_receipt VALUES (1);
+GRANT SELECT ON public.synthetic_connection_receipt TO mano_care_app;
+SQL
+client() {
+  local mode="$1" ca="$2" host="$3" source_ip="$4" role="$5" database="$6" password="$7" query="$8"
+  docker run --rm --network "$net" --ip "$source_ip" --entrypoint psql \
+    -e PGPASSWORD="$password" -e PGSSLMODE="$mode" -e PGSSLROOTCERT="/cert/$ca" \
+    -v "$work/client:/cert:ro" "$image" -XAt -w -v ON_ERROR_STOP=1 -h "$host" -U "$role" -d "$database" -c "$query"
+}
+positive() {
+  [ "$(client verify-full ca.crt mano-db-ci 172.30.248.10 mano_care_app mano_care "$app_password" 'SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()')" = t ]
+  [ "$(client verify-full ca.crt mano-db-ci 172.30.248.10 mano_care_app mano_care "$app_password" 'SELECT count(*) FROM public.synthetic_connection_receipt')" = 1 ]
+}
+reject() {
+  if client "$@" >/dev/null 2>&1; then echo 'Unexpectedly accepted a forbidden connection.' >&2; exit 1; fi
+}
+positive
+[ "$(client verify-full ca.crt mano-db-ci 172.30.248.11 mano_care_owner mano_care "$owner_password" 'SELECT current_user')" = mano_care_owner ]
+reject disable ca.crt mano-db-ci 172.30.248.10 mano_care_app mano_care "$app_password" 'SELECT 1'
+reject verify-full wrong.crt mano-db-ci 172.30.248.10 mano_care_app mano_care "$app_password" 'SELECT 1'
+reject verify-full ca.crt 172.30.248.2 172.30.248.10 mano_care_app mano_care "$app_password" 'SELECT 1'
+reject verify-full ca.crt mano-db-ci 172.30.248.12 mano_care_app mano_care "$app_password" 'SELECT 1'
+reject verify-full ca.crt mano-db-ci 172.30.248.10 mano_care_owner mano_care "$owner_password" 'SELECT 1'
+reject verify-full ca.crt mano-db-ci 172.30.248.10 mano_care_app postgres "$app_password" 'SELECT 1'
+reject verify-full ca.crt mano-db-ci 172.30.248.10 mano_care_app mano_care wrong 'SELECT 1'
+# Recreate, not only restart, against the same explicitly mounted data directory.
+docker rm -f "$db" >/dev/null
+start; wait_db; positive
+echo 'PASS: disposable PostgreSQL verified TLS, CA/host/source/role denial and persistent restart.'
