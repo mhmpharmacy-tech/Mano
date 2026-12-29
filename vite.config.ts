@@ -1,3 +1,4 @@
+import { orbitShelfPhotos } from './scripts/orbit-shelf.ts';
 import { defineConfig, loadEnv } from 'vite';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
@@ -13,10 +14,20 @@ export default defineConfig(({ mode }) => {
   const review = env.VITE_MANO_CATALOG_REVIEW === 'true';
   return ({
   define: {
+    __MANO_SHELF__: JSON.stringify(orbitShelfPhotos()),
     __MANO_IRAN_PACKSHOTS__: JSON.stringify(review ? readIranReferences(process.cwd()) : []),
     __MANO_V16_DISPLAY__: JSON.stringify(review ? readV16Display(process.cwd()) : []),
   },
   plugins: [{
+    name: 'responsive-packshots',
+    apply: 'build',
+    async writeBundle(options) {
+      if (options.dir) {
+        const { buildPackshotSizes } = await import('./scripts/build-packshot-sizes.mjs');
+        await buildPackshotSizes(options.dir);
+      }
+    },
+  }, {
     name: 'exclude-review-photo-assets',
     enforce: 'pre',
     resolveId(source) {

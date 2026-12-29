@@ -80,3 +80,9 @@ test('generic suspension guide leaves water, shaking and discard to the exact pa
   assert.match(guide.storageSummaryFa, /همین بطری/);
   assert.doesNotMatch(guide.checklistStepsFa.join(' '), /دو مرحله|خط نشان|۱۵ ثانیه/);
 });
+
+test('mask seal precedes actuation in the spacer walkthrough',()=>{
+  const steps=MEDICATION_ACADEMY_GUIDES.find(g=>g.id==='inhaler_spacer')!.checklistStepsFa;
+  const seal=steps.findIndex(s=>s.includes('بدون نشت هوا'));
+  assert.ok(seal>=0 && steps.findIndex(s=>s.includes('۱ پاف'))>seal);
+});

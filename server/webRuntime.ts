@@ -95,7 +95,7 @@ const hashedWebAsset = /^assets\/[^/]+-[A-Za-z0-9_-]{8,}\.(?:js|css)$/;
 /** Cache only Vite's content-addressed JS/CSS; images with stable names can change. */
 export function productionAssetCache(filePath: string, distDir: string): string {
   const relative = path.relative(distDir, filePath).split(path.sep).join('/');
-  return hashedWebAsset.test(relative)
+  return hashedWebAsset.test(relative) || /^assets\/thumb-v1\/(320|640)\/[a-f0-9]{64}\.webp$/.test(relative)
     ? 'public, max-age=31536000, immutable'
     : 'no-store';
 }

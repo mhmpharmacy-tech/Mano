@@ -1,10 +1,12 @@
-import { orbitPackageKeys } from './OrbitShelf.tsx';
+import {useCatalogSearch} from './CatalogSearchScope.tsx';
+import { orbitPackageKeys } from '../domain/orbitShelfKeys.ts';
 import { OrbitIndex } from './OrbitIndex.tsx';
 import { isOwnerCatalogVisible } from '../domain/unifiedProductReview.ts';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
-import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
+import { packshotSizes, normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
 import { atlasResidualReference, atlasResidualSearchNotice, atlasDisplayableIdentificationReference } from '../domain/atlasResidualReference.ts';
-import { useContext, useEffect, useId, useState, type ReactNode } from 'react';
+import { toggleAtlasSelection, MAX_ATLAS_COMPARE_PRODUCTS } from '../domain/atlasComparison.ts';
+import { useMemo, useContext, useEffect, useId, useState, type ReactNode } from 'react';
 import { atlasDeviceBrowseGuides, atlasDeviceGuideSearch } from '../domain/atlasDeviceGuideSearch.ts';
 import { routeToHash } from '../navigation/routes.ts';
 import { AtlasBrowseSession } from './atlasBrowseSession.ts';
@@ -84,12 +86,16 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const remember = session?.remember;
   const [filter, setFilter] = useState(saved?.filter ?? '');
   const category = fixedCategory || filter || undefined;
-  const [query, setQuery] = useState(saved?.query ?? '');
+  const [query, setQuery] = useCatalogSearch(atlasMode);
   const [subCategory, setSubCategory] = useState(saved?.subCategory ?? '');
   const [showMissing, setShowMissing] = useState(saved?.showMissing ?? false);
   const subcategories = category ? SUBCATEGORIES[category] : undefined;
   const matchesSubcategory = (key: string) => !subcategories || !subCategory || subcategoryFor(key, category) === subCategory;
-  const activeProducts = searchPublicAtlasProducts(query, category).filter(p => matchesSubcategory(p.key));
+  const [form,setForm] = useState(saved?.form ?? '');
+  const results = useMemo(()=>searchPublicAtlasProducts(query,category),[query,category]);
+  const choices = results.filter(p=>matchesSubcategory(p.key));
+  const forms = [...new Set(choices.map(p=>p.reportedIdentity?.form).filter((x):x is string=>!!x))].sort();
+  const activeProducts = choices.filter(p=>!form||p.reportedIdentity?.form===form);
   // Count image units, not individual brands. A missing per-product link does not
   // imply a missing package reference for its active/form/strength group.
   const unitKey = (p: (typeof activeProducts)[number]) => {
@@ -109,13 +115,13 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const [catalogPage,setCatalogPage] = useState(saved?.catalogPage ?? 0);
   const [familyLimit,setFamilyLimit] = useState(saved?.familyLimit ?? 12);
   useEffect(() => {
-    remember?.({ query, filter, subCategory, showMissing, page, layout, catalogPage, familyLimit });
-  }, [remember, query, filter, subCategory, showMissing, page, layout, catalogPage, familyLimit]);
+    remember?.({ form, query, filter, subCategory, showMissing, page, layout, catalogPage, familyLimit });
+  }, [remember, form, query, filter, subCategory, showMissing, page, layout, catalogPage, familyLimit]);
   const selectCategory = (value: string) => {
-    setFilter(value); setSubCategory(''); setShowMissing(false); setPage(0); setCatalogPage(0); setFamilyLimit(12);
+    setForm(''); setFilter(value); setSubCategory(''); setShowMissing(false); setPage(0); setCatalogPage(0); setFamilyLimit(12);
   };
   const selectSubcategory = (value: string) => {
-    setSubCategory(value); setPage(0); setCatalogPage(0); setFamilyLimit(12); setShowMissing(false);
+    setForm(''); setSubCategory(value); setPage(0); setCatalogPage(0); setFamilyLimit(12); setShowMissing(false);
   };
   const searchId = useId();
   const activeSubcategoryLabel = subcategories?.[subCategory];
@@ -152,7 +158,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const isIdentificationSearch = atlasMode && query.trim().length > 0;
   const showGroupedVisuals = !isIdentificationSearch && Boolean(category);
   const updateQuery = (value: string) => {
-    setQuery(value); setPage(0); setCatalogPage(0); setFamilyLimit(12); setShowMissing(false);
+    setForm(''); setQuery(value); setPage(0); setCatalogPage(0); setFamilyLimit(12); setShowMissing(false);
   };
   const catalogResultPanel = (<details key={isIdentificationSearch ? 'typed-results' : noVisualResults ? 'text-first' : 'visual-first'} open={isIdentificationSearch || Boolean(category && noVisualResults)} className="space-y-2 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3" aria-label="نتایج کاتالوگ" data-testid="atlas-catalog-results">
       <summary className="min-h-[44px] cursor-pointer font-bold leading-7 text-[var(--mano-primary)] focus-visible:outline-2 focus-visible:outline-offset-2">{isIdentificationSearch ? 'محصولات پیدا شده' : 'فهرست همه محصولات'} ({catalogMatches.length.toLocaleString('fa-IR')})</summary>
@@ -181,6 +187,12 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
             {product.reportedIdentity?.form&&<span className="break-words rounded-md border border-[var(--mano-border)] px-2 py-1">{product.reportedIdentity.form}</span>}
           </div>
           {photoStatus && <p className="text-xs" data-testid="atlas-result-photo-status">{photoStatus}</p>}{thumbnail && identificationPath && thumbnail===identificationPath && <p className="rounded-lg border border-amber-300 bg-amber-50 p-2 text-xs font-semibold text-amber-950 dark:bg-amber-950 dark:text-amber-100">{identification?.warning}</p>}<AtlasDetailLink productKey={product.key}/>
+          {session && !product.packageIdentificationOnly && <button className="mano-btn-outline min-h-11 px-3 text-xs" type="button"
+            disabled={!session.selected.includes(product) && (session.selected.length>=MAX_ATLAS_COMPARE_PRODUCTS || session.selected.some(p=>p.group!==product.group))}
+            aria-pressed={session.selected.includes(product)}
+            onClick={()=>session.setSelected(prev=>toggleAtlasSelection(prev,product))}>
+            {session.selected.includes(product)?'حذف از مقایسه':'افزودن به مقایسه'}
+          </button>}
           </div>
           </div>
         </li>;
@@ -206,6 +218,14 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
         className="min-h-[48px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
       {atlasMode && <p id={searchId+'-hint'} className="text-xs leading-6 text-[var(--mano-ink)]">نام یا غلظت روی بسته را بنویسید؛ عدد و واحد را با هم وارد کنید.</p>}
     </div>
+    {session && session.selected.length>0 && <button className="mano-btn-primary min-h-11 w-full" type="button" onClick={session.compare}>
+      مقایسه انتخاب‌ها ({session.selected.length.toLocaleString('fa-IR')}) · تا چهار محصول از یک گروه
+    </button>}
+    {atlasMode && isIdentificationSearch && forms.length>1 && <label className="block text-sm">شکل فرآورده
+      <select className="mx-2 max-w-full min-h-11 rounded-xl border bg-[var(--mano-surface)] px-2" value={form} onChange={e=>{setForm(e.target.value);setCatalogPage(0);}}>
+        <option value="">همه شکل‌ها</option>{forms.map(v=><option key={v}>{v}</option>)}
+      </select>
+    </label>}
     {retiredQuery && <p role="status" data-testid="atlas-retired-search" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm leading-6">این محصول در فهرست فعال اطلس نیست. اطلس محصول دیگری را به‌عنوان جایگزین نشان نمی‌دهد.</p>}
     {atlasMode && <p role="status" aria-atomic="true" data-testid="atlas-search-status" className={isIdentificationSearch && !retiredQuery ? 'break-words text-xs leading-6' : 'sr-only'}>
       {isIdentificationSearch && !retiredQuery ? `${catalogMatches.length.toLocaleString('fa-IR')} نتیجه در ${searchScope}` : ''}
@@ -349,9 +369,13 @@ function PackageIdentity({ photo }: { photo: GalleryPhoto }) {
 }
 
 function AtlasResultThumbnail({path}:{path:string}) {
+  const file = packshotSizes(path);
+  const [original,setOriginal] = useState(false);
   const [failed,setFailed] = useState(false);
   return <div aria-hidden="true" className="flex aspect-square items-center justify-center rounded-lg border border-[var(--mano-border)] bg-white p-1">
-    {failed ? <span className="text-center text-[11px] text-[var(--mano-ink)]">عکس باز نشد</span> : <img alt="" src={normalizedPackshotPath(path)} loading="lazy" decoding="async" onError={event=>{if(!recoverPackshotImage(event.currentTarget,path))setFailed(true);}} className="h-full w-full object-contain"/>}
+    {failed ? <span className="text-center text-[11px] text-[var(--mano-ink)]">عکس باز نشد</span> : <img alt="" src={normalizedPackshotPath(path)} sizes="96px"
+      srcSet={original?undefined:file}
+      loading="lazy" decoding="async" onError={event=>{if(file&&!original){setOriginal(true);return;}if(!recoverPackshotImage(event.currentTarget,path))setFailed(true);}} className="h-full w-full object-contain"/>}
   </div>;
 }
 

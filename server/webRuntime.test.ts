@@ -262,3 +262,10 @@ test('graceful shutdown force-closes an unfinished response only at the deadline
   assert.ok(Date.now() - started >= 40);
   request.destroy();
 });
+
+test('only versioned, digest-named package thumbnails are cached',()=>{
+  const name='a'.repeat(64)+'.webp';
+  assert.match(productionAssetCache('/build/assets/thumb-v1/320/'+name,'/build'),/immutable/);
+  for(const suffix of ['320/photo.webp','800/'+name,'320/'+name+'.js'])
+    assert.equal(productionAssetCache('/build/assets/thumb-v1/'+suffix,'/build'),'no-store');
+});

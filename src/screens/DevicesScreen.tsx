@@ -1,3 +1,4 @@
+import {EquipmentSequence} from '../components/EquipmentSequence.tsx';
 import { CompactToolGroup } from '../components/CompactToolGroup.tsx';
 import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
 import React, { useState } from 'react';
@@ -16,6 +17,7 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
   const { navigate } = useMano();
   const [selectedId, setSelectedId] = useState(DEVICE_GUIDES.find(d=>d.id===initialGuideId)?.id ?? DEVICE_GUIDES[0].id);
 
+  const showAcademy = initialGuideId && !['thermometry','weight_height_measurement','nebulizer_vs_spacer_humidifier'].includes(initialGuideId);
   const activeGuide = DEVICE_GUIDES.find((d) => d.id === selectedId) ?? DEVICE_GUIDES[0];
 
   return (
@@ -30,8 +32,13 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      {initialGuideId && <MedicationUseAcademyPanel initialGuideId={initialGuideId} />}
+      {showAcademy && <MedicationUseAcademyPanel initialGuideId={initialGuideId} />}
 
+      <EquipmentSequence id="measuring" title="پیمانه، قاشق مدرج و قطره‌چکان" steps={[
+        'واحد میلی‌لیتر را روی پیمانه همان دارو بررسی کنید. خط‌های این تصویر برای اندازه‌گیری نیستند.',
+        'قاشق دارویی مدرج را با قاشق خانگی جایگزین نکنید. وسیله متناسب با دستور را از داروساز بگیرید.',
+        'قطره‌چکان مخصوص همان فرآورده را به کار ببرید. تعداد قطره را با یک ضریب ثابت به میلی‌لیتر تبدیل نکنید.'
+      ]}/>
       {/* Device Guides Selector & Active Panel */}
       <section className="mano-sheet-section space-y-4">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="انتخاب وسیله مراقبتی">
@@ -58,6 +65,7 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
           </p>
 
         <div role="tabpanel" aria-label={activeGuide.titleFa} className="space-y-4 border-t border-[var(--mano-hairline)] pt-4">
+          <EquipmentSequence key={activeGuide.id} id={activeGuide.id} title={activeGuide.titleFa} steps={activeGuide.checklistFa}/>
           <div>
             <h3 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
               {activeGuide.titleFa}
@@ -114,7 +122,7 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
         </div>
       </section>
 
-      {!initialGuideId && <DisclosureSection titleFa="آموزش استفاده از دارو و وسایل" density="compact" summaryTestId="devices-academy-open">
+      {!showAcademy && <DisclosureSection titleFa="آموزش استفاده از دارو و وسایل" density="compact" summaryTestId="devices-academy-open">
         <MedicationUseAcademyPanel />
       </DisclosureSection>}
 

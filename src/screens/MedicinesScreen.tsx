@@ -1,5 +1,6 @@
 import { CompactToolGroup } from '../components/CompactToolGroup.tsx';
 import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
+import {useCatalogSearch} from '../components/CatalogSearchScope.tsx';
 import React, { useMemo, useState } from 'react';
 import {
   ArrowLeftRight,
@@ -120,7 +121,7 @@ function DosageFormIcon({
 
 export const MedicinesScreen: React.FC = () => {
   const { checkedMedSafetyIds, toggleMedSafetyItem, navigate } = useMano();
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useCatalogSearch();
   const [clinicalCategoryFilter, setClinicalCategoryFilter] = useState<MedicationClinicalCategoryId>('all');
   const [dosageFormFilter, setDosageFormFilter] = useState<GuideFilter>('all');
   const [safetyTierFilter, setSafetyTierFilter] = useState<'all' | MedicationSafetyTier>('all');
@@ -178,6 +179,9 @@ export const MedicinesScreen: React.FC = () => {
         onBackHome={() => navigate({ name: 'home' })}
       />
 
+      <button type="button" className="mano-btn-outline min-h-11" onClick={()=>navigate({name:'product-atlas'})}>
+        جست‌وجوی تصویر، برند و مقایسه بسته‌ها
+      </button>
       {/* Calm Anti-Self-Medication Editorial Note */}
       <div
         data-testid="parent-medication-guard-banner"

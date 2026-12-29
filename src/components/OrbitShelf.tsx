@@ -1,21 +1,17 @@
-import photos from '../data/catalog-review/published-product-photos.json';
-import { isOwnerCatalogVisible } from '../domain/unifiedProductReview.ts';
-import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
+import {orbitPackageKeys} from '../domain/orbitShelfKeys.ts';
 
-export const orbitPackageKeys = [
-  'base:alhavi-adokid', 'base:alhavi-neo-zinc', 'base:zisttakhmir-pedilact', 'base:bsk-liposofer',
-];
+declare const __MANO_SHELF__: {key:string;src:string;sizes?:string}[];
 const shelfLabels = ['آدوکید', 'نئوزینک', 'پدی‌لاکت', 'لیپوزوفر'];
-const shelfPhotos = orbitPackageKeys.flatMap(key =>
-  photos.entries.filter(photo => photo.productKey === key && isOwnerCatalogVisible(key)));
 
 export function OrbitShelf() {
-  return <span className="orbit-shelf">{shelfPhotos.map(photo =>
-    <span key={photo.productKey}>
-    <img src={normalizedPackshotPath(photo.path, photo.sha256)} alt=""
-      onError={event => {
-        if (!recoverPackshotImage(event.currentTarget, photo.path)) event.currentTarget.hidden = true;
-      }} />
-    <small>{shelfLabels[orbitPackageKeys.indexOf(photo.productKey)]}</small>
+  return <span className="orbit-shelf">{__MANO_SHELF__.map(photo =>
+    <span key={photo.key}>
+      <img src={photo.src} alt="" srcSet={photo.sizes} sizes="80px" decoding="async"
+        onError={event=>{
+          const img=event.currentTarget;
+          if(img.hasAttribute('srcset')) img.removeAttribute('srcset');
+          else img.hidden=true;
+        }}/>
+      <small>{shelfLabels[orbitPackageKeys.indexOf(photo.key)]}</small>
     </span>)}</span>;
 }

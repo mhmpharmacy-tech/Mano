@@ -1449,7 +1449,17 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const targetRow = catalog.locator("ul > li").filter({ has: page.locator(`[data-atlas-product-link=${JSON.stringify(candidate.key)}]`) });
     const thumbnail = targetRow.locator(`img[src=${JSON.stringify(candidate.path)}]`);
     await thumbnail.evaluate(async image => { image.loading = "eager"; await image.decode(); });
-    assert.equal(await thumbnail.evaluate(image => image.naturalWidth), 1600);
+    const binding = registry.entries.find(row => row.displayPath === candidate.path);
+    const current = await thumbnail.evaluate(image => new URL(image.currentSrc).pathname);
+    const width = [320,640].find(size => current === '/assets/thumb-v1/'+size+'/'+binding.displaySha256+'.webp');
+    assert.ok(width, 'Thumbnail must match the registered display image digest');
+    const dimensions = await thumbnail.evaluate(async image => Promise.all([image.src,image.currentSrc].map(async src=>{
+      const decoded=new Image();
+      decoded.src=src;
+      await decoded.decode();
+      return [decoded.naturalWidth,decoded.naturalHeight];
+    })));
+    assert.deepEqual(dimensions,[[1600,1600],[width,width]]);
     assert.equal(await targetRow.locator("img").count(), 1, "The row must keep a single image");
 
   } finally {
@@ -1986,6 +1996,29 @@ try {
   const emptyPistonStyle = await emptySyringe.getByTestId("oral-syringe-piston").getAttribute("style");
   assert.match(emptyPistonStyle, /translateX\(0px\)/);
   assert.ok(await preview.evaluate(el => el.previousElementSibling?.tagName === "HEADER"), "Syringe preview is the first section");
+  await calculator.getByRole("button",{name:/شربت‌های سرفه/}).click();
+  const syrup = calculator.getByRole("combobox",{name:/شربت روی نسخه/});
+  await syrup.selectOption("family:pediabest-cough");
+  const syrupAge=calculator.getByLabel("سن کودک به ماه کامل",{exact:true});
+  await syrupAge.fill("۱۱");
+  assert.match(await calculator.innerText(),/بوتولیسم/);
+  assert.equal(await calculator.getByLabel(/حجم تجویزشده برای یک نوبت/).count(),0);
+  await syrupAge.fill("۶۰");
+  const prescribed = calculator.getByLabel(/حجم تجویزشده برای یک نوبت/);
+  await prescribed.fill("۲٫۵");
+  await calculator.getByRole("combobox",{name:/ظرفیت سرنگ/}).selectOption("5");
+  await calculator.getByRole("checkbox").check();
+  await calculator.getByTestId("oral-syringe-guide").locator("svg").waitFor();
+  const marked = calculator.locator('[data-volume-ul="2500"][data-selected="true"]');
+  assert.equal(await marked.getAttribute("x1"), "160");
+  assert.ok(await marked.evaluate(line=>line.getBoundingClientRect().height>0 && Number(line.getAttribute("stroke-width"))>0));
+  await prescribed.fill("۲٫۶");
+  assert.equal(await calculator.getByTestId("oral-syringe-guide").count(),0);
+  await syrup.selectOption("family:pelargin-kids");
+  assert.equal(await prescribed.inputValue(),"");
+  await syrupAge.fill("");
+  await calculator.getByRole("button",{name:/بازگشت به محاسبه‌گر/}).click();
+  await preview.waitFor();
   assert.equal(await calculator.getByTestId("dose-save-timeline-btn").count(), 0);
   assert.equal(await calculator.getByTestId("fever-dose-timeline-card").count(), 0);
 

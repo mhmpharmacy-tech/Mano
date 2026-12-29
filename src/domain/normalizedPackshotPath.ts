@@ -18,3 +18,10 @@ export function recoverPackshotImage(image: Pick<HTMLImageElement,'getAttribute'
   image.src=path;
   return true;
 }
+
+export function packshotSizes(path:string) {
+  const digest=display.get(path)?.displaySha256;
+  return digest && /^[a-f0-9]{64}$/.test(digest)
+    ? [320,640].map(width=>`/assets/thumb-v1/${width}/${digest}.webp ${width}w`).join(', ')
+    : undefined;
+}

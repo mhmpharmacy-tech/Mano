@@ -1,3 +1,4 @@
+import { CatalogSearchScope } from './components/CatalogSearchScope.tsx';
 import React from 'react';
 import { ManoProvider, useMano } from './state/ManoStore.tsx';
 import { AppShell } from './components/AppShell.tsx';
@@ -166,6 +167,7 @@ const AppContent: React.FC = () => {
   const screenEnterClass = route.name === 'symptoms' ? 'mano-symptom-screen-enter' : 'mano-screen-enter';
   return (
     <AppShell key={dataGeneration}>
+      <CatalogSearchScope key={route.name==='product-atlas'||route.name==='medicines'?'catalog':'other'}>
       <RouteErrorBoundary key={routeTransitionKey} onHome={route.name === 'home' ? undefined : () => navigate({ name: 'home' })}>
         <React.Suspense fallback={<RouteLoadingSkeleton />}>
           <div className={screenEnterClass}>
@@ -173,6 +175,7 @@ const AppContent: React.FC = () => {
           </div>
         </React.Suspense>
       </RouteErrorBoundary>
+      </CatalogSearchScope>
     </AppShell>
   );
 };

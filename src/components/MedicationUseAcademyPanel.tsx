@@ -1,3 +1,4 @@
+import {EquipmentSequence} from './EquipmentSequence.tsx';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -600,6 +601,7 @@ export const MedicationUseAcademyPanel: React.FC<{
           {activeGuide.leafletNoteFa}
         </div>
 
+        {activeGuide.id==='inhaler_spacer' ? <SpacerSequence steps={activeGuide.checklistStepsFa}/> : <EquipmentSequence key={activeGuide.id} id={activeGuide.id} title={activeGuide.shortTitleFa} steps={activeGuide.checklistStepsFa} />}
         {/* Interactive Checklist */}
         <div className="space-y-2.5 rounded-[16px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)]/55 p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -699,3 +701,30 @@ export const MedicationUseAcademyPanel: React.FC<{
     </section>
   );
 };
+
+// Sequence reference: Alder Hey, Care of a Child with Asthma, PIAG 78, p. 4.
+// https://www.alderhey.nhs.uk/wp-content/uploads/2023/06/Care-of-a-Child-with-Asthma-or-a-Wheezy-Episode-PIAG-78.pdf
+function SpacerSequence({steps}:{steps:readonly string[]}) {
+  const [step,setStep]=useState(0);
+  return <details className="rounded-2xl border p-3">
+    <summary className="min-h-11 cursor-pointer font-bold">نمایش مرحله‌ای دمیار و ماسک</summary>
+    <svg viewBox="0 0 300 110" className="mx-auto w-full max-w-sm" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3">
+      <g className="motion-safe:transition-transform motion-safe:duration-500" style={{transform:step>=2?'translateX(0px)':'translateX(-22px)'}}>
+        <path d="M105 46H72V19H49V72H105Z" fill="var(--mano-primary-soft)"/>
+        <rect x="52" y={step===3?13:6} width="17" height="12" rx="3" fill="currentColor"/>
+      </g>
+      <rect x="99" y="33" width="106" height="52" rx="15" fill="var(--mano-primary-soft)"/>
+      <path d="M205 48Q226 47 243 23Q256 20 256 35V85Q254 96 244 93Q225 70 205 70Z" fill="var(--mano-info-soft)"/>
+      {step>=2 && <path d="M262 29V89" stroke="var(--mano-primary)" strokeWidth="5" strokeLinecap="round"/>}
+      {step===3 && <g className="mano-spacer-flow" stroke="none" fill="var(--mano-primary)">
+        {[0,1,2,3,4].map(i=><circle key={i} cx={120+i*14} cy={58+(i%3-1)*9} r="4"/>)}
+      </g>}
+    </svg>
+    <p className="text-xs">طرح آموزشی وسیله · حرکت تصویر زمان‌سنج نیست</p>
+    <p key={step} aria-live="polite" className="py-2 text-sm leading-7">{toPersianDigits(step+1)} از {toPersianDigits(steps.length)} · {steps[step]}</p>
+    <div className="flex justify-between gap-2">
+      <button type="button" className="mano-btn-outline min-h-11" disabled={!step} onClick={()=>setStep(step-1)}>قبلی</button>
+      <button type="button" className="mano-btn-primary min-h-11" onClick={()=>setStep((step+1)%steps.length)}>{step===steps.length-1?'از ابتدا':'مرحله بعد'}</button>
+    </div>
+  </details>;
+}

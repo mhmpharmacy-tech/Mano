@@ -1541,6 +1541,24 @@ details[open] > *:not(summary) {
   [data-testid=product-atlas-screen] .orbit-pack-examples {margin-block-start:0}
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mano-spacer-pass {
+    from { transform: translateX(-15px); opacity: .3; }
+    to { transform: translateX(22px); opacity: 1; }
+  }
+  .mano-spacer-flow { animation: mano-spacer-pass .9s ease-out both; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes eq-shake { 25% {transform:rotate(14deg)} 75% {transform:rotate(-14deg)} }
+  @keyframes eq-drop { from {transform:translateY(0)} to {transform:translateY(18px);opacity:.15} }
+  @keyframes eq-flow { from {stroke-dashoffset:110} to {stroke-dashoffset:0} }
+  @keyframes eq-reveal { from {opacity:.15;transform:translateY(6px)} to {opacity:1;transform:translateY(0)} }
+  .eq-shake {transform-origin:117px 66px;animation:eq-shake .52s ease-in-out 3}
+  .eq-drop {animation:eq-drop 1.2s ease-in both}
+  .eq-flow {stroke-dasharray:110;animation:eq-flow 1s ease-out both}
+  .eq-reveal, [data-testid^="equipment-sequence-"] svg {animation:eq-reveal .42s ease-out both}
+}
+
 /* Family guide and record */
 .mano-reference-shell[data-reference-workspace=family] > [data-reference-nav] {background:var(--mano-surface)}
 @media(min-width:64rem) and (max-width:90rem) {
