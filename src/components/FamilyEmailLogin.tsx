@@ -110,7 +110,7 @@ export function FamilyEmailLogin({ api, run, onLogin, onNotice, disabled }: Prop
         <button className={button} disabled={disabled}>{mode === 'enroll' ? 'ثبت رمز خانواده' : 'دریافت کد ورود'}</button>
       </form>
       {selfSignup && mode==='login' && <button type="button" disabled={disabled} className="mano-btn-outline min-h-11 rounded-xl px-3 text-sm" onClick={()=>{setMode('signup');onNotice('');}}>ساخت حساب خانواده</button>}
-      {emailOnly && mode==='login' && <button type="button" disabled={disabled} className="mano-btn-outline min-h-11 rounded-xl px-3 text-sm" onClick={()=>setUsePassword(v=>!v)}>{usePassword?'بازگشت به ورود با کد ایمیلی':'ورود با رمز و کد ایمیلی'}</button>}
+      {emailOnly && mode==='login' && <button type="button" disabled={disabled} className="mano-btn-outline min-h-11 rounded-xl px-3 text-sm" onClick={()=>setUsePassword(v=>!v)}>{usePassword?'بازگشت به ورود با کد ایمیلی':selfSignup?'ورود با رمز و کد ایمیلی':'فقط حساب‌های قدیمی: ورود با رمز'}</button>}
       {(!emailOnly || usePassword || mode === 'enroll') ? <>
         <button type="button" disabled={disabled} className="mano-btn-outline min-h-11 rounded-xl px-3 text-sm" onClick={() => { setMode(mode === 'login' ? 'enroll' : 'login'); onNotice(''); }}>{mode === 'login' ? 'دعوت‌نامه دارم؛ انتخاب رمز' : 'قبلاً رمز انتخاب کرده‌ام'}</button>
         <p className="text-xs leading-6 text-[var(--mano-muted)]">رمز را فراموش کرده‌اید؟ برای بررسی هویت و دریافت دعوت‌نامه تازه با داروخانه تماس بگیرید.</p>
