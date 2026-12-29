@@ -137,6 +137,10 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     assert.equal(await atlas.getByTestId('atlas-public-results').count(), 0, 'Atlas landing must not load a mixed image wall');
     const examples = atlas.locator('.orbit-pack-examples a');
     assert.equal(await examples.count(), 4, 'Show the four curated package links on landing');
+    const sampleImages = examples.locator('img');
+    assert.equal(await sampleImages.count(), 4);
+    await sampleImages.evaluateAll(images => Promise.all(images.map(image => image.decode())));
+    assert.equal(await sampleImages.evaluateAll(images => images.every(img => img.naturalWidth === 1600)), true);
     const scoped = atlas.getByTestId('atlas-quick-categories');
     await scoped.getByRole('button', { name: /^مکمل‌ها/ }).click();
     const photoGrid = atlas.getByTestId('atlas-public-results');
@@ -144,6 +148,10 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     assert.equal(await examples.count(), 0, 'Do not duplicate examples in category results');
     assert.ok(await photoGrid.locator('figure[data-photo-category="supplement"]').count());
     assert.equal(await photoGrid.locator('figure:not([data-photo-category="supplement"])').count(), 0);
+    await scoped.getByRole('button', { name: 'پوست و بهداشت', exact: true }).click();
+    assert.equal(await scoped.getByRole('button', { name: /^پوست [۰-۹]/ }).getAttribute('aria-pressed'), 'true');
+    assert.ok(await photoGrid.locator('figure[data-photo-category="skin_care"]').count());
+    assert.equal(await photoGrid.locator('figure[data-photo-category="supplement"]').count(), 0);
     await atlas.getByRole('button', { name: 'پاک‌کردن فیلتر', exact: true }).click();
     assert.equal(await photoGrid.count(), 0);
     await openRoute('my-child', 'my-child-screen');
