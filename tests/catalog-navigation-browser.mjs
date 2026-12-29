@@ -158,14 +158,17 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     await sample.click();
     assert.equal(await meds.inputValue(), 'نمونه تست\nقطره آهن لیپوزوفر بنیان سلامت کسری');
     await page.getByTestId('child-profile-save-btn').click();
-    const shelf = page.locator('.profile-meds');
+    const shelf = page.locator('.profile-pack-summary');
     await shelf.waitFor();
     await page.getByText("مشخصات کودک در حافظه همین دستگاه ذخیره شد.", { exact: true }).first().waitFor();
     await page.reload();
     await shelf.waitFor();
     assert.equal(await shelf.locator('li').count(), 2);
     assert.equal(await shelf.locator('img').count(), 1);
+    assert.equal(await shelf.locator('figcaption').innerText(), '۲');
     await shelf.locator('img').evaluate(img => img.decode());
+    assert.equal(await shelf.locator('img').getAttribute('alt'), 'قطره آهن لیپوزوفر بنیان سلامت کسری');
+    assert.ok(await shelf.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
   } finally {
     await context.close();
   }
