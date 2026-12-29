@@ -6,13 +6,13 @@
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 44,
+    "withCandidateEvidence": 48,
     "exactPackageVerified": 10,
     "pendingExactPackage": 65,
-    "currentExactStorage": 85,
-    "currentActiveMissingExactStorageNonConflict": 618,
-    "exactGeneralStorageVerified": 16,
-    "pendingGeneralStorageVerification": 59,
+    "currentExactStorage": 87,
+    "currentActiveMissingExactStorageNonConflict": 616,
+    "exactGeneralStorageVerified": 18,
+    "pendingGeneralStorageVerification": 57,
     "releaseApprovedExactPackage": 10
   },
   "records": [
@@ -336,15 +336,26 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "manufacturer_leaflet_candidate",
-      "candidateEvidenceFa": "بروشور خود شرکت حکیم، استامینوفن سوسپانسیون ۱۲۰ میلی‌گرم/۵ میلی‌لیتر، صفحه دارای عنوان شرایط نگهداری: ظرف دربسته، کمتر از ۳۰ درجه، محافظت از نور/رطوبت/یخ‌زدگی؛ پس از هر مصرف در بطری محکم بسته شود. در صفحه رسمی و تصویر بروشور حجم ۱۲۰ میلی‌لیتر تصریح نشده؛ پیلیکس حجم ۱۲۰ میلی‌لیتر همین محصول را ثبت کرده است. مهلت پس از بازکردن مشخص نیست.",
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "شرایط نگهداری از صفحه ۲ بروشور رسمی حکیم برای سوسپانسیون 120 mg/5mL خوانده شد. حجم ۱۲۰ میلی‌لیتر از پیلیکس است و در بروشور نیامده است.",
       "candidateSources": [
         "https://hakimpharm.com/wp-content/uploads/2023/07/Acetaminophen.pdf",
         "https://hakimpharm.com/product/سوسپانسیون-استامینوفن/",
         "https://pillix.ir/medicine/med-u0ji"
       ],
       "releaseApproved": false,
-      "storageGapFa": "بروشور خود شرکت حکیم، استامینوفن سوسپانسیون ۱۲۰ میلی‌گرم/۵ میلی‌لیتر، صفحه دارای عنوان شرایط نگهداری: ظرف دربسته، کمتر از ۳۰ درجه، محافظت از نور/رطوبت/یخ‌زدگی؛ پس از هر مصرف در بطری محکم بسته شود. در صفحه رسمی و تصویر بروشور حجم ۱۲۰ میلی‌لیتر تصریح نشده؛ پیلیکس حجم ۱۲۰ میلی‌لیتر همین محصول را ثبت کرده است. مهلت پس از بازکردن مشخص نیست."
+      "storageGapFa": "مهلت مصرف پس از بازشدن در بروشور حکیم تأیید نشده است.",
+      "verifiedGeneralStorage": {
+        "textFa": "سوسپانسیون استامینوفن حکیم را زیر ۳۰ درجه سانتی‌گراد در ظرف دربسته، دور از نور، رطوبت و دسترس کودکان نگه دارید. از یخ‌زدگی محافظت کنید و پس از هر مصرف در بطری را محکم ببندید.",
+        "sourceUrl": "https://hakimpharm.com/wp-content/uploads/2023/07/Acetaminophen.pdf",
+        "scope": "manufacturer_leaflet_and_pack_listing",
+        "checkedDate": "2026-12-29"
+      },
+      "afterOpeningReview": {
+        "status": "pending",
+        "textFa": "مهلت مصرف پس از بازشدن در بروشور حکیم تأیید نشده است.",
+        "sourceUrl": "https://hakimpharm.com/wp-content/uploads/2023/07/Acetaminophen.pdf"
+      }
     },
     {
       "key": "family:adwikid-alhavi",
@@ -388,15 +399,26 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "manufacturer_product_candidate",
-      "candidateEvidenceFa": "صفحه رسمی ایبوکیم حکیم ۱۰۰ میلی‌گرم/۵ میلی‌لیتر: زیر ۳۰ درجه، حفاظت از نور و یخ‌زدگی؛ دور از دید و دسترس کودک. حجم ۱۲۰ میلی‌لیتر در پایگاه پیلیکس ثبت شده اما در بخش خوانای رسمی سازنده تصریح نشده؛ فایل راهنما لینک دارد ولی تصویر آن در ابزار قابل بازیابی نبود. مهلت پس از بازکردن مشخص نیست.",
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "شرایط نگهداری از صفحه ۱ بروشور رسمی حکیم برای سوسپانسیون 100 mg/5 mL خوانده شد. حجم ۱۲۰ میلی‌لیتر از پیلیکس است و در بروشور نیامده است.",
       "candidateSources": [
         "https://hakimpharm.com/product/سوسپانسیون-ایبوکیم/",
         "https://hakimpharm.com/wp-content/uploads/2025/09/Ibukim-syrup.pdf",
         "https://pillix.ir/medicine/med-bbmc"
       ],
       "releaseApproved": false,
-      "storageGapFa": "صفحه رسمی ایبوکیم حکیم ۱۰۰ میلی‌گرم/۵ میلی‌لیتر: زیر ۳۰ درجه، حفاظت از نور و یخ‌زدگی؛ دور از دید و دسترس کودک. حجم ۱۲۰ میلی‌لیتر در پایگاه پیلیکس ثبت شده اما در بخش خوانای رسمی سازنده تصریح نشده؛ فایل راهنما لینک دارد ولی تصویر آن در ابزار قابل بازیابی نبود. مهلت پس از بازکردن مشخص نیست."
+      "storageGapFa": "مهلت مصرف پس از بازشدن در بروشور حکیم تأیید نشده است.",
+      "verifiedGeneralStorage": {
+        "textFa": "سوسپانسیون ایبوکیم را زیر ۳۰ درجه سانتی‌گراد و دور از نور و دسترس کودکان نگه دارید. از یخ‌زدگی محافظت کنید.",
+        "sourceUrl": "https://hakimpharm.com/wp-content/uploads/2025/09/Ibukim-syrup.pdf",
+        "scope": "manufacturer_leaflet_and_pack_listing",
+        "checkedDate": "2026-12-29"
+      },
+      "afterOpeningReview": {
+        "status": "pending",
+        "textFa": "مهلت مصرف پس از بازشدن در بروشور حکیم تأیید نشده است.",
+        "sourceUrl": "https://hakimpharm.com/wp-content/uploads/2025/09/Ibukim-syrup.pdf"
+      }
     },
     {
       "key": "family:ibuprofen-kharazmi",
@@ -880,10 +902,12 @@
         ]
       },
       "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "candidateEvidenceFa": "پیلیکس برای بسته ۵۰ میلی‌لیتر آفا شیمی را سازنده و تهران شیمی را صاحب پروانه معرفی می‌کند.",
+      "candidateSources": [
+        "https://pillix.ir/medicine/med-csf6"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای سفیکسیم — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از تهیه یافت نشد."
+      "storageGapFa": "پیلیکس برای بسته ۵۰ میلی‌لیتر آفا شیمی را سازنده و تهران شیمی را صاحب پروانه معرفی می‌کند. دستور نگهداری همین عرضه احراز نشد."
     },
     {
       "key": "family:afaxim-afachemi",
@@ -1055,10 +1079,12 @@
         ]
       },
       "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "candidateEvidenceFa": "صفحه اکسیر سوسپانسیون ۱۰۰ و ۲۰۰ را معرفی کرده است.",
+      "candidateSources": [
+        "https://exir.co.ir/product/zimexir-suspension-100-200/"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای زیمکسیر — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از تهیه یافت نشد."
+      "storageGapFa": "صفحه اکسیر سوسپانسیون ۱۰۰ و ۲۰۰ را معرفی کرده است. دستور نگهداری همین عرضه احراز نشد."
     },
     {
       "key": "family:azithromycin-toliddaru",
@@ -1077,10 +1103,12 @@
         ]
       },
       "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "candidateEvidenceFa": "دارویاب غلظت ۲۰۰ در ۵ و حجم ۳۰ میلی‌لیتر تولید دارو را ثبت کرده است.",
+      "candidateSources": [
+        "https://www.darooyab.ir/B-1228130274/AZITHROMYCIN-T-D-200MG-5ML-30ML-SUSP"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای آزیترومایسین — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از تهیه یافت نشد."
+      "storageGapFa": "دارویاب غلظت ۲۰۰ در ۵ و حجم ۳۰ میلی‌لیتر تولید دارو را ثبت کرده است. دستور نگهداری همین عرضه احراز نشد."
     },
     {
       "key": "family:azithromycin-farabi",
@@ -1570,10 +1598,12 @@
         ]
       },
       "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "candidateEvidenceFa": "فارماشیمی سوسپانسیون ۱۰۰ میلی‌گرم در ۵ میلی‌لیتر با حجم ۱۲۰ میلی‌لیتر را معرفی کرده است.",
+      "candidateSources": [
+        "https://pharmachemie.co/shop/%D9%85%D8%B3%DA%A9%D9%86-%D8%A7%D8%B3%DA%A9%D9%84%D8%AA%DB%8C-%D8%B9%D8%B6%D9%84%D8%A7%D9%86%DB%8C/P136-%D8%A7%DB%8C%D8%A8%D9%88%D9%BE%D8%B1%D9%88%D9%81%D9%86-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C.html"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای ایبوپروفن فارماشیمی — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "فارماشیمی سوسپانسیون ۱۰۰ میلی‌گرم در ۵ میلی‌لیتر با حجم ۱۲۰ میلی‌لیتر را معرفی کرده است. دستور نگهداری همین عرضه احراز نشد."
     },
     {
       "key": "pack:artiman-zingaman-120",
