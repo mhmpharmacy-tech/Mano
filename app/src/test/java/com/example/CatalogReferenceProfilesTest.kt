@@ -174,10 +174,10 @@ class CatalogReferenceProfilesTest {
             key
         }.toSet()
         assertEquals(75, reviewedKeys.size)
-        val inUsePendingKeys = setOf("family:cetirizine-daroupakhsh", "family:stadin-d-raha-200", "family:stadin-dc-raha-200", "family:stadin-g-raha-200", "pack:colda-maris-pro-20", "pack:salmex-sina-mdi-25-200")
+        val inUsePendingKeys = setOf("family:acetaminophen-hakim", "family:ibukim-hakim", "family:cetirizine-daroupakhsh", "family:stadin-d-raha-200", "family:stadin-dc-raha-200", "family:stadin-g-raha-200", "pack:colda-maris-pro-20", "pack:salmex-sina-mdi-25-200")
         val verifiedGeneralKeys = inUsePendingKeys + verifiedInUseKeys
         assertEquals(counts.getInt("withExactStorage") - reviewedKeys.size + verifiedGeneralKeys.size, archivedExactStorage.size)
-        assertEquals(85, root.getJSONObject("counts").getInt("withExactStorage"))
+        assertEquals(87, root.getJSONObject("counts").getInt("withExactStorage"))
         val contradictoryStorage = rawByKey.filterValues { row ->
             row.optBoolean("storageExact", false) && row.optJSONArray("missingFields")?.let { fields ->
                 (0 until fields.length()).any { fields.optString(it) == "storageExact" }
