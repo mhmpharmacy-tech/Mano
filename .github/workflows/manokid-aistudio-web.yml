@@ -19,7 +19,7 @@ on:
       - "scripts/*care*"
       - "scripts/liara-shared-review.mjs"
       - "liara_post_build.sh"
-      - "independent-backend/care/liara-host.mjs"
+      - "independent-backend/care/**"
       - "scripts/iran-packshot-review.ts"
       - "scripts/iran-visual-review.ts"
       - "src/**"
