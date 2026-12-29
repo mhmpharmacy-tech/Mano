@@ -10,18 +10,19 @@ suffix=$(openssl rand -hex 5)
 net="mano-pg-ci-$suffix"
 db="mano-pg-ci-$suffix"
 image="mano-pg-ci:$suffix"
+data_volume="mano-pg-data-$suffix"
+secret_volume="mano-pg-secrets-$suffix"
 cleanup() {
   docker rm -f "$db" >/dev/null 2>&1 || true
   docker network rm "$net" >/dev/null 2>&1 || true
+  docker volume rm "$data_volume" "$secret_volume" >/dev/null 2>&1 || true
   docker image rm "$image" >/dev/null 2>&1 || true
-  sudo rm -rf -- "$work"
+  rm -rf -- "$work"
 }
 trap cleanup EXIT
-mkdir "$work/data" "$work/secrets" "$work/client" "$work/ca"
+mkdir "$work/secrets" "$work/client" "$work/ca"
 chmod 0700 "$work/secrets" "$work/ca"
 docker build -t "$image" .
-uid=$(docker run --rm --network none --entrypoint id "$image" -u postgres)
-gid=$(docker run --rm --network none --entrypoint id "$image" -g postgres)
 openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=MANO disposable CA' -keyout "$work/ca/ca.key" -out "$work/client/ca.crt" >/dev/null 2>&1
 openssl req -new -newkey rsa:2048 -nodes -subj '/CN=mano-db-ci' -keyout "$work/secrets/server.key" -out "$work/ca/request.csr" >/dev/null 2>&1
 printf 'subjectAltName=DNS:mano-db-ci\nextendedKeyUsage=serverAuth\n' > "$work/ca/extensions"
@@ -30,15 +31,19 @@ openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=Wrong disposable CA
 openssl rand -hex 32 > "$work/secrets/bootstrap-password"
 chmod 0644 "$work/client/"*.crt "$work/secrets/server.crt"
 chmod 0600 "$work/secrets/server.key" "$work/secrets/bootstrap-password"
-sudo chown -R "$uid:$gid" "$work/secrets" "$work/data"
+docker volume create "$data_volume" >/dev/null
+docker volume create "$secret_volume" >/dev/null
+# Set ownership from inside Docker, avoiding host UID mapping assumptions.
+docker run --rm --network none --user 0:0 --entrypoint sh -v "$data_volume:/var/lib/postgresql" "$image" -c 'chown postgres:postgres /var/lib/postgresql; chmod 0700 /var/lib/postgresql'
+tar -C "$work/secrets" -cf - . | docker run --rm -i --network none --user 0:0 --entrypoint sh -v "$secret_volume:/run/mano-db-secrets" "$image" -c 'tar -xf - -C /run/mano-db-secrets && chown -R postgres:postgres /run/mano-db-secrets && chmod 0700 /run/mano-db-secrets && chmod 0600 /run/mano-db-secrets/server.key /run/mano-db-secrets/bootstrap-password'
 # No published ports; exact client source IP fixed in an isolated CI network.
 docker network create --internal --subnet=172.30.248.0/24 "$net" >/dev/null
 start() {
   docker run -d --name "$db" --network "$net" --ip 172.30.248.2 --network-alias mano-db-ci \
     -e MANO_DB_SYNTHETIC_CANDIDATE=true -e MANO_DB_APP_CIDR=172.30.248.10/32 -e MANO_DB_OWNER_CIDR=172.30.248.11/32 \
     -e PGDATA=/var/lib/postgresql/18/docker -e POSTGRES_PASSWORD_FILE=/run/mano-db-secrets/bootstrap-password \
-    --mount "type=bind,src=$work/data,dst=/var/lib/postgresql" \
-    --mount "type=bind,src=$work/secrets,dst=/run/mano-db-secrets,readonly" "$image" >/dev/null
+    --mount "type=volume,src=$data_volume,dst=/var/lib/postgresql" \
+    --mount "type=volume,src=$secret_volume,dst=/run/mano-db-secrets,readonly" "$image" >/dev/null
 }
 wait_db() {
   for i in $(seq 1 60); do
