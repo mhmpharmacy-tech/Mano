@@ -136,11 +136,11 @@ test('all 75 storage records distinguish verified general storage from unresolve
   assert.equal(reconciled.length, 75);
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
-  const approvedKeys = ['family:amoxicillin-farabi', 'family:amoxicillin-kowsar', 'family:amoxil-jaber', 'family:azithromycin-farabi', 'family:clavicillin-kowsar', 'family:coamoxiclav-jaber', 'family:amoxicillin-loghman', 'family:amoxicillin-loghman-125', 'family:afamox-afachemi'];
+  const approvedKeys = ['pack:simorgh-attentalin-120', 'family:amoxicillin-farabi', 'family:amoxicillin-kowsar', 'family:amoxil-jaber', 'family:azithromycin-farabi', 'family:clavicillin-kowsar', 'family:coamoxiclav-jaber', 'family:amoxicillin-loghman', 'family:amoxicillin-loghman-125', 'family:afamox-afachemi'];
   assert.ok(review.records.every(row => row.releaseApproved === approvedKeys.includes(row.key)));
   const pending = reconciled.filter(row => row.storageReconciliation20261226 === 'exact_general_storage_verified_in_use_pending');
   const complete = reconciled.filter(row => row.storageReconciliation20261226 === 'manufacturer_storage_and_in_use_verified');
-  assert.deepEqual(pending.map(row => row.key).sort(), ["family:stadin-d-raha-200","family:stadin-dc-raha-200","family:stadin-g-raha-200","pack:colda-maris-pro-20","pack:salmex-sina-mdi-25-200"]);
+  assert.deepEqual(pending.map(row => row.key).sort(), ["family:cetirizine-daroupakhsh","family:stadin-d-raha-200","family:stadin-dc-raha-200","family:stadin-g-raha-200","pack:colda-maris-pro-20","pack:salmex-sina-mdi-25-200"]);
   assert.deepEqual(complete.map(row => row.key).sort(), approvedKeys.sort());
   for (const row of reconciled) {
     const profile = getCatalogReferenceProfile(row.key);
@@ -150,12 +150,12 @@ test('all 75 storage records distinguish verified general storage from unresolve
       assert.ok(!profile.missingFields.includes('storageExact'), row.key);
       if (pending.includes(row)) assert.match(profile.afterOpeningNoteFa ?? '', /تأیید نشده است/, row.key);
       else {
-        const expectedInUse = row.key === 'family:clavicillin-kowsar' ? /۱۰ روز/ : /۷ روز/;
+        const expectedInUse = row.key === 'pack:simorgh-attentalin-120' ? /۳۰ روز/ : row.key.startsWith('family:amoxicillin-loghman') ? /۱۴ روز/ : row.key === 'family:clavicillin-kowsar' ? /۱۰ روز/ : /۷ روز/;
         assert.match(profile.afterOpeningNoteFa ?? '', expectedInUse, row.key);
         if (row.key === 'family:clavicillin-kowsar') assert.match(profile.afterOpeningNoteFa ?? '', /۱۰ روز/, row.key);
         if (row.key === 'family:amoxil-jaber') assert.match(profile.afterOpeningNoteFa ?? '', /۱۴ روز/, row.key);
         if (row.key.endsWith('-farabi')) assert.match(profile.afterOpeningNoteFa ?? '', /۲۰ تا ۲۵/, row.key);
-        else assert.match(profile.afterOpeningNoteFa ?? '', /یخچال/, row.key);
+        else if (row.key !== 'pack:simorgh-attentalin-120') assert.match(profile.afterOpeningNoteFa ?? '', /یخچال/, row.key);
         assert.doesNotMatch(profile.afterOpeningNoteFa ?? '', /تأیید نشده است/, row.key);
       }
       continue;
