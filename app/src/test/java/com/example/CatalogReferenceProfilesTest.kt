@@ -166,7 +166,7 @@ class CatalogReferenceProfilesTest {
         val archivedExactStorage = rawByKey.filterValues { it.optBoolean("storageExact", false) }.keys
         val storageReconciliation = JSONObject(readText("docs/review/catalog-storage-reconciliation-20261226.json"))
         val reconciliationRows = storageReconciliation.getJSONArray("records")
-        val verifiedInUseKeys = setOf("family:amoxicillin-farabi", "family:azithromycin-farabi", "family:amoxicillin-kowsar", "family:clavicillin-kowsar", "family:amoxil-jaber", "family:coamoxiclav-jaber", "family:amoxicillin-loghman", "family:amoxicillin-loghman-125")
+        val verifiedInUseKeys = setOf("family:amoxicillin-farabi", "family:azithromycin-farabi", "family:amoxicillin-kowsar", "family:clavicillin-kowsar", "family:amoxil-jaber", "family:coamoxiclav-jaber", "family:amoxicillin-loghman", "family:amoxicillin-loghman-125", "family:afamox-afachemi")
         val reviewedKeys = (0 until reconciliationRows.length()).map { index ->
             val row = reconciliationRows.getJSONObject(index)
             val key = row.getString("key")
@@ -177,7 +177,7 @@ class CatalogReferenceProfilesTest {
         val inUsePendingKeys = setOf("family:stadin-d-raha-200", "family:stadin-dc-raha-200", "family:stadin-g-raha-200", "pack:colda-maris-pro-20", "pack:salmex-sina-mdi-25-200")
         val verifiedGeneralKeys = inUsePendingKeys + verifiedInUseKeys
         assertEquals(counts.getInt("withExactStorage") - reviewedKeys.size + verifiedGeneralKeys.size, archivedExactStorage.size)
-        assertEquals(82, root.getJSONObject("counts").getInt("withExactStorage"))
+        assertEquals(83, root.getJSONObject("counts").getInt("withExactStorage"))
         val contradictoryStorage = rawByKey.filterValues { row ->
             row.optBoolean("storageExact", false) && row.optJSONArray("missingFields")?.let { fields ->
                 (0 until fields.length()).any { fields.optString(it) == "storageExact" }
@@ -199,6 +199,7 @@ class CatalogReferenceProfilesTest {
                         "family:clavicillin-kowsar" -> listOf("۱۰ روز", "یخچال")
                         "family:amoxicillin-kowsar", "family:coamoxiclav-jaber" -> listOf("۷ روز", "یخچال")
                         "family:amoxicillin-loghman", "family:amoxicillin-loghman-125" -> listOf("۱۴ روز", "یخچال")
+                        "family:afamox-afachemi" -> listOf("۷ روز", "۱۴ روز", "دمای اتاق", "یخچال")
                         "family:amoxil-jaber" -> listOf("۷ روز", "۱۴ روز", "دمای اتاق", "یخچال")
                         else -> listOf("۷ روز", "۲۰ تا ۲۵")
                     }
