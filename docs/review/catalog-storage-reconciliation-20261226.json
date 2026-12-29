@@ -7,13 +7,13 @@
     "reviewed": 75,
     "metadataConflictsResolved": 75,
     "withCandidateEvidence": 35,
-    "exactPackageVerified": 8,
-    "pendingExactPackage": 67,
-    "currentExactStorage": 82,
-    "currentActiveMissingExactStorageNonConflict": 621,
-    "exactGeneralStorageVerified": 13,
-    "pendingGeneralStorageVerification": 62,
-    "releaseApprovedExactPackage": 8
+    "exactPackageVerified": 9,
+    "pendingExactPackage": 66,
+    "currentExactStorage": 83,
+    "currentActiveMissingExactStorageNonConflict": 620,
+    "exactGeneralStorageVerified": 14,
+    "pendingGeneralStorageVerification": 61,
+    "releaseApprovedExactPackage": 9
   },
   "records": [
     {
@@ -766,10 +766,24 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
-      "releaseApproved": false
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "صفحه رسمی محصول آفاموکس آفا شیمی (بخش «بروشور دارو») قدرت‌های ۱۲۵ و ۲۵۰ میلی‌گرم را ذکر می‌کند و برای پودر خشک نگهداری زیر ۳۰ درجه و دور از رطوبت؛ برای سوسپانسیون آماده تا ۷ روز در دمای اتاق یا ۱۴ روز در یخچال را بیان می‌کند. پیلیکس برای همین برند/غلظت، بطری ۱۰۰ میلی‌لیتر را ثبت کرده است.",
+      "candidateSources": [
+        "https://afachemi.com/products/afamox-suspension/",
+        "https://pillix.ir/medicine/med-69x5"
+      ],
+      "releaseApproved": true,
+      "verifiedGeneralStorage": {
+        "textFa": "طبق راهنمای رسمی آفاموکس ۲۵۰ mg/5 mL: پودر خشک را زیر ۳۰ درجه سانتی‌گراد و دور از رطوبت نگهداری کنید.",
+        "sourceUrl": "https://afachemi.com/products/afamox-suspension/",
+        "scope": "manufacturer_leaflet_and_exact_pack_listing",
+        "checkedDate": "2026-12-29"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_leaflet_verified",
+        "textFa": "پس از آماده‌سازی، حداکثر ۷ روز در دمای اتاق یا ۱۴ روز در یخچال نگهداری شود؛ پس از مهلت مربوطه باقی‌مانده دور ریخته شود.",
+        "sourceUrl": "https://afachemi.com/products/afamox-suspension/"
+      }
     },
     {
       "key": "family:amoxil-jaber",
