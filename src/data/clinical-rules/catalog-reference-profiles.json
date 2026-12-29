@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 85,
+    "withExactStorage": 87,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -11398,13 +11398,12 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "فرآورده‌های ترکیبی حاوی استامینوفن؛ خطر دریافت تکراری. وارفارین؛ نیازمند بررسی داروساز.",
       "warningsFa": "خطر آسیب کبدی در مصرف بیش از حد یا هم‌زمانی با فرآورده حاوی استامینوفن. بیماری کبدی و حساسیت به ترکیبات باید بررسی شوند. در شک به مصرف بیش از حد، ارزیابی فوری حتی بدون علامت لازم است. طبق AAP (2026)، مصرف زیر دو سال بدون راهنمایی پزشک توصیه نمی‌شود؛ تب در ۱۲ هفته نخست زندگی نیازمند ارزیابی فوری است. در واکنش پوستی شدید مانند تاول یا راش جدید، مصرف متوقف و ارزیابی پزشکی فوری انجام شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "سوسپانسیون استامینوفن حکیم را زیر ۳۰ درجه سانتی‌گراد در ظرف دربسته، دور از نور، رطوبت و دسترس کودکان نگه دارید. از یخ‌زدگی محافظت کنید و پس از هر مصرف در بطری را محکم ببندید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
@@ -11412,7 +11411,9 @@
       "sources": [
         "https://pillix.ir/medicine/med-u0ji",
         "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://hakimpharm.com/wp-content/uploads/2023/07/Acetaminophen.pdf",
+        "https://hakimpharm.com/product/سوسپانسیون-استامینوفن/"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -11426,13 +11427,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "مهلت مصرف پس از بازشدن در بروشور حکیم تأیید نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۲۰ میلی‌گرم (mg)/۵میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "استامینوفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_general_storage_verified_in_use_pending"
     },
     {
       "key": "family:adwikid-alhavi",
@@ -11533,13 +11534,12 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "NSAID دیگر، ضدانعقاد، کورتیکواستروئید و دیورتیک؛ بررسی خطر و شرایط مصرف لازم است.",
       "warningsFa": "کم‌آبی، استفراغ یا اسهال با از دست رفتن مایعات و بیماری کلیوی نیازمند ارزیابی پیش از مصرف هستند. خطر خونریزی گوارشی؛ مدفوع سیاه یا استفراغ خونی نیازمند ارزیابی فوری است. سابقه حساسیت به NSAID یا واکنش به داروهای تب‌بر بررسی شود. طبق راهنمای AAP، زیر شش ماه بدون تجویز پزشک استفاده نشود؛ در کودک کم‌آب خطر آسیب کلیوی اهمیت ویژه دارد. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "سوسپانسیون ایبوکیم را زیر ۳۰ درجه سانتی‌گراد و دور از نور و دسترس کودکان نگه دارید. از یخ‌زدگی محافظت کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
@@ -11547,7 +11547,9 @@
       "sources": [
         "https://pillix.ir/medicine/med-bbmc",
         "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2cf2f35b-5d66-e3ff-e063-6294a90a9b45&type=display",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://hakimpharm.com/product/سوسپانسیون-ایبوکیم/",
+        "https://hakimpharm.com/wp-content/uploads/2025/09/Ibukim-syrup.pdf"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -11561,13 +11563,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "مهلت مصرف پس از بازشدن در بروشور حکیم تأیید نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "ایبوپروفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_general_storage_verified_in_use_pending"
     },
     {
       "key": "family:ibuprofen-kharazmi",
