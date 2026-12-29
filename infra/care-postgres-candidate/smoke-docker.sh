@@ -44,10 +44,10 @@ wait_db() {
   for i in $(seq 1 60); do
     # Ensure server listens on TCP, not just initdb temporary unix socket.
     if docker exec "$db" pg_isready -h 127.0.0.1 -p 5432 >/dev/null 2>&1; then return; fi
-    if [ "$(docker inspect -f '{{.State.Running}}' "$db")" != true ]; then echo 'Candidate database startup failed.' >&2; return 1; fi
+    if [ "$(docker inspect -f '{{.State.Running}}' "$db")" != true ]; then echo 'Candidate database startup failed.' >&2; docker logs "$db" 2>&1 | tail -n 40 >&2; return 1; fi
     sleep 1
   done
-  echo 'Candidate database readiness timed out.' >&2; return 1
+  echo 'Candidate database readiness timed out.' >&2; docker logs "$db" 2>&1 | tail -n 40 >&2; return 1
 }
 start; wait_db
 app_password=$(openssl rand -hex 32)
