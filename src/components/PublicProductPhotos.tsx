@@ -1,3 +1,4 @@
+import { AtlasQuickCompare } from './AtlasQuickCompare.tsx';
 import { orbitPackageKeys } from './OrbitShelf.tsx';
 import { OrbitIndex } from './OrbitIndex.tsx';
 import { isOwnerCatalogVisible } from '../domain/unifiedProductReview.ts';
@@ -223,11 +224,13 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       {packageExamples.length > 0 && <section className="orbit-pack-examples" aria-label="نمونه‌های بسته‌بندی">
         <h2 className="font-bold">شناخت بسته‌بندی محصولات کودک</h2>
         <div>{packageExamples.map(photo => (
-          <a key={photo.productKey} href={'#/product-atlas/'+encodeURIComponent(photo.productKey)}>
+          <div className="atlas-example-card" key={photo.productKey}>
+          <a href={'#/product-atlas/'+encodeURIComponent(photo.productKey)}>
             <AtlasResultThumbnail path={photo.path} eager/>
             <strong>{galleryTitle(photo)}</strong>
-            <small>مشاهده مشخصات و تصویر بسته</small>
           </a>
+          <AtlasQuickCompare productKey={photo.productKey}/>
+          </div>
         ))}</div>
       </section>}
       <OrbitIndex search={term=>{selectCategory(''); updateQuery(term); document.getElementById(searchId)?.focus();}} />
@@ -357,6 +360,6 @@ function AtlasResultThumbnail({path, eager = false}:{path:string; eager?:boolean
 
 function AtlasDetailLink({productKey}:{productKey:string}){
   if(!findActiveAtlasProduct(productKey))return null;
-  return <a data-atlas-product-link={productKey} className="mt-2 inline-flex min-h-[44px] items-center text-sm font-bold text-[var(--mano-primary)] underline" href={'#/product-atlas/'+encodeURIComponent(productKey)}>مشخصات و پرسش از داروساز</a>;
+  return <><a data-atlas-product-link={productKey} className="mt-2 inline-flex min-h-[44px] items-center text-sm font-bold text-[var(--mano-primary)] underline" href={'#/product-atlas/'+encodeURIComponent(productKey)}>مشخصات و پرسش از داروساز</a><AtlasQuickCompare productKey={productKey}/></>;
 }
 
