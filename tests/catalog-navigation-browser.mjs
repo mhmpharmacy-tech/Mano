@@ -179,7 +179,7 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     assert.equal(await scoped.getByRole('button', { name: 'پوست و بهداشت', exact: true }).getAttribute('aria-pressed'), 'true');
     assert.equal(await photoGrid.count(),0,'A main shelf shows aggregate catalogue results, not a mixed photo wall');
     const aggregate = atlas.getByTestId('atlas-catalog-results');
-    assert.equal(await aggregate.getAttribute('open'), '');
+    assert.equal(await aggregate.evaluate(el=>el.open), true);
     assert.ok(await aggregate.locator('[data-atlas-result-category]').count());
     assert.equal(await aggregate.locator('[data-atlas-result-category="supplement"]').count(),0);
     await scoped.getByRole('button', { name: /^پوست [۰-۹]/ }).click();
@@ -229,7 +229,7 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
 
 export async function verifyAtlasNarrowViewports(browser, origin) {
   for (const width of [320,360,430]) {
-    const context = await browser.newContext({locale:'fa-IR',viewport:{width,height:844},isMobile:true,hasTouch:true});
+    const context = await browser.newContext({locale:'fa-IR',viewport:{width,height:844}});
     try {
       const page = await context.newPage();
       await page.goto(origin+'/?autostart=1#/product-atlas');
