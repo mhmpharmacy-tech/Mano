@@ -12,10 +12,12 @@ db="mano-pg-ci-$suffix"
 image="mano-pg-ci:$suffix"
 data_volume="mano-pg-data-$suffix"
 secret_volume="mano-pg-secrets-$suffix"
+restore_volume="mano-pg-restore-$suffix"
+source_volume="$data_volume"
 cleanup() {
   docker rm -f "$db" >/dev/null 2>&1 || true
   docker network rm "$net" >/dev/null 2>&1 || true
-  docker volume rm "$data_volume" "$secret_volume" >/dev/null 2>&1 || true
+  docker volume rm "$source_volume" "$restore_volume" "$secret_volume" >/dev/null 2>&1 || true
   docker image rm "$image" >/dev/null 2>&1 || true
   rm -rf -- "$work"
 }
@@ -58,6 +60,7 @@ start; wait_db
 app_password=$(openssl rand -hex 32)
 owner_password=$(openssl rand -hex 32)
 # All accounts and values here are disposable. Do not print their passwords.
+provision_roles() {
 docker exec -i -u postgres "$db" psql -X -v ON_ERROR_STOP=1 -d postgres -v app_password="$app_password" -v owner_password="$owner_password" >/dev/null <<'SQL'
 CREATE ROLE mano_care_owner LOGIN PASSWORD :'owner_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
 CREATE ROLE mano_care_app LOGIN PASSWORD :'app_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
@@ -65,7 +68,10 @@ CREATE DATABASE mano_care OWNER mano_care_owner;
 REVOKE CONNECT ON DATABASE mano_care FROM PUBLIC;
 GRANT CONNECT ON DATABASE mano_care TO mano_care_app;
 SQL
+}
+provision_roles
 docker exec -i -u postgres "$db" psql -X -v ON_ERROR_STOP=1 -d mano_care >/dev/null <<'SQL'
+SET ROLE mano_care_owner;
 CREATE TABLE public.synthetic_connection_receipt(id integer PRIMARY KEY);
 INSERT INTO public.synthetic_connection_receipt VALUES (1);
 GRANT SELECT ON public.synthetic_connection_receipt TO mano_care_app;
@@ -96,3 +102,28 @@ reject verify-full ca.crt mano-db-ci 172.30.248.10 mano_care_app mano_care wrong
 docker rm -f "$db" >/dev/null
 start; wait_db; positive
 echo 'PASS: disposable PostgreSQL verified TLS, CA/host/source/role denial and persistent restart.'
+
+# Exercise logical backup via verified TLS as the database owner. The dump
+# contains only the synthetic row; a fresh independent volume is the restore target.
+umask 077
+docker run --rm --network "$net" --ip 172.30.248.11 --entrypoint pg_dump \
+  -e PGPASSWORD="$owner_password" -e PGSSLMODE=verify-full -e PGSSLROOTCERT=/cert/ca.crt \
+  -v "$work/client:/cert:ro" "$image" -w -Fc -h mano-db-ci -U mano_care_owner -d mano_care > "$work/synthetic.dump"
+test -s "$work/synthetic.dump"
+docker rm -f "$db" >/dev/null
+docker volume create "$restore_volume" >/dev/null
+docker run --rm --network none --user 0:0 --entrypoint sh -v "$restore_volume:/var/lib/postgresql" "$image" -c 'mkdir -p /var/lib/postgresql/18/docker; chown -R postgres:postgres /var/lib/postgresql; chmod 0700 /var/lib/postgresql /var/lib/postgresql/18 /var/lib/postgresql/18/docker'
+data_volume="$restore_volume"
+start; wait_db; provision_roles
+# Restore via the verified TLS owner connection, not the bootstrap superuser.
+docker run --rm -i --network "$net" --ip 172.30.248.11 --entrypoint pg_restore \
+  -e PGPASSWORD="$owner_password" -e PGSSLMODE=verify-full -e PGSSLROOTCERT=/cert/ca.crt \
+  -v "$work/client:/cert:ro" "$image" -w --exit-on-error -h mano-db-ci -U mano_care_owner -d mano_care < "$work/synthetic.dump"
+positive
+reject verify-full ca.crt mano-db-ci 172.30.248.10 mano_care_app mano_care "$app_password" 'DELETE FROM public.synthetic_connection_receipt'
+reject disable ca.crt mano-db-ci 172.30.248.10 mano_care_app mano_care "$app_password" 'SELECT 1'
+# Original untouched data volume must still contain the original record.
+docker rm -f "$db" >/dev/null
+data_volume="$source_volume"
+start; wait_db; positive
+echo 'PASS: owner TLS logical backup, isolated fresh-volume restore, restored access restrictions and intact source.'
