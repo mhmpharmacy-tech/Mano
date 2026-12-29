@@ -173,15 +173,22 @@ try{
   const ownerScope=JSON.parse(readFileSync(new URL('../../src/data/clinical-rules/owner-catalog-scope-v71.json',import.meta.url),'utf8'));
   const excludedFamilyKeys=new Set(ownerScope.excludedKeys);
   const historicalFamilyKeys=new Set(historicalFamilyRows.map(row=>row.productKey));
-  const expectedFamilyKeys=[...historicalFamilyRows.map(row=>approvedFamilyRows.find(approved=>approved.productKey===row.productKey)??row),...approvedFamilyRows.filter(row=>!historicalFamilyKeys.has(row.productKey))]
-    .filter(row=>row.category==='medicine'&&row.displayScope!=='general_reference'&&!excludedFamilyKeys.has(row.productKey)).map(row=>row.productKey);
+  const formulaFamilyRows=JSON.parse(readFileSync(new URL('../../src/data/catalog-review/owner-formula-gallery.json',import.meta.url),'utf8')).entries;
+  const directPhotoRows=JSON.parse(readFileSync(new URL('../../src/data/catalog-review/published-product-photos.json',import.meta.url),'utf8')).entries;
+  const activeMedicineHashes=new Set(directPhotoRows.filter(row=>row.category==='medicine'&&!excludedFamilyKeys.has(row.productKey)).map(row=>row.sha256));
+  const allMedicineReferences=[...historicalFamilyRows.map(row=>approvedFamilyRows.find(approved=>approved.productKey===row.productKey)??row),...approvedFamilyRows.filter(row=>!historicalFamilyKeys.has(row.productKey)),...formulaFamilyRows]
+    .filter(row=>row.category==='medicine'&&row.displayScope!=='general_reference'&&!excludedFamilyKeys.has(row.productKey));
+  const expectedFamilyKeys=allMedicineReferences
+    .filter(row=>row.ownerVisualApproved===true&&!activeMedicineHashes.has(row.sha256)).map(row=>row.productKey);
+  assert.ok(expectedFamilyKeys.length>12,'Approved medicine references exercise progressive rendering');
+  assert.equal(new Set(expectedFamilyKeys).size,expectedFamilyKeys.length,'Representative product keys are unique');
   assert.equal(await familyCards.count(),Math.min(12,expectedFamilyKeys.length),'Initial atlas family cards are bounded');
   const moreFamily=familyGallery.getByTestId('atlas-more-family-references');
   for(let i=12;i<expectedFamilyKeys.length;i+=12){
     await moreFamily.click();
     await familyCards.nth(Math.min(i+12,expectedFamilyKeys.length)-1).waitFor();
   }
-  assert.deepEqual(await familyCards.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-representative-key'))),expectedFamilyKeys,'Every medicine representative is progressively reachable in original order');
+  assert.deepEqual(await familyCards.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-representative-key'))),expectedFamilyKeys,'Every approved non-duplicate medicine representative is progressively reachable in original order');
   assert.equal(await moreFamily.count(),0);
   const firstKey=await results.locator('[data-product-key]').first().getAttribute('data-product-key');
   assert.ok(firstKey);
