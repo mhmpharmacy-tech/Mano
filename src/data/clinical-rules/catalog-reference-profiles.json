@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 82,
+    "withExactStorage": 85,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -11799,13 +11799,12 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "داروهای آرام‌بخش و سایر عوامل تضعیف‌کننده CNS ممکن است خواب‌آلودگی را افزایش دهند.",
       "warningsFa": "احتمال خواب‌آلودگی وجود دارد. سابقه حساسیت به ستیریزین یا هیدروکسی‌زین بررسی شود. اختلال کلیوی یا کبدی نیازمند ارزیابی پیش از تعیین دوز است. در کودک زیر ۶ ماه ایمنی و اثربخشی ثابت نشده است؛ دوز نسخه‌ای با دوز خودمراقبتی یکسان فرض نشود. هشدار FDA مه ۲۰۲۵: پس از قطع مصرف طولانی‌مدت ستیریزین خوراکی، به‌ندرت خارش شدید جدید گزارش شده است؛ در صورت بروز با پزشک تماس گرفته شود. میزان خطر اختصاصی اطفال مشخص نیست. خارش شدید گزارش‌شده پس از قطع ستیریزین معمولاً طی چند روز و پس از مصرف روزانه طولانی‌مدت (اغلب چند ماه یا بیشتر) ایجاد شده است؛ در صورت بروز با پزشک تماس گرفته شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "شربت ستیریزین داروپخش را زیر ۳۰ درجه سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
@@ -11813,7 +11812,8 @@
       "sources": [
         "https://pillix.ir/medicine/med-uv2l",
         "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=efabbad5-a162-45c8-a896-5af58e5d2d39",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://dppharma.com/content/uploads/files/leaflet%2F%D8%B3%DB%8C%D8%B3%D8%AA%D9%85%20%D8%B9%D8%B5%D8%A8%DB%8C%20%D8%AE%D9%88%D8%AF%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%2Fcetirizine.pdf"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -11827,13 +11827,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "مهلت مصرف پس از بازشدن در بروشور داروپخش تأیید نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۶۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "genericOrActiveDisplayFa": "ستیریزین",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_general_storage_verified_in_use_pending"
     },
     {
       "key": "family:cetirizine-nixada",
@@ -12480,8 +12480,7 @@
       "sources": [
         "https://pillix.ir/medicine/med-1qgb",
         "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
-        "https://www.loghmanpharma.com/product/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86-2/",
-        "https://pillix.ir/medicine/med-1qgb"
+        "https://www.loghmanpharma.com/product/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86-2/"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -12613,8 +12612,7 @@
       "sources": [
         "https://pillix.ir/medicine/med-69x5",
         "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
-        "https://afachemi.com/products/afamox-suspension/",
-        "https://pillix.ir/medicine/med-69x5"
+        "https://afachemi.com/products/afamox-suspension/"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -19412,8 +19410,7 @@
       "sources": [
         "https://pillix.ir/medicine/med-ejo8",
         "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
-        "https://www.loghmanpharma.com/product/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86-2/",
-        "https://pillix.ir/medicine/med-ejo8"
+        "https://www.loghmanpharma.com/product/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86-2/"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -53141,8 +53138,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "شربت اتنتالین را در جای خشک، زیر ۳۰ درجه سانتی‌گراد، دور از نور مستقیم خورشید و دسترس کودکان نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -53150,14 +53147,16 @@
         "active",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 85,
       "completenessTier": "high",
       "sources": [
         "https://asamdaroo.com/product/simorgh-darou-attar-attentalin-syrup-120-ml/",
-        "https://www.darukade.com"
+        "https://www.darukade.com",
+        "https://simorghdarou.com/product/attentalin/",
+        "https://digionlinepharmacy.com/product/attentalin/",
+        "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D8%AA%D9%86%D8%AA%D8%A7%D9%84%DB%8C%D9%86-%D8%B3%DB%8C%D9%85%D8%B1%D8%BA/"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -53172,7 +53171,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از باز کردن بطری، حداکثر تا ۳۰ روز مصرف کنید و پس از آن باقی‌مانده را مصرف نکنید.",
       "nutrientFacts": [
         {
           "ingredientFa": "مکمل تغذیه‌ای/گیاهی کودک (جدول دقیق ویتامین‌ها، مواد معدنی و دوز روی برچسب بررسی شود)",
@@ -53187,7 +53186,7 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "مکمل تغذیه‌ای/گیاهی کودک (جدول دقیق ویتامین‌ها، مواد معدنی و دوز روی برچسب بررسی شود)",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "manufacturer_storage_and_in_use_verified"
     },
     {
       "key": "pack:norm-life-mct-oil-250",
