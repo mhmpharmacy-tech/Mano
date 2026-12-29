@@ -20,6 +20,7 @@ export async function testNoticeOutbox(admin,pool) {
   const {emailLookup}=await import('./family-crypto.mjs');
   const key=Buffer.alloc(32,7),accountId=randomUUID(),id=randomUUID(),address='synthetic@example.invalid';
   const job={id,family_id:accountId,kind:'card',email_cipher:encryptEmail(address,accountId,key),email_lookup:emailLookup(address,key)};
+  const linkedCaseId=randomUUID();
   const fake=({claimed=job,acquired=true,settle=true}={})=>{
     const calls=[];let released=false;
     const pool={connect:async()=>({query:async(sql,args)=>{
@@ -27,6 +28,7 @@ export async function testNoticeOutbox(admin,pool) {
       if(sql.includes('pg_try_advisory_lock'))return {rows:[{acquired}]};
       if(sql.includes('notice_recover_uncertain'))return {rows:[]};
       if(sql.includes('notice_claim'))return {rows:claimed?[claimed]:[]};
+      if(sql.includes('notice_card_target'))return {rows:[{id:linkedCaseId}]};
       if(sql.includes('notice_settle'))return {rows:[{ok:settle}]};
       throw Error('Unexpected worker query');
     },release:destroy=>{assert.equal(destroy,true);released=true;}})};
@@ -48,6 +50,11 @@ export async function testNoticeOutbox(admin,pool) {
   const idle=fake({claimed:null});
   assert.equal(await dispatchOneNotice(idle.pool,async()=>{sends++;},key),'idle');
   assert.equal(sends,2);
+  const direct=fake();
+  assert.equal(await dispatchOneNotice(direct.pool,async(email,kind,target)=>{
+    assert.equal(email,address);assert.equal(kind,'card');assert.equal(target,linkedCaseId);return {acceptedByProvider:true};
+  },key,true),'accepted');
+  assert.deepEqual(direct.calls.find(c=>c.sql.includes('notice_card_target')).args,[id]);
 
   // Test actual MIME construction using the built local mascot, never a live SMTP server.
   const {createCareNoticeMailer}=await import('./care-notice-mailer.mjs');
@@ -68,6 +75,11 @@ export async function testNoticeOutbox(admin,pool) {
   assert.match(captured.text,/دستور مصرف یا زمان مصرف دارو نیست/);
   assert.match(captured.html,/دستور مصرف یا زمان مصرف دارو نیست/);
   assert.doesNotMatch(captured.html,/https?:\/\/|synthetic@example/);
+  assert.deepEqual(await send(address,'card',linkedCaseId),{acceptedByProvider:true});
+  assert.ok(captured.text.includes('https://manokid.com/#/care-cards?login=family&case='+linkedCaseId));
+  assert.ok(captured.html.includes('&amp;case='+linkedCaseId));
+  assert.doesNotMatch(captured.html,/synthetic@example/);
+  await assert.rejects(send(address,'recall',linkedCaseId),/Invalid card notice target/);
   const reject=createCareNoticeMailer(env,()=>({sendMail:async()=>({accepted:[],rejected:[address]})}));
   await assert.rejects(reject(address,'card'),/acceptance not confirmed/);
 
@@ -160,6 +172,10 @@ export async function testNoticeOutbox(admin,pool) {
   }finally{await client.query('ROLLBACK').catch(()=>{});client.release();}
   await admin.query('CREATE ROLE mano_care_notice_worker LOGIN NOINHERIT');
   await admin.query(readFileSync(new URL('notice-worker.sql',import.meta.url),'utf8'));
+  await admin.query(readFileSync(new URL('notice-card-link.sql',import.meta.url),'utf8'));
+  const {rows:[linkGrants]}=await admin.query("SELECT has_function_privilege('mano_care_app','mano_care.notice_card_target(uuid)','EXECUTE') AS app, has_function_privilege('mano_care_notice_worker','mano_care.notice_card_target(uuid)','EXECUTE') AS worker");
+  assert.deepEqual(linkGrants,{app:false,worker:true});
+
   await admin.query(readFileSync(new URL('notice-email-reminders.sql',import.meta.url),'utf8'));
   const db=await admin.connect();
   try{
