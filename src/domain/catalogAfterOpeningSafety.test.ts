@@ -136,7 +136,7 @@ test('all 75 storage records distinguish verified general storage from unresolve
   assert.equal(reconciled.length, 75);
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
-  const approvedKeys = ['family:amoxicillin-farabi', 'family:amoxicillin-kowsar', 'family:amoxil-jaber', 'family:azithromycin-farabi', 'family:clavicillin-kowsar', 'family:coamoxiclav-jaber', 'family:amoxicillin-loghman', 'family:amoxicillin-loghman-125'];
+  const approvedKeys = ['family:amoxicillin-farabi', 'family:amoxicillin-kowsar', 'family:amoxil-jaber', 'family:azithromycin-farabi', 'family:clavicillin-kowsar', 'family:coamoxiclav-jaber', 'family:amoxicillin-loghman', 'family:amoxicillin-loghman-125', 'family:afamox-afachemi'];
   assert.ok(review.records.every(row => row.releaseApproved === approvedKeys.includes(row.key)));
   const pending = reconciled.filter(row => row.storageReconciliation20261226 === 'exact_general_storage_verified_in_use_pending');
   const complete = reconciled.filter(row => row.storageReconciliation20261226 === 'manufacturer_storage_and_in_use_verified');
