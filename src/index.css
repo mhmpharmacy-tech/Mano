@@ -1212,7 +1212,6 @@ details[open] > *:not(summary) {
 .orbit-chart-summary span:first-child {border-color:#ec7669}
 [data-testid=child-profile-overview-card] > .grid > div {background:var(--mano-info-soft);box-shadow:0 6px 14px #30567412;padding:18px}
 [data-testid=child-profile-overview-card] > .grid:not([data-testid=child-overview-clinical-history]) > div:last-child {background:var(--mano-danger-soft)}
-[data-testid=child-profile-overview-card] > div:first-child {background:var(--mano-primary-soft);padding:16px;border-radius:14px}
 [data-testid=child-g6pd-safety-hub] {background:var(--mano-plum-soft);border-radius:14px}
 @media(min-width:64rem){
   [data-testid=fever-dose-screen] [data-testid^=formulation-btn-]:first-child {grid-column:1/-1}
@@ -1556,15 +1555,12 @@ details[open] > *:not(summary) {
 .guide-filter-label {align-self:center;font-size:.85rem;min-width:92px}
 .guide-art {display:flex;flex-wrap:wrap;flex:none;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:.8rem}
 .guide-art > span {flex:1;min-width:0}
-.guide-art img,.profile-meds img {width:100%;aspect-ratio:1;object-fit:contain;background:white;border-radius:10px;border:1px solid var(--mano-hairline)}
+.guide-art img,.profile-pack-shelf img {width:100%;aspect-ratio:1;object-fit:contain;background:white;border-radius:10px;border:1px solid var(--mano-hairline)}
 .guide-art > small {width:100%;color:var(--mano-muted)}
 .guide-art svg {width:54px;height:54px;padding:12px;margin:auto;border-radius:12px;background:var(--mano-primary-soft);color:var(--mano-primary)}
 .guide-art[data-detailed=false] {width:104px;flex-direction:column}
 .guide-art[data-detailed=false] > span {width:100%}
-.guide-art[data-detailed=false]:has(>span+span) > span {width:70px}
 .guide-art[data-detailed=true] > span {flex-basis:136px}
-.profile-meds li {display:flex;align-items:center;gap:8px;white-space:pre-wrap}
-.profile-meds img {width:70px;flex:none}
 @media(min-width:68rem){
   .guide-group {grid-template-columns:repeat(2,minmax(0,1fr))}
   .guide-group > button:only-of-type {grid-column:1/-1}
@@ -1579,3 +1575,26 @@ details[open] > *:not(summary) {
   .guide-group > button > div > div {grid-column:2}
 }
 .guide-art svg.guide-sachet {width:84px;height:auto;padding:0;max-width:100%;background:transparent}
+
+[data-testid=my-child-screen] .mano-page-intro h1 {color:var(--mano-primary);overflow-wrap:anywhere}
+[data-testid=child-overview-clinical-history] > div > div {flex:1;min-width:0}
+.profile-pack-summary {display:grid;gap:12px;align-items:center;margin-block:12px}
+.profile-meds {padding-inline-start:1.2em;list-style:persian;overflow-wrap:anywhere}
+.profile-meds li::marker {color:var(--mano-primary)}
+.profile-pack-shelf {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;max-height:240px;overflow:auto;padding:6px;border-bottom:6px ridge #b6d3da;background:linear-gradient(transparent 75%,#92c8d229)}
+.profile-pack-shelf img {max-width:110px;margin:auto}
+.profile-pack-shelf figure:only-child {grid-column:1/-1}
+@media(min-width:1100px) {
+  .profile-pack-summary:has(.profile-pack-shelf) {grid-template-columns:minmax(0,1fr) 45%}
+  .guide-group .guide-art[data-detailed=false] {width:128px}
+  .guide-group .guide-art[data-detailed=false]:has(>span+span) {width:108px}
+}
+.profile-pack-shelf figure {position:relative;min-width:0}
+.profile-pack-shelf figcaption {position:absolute;inset-inline-start:0;bottom:0;background:var(--mano-primary);color:var(--mano-on-primary);border-radius:8px;line-height:1.6;min-width:1.6em;font-size:.8rem;text-align:center}
+.profile-pack-shelf figure:has(img[hidden]) {display:none}
+@media(min-width:380px) and (max-width:767px) {
+  [data-testid=my-child-screen] .orbit-facts {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  [data-testid=my-child-screen] .orbit-facts > * {padding:12px;line-height:1.7}
+  [data-testid=my-child-screen] .orbit-facts strong {flex-wrap:wrap;font-size:.875rem;gap:4px}
+  [data-testid=my-child-screen] .orbit-facts svg {flex:none;width:26px;height:26px;padding:4px}
+}

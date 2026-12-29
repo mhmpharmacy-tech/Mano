@@ -1,5 +1,5 @@
 import { ProfilePackPicker } from "../components/ProfilePackPicker.tsx";
-import { exactProfilePack } from '../domain/medicineGuideVisuals.ts';
+import { ProfileMedicineShelf } from '../components/ProfileMedicineShelf.tsx';
 import { LabRangeWorksheet } from '../components/FamilyCareIntake.tsx';
 import { PrivateCareScreen, privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useMemo, useRef, useState } from 'react';
@@ -256,6 +256,7 @@ const LegacyMyChildScreen: React.FC = () => {
       : 'سن ثبت نشده';
   const sexSummary = childProfile.sex === 'boy' ? 'پسر' : childProfile.sex === 'girl' ? 'دختر' : null;
   const reportedMeds = (childProfile.currentMedsFa ?? '').split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const profileName = childProfile.aliasFa.trim();
   const summarySubtitleParts = [formattedAgeSummary, sexSummary].filter(Boolean).join(' · ');
 
   const scrollToProfileEditor = () => {
@@ -338,7 +339,21 @@ const LegacyMyChildScreen: React.FC = () => {
         <ManoPageHeader
           variant="sheet"
           eyebrowFa="خانه / پرونده کودک"
-          titleFa="پرونده کودک"
+          titleFa={profileName && profileName !== 'کودک من' ? 'پرونده سلامت کودک من • ' + profileName : 'پرونده سلامت کودک من'}
+          actions={<>
+            <button type="button" className="mano-btn-outline min-h-[44px]" onClick={() => navigate({ name: 'visit-sheet' })}>
+              <FileText aria-hidden="true" className="size-4"/> برگه ویزیت و PDF
+            </button>
+            <button
+              type="button"
+              onClick={scrollToProfileEditor}
+              data-testid="child-overview-edit-btn"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--mano-primary-soft)] px-4 text-xs font-bold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-primary-soft-hover)]"
+            >
+              <PenLine aria-hidden="true" className="h-4 w-4 shrink-0" />
+              <span>ویرایش پروفایل</span>
+            </button>
+          </>}
           descriptionFa="نمای یکپارچه وضعیت، داروها، واکسن‌ها و یادداشت‌های مراقبت کودک"
           accentTone="lavender"
           className="mano-page-intro"
@@ -357,33 +372,6 @@ const LegacyMyChildScreen: React.FC = () => {
           data-testid="child-profile-overview-card"
           className="mano-sheet-section space-y-4"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
-                <Baby aria-hidden="true" className="h-6 w-6 shrink-0" />
-              </span>
-              <div className="min-w-0">
-                <h2 className="font-display-fa break-words text-lg font-extrabold text-[var(--mano-ink)]">
-                  {childProfile.aliasFa.trim() || 'کودک من'}
-                </h2>
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-            <button type="button" className="mano-btn-outline min-h-[44px]" onClick={() => navigate({ name: 'visit-sheet' })}>
-              <FileText aria-hidden="true" className="size-4"/> برگه ویزیت و PDF
-            </button>
-            <button
-              type="button"
-              onClick={scrollToProfileEditor}
-              data-testid="child-overview-edit-btn"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--mano-primary-soft)] px-4 text-xs font-bold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-primary-soft-hover)]"
-            >
-              <PenLine aria-hidden="true" className="h-4 w-4 shrink-0" />
-              <span>ویرایش پروفایل</span>
-            </button>
-            </div>
-          </div>
-
           <div className="orbit-facts">
             <div>
               <strong><Baby aria-hidden="true"/>مشخصات کودک</strong>
@@ -412,23 +400,15 @@ const LegacyMyChildScreen: React.FC = () => {
             <div className="flex items-start gap-2">
               <Pill aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
               <div className="min-w-0">
-                <span className="font-bold text-[var(--mano-muted)]">داروها و مکمل‌های ثبت‌شده در پرونده</span>
-                {reportedMeds.length ? <ul className="profile-meds">
-                  {reportedMeds.map((name, i) => {
-                    const photo = exactProfilePack(name);
-                    return <li key={name + i}>
-                      {photo && <img src={photo.path} alt={photo.name} onError={e => {e.currentTarget.hidden=true;}}/>}
-                      <bdi>{name}</bdi>
-                    </li>;
-                  })}
-                </ul> : <p>دارو یا مکمل ثبت نشده</p>}
+                <span className="font-bold text-[var(--mano-muted)]">داروها و مکمل‌های مصرفی فعلی</span>
+                <ProfileMedicineShelf names={reportedMeds}/>
                 <button type="button" className="mano-btn-outline mt-2" onClick={() => navigate({name:'medicines'})}>راهنمای تصویری داروها</button>
               </div>
             </div>
             <div className="flex items-start gap-2">
               <Stethoscope aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--mano-plum)]" />
               <div className="min-w-0">
-                <span className="font-bold text-[var(--mano-muted)]">سابقه بیماری‌های قبلی: </span>
+                <span className="font-bold text-[var(--mano-muted)]">سابقه بیماری‌ها و شرایط زمینه‌ای</span>
                 <span className="font-semibold text-[var(--mano-ink)]">
                   {childProfile.pastMedicalHistoryFa?.trim() || 'ثبت نشده'}
                 </span>
