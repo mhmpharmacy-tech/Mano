@@ -1,0 +1,48 @@
+#!/bin/sh
+set -eu
+fail() { printf '%s\n' 'MANO PostgreSQL candidate refused startup (configuration/transport).' >&2; exit 1; }
+# Restrict to a provider-confirmed small RFC1918 CIDR; no public/wildcard address.
+valid_cidr() {
+    printf '%s\n' "$1" | awk -F '[./]' '
+    NF != 5 { exit 1 }
+    { for(i=1;i<=5;i++) if ($i !~ /^[0-9]+$/ || ($i+0)>255 || (length($i)>1 && substr($i,1,1)=="0")) exit 1;
+      if ($5<24 || $5>32) exit 1;
+      if (!($1==10 || ($1==172 && $2>=16 && $2<=31) || ($1==192 && $2==168))) exit 1;
+      block=2^(32-$5); if ($4 % block != 0) exit 1;
+    }
+    END { if (NR != 1) exit 1 }'
+}
+render_hba() {
+    valid_cidr "${MANO_DB_APP_CIDR:-}" || fail
+    valid_cidr "${MANO_DB_OWNER_CIDR:-}" || fail
+    printf '%s\n' 'local all postgres peer' 'local all all reject' \
+        'hostnossl all all all reject' \
+        "hostssl mano_care mano_care_app $MANO_DB_APP_CIDR scram-sha-256" \
+        "hostssl mano_care mano_care_owner $MANO_DB_OWNER_CIDR scram-sha-256" \
+        'host all all all reject'
+}
+if [ "${1:-}" = '--render-hba' ]; then [ "$#" -eq 1 ] || fail; render_hba; exit; fi
+[ "$#" -eq 1 ] && [ "$1" = postgres ] || fail
+[ "${MANO_DB_SYNTHETIC_CANDIDATE:-}" = true ] || fail
+[ "${PGDATA:-}" = /var/lib/postgresql/18/docker ] || fail
+[ "${POSTGRES_USER:-postgres}" = postgres ] || fail
+[ "${POSTGRES_DB:-postgres}" = postgres ] || fail
+[ -z "${POSTGRES_PASSWORD:-}" ] && [ -z "${POSTGRES_HOST_AUTH_METHOD:-}" ] || fail
+[ "${POSTGRES_PASSWORD_FILE:-}" = /run/mano-db-secrets/bootstrap-password ] || fail
+[ -s "$POSTGRES_PASSWORD_FILE" ] && [ -s /run/mano-db-secrets/server.crt ] && [ -s /run/mano-db-secrets/server.key ] || fail
+# Require explicit mounts; never silently initialize on ephemeral container storage.
+awk '$5=="/var/lib/postgresql"{ok=1} END{exit !ok}' /proc/self/mountinfo || fail
+awk '$5=="/run/mano-db-secrets"{ok=1} END{exit !ok}' /proc/self/mountinfo || fail
+umask 077
+hba=$(mktemp /tmp/mano-db-hba.XXXXXX)
+render_hba > "$hba"
+chmod 0444 "$hba"
+# PostgreSQL itself checks key permissions and certificate validity on startup.
+# No owner role or runtime login is created by this image.
+exec docker-entrypoint.sh postgres -c "hba_file=$hba" \
+  -c ssl=on -c ssl_min_protocol_version=TLSv1.2 \
+  -c ssl_cert_file=/run/mano-db-secrets/server.crt \
+  -c ssl_key_file=/run/mano-db-secrets/server.key \
+  -c password_encryption=scram-sha-256 -c listen_addresses='*' \
+  -c port=5432 -c max_connections=35 -c shared_buffers=64MB \
+  -c log_statement=none
