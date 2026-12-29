@@ -173,7 +173,16 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     assert.equal(await examples.count(), 0, 'Do not duplicate examples in category results');
     assert.ok(await photoGrid.locator('figure[data-photo-category="supplement"]').count());
     assert.equal(await photoGrid.locator('figure:not([data-photo-category="supplement"])').count(), 0);
+    await atlas.getByRole('searchbox').fill('عبارت ناموجود آزمایشی');
     await scoped.getByRole('button', { name: 'پوست و بهداشت', exact: true }).click();
+    assert.equal(await atlas.getByRole('searchbox').inputValue(), '');
+    assert.equal(await scoped.getByRole('button', { name: 'پوست و بهداشت', exact: true }).getAttribute('aria-pressed'), 'true');
+    assert.equal(await photoGrid.count(),0,'A main shelf shows aggregate catalogue results, not a mixed photo wall');
+    const aggregate = atlas.getByTestId('atlas-catalog-results');
+    assert.equal(await aggregate.getAttribute('open'), '');
+    assert.ok(await aggregate.locator('[data-atlas-result-category]').count());
+    assert.equal(await aggregate.locator('[data-atlas-result-category="supplement"]').count(),0);
+    await scoped.getByRole('button', { name: /^پوست [۰-۹]/ }).click();
     assert.equal(await scoped.getByRole('button', { name: /^پوست [۰-۹]/ }).getAttribute('aria-pressed'), 'true');
     assert.ok(await photoGrid.locator('figure[data-photo-category="skin_care"]').count());
     assert.equal(await photoGrid.locator('figure[data-photo-category="supplement"]').count(), 0);
@@ -209,7 +218,35 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     await shelf.locator('img').evaluate(img => img.decode());
     assert.equal(await shelf.locator('img').getAttribute('alt'), 'قطره آهن لیپوزوفر بنیان سلامت کسری');
     assert.ok(await shelf.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    await shelf.locator('img').evaluate(img=>img.dispatchEvent(new Event('error')));
+    await shelf.getByText('تصویر بارگیری نشد',{exact:true}).waitFor();
+    assert.equal(await shelf.locator('figcaption').innerText(),'۲');
+    assert.equal(await shelf.locator('li').count(),2);
   } finally {
     await context.close();
+  }
+}
+
+export async function verifyAtlasNarrowViewports(browser, origin) {
+  for (const width of [320,360,430]) {
+    const context = await browser.newContext({locale:'fa-IR',viewport:{width,height:844},isMobile:true,hasTouch:true});
+    try {
+      const page = await context.newPage();
+      await page.goto(origin+'/?autostart=1#/product-atlas');
+      const scoped = page.getByTestId('atlas-quick-categories');
+      await scoped.waitFor();
+      assert.equal(await scoped.evaluate(el=>el.scrollWidth<=el.clientWidth+1),true, 'Atlas controls fit '+width);
+      assert.equal(await scoped.getByRole('button',{name:'همه محصولات'}).getAttribute('aria-pressed'),'true');
+      await scoped.getByRole('button',{name:'تغذیه و رشد',exact:true}).click();
+      assert.equal(await scoped.evaluate(el=>el.scrollWidth<=el.clientWidth+1),true, 'Nutrition shelf fits '+width);
+      const leaf = scoped.getByRole('button',{name:/^شیر خشک معمولی/});
+      await leaf.click();
+      assert.equal(await leaf.getAttribute('aria-pressed'),'true');
+      const preview = leaf.locator('img');
+      if(await preview.count()) {
+        await preview.evaluate(img=>img.dispatchEvent(new Event('error')));
+        await leaf.getByText('نمونه تصویری موجود نیست',{exact:true}).waitFor();
+      }
+    } finally { await context.close(); }
   }
 }

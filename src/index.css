@@ -1676,3 +1676,30 @@ details[open] > *:not(summary) {
 @media (prefers-reduced-motion:no-preference) {
   .practice-tube span {transition:transform 120ms ease-out}
 }
+
+/* Atlas and profile: readable images and no nested shelf scroll on small screens. */
+.atlas-category-preview {height:clamp(84px,24vw,128px)}
+.atlas-shelf-button {display:flex;align-items:center;min-width:0}
+.atlas-leaf-button {overflow-wrap:anywhere}
+.profile-pack-shelf {max-height:none;overflow:visible;grid-template-columns:repeat(auto-fit,minmax(min(100%,94px),1fr))}
+.profile-pack-shelf img {display:block;width:100%;height:auto}
+.profile-pack-unavailable {display:flex;align-items:center;justify-content:center;aspect-ratio:1;min-width:0;width:100%;padding:5px;text-align:center;border:1px solid var(--mano-hairline);border-radius:10px;font-size:.75rem;color:var(--mano-muted);background:var(--mano-surface)}
+.profile-meds {min-width:0}
+@media (max-width:767px) {
+  .profile-pack-shelf {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .profile-pack-shelf figure {max-width:160px;width:100%;justify-self:center}
+  .profile-pack-shelf img {max-width:144px}
+  .atlas-leaf-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .atlas-category-preview {height:clamp(80px,24vw,112px)}
+  [data-testid=product-atlas-screen] .atlas-quick-compare button {white-space:normal;overflow-wrap:anywhere}
+  [data-testid=product-atlas-screen] .atlas-example-card {padding:6px;min-width:0}
+  [data-testid=my-child-screen] .mano-sheet-section {min-width:0}
+  [data-testid=private-profile-shell] {min-width:0;overflow-wrap:anywhere}
+}
+@media (max-width:359px) {
+  [data-testid=atlas-quick-categories] [aria-label="گروه‌های اصلی"] {grid-template-columns:minmax(0,1fr)}
+  .atlas-shelf-button small {line-height:1.55}
+  [data-testid=product-atlas-screen] .mano-reference-atlas-steps {grid-template-columns:minmax(0,1fr)}
+  [data-testid=product-atlas-screen] .mano-reference-atlas-steps button {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  [data-testid=product-atlas-screen] .orbit-pack-examples > div {gap:6px}
+}

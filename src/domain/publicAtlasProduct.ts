@@ -23,6 +23,7 @@ import familyVisualCrosswalk from '../data/catalog-review/atlas-family-visual-cr
 import published from '../data/catalog-review/published-product-photos.json';
 import ownerVisual from '../data/catalog-review/owner-visual-reference-three.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
+import { resolvedFamilyVisuals } from './familyVisualRegistry.ts';
 import catalog from '../data/clinical-rules/unified-product-review.json';
 import scope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import { publishedPackageVisualFor } from './publishedPackageVisual.ts';
@@ -567,7 +568,7 @@ const additionalFamilySources: Record<string, string> = {
 function approvedFamilyReference(key: string) {
   const target = products.get(key);
   if (!target || target.group !== 'medicine' || target.packageIdentificationOnly) return undefined;
-  for (const visual of representatives.entries as Visual[]) {
+  for (const visual of resolvedFamilyVisuals as Visual[]) {
     if ((!visual.representedProductKeys?.includes(key) && additionalFamilySources[key] !== visual.productKey) || visual.visualKind !== 'family_representative' ||
         visual.ownerVisualApproved !== true || visual.clinicalApprovalGranted !== false ||
         visual.labelTextVerified !== false || visual.identityConflictReferenceOnly || !visual.sourceName || /جویدنی بودن.*تأیید نشده/.test(visual.limitation ?? '') ||
@@ -587,6 +588,9 @@ function approvedFamilyReference(key: string) {
   return undefined;
 }
 export function atlasProductPhotoState(key: string) {
+  // Conflicting Asmavit packaging has a separate evidence/quarantine review (#1146).
+  // Do not expose its historical photo as the active package while review is pending.
+  if (key === 'family:asmavit-vitabiotics') return {kind:'missing'} as const;
   const entry = findPublicAtlasProduct(key);
   // A validated same-identity reference takes precedence over a legacy family pin.
   if (!entry || (entry.representative && !entry.visual.regionalPhotographicReference && entry.visual.imageOrigin !== 'manufacturer_pack_render')) {
