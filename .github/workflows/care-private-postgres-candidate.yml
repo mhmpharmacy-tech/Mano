@@ -1,0 +1,16 @@
+name: Care private PostgreSQL Docker candidate (synthetic)
+on:
+  pull_request:
+    paths:
+      - 'infra/care-postgres-candidate/**'
+      - '.github/workflows/care-private-postgres-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  disposable-tls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash infra/care-postgres-candidate/smoke-docker.sh
