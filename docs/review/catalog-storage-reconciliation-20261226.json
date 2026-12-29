@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "date": "2026-12-26",
   "basisCommit": "12e8d45fb5c29e78b5b47a7cfb696bb06310ee39",
-  "policyFa": "دامنه بررسی ۷۵ رکورد است. متن قبلی برای ردیابی حفظ شده است. تأیید تنها مربوط به نگهداری عمومی و مهلت مصرف همان محصول با مدرک سازنده یا برچسب منطبق است. اطلاعات داروخانه‌ای یا بازار خارجی به تنهایی کافی نیست. تأیید نگهداری به معنی تأیید دوز یا انتشار نیست.",
+  "policyFa": "دامنه بررسی ۷۵ رکورد است. متن قبلی برای ردیابی حفظ شده است. تأیید تنها مربوط به نگهداری عمومی و مهلت مصرف همان محصول با مدرک سازنده یا برچسب منطبق است. اطلاعات داروخانه‌ای یا بازار خارجی به تنهایی کافی نیست. تأیید نگهداری به معنی تأیید دوز یا انتشار نیست. اطلاعات ثبتی پیلیکس برای تفکیک سازنده و صاحب پروانه است. تصویرهای فهرست‌شده در unreadPackageImages بازیابی نشدند و مدرک نگهداری محسوب نمی‌شوند.",
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 48,
+    "withCandidateEvidence": 50,
     "exactPackageVerified": 10,
     "pendingExactPackage": 65,
     "currentExactStorage": 87,
@@ -132,7 +132,16 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای تایلوفن، استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "برای تایلوفن، استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-b161",
+        "manufacturer": "داروسازی اکسیر",
+        "holder": "داروسازی اکسیر",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=4df0c414-b728-435a-b832-35854c5f06a7"
+        ]
+      }
     },
     {
       "key": "family:minophen-minoo",
@@ -157,7 +166,17 @@
         "https://pillix.ir/medicine/med-hsnb"
       ],
       "releaseApproved": false,
-      "storageGapFa": "صفحه رسمی مینو تطابق محصول را روشن می‌کند: مینوفن، استامینوفن ۱۲۰ mg/5 mL، بطری شیشه‌ای ۶۰ mL. متن رسمی فقط نگهداری در ظرف اصلی و داخل جعبه را می‌گوید؛ دمای نگهداری و مهلت پس از بازشدن ذکر نشده‌اند، بنابراین این داده‌ها به پروفایل نگهداری تأییدشده منتقل نشدند."
+      "storageGapFa": "صفحه رسمی مینو تطابق محصول را روشن می‌کند: مینوفن، استامینوفن ۱۲۰ mg/5 mL، بطری شیشه‌ای ۶۰ mL. متن رسمی فقط نگهداری در ظرف اصلی و داخل جعبه را می‌گوید؛ دمای نگهداری و مهلت پس از بازشدن ذکر نشده‌اند، بنابراین این داده‌ها به پروفایل نگهداری تأییدشده منتقل نشدند.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-s020",
+        "manufacturer": "داروئی ارایشی وبهداشتی مینو",
+        "holder": "داروئی ارایشی وبهداشتی مینو",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=1c25ac72-a781-4cb3-9ee8-7f8350a8ee91",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f9dcccad-e38b-4f11-bf38-d381a3622e86"
+        ]
+      }
     },
     {
       "key": "family:volotil-kharazmi",
@@ -179,7 +198,14 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای ولوتیل، استامینوفن محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "برای ولوتیل، استامینوفن محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-l3df",
+        "manufacturer": "داروسازی خوارزمی",
+        "holder": "داروسازی خوارزمی",
+        "unreadPackageImages": []
+      }
     },
     {
       "key": "family:acetaminophen-shafa",
@@ -202,7 +228,14 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای استامینوفن شفا، محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "برای استامینوفن شفا، محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-bawh",
+        "manufacturer": null,
+        "holder": "لابراتوار داروسازی و بهداشتی شفا",
+        "unreadPackageImages": []
+      }
     },
     {
       "key": "family:acetaminophen-soha",
@@ -224,7 +257,14 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای استامینوفن سها — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "برای استامینوفن سها — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-quu7",
+        "manufacturer": null,
+        "holder": "دارو سازی سها",
+        "unreadPackageImages": []
+      }
     },
     {
       "key": "family:acetaminophen-emad",
@@ -246,7 +286,17 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای استامینوفن عماد — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "برای استامینوفن عماد — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-c8kf",
+        "manufacturer": "عماد درمان پارس",
+        "holder": "عماد درمان پارس",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=b690e07c-a9a3-435c-8337-1f2089299583",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=6bb575b4-9bfd-4500-b5b3-7b53e240e759"
+        ]
+      }
     },
     {
       "key": "family:acetaminophen-kharazmi-susp",
@@ -269,7 +319,14 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای استامینوفن خوارزمی — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "برای استامینوفن خوارزمی — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-o6o5",
+        "manufacturer": null,
+        "holder": "داروسازی خوارزمی",
+        "unreadPackageImages": []
+      }
     },
     {
       "key": "family:sasfen-pharmachemi",
@@ -293,7 +350,14 @@
         "https://pharmachemie.co/shop/%D9%85%D8%B3%DA%A9%D9%86-%D8%A7%D8%B3%DA%A9%D9%84%D8%AA%DB%8C-%D8%B9%D8%B6%D9%84%D8%A7%D9%86%DB%8C/P176-%D9%86%D8%A7%D9%85-%D8%AF%D8%A7%D8%B1%D9%88-%D8%B3%D8%A7%D8%B3%D9%81%D9%86-susfen.html"
       ],
       "releaseApproved": false,
-      "storageGapFa": "فارماشیمی قدرت ۱۲۰ میلی‌گرم در ۵ میلی‌لیتر و حجم ۱۲۰ میلی‌لیتر را ذکر کرده است."
+      "storageGapFa": "فارماشیمی قدرت ۱۲۰ میلی‌گرم در ۵ میلی‌لیتر و حجم ۱۲۰ میلی‌لیتر را ذکر کرده است.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-lmto",
+        "manufacturer": "فارماشیمی",
+        "holder": "فارماشیمی",
+        "unreadPackageImages": []
+      }
     },
     {
       "key": "family:novafen-children-alhavi",
@@ -318,7 +382,17 @@
         "https://www.alhavipharma.com/novafen/"
       ],
       "releaseApproved": false,
-      "storageGapFa": "در فهرست رسمی محصولات کودک الحاوی، نوافن دیده نمی‌شود؛ صفحه رسمی نوافن موجود، کپسول ترکیبی بزرگسال است و با رکورد سوسپانسیون تک‌جزئی کودکان تطبیق ندارد. نگهداری کپسول به سوسپانسیون تعمیم داده نشد؛ هویت/صاحب پروانه این رکورد نیازمند تطبیق است."
+      "storageGapFa": "در فهرست رسمی محصولات کودک الحاوی، نوافن دیده نمی‌شود؛ صفحه رسمی نوافن موجود، کپسول ترکیبی بزرگسال است و با رکورد سوسپانسیون تک‌جزئی کودکان تطبیق ندارد. نگهداری کپسول به سوسپانسیون تعمیم داده نشد؛ هویت/صاحب پروانه این رکورد نیازمند تطبیق است.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-dl8m",
+        "manufacturer": "الحاوی",
+        "holder": "الحاوی",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=5e17ab09-82c5-4e39-b10c-7ca39429efd4",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=cb51e588-93c5-4336-90bd-ec37dac76559"
+        ]
+      }
     },
     {
       "key": "family:acetaminophen-hakim",
@@ -381,7 +455,17 @@
         "https://www.alhavipharma.com/wp-content/uploads/2025/06/Advikid-final-1.png"
       ],
       "releaseApproved": false,
-      "storageGapFa": "صفحه رسمی سازنده محصول را Advikid/ادوی‌کید و سوسپانسیون معرفی می‌کند، اما قدرت را ۱۰۰ mg/mL نوشته؛ این با رکورد مانو ۱۰۰ mg/5 mL تعارض دارد. تا رفع تعارض قدرت، منبع نگهداری به این رکورد نسبت داده نشد."
+      "storageGapFa": "صفحه رسمی سازنده محصول را Advikid/ادوی‌کید و سوسپانسیون معرفی می‌کند، اما قدرت را ۱۰۰ mg/mL نوشته؛ این با رکورد مانو ۱۰۰ mg/5 mL تعارض دارد. تا رفع تعارض قدرت، منبع نگهداری به این رکورد نسبت داده نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-94u6",
+        "manufacturer": "الحاوی",
+        "holder": "الحاوی",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a6e44def-a380-4ef5-8fa8-39556d52a05e",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=34b487a3-93cd-47cc-9192-ac23e442e7ae"
+        ]
+      }
     },
     {
       "key": "family:ibukim-hakim",
@@ -440,7 +524,14 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای ایبوپروفن — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "برای ایبوپروفن — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-amd6",
+        "manufacturer": null,
+        "holder": "داروسازی خوارزمی",
+        "unreadPackageImages": []
+      }
     },
     {
       "key": "family:ibuprofen-daroupakhsh",
@@ -462,7 +553,14 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای ایبوپروفن — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "برای ایبوپروفن — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-rvda",
+        "manufacturer": null,
+        "holder": "کارخانجات دارو پخش",
+        "unreadPackageImages": []
+      }
     },
     {
       "key": "family:cetirizine-amin",
@@ -484,7 +582,16 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای ستیریزین — ستیریزین هیدروکلراید شربت خوراکی 1 mg/mL، 60 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "برای ستیریزین — ستیریزین هیدروکلراید شربت خوراکی 1 mg/mL، 60 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-wmoz",
+        "manufacturer": "داروسازی امین",
+        "holder": "داروسازی امین",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=80e1729f-db2a-448a-afb5-19a8f82fd617"
+        ]
+      }
     },
     {
       "key": "family:cetirizine-daroupakhsh",
@@ -540,7 +647,16 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای ستیریزین نیکسادا — ستیریزین هیدروکلراید شربت خوراکی 1 mg/mL، 60 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "برای ستیریزین نیکسادا — ستیریزین هیدروکلراید شربت خوراکی 1 mg/mL، 60 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-i31r",
+        "manufacturer": "نیک سامان دارو",
+        "holder": "نیک سامان دارو",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=eb06f580-5315-4eff-a272-b648a5abc84b"
+        ]
+      }
     },
     {
       "key": "family:ketotifen-alborz",
@@ -563,7 +679,18 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای کتوتیفن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "برای کتوتیفن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-p3e6",
+        "manufacturer": "البرز دارو",
+        "holder": "البرز دارو",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=64d1fda4-6972-4ace-bd92-1be2cba1e048",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=9a35dbae-d32f-4d0e-b195-370ba2b16225",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=b27a9f84-1eff-46cb-becb-c4f7e68b8756"
+        ]
+      }
     },
     {
       "key": "family:amiten-amin",
@@ -586,7 +713,17 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای آمیتن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 60 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "برای آمیتن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 60 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-hifx",
+        "manufacturer": "داروسازی امین",
+        "holder": "داروسازی امین",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=630e7435-d9de-44e3-a38f-17fcc5279906",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=bccb219f-8b6c-41fd-a146-481df1f85861"
+        ]
+      }
     },
     {
       "key": "family:ketotifen-kharazmi-60",
@@ -609,7 +746,14 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای کتوتیفن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 60 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "برای کتوتیفن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 60 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-gpmq",
+        "manufacturer": "داروسازی خوارزمی",
+        "holder": "داروسازی خوارزمی",
+        "unreadPackageImages": []
+      }
     },
     {
       "key": "family:ketotifen-abidi",
@@ -632,7 +776,18 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای کتوتیفن عبیدی — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "برای کتوتیفن عبیدی — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-ea9p",
+        "manufacturer": "داروسازی دکتر عبیدی",
+        "holder": "داروسازی دکتر عبیدی",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=00db7ece-9b94-44a8-8eeb-54abf3d7c405",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f2e02352-b015-432e-aaf7-67ef1ca426b1",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=aeb5176f-e3c5-43e8-8de0-f528a01c5b9e"
+        ]
+      }
     },
     {
       "key": "family:zadikid-alhavi",
@@ -658,7 +813,17 @@
         "https://pillix.ir/medicine/med-4thj"
       ],
       "releaseApproved": false,
-      "storageGapFa": "صفحه رسمی الحاوی زادی‌کید: کتوتیفن ۱ mg/5 mL و شکل شربت را تأیید می‌کند؛ حجم ۱۲۰ میلی‌لیتر در صفحه سازنده نیامده و هیچ شرط دمایی یا مهلت پس از بازشدن دیده نشد. پس دادهٔ نگهداری تکمیل نشد."
+      "storageGapFa": "صفحه رسمی الحاوی زادی‌کید: کتوتیفن ۱ mg/5 mL و شکل شربت را تأیید می‌کند؛ حجم ۱۲۰ میلی‌لیتر در صفحه سازنده نیامده و هیچ شرط دمایی یا مهلت پس از بازشدن دیده نشد. پس دادهٔ نگهداری تکمیل نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-4thj",
+        "manufacturer": "الحاوی",
+        "holder": "الحاوی",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=dbafccbe-27ab-4471-adc3-05f691d79fbc",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=6e0fbcc9-5ed6-4fd8-8068-7fb3269a217d"
+        ]
+      }
     },
     {
       "key": "family:ketof-behestan",
@@ -677,11 +842,22 @@
           "https://mosbatesabz.com"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "foreign_leaflet_candidate",
+      "candidateEvidenceFa": "کتوف هگزال، سالوتاس، ۱۰۰ میلی‌لیتر. راهنمای رومانی دمای کمتر از ۲۵ درجه در بسته اصلی را پیش و پس از بازشدن ذکر کرده است. نسخه آلمانی حداکثر ۲۵ درجه و ۲۴ ماه پس از بازشدن را ذکر می‌کند. مهلت و دمای نسخه ایران تا تطبیق بروشور وارداتی تأیید نشده است.",
+      "candidateSources": [
+        "https://www.anm.ro/_/_PRO/PRO_9184_02.08.16.pdf",
+        "https://www.medikamente-per-klick.de/images/ecommerce/03/91/03910257_2010-11_de_o.pdf",
+        "https://pillix.ir/medicine/med-ftk9"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای کتوف — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 100 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "کتوف هگزال، سالوتاس، ۱۰۰ میلی‌لیتر. راهنمای رومانی دمای کمتر از ۲۵ درجه در بسته اصلی را پیش و پس از بازشدن ذکر کرده است. نسخه آلمانی حداکثر ۲۵ درجه و ۲۴ ماه پس از بازشدن را ذکر می‌کند. مهلت و دمای نسخه ایران تا تطبیق بروشور وارداتی تأیید نشده است.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-ftk9",
+        "manufacturer": "Salutas Pharma GmbH",
+        "holder": "بهستان دارو",
+        "unreadPackageImages": []
+      }
     },
     {
       "key": "family:amoxicillin-kowsar",
@@ -811,7 +987,18 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از تهیه یافت نشد."
+      "storageGapFa": "برای آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از تهیه یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-xlhx",
+        "manufacturer": "داروسازی دانا",
+        "holder": "داروسازی دانا",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=2cf71895-8ceb-452f-a552-4f13920e9fa4",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=cd0ad453-4145-4a55-b00f-94f2479791c4",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=593f067c-4710-48a1-878b-acf0f6a2f182"
+        ]
+      }
     },
     {
       "key": "family:afamox-afachemi",
@@ -907,7 +1094,17 @@
         "https://pillix.ir/medicine/med-csf6"
       ],
       "releaseApproved": false,
-      "storageGapFa": "پیلیکس برای بسته ۵۰ میلی‌لیتر آفا شیمی را سازنده و تهران شیمی را صاحب پروانه معرفی می‌کند. دستور نگهداری همین عرضه احراز نشد."
+      "storageGapFa": "پیلیکس برای بسته ۵۰ میلی‌لیتر آفا شیمی را سازنده و تهران شیمی را صاحب پروانه معرفی می‌کند. دستور نگهداری همین عرضه احراز نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-csf6",
+        "manufacturer": "آفا شیمی",
+        "holder": "داروسازی تهران شیمی",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=0f7045e1-0830-4a3d-8d6a-1fa30afd5e13",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=1064a713-a2c1-4d4a-9d88-8ac61d775551"
+        ]
+      }
     },
     {
       "key": "family:afaxim-afachemi",
@@ -931,7 +1128,14 @@
         "https://afachemi.com/products/afixim/"
       ],
       "releaseApproved": false,
-      "storageGapFa": "راهنمای سوسپانسیون در صفحه قرص آمده و بسته ۵۰ میلی‌لیتری را مشخص نمی‌کند."
+      "storageGapFa": "راهنمای سوسپانسیون در صفحه قرص آمده و بسته ۵۰ میلی‌لیتری را مشخص نمی‌کند.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-5auk",
+        "manufacturer": "آفا شیمی",
+        "holder": "آفا شیمی",
+        "unreadPackageImages": []
+      }
     },
     {
       "key": "family:cefixigen-behestan",
@@ -955,7 +1159,14 @@
         "https://www.darooyab.ir/B-1228125096/CEFIXIGEN-100MG-5ML-100ML-SUSP"
       ],
       "releaseApproved": false,
-      "storageGapFa": "دارویاب ژنیان فارمد را معرفی کرده است. نقش شرکت‌ها نیازمند تطبیق است."
+      "storageGapFa": "دارویاب ژنیان فارمد را معرفی کرده است. نقش شرکت‌ها نیازمند تطبیق است.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-wxp4",
+        "manufacturer": null,
+        "holder": "بهستان فارمد",
+        "unreadPackageImages": []
+      }
     },
     {
       "key": "family:clavicillin-kowsar",
@@ -1020,7 +1231,20 @@
         "https://www.atabay.com/wp-content/uploads/2019/01/klavunatbid2_file_3620_20133743529.pdf#page=6"
       ],
       "releaseApproved": false,
-      "storageGapFa": "نامزد قوی اختصاصی با تطابق نام تجاری، سازنده Atabay Kimya، غلظت ۴۰۰/۵۷ در ۵ میلی‌لیتر و حجم ۱۰۰ میلی‌لیتر در رکورد پیلیکس و بروشور رسمی TİTCK ترکیه (بخش ۵، ص ۱۱): پودر خشک زیر ۲۵ درجه در محیط خشک؛ پس از تهیه ۲–۸ درجه، عدم انجماد؛ ۱۰۰ میلی‌لیتر تا ۱۰ روز، ۷۰ میلی‌لیتر تا ۷ روز. متن آرشیوی ۷ روز را بدون تفکیک حجم ذکر می‌کرد. بروشور قدیمی سازنده (۲۰۰۵) برای بسته ۷۰ میلی‌لیتر ۷ روز درج کرده است. تاریخ اعتبار پروانه رکورد ایران در پیلیکس ۱۴۰۲/۰۳/۱۸ است؛ وجود و نسخه بروشور بسته واردشده به ایران و تطابق سری ساخت/فرمول هنوز احراز نشده. این صرفاً شاهد پیشنهادی است و نباید در دستور خانواده یا فیلد exact فعال شود."
+      "storageGapFa": "نامزد قوی اختصاصی با تطابق نام تجاری، سازنده Atabay Kimya، غلظت ۴۰۰/۵۷ در ۵ میلی‌لیتر و حجم ۱۰۰ میلی‌لیتر در رکورد پیلیکس و بروشور رسمی TİTCK ترکیه (بخش ۵، ص ۱۱): پودر خشک زیر ۲۵ درجه در محیط خشک؛ پس از تهیه ۲–۸ درجه، عدم انجماد؛ ۱۰۰ میلی‌لیتر تا ۱۰ روز، ۷۰ میلی‌لیتر تا ۷ روز. متن آرشیوی ۷ روز را بدون تفکیک حجم ذکر می‌کرد. بروشور قدیمی سازنده (۲۰۰۵) برای بسته ۷۰ میلی‌لیتر ۷ روز درج کرده است. تاریخ اعتبار پروانه رکورد ایران در پیلیکس ۱۴۰۲/۰۳/۱۸ است؛ وجود و نسخه بروشور بسته واردشده به ایران و تطابق سری ساخت/فرمول هنوز احراز نشده. این صرفاً شاهد پیشنهادی است و نباید در دستور خانواده یا فیلد exact فعال شود.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-f53m",
+        "manufacturer": "Atabay Kimya Sanayi Ve Ticaret As",
+        "holder": "سلامت سازان آراد دارو",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=70ce67b8-f85d-4742-895b-0135d7e882e5",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f8edd404-6a17-4117-b770-06fa97de1345",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=82ee7c36-1aff-4f71-97d5-6310ba4b20ab",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a1e9ff1a-d0aa-4f7d-84ce-9d86cf30595e",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=19f326a7-c0b4-4169-888b-de8e68813832"
+        ]
+      }
     },
     {
       "key": "family:coamoxiclav-jaber",
@@ -1084,7 +1308,18 @@
         "https://exir.co.ir/product/zimexir-suspension-100-200/"
       ],
       "releaseApproved": false,
-      "storageGapFa": "صفحه اکسیر سوسپانسیون ۱۰۰ و ۲۰۰ را معرفی کرده است. دستور نگهداری همین عرضه احراز نشد."
+      "storageGapFa": "صفحه اکسیر سوسپانسیون ۱۰۰ و ۲۰۰ را معرفی کرده است. دستور نگهداری همین عرضه احراز نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-0lic",
+        "manufacturer": "داروسازی اکسیر",
+        "holder": "داروسازی اکسیر",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=81bed064-6574-4730-9659-1db46674163f",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=2fa06b7e-4535-428a-bfb8-a50eac65d7e8",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=4140d272-7297-4ebc-8ac8-c315f8b80201"
+        ]
+      }
     },
     {
       "key": "family:azithromycin-toliddaru",
@@ -1108,7 +1343,16 @@
         "https://www.darooyab.ir/B-1228130274/AZITHROMYCIN-T-D-200MG-5ML-30ML-SUSP"
       ],
       "releaseApproved": false,
-      "storageGapFa": "دارویاب غلظت ۲۰۰ در ۵ و حجم ۳۰ میلی‌لیتر تولید دارو را ثبت کرده است. دستور نگهداری همین عرضه احراز نشد."
+      "storageGapFa": "دارویاب غلظت ۲۰۰ در ۵ و حجم ۳۰ میلی‌لیتر تولید دارو را ثبت کرده است. دستور نگهداری همین عرضه احراز نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-bvdj",
+        "manufacturer": "داروسازی تولید دارو",
+        "holder": "داروسازی تولید دارو",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=52e3b53c-34aa-4059-a408-798cfa6f7178"
+        ]
+      }
     },
     {
       "key": "family:azithromycin-farabi",
@@ -1233,7 +1477,18 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از تهیه یافت نشد."
+      "storageGapFa": "برای آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از تهیه یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-wk0f",
+        "manufacturer": "داروسازی دانا",
+        "holder": "داروسازی دانا",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=6e8b635a-f26e-4024-bd2c-9aac669a0214",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=dc380988-073f-425e-8694-a8b29ec11c66",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=3e4e3420-34b4-4062-ac04-d750379f4a78"
+        ]
+      }
     },
     {
       "key": "family:amoxicillin-tehranchemie-125",
@@ -1255,7 +1510,18 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای آموکسی‌سیلین تهران شیمی — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از تهیه یافت نشد."
+      "storageGapFa": "برای آموکسی‌سیلین تهران شیمی — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از تهیه یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-wu33",
+        "manufacturer": "آفا شیمی",
+        "holder": "داروسازی تهران شیمی",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=84cbaeff-635b-415f-b683-3d83441d098e",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=4c589a11-a3e0-40c2-8f35-893f1fa2c0cb",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f18df49e-9d17-460b-9ee1-b5c44e24f18e"
+        ]
+      }
     },
     {
       "key": "family:coamoxiclav-tehranchemie-125",
@@ -1278,7 +1544,18 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای کوآموکسی‌کلاو تهران شیمی — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از تهیه یافت نشد."
+      "storageGapFa": "برای کوآموکسی‌کلاو تهران شیمی — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از تهیه یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-hy2i",
+        "manufacturer": "آفا شیمی",
+        "holder": "داروسازی تهران شیمی",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=8865a5e4-f7b3-4e63-9ac3-1ce52c51f8d1",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a2d78fe7-209e-40e0-a8c5-1f1ac2998e3a",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=865771e7-45a1-494e-a376-3bb2b7e1cdcc"
+        ]
+      }
     },
     {
       "key": "family:amoxicillin-loghman-125",
@@ -1336,7 +1613,14 @@
       "candidateEvidenceFa": null,
       "candidateSources": [],
       "releaseApproved": false,
-      "storageGapFa": "برای کوآموکسی‌کلاو شفا — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از تهیه یافت نشد."
+      "storageGapFa": "برای کوآموکسی‌کلاو شفا — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از تهیه یافت نشد.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-1kf5",
+        "manufacturer": null,
+        "holder": "لابراتوار داروسازی و بهداشتی شفا",
+        "unreadPackageImages": []
+      }
     },
     {
       "key": "family:coamoxiclav-afachemi-125",
@@ -1361,7 +1645,18 @@
         "https://afachemi.com/products/afaclav/"
       ],
       "releaseApproved": false,
-      "storageGapFa": "راهنمای صفحه قرص آفاکلاو برای تطبیق عرضه ۱۵۶ و حجم ۱۰۰ میلی‌لیتر کافی نیست."
+      "storageGapFa": "راهنمای صفحه قرص آفاکلاو برای تطبیق عرضه ۱۵۶ و حجم ۱۰۰ میلی‌لیتر کافی نیست.",
+      "registryReview": {
+        "date": "2026-12-29",
+        "source": "https://pillix.ir/medicine/med-nped",
+        "manufacturer": "آفا شیمی",
+        "holder": "آفا شیمی",
+        "unreadPackageImages": [
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=524832f9-6e30-4362-8656-5dba5c436e5f",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=eb7a9e2a-ff10-436b-bb18-b7a79370bb62",
+          "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=2d78dee7-aed0-4d97-a485-f4072137aaef"
+        ]
+      }
     },
     {
       "key": "family:stadin-g-raha-200",
@@ -1575,10 +1870,12 @@
         ]
       },
       "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "candidateEvidenceFa": "زاگرس دارو قطره استاگروفن را با غلظت ۱۰۰ میلی‌گرم در میلی‌لیتر معرفی کرده است. در متن صفحه دستور نگهداری یا مهلت پس از بازشدن یافت نشد.",
+      "candidateSources": [
+        "https://zagrosdarou.com/fa/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA/%D8%A7%D8%B3%D8%AA%D8%A7%DA%AF%D8%B1%D9%88%D9%81%D9%86/%D8%A7%D8%B3%D8%AA%D8%A7%D9%85%DB%8C%D9%86%D9%88%D9%81%D9%86-%D8%A7%D8%B3%D8%AA%D8%A7%DA%AF%D8%B1%D9%88%D9%81%D9%86"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای استاگروفن — استامینوفن قطره خوراکی 100 mg/mL، 15 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "زاگرس دارو قطره استاگروفن را با غلظت ۱۰۰ میلی‌گرم در میلی‌لیتر معرفی کرده است. در متن صفحه دستور نگهداری یا مهلت پس از بازشدن یافت نشد."
     },
     {
       "key": "family:ibuprofen-pharmachemi-100",
@@ -1645,14 +1942,15 @@
         ]
       },
       "status": "source_conflict",
-      "candidateEvidenceFa": "مثبت سبز برای گرایپ میکسچر مینو ۱۲۰ میلی‌لیتر (کد مجوز 1228006128) زیر ۲۵ درجه، دور از نور مستقیم، عدم یخ‌زدگی، حداکثر چهار هفته بعد از بازکردن و بستن در بطری و نگهداری در جعبه را گزارش کرده است. دارومیکا نیز چهار هفته گزارش کرده؛ منبع دیگر کمتر از ۳۰ درجه ذکر کرده. تعارض حد دما باز است؛ شاهد ثانویه، نه تأیید بروشور.",
+      "candidateEvidenceFa": "مثبت سبز برای گرایپ میکسچر مینو ۱۲۰ میلی‌لیتر (کد مجوز 1228006128) زیر ۲۵ درجه، دور از نور مستقیم، عدم یخ‌زدگی، حداکثر چهار هفته بعد از بازکردن و بستن در بطری و نگهداری در جعبه را گزارش کرده است. دارومیکا نیز چهار هفته گزارش کرده؛ منبع دیگر کمتر از ۳۰ درجه ذکر کرده. تعارض حد دما باز است؛ شاهد ثانویه، نه تأیید بروشور. صفحه رسمی مینو حجم ۱۲۰ میلی‌لیتر را تأیید می‌کند ولی تعارض دمای منابع ثانویه را رفع نمی‌کند.",
       "candidateSources": [
+        "https://www.minoopharma.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%AF%D8%B1%D8%A7%DB%8C%D9%BE-%D9%85%DB%8C%DA%A9%D8%B3%DA%86%D8%B1/",
         "https://sabads.com/product/minoo-pharmaceutical-company-gripe-mixture-syrup/",
         "https://darumika.com/product/گرایپ-میکسچر-gripe-mixture/",
         "https://mosbatesabz.com/product/minoo-pharmaceutical-company-gripe-mixture-syrup-120-ml/"
       ],
       "releaseApproved": false,
-      "storageGapFa": "مثبت سبز برای گرایپ میکسچر مینو ۱۲۰ میلی‌لیتر (کد مجوز 1228006128) زیر ۲۵ درجه، دور از نور مستقیم، عدم یخ‌زدگی، حداکثر چهار هفته بعد از بازکردن و بستن در بطری و نگهداری در جعبه را گزارش کرده است. دارومیکا نیز چهار هفته گزارش کرده؛ منبع دیگر کمتر از ۳۰ درجه ذکر کرده. تعارض حد دما باز است؛ شاهد ثانویه، نه تأیید بروشور."
+      "storageGapFa": "مثبت سبز برای گرایپ میکسچر مینو ۱۲۰ میلی‌لیتر (کد مجوز 1228006128) زیر ۲۵ درجه، دور از نور مستقیم، عدم یخ‌زدگی، حداکثر چهار هفته بعد از بازکردن و بستن در بطری و نگهداری در جعبه را گزارش کرده است. دارومیکا نیز چهار هفته گزارش کرده؛ منبع دیگر کمتر از ۳۰ درجه ذکر کرده. تعارض حد دما باز است؛ شاهد ثانویه، نه تأیید بروشور. صفحه رسمی مینو حجم ۱۲۰ میلی‌لیتر را تأیید می‌کند ولی تعارض دمای منابع ثانویه را رفع نمی‌کند."
     },
     {
       "key": "pack:darou-afshan-pedia-ad-plus-k",
