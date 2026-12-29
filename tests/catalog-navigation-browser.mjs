@@ -37,6 +37,8 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
 
     await openRoute('medicines', 'medicines-screen');
     const medicineSearch = page.getByRole('searchbox', { name: 'جست‌وجوی نام دارو' });
+    await page.getByRole('button', {name:'جست‌وجو در فهرست داروها'}).click();
+    assert.ok(await medicineSearch.evaluate(el => document.activeElement === el));
     await medicineSearch.waitFor();
     assert.equal(await medicineSearch.evaluate(input => Boolean(input.compareDocumentPosition(document.querySelector('[data-testid="scoped-photos-open"]')) & Node.DOCUMENT_POSITION_FOLLOWING)), true);
     assert.ok(await page.getByTestId('parent-medication-guard-banner').isVisible());
@@ -143,6 +145,7 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     assert.equal(await page.getByTestId('devices-academy-open').count(), 0);
 
     await openRoute('product-atlas', 'product-atlas-screen');
+    assert.equal(await page.locator('.mano-reference-atlas-steps button').evaluateAll(nodes => new Set(nodes.map(el => el.offsetTop)).size), 1);
     const atlas = page.getByTestId('published-product-photos');
     await atlas.getByTestId('atlas-choose-category').waitFor();
     assert.equal(await atlas.getByTestId('atlas-public-results').count(), 0, 'Atlas landing must not load a mixed image wall');

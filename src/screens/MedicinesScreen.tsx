@@ -155,6 +155,14 @@ export const MedicinesScreen: React.FC = () => {
     });
   }, [query, clinicalCategoryFilter, dosageFormFilter, safetyTierFilter]);
 
+  const hasFilters = clinicalCategoryFilter !== 'all' || dosageFormFilter !== 'all' || safetyTierFilter !== 'all' || query !== '';
+  const resetFilters = () => {
+    setClinicalCategoryFilter('all');
+    setDosageFormFilter('all');
+    setSafetyTierFilter('all');
+    setQuery('');
+  };
+
   const firstMed = ALL_MEDICATIONS.find((m) => m.slug === firstSlug) ?? ALL_MEDICATIONS[0];
   const secondMed = ALL_MEDICATIONS.find((m) => m.slug === secondSlug) ?? ALL_MEDICATIONS[1];
   const overlapResult = useMemo(
@@ -197,6 +205,9 @@ export const MedicinesScreen: React.FC = () => {
       </div>
 
       <nav className="mano-sheet-section flex flex-wrap gap-2.5" aria-label="راهنمای ایمنی دارو برای خانواده">
+        <button type="button" className="mano-btn-primary min-h-[44px]" onClick={() => document.getElementById('medicine-search')?.focus()}>
+          جست‌وجو در فهرست داروها
+        </button>
         <a className="mano-btn-outline min-h-[44px]" href="#/faq?guide=medicines" data-testid="medicine-family-safety-guide">پرسش‌های مصرف هم‌زمان داروها</a>
         <a className="mano-btn-outline min-h-[44px]" href="#/faq?guide=fever">راهنمای تب و درد</a>
       </nav>
@@ -257,10 +268,16 @@ export const MedicinesScreen: React.FC = () => {
           <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
             فهرست داروهای کودک ({toPersianDigits(filteredMeds.length)})
           </h2>
+          {hasFilters && filteredMeds.length > 0 && (
+            <button type="button" className="mano-btn-outline min-h-[44px]" onClick={resetFilters}>
+              پاک‌کردن فیلترها و جست‌وجو
+            </button>
+          )}
           <div className="relative w-full sm:w-72">
             <Search className="pointer-events-none absolute right-3 top-4 h-4 w-4 text-[var(--mano-muted)]" />
             <input
               type="search"
+              id="medicine-search"
               aria-label="جست‌وجوی نام دارو"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -424,12 +441,7 @@ export const MedicinesScreen: React.FC = () => {
             <button
               type="button"
               data-testid="med-filters-reset-btn"
-              onClick={() => {
-                setClinicalCategoryFilter('all');
-                setDosageFormFilter('all');
-                setSafetyTierFilter('all');
-                setQuery('');
-              }}
+              onClick={resetFilters}
               className="mano-btn-primary text-xs"
             >
               نمایش همه داروها
