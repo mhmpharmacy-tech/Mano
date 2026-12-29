@@ -1612,3 +1612,67 @@ details[open] > *:not(summary) {
 .atlas-quick-compare button + button {background:var(--mano-primary);color:var(--mano-on-primary)}
 .atlas-quick-compare button:disabled {background:var(--mano-surface);color:var(--mano-muted)}
 .atlas-quick-compare button:focus-visible {outline:2px solid var(--mano-primary);outline-offset:2px}
+
+/* Keep controls aligned when Persian labels wrap inside the child record. */
+[data-orbit-report] {container-type:inline-size}
+@container (max-width: 580px) {
+  [data-orbit-report] > div:first-child > div:last-child,
+  [data-orbit-report] > div:nth-child(2) {
+    display:grid;
+    width:100%;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  [data-orbit-report] > div:first-child button:last-child {grid-column:1/-1}
+  [data-orbit-report] > div:is(:first-child,:nth-child(2)) button {
+    min-height:44px;
+    font-size:.82rem;
+    padding:6px;
+    white-space:normal;
+  }
+  [data-orbit-report] [data-testid=pharmacy-clinic-allergy-badge] {flex-direction:column;align-items:start}
+}
+.syringe-zoom {display:none}
+@media screen and (max-width: 767px) {
+  .syringe-zoom {
+    display:block;
+    margin-inline:auto;
+    min-height:44px;
+    padding-inline:16px;
+    color:var(--mano-primary);
+    background:var(--mano-primary-soft);
+    font-size:.85rem;
+    border-radius:12px;
+  }
+  .syringe-zoom + [data-magnified=true] > svg {min-width:640px;max-width:none}
+}
+.practice-thermometer {padding-inline:18px 6px}
+.practice-tube {
+  position:relative;
+  margin-block:14px;
+  height:16px;
+  border:2px solid #92b6be;
+  border-radius:0 12px 12px 0;
+  background:linear-gradient(#c0d3de,#fff,#d5e5ea);
+}
+.practice-tube::before {
+  content:"";
+  position:absolute;
+  left:-19px;
+  top:-9px;
+  width:30px;
+  height:30px;
+  border:2px solid #92b6be;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffc1b5,#df5048 55%,#a83035);
+}
+.practice-tube span {
+  display:block;
+  height:100%;
+  border-radius:0 10px 10px 0;
+  background:linear-gradient(#fa8981,#df5048,#b23532);
+  transform-origin:left;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .practice-tube span {transition:transform 120ms ease-out}
+}

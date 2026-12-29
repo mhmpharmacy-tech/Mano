@@ -21,6 +21,8 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
   embedded = false,
   previewEmpty = false,
 }) => {
+  const [zoom, setZoom] = React.useState(false);
+  const viewport = React.useRef<HTMLDivElement>(null);
   const maxScale = formulation.maxSyringeScaleMl;
   const displayMl = showExactValues
     ? confirmedDoseMl ?? (result && !result.isBlocked ? result.recommendedMl : 0)
@@ -44,6 +46,13 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
   const barrelY = 30;
   const barrelH = 56;
   const targetX = barrelX + barrelW * (1 - fillRatio);
+  React.useEffect(() => {
+    const frame = viewport.current;
+    if (frame && zoom) {
+      const center = canShowScale ? (440 - targetX) / 440 : 0.5;
+      frame.scrollLeft = frame.scrollWidth * center - frame.clientWidth / 2;
+    }
+  }, [zoom, targetX, canShowScale, visibleGraduations]);
   if (visibleGraduations && majorTicks[majorTicks.length - 1] !== maxScale) majorTicks.push(maxScale);
 
   const travel = targetX - (barrelX + barrelW);
@@ -68,7 +77,11 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
       </div>
 
       {canShowScale && <div className="text-center text-3xl font-extrabold text-[var(--mano-primary)]">{toPersianDigits(displayMl.toFixed(1))} میلی‌لیتر <bdi>(mL)</bdi></div>}
-      {visibleGraduations && <div className="w-full min-w-0 overflow-x-auto" data-testid={empty ? 'empty-oral-syringe' : 'educational-syringe-scale'}>
+      {visibleGraduations && <button type="button" aria-pressed={zoom}
+        className="syringe-zoom" onClick={() => setZoom(value => !value)}>
+        {zoom ? 'نمای کامل سرنگ' : 'بزرگ‌نمایی درجه‌ها'}
+      </button>}
+      {visibleGraduations && <div ref={viewport} dir="ltr" data-magnified={zoom} className="w-full min-w-0 overflow-x-auto" data-testid={empty ? 'empty-oral-syringe' : 'educational-syringe-scale'}>
         <svg
           viewBox="0 0 440 144"
           className="h-auto w-full max-w-[580px] mx-auto"
