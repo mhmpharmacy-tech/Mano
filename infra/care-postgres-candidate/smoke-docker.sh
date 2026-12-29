@@ -34,7 +34,7 @@ chmod 0600 "$work/secrets/server.key" "$work/secrets/bootstrap-password"
 docker volume create "$data_volume" >/dev/null
 docker volume create "$secret_volume" >/dev/null
 # Set ownership from inside Docker, avoiding host UID mapping assumptions.
-docker run --rm --network none --user 0:0 --entrypoint sh -v "$data_volume:/var/lib/postgresql" "$image" -c 'mkdir -p /var/lib/postgresql/18/docker; chown -R postgres:postgres /var/lib/postgresql; chmod 0700 /var/lib/postgresql /var/lib/postgresql/18 /var/lib/postgresql/18/docker; stat -c '%u:%g %a %n' /var/lib/postgresql /var/lib/postgresql/18 /var/lib/postgresql/18/docker'
+docker run --rm --network none --user 0:0 --entrypoint sh -v "$data_volume:/var/lib/postgresql" "$image" -c 'mkdir -p /var/lib/postgresql/18/docker; chown -R postgres:postgres /var/lib/postgresql; chmod 0700 /var/lib/postgresql /var/lib/postgresql/18 /var/lib/postgresql/18/docker; stat -c "%u:%g %a %n" /var/lib/postgresql /var/lib/postgresql/18 /var/lib/postgresql/18/docker'
 tar -C "$work/secrets" -cf - . | docker run --rm -i --network none --user 0:0 --entrypoint sh -v "$secret_volume:/run/mano-db-secrets" "$image" -c 'tar -xf - -C /run/mano-db-secrets && chown -R postgres:postgres /run/mano-db-secrets && chmod 0700 /run/mano-db-secrets && chmod 0600 /run/mano-db-secrets/server.key /run/mano-db-secrets/bootstrap-password'
 # No published ports; exact client source IP fixed in an isolated CI network.
 docker network create --internal --subnet=172.30.248.0/24 "$net" >/dev/null
