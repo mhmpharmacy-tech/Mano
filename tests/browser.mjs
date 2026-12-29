@@ -1998,7 +1998,12 @@ try {
   assert.ok(await preview.evaluate(el => el.previousElementSibling?.tagName === "HEADER"), "Syringe preview is the first section");
   await calculator.getByRole("button",{name:/شربت‌های سرفه/}).click();
   const syrup = calculator.getByRole("combobox",{name:/شربت روی نسخه/});
-  await syrup.selectOption({index:1});
+  await syrup.selectOption("family:pediabest-cough");
+  const syrupAge=calculator.getByLabel("سن کودک به ماه کامل",{exact:true});
+  await syrupAge.fill("۱۱");
+  assert.match(await calculator.innerText(),/بوتولیسم/);
+  assert.equal(await calculator.getByLabel(/حجم تجویزشده برای یک نوبت/).count(),0);
+  await syrupAge.fill("۶۰");
   const prescribed = calculator.getByLabel(/حجم تجویزشده برای یک نوبت/);
   await prescribed.fill("۲٫۵");
   await calculator.getByRole("combobox",{name:/ظرفیت سرنگ/}).selectOption("5");
@@ -2009,8 +2014,9 @@ try {
   assert.ok(await marked.evaluate(line=>line.getBoundingClientRect().height>0 && Number(line.getAttribute("stroke-width"))>0));
   await prescribed.fill("۲٫۶");
   assert.equal(await calculator.getByTestId("oral-syringe-guide").count(),0);
-  await syrup.selectOption({index:2});
+  await syrup.selectOption("family:pelargin-kids");
   assert.equal(await prescribed.inputValue(),"");
+  await syrupAge.fill("");
   await calculator.getByRole("button",{name:/بازگشت به محاسبه‌گر/}).click();
   await preview.waitFor();
   assert.equal(await calculator.getByTestId("dose-save-timeline-btn").count(), 0);

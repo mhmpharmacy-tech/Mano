@@ -6,7 +6,6 @@ import {
   HeartHandshake,
   Lock,
   ShieldCheck,
-  Stethoscope,
 } from 'lucide-react';
 import { getMedicationBySlug } from '../data/contentRepository.ts';
 import {
@@ -14,7 +13,7 @@ import {
   getMedicationBridgeBySlug,
   type MedicationSafetyTier,
 } from '../domain/medicationClinicalBridge.ts';
-import { resolveAssetProvenance } from '../domain/productDisambiguation.ts';
+import { MedicineGuideArt } from '../components/MedicineGuideArt.tsx';
 import { useOnline } from '../online/context.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
@@ -46,7 +45,6 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
   const { navigate, bookmarkedSlugs, toggleBookmark } = useMano();
   const { session } = useOnline();
   const [activeTab, setActiveTab] = useState<'family' | 'pharmacist'>('family');
-  const [imageFailed, setImageFailed] = useState(false);
 
   const med = getMedicationBySlug(slug);
   const bridge = getMedicationBridgeBySlug(slug);
@@ -68,14 +66,6 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
   }
 
   const bookmarked = bookmarkedSlugs.includes(med.slug);
-  const provenance = resolveAssetProvenance(med.slug, med.photoPath);
-  const provenanceClass =
-    provenance.kind === 'VERIFIED_PACKAGING'
-      ? 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
-      : provenance.kind === 'EDUCATIONAL_ILLUSTRATION'
-        ? 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
-        : 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]';
-
   const safetyTier: MedicationSafetyTier = bridge?.safetyTier ?? 'CAUTION';
   const dosageAlertSeverity = bridge?.dosageFormAlertSeverity ?? 'caution';
   const avoidanceHeadingClass =
@@ -178,34 +168,10 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
         <PharmacistMedicationReferenceTab embedded slug={med.slug} medicationNameFa={med.nameFa} />
       ) : (
         <>
-          {med.photoPath ? (
-            <section className="mano-sheet-section mano-sheet-band-sage grid grid-cols-1 items-center gap-5 sm:grid-cols-12">
-              <div className="overflow-hidden rounded-2xl border border-[var(--mano-border)] bg-white p-2 sm:col-span-5">
-                {!imageFailed ? (
-                  <img
-                    src={med.photoPath}
-                    alt={`${provenance.labelFa} برای ${med.nameFa}`}
-                    loading="lazy"
-                    decoding="async"
-                    onError={() => setImageFailed(true)}
-                    data-testid={`med-detail-photo-${med.slug}`}
-                    className="aspect-square w-full object-contain"
-                  />
-                ) : (
-                  <div className="flex aspect-square w-full flex-col items-center justify-center gap-1.5 p-4 text-center text-xs text-[var(--mano-muted)]">
-                    <Stethoscope className="h-6 w-6 shrink-0 text-[var(--mano-primary)]" />
-                    <span>تصویر نمونه در دسترس نیست؛ به نام ژنریک روی بطری بسنده کنید.</span>
-                  </div>
-                )}
-              </div>
+          <section className="mano-sheet-section mano-sheet-band-sage grid grid-cols-1 items-center gap-5 sm:grid-cols-12">
+              <div className="sm:col-span-5"><MedicineGuideArt slug={med.slug} detailed/></div>
               <div className="space-y-2.5 sm:col-span-7">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span
-                    data-testid={`med-detail-provenance-${med.slug}`}
-                    className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold ${provenanceClass}`}
-                  >
-                    {provenance.labelFa}
-                  </span>
                   {bridge ? (
                     <span
                       data-testid={`med-detail-safety-tier-${med.slug}`}
@@ -217,11 +183,10 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
                 </div>
                 <p className="text-sm leading-6 text-[var(--mano-ink)]">{med.shortSummaryFa}</p>
                 <p className="text-xs leading-5 text-[var(--mano-muted)]">
-                  {provenance.detailFa} همیشه پیش از مصرف، نام ژنریک انگلیسی و غلظت میلی‌گرم بر میلی‌لیتر (mg/mL) روی شیشه واقعی خود را با داروساز تطبیق دهید.
+                  نام دارو، شکل و غلظت روی بستهٔ خود را با داروساز تطبیق دهید.
                 </p>
               </div>
             </section>
-          ) : null}
 
           <div className="mano-sheet-section space-y-4">
             {med.parentPracticalTipFa ? (

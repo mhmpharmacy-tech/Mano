@@ -137,7 +137,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         setCoughMode(false);
       }}>بازگشت به محاسبه‌گر قطره و شربت</button>
       <React.Suspense fallback={<p role="status">در حال دریافت فهرست شربت‌ها…</p>}>
-        <CoughSyrupGuide />
+        <CoughSyrupGuide ageMonths={ageMonths} locked={profileAge.status!=='unknown'} blocked={profileAgeBlocked} rawAge={ageInput} updateAge={updateAge}/>
       </React.Suspense></> : <>
       <section
         data-testid={canRevealDose ? "dose-calculated-result" : "dose-syringe-preview"}

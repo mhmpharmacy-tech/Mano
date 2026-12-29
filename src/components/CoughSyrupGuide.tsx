@@ -1,3 +1,4 @@
+import {coughVolumeHolds} from '../domain/coughVolumeSafety.ts';
 import { useState } from 'react';
 import { publicAtlasProducts } from '../domain/publicAtlasProduct.ts';
 import { oralSyringeScaleLayout } from '../domain/oralSyringe.ts';
@@ -19,9 +20,11 @@ const devices = [
 ];
 const control = 'block mt-1 w-full min-w-0 min-h-11 rounded-xl border bg-[var(--mano-surface)] px-3';
 
-export default function CoughSyrupGuide() {
+export default function CoughSyrupGuide({ageMonths,locked,blocked,rawAge,updateAge}:{ageMonths:number|null;locked:boolean;blocked:boolean;rawAge:string;updateAge:(raw:string)=>void}) {
   const [key, select] = useState('');
   const product = syrups.find(item => item.key === key);
+  const active=product?.reportedIdentity?.active;
+  const holds=blocked?['ابتدا مغایرت سن پرونده را برطرف کنید.']:coughVolumeHolds(active,ageMonths);
   return <section className="mano-sheet-section min-w-0 space-y-3 text-sm leading-7">
     <h2 className="font-bold">سرنگ شربت سرفه</h2>
     <p>این بخش فقط محل حجم تجویزشده را نشان می‌دهد. سن مجاز، مقدار و فاصله مصرف را تعیین نمی‌کند. عدد حجم کل بطری را وارد نکنید.</p>
@@ -31,7 +34,15 @@ export default function CoughSyrupGuide() {
         {syrups.map(item => <option key={item.key} value={item.key}>{item.name}</option>)}
       </select>
     </label>
-    {product && <VolumeCheck key={product.key} name={product.name}/>}
+    <label className="block">سن کودک به ماه کامل
+      <input className={control} inputMode="numeric" value={locked?String(ageMonths??''):rawAge} readOnly={locked} onChange={e=>updateAge(e.target.value)}/>
+    </label>
+    {product && <>
+      <p>ترکیب ثبت‌شده برای تطبیق با بطری · {active||'نامشخص'}</p>
+      {holds.length ? <div role="alert" className="rounded-xl border p-3 text-[var(--mano-danger-ink)]">{holds.map(message=><p key={message}>{message}</p>)}</div>
+        : <><p>کنترل سنی محدود است. نبود هشدار به معنی تأیید مصرف نیست.</p>
+          <VolumeCheck key={product.key+':'+rawAge} name={product.name}/></>}
+    </>}
   </section>;
 }
 

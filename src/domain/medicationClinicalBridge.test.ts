@@ -200,6 +200,7 @@ test('evidence URL validator and RTL/security UI bindings enforce safe links, la
   const webFiles = [
     path.join(ROOT, 'src', 'screens', 'MedicinesScreen.tsx'),
     path.join(ROOT, 'src', 'screens', 'MedicineDetailScreen.tsx'),
+    path.join(ROOT, 'src', 'components', 'MedicineGuideArt.tsx'),
     path.join(ROOT, 'src', 'components', 'PharmacistMedicationReferenceTab.tsx'),
   ];
   for (const file of webFiles) {
@@ -208,8 +209,10 @@ test('evidence URL validator and RTL/security UI bindings enforce safe links, la
   }
 
   const detailSrc = fs.readFileSync(path.join(ROOT, 'src', 'screens', 'MedicineDetailScreen.tsx'), 'utf8');
-  assert.match(detailSrc, /loading="lazy"/);
-  assert.match(detailSrc, /decoding="async"/);
+  assert.match(detailSrc, /<MedicineGuideArt slug=\{med.slug\} detailed/);
+  const guideArt = fs.readFileSync(path.join(ROOT, 'src', 'components', 'MedicineGuideArt.tsx'), 'utf8');
+  assert.match(guideArt, /<img[^>]+loading="lazy"/);
+  assert.match(guideArt, /<img[^>]+decoding="async"/);
   assert.match(detailSrc, /med-detail-tab-family/);
   assert.match(detailSrc, /med-detail-tab-pharmacist/);
 
