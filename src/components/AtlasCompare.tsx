@@ -1,3 +1,5 @@
+import { useContext } from 'react';
+import { PackageSelection, usePackageSelection } from './AtlasQuickCompare.tsx';
 import { atlasDisplayableIdentificationReference } from '../domain/atlasResidualReference.ts';
 import { ImageOff, Check, Scale, Layers3, Package, FlaskConical, Shapes, Ruler, Factory, X, Info } from 'lucide-react';
 import { useId, useMemo, useRef, useState, type Ref } from 'react';
@@ -100,8 +102,8 @@ const groupTitle = (group: string) => ATLAS_CATEGORIES[group] ?? group;
 export function AtlasCompare({ initialCategory }: { initialCategory?: string } = {}) {
   const [expanded, setExpanded] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
-  const [category, setCategory] = useState('');
-  const [selected, setSelected] = useState<readonly Product[]>([]);
+  const local = usePackageSelection();
+  const {category, setCategory, selected, setSelected} = useContext(PackageSelection) ?? local;
   const [revision, resetSearch] = useState(0);
   const searchRef = useRef<HTMLInputElement>(null);
   const resultHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -115,7 +117,7 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
   return <details className="mano-card rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4"
     data-testid="atlas-comparison" onToggle={event => {
       if (!event.currentTarget.open) return;
-      if (!hasOpened && initialCategory && availableGroups.includes(initialCategory)) setCategory(initialCategory);
+      if (!hasOpened && !selected.length && initialCategory && availableGroups.includes(initialCategory)) setCategory(initialCategory);
       setHasOpened(true);
     }}>
     <summary className="min-h-[44px] cursor-pointer rounded-lg font-extrabold text-[var(--mano-primary)] focus-visible:outline-2"><span className="inline-flex items-center gap-2"><span className="flex size-9 items-center justify-center rounded-xl bg-[var(--mano-primary-soft)]"><Scale aria-hidden="true" className="size-5"/></span>مقایسهٔ کارت‌محور محصولات</span></summary>

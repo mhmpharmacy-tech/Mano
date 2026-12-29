@@ -1337,7 +1337,7 @@ details[open] > *:not(summary) {
 
 /* Public package examples use the same normalized images as the gallery. */
 .orbit-pack-examples > div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
-.orbit-pack-examples a {display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--mano-hairline);border-radius:14px;background:var(--mano-reference-card);box-shadow:var(--mano-reference-shadow);overflow-wrap:anywhere}
+.atlas-example-card {min-width:0;display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--mano-hairline);border-radius:14px;background:var(--mano-reference-card);box-shadow:var(--mano-reference-shadow);overflow-wrap:anywhere}
 .orbit-pack-examples img {display:block;width:100%;height:clamp(110px,11vw,170px);object-fit:contain;background:white;border-radius:10px}
 .orbit-pack-examples a:is(:focus-visible,:hover) {outline:2px solid var(--mano-primary)}
 .orbit-pack-examples small {color:var(--mano-muted)}
@@ -1605,3 +1605,10 @@ details[open] > *:not(summary) {
   [data-testid=atlas-quick-categories] [aria-label="گروه‌های اصلی"] button:last-child:nth-child(odd) {grid-column:1/-1}
   [data-testid=atlas-quick-categories] .orbit-symbol {flex:none;width:30px;height:30px}
 }
+.atlas-example-card > a {display:flex;flex:1;flex-direction:column;gap:6px;border-radius:10px}
+.atlas-quick-compare {display:flex;flex-wrap:wrap;gap:4px;padding-top:5px;border-top:1px solid var(--mano-hairline)}
+.atlas-quick-compare button {display:flex;justify-content:center;align-items:center;gap:5px;font-weight:700;font-size:.81rem;min-height:44px;flex:1 1 auto;padding:4px 6px;border-radius:10px;color:var(--mano-primary);background:var(--mano-primary-soft)}
+.atlas-quick-compare button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--mano-primary)}
+.atlas-quick-compare button + button {background:var(--mano-primary);color:var(--mano-on-primary)}
+.atlas-quick-compare button:disabled {background:var(--mano-surface);color:var(--mano-muted)}
+.atlas-quick-compare button:focus-visible {outline:2px solid var(--mano-primary);outline-offset:2px}

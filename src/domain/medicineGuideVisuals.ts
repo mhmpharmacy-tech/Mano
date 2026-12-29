@@ -1,3 +1,4 @@
+import orsBox from '../data/catalog-review/ors-guide-example.json' with { type: 'json' };
 import { normalizePersian } from "./persianNormalizer.ts";
 import photos from '../data/catalog-review/published-product-photos.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
@@ -15,7 +16,7 @@ export const guideForms: Record<Form, string> = {
 export const medicineGuides: Record<string, { forms: Form[]; examples: Partial<Record<Form, string>> }> = {
   'acetaminophen-pediatric': { forms: ['drops','syrup_suspension'], examples: { drops: 'family:acetagrophen-drops-100', syrup_suspension: 'family:tylofen-exir' } },
   'ibuprofen-pediatric': { forms: ['syrup_suspension'], examples: { syrup_suspension: 'family:adwikid-alhavi' } },
-  'ors-oral-rehydration': { forms: ['sachet_powder'], examples: {} },
+  'ors-oral-rehydration': { forms: ['sachet_powder'], examples: { sachet_powder: orsBox.key } },
   'otc-cough-cold-caution': { forms: ['syrup_suspension'], examples: { syrup_suspension: 'family:stadin-dc-raha-200' } },
   'antibiotic-suspensions-pediatric': { forms: ['syrup_suspension'], examples: { syrup_suspension: 'family:loprax-exir' } },
   'cetirizine-antihistamine-pediatric': { forms: ['syrup_suspension'], examples: { syrup_suspension: 'family:cetirizine-abidi-60' } },
@@ -37,6 +38,7 @@ export function exactProfilePack(name: string) {
 }
 
 function pack(key: string) {
+  if (key === orsBox.key) return { key, name: orsBox.name, path: orsBox.path };
   const item = catalog.find(p => p.productKey === key);
   if (!item || !isOwnerCatalogVisible(key)) return;
   const path = normalizedPackshotPath(item.path, item.sha256);

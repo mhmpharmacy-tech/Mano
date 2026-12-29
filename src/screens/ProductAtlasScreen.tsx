@@ -1,3 +1,4 @@
+import { PackageSelection, usePackageSelection } from '../components/AtlasQuickCompare.tsx';
 import { Search, Package, Scale } from 'lucide-react';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { useLayoutEffect, useRef, useState } from 'react';
@@ -11,6 +12,7 @@ import { useMano } from '../state/ManoStore.tsx';
 export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
   const { navigate } = useMano();
   const [snapshot, remember] = useState<AtlasBrowseState | null>(null);
+  const selection = usePackageSelection();
   const listRef = useRef<HTMLDivElement>(null);
   const compareRef = useRef<HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState('search');
@@ -73,10 +75,12 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
         <span className="block text-xs leading-5 text-[var(--mano-muted)]">{hint}</span>
       </button>)}
     </nav>
+    <PackageSelection.Provider value={{...selection, open: () => goToAtlasStep('compare')}}>
     <AtlasBrowseSession.Provider value={{snapshot, remember}}>
       <PublicProductPhotos atlasMode afterSearch={<LensLabelLookup />} />
     </AtlasBrowseSession.Provider>
     <div ref={compareRef} className="scroll-mt-4"><AtlasCompare initialCategory={snapshot?.filter} /></div>
+    </PackageSelection.Provider>
     <section className="space-y-2 rounded-2xl border border-[var(--mano-border)] p-4">
       <h2 className="font-bold">برای تطبیق با دستور مصرف نیاز به کمک دارید؟</h2>
       <div className="flex flex-wrap gap-2">
