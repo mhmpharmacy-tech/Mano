@@ -37,6 +37,11 @@ export function RecordedFeverChart({ snapshot }: { snapshot: FeverDoseTimelineSn
     const mid = (end+x(prev.timestampMs))/2;
     return `C${mid} ${y(prev.tempCelsius)} ${mid} ${level} ${end} ${level}`;
   }).join(' ');
+  // Share one coordinate system across the curve and every point, including partial days.
+  const firstTime = temps[0]?.timestampMs ?? windowStartMs;
+  const lastTime = latest?.timestampMs ?? firstTime;
+  const traceColor = lastTime > firstTime && new Set(values).size > 1
+    ? `url(#${shade}line)` : '#239a98';
   const times = Array.from({length:intervals+1},(_,i)=>windowStartMs+i*span/intervals);
 
   return (
@@ -54,7 +59,7 @@ export function RecordedFeverChart({ snapshot }: { snapshot: FeverDoseTimelineSn
                 <stop stopColor="#f38475" stopOpacity=".32"/>
                 <stop offset="1" stopColor="#498cd7" stopOpacity=".04"/>
               </linearGradient>
-              <linearGradient id={shade+'line'}>
+              <linearGradient id={shade+'line'} gradientUnits="userSpaceOnUse" x1={x(firstTime)} x2={x(lastTime)}>
                 <stop stopColor="#239a98"/><stop offset=".5" stopColor="#ec7868"/><stop offset="1" stopColor="#3486c9"/>
               </linearGradient>
             </defs>
@@ -73,9 +78,9 @@ export function RecordedFeverChart({ snapshot }: { snapshot: FeverDoseTimelineSn
                 </text>
               </g>
             )) : null}
-            {temps.length > 1 && <path d={trace} fill="none" stroke={high > low && new Set(values).size > 1 && temps[0].timestampMs !== latest?.timestampMs ? `url(#${shade}line)` : "#239a98"} strokeWidth="2.4" strokeLinejoin="round"/>}
+            {temps.length > 1 && <path d={trace} fill="none" stroke={traceColor} strokeWidth="2.4" strokeLinejoin="round"/>}
             {temps.map(point => <circle key={point.id} data-testid="recorded-temperature-dot" cx={x(point.timestampMs)} cy={y(point.tempCelsius)} r="4.2"
-              fill="var(--mano-primary)" stroke="var(--mano-surface)" strokeWidth="1.5"><title>{formatTempC(point.tempCelsius)}، {point.timeLabelFa}</title></circle>)}
+              fill={traceColor} stroke="var(--mano-surface)" strokeWidth="1.5"><title>{formatTempC(point.tempCelsius)}، {point.timeLabelFa}</title></circle>)}
             {temps.map((point,i)=>{
               const cx = x(point.timestampMs);
               if (i+1 < temps.length && x(temps[i+1].timestampMs)-cx < 45) return null;

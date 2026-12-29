@@ -174,6 +174,13 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     assert.equal(await photoGrid.locator('figure[data-photo-category="supplement"]').count(), 0);
     await atlas.getByRole('button', { name: 'پاک‌کردن فیلتر', exact: true }).click();
     assert.equal(await photoGrid.count(), 0);
+    await openRoute('fever-dose', 'fever-dose-screen');
+    const scale = page.getByTestId('empty-oral-syringe');
+    await page.getByRole('button', { name: 'بزرگ‌نمایی درجه‌ها' }).click();
+    assert.ok(await scale.evaluate(el => el.scrollWidth > el.clientWidth));
+    assert.equal(await page.getByTestId('educational-syringe-scale').count(), 0);
+    await page.getByRole('button', { name: 'نمای کامل سرنگ' }).click();
+    assert.ok(await scale.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
     await openRoute('my-child', 'my-child-screen');
     await page.getByTestId('child-overview-edit-btn').click();
     const meds = page.getByTestId('child-current-meds-input');

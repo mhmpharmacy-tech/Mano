@@ -1612,3 +1612,37 @@ details[open] > *:not(summary) {
 .atlas-quick-compare button + button {background:var(--mano-primary);color:var(--mano-on-primary)}
 .atlas-quick-compare button:disabled {background:var(--mano-surface);color:var(--mano-muted)}
 .atlas-quick-compare button:focus-visible {outline:2px solid var(--mano-primary);outline-offset:2px}
+
+/* Keep controls aligned when Persian labels wrap inside the child record. */
+[data-orbit-report] {container-type:inline-size}
+@container (max-width: 580px) {
+  [data-orbit-report] > div:first-child > div:last-child,
+  [data-orbit-report] > div:nth-child(2) {
+    display:grid;
+    width:100%;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  [data-orbit-report] > div:first-child button:last-child {grid-column:1/-1}
+  [data-orbit-report] > div:is(:first-child,:nth-child(2)) button {
+    min-height:44px;
+    font-size:.82rem;
+    padding:6px;
+    white-space:normal;
+  }
+  [data-orbit-report] [data-testid=pharmacy-clinic-allergy-badge] {flex-direction:column;align-items:start}
+}
+.syringe-zoom {display:none}
+@media screen and (max-width: 767px) {
+  .syringe-zoom {
+    display:block;
+    margin-inline:auto;
+    min-height:44px;
+    padding-inline:16px;
+    color:var(--mano-primary);
+    background:var(--mano-primary-soft);
+    font-size:.85rem;
+    border-radius:12px;
+  }
+  .syringe-zoom + [data-magnified=true] > svg {min-width:640px;max-width:none}
+}

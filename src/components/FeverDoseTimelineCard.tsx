@@ -182,7 +182,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             data-testid="timeline-add-dose-btn"
             className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] px-4 py-3 text-xs font-bold text-[var(--mano-info-ink)] transition-colors hover:border-[var(--mano-info)] dark:text-[var(--mano-info)]"
           >
-            <Pill className="h-4 w-4 shrink-0 text-[var(--mano-info)]" />
+            <Pill className="h-4 w-4 shrink-0" />
             <span>ثبت نوبت دارو</span>
           </button>
 
