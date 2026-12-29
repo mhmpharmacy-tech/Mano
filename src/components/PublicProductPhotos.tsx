@@ -224,7 +224,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
         <h2 className="font-bold">شناخت بسته‌بندی محصولات کودک</h2>
         <div>{packageExamples.map(photo => (
           <a key={photo.productKey} href={'#/product-atlas/'+encodeURIComponent(photo.productKey)}>
-            <AtlasResultThumbnail path={photo.path}/>
+            <AtlasResultThumbnail path={photo.path} eager/>
             <strong>{galleryTitle(photo)}</strong>
             <small>مشاهده مشخصات و تصویر بسته</small>
           </a>
@@ -348,10 +348,10 @@ function PackageIdentity({ photo }: { photo: GalleryPhoto }) {
   </div>;
 }
 
-function AtlasResultThumbnail({path}:{path:string}) {
+function AtlasResultThumbnail({path, eager = false}:{path:string; eager?:boolean}) {
   const [failed,setFailed] = useState(false);
   return <div aria-hidden="true" className="flex aspect-square items-center justify-center rounded-lg border border-[var(--mano-border)] bg-white p-1">
-    {failed ? <span className="text-center text-[11px] text-[var(--mano-ink)]">عکس باز نشد</span> : <img alt="" src={normalizedPackshotPath(path)} loading="lazy" decoding="async" onError={event=>{if(!recoverPackshotImage(event.currentTarget,path))setFailed(true);}} className="h-full w-full object-contain"/>}
+    {failed ? <span className="text-center text-[11px] text-[var(--mano-ink)]">عکس باز نشد</span> : <img alt="" src={normalizedPackshotPath(path)} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={event=>{if(!recoverPackshotImage(event.currentTarget,path))setFailed(true);}} className="h-full w-full object-contain"/>}
   </div>;
 }
 

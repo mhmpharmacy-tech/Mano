@@ -1598,3 +1598,10 @@ details[open] > *:not(summary) {
   [data-testid=my-child-screen] .orbit-facts strong {flex-wrap:wrap;font-size:.875rem;gap:4px}
   [data-testid=my-child-screen] .orbit-facts svg {flex:none;width:26px;height:26px;padding:4px}
 }
+
+@media (max-width:767px) {
+  [data-testid=atlas-quick-categories] [aria-label="گروه‌های اصلی"] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  [data-testid=atlas-quick-categories] [aria-label="گروه‌های اصلی"] button {min-width:0;gap:5px;padding:7px;line-height:1.55;overflow-wrap:anywhere}
+  [data-testid=atlas-quick-categories] [aria-label="گروه‌های اصلی"] button:last-child:nth-child(odd) {grid-column:1/-1}
+  [data-testid=atlas-quick-categories] .orbit-symbol {flex:none;width:30px;height:30px}
+}

@@ -12,12 +12,12 @@ export type AtlasCategory = keyof typeof atlasCategoryLabels;
 export const ATLAS_CATEGORIES: Record<string, string> = atlasCategoryLabels;
 
 export const ATLAS_CATEGORY_SHELVES = [
-  { id: 'medicine-supplements', label: 'دارو و مکمل', categories: ['medicine', 'supplement'] },
-  { id: 'feeding-growth', label: 'تغذیه و رشد', categories: ['formula', 'special_formula', 'food', 'special_nutrition', 'appetite_growth', 'feeding_device'] },
-  { id: 'skin-hygiene', label: 'پوست و بهداشت', categories: ['skin_care', 'baby_cleanser', 'diaper_care', 'sun_care', 'oral_care', 'teething'] },
-  { id: 'care-devices', label: 'تجهیزات مراقبتی', categories: ['care_device'] },
-  { id: 'cough-colic', label: 'فرآورده‌های سرفه و گوارش', categories: ['cough', 'colic_support', 'oral_rehydration'] },
-] satisfies ReadonlyArray<{ id: string; label: string; categories: readonly string[] }>;
+  { id: 'medicine-supplements', label: 'دارو و مکمل', examples: 'شربت، قطره، قرص', categories: ['medicine', 'supplement'] },
+  { id: 'feeding-growth', label: 'تغذیه و رشد', examples: 'شیر خشک، غذای کمکی', categories: ['formula', 'special_formula', 'food', 'special_nutrition', 'appetite_growth', 'feeding_device'] },
+  { id: 'skin-hygiene', label: 'پوست و بهداشت', examples: 'کرم، شوینده، ضد آفتاب', categories: ['skin_care', 'baby_cleanser', 'diaper_care', 'sun_care', 'oral_care', 'teething'] },
+  { id: 'care-devices', label: 'تجهیزات مراقبتی', examples: 'دماسنج، سرنگ، قطره‌چکان', categories: ['care_device'] },
+  { id: 'cough-colic', label: 'فرآورده‌های سرفه و گوارش', examples: 'سرفه، کولیک، جبران املاح', categories: ['cough', 'colic_support', 'oral_rehydration'] },
+] satisfies ReadonlyArray<{ id: string; label: string; examples: string; categories: readonly string[] }>;
 
 export function countAtlasCategories(products: readonly { group: string }[]) {
   const counts = new Map<string, number>();
