@@ -84,13 +84,16 @@ for (const product of mappedProducts) {
 // This already-published guide image is an identification sample, not a verified ORS SKU.
 if (!categoryPreviews.has('oral_rehydration')) categoryPreviews.set('oral_rehydration', orsBox.path);
 
-function categorySubgroups(category: string | undefined) {
+function categorySubgroups(category: string | undefined): Record<string, string> | undefined {
   if (!category) return undefined;
   if (SUBCATEGORIES[category]) return SUBCATEGORIES[category];
   const forms = [...new Set(publicAtlasProducts.filter(p => p.group === category).map(p => subcategoryFor(p.key, category)))];
   const entries = forms.filter(f => f.startsWith('form:')).sort((a,b) => a.localeCompare(b,'fa'));
   if (!entries.length) return undefined;
-  return Object.fromEntries([...entries.map(f => [f,f.slice(5)]), ...(forms.includes('other') ? [['other','نوع ثبت نشده']] : [])]);
+  const options: Record<string, string> = {};
+  for (const form of entries) options[form] = form.slice(5);
+  if (forms.includes('other')) options.other = 'نوع ثبت نشده';
+  return options;
 }
 function atlasSearchText(photo: GalleryPhoto, extras: string[] = []): string {
   return [atlasSearchableName(photo.productKey, photo.name), atlasSearchableName(photo.productKey, galleryTitle(photo)), photo.productKey.replace(/[:_0-9-]/g, ' '), ...extras].join(' ');
