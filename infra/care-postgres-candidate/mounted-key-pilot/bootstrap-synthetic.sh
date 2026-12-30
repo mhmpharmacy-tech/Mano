@@ -52,6 +52,34 @@ phase=cert-check
 openssl verify -CAfile "$root/ca.crt" -verify_hostname mano-care-pg-test "$root/server.crt" >/dev/null || fail
 openssl x509 -in "$root/server.crt" -checkend 3600 -noout >/dev/null || fail
 printf '%s\n' 'MANO SYNTHETIC: separate mounted key store prepared and certificate verified; no real records enabled.'
+# Empty mounted volumes may be root-owned; the upstream entrypoint drops to postgres.
+# Prepare only these exact directory nodes, never recursively change a sibling cluster.
+phase=data-directory-check
+data_mount=/var/lib/postgresql
+major_dir=$data_mount/18
+data_dir=$major_dir/docker
+[ "${PGDATA:-}" = "$data_dir" ] || fail
+[ -d "$data_mount" ] && [ ! -L "$data_mount" ] || fail
+case "$(stat -c '%U' "$data_mount")" in root|postgres) ;; *) fail ;; esac
+chown postgres:postgres "$data_mount"
+chmod 0700 "$data_mount"
+for dir in "$major_dir" "$data_dir"; do
+  [ ! -L "$dir" ] || fail
+  if [ ! -e "$dir" ]; then
+    install -d -m 0700 -o postgres -g postgres "$dir"
+  else
+    [ -d "$dir" ] || fail
+    if [ "$(stat -c '%U' "$dir")" = root ]; then
+      [ -z "$(find "$dir" -mindepth 1 -maxdepth 1 -print -quit)" ] || fail
+      chown postgres:postgres "$dir"
+      chmod 0700 "$dir"
+    fi
+    [ "$(stat -c '%U:%a' "$dir")" = postgres:700 ] || fail
+  fi
+done
+gosu postgres test -w "$data_dir" || fail
+gosu postgres test -x "$major_dir" || fail
+printf '%s\n' 'MANO synthetic bootstrap: dedicated data directory prepared without recursive ownership changes.'
 phase=postgres-start
 printf "MANO synthetic bootstrap: starting PostgreSQL\n"
 exec /usr/local/bin/mano-db-entrypoint postgres
