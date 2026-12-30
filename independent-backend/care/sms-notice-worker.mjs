@@ -6,6 +6,7 @@ import {checkServerIdentity} from 'node:tls';
 import {normalizeIranMobile,smsRecipientDigest} from './family-sms-protocol.mjs';
 import {readHostIranSmsConfig,createHostIranSms} from './hostiran-sms.mjs';
 import {readGuestRuntimeKeys} from './guest-runtime.mjs';
+import {dispatchOneGuestInvite,verifyGuestInvitePool} from './guest-invite-delivery.mjs';
 const role='mano_care_sms_notice_worker',root='/run/mano-client-secrets/app/sms-notice';
 const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 function openPhone(job,key){
@@ -87,14 +88,18 @@ export async function prepareSmsNoticeWorker(env=process.env){
  try{
   const config=readHostIranSmsConfig(env);
   if(!config)return null;
-  const connection=readSmsNoticeConnection(env),{smsKey}=readGuestRuntimeKeys(),{default:pg}=await import('pg');
+  const connection=readSmsNoticeConnection(env),{smsKey,guestKey}=readGuestRuntimeKeys(),{default:pg}=await import('pg');
   const provider=createHostIranSms(config,{linksApproved:true});
   pool=new pg.Pool({...connection,max:1,connectionTimeoutMillis:4000,idleTimeoutMillis:15000,statement_timeout:5000,application_name:'mano-sms-notice'});
   pool.on('error',()=>console.error('SMS notice database unavailable'));
   await verifySmsNoticePool(pool);
+  const guestInviteReady=env.MANO_CARE_GUEST_INVITE_DELIVERY_ENABLED==='true'&&env.MANO_CARE_GUEST_PREVIEW_ENABLED==='true'&&env.MANO_CARE_GUEST_ISSUE_ENABLED==='true'&&await verifyGuestInvitePool(pool);
   let stop=false,timer=null,active=Promise.resolve();
-  const schedule=()=>{if(!stop){timer=setTimeout(()=>{active=dispatchOneSmsNotice(pool,provider,smsKey).catch(()=>console.error('CARE_SMS_NOTICE_UNAVAILABLE')).finally(schedule);},10000);timer.unref();}};
+  const schedule=()=>{if(!stop){timer=setTimeout(()=>{active=(async()=>{
+   await dispatchOneSmsNotice(pool,provider,smsKey).catch(()=>console.error('CARE_SMS_NOTICE_UNAVAILABLE'));
+   if(guestInviteReady)await dispatchOneGuestInvite(pool,provider,smsKey,guestKey).catch(()=>console.error('CARE_GUEST_INVITE_UNAVAILABLE'));
+  })().finally(schedule);},10000);timer.unref();}};
   schedule();
-  return {close:async()=>{stop=true;if(timer)clearTimeout(timer);await active;await pool.end();}};
+  return {guestInviteReady,close:async()=>{stop=true;if(timer)clearTimeout(timer);await active;await pool.end();}};
  }catch{await pool?.end().catch(()=>{});return null;}
 }

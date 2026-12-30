@@ -14,6 +14,7 @@ import { prepareGuestRuntime } from './guest-runtime.mjs';
 import { prepareFamilyPhone } from './family-phone.mjs';
 import { prepareSmsNoticeWorker } from './sms-notice-worker.mjs';
 import {prepareSmsNoticeConsent,createSmsNoticeConsent} from './sms-notice-consent.mjs';
+import {prepareGuestInviteQueue} from './guest-invite-delivery.mjs';
 
 function peerAddress(value){
   const address=String(value??'').trim();
@@ -68,6 +69,10 @@ async function reviewOptions(pool,status,env,options){
   const consent=await prepareSmsNoticeConsent(pool,false);
   if(!consent)return configured;
   const worker=await prepareSmsNoticeWorker(env);
+  if(worker?.guestInviteReady&&configured.guestPreview?.issueEnabled===true){
+    const queueInvite=await prepareGuestInviteQueue(pool,true);
+    if(queueInvite)configured={...configured,guestPreview:{...configured.guestPreview,queueInvite}};
+  }
   return {...configured,smsNoticeConsent:worker?createSmsNoticeConsent(pool,true):consent,smsNoticeWorker:worker};
 }
 async function pruneReview(pool,options){
