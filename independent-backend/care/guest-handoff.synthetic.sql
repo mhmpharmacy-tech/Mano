@@ -32,7 +32,8 @@ BEGIN
  PERFORM set_config('mano_care.session_digest',repeat('2',64),true);
  IF mano_care.revoke_guest_handoff(loc) THEN RAISE EXCEPTION 'cross-pharmacy revoke'; END IF;
  PERFORM set_config('mano_care.session_digest',repeat('1',64),true);
- IF NOT mano_care.revoke_guest_handoff(loc) OR EXISTS(SELECT 1 FROM mano_care.read_guest_handoff(loc,session)) THEN RAISE EXCEPTION 'revocation failed'; END IF;
+ IF NOT mano_care.revoke_guest_handoff(loc) THEN RAISE EXCEPTION 'revocation write failed'; END IF;
+ IF EXISTS(SELECT 1 FROM mano_care.read_guest_handoff(loc,session)) THEN RAISE EXCEPTION 'revocation read failed'; END IF;
  RAISE NOTICE 'PASS: pharmacist-only issuance, consent, invite-specific OTP/session, no anonymous or cross-pharmacy access, revocation';
 END $test$;
 RESET ROLE;
