@@ -3591,6 +3591,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1215"
       ],
       "note": "Exact integrated main public marker verified; Care ready 200 TLS true, family signup and professional login enabled, anonymous 401, /admin 503 OWNER_UNAVAILABLE as designed. No actual owner account."
+    },
+    {
+      "id": "owner-1215-prod-schema-nologin-verified",
+      "type": "deployment",
+      "observed_main": "9c39351dcca0979c11dc25347853fd7229c4f2bd",
+      "status": "production-nologin-schema-only-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1215"
+      ],
+      "note": "Exact migration hash checked, prior schema backup verified, transaction committed. Role cannot log in, no member grants or direct clinical table privileges, exactly nine restricted security-definer procedures executable by owner and denied to public app. Existing Care ready/TLS and family/staff enabled. Owner web remains 503 until credentials/role transport activation."
     }
   ]
 }
