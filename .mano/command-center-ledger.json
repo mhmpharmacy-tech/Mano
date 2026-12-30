@@ -3644,6 +3644,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/52812452116/job/163491598147"
       ],
       "note": "Exact PR 51ce564 passed all 18 workflows after Android SDK setup retry. Combined merge only. Delivery not enabled or verified."
+    },
+    {
+      "id": "sms-1223-9d1492b-public-verified",
+      "type": "deployment",
+      "observed_main": "9d1492b796a87a346c167d11d509d9faae9306b9",
+      "status": "public-exact-sha-16-push-success-sms-off",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/9d1492b796a87a346c167d11d509d9faae9306b9",
+        "https://manokid.com/mano-release.json"
+      ],
+      "note": "Exact main deployed; all 16 push workflows successful. TLS ready, family registration and staff options enabled, anonymous session rejected. Phone, recovery and guest options disabled; owner unavailable. No delivery test."
     }
   ]
 }
