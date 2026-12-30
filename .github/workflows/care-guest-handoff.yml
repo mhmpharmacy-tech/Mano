@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --experimental-strip-types --test independent-backend/care/guest-card-envelope.test.mjs independent-backend/care/guest-handoff-store.test.mjs independent-backend/care/guest-issue-route.test.mjs
+      - run: node --experimental-strip-types --test independent-backend/care/guest-card-envelope.test.mjs independent-backend/care/guest-handoff-store.test.mjs independent-backend/care/guest-issue-route.test.mjs independent-backend/care/guest-runtime.test.mjs
   guest-database:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -48,3 +48,10 @@ jobs:
           pg < independent-backend/care/guest-handoff.synthetic.sql
           pg < independent-backend/care/guest-issue-idempotency.sql
           pg < independent-backend/care/guest-issue-idempotency.synthetic.sql
+          # Actual runtime preflight under the limited role; reject an accidental grant.
+          check_runtime() { { printf 'SET ROLE mano_care_app;\n'; cat independent-backend/care/guest-runtime-preflight.sql; } | pg -Atq; }
+          test "$(check_runtime)" = t
+          pg -c 'GRANT SELECT ON mano_care.guest_handoffs TO mano_care_app'
+          test "$(check_runtime)" = f
+          pg -c 'REVOKE SELECT ON mano_care.guest_handoffs FROM mano_care_app'
+          test "$(check_runtime)" = t
