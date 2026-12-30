@@ -3440,6 +3440,47 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1209"
       ],
       "note": "8/8 exact-head tests passed; candidate SMS adapter remains disabled and unconfirmed with live provider."
+    },
+    {
+      "id": "care-v846-public-d8c23c4",
+      "type": "deployment",
+      "observed_main": "d8c23c471391798401d20204fbbfbbb4b649ed8f",
+      "status": "verified",
+      "evidence": [
+        "https://manokid.com/mano-release.json",
+        "https://manokid.com/api/health"
+      ],
+      "note": "Exact deployed SHA and public health verified."
+    },
+    {
+      "id": "care-edge-attestation-v846-20261230",
+      "type": "test",
+      "observed_main": "d8c23c471391798401d20204fbbfbbb4b649ed8f",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1208"
+      ],
+      "note": "Live HTTPS normal and spoofed scheme accepted only as HTTPS; no proof denied 404; HTTP redirected to HTTPS. Diagnostic disabled and nonce removed, TLS config saved; Care still disabled."
+    },
+    {
+      "id": "care-1210-consolidated-12of12",
+      "type": "test",
+      "observed_main": "d8c23c471391798401d20204fbbfbbb4b649ed8f",
+      "status": "passed",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1210"
+      ],
+      "note": "12/12 exact-head PR workflows passed; consolidated draft not released."
+    },
+    {
+      "id": "care-1212-guest-directory",
+      "type": "test",
+      "observed_main": "d8c23c471391798401d20204fbbfbbb4b649ed8f",
+      "status": "draft-local-and-targeted-ci-pass",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1212"
+      ],
+      "note": "Two unit tests, disposable PostgreSQL directory/revocation and web validation passed. Android pending; no deployment."
     }
   ]
 }
