@@ -3399,6 +3399,47 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1207"
       ],
       "note": "Four local synthetic tests for default-off guest route and narrow view with optional account. Browser CI pending; no public activation."
+    },
+    {
+      "id": "care-v845-public-4edd32d",
+      "type": "deployment",
+      "observed_main": "4edd32d7a497c2c38aca76112c75f0b0f7735747",
+      "status": "verified",
+      "evidence": [
+        "https://manokid.com/mano-release.json",
+        "https://manokid.com/api/health"
+      ],
+      "note": "Exact deployed SHA and public health verified; real Care gateway remains disabled."
+    },
+    {
+      "id": "care-pr1208-edge-merge-d8c23c4",
+      "type": "merge",
+      "observed_main": "d8c23c471391798401d20204fbbfbbb4b649ed8f",
+      "status": "merged",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1208"
+      ],
+      "note": "9/9 applicable exact-head workflows passed; diagnostic default-off. Production attestation remains pending."
+    },
+    {
+      "id": "care-pr1207-9of9-9c77de7",
+      "type": "test",
+      "observed_main": "4edd32d7a497c2c38aca76112c75f0b0f7735747",
+      "status": "passed",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1207"
+      ],
+      "note": "9/9 exact-head tests passed, including synthetic mobile guest proof and optional registration. Draft, not released."
+    },
+    {
+      "id": "care-pr1209-8of8-10a4539",
+      "type": "test",
+      "observed_main": "4edd32d7a497c2c38aca76112c75f0b0f7735747",
+      "status": "passed",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1209"
+      ],
+      "note": "8/8 exact-head tests passed; candidate SMS adapter remains disabled and unconfirmed with live provider."
     }
   ]
 }
