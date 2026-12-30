@@ -43,6 +43,25 @@ umask 077
 hba=$(mktemp /tmp/mano-db-hba.XXXXXX)
 render_hba > "$hba"
 chmod 0444 "$hba"
+# A fresh provider volume can be owned by root and traversable but not
+# writable by postgres. Prepare only missing directories on this mount.
+# Never recursively change a provider disk or adopt an existing cluster.
+for dir in /var/lib/postgresql/18 "$PGDATA"; do
+    [ ! -L "$dir" ] || fail
+    if [ ! -e "$dir" ]; then
+        if [ "$(id -u)" = 0 ]; then
+            mkdir -m 0700 "$dir" && chown postgres:postgres "$dir" || fail
+        else
+            mkdir -m 0700 "$dir" || fail
+        fi
+    fi
+    [ -d "$dir" ] || fail
+done
+if [ "$(id -u)" = 0 ]; then
+    gosu postgres sh -ec 'test -x "$PGDATA" && test -w "$PGDATA" && test -O "$PGDATA"' || fail
+else
+    [ "$(id -u)" = "$(id -u postgres)" ] && [ -x "$PGDATA" ] && [ -w "$PGDATA" ] && [ -O "$PGDATA" ] || fail
+fi
 # PostgreSQL itself checks key permissions and certificate validity on startup.
 # No owner role or runtime login is created by this image.
 exec docker-entrypoint.sh postgres -c "hba_file=$hba" \
