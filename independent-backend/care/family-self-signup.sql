@@ -16,6 +16,32 @@ CREATE INDEX ON mano_care.family_signup_challenges(created_at);
 REVOKE ALL ON mano_care.family_signup_challenges FROM PUBLIC;
 GRANT SELECT, INSERT, UPDATE, DELETE ON mano_care.family_signup_challenges TO mano_care_app;
 
+-- Shared, bounded pilot budget: one row per purpose across all web replicas.
+-- No email, IP address or account identifier is stored here.
+CREATE TABLE mano_care.family_signup_budget (
+ purpose text PRIMARY KEY CHECK(purpose IN ('begin','finish')),
+ window_start timestamptz NOT NULL,
+ used integer NOT NULL CHECK(used BETWEEN 1 AND 30)
+);
+REVOKE ALL ON mano_care.family_signup_budget FROM PUBLIC, mano_care_app;
+CREATE FUNCTION mano_care.consume_family_signup_budget(request_purpose text)
+RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $
+DECLARE cap integer; stamp timestamptz := statement_timestamp(); accepted integer;
+BEGIN
+ cap := CASE request_purpose WHEN 'begin' THEN 30 WHEN 'finish' THEN 20 ELSE NULL END;
+ IF cap IS NULL THEN RETURN false; END IF;
+ INSERT INTO mano_care.family_signup_budget AS budget(purpose,window_start,used)
+ VALUES(request_purpose,stamp,1)
+ ON CONFLICT(purpose) DO UPDATE SET
+   window_start=CASE WHEN budget.window_start<=stamp-interval '60 seconds' THEN stamp ELSE budget.window_start END,
+   used=CASE WHEN budget.window_start<=stamp-interval '60 seconds' THEN 1 ELSE budget.used+1 END
+ WHERE budget.window_start<=stamp-interval '60 seconds' OR budget.used<cap
+ RETURNING used INTO accepted;
+ RETURN FOUND;
+END $;
+REVOKE ALL ON FUNCTION mano_care.consume_family_signup_budget(text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION mano_care.consume_family_signup_budget(text) TO mano_care_app;
+
 CREATE FUNCTION mano_care.finish_family_signup(flow text, proof text, password_salt text, password_hash text)
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE challenge mano_care.family_signup_challenges%ROWTYPE;
