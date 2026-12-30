@@ -8,6 +8,31 @@ export async function testNoticeOutbox(admin,pool) {
   if(process.env.MANO_CARE_TEST_DISPOSABLE!=='true')throw Error('Disposable database required');
   const {rows:[exists]}=await admin.query("SELECT to_regclass('mano_care.family_email_bindings') IS NOT NULL AS installed");
   if(!exists.installed)await admin.query(readFileSync(new URL('family-password.sql',import.meta.url),'utf8'));
+  // Fresh disposable database only: shared signup limiter, independent of email/peer.
+  await admin.query(readFileSync(new URL('family-self-signup.sql',import.meta.url),'utf8'));
+  const {rows:[budgetGrant]}=await pool.query("SELECT has_table_privilege(current_user,'mano_care.family_signup_budget','SELECT,INSERT,UPDATE,DELETE') AS direct_access");
+  assert.equal(budgetGrant.direct_access,false);
+  const spend=async purpose=>(await pool.query('SELECT mano_care.consume_family_signup_budget($1) AS allowed',[purpose])).rows[0].allowed;
+  const starts=await Promise.all(Array.from({length:40},()=>spend('begin')));
+  const finishes=await Promise.all(Array.from({length:28},()=>spend('finish')));
+  assert.equal(starts.filter(Boolean).length,30);
+  assert.equal(finishes.filter(Boolean).length,20);
+  assert.equal(await spend('invalid'),false);
+  assert.equal(await spend('begin'),false);
+  assert.equal(await spend('finish'),false);
+  await admin.query("UPDATE mano_care.family_signup_budget SET window_start=statement_timestamp()-interval '61 seconds'");
+  assert.equal(await spend('begin'),true);
+  assert.equal(await spend('finish'),true);
+  const {createFamilySignup}=await import('./family-self-signup.mjs');
+  let budgetCalls=0,mailCalls=0;
+  const limited=createFamilySignup({query:async(sql)=>{
+    assert.match(sql,/consume_family_signup_budget/);budgetCalls++;
+    return {rows:[{allowed:false}]};
+  }},Buffer.alloc(32,7),async()=>{mailCalls++;});
+  await assert.rejects(limited.begin('synthetic@example.invalid'),e=>e.status===429&&e.code==='RATE_LIMIT');
+  await assert.rejects(limited.finish('A'.repeat(43),'12345678','Synthetic only passphrase'),e=>e.status===429&&e.code==='RATE_LIMIT');
+  assert.equal(budgetCalls,2);assert.equal(mailCalls,0);
+  console.log('PASS: shared signup budget, concurrent caps, reset, invalid purpose, least privilege and early rejection.');
   await admin.query(readFileSync(new URL('notice-outbox.sql',import.meta.url),'utf8'));
   const {rows:[grants]}=await pool.query(`SELECT has_table_privilege(current_user,'mano_care.notice_outbox','SELECT,INSERT,UPDATE,DELETE') AS queue_access,
     has_table_privilege(current_user,'mano_care.notice_email_consent','SELECT,INSERT,UPDATE,DELETE') AS consent_access,
