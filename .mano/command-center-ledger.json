@@ -3580,6 +3580,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1213"
       ],
       "note": "Public release marker matches #1213. Care readiness 200, encrypted database true, family signup and professional login enabled, anonymous session 401. v855 build in progress; no real owner account."
+    },
+    {
+      "id": "owner-1215-v855-public-verified",
+      "type": "deployment",
+      "observed_main": "9c39351dcca0979c11dc25347853fd7229c4f2bd",
+      "status": "v855-exact-public-verified-owner-off",
+      "evidence": [
+        "https://manokid.com/mano-release.json",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1215"
+      ],
+      "note": "Exact integrated main public marker verified; Care ready 200 TLS true, family signup and professional login enabled, anonymous 401, /admin 503 OWNER_UNAVAILABLE as designed. No actual owner account."
     }
   ]
 }
