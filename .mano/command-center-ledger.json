@@ -3559,6 +3559,27 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/9c39351dcca0979c11dc25347853fd7229c4f2bd"
       ],
       "note": "Integrated existing-host owner portal merged; all eleven exact PR workflows passed. Owner route defaults off. No live owner account, production role migration or owner enable confirmed."
+    },
+    {
+      "id": "owner-1215-main-push-nine-pass",
+      "type": "test",
+      "observed_main": "9c39351dcca0979c11dc25347853fd7229c4f2bd",
+      "status": "9-of-9-exact-push-passed",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/9c39351dcca0979c11dc25347853fd7229c4f2bd"
+      ],
+      "note": "Nine exact push workflows passed including Android, owner bounded role and PostgreSQL; route remains default off."
+    },
+    {
+      "id": "owner-1213-v854-public-verified",
+      "type": "deployment",
+      "observed_main": "9c39351dcca0979c11dc25347853fd7229c4f2bd",
+      "status": "v854-live-exact-e6408a2",
+      "evidence": [
+        "https://manokid.com/mano-release.json",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1213"
+      ],
+      "note": "Public release marker matches #1213. Care readiness 200, encrypted database true, family signup and professional login enabled, anonymous session 401. v855 build in progress; no real owner account."
     }
   ]
 }
