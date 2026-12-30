@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadCareMountedSecrets } from '../independent-backend/care/mounted-runtime-secrets.mjs';
 
 // Serve the validated public bundle while keeping the separately guarded care API.
 export function resolvePublicWebBuild(root = fileURLToPath(new URL('../', import.meta.url))) {
@@ -54,7 +55,7 @@ export async function startSharedLiaraReview(env=process.env){
   const initialization=(async()=>{
     try {
       const {prepareLiaraReview}=await import('../independent-backend/care/liara-host.mjs');
-      care=await prepareLiaraReview(env);
+      care=await prepareLiaraReview(loadCareMountedSecrets(env));
       if(!runtimeState.shuttingDown){
         router.enable(care.handler);
         console.log(JSON.stringify({careReview:true,databaseTls:care.databaseTls}));
