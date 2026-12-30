@@ -27,3 +27,11 @@ The provider's ordinary HTTPS edge is not a substitute for verified database tra
 Keep the existing public release serving. If private preflight, owner identity, email, or data isolation fails, disable the affected Care route and worker/feature flags, stop pending notices without losing records, retain audit evidence, and restore only to a separate authorized target following the quarantine/reconciliation procedure. Do not delete clinical history or reset credentials from backup. Confirm public health independently of Care readiness.
 
 A pending provider answer, a green synthetic CI, an SMTP accepted receipt, an apparently healthy public page, or a code merge cannot be substituted for completion of stages 1–7. Avoid new charges and do not send secrets to GitHub or chat.
+
+## Fresh volume startup and rollback
+
+A provider trial failed to create the PostgreSQL 18 directory because the mount root was not writable by the database user. The previous synthetic restart test had pre-created the directory. [Fresh-volume CI](https://github.com/mhmpharmacy-tech/Mano/actions/runs/52730115880) exercised the updated entrypoint with a root-owned 0755 mount, including authenticated restart and isolated restore.
+
+- Confirm the persistent volume, separate protected secret mount, and absence of a competing writer before starting the candidate. Keep the existing cluster and backup intact.
+- The entrypoint creates only missing version and data directories, refuses symlinks and checks ownership and write access as postgres. It requires bootstrap permission to create missing directories. If the provider forces an unprivileged user on a non-writable mount, stop and request provider provisioning of those exact directories. Never use recursive permission changes on the mounted disk.
+- After any rollback, verify the mounted paths again. A passing temporary canary cannot attest the long-running database. Require a new restricted Care connection preflight and a successful isolated recovery before switching the application.
