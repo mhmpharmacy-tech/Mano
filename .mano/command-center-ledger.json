@@ -3601,6 +3601,38 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1215"
       ],
       "note": "Exact migration hash checked, prior schema backup verified, transaction committed. Role cannot log in, no member grants or direct clinical table privileges, exactly nine restricted security-definer procedures executable by owner and denied to public app. Existing Care ready/TLS and family/staff enabled. Owner web remains 503 until credentials/role transport activation."
+    },
+    {
+      "id": "owner-1215-db-v14-verified",
+      "type": "deployment",
+      "observed_main": "9c39351dcca0979c11dc25347853fd7229c4f2bd",
+      "status": "private-db-v14-healthy-owner-disabled",
+      "evidence": [
+        "https://manokid.com/mano-release.json",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1215"
+      ],
+      "note": "Existing database service v14 successful; full backup catalog verified, role persists NOLOGIN; public Care TLS, family and staff healthy after restart. Owner role remains disabled."
+    },
+    {
+      "id": "owner-1215-public-cert-preflight",
+      "type": "system-check",
+      "observed_main": "9c39351dcca0979c11dc25347853fd7229c4f2bd",
+      "status": "owner-ca-and-client-csr-generated-public-signing-pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1215"
+      ],
+      "note": "Dedicated CA and application CSR generated separately at their respective services; public signing and owner credentials not commissioned."
+    },
+    {
+      "id": "sms-1223-integrated-db-pass",
+      "type": "test",
+      "observed_main": "9c39351dcca0979c11dc25347853fd7229c4f2bd",
+      "status": "integrated-synthetic-pass-other-ci-pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1223",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/52812452257"
+      ],
+      "note": "Six SMS layers consolidated in exact draft 51ce564; disposable PostgreSQL integrated flow passed alongside 15 other workflows; Web and Android pending; no live SMS activation."
     }
   ]
 }
