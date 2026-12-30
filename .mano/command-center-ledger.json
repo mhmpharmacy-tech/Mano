@@ -3501,6 +3501,23 @@
         "https://manokid.com"
       ],
       "note": "Staff preflight succeeded, staff and family options enabled; readiness reports database TLS and anonymous session returns 401. Owner enrollment and real account workflows remain unverified."
+    },
+    {
+      "id": "owner-1213-private-credential-and-profile",
+      "type": "test",
+      "observed_main": "d8c23c471391798401d20204fbbfbbb4b649ed8f",
+      "status": "targeted-ci-pass-pending-required-checks",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1213"
+      ],
+      "note": "Owner credential safety workflow passed on corrected head 0c5c2ebb6da0102173ca7d6d70177fc85560f07d; required checks remain. No owner credentials or remote owner service activated."
+    },
+    {
+      "id": "owner-live-schema-v853",
+      "type": "system-check",
+      "observed_main": "d8c23c471391798401d20204fbbfbbb4b649ed8f",
+      "status": "verified",
+      "note": "Production owner audit schema and both triggers exist; database TLS verified and public runtime has no operator URL. Staff login remains enabled."
     }
   ]
 }
