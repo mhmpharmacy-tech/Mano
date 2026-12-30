@@ -45,3 +45,20 @@ test('private owner panel prioritizes pharmacist access and protects state chang
     await once(server,'close');
   }
 });
+
+test('remote owner profile renders only escaped identity and hides synthetic enrollment',async()=>{
+ const {server}=createOwnerPanel({
+  provision:async()=>{throw Error('Not called');},
+  remote:true,ownerProfile:{username:'admin',displayName:'<script>synthetic</script>'}
+ });
+ server.listen(0,'127.0.0.1');await once(server,'listening');
+ try{
+  const html=await (await fetch('http://127.0.0.1:'+server.address().port)).text();
+  assert.match(html,/پروفایل مدیر داروساز/);
+  assert.match(html,/<bdi>admin<\/bdi>/);
+  assert.match(html,/&lt;script&gt;synthetic&lt;\/script&gt;/);
+  assert.doesNotMatch(html,/<script>synthetic<\/script>/);
+  assert.match(html,/<section id="families" hidden>/);
+  assert.match(html,/خانواده واقعی فعال/);
+ }finally{server.close();await once(server,'close');}
+});
