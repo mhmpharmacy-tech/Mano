@@ -53,8 +53,7 @@ export function createLiaraReviewServer(pool,site,dist,peers,familyAuth=null,sta
 }
 
 // Optional guest startup may fail closed without taking existing Care offline.
-async function reviewOptions(pool,status,env){
-  const options=careRuntimeOptions(env);
+async function reviewOptions(pool,status,env,options){
   try{
     const guest=await prepareGuestRuntime(pool,status,env);
     return guest?{...options,guestPreview:guest}:options;
@@ -75,7 +74,7 @@ export async function prepareLiaraReview(env=process.env){
     const familyAuth=await prepareFamilyAuth(pool,env);
     const staffAuth=await prepareStaffAuth(pool,env);
     const notifications=await prepareConsultationNotifications(pool,env);
-    const options=await reviewOptions(pool,status,env);
+    const options=await reviewOptions(pool,status,env,careRuntimeOptions(env));
     const handler=createLiaraReviewHandler(pool,site,dist,peers,familyAuth,staffAuth,notifications,options);
     const timer=setInterval(()=>pruneReview(pool,options).catch(()=>console.error('Pruning unavailable')),60000);
     timer.unref();
@@ -96,7 +95,7 @@ export async function startLiaraReview(env=process.env){
     const familyAuth=await prepareFamilyAuth(pool,env);
     const staffAuth=await prepareStaffAuth(pool,env);
     const notifications=await prepareConsultationNotifications(pool,env);
-    const options=await reviewOptions(pool,status,env);
+    const options=await reviewOptions(pool,status,env,careRuntimeOptions(env));
     server=createLiaraReviewServer(pool,site,dist,peers,familyAuth,staffAuth,notifications,options);
     server.listen(port,'0.0.0.0');
     await once(server,'listening');
