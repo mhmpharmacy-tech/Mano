@@ -3262,6 +3262,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/52721196690"
       ],
       "note": "8/8 premerge workflows and six required contexts succeeded on a61bb7bac2bbbe87d5024ad23260e4da9e7837ff. Synthetic-only Docker candidate and activation gate documentation merged; actual main verified. No production account activation or deployed candidate claimed."
+    },
+    {
+      "id": "mano-care-liara-v3-positive-tls-synthetic-20261230",
+      "type": "test",
+      "observed_main": "2661503f95181b5078a15da68f8ed907499b9874",
+      "status": "live-provider-synthetic-connection-pass",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1195"
+      ],
+      "note": "Actual hosted web Node client authenticated to the separate synthetic PostgreSQL Docker canary using strict CA/hostname validation and a short-lived source-scoped read-only role. Query returned tls=true and synthetic_receipt=true. Removed the test role and matching access rule; verified both absent and original canary intact. This is not a permanent application or real account connection."
     }
   ]
 }
