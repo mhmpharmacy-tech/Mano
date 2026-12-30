@@ -25,7 +25,7 @@ CREATE TABLE mano_care.family_signup_budget (
 );
 REVOKE ALL ON mano_care.family_signup_budget FROM PUBLIC, mano_care_app;
 CREATE FUNCTION mano_care.consume_family_signup_budget(request_purpose text)
-RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $
+RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $budget$
 DECLARE cap integer; stamp timestamptz := statement_timestamp(); accepted integer;
 BEGIN
  cap := CASE request_purpose WHEN 'begin' THEN 30 WHEN 'finish' THEN 20 ELSE NULL END;
@@ -38,7 +38,7 @@ BEGIN
  WHERE budget.window_start<=stamp-interval '60 seconds' OR budget.used<cap
  RETURNING used INTO accepted;
  RETURN FOUND;
-END $;
+END $budget$;
 REVOKE ALL ON FUNCTION mano_care.consume_family_signup_budget(text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION mano_care.consume_family_signup_budget(text) TO mano_care_app;
 
