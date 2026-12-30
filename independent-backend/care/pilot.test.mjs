@@ -546,6 +546,29 @@ try{
   assert.equal(await continueCare.getAttribute('aria-describedby'),'home-continue-care-description');
   await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه (کارت مراقبت)',exact:true}).click();
   await cards.getByText('مقدار هر نوبت: ۲٫۵ میلی‌لیتر (معادل ۶ میلی‌گرم) نمونه instructions',{exact:true}).waitFor();
+  // Reuse only the email fragment. Never send a synthetic record to the public site.
+  const {careCardNoticeLink}=await import('./care-notice-template.mjs');
+  const cardFragment=new URL(careCardNoticeLink('card',activeCaseId)).hash;
+  const openMailCard=async (session,owner)=>{
+    const tab=await session.context().newPage();
+    try{
+      await tab.goto(site.origin+'/?autostart=1'+cardFragment);
+      await tab.getByRole('button',{name:'نمایش همهٔ کارت‌های حساب',exact:true}).waitFor({timeout:12000});
+      const articles=tab.locator('article[id^="consultation-"]');
+      if(owner){
+        assert.equal(await articles.count(),1);
+        assert.equal(await articles.getAttribute('id'),'consultation-'+activeCaseId);
+        await articles.getByTestId('family-care-directions').waitFor({timeout:5000});
+      }else{
+        await tab.getByText('این کارت برای حساب فعلی در دسترس نیست یا دیگر قابل نمایش نیست.',{exact:true}).waitFor({timeout:5000});
+        assert.equal(await articles.count(),0);
+        assert.equal(await tab.getByTestId('family-care-directions').count(),0);
+        assert.equal((await tab.locator('body').innerText()).includes('نمونه medicine'),false);
+      }
+    }finally{await tab.close();}
+  };
+  await openMailCard(f,true);
+  console.log('PASS: owner opens the issued card through the synthetic email fragment.');
   const cardDirections=cards.getByTestId('family-care-directions');
   await cardDirections.waitFor();
   const issuer=cards.getByTestId('care-issuer-signature');
@@ -1010,6 +1033,8 @@ try{
     return {children:ws.children.length,cases:ws.cases.length,status:denied.status,revisions:ws.profileRevisions.length,revisionStatus:deniedRevision.status,tracking:ws.trackingRecords.length,trackingStatus:deniedTracking.status};
   },{childId:freshData.children[0].id,pharmacyId:pharmacy.id});
   assert.deepEqual(isolation,{children:0,cases:0,status:409,revisions:0,revisionStatus:409,tracking:0,trackingStatus:409});
+  await openMailCard(other,false);
+  console.log('PASS: second family cannot open the same email card or see instructions.');
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.child_profile_revisions WHERE child_id=$1',[lostId])).rows[0].n,2);
   // Exercise both absolute and inactivity expiry without waiting or touching real records.
   for(const expiry of ['idle','absolute']){
