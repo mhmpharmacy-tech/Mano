@@ -3302,6 +3302,27 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1195"
       ],
       "note": "Separate 1 GB disk reserved within existing 10 GB plan quota; v4 disposable bootstrap package built and both provider mounts were verified, but process repeatedly exited and console was unavailable. No runtime root cause established from visible provider logs. Rolled back to v3 image via v5, verified synthetic receipt still present, SSL on, existing backup intact, accepting connections. Separate disk retained unmounted. No real records, no plan change."
+    },
+    {
+      "id": "mano-care-liara-v12-private-tls-auth-cleanup-20261230",
+      "type": "test",
+      "observed_main": "47afdf68bdc3742e0a2219fe2997767d478fb05c",
+      "status": "synthetic-pass",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1197"
+      ],
+      "note": "Actual private Docker PostgreSQL TLS login with a time-limited synthetic role succeeded; plaintext and invalid password refused; temporary role removed, real service roles locked, zero accounts."
+    },
+    {
+      "id": "mano-care-mtls-pr1200-d5c488c-20261230",
+      "type": "test",
+      "observed_main": "47afdf68bdc3742e0a2219fe2997767d478fb05c",
+      "status": "disposable-postgresql-and-shifted-source-pass",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1200",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/52745557929"
+      ],
+      "note": "Role-bound mTLS plus SCRAM and restricted private CIDR passed isolated PostgreSQL 18 recreation, shifted client address, missing/wrong cert and password rejection and local config tests. Not applied to public service; no real records."
     }
   ]
 }
