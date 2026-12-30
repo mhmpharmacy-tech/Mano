@@ -5,6 +5,11 @@ on:
   pull_request:
     paths:
       - 'public/pharmacist/**'
+      - 'liara.json'
+      - 'scripts/stage-liara-review-inputs.py'
+      - 'scripts/verify-liara-review-inputs.py'
+      - 'tests/test-stage-liara-review-inputs.py'
+      - 'tests/test-verify-liara-review-inputs.py'
       - 'app/**'
       - 'gradle/**'
       - '*.gradle.kts'
