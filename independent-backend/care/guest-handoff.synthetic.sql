@@ -37,12 +37,12 @@ BEGIN
  RAISE NOTICE 'PASS: pharmacist-only issuance, consent, invite-specific OTP/session, no anonymous or cross-pharmacy access, revocation';
 END $test$;
 RESET ROLE;
-DO $ BEGIN IF (SELECT count(*) FROM mano_care.accounts)<>3 THEN RAISE EXCEPTION 'guest silently created account'; END IF; END $;
+DO $verify$ BEGIN IF (SELECT count(*) FROM mano_care.accounts)<>3 THEN RAISE EXCEPTION 'guest silently created account'; END IF; END $verify$;
 UPDATE mano_care.accounts SET active=false WHERE id='20000000-0000-0000-0000-000000000001';
 SET LOCAL ROLE mano_care_app;
-DO $ BEGIN IF EXISTS(SELECT 1 FROM mano_care.guest_handoff_destination(repeat('b',64))) THEN RAISE EXCEPTION 'suspended issuer destination'; END IF; END $;
+DO $verify$ BEGIN IF EXISTS(SELECT 1 FROM mano_care.guest_handoff_destination(repeat('b',64))) THEN RAISE EXCEPTION 'suspended issuer destination'; END IF; END $verify$;
 RESET ROLE;
 UPDATE mano_care.guest_handoffs SET created_at=now()-interval '25 hours',expires_at=now()-interval '1 hour' WHERE locator_digest=repeat('b',64);
 SET LOCAL ROLE mano_care_app;
-DO $ BEGIN IF mano_care.purge_guest_handoffs()<>2 THEN RAISE EXCEPTION 'guest purge failed'; END IF; END $;
+DO $verify$ BEGIN IF mano_care.purge_guest_handoffs()<>2 THEN RAISE EXCEPTION 'guest purge failed'; END IF; END $verify$;
 ROLLBACK;
