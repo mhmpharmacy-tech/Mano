@@ -3323,6 +3323,27 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/52745557929"
       ],
       "note": "Role-bound mTLS plus SCRAM and restricted private CIDR passed isolated PostgreSQL 18 recreation, shifted client address, missing/wrong cert and password rejection and local config tests. Not applied to public service; no real records."
+    },
+    {
+      "id": "mano-care-liara-v12-app-mtls-grant-preflight-20261230",
+      "type": "test",
+      "observed_main": "47afdf68bdc3742e0a2219fe2997767d478fb05c",
+      "status": "actual-deployment-synthetic-app-grants-pass",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1200"
+      ],
+      "note": "Actual deployed web client connected to empty private PostgreSQL through verified TLS and role-bound test client cert; application verifyDatabase preflight passed. Missing cert and wrong password refused. Temporary certificate, credentials and HBA reset; all service roles locked and accounts empty."
+    },
+    {
+      "id": "mano-care-mtls-pr1200-merge-cfb075bc-20261230",
+      "type": "merge",
+      "observed_main": "cfb075bc42bfdaa2de7ec754885e8031fcea1bce",
+      "status": "merged-exact-head-all-ci-pass",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1200",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/52745557929"
+      ],
+      "note": "Nine exact PR workflows passed with all six required checks; normal protected squash merge verified. Public deployment and persistent identity material not yet verified; real accounts disabled."
     }
   ]
 }
