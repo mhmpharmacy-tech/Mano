@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 103,
+    "withExactStorage": 107,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -11270,13 +11270,12 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "فرآورده‌های ترکیبی حاوی استامینوفن؛ خطر دریافت تکراری. وارفارین؛ نیازمند بررسی داروساز.",
       "warningsFa": "خطر آسیب کبدی در مصرف بیش از حد یا هم‌زمانی با فرآورده حاوی استامینوفن. بیماری کبدی و حساسیت به ترکیبات باید بررسی شوند. در شک به مصرف بیش از حد، ارزیابی فوری حتی بدون علامت لازم است. طبق AAP (2026)، مصرف زیر دو سال بدون راهنمایی پزشک توصیه نمی‌شود؛ تب در ۱۲ هفته نخست زندگی نیازمند ارزیابی فوری است. در واکنش پوستی شدید مانند تاول یا راش جدید، مصرف متوقف و ارزیابی پزشکی فوری انجام شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "طبق برچسب ساسفن پرتقالی فارماشیمی ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
@@ -11284,7 +11283,9 @@
       "sources": [
         "https://pillix.ir/medicine/med-lmto",
         "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://zibalife.ir/drug-search/app/img/bc910306-ff66-4ac3-ac1c-1b262e9e5242.jpg",
+        "https://zibalife.ir/drug-search/app/drug/31967/%D8%B3%D8%A7%D8%B3%D9%81%D9%86-%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1-%D8%A8%D8%B3%D8%AA%D9%87-%D8%A8%D9%86%D8%AF%DB%8C"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -11298,13 +11299,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن تأیید نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۲۰ میلی‌گرم (mg)/۵میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "استامینوفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_general_storage_verified_in_use_pending"
     },
     {
       "key": "family:novafen-children-alhavi",
@@ -12209,13 +12210,12 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "داروهای آرام بخش، سایر آنتی هیستامین ها و داروهای خوراکی ضد دیابت نیازمند بررسی هستند. در SmPC ایرلند مصرف همزمان داروهای خوراکی ضددیابت به علت خطر ترومبوسیتوپنی منع شده است؛ این محدودیت و سایر تداخلات با برچسب ایران تطبیق داده شوند. در SmPC ایرلند احتمال تقویت اثر ضدانعقادها نیز ذکر شده است؛ مصرف همزمان نیازمند بررسی اختصاصی است.",
       "warningsFa": "خواب آلودگی و افزایش وزن ممکن است رخ دهد. سابقه تشنج نیازمند بررسی اختصاصی است. حساسیت به ماده موثره یا اجزای فرآورده منع مصرف است. درمان کنترل کننده آسم نباید خودسرانه قطع شود. در SmPC ایرلند محلول خوراکی Zaditen 1 mg/5 mL برای علائم آلرژی، رژیم از دو سالگی ارائه شده است؛ این حد سنی با برخی منابع قدیمی متفاوت است. در صرع و مصرف همزمان داروهای خوراکی ضددیابت منع مصرف ذکر شده است؛ برای اختلال کلیوی یا کبدی داده کافی وجود ندارد. محلول مرجع ایرلند حاوی مالتیتول است و در عدم تحمل ارثی فروکتوز نباید مصرف شود؛ وجود مالتیتول، اتانول و سایر مواد جانبی در شربت ایرانی باید جداگانه بررسی شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "طبق برچسب زادی‌کید الحاوی با درپوش پلاستیکی، بطری ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
@@ -12224,7 +12224,10 @@
         "https://pillix.ir/medicine/med-4thj",
         "https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf",
         "https://www.darooyab.ir",
-        "https://mosbatesabz.com"
+        "https://mosbatesabz.com",
+        "https://zibalife.ir/drug-search/app/img/dbafccbe-27ab-4471-adc3-05f691d79fbc.jpg",
+        "https://zibalife.ir/drug-search/app/img/6e0fbcc9-5ed6-4fd8-8068-7fb3269a217d.jpg",
+        "https://zibalife.ir/drug-search/app/drug/44600/%D8%B2%D8%A7%D8%AF%DB%8C-%DA%A9%DB%8C%D8%AF-%D8%AF%D8%B1%D8%A8-%D9%BE%D9%84%D8%A7%D8%B3%D8%AA%DB%8C%DA%A9%DB%8C"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -12238,13 +12241,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از بازشدن در بطری، ظرف یک ماه مصرف کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "کتوتیفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "manufacturer_storage_and_in_use_verified"
     },
     {
       "key": "family:ketof-behestan",
@@ -12542,13 +12545,12 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "پروبنسید دفع کلیوی آموکسی‌سیلین را کاهش می‌دهد؛ مصرف همزمان توصیه نمی‌شود. ضدانعقاد خوراکی؛ پایش INR لازم است. آلوپورینول خطر راش را افزایش می‌دهد.",
       "warningsFa": "سابقه حساسیت شدید به پنی‌سیلین یا سایر بتالاکتام‌ها نیازمند بررسی منع مصرف است. آنافیلاکسی، واکنش پوستی شدید و انتروکولیت ناشی از دارو نیازمند ارزیابی فوری‌اند. اسهال شدید یا پایدار می‌تواند نشانه عفونت C. difficile باشد. در مونونوکلئوز خطر راش افزایش می‌یابد. در فارنژیت استرپتوکوکی تأییدشده، CDC رژیم اختصاصی ۱۰ روزه را ذکر می‌کند؛ برای فارنژیت ویروسی آنتی‌بیوتیک استفاده نشود. دوز نوزاد و اختلال کلیوی جداگانه ارزیابی شود. انتروکولیت ناشی از دارو (DIES) ممکن است با استفراغ طولانی ۱ تا ۴ ساعت پس از مصرف، حتی بدون راش یا علائم تنفسی، همراه باشد. رنگ‌پریدگی، بی‌حالی یا افت فشار نیازمند ارزیابی فوری است؛ در شک به DIES دارو قطع و ارزیابی پزشکی انجام شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "طبق برچسب آموراکس با شکر دانا ۲۵۰ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۰۰ میلی‌لیتری، پودر خشک را زیر ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 100,
@@ -12557,7 +12559,11 @@
         "https://pillix.ir/medicine/med-xlhx",
         "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
         "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9cad7ff5-5151-47d9-bc66-2ded25deefc2",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://zibalife.ir/drug-search/app/img/2cf71895-8ceb-452f-a552-4f13920e9fa4.jpg",
+        "https://zibalife.ir/drug-search/app/img/cd0ad453-4145-4a55-b00f-94f2479791c4.jpg",
+        "https://zibalife.ir/drug-search/app/img/593f067c-4710-48a1-878b-acf0f6a2f182.jpg",
+        "https://zibalife.ir/drug-search/app/drug/38445/%D8%A2%D9%85%D9%88%D8%B1%D8%A7%DA%A9%D8%B3-%D8%A8%D8%A7-%D8%B9%D9%85%D8%B1%D9%82%D9%81%D8%B3%D9%87-%D8%A7%DB%8C-3-%D8%B3%D8%A7%D9%84-%D8%A8%D8%A7-%D8%B4%DA%A9%D8%B1"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -12571,13 +12577,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از تهیه، سوسپانسیون حداکثر ۷ روز در دمای اتاق یا ۱۴ روز در یخچال قابل نگهداری است. از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۰۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "آموکسی‌سیلین",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "manufacturer_storage_and_in_use_verified"
     },
     {
       "key": "family:afamox-afachemi",
@@ -24471,13 +24477,12 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود.",
       "warningsFa": "FDA مصرف OTC سرماخوردگی زیر دو سال را توصیه نمی‌کند؛ برچسب‌های داوطلبانه آمریکا زیر چهار سال را منع می‌کنند. حد سنی ایران تایید نشده. خطر مصرف تکراری مواد موثره و اوردوز؛ اثربخشی فنیل افرین خوراکی برای احتقان مورد تردید FDA و موضوع پیشنهاد حذف است. مجموع استامینوفن از تمام فرآورده‌ها بررسی شود. قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: acetaminophen + guaifenesin + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست. در منابع AAP، زیر ۴ سال از داروهای OTC سرفه و سرماخوردگی استفاده نشود؛ ۴ تا ۶ سال تنها با توصیه پزشک. این مرجع عمومی جایگزین محدودیت اختصاصی فرآورده و کشور نیست. پیشنهاد FDA درباره فنیل‌افرین صرفاً به اثر ضداحتقان خوراکی مربوط است؛ اثربخشی اجزای دیگر یا فرم بینی از آن نتیجه‌گیری نمی‌شود. بررسی تا ۳ دسامبر ۲۰۲۶ حکم نهایی حذف را احراز نکرد. از فرآورده مخصوص بزرگسال یا ابزار اندازه‌گیری فرآورده دیگر برای کودک استفاده نشود؛ پیش از مصرف، همه مواد مؤثره مشترک از برچسب جاری بررسی شوند. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "طبق برچسب تیدی فلو بدون شکر تولید دارو با درپوش پلاستیکی، ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
@@ -24485,7 +24490,9 @@
       "sources": [
         "https://pillix.ir/medicine/med-8keb",
         "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://zibalife.ir/drug-search/app/img/6347c0fd-af83-488e-905e-faa82064b525.jpg",
+        "https://zibalife.ir/drug-search/app/drug/31799/%D8%AA%DB%8C%D8%AF%DB%8C-%D9%81%D9%84%D9%88-%DA%A9%D9%BE-%D9%BE%D9%84%D8%A7%D8%B3%D8%AA%DB%8C%DA%A9%DB%8C"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -24499,13 +24506,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن تأیید نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۲۵ میلی‌گرم (mg) + ۵۰ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "استامینوفن + گایافنزین + فنیل افرین",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_general_storage_verified_in_use_pending"
     },
     {
       "key": "family:salbutamol-jaber-mdi-200",

@@ -6,14 +6,14 @@
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 58,
-    "exactPackageVerified": 14,
-    "pendingExactPackage": 61,
-    "currentExactStorage": 103,
-    "currentActiveMissingExactStorageNonConflict": 600,
-    "exactGeneralStorageVerified": 34,
-    "pendingGeneralStorageVerification": 41,
-    "releaseApprovedExactPackage": 14
+    "withCandidateEvidence": 60,
+    "exactPackageVerified": 16,
+    "pendingExactPackage": 59,
+    "currentExactStorage": 107,
+    "currentActiveMissingExactStorageNonConflict": 596,
+    "exactGeneralStorageVerified": 38,
+    "pendingGeneralStorageVerification": 37,
+    "releaseApprovedExactPackage": 16
   },
   "records": [
     {
@@ -388,19 +388,32 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": "فارماشیمی قدرت ۱۲۰ میلی‌گرم در ۵ میلی‌لیتر و حجم ۱۲۰ میلی‌لیتر را ذکر کرده است.",
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب ساسفن پرتقالی فارماشیمی ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید. پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن تأیید نشده است.",
       "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/bc910306-ff66-4ac3-ac1c-1b262e9e5242.jpg",
+        "https://zibalife.ir/drug-search/app/drug/31967/%D8%B3%D8%A7%D8%B3%D9%81%D9%86-%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1-%D8%A8%D8%B3%D8%AA%D9%87-%D8%A8%D9%86%D8%AF%DB%8C",
         "https://pharmachemie.co/shop/%D9%85%D8%B3%DA%A9%D9%86-%D8%A7%D8%B3%DA%A9%D9%84%D8%AA%DB%8C-%D8%B9%D8%B6%D9%84%D8%A7%D9%86%DB%8C/P176-%D9%86%D8%A7%D9%85-%D8%AF%D8%A7%D8%B1%D9%88-%D8%B3%D8%A7%D8%B3%D9%81%D9%86-susfen.html"
       ],
       "releaseApproved": false,
-      "storageGapFa": "فارماشیمی قدرت ۱۲۰ میلی‌گرم در ۵ میلی‌لیتر و حجم ۱۲۰ میلی‌لیتر را ذکر کرده است.",
+      "storageGapFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن تأیید نشده است.",
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-lmto",
         "manufacturer": "فارماشیمی",
         "holder": "فارماشیمی",
         "unreadPackageImages": []
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب ساسفن پرتقالی فارماشیمی ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/bc910306-ff66-4ac3-ac1c-1b262e9e5242.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/bc910306-ff66-4ac3-ac1c-1b262e9e5242.jpg"
       }
     },
     {
@@ -925,23 +938,42 @@
           "https://mosbatesabz.com"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": "صفحه رسمی الحاوی زادی‌کید: کتوتیفن ۱ mg/5 mL و شکل شربت را تأیید می‌کند؛ حجم ۱۲۰ میلی‌لیتر در صفحه سازنده نیامده و هیچ شرط دمایی یا مهلت پس از بازشدن دیده نشد. پس دادهٔ نگهداری تکمیل نشد.",
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "طبق برچسب زادی‌کید الحاوی با درپوش پلاستیکی، بطری ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید. پس از بازشدن در بطری، ظرف یک ماه مصرف کنید.",
       "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/dbafccbe-27ab-4471-adc3-05f691d79fbc.jpg",
+        "https://zibalife.ir/drug-search/app/img/6e0fbcc9-5ed6-4fd8-8068-7fb3269a217d.jpg",
+        "https://zibalife.ir/drug-search/app/drug/44600/%D8%B2%D8%A7%D8%AF%DB%8C-%DA%A9%DB%8C%D8%AF-%D8%AF%D8%B1%D8%A8-%D9%BE%D9%84%D8%A7%D8%B3%D8%AA%DB%8C%DA%A9%DB%8C",
         "https://www.alhavipharma.com/zadikid/",
         "https://pillix.ir/medicine/med-4thj"
       ],
-      "releaseApproved": false,
-      "storageGapFa": "صفحه رسمی الحاوی زادی‌کید: کتوتیفن ۱ mg/5 mL و شکل شربت را تأیید می‌کند؛ حجم ۱۲۰ میلی‌لیتر در صفحه سازنده نیامده و هیچ شرط دمایی یا مهلت پس از بازشدن دیده نشد. پس دادهٔ نگهداری تکمیل نشد.",
+      "releaseApproved": true,
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-4thj",
         "manufacturer": "الحاوی",
         "holder": "الحاوی",
-        "unreadPackageImages": [
+        "unreadPackageImages": [],
+        "recoveredImageMirrors": [
+          "https://zibalife.ir/drug-search/app/img/dbafccbe-27ab-4471-adc3-05f691d79fbc.jpg",
+          "https://zibalife.ir/drug-search/app/img/6e0fbcc9-5ed6-4fd8-8068-7fb3269a217d.jpg"
+        ],
+        "originalAttachmentUrls": [
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=dbafccbe-27ab-4471-adc3-05f691d79fbc",
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=6e0fbcc9-5ed6-4fd8-8068-7fb3269a217d"
-        ]
+        ],
+        "recoveredDate": "2026-12-30"
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب زادی‌کید الحاوی با درپوش پلاستیکی، بطری ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/dbafccbe-27ab-4471-adc3-05f691d79fbc.jpg",
+        "scope": "ifda_artwork_matched_by_attachment_id",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_pack_label_verified",
+        "textFa": "پس از بازشدن در بطری، ظرف یک ماه مصرف کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/dbafccbe-27ab-4471-adc3-05f691d79fbc.jpg"
       }
     },
     {
@@ -1105,21 +1137,43 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
-      "releaseApproved": false,
-      "storageGapFa": "برای آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از تهیه یافت نشد.",
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "طبق برچسب آموراکس با شکر دانا ۲۵۰ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۰۰ میلی‌لیتری، پودر خشک را زیر ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید. پس از تهیه، سوسپانسیون حداکثر ۷ روز در دمای اتاق یا ۱۴ روز در یخچال قابل نگهداری است. از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/2cf71895-8ceb-452f-a552-4f13920e9fa4.jpg",
+        "https://zibalife.ir/drug-search/app/img/cd0ad453-4145-4a55-b00f-94f2479791c4.jpg",
+        "https://zibalife.ir/drug-search/app/img/593f067c-4710-48a1-878b-acf0f6a2f182.jpg",
+        "https://zibalife.ir/drug-search/app/drug/38445/%D8%A2%D9%85%D9%88%D8%B1%D8%A7%DA%A9%D8%B3-%D8%A8%D8%A7-%D8%B9%D9%85%D8%B1%D9%82%D9%81%D8%B3%D9%87-%D8%A7%DB%8C-3-%D8%B3%D8%A7%D9%84-%D8%A8%D8%A7-%D8%B4%DA%A9%D8%B1"
+      ],
+      "releaseApproved": true,
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-xlhx",
         "manufacturer": "داروسازی دانا",
         "holder": "داروسازی دانا",
-        "unreadPackageImages": [
+        "unreadPackageImages": [],
+        "recoveredImageMirrors": [
+          "https://zibalife.ir/drug-search/app/img/2cf71895-8ceb-452f-a552-4f13920e9fa4.jpg",
+          "https://zibalife.ir/drug-search/app/img/cd0ad453-4145-4a55-b00f-94f2479791c4.jpg",
+          "https://zibalife.ir/drug-search/app/img/593f067c-4710-48a1-878b-acf0f6a2f182.jpg"
+        ],
+        "originalAttachmentUrls": [
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=2cf71895-8ceb-452f-a552-4f13920e9fa4",
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=cd0ad453-4145-4a55-b00f-94f2479791c4",
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=593f067c-4710-48a1-878b-acf0f6a2f182"
-        ]
+        ],
+        "recoveredDate": "2026-12-30"
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب آموراکس با شکر دانا ۲۵۰ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۰۰ میلی‌لیتری، پودر خشک را زیر ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/2cf71895-8ceb-452f-a552-4f13920e9fa4.jpg",
+        "scope": "ifda_artwork_matched_by_attachment_id",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_pack_label_verified",
+        "textFa": "پس از تهیه، سوسپانسیون حداکثر ۷ روز در دمای اتاق یا ۱۴ روز در یخچال قابل نگهداری است. از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/2cf71895-8ceb-452f-a552-4f13920e9fa4.jpg"
       }
     },
     {
@@ -1452,12 +1506,15 @@
         ]
       },
       "status": "exact_package_source_required",
-      "candidateEvidenceFa": "صفحه اکسیر سوسپانسیون ۱۰۰ و ۲۰۰ را معرفی کرده است.",
+      "candidateEvidenceFa": "تصاویر پرونده ۳۳۷۷۵ برای زیمکسیر پوشاننده طعم ۲۰۰ میلی‌گرم در ۵ میلی‌لیتر، حجم ۳۰ میلی‌لیتر، زیر ۳۰ درجه و دور از نور و رطوبت برای پودر و نگهداری در یخچال با محافظت از یخ‌زدگی و دورریزی پس از ۱۰ روز برای سوسپانسیون را نشان می‌دهند. شناسه‌های تصویر با پیلیکس 0lic یکسان نیستند. پیش از انتقال، نسخه فرمول و بسته بررسی شود.",
       "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/0f98b736-49eb-4be0-be5e-0e3ab31ac366.jpg",
+        "https://zibalife.ir/drug-search/app/img/1629d8cb-4bd1-42d6-b985-b7b1ba59ac26.jpg",
+        "https://zibalife.ir/drug-search/app/drug/33775/%D8%B2%DB%8C%D9%85%DA%A9%D8%B3%DB%8C%D8%B1-%D9%BE%D9%88%D8%B4%D8%A7%D9%86%D9%86%D8%AF%D9%87-%D8%B7%D8%B9%D9%85",
         "https://exir.co.ir/product/zimexir-suspension-100-200/"
       ],
       "releaseApproved": false,
-      "storageGapFa": "صفحه اکسیر سوسپانسیون ۱۰۰ و ۲۰۰ را معرفی کرده است. دستور نگهداری همین عرضه احراز نشد.",
+      "storageGapFa": "تصاویر پرونده ۳۳۷۷۵ برای زیمکسیر پوشاننده طعم ۲۰۰ میلی‌گرم در ۵ میلی‌لیتر، حجم ۳۰ میلی‌لیتر، زیر ۳۰ درجه و دور از نور و رطوبت برای پودر و نگهداری در یخچال با محافظت از یخ‌زدگی و دورریزی پس از ۱۰ روز برای سوسپانسیون را نشان می‌دهند. شناسه‌های تصویر با پیلیکس 0lic یکسان نیستند. پیش از انتقال، نسخه فرمول و بسته بررسی شود.",
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-0lic",
@@ -1893,11 +1950,25 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب تیدی فلو بدون شکر تولید دارو با درپوش پلاستیکی، ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید. پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن تأیید نشده است.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/6347c0fd-af83-488e-905e-faa82064b525.jpg",
+        "https://zibalife.ir/drug-search/app/drug/31799/%D8%AA%DB%8C%D8%AF%DB%8C-%D9%81%D9%84%D9%88-%DA%A9%D9%BE-%D9%BE%D9%84%D8%A7%D8%B3%D8%AA%DB%8C%DA%A9%DB%8C"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای تیدی فلو — استامینوفن + گایافنزین + فنیل افرین شربت خوراکی 125 mg + 50 mg + 2.5 mg/5 mL، 120 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن تأیید نشده است.",
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب تیدی فلو بدون شکر تولید دارو با درپوش پلاستیکی، ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/6347c0fd-af83-488e-905e-faa82064b525.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/6347c0fd-af83-488e-905e-faa82064b525.jpg"
+      }
     },
     {
       "key": "family:stadin-dc-raha-200",
