@@ -33,6 +33,30 @@ export async function testNoticeOutbox(admin,pool) {
   await assert.rejects(limited.finish('A'.repeat(43),'12345678','Synthetic only passphrase'),e=>e.status===429&&e.code==='RATE_LIMIT');
   assert.equal(budgetCalls,2);assert.equal(mailCalls,0);
   console.log('PASS: shared signup budget, concurrent caps, reset, invalid purpose, least privilege and early rejection.');
+  // No real inbox. Block SMTP and prove that the response is independent of it.
+  const {digest}=await import('../policy.mjs');
+  const signupKey=Buffer.alloc(32,9);
+  let releaseMail,deliveries=0;
+  const delivery=new Promise(resolve=>{releaseMail=resolve;});
+  const signup=createFamilySignup(pool,signupKey,async()=>{deliveries++;await delivery;});
+  const recipient=randomUUID()+'@example.invalid';
+  const first=await signup.begin(recipient);
+  const duplicate=await signup.begin(recipient);
+  assert.notEqual(first.flow,duplicate.flow);
+  assert.equal(first.expiresIn,duplicate.expiresIn);
+  const attemptsFor=async flow=>(await admin.query('SELECT attempts FROM mano_care.family_signup_challenges WHERE flow_digest=$1',[digest(flow)])).rows[0]?.attempts;
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(deliveries,1);
+  assert.equal(await attemptsFor(first.flow),5);
+  assert.equal(await attemptsFor(duplicate.flow),undefined);
+  releaseMail();
+  for(let n=0;n<100 && await attemptsFor(first.flow)!==0;n++)await new Promise(resolve=>setTimeout(resolve,20));
+  assert.equal(await attemptsFor(first.flow),0);
+  const failed=createFamilySignup(pool,signupKey,async()=>{throw Error('Synthetic mail failure');});
+  const blocked=await failed.begin(randomUUID()+'@example.invalid');
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(await attemptsFor(blocked.flow),5);
+  console.log('PASS: signup returns before SMTP, suppresses duplicate sends and locks failed deliveries.');
   await admin.query(readFileSync(new URL('notice-outbox.sql',import.meta.url),'utf8'));
   const {rows:[grants]}=await pool.query(`SELECT has_table_privilege(current_user,'mano_care.notice_outbox','SELECT,INSERT,UPDATE,DELETE') AS queue_access,
     has_table_privilege(current_user,'mano_care.notice_email_consent','SELECT,INSERT,UPDATE,DELETE') AS consent_access,
