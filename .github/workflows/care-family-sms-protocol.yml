@@ -2,14 +2,12 @@ name: MANO family SMS protocol (synthetic)
 on:
   pull_request:
     paths:
-      - 'independent-backend/care/family-sms-protocol.mjs'
-      - 'independent-backend/care/family-sms-protocol.test.mjs'
+      - 'independent-backend/care/family-sms-*'
       - '.github/workflows/care-family-sms-protocol.yml'
   push:
     branches: [main]
     paths:
-      - 'independent-backend/care/family-sms-protocol.mjs'
-      - 'independent-backend/care/family-sms-protocol.test.mjs'
+      - 'independent-backend/care/family-sms-*'
       - '.github/workflows/care-family-sms-protocol.yml'
   workflow_dispatch:
 permissions:
@@ -24,4 +22,33 @@ jobs:
         with:
           node-version: '24'
       - name: Verify family-only and bounded synthetic SMS challenge rules
-        run: node --test independent-backend/care/family-sms-protocol.test.mjs
+        run: node --test independent-backend/care/family-sms-protocol.test.mjs independent-backend/care/family-sms-store.test.mjs
+  disposable-sms-database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test persistent challenge migration and atomic consume
+        shell: bash
+        run: |
+          set -euo pipefail
+          db=mano-sms-synthetic
+          trap 'docker rm -f "$db" >/dev/null 2>&1 || true' EXIT
+          docker run --detach --network none --name "$db" -e POSTGRES_PASSWORD=temporary-ci-database-only -e POSTGRES_DB=mano_care postgres:17-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+          for i in $(seq 1 60); do
+            if docker exec "$db" pg_isready -h 127.0.0.1 -U postgres -d mano_care >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          pg() { docker exec -i "$db" psql -X -v ON_ERROR_STOP=1 -U postgres -d mano_care "$@"; }
+          pg -c 'CREATE ROLE mano_care_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS'
+          pg < independent-backend/care/schema.sql
+          pg < independent-backend/care/family-sms-challenges.sql
+          pg < independent-backend/care/family-sms-challenges.synthetic.sql
+          pg -c "SET ROLE mano_care_app; SELECT mano_care.issue_family_sms_challenge(repeat('Z',43),'login',repeat('a',64),repeat('b',64),repeat('c',64)); SELECT mano_care.settle_family_sms_challenge(repeat('Z',43),true);"
+          verify() { pg -XAt -c "SET ROLE mano_care_app; SELECT mano_care.verify_family_sms_challenge(repeat('Z',43),'login',repeat('a',64),repeat('b',64),repeat('c',64));" | tail -1; }
+          verify > /tmp/sms-concurrent-a & a=$!
+          verify > /tmp/sms-concurrent-b & b=$!
+          wait "$a" "$b"
+          test "$(cat /tmp/sms-concurrent-a /tmp/sms-concurrent-b | grep -c '^t$')" = 1
+          test "$(cat /tmp/sms-concurrent-a /tmp/sms-concurrent-b | grep -c '^f$')" = 1
+          echo 'PASS: concurrent redemption authorizes exactly once'
