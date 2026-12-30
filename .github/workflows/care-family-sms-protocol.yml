@@ -1,0 +1,27 @@
+name: MANO family SMS protocol (synthetic)
+on:
+  pull_request:
+    paths:
+      - 'independent-backend/care/family-sms-protocol.mjs'
+      - 'independent-backend/care/family-sms-protocol.test.mjs'
+      - '.github/workflows/care-family-sms-protocol.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'independent-backend/care/family-sms-protocol.mjs'
+      - 'independent-backend/care/family-sms-protocol.test.mjs'
+      - '.github/workflows/care-family-sms-protocol.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-sms-protocol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify family-only and bounded synthetic SMS challenge rules
+        run: node --test independent-backend/care/family-sms-protocol.test.mjs
