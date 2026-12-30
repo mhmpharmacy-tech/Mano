@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 87,
+    "withExactStorage": 88,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -52954,8 +52954,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "پس از هر بار استفاده درِ بطری را کاملاً ببندید. در جعبه، در جای خشک و خنک زیر ۳۰ درجه سانتی‌گراد، دور از نور و دسترس کودکان نگهداری کنید. از یخ‌زدگی محافظت کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -52963,14 +52963,14 @@
         "active",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 80,
       "completenessTier": "high",
       "sources": [
         "https://darunet.com/product/قطره-آیروویت-ویتان/",
-        "https://www.darukade.com"
+        "https://www.darukade.com",
+        "https://github.com/mhmpharmacy-tech/Mano/blob/cff972241d39c28ffa8a5e202283d359443202f6/docs/review/care-packshot-originals/20261221-residual-nine/vitane-irovit-lipo-forte-30.webp"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -52984,7 +52984,7 @@
       "excipientNoteFa": "احتمال وجود طعم‌دهنده، شیرین‌کننده (سوربیتول/سوکروز) یا حامل لیپوزومال؛ برای حساسیت، دیابت یا عدم تحمل قندی، فهرست ترکیبات جانبی روی جعبه بررسی شود.",
       "timingNoteFa": "با فاصله از شیر و لبنیات، کلسیم و چای مصرف شود (جذب بهتر با ویتامین C). برای کاهش تیرگی دندان، پس از مصرف آب یا شست‌وشوی ملایم دهان مفید است.",
       "redFlagsFa": "بلع تصادفی بیش‌ازحد (اورژانس مسمومیت)، استفراغ مکرر، درد شدید شکم، سیاه‌شدن شدید/خونی مدفوع، بی‌حالی یا واکنش آلرژیک (کهیر، تورم صورت، تنگی نفس).",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "مهلت مصرف پس از بازشدن در تصویر برچسب این بسته تأیید نشده است.",
       "nutrientFacts": [
         {
           "ingredientFa": "آهن (لیپوزومال)",
@@ -52999,7 +52999,7 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۳۰ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "آهن لیپوزومال (مقدار دقیق آهن المنتال روی جعبه کنترل شود)",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_general_storage_verified_in_use_pending"
     },
     {
       "key": "pack:alltone-allbone-liquid-200",
