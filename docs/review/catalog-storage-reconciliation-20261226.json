@@ -6,13 +6,13 @@
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 62,
+    "withCandidateEvidence": 65,
     "exactPackageVerified": 17,
     "pendingExactPackage": 58,
-    "currentExactStorage": 110,
-    "currentActiveMissingExactStorageNonConflict": 593,
-    "exactGeneralStorageVerified": 41,
-    "pendingGeneralStorageVerification": 34,
+    "currentExactStorage": 114,
+    "currentActiveMissingExactStorageNonConflict": 589,
+    "exactGeneralStorageVerified": 45,
+    "pendingGeneralStorageVerification": 30,
     "releaseApprovedExactPackage": 17
   },
   "records": [
@@ -656,11 +656,14 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب شربت ستیریزین امین (بطری شیشه‌ای با طعم هندوانه)، بسته ۶۰ میلی‌لیتری را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید. از یخ‌زدگی محافظت کنید. پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/d8710bc9-08de-4877-9108-d96410638c40.jpg",
+        "https://zibalife.ir/drug-search/app/drug/34781/%D8%B3%D8%AA%DB%8C%D8%B1%DB%8C%D8%B2%DB%8C%D9%86-%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1%D9%81%D8%B1%D9%85%D9%88%D9%84-%D8%A8%D8%B3%D8%AA%D9%87-%D8%A8%D9%86%D8%AF%DB%8C-%D8%B4%DB%8C%D8%B4%D9%87-%D8%A7%D8%B3%D8%A7%D9%86%D8%B3-%D9%87%D9%86%D8%AF%D9%88%D8%A7%D9%86%D9%87"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای ستیریزین — ستیریزین هیدروکلراید شربت خوراکی 1 mg/mL، 60 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "storageGapFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-wmoz",
@@ -669,6 +672,17 @@
         "unreadPackageImages": [
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=80e1729f-db2a-448a-afb5-19a8f82fd617"
         ]
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب شربت ستیریزین امین (بطری شیشه‌ای با طعم هندوانه)، بسته ۶۰ میلی‌لیتری را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید. از یخ‌زدگی محافظت کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/d8710bc9-08de-4877-9108-d96410638c40.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/d8710bc9-08de-4877-9108-d96410638c40.jpg"
       }
     },
     {
@@ -1628,11 +1642,28 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب محلول خوراکی اندانسترون اکسیر (فرمول جدید)، بسته ۶۰ میلی‌لیتری را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید. در یخچال قرار ندهید. پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/dfe0da5f-18c3-44bf-9632-4792ab742e23.jpg",
+        "https://zibalife.ir/drug-search/app/img/1b08d59e-a108-4f1f-ac6f-a5ec69bc0180.jpg",
+        "https://zibalife.ir/drug-search/app/img/5c5d29dc-8c26-4fbd-b333-caaa38ae72cf.jpg",
+        "https://zibalife.ir/drug-search/app/drug/33262/%D8%A7%D9%86%D8%AF%D8%A7%D9%86%D8%B3%D8%AA%D8%B1%D9%88%D9%86-%D9%81%D8%B1%D9%85%D9%88%D9%84-%D8%AC%D8%AF%DB%8C%D8%AF",
+        "https://pillix.ir/medicine/med-pac8"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب محلول خوراکی اندانسترون اکسیر (فرمول جدید)، بسته ۶۰ میلی‌لیتری را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید. در یخچال قرار ندهید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/dfe0da5f-18c3-44bf-9632-4792ab742e23.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/dfe0da5f-18c3-44bf-9632-4792ab742e23.jpg"
+      }
     },
     {
       "key": "family:ondansetron-asa",
@@ -1650,11 +1681,27 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب محلول خوراکی اندانسترون آسا دارو طوس، بسته ۶۰ میلی‌لیتری را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید. از یخ‌زدگی محافظت کنید. پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/08f8d4f6-deb8-46fa-94ff-5780a5df2d75.jpg",
+        "https://zibalife.ir/drug-search/app/img/046c3920-14c6-4805-b501-e76dec6ae9a8.jpg",
+        "https://zibalife.ir/drug-search/app/img/8dae3dbe-d409-4377-a091-bbe4bc126691.jpg",
+        "https://zibalife.ir/drug-search/app/drug/45212/%D8%A7%D9%86%D8%AF%D8%A7%D9%86%D8%B3%D8%AA%D8%B1%D9%88%D9%86"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب محلول خوراکی اندانسترون آسا دارو طوس، بسته ۶۰ میلی‌لیتری را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید. از یخ‌زدگی محافظت کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/08f8d4f6-deb8-46fa-94ff-5780a5df2d75.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/08f8d4f6-deb8-46fa-94ff-5780a5df2d75.jpg"
+      }
     },
     {
       "key": "family:ondansetron-daroupakhsh",
@@ -2145,13 +2192,27 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "retail_candidate",
-      "candidateEvidenceFa": "دارونت غلظت ۵ میلی‌گرم/۵ میلی‌لیتر، حجم ۶۰ میلی‌لیتر و سازنده عبیدی را مشخص کرده؛ کمتر از ۳۰ درجه، محافظت از نور و یخ‌زدگی گزارش شده است. مهلت پس از بازشدن درج نشده؛ تأیید برچسب لازم است.",
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب شربت ستیریزین عبیدی (بطری PET)، بسته ۶۰ میلی‌لیتری را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید. از یخ‌زدگی محافظت کنید. پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/38464217-bac9-437d-ad20-8ac16c3e644e.jpg",
+        "https://zibalife.ir/drug-search/app/img/7424450d-476f-45ad-9b2f-1f0492bb4588.jpg",
+        "https://zibalife.ir/drug-search/app/drug/31403/%D8%B3%D8%AA%DB%8C%D8%B1%DB%8C%D8%B2%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C-%D9%BE%D8%AA",
         "https://darunet.com/drugs/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%AA%DB%8C%D8%B1%DB%8C%D8%B2%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C/"
       ],
       "releaseApproved": false,
-      "storageGapFa": "دارونت غلظت ۵ میلی‌گرم/۵ میلی‌لیتر، حجم ۶۰ میلی‌لیتر و سازنده عبیدی را مشخص کرده؛ کمتر از ۳۰ درجه، محافظت از نور و یخ‌زدگی گزارش شده است. مهلت پس از بازشدن درج نشده؛ تأیید برچسب لازم است."
+      "storageGapFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب شربت ستیریزین عبیدی (بطری PET)، بسته ۶۰ میلی‌لیتری را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید. از یخ‌زدگی محافظت کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/38464217-bac9-437d-ad20-8ac16c3e644e.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/38464217-bac9-437d-ad20-8ac16c3e644e.jpg"
+      }
     },
     {
       "key": "family:acetagrophen-drops-100",
