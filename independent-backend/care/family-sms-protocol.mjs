@@ -76,3 +76,6 @@ export function deriveSmsVerification({id,purpose,phone,flow,code,key}) {
   const recipientDigest=mac(key,'phone',normalizeIranMobile(phone)),flowDigest=mac(key,'flow',flow);
   return {recipientDigest,flowDigest,codeDigest:mac(key,'code',id,purpose,recipientDigest,flowDigest,code)};
 }
+
+/** Server-only keyed lookup for a previously consented SMS recipient. */
+export const smsRecipientDigest=(phone,key)=>mac(key,'phone',normalizeIranMobile(phone));
