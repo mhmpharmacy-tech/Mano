@@ -9,10 +9,10 @@
     "withCandidateEvidence": 50,
     "exactPackageVerified": 10,
     "pendingExactPackage": 65,
-    "currentExactStorage": 87,
-    "currentActiveMissingExactStorageNonConflict": 616,
-    "exactGeneralStorageVerified": 18,
-    "pendingGeneralStorageVerification": 57,
+    "currentExactStorage": 88,
+    "currentActiveMissingExactStorageNonConflict": 615,
+    "exactGeneralStorageVerified": 19,
+    "pendingGeneralStorageVerification": 56,
     "releaseApprovedExactPackage": 10
   },
   "records": [
@@ -104,13 +104,15 @@
         ]
       },
       "status": "identity_conflict",
-      "candidateEvidenceFa": "منابع ۳۰ میلی‌لیتری مقدار ویتامین D متفاوت گزارش می‌کنند؛ مهلت و یخچال تا تطبیق فرمول تعمیم داده نشود.",
+      "candidateEvidenceFa": "منابع ۳۰ میلی‌لیتری مقدار ویتامین D متفاوت گزارش می‌کنند؛ مهلت و یخچال تا تطبیق فرمول تعمیم داده نشود. | صفحه رسمی حکیمان طب بسته ۳۰ میلی‌لیتر را معرفی می‌کند؛ پاسخ شرکت به پرسش خروج از یخچال (۲۲ اوت ۲۰۲۶) بدون بیان بازه دمایی یا فرمول دقیق است و جایگزین بروشور نیست. آسام دارو ۶۰۰ واحد D و زیر ۲۵ درجه، هگمتان داروی غرب؛ دارونکس ۴۰۰ واحد D و حکیمان طب کار را گزارش می‌کند و اظهارات مدت مصرف یک بطری به معنی مهلت معتبر پس از بازکردن نیست. عکس‌های بندانگشتی آسام خوانایی کافی ندارند.",
       "candidateSources": [
         "https://www.davacenter.com/product/eurho-vital-ad-drops-30-ml/",
-        "https://asamdaroo.com/product/eurho-vital-a-d-drops-30-ml/"
+        "https://asamdaroo.com/product/eurho-vital-a-d-drops-30-ml/",
+        "https://hakimanteb.com/products/%D9%82%D8%B7%D8%B1%D9%87-a-d-drops-a-d/",
+        "https://darunex.com/product/eurovital-drops/"
       ],
       "releaseApproved": false,
-      "storageGapFa": "منابع ۳۰ میلی‌لیتری مقدار ویتامین D متفاوت گزارش می‌کنند؛ مهلت و یخچال تا تطبیق فرمول تعمیم داده نشود."
+      "storageGapFa": "منابع ۳۰ میلی‌لیتری مقدار ویتامین D متفاوت گزارش می‌کنند؛ مهلت و یخچال تا تطبیق فرمول تعمیم داده نشود. | صفحه رسمی حکیمان طب بسته ۳۰ میلی‌لیتر را معرفی می‌کند؛ پاسخ شرکت به پرسش خروج از یخچال (۲۲ اوت ۲۰۲۶) بدون بیان بازه دمایی یا فرمول دقیق است و جایگزین بروشور نیست. آسام دارو ۶۰۰ واحد D و زیر ۲۵ درجه، هگمتان داروی غرب؛ دارونکس ۴۰۰ واحد D و حکیمان طب کار را گزارش می‌کند و اظهارات مدت مصرف یک بطری به معنی مهلت معتبر پس از بازکردن نیست. عکس‌های بندانگشتی آسام خوانایی کافی ندارند."
     },
     {
       "key": "family:tylofen-exir",
@@ -843,14 +845,17 @@
         ]
       },
       "status": "foreign_leaflet_candidate",
-      "candidateEvidenceFa": "کتوف هگزال، سالوتاس، ۱۰۰ میلی‌لیتر. راهنمای رومانی دمای کمتر از ۲۵ درجه در بسته اصلی را پیش و پس از بازشدن ذکر کرده است. نسخه آلمانی حداکثر ۲۵ درجه و ۲۴ ماه پس از بازشدن را ذکر می‌کند. مهلت و دمای نسخه ایران تا تطبیق بروشور وارداتی تأیید نشده است.",
+      "candidateEvidenceFa": "کتوف هگزال، سالوتاس، ۱۰۰ میلی‌لیتر. راهنمای رومانی دمای کمتر از ۲۵ درجه در بسته اصلی را پیش و پس از بازشدن ذکر کرده است. نسخه آلمانی حداکثر ۲۵ درجه و ۲۴ ماه پس از بازشدن را ذکر می‌کند. مهلت و دمای نسخه ایران تا تطبیق بروشور وارداتی تأیید نشده است. سند رسمی رومانی بخش ۶.۳ مهلت چهار هفته را ذکر می‌کند که با نسخه آلمانی تعارض دارد.",
       "candidateSources": [
         "https://www.anm.ro/_/_PRO/PRO_9184_02.08.16.pdf",
         "https://www.medikamente-per-klick.de/images/ecommerce/03/91/03910257_2010-11_de_o.pdf",
-        "https://pillix.ir/medicine/med-ftk9"
+        "https://pillix.ir/medicine/med-ftk9",
+        "https://pillix.ir/medicine/med-uzeh",
+        "https://www.anm.ro/_/_RCP/RCP_9184_02.08.16.pdf",
+        "https://static.shop-apotheke.com/pdf/beipackzettel-ketof-sirup-200-ml-03910263-bz.pdf"
       ],
       "releaseApproved": false,
-      "storageGapFa": "کتوف هگزال، سالوتاس، ۱۰۰ میلی‌لیتر. راهنمای رومانی دمای کمتر از ۲۵ درجه در بسته اصلی را پیش و پس از بازشدن ذکر کرده است. نسخه آلمانی حداکثر ۲۵ درجه و ۲۴ ماه پس از بازشدن را ذکر می‌کند. مهلت و دمای نسخه ایران تا تطبیق بروشور وارداتی تأیید نشده است.",
+      "storageGapFa": "کتوف هگزال، سالوتاس، ۱۰۰ میلی‌لیتر. راهنمای رومانی دمای کمتر از ۲۵ درجه در بسته اصلی را پیش و پس از بازشدن ذکر کرده است. نسخه آلمانی حداکثر ۲۵ درجه و ۲۴ ماه پس از بازشدن را ذکر می‌کند. مهلت و دمای نسخه ایران تا تطبیق بروشور وارداتی تأیید نشده است. سند رسمی رومانی بخش ۶.۳ مهلت چهار هفته را ذکر می‌کند که با نسخه آلمانی تعارض دارد.",
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-ftk9",
@@ -2135,13 +2140,25 @@
           "https://www.darukade.com"
         ]
       },
-      "status": "retail_candidate",
-      "candidateEvidenceFa": "بستن در بطری، محل خشک و خنک و دمای ۳۰ درجه گزارش شده؛ مهلت اختصاصی و حد دقیق باید از برچسب بررسی شود.",
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "پنل فارسی جعبه آیروویت لیپو فورت ۱۵ میلی‌گرم آهن در میلی‌لیتر، ۳۰ میلی‌لیتر، شرایط نگهداری و بستن در بطری را مشخص می‌کند.",
       "candidateSources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/cff972241d39c28ffa8a5e202283d359443202f6/docs/review/care-packshot-originals/20261221-residual-nine/vitane-irovit-lipo-forte-30.webp",
         "https://darunet.com/product/قطره-آیروویت-ویتان/"
       ],
       "releaseApproved": false,
-      "storageGapFa": "بستن در بطری، محل خشک و خنک و دمای ۳۰ درجه گزارش شده؛ مهلت اختصاصی و حد دقیق باید از برچسب بررسی شود."
+      "storageGapFa": "مهلت مصرف پس از بازشدن در تصویر برچسب این بسته تأیید نشده است.",
+      "verifiedGeneralStorage": {
+        "textFa": "پس از هر بار استفاده درِ بطری را کاملاً ببندید. در جعبه، در جای خشک و خنک زیر ۳۰ درجه سانتی‌گراد، دور از نور و دسترس کودکان نگهداری کنید. از یخ‌زدگی محافظت کنید.",
+        "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/cff972241d39c28ffa8a5e202283d359443202f6/docs/review/care-packshot-originals/20261221-residual-nine/vitane-irovit-lipo-forte-30.webp",
+        "scope": "iranian_pack_side_panel",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending",
+        "textFa": "مهلت مصرف پس از بازشدن در تصویر برچسب این بسته تأیید نشده است.",
+        "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/cff972241d39c28ffa8a5e202283d359443202f6/docs/review/care-packshot-originals/20261221-residual-nine/vitane-irovit-lipo-forte-30.webp"
+      }
     },
     {
       "key": "pack:alltone-allbone-liquid-200",
@@ -2254,13 +2271,14 @@
         ]
       },
       "status": "market_label_conflict",
-      "candidateEvidenceFa": "بروشور اتریش ۲۰ میلی‌لیتر: ۵ تا ۳۰ درجه، حفاظت از نور، استفاده تا انقضا پس از بازشدن؛ مرجع ایرانی کمتر از ۲۵ درجه ذکر می‌کند. تطبیق نسخه ایران لازم است.",
+      "candidateEvidenceFa": "بروشور اتریش ۲۰ میلی‌لیتر: ۵ تا ۳۰ درجه، حفاظت از نور، استفاده تا انقضا پس از بازشدن؛ مرجع ایرانی کمتر از ۲۵ درجه ذکر می‌کند. تطبیق نسخه ایران لازم است. | صفحه رسمی تچرا دارو: Coldamaris Flu (Plus)، یوتا و کاپاکاراژینان، MoNo Chem-Pharm اتریش، ۲۰ میلی‌لیتر، IRC 105503881578588؛ کمتر از ۲۵ درجه و محافظت از نور. صفحه واردکننده مهلت پس از بازشدن را مشخص نکرده است. عدم تعمیم متن اتریش.",
       "candidateSources": [
         "https://sigmapharm.at/de/wp-content/uploads/sites/3/2023/06/coldamaris-plus-cdpl-at20-bp-07.pdf",
-        "https://digionlinepharmacy.com/product/coldamaris-plus/"
+        "https://digionlinepharmacy.com/product/coldamaris-plus/",
+        "https://tachra.com/en/coldamaris-flu-plus"
       ],
       "releaseApproved": false,
-      "storageGapFa": "بروشور اتریش ۲۰ میلی‌لیتر: ۵ تا ۳۰ درجه، حفاظت از نور، استفاده تا انقضا پس از بازشدن؛ مرجع ایرانی کمتر از ۲۵ درجه ذکر می‌کند. تطبیق نسخه ایران لازم است."
+      "storageGapFa": "بروشور اتریش ۲۰ میلی‌لیتر: ۵ تا ۳۰ درجه، حفاظت از نور، استفاده تا انقضا پس از بازشدن؛ مرجع ایرانی کمتر از ۲۵ درجه ذکر می‌کند. تطبیق نسخه ایران لازم است. | صفحه رسمی تچرا دارو: Coldamaris Flu (Plus)، یوتا و کاپاکاراژینان، MoNo Chem-Pharm اتریش، ۲۰ میلی‌لیتر، IRC 105503881578588؛ کمتر از ۲۵ درجه و محافظت از نور. صفحه واردکننده مهلت پس از بازشدن را مشخص نکرده است. عدم تعمیم متن اتریش."
     },
     {
       "key": "pack:flutizox-jaber-mdi-125-120",
