@@ -3344,6 +3344,29 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/52745557929"
       ],
       "note": "Nine exact PR workflows passed with all six required checks; normal protected squash merge verified. Public deployment and persistent identity material not yet verified; real accounts disabled."
+    },
+    {
+      "id": "20261230-care-persistent-mtls-v13-verified",
+      "type": "deployment",
+      "observed_main": "6035c99a2a7cc6380d8274b5c0ec8f099591a417",
+      "status": "synthetic-runtime-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1200",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1201",
+        "https://manokid.com/mano-release.json"
+      ],
+      "note": "Actual Liara v844 and v13 mutual TLS with durable separate identities verified; wrong password, no cert and plaintext refused. Test password removed, roles locked, no real family account or care activation."
+    },
+    {
+      "id": "20261230-care-sms-handoff-draft-1204",
+      "type": "test",
+      "observed_main": "6035c99a2a7cc6380d8274b5c0ec8f099591a417",
+      "status": "draft-local-tests-3-pass",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1204",
+        "https://hashe.me/docs/sms"
+      ],
+      "note": "Copy-only family invitation and exact authorized-card locator, independent consent confirmation. Provider access and activation not verified; no real messages, no merge/deployment."
     }
   ]
 }
