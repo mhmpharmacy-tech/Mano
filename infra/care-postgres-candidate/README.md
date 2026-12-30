@@ -33,3 +33,29 @@ An existing isolated Liara Docker application successfully ran a **separate, syn
 - Logical dump of the synthetic canary was restored into a separate temporary, socket-only PostgreSQL cluster; the original synthetic receipt remained intact. This is not an off-service production backup or a disaster-recovery test.
 
 Reproduce the candidate's exact image tests after integrating with the current main. Preserve these outstanding gates: independently protected and rotated production TLS material/credentials, approved private source restrictions including failover/redeployment behavior, successful least-privilege app and notice-worker queries, operator migrations/role isolation, off-service backup and independent restoration, guardian and staff identity and real-device flow checks, and consented authorized inbox testing. Keep all real account and email-link activation flags off until the exact production configuration and evidence are reviewed. Never reuse the ephemeral canary key or data for production.
+
+### Optional role-bound client identity (synthetic candidate)
+
+The Liara edge and app IP may change when a container is recreated. Do not
+guess a subnet or broaden a running production HBA entry. The optional
+`MANO_DB_REQUIRE_CLIENT_CERT=true` mode adds PostgreSQL `clientcert=verify-full`
+to **all** existing explicit private-range SCRAM entries. It requires a mounted
+`client-ca.crt` from a separate client signing authority; each client certificate
+must have its exact database role as its common name. Optional
+`client-ca.crl` enables revocation checks. Neither the signing key nor the
+role's private key belongs in this server mount. Owner and worker still use
+separate identities and their own explicitly restricted ranges.
+
+The web runtime supports the pair `MANO_CARE_DB_CLIENT_CERT_FILE` and
+`MANO_CARE_DB_CLIENT_KEY_FILE`. The operator and notice worker have separate
+pairs (`MANO_CARE_OPERATOR_DB_CLIENT_CERT_FILE` / `MANO_CARE_OPERATOR_DB_CLIENT_KEY_FILE`,
+`MANO_CARE_NOTICE_DB_CLIENT_CERT_FILE` / `MANO_CARE_NOTICE_DB_CLIENT_KEY_FILE`).
+A partially configured pair, plaintext mode, or missing explicit server CA
+fails closed. Store keys in restricted persistent secret mounts, never in the
+repo, logs, images or chat. A private range must still be confirmed and bounded;
+this feature alone is not production authorization.
+
+The disposable smoke test verifies shifted app address within a test-only
+small network; correct CN and password, missing/wrong role certificate,
+wrong password, and restricted owner source. It does not activate users, send
+email, or assert provider secret custody or a real production network range.

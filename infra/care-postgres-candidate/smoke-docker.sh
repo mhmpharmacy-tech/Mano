@@ -30,6 +30,15 @@ openssl req -new -newkey rsa:2048 -nodes -subj '/CN=mano-db-ci' -keyout "$work/s
 printf 'subjectAltName=DNS:mano-db-ci\nextendedKeyUsage=serverAuth\n' > "$work/ca/extensions"
 openssl x509 -req -in "$work/ca/request.csr" -CA "$work/client/ca.crt" -CAkey "$work/ca/ca.key" -CAcreateserial -days 1 -extfile "$work/ca/extensions" -out "$work/secrets/server.crt" >/dev/null 2>&1
 openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=Wrong disposable CA' -keyout "$work/ca/wrong.key" -out "$work/client/wrong.crt" >/dev/null 2>&1
+# Client CA is independent of the server-trust CA. Private signing keys
+# never enter the candidate image or its volume.
+openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=MANO disposable client CA' -keyout "$work/ca/client-ca.key" -out "$work/secrets/client-ca.crt" >/dev/null 2>&1
+printf 'extendedKeyUsage=clientAuth\n' > "$work/ca/client-extensions"
+for role in mano_care_app mano_care_owner mano_care_notice_worker; do
+  openssl req -new -newkey rsa:2048 -nodes -subj "/CN=$role" -keyout "$work/client/$role.key" -out "$work/ca/$role.csr" >/dev/null 2>&1
+  openssl x509 -req -in "$work/ca/$role.csr" -CA "$work/secrets/client-ca.crt" -CAkey "$work/ca/client-ca.key" -CAcreateserial -days 1 -extfile "$work/ca/client-extensions" -out "$work/client/$role.crt" >/dev/null 2>&1
+done
+chmod 0600 "$work/client/"*.key
 openssl rand -hex 32 > "$work/secrets/bootstrap-password"
 chmod 0644 "$work/client/"*.crt "$work/secrets/server.crt"
 chmod 0600 "$work/secrets/server.key" "$work/secrets/bootstrap-password"
@@ -42,7 +51,7 @@ tar -C "$work/secrets" -cf - . | docker run --rm -i --network none --user 0:0 --
 docker network create --internal --subnet=172.30.248.0/24 "$net" >/dev/null
 start() {
   docker run -d --user 0:0 --name "$db" --network "$net" --ip 172.30.248.2 --network-alias mano-db-ci \
-    -e MANO_DB_SYNTHETIC_CANDIDATE=true -e MANO_DB_APP_CIDR=172.30.248.10/32 -e MANO_DB_OWNER_CIDR=172.30.248.11/32 -e MANO_DB_NOTICE_WORKER_CIDR=172.30.248.13/32 \
+    -e MANO_DB_SYNTHETIC_CANDIDATE=true -e MANO_DB_REQUIRE_CLIENT_CERT="${require_client_cert:-false}" -e MANO_DB_APP_CIDR="${app_cidr:-172.30.248.10/32}" -e MANO_DB_OWNER_CIDR=172.30.248.11/32 -e MANO_DB_NOTICE_WORKER_CIDR=172.30.248.13/32 \
     -e PGDATA=/var/lib/postgresql/18/docker -e POSTGRES_PASSWORD_FILE=/run/mano-db-secrets/bootstrap-password \
     --mount "type=volume,src=$data_volume,dst=/var/lib/postgresql" \
     --mount "type=volume,src=$secret_volume,dst=/run/mano-db-secrets,readonly" "$image" >/dev/null
@@ -134,3 +143,27 @@ docker rm -f "$db" >/dev/null
 data_volume="$source_volume"
 start; wait_db; positive
 echo 'PASS: owner TLS logical backup, isolated fresh-volume restore, restored access restrictions and intact source.'
+
+# Exercise an isolated, provider-confirmed small private range with shifted
+# app address. SCRAM alone is insufficient in this mode.
+docker rm -f "$db" >/dev/null
+require_client_cert=true
+app_cidr=172.30.248.0/24
+start; wait_db
+mtls_client() {
+  local cert="$1" source="$2" role="$3" pass="$4"
+  docker run --rm --user 0:0 --network "$net" --ip "$source" --entrypoint psql \
+    -e PGPASSWORD="$pass" -e PGSSLMODE=verify-full -e PGSSLROOTCERT=/cert/ca.crt \
+    -e PGSSLCERT="/cert/$cert.crt" -e PGSSLKEY="/cert/$cert.key" \
+    -v "$work/client:/cert:ro" "$image" -XAt -w -v ON_ERROR_STOP=1 -h mano-db-ci -U "$role" -d mano_care \
+    -c "SELECT ssl AND client_dn IS NOT NULL FROM pg_stat_ssl WHERE pid=pg_backend_pid()"
+}
+[ "$(mtls_client mano_care_app 172.30.248.10 mano_care_app "$app_password")" = t ]
+[ "$(mtls_client mano_care_app 172.30.248.12 mano_care_app "$app_password")" = t ]
+[ "$(mtls_client mano_care_owner 172.30.248.11 mano_care_owner "$owner_password")" = t ]
+[ "$(mtls_client mano_care_notice_worker 172.30.248.13 mano_care_notice_worker "$worker_password")" = t ]
+reject verify-full ca.crt mano-db-ci 172.30.248.12 mano_care_app mano_care "$app_password" 'SELECT 1'
+if mtls_client mano_care_owner 172.30.248.12 mano_care_app "$app_password" >/dev/null 2>&1; then exit 1; fi
+if mtls_client mano_care_app 172.30.248.12 mano_care_app wrong >/dev/null 2>&1; then exit 1; fi
+if mtls_client mano_care_owner 172.30.248.12 mano_care_owner "$owner_password" >/dev/null 2>&1; then exit 1; fi
+echo 'PASS: mutual TLS with role-bound client certificates, shifted app address, SCRAM and no plaintext fallback.'

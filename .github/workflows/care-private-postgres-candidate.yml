@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'infra/care-postgres-candidate/**'
+      - 'independent-backend/care/database*.mjs'
+      - 'independent-backend/care/notice-worker.mjs'
       - '.github/workflows/care-private-postgres-candidate.yml'
   workflow_dispatch:
 permissions:
@@ -13,6 +15,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - run: node --test independent-backend/care/database-client-identity.test.mjs
       - run: bash infra/care-postgres-candidate/smoke-docker.sh
 
 

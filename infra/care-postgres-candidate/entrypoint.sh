@@ -13,6 +13,11 @@ valid_cidr() {
     END { if (NR != 1) exit 1 }'
 }
 render_hba() {
+    case "${MANO_DB_REQUIRE_CLIENT_CERT:-false}" in
+        true) clientauth=" clientcert=verify-full" ;;
+        false) clientauth="" ;;
+        *) fail ;;
+    esac
     valid_cidr "${MANO_DB_APP_CIDR:-}" || fail
     valid_cidr "${MANO_DB_OWNER_CIDR:-}" || fail
     # Optional dedicated notice worker, absent by default. It never uses the
@@ -20,10 +25,10 @@ render_hba() {
     if [ -n "${MANO_DB_NOTICE_WORKER_CIDR:-}" ]; then valid_cidr "$MANO_DB_NOTICE_WORKER_CIDR" || fail; fi
     printf '%s\n' 'local all postgres peer' 'local all all reject' \
         'hostnossl all all all reject' \
-        "hostssl mano_care mano_care_app $MANO_DB_APP_CIDR scram-sha-256" \
-        "hostssl mano_care mano_care_owner $MANO_DB_OWNER_CIDR scram-sha-256"
+        "hostssl mano_care mano_care_app $MANO_DB_APP_CIDR scram-sha-256$clientauth" \
+        "hostssl mano_care mano_care_owner $MANO_DB_OWNER_CIDR scram-sha-256$clientauth"
     if [ -n "${MANO_DB_NOTICE_WORKER_CIDR:-}" ]; then
-        printf '%s\n' "hostssl mano_care mano_care_notice_worker $MANO_DB_NOTICE_WORKER_CIDR scram-sha-256"
+        printf '%s\n' "hostssl mano_care mano_care_notice_worker $MANO_DB_NOTICE_WORKER_CIDR scram-sha-256$clientauth"
     fi
     printf '%s\n' 'host all all all reject'
 }
@@ -64,7 +69,17 @@ else
 fi
 # PostgreSQL itself checks key permissions and certificate validity on startup.
 # No owner role or runtime login is created by this image.
-exec docker-entrypoint.sh postgres -c "hba_file=$hba" \
+# Distinct client CA; absence must prevent the authenticated candidate from starting.
+set --
+if [ "${MANO_DB_REQUIRE_CLIENT_CERT:-false}" = true ]; then
+    [ -s /run/mano-db-secrets/client-ca.crt ] || fail
+    set -- -c ssl_ca_file=/run/mano-db-secrets/client-ca.crt
+    if [ -e /run/mano-db-secrets/client-ca.crl ]; then
+        [ -s /run/mano-db-secrets/client-ca.crl ] || fail
+        set -- "$@" -c ssl_crl_file=/run/mano-db-secrets/client-ca.crl
+    fi
+fi
+exec docker-entrypoint.sh postgres "$@" -c "hba_file=$hba" \
   -c ssl=on -c ssl_min_protocol_version=TLSv1.2 \
   -c ssl_cert_file=/run/mano-db-secrets/server.crt \
   -c ssl_key_file=/run/mano-db-secrets/server.key \

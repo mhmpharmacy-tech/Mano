@@ -24,3 +24,8 @@ if MANO_DB_APP_CIDR='10.0.0.1/32
 if MANO_DB_APP_CIDR=10.0.0.1/32 MANO_DB_OWNER_CIDR=0.0.0.0/0 sh entrypoint.sh --render-hba >/dev/null 2>&1; then exit 1; fi
 if sh entrypoint.sh postgres >/dev/null 2>&1; then exit 1; fi
 printf '%s\n' 'PASS: HBA rendering and fail-closed configuration checks (not a database test).'
+
+mtls=$(MANO_DB_REQUIRE_CLIENT_CERT=true MANO_DB_APP_CIDR=10.12.0.0/24 MANO_DB_OWNER_CIDR=192.168.3.8/32 MANO_DB_NOTICE_WORKER_CIDR=10.12.1.9/32 sh entrypoint.sh --render-hba)
+[ "$mtls" = "$(printf '%s\n' "$worker_expected" | sed 's/scram-sha-256$/scram-sha-256 clientcert=verify-full/')" ]
+if MANO_DB_REQUIRE_CLIENT_CERT=maybe MANO_DB_APP_CIDR=10.12.0.0/24 MANO_DB_OWNER_CIDR=192.168.3.8/32 sh entrypoint.sh --render-hba >/dev/null 2>&1; then exit 1; fi
+echo 'PASS: mutual TLS requires matching role certificates for all network identities.'
