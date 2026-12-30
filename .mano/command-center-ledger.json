@@ -3481,6 +3481,26 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1212"
       ],
       "note": "Two unit tests, disposable PostgreSQL directory/revocation and web validation passed. Android pending; no deployment."
+    },
+    {
+      "id": "care-live-v852-family",
+      "type": "deployment",
+      "observed_main": "d8c23c471391798401d20204fbbfbbb4b649ed8f",
+      "status": "verified-live",
+      "evidence": [
+        "https://manokid.com"
+      ],
+      "note": "Family self-registration API enabled; secure database transport and delivery of one authorized test email verified. No actual account created in the test."
+    },
+    {
+      "id": "care-live-v853-staff",
+      "type": "deployment",
+      "observed_main": "d8c23c471391798401d20204fbbfbbb4b649ed8f",
+      "status": "verified-live",
+      "evidence": [
+        "https://manokid.com"
+      ],
+      "note": "Staff preflight succeeded, staff and family options enabled; readiness reports database TLS and anonymous session returns 401. Owner enrollment and real account workflows remain unverified."
     }
   ]
 }
