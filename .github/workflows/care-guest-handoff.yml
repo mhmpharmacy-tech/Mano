@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --experimental-strip-types --test independent-backend/care/guest-card-envelope.test.mjs independent-backend/care/guest-handoff-store.test.mjs independent-backend/care/guest-issue-route.test.mjs independent-backend/care/guest-runtime.test.mjs
+      - run: node --experimental-strip-types --test independent-backend/care/guest-card-envelope.test.mjs independent-backend/care/guest-handoff-store.test.mjs independent-backend/care/guest-issue-route.test.mjs independent-backend/care/guest-runtime.test.mjs independent-backend/care/guest-directory-route.test.mjs
   guest-database:
     runs-on: ubuntu-latest
     timeout-minutes: 10
