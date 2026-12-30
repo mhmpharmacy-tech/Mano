@@ -9,6 +9,8 @@ export async function prepareFamilySignup(pool,env,key,send) {
     if(!(await verifyDatabase(pool)).databaseTls)return null;
     const {rows:[result]}=await pool.query(`SELECT
       to_regclass('mano_care.family_signup_challenges') IS NOT NULL AND
+      to_regclass('mano_care.family_signup_budget') IS NOT NULL AND
+      has_function_privilege(current_user,to_regprocedure('mano_care.consume_family_signup_budget(text)'),'EXECUTE') AND
       has_function_privilege(current_user,to_regprocedure('mano_care.finish_family_signup(text,text,text,text)'),'EXECUTE') AS ready`);
     if(!result?.ready)return null;
   } catch{return null;}
@@ -16,11 +18,16 @@ export async function prepareFamilySignup(pool,env,key,send) {
 }
 
 export function createFamilySignup(pool,key,send) {
+  const consume=async purpose=>{
+    const {rows:[result]}=await pool.query('SELECT mano_care.consume_family_signup_budget($1) AS allowed',[purpose]);
+    if(result?.allowed!==true)throw new CareError(429,'RATE_LIMIT');
+  };
   const prove=(flow,code)=>createHmac('sha256',key).update('mano-family-signup-v1:'+flow+':'+code).digest('hex');
   return {
     async begin(rawEmail) {
       let email;
       try{email=emailAddress(rawEmail);}catch{throw new CareError(400,'INVALID_INPUT');}
+      await consume('begin');
       const lookup=emailLookup(email,key),flow=randomBytes(32).toString('base64url'),id=randomUUID();
       const code=String(randomInt(100000000)).padStart(8,'0');
       await pool.query("DELETE FROM mano_care.family_signup_challenges WHERE created_at<=now()-interval '10 minutes'");
@@ -42,6 +49,7 @@ export function createFamilySignup(pool,key,send) {
     async finish(flow,code,password) {
       if(!tokenPattern.test(flow)||typeof code!=='string'||!/^[0-9]{8}$/.test(code))throw new CareError(401,'AUTH_FAILED');
       passwordValue(password);
+      await consume('finish');
       const record=await passwordHash(password);
       const {rows:[result]}=await pool.query('SELECT mano_care.finish_family_signup($1,$2,$3,$4) AS account_id',
         [digest(flow),prove(flow,code),record.salt,record.hash]);
