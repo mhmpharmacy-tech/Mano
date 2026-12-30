@@ -364,7 +364,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const [busy, setBusy] = useState(false);
   const [guestIssueAvailability,setGuestIssueAvailability]=useState<{context:string;enabled:boolean}|null>(null);
   const [guestInvitation,setGuestInvitation]=useState<{context:string;text:string}|null>(null);
-  const guestIssueEnabled=user?.role==='pharmacist'&&surface==='desk'&&guestIssueAvailability?.context===user.context&&guestIssueAvailability.enabled===true;
+  const guestIssueEnabled=user?.role==='pharmacist'&&surface==='desk'&&guestIssueAvailability?.context===user.context&&guestIssueAvailability?.enabled===true;
   const guestInviteText=guestInvitation&&guestInvitation.context===user?.context?guestInvitation.text:'';
   const guestIssueAttempt=useRef<{signature:string;id:string}|null>(null);
   const [sessionCheck, setSessionCheck] = useState<'checking' | 'signed-out' | 'unavailable' | 'confirmed'>('checking');
@@ -661,7 +661,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   }
 
   useEffect(()=>{
-    let valid=true;setGuestIssueEnabled(false);setGuestInvitation(null);guestIssueAttempt.current=null;
+    let valid=true;guestIssueAttempt.current=null;
     if(user?.role==='pharmacist'&&surface==='desk'){
       void api<{enabled:boolean;issueEnabled?:boolean}>('auth/guest/options',undefined,user.context).then(result=>{
         if(valid&&current.current===user.context)setGuestIssueAvailability({context:user.context,enabled:result.enabled===true&&result.issueEnabled===true});
@@ -888,7 +888,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           if (surface !== 'desk') navigate({ name: 'ask-pharmacist', loginEntry: 'professional' });
           else document.getElementById('consultation-' + caseId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }} />}
-        {surface === 'desk' && !family && data && guestIssueEnabled && <details className={section} data-testid="guest-issue-panel"><summary className="min-h-11 cursor-pointer font-extrabold">صدور دستور برای خانواده بدون حساب</summary><CareIssueForm guestMode onSubmit={issueGuest}/>{guestInviteText&&<div className="space-y-2"><label className="block text-sm">پیامک آماده ارسال<textarea readOnly value={guestInviteText} dir="auto" rows={3} className={inputStyle}/></label><button type="button" className={button} onClick={async()=>{try{await navigator.clipboard.writeText(guestInviteText);setNotice('پیامک کپی شد؛ از پنل پیامک ارسال دستی کنید.');}catch{setNotice('متن را دستی کپی کنید.');}}}>کپی پیامک نخست</button><button type="button" className={button} onClick={()=>setGuestInviteText('')}>بستن متن پیامک</button><p className="text-xs">اطلاعات دارویی در پیامک نیست؛ مشاهده از طریق کد تأیید شماره است.</p></div>}</details>}
+        {surface === 'desk' && !family && data && guestIssueEnabled && <details className={section} data-testid="guest-issue-panel"><summary className="min-h-11 cursor-pointer font-extrabold">صدور دستور برای خانواده بدون حساب</summary><CareIssueForm guestMode onSubmit={issueGuest}/>{guestInviteText&&<div className="space-y-2"><label className="block text-sm">پیامک آماده ارسال<textarea readOnly value={guestInviteText} dir="auto" rows={3} className={inputStyle}/></label><button type="button" className={button} onClick={async()=>{try{await navigator.clipboard.writeText(guestInviteText);setNotice('پیامک کپی شد؛ از پنل پیامک ارسال دستی کنید.');}catch{setNotice('متن را دستی کپی کنید.');}}}>کپی پیامک نخست</button><button type="button" className={button} onClick={()=>setGuestInvitation(null)}>بستن متن پیامک</button><p className="text-xs">اطلاعات دارویی در پیامک نیست؛ مشاهده از طریق کد تأیید شماره است.</p></div>}</details>}
         {surface === 'desk' && !family && data && <div className={section}><UnifiedProductReviewDesk /></div>}
         {surface === 'desk' && !family && data && <div className={section}><PrivateLiquidConsistency key={'liquid-check:'+user.context}
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/></div>}
