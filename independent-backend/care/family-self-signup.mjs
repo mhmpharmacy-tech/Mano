@@ -31,19 +31,26 @@ export function createFamilySignup(pool,key,send) {
       const lookup=emailLookup(email,key),flow=randomBytes(32).toString('base64url'),id=randomUUID();
       const code=String(randomInt(100000000)).padStart(8,'0');
       await pool.query("DELETE FROM mano_care.family_signup_challenges WHERE created_at<=now()-interval '10 minutes'");
-      const added=await pool.query(`INSERT INTO mano_care.family_signup_challenges(email_lookup,flow_digest,code_digest,account_id,email_cipher)
-        SELECT $1,$2,$3,$4,$5 WHERE NOT EXISTS(SELECT 1 FROM mano_care.family_email_bindings WHERE email_lookup=$1)
+      const added=await pool.query(`INSERT INTO mano_care.family_signup_challenges(email_lookup,flow_digest,code_digest,account_id,email_cipher,attempts)
+        SELECT $1,$2,$3,$4,$5,5 WHERE NOT EXISTS(SELECT 1 FROM mano_care.family_email_bindings WHERE email_lookup=$1)
         ON CONFLICT(email_lookup) DO UPDATE SET flow_digest=excluded.flow_digest,code_digest=excluded.code_digest,
-          account_id=excluded.account_id,email_cipher=excluded.email_cipher,created_at=excluded.created_at,attempts=0
+          account_id=excluded.account_id,email_cipher=excluded.email_cipher,created_at=excluded.created_at,attempts=5
         WHERE mano_care.family_signup_challenges.created_at<=now()-interval '60 seconds'
         RETURNING account_id`,[lookup,digest(flow),prove(flow,code),id,encryptEmail(email,id,key)]);
-      if(added.rowCount){
-        try{await send(email,code,false,'signup');}
-        catch{
-          // Preserve cooldown but invalidate the code after ambiguous delivery. Keep entry responses generic.
-          await pool.query('UPDATE mano_care.family_signup_challenges SET attempts=5 WHERE flow_digest=$1',[digest(flow)]);
+      // Keep every flow locked until SMTP accepts the message. A late completion
+      // must never enable a replacement flow, even for the same recipient.
+      setImmediate(async()=>{
+        if(added.rowCount!==1)return;
+        try{
+          await send(email,code,false,'signup');
+          await pool.query(`UPDATE mano_care.family_signup_challenges SET attempts=0
+            WHERE flow_digest=$1 AND account_id=$2 AND attempts=5
+            AND created_at>now()-interval '10 minutes'`,[digest(flow),id]);
+        }catch{
+          // No retries or sensitive error details. A failed send stays locked.
+          console.error('CARE_SIGNUP_DELIVERY_UNCONFIRMED');
         }
-      }
+      });
       return {flow,expiresIn:600};
     },
     async finish(flow,code,password) {
