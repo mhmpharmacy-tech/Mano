@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadCareMountedSecrets } from '../independent-backend/care/mounted-runtime-secrets.mjs';
+import { loadEdgeProbe } from '../independent-backend/care/edge-probe.mjs';
 
 // Serve the validated public bundle while keeping the separately guarded care API.
 export function resolvePublicWebBuild(root = fileURLToPath(new URL('../', import.meta.url))) {
@@ -21,12 +22,13 @@ export function resolvePublicWebBuild(root = fileURLToPath(new URL('../', import
 
 // Route only the care API to the independently verified handler.
 // Never fall through to the public app for an unavailable care request.
-export function createSharedReviewRouter(publicApp){
+export function createSharedReviewRouter(publicApp,edgeProbe=null){
   let care=null;
   return {
     enable(handler){if(typeof handler!=='function')throw Error('Invalid care handler');care=handler;},
     disable(){care=null;},
     handler(req,res){
+      if(edgeProbe?.(req,res))return;
       if(!/^\/api\/care(?:\/|\?|$)/i.test(req.url??''))return publicApp(req,res);
       if(care)return care(req,res);
       res.writeHead(503,{'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8',
@@ -46,7 +48,7 @@ export async function startSharedLiaraReview(env=process.env){
   const runtimeState={shuttingDown:false};
   const publicDist=resolvePublicWebBuild();
   const publicApp=await createApp({runtimeState,productionDistDir:publicDist,env:{...env,MANO_CLINICAL_SERVICE_ENABLED:'false',VITE_MANO_ONLINE_ENABLED:'false'}});
-  const router=createSharedReviewRouter(publicApp);
+  const router=createSharedReviewRouter(publicApp,loadEdgeProbe(env));
   const server=http.createServer(router.handler);
   server.listen(port,'0.0.0.0');
   await once(server,'listening');
