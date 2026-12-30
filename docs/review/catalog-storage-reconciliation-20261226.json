@@ -6,13 +6,13 @@
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 66,
+    "withCandidateEvidence": 67,
     "exactPackageVerified": 17,
     "pendingExactPackage": 58,
-    "currentExactStorage": 115,
-    "currentActiveMissingExactStorageNonConflict": 588,
-    "exactGeneralStorageVerified": 46,
-    "pendingGeneralStorageVerification": 29,
+    "currentExactStorage": 116,
+    "currentActiveMissingExactStorageNonConflict": 587,
+    "exactGeneralStorageVerified": 47,
+    "pendingGeneralStorageVerification": 28,
     "releaseApprovedExactPackage": 17
   },
   "records": [
@@ -1736,10 +1736,32 @@
         ]
       },
       "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "candidateEvidenceFa": "دو پرونده هم‌نام داروپخش با غلظت و حجم یکسان یافت شد. تطبیق با پرونده ur14 و خواندن برچسب لازم است.",
+      "candidateSources": [
+        "https://pillix.ir/medicine/med-9gmv",
+        "https://pillix.ir/medicine/med-nux7"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "برای اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "alternatePackageReviews": [
+        {
+          "source": "https://pillix.ir/medicine/med-9gmv",
+          "unreadPackageImages": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=fff9dedf-9d60-4bdc-b5e5-cd46a769c1cc",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=c4d2d177-6f6c-491c-b74d-702487e2531c",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=5327e4d7-88cc-4a07-885e-eeb296d9fd56"
+          ]
+        },
+        {
+          "source": "https://pillix.ir/medicine/med-nux7",
+          "unreadPackageImages": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=1e45eb69-a9a6-4270-9fe3-f3ab99a9f408",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=28d64853-f866-4804-ab5a-22a4e450eb97",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=beae539f-7fe7-4816-8d80-d82662b6daa2",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a1f32136-dd8e-40f3-9e2a-fadf65fdb1fe"
+          ]
+        }
+      ]
     },
     {
       "key": "family:amorax-dana-125",
@@ -2682,15 +2704,28 @@
           "https://www.darukade.com"
         ]
       },
-      "status": "market_label_conflict",
-      "candidateEvidenceFa": "بروشور اتریش ۲۰ میلی‌لیتر: ۵ تا ۳۰ درجه، حفاظت از نور، استفاده تا انقضا پس از بازشدن؛ مرجع ایرانی کمتر از ۲۵ درجه ذکر می‌کند. تطبیق نسخه ایران لازم است. | صفحه رسمی تچرا دارو: Coldamaris Flu (Plus)، یوتا و کاپاکاراژینان، MoNo Chem-Pharm اتریش، ۲۰ میلی‌لیتر، IRC 105503881578588؛ کمتر از ۲۵ درجه و محافظت از نور. صفحه واردکننده مهلت پس از بازشدن را مشخص نکرده است. عدم تعمیم متن اتریش.",
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق راهنمای تچرا برای کلداماریس پلاس ۲۰ میلی‌لیتری بازار ایران، در دمای کمتر از ۲۵ درجه سانتی‌گراد و دور از نور نگهداری کنید. تصویر تچرا نام و حجم را نشان می‌دهد. شماره 105503881578588 با شماره داروکده پس از حذف صفر آغازین تطابق دارد. بروشور اتریشی ژوئن ۲۰۲۳، ص ۲، سازنده را Hälsa Pharma اعلام کرده و تچرا MoNo Chem-Pharm را ذکر کرده است. دما و مهلت نسخه اتریشی منتقل نشد. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "candidateSources": [
+        "https://tachra.com/en/coldamaris-flu-plus",
+        "https://tachra.com/uploads/ed660297-cb69-4ae6-83ea-92efdda32dbe-coldamaris-plus.png",
+        "https://darukade.com/products/supplement-cough-and-cold-224/spray-flu-nasal-spray-14228",
         "https://sigmapharm.at/de/wp-content/uploads/sites/3/2023/06/coldamaris-plus-cdpl-at20-bp-07.pdf",
-        "https://digionlinepharmacy.com/product/coldamaris-plus/",
-        "https://tachra.com/en/coldamaris-flu-plus"
+        "https://digionlinepharmacy.com/product/coldamaris-plus/"
       ],
       "releaseApproved": false,
-      "storageGapFa": "بروشور اتریش ۲۰ میلی‌لیتر: ۵ تا ۳۰ درجه، حفاظت از نور، استفاده تا انقضا پس از بازشدن؛ مرجع ایرانی کمتر از ۲۵ درجه ذکر می‌کند. تطبیق نسخه ایران لازم است. | صفحه رسمی تچرا دارو: Coldamaris Flu (Plus)، یوتا و کاپاکاراژینان، MoNo Chem-Pharm اتریش، ۲۰ میلی‌لیتر، IRC 105503881578588؛ کمتر از ۲۵ درجه و محافظت از نور. صفحه واردکننده مهلت پس از بازشدن را مشخص نکرده است. عدم تعمیم متن اتریش."
+      "storageGapFa": "مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "verifiedGeneralStorage": {
+        "textFa": "طبق راهنمای تچرا برای کلداماریس پلاس ۲۰ میلی‌لیتری بازار ایران، در دمای کمتر از ۲۵ درجه سانتی‌گراد و دور از نور نگهداری کنید.",
+        "sourceUrl": "https://tachra.com/en/coldamaris-flu-plus",
+        "scope": "iran_importer_product_instructions_and_pack_identity",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://tachra.com/en/coldamaris-flu-plus"
+      }
     },
     {
       "key": "pack:flutizox-jaber-mdi-125-120",

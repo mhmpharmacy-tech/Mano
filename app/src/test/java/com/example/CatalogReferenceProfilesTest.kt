@@ -174,10 +174,10 @@ class CatalogReferenceProfilesTest {
             key
         }.toSet()
         assertEquals(75, reviewedKeys.size)
-        val inUsePendingKeys = setOf("family:acetagrophen-drops-100", "family:acetaminophen-hakim", "family:adwikid-alhavi", "family:amiten-amin", "family:cetirizine-abidi-60", "family:cetirizine-amin", "family:cetirizine-daroupakhsh", "family:cetirizine-nixada", "family:dextacold-c-amin-60", "family:fourcold-tidi-120", "family:ibukim-hakim", "family:ibuprofen-daroupakhsh", "family:ibuprofen-pharmachemi-100", "family:ketotifen-abidi", "family:ketotifen-alborz", "family:minophen-minoo", "family:ondansetron-asa", "family:ondansetron-exir", "family:sasfen-pharmachemi", "family:stadin-d-raha-200", "family:stadin-dc-raha-200", "family:stadin-g-raha-200", "family:tidiflu-toliddaru-120", "family:tylofen-exir", "family:volotil-kharazmi", "pack:alltone-allbone-liquid-200", "pack:colda-maris-pro-20", "pack:salmex-sina-mdi-25-200", "pack:vitane-irovit-lipo-forte-30")
+        val inUsePendingKeys = setOf("family:acetagrophen-drops-100", "family:acetaminophen-hakim", "family:adwikid-alhavi", "family:amiten-amin", "family:cetirizine-abidi-60", "family:cetirizine-amin", "family:cetirizine-daroupakhsh", "family:cetirizine-nixada", "family:dextacold-c-amin-60", "family:fourcold-tidi-120", "family:ibukim-hakim", "family:ibuprofen-daroupakhsh", "family:ibuprofen-pharmachemi-100", "family:ketotifen-abidi", "family:ketotifen-alborz", "family:minophen-minoo", "family:ondansetron-asa", "family:ondansetron-exir", "family:sasfen-pharmachemi", "family:stadin-d-raha-200", "family:stadin-dc-raha-200", "family:stadin-g-raha-200", "family:tidiflu-toliddaru-120", "family:tylofen-exir", "family:volotil-kharazmi", "pack:alltone-allbone-liquid-200", "pack:colda-maris-plus-20", "pack:colda-maris-pro-20", "pack:salmex-sina-mdi-25-200", "pack:vitane-irovit-lipo-forte-30")
         val verifiedGeneralKeys = inUsePendingKeys + verifiedInUseKeys
         assertEquals(counts.getInt("withExactStorage") - reviewedKeys.size + verifiedGeneralKeys.size, archivedExactStorage.size)
-        assertEquals(115, root.getJSONObject("counts").getInt("withExactStorage"))
+        assertEquals(116, root.getJSONObject("counts").getInt("withExactStorage"))
         val contradictoryStorage = rawByKey.filterValues { row ->
             row.optBoolean("storageExact", false) && row.optJSONArray("missingFields")?.let { fields ->
                 (0 until fields.length()).any { fields.optString(it) == "storageExact" }
