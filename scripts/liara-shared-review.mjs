@@ -23,12 +23,19 @@ export function resolvePublicWebBuild(root = fileURLToPath(new URL('../', import
 // Route only the care API to the independently verified handler.
 // Never fall through to the public app for an unavailable care request.
 export function createSharedReviewRouter(publicApp,edgeProbe=null){
-  let care=null;
+  let care=null,owner=null;
   return {
     enable(handler){if(typeof handler!=='function')throw Error('Invalid care handler');care=handler;},
     disable(){care=null;},
+    enableOwner(handler){if(typeof handler!=='function')throw Error('Invalid owner handler');owner=handler;},
+    disableOwner(){owner=null;},
     handler(req,res){
       if(edgeProbe?.(req,res))return;
+      if(/^\/admin(?:\/|\?|$)/i.test(req.url??'')){
+        if(owner)return owner(req,res);
+        res.writeHead(503,{'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer'});
+        res.end(JSON.stringify({code:'OWNER_UNAVAILABLE'}));return;
+      }
       if(!/^\/api\/care(?:\/|\?|$)/i.test(req.url??''))return publicApp(req,res);
       if(care)return care(req,res);
       res.writeHead(503,{'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8',
@@ -53,14 +60,23 @@ export async function startSharedLiaraReview(env=process.env){
   server.listen(port,'0.0.0.0');
   await once(server,'listening');
   console.log(JSON.stringify({publicWeb:true,careReview:'initializing',port}));
-  let care;
+  let care,owner;
   const initialization=(async()=>{
     try {
-      const {prepareLiaraReview}=await import('../independent-backend/care/liara-host.mjs');
-      care=await prepareLiaraReview(loadCareMountedSecrets(env));
+      const {prepareLiaraReview,readLiaraReviewConfig}=await import('../independent-backend/care/liara-host.mjs');
+      const runtimeEnv=loadCareMountedSecrets(env);
+      care=await prepareLiaraReview(runtimeEnv);
       if(!runtimeState.shuttingDown){
         router.enable(care.handler);
         console.log(JSON.stringify({careReview:true,databaseTls:care.databaseTls}));
+      }
+      if(runtimeEnv.MANO_CARE_OWNER_WEB_ENABLED==='true'&&!runtimeState.shuttingDown){
+        try{
+          const {site,peers}=readLiaraReviewConfig(runtimeEnv);
+          const {prepareOwnerWeb}=await import('../independent-backend/care/owner-web-runtime.mjs');
+          owner=await prepareOwnerWeb(runtimeEnv,site,peers);
+          if(!runtimeState.shuttingDown){router.enableOwner(owner.handler);console.log('MANO limited owner route ready');}
+        }catch{console.error('MANO limited owner route unavailable');}
       }
     } catch(error) {
       console.error(JSON.stringify({careReview:false,publicWeb:true,code:safeCareStartupCode(error)}));
@@ -69,11 +85,11 @@ export async function startSharedLiaraReview(env=process.env){
   const stop=async()=>{
     if(runtimeState.shuttingDown)return;
     runtimeState.shuttingDown=true;
-    router.disable();
+    router.disable();router.disableOwner();
     try {
       const result=await closeHttpServer(server);
       await initialization;
-      await care?.close();
+      await owner?.close();await care?.close();
       if(result.forced)process.exitCode=1;
     } catch {process.exitCode=1;}
   };
