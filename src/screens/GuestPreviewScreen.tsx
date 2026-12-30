@@ -9,11 +9,11 @@ async function guestApi<T>(step:string,body?:Record<string,string>):Promise<T>{
 }
 const ascii=(s:string)=>s.replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-0x6f0)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660));
 export function GuestPreviewScreen({locator}:{locator:string|null}){
- const [enabled,setEnabled]=useState<boolean|null>(null),[card,setCard]=useState<GuestCard|null>(null),[code,setCode]=useState(''),[asked,setAsked]=useState(false),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[resendSeconds,setResendSeconds]=useState(0);
+ const [enabled,setEnabled]=useState<boolean|null>(locator?null:false),[card,setCard]=useState<GuestCard|null>(null),[code,setCode]=useState(''),[asked,setAsked]=useState(false),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[resendSeconds,setResendSeconds]=useState(0);
  const active=useRef(true),revision=useRef(0),working=useRef(false),hadCard=useRef(false);
  useEffect(()=>{
   active.current=true;
-  if(!locator){setEnabled(false);return ()=>{active.current=false;revision.current++;};}
+  if(!locator)return ()=>{active.current=false;revision.current++;};
   void guestApi<{enabled:boolean}>('options').then(result=>{if(active.current)setEnabled(result.enabled===true);}).catch(()=>{if(active.current)setEnabled(false);});
   return ()=>{active.current=false;revision.current++;};
  },[locator]);
