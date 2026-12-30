@@ -13,7 +13,7 @@ test('guest adapter sends encrypted data through bounded DB functions and return
  const pool={async query(sql,params=[]){
   calls.push([sql,params]);
   if(sql.includes('mano_care.actor()'))return {rows:[staff]};
-  if(sql.includes('create_guest_handoff')){envelope=params;return {rows:[{ok:true}]};}
+  if(sql.includes('issue_guest_handoff_retry')){if(!envelope)envelope=params;return {rows:[{ok:envelope[0]===params[0]&&envelope[5]===params[5]}]};}
   if(sql.includes('guest_handoff_destination'))return {rows:params[0]===envelope[0]?[{recipient_digest:envelope[1],phone_cipher:envelope[2],issuer_id:staff.id,pharmacy_id:staff.pharmacy_id}]:[]};
   if(sql.includes('issue_family_sms_challenge')){challenge=params;return {rows:[{ok:true}]};}
   if(sql.includes('bind_guest_sms_challenge')||sql.includes('settle_family_sms_challenge'))return {rows:[{ok:true}]};
@@ -22,7 +22,10 @@ test('guest adapter sends encrypted data through bounded DB functions and return
   throw Error('Unexpected query');
  }};
  const store=createGuestHandoffStore(pool,key,guestKey);
- const issued=await store.issue(pool,{phone,card,consent:'guest-sms-v1'});
+ const requestId='30000000-0000-0000-0000-000000000001';
+ const issued=await store.issue(pool,{phone,card,consent:'guest-sms-v1',requestId});
+ const retry=await store.issue(pool,{phone,card,consent:'guest-sms-v1',requestId});assert.equal(retry.locator,issued.locator);
+ await assert.rejects(store.issue(pool,{phone,card:{...card,followUp:'Changed synthetic follow-up'},consent:'guest-sms-v1',requestId}));
  const pending=await store.begin({locator:issued.locator,flow});
  const code=pending.delivery.text.match(/\b\d{8}\b/)[0];
  await store.settle(pending.id,true);
