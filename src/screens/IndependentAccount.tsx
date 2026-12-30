@@ -28,6 +28,7 @@ import { useMano } from '../state/ManoStore.tsx';
 import { atlasQuestionDraft } from '../domain/publicAtlasProduct.ts';
 import { explicitCareEntryRole, routeToHash } from '../navigation/routes.ts';
 import { familyEntryQr } from '../domain/familyEntryQr.ts';
+import { familySmsDraft } from '../domain/familySmsDraft.ts';
 import type { CareSurface } from '../components/PrivateCarePanel.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency.tsx';
@@ -213,7 +214,31 @@ function HandoverAudit({events,available}:{events:HandoverEvent[];available:bool
   </div>;
 }
 
-function FamilyHandoverLink({events,available,record}:{events:HandoverEvent[];available:boolean;record:()=>void}) {
+// Copy-only handoff. No SMS SDK, phone collection or automatic provider call.
+// The case variant is displayed only in the consent-gated issued-card section.
+function FamilySmsCopy({caseId}:{caseId?:string}) {
+  const [smsConsent,setSmsConsent]=useState(false);
+  const [status,setStatus]=useState('');
+  let draft: string;
+  try {draft=familySmsDraft(caseId===undefined?'invite':'card',caseId);}
+  catch {return <p role="status" className="text-xs">لینک معتبر نیست؛ پیامک آماده نشد.</p>;}
+  return <details className="no-print rounded-xl border border-[var(--mano-border)] p-3 space-y-3" data-testid={caseId?'card-sms-draft':'family-invite-sms-draft'}>
+    <summary className="cursor-pointer min-h-11 font-bold">{caseId?'پیامک لینک همین کارت':'دعوت خانواده به مانو با پیامک'}</summary>
+    <p className="text-sm leading-7">{caseId?'جزئیات کارت فقط پس از ورود صاحب همان پرونده دیده می‌شود.':'این دعوت عمومی برای خانواده‌ای است که هنوز حساب ندارد؛ کارت خصوصی به حساب تازه به‌طور خودکار متصل نمی‌شود.'}</p>
+    <p className="text-xs leading-6">ارسال دستی از پنل پیامک؛ هیچ پیامکی خودکار ارسال نمی‌شود. ابتدا شماره را با خود خانواده تطبیق دهید و رضایت مستقل پیامکی بگیرید. در محیط آزمایشی فقط داده ساختگی.</p>
+    <label className="flex items-start gap-2 min-h-11 text-sm"><input type="checkbox" checked={smsConsent} onChange={e=>{setSmsConsent(e.target.checked);setStatus('');}}/> خانواده برای همین پیامک رضایت داده و شماره مقصد تطبیق داده شده است.</label>
+    {smsConsent && <>
+      <label className="block text-xs">متن آماده پیامک<textarea readOnly dir="auto" rows={3} value={draft} className="mano-input mt-1 w-full" onFocus={e=>e.currentTarget.select()}/></label>
+      <button type="button" className="mano-btn-primary min-h-11 w-full" onClick={async()=>{
+        try {await navigator.clipboard.writeText(draft);setStatus('متن کپی شد؛ هنوز ارسال نشده است.');}
+        catch {setStatus('کپی خودکار ممکن نشد؛ متن را دستی کپی کنید.');}
+      }}>کپی متن پیامک</button>
+    </>}
+    {status&&<p role="status" className="text-xs">{status}</p>}
+  </details>;
+}
+
+function FamilyHandoverLink({events,available,record,caseId}:{events:HandoverEvent[];available:boolean;record:()=>void;caseId:string}) {
   const [consent,setConsent]=useState(false);
   const [status,setStatus]=useState('');
   // Deliberately generic: no case identifier, token, patient data or session.
@@ -243,6 +268,7 @@ function FamilyHandoverLink({events,available,record}:{events:HandoverEvent[];av
         try { await navigator.clipboard.writeText(link); setStatus('لینک ورود کپی شد.'); }
         catch { setStatus('کپی خودکار ممکن نشد؛ لینک را دستی کپی کنید.'); }
       }}>کپی لینک ورود خانواده</button>
+      <FamilySmsCopy caseId={caseId}/>
     </div>}
     {status && <p role="status" className="text-xs">{status}</p>}
   </section>;
@@ -936,6 +962,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               </div>
               <p className="text-xs leading-6 text-[var(--mano-muted)]">وجود کارت به معنی فعال بودن درمان یا مجاز بودن مصرف مجدد نیست. زمان و دستور تأییدشده را بررسی کنید.</p>
             </div> : <h3 className="font-display-fa text-sm font-extrabold">{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>}
+            {pharmacistDesk && <FamilySmsCopy key={user.context+':invite-sms'}/>}
             {pharmacistDesk && <section className="space-y-3 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-4" aria-label="صف کاری داروساز" data-testid="pharmacist-care-queue">
               <h3 className="font-display-fa text-lg font-extrabold">MANO PRO · صف کاری داروساز</h3>
               <p className="text-xs leading-6 text-[var(--mano-muted)]">ترتیب عملیاتی بر اساس وضعیت ثبت‌شده است؛ جایگزین ارزیابی بالینی یا تشخیص فوریت نیست.</p>
@@ -1040,7 +1067,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                     if(active.current)setBusy(false);
                   }
                 }}/></> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
-            {!family && surface==='desk' && c.card && !c.withdrawn && !c.recall && <FamilyHandoverLink key={user.context+':handover:'+c.id} events={(data.handoverConsentEvents??[]).filter(event=>event.caseId===c.id)} available={data.handoverAuditAvailable===true} record={()=>recordHandoverConsent(c,'granted')}/>}
+            {!family && surface==='desk' && c.card && !c.withdrawn && !c.recall && <FamilyHandoverLink key={user.context+':handover:'+c.id+':'+c.card.issuedAt} caseId={c.id} events={(data.handoverConsentEvents??[]).filter(event=>event.caseId===c.id)} available={data.handoverAuditAvailable===true} record={()=>recordHandoverConsent(c,'granted')}/>}
             {c.card?.followupSchedule&&!c.withdrawn&&!c.recall&&<FollowupScheduleDisplay schedule={c.card.followupSchedule}
               onReport={family&&surface==='cards'?()=>openCardFollowup(c):undefined}/>}
             {familyCards && c.card && !c.recall && !c.withdrawn && <div className="no-print space-y-2 rounded-2xl border border-[var(--mano-primary-border)] p-3" data-testid="family-card-quick-followup">
