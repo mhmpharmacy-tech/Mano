@@ -2,6 +2,7 @@
 // trusted provider adapter. Never return an OTP, phone/ciphertext, or account grant.
 import {newSmsFlow} from './family-sms-protocol.mjs';
 import {exactBodyFields} from './request-policy.mjs';
+import {guestIssueAvailable} from './guest-issue-route.mjs';
 const token=/^[A-Za-z0-9_-]{43}$/;
 const flowCookie='__Host-mano-guest-flow',challengeCookie='__Host-mano-guest-challenge',viewCookie='__Host-mano-guest-view';
 const guarded=res=>res.set('Cache-Control','no-store').set('Referrer-Policy','no-referrer');
@@ -15,7 +16,7 @@ function guestCardView(result){
  return {medicine:c.medicine,strength:c.strength,instructions:c.instructions,followUp:c.followUp,issuerLabel:c.issuerLabel,issuedAt:result.issuedAt,patientSnapshot:{ageMonths:s.ageMonths,weightGrams:s.weightGrams,ageDate:s.ageDate,weightDate:s.weightDate}};
 }
 export function registerGuestPreviewRoutes(app,config,cookie,cookieOptions){
- app.get('/api/care/auth/guest/options',(_req,res)=>guarded(res).json({enabled:optionsOk(config)}));
+ app.get('/api/care/auth/guest/options',(_req,res)=>guarded(res).json({enabled:optionsOk(config),...(optionsOk(config)&&guestIssueAvailable(config)?{issueEnabled:true}:{})}));
  app.post('/api/care/auth/guest/:step',async(req,res)=>{
   guarded(res);
   if(!optionsOk(config))return res.status(404).json({code:'GUEST_UNAVAILABLE'});
