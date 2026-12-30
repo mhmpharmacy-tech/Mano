@@ -1,0 +1,59 @@
+name: MANO guest first handoff (synthetic)
+on:
+  pull_request:
+    paths:
+      - 'independent-backend/care/guest-*'
+      - 'independent-backend/care/family-sms-*'
+      - '.github/workflows/care-guest-handoff.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'independent-backend/care/guest-*'
+      - 'independent-backend/care/family-sms-*'
+      - '.github/workflows/care-guest-handoff.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guest-envelope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --experimental-strip-types --test independent-backend/care/guest-card-envelope.test.mjs independent-backend/care/guest-handoff-store.test.mjs independent-backend/care/guest-issue-route.test.mjs independent-backend/care/guest-runtime.test.mjs independent-backend/care/guest-directory-route.test.mjs
+  guest-database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify guest isolation and no family account creation
+        shell: bash
+        run: |
+          set -euo pipefail
+          db=mano-guest-synthetic
+          trap 'docker rm -f "$db" >/dev/null 2>&1 || true' EXIT
+          docker run --detach --network none --name "$db" -e POSTGRES_PASSWORD=temporary-ci-database-only -e POSTGRES_DB=mano_care postgres:17-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+          for i in $(seq 1 60); do
+            if docker exec "$db" pg_isready -h 127.0.0.1 -U postgres -d mano_care >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          pg() { docker exec -i "$db" psql -X -v ON_ERROR_STOP=1 -U postgres -d mano_care "$@"; }
+          pg -c 'CREATE ROLE mano_care_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS'
+          pg < independent-backend/care/schema.sql
+          pg < independent-backend/care/family-sms-challenges.sql
+          pg < independent-backend/care/guest-handoff.sql
+          pg < independent-backend/care/guest-handoff.synthetic.sql
+          pg < independent-backend/care/guest-issue-idempotency.sql
+          pg < independent-backend/care/guest-issue-idempotency.synthetic.sql
+          pg < independent-backend/care/guest-directory.sql
+          pg < independent-backend/care/guest-directory.synthetic.sql
+          # Actual runtime preflight under the limited role; reject an accidental grant.
+          check_runtime() { { printf 'SET ROLE mano_care_app;\n'; cat independent-backend/care/guest-runtime-preflight.sql; } | pg -Atq; }
+          test "$(check_runtime)" = t
+          pg -c 'GRANT SELECT ON mano_care.guest_handoffs TO mano_care_app'
+          test "$(check_runtime)" = f
+          pg -c 'REVOKE SELECT ON mano_care.guest_handoffs FROM mano_care_app'
+          test "$(check_runtime)" = t

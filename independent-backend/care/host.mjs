@@ -18,6 +18,10 @@ import { acknowledgeFollowupReview, addFollowupRecord, addChild, addChildProfile
 import { checkLiquidConsistency } from './liquid-consistency.mjs';
 import { prepareFamilyAuth } from './family-auth.mjs';
 import { prepareStaffAuth } from './staff-auth.mjs';
+import { registerGuestPreviewRoutes } from './guest-preview-routes.mjs';
+import { registerFamilyPhoneOptions,registerFamilyPhoneRoutes } from './family-phone-routes.mjs';
+import { issueConfirmedGuestCard } from './guest-issue-route.mjs';
+import {listStaffGuestCards,revokeStaffGuestCard} from './guest-directory-route.mjs';
 
 export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notifications=null, options={}) {
   const app = express();
@@ -50,6 +54,7 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
   // Availability is public metadata and covered by the general request limit.
   app.get('/api/care/auth/family/options',(_req,res)=>res.json({enabled:Boolean(familyAuth),...(familyAuth?.emailOnly?{emailOnly:true}:{}),...(familyAuth?.signup?{selfSignup:true}:{})}));
   app.get('/api/care/auth/staff/options',(_req,res)=>res.json({enabled:Boolean(staffAuth)}));
+  registerFamilyPhoneOptions(app,options.familyPhone,options.smsNoticeConsent,options.familyDualSignup);
   // Count authentication requests before parsing their bodies; never trust forwarded IP headers.
   app.use('/api/care/auth', (req,res,next) => {
     if (!allowAuth(req.socket.remoteAddress || 'unknown')) {
@@ -63,6 +68,8 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
     const value=req.headers.cookie?.split(';').map(v=>v.trim()).find(v=>v.startsWith(name+'='))?.slice(name.length+1);
     return value && tokenPattern.test(value) ? value : '';
   }
+  registerGuestPreviewRoutes(app,options.guestPreview,cookie,cookieOptions);
+  registerFamilyPhoneRoutes(app,options.familyPhone,cookie,cookieOptions,options.smsNoticeConsent,options.familyDualSignup);
   app.post('/api/care/auth/staff/:step',async(req,res)=>{
     requireValue(staffAuth,503,'STAFF_AUTH_DISABLED');
     const {step}=req.params;
@@ -135,6 +142,7 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
       requireValue(actor && actor.id===initialActor.id && actor.context===initialActor.context,401,'LOGIN_REQUIRED');
       if(req.method==='GET' && req.path==='/session') return {role:actor.role,label:actor.label,context:actor.context};
       requireValue(req.headers['x-mano-context']===actor.context,409,'SESSION_CHANGED');
+      if(req.method==='GET' && req.path==='/guest-history/options') return {enabled:actor.role==='family'&&Boolean(options.guestPreview?.history)};
       if(req.method==='GET' && req.path==='/notifications') {
         requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
         if(!notifications)return {enabled:false,items:[]};
@@ -227,6 +235,15 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
       }
       requireValue(req.method==='POST',404,'NOT_FOUND');
       if(req.path==='/logout') {requireValue(exactBodyFields(req.body,[]));await client.query('SELECT mano_care.logout()');return {ok:true};}
+      if(['/guest-adopt','/guest-history','/guest-history-discard'].includes(req.path)){
+        const service=options.guestPreview?.history;requireValue(service,404,'NOT_FOUND');
+        if(req.path==='/guest-adopt')return service.adopt(client,actor,req.body,cookie(req,'__Host-mano-guest-view'));
+        if(req.path==='/guest-history')return service.list(client,actor,req.body);
+        return service.discard(client,actor,req.body);
+      }
+      if(req.path==='/guest-issue')return issueConfirmedGuestCard(client,actor,req.body,options.guestPreview);
+      if(req.path==='/guest-directory')return listStaffGuestCards(client,actor,req.body,options.guestPreview);
+      if(req.path==='/guest-revoke')return revokeStaffGuestCard(client,actor,req.body,options.guestPreview);
       if(req.path==='/liquid-consistency') {
         requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
         return checkLiquidConsistency(req.body);

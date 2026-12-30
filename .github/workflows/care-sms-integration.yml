@@ -1,0 +1,49 @@
+name: MANO all SMS layers integration (disposable)
+on:
+  pull_request:
+    paths:
+      - 'independent-backend/care/*sms*'
+      - 'independent-backend/care/family-phone*'
+      - 'independent-backend/care/family-dual-signup*'
+      - 'independent-backend/care/guest-*'
+      - '.github/workflows/care-sms-integration.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'independent-backend/care/*sms*'
+      - 'independent-backend/care/family-phone*'
+      - 'independent-backend/care/family-dual-signup*'
+      - 'independent-backend/care/guest-*'
+      - '.github/workflows/care-sms-integration.yml'
+permissions:
+  contents: read
+jobs:
+  all-sms-sql:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local-disposable
+          POSTGRES_DB: mano_care
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d mano_care"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGDATABASE: mano_care
+      PGUSER: postgres
+      PGPASSWORD: local-disposable
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'CREATE ROLE mano_care_app NOLOGIN;'
+          for migration in schema family-password family-self-signup family-sms-challenges guest-handoff guest-issue-idempotency guest-directory family-phone sms-notices guest-invite-delivery guest-family-history family-dual-signup; do
+            psql -v ON_ERROR_STOP=1 -f independent-backend/care/${migration}.sql
+          done
+          psql -v ON_ERROR_STOP=1 -f independent-backend/care/sms-integrated.synthetic.sql
