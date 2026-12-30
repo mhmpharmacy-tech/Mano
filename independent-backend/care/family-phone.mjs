@@ -17,7 +17,7 @@ const ok=result=>result.rows[0]?.ok===true;
 const purpose=kind=>kind==='bind'?'signup':kind;
 const staticCode=/^[0-9]{8}$/;
 const emailProof=(key,id,flow,code)=>createHmac('sha256',key).update(JSON.stringify(['mano-family-phone-recovery-email-v1',id,flow,code])).digest('hex');
-function phoneCipher(phone,account,recipient,key){
+export function sealFamilyPhone(phone,account,recipient,key){
  const iv=randomBytes(12),subkey=createHmac('sha256',key).update('mano-family-phone-cipher-v1').digest();
  const cipher=createCipheriv('aes-256-gcm',subkey,iv);
  cipher.setAAD(Buffer.from(JSON.stringify([account,recipient])));
@@ -105,7 +105,7 @@ export function createFamilyPhone(pool,{smsKey,emailKey,dispatchOtp,sendEmail=nu
    otherProof=emailProof(emailKey,id,flow,input.emailCode);
   }else if(kind==='login')token=newSmsFlow();
   const complete=async(client,actor)=>{
-   const cipher=kind==='bind'?phoneCipher(phone,actor.id,proof.recipientDigest,smsKey):null;
+   const cipher=kind==='bind'?sealFamilyPhone(phone,actor.id,proof.recipientDigest,smsKey):null;
    return ok(await client.query('SELECT mano_care.family_phone_finish($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) AS ok',[
     id,kind,proof.recipientDigest,proof.flowDigest,proof.codeDigest,otherProof,cipher,token?digest(token):null,
     token&&tokenPattern.test(session)?digest(session):null,newPassword?.salt??null,newPassword?.hash??null

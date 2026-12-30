@@ -54,7 +54,7 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
   // Availability is public metadata and covered by the general request limit.
   app.get('/api/care/auth/family/options',(_req,res)=>res.json({enabled:Boolean(familyAuth),...(familyAuth?.emailOnly?{emailOnly:true}:{}),...(familyAuth?.signup?{selfSignup:true}:{})}));
   app.get('/api/care/auth/staff/options',(_req,res)=>res.json({enabled:Boolean(staffAuth)}));
-  registerFamilyPhoneOptions(app,options.familyPhone,options.smsNoticeConsent);
+  registerFamilyPhoneOptions(app,options.familyPhone,options.smsNoticeConsent,options.familyDualSignup);
   // Count authentication requests before parsing their bodies; never trust forwarded IP headers.
   app.use('/api/care/auth', (req,res,next) => {
     if (!allowAuth(req.socket.remoteAddress || 'unknown')) {
@@ -69,7 +69,7 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
     return value && tokenPattern.test(value) ? value : '';
   }
   registerGuestPreviewRoutes(app,options.guestPreview,cookie,cookieOptions);
-  registerFamilyPhoneRoutes(app,options.familyPhone,cookie,cookieOptions,options.smsNoticeConsent);
+  registerFamilyPhoneRoutes(app,options.familyPhone,cookie,cookieOptions,options.smsNoticeConsent,options.familyDualSignup);
   app.post('/api/care/auth/staff/:step',async(req,res)=>{
     requireValue(staffAuth,503,'STAFF_AUTH_DISABLED');
     const {step}=req.params;

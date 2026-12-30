@@ -16,6 +16,7 @@ import { prepareSmsNoticeWorker } from './sms-notice-worker.mjs';
 import {prepareSmsNoticeConsent,createSmsNoticeConsent} from './sms-notice-consent.mjs';
 import {prepareGuestInviteQueue} from './guest-invite-delivery.mjs';
 import {prepareGuestFamilyHistory} from './guest-family-history.mjs';
+import {prepareFamilyDualSignup} from './family-dual-signup.mjs';
 
 function peerAddress(value){
   const address=String(value??'').trim();
@@ -58,7 +59,7 @@ export function createLiaraReviewServer(pool,site,dist,peers,familyAuth=null,sta
 }
 
 // Optional guest startup may fail closed without taking existing Care offline.
-async function reviewOptions(pool,status,env,options){
+async function reviewOptions(pool,status,env,options,familyAuth){
   let configured=options;
   try{
     const guest=await prepareGuestRuntime(pool,status,env);
@@ -67,6 +68,8 @@ async function reviewOptions(pool,status,env,options){
   const familyPhone=await prepareFamilyPhone(pool,status,env);
   if(!familyPhone)return configured;
   configured={...configured,familyPhone};
+  const familyDualSignup=await prepareFamilyDualSignup(pool,status,env,Boolean(familyAuth?.signup&&familyPhone.recoveryEnabled));
+  if(familyDualSignup)configured={...configured,familyDualSignup};
   if(configured.guestPreview){const history=await prepareGuestFamilyHistory(pool,status,env);if(history)configured={...configured,guestPreview:{...configured.guestPreview,history}};}
   const consent=await prepareSmsNoticeConsent(pool,false);
   if(!consent)return configured;
@@ -94,7 +97,7 @@ export async function prepareLiaraReview(env=process.env){
     const familyAuth=await prepareFamilyAuth(pool,env);
     const staffAuth=await prepareStaffAuth(pool,env);
     const notifications=await prepareConsultationNotifications(pool,env);
-    options=await reviewOptions(pool,status,env,careRuntimeOptions(env));
+    options=await reviewOptions(pool,status,env,careRuntimeOptions(env),familyAuth);
     const handler=createLiaraReviewHandler(pool,site,dist,peers,familyAuth,staffAuth,notifications,options);
     const timer=setInterval(()=>pruneReview(pool,options).catch(()=>console.error('Pruning unavailable')),60000);
     timer.unref();
@@ -116,7 +119,7 @@ export async function startLiaraReview(env=process.env){
     const familyAuth=await prepareFamilyAuth(pool,env);
     const staffAuth=await prepareStaffAuth(pool,env);
     const notifications=await prepareConsultationNotifications(pool,env);
-    options=await reviewOptions(pool,status,env,careRuntimeOptions(env));
+    options=await reviewOptions(pool,status,env,careRuntimeOptions(env),familyAuth);
     server=createLiaraReviewServer(pool,site,dist,peers,familyAuth,staffAuth,notifications,options);
     server.listen(port,'0.0.0.0');
     await once(server,'listening');

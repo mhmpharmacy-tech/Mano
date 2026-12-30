@@ -8,14 +8,26 @@ const guarded=res=>res.set('Cache-Control','no-store').set('Referrer-Policy','no
 // responses. Binding/revocation require the authenticated current family context.
 // Like family/staff metadata, this Boolean-only GET is covered by the general
 // Care request limiter, not the credential-authentication attempt budget.
-export function registerFamilyPhoneOptions(app,service,noticeConsent=null){
- app.get('/api/care/auth/phone/options',(_req,res)=>guarded(res).json({enabled:Boolean(service),recoveryEnabled:service?.recoveryEnabled===true,...(noticeConsent?{noticePreferenceAvailable:true}:{})}));
+export function registerFamilyPhoneOptions(app,service,noticeConsent=null,dualSignup=null){
+ app.get('/api/care/auth/phone/options',(_req,res)=>guarded(res).json({enabled:Boolean(service),recoveryEnabled:service?.recoveryEnabled===true,...(noticeConsent?{noticePreferenceAvailable:true}:{}),...(dualSignup?{dualSignupEnabled:true}:{})}));
 }
-export function registerFamilyPhoneRoutes(app,service,cookie,cookieOptions,noticeConsent=null){
+export function registerFamilyPhoneRoutes(app,service,cookie,cookieOptions,noticeConsent=null,dualSignup=null){
  app.post('/api/care/auth/phone/:step',async(req,res)=>{
   guarded(res);
   if(!service)throw unavailable();
   const step=req.params.step,session=cookie(req,'__Host-mano-care'),context=req.headers['x-mano-context'];
+  if(step==='signup-begin'||step==='signup-finish'){
+   if(!dualSignup)throw unavailable();
+   const begin=step==='signup-begin',fields=begin?['phone','email','consent']:['phone','code','emailCode','password'];
+   if(!exactBodyFields(req.body,fields))throw new CareError(400,'INVALID_INPUT');
+   const flow='__Host-mano-dual-signup-flow',challenge='__Host-mano-dual-signup-challenge';
+   if(begin){
+    const r=await dualSignup.begin(req.body);
+    return res.cookie(flow,r.flow,{...cookieOptions,maxAge:300000}).cookie(challenge,r.id,{...cookieOptions,maxAge:300000}).json({expiresIn:r.expiresIn});
+   }
+   const result=await dualSignup.finish(req.body,cookie(req,flow),cookie(req,challenge));
+   return res.clearCookie(flow,cookieOptions).clearCookie(challenge,cookieOptions).json(result);
+  }
   if(step==='notice-status'||step==='notice-set'){
    if(!noticeConsent)throw unavailable();
    const setting=step==='notice-set';
