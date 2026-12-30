@@ -3,6 +3,8 @@ import { ManoProvider, useMano } from './state/ManoStore.tsx';
 import { AppShell } from './components/AppShell.tsx';
 import { HomeScreen } from './screens/HomeScreen.tsx';
 import { OnlineProvider } from './online/OnlineProvider.tsx';
+import {isGuestPreviewHash,guestPreviewLocator} from './domain/guestPreviewRoute.ts';
+const GuestPreviewScreen = React.lazy(() => import('./screens/GuestPreviewScreen.tsx').then(module=>({default:module.GuestPreviewScreen})));
 const SymptomNavigatorScreen = React.lazy(() => import('./screens/SymptomNavigatorScreen.tsx').then((module) => ({ default: module.SymptomNavigatorScreen })));
 const FeverDoseCalculatorScreen = React.lazy(() => import('./screens/FeverDoseCalculatorScreen.tsx').then((module) => ({ default: module.FeverDoseCalculatorScreen })));
 const SyrupScannerScreen = React.lazy(() => import('./screens/SyrupScannerScreen.tsx').then((module) => ({ default: module.SyrupScannerScreen })));
@@ -177,7 +179,11 @@ const AppContent: React.FC = () => {
   );
 };
 
+const subscribeHash=(callback:()=>void)=>{window.addEventListener('hashchange',callback);return ()=>window.removeEventListener('hashchange',callback);};
 export const App: React.FC = () => {
+  const hash=React.useSyncExternalStore(subscribeHash,()=>window.location.hash,()=> '');
+  // Guest viewing intentionally bypasses the account/app providers and normal navigation.
+  if(isGuestPreviewHash(hash))return <RouteErrorBoundary key={guestPreviewLocator(hash)??'invalid'} onHome={()=>{window.location.hash='#/home';}}><React.Suspense fallback={<p role="status">در حال باز کردن کارت…</p>}><GuestPreviewScreen locator={guestPreviewLocator(hash)}/></React.Suspense></RouteErrorBoundary>;
   return (
     <OnlineProvider>
       <ManoProvider>
