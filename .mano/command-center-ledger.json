@@ -3282,6 +3282,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1195"
       ],
       "note": "Actual isolated Docker pilot disk has provider daily backup enabled. A logical dump of the synthetic canary was written to the persistent disk; manual provider backup created under the existing plan and downloaded. Extracted only the allowed synthetic logical dump from provider archive; 3257 bytes, SHA-256 exactly matched original. No real records, no plan change. Independent restoration of this exact downloaded archive and production key/backup custody remain separate gates."
+    },
+    {
+      "id": "mano-care-liara-provider-backup-restore-synthetic-20261230",
+      "type": "test",
+      "observed_main": "2661503f95181b5078a15da68f8ed907499b9874",
+      "status": "provider-backup-hash-matched-isolated-restore-pass",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1195"
+      ],
+      "note": "Actual provider backup previously downloaded and synthetic logical dump byte-identical to source. Re-verified exact SHA-256 of that dump, restored it into a fresh isolated socket-only PostgreSQL cluster, checked one expected synthetic receipt and original source intact. Temporary restore cluster cleaned up. This is a real provider synthetic backup drill, not full production recovery or account activation."
     }
   ]
 }
