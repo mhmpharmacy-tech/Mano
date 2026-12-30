@@ -6,14 +6,14 @@
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 50,
-    "exactPackageVerified": 10,
-    "pendingExactPackage": 65,
-    "currentExactStorage": 89,
-    "currentActiveMissingExactStorageNonConflict": 614,
-    "exactGeneralStorageVerified": 20,
-    "pendingGeneralStorageVerification": 55,
-    "releaseApprovedExactPackage": 10
+    "withCandidateEvidence": 55,
+    "exactPackageVerified": 12,
+    "pendingExactPackage": 63,
+    "currentExactStorage": 96,
+    "currentActiveMissingExactStorageNonConflict": 607,
+    "exactGeneralStorageVerified": 27,
+    "pendingGeneralStorageVerification": 48,
+    "releaseApprovedExactPackage": 12
   },
   "records": [
     {
@@ -130,11 +130,14 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب تایلوفن اکسیر بدون شکر، ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید. پس از استفاده در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/5acdb06c-80bf-48eb-841d-8d6cf6572f95.jpg",
+        "https://zibalife.ir/drug-search/app/img/7f6d42bd-5251-47de-b485-aa66d47a49ae.jpg"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای تایلوفن، استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "storageGapFa": "پس از استفاده در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-b161",
@@ -143,6 +146,17 @@
         "unreadPackageImages": [
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=4df0c414-b728-435a-b832-35854c5f06a7"
         ]
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب تایلوفن اکسیر بدون شکر، ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/5acdb06c-80bf-48eb-841d-8d6cf6572f95.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از استفاده در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/5acdb06c-80bf-48eb-841d-8d6cf6572f95.jpg"
       }
     },
     {
@@ -645,11 +659,13 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب ستیریزین نیکسادا ۶۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید. پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/574ea24a-add6-4283-9c9c-b4093a9350ca.jpg"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای ستیریزین نیکسادا — ستیریزین هیدروکلراید شربت خوراکی 1 mg/mL، 60 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "storageGapFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-i31r",
@@ -658,6 +674,17 @@
         "unreadPackageImages": [
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=eb06f580-5315-4eff-a272-b648a5abc84b"
         ]
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب ستیریزین نیکسادا ۶۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/574ea24a-add6-4283-9c9c-b4093a9350ca.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/574ea24a-add6-4283-9c9c-b4093a9350ca.jpg"
       }
     },
     {
@@ -711,11 +738,13 @@
           "https://mosbatesabz.com"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب آمیتن امین ۶۰ میلی‌لیتری با طعم میوه، بطری PET، دور از نور و در دمای زیر ۳۰ درجه سانتی‌گراد نگهداری و از یخ‌زدگی محافظت کنید. پس از هر بار مصرف در ظرف را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/0bee11ef-ebb7-40b0-8eb1-d39cb0fe6cae.jpg"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای آمیتن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 60 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "storageGapFa": "پس از هر بار مصرف در ظرف را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-hifx",
@@ -725,6 +754,17 @@
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=630e7435-d9de-44e3-a38f-17fcc5279906",
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=bccb219f-8b6c-41fd-a146-481df1f85861"
         ]
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب آمیتن امین ۶۰ میلی‌لیتری با طعم میوه، بطری PET، دور از نور و در دمای زیر ۳۰ درجه سانتی‌گراد نگهداری و از یخ‌زدگی محافظت کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/0bee11ef-ebb7-40b0-8eb1-d39cb0fe6cae.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از هر بار مصرف در ظرف را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/0bee11ef-ebb7-40b0-8eb1-d39cb0fe6cae.jpg"
       }
     },
     {
@@ -774,11 +814,14 @@
           "https://mosbatesabz.com"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب کتوتیفن عبیدی ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید. پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/00db7ece-9b94-44a8-8eeb-54abf3d7c405.jpg",
+        "https://zibalife.ir/drug-search/app/img/f298f457-503d-4e00-8c3e-e9173bb417d4.jpg"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای کتوتیفن عبیدی — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "storageGapFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-ea9p",
@@ -789,6 +832,17 @@
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f2e02352-b015-432e-aaf7-67ef1ca426b1",
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=aeb5176f-e3c5-43e8-8de0-f528a01c5b9e"
         ]
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب کتوتیفن عبیدی ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/00db7ece-9b94-44a8-8eeb-54abf3d7c405.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/00db7ece-9b94-44a8-8eeb-54abf3d7c405.jpg"
       }
     },
     {
@@ -1127,19 +1181,33 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": "راهنمای سوسپانسیون در صفحه قرص آمده و بسته ۵۰ میلی‌لیتری را مشخص نمی‌کند.",
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "طبق برچسب آفاکسیم ۱۰۰ میلی‌گرم در ۵ میلی‌لیتر، ۵۰ میلی‌لیتری، پودر خشک را زیر ۳۰ درجه سانتی‌گراد و دور از نور و رطوبت نگهداری کنید. پس از تهیه، سوسپانسیون را در یخچال و دور از یخ‌زدگی نگهداری کنید و پس از ۱۴ روز باقی‌مانده را دور بریزید.",
       "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/a765cc57-14da-40e1-8da5-5162b89d4261.jpg",
+        "https://zibalife.ir/drug-search/app/img/0de08182-9d37-41d8-bc45-810d8b1162fb.jpg",
+        "https://zibalife.ir/drug-search/app/img/f3ca7533-1972-453c-b5ab-48c0d936a75c.jpg",
+        "https://zibalife.ir/drug-search/app/img/30b197d6-5456-4308-9728-72e491fb33de.jpg",
         "https://afachemi.com/products/afixim/"
       ],
-      "releaseApproved": false,
-      "storageGapFa": "راهنمای سوسپانسیون در صفحه قرص آمده و بسته ۵۰ میلی‌لیتری را مشخص نمی‌کند.",
+      "releaseApproved": true,
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-5auk",
         "manufacturer": "آفا شیمی",
         "holder": "آفا شیمی",
         "unreadPackageImages": []
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب آفاکسیم ۱۰۰ میلی‌گرم در ۵ میلی‌لیتر، ۵۰ میلی‌لیتری، پودر خشک را زیر ۳۰ درجه سانتی‌گراد و دور از نور و رطوبت نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/a765cc57-14da-40e1-8da5-5162b89d4261.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_pack_label_verified",
+        "textFa": "پس از تهیه، سوسپانسیون را در یخچال و دور از یخ‌زدگی نگهداری کنید و پس از ۱۴ روز باقی‌مانده را دور بریزید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/a765cc57-14da-40e1-8da5-5162b89d4261.jpg"
       }
     },
     {
@@ -1545,11 +1613,13 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
-      "releaseApproved": false,
-      "storageGapFa": "برای کوآموکسی‌کلاو تهران شیمی — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از تهیه یافت نشد.",
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "طبق برچسب کوآموکسی‌کلاو تهران شیمی ۱۲۵/۳۱٫۲۵ میلی‌گرم در ۵ میلی‌لیتر، ۱۰۰ میلی‌لیتری، تولید آفا شیمی، پودر خشک را زیر ۲۵ درجه سانتی‌گراد و دور از نور و رطوبت نگهداری کنید. پس از آماده‌سازی با آب، در یخچال نگهداری و از یخ‌زدگی محافظت کنید. پس از ۷ روز باقی‌مانده را دور بریزید.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/865771e7-45a1-494e-a376-3bb2b7e1cdcc.jpg",
+        "https://zibalife.ir/drug-search/app/img/8865a5e4-f7b3-4e63-9ac3-1ce52c51f8d1.jpg"
+      ],
+      "releaseApproved": true,
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-hy2i",
@@ -1560,6 +1630,17 @@
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a2d78fe7-209e-40e0-a8c5-1f1ac2998e3a",
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=865771e7-45a1-494e-a376-3bb2b7e1cdcc"
         ]
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب کوآموکسی‌کلاو تهران شیمی ۱۲۵/۳۱٫۲۵ میلی‌گرم در ۵ میلی‌لیتر، ۱۰۰ میلی‌لیتری، تولید آفا شیمی، پودر خشک را زیر ۲۵ درجه سانتی‌گراد و دور از نور و رطوبت نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/865771e7-45a1-494e-a376-3bb2b7e1cdcc.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_pack_label_verified",
+        "textFa": "پس از آماده‌سازی با آب، در یخچال نگهداری و از یخ‌زدگی محافظت کنید. پس از ۷ روز باقی‌مانده را دور بریزید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/865771e7-45a1-494e-a376-3bb2b7e1cdcc.jpg"
       }
     },
     {
@@ -1874,13 +1955,26 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": "زاگرس دارو قطره استاگروفن را با غلظت ۱۰۰ میلی‌گرم در میلی‌لیتر معرفی کرده است. در متن صفحه دستور نگهداری یا مهلت پس از بازشدن یافت نشد.",
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب قطره استاگروفن ۱۰۰ میلی‌گرم در میلی‌لیتر، ۱۵ میلی‌لیتری، در جعبه، زیر ۳۰ درجه سانتی‌گراد و دور از نور و یخ‌زدگی نگهداری کنید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/6476b572-770f-4977-987d-bfc3d5c10411.jpg",
+        "https://zibalife.ir/drug-search/app/img/0247dadc-23f5-48d0-9cc9-ca6eda2fe02a.jpg",
         "https://zagrosdarou.com/fa/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA/%D8%A7%D8%B3%D8%AA%D8%A7%DA%AF%D8%B1%D9%88%D9%81%D9%86/%D8%A7%D8%B3%D8%AA%D8%A7%D9%85%DB%8C%D9%86%D9%88%D9%81%D9%86-%D8%A7%D8%B3%D8%AA%D8%A7%DA%AF%D8%B1%D9%88%D9%81%D9%86"
       ],
       "releaseApproved": false,
-      "storageGapFa": "زاگرس دارو قطره استاگروفن را با غلظت ۱۰۰ میلی‌گرم در میلی‌لیتر معرفی کرده است. در متن صفحه دستور نگهداری یا مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب قطره استاگروفن ۱۰۰ میلی‌گرم در میلی‌لیتر، ۱۵ میلی‌لیتری، در جعبه، زیر ۳۰ درجه سانتی‌گراد و دور از نور و یخ‌زدگی نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/6476b572-770f-4977-987d-bfc3d5c10411.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/6476b572-770f-4977-987d-bfc3d5c10411.jpg"
+      }
     },
     {
       "key": "family:ibuprofen-pharmachemi-100",
