@@ -570,6 +570,25 @@ try{
   };
   await openMailCard(f,true);
   console.log('PASS: owner opens the issued card through the synthetic email fragment.');
+  // A family email locator is not a session or authorization grant.
+  const guestCardContext=await browser.newContext({viewport:{width:390,height:844}});
+  try {
+    const guest=await guestCardContext.newPage();
+    await guest.goto(site.origin+'/?autostart=1'+cardFragment);
+    await guest.locator('[data-testid="care-entry-family"][aria-pressed="true"]:not([disabled])').waitFor();
+    assert.equal(await guest.evaluate(async()=> (await fetch('/api/care/session',{headers:{'x-mano-care':'1'}})).status),401);
+    assert.equal(await guest.locator('article[id^="consultation-"]').count(),0);
+    assert.equal(await guest.getByTestId('family-care-directions').count(),0);
+  } finally {await guestCardContext.close();}
+  const pharmacistCardTab=await s.context().newPage();
+  try {
+    await pharmacistCardTab.goto(site.origin+'/?autostart=1'+cardFragment);
+    await pharmacistCardTab.getByTestId('family-card-role-mismatch').waitFor();
+    assert.equal(await pharmacistCardTab.locator('article[id^="consultation-"]').count(),0);
+    assert.equal(await pharmacistCardTab.getByTestId('family-care-directions').count(),0);
+    await pharmacistCardTab.getByRole('button',{name:'بازگشت به میز داروساز',exact:true}).waitFor();
+  } finally {await pharmacistCardTab.close();}
+  console.log('PASS: signed-out and pharmacist sessions cannot render a family email card.');
   const cardDirections=cards.getByTestId('family-care-directions');
   await cardDirections.waitFor();
   const issuer=cards.getByTestId('care-issuer-signature');
@@ -861,6 +880,15 @@ try{
   await refresh(cards);
   await cards.getByText('بازبینی ایمنی آزمایشی',{exact:true}).waitFor();
   await cards.getByText(expectedInstructions,{exact:true}).waitFor({state:'hidden'});
+  const recalledEmailTab=await f.context().newPage();
+  try {
+    await recalledEmailTab.goto(site.origin+'/?autostart=1'+cardFragment);
+    const recalledArticle=recalledEmailTab.locator('article[id="consultation-'+activeCaseId+'"]');
+    await recalledArticle.getByText('این کارت باطل شده است؛ دستور قبلی معتبر نیست.',{exact:true}).waitFor();
+    assert.equal(await recalledArticle.getByTestId('family-care-directions').count(),0);
+    assert.equal(await recalledArticle.getByText(expectedInstructions,{exact:true}).count(),0);
+  } finally {await recalledEmailTab.close();}
+  console.log('PASS: an old email link shows recall warning, never prior directions.');
   await desk.getByRole('button',{name:'صدور کارت مراقبت'}).waitFor({state:'hidden'});
   const stored=await admin.query('SELECT (SELECT count(*)::int FROM mano_care.cards) AS cards,(SELECT count(*)::int FROM mano_care.card_recalls) AS recalls');
   assert.deepEqual(stored.rows[0],{cards:1,recalls:1});
