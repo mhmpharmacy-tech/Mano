@@ -656,12 +656,13 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   }
 
   const family = user?.role === 'family';
+  const linkedCardWrongRole = route.name==='care-cards' && Boolean(route.linkedCaseId) && user?.role==='pharmacist';
   if(user && requestedRole && user.role!==requestedRole){
-    return <section className="mano-sheet-section space-y-3" aria-label="حساب فعال در مسیر دیگر">
+    return <section className="mano-sheet-section space-y-3" aria-label="حساب فعال در مسیر دیگر" data-testid={linkedCardWrongRole?'family-card-role-mismatch':undefined}>
       <h2 className="font-bold">حساب دیگری فعال است</h2>
-      <p className="text-sm">برای ورود به این بخش ابتدا از حساب فعلی خارج شوید.</p>
+      <p className="text-sm">{linkedCardWrongRole?'این پیوند مخصوص حساب خانواده است. برای مشاهده کارت ابتدا از حساب داروساز خارج شوید و با حساب خانواده وارد شوید.':'برای ورود به این بخش ابتدا از حساب فعلی خارج شوید.'}</p>
       <button className={button} disabled={busy} onClick={()=>void run(async()=>{await api('logout',{});clear();})}>خروج از حساب مستقل</button>
-      <button className={button} onClick={()=>switchEntry(user.role)}>بازگشت به حساب فعلی</button>
+      <button className={button} onClick={()=>switchEntry(user.role)}>{linkedCardWrongRole?'بازگشت به میز داروساز':'بازگشت به حساب فعلی'}</button>
       {notice && <p role="status">{notice}</p>}
     </section>;
   }
@@ -680,7 +681,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     { key: 'issued', title: 'کارت صادرشده', note: 'بدون موعد پیگیری رسیده و گزارش‌نشده یا ابطال ثبت‌شده', rows: queueGroups.issued },
     { key: 'history', title: 'سوابق', note: 'ابطال تأییدشده یا لغو دسترسی', rows: queueGroups.history },
   ];
-  const visibleCases = familyCards ? [...safetyCards, ...availableCards, ...allCases.filter(c => !c.card && !c.recall && !c.withdrawn)] : pharmacistDesk ? queueSections.flatMap(g => g.rows) : allCases;
+  const linkedCaseId=familyCards && route.name==='care-cards' ? route.linkedCaseId : undefined;
+  const visibleCases = linkedCaseId ? allCases.filter(c=>c.id===linkedCaseId && (c.card || c.recall || c.withdrawn)) : familyCards ? [...safetyCards, ...availableCards, ...allCases.filter(c => !c.card && !c.recall && !c.withdrawn)] : pharmacistDesk ? queueSections.flatMap(g => g.rows) : allCases;
   function jumpToCareRecord(id: string) {
     const target = document.getElementById(id);
     if (!target) return;
@@ -949,6 +951,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             </section>}
             {data.cases.length === 0 && <p className="text-xs text-[var(--mano-muted)]">هنوز درخواستی ثبت نشده است.</p>}
           </div>
+          {linkedCaseId && <div className="space-y-2">
+            {visibleCases.length===0 && <p role="status">این کارت برای حساب فعلی در دسترس نیست یا دیگر قابل نمایش نیست.</p>}
+            <button type="button" className={button} onClick={()=>navigate({name:'care-cards',loginEntry:'family'})}>نمایش همهٔ کارت‌های حساب</button>
+          </div>}
           {visibleCases.map(c => <article className={section + " min-w-0 break-words focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" + (familyCards ? ' !space-y-4' : '')} key={c.id} id={'consultation-' + c.id} tabIndex={-1}>
             <h4 className={familyCards ? 'text-base font-extrabold' : undefined}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p className="text-xs leading-6 text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}؛ این سن فعلی یا مبنای تعیین دوز نیست. سن و وزن فعلی را تأیید کنید.</p>
             <p className={familyCards ? 'whitespace-pre-wrap break-words text-sm text-[var(--mano-muted)]' : undefined}>{c.question}</p>

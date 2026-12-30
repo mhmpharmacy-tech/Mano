@@ -48,7 +48,7 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
     }
   });
   // Availability is public metadata and covered by the general request limit.
-  app.get('/api/care/auth/family/options',(_req,res)=>res.json({enabled:Boolean(familyAuth),...(familyAuth?.emailOnly?{emailOnly:true}:{})}));
+  app.get('/api/care/auth/family/options',(_req,res)=>res.json({enabled:Boolean(familyAuth),...(familyAuth?.emailOnly?{emailOnly:true}:{}),...(familyAuth?.signup?{selfSignup:true}:{})}));
   app.get('/api/care/auth/staff/options',(_req,res)=>res.json({enabled:Boolean(staffAuth)}));
   // Count authentication requests before parsing their bodies; never trust forwarded IP headers.
   app.use('/api/care/auth', (req,res,next) => {
@@ -81,6 +81,17 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
   app.post('/api/care/auth/family/:step',async(req,res)=>{
     requireValue(familyAuth,503,'FAMILY_AUTH_DISABLED');
     const {step}=req.params;
+    if(step==='signup-begin'||step==='signup-finish'){
+      requireValue(familyAuth.signup,404,'NOT_FOUND');
+      const begin=step==='signup-begin';
+      requireValue(exactBodyFields(req.body,begin?['email']:['code','password']),400,'INVALID_INPUT');
+      if(begin){
+        const result=await familyAuth.signup.begin(req.body.email);
+        return res.cookie('__Host-mano-family-signup',result.flow,{...cookieOptions,maxAge:600000}).json({expiresIn:result.expiresIn});
+      }
+      const result=await familyAuth.signup.finish(cookie(req,'__Host-mano-family-signup'),req.body.code,req.body.password);
+      return res.clearCookie('__Host-mano-family-signup',cookieOptions).json(result);
+    }
     requireValue(['enroll','begin','finish'].includes(step),404,'NOT_FOUND');
     const fields=step==='enroll'?['invitation','password']:step==='begin'?['email','password']:['code'];
     requireValue(exactBodyFields(req.body,fields) || (step==='begin' && familyAuth.emailOnly && exactBodyFields(req.body,['email'])),400,'INVALID_INPUT');

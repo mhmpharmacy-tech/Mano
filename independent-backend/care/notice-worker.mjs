@@ -6,7 +6,7 @@ import { createCareNoticeMailer } from './care-notice-mailer.mjs';
 // A single dedicated connection owns the global, family and case session locks.
 // Never return that connection to a reusable pool; a crash leaves an ambiguous
 // sending event, which is deliberately not replayed.
-export async function dispatchOneNotice(pool,send,key){
+export async function dispatchOneNotice(pool,send,key,directCardLinks=false){
   const client=await pool.connect();
   try{
     const {rows:[lock]}=await client.query("SELECT pg_try_advisory_lock(hashtextextended('mano-notice-worker-v1',9)) AS acquired");
@@ -18,7 +18,10 @@ export async function dispatchOneNotice(pool,send,key){
     try{
       const email=decryptEmail(job.email_cipher,job.family_id,key);
       if(emailLookup(email,key)!==job.email_lookup)throw Error('Notice binding mismatch');
-      const result=await send(email,job.kind);
+      const target=directCardLinks&&['card','replacement'].includes(job.kind)
+        ? (await client.query('SELECT mano_care.notice_card_target($1) AS id',[job.id])).rows[0]?.id
+        : null;
+      const result=target ? await send(email,job.kind,target) : await send(email,job.kind);
       if(result?.acceptedByProvider===true)outcome='accepted';
     }catch{/* No recipient, credentials, SMTP response or clinical information in logs. */}
     const {rows:[settled]}=await client.query('SELECT mano_care.notice_settle($1,$2) AS ok',[job.id,outcome]);
@@ -52,13 +55,18 @@ export async function startNoticeWorker(env=process.env){
       AND NOT has_any_column_privilege(current_user,'mano_care.family_email_bindings','SELECT,INSERT,UPDATE')
       AS ok FROM pg_roles WHERE rolname=current_user`);
     if(!role?.ok)throw Error('Notice worker grants unsuitable');
+    const directCardLinks=env.MANO_CARE_NOTICE_DIRECT_CARD_LINKS_ENABLED==='true';
+    if(directCardLinks){
+      const {rows:[link]}=await pool.query("SELECT CASE WHEN to_regprocedure('mano_care.notice_card_target(uuid)') IS NULL THEN false ELSE has_function_privilege(current_user,'mano_care.notice_card_target(uuid)','EXECUTE') END AS ok");
+      if(!link?.ok)throw Error('Direct card notice migration required');
+    }
     let stopped=false;
     const stop=()=>{stopped=true;};
     process.once('SIGTERM',stop);process.once('SIGINT',stop);
     try{
       while(!stopped){
         let status='idle';
-        try{status=await dispatchOneNotice(pool,send,key);}
+        try{status=await dispatchOneNotice(pool,send,key,directCardLinks);}
         catch{console.error('CARE_NOTICE_WORKER_UNAVAILABLE');}
         if(!stopped)await new Promise(resolve=>setTimeout(resolve,status==='accepted'?1000:10000));
       }

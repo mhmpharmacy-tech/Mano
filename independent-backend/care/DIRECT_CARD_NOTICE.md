@@ -1,0 +1,7 @@
+# Direct card email links
+
+This feature is off by default. The existing email sender verifies the current consent and binding in the database queue before sending. With `MANO_CARE_NOTICE_DIRECT_CARD_LINKS_ENABLED=true`, an additional owner migration (`notice-card-link.sql`, after `notice-worker.sql`) limits the queue lookup to a currently claimed card or replacement event and grants it only to the existing dedicated notice worker. Do not apply to a live database until a verified TLS connection and the established migration, rollback and privacy reviews are complete.
+
+The fixed canonical destination is the MANO Kid family card route. Its case locator is in the fragment, never a credential or grant. After separate login, the existing authenticated family workspace determines what can be shown. A different family, a logged-out user, and a pharmacist session do not get the linked card. A recalled or withdrawn card must show the current safety status, never its superseded instructions. Reminder and recall emails do not gain links.
+
+Test with synthetic accounts only: issue, check outgoing MIME, log out, open the email link, authenticate, show exactly the selected family case, repeat under a different family, then verify replacement and recall. Passing a queue test is not evidence that a real mailbox received a message. Revert the feature flag to stop adding links; already delivered links still require authorization and reflect current case state.

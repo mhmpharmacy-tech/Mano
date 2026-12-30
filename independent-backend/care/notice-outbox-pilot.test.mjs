@@ -8,6 +8,55 @@ export async function testNoticeOutbox(admin,pool) {
   if(process.env.MANO_CARE_TEST_DISPOSABLE!=='true')throw Error('Disposable database required');
   const {rows:[exists]}=await admin.query("SELECT to_regclass('mano_care.family_email_bindings') IS NOT NULL AS installed");
   if(!exists.installed)await admin.query(readFileSync(new URL('family-password.sql',import.meta.url),'utf8'));
+  // Fresh disposable database only: shared signup limiter, independent of email/peer.
+  await admin.query(readFileSync(new URL('family-self-signup.sql',import.meta.url),'utf8'));
+  const {rows:[budgetGrant]}=await pool.query("SELECT has_table_privilege(current_user,'mano_care.family_signup_budget','SELECT,INSERT,UPDATE,DELETE') AS direct_access");
+  assert.equal(budgetGrant.direct_access,false);
+  const spend=async purpose=>(await pool.query('SELECT mano_care.consume_family_signup_budget($1) AS allowed',[purpose])).rows[0].allowed;
+  const starts=await Promise.all(Array.from({length:40},()=>spend('begin')));
+  const finishes=await Promise.all(Array.from({length:28},()=>spend('finish')));
+  assert.equal(starts.filter(Boolean).length,30);
+  assert.equal(finishes.filter(Boolean).length,20);
+  assert.equal(await spend('invalid'),false);
+  assert.equal(await spend('begin'),false);
+  assert.equal(await spend('finish'),false);
+  await admin.query("UPDATE mano_care.family_signup_budget SET window_start=statement_timestamp()-interval '61 seconds'");
+  assert.equal(await spend('begin'),true);
+  assert.equal(await spend('finish'),true);
+  const {createFamilySignup}=await import('./family-self-signup.mjs');
+  let budgetCalls=0,mailCalls=0;
+  const limited=createFamilySignup({query:async(sql)=>{
+    assert.match(sql,/consume_family_signup_budget/);budgetCalls++;
+    return {rows:[{allowed:false}]};
+  }},Buffer.alloc(32,7),async()=>{mailCalls++;});
+  await assert.rejects(limited.begin('synthetic@example.invalid'),e=>e.status===429&&e.code==='RATE_LIMIT');
+  await assert.rejects(limited.finish('A'.repeat(43),'12345678','Synthetic only passphrase'),e=>e.status===429&&e.code==='RATE_LIMIT');
+  assert.equal(budgetCalls,2);assert.equal(mailCalls,0);
+  console.log('PASS: shared signup budget, concurrent caps, reset, invalid purpose, least privilege and early rejection.');
+  // No real inbox. Block SMTP and prove that the response is independent of it.
+  const {digest}=await import('../policy.mjs');
+  const signupKey=Buffer.alloc(32,9);
+  let releaseMail,deliveries=0;
+  const delivery=new Promise(resolve=>{releaseMail=resolve;});
+  const signup=createFamilySignup(pool,signupKey,async()=>{deliveries++;await delivery;});
+  const recipient=randomUUID()+'@example.invalid';
+  const first=await signup.begin(recipient);
+  const duplicate=await signup.begin(recipient);
+  assert.notEqual(first.flow,duplicate.flow);
+  assert.equal(first.expiresIn,duplicate.expiresIn);
+  const attemptsFor=async flow=>(await admin.query('SELECT attempts FROM mano_care.family_signup_challenges WHERE flow_digest=$1',[digest(flow)])).rows[0]?.attempts;
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(deliveries,1);
+  assert.equal(await attemptsFor(first.flow),5);
+  assert.equal(await attemptsFor(duplicate.flow),undefined);
+  releaseMail();
+  for(let n=0;n<100 && await attemptsFor(first.flow)!==0;n++)await new Promise(resolve=>setTimeout(resolve,20));
+  assert.equal(await attemptsFor(first.flow),0);
+  const failed=createFamilySignup(pool,signupKey,async()=>{throw Error('Synthetic mail failure');});
+  const blocked=await failed.begin(randomUUID()+'@example.invalid');
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(await attemptsFor(blocked.flow),5);
+  console.log('PASS: signup returns before SMTP, suppresses duplicate sends and locks failed deliveries.');
   await admin.query(readFileSync(new URL('notice-outbox.sql',import.meta.url),'utf8'));
   const {rows:[grants]}=await pool.query(`SELECT has_table_privilege(current_user,'mano_care.notice_outbox','SELECT,INSERT,UPDATE,DELETE') AS queue_access,
     has_table_privilege(current_user,'mano_care.notice_email_consent','SELECT,INSERT,UPDATE,DELETE') AS consent_access,
@@ -20,6 +69,7 @@ export async function testNoticeOutbox(admin,pool) {
   const {emailLookup}=await import('./family-crypto.mjs');
   const key=Buffer.alloc(32,7),accountId=randomUUID(),id=randomUUID(),address='synthetic@example.invalid';
   const job={id,family_id:accountId,kind:'card',email_cipher:encryptEmail(address,accountId,key),email_lookup:emailLookup(address,key)};
+  const linkedCaseId=randomUUID();
   const fake=({claimed=job,acquired=true,settle=true}={})=>{
     const calls=[];let released=false;
     const pool={connect:async()=>({query:async(sql,args)=>{
@@ -27,6 +77,7 @@ export async function testNoticeOutbox(admin,pool) {
       if(sql.includes('pg_try_advisory_lock'))return {rows:[{acquired}]};
       if(sql.includes('notice_recover_uncertain'))return {rows:[]};
       if(sql.includes('notice_claim'))return {rows:claimed?[claimed]:[]};
+      if(sql.includes('notice_card_target'))return {rows:[{id:linkedCaseId}]};
       if(sql.includes('notice_settle'))return {rows:[{ok:settle}]};
       throw Error('Unexpected worker query');
     },release:destroy=>{assert.equal(destroy,true);released=true;}})};
@@ -48,6 +99,11 @@ export async function testNoticeOutbox(admin,pool) {
   const idle=fake({claimed:null});
   assert.equal(await dispatchOneNotice(idle.pool,async()=>{sends++;},key),'idle');
   assert.equal(sends,2);
+  const direct=fake();
+  assert.equal(await dispatchOneNotice(direct.pool,async(email,kind,target)=>{
+    assert.equal(email,address);assert.equal(kind,'card');assert.equal(target,linkedCaseId);return {acceptedByProvider:true};
+  },key,true),'accepted');
+  assert.deepEqual(direct.calls.find(c=>c.sql.includes('notice_card_target')).args,[id]);
 
   // Test actual MIME construction using the built local mascot, never a live SMTP server.
   const {createCareNoticeMailer}=await import('./care-notice-mailer.mjs');
@@ -68,6 +124,11 @@ export async function testNoticeOutbox(admin,pool) {
   assert.match(captured.text,/دستور مصرف یا زمان مصرف دارو نیست/);
   assert.match(captured.html,/دستور مصرف یا زمان مصرف دارو نیست/);
   assert.doesNotMatch(captured.html,/https?:\/\/|synthetic@example/);
+  assert.deepEqual(await send(address,'card',linkedCaseId),{acceptedByProvider:true});
+  assert.ok(captured.text.includes('https://manokid.com/#/care-cards?login=family&case='+linkedCaseId));
+  assert.ok(captured.html.includes('&amp;case='+linkedCaseId));
+  assert.doesNotMatch(captured.html,/synthetic@example/);
+  await assert.rejects(send(address,'recall',linkedCaseId),/Invalid card notice target/);
   const reject=createCareNoticeMailer(env,()=>({sendMail:async()=>({accepted:[],rejected:[address]})}));
   await assert.rejects(reject(address,'card'),/acceptance not confirmed/);
 
@@ -160,6 +221,10 @@ export async function testNoticeOutbox(admin,pool) {
   }finally{await client.query('ROLLBACK').catch(()=>{});client.release();}
   await admin.query('CREATE ROLE mano_care_notice_worker LOGIN NOINHERIT');
   await admin.query(readFileSync(new URL('notice-worker.sql',import.meta.url),'utf8'));
+  await admin.query(readFileSync(new URL('notice-card-link.sql',import.meta.url),'utf8'));
+  const {rows:[linkGrants]}=await admin.query("SELECT has_function_privilege('mano_care_app','mano_care.notice_card_target(uuid)','EXECUTE') AS app, has_function_privilege('mano_care_notice_worker','mano_care.notice_card_target(uuid)','EXECUTE') AS worker");
+  assert.deepEqual(linkGrants,{app:false,worker:true});
+
   await admin.query(readFileSync(new URL('notice-email-reminders.sql',import.meta.url),'utf8'));
   const db=await admin.connect();
   try{
