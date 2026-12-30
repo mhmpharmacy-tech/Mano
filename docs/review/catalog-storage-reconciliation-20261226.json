@@ -7,13 +7,13 @@
     "reviewed": 75,
     "metadataConflictsResolved": 75,
     "withCandidateEvidence": 67,
-    "exactPackageVerified": 19,
-    "pendingExactPackage": 56,
-    "currentExactStorage": 120,
-    "currentActiveMissingExactStorageNonConflict": 583,
-    "exactGeneralStorageVerified": 51,
-    "pendingGeneralStorageVerification": 24,
-    "releaseApprovedExactPackage": 19
+    "exactPackageVerified": 20,
+    "pendingExactPackage": 55,
+    "currentExactStorage": 122,
+    "currentActiveMissingExactStorageNonConflict": 581,
+    "exactGeneralStorageVerified": 53,
+    "pendingGeneralStorageVerification": 22,
+    "releaseApprovedExactPackage": 20
   },
   "records": [
     {
@@ -2010,13 +2010,14 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": "راهنمای صفحه قرص آفاکلاو برای تطبیق عرضه ۱۵۶ و حجم ۱۰۰ میلی‌لیتر کافی نیست.",
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "پودر خشک آفاکلاو ۱۵۶ آفا شیمی (حجم نهایی ۱۰۰ میلی‌لیتر) را در دمای کمتر از ۲۵ درجه سانتی‌گراد و دور از نور و رطوبت نگهداری کنید. پس از تهیه، سوسپانسیون را در یخچال نگهداری و از یخ‌زدگی محافظت کنید. باقی‌مانده را پس از ۷ روز دور بریزید. برچسب بطری پرونده ۲۸۶۱۰ با ترکیب ۱۲۵ و ۳۱٫۲۵ در ۵ میلی‌لیتر، با بخش سوسپانسیون بروشور آنلاین آفا شیمی همخوان است. عنوان صفحه قرص است. شناسه‌های تصاویر پیلیکس متفاوت‌اند.",
       "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/c7c0233e-d122-47d5-ad82-21b55e4e008c.jpg",
+        "https://zibalife.ir/drug-search/app/drug/28610/%D8%A2%D9%81%D8%A7%DA%A9%D9%84%D8%A7%D9%88",
         "https://afachemi.com/products/afaclav/"
       ],
-      "releaseApproved": false,
-      "storageGapFa": "راهنمای صفحه قرص آفاکلاو برای تطبیق عرضه ۱۵۶ و حجم ۱۰۰ میلی‌لیتر کافی نیست.",
+      "releaseApproved": true,
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-nped",
@@ -2027,6 +2028,17 @@
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=eb7a9e2a-ff10-436b-bb18-b7a79370bb62",
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=2d78dee7-aed0-4d97-a485-f4072137aaef"
         ]
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "پودر خشک آفاکلاو ۱۵۶ آفا شیمی (حجم نهایی ۱۰۰ میلی‌لیتر) را در دمای کمتر از ۲۵ درجه سانتی‌گراد و دور از نور و رطوبت نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/c7c0233e-d122-47d5-ad82-21b55e4e008c.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_pack_label_verified",
+        "textFa": "پس از تهیه، سوسپانسیون را در یخچال نگهداری و از یخ‌زدگی محافظت کنید. باقی‌مانده را پس از ۷ روز دور بریزید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/c7c0233e-d122-47d5-ad82-21b55e4e008c.jpg"
       }
     },
     {
@@ -2483,9 +2495,10 @@
           "https://www.darukade.com"
         ]
       },
-      "status": "source_conflict",
-      "candidateEvidenceFa": "بروشور دوصفحه‌ای کودکان فاران شیمی و تصویر ۱۲۰ میلی‌لیتر تطبیق دارند. بخش نگهداری صفحه انگلیسی مربوط به Octaheal B12 است. هفت روز در صفحه ۲ بروشور طول درمان است. دمای زیر ۳۰ و مهلت شش ماه داروکده در بروشور تأیید نشد. دو داروخانه زیر ۳۰ درجه و ۶ ماه پس از بازشدن گزارش کرده‌اند، نه ۴ هفته یا الزام یخچال. مهلت جدید بدون برچسب تایید نشود.",
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "شربت پلاروکا کیدز فاران شیمی ۱۲۰ میلی‌لیتری را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور، رطوبت و دسترس کودکان نگهداری کنید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است. در صفحه ۲ بروشور کودکان، هفت روز مربوط به درمان است. مهلت شش ماه داروکده روی پنل مشاهده نشد. بخش نگهداری سایت مربوط به Octaheal B12 است.",
       "candidateSources": [
+        "https://statics.darukade.com/Images/Products/14525128737202421031.jpg",
         "https://faranshimi.com/en/wp-content/uploads/2024/04/Farn-Shimi-Pelaroka-Kids-Site-LBL.pdf",
         "https://statics.darukade.com/Images/Products/14524328737202421011.jpg",
         "https://darukade.com/products/supplement-kids-anti-cough-suplement-964/syrup-pelaroka-kids-28737",
@@ -2494,7 +2507,18 @@
         "https://asamdaroo.com/product/pharan-shimi-pelaroka-kids-syrup-120-ml/"
       ],
       "releaseApproved": false,
-      "storageGapFa": "بروشور دوصفحه‌ای کودکان فاران شیمی و تصویر ۱۲۰ میلی‌لیتر تطبیق دارند. بخش نگهداری صفحه انگلیسی مربوط به Octaheal B12 است. هفت روز در صفحه ۲ بروشور طول درمان است. دمای زیر ۳۰ و مهلت شش ماه داروکده در بروشور تأیید نشد."
+      "storageGapFa": "مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "verifiedGeneralStorage": {
+        "textFa": "شربت پلاروکا کیدز فاران شیمی ۱۲۰ میلی‌لیتری را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور، رطوبت و دسترس کودکان نگهداری کنید.",
+        "sourceUrl": "https://statics.darukade.com/Images/Products/14525128737202421031.jpg",
+        "scope": "exact_pack_label_via_darukade",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://statics.darukade.com/Images/Products/14525128737202421031.jpg"
+      }
     },
     {
       "key": "pack:prodentine-kids-icecream-70",

@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 120,
+    "withExactStorage": 122,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -19573,13 +19573,12 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "پروبنسید؛ مصرف همزمان توصیه نمی‌شود. ضدانعقاد خوراکی؛ احتمال تغییر INR. آلوپورینول؛ افزایش احتمال راش.",
       "warningsFa": "سابقه حساسیت شدید به بتالاکتام‌ها یا آسیب کبدی ناشی از همین ترکیب منع مصرف است. واکنش پوستی شدید یا اسهال شدید پس از مصرف نیازمند ارزیابی است. در مونونوکلئوز از مصرف اجتناب شود. دوز وزنی بر اساس جزء آموکسی‌سیلین محاسبه می‌شود؛ نسبت کلاوولانات و فاصله مصرف باید با همان فرمولاسیون تطبیق داشته باشد. در سن کمتر از ۱۲ هفته و اختلال کلیوی ارزیابی جداگانه ضروری است. برچسب آمریکا در بازبینی ۲۰۲۶ بر تطابق نسبت دو جزء هنگام جایگزینی تأکید دارد؛ قدرت اسمی یا مقدار آموکسی‌سیلین به‌تنهایی برای جایگزینی کافی نیست. انتروکولیت ناشی از دارو (DIES) ممکن است با استفراغ طولانی ۱ تا ۴ ساعت پس از مصرف، حتی بدون راش یا علائم تنفسی، همراه باشد. رنگ‌پریدگی، بی‌حالی یا افت فشار نیازمند ارزیابی فوری است؛ در شک به DIES دارو قطع و ارزیابی پزشکی انجام شود. در اختلال کبدی، پایش عملکرد کبد طبق مرجع لازم است؛ بروز علائم هپاتیت یا زردی نیازمند قطع دارو و ارزیابی فوری است. یادداشت ثبت‌شده بسته: تصویر معرفی‌شده در صفحه منبع؛ تطبیق بسته و مجوز انتشار در انتظار بررسی تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "پودر خشک آفاکلاو ۱۵۶ آفا شیمی (حجم نهایی ۱۰۰ میلی‌لیتر) را در دمای کمتر از ۲۵ درجه سانتی‌گراد و دور از نور و رطوبت نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
@@ -19588,7 +19587,10 @@
         "https://pillix.ir/medicine/med-nped",
         "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=04a31a42-d79e-bbb4-e063-6394a90a63ee",
         "https://daanapharma.com",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://zibalife.ir/drug-search/app/img/c7c0233e-d122-47d5-ad82-21b55e4e008c.jpg",
+        "https://zibalife.ir/drug-search/app/drug/28610/%D8%A2%D9%81%D8%A7%DA%A9%D9%84%D8%A7%D9%88",
+        "https://afachemi.com/products/afaclav/"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -19602,13 +19604,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از تهیه، سوسپانسیون را در یخچال نگهداری و از یخ‌زدگی محافظت کنید. باقی‌مانده را پس از ۷ روز دور بریزید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۰۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۲۵ میلی‌گرم (mg) + ۳۱٫۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "آموکسی‌سیلین + کلاوولانات",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "manufacturer_storage_and_in_use_verified"
     },
     {
       "key": "family:faramox-bd-200",
@@ -51070,8 +51072,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "در کودکان زیر ۴ تا ۶ سال، داروهای ترکیبی سرفه/سرماخوردگی بدون تجویز پزشک توصیه نمی‌شوند.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "شربت پلاروکا کیدز فاران شیمی ۱۲۰ میلی‌لیتری را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور، رطوبت و دسترس کودکان نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -51079,14 +51081,16 @@
         "active",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 85,
       "completenessTier": "high",
       "sources": [
         "https://asamdaroo.com/product/pharan-shimi-pelaroka-kids-syrup-120-ml/",
-        "https://www.darukade.com"
+        "https://www.darukade.com",
+        "https://statics.darukade.com/Images/Products/14525128737202421031.jpg",
+        "https://faranshimi.com/en/wp-content/uploads/2024/04/Farn-Shimi-Pelaroka-Kids-Site-LBL.pdf",
+        "https://statics.darukade.com/Images/Products/14524328737202421011.jpg"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -51100,12 +51104,12 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "عصاره ریشه پلارگونیوم سیدوایدس (و زینک/ویتامین C در تیپ‌های مرتبط؛ روی برچسب تطبیق دهید)",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_general_storage_verified_in_use_pending"
     },
     {
       "key": "pack:eurhovital-kids-fizz-cola-20",
