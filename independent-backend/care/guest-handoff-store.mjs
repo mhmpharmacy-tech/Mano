@@ -2,9 +2,11 @@
 // issue/revoke use an existing transaction client with server-set pharmacist session.
 // begin/redeem/read are internal only; HTTP layer must use generic errors/rate limits,
 // secure cookies and no-store response, never return recipient or ciphertext.
-import {newGuestLocator,guestDigest,sealGuestHandoff,openGuestCard,openGuestPhone} from './guest-card-envelope.mjs';
+import {newGuestLocator,guestDigest,sealGuestHandoff,openGuestCard,openGuestPhone,prepareGuestCard} from './guest-card-envelope.mjs';
 import {smsRecipientDigest,normalizeIranMobile,deriveSmsVerification} from './family-sms-protocol.mjs';
 import {createDurableFamilySmsStore} from './family-sms-store.mjs';
+import {createHmac} from 'node:crypto';
+const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 const ok=({rows})=>rows[0]?.ok===true;
 const fail=()=>new Error('CARE_GUEST_UNAVAILABLE');
 export function createGuestHandoffStore(pool,smsKey,guestKey){
@@ -20,13 +22,15 @@ export function createGuestHandoffStore(pool,smsKey,guestKey){
   return {digest,phone};
  };
  return {
-  async issue(client,{phone,card,consent}){
+  async issue(client,{phone,card,consent,requestId}){
    const {rows}=await client.query("SELECT id,label,role,pharmacy_id FROM mano_care.actor() WHERE role='pharmacist'");
    const staff=rows[0];if(!staff||staff.role!=='pharmacist'||!staff.pharmacy_id)throw fail();
-   const locator=newGuestLocator(),digest=guestDigest(locator);
+   if(typeof requestId!=='string'||!uuid.test(requestId))throw fail();
+   const locator=createHmac('sha256',guestKey).update(JSON.stringify(['guest-invite-v1',staff.id,staff.pharmacy_id,requestId])).digest('base64url'),digest=guestDigest(locator);
+   const fingerprint=createHmac('sha256',guestKey).update(JSON.stringify(['guest-issue-v1',staff.id,staff.pharmacy_id,staff.label,normalizeIranMobile(phone),prepareGuestCard(card),consent])).digest('hex');
    const sealed=sealGuestHandoff({phone,card,consent,role:staff.role,key:guestKey,issuerLabel:staff.label,context:{locatorDigest:digest,issuerId:staff.id,pharmacyId:staff.pharmacy_id}});
-   const created=ok(await client.query('SELECT mano_care.create_guest_handoff($1,$2,$3,$4,$5) AS ok',
-    [digest,smsRecipientDigest(phone,smsKey),sealed.phoneCipher,sealed.cardCipher,consent]));
+   const created=ok(await client.query('SELECT mano_care.issue_guest_handoff_retry($1,$2,$3,$4,$5,$6) AS ok',
+    [digest,smsRecipientDigest(phone,smsKey),sealed.phoneCipher,sealed.cardCipher,consent,fingerprint]));
    if(!created)throw fail();
    // Only the trusted SMS orchestrator uses the recipient. No live URL yet.
    return {locator,recipient:normalizeIranMobile(phone)};

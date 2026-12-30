@@ -136,7 +136,7 @@ function Field({ name, max, placeholder, initialValue }: { name: keyof typeof la
   </label>;
 }
 
-function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLFormElement> }) {
+function CareIssueForm({ onSubmit, guestMode=false }: { onSubmit: React.FormEventHandler<HTMLFormElement>; guestMode?:boolean }) {
   const [mode, setMode] = useState('');
   const [preview, setPreview] = useState<string | null>(null);
   const [syringeRevision,setSyringeRevision]=useState(0);
@@ -157,7 +157,7 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
       <p className="text-xs leading-6">۱. تطبیق فرآورده و غلظت · ۲. ثبت دستور و پیگیری · ۳. بازبینی و صدور. نام و غلظت را می‌توانید از مرجع تصویری به فرم منتقل کنید.</p>
       <p className="text-xs leading-6">سن و وزن فعلی کودک و خود بسته دارو را در داروخانه بررسی کنید.</p>
     </div>
-    <CareCardPhotoSelect />
+    {guestMode?<div className="space-y-2"><label className="block text-sm">شماره همراه تأییدشده خانواده<input name="guestPhone" type="tel" dir="ltr" autoComplete="off" required maxLength={16} className={inputStyle}/></label><label className="flex min-h-11 items-start gap-2 text-sm"><input required name="guestConsent" type="checkbox"/> خانواده با ارسال لینک و کد به همین شماره موافقت کرده است.</label><p className="text-xs">سن، وزن و تاریخ اندازه‌گیری در بخش بازبینی الزامی است. فقط داده آزمایشی تا تأیید نهایی سرویس.</p></div>:<CareCardPhotoSelect />}
     <div className="grid min-w-0 gap-3 sm:grid-cols-2"><Field name="medicine" max={120} /><Field name="strength" max={100} /></div>
     <label className="block text-sm">
       {mode === 'liquid' ? 'زمان‌بندی، روش مصرف و هشدارها (بدون تکرار مقدار هر نوبت)' : 'دستور مصرف'}
@@ -165,8 +165,7 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
     </label>
     <CareInstructionFields />
     <Field name="followUp" max={120} />
-    <CareReminderFields />
-    <FollowupScheduleFields />
+    {!guestMode&&<><CareReminderFields /><FollowupScheduleFields /></>}
     <PrivateCardReview syringeRevision={syringeRevision} />
     <section className="space-y-1 rounded-xl border p-3" aria-label="پیش‌نمایش دستور خانواده و برچسب">
       <h5 className="font-bold">پیش‌نمایش دستور خانواده و برچسب</h5>
@@ -174,7 +173,7 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
       <p className="text-xs">نمایش پیش‌نویس به معنی تأیید بالینی نیست. متن و قدرت دارو را پیش از صدور تطبیق دهید.</p>
     </section>
     <label className="flex min-h-[48px] items-start gap-3 rounded-xl border border-[var(--mano-plum-border)] p-3 text-sm leading-6"><input required type="checkbox" name="attested" className="mt-1 h-5 w-5 shrink-0 accent-[var(--mano-primary)]" /> <span>پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</span></label>
-    <button type="submit" className={button + " w-full min-h-[48px] sm:w-auto"}>صدور کارت مراقبت</button>
+    <button type="submit" className={button + " w-full min-h-[48px] sm:w-auto"} >{guestMode?'صدور کارت مهمان و آماده‌سازی پیامک':'صدور کارت مراقبت'}</button>
   </form>;
 }
 
@@ -363,6 +362,11 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const [data, setData] = useState<Workspace | null>(null);
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+  const [guestIssueAvailability,setGuestIssueAvailability]=useState<{context:string;enabled:boolean}|null>(null);
+  const [guestInvitation,setGuestInvitation]=useState<{context:string;text:string}|null>(null);
+  const guestIssueEnabled=user?.role==='pharmacist'&&surface==='desk'&&guestIssueAvailability?.context===user.context&&guestIssueAvailability?.enabled===true;
+  const guestInviteText=guestInvitation&&guestInvitation.context===user?.context?guestInvitation.text:'';
+  const guestIssueAttempt=useRef<{signature:string;id:string}|null>(null);
   const [sessionCheck, setSessionCheck] = useState<'checking' | 'signed-out' | 'unavailable' | 'confirmed'>('checking');
   const [showLabForm, setShowLabForm] = useState(false);
   const [showFollowupForm, setShowFollowupForm] = useState(false);
@@ -381,6 +385,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     consentAttempts.current.clear();
     setUser(null);
     setData(null);
+    setGuestIssueAvailability(null);setGuestInvitation(null);guestIssueAttempt.current=null;
     setSessionCheck('signed-out');
     setShowLabForm(false);
     setShowFollowupForm(false);setFollowupTarget(undefined);
@@ -655,6 +660,42 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     });
   }
 
+  useEffect(()=>{
+    let valid=true;guestIssueAttempt.current=null;
+    if(user?.role==='pharmacist'&&surface==='desk'){
+      void api<{enabled:boolean;issueEnabled?:boolean}>('auth/guest/options',undefined,user.context).then(result=>{
+        if(valid&&current.current===user.context)setGuestIssueAvailability({context:user.context,enabled:result.enabled===true&&result.issueEnabled===true});
+      }).catch(()=>{});
+    }
+    return ()=>{valid=false;};
+  },[user?.context,user?.role,surface]);
+  function issueGuest(event:React.FormEvent<HTMLFormElement>){
+    event.preventDefault();
+    if(!guestIssueEnabled||user?.role!=='pharmacist')return;
+    const context=user.context,form=event.currentTarget,raw=Object.fromEntries(new FormData(form));
+    try{
+      const phone=String(raw.guestPhone??'').trim();
+      const consent=raw.guestConsent==='on'?'guest-sms-v1':'';
+      const keys=['patientReviewed','productReviewed','regimenReviewed','riskReviewed'];
+      const numbers=['weightKg','labelMg','labelMl','enteredMg','enteredMl'],mode=raw.reviewMode;
+      const snapshot=selectedPatientSnapshot(raw),syringe=selectedOralSyringe(raw);
+      const instructions=composeCareInstructions(mode,structuredCareDirections(raw),raw.review_enteredMg,raw.review_enteredMl);
+      if(!phone||!consent||!instructions||!snapshot||raw.attested!=='on'||keys.some(k=>raw[k]!=='on'))throw Error('شماره، رضایت، سن و وزن، دستور و بازبینی داروساز را تکمیل کنید.');
+      const card={medicine:String(raw.medicine??''),strength:String(raw.strength??''),instructions,followUp:String(raw.followUp??''),attested:true,
+        review:{mode,source:raw.reviewSource,...Object.fromEntries(keys.map(k=>[k,true])),liquid:mode==='liquid'?Object.fromEntries(numbers.map(k=>[k,raw['review_'+k]])):null,patientSnapshot:snapshot,...(syringe?{oralSyringe:syringe}:{})}};
+      const signature=JSON.stringify([context,phone,card,consent]);
+      if(guestIssueAttempt.current?.signature!==signature)guestIssueAttempt.current={signature,id:crypto.randomUUID()};
+      const requestId=guestIssueAttempt.current.id;
+      void run(async()=>{
+        const result=await api<{message:string}>('guest-issue',{phone,card,consent,requestId},context);
+        if(!active.current||current.current!==context)return;
+        if(!/https:\/\/manokid\.com\/#\/guest-care\?invite=[A-Za-z0-9_-]{43}$/.test(result.message))throw Error('پیوند معتبر آماده نشد؛ وضعیت را بررسی کنید.');
+        setGuestInvitation({context,text:result.message});guestIssueAttempt.current=null;form.reset();
+        setNotice('کارت مهمان ثبت شد؛ پیامک هنوز ارسال نشده است.');
+      });
+    }catch(error){setNotice(error instanceof Error?error.message:'دستور مهمان معتبر نیست.');}
+  }
+
   const family = user?.role === 'family';
   const linkedCardWrongRole = route.name==='care-cards' && Boolean(route.linkedCaseId) && user?.role==='pharmacist';
   if(user && requestedRole && user.role!==requestedRole){
@@ -847,6 +888,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           if (surface !== 'desk') navigate({ name: 'ask-pharmacist', loginEntry: 'professional' });
           else document.getElementById('consultation-' + caseId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }} />}
+        {surface === 'desk' && !family && data && guestIssueEnabled && <details className={section} data-testid="guest-issue-panel"><summary className="min-h-11 cursor-pointer font-extrabold">صدور دستور برای خانواده بدون حساب</summary><CareIssueForm guestMode onSubmit={issueGuest}/>{guestInviteText&&<div className="space-y-2"><label className="block text-sm">پیامک آماده ارسال<textarea readOnly value={guestInviteText} dir="auto" rows={3} className={inputStyle}/></label><button type="button" className={button} onClick={async()=>{try{await navigator.clipboard.writeText(guestInviteText);setNotice('پیامک کپی شد؛ از پنل پیامک ارسال دستی کنید.');}catch{setNotice('متن را دستی کپی کنید.');}}}>کپی پیامک نخست</button><button type="button" className={button} onClick={()=>setGuestInvitation(null)}>بستن متن پیامک</button><p className="text-xs">اطلاعات دارویی در پیامک نیست؛ مشاهده از طریق کد تأیید شماره است.</p></div>}</details>}
         {surface === 'desk' && !family && data && <div className={section}><UnifiedProductReviewDesk /></div>}
         {surface === 'desk' && !family && data && <div className={section}><PrivateLiquidConsistency key={'liquid-check:'+user.context}
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/></div>}
