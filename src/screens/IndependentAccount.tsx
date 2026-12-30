@@ -681,6 +681,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     { key: 'history', title: 'سوابق', note: 'ابطال تأییدشده یا لغو دسترسی', rows: queueGroups.history },
   ];
   const linkedCaseId=familyCards && route.name==='care-cards' ? route.linkedCaseId : undefined;
+  const linkedCardWrongRole = route.name==='care-cards' && Boolean(route.linkedCaseId) && user?.role==='pharmacist';
   const visibleCases = linkedCaseId ? allCases.filter(c=>c.id===linkedCaseId && (c.card || c.recall || c.withdrawn)) : familyCards ? [...safetyCards, ...availableCards, ...allCases.filter(c => !c.card && !c.recall && !c.withdrawn)] : pharmacistDesk ? queueSections.flatMap(g => g.rows) : allCases;
   function jumpToCareRecord(id: string) {
     const target = document.getElementById(id);
@@ -923,7 +924,11 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <button className={button}>ارسال درخواست مراقبت</button>
           </form>
         )}
-        {surface !== 'profile' && data && <>
+        {linkedCardWrongRole && <div className={section} role="status" data-testid="family-card-role-mismatch">
+          این پیوند مخصوص حساب خانواده است. برای مشاهده کارت با حساب خانواده وارد شوید.
+          <button type="button" className={button} onClick={()=>navigate({name:'ask-pharmacist',loginEntry:'professional'})}>بازگشت به میز داروساز</button>
+        </div>}
+        {surface !== 'profile' && data && !linkedCardWrongRole && <>
           <div id="care-cases-list" className="mano-sheet-section space-y-2">
             {familyCards ? <div className="space-y-3 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-4" data-testid="family-care-workspace-summary">
               <p className="text-xs font-bold text-[var(--mano-primary)]">MANO CARE • ادامه مراقبت در منزل</p>
