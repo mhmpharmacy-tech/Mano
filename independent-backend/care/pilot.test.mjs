@@ -582,10 +582,23 @@ try{
   } finally {await guestCardContext.close();}
   const pharmacistCardTab=await s.context().newPage();
   try {
+    // Chromium may leave the prior context's page visible. The account loader
+    // deliberately refuses to publish a workspace into a hidden document.
+    await pharmacistCardTab.bringToFront();
     await pharmacistCardTab.goto(site.origin+'/?autostart=1'+cardFragment);
-    await pharmacistCardTab.getByTestId('family-card-role-mismatch').waitFor();
+    await pharmacistCardTab.bringToFront();
+    const staffLinkState=await pharmacistCardTab.evaluate(async()=>{
+      const response=await fetch('/api/care/session',{headers:{'x-mano-care':'1'},cache:'no-store'});
+      const account=response.ok?await response.json():null;
+      return {status:response.status,role:account?.role??null,route:location.hash.split('?')[0],visibility:document.visibilityState};
+    });
+    console.log('Staff family-link preflight (no IDs or tokens):',JSON.stringify(staffLinkState));
+    assert.deepEqual(staffLinkState,{status:200,role:'pharmacist',route:'#/care-cards',visibility:'visible'});
+    await pharmacistCardTab.getByRole('button',{name:'خروج از حساب مستقل',exact:true}).waitFor();
     assert.equal(await pharmacistCardTab.locator('article[id^="consultation-"]').count(),0);
     assert.equal(await pharmacistCardTab.getByTestId('family-care-directions').count(),0);
+    console.log('PASS: confirmed pharmacist session renders no family card or pharmacy case entries through a family link.');
+    await pharmacistCardTab.getByTestId('family-card-role-mismatch').waitFor();
     await pharmacistCardTab.getByRole('button',{name:'بازگشت به میز داروساز',exact:true}).waitFor();
   } finally {await pharmacistCardTab.close();}
   console.log('PASS: signed-out and pharmacist sessions cannot render a family email card.');
