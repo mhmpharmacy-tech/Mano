@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "date": "2026-12-26",
-  "basisCommit": "46a59a95eba7d16e98bc15a73b17b00d0f1d177a",
+  "basisCommit": "cff972241d39c28ffa8a5e202283d359443202f6",
   "policyFa": "تمام متن‌های پیشین برای ردیابی حفظ شده‌اند؛ شواهد ثانویه و نسخه بازار خارجی فقط نامزد بررسی‌اند. هیچ داده بالینی یا دستور مصرف تأیید نشده است. محدوده این پرونده صرفاً ۷۵ تناقض شناخته‌شده است.",
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 18,
+    "withCandidateEvidence": 19,
     "exactPackageVerified": 0,
     "pendingExactPackage": 75,
     "currentExactStorage": 69,
@@ -1269,8 +1269,11 @@
         ]
       },
       "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "candidateEvidenceFa": "دارونت برای شربت ستیریزین عبیدی ۶۰ میلی‌لیتر دمای کمتر از ۳۰ درجه و حفاظت از نور را گزارش می‌کند. پیلیکس قدرت ۱ mg/mL را برای همین نام و حجم ثبت کرده است. منبع دارونت ثانویه است و بروشور رسمی یا برچسب بسته بررسی نشده؛ مهلت پس از بازکردن احراز نشده و تأیید انتشار همچنان بسته است.",
+      "candidateSources": [
+        "https://darunet.com/drugs/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%AA%DB%8C%D8%B1%DB%8C%D8%B2%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C/",
+        "https://pillix.ir/medicine/med-hy50"
+      ],
       "releaseApproved": false
     },
     {
@@ -2331,5 +2334,13 @@
     "sourceBasisCommit": "12e8d45fb5c29e78b5b47a7cfb696bb06310ee39",
     "scope": "review_only",
     "noteFa": "انتقال شواهد بررسی شاخه ۱۱۴۸ به مبنای فعلی؛ منابع پیشنهادی نیازمند تطبیق بروشور بسته ایران هستند. هیچ تأیید بالینی یا انتشار اعطا نشده است."
+  },
+  "storageFollowup20261230": {
+    "scope": "secondary_candidate_only",
+    "key": "family:cetirizine-abidi-60",
+    "checkedDate": "2026-12-30",
+    "officialLeafletVerified": false,
+    "releaseApproved": false,
+    "nextEvidenceFa": "بروشور یا تصویر خوانای برچسب ستیریزین عبیدی ۱ mg/mL، بطری ۶۰ میلی‌لیتر، با شرایط نگهداری و مهلت پس از بازکردن از سازنده دریافت شود."
   }
 }
