@@ -6,14 +6,14 @@
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 57,
-    "exactPackageVerified": 13,
-    "pendingExactPackage": 62,
-    "currentExactStorage": 101,
-    "currentActiveMissingExactStorageNonConflict": 602,
-    "exactGeneralStorageVerified": 32,
-    "pendingGeneralStorageVerification": 43,
-    "releaseApprovedExactPackage": 13
+    "withCandidateEvidence": 58,
+    "exactPackageVerified": 14,
+    "pendingExactPackage": 61,
+    "currentExactStorage": 103,
+    "currentActiveMissingExactStorageNonConflict": 600,
+    "exactGeneralStorageVerified": 34,
+    "pendingGeneralStorageVerification": 41,
+    "releaseApprovedExactPackage": 14
   },
   "records": [
     {
@@ -492,23 +492,44 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": "صفحه رسمی سازنده محصول را Advikid/ادوی‌کید و سوسپانسیون معرفی می‌کند، اما قدرت را ۱۰۰ mg/mL نوشته؛ این با رکورد مانو ۱۰۰ mg/5 mL تعارض دارد. تا رفع تعارض قدرت، منبع نگهداری به این رکورد نسبت داده نشد.",
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق جعبه ادوی‌کید الحاوی ۱۲۰ میلی‌لیتری، در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید. پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است. برچسب و فهرست ثبتی ۱۰۰ میلی‌گرم در ۵ میلی‌لیتر را تأیید می‌کنند. متن سایت الحاوی ۱۰۰ میلی‌گرم در یک میلی‌لیتر نوشته است. از متن سایت برای محاسبه دوز استفاده نشود.",
       "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/a6e44def-a380-4ef5-8fa8-39556d52a05e.jpg",
+        "https://zibalife.ir/drug-search/app/img/34b487a3-93cd-47cc-9192-ac23e442e7ae.jpg",
+        "https://zibalife.ir/drug-search/app/img/854f7f3d-2d07-4329-813d-c80643cd0349.jpg",
+        "https://pillix.ir/medicine/med-94u6",
         "https://www.alhavipharma.com/advikid/",
         "https://www.alhavipharma.com/wp-content/uploads/2025/06/Advikid-final-1.png"
       ],
       "releaseApproved": false,
-      "storageGapFa": "صفحه رسمی سازنده محصول را Advikid/ادوی‌کید و سوسپانسیون معرفی می‌کند، اما قدرت را ۱۰۰ mg/mL نوشته؛ این با رکورد مانو ۱۰۰ mg/5 mL تعارض دارد. تا رفع تعارض قدرت، منبع نگهداری به این رکورد نسبت داده نشد.",
+      "storageGapFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-94u6",
         "manufacturer": "الحاوی",
         "holder": "الحاوی",
-        "unreadPackageImages": [
+        "unreadPackageImages": [],
+        "recoveredImageMirrors": [
+          "https://zibalife.ir/drug-search/app/img/a6e44def-a380-4ef5-8fa8-39556d52a05e.jpg",
+          "https://zibalife.ir/drug-search/app/img/34b487a3-93cd-47cc-9192-ac23e442e7ae.jpg"
+        ],
+        "originalAttachmentUrls": [
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a6e44def-a380-4ef5-8fa8-39556d52a05e",
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=34b487a3-93cd-47cc-9192-ac23e442e7ae"
-        ]
+        ],
+        "recoveredDate": "2026-12-30"
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق جعبه ادوی‌کید الحاوی ۱۲۰ میلی‌لیتری، در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/34b487a3-93cd-47cc-9192-ac23e442e7ae.jpg",
+        "scope": "ifda_artwork_matched_by_attachment_id",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/34b487a3-93cd-47cc-9192-ac23e442e7ae.jpg"
       }
     },
     {
@@ -1601,21 +1622,44 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
-      "releaseApproved": false,
-      "storageGapFa": "برای آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از تهیه یافت نشد.",
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "طبق برچسب آموراکس بدون شکر دانا ۱۲۵ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۰۰ میلی‌لیتری، پودر خشک را زیر ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید. پس از تهیه، سوسپانسیون حداکثر ۷ روز در دمای اتاق یا ۱۴ روز در یخچال قابل نگهداری است. از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید. این دستور فقط برای همین غلظت و حجم است.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/6e8b635a-f26e-4024-bd2c-9aac669a0214.jpg",
+        "https://zibalife.ir/drug-search/app/img/dc380988-073f-425e-8694-a8b29ec11c66.jpg",
+        "https://zibalife.ir/drug-search/app/img/3e4e3420-34b4-4062-ac04-d750379f4a78.jpg",
+        "https://zibalife.ir/drug-search/app/img/077cf908-47a4-4da1-9cdb-648fc65c3c22.jpg",
+        "https://pillix.ir/medicine/med-wk0f"
+      ],
+      "releaseApproved": true,
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-wk0f",
         "manufacturer": "داروسازی دانا",
         "holder": "داروسازی دانا",
-        "unreadPackageImages": [
+        "unreadPackageImages": [],
+        "recoveredImageMirrors": [
+          "https://zibalife.ir/drug-search/app/img/6e8b635a-f26e-4024-bd2c-9aac669a0214.jpg",
+          "https://zibalife.ir/drug-search/app/img/dc380988-073f-425e-8694-a8b29ec11c66.jpg",
+          "https://zibalife.ir/drug-search/app/img/3e4e3420-34b4-4062-ac04-d750379f4a78.jpg"
+        ],
+        "originalAttachmentUrls": [
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=6e8b635a-f26e-4024-bd2c-9aac669a0214",
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=dc380988-073f-425e-8694-a8b29ec11c66",
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=3e4e3420-34b4-4062-ac04-d750379f4a78"
-        ]
+        ],
+        "recoveredDate": "2026-12-30"
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب آموراکس بدون شکر دانا ۱۲۵ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۰۰ میلی‌لیتری، پودر خشک را زیر ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/dc380988-073f-425e-8694-a8b29ec11c66.jpg",
+        "scope": "ifda_artwork_matched_by_attachment_id",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_pack_label_verified",
+        "textFa": "پس از تهیه، سوسپانسیون حداکثر ۷ روز در دمای اتاق یا ۱۴ روز در یخچال قابل نگهداری است. از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/dc380988-073f-425e-8694-a8b29ec11c66.jpg"
       }
     },
     {

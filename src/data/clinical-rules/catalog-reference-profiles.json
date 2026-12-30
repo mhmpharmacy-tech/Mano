@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 101,
+    "withExactStorage": 103,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -11469,15 +11469,14 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "NSAID دیگر، ضدانعقاد، کورتیکواستروئید و دیورتیک؛ بررسی خطر و شرایط مصرف لازم است.",
       "warningsFa": "کم‌آبی، استفراغ یا اسهال با از دست رفتن مایعات و بیماری کلیوی نیازمند ارزیابی پیش از مصرف هستند. خطر خونریزی گوارشی؛ مدفوع سیاه یا استفراغ خونی نیازمند ارزیابی فوری است. سابقه حساسیت به NSAID یا واکنش به داروهای تب‌بر بررسی شود. طبق راهنمای AAP، زیر شش ماه بدون تجویز پزشک استفاده نشود؛ در کودک کم‌آب خطر آسیب کلیوی اهمیت ویژه دارد. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "طبق جعبه ادوی‌کید الحاوی ۱۲۰ میلی‌لیتری، در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "manufacturer",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
@@ -11486,7 +11485,10 @@
         "https://pillix.ir/medicine/med-94u6",
         "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2cf2f35b-5d66-e3ff-e063-6294a90a9b45&type=display",
         "https://alhavipharma.com",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://zibalife.ir/drug-search/app/img/a6e44def-a380-4ef5-8fa8-39556d52a05e.jpg",
+        "https://zibalife.ir/drug-search/app/img/34b487a3-93cd-47cc-9192-ac23e442e7ae.jpg",
+        "https://zibalife.ir/drug-search/app/img/854f7f3d-2d07-4329-813d-c80643cd0349.jpg"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -11500,13 +11502,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "ایبوپروفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_general_storage_verified_in_use_pending"
     },
     {
       "key": "family:ibukim-hakim",
@@ -19212,13 +19214,12 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "پروبنسید دفع کلیوی آموکسی‌سیلین را کاهش می‌دهد؛ مصرف همزمان توصیه نمی‌شود. ضدانعقاد خوراکی؛ پایش INR لازم است. آلوپورینول خطر راش را افزایش می‌دهد.",
       "warningsFa": "سابقه حساسیت شدید به پنی‌سیلین یا سایر بتالاکتام‌ها نیازمند بررسی منع مصرف است. آنافیلاکسی، واکنش پوستی شدید و انتروکولیت ناشی از دارو نیازمند ارزیابی فوری‌اند. اسهال شدید یا پایدار می‌تواند نشانه عفونت C. difficile باشد. در مونونوکلئوز خطر راش افزایش می‌یابد. در فارنژیت استرپتوکوکی تأییدشده، CDC رژیم اختصاصی ۱۰ روزه را ذکر می‌کند؛ برای فارنژیت ویروسی آنتی‌بیوتیک استفاده نشود. دوز نوزاد و اختلال کلیوی جداگانه ارزیابی شود. انتروکولیت ناشی از دارو (DIES) ممکن است با استفراغ طولانی ۱ تا ۴ ساعت پس از مصرف، حتی بدون راش یا علائم تنفسی، همراه باشد. رنگ‌پریدگی، بی‌حالی یا افت فشار نیازمند ارزیابی فوری است؛ در شک به DIES دارو قطع و ارزیابی پزشکی انجام شود. یادداشت ثبت‌شده بسته: تصویر معرفی‌شده در صفحه منبع؛ تطبیق بسته و مجوز انتشار در انتظار بررسی تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "طبق برچسب آموراکس بدون شکر دانا ۱۲۵ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۰۰ میلی‌لیتری، پودر خشک را زیر ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 100,
@@ -19227,7 +19228,11 @@
         "https://pillix.ir/medicine/med-wk0f",
         "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
         "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9cad7ff5-5151-47d9-bc66-2ded25deefc2",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://zibalife.ir/drug-search/app/img/6e8b635a-f26e-4024-bd2c-9aac669a0214.jpg",
+        "https://zibalife.ir/drug-search/app/img/dc380988-073f-425e-8694-a8b29ec11c66.jpg",
+        "https://zibalife.ir/drug-search/app/img/3e4e3420-34b4-4062-ac04-d750379f4a78.jpg",
+        "https://zibalife.ir/drug-search/app/img/077cf908-47a4-4da1-9cdb-648fc65c3c22.jpg"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -19241,13 +19246,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از تهیه، سوسپانسیون حداکثر ۷ روز در دمای اتاق یا ۱۴ روز در یخچال قابل نگهداری است. از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۰۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "آموکسی‌سیلین",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "manufacturer_storage_and_in_use_verified"
     },
     {
       "key": "family:amoxicillin-tehranchemie-125",
