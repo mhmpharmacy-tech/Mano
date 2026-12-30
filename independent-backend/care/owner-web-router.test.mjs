@@ -25,6 +25,11 @@ test('real owner dashboard is forwarded only through /admin and a distinct guard
  }
  try{
   assert.equal((await call('/admin')).status,503);
+  for(const path of ['/admin/','/admin?status=1','/ADMIN','/admin/owner/login','/admin/staff/list']){
+   const unavailable=await call(path,path.endsWith('/login')||path.endsWith('/list')?'POST':'GET',{});
+   assert.equal(unavailable.status,503);assert.match(unavailable.body,/OWNER_UNAVAILABLE/);
+   assert.equal(unavailable.headers['Cache-Control'],'no-store');
+  }
   assert.equal((await call('/api/care/ready')).body,'care');
   assert.equal((await call('/')).body,'public');
   router.enableOwner(gateway);
