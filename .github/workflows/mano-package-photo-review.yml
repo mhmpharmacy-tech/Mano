@@ -5,6 +5,7 @@ on:
     branches: [main, fix/release-build-recovery-20261202]
     paths:
       - 'public/pharmacist/**'
+      - 'independent-backend/care/**'
       - 'scripts/photo-review/**'
       - 'docs/review/packshots/**'
       - 'docs/review/**'

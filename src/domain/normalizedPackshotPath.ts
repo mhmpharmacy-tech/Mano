@@ -2,6 +2,14 @@ import registry from '../data/catalog-review/normalized-display-photos.json';
 type Row={sourcePath:string;sourceSha256:string;displayPath:string;displaySha256:string;displayAllowed:boolean;sourceFlags?:string[]};
 const rows=(registry.entries as Row[]).filter(r=>r.displayAllowed&&/^\/assets\/images\/normalized-display\/[a-f0-9]{64}\.webp$/.test(r.displayPath));
 const display=new Map(rows.map(r=>[r.sourcePath,r]));
+const lowResolutionPaths = new Set(rows
+  .filter(row => row.sourceFlags?.includes('inspect_low_resolution'))
+  .flatMap(row => [row.sourcePath, row.displayPath]));
+
+export function isLowResolutionPackshot(path: string): boolean {
+  return lowResolutionPaths.has(path);
+}
+
 /** Presentation only; source URL and all clinical/identity bindings remain untouched. */
 export function normalizedPackshotPath(path:string,sourceSha256?:string):string{
   const r=display.get(path);

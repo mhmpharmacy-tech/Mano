@@ -480,10 +480,13 @@ try{
       now+=30000;
       const mobile=await browser.newPage({viewport:{width:390,height:844}});
       await mobile.goto(origin);
+      assert.equal(await mobile.locator('#owner-profile').count(),0);
       await mobile.getByLabel('رمز مدیر',{exact:true}).fill(password);
       await mobile.getByLabel('کد شش رقمی برنامه احراز هویت',{exact:true}).fill(otp());
       await mobile.getByRole('button',{name:'ورود امن',exact:true}).click();
-      await mobile.getByRole('heading',{name:'مدیریت مانوکید',exact:true}).waitFor();
+      await mobile.getByRole('heading',{name:'پنل ادمین مانوکید',exact:true}).waitFor();
+      await mobile.getByRole('heading',{name:'پروفایل مالک',exact:true}).waitFor();
+      assert.match(await mobile.locator('#owner-profile').innerText(),/تأیید و تعلیق داروساز/);
       await mobile.getByRole('button',{name:'به‌روزرسانی وضعیت',exact:true}).click();
       await mobile.locator('#metrics .metric').first().waitFor();
       // Verify the actual owner browser flow, not just the privileged service functions.

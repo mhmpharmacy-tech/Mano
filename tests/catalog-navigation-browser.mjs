@@ -37,6 +37,8 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
 
     await openRoute('medicines', 'medicines-screen');
     const medicineSearch = page.getByRole('searchbox', { name: 'جست‌وجوی نام دارو' });
+    await page.getByRole('button', {name:'جست‌وجو در فهرست داروها'}).click();
+    assert.ok(await medicineSearch.evaluate(el => document.activeElement === el));
     await medicineSearch.waitFor();
     assert.equal(await medicineSearch.evaluate(input => Boolean(input.compareDocumentPosition(document.querySelector('[data-testid="scoped-photos-open"]')) & Node.DOCUMENT_POSITION_FOLLOWING)), true);
     assert.ok(await page.getByTestId('parent-medication-guard-banner').isVisible());
@@ -127,6 +129,11 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     await thermometer.click();
     assert.equal(await syringe.getAttribute('aria-expanded'), 'false');
     assert.equal(await thermometer.getAttribute('aria-expanded'), 'true');
+    const temperature = page.getByLabel('دمای تمرینی', { exact: true });
+    await temperature.press('End');
+    assert.equal(await page.locator('.practice-tube span').evaluate(el => el.style.transform), 'scaleX(1)');
+    await temperature.press('Home');
+    assert.equal(await page.locator('.practice-tube span').evaluate(el => el.style.transform), 'scaleX(0)');
     await page.getByRole('button', { name: 'مقایسه تجهیزات', exact: true }).click();
     const deviceComparison = page.getByTestId('scientific-product-comparison-section');
     await deviceComparison.getByRole('heading', { name: 'مقایسه علمی ابزارهای مراقبت خانگی' }).waitFor();
@@ -138,6 +145,7 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     assert.equal(await page.getByTestId('devices-academy-open').count(), 0);
 
     await openRoute('product-atlas', 'product-atlas-screen');
+    assert.equal(await page.locator('.mano-reference-atlas-steps button').evaluateAll(nodes => new Set(nodes.map(el => el.offsetTop)).size), 1);
     const atlas = page.getByTestId('published-product-photos');
     await atlas.getByTestId('atlas-choose-category').waitFor();
     assert.equal(await atlas.getByTestId('atlas-public-results').count(), 0, 'Atlas landing must not load a mixed image wall');
@@ -174,6 +182,13 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     assert.equal(await photoGrid.locator('figure[data-photo-category="supplement"]').count(), 0);
     await atlas.getByRole('button', { name: 'پاک‌کردن فیلتر', exact: true }).click();
     assert.equal(await photoGrid.count(), 0);
+    await openRoute('fever-dose', 'fever-dose-screen');
+    const scale = page.getByTestId('empty-oral-syringe');
+    await page.getByRole('button', { name: 'بزرگ‌نمایی درجه‌ها' }).click();
+    assert.ok(await scale.evaluate(el => el.scrollWidth > el.clientWidth));
+    assert.equal(await page.getByTestId('educational-syringe-scale').count(), 0);
+    await page.getByRole('button', { name: 'نمای کامل سرنگ' }).click();
+    assert.ok(await scale.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
     await openRoute('my-child', 'my-child-screen');
     await page.getByTestId('child-overview-edit-btn').click();
     const meds = page.getByTestId('child-current-meds-input');
