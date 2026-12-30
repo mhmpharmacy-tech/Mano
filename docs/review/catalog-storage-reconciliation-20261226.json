@@ -9,10 +9,10 @@
     "withCandidateEvidence": 50,
     "exactPackageVerified": 10,
     "pendingExactPackage": 65,
-    "currentExactStorage": 88,
-    "currentActiveMissingExactStorageNonConflict": 615,
-    "exactGeneralStorageVerified": 19,
-    "pendingGeneralStorageVerification": 56,
+    "currentExactStorage": 89,
+    "currentActiveMissingExactStorageNonConflict": 614,
+    "exactGeneralStorageVerified": 20,
+    "pendingGeneralStorageVerification": 55,
     "releaseApprovedExactPackage": 10
   },
   "records": [
@@ -2175,13 +2175,25 @@
           "https://www.darukade.com"
         ]
       },
-      "status": "exact_package_source_required",
+      "status": "exact_general_storage_verified_in_use_pending",
       "candidateEvidenceFa": "حجم ۱۵۰ میلی‌لیتر با رکورد ۲۰۰ میلی‌لیتری متفاوت است.",
       "candidateSources": [
         "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D9%84%D8%B3%DB%8C%D9%85-%D9%85%D9%86%DB%8C%D8%B2%DB%8C%D9%85-%D8%B1%D9%88%DB%8C-%D8%A2%D9%84%D8%A8%D9%88%D9%86-%D8%A2%D9%84%D8%AA%D9%88%D9%86-150-%D9%85%DB%8C%D9%84/"
       ],
       "releaseApproved": false,
-      "storageGapFa": "حجم ۱۵۰ میلی‌لیتر با رکورد ۲۰۰ میلی‌لیتری متفاوت است."
+      "storageGapFa": "عدد مهلت پس از بازکردن در تصویر پنل چپ خوانایی کافی ندارد. نسخه ۱۵۰ میلی‌لیتری و مهلت یک ماه آرشیو به این بسته تعمیم داده نشد.",
+      "verifiedGeneralStorage": {
+        "textFa": "طبق پنل کناری جعبه آل‌بون آلتون ۲۰۰ میلی‌لیتری، در دمای بالاتر از ۲۵ درجه سانتی‌گراد نگهداری نشود.",
+        "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/359e73485398bce887604db121dcd9ed3d23025d/docs/review/care-packshot-originals/20261221-residual-nine/alltone-allbone-liquid-200.jpg",
+        "scope": "archived_200ml_carton_left_panel",
+        "checkedDate": "2026-12-30",
+        "sha256": "e464d15f4dd849e3da4c33d6bb62cc1173dc709cd0e40a83fa2064ba0ec55851"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از باز کردن، در جای خنک نگهداری شود. مهلت مصرف پس از بازشدن از روی این تصویر تأیید نشده است. زمان درج‌شده روی بسته را بررسی کنید.",
+        "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/359e73485398bce887604db121dcd9ed3d23025d/docs/review/care-packshot-originals/20261221-residual-nine/alltone-allbone-liquid-200.jpg"
+      }
     },
     {
       "key": "pack:simorgh-attentalin-120",
