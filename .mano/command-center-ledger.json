@@ -3228,6 +3228,28 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1171"
       ],
       "note": "All six PR workflows and required jobs passed on 8bb15b5c; actual main verified. #1170 branch refreshed preserving both browser-test suites. Public deployment separate."
+    },
+    {
+      "id": "mano-care-1191-merge-927a2a5",
+      "type": "merge",
+      "observed_main": "927a2a523af46727444e709e8d7f55be4cfec97b",
+      "status": "merged-public-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1191",
+        "https://manokid.com/mano-release.json"
+      ],
+      "note": "Verified public release manifest exact main SHA. Family signup and direct card link remain default-off; no real records are enabled."
+    },
+    {
+      "id": "mano-care-1195-pg18-tests-6bbe83b",
+      "type": "test",
+      "observed_main": "927a2a523af46727444e709e8d7f55be4cfec97b",
+      "status": "synthetic-pass-production-pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/52716714693",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/52716714673"
+      ],
+      "note": "Exact candidate head 6bbe83b7e9fca6d46ce42680019642231448920e: Docker TLS and six PostgreSQL 18 Care migrations, restricted roles, fresh quarantine and web validation passed. Candidate draft remains open. Real accounts and provider-specific durable configuration not verified."
     }
   ]
 }
