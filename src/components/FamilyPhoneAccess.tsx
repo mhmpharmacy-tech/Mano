@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
-type Options={enabled:boolean;recoveryEnabled:boolean};
+type Options={enabled:boolean;recoveryEnabled:boolean;noticePreferenceAvailable?:boolean};
 const button='mano-btn-secondary min-h-11 rounded-xl';
 const input='mt-1 block w-full min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 py-2 text-sm';
 const section='no-print space-y-3 rounded-xl border border-[var(--mano-border)] p-3';
@@ -82,12 +82,34 @@ export function FamilyPhoneBinding({context}:{context:string}){
  }
  return <details className={section} data-testid="family-phone-binding"><summary className="min-h-11 cursor-pointer font-extrabold">شماره موبایل حساب</summary>
  <p className="text-sm">{bound?'شمارهٔ تأییدشده به این حساب متصل است.':'با ثبت داوطلبانه و تأیید شماره، ورود با رمز و کد پیامکی ممکن می‌شود.'}</p>
- <p className="text-xs leading-6">ثبت شماره فقط برای ورود و بازیابی است؛ رضایت دریافت اعلان جداگانه است و ارسال اعلان پیامکی هنوز فعال نیست.</p>
+ <p className="text-xs leading-6">ثبت شماره فقط برای ورود و بازیابی است؛ رضایت دریافت اعلان جداگانه است.</p>
  <form key={String(bound)+String(Boolean(pendingPhone))} onSubmit={submit} className="space-y-2"><fieldset disabled={busy} className="space-y-2">
  {bound?<><label className="block text-sm font-bold">رمز حساب{passwordInput()}</label><label className="flex items-start gap-2 text-sm"><input required type="checkbox" name="confirmed"/>اتصال شماره لغو شود و سایر نشست‌های حساب بسته شوند.</label></>:pendingPhone?<label className="block text-sm font-bold">کد پیامکی{otpInput()}</label>:<>
  <label className="block text-sm font-bold">شماره موبایل شخصی{phoneInput}</label><label className="block text-sm font-bold">رمز حساب{passwordInput()}</label>
  <label className="flex items-start gap-2 text-sm"><input required type="checkbox" name="consent"/>موافقم شماره برای تأیید ورود و بازیابی این حساب ثبت شود.</label></>}
  <button type="submit" className={button}>{bound?'لغو اتصال شماره':pendingPhone?'تأیید شماره':'درخواست کد تأیید'}</button>{pendingPhone&&<button type="button" className={button} onClick={()=>{setPendingPhone('');setStatus('');}}>انصراف</button>}</fieldset></form>
  {status&&<p role="status" className="text-sm">{status}</p>}
+ {bound&&options.noticePreferenceAvailable&&<FamilySmsNoticeConsent context={context}/>}
  </details>;
+}
+
+type SmsPreference={verified:boolean;enabled:boolean;deliveryAvailable:boolean};
+function FamilySmsNoticeConsent({context}:{context:string}){
+ const [pref,setPref]=useState<SmsPreference|null>(null),[busy,setBusy]=useState(false),[status,setStatus]=useState('');
+ const lock=useRef(false),active=useRef(true);
+ useEffect(()=>{active.current=true;request<SmsPreference>('notice-status',{},context).then(r=>{if(active.current)setPref(r);}).catch(()=>{});return()=>{active.current=false;};},[context]);
+ if(!pref)return null;
+ async function change(enabled:boolean){
+  if(lock.current)return;lock.current=true;setBusy(true);setStatus('');
+  try{const r=await request<SmsPreference>('notice-set',{enabled},context);if(active.current){setPref(r);setStatus(r.enabled?'رضایت دریافت اعلان ثبت شد؛ پذیرش یا دریافت پیامک تضمین نیست.':'رضایت دریافت اعلان پیامکی لغو شد.');}}
+  catch{if(active.current)setStatus('درخواست تأیید نشد؛ وضعیت رضایت را دوباره بررسی کنید.');}
+  finally{lock.current=false;if(active.current)setBusy(false);}
+ }
+ return <div className="space-y-2 border-t border-[var(--mano-border)] pt-3" data-testid="family-sms-notice-consent">
+ <h4 className="font-bold">اعلان پیامکی کارت و پاسخ داروساز</h4>
+ <p className="text-sm leading-6">با رضایت شما فقط اعلان عمومی آماده‌شدن کارت یا پاسخ و لینک ورود ارسال می‌شود. نام کودک، دارو، دوز یا متن پاسخ در پیامک نمی‌آید. برای دستور معتبر و هشدارها وارد حساب شوید.</p>
+ <p role="status" className="text-xs">{pref.enabled?'رضایت ثبت شده است.':'رضایت فعال نیست.'} {pref.deliveryAvailable?'سرویس ارسال آماده است؛ تحویل تضمین‌شده نیست.':'سرویس ارسال فعلاً در دسترس نیست.'}</p>
+ <button type="button" className={button} disabled={busy||(!pref.enabled&&(!pref.deliveryAvailable||!pref.verified))} onClick={()=>void change(!pref.enabled)}>{pref.enabled?'لغو رضایت دریافت اعلان':'موافقم؛ فعال‌سازی اعلان پیامکی'}</button>
+ {status&&<p role="status" className="text-sm">{status}</p>}
+ </div>;
 }

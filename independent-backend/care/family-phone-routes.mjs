@@ -8,14 +8,20 @@ const guarded=res=>res.set('Cache-Control','no-store').set('Referrer-Policy','no
 // responses. Binding/revocation require the authenticated current family context.
 // Like family/staff metadata, this Boolean-only GET is covered by the general
 // Care request limiter, not the credential-authentication attempt budget.
-export function registerFamilyPhoneOptions(app,service){
- app.get('/api/care/auth/phone/options',(_req,res)=>guarded(res).json({enabled:Boolean(service),recoveryEnabled:service?.recoveryEnabled===true}));
+export function registerFamilyPhoneOptions(app,service,noticeConsent=null){
+ app.get('/api/care/auth/phone/options',(_req,res)=>guarded(res).json({enabled:Boolean(service),recoveryEnabled:service?.recoveryEnabled===true,...(noticeConsent?{noticePreferenceAvailable:true}:{})}));
 }
-export function registerFamilyPhoneRoutes(app,service,cookie,cookieOptions){
+export function registerFamilyPhoneRoutes(app,service,cookie,cookieOptions,noticeConsent=null){
  app.post('/api/care/auth/phone/:step',async(req,res)=>{
   guarded(res);
   if(!service)throw unavailable();
   const step=req.params.step,session=cookie(req,'__Host-mano-care'),context=req.headers['x-mano-context'];
+  if(step==='notice-status'||step==='notice-set'){
+   if(!noticeConsent)throw unavailable();
+   const setting=step==='notice-set';
+   if(!exactBodyFields(req.body,setting?['enabled']:[])||(setting&&typeof req.body.enabled!=='boolean'))throw new CareError(400,'INVALID_INPUT');
+   return res.json(setting?await noticeConsent.set(session,context,req.body.enabled):await noticeConsent.status(session,context));
+  }
   if(step==='binding'){
    if(!exactBodyFields(req.body,[]))throw new CareError(400,'INVALID_INPUT');
    return res.json(await service.status(session,context));

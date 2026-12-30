@@ -12,6 +12,8 @@ import { prepareFamilyAuth } from './family-auth.mjs';
 import { prepareStaffAuth } from './staff-auth.mjs';
 import { prepareGuestRuntime } from './guest-runtime.mjs';
 import { prepareFamilyPhone } from './family-phone.mjs';
+import { prepareSmsNoticeWorker } from './sms-notice-worker.mjs';
+import {prepareSmsNoticeConsent,createSmsNoticeConsent} from './sms-notice-consent.mjs';
 
 function peerAddress(value){
   const address=String(value??'').trim();
@@ -61,7 +63,12 @@ async function reviewOptions(pool,status,env,options){
     if(guest)configured={...configured,guestPreview:guest};
   }catch{console.error('Optional Care guest preview unavailable');}
   const familyPhone=await prepareFamilyPhone(pool,status,env);
-  return familyPhone?{...configured,familyPhone}:configured;
+  if(!familyPhone)return configured;
+  configured={...configured,familyPhone};
+  const consent=await prepareSmsNoticeConsent(pool,false);
+  if(!consent)return configured;
+  const worker=await prepareSmsNoticeWorker(env);
+  return {...configured,smsNoticeConsent:worker?createSmsNoticeConsent(pool,true):consent,smsNoticeWorker:worker};
 }
 async function pruneReview(pool,options){
   await pool.query('SELECT mano_care.prune_expired()');
@@ -74,17 +81,19 @@ export async function prepareLiaraReview(env=process.env){
   const {site,peers}=readLiaraReviewConfig(env);
   const dist=resolveReviewBuild();
   const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE,false,env);
+  let options;
   try {
     const status=await verifyDatabase(pool);
     const familyAuth=await prepareFamilyAuth(pool,env);
     const staffAuth=await prepareStaffAuth(pool,env);
     const notifications=await prepareConsultationNotifications(pool,env);
-    const options=await reviewOptions(pool,status,env,careRuntimeOptions(env));
+    options=await reviewOptions(pool,status,env,careRuntimeOptions(env));
     const handler=createLiaraReviewHandler(pool,site,dist,peers,familyAuth,staffAuth,notifications,options);
     const timer=setInterval(()=>pruneReview(pool,options).catch(()=>console.error('Pruning unavailable')),60000);
     timer.unref();
-    return {handler,databaseTls:status.databaseTls,close:async()=>{clearInterval(timer);notifications?.close();await pool.end();}};
+    return {handler,databaseTls:status.databaseTls,close:async()=>{clearInterval(timer);notifications?.close();await options?.smsNoticeWorker?.close();await pool.end();}};
   } catch(error){
+    await options?.smsNoticeWorker?.close().catch(()=>{});
     await pool.end().catch(()=>{});
     throw error;
   }
@@ -94,13 +103,13 @@ export async function startLiaraReview(env=process.env){
   const {site,peers,port}=readLiaraReviewConfig(env);
   const dist=resolveReviewBuild();
   const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE,false,env);
-  let server,timer,stopping=false;
+  let server,timer,stopping=false,options;
   try {
     const status=await verifyDatabase(pool);
     const familyAuth=await prepareFamilyAuth(pool,env);
     const staffAuth=await prepareStaffAuth(pool,env);
     const notifications=await prepareConsultationNotifications(pool,env);
-    const options=await reviewOptions(pool,status,env,careRuntimeOptions(env));
+    options=await reviewOptions(pool,status,env,careRuntimeOptions(env));
     server=createLiaraReviewServer(pool,site,dist,peers,familyAuth,staffAuth,notifications,options);
     server.listen(port,'0.0.0.0');
     await once(server,'listening');
@@ -108,12 +117,13 @@ export async function startLiaraReview(env=process.env){
     timer=setInterval(()=>pruneReview(pool,options).catch(()=>console.error('Pruning unavailable')),60000);
     const stop=async()=>{
       if(stopping)return;stopping=true;clearInterval(timer);notifications?.close();
-      try {await closeHttpServer(server);await pool.end();}
+      try {await closeHttpServer(server);await options?.smsNoticeWorker?.close();await pool.end();}
       catch {process.exitCode=1;}
     };
     process.once('SIGINT',stop);process.once('SIGTERM',stop);
   } catch(error) {
     clearInterval(timer);
+    await options?.smsNoticeWorker?.close().catch(()=>{});
     if(server?.listening)await closeHttpServer(server);
     await pool.end().catch(()=>{});
     throw error;
