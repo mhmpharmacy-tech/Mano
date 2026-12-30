@@ -1,0 +1,79 @@
+name: Care combined family staff owner install audit (synthetic)
+on:
+  pull_request:
+    paths:
+      - 'independent-backend/care/**'
+      - '.github/workflows/care-combined-role-install.yml'
+permissions:
+  contents: read
+jobs:
+  combined-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact reviewed migrations under separate database owner, no network
+        shell: bash
+        run: |
+          set -euo pipefail
+          db=mano-combined-care-synthetic
+          trap 'docker rm -f "$db" >/dev/null 2>&1 || true' EXIT
+          docker run -d --network none --name "$db" -e POSTGRES_PASSWORD=temporary-ci-database-only -e POSTGRES_DB=mano_care postgres:18-bookworm@sha256:d010eedf02d9fddccef1645e12d6ea4154b2b412606e130bc2149740613fcbc0
+          for i in $(seq 1 60); do
+            if docker exec "$db" pg_isready -h 127.0.0.1 -p 5432 >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          admin() { docker exec -i "$db" psql -X -v ON_ERROR_STOP=1 -At -U postgres -d mano_care "$@"; }
+          admin <<'SQL'
+          CREATE ROLE mano_care_owner NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
+          CREATE ROLE mano_care_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
+          CREATE ROLE mano_care_notice_worker LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
+          ALTER DATABASE mano_care OWNER TO mano_care_owner;
+          REVOKE CONNECT ON DATABASE mano_care FROM PUBLIC;
+          GRANT CONNECT ON DATABASE mano_care TO mano_care_app,mano_care_notice_worker;
+          SQL
+          owner() { docker exec -i -e 'PGOPTIONS=-c role=mano_care_owner' "$db" psql -X -v ON_ERROR_STOP=1 -At -U postgres -d mano_care "$@"; }
+          cd independent-backend/care
+          for f in schema.sql history-records.sql family-password.sql staff-email.sql owner-audit.sql; do
+            echo "Install $f"
+            owner < "$f"
+          done
+          base_audit=$(owner < installation-audit.sql)
+          printf '%s\n' "$base_audit"
+          test "$(printf '%s\n' "$base_audit" | grep -c '|t$')" = 19
+          test "$(printf '%s\n' "$base_audit" | grep -Ec '^[0-9]{2}_')" = 19
+          echo 'PASS: 19 base installation checks for family, staff and owner.'
+          for f in family-self-signup.sql notice-outbox.sql notice-worker.sql notice-card-link.sql; do
+            echo "Install $f"
+            owner < "$f"
+          done
+          owner <<'SQL'
+          DO $combined$
+          BEGIN
+            IF NOT EXISTS (SELECT 1 FROM pg_namespace n JOIN pg_roles r ON r.oid=n.nspowner
+            WHERE n.nspname='mano_care' AND r.rolname='mano_care_owner')
+              OR EXISTS(SELECT 1 FROM mano_care.accounts)
+              OR EXISTS(SELECT 1 FROM pg_roles WHERE rolname IN ('mano_care_owner','mano_care_app') AND rolcanlogin)
+              OR has_table_privilege('mano_care_app','mano_care.owner_audit','SELECT')
+              OR has_table_privilege('mano_care_app','mano_care.accounts','INSERT')
+              OR has_table_privilege('mano_care_notice_worker','mano_care.accounts','SELECT')
+              OR has_table_privilege('mano_care_notice_worker','mano_care.notice_outbox','SELECT')
+              OR has_function_privilege('mano_care_app','mano_care.notice_card_target(uuid)','EXECUTE')
+              OR NOT has_function_privilege('mano_care_notice_worker','mano_care.notice_card_target(uuid)','EXECUTE')
+              OR NOT has_function_privilege('mano_care_notice_worker','mano_care.notice_claim()','EXECUTE')
+              THEN RAISE EXCEPTION 'Combined role or empty-data gate failed';
+            END IF;
+          END $combined$;
+          SQL
+          for gate in restore-quarantine-audit.sql family-restore-quarantine-audit.sql staff-restore-quarantine-audit.sql; do
+            case "$gate" in
+              restore-quarantine-audit.sql) expected=10 ;;
+              family-restore-quarantine-audit.sql) expected=4 ;;
+              staff-restore-quarantine-audit.sql) expected=5 ;;
+            esac
+            result=$(owner < "$gate")
+            printf '%s\n' "$result"
+            test "$(printf '%s\n' "$result" | grep -c '|t$')" = "$expected"
+            test "$(printf '%s\n' "$result" | grep -Ec '^[0-9]{2}_')" = "$expected"
+          done
+          echo 'PASS: complete combined schema, separate owner, restricted worker, empty accounts and 19 quarantine checks; no live roles or real email.'
