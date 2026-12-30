@@ -3250,6 +3250,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/52716714673"
       ],
       "note": "Exact candidate head 6bbe83b7e9fca6d46ce42680019642231448920e: Docker TLS and six PostgreSQL 18 Care migrations, restricted roles, fresh quarantine and web validation passed. Candidate draft remains open. Real accounts and provider-specific durable configuration not verified."
+    },
+    {
+      "id": "mano-care-1195-merge-2661503",
+      "type": "merge",
+      "observed_main": "2661503f95181b5078a15da68f8ed907499b9874",
+      "status": "merged-postmerge-ci-pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1195",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/52721196696",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/52721196690"
+      ],
+      "note": "8/8 premerge workflows and six required contexts succeeded on a61bb7bac2bbbe87d5024ad23260e4da9e7837ff. Synthetic-only Docker candidate and activation gate documentation merged; actual main verified. No production account activation or deployed candidate claimed."
     }
   ]
 }
