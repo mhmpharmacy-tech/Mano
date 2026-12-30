@@ -3292,6 +3292,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1195"
       ],
       "note": "Actual provider backup previously downloaded and synthetic logical dump byte-identical to source. Re-verified exact SHA-256 of that dump, restored it into a fresh isolated socket-only PostgreSQL cluster, checked one expected synthetic receipt and original source intact. Temporary restore cluster cleaned up. This is a real provider synthetic backup drill, not full production recovery or account activation."
+    },
+    {
+      "id": "mano-care-liara-v4-key-disk-runtime-failure-rollback-v5",
+      "type": "blocker",
+      "observed_main": "2661503f95181b5078a15da68f8ed907499b9874",
+      "status": "separate-disk-mount-verified-runtime-failed-rollback-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1195"
+      ],
+      "note": "Separate 1 GB disk reserved within existing 10 GB plan quota; v4 disposable bootstrap package built and both provider mounts were verified, but process repeatedly exited and console was unavailable. No runtime root cause established from visible provider logs. Rolled back to v3 image via v5, verified synthetic receipt still present, SSL on, existing backup intact, accepting connections. Separate disk retained unmounted. No real records, no plan change."
     }
   ]
 }
