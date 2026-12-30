@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 109,
+    "withExactStorage": 110,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -13224,13 +13224,12 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "داروهای طولانی‌کننده QT؛ بررسی خطر آریتمی. وارفارین؛ پایش زمان پروترومبین و INR. نلفیناویر؛ پایش عوارض آزیترومایسین.",
       "warningsFa": "سابقه حساسیت به ماکرولیدها یا اختلال کبدی ناشی از آزیترومایسین منع مصرف است. خطر طولانی شدن QT و آریتمی؛ سابقه آریتمی و اختلال الکترولیت بررسی شود. آسیب کبدی، واکنش حساسیتی شدید و اسهال مرتبط با C. difficile نیازمند ارزیابی هستند. در نوزادان احتمال تنگی هیپرتروفیک پیلور گزارش شده است؛ استفراغ یا بی‌قراری هنگام تغذیه نیازمند ارزیابی پزشکی است. رژیم فارنژیت در راهنمای CDC با برچسب Zithromax متفاوت است؛ این دو رژیم نباید ادغام شوند. مقاومت ماکرولیدی وابسته به منطقه است. برچسب آمریکا برای اوتیت و پنومونی از ۶ ماه و فارنژیت از ۲ سال است. در برچسب آمریکا، تنگی هیپرتروفیک پیلور پس از مواجهه تا ۴۲ روزگی گزارش شده است؛ این محدوده گزارش عارضه است، نه حد مجاز مصرف. آزیترومایسین ممکن است ضعف عضلانی ناشی از میاستنی گراویس را تشدید کند؛ ضعف جدید یا اختلال تنفس نیازمند ارزیابی فوری است. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "طبق برچسب زیمکسیر ۲۰۰ اکسیر (۲۰۰ میلی‌گرم در ۵ میلی‌لیتر، ۳۰ میلی‌لیتر)، پودر خشک را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور و رطوبت نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 100,
@@ -13240,7 +13239,11 @@
         "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
         "https://exir.co.ir/product/zimexir-suspension-100-200/",
         "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/050710s054lbl.pdf",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://zibalife.ir/drug-search/app/img/f01a4db0-947e-4896-a188-e694e19ce9e8.jpg",
+        "https://zibalife.ir/drug-search/app/img/76487ee1-e11a-4496-aeae-51fe39bffa3b.jpg",
+        "https://zibalife.ir/drug-search/app/img/886e15b0-227b-4194-a60f-59a90deaf3be.jpg",
+        "https://zibalife.ir/drug-search/app/drug/3641/%D8%B2%DB%8C%D9%85%DA%A9%D8%B3%DB%8C%D8%B1-%D8%B9%D9%85%D8%B1-%D9%82%D9%81%D8%B3%D9%87-%D8%A7%DB%8C-2%D8%B3%D8%A7%D9%84"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -13254,13 +13257,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از تهیه، سوسپانسیون را در یخچال نگهداری و از یخ‌زدگی محافظت کنید. باقی‌مانده را ۱۰ روز پس از تهیه دور بریزید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۳۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "آزیترومایسین",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "manufacturer_storage_and_in_use_verified"
     },
     {
       "key": "family:azithromycin-toliddaru",

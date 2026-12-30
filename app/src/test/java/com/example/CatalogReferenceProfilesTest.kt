@@ -166,7 +166,7 @@ class CatalogReferenceProfilesTest {
         val archivedExactStorage = rawByKey.filterValues { it.optBoolean("storageExact", false) }.keys
         val storageReconciliation = JSONObject(readText("docs/review/catalog-storage-reconciliation-20261226.json"))
         val reconciliationRows = storageReconciliation.getJSONArray("records")
-        val verifiedInUseKeys = setOf("family:afamox-afachemi", "family:afaxim-afachemi", "family:amorax-dana", "family:amorax-dana-125", "family:amoxicillin-farabi", "family:amoxicillin-kowsar", "family:amoxicillin-loghman", "family:amoxicillin-loghman-125", "family:amoxil-jaber", "family:azithromycin-farabi", "family:clavicillin-kowsar", "family:clavonate-arad", "family:coamoxiclav-jaber", "family:coamoxiclav-tehranchemie-125", "family:zadikid-alhavi", "pack:simorgh-attentalin-120")
+        val verifiedInUseKeys = setOf("family:afamox-afachemi", "family:afaxim-afachemi", "family:amorax-dana", "family:amorax-dana-125", "family:amoxicillin-farabi", "family:amoxicillin-kowsar", "family:amoxicillin-loghman", "family:amoxicillin-loghman-125", "family:amoxil-jaber", "family:azithromycin-farabi", "family:clavicillin-kowsar", "family:clavonate-arad", "family:coamoxiclav-jaber", "family:coamoxiclav-tehranchemie-125", "family:zadikid-alhavi", "family:zimexir-exir", "pack:simorgh-attentalin-120")
         val reviewedKeys = (0 until reconciliationRows.length()).map { index ->
             val row = reconciliationRows.getJSONObject(index)
             val key = row.getString("key")
@@ -177,7 +177,7 @@ class CatalogReferenceProfilesTest {
         val inUsePendingKeys = setOf("family:acetagrophen-drops-100", "family:acetaminophen-hakim", "family:adwikid-alhavi", "family:amiten-amin", "family:cetirizine-daroupakhsh", "family:cetirizine-nixada", "family:dextacold-c-amin-60", "family:fourcold-tidi-120", "family:ibukim-hakim", "family:ibuprofen-pharmachemi-100", "family:ketotifen-abidi", "family:ketotifen-alborz", "family:minophen-minoo", "family:sasfen-pharmachemi", "family:stadin-d-raha-200", "family:stadin-dc-raha-200", "family:stadin-g-raha-200", "family:tidiflu-toliddaru-120", "family:tylofen-exir", "family:volotil-kharazmi", "pack:alltone-allbone-liquid-200", "pack:colda-maris-pro-20", "pack:salmex-sina-mdi-25-200", "pack:vitane-irovit-lipo-forte-30")
         val verifiedGeneralKeys = inUsePendingKeys + verifiedInUseKeys
         assertEquals(counts.getInt("withExactStorage") - reviewedKeys.size + verifiedGeneralKeys.size, archivedExactStorage.size)
-        assertEquals(109, root.getJSONObject("counts").getInt("withExactStorage"))
+        assertEquals(110, root.getJSONObject("counts").getInt("withExactStorage"))
         val contradictoryStorage = rawByKey.filterValues { row ->
             row.optBoolean("storageExact", false) && row.optJSONArray("missingFields")?.let { fields ->
                 (0 until fields.length()).any { fields.optString(it) == "storageExact" }
@@ -197,7 +197,7 @@ class CatalogReferenceProfilesTest {
                 } else {
                     val expectedInUse = when (key) {
                         "pack:simorgh-attentalin-120" -> listOf("۳۰ روز")
-                        "family:clavonate-arad", "family:clavicillin-kowsar" -> listOf("۱۰ روز", "یخچال")
+                        "family:clavonate-arad", "family:clavicillin-kowsar", "family:zimexir-exir" -> listOf("۱۰ روز", "یخچال")
                         "family:amoxicillin-kowsar", "family:coamoxiclav-tehranchemie-125", "family:coamoxiclav-jaber" -> listOf("۷ روز", "یخچال")
                         "family:amoxicillin-loghman", "family:afaxim-afachemi", "family:amoxicillin-loghman-125" -> listOf("۱۴ روز", "یخچال")
                         "family:zadikid-alhavi" -> listOf("ظرف یک ماه")

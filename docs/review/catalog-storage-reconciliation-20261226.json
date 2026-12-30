@@ -7,13 +7,13 @@
     "reviewed": 75,
     "metadataConflictsResolved": 75,
     "withCandidateEvidence": 62,
-    "exactPackageVerified": 16,
-    "pendingExactPackage": 59,
-    "currentExactStorage": 109,
-    "currentActiveMissingExactStorageNonConflict": 594,
-    "exactGeneralStorageVerified": 40,
-    "pendingGeneralStorageVerification": 35,
-    "releaseApprovedExactPackage": 16
+    "exactPackageVerified": 17,
+    "pendingExactPackage": 58,
+    "currentExactStorage": 110,
+    "currentActiveMissingExactStorageNonConflict": 593,
+    "exactGeneralStorageVerified": 41,
+    "pendingGeneralStorageVerification": 34,
+    "releaseApprovedExactPackage": 17
   },
   "records": [
     {
@@ -1507,16 +1507,19 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": "تصاویر پرونده ۳۳۷۷۵ برای زیمکسیر پوشاننده طعم ۲۰۰ میلی‌گرم در ۵ میلی‌لیتر، حجم ۳۰ میلی‌لیتر، زیر ۳۰ درجه و دور از نور و رطوبت برای پودر و نگهداری در یخچال با محافظت از یخ‌زدگی و دورریزی پس از ۱۰ روز برای سوسپانسیون را نشان می‌دهند. شناسه‌های تصویر با پیلیکس 0lic یکسان نیستند. پیش از انتقال، نسخه فرمول و بسته بررسی شود.",
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "طبق برچسب زیمکسیر ۲۰۰ اکسیر (۲۰۰ میلی‌گرم در ۵ میلی‌لیتر، ۳۰ میلی‌لیتر)، پودر خشک را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور و رطوبت نگهداری کنید. پس از تهیه، سوسپانسیون را در یخچال نگهداری و از یخ‌زدگی محافظت کنید. باقی‌مانده را ۱۰ روز پس از تهیه دور بریزید. دستور جعبه ۳۶۴۱ با نسخه پوشاننده طعم ۳۳۷۷۵ همخوان است. تطبیق شناسه تصاویر پیلیکس و بروشور مستقل سازنده انجام نشده است.",
       "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/f01a4db0-947e-4896-a188-e694e19ce9e8.jpg",
+        "https://zibalife.ir/drug-search/app/img/76487ee1-e11a-4496-aeae-51fe39bffa3b.jpg",
+        "https://zibalife.ir/drug-search/app/img/886e15b0-227b-4194-a60f-59a90deaf3be.jpg",
+        "https://zibalife.ir/drug-search/app/drug/3641/%D8%B2%DB%8C%D9%85%DA%A9%D8%B3%DB%8C%D8%B1-%D8%B9%D9%85%D8%B1-%D9%82%D9%81%D8%B3%D9%87-%D8%A7%DB%8C-2%D8%B3%D8%A7%D9%84",
         "https://zibalife.ir/drug-search/app/img/0f98b736-49eb-4be0-be5e-0e3ab31ac366.jpg",
         "https://zibalife.ir/drug-search/app/img/1629d8cb-4bd1-42d6-b985-b7b1ba59ac26.jpg",
         "https://zibalife.ir/drug-search/app/drug/33775/%D8%B2%DB%8C%D9%85%DA%A9%D8%B3%DB%8C%D8%B1-%D9%BE%D9%88%D8%B4%D8%A7%D9%86%D9%86%D8%AF%D9%87-%D8%B7%D8%B9%D9%85",
         "https://exir.co.ir/product/zimexir-suspension-100-200/"
       ],
-      "releaseApproved": false,
-      "storageGapFa": "تصاویر پرونده ۳۳۷۷۵ برای زیمکسیر پوشاننده طعم ۲۰۰ میلی‌گرم در ۵ میلی‌لیتر، حجم ۳۰ میلی‌لیتر، زیر ۳۰ درجه و دور از نور و رطوبت برای پودر و نگهداری در یخچال با محافظت از یخ‌زدگی و دورریزی پس از ۱۰ روز برای سوسپانسیون را نشان می‌دهند. شناسه‌های تصویر با پیلیکس 0lic یکسان نیستند. پیش از انتقال، نسخه فرمول و بسته بررسی شود.",
+      "releaseApproved": true,
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-0lic",
@@ -1527,6 +1530,17 @@
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=2fa06b7e-4535-428a-bfb8-a50eac65d7e8",
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=4140d272-7297-4ebc-8ac8-c315f8b80201"
         ]
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب زیمکسیر ۲۰۰ اکسیر (۲۰۰ میلی‌گرم در ۵ میلی‌لیتر، ۳۰ میلی‌لیتر)، پودر خشک را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور و رطوبت نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/f01a4db0-947e-4896-a188-e694e19ce9e8.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_pack_label_verified",
+        "textFa": "پس از تهیه، سوسپانسیون را در یخچال نگهداری و از یخ‌زدگی محافظت کنید. باقی‌مانده را ۱۰ روز پس از تهیه دور بریزید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/f01a4db0-947e-4896-a188-e694e19ce9e8.jpg"
       }
     },
     {
