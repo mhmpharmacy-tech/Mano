@@ -3518,6 +3518,36 @@
       "observed_main": "d8c23c471391798401d20204fbbfbbb4b649ed8f",
       "status": "verified",
       "note": "Production owner audit schema and both triggers exist; database TLS verified and public runtime has no operator URL. Staff login remains enabled."
+    },
+    {
+      "id": "owner-1213-main-merge",
+      "type": "merge",
+      "observed_main": "e6408a262d529d8429b9fe06b0853411360060fa",
+      "status": "merged",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1213"
+      ],
+      "note": "Nine exact-head workflows pass. Private credential enrollment and personalized owner panel code merged. Main push checks pending; no owner account or route activated."
+    },
+    {
+      "id": "owner-1214-limited-role-test",
+      "type": "test",
+      "observed_main": "e6408a262d529d8429b9fe06b0853411360060fa",
+      "status": "disposable-postgres-pass",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1214"
+      ],
+      "note": "Bounded NOLOGIN owner role, role separation, account creation and revocation tests passed. Superseded by integrated #1215; not applied to production."
+    },
+    {
+      "id": "owner-1215-integrated-targeted-pass",
+      "type": "test",
+      "observed_main": "e6408a262d529d8429b9fe06b0853411360060fa",
+      "status": "8-of-10-ci-passed",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1215"
+      ],
+      "note": "Disposable PostgreSQL, actual owner loopback UI, edge and credential workflow passed. Android/web checks pending. Owner route off by default. No production migration or enable."
     }
   ]
 }
