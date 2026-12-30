@@ -20,6 +20,7 @@ import { prepareFamilyAuth } from './family-auth.mjs';
 import { prepareStaffAuth } from './staff-auth.mjs';
 import { registerGuestPreviewRoutes } from './guest-preview-routes.mjs';
 import { issueConfirmedGuestCard } from './guest-issue-route.mjs';
+import {listStaffGuestCards,revokeStaffGuestCard} from './guest-directory-route.mjs';
 
 export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notifications=null, options={}) {
   const app = express();
@@ -231,6 +232,8 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
       requireValue(req.method==='POST',404,'NOT_FOUND');
       if(req.path==='/logout') {requireValue(exactBodyFields(req.body,[]));await client.query('SELECT mano_care.logout()');return {ok:true};}
       if(req.path==='/guest-issue')return issueConfirmedGuestCard(client,actor,req.body,options.guestPreview);
+      if(req.path==='/guest-directory')return listStaffGuestCards(client,actor,req.body,options.guestPreview);
+      if(req.path==='/guest-revoke')return revokeStaffGuestCard(client,actor,req.body,options.guestPreview);
       if(req.path==='/liquid-consistency') {
         requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
         return checkLiquidConsistency(req.body);
