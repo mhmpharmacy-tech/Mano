@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createFamilyPhone,prepareFamilyPhone} from './family-phone.mjs';
-import {registerFamilyPhoneRoutes} from './family-phone-routes.mjs';
+import {registerFamilyPhoneOptions,registerFamilyPhoneRoutes} from './family-phone-routes.mjs';
 import {encryptEmail,emailLookup} from './family-crypto.mjs';
 const smsKey=Buffer.alloc(32,7),emailKey=Buffer.alloc(32,8);
 const account='00000000-0000-4000-8000-000000000001',context='00000000-0000-4000-8000-000000000002';
@@ -71,11 +71,11 @@ function response(){return {headers:{},cookies:{},jsonValue:null,set(k,v){this.h
 test('default-off route refuses, metadata advertises nothing; only login can create session cookie',async()=>{
  const handlers={};const app={get(path,fn){handlers[path]=fn;},post(path,fn){handlers[path]=fn;}};
  const cookies={secure:true,httpOnly:true,sameSite:'strict',path:'/'};
- registerFamilyPhoneRoutes(app,null,()=>'',cookies);
+ registerFamilyPhoneOptions(app,null);registerFamilyPhoneRoutes(app,null,()=>'',cookies);
  let res=response();await handlers['/api/care/auth/phone/options']({},res);assert.deepEqual(res.jsonValue,{enabled:false,recoveryEnabled:false});assert.equal(res.headers['Cache-Control'],'no-store');
  await assert.rejects(handlers['/api/care/auth/phone/:step']({params:{step:'login-begin'},headers:{}},response()),e=>e.status===404);
  const service={recoveryEnabled:true,start:async()=>({flow:'a'.repeat(43),id:'b'.repeat(43),expiresIn:300}),finish:async kind=>({ok:true,token:kind==='login'?'c'.repeat(43):null})};
- registerFamilyPhoneRoutes(app,service,()=>'',cookies);
+ registerFamilyPhoneOptions(app,service);registerFamilyPhoneRoutes(app,service,()=>'',cookies);
  res=response();await handlers['/api/care/auth/phone/:step']({params:{step:'login-begin'},headers:{},body:{phone,password}},res);assert.deepEqual(res.jsonValue,{expiresIn:300});assert.equal(res.cookies['__Host-mano-phone-flow'].options.httpOnly,true);
  await assert.rejects(handlers['/api/care/auth/phone/:step']({params:{step:'login-begin'},headers:{},body:{phone,password,role:'pharmacist'}},response()),e=>e.status===400);
  for(const kind of ['login','bind','recovery']){

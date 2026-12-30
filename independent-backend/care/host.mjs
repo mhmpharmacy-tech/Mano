@@ -19,7 +19,7 @@ import { checkLiquidConsistency } from './liquid-consistency.mjs';
 import { prepareFamilyAuth } from './family-auth.mjs';
 import { prepareStaffAuth } from './staff-auth.mjs';
 import { registerGuestPreviewRoutes } from './guest-preview-routes.mjs';
-import { registerFamilyPhoneRoutes } from './family-phone-routes.mjs';
+import { registerFamilyPhoneOptions,registerFamilyPhoneRoutes } from './family-phone-routes.mjs';
 import { issueConfirmedGuestCard } from './guest-issue-route.mjs';
 import {listStaffGuestCards,revokeStaffGuestCard} from './guest-directory-route.mjs';
 
@@ -54,6 +54,7 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
   // Availability is public metadata and covered by the general request limit.
   app.get('/api/care/auth/family/options',(_req,res)=>res.json({enabled:Boolean(familyAuth),...(familyAuth?.emailOnly?{emailOnly:true}:{}),...(familyAuth?.signup?{selfSignup:true}:{})}));
   app.get('/api/care/auth/staff/options',(_req,res)=>res.json({enabled:Boolean(staffAuth)}));
+  registerFamilyPhoneOptions(app,options.familyPhone);
   // Count authentication requests before parsing their bodies; never trust forwarded IP headers.
   app.use('/api/care/auth', (req,res,next) => {
     if (!allowAuth(req.socket.remoteAddress || 'unknown')) {

@@ -6,8 +6,12 @@ const guarded=res=>res.set('Cache-Control','no-store').set('Referrer-Policy','no
 // Registered before generic passkey matching and behind the common same-origin,
 // JSON, request-limit and secure edge gates. No role, account id or raw OTP in
 // responses. Binding/revocation require the authenticated current family context.
-export function registerFamilyPhoneRoutes(app,service,cookie,cookieOptions){
+// Like family/staff metadata, this Boolean-only GET is covered by the general
+// Care request limiter, not the credential-authentication attempt budget.
+export function registerFamilyPhoneOptions(app,service){
  app.get('/api/care/auth/phone/options',(_req,res)=>guarded(res).json({enabled:Boolean(service),recoveryEnabled:service?.recoveryEnabled===true}));
+}
+export function registerFamilyPhoneRoutes(app,service,cookie,cookieOptions){
  app.post('/api/care/auth/phone/:step',async(req,res)=>{
   guarded(res);
   if(!service)throw unavailable();
