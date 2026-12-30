@@ -9,13 +9,15 @@ import {ownerCredentialsFromEnvironment,ownerIdentity,ownerTotp} from './owner-c
 const digest=value=>createHash('sha256').update(value).digest('hex');
 const cookieName='__Host-mano-owner';
 const routes=new Set(['/family','/accounts','/disable','/staff/list','/staff/pharmacies','/staff/create','/staff/access','/staff/setup','/overview','/audit','/pharmacy/create','/pharmacy/access']);
-const loginPage=(nonce,usernameRequired)=>`<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ورود مدیر مانوکید</title><style nonce="${nonce}">*{box-sizing:border-box}body{font-family:Tahoma,Arial,sans-serif;background:#f6f7f3;color:#203b34;padding:20px}main{max-width:420px;margin:8vh auto;background:#fff;border:1px solid #d6e0d9;border-radius:20px;padding:24px}input,button{width:100%;padding:13px;margin:8px 0;border:1px solid #aebfb7;border-radius:10px;font-size:16px}button{background:#28644f;color:white;border:0;min-height:44px}p{line-height:1.8}</style><main><h1>ورود مدیر مانوکید</h1><p>ورود خصوصی مالک؛ جدا از حساب خانواده و پنل داروساز.</p><p>فقط مدیر اصلی. رمز شخصی و کد برنامه احراز هویت.</p><form id="login">${usernameRequired?'<label>نام کاربری مدیر<input name="username" dir="ltr" autocomplete="username" required maxlength="40"></label>':''}<label>رمز مدیر<input type="password" name="password" autocomplete="current-password" required maxlength="256"></label><label>کد شش رقمی برنامه احراز هویت<input name="otp" dir="ltr" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9۰-۹٠-٩]{6}" maxlength="6" required></label><button>ورود امن</button></form><p id="status" role="status"></p></main><script nonce="${nonce}">const f=document.getElementById('login'),s=document.getElementById('status'),b=f.querySelector('button');f.onsubmit=async e=>{e.preventDefault();b.disabled=true;const d=new FormData(f),otp=String(d.get('otp')).replace(/[۰-۹]/g,x=>String(x.charCodeAt(0)-1776)).replace(/[٠-٩]/g,x=>String(x.charCodeAt(0)-1632));try{const r=await fetch('/owner/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...(${usernameRequired?'true':'false'}?{username:d.get('username')}:{}),password:d.get('password'),otp})});if(r.ok)location.replace('/');else s.textContent='ورود تأیید نشد یا محدودیت تلاش فعال است.';}catch{s.textContent='اتصال برقرار نشد.';}finally{f.reset();b.disabled=false;}};</script></html>`;
+const loginPage=(nonce,usernameRequired,basePath)=>`<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ورود مدیر مانوکید</title><style nonce="${nonce}">*{box-sizing:border-box}body{font-family:Tahoma,Arial,sans-serif;background:#f6f7f3;color:#203b34;padding:20px}main{max-width:420px;margin:8vh auto;background:#fff;border:1px solid #d6e0d9;border-radius:20px;padding:24px}input,button{width:100%;padding:13px;margin:8px 0;border:1px solid #aebfb7;border-radius:10px;font-size:16px}button{background:#28644f;color:white;border:0;min-height:44px}p{line-height:1.8}</style><main><h1>ورود مدیر مانوکید</h1><p>ورود خصوصی مالک؛ جدا از حساب خانواده و پنل داروساز.</p><p>فقط مدیر اصلی. رمز شخصی و کد برنامه احراز هویت.</p><form id="login">${usernameRequired?'<label>نام کاربری مدیر<input name="username" dir="ltr" autocomplete="username" required maxlength="40"></label>':''}<label>رمز مدیر<input type="password" name="password" autocomplete="current-password" required maxlength="256"></label><label>کد شش رقمی برنامه احراز هویت<input name="otp" dir="ltr" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9۰-۹٠-٩]{6}" maxlength="6" required></label><button>ورود امن</button></form><p id="status" role="status"></p></main><script nonce="${nonce}">const f=document.getElementById('login'),s=document.getElementById('status'),b=f.querySelector('button');f.onsubmit=async e=>{e.preventDefault();b.disabled=true;const d=new FormData(f),otp=String(d.get('otp')).replace(/[۰-۹]/g,x=>String(x.charCodeAt(0)-1776)).replace(/[٠-٩]/g,x=>String(x.charCodeAt(0)-1632));try{const r=await fetch('${basePath}/owner/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...(${usernameRequired?'true':'false'}?{username:d.get('username')}:{}),password:d.get('password'),otp})});if(r.ok)location.replace('${basePath}/');else s.textContent='ورود تأیید نشد یا محدودیت تلاش فعال است.';}catch{s.textContent='اتصال برقرار نشد.';}finally{f.reset();b.disabled=false;}};</script></html>`;
 function json(res,status,body){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(body));}
 function same(a,b){return a.length===b.length&&timingSafeEqual(Buffer.from(a),Buffer.from(b));}
-const setCookie=(value,age)=>cookieName+'='+value+'; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age='+age;
+const setCookie=(value,age,basePath)=> (basePath?'__Secure-mano-owner-web':cookieName)+'='+value+'; Secure; HttpOnly; SameSite=Strict; Path='+(basePath||'/')+'; Max-Age='+age;
 async function body(req){const chunks=[];let n=0;for await(const chunk of req){n+=chunk.length;if(n>2048)throw Error('Invalid request');chunks.push(chunk);}return JSON.parse(Buffer.concat(chunks).toString('utf8'));}
-export function createOwnerGateway({origin,internalOrigin,internalToken,salt,hash,totpSecret,username=null,clock=Date.now,matchPassword=passwordMatches}){
+export function createOwnerGateway({origin,internalOrigin,internalToken,salt,hash,totpSecret,username=null,clock=Date.now,matchPassword=passwordMatches,basePath='',trustedEdge=null,limited=false}){
  const site=new URL(origin),inside=new URL(internalOrigin);
+ if(!['','/admin'].includes(basePath)|| (basePath==='/admin'&&(!limited||typeof trustedEdge!=='function'||username===null)) || (!basePath&&(limited||trustedEdge!==null)))throw Error('Invalid owner gateway boundary');
+ const activeCookie=basePath?'__Secure-mano-owner-web':cookieName;
  if(username!==null)ownerIdentity(username,'Owner');
  if(site.protocol!=='https:'||site.origin!==origin||site.username||site.password||
  inside.protocol!=='http:'||inside.hostname!=='127.0.0.1'||inside.origin!==internalOrigin||
@@ -32,12 +34,14 @@ export function createOwnerGateway({origin,internalOrigin,internalToken,salt,has
   res.setHeader('Referrer-Policy','no-referrer');
   res.setHeader('Strict-Transport-Security','max-age=31536000');
   res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'nonce-"+nonce+"'; style-src 'nonce-"+nonce+"'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'");
-  if(!req.socket.encrypted||req.headers.host!==site.host)return json(res,403,{ok:false});
-  const value=req.headers.cookie?.split(';').map(x=>x.trim()).find(x=>x.startsWith(cookieName+'='))?.slice(cookieName.length+1);
+  if(!(basePath?trustedEdge(req):req.socket.encrypted)||req.headers.host!==site.host)return json(res,403,{ok:false});
+  const path=basePath?(req.url===basePath?'/':req.url?.startsWith(basePath+'/')?req.url.slice(basePath.length):null):req.url;
+  if(!path)return json(res,404,{ok:false});
+  const value=req.headers.cookie?.split(';').map(x=>x.trim()).find(x=>x.startsWith(activeCookie+'='))?.slice(activeCookie.length+1);
   const now=clock();
   const valid=Boolean(session&&/^[a-f0-9]{64}$/.test(value??'')&&same(digest(value),session.digest)&&now<session.expires&&now-session.last<300000);
-  if(req.method==='GET'&&req.url==='/'){
-   if(!valid){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(loginPage(nonce,username!==null));}
+  if(req.method==='GET'&&path==='/'){
+   if(!valid){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(loginPage(nonce,username!==null,basePath));}
    session.last=now;
    try{
     const result=await fetch(inside.origin+'/',{redirect:'error',signal:AbortSignal.timeout(10000)});
@@ -46,8 +50,8 @@ export function createOwnerGateway({origin,internalOrigin,internalToken,salt,has
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(await result.text());
    }catch{return json(res,503,{ok:false});}
   }
-  if(req.method!=='POST'||req.headers.origin!==site.origin||req.headers['content-type']!=='application/json')return json(res,403,{ok:false});
-  if(req.url==='/owner/login'){
+  if(req.method!=='POST'||req.headers.origin!==site.origin||req.headers['content-type']!=='application/json'||(req.headers['sec-fetch-site']!==undefined&&req.headers['sec-fetch-site']!=='same-origin'))return json(res,403,{ok:false});
+  if(path==='/owner/login'){
    if(now-windowAt>=900000){attempts=0;windowAt=now;}
    if(attempts>=5||busy)return json(res,429,{ok:false});
    attempts++;busy=true;
@@ -62,20 +66,20 @@ export function createOwnerGateway({origin,internalOrigin,internalToken,salt,has
     lastStep=accepted;attempts=0;windowAt=clock();
     const token=randomBytes(32).toString('hex');
     session={digest:digest(token),expires:clock()+1800000,last:clock()};
-    res.setHeader('Set-Cookie',setCookie(token,1800));return json(res,200,{ok:true});
+    res.setHeader('Set-Cookie',setCookie(token,1800,basePath));return json(res,200,{ok:true});
    }catch{return json(res,401,{ok:false});}finally{busy=false;}
   }
   if(!valid)return json(res,401,{ok:false});
-  if(req.url==='/owner/logout'){
-   session=null;res.setHeader('Set-Cookie',setCookie('',0));return json(res,200,{ok:true});
+  if(path==='/owner/logout'){
+   session=null;res.setHeader('Set-Cookie',setCookie('',0,basePath));return json(res,200,{ok:true});
   }
-  if(!routes.has(req.url))return json(res,404,{ok:false});
+  if(!routes.has(path)||(limited&&['/family','/accounts','/disable'].includes(path)))return json(res,404,{ok:false});
   try{
    const input=await body(req);
    // Recheck after reading the body, before forwarding. Never forward external headers or cookies.
    if(!session||!same(digest(value),session.digest)||clock()>=session.expires||clock()-session.last>=300000)return json(res,401,{ok:false});
    session.last=clock();
-   const result=await fetch(inside.origin+req.url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(12000),headers:{'Content-Type':'application/json','Origin':inside.origin,'Authorization':'Bearer '+internalToken},body:JSON.stringify(input)});
+   const result=await fetch(inside.origin+path,{method:'POST',redirect:'error',signal:AbortSignal.timeout(12000),headers:{'Content-Type':'application/json','Origin':inside.origin,'Authorization':'Bearer '+internalToken},body:JSON.stringify(input)});
    res.writeHead(result.status,{'Content-Type':'application/json; charset=utf-8'});return res.end(await result.text());
   }catch{return json(res,503,{ok:false});}
  };
