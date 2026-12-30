@@ -218,7 +218,8 @@ try{
   assert.equal(await atlasPage.evaluate(query=>[...Object.values(localStorage),...Object.values(sessionStorage)].some(value=>value.includes(query)),returnQuery),false,'The Atlas query is kept out of browser storage');
   await atlasPage.close();
   async function account(invitation,mobile,role=mobile?'family':'pharmacist'){
-    const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1100,height:800}});
+    const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1100,height:800}});
+    const page=await context.newPage();
     const cdp=await page.context().newCDPSession(page);await cdp.send('WebAuthn.enable');
     await cdp.send('WebAuthn.addVirtualAuthenticator',{options:{protocol:'ctap2',transport:'internal',hasResidentKey:true,hasUserVerification:true,isUserVerified:true}});
     await page.goto(site.origin+'/?autostart=1#/'+(role==='family'?'family-login':'professional-login'));
