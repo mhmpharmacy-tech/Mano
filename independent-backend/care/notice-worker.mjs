@@ -37,6 +37,8 @@ export async function startNoticeWorker(env=process.env){
   // Independent transport opt-in; no operator URL or implicit plaintext fallback.
   const pool=connectDatabase(url.href,env.MANO_CARE_NOTICE_DB_CA_FILE,true,{
     MANO_CARE_OPERATOR_TRANSPORT:env.MANO_CARE_NOTICE_DB_TRANSPORT,
+    MANO_CARE_OPERATOR_DB_CLIENT_CERT_FILE:env.MANO_CARE_NOTICE_DB_CLIENT_CERT_FILE,
+    MANO_CARE_OPERATOR_DB_CLIENT_KEY_FILE:env.MANO_CARE_NOTICE_DB_CLIENT_KEY_FILE,
     MANO_CARE_ACCEPT_UNENCRYPTED_OPERATOR_DB:env.MANO_CARE_NOTICE_ACCEPT_UNENCRYPTED_DB,
   });
   try{
