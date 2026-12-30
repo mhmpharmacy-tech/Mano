@@ -3548,6 +3548,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1215"
       ],
       "note": "Disposable PostgreSQL, actual owner loopback UI, edge and credential workflow passed. Android/web checks pending. Owner route off by default. No production migration or enable."
+    },
+    {
+      "id": "owner-1215-integrated-merged-9c39351",
+      "type": "merge",
+      "observed_main": "9c39351dcca0979c11dc25347853fd7229c4f2bd",
+      "status": "merged-after-11-of-11-ci",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1215",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/9c39351dcca0979c11dc25347853fd7229c4f2bd"
+      ],
+      "note": "Integrated existing-host owner portal merged; all eleven exact PR workflows passed. Owner route defaults off. No live owner account, production role migration or owner enable confirmed."
     }
   ]
 }
