@@ -11,7 +11,7 @@ Owner requirements, 2026-12-30: identity verification, recovery, opening an acco
 | Pharmacist answer | generic reply notification | Consent and correct family binding; content only after authorized login. |
 | Card issued/replaced | generic exact card link | Current card only; linked case requires owner authentication; recall/withdrawal supersedes old data. |
 
-This PR implements and tests only the server-side purpose-specific challenge and fixed SMS templates. It is **not wired to a phone provider, storage migration, HTTP routes or production authentication**. The guest-preview proof is deliberately not a login/account grant; the guest invite link generator stays unavailable until a private guest-card route exists.
+This PR implements server-side purpose-specific challenges, fixed SMS templates, an optional restricted PostgreSQL migration and a server-only parameterized store. The migration and concurrent redemption are exercised in disposable CI; local tests use no provider. It is **not wired to a phone provider, HTTP routes or production authentication**, and the migration has not been applied to any live database. The guest-preview proof is deliberately not a login/account grant; the guest invite link generator stays unavailable until a private guest-card route exists.
 
 ## Integration order
 1. Exact HostIran provider API contract, line approval, registered sender, approved text/link and actual test credit; configure encrypted server secrets, never client-side. Official docs: https://hashe.me/docs/sms. Do not send live messages until separately-authorized pilot.
