@@ -6,13 +6,13 @@
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 60,
+    "withCandidateEvidence": 62,
     "exactPackageVerified": 16,
     "pendingExactPackage": 59,
-    "currentExactStorage": 107,
-    "currentActiveMissingExactStorageNonConflict": 596,
-    "exactGeneralStorageVerified": 38,
-    "pendingGeneralStorageVerification": 37,
+    "currentExactStorage": 109,
+    "currentActiveMissingExactStorageNonConflict": 594,
+    "exactGeneralStorageVerified": 40,
+    "pendingGeneralStorageVerification": 35,
     "releaseApprovedExactPackage": 16
   },
   "records": [
@@ -994,8 +994,10 @@
         ]
       },
       "status": "foreign_leaflet_candidate",
-      "candidateEvidenceFa": "کتوف هگزال، سالوتاس، ۱۰۰ میلی‌لیتر. راهنمای رومانی دمای کمتر از ۲۵ درجه در بسته اصلی را پیش و پس از بازشدن ذکر کرده است. نسخه آلمانی حداکثر ۲۵ درجه و ۲۴ ماه پس از بازشدن را ذکر می‌کند. مهلت و دمای نسخه ایران تا تطبیق بروشور وارداتی تأیید نشده است. سند رسمی رومانی بخش ۶.۳ مهلت چهار هفته را ذکر می‌کند که با نسخه آلمانی تعارض دارد.",
+      "candidateEvidenceFa": "کتوف هگزال، سالوتاس، ۱۰۰ میلی‌لیتر. راهنمای رومانی دمای کمتر از ۲۵ درجه در بسته اصلی را پیش و پس از بازشدن ذکر کرده است. نسخه آلمانی حداکثر ۲۵ درجه و ۲۴ ماه پس از بازشدن را ذکر می‌کند. مهلت و دمای نسخه ایران تا تطبیق بروشور وارداتی تأیید نشده است. سند رسمی رومانی بخش ۶.۳ مهلت چهار هفته را ذکر می‌کند که با نسخه آلمانی تعارض دارد. تصویر ثبت‌شده ۱۷۸۰۴ فقط نمای روبه‌روی کتوف هگزال ۱ میلی‌گرم در ۵ میلی‌لیتر را نشان می‌دهد. پنل نگهداری دیده نمی‌شود.",
       "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/05ed846d-8424-450a-a398-cb389c3ce31d.jpg",
+        "https://zibalife.ir/drug-search/app/drug/17804/%DA%A9%D8%AA%D9%88%D9%81",
         "https://www.anm.ro/_/_PRO/PRO_9184_02.08.16.pdf",
         "https://www.medikamente-per-klick.de/images/ecommerce/03/91/03910257_2010-11_de_o.pdf",
         "https://pillix.ir/medicine/med-ftk9",
@@ -1004,7 +1006,7 @@
         "https://static.shop-apotheke.com/pdf/beipackzettel-ketof-sirup-200-ml-03910263-bz.pdf"
       ],
       "releaseApproved": false,
-      "storageGapFa": "کتوف هگزال، سالوتاس، ۱۰۰ میلی‌لیتر. راهنمای رومانی دمای کمتر از ۲۵ درجه در بسته اصلی را پیش و پس از بازشدن ذکر کرده است. نسخه آلمانی حداکثر ۲۵ درجه و ۲۴ ماه پس از بازشدن را ذکر می‌کند. مهلت و دمای نسخه ایران تا تطبیق بروشور وارداتی تأیید نشده است. سند رسمی رومانی بخش ۶.۳ مهلت چهار هفته را ذکر می‌کند که با نسخه آلمانی تعارض دارد.",
+      "storageGapFa": "کتوف هگزال، سالوتاس، ۱۰۰ میلی‌لیتر. راهنمای رومانی دمای کمتر از ۲۵ درجه در بسته اصلی را پیش و پس از بازشدن ذکر کرده است. نسخه آلمانی حداکثر ۲۵ درجه و ۲۴ ماه پس از بازشدن را ذکر می‌کند. مهلت و دمای نسخه ایران تا تطبیق بروشور وارداتی تأیید نشده است. سند رسمی رومانی بخش ۶.۳ مهلت چهار هفته را ذکر می‌کند که با نسخه آلمانی تعارض دارد. تصویر ثبت‌شده ۱۷۸۰۴ فقط نمای روبه‌روی کتوف هگزال ۱ میلی‌گرم در ۵ میلی‌لیتر را نشان می‌دهد. پنل نگهداری دیده نمی‌شود.",
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-ftk9",
@@ -2054,11 +2056,27 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب دکستا کلد سی امین ۶۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید و از یخ‌زدگی محافظت کنید. پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/f497e1de-f300-4a37-a9c7-ecaaf629b6f3.jpg",
+        "https://zibalife.ir/drug-search/app/img/40e9c310-f3e8-4d38-95ef-228fe1f8b2c7.jpg",
+        "https://zibalife.ir/drug-search/app/img/87d20ea0-6063-4b05-9178-56ced6d26155.jpg",
+        "https://zibalife.ir/drug-search/app/drug/25001/%D8%AF%DA%A9%D8%B3%D8%AA%D8%A7-%DA%A9%D9%84%D8%AF-%D8%B3%DB%8C"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای دکستا کلد سی — استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین شربت خوراکی 160 mg + 1 mg + 5 mg + 2.5 mg/5 mL، 60 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب دکستا کلد سی امین ۶۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید و از یخ‌زدگی محافظت کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/f497e1de-f300-4a37-a9c7-ecaaf629b6f3.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/87d20ea0-6063-4b05-9178-56ced6d26155.jpg"
+      }
     },
     {
       "key": "family:fourcold-tidi-120",
@@ -2076,11 +2094,25 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب فور کلد تیدی بدون شکر تولید دارو ۱۲۰ میلی‌لیتری با درپوش پلاستیکی، زیر ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید و از یخ‌زدگی محافظت کنید. پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/739a6ffe-c61d-4ff7-b0b0-908977c11d66.jpg",
+        "https://zibalife.ir/drug-search/app/drug/31797/%D9%81%D9%88%D8%B1-%DA%A9%D9%84%D8%AF-%D8%AA%DB%8C%D8%AF%DB%8C-%DA%A9%D9%BE-%D9%BE%D9%84%D8%A7%D8%B3%D8%AA%DB%8C%DA%A9%DB%8C"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای فور کلد تیدی — استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین شربت خوراکی 160 mg + 1 mg + 5 mg + 2.5 mg/5 mL، 120 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد."
+      "storageGapFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب فور کلد تیدی بدون شکر تولید دارو ۱۲۰ میلی‌لیتری با درپوش پلاستیکی، زیر ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید و از یخ‌زدگی محافظت کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/739a6ffe-c61d-4ff7-b0b0-908977c11d66.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/739a6ffe-c61d-4ff7-b0b0-908977c11d66.jpg"
+      }
     },
     {
       "key": "family:cetirizine-abidi-60",
