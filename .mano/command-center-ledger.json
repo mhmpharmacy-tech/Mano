@@ -3367,6 +3367,38 @@
         "https://hashe.me/docs/sms"
       ],
       "note": "Copy-only family invitation and exact authorized-card locator, independent consent confirmation. Provider access and activation not verified; no real messages, no merge/deployment."
+    },
+    {
+      "id": "20261230-care-mounted-secrets-1203-merge",
+      "type": "merge",
+      "observed_main": "4edd32d7a497c2c38aca76112c75f0b0f7735747",
+      "status": "merged-exact-head-all-ci-pass",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1203",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/52763535429"
+      ],
+      "note": "8/8 PR workflows pass, normal squash. Post-merge CI and actual provider deployment remain pending, no real accounts."
+    },
+    {
+      "id": "20261230-sms-durable-1205-synthetic-tests",
+      "type": "test",
+      "observed_main": "6035c99a2a7cc6380d8274b5c0ec8f099591a417",
+      "status": "draft-dedicated-ci-pass",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1205",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/52763458662"
+      ],
+      "note": "Six Node tests and disposable PostgreSQL including concurrent proof redemption passed. Not wired to real provider."
+    },
+    {
+      "id": "20261230-guest-1207-draft",
+      "type": "test",
+      "observed_main": "4edd32d7a497c2c38aca76112c75f0b0f7735747",
+      "status": "draft-local-tests-4-pass",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1207"
+      ],
+      "note": "Four local synthetic tests for default-off guest route and narrow view with optional account. Browser CI pending; no public activation."
     }
   ]
 }
