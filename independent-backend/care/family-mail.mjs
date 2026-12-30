@@ -18,9 +18,10 @@ export function createFamilyMailer(env=process.env, transportFactory=nodemailer.
     email=emailAddress(email);
     if(email===from || !(invitation?/^[a-f0-9]{32}$/:/^[0-9]{8}$/).test(code))throw Error('Family mail invalid');
     try {
-      const title=purpose==='signup'&&role==='family'&&!invitation?'کد ساخت حساب خانواده':invitation?'فعال‌سازی حساب '+audience:'کد ورود '+audience;
+      const recovery=purpose==='recovery'&&role==='family'&&!invitation;
+      const title=recovery?'کد مستقل بازیابی حساب خانواده':purpose==='signup'&&role==='family'&&!invitation?'کد ساخت حساب خانواده':invitation?'فعال‌سازی حساب '+audience:'کد ورود '+audience;
       const result=await transport.sendMail({from,to:email,subject:'MANO Kid | '+title,
-        text:title+': '+code+'\n\nاعتبار: '+(invitation?'۱۵':role==='pharmacist'?'۵':'۱۰')+' دقیقه. این کد یک‌بارمصرف است. کد و رمز را در اختیار دیگران نگذارید. نشانی مانوکید را مستقیماً در مرورگر باز کنید. اگر درخواست نکرده‌اید، این پیام را نادیده بگیرید.',
+        text:title+': '+code+'\n\nاعتبار: '+(invitation?'۱۵':role==='pharmacist'||recovery?'۵':'۱۰')+' دقیقه. این کد یک‌بارمصرف است. کد و رمز را در اختیار دیگران نگذارید. نشانی مانوکید را مستقیماً در مرورگر باز کنید. اگر درخواست نکرده‌اید، این پیام را نادیده بگیرید.',
         disableFileAccess:true,disableUrlAccess:true});
       if(result.rejected?.length || result.accepted?.length!==1 || String(result.accepted[0]).toLowerCase()!==email)throw Error();
     } catch(error) {

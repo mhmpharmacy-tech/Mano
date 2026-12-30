@@ -19,6 +19,7 @@ import { checkLiquidConsistency } from './liquid-consistency.mjs';
 import { prepareFamilyAuth } from './family-auth.mjs';
 import { prepareStaffAuth } from './staff-auth.mjs';
 import { registerGuestPreviewRoutes } from './guest-preview-routes.mjs';
+import { registerFamilyPhoneRoutes } from './family-phone-routes.mjs';
 import { issueConfirmedGuestCard } from './guest-issue-route.mjs';
 import {listStaffGuestCards,revokeStaffGuestCard} from './guest-directory-route.mjs';
 
@@ -67,6 +68,7 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
     return value && tokenPattern.test(value) ? value : '';
   }
   registerGuestPreviewRoutes(app,options.guestPreview,cookie,cookieOptions);
+  registerFamilyPhoneRoutes(app,options.familyPhone,cookie,cookieOptions);
   app.post('/api/care/auth/staff/:step',async(req,res)=>{
     requireValue(staffAuth,503,'STAFF_AUTH_DISABLED');
     const {step}=req.params;

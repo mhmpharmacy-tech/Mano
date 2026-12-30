@@ -41,6 +41,7 @@ import { OralSyringeGuide, OralVolumeUnitsGuide } from '../components/OralSyring
 import { careCaseHistory, type HistoryEvent } from '../domain/careCaseHistory.ts';
 import { FamilyEmailLogin } from '../components/FamilyEmailLogin.tsx';
 import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
+import { FamilyPhoneLogin,FamilyPhoneBinding } from '../components/FamilyPhoneAccess.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
@@ -925,6 +926,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <p className="text-xs leading-6 text-[var(--mano-muted)]">{entryRole === 'family' ? 'یک حساب برای همه فرزندان.' : 'حساب اختصاصی داروساز با مجوز اپراتور.'}</p>
         </div>
         {entryRole === 'family' && <FamilyEmailLogin key={sessionCheck === 'signed-out' ? 'ready' : 'waiting'} api={api} run={run} onLogin={load} onNotice={setNotice} disabled={sessionCheck !== 'signed-out'} />}
+        {entryRole === 'family' && sessionCheck==='signed-out' && <FamilyPhoneLogin disabled={busy} onLogin={load}/>}
         {entryRole === 'pharmacist' && <StaffEmailLogin key={sessionCheck === 'signed-out' ? 'staff-ready' : 'staff-waiting'} api={api} run={run} onLogin={load} onNotice={setNotice} disabled={sessionCheck !== 'signed-out'} />}
         <div className="no-print flex flex-wrap items-center gap-2">
           <button type="button" disabled={sessionCheck !== 'signed-out'} className={entryRole==='family'?'mano-btn-outline min-h-11 rounded-xl':button} onClick={() => void run(login)}>ورود با کلید عبور</button>
@@ -954,6 +956,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         {surface === 'desk' && !family && data && <div className={section}><PrivateLiquidConsistency key={'liquid-check:'+user.context}
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/></div>}
         {surface === 'profile' && family && !data && <p role="status" className="mano-sheet-section text-sm leading-6">فهرست پرونده‌ها هنوز از سرور تأیید نشده است. برای جلوگیری از ثبت تکراری، ابتدا اتصال را بررسی و پرونده‌ها را به‌روزرسانی کنید.</p>}
+        {surface==='profile'&&family&&data&&<FamilyPhoneBinding key={'phone:'+user.context} context={user.context}/>}
         {surface === 'profile' && family && data && <>
           {data.pushDevice && (data.pushDevice.registered||data.pushDevice.registrationEnabled) && <FamilyPushDevice key={'push-device:'+user.context} status={data.pushDevice} save={async request=>{
             const context=user.context;

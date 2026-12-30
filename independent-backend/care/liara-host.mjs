@@ -11,6 +11,7 @@ import { closeHttpServer } from '../../server/webRuntime.ts';
 import { prepareFamilyAuth } from './family-auth.mjs';
 import { prepareStaffAuth } from './staff-auth.mjs';
 import { prepareGuestRuntime } from './guest-runtime.mjs';
+import { prepareFamilyPhone } from './family-phone.mjs';
 
 function peerAddress(value){
   const address=String(value??'').trim();
@@ -54,14 +55,18 @@ export function createLiaraReviewServer(pool,site,dist,peers,familyAuth=null,sta
 
 // Optional guest startup may fail closed without taking existing Care offline.
 async function reviewOptions(pool,status,env,options){
+  let configured=options;
   try{
     const guest=await prepareGuestRuntime(pool,status,env);
-    return guest?{...options,guestPreview:guest}:options;
-  }catch{console.error('Optional Care guest preview unavailable');return options;}
+    if(guest)configured={...configured,guestPreview:guest};
+  }catch{console.error('Optional Care guest preview unavailable');}
+  const familyPhone=await prepareFamilyPhone(pool,status,env);
+  return familyPhone?{...configured,familyPhone}:configured;
 }
 async function pruneReview(pool,options){
   await pool.query('SELECT mano_care.prune_expired()');
   await options.guestPreview?.prune();
+  if(options.familyPhone&&!options.guestPreview)await pool.query('SELECT mano_care.purge_expired_family_sms()');
 }
 
 // Initialize only the guarded care request handler, never a second public listener.
