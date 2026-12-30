@@ -69,3 +69,10 @@ export function verifySmsChallenge(record,{purpose,phone,flow,code,key,now=Date.
 }
 // A successful proof is purpose-specific only: a guest preview may never be used
 // as login, account creation, ownership association, recovery, or pharmacist access.
+
+// Derive the exact proof for the persistent atomic verifier. Never expose to browser.
+export function deriveSmsVerification({id,purpose,phone,flow,code,key}) {
+  if(typeof id!=='string'||!opaque.test(id)||!purposes.has(purpose)||typeof flow!=='string'||!opaque.test(flow)||typeof code!=='string'||!/^\d{8}$/.test(code))throw error();
+  const recipientDigest=mac(key,'phone',normalizeIranMobile(phone)),flowDigest=mac(key,'flow',flow);
+  return {recipientDigest,flowDigest,codeDigest:mac(key,'code',id,purpose,recipientDigest,flowDigest,code)};
+}
