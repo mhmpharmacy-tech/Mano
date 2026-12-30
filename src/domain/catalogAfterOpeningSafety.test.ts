@@ -136,11 +136,11 @@ test('all 75 storage records distinguish verified general storage from unresolve
   assert.equal(reconciled.length, 75);
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
-  const approvedKeys = ["family:afamox-afachemi","family:afaxim-afachemi","family:amorax-dana","family:amorax-dana-125","family:amoxicillin-farabi","family:amoxicillin-kowsar","family:amoxicillin-loghman","family:amoxicillin-loghman-125","family:amoxil-jaber","family:azithromycin-farabi","family:clavicillin-kowsar","family:clavonate-arad","family:coamoxiclav-jaber","family:coamoxiclav-tehranchemie-125","family:zadikid-alhavi","family:zimexir-exir","pack:simorgh-attentalin-120"];
+  const approvedKeys = ["base:alhavi-vitokid","family:afamox-afachemi","family:afaxim-afachemi","family:amorax-dana","family:amorax-dana-125","family:amoxicillin-farabi","family:amoxicillin-kowsar","family:amoxicillin-loghman","family:amoxicillin-loghman-125","family:amoxil-jaber","family:azithromycin-farabi","family:clavicillin-kowsar","family:clavonate-arad","family:coamoxiclav-jaber","family:coamoxiclav-tehranchemie-125","family:zadikid-alhavi","family:zimexir-exir","pack:simorgh-attentalin-120"];
   assert.ok(review.records.every(row => row.releaseApproved === approvedKeys.includes(row.key)));
   const pending = reconciled.filter(row => row.storageReconciliation20261226 === 'exact_general_storage_verified_in_use_pending');
   const complete = reconciled.filter(row => row.storageReconciliation20261226 === 'manufacturer_storage_and_in_use_verified');
-  assert.deepEqual(pending.map(row => row.key).sort(), ["family:acetagrophen-drops-100","family:acetaminophen-hakim","family:adwikid-alhavi","family:amiten-amin","family:cetirizine-abidi-60","family:cetirizine-amin","family:cetirizine-daroupakhsh","family:cetirizine-nixada","family:dextacold-c-amin-60","family:fourcold-tidi-120","family:ibukim-hakim","family:ibuprofen-daroupakhsh","family:ibuprofen-pharmachemi-100","family:ketotifen-abidi","family:ketotifen-alborz","family:minophen-minoo","family:ondansetron-asa","family:ondansetron-exir","family:sasfen-pharmachemi","family:stadin-d-raha-200","family:stadin-dc-raha-200","family:stadin-g-raha-200","family:tidiflu-toliddaru-120","family:tylofen-exir","family:volotil-kharazmi","pack:alltone-allbone-liquid-200","pack:colda-maris-plus-20","pack:colda-maris-pro-20","pack:salmex-sina-mdi-25-200","pack:vitane-irovit-lipo-forte-30"]);
+  assert.deepEqual(pending.map(row => row.key).sort(), ["base:eurhovital-ad-drops","family:acetagrophen-drops-100","family:acetaminophen-hakim","family:adwikid-alhavi","family:amiten-amin","family:cetirizine-abidi-60","family:cetirizine-amin","family:cetirizine-daroupakhsh","family:cetirizine-nixada","family:dextacold-c-amin-60","family:fourcold-tidi-120","family:ibukim-hakim","family:ibuprofen-daroupakhsh","family:ibuprofen-pharmachemi-100","family:ketotifen-abidi","family:ketotifen-alborz","family:minophen-minoo","family:ondansetron-asa","family:ondansetron-exir","family:sasfen-pharmachemi","family:stadin-d-raha-200","family:stadin-dc-raha-200","family:stadin-g-raha-200","family:tidiflu-toliddaru-120","family:tylofen-exir","family:volotil-kharazmi","pack:alltone-allbone-liquid-200","pack:colda-maris-plus-20","pack:colda-maris-pro-20","pack:salmex-sina-mdi-25-200","pack:vitane-irovit-lipo-forte-30"]);
   assert.deepEqual(complete.map(row => row.key).sort(), approvedKeys.sort());
   for (const row of reconciled) {
     const profile = getCatalogReferenceProfile(row.key);
@@ -148,15 +148,16 @@ test('all 75 storage records distinguish verified general storage from unresolve
     if (pending.includes(row) || complete.includes(row)) {
       assert.equal(profile.storageExact, true, row.key);
       assert.ok(!profile.missingFields.includes('storageExact'), row.key);
+      if (row.key === 'base:eurhovital-ad-drops') assert.match(profile.afterOpeningNoteFa ?? '', /یخچال/, row.key);
       if (pending.includes(row)) assert.match(profile.afterOpeningNoteFa ?? '', /تأیید نشده است/, row.key);
       else {
-        const expectedInUse = row.key === 'family:zadikid-alhavi' ? /ظرف یک ماه/ : row.key === 'pack:simorgh-attentalin-120' ? /۳۰ روز/ : (row.key === 'family:afaxim-afachemi' || row.key.startsWith('family:amoxicillin-loghman')) ? /۱۴ روز/ : (row.key === 'family:clavicillin-kowsar' || row.key === 'family:clavonate-arad' || row.key === 'family:zimexir-exir') ? /۱۰ روز/ : /۷ روز/;
+        const expectedInUse = ['family:zadikid-alhavi', 'base:alhavi-vitokid'].includes(row.key) ? /ظرف یک ماه/ : row.key === 'pack:simorgh-attentalin-120' ? /۳۰ روز/ : (row.key === 'family:afaxim-afachemi' || row.key.startsWith('family:amoxicillin-loghman')) ? /۱۴ روز/ : (row.key === 'family:clavicillin-kowsar' || row.key === 'family:clavonate-arad' || row.key === 'family:zimexir-exir') ? /۱۰ روز/ : /۷ روز/;
         assert.match(profile.afterOpeningNoteFa ?? '', expectedInUse, row.key);
         if (row.key === 'family:clavicillin-kowsar') assert.match(profile.afterOpeningNoteFa ?? '', /۱۰ روز/, row.key);
         if (row.key === 'family:amorax-dana' || row.key === 'family:amorax-dana-125') assert.match(profile.afterOpeningNoteFa ?? '', /۷ روز در دمای اتاق یا ۱۴ روز در یخچال/, row.key);
         if (row.key === 'family:amoxil-jaber') assert.match(profile.afterOpeningNoteFa ?? '', /۱۴ روز/, row.key);
         if (row.key.endsWith('-farabi')) assert.match(profile.afterOpeningNoteFa ?? '', /۲۰ تا ۲۵/, row.key);
-        else if (row.key !== 'pack:simorgh-attentalin-120' && row.key !== 'family:zadikid-alhavi') assert.match(profile.afterOpeningNoteFa ?? '', /یخچال/, row.key);
+        else if (row.key !== 'pack:simorgh-attentalin-120' && row.key !== 'family:zadikid-alhavi' && row.key !== 'base:alhavi-vitokid') assert.match(profile.afterOpeningNoteFa ?? '', /یخچال/, row.key);
         assert.doesNotMatch(profile.afterOpeningNoteFa ?? '', /تأیید نشده است/, row.key);
       }
       continue;

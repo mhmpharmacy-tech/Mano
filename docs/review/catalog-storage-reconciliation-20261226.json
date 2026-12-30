@@ -7,13 +7,13 @@
     "reviewed": 75,
     "metadataConflictsResolved": 75,
     "withCandidateEvidence": 67,
-    "exactPackageVerified": 17,
-    "pendingExactPackage": 58,
-    "currentExactStorage": 116,
-    "currentActiveMissingExactStorageNonConflict": 587,
-    "exactGeneralStorageVerified": 47,
-    "pendingGeneralStorageVerification": 28,
-    "releaseApprovedExactPackage": 17
+    "exactPackageVerified": 18,
+    "pendingExactPackage": 57,
+    "currentExactStorage": 118,
+    "currentActiveMissingExactStorageNonConflict": 585,
+    "exactGeneralStorageVerified": 49,
+    "pendingGeneralStorageVerification": 26,
+    "releaseApprovedExactPackage": 18
   },
   "records": [
     {
@@ -40,13 +40,25 @@
           "https://alhavipharma.com"
         ]
       },
-      "status": "retail_candidate",
-      "candidateEvidenceFa": "در جعبه و دور از نور، کمتر از ۳۰ درجه، محافظت از یخ‌زدگی؛ پس از نصب قطره‌چکان تا یک ماه گزارش شده. نیازمند تطبیق برچسب ۱۵ میلی‌لیتر.",
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "قطره ویتوکید الحاوی ۱۵ میلی‌لیتری را در جعبه، دور از نور و در دمای کمتر از ۳۰ درجه سانتی‌گراد نگهداری و از یخ‌زدگی محافظت کنید. پس از باز کردن در بطری و نصب قطره‌چکان، ظرف یک ماه مصرف کنید.",
       "candidateSources": [
+        "https://statics.darukade.com/Images/Products/1257386732202341611.jpg",
+        "https://darukade.com/products/supplement-boost-baby-growth-320/drops-vitokid-6732",
         "https://epiilator.ir/قطره-خوراکی-ویتوکید-الحاوی-15-میلی-لیتر/"
       ],
-      "releaseApproved": false,
-      "storageGapFa": "در جعبه و دور از نور، کمتر از ۳۰ درجه، محافظت از یخ‌زدگی؛ پس از نصب قطره‌چکان تا یک ماه گزارش شده. نیازمند تطبیق برچسب ۱۵ میلی‌لیتر."
+      "releaseApproved": true,
+      "verifiedGeneralStorage": {
+        "textFa": "قطره ویتوکید الحاوی ۱۵ میلی‌لیتری را در جعبه، دور از نور و در دمای کمتر از ۳۰ درجه سانتی‌گراد نگهداری و از یخ‌زدگی محافظت کنید.",
+        "sourceUrl": "https://statics.darukade.com/Images/Products/1257386732202341611.jpg",
+        "scope": "exact_pack_label_via_darukade",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_pack_label_verified",
+        "textFa": "پس از باز کردن در بطری و نصب قطره‌چکان، ظرف یک ماه مصرف کنید.",
+        "sourceUrl": "https://statics.darukade.com/Images/Products/1257386732202341611.jpg"
+      }
     },
     {
       "key": "base:alhavi-adokid",
@@ -103,16 +115,30 @@
           "https://www.darukade.com"
         ]
       },
-      "status": "identity_conflict",
-      "candidateEvidenceFa": "منابع ۳۰ میلی‌لیتری مقدار ویتامین D متفاوت گزارش می‌کنند؛ مهلت و یخچال تا تطبیق فرمول تعمیم داده نشود. | صفحه رسمی حکیمان طب بسته ۳۰ میلی‌لیتر را معرفی می‌کند؛ پاسخ شرکت به پرسش خروج از یخچال (۲۲ اوت ۲۰۲۶) بدون بیان بازه دمایی یا فرمول دقیق است و جایگزین بروشور نیست. آسام دارو ۶۰۰ واحد D و زیر ۲۵ درجه، هگمتان داروی غرب؛ دارونکس ۴۰۰ واحد D و حکیمان طب کار را گزارش می‌کند و اظهارات مدت مصرف یک بطری به معنی مهلت معتبر پس از بازکردن نیست. عکس‌های بندانگشتی آسام خوانایی کافی ندارند.",
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "قطره آ د یوروویتال ۳۰ میلی‌لیتری با ۱۵۰۰ واحد ویتامین A و ۴۰۰ واحد ویتامین D در هر میلی‌لیتر را پیش از بازشدن در جای خشک، در دمای کمتر از ۲۵ درجه سانتی‌گراد و دور از دسترس کودکان نگهداری کنید. پس از بازشدن در یخچال نگهداری کنید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است. ملاک، پنل ترکیبات و نگهداری بسته ۴۰۰ واحدی است. متن ۶۰۰ واحد و مهلت یک ماه داروکده به این بسته تعمیم داده نشد.",
       "candidateSources": [
+        "https://statics.darukade.com/Images/Products/125372174820241121.jpg",
+        "https://statics.darukade.com/Images/Products/125322174820241111.jpg",
+        "https://darukade.com/products/supplement-boost-baby-growth-320/drops-a-and-d-food-supplement-drops-21748",
         "https://www.davacenter.com/product/eurho-vital-ad-drops-30-ml/",
         "https://asamdaroo.com/product/eurho-vital-a-d-drops-30-ml/",
         "https://hakimanteb.com/products/%D9%82%D8%B7%D8%B1%D9%87-a-d-drops-a-d/",
         "https://darunex.com/product/eurovital-drops/"
       ],
       "releaseApproved": false,
-      "storageGapFa": "منابع ۳۰ میلی‌لیتری مقدار ویتامین D متفاوت گزارش می‌کنند؛ مهلت و یخچال تا تطبیق فرمول تعمیم داده نشود. | صفحه رسمی حکیمان طب بسته ۳۰ میلی‌لیتر را معرفی می‌کند؛ پاسخ شرکت به پرسش خروج از یخچال (۲۲ اوت ۲۰۲۶) بدون بیان بازه دمایی یا فرمول دقیق است و جایگزین بروشور نیست. آسام دارو ۶۰۰ واحد D و زیر ۲۵ درجه، هگمتان داروی غرب؛ دارونکس ۴۰۰ واحد D و حکیمان طب کار را گزارش می‌کند و اظهارات مدت مصرف یک بطری به معنی مهلت معتبر پس از بازکردن نیست. عکس‌های بندانگشتی آسام خوانایی کافی ندارند."
+      "storageGapFa": "پس از بازشدن در یخچال نگهداری کنید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "verifiedGeneralStorage": {
+        "textFa": "قطره آ د یوروویتال ۳۰ میلی‌لیتری با ۱۵۰۰ واحد ویتامین A و ۴۰۰ واحد ویتامین D در هر میلی‌لیتر را پیش از بازشدن در جای خشک، در دمای کمتر از ۲۵ درجه سانتی‌گراد و دور از دسترس کودکان نگهداری کنید.",
+        "sourceUrl": "https://statics.darukade.com/Images/Products/125372174820241121.jpg",
+        "scope": "exact_pack_label_via_darukade",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از بازشدن در یخچال نگهداری کنید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://statics.darukade.com/Images/Products/125372174820241121.jpg"
+      }
     },
     {
       "key": "family:tylofen-exir",
