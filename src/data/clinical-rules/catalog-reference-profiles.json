@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 114,
+    "withExactStorage": 115,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -11675,14 +11675,13 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "NSAID دیگر، ضدانعقاد، کورتیکواستروئید و دیورتیک؛ بررسی خطر و شرایط مصرف لازم است.",
       "warningsFa": "کم‌آبی، استفراغ یا اسهال با از دست رفتن مایعات و بیماری کلیوی نیازمند ارزیابی پیش از مصرف هستند. خطر خونریزی گوارشی؛ مدفوع سیاه یا استفراغ خونی نیازمند ارزیابی فوری است. سابقه حساسیت به NSAID یا واکنش به داروهای تب‌بر بررسی شود. طبق راهنمای AAP، زیر شش ماه بدون تجویز پزشک استفاده نشود؛ در کودک کم‌آب خطر آسیب کلیوی اهمیت ویژه دارد. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "طبق برچسب سوسپانسیون ایبوپروفن داروپخش (۱۰۰ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۲۰ میلی‌لیتری با طعم توت‌فرنگی)، در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور نگهداری و از یخ‌زدگی محافظت کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 90,
@@ -11690,7 +11689,11 @@
       "sources": [
         "https://pillix.ir/medicine/med-rvda",
         "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2cf2f35b-5d66-e3ff-e063-6294a90a9b45&type=display",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://zibalife.ir/drug-search/app/img/ffcf0ab1-deb6-4f46-ae8c-7bfcffd8298c.jpg",
+        "https://zibalife.ir/drug-search/app/img/cabc8d8c-b698-41c2-8fc7-da7636eeb5d0.jpg",
+        "https://zibalife.ir/drug-search/app/img/e8dd74de-15ca-4db4-85f0-2096252c7286.jpg",
+        "https://zibalife.ir/drug-search/app/drug/48242/%D8%A7%DB%8C%D8%A8%D9%88%D9%BE%D8%B1%D9%88%D9%81%D9%86-%D8%A8%D8%AF%D9%88%D9%86-%D8%AC%D8%B9%D8%A8%D9%87-%DA%86%D8%A7%D9%BE%DB%8C"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -11704,13 +11707,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از هر بار مصرف درپوش بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "ایبوپروفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_general_storage_verified_in_use_pending"
     },
     {
       "key": "family:cetirizine-amin",

@@ -6,13 +6,13 @@
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 65,
+    "withCandidateEvidence": 66,
     "exactPackageVerified": 17,
     "pendingExactPackage": 58,
-    "currentExactStorage": 114,
-    "currentActiveMissingExactStorageNonConflict": 589,
-    "exactGeneralStorageVerified": 45,
-    "pendingGeneralStorageVerification": 30,
+    "currentExactStorage": 115,
+    "currentActiveMissingExactStorageNonConflict": 588,
+    "exactGeneralStorageVerified": 46,
+    "pendingGeneralStorageVerification": 29,
     "releaseApprovedExactPackage": 17
   },
   "records": [
@@ -627,17 +627,33 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب سوسپانسیون ایبوپروفن داروپخش (۱۰۰ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۲۰ میلی‌لیتری با طعم توت‌فرنگی)، در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور نگهداری و از یخ‌زدگی محافظت کنید. پس از هر بار مصرف درپوش بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/ffcf0ab1-deb6-4f46-ae8c-7bfcffd8298c.jpg",
+        "https://zibalife.ir/drug-search/app/img/cabc8d8c-b698-41c2-8fc7-da7636eeb5d0.jpg",
+        "https://zibalife.ir/drug-search/app/img/e8dd74de-15ca-4db4-85f0-2096252c7286.jpg",
+        "https://zibalife.ir/drug-search/app/drug/48242/%D8%A7%DB%8C%D8%A8%D9%88%D9%BE%D8%B1%D9%88%D9%81%D9%86-%D8%A8%D8%AF%D9%88%D9%86-%D8%AC%D8%B9%D8%A8%D9%87-%DA%86%D8%A7%D9%BE%DB%8C"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای ایبوپروفن — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "storageGapFa": "پس از هر بار مصرف درپوش بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-rvda",
         "manufacturer": null,
         "holder": "کارخانجات دارو پخش",
         "unreadPackageImages": []
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب سوسپانسیون ایبوپروفن داروپخش (۱۰۰ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۲۰ میلی‌لیتری با طعم توت‌فرنگی)، در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور نگهداری و از یخ‌زدگی محافظت کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/ffcf0ab1-deb6-4f46-ae8c-7bfcffd8298c.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از هر بار مصرف درپوش بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/ffcf0ab1-deb6-4f46-ae8c-7bfcffd8298c.jpg"
       }
     },
     {
