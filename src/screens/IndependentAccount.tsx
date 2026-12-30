@@ -362,8 +362,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const [data, setData] = useState<Workspace | null>(null);
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
-  const [guestIssueEnabled,setGuestIssueEnabled]=useState(false);
-  const [guestInviteText,setGuestInviteText]=useState('');
+  const [guestIssueAvailability,setGuestIssueAvailability]=useState<{context:string;enabled:boolean}|null>(null);
+  const [guestInvitation,setGuestInvitation]=useState<{context:string;text:string}|null>(null);
+  const guestIssueEnabled=user?.role==='pharmacist'&&surface==='desk'&&guestIssueAvailability?.context===user.context&&guestIssueAvailability.enabled===true;
+  const guestInviteText=guestInvitation&&guestInvitation.context===user?.context?guestInvitation.text:'';
   const guestIssueAttempt=useRef<{signature:string;id:string}|null>(null);
   const [sessionCheck, setSessionCheck] = useState<'checking' | 'signed-out' | 'unavailable' | 'confirmed'>('checking');
   const [showLabForm, setShowLabForm] = useState(false);
@@ -383,7 +385,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     consentAttempts.current.clear();
     setUser(null);
     setData(null);
-    setGuestIssueEnabled(false);setGuestInviteText('');guestIssueAttempt.current=null;
+    setGuestIssueAvailability(null);setGuestInvitation(null);guestIssueAttempt.current=null;
     setSessionCheck('signed-out');
     setShowLabForm(false);
     setShowFollowupForm(false);setFollowupTarget(undefined);
@@ -659,10 +661,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   }
 
   useEffect(()=>{
-    let valid=true;setGuestIssueEnabled(false);setGuestInviteText('');guestIssueAttempt.current=null;
+    let valid=true;setGuestIssueEnabled(false);setGuestInvitation(null);guestIssueAttempt.current=null;
     if(user?.role==='pharmacist'&&surface==='desk'){
       void api<{enabled:boolean;issueEnabled?:boolean}>('auth/guest/options',undefined,user.context).then(result=>{
-        if(valid&&current.current===user.context)setGuestIssueEnabled(result.enabled===true&&result.issueEnabled===true);
+        if(valid&&current.current===user.context)setGuestIssueAvailability({context:user.context,enabled:result.enabled===true&&result.issueEnabled===true});
       }).catch(()=>{});
     }
     return ()=>{valid=false;};
@@ -688,7 +690,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         const result=await api<{message:string}>('guest-issue',{phone,card,consent,requestId},context);
         if(!active.current||current.current!==context)return;
         if(!/https:\/\/manokid\.com\/#\/guest-care\?invite=[A-Za-z0-9_-]{43}$/.test(result.message))throw Error('پیوند معتبر آماده نشد؛ وضعیت را بررسی کنید.');
-        setGuestInviteText(result.message);guestIssueAttempt.current=null;form.reset();
+        setGuestInvitation({context,text:result.message});guestIssueAttempt.current=null;form.reset();
         setNotice('کارت مهمان ثبت شد؛ پیامک هنوز ارسال نشده است.');
       });
     }catch(error){setNotice(error instanceof Error?error.message:'دستور مهمان معتبر نیست.');}
