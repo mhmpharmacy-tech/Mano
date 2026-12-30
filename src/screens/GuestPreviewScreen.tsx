@@ -13,7 +13,7 @@ export function GuestPreviewScreen({locator}:{locator:string|null}){
  const [enabled,setEnabled]=useState<boolean|null>(locator?null:false),[card,setCard]=useState<GuestCard|null>(null),[code,setCode]=useState(''),[asked,setAsked]=useState(false),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[resendSeconds,setResendSeconds]=useState(0);
  const active=useRef(true),revision=useRef(0),working=useRef(false),hadCard=useRef(false);
  useEffect(()=>{
-  active.current=true;setAdoptionConsent(false);setAdoptionStatus('');setSaved(false);
+  active.current=true; // RouteErrorBoundary is keyed by the exact locator; new locator remounts this view.
   if(!locator)return ()=>{active.current=false;revision.current++;};
   void guestApi<{enabled:boolean;adoptionEnabled?:boolean}>('options').then(result=>{if(active.current){setEnabled(result.enabled===true);setAdoptionEnabled(result.adoptionEnabled===true);}}).catch(()=>{if(active.current)setEnabled(false);});
   return ()=>{active.current=false;revision.current++;};
