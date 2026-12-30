@@ -1,0 +1,39 @@
+name: MANO bounded owner role (disposable)
+on:
+  pull_request:
+    paths:
+      - 'independent-backend/care/owner-web-*'
+      - '.github/workflows/mano-owner-limited.yml'
+permissions:
+  contents: read
+jobs:
+  owner-role:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local-disposable
+          POSTGRES_DB: mano_care
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd 'pg_isready -U postgres -d mano_care'
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGDATABASE: mano_care
+      PGUSER: postgres
+      PGPASSWORD: local-disposable
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'CREATE ROLE mano_care_app NOLOGIN;'
+          psql -v ON_ERROR_STOP=1 -f independent-backend/care/schema.sql
+          psql -v ON_ERROR_STOP=1 -f independent-backend/care/staff-email.sql
+          psql -v ON_ERROR_STOP=1 -f independent-backend/care/owner-audit.sql
+          psql -v ON_ERROR_STOP=1 -f independent-backend/care/owner-web-limited.sql
+          psql -v ON_ERROR_STOP=1 -f independent-backend/care/owner-web-limited.test.sql
