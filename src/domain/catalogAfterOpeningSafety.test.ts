@@ -140,7 +140,7 @@ test('all 75 storage records distinguish verified general storage from unresolve
   assert.ok(review.records.every(row => row.releaseApproved === approvedKeys.includes(row.key)));
   const pending = reconciled.filter(row => row.storageReconciliation20261226 === 'exact_general_storage_verified_in_use_pending');
   const complete = reconciled.filter(row => row.storageReconciliation20261226 === 'manufacturer_storage_and_in_use_verified');
-  assert.deepEqual(pending.map(row => row.key).sort(), ["family:acetaminophen-hakim","family:cetirizine-daroupakhsh","family:ibukim-hakim","family:stadin-d-raha-200","family:stadin-dc-raha-200","family:stadin-g-raha-200","pack:colda-maris-pro-20","pack:salmex-sina-mdi-25-200"]);
+  assert.deepEqual(pending.map(row => row.key).sort(), ["family:acetaminophen-hakim","family:cetirizine-daroupakhsh","family:ibukim-hakim","family:stadin-d-raha-200","family:stadin-dc-raha-200","family:stadin-g-raha-200","pack:colda-maris-pro-20","pack:salmex-sina-mdi-25-200","pack:vitane-irovit-lipo-forte-30"]);
   assert.deepEqual(complete.map(row => row.key).sort(), approvedKeys.sort());
   for (const row of reconciled) {
     const profile = getCatalogReferenceProfile(row.key);
