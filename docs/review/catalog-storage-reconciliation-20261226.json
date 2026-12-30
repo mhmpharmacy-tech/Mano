@@ -9,10 +9,10 @@
     "withCandidateEvidence": 67,
     "exactPackageVerified": 18,
     "pendingExactPackage": 57,
-    "currentExactStorage": 118,
-    "currentActiveMissingExactStorageNonConflict": 585,
-    "exactGeneralStorageVerified": 49,
-    "pendingGeneralStorageVerification": 26,
+    "currentExactStorage": 119,
+    "currentActiveMissingExactStorageNonConflict": 584,
+    "exactGeneralStorageVerified": 50,
+    "pendingGeneralStorageVerification": 25,
     "releaseApprovedExactPackage": 18
   },
   "records": [
@@ -2370,14 +2370,27 @@
           "https://www.darukade.com"
         ]
       },
-      "status": "retail_candidate",
-      "candidateEvidenceFa": "داروخانه‌ها کمتر از ۳۰ درجه، در جعبه و حفاظت از رطوبت/نور و یخ‌زدگی گزارش کرده‌اند. در بررسی قبلی دیجـی آنلاین یک ماه پس از بازشدن و بستن درپوش گزارش شد؛ دسترسی مجدد به آن صفحه ممکن نشد. این مهلت تا رؤیت بروشور همین بسته قطعی نیست.",
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق جعبه شربت زینگامان آرتیمان ۱۲۰ میلی‌لیتری، در جای خنک و خشک و دور از دسترس کودکان نگهداری کنید. پنل انگلیسی عدد دما یا مدت مصرف ندارد. زیر ۳۰ درجه و یک ماه در متن داروکده آمده و به پروفایل منتقل نشد.",
       "candidateSources": [
+        "https://statics.darukade.com/Images/Products/1249128449202282011.jpg",
+        "https://darukade.com/products/supplement-kids-appetizer-suplements-961/syrup-zingaman-apptizer-8449",
         "https://shafacenter.com/product/syrup-zyngaman/",
         "https://digionlinepharmacy.com/product/zingaman-apptizer/"
       ],
       "releaseApproved": false,
-      "storageGapFa": "داروخانه‌ها کمتر از ۳۰ درجه، در جعبه و حفاظت از رطوبت/نور و یخ‌زدگی گزارش کرده‌اند. در بررسی قبلی دیجـی آنلاین یک ماه پس از بازشدن و بستن درپوش گزارش شد؛ دسترسی مجدد به آن صفحه ممکن نشد. این مهلت تا رؤیت بروشور همین بسته قطعی نیست."
+      "storageGapFa": "مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است. حد عددی دما روی پنل خوانده‌شده درج نشده است.",
+      "verifiedGeneralStorage": {
+        "textFa": "طبق جعبه شربت زینگامان آرتیمان ۱۲۰ میلی‌لیتری، در جای خنک و خشک و دور از دسترس کودکان نگهداری کنید.",
+        "sourceUrl": "https://statics.darukade.com/Images/Products/1249128449202282011.jpg",
+        "scope": "exact_pack_label_via_darukade",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://statics.darukade.com/Images/Products/1249128449202282011.jpg"
+      }
     },
     {
       "key": "pack:minoo-gripe-mixture-120",
@@ -2542,10 +2555,12 @@
         ]
       },
       "status": "retail_candidate",
-      "candidateEvidenceFa": "در بسته و جای خشک و خنک؛ یک فروشگاه مهلت ۳ ماه ذکر می‌کند؛ الزام یخچال اثبات نشده.",
+      "candidateEvidenceFa": "در بسته و جای خشک و خنک؛ یک فروشگاه مهلت ۳ ماه ذکر می‌کند؛ الزام یخچال اثبات نشده. تصویر داروکده نام و حجم ۲۰۰ میلی‌لیتر را نشان می‌دهد. متن داروکده زیر ۲۵ درجه، خشک و دور از نور ذکر می‌کند. پنل نگهداری خوانا نیست.",
       "candidateSources": [
         "https://digionlinepharmacy.com/product/immunace-syrup/",
-        "https://nariix.com/خرید/مکمل-دارویی/pid_15373215/شربت-ایمیونس-ویتابیوتیکس-200-میلی-لیتر/"
+        "https://nariix.com/خرید/مکمل-دارویی/pid_15373215/شربت-ایمیونس-ویتابیوتیکس-200-میلی-لیتر/",
+        "https://darukade.com/products/supplement-kids-immune-system-suplements-960/syrup-immunace-syrup-6269",
+        "https://statics.darukade.com/Images/Products/1741562692025101111.jpg"
       ],
       "releaseApproved": false,
       "storageGapFa": "در بسته و جای خشک و خنک؛ یک فروشگاه مهلت ۳ ماه ذکر می‌کند؛ الزام یخچال اثبات نشده."
