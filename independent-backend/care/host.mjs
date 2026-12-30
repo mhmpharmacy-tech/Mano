@@ -142,6 +142,7 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
       requireValue(actor && actor.id===initialActor.id && actor.context===initialActor.context,401,'LOGIN_REQUIRED');
       if(req.method==='GET' && req.path==='/session') return {role:actor.role,label:actor.label,context:actor.context};
       requireValue(req.headers['x-mano-context']===actor.context,409,'SESSION_CHANGED');
+      if(req.method==='GET' && req.path==='/guest-history/options') return {enabled:actor.role==='family'&&Boolean(options.guestPreview?.history)};
       if(req.method==='GET' && req.path==='/notifications') {
         requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
         if(!notifications)return {enabled:false,items:[]};
@@ -234,6 +235,12 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
       }
       requireValue(req.method==='POST',404,'NOT_FOUND');
       if(req.path==='/logout') {requireValue(exactBodyFields(req.body,[]));await client.query('SELECT mano_care.logout()');return {ok:true};}
+      if(['/guest-adopt','/guest-history','/guest-history-discard'].includes(req.path)){
+        const service=options.guestPreview?.history;requireValue(service,404,'NOT_FOUND');
+        if(req.path==='/guest-adopt')return service.adopt(client,actor,req.body,cookie(req,'__Host-mano-guest-view'));
+        if(req.path==='/guest-history')return service.list(client,actor,req.body);
+        return service.discard(client,actor,req.body);
+      }
       if(req.path==='/guest-issue')return issueConfirmedGuestCard(client,actor,req.body,options.guestPreview);
       if(req.path==='/guest-directory')return listStaffGuestCards(client,actor,req.body,options.guestPreview);
       if(req.path==='/guest-revoke')return revokeStaffGuestCard(client,actor,req.body,options.guestPreview);

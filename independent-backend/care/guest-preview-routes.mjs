@@ -8,7 +8,7 @@ const flowCookie='__Host-mano-guest-flow',challengeCookie='__Host-mano-guest-cha
 const guarded=res=>res.set('Cache-Control','no-store').set('Referrer-Policy','no-referrer');
 const invalid=res=>res.status(401).json({code:'GUEST_UNAVAILABLE'});
 const optionsOk=x=>Boolean(x&&x.store&&['begin','settle','redeem','read'].every(k=>typeof x.store[k]==='function')&&typeof x.dispatchOtp==='function');
-function guestCardView(result){
+export function guestCardView(result){
  const c=result?.card;
  if(!c||typeof c.medicine!=='string'||typeof c.strength!=='string'||typeof c.instructions!=='string'||typeof c.followUp!=='string'||typeof c.issuerLabel!=='string')return null;
  const s=c.review?.patientSnapshot;
@@ -16,7 +16,7 @@ function guestCardView(result){
  return {medicine:c.medicine,strength:c.strength,instructions:c.instructions,followUp:c.followUp,issuerLabel:c.issuerLabel,issuedAt:result.issuedAt,patientSnapshot:{ageMonths:s.ageMonths,weightGrams:s.weightGrams,ageDate:s.ageDate,weightDate:s.weightDate}};
 }
 export function registerGuestPreviewRoutes(app,config,cookie,cookieOptions){
- app.get('/api/care/auth/guest/options',(_req,res)=>guarded(res).json({enabled:optionsOk(config),...(optionsOk(config)&&guestIssueAvailable(config)?{issueEnabled:true}:{}),...(optionsOk(config)&&guestInviteAvailable(config)?{inviteDeliveryEnabled:true}:{}),...(optionsOk(config)&&typeof config.store.listMine==='function'&&typeof config.store.revokeMine==='function'?{directoryEnabled:true}:{})}));
+ app.get('/api/care/auth/guest/options',(_req,res)=>guarded(res).json({enabled:optionsOk(config),...(optionsOk(config)&&guestIssueAvailable(config)?{issueEnabled:true}:{}),...(optionsOk(config)&&guestInviteAvailable(config)?{inviteDeliveryEnabled:true}:{}),...(optionsOk(config)&&config.history?{adoptionEnabled:true}:{}),...(optionsOk(config)&&typeof config.store.listMine==='function'&&typeof config.store.revokeMine==='function'?{directoryEnabled:true}:{})}));
  app.post('/api/care/auth/guest/:step',async(req,res)=>{
   guarded(res);
   if(!optionsOk(config))return res.status(404).json({code:'GUEST_UNAVAILABLE'});

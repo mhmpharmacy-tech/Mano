@@ -15,6 +15,7 @@ import { prepareFamilyPhone } from './family-phone.mjs';
 import { prepareSmsNoticeWorker } from './sms-notice-worker.mjs';
 import {prepareSmsNoticeConsent,createSmsNoticeConsent} from './sms-notice-consent.mjs';
 import {prepareGuestInviteQueue} from './guest-invite-delivery.mjs';
+import {prepareGuestFamilyHistory} from './guest-family-history.mjs';
 
 function peerAddress(value){
   const address=String(value??'').trim();
@@ -66,6 +67,7 @@ async function reviewOptions(pool,status,env,options){
   const familyPhone=await prepareFamilyPhone(pool,status,env);
   if(!familyPhone)return configured;
   configured={...configured,familyPhone};
+  if(configured.guestPreview){const history=await prepareGuestFamilyHistory(pool,status,env);if(history)configured={...configured,guestPreview:{...configured.guestPreview,history}};}
   const consent=await prepareSmsNoticeConsent(pool,false);
   if(!consent)return configured;
   const worker=await prepareSmsNoticeWorker(env);

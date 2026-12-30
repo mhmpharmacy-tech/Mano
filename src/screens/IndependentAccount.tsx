@@ -377,7 +377,7 @@ function FollowupRecordForm({ children, cases, onSubmit, initialTarget }: {
 }
 
 type GuestDirectoryCursor={before:string;digest:string};
-type GuestDirectoryPage={items:{id:string;medicine:string;strength:string;createdAt:string;expiresAt:string}[];nextCursor:GuestDirectoryCursor|null};
+type GuestDirectoryPage={items:{id:string;medicine:string;strength:string;createdAt:string;expiresAt:string|null;saved?:boolean}[];nextCursor:GuestDirectoryCursor|null};
 function GuestDirectory({load,cancel,onRevoked}:{load:(cursor:GuestDirectoryCursor|null)=>Promise<GuestDirectoryPage>;cancel:(id:string)=>Promise<{ok:true}>;onRevoked:()=>void}){
   const [page,setPage]=useState<GuestDirectoryPage|null>(null);
   const [busy,setBusy]=useState(false);
@@ -393,22 +393,70 @@ function GuestDirectory({load,cancel,onRevoked}:{load:(cursor:GuestDirectoryCurs
     setBusy(true);setStatus('');setSelected(null);
     try{
       const result=await cancel(id);if(result.ok!==true)throw Error();
-      onRevoked();setPage(await load(null));setStatus('دسترسی مهمان لغو شد؛ برای اصلاح دستور، کارت جدید صادر کنید.');
+      onRevoked();setPage(await load(null));setStatus('دسترسی به همین دستور لغو شد؛ نسخه ذخیره‌شده نیز در صورت وجود بی‌اعتبار است.');
     }catch{setPage(null);setStatus('وضعیت لغو مشخص نیست؛ ابتدا فهرست را دوباره بررسی کنید.');}
     finally{setBusy(false);}
   }
   return <details className="space-y-3 rounded-xl border border-[var(--mano-border)] p-3" data-testid="guest-directory-panel">
-    <summary className="min-h-11 cursor-pointer font-extrabold">دستورهای فعال مهمان و لغو دسترسی</summary>
-    <p className="text-sm leading-7">فقط دستورهای فعال صادرشده توسط همین حساب. لغو دسترسی لینک و مشاهدهٔ مهمان را متوقف می‌کند؛ برای اصلاح، دستور تازه صادر کنید.</p>
+    <summary className="min-h-11 cursor-pointer font-extrabold">دستورهای مهمان، سوابق ذخیره‌شده و لغو دسترسی</summary>
+    <p className="text-sm leading-7">فقط دستورهای صادرشده توسط همین حساب. لغو دسترسی، لینک مهمان و نسخه ذخیره‌شده در حساب خانواده را بی‌اعتبار می‌کند؛ برای اصلاح دستور تازه صادر کنید.</p>
     <button className="mano-btn-secondary min-h-11" disabled={busy} type="button" onClick={()=>void refresh(null)}>به‌روزرسانی فهرست</button>
     {page&&<>{page.items.length===0?<p className="text-sm">دستور فعال مهمان وجود ندارد.</p>:<ul className="space-y-2">{page.items.map(item=><li key={item.id} className="space-y-2 rounded-lg border border-[var(--mano-border)] p-3">
-      <p className="font-bold">{item.medicine} {item.strength}</p><p className="text-xs">زمان صدور: <bdi>{item.createdAt}</bdi> · پایان دسترسی: <bdi>{item.expiresAt}</bdi></p>
+      <p className="font-bold">{item.medicine} {item.strength}</p><p className="text-xs">زمان صدور: <bdi>{item.createdAt}</bdi> · {item.saved?'سابقه ذخیره‌شده در حساب خانواده':<>پایان دسترسی: <bdi>{item.expiresAt}</bdi></>}</p>
       {selected===item.id?<div className="space-y-2"><p className="text-sm font-bold">دسترسی خانواده به همین دستور لغو شود؟</p><button className="mano-btn-secondary min-h-11" type="button" disabled={busy} onClick={()=>void revoke(item.id)}>تأیید لغو دسترسی</button><button className="mano-btn-secondary min-h-11" type="button" onClick={()=>setSelected(null)}>انصراف</button></div>:<button className="mano-btn-secondary min-h-11" type="button" disabled={busy} onClick={()=>setSelected(item.id)}>لغو دسترسی</button>}
     </li>)}</ul>}{page.nextCursor&&<button className="mano-btn-secondary min-h-11" type="button" disabled={busy} onClick={()=>void refresh(page.nextCursor)}>صفحهٔ بعد</button>}</>}
     {status&&<p role="status" className="text-sm">{status}</p>}
   </details>;
 }
 
+type GuestHistoryCard={medicine:string;strength:string;instructions:string;followUp:string;issuerLabel:string;issuedAt:string;patientSnapshot:{ageMonths:number;weightGrams:number;weightDate:string}};
+type GuestHistoryPage={items:{id:string;savedAt:string;status:'saved'|'withdrawn'|'unavailable';card?:GuestHistoryCard}[];nextCursor:GuestDirectoryCursor|null};
+function GuestFamilyHistory({context,options,load,discard}:{context:string;options:()=>Promise<{enabled:boolean}>;load:(cursor:GuestDirectoryCursor|null)=>Promise<GuestHistoryPage>;discard:(id:string)=>Promise<{ok:true}>}){
+ const [enabled,setEnabled]=useState(false),[page,setPage]=useState<GuestHistoryPage|null>(null),[status,setStatus]=useState(''),[busy,setBusy]=useState(false),[selected,setSelected]=useState<string|null>(null);
+ const active=useRef(false),revision=useRef(0),working=useRef(false),loaded=useRef(false),cursorRef=useRef<GuestDirectoryCursor|null>(null);
+ async function refresh(cursor:GuestDirectoryCursor|null,quiet=false){
+  if(working.current)return;
+  working.current=true;const token=++revision.current;
+  if(!quiet)setBusy(true);setSelected(null);
+  try{
+   const next=await load(cursor);
+   if(active.current&&token===revision.current&&document.visibilityState==='visible'){
+    if(!Array.isArray(next.items))throw Error();
+    cursorRef.current=cursor;loaded.current=true;setPage(next);setStatus('');
+   }
+  }catch{if(active.current&&token===revision.current){setPage(null);loaded.current=false;setStatus('سابقه از سرور تأیید نشد؛ دوباره بررسی کنید.');}}
+  finally{working.current=false;if(active.current)setBusy(false);}
+ }
+ useEffect(()=>{
+  active.current=true;
+  void options().then(r=>{if(active.current)setEnabled(r.enabled===true);}).catch(()=>{});
+  const hide=()=>{if(document.visibilityState!=='visible'){revision.current++;loaded.current=false;setPage(null);setSelected(null);setStatus('');}};
+  document.addEventListener('visibilitychange',hide);
+  const timer=window.setInterval(()=>{if(loaded.current&&document.visibilityState==='visible'&&!working.current)void refresh(cursorRef.current,true);},20000);
+  return()=>{active.current=false;revision.current++;loaded.current=false;document.removeEventListener('visibilitychange',hide);window.clearInterval(timer);};
+ },[context]);
+ async function remove(id:string){
+  if(working.current||selected!==id)return;
+  working.current=true;const token=++revision.current;setBusy(true);setPage(null);loaded.current=false;setSelected(null);
+  try{
+   if((await discard(id)).ok!==true)throw Error();
+   if(active.current&&token===revision.current){setStatus('سابقه از این حساب حذف شد.');working.current=false;await refresh(null);}
+  }catch{if(active.current&&token===revision.current)setStatus('حذف تأیید نشد؛ سابقه را دوباره بررسی کنید.');}
+  finally{working.current=false;if(active.current)setBusy(false);}
+ }
+ if(!enabled)return null;
+ return <details className="space-y-3 rounded-xl border border-[var(--mano-border)] p-3" data-testid="guest-family-history">
+  <summary className="min-h-11 cursor-pointer font-extrabold">سابقه دستورهای مهمان ذخیره‌شده</summary>
+  <p className="text-sm leading-7">این موارد سابقهٔ دستور قبلی هستند، نه درمان فعال یا نسخهٔ جدید. برای تکرار مصرف یا تغییر سن، وزن و وضعیت کودک از داروساز راهنمایی بگیرید.</p>
+  <button type="button" className="mano-btn-secondary min-h-11" disabled={busy} onClick={()=>void refresh(null)}>نمایش و به‌روزرسانی سابقه</button>
+  {page&&(page.items.length===0?<p className="text-sm">سابقه‌ای ذخیره نشده است.</p>:<ul className="space-y-2">{page.items.map(item=><li key={item.id} className="rounded-xl border p-3 space-y-2">
+    {item.status==='saved'&&item.card?<details><summary className="min-h-11 cursor-pointer font-bold">{item.card.medicine} {item.card.strength}</summary><p className="text-xs">دستور تاریخی · داروساز: {item.card.issuerLabel} · تاریخ: <bdi>{item.card.issuedAt}</bdi></p><p className="text-xs">سن و وزن ثبت‌شده: {item.card.patientSnapshot.ageMonths} ماه، {item.card.patientSnapshot.weightGrams/1000} کیلوگرم؛ تاریخ وزن {item.card.patientSnapshot.weightDate}</p><p className="whitespace-pre-wrap break-words leading-7">{item.card.instructions}</p><p className="whitespace-pre-wrap text-sm">پیگیری قبلی: {item.card.followUp}</p></details>:<p className="text-sm">{item.status==='withdrawn'?'این دستور توسط داروساز لغو شده است.':'این سابقه اکنون قابل تأیید نیست.'}</p>}
+    {selected===item.id?<div className="space-y-2"><p className="text-sm">این سابقه از حساب حذف شود؟</p><button className="mano-btn-secondary min-h-11" type="button" disabled={busy} onClick={()=>void remove(item.id)}>تأیید حذف سابقه</button><button className="mano-btn-secondary min-h-11" type="button" onClick={()=>setSelected(null)}>انصراف</button></div>:<button className="mano-btn-secondary min-h-11" type="button" disabled={busy} onClick={()=>setSelected(item.id)}>حذف از سابقه</button>}
+  </li>)}</ul>)}
+  {page?.nextCursor&&<button type="button" className="mano-btn-secondary min-h-11" disabled={busy} onClick={()=>void refresh(page.nextCursor)}>صفحهٔ بعد</button>}
+  {status&&<p role="status" className="text-sm">{status}</p>}
+ </details>;
+}
 export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const { navigate, route } = useMano();
   const [user, setUser] = useState<Account | null>(null);
@@ -964,6 +1012,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         {surface === 'desk' && !family && data && <div className={section}><PrivateLiquidConsistency key={'liquid-check:'+user.context}
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/></div>}
         {surface === 'profile' && family && !data && <p role="status" className="mano-sheet-section text-sm leading-6">فهرست پرونده‌ها هنوز از سرور تأیید نشده است. برای جلوگیری از ثبت تکراری، ابتدا اتصال را بررسی و پرونده‌ها را به‌روزرسانی کنید.</p>}
+        {surface==='cards'&&family&&data&&<GuestFamilyHistory key={'guest-history:'+user.context} context={user.context}
+          options={()=>api<{enabled:boolean}>('guest-history/options',undefined,user.context)}
+          load={cursor=>api<GuestHistoryPage>('guest-history',{cursor},user.context)}
+          discard={id=>api<{ok:true}>('guest-history-discard',{id},user.context)}/>}
         {surface==='profile'&&family&&data&&<FamilyPhoneBinding key={'phone:'+user.context} context={user.context}/>}
         {surface === 'profile' && family && data && <>
           {data.pushDevice && (data.pushDevice.registered||data.pushDevice.registrationEnabled) && <FamilyPushDevice key={'push-device:'+user.context} status={data.pushDevice} save={async request=>{

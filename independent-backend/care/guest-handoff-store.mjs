@@ -65,7 +65,7 @@ export function createGuestHandoffStore(pool,smsKey,guestKey){
    const items=rows.map(row=>{
     let medicine='دستور نامشخص',strength='';
     try{const c=openGuestCard(row.card_cipher,guestKey,context(row.locator_digest,row));medicine=c.medicine;strength=c.strength;}catch{/* Allow cancellation even if decryption fails. */}
-    return {id:row.locator_digest,medicine,strength,createdAt:row.created_at,expiresAt:row.expires_at};
+    return {id:row.locator_digest,medicine,strength,createdAt:row.created_at,expiresAt:row.expires_at,...(row.expires_at===null?{saved:true}:{})};
    });
    const last=rows.at(-1);
    return {items,nextCursor:rows.length===50?{before:last.created_at,digest:last.locator_digest}:null};

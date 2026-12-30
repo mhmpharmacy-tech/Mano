@@ -9,12 +9,13 @@ async function guestApi<T>(step:string,body?:Record<string,string>):Promise<T>{
 }
 const ascii=(s:string)=>s.replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-0x6f0)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660));
 export function GuestPreviewScreen({locator}:{locator:string|null}){
+ const [adoptionEnabled,setAdoptionEnabled]=useState(false),[adoptionConsent,setAdoptionConsent]=useState(false),[adoptionStatus,setAdoptionStatus]=useState(''),[saved,setSaved]=useState(false);
  const [enabled,setEnabled]=useState<boolean|null>(locator?null:false),[card,setCard]=useState<GuestCard|null>(null),[code,setCode]=useState(''),[asked,setAsked]=useState(false),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[resendSeconds,setResendSeconds]=useState(0);
  const active=useRef(true),revision=useRef(0),working=useRef(false),hadCard=useRef(false);
  useEffect(()=>{
-  active.current=true;
+  active.current=true;setAdoptionConsent(false);setAdoptionStatus('');setSaved(false);
   if(!locator)return ()=>{active.current=false;revision.current++;};
-  void guestApi<{enabled:boolean}>('options').then(result=>{if(active.current)setEnabled(result.enabled===true);}).catch(()=>{if(active.current)setEnabled(false);});
+  void guestApi<{enabled:boolean;adoptionEnabled?:boolean}>('options').then(result=>{if(active.current){setEnabled(result.enabled===true);setAdoptionEnabled(result.adoptionEnabled===true);}}).catch(()=>{if(active.current)setEnabled(false);});
   return ()=>{active.current=false;revision.current++;};
  },[locator]);
  async function refreshCard(current:number,quiet=false){
@@ -30,7 +31,7 @@ export function GuestPreviewScreen({locator}:{locator:string|null}){
   if(!enabled||!locator)return;
   const refresh=()=>{if(!working.current&&document.visibilityState==='visible')void refreshCard(++revision.current,true);};
   refresh();
-  const onVisibility=()=>{if(document.visibilityState!=='visible'){revision.current++;setCard(null);}else refresh();};
+  const onVisibility=()=>{if(document.visibilityState!=='visible'){revision.current++;setCard(null);setAdoptionConsent(false);setAdoptionStatus('');}else refresh();};
   document.addEventListener('visibilitychange',onVisibility);
   // Recheck the live card, never preserve stale instructions on network failure/revocation.
   const interval=window.setInterval(()=>{if(hadCard.current&&!working.current&&document.visibilityState==='visible')void refreshCard(++revision.current,true);},20000);
@@ -51,6 +52,22 @@ export function GuestPreviewScreen({locator}:{locator:string|null}){
   event.preventDefault();
   if(!locator||!/^\d{8}$/.test(ascii(code)))return;
   void perform(async()=>{await guestApi('finish',{locator,code:ascii(code)});if(active.current){setCode('');await refreshCard(revision.current);}});
+ }
+ function adopt(){
+  if(!locator||!adoptionConsent||!card||!adoptionEnabled||saved)return;
+  void perform(async()=>{
+   const attemptRevision=revision.current;
+   try{
+    const options={credentials:'same-origin' as const,cache:'no-store' as const,referrerPolicy:'no-referrer' as const,redirect:'error' as const,signal:AbortSignal.timeout(10000)};
+    const session=await fetch('/api/care/session',{...options,headers:{'X-Mano-Care':'1'}});
+    if(!session.ok)throw Error();
+    const account=await session.json() as {role:string;context:string};
+    if(account.role!=='family'||typeof account.context!=='string')throw Error();
+    const response=await fetch('/api/care/guest-adopt',{...options,method:'POST',headers:{'X-Mano-Care':'1','X-Mano-Context':account.context,'Content-Type':'application/json'},body:JSON.stringify({locator,consent:'guest-history-v1'})});
+    if(!response.ok||(await response.json()).ok!==true)throw Error();
+    if(active.current&&revision.current===attemptRevision&&document.visibilityState==='visible'){setSaved(true);setAdoptionConsent(false);setAdoptionStatus('این دستور به‌عنوان سابقه در حساب خانواده ذخیره شد؛ برای مصرف دوباره بازبینی داروساز لازم است.');}
+   }catch{if(active.current&&revision.current===attemptRevision&&document.visibilityState==='visible')setAdoptionStatus('ذخیره تأیید نشد. با حساب خانواده‌ای که همین شماره در آن تأیید شده وارد شوید و لینک پیامک را دوباره باز کنید.');}
+  });
  }
  function leave(continueAccount:boolean){
   void perform(async()=>{setCard(null);await guestApi('leave',{});if(active.current)window.location.hash=continueAccount?'#/family-login':'#/home';});
@@ -73,7 +90,10 @@ export function GuestPreviewScreen({locator}:{locator:string|null}){
     <p className="text-xs leading-6 text-[var(--mano-muted)]">سن ثبت‌شده: {card.patientSnapshot.ageMonths.toLocaleString('fa-IR')} ماه؛ وزن ثبت‌شده: {(card.patientSnapshot.weightGrams/1000).toLocaleString('fa-IR')} کیلوگرم. تاریخ وزن: {card.patientSnapshot.weightDate}. برای تغییر سن، وزن یا وضعیت بیماری با داروساز تماس بگیرید.</p>
     <h3 className="font-bold">دستور مصرف تأییدشده</h3><p className="whitespace-pre-wrap break-words rounded-xl border p-4 text-base leading-8">{card.instructions}</p>
     <h3 className="font-bold">پیگیری</h3><p className="whitespace-pre-wrap text-sm leading-7">{card.followUp}</p>
-    <p className="text-sm leading-7">اگر می‌خواهید پیگیری و ثبت پرونده را ادامه دهید، می‌توانید حساب خانواده بسازید. انتقال خودکار این کارت به حساب هنوز فعال نیست.</p>
+    <p className="text-sm leading-7">اگر می‌خواهید پیگیری و ثبت پرونده را ادامه دهید، می‌توانید حساب خانواده بسازید. {adoptionEnabled?'این کارت فقط با انتخاب شما و تأیید همین شماره در حساب، به‌عنوان سابقه ذخیره می‌شود؛ اگر حساب ندارید ابتدا حساب بسازید، شماره را تأیید کرده و همین لینک پیامک را دوباره باز کنید.':'انتقال خودکار این کارت به حساب هنوز فعال نیست.'}</p>
+    {adoptionEnabled&&!saved&&<div className="space-y-2 rounded-xl border p-3"><label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={adoptionConsent} onChange={event=>setAdoptionConsent(event.target.checked)}/>می‌خواهم همین دستور قبلی، نه یک درمان فعال جدید، در حساب خانواده‌ام ذخیره شود.</label><button type="button" className="mano-btn-secondary min-h-11 w-full" disabled={busy||!adoptionConsent} onClick={adopt}>ذخیره در حساب خانواده</button></div>}
+    {adoptionStatus&&<p role="status" className="text-sm leading-7">{adoptionStatus}</p>}
+    {saved&&<button type="button" className="mano-btn-primary min-h-12 w-full" disabled={busy} onClick={()=>void perform(async()=>{await guestApi('leave',{});if(active.current){setCard(null);window.location.hash='#/care-cards';}})}>مشاهدهٔ سابقه حساب</button>}
     <button type="button" className="mano-btn-primary min-h-12 w-full" disabled={busy} onClick={()=>leave(true)}>ساخت حساب یا ورود (اختیاری)</button>
     <button type="button" className="mano-btn-outline min-h-12 w-full" disabled={busy} onClick={()=>leave(false)}>پایان مشاهده</button>
    </section>}
