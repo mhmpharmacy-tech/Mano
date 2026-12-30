@@ -136,7 +136,7 @@ test('all 75 storage records distinguish verified general storage from unresolve
   assert.equal(reconciled.length, 75);
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
-  const approvedKeys = ["base:alhavi-vitokid","family:afamox-afachemi","family:afaxim-afachemi","family:amorax-dana","family:amorax-dana-125","family:amoxicillin-farabi","family:amoxicillin-kowsar","family:amoxicillin-loghman","family:amoxicillin-loghman-125","family:amoxil-jaber","family:azithromycin-farabi","family:clavicillin-kowsar","family:clavonate-arad","family:coamoxiclav-afachemi-125","family:coamoxiclav-jaber","family:coamoxiclav-tehranchemie-125","family:zadikid-alhavi","family:zimexir-exir","pack:simorgh-attentalin-120","pack:vitabiotics-immunace-liquid-200"];
+  const approvedKeys = ["base:alhavi-vitokid","family:afamox-afachemi","family:afaxim-afachemi","family:amorax-dana","family:amorax-dana-125","family:amoxicillin-farabi","family:amoxicillin-kowsar","family:amoxicillin-loghman","family:amoxicillin-loghman-125","family:amoxil-jaber","family:azithromycin-farabi","family:clavicillin-kowsar","family:clavonate-arad","family:coamoxiclav-afachemi-125","family:coamoxiclav-jaber","family:coamoxiclav-tehranchemie-125","family:zadikid-alhavi","family:zimexir-exir","pack:darou-afshan-pedia-ad-plus-k","pack:simorgh-attentalin-120","pack:vitabiotics-immunace-liquid-200"];
   assert.ok(review.records.every(row => row.releaseApproved === approvedKeys.includes(row.key)));
   const pending = reconciled.filter(row => row.storageReconciliation20261226 === 'exact_general_storage_verified_in_use_pending');
   const complete = reconciled.filter(row => row.storageReconciliation20261226 === 'manufacturer_storage_and_in_use_verified');
@@ -157,13 +157,14 @@ test('all 75 storage records distinguish verified general storage from unresolve
       if (row.key === 'base:eurhovital-ad-drops') assert.match(profile.afterOpeningNoteFa ?? '', /یخچال/, row.key);
       if (pending.includes(row)) assert.match(profile.afterOpeningNoteFa ?? '', /تأیید نشده است/, row.key);
       else {
-        const expectedInUse = row.key === 'pack:vitabiotics-immunace-liquid-200' ? /۳ ماه/ : ['family:zadikid-alhavi', 'base:alhavi-vitokid'].includes(row.key) ? /ظرف یک ماه/ : row.key === 'pack:simorgh-attentalin-120' ? /۳۰ روز/ : (row.key === 'family:afaxim-afachemi' || row.key.startsWith('family:amoxicillin-loghman')) ? /۱۴ روز/ : (row.key === 'family:clavicillin-kowsar' || row.key === 'family:clavonate-arad' || row.key === 'family:zimexir-exir') ? /۱۰ روز/ : /۷ روز/;
+        const expectedInUse = row.key === 'pack:vitabiotics-immunace-liquid-200' ? /۳ ماه/ : ['family:zadikid-alhavi', 'base:alhavi-vitokid'].includes(row.key) ? /ظرف یک ماه/ : ['pack:darou-afshan-pedia-ad-plus-k', 'pack:simorgh-attentalin-120'].includes(row.key) ? /۳۰ روز/ : (row.key === 'family:afaxim-afachemi' || row.key.startsWith('family:amoxicillin-loghman')) ? /۱۴ روز/ : (row.key === 'family:clavicillin-kowsar' || row.key === 'family:clavonate-arad' || row.key === 'family:zimexir-exir') ? /۱۰ روز/ : /۷ روز/;
         assert.match(profile.afterOpeningNoteFa ?? '', expectedInUse, row.key);
         if (row.key === 'family:clavicillin-kowsar') assert.match(profile.afterOpeningNoteFa ?? '', /۱۰ روز/, row.key);
         if (row.key === 'family:amorax-dana' || row.key === 'family:amorax-dana-125') assert.match(profile.afterOpeningNoteFa ?? '', /۷ روز در دمای اتاق یا ۱۴ روز در یخچال/, row.key);
         if (row.key === 'family:amoxil-jaber') assert.match(profile.afterOpeningNoteFa ?? '', /۱۴ روز/, row.key);
         if (row.key.endsWith('-farabi')) assert.match(profile.afterOpeningNoteFa ?? '', /۲۰ تا ۲۵/, row.key);
         else if (row.key === 'pack:vitabiotics-immunace-liquid-200') assert.match(profile.storageFa, /زیر ۲۵ درجه/, row.key);
+        else if (row.key === 'pack:darou-afshan-pedia-ad-plus-k') assert.match(profile.storageFa, /کمتر از ۳۰ درجه/, row.key);
         else if (row.key !== 'pack:simorgh-attentalin-120' && row.key !== 'family:zadikid-alhavi' && row.key !== 'base:alhavi-vitokid') assert.match(profile.afterOpeningNoteFa ?? '', /یخچال/, row.key);
         assert.doesNotMatch(profile.afterOpeningNoteFa ?? '', /تأیید نشده است/, row.key);
       }

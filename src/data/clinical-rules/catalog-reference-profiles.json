@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 122,
+    "withExactStorage": 123,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -49311,8 +49311,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "قطره پدیا آ د پلاس کا دارو افشان شایگان ۳۰ میلی‌لیتری را در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -49320,7 +49320,6 @@
         "strength",
         "pack",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 90,
@@ -49328,7 +49327,10 @@
       "sources": [
         "https://mosbatesabz.com/product/shaygan-darou-afshan-pedia-a-d-plus-k-oral-drops/",
         "https://www.darukade.com",
-        "https://mosbatesabz.com"
+        "https://mosbatesabz.com",
+        "https://statics.darukade.com/Images/Products/145252009520212331.jpg",
+        "https://statics.darukade.com/Images/Products/1451202009520212311.jpg",
+        "https://darukade.com/products/supplement-boost-baby-growth-320/drops-pedia-a-d-plus-k-20095"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -49343,7 +49345,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از هر بار مصرف در بطری را محکم ببندید. فرآورده تا ۳۰ روز پس از باز کردن در بطری قابل استفاده است.",
       "nutrientFacts": [
         {
           "ingredientFa": "ویتامین A",
@@ -49374,7 +49376,7 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۳۰ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "ویتامین‌های A، D و K",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "manufacturer_storage_and_in_use_verified"
     },
     {
       "key": "pack:osteo-healthimin-200",

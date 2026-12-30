@@ -7,13 +7,13 @@
     "reviewed": 75,
     "metadataConflictsResolved": 75,
     "withCandidateEvidence": 67,
-    "exactPackageVerified": 20,
-    "pendingExactPackage": 55,
-    "currentExactStorage": 122,
-    "currentActiveMissingExactStorageNonConflict": 581,
-    "exactGeneralStorageVerified": 53,
-    "pendingGeneralStorageVerification": 22,
-    "releaseApprovedExactPackage": 20
+    "exactPackageVerified": 21,
+    "pendingExactPackage": 54,
+    "currentExactStorage": 123,
+    "currentActiveMissingExactStorageNonConflict": 580,
+    "exactGeneralStorageVerified": 54,
+    "pendingGeneralStorageVerification": 21,
+    "releaseApprovedExactPackage": 21
   },
   "records": [
     {
@@ -2448,13 +2448,26 @@
           "https://mosbatesabz.com"
         ]
       },
-      "status": "retail_candidate",
-      "candidateEvidenceFa": "زیر ۳۰ درجه و دور از نور و رطوبت، پس از مصرف در بسته و در جعبه؛ مهلت اختصاصی اعلام نشده.",
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "قطره پدیا آ د پلاس کا دارو افشان شایگان ۳۰ میلی‌لیتری را در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری کنید. پس از هر بار مصرف در بطری را محکم ببندید. فرآورده تا ۳۰ روز پس از باز کردن در بطری قابل استفاده است. مهلت از پنل فارسی جعبه و حجم از روی بطری خوانده شد.",
       "candidateSources": [
+        "https://statics.darukade.com/Images/Products/145252009520212331.jpg",
+        "https://statics.darukade.com/Images/Products/1451202009520212311.jpg",
+        "https://darukade.com/products/supplement-boost-baby-growth-320/drops-pedia-a-d-plus-k-20095",
         "https://mosbatesabz.com/product/shaygan-darou-afshan-pedia-a-d-plus-k-oral-drops/"
       ],
-      "releaseApproved": false,
-      "storageGapFa": "زیر ۳۰ درجه و دور از نور و رطوبت، پس از مصرف در بسته و در جعبه؛ مهلت اختصاصی اعلام نشده."
+      "releaseApproved": true,
+      "verifiedGeneralStorage": {
+        "textFa": "قطره پدیا آ د پلاس کا دارو افشان شایگان ۳۰ میلی‌لیتری را در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری کنید.",
+        "sourceUrl": "https://statics.darukade.com/Images/Products/145252009520212331.jpg",
+        "scope": "exact_pack_label_via_darukade",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_pack_label_verified",
+        "textFa": "پس از هر بار مصرف در بطری را محکم ببندید. فرآورده تا ۳۰ روز پس از باز کردن در بطری قابل استفاده است.",
+        "sourceUrl": "https://statics.darukade.com/Images/Products/145252009520212331.jpg"
+      }
     },
     {
       "key": "pack:healthimin-zinc-gluconate-120",
@@ -2473,9 +2486,10 @@
         ]
       },
       "status": "retail_candidate",
-      "candidateEvidenceFa": "کمتر از ۳۰ درجه، دور از نور و محافظت از یخ‌زدگی؛ مهلت پس از بازشدن گزارش نشده.",
+      "candidateEvidenceFa": "کمتر از ۳۰ درجه، دور از نور و محافظت از یخ‌زدگی؛ مهلت پس از بازشدن گزارش نشده. تصویر بطری و جعبه مینو حجم ۱۲۰ میلی‌لیتر و ۵ میلی‌گرم روی در هر ۵ میلی‌لیتر را نشان می‌دهد. متن نگهداری در این نما خوانا نیست.",
       "candidateSources": [
-        "https://mosbatesabz.com/product/healthimin-zinc-gluconate-syrup/"
+        "https://mosbatesabz.com/product/healthimin-zinc-gluconate-syrup/",
+        "https://www.technolife.com/image/gallery-2-TLP-171257_7540f152-a2c3-4423-b37f-eaa0776704cf.png"
       ],
       "releaseApproved": false,
       "storageGapFa": "کمتر از ۳۰ درجه، دور از نور و محافظت از یخ‌زدگی؛ مهلت پس از بازشدن گزارش نشده."
