@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 96,
+    "withExactStorage": 101,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -9658,13 +9658,12 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "فرآورده‌های ترکیبی حاوی استامینوفن؛ خطر دریافت تکراری. وارفارین؛ نیازمند بررسی داروساز.",
       "warningsFa": "خطر آسیب کبدی در مصرف بیش از حد یا هم‌زمانی با فرآورده حاوی استامینوفن. بیماری کبدی و حساسیت به ترکیبات باید بررسی شوند. در شک به مصرف بیش از حد، ارزیابی فوری حتی بدون علامت لازم است. طبق AAP (2026)، مصرف زیر دو سال بدون راهنمایی پزشک توصیه نمی‌شود؛ تب در ۱۲ هفته نخست زندگی نیازمند ارزیابی فوری است. در واکنش پوستی شدید مانند تاول یا راش جدید، مصرف متوقف و ارزیابی پزشکی فوری انجام شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "طبق برچسب مینوفن مینو ۶۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
@@ -9672,7 +9671,9 @@
       "sources": [
         "https://pillix.ir/medicine/med-s020",
         "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://zibalife.ir/drug-search/app/img/e641935d-15e3-4108-bea9-91dce8c43f94.jpg",
+        "https://zibalife.ir/drug-search/app/img/a191375d-0958-4edb-986b-69a668e88423.jpg"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -9686,13 +9687,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۶۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۲۰ میلی‌گرم (mg)/۵میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "استامینوفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_general_storage_verified_in_use_pending"
     },
     {
       "key": "family:volotil-kharazmi",
@@ -9724,13 +9725,12 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "فرآورده‌های ترکیبی حاوی استامینوفن؛ خطر دریافت تکراری. وارفارین؛ نیازمند بررسی داروساز.",
       "warningsFa": "خطر آسیب کبدی در مصرف بیش از حد یا هم‌زمانی با فرآورده حاوی استامینوفن. بیماری کبدی و حساسیت به ترکیبات باید بررسی شوند. در شک به مصرف بیش از حد، ارزیابی فوری حتی بدون علامت لازم است. طبق AAP (2026)، مصرف زیر دو سال بدون راهنمایی پزشک توصیه نمی‌شود؛ تب در ۱۲ هفته نخست زندگی نیازمند ارزیابی فوری است. در واکنش پوستی شدید مانند تاول یا راش جدید، مصرف متوقف و ارزیابی پزشکی فوری انجام شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "طبق برچسب ولوتیل خوارزمی ۶۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
@@ -9738,7 +9738,10 @@
       "sources": [
         "https://pillix.ir/medicine/med-l3df",
         "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://zibalife.ir/drug-search/app/img/a9536fe7-a8d1-4734-90a8-7e4af97b3578.jpg",
+        "https://zibalife.ir/drug-search/app/img/71cb73d1-780e-41da-b268-86b756c6f74b.jpg",
+        "https://zibalife.ir/drug-search/app/img/f9169647-2367-4863-abbd-b36ccdb1bf22.jpg"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -9752,13 +9755,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۶۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۲۰ میلی‌گرم (mg)/۵میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "استامینوفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_general_storage_verified_in_use_pending"
     },
     {
       "key": "family:acetaminophen-shafa",
@@ -11934,13 +11937,12 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "داروهای آرام بخش، سایر آنتی هیستامین ها و داروهای خوراکی ضد دیابت نیازمند بررسی هستند. در SmPC ایرلند مصرف همزمان داروهای خوراکی ضددیابت به علت خطر ترومبوسیتوپنی منع شده است؛ این محدودیت و سایر تداخلات با برچسب ایران تطبیق داده شوند. در SmPC ایرلند احتمال تقویت اثر ضدانعقادها نیز ذکر شده است؛ مصرف همزمان نیازمند بررسی اختصاصی است.",
       "warningsFa": "خواب آلودگی و افزایش وزن ممکن است رخ دهد. سابقه تشنج نیازمند بررسی اختصاصی است. حساسیت به ماده موثره یا اجزای فرآورده منع مصرف است. درمان کنترل کننده آسم نباید خودسرانه قطع شود. در SmPC ایرلند محلول خوراکی Zaditen 1 mg/5 mL برای علائم آلرژی، رژیم از دو سالگی ارائه شده است؛ این حد سنی با برخی منابع قدیمی متفاوت است. در صرع و مصرف همزمان داروهای خوراکی ضددیابت منع مصرف ذکر شده است؛ برای اختلال کلیوی یا کبدی داده کافی وجود ندارد. محلول مرجع ایرلند حاوی مالتیتول است و در عدم تحمل ارثی فروکتوز نباید مصرف شود؛ وجود مالتیتول، اتانول و سایر مواد جانبی در شربت ایرانی باید جداگانه بررسی شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "طبق برچسب کتوتیفن البرز دارو ۱۲۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
@@ -11949,7 +11951,9 @@
         "https://pillix.ir/medicine/med-p3e6",
         "https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf",
         "https://www.darooyab.ir",
-        "https://mosbatesabz.com"
+        "https://mosbatesabz.com",
+        "https://zibalife.ir/drug-search/app/img/2e9a32a6-087b-438f-994b-5cbd2784a66b.jpg",
+        "https://zibalife.ir/drug-search/app/img/eb9d46cf-908e-46b7-9b82-8dd50a2537ed.jpg"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -11963,13 +11967,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "کتوتیفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_general_storage_verified_in_use_pending"
     },
     {
       "key": "family:amiten-amin",
@@ -13073,13 +13077,12 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "پروبنسید؛ مصرف همزمان توصیه نمی‌شود. ضدانعقاد خوراکی؛ احتمال تغییر INR. آلوپورینول؛ افزایش احتمال راش.",
       "warningsFa": "سابقه حساسیت شدید به بتالاکتام‌ها یا آسیب کبدی ناشی از همین ترکیب منع مصرف است. واکنش پوستی شدید یا اسهال شدید پس از مصرف نیازمند ارزیابی است. در مونونوکلئوز از مصرف اجتناب شود. دوز وزنی بر اساس جزء آموکسی‌سیلین محاسبه می‌شود؛ نسبت کلاوولانات و فاصله مصرف باید با همان فرمولاسیون تطبیق داشته باشد. در سن کمتر از ۱۲ هفته و اختلال کلیوی ارزیابی جداگانه ضروری است. برچسب آمریکا در بازبینی ۲۰۲۶ بر تطابق نسبت دو جزء هنگام جایگزینی تأکید دارد؛ قدرت اسمی یا مقدار آموکسی‌سیلین به‌تنهایی برای جایگزینی کافی نیست. انتروکولیت ناشی از دارو (DIES) ممکن است با استفراغ طولانی ۱ تا ۴ ساعت پس از مصرف، حتی بدون راش یا علائم تنفسی، همراه باشد. رنگ‌پریدگی، بی‌حالی یا افت فشار نیازمند ارزیابی فوری است؛ در شک به DIES دارو قطع و ارزیابی پزشکی انجام شود. در اختلال کبدی، پایش عملکرد کبد طبق مرجع لازم است؛ بروز علائم هپاتیت یا زردی نیازمند قطع دارو و ارزیابی فوری است. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "طبق برچسب کلاوونات BID فورت ۴۰۰/۵۷ در ۵ میلی‌لیتر، بطری ۱۰۰ میلی‌لیتری، پودر خشک را زیر ۲۵ درجه سانتی‌گراد و در جای خشک نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
@@ -13088,7 +13091,11 @@
         "https://pillix.ir/medicine/med-f53m",
         "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=04a31a42-d79e-bbb4-e063-6394a90a63ee",
         "https://daanapharma.com",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://zibalife.ir/drug-search/app/img/82ee7c36-1aff-4f71-97d5-6310ba4b20ab.jpg",
+        "https://zibalife.ir/drug-search/app/img/f8edd404-6a17-4117-b770-06fa97de1345.jpg",
+        "https://zibalife.ir/drug-search/app/img/70ce67b8-f85d-4742-895b-0135d7e882e5.jpg",
+        "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/KlavunatBID400mgkt_ddf03e9b-520d-4e1d-85cd-c7d0ef9982b4.pdf#page=11"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -13102,13 +13109,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از تهیه، در یخچال در دمای ۲ تا ۸ درجه سانتی‌گراد نگهداری کنید و نگذارید یخ بزند. طبق بروشور، برای حجم ۱۰۰ میلی‌لیتر حداکثر تا ۱۰ روز پس از تهیه مصرف شود. اگر روی بسته مهلت کوتاه‌تری درج شده، همان را رعایت کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۰۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۴۰۰ میلی‌گرم (mg) + ۵۷ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "آموکسی‌سیلین + کلاوولانات",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "manufacturer_storage_and_in_use_verified"
     },
     {
       "key": "family:coamoxiclav-jaber",
@@ -42001,13 +42008,12 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "مصرف همزمان سایر NSAIDها، ضدانعقادها، کورتیکواستروئیدها و دیورتیک‌ها نیازمند بررسی داروساز است.",
       "warningsFa": "غلظت ۴۰ mg/mL دو برابر ۲۰ mg/mL است؛ حجم مصرف بین دو فرآورده منتقل نشود. کم‌آبی، بیماری کلیه، سابقه خونریزی گوارشی و حساسیت به NSAID پیش از مصرف بررسی شوند. در کاهش دریافت مایعات یا از دست دادن مایعات بر اثر استفراغ یا اسهال، پیش از مصرف ارزیابی پزشک لازم است. مدفوع سیاه یا خونی، استفراغ خونی یا احساس غش از علائم هشدار خونریزی گوارشی‌اند؛ مصرف قطع و ارزیابی فوری انجام شود. در سابقه آسم یا واکنش حساسیتی به داروهای تب‌بر و مسکن، مصرف بدون بررسی مناسب انجام نشود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "طبق برچسب ایبوپروفن پرتقالی فارماشیمی ۱۲۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
@@ -42016,7 +42022,9 @@
         "https://pillix.ir/medicine/med-pwsq",
         "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx/?form=HealthyChildren",
         "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bc816597-a85a-4143-9f99-bb0699ca57c5",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://zibalife.ir/drug-search/app/img/1a586531-6a39-4512-bae1-96ca4e106332.jpg",
+        "https://zibalife.ir/drug-search/app/img/db355183-9091-402e-83af-c3e58e9f3bde.jpg"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -42030,13 +42038,13 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "ایبوپروفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_general_storage_verified_in_use_pending"
     },
     {
       "key": "family:acetaminophen-pharmachemi-rectal-125",

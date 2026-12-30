@@ -6,14 +6,14 @@
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 55,
-    "exactPackageVerified": 12,
-    "pendingExactPackage": 63,
-    "currentExactStorage": 96,
-    "currentActiveMissingExactStorageNonConflict": 607,
-    "exactGeneralStorageVerified": 27,
-    "pendingGeneralStorageVerification": 48,
-    "releaseApprovedExactPackage": 12
+    "withCandidateEvidence": 57,
+    "exactPackageVerified": 13,
+    "pendingExactPackage": 62,
+    "currentExactStorage": 101,
+    "currentActiveMissingExactStorageNonConflict": 602,
+    "exactGeneralStorageVerified": 32,
+    "pendingGeneralStorageVerification": 43,
+    "releaseApprovedExactPackage": 13
   },
   "records": [
     {
@@ -175,14 +175,16 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": "صفحه رسمی مینو تطابق محصول را روشن می‌کند: مینوفن، استامینوفن ۱۲۰ mg/5 mL، بطری شیشه‌ای ۶۰ mL. متن رسمی فقط نگهداری در ظرف اصلی و داخل جعبه را می‌گوید؛ دمای نگهداری و مهلت پس از بازشدن ذکر نشده‌اند، بنابراین این داده‌ها به پروفایل نگهداری تأییدشده منتقل نشدند.",
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب مینوفن مینو ۶۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید. پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/e641935d-15e3-4108-bea9-91dce8c43f94.jpg",
+        "https://zibalife.ir/drug-search/app/img/a191375d-0958-4edb-986b-69a668e88423.jpg",
         "https://www.minoopharma.com/product/acetaminophen-120-mg-5-ml/",
         "https://pillix.ir/medicine/med-hsnb"
       ],
       "releaseApproved": false,
-      "storageGapFa": "صفحه رسمی مینو تطابق محصول را روشن می‌کند: مینوفن، استامینوفن ۱۲۰ mg/5 mL، بطری شیشه‌ای ۶۰ mL. متن رسمی فقط نگهداری در ظرف اصلی و داخل جعبه را می‌گوید؛ دمای نگهداری و مهلت پس از بازشدن ذکر نشده‌اند، بنابراین این داده‌ها به پروفایل نگهداری تأییدشده منتقل نشدند.",
+      "storageGapFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-s020",
@@ -192,6 +194,17 @@
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=1c25ac72-a781-4cb3-9ee8-7f8350a8ee91",
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f9dcccad-e38b-4f11-bf38-d381a3622e86"
         ]
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب مینوفن مینو ۶۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/e641935d-15e3-4108-bea9-91dce8c43f94.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/e641935d-15e3-4108-bea9-91dce8c43f94.jpg"
       }
     },
     {
@@ -210,17 +223,32 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب ولوتیل خوارزمی ۶۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید. پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/a9536fe7-a8d1-4734-90a8-7e4af97b3578.jpg",
+        "https://zibalife.ir/drug-search/app/img/71cb73d1-780e-41da-b268-86b756c6f74b.jpg",
+        "https://zibalife.ir/drug-search/app/img/f9169647-2367-4863-abbd-b36ccdb1bf22.jpg"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای ولوتیل، استامینوفن محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "storageGapFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-l3df",
         "manufacturer": "داروسازی خوارزمی",
         "holder": "داروسازی خوارزمی",
         "unreadPackageImages": []
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب ولوتیل خوارزمی ۶۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/a9536fe7-a8d1-4734-90a8-7e4af97b3578.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/a9536fe7-a8d1-4734-90a8-7e4af97b3578.jpg"
       }
     },
     {
@@ -704,11 +732,14 @@
           "https://mosbatesabz.com"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب کتوتیفن البرز دارو ۱۲۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/2e9a32a6-087b-438f-994b-5cbd2784a66b.jpg",
+        "https://zibalife.ir/drug-search/app/img/eb9d46cf-908e-46b7-9b82-8dd50a2537ed.jpg"
+      ],
       "releaseApproved": false,
-      "storageGapFa": "برای کتوتیفن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر مدرک منطبق نگهداری و مهلت پس از بازشدن یافت نشد.",
+      "storageGapFa": "مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-p3e6",
@@ -719,6 +750,17 @@
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=9a35dbae-d32f-4d0e-b195-370ba2b16225",
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=b27a9f84-1eff-46cb-becb-c4f7e68b8756"
         ]
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب کتوتیفن البرز دارو ۱۲۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/2e9a32a6-087b-438f-994b-5cbd2784a66b.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/2e9a32a6-087b-438f-994b-5cbd2784a66b.jpg"
       }
     },
     {
@@ -1295,16 +1337,18 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "source_conflict",
-      "candidateEvidenceFa": "نامزد قوی اختصاصی با تطابق نام تجاری، سازنده Atabay Kimya، غلظت ۴۰۰/۵۷ در ۵ میلی‌لیتر و حجم ۱۰۰ میلی‌لیتر در رکورد پیلیکس و بروشور رسمی TİTCK ترکیه (بخش ۵، ص ۱۱): پودر خشک زیر ۲۵ درجه در محیط خشک؛ پس از تهیه ۲–۸ درجه، عدم انجماد؛ ۱۰۰ میلی‌لیتر تا ۱۰ روز، ۷۰ میلی‌لیتر تا ۷ روز. متن آرشیوی ۷ روز را بدون تفکیک حجم ذکر می‌کرد. بروشور قدیمی سازنده (۲۰۰۵) برای بسته ۷۰ میلی‌لیتر ۷ روز درج کرده است. تاریخ اعتبار پروانه رکورد ایران در پیلیکس ۱۴۰۲/۰۳/۱۸ است؛ وجود و نسخه بروشور بسته واردشده به ایران و تطابق سری ساخت/فرمول هنوز احراز نشده. این صرفاً شاهد پیشنهادی است و نباید در دستور خانواده یا فیلد exact فعال شود.",
+      "status": "manufacturer_storage_and_in_use_verified",
+      "candidateEvidenceFa": "طبق برچسب کلاوونات BID فورت ۴۰۰/۵۷ در ۵ میلی‌لیتر، بطری ۱۰۰ میلی‌لیتری، پودر خشک را زیر ۲۵ درجه سانتی‌گراد و در جای خشک نگهداری کنید. پس از تهیه، در یخچال در دمای ۲ تا ۸ درجه سانتی‌گراد نگهداری کنید و نگذارید یخ بزند. طبق بروشور، برای حجم ۱۰۰ میلی‌لیتر حداکثر تا ۱۰ روز پس از تهیه مصرف شود. اگر روی بسته مهلت کوتاه‌تری درج شده، همان را رعایت کنید. تصویر جعبه پرونده وارداتی سلامت سازان آراد دارو با شناسه 3595955687520722 بازه ۷ تا ۱۰ روز دارد. بخش ۵ صفحه ۱۱ بروشور ترکیه ۷ روز را به حجم ۷۰ و ۱۰ روز را به حجم ۱۰۰ میلی‌لیتر اختصاص می‌دهد.",
       "candidateSources": [
-        "https://pillix.ir/medicine/med-f53m",
+        "https://zibalife.ir/drug-search/app/img/82ee7c36-1aff-4f71-97d5-6310ba4b20ab.jpg",
+        "https://zibalife.ir/drug-search/app/img/f8edd404-6a17-4117-b770-06fa97de1345.jpg",
+        "https://zibalife.ir/drug-search/app/img/70ce67b8-f85d-4742-895b-0135d7e882e5.jpg",
         "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/KlavunatBID400mgkt_ddf03e9b-520d-4e1d-85cd-c7d0ef9982b4.pdf#page=11",
+        "https://pillix.ir/medicine/med-f53m",
         "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/KlavunatBID400mgkb_608a0f1b-7059-4985-88e0-7dc13da5cb3e.pdf#page=1",
         "https://www.atabay.com/wp-content/uploads/2019/01/klavunatbid2_file_3620_20133743529.pdf#page=6"
       ],
-      "releaseApproved": false,
-      "storageGapFa": "نامزد قوی اختصاصی با تطابق نام تجاری، سازنده Atabay Kimya، غلظت ۴۰۰/۵۷ در ۵ میلی‌لیتر و حجم ۱۰۰ میلی‌لیتر در رکورد پیلیکس و بروشور رسمی TİTCK ترکیه (بخش ۵، ص ۱۱): پودر خشک زیر ۲۵ درجه در محیط خشک؛ پس از تهیه ۲–۸ درجه، عدم انجماد؛ ۱۰۰ میلی‌لیتر تا ۱۰ روز، ۷۰ میلی‌لیتر تا ۷ روز. متن آرشیوی ۷ روز را بدون تفکیک حجم ذکر می‌کرد. بروشور قدیمی سازنده (۲۰۰۵) برای بسته ۷۰ میلی‌لیتر ۷ روز درج کرده است. تاریخ اعتبار پروانه رکورد ایران در پیلیکس ۱۴۰۲/۰۳/۱۸ است؛ وجود و نسخه بروشور بسته واردشده به ایران و تطابق سری ساخت/فرمول هنوز احراز نشده. این صرفاً شاهد پیشنهادی است و نباید در دستور خانواده یا فیلد exact فعال شود.",
+      "releaseApproved": true,
       "registryReview": {
         "date": "2026-12-29",
         "source": "https://pillix.ir/medicine/med-f53m",
@@ -1317,6 +1361,17 @@
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a1e9ff1a-d0aa-4f7d-84ce-9d86cf30595e",
           "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=19f326a7-c0b4-4169-888b-de8e68813832"
         ]
+      },
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب کلاوونات BID فورت ۴۰۰/۵۷ در ۵ میلی‌لیتر، بطری ۱۰۰ میلی‌لیتری، پودر خشک را زیر ۲۵ درجه سانتی‌گراد و در جای خشک نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/82ee7c36-1aff-4f71-97d5-6310ba4b20ab.jpg",
+        "scope": "iran_import_carton_and_titck_leaflet_100ml",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "manufacturer_leaflet_verified",
+        "textFa": "پس از تهیه، در یخچال در دمای ۲ تا ۸ درجه سانتی‌گراد نگهداری کنید و نگذارید یخ بزند. طبق بروشور، برای حجم ۱۰۰ میلی‌لیتر حداکثر تا ۱۰ روز پس از تهیه مصرف شود. اگر روی بسته مهلت کوتاه‌تری درج شده، همان را رعایت کنید.",
+        "sourceUrl": "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/KlavunatBID400mgkt_ddf03e9b-520d-4e1d-85cd-c7d0ef9982b4.pdf#page=11"
       }
     },
     {
@@ -1993,13 +2048,26 @@
           "https://www.darooyab.ir"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": "فارماشیمی سوسپانسیون ۱۰۰ میلی‌گرم در ۵ میلی‌لیتر با حجم ۱۲۰ میلی‌لیتر را معرفی کرده است.",
+      "status": "exact_general_storage_verified_in_use_pending",
+      "candidateEvidenceFa": "طبق برچسب ایبوپروفن پرتقالی فارماشیمی ۱۲۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید. پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
       "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/1a586531-6a39-4512-bae1-96ca4e106332.jpg",
+        "https://zibalife.ir/drug-search/app/img/db355183-9091-402e-83af-c3e58e9f3bde.jpg",
         "https://pharmachemie.co/shop/%D9%85%D8%B3%DA%A9%D9%86-%D8%A7%D8%B3%DA%A9%D9%84%D8%AA%DB%8C-%D8%B9%D8%B6%D9%84%D8%A7%D9%86%DB%8C/P136-%D8%A7%DB%8C%D8%A8%D9%88%D9%BE%D8%B1%D9%88%D9%81%D9%86-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C.html"
       ],
       "releaseApproved": false,
-      "storageGapFa": "فارماشیمی سوسپانسیون ۱۰۰ میلی‌گرم در ۵ میلی‌لیتر با حجم ۱۲۰ میلی‌لیتر را معرفی کرده است. دستور نگهداری همین عرضه احراز نشد."
+      "storageGapFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+      "verifiedGeneralStorage": {
+        "textFa": "طبق برچسب ایبوپروفن پرتقالی فارماشیمی ۱۲۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/1a586531-6a39-4512-bae1-96ca4e106332.jpg",
+        "scope": "exact_pack_artwork_ifda_via_zibalife",
+        "checkedDate": "2026-12-30"
+      },
+      "afterOpeningReview": {
+        "status": "pending_exact_package",
+        "textFa": "پس از هر بار مصرف در بطری را محکم ببندید. مهلت مصرف پس از بازشدن برای این بسته تأیید نشده است.",
+        "sourceUrl": "https://zibalife.ir/drug-search/app/img/1a586531-6a39-4512-bae1-96ca4e106332.jpg"
+      }
     },
     {
       "key": "pack:artiman-zingaman-120",
