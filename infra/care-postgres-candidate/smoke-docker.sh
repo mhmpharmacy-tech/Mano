@@ -42,7 +42,7 @@ tar -C "$work/secrets" -cf - . | docker run --rm -i --network none --user 0:0 --
 docker network create --internal --subnet=172.30.248.0/24 "$net" >/dev/null
 start() {
   docker run -d --user 0:0 --name "$db" --network "$net" --ip 172.30.248.2 --network-alias mano-db-ci \
-    -e MANO_DB_SYNTHETIC_CANDIDATE=true -e MANO_DB_APP_CIDR=172.30.248.10/32 -e MANO_DB_OWNER_CIDR=172.30.248.11/32 \
+    -e MANO_DB_SYNTHETIC_CANDIDATE=true -e MANO_DB_APP_CIDR=172.30.248.10/32 -e MANO_DB_OWNER_CIDR=172.30.248.11/32 -e MANO_DB_NOTICE_WORKER_CIDR=172.30.248.13/32 \
     -e PGDATA=/var/lib/postgresql/18/docker -e POSTGRES_PASSWORD_FILE=/run/mano-db-secrets/bootstrap-password \
     --mount "type=volume,src=$data_volume,dst=/var/lib/postgresql" \
     --mount "type=volume,src=$secret_volume,dst=/run/mano-db-secrets,readonly" "$image" >/dev/null
@@ -59,14 +59,16 @@ wait_db() {
 start; wait_db
 app_password=$(openssl rand -hex 32)
 owner_password=$(openssl rand -hex 32)
+worker_password=$(openssl rand -hex 32)
 # All accounts and values here are disposable. Do not print their passwords.
 provision_roles() {
-docker exec -i -u postgres "$db" psql -X -v ON_ERROR_STOP=1 -d postgres -v app_password="$app_password" -v owner_password="$owner_password" >/dev/null <<'SQL'
+docker exec -i -u postgres "$db" psql -X -v ON_ERROR_STOP=1 -d postgres -v app_password="$app_password" -v owner_password="$owner_password" -v worker_password="$worker_password" >/dev/null <<'SQL'
 CREATE ROLE mano_care_owner LOGIN PASSWORD :'owner_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
 CREATE ROLE mano_care_app LOGIN PASSWORD :'app_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
+CREATE ROLE mano_care_notice_worker LOGIN PASSWORD :'worker_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
 CREATE DATABASE mano_care OWNER mano_care_owner;
 REVOKE CONNECT ON DATABASE mano_care FROM PUBLIC;
-GRANT CONNECT ON DATABASE mano_care TO mano_care_app;
+GRANT CONNECT ON DATABASE mano_care TO mano_care_app, mano_care_notice_worker;
 SQL
 }
 provision_roles
@@ -98,6 +100,11 @@ reject verify-full ca.crt mano-db-ci 172.30.248.12 mano_care_app mano_care "$app
 reject verify-full ca.crt mano-db-ci 172.30.248.10 mano_care_owner mano_care "$owner_password" 'SELECT 1'
 reject verify-full ca.crt mano-db-ci 172.30.248.10 mano_care_app postgres "$app_password" 'SELECT 1'
 reject verify-full ca.crt mano-db-ci 172.30.248.10 mano_care_app mano_care wrong 'SELECT 1'
+[ "$(client verify-full ca.crt mano-db-ci 172.30.248.13 mano_care_notice_worker mano_care "$worker_password" 'SELECT current_user')" = mano_care_notice_worker ]
+reject verify-full ca.crt mano-db-ci 172.30.248.10 mano_care_notice_worker mano_care "$worker_password" 'SELECT 1'
+reject disable ca.crt mano-db-ci 172.30.248.13 mano_care_notice_worker mano_care "$worker_password" 'SELECT 1'
+reject verify-full ca.crt mano-db-ci 172.30.248.13 mano_care_notice_worker mano_care "$worker_password" 'SELECT * FROM public.synthetic_connection_receipt'
+echo 'PASS: separately restricted TLS notice worker; no default table privileges.'
 # Recreate, not only restart, against the same explicitly mounted data directory.
 docker rm -f "$db" >/dev/null
 start; wait_db; positive

@@ -15,11 +15,17 @@ valid_cidr() {
 render_hba() {
     valid_cidr "${MANO_DB_APP_CIDR:-}" || fail
     valid_cidr "${MANO_DB_OWNER_CIDR:-}" || fail
+    # Optional dedicated notice worker, absent by default. It never uses the
+    # web/owner identity; the independently verified worker migration grants privileges.
+    if [ -n "${MANO_DB_NOTICE_WORKER_CIDR:-}" ]; then valid_cidr "$MANO_DB_NOTICE_WORKER_CIDR" || fail; fi
     printf '%s\n' 'local all postgres peer' 'local all all reject' \
         'hostnossl all all all reject' \
         "hostssl mano_care mano_care_app $MANO_DB_APP_CIDR scram-sha-256" \
-        "hostssl mano_care mano_care_owner $MANO_DB_OWNER_CIDR scram-sha-256" \
-        'host all all all reject'
+        "hostssl mano_care mano_care_owner $MANO_DB_OWNER_CIDR scram-sha-256"
+    if [ -n "${MANO_DB_NOTICE_WORKER_CIDR:-}" ]; then
+        printf '%s\n' "hostssl mano_care mano_care_notice_worker $MANO_DB_NOTICE_WORKER_CIDR scram-sha-256"
+    fi
+    printf '%s\n' 'host all all all reject'
 }
 if [ "${1:-}" = '--render-hba' ]; then [ "$#" -eq 1 ] || fail; render_hba; exit; fi
 [ "$#" -eq 1 ] && [ "$1" = postgres ] || fail
