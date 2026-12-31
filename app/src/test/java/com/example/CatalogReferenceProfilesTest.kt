@@ -644,7 +644,24 @@ class CatalogReferenceProfilesTest {
             assertEquals(profile.storageFa, profile.afterOpeningNoteFa)
             assertTrue("storageExact" in profile.missingFields)
         }
-        assertEquals(counts.getInt("withRecallNotice"), profiles.values.count { it.recallNoticeFa != null })
+        // The archived Dec 24 audit predates the NAN HA 1 historical notice.
+        val recallKeys = profiles.values.filter { it.recallNoticeFa != null }.map { it.key }.toSet()
+        assertEquals(setOf("base:arsham-baby-sleep", "family:alfamino-400-recall-review", "base:nan-ha-1"), recallKeys)
+        assertEquals(counts.getInt("withRecallNotice") + 1, recallKeys.size)
+        assertEquals(root.getJSONObject("counts").getInt("withRecallNotice"), recallKeys.size)
+        val registry = JSONObject(readText("src/data/clinical-rules/recall-review.json")).getJSONArray("notices")
+        assertEquals(recallKeys.size, registry.length())
+        for (index in 0 until registry.length()) {
+            val item = registry.getJSONObject(index)
+            val noticeKey = item.getString("productKey")
+            assertTrue(noticeKey in recallKeys)
+            if (noticeKey == "base:arsham-baby-sleep") continue
+            val note = requireNotNull(profiles.getValue(noticeKey).recallNoticeFa)
+            val lots = item.getJSONArray("confirmedInMultipleReports")
+            assertEquals(if (noticeKey == "base:nan-ha-1") 2 else 8, lots.length())
+            assertEquals((0 until lots.length()).map { lots.getString(it) },
+                Regex("[0-9]{8}[YA][0-9]").findAll(note).map { it.value }.toList())
+        }
         assertEquals(counts.getInt("withG6pdRisk"), profiles.values.count { it.g6pdRiskFa != null })
         val archivedConflicts = rawByKey.filterValues(::hasArchiveConflict).keys
         assertEquals(counts.getInt("withIdentityConflict"), archivedConflicts.size)
