@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scope": "package_identification_only",
+  "entries": [
+    {
+      "key": "pack:irox-milk-tooth-gel-vanilla-80g-0508003",
+      "nameFa": "ژل دندان شیری ایروکس وانیلی — ۸۰ گرم",
+      "nameEn": "Irox Milk Tooth Gel Vanilla 80 g 0508003",
+      "brand": "ایروکس | ایران‌آوندفر",
+      "form": "ژل دندان شیری",
+      "pack": "۸۰ گرم",
+      "group": "oral_care",
+      "source": "https://iranavandfar.com/wp-content/uploads/2020/11/Irox-Milk-Tooth-Gel.png",
+      "sourceSha256": "97650865b983ada4b5aac07f38e455c62df24c4d780572f7eaf1d74d9e44e4e2",
+      "path": "/assets/images/manufacturer-references/b312cb64253c0854514577af9ca21326f7fa6efd776e9c249d82e79d64e01707.webp",
+      "sha256": "b312cb64253c0854514577af9ca21326f7fa6efd776e9c249d82e79d64e01707",
+      "rights": "owner_attested_republication",
+      "imageOrigin": "manufacturer_pack_render",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    }
+  ]
+}
