@@ -644,7 +644,10 @@ class CatalogReferenceProfilesTest {
             assertEquals(profile.storageFa, profile.afterOpeningNoteFa)
             assertTrue("storageExact" in profile.missingFields)
         }
-        assertEquals(counts.getInt("withRecallNotice"), profiles.values.count { it.recallNoticeFa != null })
+        // The archived audit predates the NAN HA 1 notice. Check the live catalog and identities.
+        val recallKeys = profiles.filterValues { it.recallNoticeFa != null }.keys
+        assertEquals(setOf("base:arsham-baby-sleep", "base:nan-ha-1", "family:alfamino-400-recall-review"), recallKeys)
+        assertEquals(root.getJSONObject("counts").getInt("withRecallNotice"), recallKeys.size)
         assertEquals(counts.getInt("withG6pdRisk"), profiles.values.count { it.g6pdRiskFa != null })
         val archivedConflicts = rawByKey.filterValues(::hasArchiveConflict).keys
         assertEquals(counts.getInt("withIdentityConflict"), archivedConflicts.size)
