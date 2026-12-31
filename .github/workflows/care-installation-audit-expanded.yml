@@ -4,6 +4,11 @@ on:
     paths:
       - 'independent-backend/care/*.sql'
       - '.github/workflows/care-installation-audit-expanded.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'independent-backend/care/*.sql'
+      - '.github/workflows/care-installation-audit-expanded.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -61,4 +66,27 @@ jobs:
           reject_check 14_required_functions
           pg -c 'REVOKE EXECUTE ON FUNCTION mano_care.notice_email_preference() FROM PUBLIC'
           all_pass
-          echo 'PASS: full account schema, unknown table, unsafe direct/column grants, missing function grant and public function grant.'
+          for m in family-sms-challenges guest-handoff guest-issue-idempotency guest-directory family-phone sms-notices guest-invite-delivery guest-family-history family-dual-signup owner-web-limited; do
+            pg < "independent-backend/care/$m.sql"
+          done
+          all_pass
+          pg -c 'GRANT SELECT(email_cipher) ON mano_care.family_dual_signup_flows TO mano_care_app'
+          reject_check 09_required_table_grants
+          pg -c 'REVOKE SELECT(email_cipher) ON mano_care.family_dual_signup_flows FROM mano_care_app'
+          pg -c 'GRANT SELECT ON mano_care.guest_family_history TO mano_care_app'
+          reject_check 09_required_table_grants
+          pg -c 'REVOKE SELECT ON mano_care.guest_family_history FROM mano_care_app'
+          pg -c 'REVOKE EXECUTE ON FUNCTION mano_care.finish_family_dual_signup(text,text,text,text,text,text,text) FROM mano_care_app'
+          reject_check 14_required_functions
+          pg -c 'GRANT EXECUTE ON FUNCTION mano_care.finish_family_dual_signup(text,text,text,text,text,text,text) TO mano_care_app'
+          pg -c 'GRANT EXECUTE ON FUNCTION mano_care.family_phone_status() TO PUBLIC'
+          reject_check 14_required_functions
+          pg -c 'REVOKE EXECUTE ON FUNCTION mano_care.family_phone_status() FROM PUBLIC'
+          pg -c 'GRANT USAGE ON SCHEMA mano_owner_web TO mano_care_app'
+          reject_check 07_no_schema_create
+          pg -c 'REVOKE USAGE ON SCHEMA mano_owner_web FROM mano_care_app'
+          pg -c 'GRANT EXECUTE ON FUNCTION mano_sms_delivery.claim() TO mano_care_app'
+          reject_check 14_required_functions
+          pg -c 'REVOKE EXECUTE ON FUNCTION mano_sms_delivery.claim() FROM mano_care_app'
+          all_pass
+          echo 'PASS: base, account, SMS and owner schema inventory; forbidden direct, column, function and schema grants rejected.'
