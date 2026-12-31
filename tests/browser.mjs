@@ -911,6 +911,13 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     await assertNoPageOverflow(page, `Task-first home ${width}px`);
   }
 
+  for (const [shortcut, destination] of [["home-quick-skin", "skin-screen"], ["home-quick-devices", "devices-screen"]]) {
+    await page.getByTestId(shortcut).click();
+    await page.getByTestId(destination).waitFor();
+    await assertNoPageOverflow(page, `${destination} at mobile width`);
+    await page.goto(`${origin}/?autostart=1`, { waitUntil: "networkidle" });
+    await page.getByTestId("home-screen").waitFor();
+  }
   await page.getByTestId("home-cta-nutrition-guide").click();
   const nutrition = page.getByTestId("family-guide-nutrition");
   await nutrition.waitFor();
