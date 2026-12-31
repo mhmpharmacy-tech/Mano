@@ -1246,5 +1246,45 @@
         ]
       }
     ]
+  },
+  "nextSourceReview": {
+    "scope": "Secondary sources checked; no clinical approval or runtime changes.",
+    "rows": [
+      {
+        "key": "base:alhavi-vitokid",
+        "status": "SECONDARY_ONLY",
+        "finding": "Retailer lists 15 and 30 mL variants and a one-month opening period; text does not uniquely bind the period to the 15 mL pack. Keep on hold.",
+        "source": "https://asamdaroo.com/product/zahravi-vito-kid-multivitamin-drop/"
+      },
+      {
+        "key": "base:alhavi-adokid",
+        "status": "SECONDARY_ONLY",
+        "finding": "Retailer explicitly lists 15 mL and states below 30°C, protected from light and freezing; one month after opening and fitting dropper. Another retailer lists both sizes. Verify manufacturer label before approval; no extrapolation to 30 mL.",
+        "source": "https://ebneyamin.ir/Store/alhavi-adokid-oral-drop-15-ml/",
+        "secondarySource": "https://asamdaroo.com/product/alhavi-adokid-oral-drop/"
+      },
+      {
+        "key": "base:eurhovital-ad-drops",
+        "status": "SECONDARY_ONLY",
+        "finding": "Retailer search result mentions 30 days. Exact opening trigger and pack label not independently confirmed.",
+        "source": "https://darunex.com/product/eurovital-drops/"
+      },
+      {
+        "key": "family:tylofen-exir",
+        "status": "IDENTITY_ONLY",
+        "finding": "Pillix search result lists Exir 120 mg/5 mL 120 mL; direct page inaccessible. No storage verified.",
+        "source": "https://pillix.ir/medicine/med-b161/"
+      },
+      {
+        "key": "family:minophen-minoo",
+        "status": "HOLD",
+        "finding": "Only image URL supplied; no verified storage label."
+      },
+      {
+        "key": "family:volotil-kharazmi",
+        "status": "HOLD",
+        "finding": "Supplied manufacturer PDF and page inaccessible; 60 mL solution vs 120 mL suspension cannot be reconciled by name alone."
+      }
+    ]
   }
 }
