@@ -1567,9 +1567,9 @@ class CatalogReferenceProfilesTest {
         "pack:facedoux-hydrasome-face-wash-200",
         "pack:facedoux-hydrasome-micellar-water",
         "pack:facedoux-keratosome-urea-15-75",
-        "pack:nini-love-hair-body-foam-150",
-        "pack:rejoy-reborn-toothbrush-202" ->
+        "pack:nini-love-hair-body-foam-150" ->
             " تاریخ بازکردن را روی بسته بنویسید. اگر روی بسته نماد قوطی باز با عدد و حرف M وجود دارد، عدد نشان‌دهندهٔ تعداد ماه‌های مجاز پس از بازکردن است. تاریخ انقضای چاپی را نیز رعایت کنید."
+        "pack:rejoy-reborn-toothbrush-202" -> " پس از مصرف، مسواک را آبکشی کنید و عمودی بگذارید تا در هوا خشک شود. سر مسواک‌ها با هم تماس نداشته باشد."
         "base:bebelac-comfort",
         "family:aptamil-ha1-400",
         "family:bebelac-ha-400",
@@ -1578,12 +1578,13 @@ class CatalogReferenceProfilesTest {
         "family:truvital-2-400",
         "family:truvital-ar" ->
             " قوطی پودر را در جای خشک و خنک و بیرون یخچال بگذارید. پس از هر بار استفاده درِ آن را محکم ببندید. تاریخ بازکردن را بنویسید و مهلت مصرف را از روی قوطی بخوانید."
+        "family:majan-grains-date",
+        "family:majan-rice-135",
+        "family:majan-wheat-honey-135" ->
+            " پیش از بازکردن، سالم بودن بسته را بررسی کنید. پس از بازکردن، دما و مهلت مصرف را از برچسب همین بسته بخوانید."
         "family:cerelac-almond-puree",
         "family:cerelac-wheat-fruit-milk",
         "family:kidowit-junior-vitap-500",
-        "family:majan-grains-date",
-        "family:majan-rice-135",
-        "family:majan-wheat-honey-135",
         "family:pediasure-fsmp-400",
         "family:tru-vital-rice-milk" ->
             " دستور نگهداری پودر و غذای آماده را جداگانه روی بسته بررسی کنید. مهلت مصرف پودر را برای غذای آماده به کار نبرید."
