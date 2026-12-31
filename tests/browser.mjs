@@ -1417,7 +1417,10 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const medicine = shelves.getByRole("button", { name: /^داروها/ });
     await medicine.click();
     assert.equal(await medicine.getAttribute("aria-pressed"), "true");
-    assert.equal(await medicine.getAttribute("aria-pressed"), "true");
+    const browseResults = section.locator("#atlas-browse-results");
+    await section.getByRole("link", { name: "رفتن به نتایج", exact: true }).click();
+    assert.equal(await browseResults.locator("details").evaluate(node => node.open), true, "Jumping to category results must open the list");
+    assert.equal(await browseResults.evaluate(node => node === document.activeElement), true);
     await subcategory.selectOption("antiviral");
     const pulmicort = "پالمیکورت ۰٫۲۵ mg/mL";
     await search.fill(pulmicort);
