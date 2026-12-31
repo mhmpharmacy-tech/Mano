@@ -37,3 +37,16 @@ test('reject unsafe origins and duplicate or unsafe published slugs', () => {
   assert.throws(() => publishedArticles([article, article]));
   assert.throws(() => publishedArticles([{ ...article, slug: '../private' }]));
 });
+
+test('illustrated caregiver pages include only known schematic assets', async () => {
+  const { ARTICLES_CATALOG } = await import('../src/data/articles.ts');
+  const { ALL_SOURCES } = await import('../src/data/sources.ts');
+  const { renderArticle } = await import('../scripts/build-article-pages.mjs');
+  const guides = ARTICLES_CATALOG.filter(a => a.illustrationGuideId);
+  assert.equal(guides.length, 5);
+  for (const article of guides) {
+    const html = renderArticle(article, ALL_SOURCES, 'https://example.org');
+    assert.ok(html.includes('/assets/education/' + article.illustrationGuideId + '.svg'));
+    assert.match(html, /<figcaption>/);
+  }
+});

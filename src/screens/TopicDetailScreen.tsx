@@ -1,4 +1,5 @@
 import React from 'react';
+import { IllustratedCareGuides } from '../components/IllustratedCareGuides.tsx';
 import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, BookOpen } from 'lucide-react';
 import { articleSeo } from '../domain/articleSeo.ts';
 import { getArticleBySlug } from '../data/contentRepository.ts';
@@ -138,7 +139,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
         />
       </div>
 
-      <div className="mano-sheet-section">
+      {article.illustrationGuideId ? <IllustratedCareGuides guideId={article.illustrationGuideId} /> : <div className="mano-sheet-section">
         <div className="grid gap-3 md:grid-cols-2" aria-label="بخش‌های مطلب">
           {article.sections.map((sec, idx) => (
             <div key={idx} className="min-w-0 space-y-2">
@@ -160,7 +161,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
             </div>
           ))}
         </div>
-      </div>
+      </div>}
 
       <div className="mano-sheet-section space-y-4">
         {article.caregiverMistakesFa.length > 0 ? (
