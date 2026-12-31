@@ -108,6 +108,7 @@ export interface ArticleSection {
 }
 
 export interface Article {
+  illustrationGuideId?: string;
   slug: string;
   titleFa: string;
   subtitleFa: string;

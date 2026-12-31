@@ -42,9 +42,13 @@ export function renderArticle(article, sources, origin) {
   const sections = article.sections.map(section => '<section><h2>' + escape(section.headingFa) + '</h2><p>' + escape(section.bodyFa) + '</p>' +
     (section.bulletsFa?.length ? list(section.bulletsFa) : '') +
     (section.warningBoxFa ? '<p class="warning">' + escape(section.warningBoxFa) + '</p>' : '') + '</section>').join('');
+  const illustration = ['inhaler', 'spacer', 'nasal-drops', 'nasal-spray', 'diaper'].includes(article.illustrationGuideId)
+    ? '<figure><img style="width:100%;max-width:480px;display:block;margin:auto" src="/assets/education/' + article.illustrationGuideId + '.svg" alt="نقشه شماتیک چهار مرحله به ترتیب از راست به چپ">' +
+      '<figcaption>تصاویر شماتیک‌اند. مراحل از بالا و راست به چپ خوانده می‌شوند. دستور همان وسیله را نیز بررسی کنید.</figcaption></figure>'
+    : '';
   return page(article.titleFa + ' | مجله مانو کید', article.subtitleFa.slice(0, 160), url,
     '<nav><a href="/">خانه مانو</a> · <a href="/magazine/">مجله مانو کید</a></nav><article><p>' + escape(article.categoryFa) + '</p><h1>' + escape(article.titleFa) +
-    '</h1><p>' + escape(article.subtitleFa) + '</p><p>' + escape(article.ageRelevanceFa) + '</p><h2>نکات مهم</h2>' + list(article.keyTakeawaysFa) +
+    '</h1><p>' + escape(article.subtitleFa) + '</p><p>' + escape(article.ageRelevanceFa) + '</p>' + illustration + '<h2>نکات مهم</h2>' + list(article.keyTakeawaysFa) +
     sections + '<h2>خطاهای رایج</h2>' + list(article.caregiverMistakesFa) + '<h2>نشانه‌های هشدار</h2>' + list(article.redFlagsBoxFa) +
     '<h2>منابع</h2><ul>' + links + '</ul><p>' + escape(article.lastReviewedFa) + '</p></article>');
 }

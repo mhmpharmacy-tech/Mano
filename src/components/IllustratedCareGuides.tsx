@@ -1,66 +1,9 @@
 import { useState } from 'react';
 
-type Motif = 'wash'|'check'|'inhaler'|'breath'|'puff'|'spacer'|'mask'|'maskedPuff'|'rinse'|'dropper'|'nose'|'wipe'|'spray'|'diaper'|'water'|'dry'|'barrier'|'warning';
-type Step = { title: string; text: string; art: Motif };
-type Guide = { id: string; title: string; note: string; steps: Step[]; sources: {title:string; url:string}[] };
+import { DIAPER_SITUATIONS, ILLUSTRATED_CARE_GUIDES, type Motif } from '../data/illustratedCareContent.ts';
+export { DIAPER_SITUATIONS, ILLUSTRATED_CARE_GUIDES } from '../data/illustratedCareContent.ts';
 
-export const ILLUSTRATED_CARE_GUIDES: Guide[] = [
-  {
-    id:'inhaler', title:'اسپری استنشاقی', note:'این مراحل برای اسپری فشاری دهانی است. اسپری پودری و دستگاه‌های دیگر روش متفاوتی دارند. برای کودک خردسال درباره دمیار با داروساز مشورت کنید.',
-    steps:[
-      {title:'بررسی وسیله',text:'نام دارو و دستور نسخه را بررسی کنید. درپوش را بردارید و دهانه را نگاه کنید. آماده‌سازی و تکان‌دادن را طبق بروشور انجام دهید.',art:'inhaler'},
-      {title:'بازدم',text:'اگر کودک توانایی دارد، پیش از پاف به‌آرامی و دور از دهانه بازدم کند.',art:'breath'},
-      {title:'دم و پاف',text:'لب‌ها دور دهانه بسته شوند. هم‌زمان با یک پاف، کودک به‌آرامی و عمیق نفس بکشد.',art:'puff'},
-      {title:'پس از مصرف',text:'اگر توانایی دارد، نفس را تا حد راحت نگه دارد. پس از کورتون استنشاقی دهان را آبکشی کند و آب را بیرون بریزد.',art:'rinse'},
-    ], sources:[{title:'MedlinePlus · اسپری فشاری',url:'https://www.medlineplus.gov/druginfo/meds/a601172.html'}],
-  },
-  {
-    id:'spacer', title:'دمیار و ماسک کودک', note:'دمیار باید با اسپری سازگار باشد. کودک را تا حد امکان راست بنشانید. تعداد نفس‌ها و آماده‌سازی دستگاه را از دستور همان وسیله و داروساز بگیرید. برای پاف بعدی مراحل را جداگانه تکرار کنید.',
-    steps:[
-      {title:'اتصال',text:'درپوش‌ها را بررسی کنید و اسپری سازگار را به دمیار وصل کنید.',art:'spacer'},
-      {title:'قرار دادن ماسک',text:'ماسک مناسب سن را بدون فشار آزاردهنده روی بینی و دهان بگذارید تا هوا نشت نکند.',art:'mask'},
-      {title:'یک پاف',text:'یک پاف تجویزشده داخل محفظه بزنید و اجازه دهید کودک مطابق دستور دمیار آرام نفس بکشد. هر پاف جداگانه است.',art:'maskedPuff'},
-      {title:'پایان',text:'ماسک را بردارید. پس از کورتون، در صورت توانایی دهان را آبکشی و آب را بیرون بریزید و پوست صورت را پاک کنید.',art:'rinse'},
-    ], sources:[{title:'CHOP · دمیار و ماسک',url:'https://www.chop.edu/health-resources/how-use-metered-dose-inhaler-spacer-and-mask'}],
-  },
-  {
-    id:'nasal-drops', title:'قطره بینی', note:'سالین استریل با قطره دارویی فرق دارد. در شیرخوار فقط فرآورده و مقدار مناسب سن را به کار ببرید.',
-    steps:[
-      {title:'آماده‌سازی',text:'دست‌ها را بشویید و نام و تاریخ فرآورده مخصوص بینی را بررسی کنید.',art:'wash'},
-      {title:'وضعیت کودک',text:'برای شیرخوار بیدار، سر و گردن را در وضعیت راحت و ایمن حمایت کنید. دستور فرآورده را دنبال کنید.',art:'nose'},
-      {title:'چکاندن',text:'قطره را طبق دستور در ورودی سوراخ بینی بچکانید. نوک ظرف را داخل بینی نبرید و به پوست نزنید.',art:'dropper'},
-      {title:'پاک کردن',text:'ترشحات بیرونی را آرام پاک کنید. در صورت نیاز درباره مکش ملایم با پزشک یا داروساز مشورت کنید.',art:'wipe'},
-    ], sources:[{title:'HealthyChildren · گرفتگی بینی شیرخوار',url:'https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/my-baby-has-a-stuffy-nose-how-can-i-help-them-sleep-safely.aspx'}],
-  },
-  {
-    id:'nasal-spray', title:'اسپری بینی', note:'اسپری دارویی و سالین کاربرد یکسان ندارند. اسپری ضداحتقان را بدون نظر پزشک برای کودک خردسال استفاده نکنید.',
-    steps:[
-      {title:'آماده‌سازی',text:'دست‌ها را بشویید. در صورت توانایی، کودک بینی را ملایم تمیز کند. افشانه را طبق بروشور آماده کنید.',art:'wash'},
-      {title:'وضعیت سر',text:'کودک بنشیند و سر را کمی رو به جلو نگه دارد.',art:'nose'},
-      {title:'پاشش',text:'نازل را اندکی وارد ورودی بینی کنید و به سمت گوش همان طرف، دور از تیغه وسط، بگیرید. دست مخالف کمک می‌کند. هنگام پاشش آرام نفس بکشید و محکم بالا نکشید.',art:'spray'},
-      {title:'تمیز کردن',text:'نازل را طبق دستور پاک کنید، درپوش را بگذارید و بطری را مشترک استفاده نکنید.',art:'wipe'},
-    ], sources:[{title:'NHS · روش اسپری بینی',url:'https://northkerriereastpcn.nhs.uk/pcn-services/pcn-service-information/pharmacy-team/how-to-use-nasal-sprays'}],
-  },
-  {
-    id:'diaper', title:'تعویض پوشک و مراقبت پوست', note:'در محل تعویض همیشه یک دست روی کودک نگه دارید. پوشک را زود عوض کنید و پوست را نسایید.',
-    steps:[
-      {title:'آماده کردن',text:'پوشک تمیز، آب ولرم و پارچه نرم را پیش از شروع آماده کنید. کودک را روی سطح امن بگذارید.',art:'diaper'},
-      {title:'پاک‌سازی',text:'پوشک را باز کنید و پوست را با آب ولرم آرام تمیز کنید. در نوزاد دختر از جلو به عقب پاک کنید.',art:'water'},
-      {title:'خشک کردن',text:'با ضربه‌های آرام خشک کنید و اگر محیط امن است، کمی هوا بخورد. پوست ملتهب را نسایید.',art:'dry'},
-      {title:'محافظت',text:'در صورت التهاب خفیف، کرم محافظ ساده مانند زینک اکساید یا وازلین را روی پوست بیرونی بزنید و پوشک تمیز ببندید.',art:'barrier'},
-    ], sources:[{title:'NHS · التهاب پوشک',url:'https://www.nhs.uk/baby/caring-for-a-newborn/nappy-rash/'}],
-  },
-];
-
-export const DIAPER_SITUATIONS = [
-  ['فقط ادرار','پوشک خیس را تعویض کنید. اگر پوست تمیز است، پاک‌سازی شدید لازم نیست.'],
-  ['مدفوع یا اسهال','سریع تعویض کنید و آلودگی را با آب ولرم آرام پاک کنید. به تعداد پوشک خیس و نشانه‌های کم‌آبی توجه کنید.'],
-  ['قرمزی خفیف','تعویض مکرر، خشک‌کردن ملایم و کرم محافظ ساده کمک می‌کند. از محصولات عطردار و پودر تالک پرهیز کنید.'],
-  ['قرمزی در چین‌ها یا دانه‌های اطراف','ممکن است عفونت قارچی مطرح باشد. برای تشخیص و انتخاب درمان با پزشک یا داروساز مشورت کنید. خودسرانه کرم کورتونی نزنید.'],
-  ['قرمزی شدید یا زخم','در صورت تب، تاول، ترشح، گسترش قرمزی یا بدحالی سریع با پزشک تماس بگیرید. تب ۳۸ درجه یا بالاتر در شیرخوار زیر ۳ ماه نیازمند ارزیابی فوری است. اگر طی ۲ تا ۳ روز بهتر نشد نیز پیگیری کنید.'],
-];
-
-function SituationIllustration({situation}:{situation:number}) {
+export function SituationIllustration({situation}:{situation:number}) {
   return <svg viewBox="0 0 140 88" aria-hidden="true" className="w-full rounded-xl" stroke="#205b5b" strokeWidth="2.5" strokeLinejoin="round">
     <rect width="140" height="88" rx="12" fill="#eff8f5" stroke="none"/>
     <path d="M26 23q42 12 82 0l-7 32Q86 76 67 76 45 75 32 55z" fill="#d1eee5"/>
@@ -73,7 +16,7 @@ function SituationIllustration({situation}:{situation:number}) {
   </svg>;
 }
 
-function Illustration({art}:{art:Motif}) {
+export function Illustration({art}:{art:Motif}) {
   const inhaler=<g><path d="M28 22h23v44h21v18H25V38h3z" fill="#6bc3b4"/><rect x="32" y="10" width="15" height="13" rx="3" fill="#d9e8ed"/></g>;
   const chamber=<g><rect x="70" y="43" width="75" height="33" rx="12" fill="#c5e7eb"/><path d="M145 49q12-2 23-14v50q-11-12-23-14z" fill="#f7dfc7"/></g>;
   const nose=<g><path d="M94 17q-6 25-19 41q-4 9 10 11l15 1q9-1 11-8" fill="#f7dfc7"/><path d="M90 67q6-7 13-2" fill="none"/></g>;
@@ -116,12 +59,12 @@ function Illustration({art}:{art:Motif}) {
   </svg>;
 }
 
-export function IllustratedCareGuides({onlyDiaper=false}:{onlyDiaper?:boolean}) {
-  const [selected,setSelected]=useState(onlyDiaper?'diaper':'inhaler');
-  const guide=ILLUSTRATED_CARE_GUIDES.find(g=>g.id===selected) ?? ILLUSTRATED_CARE_GUIDES[0];
+export function IllustratedCareGuides({onlyDiaper=false, guideId}:{onlyDiaper?:boolean; guideId?:string}) {
+  const [selected,setSelected]=useState(guideId ?? (onlyDiaper?'diaper':'inhaler'));
+  const guide=ILLUSTRATED_CARE_GUIDES.find(g=>g.id===(guideId ?? selected)) ?? ILLUSTRATED_CARE_GUIDES[0];
   return <section dir="rtl" className="mano-sheet-section space-y-4" aria-label="راهنمای تصویری مراقبت">
     <h2 className="font-display-fa text-lg font-extrabold text-[var(--mano-ink)]">آموزش تصویری برای والدین</h2>
-    {!onlyDiaper&&<div className="flex flex-wrap gap-2" aria-label="انتخاب راهنما">{ILLUSTRATED_CARE_GUIDES.map(g=><button key={g.id} type="button" aria-pressed={selected===g.id} className={selected===g.id?'mano-btn-primary min-h-11':'mano-btn-outline min-h-11'} onClick={()=>setSelected(g.id)}>{g.title}</button>)}</div>}
+    {!onlyDiaper&&!guideId&&<div className="flex flex-wrap gap-2" aria-label="انتخاب راهنما">{ILLUSTRATED_CARE_GUIDES.map(g=><button key={g.id} type="button" aria-pressed={selected===g.id} className={selected===g.id?'mano-btn-primary min-h-11':'mano-btn-outline min-h-11'} onClick={()=>setSelected(g.id)}>{g.title}</button>)}</div>}
     <h3 className="font-bold text-[var(--mano-ink)]">{guide.title}</h3>
     <p className="rounded-xl bg-[var(--mano-primary-soft)] p-3 text-sm leading-7">{guide.note}</p>
     <ol className="grid gap-3 sm:grid-cols-2">{guide.steps.map((step,i)=><li key={step.title} className="space-y-2 rounded-2xl border border-[var(--mano-border)] p-3">
