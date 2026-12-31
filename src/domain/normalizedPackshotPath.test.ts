@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import upgrades from '../data/catalog-review/approved-packshot-upgrades.json';
-import { packshotZoomPath } from './normalizedPackshotPath.ts';
+import { isReconstructedPackshot, packshotZoomPath } from './normalizedPackshotPath.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { isLowResolutionPackshot, normalizedPackshotPath, recoverPackshotImage } from './normalizedPackshotPath.ts';
@@ -43,7 +43,7 @@ test('source quality follows both the original and the normalized image', () => 
 });
 
 test('approved upgrades replace only their own pinned source photo, including zoom', () => {
-  assert.deepEqual(upgrades.entries.map(x => x.key).sort(), ['base:mustela-vitamin-barrier-123','base:seagull-kids-sunscreen-spray-spf50','family:elvina-baby-hairbody-250','family:hydrocortisone-irandarou-cream-15','family:ondansetron-exir']);
+  assert.deepEqual(upgrades.entries.map(x => x.key).sort(), ['family:tacril-tehranchemie-003-30','family:tacril-tehranchemie-01-30','base:mustela-vitamin-barrier-123','base:seagull-kids-sunscreen-spray-spf50','family:elvina-baby-hairbody-250','family:hydrocortisone-irandarou-cream-15','family:ondansetron-exir']);
   for (const asset of upgrades.entries) {
     const matches = registry.entries.filter(r => r.sourcePath === asset.sourcePath);
     assert.equal(matches.length, 1);
@@ -67,6 +67,11 @@ test('approved upgrades replace only their own pinned source photo, including zo
     assert.equal(packshotZoomPath(asset.sourcePath), path);
     assert.equal(normalizedPackshotPath(asset.sourcePath,'0'.repeat(64)),asset.sourcePath);
     assert.equal(isLowResolutionPackshot(path),false);
+    if (asset.key.startsWith('family:tacril-tehranchemie-')) {
+      assert.equal(isReconstructedPackshot(path),true);
+      assert.equal(asset.clinicalApprovalGranted,false);
+      assert.equal(asset.labelTextVerified,false);
+    }
     assert.equal(recoverPackshotImage(image(path),asset.sourcePath,asset.sourceSha256),false);
     const bytes = readFileSync(new URL('../../public'+path,import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'),asset.displaySha256);
