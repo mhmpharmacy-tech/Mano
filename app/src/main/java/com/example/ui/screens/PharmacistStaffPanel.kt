@@ -289,7 +289,7 @@ fun PharmacistStaffPanelContent(
               require(source.getString("audience") == "pharmacist")
               val entries = source.getJSONObject("entries")
               entries.keys().asSequence().map { entries.getJSONObject(it) }
-                .filter { it.optString("scope") in setOf("foreign", "secondary_pack_review") }.sortedBy { it.getInt("row") }.toList()
+                .filter { it.optString("scope") in setOf("foreign", "secondary_pack_review", "pharmacist_label_reading") }.sortedBy { it.getInt("row") }.toList()
             }.getOrDefault(emptyList())
           }
           var term by remember(currentUser.uid) { mutableStateOf("") }

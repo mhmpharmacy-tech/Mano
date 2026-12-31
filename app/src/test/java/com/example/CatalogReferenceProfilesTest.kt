@@ -37,17 +37,20 @@ class CatalogReferenceProfilesTest {
         val references = staff.getJSONObject("entries")
         assertEquals(75, notes.length())
         val secondaryKeys = setOf("base:aptamil-1", "base:nan-optipro-1", "family:guigoz-2-400", "family:guigoz-3-400", "base:bebelac-1", "family:biomil-plus-2-400")
-        assertEquals(48, references.length())
+        val labelKeys = setOf("base:aptamil-2", "base:aptamil-3", "base:bebelac-2", "base:bebelac-ar", "base:bebelac-comfort", "base:bebelac-lf", "base:biomil-2", "base:biomil-plus-1", "base:biomil-soy", "base:supramil-2", "family:alfamino-400-recall-review", "family:aptamil-ha2-400", "family:bebelac-ha-400", "family:bebelac-premature-400", "family:biomil-lf-400", "family:biomil-plus-3-400", "family:pre-aptamil-400", "family:truvital-1-400", "family:truvital-2-400", "family:truvital-ar", "pack:nutricia-nutrinidrink-vanilla-400")
+        assertEquals(69, references.length())
+        assertTrue(labelKeys.all { references.getJSONObject(it).getString("text").contains("اولین بازکردن ۳ هفته") })
         assertTrue(secondaryKeys.all { references.getJSONObject(it).getString("text").contains("اولین بازکردن ۳ هفته") })
-        assertTrue(references.has("family:aptamil-fms"))
+        assertTrue(references.getJSONObject("family:aptamil-fms").getString("text").contains("۲۰۰ گرمی پس از اولین بازکردن ۳ هفته"))
+        assertTrue(references.getJSONObject("family:alfamino-400-recall-review").getString("text").contains("مجوز مصرف یا عرضه نیست"))
         assertTrue(notes.has("pack:facedoux-hydrasome-face-wash-200"))
         assertTrue(notes.has("pack:nini-love-hair-body-foam-150"))
         notes.keys().forEach { key ->
-            assertFalse(references.has(key))
+            assertEquals(key in labelKeys, references.has(key))
             assertTrue(notes.getJSONObject(key).getString("scope") in setOf("general", "secondary"))
         }
         references.keys().forEach { key ->
-            assertEquals(if (key in secondaryKeys) "secondary_pack_review" else "foreign", references.getJSONObject(key).getString("scope"))
+            assertEquals(if (key in labelKeys) "pharmacist_label_reading" else if (key in secondaryKeys) "secondary_pack_review" else "foreign", references.getJSONObject(key).getString("scope"))
         }
     }
 

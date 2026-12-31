@@ -2282,7 +2282,7 @@ test('Storage review: three Iranian packages, seven foreign references and nine 
   }
 });
 
-test('127 review: only the 75 shared notes appear in the atlas, never the 48 pharmacist references', () => {
+test('127 review: only the 75 shared notes appear in the atlas, never the 69 pharmacist references', () => {
   const read = (file:string) => JSON.parse(readFileSync(new URL('../data/clinical-rules/'+file+'.json',import.meta.url),'utf8')) as {
     audience:string; entries:Record<string,{text:string;scope:string;sources:string[]}>;
   };
@@ -2298,9 +2298,20 @@ test('127 review: only the 75 shared notes appear in the atlas, never the 48 pha
   assert.equal(shared.audience,'shared');
   assert.equal(staff.audience,'pharmacist');
   assert.equal(Object.keys(shared.entries).length,75);
-  assert.equal(Object.keys(staff.entries).length,48);
-  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,123);
-  for(const [key,note] of Object.entries({...shared.entries,...staff.entries})){
+  assert.equal(Object.keys(staff.entries).length,69);
+  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,138);
+  const readings=Object.entries(staff.entries).filter(([,n])=>n.scope==='pharmacist_label_reading');
+  assert.deepEqual(readings.map(([k])=>k).sort(),["base:aptamil-2","base:aptamil-3","base:bebelac-2","base:bebelac-ar","base:bebelac-comfort","base:bebelac-lf","base:biomil-2","base:biomil-plus-1","base:biomil-soy","base:supramil-2","family:alfamino-400-recall-review","family:aptamil-ha2-400","family:bebelac-ha-400","family:bebelac-premature-400","family:biomil-lf-400","family:biomil-plus-3-400","family:pre-aptamil-400","family:truvital-1-400","family:truvital-2-400","family:truvital-ar","pack:nutricia-nutrinidrink-vanilla-400"]);
+  assert.match(staff.entries['family:alfamino-400-recall-review'].text,/مجوز مصرف یا عرضه نیست/);
+  assert.match(staff.entries['family:aptamil-fms'].text,/۲۰۰ گرمی پس از اولین بازکردن ۳ هفته/);
+  assert.match(staff.entries['family:aptamil-ha1-400'].text,/۴۰۰ گرمی پس از اولین بازکردن ۳ هفته/);
+  for(const [key,note] of readings) {
+    assert.ok(note.text.includes('اولین بازکردن ۳ هفته'));
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(!html.includes(note.text),key);
+    assert.ok(!html.includes('خوانش برچسب توسط داروساز'),key);
+  }
+  for(const [key,note] of [...Object.entries(shared.entries),...Object.entries(staff.entries).filter(([,n])=>n.scope!=='pharmacist_label_reading')]){
     const visible=Object.hasOwn(shared.entries,key);
     assert.equal(['foreign','secondary_pack_review'].includes(note.scope),!visible);
     assert.ok(note.sources.length && note.sources.every(s=>s.startsWith('https://')));
