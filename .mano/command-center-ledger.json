@@ -3655,6 +3655,63 @@
         "https://manokid.com/mano-release.json"
       ],
       "note": "Exact main deployed; all 16 push workflows successful. TLS ready, family registration and staff options enabled, anonymous session rejected. Phone, recovery and guest options disabled; owner unavailable. No delivery test."
+    },
+    {
+      "id": "completion-20261231-1227-review-only-merge",
+      "type": "merge",
+      "observed_main": "47169d94afda7a65578efd3f7f9ce2c58875535b",
+      "status": "merged-review-only-7-pr-workflows-success",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1227",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/47169d94afda7a65578efd3f7f9ce2c58875535b"
+      ],
+      "note": "11 archived suspension storage candidates recovered; no approval/verified-package flag changed; five of 21 lack product-specific evidence."
+    },
+    {
+      "id": "completion-20261231-1202-refresh",
+      "type": "system-check",
+      "observed_main": "47169d94afda7a65578efd3f7f9ce2c58875535b",
+      "status": "branch-synchronized-auto-merge-enabled-checks-pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1202",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/70624bceeba15ab8eda53bd49a0bc65d3ae521a1"
+      ],
+      "note": "Exact same five UI blobs on latest main; prior six PR workflows success. New head gated by required checks."
+    },
+    {
+      "id": "completion-20261231-1192-image-regression",
+      "type": "system-check",
+      "observed_main": "47169d94afda7a65578efd3f7f9ce2c58875535b",
+      "status": "branch-synchronized-browser-locator-fix-checks-pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1192",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/d8d1be9b00e37a85981070237995899575b8a941"
+      ],
+      "note": "Preserved current main changes, stable category identity for fallback assertion; 18-path diff read back. No merge claimed."
+    },
+    {
+      "id": "completion-20261231-duplicate-pr-reconciliation",
+      "type": "system-check",
+      "observed_main": "47169d94afda7a65578efd3f7f9ce2c58875535b",
+      "status": "four-redundant-prs-closed-branches-retained",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1069",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1100",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1119",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1122"
+      ],
+      "note": "Three zero-diff PRs and one identical main document, closed with evidence."
+    },
+    {
+      "id": "completion-20261231-image-inventory",
+      "type": "test",
+      "observed_main": "2d860c5d482fbb2a5a353baf5e826fca1b43c7d2",
+      "status": "inventory-success",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/52923017526",
+        "https://github.com/mhmpharmacy-tech/Mano/issues/698#issuecomment-8248030679"
+      ],
+      "note": "381 active units; 378 combined gallery-covered, 1 recall identification and 2 general reference units; 12 low-resolution flags on current 392-entry display registry. No image approval inferred."
     }
   ]
 }
