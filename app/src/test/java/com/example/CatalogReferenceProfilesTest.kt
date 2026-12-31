@@ -55,6 +55,8 @@ class CatalogReferenceProfilesTest {
         val rawArr = root.getJSONArray("profiles")
         val rawByKey = (0 until rawArr.length()).map { rawArr.getJSONObject(it) }.associateBy { it.getString("key") }
         val approvedCosarStorage = setOf("pack:iramox-kosar-125", "pack:iramox-bd-kosar-200", "pack:iramox-bd-kosar-400", "family:clavicillin-kowsar")
+        val approvedSprayStorage = setOf("family:rhinop-spray-09", "family:rhinop-spray-065")
+        val verifiedStorageAdditions = approvedCosarStorage + approvedSprayStorage
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids"
@@ -196,7 +198,7 @@ class CatalogReferenceProfilesTest {
             row.getString("key")
         }.toSet()
         assertEquals(75, reviewedKeys.size)
-        assertEquals(counts.getInt("withExactStorage") - reviewedKeys.size + approvedCosarStorage.size, archivedExactStorage.size)
+        assertEquals(counts.getInt("withExactStorage") - reviewedKeys.size + verifiedStorageAdditions.size, archivedExactStorage.size)
         assertEquals(archivedExactStorage.size, root.getJSONObject("counts").getInt("withExactStorage"))
         val contradictoryStorage = rawByKey.filterValues { row ->
             row.optBoolean("storageExact", false) && row.optJSONArray("missingFields")?.let { fields ->
@@ -298,7 +300,7 @@ class CatalogReferenceProfilesTest {
 
         // Verify zero active non-conflict items lack exact storage rules or dosageFormFa and 22 conflicts remain active
         assertEquals(
-            counts.getInt("activeMissingExactStorageNonConflict") + reviewedKeys.size - approvedCosarStorage.size,
+            counts.getInt("activeMissingExactStorageNonConflict") + reviewedKeys.size - verifiedStorageAdditions.size,
             rawByKey.values.count { it.optString("catalogScope", "active") == "active" && !it.optBoolean("storageExact", false) && !hasArchiveConflict(it) }
         )
         assertEquals(
@@ -483,7 +485,7 @@ class CatalogReferenceProfilesTest {
             assertTrue(obj.isNull("gtin"))
             assertEquals("unknown", obj.getString("stock"))
             val storageRule = obj.optString("storageRule20261224c", "")
-            if (storageRule.isNotEmpty() && obj.getString("key") !in approvedCosarStorage) {
+            if (storageRule.isNotEmpty() && obj.getString("key") !in verifiedStorageAdditions) {
                 storageQuarantinedCount++
                 assertFalse(obj.getBoolean("storageExact"))
                 assertEquals("شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.", obj.getString("storageFa"))
@@ -502,8 +504,17 @@ class CatalogReferenceProfilesTest {
                 packConflictReviewedCount++
             }
         }
-        assertEquals(counts.getInt("batchCStorageQuarantined") - approvedCosarStorage.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(556, storageQuarantinedCount)
+        assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
+        assertEquals(554, storageQuarantinedCount)
+        assertEquals(approvedSprayStorage, rawByKey.filterValues { it.has("nasalStorageEvidence") }.keys)
+        for (key in approvedSprayStorage) {
+            val spray = requireNotNull(profiles[key])
+            assertTrue(spray.storageExact)
+            assertTrue(spray.storageFa.contains("کمتر از ۳۰"))
+            assertTrue(spray.storageFa.contains("یخ‌زدگی"))
+            assertTrue(rawByKey.getValue(key).getJSONObject("nasalStorageEvidence").isNull("firstOpeningDays"))
+        }
+        assertFalse(requireNotNull(profiles["family:rhinop-drop-065"]).storageExact)
         assertEquals(10, eyeDrop28dCount)
         assertEquals(1, orsStorageCount)
         assertEquals(3, packConflictReviewedCount)
