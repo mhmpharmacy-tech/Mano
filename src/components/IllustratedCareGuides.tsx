@@ -15,13 +15,13 @@ export const ILLUSTRATED_CARE_GUIDES: Guide[] = [
     ], sources:[{title:'MedlinePlus · اسپری فشاری',url:'https://www.medlineplus.gov/druginfo/meds/a601172.html'}],
   },
   {
-    id:'spacer', title:'دمیار و ماسک کودک', note:'دمیار باید با اسپری سازگار باشد. تعداد نفس‌ها و آماده‌سازی دستگاه را از دستور همان وسیله و داروساز بگیرید.',
+    id:'spacer', title:'دمیار و ماسک کودک', note:'دمیار باید با اسپری سازگار باشد. کودک را تا حد امکان راست بنشانید. تعداد نفس‌ها و آماده‌سازی دستگاه را از دستور همان وسیله و داروساز بگیرید. برای پاف بعدی مراحل را جداگانه تکرار کنید.',
     steps:[
       {title:'اتصال',text:'درپوش‌ها را بررسی کنید و اسپری سازگار را به دمیار وصل کنید.',art:'spacer'},
       {title:'قرار دادن ماسک',text:'ماسک مناسب سن را بدون فشار آزاردهنده روی بینی و دهان بگذارید تا هوا نشت نکند.',art:'mask'},
       {title:'یک پاف',text:'یک پاف تجویزشده داخل محفظه بزنید و اجازه دهید کودک مطابق دستور دمیار آرام نفس بکشد. هر پاف جداگانه است.',art:'maskedPuff'},
       {title:'پایان',text:'ماسک را بردارید. پس از کورتون، در صورت توانایی دهان را آبکشی و آب را بیرون بریزید و پوست صورت را پاک کنید.',art:'rinse'},
-    ], sources:[{title:'CDC · اسپری و دمیار',url:'https://www.cdc.gov/asthma/pdfs/Inhaler_Spacer_FactSheet.pdf'}],
+    ], sources:[{title:'CHOP · دمیار و ماسک',url:'https://www.chop.edu/health-resources/how-use-metered-dose-inhaler-spacer-and-mask'}],
   },
   {
     id:'nasal-drops', title:'قطره بینی', note:'سالین استریل با قطره دارویی فرق دارد. در شیرخوار فقط فرآورده و مقدار مناسب سن را به کار ببرید.',
@@ -37,9 +37,9 @@ export const ILLUSTRATED_CARE_GUIDES: Guide[] = [
     steps:[
       {title:'آماده‌سازی',text:'دست‌ها را بشویید. در صورت توانایی، کودک بینی را ملایم تمیز کند. افشانه را طبق بروشور آماده کنید.',art:'wash'},
       {title:'وضعیت سر',text:'کودک بنشیند و سر را کمی رو به جلو نگه دارد.',art:'nose'},
-      {title:'پاشش',text:'نازل را اندکی وارد ورودی بینی کنید و به دیواره بیرونی، دور از تیغه وسط، بگیرید. هم‌زمان دم ملایم کافی است.',art:'spray'},
+      {title:'پاشش',text:'نازل را اندکی وارد ورودی بینی کنید و به سمت گوش همان طرف، دور از تیغه وسط، بگیرید. دست مخالف کمک می‌کند. هنگام پاشش آرام نفس بکشید و محکم بالا نکشید.',art:'spray'},
       {title:'تمیز کردن',text:'نازل را طبق دستور پاک کنید، درپوش را بگذارید و بطری را مشترک استفاده نکنید.',art:'wipe'},
-    ], sources:[{title:'Sheffield Children’s NHS · اسپری بینی',url:'https://library.sheffieldchildrens.nhs.uk/how-to-use-your-nasal-spray/'}],
+    ], sources:[{title:'NHS · روش اسپری بینی',url:'https://northkerriereastpcn.nhs.uk/pcn-services/pcn-service-information/pharmacy-team/how-to-use-nasal-sprays'}],
   },
   {
     id:'diaper', title:'تعویض پوشک و مراقبت پوست', note:'در محل تعویض همیشه یک دست روی کودک نگه دارید. پوشک را زود عوض کنید و پوست را نسایید.',
@@ -56,6 +56,7 @@ export const DIAPER_SITUATIONS = [
   ['فقط ادرار','پوشک خیس را تعویض کنید. اگر پوست تمیز است، پاک‌سازی شدید لازم نیست.'],
   ['مدفوع یا اسهال','سریع تعویض کنید و آلودگی را با آب ولرم آرام پاک کنید. به تعداد پوشک خیس و نشانه‌های کم‌آبی توجه کنید.'],
   ['قرمزی خفیف','تعویض مکرر، خشک‌کردن ملایم و کرم محافظ ساده کمک می‌کند. از محصولات عطردار و پودر تالک پرهیز کنید.'],
+  ['قرمزی در چین‌ها یا دانه‌های اطراف','ممکن است عفونت قارچی مطرح باشد. برای تشخیص و انتخاب درمان با پزشک یا داروساز مشورت کنید. خودسرانه کرم کورتونی نزنید.'],
   ['قرمزی شدید یا زخم','در صورت تب، تاول، ترشح، گسترش قرمزی یا بدحالی سریع با پزشک تماس بگیرید. تب ۳۸ درجه یا بالاتر در شیرخوار زیر ۳ ماه نیازمند ارزیابی فوری است. اگر طی ۲ تا ۳ روز بهتر نشد نیز پیگیری کنید.'],
 ];
 
@@ -67,7 +68,8 @@ function SituationIllustration({situation}:{situation:number}) {
     {situation===0&&<path d="M68 34q-13 17 0 20 13-3 0-20z" fill="#69bed7" stroke="#267f9b"/>}
     {situation===1&&<g fill="#b89564" stroke="#86683e"><circle cx="56" cy="49" r="5"/><circle cx="69" cy="55" r="6"/><circle cx="82" cy="47" r="4"/></g>}
     {situation===2&&<g fill="#ed927e" stroke="none"><ellipse cx="62" cy="51" rx="10" ry="6"/><ellipse cx="82" cy="49" rx="7" ry="5"/></g>}
-    {situation===3&&<g><path d="M104 9l17 29H88z" fill="#ffe2bf" stroke="#ad5529"/><path d="M104 18v10m0 4v2" stroke="#ad5529" strokeWidth="3"/></g>}
+    {situation===3&&<g fill="#ed927e" stroke="#b35d4c"><ellipse cx="68" cy="51" rx="14" ry="8"/><circle cx="48" cy="42" r="3"/><circle cx="87" cy="44" r="3"/><circle cx="88" cy="61" r="3"/></g>}
+    {situation===4&&<g><path d="M104 9l17 29H88z" fill="#ffe2bf" stroke="#ad5529"/><path d="M104 18v10m0 4v2" stroke="#ad5529" strokeWidth="3"/></g>}
   </svg>;
 }
 
@@ -98,7 +100,14 @@ function Illustration({art}:{art:Motif}) {
       <path d="M86 15h18l-7 5-2 2-2-2z" fill="white"/>
       <g transform="translate(95 29) scale(.45)">{drop}</g>
     </g>}
-    {art==='spray'&&<g><g transform="translate(0 5) scale(.8)">{spray}</g><path d="M113 20q-12 22-19 39q-4 17 12 20l16-4 15 4q16-3 12-20-7-17-19-39" fill="#f7dfc7"/><path d="M122 35v42" stroke="#a77766"/><ellipse cx="107" cy="67" rx="6" ry="4" fill="#b98977"/><ellipse cx="137" cy="67" rx="6" ry="4" fill="#b98977"/><path d="M108 61l-8-9m0 0 1 6m-1-6 6 2M136 61l8-9m0 0-1 6m1-6-6 2" stroke="#168479"/></g>}
+    {art==='spray'&&<g>
+      <path d="M93 16q-5 22-16 40q-6 15 10 19l16-5 17 5q16-4 10-19-10-18-15-40" fill="#f7dfc7"/>
+      <path d="M103 34v36" stroke="#a77766"/>
+      <ellipse cx="88" cy="64" rx="6" ry="4" fill="#b98977"/>
+      <ellipse cx="119" cy="64" rx="6" ry="4" fill="#b98977"/>
+      <g transform="translate(75 71) rotate(38) scale(.55) translate(-38 -48)">{spray}</g>
+      <path d="M83 59l-7-13m0 0 0 6m0-6 6 3" stroke="#168479"/>
+    </g>}
     {art==='wipe'&&<g><g transform="translate(10 4)">{nose}</g><path d="M103 65l26-22 22 24-27 18z" fill="white"/></g>}
     {art==='diaper'&&<g transform="translate(45 0)">{diaper}<path d="M26 39l15 5m32-5-15 5" stroke="#168479"/></g>}
     {art==='water'&&<g transform="translate(45 7)"><g transform="translate(30 35)">{drop}</g><g transform="translate(49 44) scale(.75)">{drop}</g><path d="M0 65q28-13 58 0" stroke="#1596b0"/></g>}
