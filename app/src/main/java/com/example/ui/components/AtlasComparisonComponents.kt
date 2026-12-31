@@ -759,7 +759,7 @@ internal fun AtlasMultiCompareDialog(
                                 ).joinToString(" | ").ifBlank { "نامشخص" }
                             },
                             Triple("شرایط نگهداری", storageFam) { it: AtlasCompareItem ->
-                                it.profile?.storageFa ?: "نامشخص"
+                                if (it.profile?.key?.let(::isPharmacistOnlyStorage) == true) "برای شرایط اختصاصی با داروساز مشورت کنید." else it.profile?.storageFa ?: "نامشخص"
                             },
                         )
 
