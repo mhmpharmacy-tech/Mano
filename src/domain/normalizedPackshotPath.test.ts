@@ -1,3 +1,7 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import upgrades from '../data/catalog-review/approved-packshot-upgrades.json';
+import { packshotZoomPath } from './normalizedPackshotPath.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { isLowResolutionPackshot, normalizedPackshotPath, recoverPackshotImage } from './normalizedPackshotPath.ts';
@@ -36,4 +40,37 @@ test('source quality follows both the original and the normalized image', () => 
     assert.equal(isLowResolutionPackshot(row.displayPath), expected);
   }
   assert.equal(isLowResolutionPackshot('/unregistered.webp'), false);
+});
+
+test('approved upgrades replace only their own single-package photo, including zoom', () => {
+  assert.deepEqual(upgrades.entries.map(x => x.key).sort(), ['base:mustela-vitamin-barrier-123','base:seagull-kids-sunscreen-spray-spf50','family:elvina-baby-hairbody-250']);
+  for (const asset of upgrades.entries) {
+    const matches = registry.entries.filter(r => r.sourcePath === asset.sourcePath);
+    assert.equal(matches.length, 1);
+    assert.deepEqual(matches[0].productKeys, [asset.key]);
+    const path = normalizedPackshotPath(asset.sourcePath, asset.sourceSha256);
+    assert.equal(path, asset.displayPath);
+    assert.equal(packshotZoomPath(asset.sourcePath), path);
+    assert.equal(normalizedPackshotPath(asset.sourcePath,'0'.repeat(64)),asset.sourcePath);
+    assert.equal(isLowResolutionPackshot(path),false);
+    assert.equal(recoverPackshotImage(image(path),asset.sourcePath,asset.sourceSha256),false);
+    const bytes = readFileSync(new URL('../../public'+path,import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),asset.displaySha256);
+    // The licensed Mustela webp is served intact, without resampling or re-encoding.
+    if (asset.key === 'base:mustela-vitamin-barrier-123') {
+      assert.equal(asset.referenceSha256,'4cea425c12033a4d2cea0d2662abbb61d90548eb863f4fe29637de70d6d550a1');
+      assert.equal(asset.displaySha256,asset.referenceSha256);
+      assert.equal(bytes.subarray(8,16).toString(),'WEBPVP8 ');
+      assert.equal(bytes.readUInt16LE(26)&16383,1024);
+      assert.equal(bytes.readUInt16LE(28)&16383,1024);
+      continue;
+    }
+    assert.equal(bytes.subarray(8,16).toString(),'WEBPVP8L');
+    assert.equal(bytes.readUInt32LE(21)&16383,1599);
+    assert.equal((bytes.readUInt32LE(21)>>>14)&16383,1599);
+  }
+  for(const row of registry.entries.filter(r=>r.displayAllowed&&!upgrades.entries.some(x=>x.sourcePath===r.sourcePath))) {
+    assert.equal(normalizedPackshotPath(row.sourcePath),row.displayPath);
+    assert.equal(packshotZoomPath(row.sourcePath),row.sourcePath);
+  }
 });

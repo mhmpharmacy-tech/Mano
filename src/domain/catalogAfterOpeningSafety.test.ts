@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 450 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 447 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 450);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 261);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 447);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 264);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -126,7 +126,7 @@ test('reviewed age for OsteoJuice does not activate a dose or clear FerroKids ho
   assert.equal(ferro?.storageExact, false);
 });
 
-test('all 75 reconciled storage records remain held until exact-package evidence is available', () => {
+test('original 75 reconciled storage records remain held except explicitly approved Clavicillin', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ key: string; storageExact: boolean; missingFields: string[]; storageReconciliation20261226?: string }>;
   };
@@ -137,7 +137,7 @@ test('all 75 reconciled storage records remain held until exact-package evidence
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled) {
+  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar')) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -159,4 +159,45 @@ test('OsteoJuice syrup does not present a shared dropper note as verified labeli
   assert.doesNotMatch(html, /سر قطره‌چکان|مستند بروشوری:/);
   const ferro = getCatalogReferenceProfile('base:eurhovital-ferrokids');
   assert.match(atlasAfterOpeningDisplayNoteFa(ferro?.afterOpeningNoteFa ?? null) ?? '', /یک ماه پس از بازکردن/);
+});
+
+test('four Cosar packs expose approved exact reconstitution clocks, not treatment or first-opening intervals', () => {
+  const { profiles, counts } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8'));
+  const clocks = [
+    ['pack:iramox-kosar-125', '۷', 7, '۱۲۵ mg/5 mL', '۱۰۰ میلی‌لیتر'],
+    ['pack:iramox-bd-kosar-200', '۱۴', 14, '200 mg/5 mL', '۷۰ میلی‌لیتر'],
+    ['pack:iramox-bd-kosar-400', '۱۴', 14, '400 mg/5 mL', '۷۰ میلی‌لیتر'],
+    ['family:clavicillin-kowsar', '۱۰', 10, '400 mg + 57 mg/5 mL', '100 میلی‌لیتر'],
+  ] as const;
+  assert.deepEqual(profiles.filter((p: { key: string; storageApproval20261231?: unknown; storageExact: boolean }) => p.storageApproval20261231).map((p: { key: string; storageApproval20261231?: unknown; storageExact: boolean }) => p.key).sort(),
+    clocks.map(([key]) => key).sort());
+  assert.equal(counts.withExactStorage, profiles.filter((p: { key: string; storageApproval20261231?: unknown; storageExact: boolean }) => p.storageExact).length);
+  for (const [key, days, n, strength, pack] of clocks) {
+    const raw = profiles.find((p: { key: string; storageApproval20261231?: unknown; storageExact: boolean }) => p.key === key);
+    assert.equal(raw.storageApproval20261231.approvalScope, 'exact_package_storage_only', key);
+    assert.equal(raw.storageApproval20261231.discardDaysAfterReconstitution, n, key);
+    assert.equal(raw.storageApproval20261231.firstOpeningDays, null, key);
+    assert.equal(raw.reportedStrengthFa, strength, key);
+    assert.equal(raw.reportedPackFa, pack, key);
+    for (const field of ['clinicalApproved', 'doseCalculationEligible', 'labelVerified', 'photoApproved']) {
+      assert.equal(raw[field], false, key + ':' + field);
+    }
+    const p = getCatalogReferenceProfile(key);
+    assert.ok(p, key);
+    assert.equal(p.storageExact, true, key);
+    assert.ok(!p.missingFields.includes('storageExact'), key);
+    assert.match(p.storageFa, /پودر خشک: زیر ۳۰.*نور مستقیم و رطوبت.*در یخچال.*از یخ‌زدگی/);
+    assert.ok(p.storageFa.includes(days + ' روز از آماده‌سازی'), key);
+    assert.match(p.afterOpeningNoteFa ?? '', /نه از نخستین بازکردن.*مدت درمان مطابق نسخهٔ پزشک/);
+    assert.ok(p.sources.every(source => source.startsWith('https://')), key);
+    assert.ok(p.sources.some(source => source.startsWith('https://cosarpharm.com/')), key);
+    const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey: key }));
+    assert.match(html, /نگهداری و ماندگاری \(مستند\)/);
+    assert.ok(html.includes(days + ' روز از آماده‌سازی'), key);
+    assert.match(html, /پس از بازشدن یا آماده‌سازی/);
+    assert.doesNotMatch(html, /معمولاً ۷ تا ۱۴ روز/);
+  }
+  for (const key of ['family:amoxicillin-kowsar', 'family:coamoxiclav-jaber']) {
+    assert.equal(getCatalogReferenceProfile(key)?.storageExact, false, key);
+  }
 });
