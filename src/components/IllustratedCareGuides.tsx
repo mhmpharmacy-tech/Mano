@@ -4,7 +4,7 @@ type Motif = 'wash'|'check'|'inhaler'|'breath'|'puff'|'spacer'|'mask'|'maskedPuf
 type Step = { title: string; text: string; art: Motif };
 type Guide = { id: string; title: string; note: string; steps: Step[]; sources: {title:string; url:string}[] };
 
-const guides: Guide[] = [
+export const ILLUSTRATED_CARE_GUIDES: Guide[] = [
   {
     id:'inhaler', title:'اسپری استنشاقی', note:'این مراحل برای اسپری فشاری دهانی است. اسپری پودری و دستگاه‌های دیگر روش متفاوتی دارند. برای کودک خردسال درباره دمیار با داروساز مشورت کنید.',
     steps:[
@@ -52,12 +52,24 @@ const guides: Guide[] = [
   },
 ];
 
-const diaperSituations = [
+export const DIAPER_SITUATIONS = [
   ['فقط ادرار','پوشک خیس را تعویض کنید. اگر پوست تمیز است، پاک‌سازی شدید لازم نیست.'],
   ['مدفوع یا اسهال','سریع تعویض کنید و آلودگی را با آب ولرم آرام پاک کنید. به تعداد پوشک خیس و نشانه‌های کم‌آبی توجه کنید.'],
   ['قرمزی خفیف','تعویض مکرر، خشک‌کردن ملایم و کرم محافظ ساده کمک می‌کند. از محصولات عطردار و پودر تالک پرهیز کنید.'],
-  ['قرمزی شدید یا زخم','در صورت تب، تاول، ترشح، گسترش قرمزی یا بدحالی با پزشک تماس بگیرید. اگر طی ۲ تا ۳ روز بهتر نشد نیز پیگیری کنید.'],
+  ['قرمزی شدید یا زخم','در صورت تب، تاول، ترشح، گسترش قرمزی یا بدحالی سریع با پزشک تماس بگیرید. تب ۳۸ درجه یا بالاتر در شیرخوار زیر ۳ ماه نیازمند ارزیابی فوری است. اگر طی ۲ تا ۳ روز بهتر نشد نیز پیگیری کنید.'],
 ];
+
+function SituationIllustration({situation}:{situation:number}) {
+  return <svg viewBox="0 0 140 88" aria-hidden="true" className="w-full rounded-xl" stroke="#205b5b" strokeWidth="2.5" strokeLinejoin="round">
+    <rect width="140" height="88" rx="12" fill="#eff8f5" stroke="none"/>
+    <path d="M26 23q42 12 82 0l-7 32Q86 76 67 76 45 75 32 55z" fill="#d1eee5"/>
+    <path d="M29 35l20 5m56-5-20 5" fill="none"/>
+    {situation===0&&<path d="M68 34q-13 17 0 20 13-3 0-20z" fill="#69bed7" stroke="#267f9b"/>}
+    {situation===1&&<g fill="#b89564" stroke="#86683e"><circle cx="56" cy="49" r="5"/><circle cx="69" cy="55" r="6"/><circle cx="82" cy="47" r="4"/></g>}
+    {situation===2&&<g fill="#ed927e" stroke="none"><ellipse cx="62" cy="51" rx="10" ry="6"/><ellipse cx="82" cy="49" rx="7" ry="5"/></g>}
+    {situation===3&&<g><path d="M104 9l17 29H88z" fill="#ffe2bf" stroke="#ad5529"/><path d="M104 18v10m0 4v2" stroke="#ad5529" strokeWidth="3"/></g>}
+  </svg>;
+}
 
 function Illustration({art}:{art:Motif}) {
   const inhaler=<g><path d="M28 22h23v44h21v18H25V38h3z" fill="#6bc3b4"/><rect x="32" y="10" width="15" height="13" rx="3" fill="#d9e8ed"/></g>;
@@ -89,16 +101,16 @@ function Illustration({art}:{art:Motif}) {
 
 export function IllustratedCareGuides({onlyDiaper=false}:{onlyDiaper?:boolean}) {
   const [selected,setSelected]=useState(onlyDiaper?'diaper':'inhaler');
-  const guide=guides.find(g=>g.id===selected) ?? guides[0];
+  const guide=ILLUSTRATED_CARE_GUIDES.find(g=>g.id===selected) ?? ILLUSTRATED_CARE_GUIDES[0];
   return <section dir="rtl" className="mano-sheet-section space-y-4" aria-label="راهنمای تصویری مراقبت">
     <h2 className="font-display-fa text-lg font-extrabold text-[var(--mano-ink)]">آموزش تصویری برای والدین</h2>
-    {!onlyDiaper&&<div className="flex flex-wrap gap-2" aria-label="انتخاب راهنما">{guides.map(g=><button key={g.id} type="button" aria-pressed={selected===g.id} className={selected===g.id?'mano-btn-primary min-h-11':'mano-btn-outline min-h-11'} onClick={()=>setSelected(g.id)}>{g.title}</button>)}</div>}
+    {!onlyDiaper&&<div className="flex flex-wrap gap-2" aria-label="انتخاب راهنما">{ILLUSTRATED_CARE_GUIDES.map(g=><button key={g.id} type="button" aria-pressed={selected===g.id} className={selected===g.id?'mano-btn-primary min-h-11':'mano-btn-outline min-h-11'} onClick={()=>setSelected(g.id)}>{g.title}</button>)}</div>}
     <h3 className="font-bold text-[var(--mano-ink)]">{guide.title}</h3>
     <p className="rounded-xl bg-[var(--mano-primary-soft)] p-3 text-sm leading-7">{guide.note}</p>
     <ol className="grid gap-3 sm:grid-cols-2">{guide.steps.map((step,i)=><li key={step.title} className="space-y-2 rounded-2xl border border-[var(--mano-border)] p-3">
       <Illustration art={step.art}/><h4 className="font-bold text-[var(--mano-primary)]">{(i+1).toLocaleString('fa-IR')}. {step.title}</h4><p className="text-sm leading-7">{step.text}</p>
     </li>)}</ol>
-    {guide.id==='diaper'&&<div className="space-y-2">{diaperSituations.map(([title,text])=><details key={title} className="rounded-xl border border-[var(--mano-border)] p-3"><summary className="cursor-pointer font-bold">{title}</summary><p className="mt-2 text-sm leading-7">{text}</p></details>)}</div>}
+    {guide.id==='diaper'&&<div className="space-y-2">{DIAPER_SITUATIONS.map(([title,text],i)=><details key={title} className="rounded-xl border border-[var(--mano-border)] p-3"><summary className="cursor-pointer font-bold">{title}</summary><div className="mt-3 grid items-center gap-3 sm:grid-cols-[120px_1fr]"><SituationIllustration situation={i}/><p className="text-sm leading-7">{text}</p></div></details>)}</div>}
     <p className="text-xs text-[var(--mano-muted)]">تصاویر شماتیک‌اند و جای آموزش حضوری یا دستور اختصاصی فرآورده را نمی‌گیرند.</p>
     <div className="flex flex-wrap gap-3">{guide.sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noreferrer" className="text-sm text-[var(--mano-primary)] underline">{s.title}</a>)}</div>
   </section>;
