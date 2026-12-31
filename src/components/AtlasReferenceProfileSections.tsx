@@ -1,6 +1,6 @@
 import sharedStorage from '../data/clinical-rules/storage-guidance-shared.json';
 import { useState, type ReactNode } from 'react';
-import { getCatalogReferenceProfile, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, type AtlasNutrientFact } from '../domain/catalogReferenceProfiles.ts';
+import { getCatalogReferenceProfile, isPharmacistOnlyStorage, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, type AtlasNutrientFact } from '../domain/catalogReferenceProfiles.ts';
 
 const sharedNotes = new Map(Object.entries(sharedStorage.entries).filter(([, entry]) =>
   sharedStorage.audience === 'shared' && ['general', 'secondary'].includes(entry.scope)
@@ -147,7 +147,8 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
   const profile = getCatalogReferenceProfile(productKey);
   if (!profile) return null;
   const guidance = sharedNotes.get(profile.key);
-  const afterOpeningDisplayNoteFa = atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa);
+  const staffStorage = isPharmacistOnlyStorage(profile.key);
+  const afterOpeningDisplayNoteFa = staffStorage ? null : atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa);
   const timingDisplayNoteFa = atlasTimingDisplayNoteFa(profile.timingNoteFa);
 
   const missingLabels: Record<string, string> = {
@@ -347,12 +348,12 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
       {/* 6. Storage & Post-Opening Conditions (Lavender/Violet) */}
       <article className="space-y-2.5 rounded-xl border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/55 p-3">
         <h3 className="text-sm font-bold text-[var(--mano-plum-ink)]">
-          {profile.storageExact
+          {!staffStorage && profile.storageExact
             ? 'شرایط نگهداری و ماندگاری (مستند)'
             : 'شرایط نگهداری (راهنمای عمومی دسته)'}
         </h3>
-        <p className="text-sm leading-6">{profile.storageFa}</p>
-        {guidance && !profile.storageExact && (
+        <p className="text-sm leading-6">{staffStorage ? 'برای شرایط اختصاصی نگهداری با داروساز مشورت کنید.' : profile.storageFa}</p>
+        {!staffStorage && guidance && !profile.storageExact && (
           <aside data-testid="shared-storage-guidance" className="border-t border-[var(--mano-plum-border)] pt-2 text-sm leading-6">
             <strong>{guidance.scope === 'secondary' ? 'نگهداری به نقل از منبع ثانویه' : 'نکتهٔ عمومی نگهداری'}</strong>
             <p>{guidance.text}</p>

@@ -259,7 +259,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     <div className={atlasMode ? 'space-y-2 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3 sm:p-4' : 'space-y-2'}>
       <div className="flex min-h-[44px] flex-wrap items-center justify-between gap-x-2">
         <label htmlFor={searchId} className="block text-sm font-bold">{atlasMode?'جست‌وجوی محصول':'جست‌وجوی تصویر محصول'}</label>
-        {isIdentificationSearch && <button type="button" className="min-h-[44px] px-2 text-xs font-bold text-[var(--mano-primary)] underline focus-visible:outline-2 focus-visible:outline-offset-2" onClick={() => { updateQuery(''); focusSearch(); }}>پاک‌کردن عبارت</button>}
+        {query.length > 0 && <button type="button" className="min-h-[44px] px-2 text-xs font-bold text-[var(--mano-primary)] underline focus-visible:outline-2 focus-visible:outline-offset-2" onClick={() => { updateQuery(''); focusSearch(); }}>پاک‌کردن عبارت</button>}
       </div>
       <input id={searchId} type="search" dir="auto" value={query} onChange={e => updateQuery(e.target.value)}
         aria-describedby={atlasMode ? searchId+'-hint' : undefined}
@@ -280,7 +280,10 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     </>}
     {afterSearch}
     {atlasMode && !fixedCategory && <>
-      <AtlasCategoryBrowser selected={filter} counts={atlasCategoryCounts} mappedCounts={atlasMappedCounts} previews={categoryPreviews} onSelect={value => { selectCategory(value); updateQuery(''); }} />
+      <details open className="rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3" data-testid="atlas-category-disclosure">
+        <summary className="min-h-[44px] cursor-pointer rounded-lg font-bold leading-7 text-[var(--mano-primary)] focus-visible:outline-2 focus-visible:outline-offset-2">دسته‌بندی محصولات{scoped ? ' · ' + searchScope : ''}</summary>
+        <AtlasCategoryBrowser selected={filter} counts={atlasCategoryCounts} mappedCounts={atlasMappedCounts} previews={categoryPreviews} onSelect={value => { selectCategory(value); updateQuery(''); }} />
+      </details>
       {packageExamples.length > 0 && <section className="orbit-pack-examples" aria-label="نمونه‌های بسته‌بندی">
         <h2 className="font-bold">شناخت بسته‌بندی محصولات کودک</h2>
         <div>{packageExamples.map(photo => (
@@ -297,7 +300,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       {<div className="flex flex-wrap items-center gap-2">
         <button type="button" disabled={!scoped && !subCategory} className="mano-btn-outline min-h-[44px] disabled:opacity-40" onClick={() => { selectCategory(''); focusSearch(); }}>پاک‌کردن فیلتر</button>
         {scoped && <p className="text-sm font-bold text-[var(--mano-ink)]">دسته انتخاب‌شده · {searchScope}</p>}
-        {scoped && !retiredQuery && <a href="#atlas-browse-results" onClick={event => { event.preventDefault(); document.getElementById('atlas-browse-results')?.focus(); document.getElementById('atlas-browse-results')?.scrollIntoView({block:'start'}); }} className="mano-btn-outline inline-flex min-h-[44px] items-center">رفتن به نتایج</a>}
+        {scoped && !retiredQuery && <a href="#atlas-browse-results" onClick={event => { event.preventDefault(); const results = document.getElementById('atlas-browse-results'); const list = results?.querySelector('details'); if (list) list.open = true; results?.focus(); results?.scrollIntoView({block:'start'}); }} className="mano-btn-outline inline-flex min-h-[44px] items-center">رفتن به نتایج</a>}
       </div>}
     </>}
     {subcategories && <div className="space-y-2" data-testid="atlas-subcategory-filters">
