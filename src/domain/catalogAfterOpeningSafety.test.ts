@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 244 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 351 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 244);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 467);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 351);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 360);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -2260,4 +2260,72 @@ test('Storage review: three Iranian packages, seven foreign references and nine 
     for(const part of parts) assert.ok(html.includes(part),key);
     if(parts.length===2) assert.equal(row.afterOpeningNoteFa,parts[1],key);
   }
+});
+
+test('127 review: only the 77 shared notes appear in the atlas, never the 42 pharmacist references', () => {
+  const read = (file:string) => JSON.parse(readFileSync(new URL('../data/clinical-rules/'+file+'.json',import.meta.url),'utf8')) as {
+    audience:string; entries:Record<string,{text:string;scope:string;sources:string[]}>;
+  };
+  const shared=read('storage-guidance-shared');
+  const staff=read('storage-references-pharmacist');
+  assert.equal(shared.audience,'shared');
+  assert.equal(staff.audience,'pharmacist');
+  assert.equal(Object.keys(shared.entries).length,77);
+  assert.equal(Object.keys(staff.entries).length,42);
+  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,119);
+  for(const [key,note] of Object.entries({...shared.entries,...staff.entries})){
+    const visible=Object.hasOwn(shared.entries,key);
+    assert.equal(note.scope==='foreign',!visible);
+    assert.ok(note.sources.length && note.sources.every(s=>s.startsWith('https://')));
+    assert.equal(getCatalogReferenceProfile(key)?.storageExact,false,key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.equal(html.includes('shared-storage-guidance'),visible,key);
+    assert.equal(html.includes(note.text),visible,key);
+  }
+});
+
+test('Ready-to-eat Majan and 100 mL Cicavest match the pictured presentations; FMS is staff only', () => {
+  for (const key of ['family:majan-rice-135','family:majan-wheat-honey-135']) {
+    assert.equal(getCatalogReferenceProfile(key)?.dosageFormFa,'فرنی آمادهٔ مصرف');
+  }
+  const cream=getCatalogReferenceProfile('family:proderma-cicavest');
+  assert.equal(cream?.reportedPackFa,'100 میلی‌لیتر');
+  assert.equal(cream?.reportedPackDisplayFa,'۱۰۰ میلی‌لیتر (mL)');
+  const fms=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:'family:aptamil-fms'}));
+  assert.ok(!fms.includes('فقط مرجع خارجی برای مدل ۲۰۰ گرمی'));
+});
+
+test('Generic carton and dropper defaults are not package-specific leaflet evidence', () => {
+  for (const key of ['family:majan-rice-135','family:sina-icough-kids-60']) {
+    const row = getCatalogReferenceProfile(key);
+    assert.ok(row);
+    assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa), ATLAS_AFTER_OPENING_UNVERIFIED_FA);
+  }
+});
+
+test('Iran recall notices show every printed lot left to right on the correct profile',()=>{
+  const lots={"family:alfamino-400-recall-review": ["51480017Y2", "51550017Y1", "51560017Y1", "51990017Y1", "52040017Y2", "52050017Y1", "52060017Y1", "52090017Y1"], "base:nan-ha-1": ["52680017A1", "52690017A1"]};
+  for(const [key,codes] of Object.entries(lots)){
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    for(const code of codes) assert.match(html,new RegExp('<bdi dir="ltr"[^>]*>'+code+'</bdi>'));
+    assert.ok(html.includes('مجوز مصرف یا عرضه نیست'));
+  }
+  assert.equal(getCatalogReferenceProfile('family:nan-ha-2')?.recallNoticeFa,null);
+});
+
+test('MANO-306 keeps food, device and reconstitution instructions form-specific', () => {
+  for (const k of ['majan-rice-135', 'majan-wheat-honey-135', 'majan-grains-date']) {
+    const row = getCatalogReferenceProfile('family:' + k)!;
+    assert.doesNotMatch(row.storageFa + row.administrationFa, /پودر|مقدار مایع|پیمانه/);
+    assert.equal(row.storageExact, false);
+  }
+  const brush = getCatalogReferenceProfile('pack:rejoy-reborn-toothbrush-202')!;
+  assert.match(brush.storageFa, /خشک شود/);
+  assert.doesNotMatch(brush.storageFa, /حرف M/);
+  for (const k of ['amoxicillin-tehranchemie-125', 'cefixime-tehranchemie']) {
+    const row = getCatalogReferenceProfile('family:' + k)!;
+    assert.match(row.administrationFa, /حجم نهایی بطری مقدار آب لازم نیست/);
+    assert.equal(row.storageExact, false);
+  }
+  assert.match(getCatalogReferenceProfile('family:alfamino-400-recall-review')!.administrationFa, /^پیش از بازکردن.*فراخوان/);
 });

@@ -1,0 +1,736 @@
+{
+  "audience": "shared",
+  "reviewedOn": "2026-12-31",
+  "entries": {
+    "family:sina-icough-kids-60": {
+      "row": 392,
+      "name": "شربت آی کاف کودکان — 60 میلی‌لیتر",
+      "text": "منبع ثانویه، نه برچسب این بسته: شربت آی‌کاف کودکان ۶۰ میلی‌لیتری را دور از دسترس کودک و طبق برچسب بطری نگه دارید. دمای مدل ۱۲۰ میلی‌لیتری قابل تعمیم نیست.",
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%DB%8C-%DA%A9%D8%A7%D9%81-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-60-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ],
+      "scope": "secondary"
+    },
+    "base:bebelac-comfort": {
+      "row": 9,
+      "name": "شیر خشک ببلاک کامفورت میلوپا (۴۰۰ گرم)",
+      "text": "راهنمای عمومی، نه برچسب این بسته: قوطی بازنشدهٔ پودر شیرخشک را داخل ساختمان در جای خشک و خنک بگذارید. برای پودر بازشده و شیر آماده، دستور همین قوطی ملاک است.",
+      "sources": [
+        "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+        "https://www.fda.gov/food/buy-store-serve-safe-food/information-health-care-professionals-safe-handling-infant-formula"
+      ],
+      "scope": "general"
+    },
+    "family:truvital-2-400": {
+      "row": 28,
+      "name": "تروویتال ۲ — ۴۰۰ گرم؛ پودر شیرخشک",
+      "text": "راهنمای عمومی، نه برچسب این بسته: قوطی بازنشدهٔ پودر شیرخشک را داخل ساختمان در جای خشک و خنک بگذارید. برای پودر بازشده و شیر آماده، دستور همین قوطی ملاک است.",
+      "sources": [
+        "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+        "https://www.fda.gov/food/buy-store-serve-safe-food/information-health-care-professionals-safe-handling-infant-formula"
+      ],
+      "scope": "general"
+    },
+    "family:budecort-koushan-neb-05": {
+      "row": 30,
+      "name": "بودکورت رسپیول — بودزوناید سوسپانسیون استنشاقی نبولایزر 0.5 mg/mL، 2 میلی‌لیتر در واحد؛ 40 واحد در جعبه",
+      "text": "راهنمای عمومی، نه برچسب این بسته: در مدل‌های دارای پاکت فویلی، ویال‌های استفاده‌نشده را تا زمان مصرف در پوشش اصلی نگه دارید. مهلت پس از بازکردن فویل با ویال بازشده فرق دارد.",
+      "sources": [
+        "https://medlineplus.gov/druginfo/meds/a699056.html"
+      ],
+      "scope": "general"
+    },
+    "family:ketozifen-behvazan-5": {
+      "row": 38,
+      "name": "کتوزیفن — کتوتیفن (به صورت فومارات) محلول قطره چشمی 0.025%، 5 میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: نوک قطره‌چکان چشم با دست، چشم یا سطوح تماس پیدا نکند. برای مهلت پس از بازکردن، نوشتهٔ همین بطری را بررسی کنید.",
+      "sources": [
+        "https://www.fda.gov/drugs/buying-using-medicine-safely/what-you-should-know-about-eye-drops"
+      ],
+      "scope": "general"
+    },
+    "family:ketson-toliddaru-5": {
+      "row": 39,
+      "name": "کتسون — کتوتیفن (به صورت فومارات) محلول قطره چشمی 0.025%، 5 میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: نوک قطره‌چکان چشم با دست، چشم یا سطوح تماس پیدا نکند. برای مهلت پس از بازکردن، نوشتهٔ همین بطری را بررسی کنید.",
+      "sources": [
+        "https://www.fda.gov/drugs/buying-using-medicine-safely/what-you-should-know-about-eye-drops"
+      ],
+      "scope": "general"
+    },
+    "family:lactulose-exir": {
+      "row": 42,
+      "name": "لاکتولوز اکسیر — شربت خوراکی 10 g/15 mL، 240 میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: در ظرف اصلی با درپوش بسته، دور از گرمای زیاد، رطوبت و دسترس کودکان نگه دارید.",
+      "sources": [
+        "https://www.medlineplus.gov/druginfo/meds/a682338.html"
+      ],
+      "scope": "general"
+    },
+    "family:lactulose-shahrdaru": {
+      "row": 46,
+      "name": "لاکتولوز شهردارو — شربت خوراکی 10 g/15 mL، 250 میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: در ظرف اصلی با درپوش بسته، دور از گرمای زیاد، رطوبت و دسترس کودکان نگه دارید.",
+      "sources": [
+        "https://www.medlineplus.gov/druginfo/meds/a682338.html"
+      ],
+      "scope": "general"
+    },
+    "family:nystat-jaber": {
+      "row": 48,
+      "name": "نیستات — نیستاتین پودر تهیه سوسپانسیون خوراکی 100000 IU/mL؛ حجم بسته نامعلوم",
+      "text": "راهنمای عمومی، نه برچسب این بسته: پودر در بستهٔ اصلی و دور از دسترس کودک بماند. قبل از افزودن آب، شرایط نگهداری و مهلت مصرف محلول یا سوسپانسیون آماده را از داروساز بپرسید.",
+      "sources": [
+        "https://medlineplus.gov/ency/patientinstructions/000534.htm"
+      ],
+      "scope": "general"
+    },
+    "pack:pepsomid-omid-50": {
+      "row": 57,
+      "name": "پپسومید",
+      "text": "راهنمای عمومی، نه برچسب این بسته: پودر در بستهٔ اصلی و دور از دسترس کودک بماند. قبل از افزودن آب، شرایط نگهداری و مهلت مصرف محلول یا سوسپانسیون آماده را از داروساز بپرسید.",
+      "sources": [
+        "https://medlineplus.gov/ency/patientinstructions/000534.htm"
+      ],
+      "scope": "general"
+    },
+    "family:bebelac-ha-400": {
+      "row": 64,
+      "name": "ببلاک HA — ۴۰۰ گرم",
+      "text": "راهنمای عمومی، نه برچسب این بسته: قوطی بازنشدهٔ پودر شیرخشک را داخل ساختمان در جای خشک و خنک بگذارید. برای پودر بازشده و شیر آماده، دستور همین قوطی ملاک است.",
+      "sources": [
+        "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+        "https://www.fda.gov/food/buy-store-serve-safe-food/information-health-care-professionals-safe-handling-infant-formula"
+      ],
+      "scope": "general"
+    },
+    "family:bebelac-premature-400": {
+      "row": 65,
+      "name": "ببلاک پری مچور — ۴۰۰ گرم",
+      "text": "راهنمای عمومی، نه برچسب این بسته: قوطی بازنشدهٔ پودر شیرخشک را داخل ساختمان در جای خشک و خنک بگذارید. برای پودر بازشده و شیر آماده، دستور همین قوطی ملاک است.",
+      "sources": [
+        "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+        "https://www.fda.gov/food/buy-store-serve-safe-food/information-health-care-professionals-safe-handling-infant-formula"
+      ],
+      "scope": "general"
+    },
+    "family:pre-aptamil-400": {
+      "row": 69,
+      "name": "پره آپتامیل — ۴۰۰ گرم",
+      "text": "راهنمای عمومی، نه برچسب این بسته: قوطی بازنشدهٔ پودر شیرخشک را داخل ساختمان در جای خشک و خنک بگذارید. برای پودر بازشده و شیر آماده، دستور همین قوطی ملاک است.",
+      "sources": [
+        "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+        "https://www.fda.gov/food/buy-store-serve-safe-food/information-health-care-professionals-safe-handling-infant-formula"
+      ],
+      "scope": "general"
+    },
+    "family:truvital-ar": {
+      "row": 74,
+      "name": "تروویتال AR — بسته نامشخص",
+      "text": "راهنمای عمومی، نه برچسب این بسته: قوطی بازنشدهٔ پودر شیرخشک را داخل ساختمان در جای خشک و خنک بگذارید. برای پودر بازشده و شیر آماده، دستور همین قوطی ملاک است.",
+      "sources": [
+        "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+        "https://www.fda.gov/food/buy-store-serve-safe-food/information-health-care-professionals-safe-handling-infant-formula"
+      ],
+      "scope": "general"
+    },
+    "family:pediasure-fsmp-400": {
+      "row": 76,
+      "name": "پودر مکمل غذایی پدیاشور اسمارت چویس FSMP ابوت ۴۰۰ گرم",
+      "text": "راهنمای عمومی سازنده برای پودرهای تغذیه کودکان ابوت: در محیط خشک و خنک نگهداری شود. مهلت بازشدن و تهیه پدیاشور اسمارت چویس FSMP مطابق برچسب اختصاصی آن تعیین می‌شود.",
+      "sources": [
+        "https://www.pediatricproconnect.com/content/dam/an/hcpsampling/en/products/23-0308801-SIM_HCP-D_Digital-PNPG-update%20downloadable%20PDF_FA01%20%281%29.pdf.coredownload.pdf#page=19"
+      ],
+      "scope": "general"
+    },
+    "family:cerelac-almond-puree": {
+      "row": 94,
+      "name": "سرلاک حریره بادام (پوره بادام؛ وزن و نوع بسته نیازمند تطبیق)",
+      "text": "راهنمای عمومی، نه برچسب این بسته: غذای آماده را برای هر وعده جدا کنید؛ باقی‌ماندهٔ سهمی را که با قاشق کودک تماس داشته برای بعد نگه ندارید. برای بستهٔ اصلی از برچسب پیروی کنید.",
+      "sources": [
+        "https://www.fda.gov/food/people-risk-foodborne-illness/once-baby-arrives-food-safety-moms-be"
+      ],
+      "scope": "general"
+    },
+    "family:cerelac-wheat-fruit-milk": {
+      "row": 102,
+      "name": "سرلاک گندم و میوه همراه شیر ۴۰۰ گرم",
+      "text": "راهنمای عمومی، نه برچسب این بسته: غذای آماده را برای هر وعده جدا کنید؛ باقی‌ماندهٔ سهمی را که با قاشق کودک تماس داشته برای بعد نگه ندارید. برای بستهٔ اصلی از برچسب پیروی کنید.",
+      "sources": [
+        "https://www.fda.gov/food/people-risk-foodborne-illness/once-baby-arrives-food-safety-moms-be"
+      ],
+      "scope": "general"
+    },
+    "family:kidowit-junior-vitap-500": {
+      "row": 105,
+      "name": "پودر جونیور کیدوویت ویتاپی — ۵۰۰ گرم",
+      "text": "راهنمای عمومی، نه برچسب این بسته: برای پودر این مکمل، بستهٔ اصلی را دور از دید و دسترس کودک نگه دارید. دستور نگهداری پس از آماده‌سازی باید روی همان بسته بررسی شود.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html"
+      ],
+      "scope": "general"
+    },
+    "family:majan-grains-date": {
+      "row": 107,
+      "name": "پوره چندغله با خرما ماجان",
+      "text": "راهنمای عمومی، نه برچسب این بسته: غذای آماده را برای هر وعده جدا کنید؛ باقی‌ماندهٔ سهمی را که با قاشق کودک تماس داشته برای بعد نگه ندارید. برای بستهٔ اصلی از برچسب پیروی کنید.",
+      "sources": [
+        "https://www.fda.gov/food/people-risk-foodborne-illness/once-baby-arrives-food-safety-moms-be"
+      ],
+      "scope": "general"
+    },
+    "family:tru-vital-rice-milk": {
+      "row": 113,
+      "name": "تروویتال سرآل برنج به همراه شیر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: غذای آماده را برای هر وعده جدا کنید؛ باقی‌ماندهٔ سهمی را که با قاشق کودک تماس داشته برای بعد نگه ندارید. برای بستهٔ اصلی از برچسب پیروی کنید.",
+      "sources": [
+        "https://www.fda.gov/food/people-risk-foodborne-illness/once-baby-arrives-food-safety-moms-be"
+      ],
+      "scope": "general"
+    },
+    "family:acetaminophen-shafa": {
+      "row": 121,
+      "name": "استامینوفن شفا، محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: در ظرف اصلی با درپوش بسته، دور از گرمای زیاد، رطوبت و دسترس کودکان نگه دارید.",
+      "sources": [
+        "https://www.medlineplus.gov/druginfo/meds/a681004.html"
+      ],
+      "scope": "general"
+    },
+    "family:dezokid-alhavi-120": {
+      "row": 184,
+      "name": "دزوکید الحاوی — دس لوراتادین شربت خوراکی 2.5 mg/5 mL، 120 میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: در ظرف اصلی با درپوش بسته، دور از نور، گرمای زیاد، رطوبت و دسترس کودکان نگه دارید.",
+      "sources": [
+        "https://www.medlineplus.gov/druginfo/meds/a602002.html"
+      ],
+      "scope": "general"
+    },
+    "family:dicolic-kharazmi": {
+      "row": 186,
+      "name": "دای کولیک — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: در ظرف اصلی با درپوش بسته، دور از گرمای زیاد، رطوبت و دسترس کودکان نگه دارید.",
+      "sources": [
+        "https://www.medlineplus.gov/druginfo/meds/a682683.html"
+      ],
+      "scope": "general"
+    },
+    "family:guaiaphax-kharazmi-60": {
+      "row": 200,
+      "name": "گایافکس — گایافنزین شربت خوراکی 100 mg/5 mL، 60 میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: در ظرف اصلی با درپوش بسته، دور از گرمای زیاد، رطوبت و دسترس کودکان نگه دارید.",
+      "sources": [
+        "https://www.medlineplus.gov/druginfo/meds/a682494.html"
+      ],
+      "scope": "general"
+    },
+    "family:guaifenesin-shahrdaru-60": {
+      "row": 203,
+      "name": "گایافنزین شهردارو — گایافنزین شربت خوراکی 100 mg/5 mL، 60 میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: در ظرف اصلی با درپوش بسته، دور از گرمای زیاد، رطوبت و دسترس کودکان نگه دارید.",
+      "sources": [
+        "https://www.medlineplus.gov/druginfo/meds/a682494.html"
+      ],
+      "scope": "general"
+    },
+    "family:minophen-minoo": {
+      "row": 240,
+      "name": "مینوفن، استامینوفن محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: در ظرف اصلی با درپوش بسته، دور از گرمای زیاد، رطوبت و دسترس کودکان نگه دارید.",
+      "sources": [
+        "https://www.medlineplus.gov/druginfo/meds/a681004.html"
+      ],
+      "scope": "general"
+    },
+    "family:novafen-children-alhavi": {
+      "row": 253,
+      "name": "نوافن کودکان — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: در ظرف اصلی با درپوش بسته، دور از گرمای زیاد، رطوبت و دسترس کودکان نگه دارید.",
+      "sources": [
+        "https://www.medlineplus.gov/druginfo/meds/a681004.html"
+      ],
+      "scope": "general"
+    },
+    "family:salbutamol-jaber-mdi-200": {
+      "row": 271,
+      "name": "سالبوتامول جابر — سالبوتامول (به صورت سولفات) اسپری استنشاقی با دوز اندازه‌گیری‌شده 100 µg/dose، 200 دوز",
+      "text": "راهنمای عمومی، نه برچسب این بسته: اسپری را از گرمای شدید و شعله دور نگه دارید. قوطی تحت فشار را سوراخ نکنید و در آتش نیندازید.",
+      "sources": [
+        "https://www.medlineplus.gov/druginfo/meds/a682145.html"
+      ],
+      "scope": "general"
+    },
+    "family:salinal-sehat": {
+      "row": 273,
+      "name": "سالینال — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: در ظرف اصلی با درپوش بسته، دور از گرمای زیاد، رطوبت و دسترس کودکان نگه دارید.",
+      "sources": [
+        "https://www.medlineplus.gov/druginfo/meds/a682683.html"
+      ],
+      "scope": "general"
+    },
+    "family:saline-ramo-drop-065": {
+      "row": 277,
+      "name": "سدیم کلراید — سدیم کلراید قطره بینی 0.65%، 10 میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: سر قطره‌چکان بینی را پس از استفاده تمیز کنید و آن را با فرد دیگری مشترک استفاده نکنید.",
+      "sources": [
+        "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06906744-49a5-4bab-8539-af2d235df9e8"
+      ],
+      "scope": "general"
+    },
+    "family:saline-toliddaru-drop": {
+      "row": 278,
+      "name": "سدیم کلراید — سدیم کلراید قطره بینی 0.65%، 20 میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: سر قطره‌چکان بینی را پس از استفاده تمیز کنید و آن را با فرد دیگری مشترک استفاده نکنید.",
+      "sources": [
+        "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06906744-49a5-4bab-8539-af2d235df9e8"
+      ],
+      "scope": "general"
+    },
+    "pack:hydroxyzine-alborz-120": {
+      "row": 306,
+      "name": "هیدروکسی‌زین البرز دارو",
+      "text": "راهنمای عمومی هیدروکسی‌زین خوراکی: در بطری اصلی با درپوش بسته، دور از نور، گرمای زیاد، رطوبت و دسترس کودکان نگهداری شود. دمای عددی و مدت پس از بازشدن فقط طبق برچسب البرز دارو.",
+      "sources": [
+        "https://medlineplus.gov/druginfo/meds/a682866.html",
+        "https://www.ulh.nhs.uk/patients/patient-information-library/storing-medicines-at-home/"
+      ],
+      "scope": "general"
+    },
+    "pack:nixetrin-1-shampoo-60": {
+      "row": 309,
+      "name": "شامپو نیکسترین ۱٪ همراه شانه",
+      "text": "راهنمای عمومی پرمترین موضعی: ظرف اصلی بسته و دور از گرمای زیاد، رطوبت و دسترس کودکان نگهداری شود؛ دما و مدت دقیق از شامپوی نیکسترین ۱٪ گیلارانکو تعیین شود.",
+      "sources": [
+        "https://medlineplus.gov/druginfo/meds/a698037.html",
+        "https://www.ulh.nhs.uk/patients/patient-information-library/storing-medicines-at-home/"
+      ],
+      "scope": "general"
+    },
+    "pack:pedicold-alborz-60": {
+      "row": 310,
+      "name": "پدی کلد البرز دارو",
+      "text": "راهنمای عمومی، نه برچسب این بسته: توصیه عمومی نگهداری دارو، نه برچسب این بسته: در بسته اصلی در جای امن، دور از گرما، رطوبت، نور مستقیم و دور از دید و دسترس کودک نگهداری شود؛ دما و شرایط اختصاصی طبق برچسب همان بسته یا داروساز.",
+      "sources": [
+        "https://www.ulh.nhs.uk/patients/patient-information-library/storing-medicines-at-home/",
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html"
+      ],
+      "scope": "general"
+    },
+    "pack:salbutamol-alborz-120": {
+      "row": 311,
+      "name": "سالبوتامول البرز دارو",
+      "text": "راهنمای عمومی سالبوتامول خوراکی: در بطری اصلی و دربسته، دور از گرمای زیاد و رطوبت و دور از دسترس کودکان نگهداری شود. دمای دقیق و مهلت بعد از بازشدن طبق برچسب البرز دارو.",
+      "sources": [
+        "https://medlineplus.gov/druginfo/meds/a607004.html",
+        "https://www.ulh.nhs.uk/patients/patient-information-library/storing-medicines-at-home/"
+      ],
+      "scope": "general"
+    },
+    "pack:salbutamol-exir-120": {
+      "row": 312,
+      "name": "سالبوتامول اکسیر",
+      "text": "راهنمای عمومی سالبوتامول خوراکی: در بطری اصلی و دربسته، دور از گرمای زیاد و رطوبت و دور از دسترس کودکان نگهداری شود. دمای دقیق و مهلت بعد از بازشدن طبق برچسب اکسیر.",
+      "sources": [
+        "https://medlineplus.gov/druginfo/meds/a607004.html",
+        "https://www.ulh.nhs.uk/patients/patient-information-library/storing-medicines-at-home/"
+      ],
+      "scope": "general"
+    },
+    "pack:arginine-chocolate-180": {
+      "row": 321,
+      "name": "ال آرژنین شکلاتی",
+      "text": "راهنمای عمومی، نه برچسب این بسته: توصیه عمومی CDC برای مکمل‌ها: پس از استفاده، فرآورده را در جای امن و مرتفع، دور از دید و دسترس کودک خردسال قرار دهید؛ نگهداری حرارتی و مدت پس از بازشدن فقط طبق برچسب همان بسته تعیین می‌شود.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html"
+      ],
+      "scope": "general"
+    },
+    "pack:vita-khosh-arginine-200": {
+      "row": 331,
+      "name": "ال آرژنین ویتا خوش",
+      "text": "راهنمای عمومی، نه برچسب این بسته: توصیه عمومی CDC برای مکمل‌ها: پس از استفاده، فرآورده را در جای امن و مرتفع، دور از دید و دسترس کودک خردسال قرار دهید؛ نگهداری حرارتی و مدت پس از بازشدن فقط طبق برچسب همان بسته تعیین می‌شود.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html"
+      ],
+      "scope": "general"
+    },
+    "family:babyline-hair-body-shampoo": {
+      "row": 334,
+      "name": "شامپو ملایم بیبی لاین سر و بدن کودک",
+      "text": "راهنمای عمومی، نه برچسب این بسته: ظرف را تمیز نگه دارید، پس از مصرف درِ آن را ببندید و از گرما یا سرمای شدید محافظت کنید.",
+      "sources": [
+        "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely"
+      ],
+      "scope": "general"
+    },
+    "family:firooz-shampoo-tropical": {
+      "row": 336,
+      "name": "شامپو ویتامینه کودک با رایحه میوه‌های استوایی",
+      "text": "راهنمای عمومی، نه برچسب این بسته: ظرف را تمیز نگه دارید، پس از مصرف درِ آن را ببندید و از گرما یا سرمای شدید محافظت کنید.",
+      "sources": [
+        "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely"
+      ],
+      "scope": "general"
+    },
+    "family:firooz-soap-aloe": {
+      "row": 337,
+      "name": "صابون بچه حاوی عصاره آلوئه ورا",
+      "text": "راهنمای عمومی، نه برچسب این بسته: صابون را از گرما و سرمای شدید دور نگه دارید. راهنمای روی بسته ملاک است.",
+      "sources": [
+        "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely"
+      ],
+      "scope": "general"
+    },
+    "pack:babyland-detangling-200": {
+      "row": 348,
+      "name": "اسپری نرم‌کننده مو کودک بیبی‌لند",
+      "text": "راهنمای عمومی، نه برچسب این بسته: ظرف را تمیز نگه دارید، پس از مصرف درِ آن را ببندید و از گرما یا سرمای شدید محافظت کنید.",
+      "sources": [
+        "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely"
+      ],
+      "scope": "general"
+    },
+    "pack:fteco-nasal-aspirator": {
+      "row": 363,
+      "name": "پوآر بینی اف‌تی‌ای‌کو",
+      "text": "راهنمای عمومی، نه برچسب این بسته: برای پوآر قابل شست‌وشو، پس از هر استفاده طبق دستور سازنده تمیز و کاملاً آبکشی شود. این توصیه روش ضدعفونی اختصاصی دستگاه نیست.",
+      "sources": [
+        "https://www.nationwidechildrens.org/family-resources-education/health-wellness-and-safety-resources/helping-hands/suctioning-the-nose-with-a-bulb-syringe"
+      ],
+      "scope": "general"
+    },
+    "pack:fteco-pediatric-spacer": {
+      "row": 364,
+      "name": "دم‌یار اطفال فناور طب اسپادانا",
+      "text": "راهنمای عمومی، نه برچسب این بسته: دم‌یار را پس از خشک‌شدن کامل در جای خشک نگه دارید. برای نظافت، دستور سازندهٔ همان مدل ملاک است.",
+      "sources": [
+        "https://www.royalberkshire.nhs.uk/media/wh4pu3jh/spacer-devices-for-children_oct24.pdf#page=2"
+      ],
+      "scope": "general"
+    },
+    "pack:giah-essence-kolitic-30": {
+      "row": 376,
+      "name": "قطره کولیتیک گیاه اسانس",
+      "text": "راهنمای عمومی، نه برچسب این بسته: در بستهٔ اصلی، دور از دید و دسترس کودک نگه دارید. دما و مهلت بازشدن را از روی همان بسته بررسی کنید.",
+      "sources": [
+        "https://medlineplus.gov/ency/patientinstructions/000534.htm",
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html"
+      ],
+      "scope": "general"
+    },
+    "family:bb-cold-goldaru": {
+      "row": 381,
+      "name": "پماد ب ب کلد ۳۰ گرم",
+      "text": "راهنمای عمومی، نه برچسب این بسته: در بستهٔ اصلی، دور از دید و دسترس کودک نگه دارید. دما و مهلت بازشدن را از روی همان بسته بررسی کنید.",
+      "sources": [
+        "https://medlineplus.gov/ency/patientinstructions/000534.htm",
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html"
+      ],
+      "scope": "general"
+    },
+    "family:seagull-babyfirst-nappy": {
+      "row": 401,
+      "name": "کرم سوختگی پای کودک بیبی فرست سی‌گل",
+      "text": "راهنمای عمومی، نه برچسب این بسته: ظرف را تمیز نگه دارید، پس از مصرف درِ آن را ببندید و از گرما یا سرمای شدید محافظت کنید.",
+      "sources": [
+        "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely"
+      ],
+      "scope": "general"
+    },
+    "pack:rejoy-reborn-toothbrush-202": {
+      "row": 415,
+      "name": "مسواک کودک ریجوی ری‌بورن ۲۰۲",
+      "text": "راهنمای عمومی، نه برچسب این بسته: مسواک را پس از شست‌وشو عمودی بگذارید تا در هوا خشک شود؛ در حالت خیس داخل محفظهٔ بسته نگذارید.",
+      "sources": [
+        "https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes"
+      ],
+      "scope": "general"
+    },
+    "base:mustela-vitamin-barrier-123": {
+      "row": 423,
+      "name": "کرم محافظ پای کودک موستلا ویتامین بریر 1-2-3 (۵۰ میلی‌لیتر)",
+      "text": "راهنمای عمومی، نه برچسب این بسته: تیوب را تمیز و دربسته نگه دارید و از گرما و سرمای شدید دور کنید.",
+      "sources": [
+        "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely"
+      ],
+      "scope": "general"
+    },
+    "pack:facedoux-hydrasome-micellar-water": {
+      "row": 439,
+      "name": "میسلار واتر هیدرازوم فیس دوکس",
+      "text": "راهنمای عمومی، نه برچسب این بسته: ظرف را تمیز نگه دارید، پس از مصرف درِ آن را ببندید و از گرما یا سرمای شدید محافظت کنید.",
+      "sources": [
+        "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely"
+      ],
+      "scope": "general"
+    },
+    "pack:facedoux-keratosome-urea-15-75": {
+      "row": 441,
+      "name": "کرم کراتوزوم اوره ۱۵٪ فیس دوکس",
+      "text": "راهنمای عمومی، نه برچسب این بسته: ظرف را تمیز نگه دارید، پس از مصرف درِ آن را ببندید و از گرما یا سرمای شدید محافظت کنید.",
+      "sources": [
+        "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely"
+      ],
+      "scope": "general"
+    },
+    "family:ardene-solaris-newgen-kids-100": {
+      "row": 454,
+      "name": "ضدآفتاب میلک نیوژن کودک آردن سولاریس — 100 میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: ضدآفتاب را از گرمای شدید و آفتاب مستقیم دور نگه دارید؛ در فضای باز در سایه بگذارید.",
+      "sources": [
+        "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/sunscreen-how-help-protect-your-skin-sun"
+      ],
+      "scope": "general"
+    },
+    "family:my-kids-roll-spf50plus": {
+      "row": 460,
+      "name": "رول ضد آفتاب کودک مای SPF50+",
+      "text": "راهنمای عمومی، نه برچسب این بسته: ضدآفتاب را از گرمای شدید و آفتاب مستقیم دور نگه دارید؛ در فضای باز در سایه بگذارید.",
+      "sources": [
+        "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/sunscreen-how-help-protect-your-skin-sun"
+      ],
+      "scope": "general"
+    },
+    "base:freshmorning-lipoferrous": {
+      "row": 475,
+      "name": "قطره آهن لیپوفروس فرش مورنینگ",
+      "text": "راهنمای عمومی، نه برچسب این بسته: مکمل را دور از دید و دسترس کودک نگه دارید و پس از مصرف درِ بسته را ببندید.",
+      "sources": [
+        "https://www.poison.org/articles/iron-poisoning",
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html",
+        "https://witalife.com/product/قطره-لیپوفروس/"
+      ],
+      "scope": "general"
+    },
+    "base:multi-sanostol": {
+      "row": 484,
+      "name": "شربت مولتی سانستول (ساده)",
+      "text": "راهنمای عمومی، نه برچسب این بسته: مکمل را دور از دید و دسترس کودک نگه دارید و پس از مصرف درِ بسته را ببندید.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html",
+        "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/over-counter-medicines-whats-right-you"
+      ],
+      "scope": "general"
+    },
+    "base:razak-zinc-sulfate-10": {
+      "row": 487,
+      "name": "شربت زینک سولفات ۱۰ میلی‌گرم رازک",
+      "text": "راهنمای عمومی، نه برچسب این بسته: مکمل را دور از دید و دسترس کودک نگه دارید و پس از مصرف درِ بسته را ببندید.",
+      "sources": [
+        "https://medlineplus.gov/ency/patientinstructions/000534.htm",
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html",
+        "https://www.jocpd.com/articles/10.17796/jcpd.36.4.92q7971127v210r1"
+      ],
+      "scope": "general"
+    },
+    "base:sandrous-multivitamin-zinc": {
+      "row": 489,
+      "name": "شربت مولتی ویتامین پلاس زینک سندروس",
+      "text": "راهنمای عمومی، نه برچسب این بسته: مکمل را دور از دید و دسترس کودک نگه دارید و پس از مصرف درِ بسته را ببندید.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html",
+        "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/over-counter-medicines-whats-right-you"
+      ],
+      "scope": "general"
+    },
+    "family:simorgh-ferrosomal-30": {
+      "row": 527,
+      "name": "قطره فروزومال سیمرغ داروی عطار — 30 میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: مکمل را دور از دید و دسترس کودک نگه دارید و پس از مصرف درِ بسته را ببندید.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html",
+        "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Medication-Safety-Tips.aspx?form=HealthyChildren",
+        "https://www.poison.org/articles/iron-poisoning"
+      ],
+      "scope": "general"
+    },
+    "family:supplex-multivitamin-mineral-300": {
+      "row": 529,
+      "name": "مولتی ویتامین و مینرال ساپلکس — 300 میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: مکمل را دور از دید و دسترس کودک نگه دارید و پس از مصرف درِ بسته را ببندید.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html",
+        "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Medication-Safety-Tips.aspx?form=HealthyChildren"
+      ],
+      "scope": "general"
+    },
+    "family:vitane-immusense-30": {
+      "row": 539,
+      "name": "قطره ایمیوسنس ویتان — ۳۰ میلی‌لیتر",
+      "text": "راهنمای عمومی، نه برچسب این بسته: مکمل را دور از دید و دسترس کودک نگه دارید و پس از مصرف درِ بسته را ببندید.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html",
+        "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Medication-Safety-Tips.aspx?form=HealthyChildren"
+      ],
+      "scope": "general"
+    },
+    "pack:arian-dr-kids-orange-300": {
+      "row": 561,
+      "name": "دکتر کیدز پرتقالی آریان سلامت سینا",
+      "text": "راهنمای عمومی، نه برچسب این بسته: مکمل را دور از دید و دسترس کودک نگه دارید و پس از مصرف درِ بسته را ببندید.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html",
+        "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Medication-Safety-Tips.aspx?form=HealthyChildren"
+      ],
+      "scope": "general"
+    },
+    "pack:arti-cold-kids-artiman-60": {
+      "row": 562,
+      "name": "شربت آرتی‌کلد کودکان سلامت گستر آرتیمان",
+      "text": "راهنمای عمومی، نه برچسب این بسته: شربت را دور از دید و دسترس کودک نگه دارید و درِ بطری را پس از مصرف ببندید.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html",
+        "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Medication-Safety-Tips.aspx?form=HealthyChildren"
+      ],
+      "scope": "general"
+    },
+    "pack:behestan-zinc-gluconate-orange-120": {
+      "row": 566,
+      "name": "شربت زینک گلوکونات پرتقالی بهستان",
+      "text": "راهنمای عمومی، نه برچسب این بسته: مکمل را دور از دید و دسترس کودک نگه دارید و پس از مصرف درِ بسته را ببندید.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html",
+        "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Medication-Safety-Tips.aspx?form=HealthyChildren"
+      ],
+      "scope": "general"
+    },
+    "pack:biofant-baby-15": {
+      "row": 570,
+      "name": "بیوفنت بیبی",
+      "text": "راهنمای عمومی، نه برچسب این بسته: مکمل را دور از دید و دسترس کودک نگه دارید و پس از مصرف درِ بسته را ببندید.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html",
+        "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Medication-Safety-Tips.aspx?form=HealthyChildren"
+      ],
+      "scope": "general"
+    },
+    "pack:bioformula-lipokid-15": {
+      "row": 572,
+      "name": "لیپوکید بایوفرمولا",
+      "text": "راهنمای عمومی، نه برچسب این بسته: مکمل را دور از دید و دسترس کودک نگه دارید و پس از مصرف درِ بسته را ببندید.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html",
+        "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Medication-Safety-Tips.aspx?form=HealthyChildren",
+        "https://www.poison.org/articles/iron-poisoning"
+      ],
+      "scope": "general"
+    },
+    "pack:calciren-kharazmi-200": {
+      "row": 577,
+      "name": "کلسی‌رن خوارزمی",
+      "text": "راهنمای عمومی، نه برچسب این بسته: مکمل را دور از دید و دسترس کودک نگه دارید و پس از مصرف درِ بسته را ببندید.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html",
+        "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Medication-Safety-Tips.aspx?form=HealthyChildren"
+      ],
+      "scope": "general"
+    },
+    "pack:nora-calci-plus": {
+      "row": 601,
+      "name": "نورا کلسی پلاس",
+      "text": "راهنمای عمومی، نه برچسب این بسته: توصیه عمومی CDC برای مکمل‌ها: پس از استفاده، فرآورده را در جای امن و مرتفع، دور از دید و دسترس کودک خردسال قرار دهید؛ نگهداری حرارتی و مدت پس از بازشدن فقط طبق برچسب همان بسته تعیین می‌شود.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html"
+      ],
+      "scope": "general"
+    },
+    "pack:nutri-fizz-calcium-forte-500": {
+      "row": 602,
+      "name": "کلسیم فورت نوتری فیز",
+      "text": "راهنمای عمومی، نه برچسب این بسته: توصیه عمومی: مکمل را در ظرف اصلی و دور از دید و دسترس کودک نگه دارید. برای پرهیز از آسیب تیوب و قرص‌ها، دستور برچسب درباره گرما و رطوبت را بررسی کنید؛ عدد دما و مهلت مصرف پس از بازشدن تیوب فقط با برچسب نوتری فیز تعیین شود.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html",
+        "https://www.ulh.nhs.uk/patients/patient-information-library/storing-medicines-at-home/"
+      ],
+      "scope": "general"
+    },
+    "pack:optimum-vitamin-d3-30": {
+      "row": 603,
+      "name": "اپتیموم ویتامین د۳",
+      "text": "راهنمای عمومی ویتامین D3 خوراکی از جمله قطره: بطری اصلی با درپوش بسته، دور از گرمای زیاد، رطوبت و دسترس کودک نگهداری شود. دمای دقیق و مدت پس از بازشدن طبق برچسب اپتیموم بهستان.",
+      "sources": [
+        "https://medlineplus.gov/druginfo/meds/a620058.html",
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html"
+      ],
+      "scope": "general"
+    },
+    "pack:osteo-healthimin-200": {
+      "row": 604,
+      "name": "استئو هلثی مین",
+      "text": "راهنمای عمومی، نه برچسب این بسته: توصیه عمومی CDC برای مکمل‌ها: پس از استفاده، فرآورده را در جای امن و مرتفع، دور از دید و دسترس کودک خردسال قرار دهید؛ نگهداری حرارتی و مدت پس از بازشدن فقط طبق برچسب همان بسته تعیین می‌شود.",
+      "sources": [
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html"
+      ],
+      "scope": "general"
+    },
+    "pack:vitokid-alhavi-multivitamin-30": {
+      "row": 623,
+      "name": "قطره ویتوکید مولتی‌ویتامین الحاوی",
+      "text": "راهنمای عمومی مولتی‌ویتامین خوراکی مایع: در ظرف اصلی با درپوش بسته، دور از گرمای زیاد، رطوبت و دسترس کودک نگهداری شود. دمای دقیق و مدت پس از بازشدن صرفاً از برچسب همان مدل و حجم.",
+      "sources": [
+        "https://medlineplus.gov/druginfo/meds/a626028.html",
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html"
+      ],
+      "scope": "general"
+    },
+    "family:adt-baby-vanilla": {
+      "row": 627,
+      "name": "ژل دهانی بچه ای دی تی وانیل ۱۵ گرم",
+      "text": "راهنمای عمومی، نه برچسب این بسته: توصیه عمومی ایمنی: ژل دهانی را در بسته اصلی، دور از دید و دسترس کودک نگه دارید؛ بعد از مصرف درپوش بسته شود و شرایط دما و مهلت پس از بازشدن تنها از برچسب همین ژل یا داروساز بررسی گردد.",
+      "sources": [
+        "https://www.ulh.nhs.uk/patients/patient-information-library/storing-medicines-at-home/",
+        "https://www.cdc.gov/medication-safety/php/toolkit/index.html"
+      ],
+      "scope": "general"
+    },
+    "family:majan-rice-135": {
+      "row": 109,
+      "name": "فرنی برنج ماجان کاله ۱۳۵ گرم",
+      "text": "فرنی آمادهٔ مصرف است، نه پودر. برای نگهداری پس از بازکردن، نوشتهٔ همین پاکت ملاک است.",
+      "sources": [
+        "https://mosbatesabz.com/product/kale-majan-rice-puree-135-g/"
+      ],
+      "scope": "general"
+    },
+    "family:majan-wheat-honey-135": {
+      "row": 111,
+      "name": "فرنی گندم و عسل ماجان کاله ۱۳۵ گرم",
+      "text": "فرنی آمادهٔ مصرف؛ طبق منبع ثانویه، پاکت سالم و بازنشده در دمای اتاق نگهداری شود. پس از بازکردن فقط طبق برچسب پاکت.",
+      "sources": [
+        "https://mosbatesabz.com/product/kaleh-majan-wheat-and-honey-puree-135-g/"
+      ],
+      "scope": "secondary"
+    },
+    "family:proderma-cicavest": {
+      "row": 400,
+      "name": "کرم محافظ پای اطفال سیکاوست",
+      "text": "۱۰۰ میلی‌لیتر. طبق منبع ثانویه، در محل خشک و خنک، دور از تابش مستقیم خورشید و دسترس کودک نگهداری شود.",
+      "sources": [
+        "https://asamdaroo.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D8%B3%DB%8C%DA%A9%D8%A7%D9%88%D8%B3%D8%AA/"
+      ],
+      "scope": "secondary"
+    },
+    "pack:facedoux-hydrasome-face-wash-200": {
+      "row": 437,
+      "name": "ژل شستشوی صورت هیدرازوم فیس دوکس",
+      "text": "راهنمای عمومی: درپوش را پس از مصرف ببندید و از گرما یا سرمای شدید محافظت کنید. مهلت بازشدن تأیید نشده است.",
+      "sources": [
+        "https://beautikadeh.com/shop/personal-care-products/face-doux-hydrasome-cleansing-gel/",
+        "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely"
+      ],
+      "scope": "general"
+    },
+    "pack:nini-love-hair-body-foam-150": {
+      "row": 361,
+      "name": "شامپو فوم سر و بدن کودک نی‌نی‌لاو",
+      "text": "واحد درج‌شده برای اندازهٔ بسته نیاز به تطبیق با بطری دارد. راهنمای عمومی: ظرف تمیز و دربسته، دور از گرما یا سرمای شدید نگهداری شود.",
+      "sources": [
+        "https://ebneyamin.ir/Store/nini-love-baby-hair-body-wash-foam-150-g/",
+        "https://shirazbaby.ir/shop/baby-bath-accessories/shampoo-lotion-cream/ninilove-hairand-body/",
+        "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely"
+      ],
+      "scope": "general"
+    }
+  }
+}
