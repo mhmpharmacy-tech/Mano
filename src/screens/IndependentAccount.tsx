@@ -28,6 +28,7 @@ import { useMano } from '../state/ManoStore.tsx';
 import { atlasQuestionDraft } from '../domain/publicAtlasProduct.ts';
 import { explicitCareEntryRole, routeToHash } from '../navigation/routes.ts';
 import { familyEntryQr } from '../domain/familyEntryQr.ts';
+import { familySmsDraft } from '../domain/familySmsDraft.ts';
 import type { CareSurface } from '../components/PrivateCarePanel.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency.tsx';
@@ -40,6 +41,7 @@ import { OralSyringeGuide, OralVolumeUnitsGuide } from '../components/OralSyring
 import { careCaseHistory, type HistoryEvent } from '../domain/careCaseHistory.ts';
 import { FamilyEmailLogin } from '../components/FamilyEmailLogin.tsx';
 import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
+import { FamilyPhoneLogin,FamilyPhoneBinding } from '../components/FamilyPhoneAccess.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
@@ -136,7 +138,7 @@ function Field({ name, max, placeholder, initialValue }: { name: keyof typeof la
   </label>;
 }
 
-function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLFormElement> }) {
+function CareIssueForm({ onSubmit, guestMode=false, guestAutoEnabled=false }: { onSubmit: React.FormEventHandler<HTMLFormElement>; guestMode?:boolean; guestAutoEnabled?:boolean }) {
   const [mode, setMode] = useState('');
   const [preview, setPreview] = useState<string | null>(null);
   const [syringeRevision,setSyringeRevision]=useState(0);
@@ -157,7 +159,7 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
       <p className="text-xs leading-6">۱. تطبیق فرآورده و غلظت · ۲. ثبت دستور و پیگیری · ۳. بازبینی و صدور. نام و غلظت را می‌توانید از مرجع تصویری به فرم منتقل کنید.</p>
       <p className="text-xs leading-6">سن و وزن فعلی کودک و خود بسته دارو را در داروخانه بررسی کنید.</p>
     </div>
-    <CareCardPhotoSelect />
+    {guestMode?<div className="space-y-2"><label className="block text-sm">شماره همراه تأییدشده خانواده<input name="guestPhone" type="tel" dir="ltr" autoComplete="off" required maxLength={16} className={inputStyle}/></label><label className="flex min-h-11 items-start gap-2 text-sm"><input required name="guestConsent" type="checkbox"/> شماره را با خانواده بررسی کردم و خانواده با ارسال لینک و کد به همین شماره موافقت کرده است.</label>{guestAutoEnabled&&<label className="flex min-h-11 items-start gap-2 text-sm"><input name="guestAutoSms" type="checkbox"/>ارسال خودکار همین پیامک، بدون اطلاعات دارویی</label>}<p className="text-xs">سن، وزن و تاریخ اندازه‌گیری در بخش بازبینی الزامی است. فقط داده آزمایشی تا تأیید نهایی سرویس.</p></div>:<CareCardPhotoSelect />}
     <div className="grid min-w-0 gap-3 sm:grid-cols-2"><Field name="medicine" max={120} /><Field name="strength" max={100} /></div>
     <label className="block text-sm">
       {mode === 'liquid' ? 'زمان‌بندی، روش مصرف و هشدارها (بدون تکرار مقدار هر نوبت)' : 'دستور مصرف'}
@@ -165,8 +167,7 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
     </label>
     <CareInstructionFields />
     <Field name="followUp" max={120} />
-    <CareReminderFields />
-    <FollowupScheduleFields />
+    {!guestMode&&<><CareReminderFields /><FollowupScheduleFields /></>}
     <PrivateCardReview syringeRevision={syringeRevision} />
     <section className="space-y-1 rounded-xl border p-3" aria-label="پیش‌نمایش دستور خانواده و برچسب">
       <h5 className="font-bold">پیش‌نمایش دستور خانواده و برچسب</h5>
@@ -174,7 +175,7 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
       <p className="text-xs">نمایش پیش‌نویس به معنی تأیید بالینی نیست. متن و قدرت دارو را پیش از صدور تطبیق دهید.</p>
     </section>
     <label className="flex min-h-[48px] items-start gap-3 rounded-xl border border-[var(--mano-plum-border)] p-3 text-sm leading-6"><input required type="checkbox" name="attested" className="mt-1 h-5 w-5 shrink-0 accent-[var(--mano-primary)]" /> <span>پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</span></label>
-    <button type="submit" className={button + " w-full min-h-[48px] sm:w-auto"}>صدور کارت مراقبت</button>
+    <button type="submit" className={button + " w-full min-h-[48px] sm:w-auto"} >{guestMode?'صدور کارت مهمان و آماده‌سازی پیامک':'صدور کارت مراقبت'}</button>
   </form>;
 }
 
@@ -213,7 +214,31 @@ function HandoverAudit({events,available}:{events:HandoverEvent[];available:bool
   </div>;
 }
 
-function FamilyHandoverLink({events,available,record}:{events:HandoverEvent[];available:boolean;record:()=>void}) {
+// Copy-only handoff. No SMS SDK, phone collection or automatic provider call.
+// The case variant is displayed only in the consent-gated issued-card section.
+function FamilySmsCopy({caseId}:{caseId?:string}) {
+  const [smsConsent,setSmsConsent]=useState(false);
+  const [status,setStatus]=useState('');
+  let draft: string;
+  try {draft=familySmsDraft(caseId===undefined?'invite':'card',caseId);}
+  catch {return <p role="status" className="text-xs">لینک معتبر نیست؛ پیامک آماده نشد.</p>;}
+  return <details className="no-print rounded-xl border border-[var(--mano-border)] p-3 space-y-3" data-testid={caseId?'card-sms-draft':'family-invite-sms-draft'}>
+    <summary className="cursor-pointer min-h-11 font-bold">{caseId?'پیامک لینک همین کارت':'دعوت خانواده به مانو با پیامک'}</summary>
+    <p className="text-sm leading-7">{caseId?'جزئیات کارت فقط پس از ورود صاحب همان پرونده دیده می‌شود.':'این دعوت عمومی برای خانواده‌ای است که هنوز حساب ندارد؛ کارت خصوصی به حساب تازه به‌طور خودکار متصل نمی‌شود.'}</p>
+    <p className="text-xs leading-6">ارسال دستی از پنل پیامک؛ هیچ پیامکی خودکار ارسال نمی‌شود. ابتدا شماره را با خود خانواده تطبیق دهید و رضایت مستقل پیامکی بگیرید. در محیط آزمایشی فقط داده ساختگی.</p>
+    <label className="flex items-start gap-2 min-h-11 text-sm"><input type="checkbox" checked={smsConsent} onChange={e=>{setSmsConsent(e.target.checked);setStatus('');}}/> خانواده برای همین پیامک رضایت داده و شماره مقصد تطبیق داده شده است.</label>
+    {smsConsent && <>
+      <label className="block text-xs">متن آماده پیامک<textarea readOnly dir="auto" rows={3} value={draft} className="mano-input mt-1 w-full" onFocus={e=>e.currentTarget.select()}/></label>
+      <button type="button" className="mano-btn-primary min-h-11 w-full" onClick={async()=>{
+        try {await navigator.clipboard.writeText(draft);setStatus('متن کپی شد؛ هنوز ارسال نشده است.');}
+        catch {setStatus('کپی خودکار ممکن نشد؛ متن را دستی کپی کنید.');}
+      }}>کپی متن پیامک</button>
+    </>}
+    {status&&<p role="status" className="text-xs">{status}</p>}
+  </details>;
+}
+
+function FamilyHandoverLink({events,available,record,caseId}:{events:HandoverEvent[];available:boolean;record:()=>void;caseId:string}) {
   const [consent,setConsent]=useState(false);
   const [status,setStatus]=useState('');
   // Deliberately generic: no case identifier, token, patient data or session.
@@ -243,6 +268,7 @@ function FamilyHandoverLink({events,available,record}:{events:HandoverEvent[];av
         try { await navigator.clipboard.writeText(link); setStatus('لینک ورود کپی شد.'); }
         catch { setStatus('کپی خودکار ممکن نشد؛ لینک را دستی کپی کنید.'); }
       }}>کپی لینک ورود خانواده</button>
+      <FamilySmsCopy caseId={caseId}/>
     </div>}
     {status && <p role="status" className="text-xs">{status}</p>}
   </section>;
@@ -350,6 +376,87 @@ function FollowupRecordForm({ children, cases, onSubmit, initialTarget }: {
   </form>;
 }
 
+type GuestDirectoryCursor={before:string;digest:string};
+type GuestDirectoryPage={items:{id:string;medicine:string;strength:string;createdAt:string;expiresAt:string|null;saved?:boolean}[];nextCursor:GuestDirectoryCursor|null};
+function GuestDirectory({load,cancel,onRevoked}:{load:(cursor:GuestDirectoryCursor|null)=>Promise<GuestDirectoryPage>;cancel:(id:string)=>Promise<{ok:true}>;onRevoked:()=>void}){
+  const [page,setPage]=useState<GuestDirectoryPage|null>(null);
+  const [busy,setBusy]=useState(false);
+  const [selected,setSelected]=useState<string|null>(null);
+  const [status,setStatus]=useState('');
+  async function refresh(cursor:GuestDirectoryCursor|null){
+    setBusy(true);setSelected(null);setStatus('');
+    try{const result=await load(cursor);if(!Array.isArray(result.items))throw Error();setPage(result);}
+    catch{setPage(null);setStatus('فهرست تأیید نشد؛ اتصال را بررسی و دوباره به‌روزرسانی کنید.');}
+    finally{setBusy(false);}
+  }
+  async function revoke(id:string){
+    setBusy(true);setStatus('');setSelected(null);
+    try{
+      const result=await cancel(id);if(result.ok!==true)throw Error();
+      onRevoked();setPage(await load(null));setStatus('دسترسی به همین دستور لغو شد؛ نسخه ذخیره‌شده نیز در صورت وجود بی‌اعتبار است.');
+    }catch{setPage(null);setStatus('وضعیت لغو مشخص نیست؛ ابتدا فهرست را دوباره بررسی کنید.');}
+    finally{setBusy(false);}
+  }
+  return <details className="space-y-3 rounded-xl border border-[var(--mano-border)] p-3" data-testid="guest-directory-panel">
+    <summary className="min-h-11 cursor-pointer font-extrabold">دستورهای مهمان، سوابق ذخیره‌شده و لغو دسترسی</summary>
+    <p className="text-sm leading-7">فقط دستورهای صادرشده توسط همین حساب. لغو دسترسی، لینک مهمان و نسخه ذخیره‌شده در حساب خانواده را بی‌اعتبار می‌کند؛ برای اصلاح دستور تازه صادر کنید.</p>
+    <button className="mano-btn-secondary min-h-11" disabled={busy} type="button" onClick={()=>void refresh(null)}>به‌روزرسانی فهرست</button>
+    {page&&<>{page.items.length===0?<p className="text-sm">دستور فعال مهمان وجود ندارد.</p>:<ul className="space-y-2">{page.items.map(item=><li key={item.id} className="space-y-2 rounded-lg border border-[var(--mano-border)] p-3">
+      <p className="font-bold">{item.medicine} {item.strength}</p><p className="text-xs">زمان صدور: <bdi>{item.createdAt}</bdi> · {item.saved?'سابقه ذخیره‌شده در حساب خانواده':<>پایان دسترسی: <bdi>{item.expiresAt}</bdi></>}</p>
+      {selected===item.id?<div className="space-y-2"><p className="text-sm font-bold">دسترسی خانواده به همین دستور لغو شود؟</p><button className="mano-btn-secondary min-h-11" type="button" disabled={busy} onClick={()=>void revoke(item.id)}>تأیید لغو دسترسی</button><button className="mano-btn-secondary min-h-11" type="button" onClick={()=>setSelected(null)}>انصراف</button></div>:<button className="mano-btn-secondary min-h-11" type="button" disabled={busy} onClick={()=>setSelected(item.id)}>لغو دسترسی</button>}
+    </li>)}</ul>}{page.nextCursor&&<button className="mano-btn-secondary min-h-11" type="button" disabled={busy} onClick={()=>void refresh(page.nextCursor)}>صفحهٔ بعد</button>}</>}
+    {status&&<p role="status" className="text-sm">{status}</p>}
+  </details>;
+}
+
+type GuestHistoryCard={medicine:string;strength:string;instructions:string;followUp:string;issuerLabel:string;issuedAt:string;patientSnapshot:{ageMonths:number;weightGrams:number;weightDate:string}};
+type GuestHistoryPage={items:{id:string;savedAt:string;status:'saved'|'withdrawn'|'unavailable';card?:GuestHistoryCard}[];nextCursor:GuestDirectoryCursor|null};
+function GuestFamilyHistory({context,options,load,discard}:{context:string;options:()=>Promise<{enabled:boolean}>;load:(cursor:GuestDirectoryCursor|null)=>Promise<GuestHistoryPage>;discard:(id:string)=>Promise<{ok:true}>}){
+ const [enabled,setEnabled]=useState(false),[page,setPage]=useState<GuestHistoryPage|null>(null),[status,setStatus]=useState(''),[busy,setBusy]=useState(false),[selected,setSelected]=useState<string|null>(null);
+ const active=useRef(false),revision=useRef(0),working=useRef(false),loaded=useRef(false),cursorRef=useRef<GuestDirectoryCursor|null>(null);
+ async function refresh(cursor:GuestDirectoryCursor|null,quiet=false){
+  if(working.current)return;
+  working.current=true;const token=++revision.current;
+  if(!quiet)setBusy(true);setSelected(null);
+  try{
+   const next=await load(cursor);
+   if(active.current&&token===revision.current&&document.visibilityState==='visible'){
+    if(!Array.isArray(next.items))throw Error();
+    cursorRef.current=cursor;loaded.current=true;setPage(next);setStatus('');
+   }
+  }catch{if(active.current&&token===revision.current){setPage(null);loaded.current=false;setStatus('سابقه از سرور تأیید نشد؛ دوباره بررسی کنید.');}}
+  finally{working.current=false;if(active.current)setBusy(false);}
+ }
+ useEffect(()=>{
+  active.current=true;
+  void options().then(r=>{if(active.current)setEnabled(r.enabled===true);}).catch(()=>{});
+  const hide=()=>{if(document.visibilityState!=='visible'){revision.current++;loaded.current=false;setPage(null);setSelected(null);setStatus('');}};
+  document.addEventListener('visibilitychange',hide);
+  const timer=window.setInterval(()=>{if(loaded.current&&document.visibilityState==='visible'&&!working.current)void refresh(cursorRef.current,true);},20000);
+  return()=>{active.current=false;revision.current++;loaded.current=false;document.removeEventListener('visibilitychange',hide);window.clearInterval(timer);};
+ },[context]);
+ async function remove(id:string){
+  if(working.current||selected!==id)return;
+  working.current=true;const token=++revision.current;setBusy(true);setPage(null);loaded.current=false;setSelected(null);
+  try{
+   if((await discard(id)).ok!==true)throw Error();
+   if(active.current&&token===revision.current){setStatus('سابقه از این حساب حذف شد.');working.current=false;await refresh(null);}
+  }catch{if(active.current&&token===revision.current)setStatus('حذف تأیید نشد؛ سابقه را دوباره بررسی کنید.');}
+  finally{working.current=false;if(active.current)setBusy(false);}
+ }
+ if(!enabled)return null;
+ return <details className="space-y-3 rounded-xl border border-[var(--mano-border)] p-3" data-testid="guest-family-history">
+  <summary className="min-h-11 cursor-pointer font-extrabold">سابقه دستورهای مهمان ذخیره‌شده</summary>
+  <p className="text-sm leading-7">این موارد سابقهٔ دستور قبلی هستند، نه درمان فعال یا نسخهٔ جدید. برای تکرار مصرف یا تغییر سن، وزن و وضعیت کودک از داروساز راهنمایی بگیرید.</p>
+  <button type="button" className="mano-btn-secondary min-h-11" disabled={busy} onClick={()=>void refresh(null)}>نمایش و به‌روزرسانی سابقه</button>
+  {page&&(page.items.length===0?<p className="text-sm">سابقه‌ای ذخیره نشده است.</p>:<ul className="space-y-2">{page.items.map(item=><li key={item.id} className="rounded-xl border p-3 space-y-2">
+    {item.status==='saved'&&item.card?<details><summary className="min-h-11 cursor-pointer font-bold">{item.card.medicine} {item.card.strength}</summary><p className="text-xs">دستور تاریخی · داروساز: {item.card.issuerLabel} · تاریخ: <bdi>{item.card.issuedAt}</bdi></p><p className="text-xs">سن و وزن ثبت‌شده: {item.card.patientSnapshot.ageMonths} ماه، {item.card.patientSnapshot.weightGrams/1000} کیلوگرم؛ تاریخ وزن {item.card.patientSnapshot.weightDate}</p><p className="whitespace-pre-wrap break-words leading-7">{item.card.instructions}</p><p className="whitespace-pre-wrap text-sm">پیگیری قبلی: {item.card.followUp}</p></details>:<p className="text-sm">{item.status==='withdrawn'?'این دستور توسط داروساز لغو شده است.':'این سابقه اکنون قابل تأیید نیست.'}</p>}
+    {selected===item.id?<div className="space-y-2"><p className="text-sm">این سابقه از حساب حذف شود؟</p><button className="mano-btn-secondary min-h-11" type="button" disabled={busy} onClick={()=>void remove(item.id)}>تأیید حذف سابقه</button><button className="mano-btn-secondary min-h-11" type="button" onClick={()=>setSelected(null)}>انصراف</button></div>:<button className="mano-btn-secondary min-h-11" type="button" disabled={busy} onClick={()=>setSelected(item.id)}>حذف از سابقه</button>}
+  </li>)}</ul>)}
+  {page?.nextCursor&&<button type="button" className="mano-btn-secondary min-h-11" disabled={busy} onClick={()=>void refresh(page.nextCursor)}>صفحهٔ بعد</button>}
+  {status&&<p role="status" className="text-sm">{status}</p>}
+ </details>;
+}
 export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const { navigate, route } = useMano();
   const [user, setUser] = useState<Account | null>(null);
@@ -363,6 +470,13 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const [data, setData] = useState<Workspace | null>(null);
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+  const [guestIssueAvailability,setGuestIssueAvailability]=useState<{context:string;enabled:boolean;directoryEnabled:boolean;inviteDeliveryEnabled:boolean}|null>(null);
+  const [guestInvitation,setGuestInvitation]=useState<{context:string;text:string}|null>(null);
+  const guestIssueEnabled=user?.role==='pharmacist'&&surface==='desk'&&guestIssueAvailability?.context===user.context&&guestIssueAvailability?.enabled===true;
+  const guestAutoEnabled=guestIssueEnabled&&guestIssueAvailability?.inviteDeliveryEnabled===true;
+  const guestDirectoryEnabled=user?.role==='pharmacist'&&surface==='desk'&&guestIssueAvailability?.context===user.context&&guestIssueAvailability?.directoryEnabled===true;
+  const guestInviteText=guestInvitation&&guestInvitation.context===user?.context?guestInvitation.text:'';
+  const guestIssueAttempt=useRef<{signature:string;id:string}|null>(null);
   const [sessionCheck, setSessionCheck] = useState<'checking' | 'signed-out' | 'unavailable' | 'confirmed'>('checking');
   const [showLabForm, setShowLabForm] = useState(false);
   const [showFollowupForm, setShowFollowupForm] = useState(false);
@@ -381,6 +495,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     consentAttempts.current.clear();
     setUser(null);
     setData(null);
+    setGuestIssueAvailability(null);setGuestInvitation(null);guestIssueAttempt.current=null;
     setSessionCheck('signed-out');
     setShowLabForm(false);
     setShowFollowupForm(false);setFollowupTarget(undefined);
@@ -655,6 +770,49 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     });
   }
 
+  useEffect(()=>{
+    let valid=true;guestIssueAttempt.current=null;
+    if(user?.role==='pharmacist'&&surface==='desk'){
+      void api<{enabled:boolean;issueEnabled?:boolean;directoryEnabled?:boolean;inviteDeliveryEnabled?:boolean}>('auth/guest/options',undefined,user.context).then(result=>{
+        if(valid&&current.current===user.context)setGuestIssueAvailability({context:user.context,enabled:result.enabled===true&&result.issueEnabled===true,directoryEnabled:result.enabled===true&&result.directoryEnabled===true,inviteDeliveryEnabled:result.enabled===true&&result.inviteDeliveryEnabled===true});
+      }).catch(()=>{});
+    }
+    return ()=>{valid=false;};
+  },[user?.context,user?.role,surface]);
+  function issueGuest(event:React.FormEvent<HTMLFormElement>){
+    event.preventDefault();
+    if(!guestIssueEnabled||user?.role!=='pharmacist')return;
+    const context=user.context,form=event.currentTarget,raw=Object.fromEntries(new FormData(form));
+    try{
+      const phone=String(raw.guestPhone??'').trim();
+      const consent=raw.guestConsent==='on'?'guest-sms-v1':'';
+      const automatic=guestAutoEnabled&&raw.guestAutoSms==='on';
+      const keys=['patientReviewed','productReviewed','regimenReviewed','riskReviewed'];
+      const numbers=['weightKg','labelMg','labelMl','enteredMg','enteredMl'],mode=raw.reviewMode;
+      const snapshot=selectedPatientSnapshot(raw),syringe=selectedOralSyringe(raw);
+      const instructions=composeCareInstructions(mode,structuredCareDirections(raw),raw.review_enteredMg,raw.review_enteredMl);
+      if(!phone||!consent||!instructions||!snapshot||raw.attested!=='on'||keys.some(k=>raw[k]!=='on'))throw Error('شماره، رضایت، سن و وزن، دستور و بازبینی داروساز را تکمیل کنید.');
+      const card={medicine:String(raw.medicine??''),strength:String(raw.strength??''),instructions,followUp:String(raw.followUp??''),attested:true,
+        review:{mode,source:raw.reviewSource,...Object.fromEntries(keys.map(k=>[k,true])),liquid:mode==='liquid'?Object.fromEntries(numbers.map(k=>[k,raw['review_'+k]])):null,patientSnapshot:snapshot,...(syringe?{oralSyringe:syringe}:{})}};
+      const signature=JSON.stringify([context,phone,card,consent,automatic]);
+      if(guestIssueAttempt.current?.signature!==signature)guestIssueAttempt.current={signature,id:crypto.randomUUID()};
+      const requestId=guestIssueAttempt.current.id;
+      void run(async()=>{
+        const result=await api<{message?:string;delivery?:string}>('guest-issue',{phone,card,consent,requestId,...(automatic?{delivery:'sms'}:{})},context);
+        if(!active.current||current.current!==context)return;
+        if(automatic){
+          if(!['pending','sending','accepted','uncertain','cancelled'].includes(result.delivery??''))throw Error('وضعیت ارسال نامشخص است؛ بدون بررسی دوباره ارسال نکنید.');
+          setGuestInvitation(null);guestIssueAttempt.current=null;form.reset();
+          setNotice(result.delivery==='accepted'?'پذیرش پیامک در سامانه پیامک ثبت شده؛ تحویل به گوشی هنوز تأیید نشده است.':result.delivery==='uncertain'?'نتیجه ارسال نامشخص است؛ دوباره ارسال نکنید و با خانواده بررسی کنید.':result.delivery==='cancelled'?'ارسال لغو شده است.':'درخواست ارسال پیامک ثبت شد؛ تحویل هنوز تأیید نشده است.');
+          return;
+        }
+        if(typeof result.message!=='string'||!/https:\/\/manokid\.com\/#\/guest-care\?invite=[A-Za-z0-9_-]{43}$/.test(result.message))throw Error('پیوند معتبر آماده نشد؛ وضعیت را بررسی کنید.');
+        setGuestInvitation({context,text:result.message});guestIssueAttempt.current=null;form.reset();
+        setNotice('کارت مهمان ثبت شد؛ پیامک هنوز ارسال نشده است.');
+      });
+    }catch(error){setNotice(error instanceof Error?error.message:'دستور مهمان معتبر نیست.');}
+  }
+
   const family = user?.role === 'family';
   const linkedCardWrongRole = route.name==='care-cards' && Boolean(route.linkedCaseId) && user?.role==='pharmacist';
   if(user && requestedRole && user.role!==requestedRole){
@@ -824,6 +982,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <p className="text-xs leading-6 text-[var(--mano-muted)]">{entryRole === 'family' ? 'یک حساب برای همه فرزندان.' : 'حساب اختصاصی داروساز با مجوز اپراتور.'}</p>
         </div>
         {entryRole === 'family' && <FamilyEmailLogin key={sessionCheck === 'signed-out' ? 'ready' : 'waiting'} api={api} run={run} onLogin={load} onNotice={setNotice} disabled={sessionCheck !== 'signed-out'} />}
+        {entryRole === 'family' && sessionCheck==='signed-out' && <FamilyPhoneLogin disabled={busy} onLogin={load}/>}
         {entryRole === 'pharmacist' && <StaffEmailLogin key={sessionCheck === 'signed-out' ? 'staff-ready' : 'staff-waiting'} api={api} run={run} onLogin={load} onNotice={setNotice} disabled={sessionCheck !== 'signed-out'} />}
         <div className="no-print flex flex-wrap items-center gap-2">
           <button type="button" disabled={sessionCheck !== 'signed-out'} className={entryRole==='family'?'mano-btn-outline min-h-11 rounded-xl':button} onClick={() => void run(login)}>ورود با کلید عبور</button>
@@ -847,10 +1006,17 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           if (surface !== 'desk') navigate({ name: 'ask-pharmacist', loginEntry: 'professional' });
           else document.getElementById('consultation-' + caseId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }} />}
+        {surface === 'desk' && !family && data && guestIssueEnabled && <details className={section} data-testid="guest-issue-panel"><summary className="min-h-11 cursor-pointer font-extrabold">صدور دستور برای خانواده بدون حساب</summary><CareIssueForm guestMode guestAutoEnabled={guestAutoEnabled} onSubmit={issueGuest}/>{guestInviteText&&<div className="space-y-2"><label className="block text-sm">پیامک آماده ارسال<textarea readOnly value={guestInviteText} dir="auto" rows={3} className={inputStyle}/></label><button type="button" className={button} onClick={async()=>{try{await navigator.clipboard.writeText(guestInviteText);setNotice('پیامک کپی شد؛ از پنل پیامک ارسال دستی کنید.');}catch{setNotice('متن را دستی کپی کنید.');}}}>کپی پیامک نخست</button><button type="button" className={button} onClick={()=>setGuestInvitation(null)}>بستن متن پیامک</button><p className="text-xs">اطلاعات دارویی در پیامک نیست؛ مشاهده از طریق کد تأیید شماره است.</p></div>}</details>}
+        {surface==='desk'&&!family&&data&&guestDirectoryEnabled&&<GuestDirectory key={'guest-directory:'+user.context} load={cursor=>api<GuestDirectoryPage>('guest-directory',{cursor},user.context)} cancel={id=>api<{ok:true}>('guest-revoke',{id},user.context)} onRevoked={()=>setGuestInvitation(null)}/>}
         {surface === 'desk' && !family && data && <div className={section}><UnifiedProductReviewDesk /></div>}
         {surface === 'desk' && !family && data && <div className={section}><PrivateLiquidConsistency key={'liquid-check:'+user.context}
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/></div>}
         {surface === 'profile' && family && !data && <p role="status" className="mano-sheet-section text-sm leading-6">فهرست پرونده‌ها هنوز از سرور تأیید نشده است. برای جلوگیری از ثبت تکراری، ابتدا اتصال را بررسی و پرونده‌ها را به‌روزرسانی کنید.</p>}
+        {surface==='cards'&&family&&data&&<GuestFamilyHistory key={'guest-history:'+user.context} context={user.context}
+          options={()=>api<{enabled:boolean}>('guest-history/options',undefined,user.context)}
+          load={cursor=>api<GuestHistoryPage>('guest-history',{cursor},user.context)}
+          discard={id=>api<{ok:true}>('guest-history-discard',{id},user.context)}/>}
+        {surface==='profile'&&family&&data&&<FamilyPhoneBinding key={'phone:'+user.context} context={user.context}/>}
         {surface === 'profile' && family && data && <>
           {data.pushDevice && (data.pushDevice.registered||data.pushDevice.registrationEnabled) && <FamilyPushDevice key={'push-device:'+user.context} status={data.pushDevice} save={async request=>{
             const context=user.context;
@@ -936,6 +1102,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               </div>
               <p className="text-xs leading-6 text-[var(--mano-muted)]">وجود کارت به معنی فعال بودن درمان یا مجاز بودن مصرف مجدد نیست. زمان و دستور تأییدشده را بررسی کنید.</p>
             </div> : <h3 className="font-display-fa text-sm font-extrabold">{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>}
+            {pharmacistDesk && <FamilySmsCopy key={user.context+':invite-sms'}/>}
             {pharmacistDesk && <section className="space-y-3 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-4" aria-label="صف کاری داروساز" data-testid="pharmacist-care-queue">
               <h3 className="font-display-fa text-lg font-extrabold">MANO PRO · صف کاری داروساز</h3>
               <p className="text-xs leading-6 text-[var(--mano-muted)]">ترتیب عملیاتی بر اساس وضعیت ثبت‌شده است؛ جایگزین ارزیابی بالینی یا تشخیص فوریت نیست.</p>
@@ -1040,7 +1207,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                     if(active.current)setBusy(false);
                   }
                 }}/></> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
-            {!family && surface==='desk' && c.card && !c.withdrawn && !c.recall && <FamilyHandoverLink key={user.context+':handover:'+c.id} events={(data.handoverConsentEvents??[]).filter(event=>event.caseId===c.id)} available={data.handoverAuditAvailable===true} record={()=>recordHandoverConsent(c,'granted')}/>}
+            {!family && surface==='desk' && c.card && !c.withdrawn && !c.recall && <FamilyHandoverLink key={user.context+':handover:'+c.id+':'+c.card.issuedAt} caseId={c.id} events={(data.handoverConsentEvents??[]).filter(event=>event.caseId===c.id)} available={data.handoverAuditAvailable===true} record={()=>recordHandoverConsent(c,'granted')}/>}
             {c.card?.followupSchedule&&!c.withdrawn&&!c.recall&&<FollowupScheduleDisplay schedule={c.card.followupSchedule}
               onReport={family&&surface==='cards'?()=>openCardFollowup(c):undefined}/>}
             {familyCards && c.card && !c.recall && !c.withdrawn && <div className="no-print space-y-2 rounded-2xl border border-[var(--mano-primary-border)] p-3" data-testid="family-card-quick-followup">

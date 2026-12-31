@@ -1,0 +1,69 @@
+name: MANO family mobile binding and recovery (disposable)
+on:
+  pull_request:
+    paths:
+      - 'independent-backend/care/family-phone*'
+      - 'independent-backend/care/family-mail.mjs'
+      - 'independent-backend/care/host.mjs'
+      - 'independent-backend/care/liara-host.mjs'
+      - 'src/components/FamilyPhoneAccess.tsx'
+      - 'src/screens/IndependentAccount.tsx'
+      - '.github/workflows/care-family-phone.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'independent-backend/care/family-phone*'
+      - 'independent-backend/care/family-mail.mjs'
+      - 'independent-backend/care/host.mjs'
+      - 'independent-backend/care/liara-host.mjs'
+      - 'src/components/FamilyPhoneAccess.tsx'
+      - 'src/screens/IndependentAccount.tsx'
+      - '.github/workflows/care-family-phone.yml'
+permissions:
+  contents: read
+jobs:
+  phone-sql:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local-disposable
+          POSTGRES_DB: mano_care
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d mano_care"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGDATABASE: mano_care
+      PGUSER: postgres
+      PGPASSWORD: local-disposable
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'CREATE ROLE mano_care_app NOLOGIN;'
+          psql -v ON_ERROR_STOP=1 -f independent-backend/care/schema.sql
+          psql -v ON_ERROR_STOP=1 -f independent-backend/care/family-password.sql
+          psql -v ON_ERROR_STOP=1 -f independent-backend/care/family-sms-challenges.sql
+          psql -v ON_ERROR_STOP=1 -f independent-backend/care/family-phone.sql
+          (echo 'SET ROLE mano_care_app;'; cat independent-backend/care/family-phone-preflight.sql) | psql -v ON_ERROR_STOP=1 -At | grep -Fx t
+          psql -v ON_ERROR_STOP=1 -f independent-backend/care/family-phone.synthetic.sql
+  phone-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - working-directory: independent-backend
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: |
+          node --check independent-backend/care/family-phone.mjs
+          node --check independent-backend/care/family-phone-routes.mjs
+          node --check independent-backend/care/liara-host.mjs
+          node --test independent-backend/care/family-phone.test.mjs independent-backend/care/hostiran-sms.test.mjs independent-backend/care/family-sms-protocol.test.mjs

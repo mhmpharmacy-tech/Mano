@@ -6,6 +6,7 @@ export async function ownerOverview(pool,data){
  fields(data,[]);
  const {rows:[r]}=await pool.query(`SELECT
  (SELECT count(*)::int FROM mano_care.accounts WHERE role='family' AND label ~ '^demo-[a-z0-9-]{1,40}$' AND active) AS families,
+ (SELECT count(*)::int FROM mano_care.accounts WHERE role='family' AND active AND label !~ '^demo-[a-z0-9-]{1,40}$') AS "realFamilies",
  (SELECT count(*)::int FROM mano_care.accounts WHERE role='pharmacist' AND NOT active AND verification_ref='OWNER-APPROVAL-PENDING') AS pending,
  (SELECT count(*)::int FROM mano_care.eligible_accounts WHERE role='pharmacist') AS staff,
  (SELECT count(*)::int FROM mano_care.accounts WHERE role='pharmacist' AND NOT active AND verification_ref<>'OWNER-APPROVAL-PENDING') AS suspended,
