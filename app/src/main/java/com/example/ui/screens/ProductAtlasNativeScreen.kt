@@ -108,6 +108,16 @@ private fun atlasLookup(query: String, retiredNan: Boolean): AtlasLookup {
     }
 }
 
+// The web picker excludes appearance-only additions outside the shared review catalog.
+internal fun nativeAtlasCompareGroup(key: String, group: String, source: JSONObject?): String? {
+    if (source == null || source.optString("key") != key ||
+        source.optBoolean("packageIdentificationOnly", false) ||
+        key == "family:oseltamivir-mahhakim-60" || key == "pack:shelf-pelargin-adult-120" ||
+        group.isBlank() || group !in categoryLabels || source.optString("group") != group
+    ) return null
+    return group
+}
+
 private data class AtlasRow(
     val key: String,
     val name: String,
@@ -117,6 +127,7 @@ private data class AtlasRow(
     val strength: String,
     val pack: String,
     val manufacturer: String,
+    val comparisonGroup: String?,
     val extraSearchTerms: String = "",
 ) {
     // Keep the caution visible on cards without indexing the retired name as an alias.
@@ -254,6 +265,7 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
             key = key,
             name = name,
             category = product.optString("group"),
+            comparisonGroup = nativeAtlasCompareGroup(key, product.optString("group"), product),
             active = active,
             form = form,
             strength = strength,
@@ -273,6 +285,7 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
             key = profile.key,
             name = name,
             category = profile.group,
+            comparisonGroup = nativeAtlasCompareGroup(profile.key, profile.group, byKey[profile.key]),
             active = profile.genericOrActiveDisplayFa ?: profile.genericOrActiveFa.orEmpty(),
             form = profile.dosageFormFa.orEmpty(),
             strength = profile.reportedStrengthDisplayFa ?: profile.reportedStrengthFa.orEmpty(),
@@ -287,7 +300,7 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
 
 /**
  * Bounded LRU cache for decoded/SHA-verified product visuals so scrolling
- * up and down in the 711-item Atlas never repeats disk I/O or SHA-256 hashing.
+ * among recently viewed Atlas entries never repeats disk I/O or SHA-256 hashing.
  */
 private class AtlasVisualCache(private val maxEntries: Int = 64) {
     private val map = object : LinkedHashMap<String, PublishedNativeVisual?>(maxEntries, 0.75f, true) {
@@ -335,8 +348,10 @@ fun ProductAtlasNativeScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val visualCache = remember(data?.registry) { AtlasVisualCache(maxEntries = 64) }
-    val picked = selected.mapNotNull { key -> data?.rows?.find { it.key == key } }
-    val detail = data?.rows?.find { it.key == detailKey }
+    val rowsByKey = remember(data) { data?.rows.orEmpty().associateBy { it.key } }
+    val picked = selected.mapNotNull { rowsByKey[it] }
+    val detail = detailKey?.let { rowsByKey[it] }
+    val compareLimit = com.example.domain.util.PersianNormalizer.toPersianDigits(MAX_ATLAS_COMPARE_ITEMS.toString())
     val lookup = remember(data, query) { atlasLookup(query, data?.retiredNan == true) }
     val results = remember(data, query, category, lookup, matchChildAge, childAgeMonths, preferPersianLabel) {
         val filtered = data?.search(query, category, lookup).orEmpty().filter { row ->
@@ -381,14 +396,17 @@ fun ProductAtlasNativeScreen(
     }
     val haptics = LocalHapticFeedback.current
     val onToggleCompare: (String) -> Unit = { key ->
-        val (updated, accepted) = toggleAtlasCompareSelection(selected, key, MAX_ATLAS_COMPARE_ITEMS)
+        val (updated, accepted) = toggleAtlasCompareSelection(selected, key) { rowsByKey[it]?.comparisonGroup }
         if (accepted) {
             selected = updated
         } else {
             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-            scope.launch {
-                snackbarHostState.showSnackbar("حداکثر ۳ محصول را می‌توان هم‌زمان مقایسه کرد؛ ابتدا یکی را حذف کنید.")
+            val feedback = if (selected.size >= MAX_ATLAS_COMPARE_ITEMS) {
+                "حداکثر $compareLimit محصول را می‌توان مقایسه کرد؛ ابتدا یکی را حذف کنید."
+            } else {
+                "برای مقایسه، از همان دسته انتخاب کنید یا انتخاب‌های قبلی را پاک کنید."
             }
+            scope.launch { snackbarHostState.showSnackbar(feedback) }
         }
     }
     if (compareOpen && pickedCompareItems.size >= 2) {
@@ -428,8 +446,8 @@ fun ProductAtlasNativeScreen(
                 OutlinedButton(onClick = onBack) { Text("بازگشت") }
                 Text("MANO ATLAS", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 Text("اطلس شناسایی محصولات", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                Text("تصویر برای شناخت بسته است؛ با لمس عکس تا ۳ محصول را برای مقایسه انتخاب کنید.", style = MaterialTheme.typography.bodySmall)
-                Text("همه ۷۱۱ قلم فعال (شامل بسته‌های ورودی جدید ۲۰۲۶۱۲۲۳) قابل جست‌وجو هستند؛ اطلاعات کاتالوگ و موجودی تأیید نشده‌اند.", style = MaterialTheme.typography.bodySmall)
+                Text("برای مقایسه، عکس ۲ تا $compareLimit محصول از یک دسته را لمس کنید.", style = MaterialTheme.typography.bodySmall)
+                Text("تصویر برای شناخت بسته است؛ اطلاعات کاتالوگ و موجودی تأیید نشده‌اند.", style = MaterialTheme.typography.bodySmall)
                 OutlinedTextField(
                     value = query, onValueChange = { query = it.take(100) },
                     label = { Text("نام، برند یا غلظت") }, singleLine = true,
@@ -524,14 +542,27 @@ fun ProductAtlasNativeScreen(
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(row.name, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
                         Text(categoryLabels[row.category] ?: row.category, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        AtlasSelectablePhotoStage(
-                            productName = row.name,
-                            productKey = row.key,
-                            visual = visual,
-                            isSelected = isSelected,
-                            selectionOrder = selectionOrder,
-                            onToggleSelect = { onToggleCompare(row.key) },
-                        )
+                        if (row.comparisonGroup == null) {
+                            val photo = visual
+                            if (photo == null) {
+                                Text("تصویر در دسترس نیست")
+                            } else {
+                                if (!PublishedNativePackagePhoto(photo)) Text("تصویر در دسترس نیست")
+                                if (photo.productKey != row.key) {
+                                    Text("مرجع تصویری مرتبط: ${photo.name}؛ عکس دقیق محصول انتخابی نیست.", style = MaterialTheme.typography.labelSmall)
+                                }
+                            }
+                            Text("فقط برای شناسایی بسته؛ امکان مقایسه ندارد.", style = MaterialTheme.typography.labelSmall)
+                        } else {
+                            AtlasSelectablePhotoStage(
+                                productName = row.name,
+                                productKey = row.key,
+                                visual = visual,
+                                isSelected = isSelected,
+                                selectionOrder = selectionOrder,
+                                onToggleSelect = { onToggleCompare(row.key) },
+                            )
+                        }
                         if (profile != null) {
                             AtlasProfileCardColorBlocks(profile = profile)
                         } else {
@@ -558,11 +589,13 @@ fun ProductAtlasNativeScreen(
                             ) {
                                 Text("مشخصات کامل")
                             }
-                            OutlinedButton(
-                                onClick = { onToggleCompare(row.key) },
-                                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                            ) {
-                                Text(if (isSelected) "حذف از مقایسه" else "انتخاب مقایسه")
+                            if (row.comparisonGroup != null) {
+                                OutlinedButton(
+                                    onClick = { onToggleCompare(row.key) },
+                                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                                ) {
+                                    Text(if (isSelected) "حذف از مقایسه" else "انتخاب مقایسه")
+                                }
                             }
                         }
                     }

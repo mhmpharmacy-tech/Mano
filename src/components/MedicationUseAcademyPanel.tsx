@@ -1,3 +1,4 @@
+import { EquipmentSequence } from './EquipmentSequence.tsx';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -600,6 +601,7 @@ export const MedicationUseAcademyPanel: React.FC<{
           {activeGuide.leafletNoteFa}
         </div>
 
+        <EquipmentSequence key={activeGuide.id} id={activeGuide.id} title={activeGuide.shortTitleFa} steps={activeGuide.checklistStepsFa} />
         {/* Interactive Checklist */}
         <div className="space-y-2.5 rounded-[16px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)]/55 p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">

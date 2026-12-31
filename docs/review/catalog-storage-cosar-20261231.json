@@ -1,0 +1,136 @@
+{
+  "status": "REVIEW_ONLY",
+  "checkedOn": "2026-12-31",
+  "baseline": {
+    "commit": "d71e4f935e2cde0df8ef1e3856d3f3a675e18ec1",
+    "path": "src/data/clinical-rules/catalog-reference-profiles.json",
+    "profiles": 732,
+    "active": 711,
+    "activeStorageExact": 68,
+    "activeWithoutExactStorage": 643,
+    "activeWithoutExactStorageWithIdentityConflict": 9
+  },
+  "scope": "Cosar (داروسازی کوثر); powder for oral suspension. Manufacturer evidence only; no dosing, dilution procedure, family instruction, approval or runtime status changes. Recheck the dispensed Iranian label before promotion.",
+  "clocks": "Discard intervals start at reconstitution, not first opening. Do not copy to treatment duration or infer a numeric refrigerator range, water volume, or first-opening period.",
+  "sourceNotes": {
+    "9775": "Page 2, Storage Conditions; Packaging and Dosage Forms (non-BD only).",
+    "10093": "Page 1, روش تهیه سوسپانسیون در شیشه ۱۰۰ میلی لیتری، شرایط نگهداری، بسته بندی و اشکال دارویی: 457 row only; 156 and 312 use a different clock.",
+    "11384": "Persian face + right side panel, green prepared-suspension warning and following discard line.",
+    "13221": "Page 1, شرایط نگهداری and بسته بندی و اشکال دارویی (200 and 400 BD only).",
+    "16083": "English face: strength, final volume and storage/discard bullets.",
+    "16093": "English face: strength, final volume and storage/discard bullets.",
+    "16097": "English face: BD 200, final volume and storage/discard bullets.",
+    "16099": "English face: BD 400, final volume and storage/discard bullets."
+  },
+  "sources": {
+    "9775": {
+      "url": "https://cosarpharm.com/wp-content/uploads/2025/03/Amoxicillin-Brochure.pdf",
+      "sha256": "cafe59ff8d86b5a984db15d2a692df9f958b7d1fe16b8313f857ca0d172d2058"
+    },
+    "10093": {
+      "url": "https://cosarpharm.com/wp-content/uploads/2025/04/AW.LIF_.SUS_.CLAV_.01-1404-01-27.pdf",
+      "sha256": "0f2c7530c5caed268c01dd2cd193d2043730567c79b991671655e6af844d55cf"
+    },
+    "11384": {
+      "url": "https://cosarpharm.com/wp-content/uploads/2025/07/Iramox-125-FA.webp",
+      "sha256": "4ede3fc7f55e5c6e23ca90ef9cc0783b39b87ccee83539da1991b13c0a262a87"
+    },
+    "13221": {
+      "url": "https://cosarpharm.com/wp-content/uploads/2025/12/iramox-bd-brochure.pdf",
+      "sha256": "9668160aa102895d7f292179dd7eee56bbb30d932a30d9c534c3a01ea6b04e14"
+    },
+    "16083": {
+      "url": "https://cosarpharm.com/wp-content/uploads/2025/04/Iramox-250-EN-scaled.png",
+      "sha256": "26f0338a49059a4575d7d8461e83fcb77f456de1d894747e834dba59f463b077"
+    },
+    "16093": {
+      "url": "https://cosarpharm.com/wp-content/uploads/2025/11/Iramox-125-EN-scaled.png",
+      "sha256": "64327a7ecc25a0d19aca28cce609573eb89815aeccd19c939832d13301e75287"
+    },
+    "16097": {
+      "url": "https://cosarpharm.com/wp-content/uploads/2025/11/IRAMOX-BD-200-scaled.png",
+      "sha256": "af6a6ae47c2241157fbd3dc05cce6c56757d64619e5b525c9291b908dde76fdc"
+    },
+    "16099": {
+      "url": "https://cosarpharm.com/wp-content/uploads/2025/11/IRAMOX-BD-400-1-scaled.png",
+      "sha256": "7c0674a621753039d34dc37a70fe3c74cc4e86bb71fe1ead332eadc5f0daae8d"
+    }
+  },
+  "observations": [
+    {
+      "key": "pack:iramox-kosar-125",
+      "product": "Iramox 125",
+      "reportedStrengthFa": "۱۲۵ mg/5 mL",
+      "reportedPackFa": "۱۰۰ میلی‌لیتر",
+      "sourceIds": [
+        11384,
+        16093,
+        9775
+      ],
+      "dryPowderFa": "زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم و رطوبت.",
+      "firstOpening": null,
+      "afterReconstitutionFa": "در یخچال؛ از یخ‌زدگی محافظت شود.",
+      "discardDaysAfterReconstitution": 7,
+      "review": "PHARMACIST_REVIEW: generic 7–14-day afterOpeningNoteFa is not a pack-specific clock. Do not surface as first-opening advice."
+    },
+    {
+      "key": "pack:iramox-bd-kosar-200",
+      "product": "Iramox BD 200",
+      "reportedStrengthFa": "200 mg/5 mL",
+      "reportedPackFa": "۷۰ میلی‌لیتر",
+      "sourceIds": [
+        13221,
+        16097
+      ],
+      "dryPowderFa": "زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم و رطوبت.",
+      "firstOpening": null,
+      "afterReconstitutionFa": "در یخچال؛ از یخ‌زدگی محافظت شود.",
+      "discardDaysAfterReconstitution": 14,
+      "review": "PHARMACIST_REVIEW: generic 7–14-day afterOpeningNoteFa is not a pack-specific clock. Do not surface as first-opening advice."
+    },
+    {
+      "key": "pack:iramox-bd-kosar-400",
+      "product": "Iramox BD 400",
+      "reportedStrengthFa": "400 mg/5 mL",
+      "reportedPackFa": "۷۰ میلی‌لیتر",
+      "sourceIds": [
+        13221,
+        16099
+      ],
+      "dryPowderFa": "زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم و رطوبت.",
+      "firstOpening": null,
+      "afterReconstitutionFa": "در یخچال؛ از یخ‌زدگی محافظت شود.",
+      "discardDaysAfterReconstitution": 14,
+      "review": "PHARMACIST_REVIEW: generic 7–14-day afterOpeningNoteFa is not a pack-specific clock. Do not surface as first-opening advice."
+    },
+    {
+      "key": "family:clavicillin-kowsar",
+      "product": "Clavicillin 457",
+      "reportedStrengthFa": "400 mg + 57 mg/5 mL",
+      "reportedPackFa": "100 میلی‌لیتر",
+      "sourceIds": [
+        10093
+      ],
+      "dryPowderFa": "زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم و رطوبت.",
+      "firstOpening": null,
+      "afterReconstitutionFa": "در یخچال؛ از یخ‌زدگی محافظت شود.",
+      "discardDaysAfterReconstitution": 10,
+      "review": "PHARMACIST_REVIEW: confirm physical pack matches the 457 row, not 156, 312 or 643."
+    },
+    {
+      "key": "family:amoxicillin-kowsar",
+      "product": "Iramox 250",
+      "reportedStrengthFa": "250 mg/5 mL",
+      "reportedPackFa": "100 میلی‌لیتر",
+      "sourceIds": [
+        9775,
+        16083
+      ],
+      "dryPowderFa": "زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم و رطوبت.",
+      "firstOpening": null,
+      "afterReconstitutionFa": "در یخچال؛ از یخ‌زدگی محافظت شود.",
+      "discardDaysAfterReconstitution": 7,
+      "review": "IDENTITY_HOLD: catalog uses a generic name and references an export image. Facts apply to the named Cosar product only; verify domestic carton and brand before use."
+    }
+  ]
+}
