@@ -8,7 +8,7 @@ export function OralSyringeGuide({device,dose,instructions}:{device?:OralSyringe
   return <SyringeScale layout={layout} volume={displayed.ml} />;
 }
 
-export function SyringeScale({layout,volume}:{layout:NonNullable<ReturnType<typeof oralSyringeScaleLayout>>;volume:string}){
+export function SyringeScale({layout,volume,highlight=false}:{highlight?:boolean;layout:NonNullable<ReturnType<typeof oralSyringeScaleLayout>>;volume:string}){
   const {scale,ticks,targetX}=layout;
   const number=(ul:number)=>(ul/1000).toLocaleString('fa-IR',{maximumFractionDigits:3,useGrouping:false});
   return <figure className="rounded-xl border bg-white p-3 text-slate-900" data-testid="oral-syringe-guide">
@@ -23,6 +23,12 @@ export function SyringeScale({layout,volume}:{layout:NonNullable<ReturnType<type
       <path d="M36 40H24V48H8V62H24V70H36" fill="none" stroke="#334155" strokeWidth="2"/>
       <rect x="36" y="31" width="248" height="48" rx="4" fill="#f1f5f9" stroke="#334155" strokeWidth="2"/>
       <path d="M284 25V85M284 55H306M306 43V67" fill="none" stroke="#334155" strokeWidth="3"/>
+      {/* The highlighted interval never sweeps through other readings. Fixed tick and arrow stay visible. */}
+      {highlight && <g aria-hidden="true">
+        <style>{'@media (prefers-reduced-motion: no-preference) { .mano-cough-mark { animation: mano-cough-highlight .55s ease-out both; } @keyframes mano-cough-highlight { from { opacity:.25 } to { opacity:1 } } }'}</style>
+        <rect className="mano-cough-mark" x="36" y="46" width={targetX-36} height="28" fill="#99e2d5" />
+        <text x="160" y="99" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#065f46">{volume} mL</text>
+      </g>}
       {ticks.map(tick=><line key={tick.volumeUl} data-volume-ul={tick.volumeUl} data-selected={tick.selected?'true':'false'} x1={tick.x} x2={tick.x} y1="31" y2={tick.selected?69:tick.volumeUl===0||tick.volumeUl===scale.capacityUl?51:43} stroke={tick.selected?'#087f5b':'#475569'} strokeWidth={tick.selected?3:1.2}/>)}
       <path d={'M'+targetX+' 9V25'} stroke="#087f5b" strokeWidth="2"/>
       <path d={'M'+(targetX-4)+' 20L'+targetX+' 26L'+(targetX+4)+' 20'} fill="none" stroke="#087f5b" strokeWidth="2"/>
