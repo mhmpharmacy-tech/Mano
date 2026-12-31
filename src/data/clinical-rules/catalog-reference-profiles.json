@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 422,
+    "withExactStorage": 425,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -9155,7 +9155,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "موارد نیازمند بررسی روی قوطی: سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر یادداشت ثبت‌شده بسته: بیومیل پلاس ۱؛ نام فاسبل در فروشگاه، تطبیق سازنده/صاحب پروانه لازم. داده اولیه هویت، نه توصیه انتخاب یا آماده‌سازی؛ IRC، برچسب و موجودی فعلی تأیید نشده. هرگونه تغییر برند یا مرحله شیر خشک یا مصرف هم‌زمان با شیر گاو زیر ۱۲ ماه باید با نظر پزشک باشد.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی؛ برچسب همین محصول ملاک است. پودر قوطی در جای خشک و خنک، خارج از یخچال نگهداری شود؛ پس از هر بار استفاده در قوطی محکم بسته شود.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -9176,7 +9176,8 @@
         "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/Choosing-an-Infant-Formula.aspx",
         "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
         "https://www.darooyab.ir",
-        "https://www.darukade.com"
+        "https://www.darukade.com",
+        "https://www.fasska.com/en/produits/biomil_plus_1/30"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -9193,11 +9194,20 @@
       "excipientNoteFa": "حاوی آلرژن‌های احتمالی شیر (لاکتوز/پروتئین شیر گاو)، سویا یا روغن‌های گیاهی؛ نوع هیدرولیزشده یا فاقد لاکتوز روی قوطی دقیق کنترل شود.",
       "timingNoteFa": "پیمانه را کاملاً هم‌سطح بردارید و ابتدا آب جوشیده ولرم و سپس پودر را اضافه کنید. هر وعده تازه آماده شود و باقی‌مانده شیر پس از یک ساعت دور ریخته شود.",
       "redFlagsFa": "واکنش آلرژیک فوری (کهیر، خس‌خس، تورم لب)، استفراغ جهنده، اسهال خونی یا علائم کم‌آبی (گریه بدون اشک، کاهش ادرار).",
-      "afterOpeningNoteFa": "مستند بروشوری: درِ قوطی را محکم ببندید و در جای خشک و خنک (نه یخچال) نگه دارید؛ مهلت مصرف پس از بازشدن (معمولاً ۳ تا ۴ هفته) روی قوطی کنترل شود.",
+      "afterOpeningNoteFa": "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی: محتویات قوطی پودر حداکثر ۳۰ روز پس از نخستین بازشدن استفاده شود.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۴۰۰ گرم (g)",
-      "genericOrActiveDisplayFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)"
+      "genericOrActiveDisplayFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
+      "storageReview147": {
+        "snapshotRow": 12,
+        "sources": [
+          "https://www.fasska.com/en/produits/biomil_plus_1/30"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "foreign_label_only",
+        "afterOpening": "فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی: محتویات قوطی پودر حداکثر ۳۰ روز پس از نخستین بازشدن استفاده شود."
+      }
     },
     {
       "key": "base:biomil-2",
@@ -9229,7 +9239,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "موارد نیازمند بررسی روی قوطی: سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر یادداشت ثبت‌شده بسته: بیومیل ۲ ساده قوطی ۴۰۰ گرم در فهرست داروخانه؛ نه پلاس ۲ و نه پاکتی ۳۰۰ گرم. داده اولیه هویت، نه توصیه انتخاب یا آماده‌سازی؛ IRC، برچسب و موجودی فعلی تأیید نشده. هرگونه تغییر برند یا مرحله شیر خشک یا مصرف هم‌زمان با شیر گاو زیر ۱۲ ماه باید با نظر پزشک باشد.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی؛ برچسب همین محصول ملاک است. پودر قوطی در جای خشک و خنک، خارج از یخچال نگهداری شود؛ پس از هر بار استفاده در قوطی محکم بسته شود.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -9249,7 +9259,8 @@
         "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/Choosing-an-Infant-Formula.aspx",
         "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
         "https://www.darooyab.ir",
-        "https://www.darukade.com"
+        "https://www.darukade.com",
+        "https://www.fasska.com/en/produits/biomil_2/30"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -9266,11 +9277,20 @@
       "excipientNoteFa": "حاوی آلرژن‌های احتمالی شیر (لاکتوز/پروتئین شیر گاو)، سویا یا روغن‌های گیاهی؛ نوع هیدرولیزشده یا فاقد لاکتوز روی قوطی دقیق کنترل شود.",
       "timingNoteFa": "پیمانه را کاملاً هم‌سطح بردارید و ابتدا آب جوشیده ولرم و سپس پودر را اضافه کنید. هر وعده تازه آماده شود و باقی‌مانده شیر پس از یک ساعت دور ریخته شود.",
       "redFlagsFa": "واکنش آلرژیک فوری (کهیر، خس‌خس، تورم لب)، استفراغ جهنده، اسهال خونی یا علائم کم‌آبی (گریه بدون اشک، کاهش ادرار).",
-      "afterOpeningNoteFa": "مستند بروشوری: درِ قوطی را محکم ببندید و در جای خشک و خنک (نه یخچال) نگه دارید؛ مهلت مصرف پس از بازشدن (معمولاً ۳ تا ۴ هفته) روی قوطی کنترل شود.",
+      "afterOpeningNoteFa": "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی: محتویات قوطی پودر حداکثر ۳۰ روز پس از نخستین بازشدن استفاده شود.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۴۰۰ گرم (g)",
-      "genericOrActiveDisplayFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)"
+      "genericOrActiveDisplayFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
+      "storageReview147": {
+        "snapshotRow": 11,
+        "sources": [
+          "https://www.fasska.com/en/produits/biomil_2/30"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "foreign_label_only",
+        "afterOpening": "فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی: محتویات قوطی پودر حداکثر ۳۰ روز پس از نخستین بازشدن استفاده شود."
+      }
     },
     {
       "key": "base:biomil-soy",
@@ -9302,7 +9322,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "موارد نیازمند بررسی روی قوطی: پروتئین سویا، سن، ترکیبات و منع مصرف یادداشت ثبت‌شده بسته: نوع Soy در دایرکتوری؛ وزن ۴۰۰ گرم در نام اولیه هنوز تأیید نشده، ترکیب و برچسب نامعلوم. داده اولیه هویت، نه توصیه انتخاب یا آماده‌سازی؛ IRC، برچسب و موجودی فعلی تأیید نشده. هرگونه تغییر برند یا مرحله شیر خشک یا مصرف هم‌زمان با شیر گاو زیر ۱۲ ماه باید با نظر پزشک باشد.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی؛ برچسب همین محصول ملاک است. پودر قوطی در جای خشک و خنک، خارج از یخچال نگهداری شود؛ پس از هر بار استفاده در قوطی محکم بسته شود.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -9325,7 +9345,8 @@
         "https://onlinelibrary.wiley.com/doi/full/10.1002/jpn3.12240",
         "https://www.darooyab.ir",
         "https://behdashtkar.com",
-        "https://www.darukade.com"
+        "https://www.darukade.com",
+        "https://www.fasska.com/en/produits/biomil_soy_2/30"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -9343,11 +9364,20 @@
       "excipientNoteFa": "حاوی آلرژن‌های احتمالی شیر (لاکتوز/پروتئین شیر گاو)، سویا یا روغن‌های گیاهی؛ نوع هیدرولیزشده یا فاقد لاکتوز روی قوطی دقیق کنترل شود.",
       "timingNoteFa": "پیمانه را کاملاً هم‌سطح بردارید و ابتدا آب جوشیده ولرم و سپس پودر را اضافه کنید. هر وعده تازه آماده شود و باقی‌مانده شیر پس از یک ساعت دور ریخته شود.",
       "redFlagsFa": "واکنش آلرژیک فوری (کهیر، خس‌خس، تورم لب)، استفراغ جهنده، اسهال خونی یا علائم کم‌آبی (گریه بدون اشک، کاهش ادرار).",
-      "afterOpeningNoteFa": "مستند بروشوری: درِ قوطی را محکم ببندید و در جای خشک و خنک (نه یخچال) نگه دارید؛ مهلت مصرف پس از بازشدن (معمولاً ۳ تا ۴ هفته) روی قوطی کنترل شود.",
+      "afterOpeningNoteFa": "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی: محتویات قوطی پودر حداکثر ۳۰ روز پس از نخستین بازشدن استفاده شود.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۴۰۰ گرم (g)",
-      "genericOrActiveDisplayFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)"
+      "genericOrActiveDisplayFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
+      "storageReview147": {
+        "snapshotRow": 13,
+        "sources": [
+          "https://www.fasska.com/en/produits/biomil_soy_2/30"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "foreign_label_only",
+        "afterOpening": "فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی: محتویات قوطی پودر حداکثر ۳۰ روز پس از نخستین بازشدن استفاده شود."
+      }
     },
     {
       "key": "base:supramil-1",
@@ -13230,7 +13260,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "داروهای آرام بخش، سایر آنتی هیستامین ها و داروهای خوراکی ضد دیابت نیازمند بررسی هستند. در SmPC ایرلند مصرف همزمان داروهای خوراکی ضددیابت به علت خطر ترومبوسیتوپنی منع شده است؛ این محدودیت و سایر تداخلات با برچسب ایران تطبیق داده شوند. در SmPC ایرلند احتمال تقویت اثر ضدانعقادها نیز ذکر شده است؛ مصرف همزمان نیازمند بررسی اختصاصی است.",
       "warningsFa": "خواب آلودگی و افزایش وزن ممکن است رخ دهد. سابقه تشنج نیازمند بررسی اختصاصی است. حساسیت به ماده موثره یا اجزای فرآورده منع مصرف است. درمان کنترل کننده آسم نباید خودسرانه قطع شود. در SmPC ایرلند محلول خوراکی Zaditen 1 mg/5 mL برای علائم آلرژی، رژیم از دو سالگی ارائه شده است؛ این حد سنی با برخی منابع قدیمی متفاوت است. در صرع و مصرف همزمان داروهای خوراکی ضددیابت منع مصرف ذکر شده است؛ برای اختلال کلیوی یا کبدی داده کافی وجود ندارد. محلول مرجع ایرلند حاوی مالتیتول است و در عدم تحمل ارثی فروکتوز نباید مصرف شود؛ وجود مالتیتول، اتانول و سایر مواد جانبی در شربت ایرانی باید جداگانه بررسی شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "storageFa": "مرجع خارجی؛ نه تأیید بستهٔ ایران. طبق برچسب بازار رومانی، در بسته اصلی و دمای کمتر از ۲۵ درجه نگهداری شود.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -13245,7 +13275,10 @@
         "https://pillix.ir/medicine/med-ftk9",
         "https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf",
         "https://www.darooyab.ir",
-        "https://mosbatesabz.com"
+        "https://mosbatesabz.com",
+        "https://www.anm.ro/_/_RCP/RCP_9184_02.08.16.pdf",
+        "https://www.anm.ro/_/_AMB/AMB_9184_02.08.16.pdf",
+        "https://zibalife.ir/drug-search/app/img/05ed846d-8424-450a-a398-cb389c3ce31d.jpg"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -13259,13 +13292,24 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "مرجع خارجی؛ نه تأیید بستهٔ ایران. طبق برچسب بازار رومانی، بعد از بازکردن بطری تا ۴ هفته در بسته اصلی و دمای کمتر از ۲۵ درجه.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۰۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "کتوتیفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "storageReview147": {
+        "snapshotRow": 217,
+        "sources": [
+          "https://www.anm.ro/_/_RCP/RCP_9184_02.08.16.pdf",
+          "https://www.anm.ro/_/_AMB/AMB_9184_02.08.16.pdf",
+          "https://zibalife.ir/drug-search/app/img/05ed846d-8424-450a-a398-cb389c3ce31d.jpg"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "foreign_label_only",
+        "afterOpening": "طبق برچسب بازار رومانی، بعد از بازکردن بطری تا ۴ هفته در بسته اصلی و دمای کمتر از ۲۵ درجه."
+      }
     },
     {
       "key": "family:amoxicillin-kowsar",
@@ -19412,7 +19456,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "در شیرخواران زیر ۶ ماه پرهیز از نور مستقیم خورشید و پوشش فیزیکی اولویت دارد؛ پیش از استفاده ضدآفتاب در این سن با پزشک مشورت شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط کرم ۵۰ میلی‌لیتری، نه ۵۰ گرمی: در جای خشک و خنک نگهداری شود.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -19430,7 +19474,8 @@
         "https://shafacenter.com/product/sunscreen-baby-hydroderm-spf-30/",
         "https://www.darukade.com",
         "https://parshayan.com",
-        "https://mosbatesabz.com"
+        "https://mosbatesabz.com",
+        "https://darumika.com/product/کرم-ضد-آفتاب-کودکان-spf30-هیدرودرم-total-sunblock-cream-spf30-for-children-hydr/"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -19450,7 +19495,16 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۵۰ میلی‌لیتر (mL) (گزارش‌شده در داروکده؛ روی تیوپ بررسی شود)",
-      "genericOrActiveDisplayFa": "فرآورده مراقبت پوست/ضدآفتاب کودک (ترکیبات مؤثره و فیلترها از روی بسته‌بندی کنترل شود)"
+      "genericOrActiveDisplayFa": "فرآورده مراقبت پوست/ضدآفتاب کودک (ترکیبات مؤثره و فیلترها از روی بسته‌بندی کنترل شود)",
+      "storageReview147": {
+        "snapshotRow": 458,
+        "sources": [
+          "https://darumika.com/product/کرم-ضد-آفتاب-کودکان-spf30-هیدرودرم-total-sunblock-cream-spf30-for-children-hydr/"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "general_guidance_only",
+        "afterOpening": null
+      }
     },
     {
       "key": "family:sunsafe-kids-spf30",
@@ -40531,7 +40585,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "از تماس با چشم و مخاط جلوگیری شود؛ در صورت وجود عفونت قارچی/چرکی، تاول یا عدم بهبود پس از چند روز به پزشک مراجعه شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط برای کرم ۷۵ گرمی: در دمای اتاق، دور از نور مستقیم خورشید و دسترس کودکان نگهداری شود.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -40548,7 +40602,9 @@
         "https://asamdaroo.com/product/hydroderm-safe-and-pure-baby-cream-75-g/",
         "https://parshayan.com",
         "https://www.darukade.com",
-        "https://mosbatesabz.com"
+        "https://mosbatesabz.com",
+        "https://ebneyamin.ir/Store/hydroderm-safe-and-pure-baby-cream-75-g/",
+        "https://www.hydroderm.co/product/diaper-rash-cream/"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -40567,7 +40623,17 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۷۵ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "ترکیب دقیق نیازمند برچسب"
+      "genericOrActiveDisplayFa": "ترکیب دقیق نیازمند برچسب",
+      "storageReview147": {
+        "snapshotRow": 398,
+        "sources": [
+          "https://ebneyamin.ir/Store/hydroderm-safe-and-pure-baby-cream-75-g/",
+          "https://www.hydroderm.co/product/diaper-rash-cream/"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "general_guidance_only",
+        "afterOpening": null
+      }
     },
     {
       "key": "family:seagull-babyfirst-nappy-lotion-125",
@@ -40979,7 +41045,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "از تماس مستقیم با چشم جلوگیری شود؛ در پوست آتوپیک یا خشک، ترکیبات ملایم و فاقد عطر با پزشک بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط شامپو سر و بدن ۲۵۰ میلی‌لیتری: در محل خنک و دور از دسترس کودکان نگهداری شود.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -40997,7 +41063,8 @@
       "sources": [
         "https://www.davacenter.com/product/stem-cell-kids-shampoo-hair-body-250ml/",
         "https://mosbatesabz.com",
-        "https://www.darukade.com"
+        "https://www.darukade.com",
+        "https://witalife.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A7%D8%B3%D8%AA%D9%85-%D8%B3%D9%84-%DB%B2%DB%B5%DB%B0-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA/"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -41017,7 +41084,16 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۵۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "فرمولاسیون شوینده ملایم پوست/موی کودک (فهرست کامل INCI روی بطری کنترل شود)"
+      "genericOrActiveDisplayFa": "فرمولاسیون شوینده ملایم پوست/موی کودک (فهرست کامل INCI روی بطری کنترل شود)",
+      "storageReview147": {
+        "snapshotRow": 344,
+        "sources": [
+          "https://witalife.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A7%D8%B3%D8%AA%D9%85-%D8%B3%D9%84-%DB%B2%DB%B5%DB%B0-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA/"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "general_guidance_only",
+        "afterOpening": null
+      }
     },
     {
       "key": "family:elvina-baby-hairbody-250",
@@ -43077,7 +43153,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "وجود یا عدم وجود فلوراید (ppm) و توصیه سنی روی تیوپ باید پیش از استفاده بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در دمای اتاق نگهداری شود.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -43117,7 +43193,16 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۸۰ گرم (g)",
-      "genericOrActiveDisplayFa": "فرآورده بهداشت دهان/لثه کودک (وجود یا عدم وجود فلوراید از روی برچسب کنترل شود)"
+      "genericOrActiveDisplayFa": "فرآورده بهداشت دهان/لثه کودک (وجود یا عدم وجود فلوراید از روی برچسب کنترل شود)",
+      "storageReview147": {
+        "snapshotRow": 404,
+        "sources": [
+          "https://darumika.com/product/ژل-دندان-بچه-kids-tooth-gel/"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "general_guidance_only",
+        "afterOpening": null
+      }
     },
     {
       "key": "family:cerelac-wheat-date-pieces",
@@ -46530,7 +46615,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "نوترینیدرینک وانیلی ۴۰۰ گرم با شیرخشک معمولی یا مدل آماده‌نوشیدن همین برند یکی نیست. نسبت آماده‌سازی، جدول تغذیه و مدت نگهداریِ دقیق باید از دستور همین بسته تأیید شوند. با سایر مکمل‌ها یا شیرهای غنی‌شده بدون بررسی مجموع کالری و ریزمغذی‌ها ترکیب نشود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط مدل وانیلی ۴۰۰ گرمی یونان: پودر در محل خشک و خنک و خارج از یخچال نگهداری شود.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -46563,11 +46648,20 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط مدل یونانی نوتریشیا ۴۰۰ گرمی: پودر ظرف یک ماه پس از بازشدن مصرف شود.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۴۰۰ گرم (g)",
-      "genericOrActiveDisplayFa": "فرآورده تغذیه تخصصی کودک (جدول کامل ترکیبات و مجوز مصرف از پزشک/داروساز کنترل شود)"
+      "genericOrActiveDisplayFa": "فرآورده تغذیه تخصصی کودک (جدول کامل ترکیبات و مجوز مصرف از پزشک/داروساز کنترل شود)",
+      "storageReview147": {
+        "snapshotRow": 80,
+        "sources": [
+          "https://www.nutricia.com/el-gr/product/nutrinidrink-powder-400g"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "foreign_label_only",
+        "afterOpening": "فقط مدل یونانی نوتریشیا ۴۰۰ گرمی: پودر ظرف یک ماه پس از بازشدن مصرف شود."
+      }
     },
     {
       "key": "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
@@ -47962,7 +48056,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "این فرآورده ۸ ویالِ ۱۰ میلی‌لیتری دارد؛ بطری یا قطرهٔ ۸ میلی‌لیتری نیست. عبارت‌های سازنده دربارهٔ یخچال و نگهداری بعد از بازکردن روشن و هماهنگ نیستند؛ نگهداری بعد از بازکردن را با بروشور همان بسته و داروساز تطبیق دهید. با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط مدل اسپانیایی ۸ ویال ۱۰ میلی‌لیتری؛ برچسب همین محصول ملاک است. ویال‌های بازنشده در دمای حداکثر ۳۰ درجه سانتی‌گراد، بی‌نیاز از یخچال نگهداری شوند.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -48007,7 +48101,16 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۸ ویال ۱۰ میلی‌لیتری",
-      "genericOrActiveDisplayFa": "پروبیوتیک"
+      "genericOrActiveDisplayFa": "پروبیوتیک",
+      "storageReview147": {
+        "snapshotRow": 88,
+        "sources": [
+          "https://www.neovitalhealth.com/products/neo-peques-probiotic-jarabe-infantil-8-viales"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "foreign_label_only",
+        "afterOpening": null
+      }
     },
     {
       "key": "pack:vivakids-kidybiome-inulin-baby-15",
@@ -48145,7 +48248,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "مدل آبی Appetite & Grow Up است؛ با Sananitos Defensas یکی نیست. جدول کمی و سن برای بستهٔ بازار ایران تأیید نشده است. با مولتی‌ویتامین‌ها و مکمل‌های حاوی زینک، ویتامین D یا آرژنین از نظر هم‌پوشانی دوز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط برای مدل خارجی ۱۵۰ میلی‌لیتری: در جای خنک و خشک و دور از دسترس کودکان خردسال نگهداری شود.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -48161,7 +48264,8 @@
       "sources": [
         "https://vademecum.drasanvi.com/producto/sananitos-crecimiento-y-apetito-150-ml-032050296",
         "https://www.darukade.com",
-        "https://mosbatesabz.com"
+        "https://mosbatesabz.com",
+        "https://drasanvi.com/en/producto/sananitos-crecimiento-y-apetito/"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -48215,7 +48319,17 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۵۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "مقادیر در هر ۲۰ میلی‌لیتر (mL) برای نسخهٔ اسپانیا؛ این واحدِ جدول است، نه مقدار مصرف.، فروکتوالیگوساکارید ۵۰۰، مرزنجوش ۲۶۰، ژل رویال ۲۰۰ و عصارهٔ گردهٔ گل ۲۰۰ میلی‌گرم (mg)، عصارهٔ آسرولا ۱۱۲، گشنیز ۶۲٫۴ و شاهی آبی ۲۵ میلی‌گرم، ویتامین C مجموع ۸۰ میلی‌گرم؛ منگنز ۰٫۶، B3 مقدار ۴٫۸، B5 مقدار ۱٫۸، B2 و B6 هرکدام ۰٫۴۲ و B1 مقدار ۰٫۳۳ میلی‌گرم؛ فولیک‌اسید ۶۰، بیوتین ۱۵ و B12 مقدار ۰٫۷۵ میکروگرم (mcg)"
+      "genericOrActiveDisplayFa": "مقادیر در هر ۲۰ میلی‌لیتر (mL) برای نسخهٔ اسپانیا؛ این واحدِ جدول است، نه مقدار مصرف.، فروکتوالیگوساکارید ۵۰۰، مرزنجوش ۲۶۰، ژل رویال ۲۰۰ و عصارهٔ گردهٔ گل ۲۰۰ میلی‌گرم (mg)، عصارهٔ آسرولا ۱۱۲، گشنیز ۶۲٫۴ و شاهی آبی ۲۵ میلی‌گرم، ویتامین C مجموع ۸۰ میلی‌گرم؛ منگنز ۰٫۶، B3 مقدار ۴٫۸، B5 مقدار ۱٫۸، B2 و B6 هرکدام ۰٫۴۲ و B1 مقدار ۰٫۳۳ میلی‌گرم؛ فولیک‌اسید ۶۰، بیوتین ۱۵ و B12 مقدار ۰٫۷۵ میکروگرم (mcg)",
+      "storageReview147": {
+        "snapshotRow": 326,
+        "sources": [
+          "https://drasanvi.com/en/producto/sananitos-crecimiento-y-apetito/",
+          "https://vademecum.drasanvi.com/producto/sananitos-crecimiento-y-apetito-150-ml-032050296"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "foreign_label_only",
+        "afterOpening": null
+      }
     },
     {
       "key": "pack:bebewink-defense-strawberry-150",
@@ -49817,7 +49931,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "فرمول ترکیبی این بسته با قطرهٔ سیمتیکون تک‌جزئی یا هر فرآوردهٔ هم‌نام لزوماً یکی نیست. سن، مقدار مصرف، تبدیل قطره و شرایط نگهداری برای بازار ایران تأیید نشده‌اند. در صورت تب، استفراغ صفراوی، خون در مدفوع یا بی‌قراری شدید، بررسی فوری پزشکی لازم است.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط مدل مایر هند ۳۰ میلی‌لیتری: در دمای اتاق و دور از تابش آفتاب، رطوبت و گرما نگهداری شود.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -49833,7 +49947,8 @@
       "sources": [
         "https://pharmazone.com/en-ae/collections/colic-gas-digestion/products/colicaid-drops-30ml",
         "https://www.darukade.com",
-        "https://mosbatesabz.com"
+        "https://mosbatesabz.com",
+        "https://pharmeasy.in/online-medicine-order/colicaid-bottle-of-30ml-oral-drops-19544"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -49871,7 +49986,16 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۳۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "ترکیبات اعلام‌شده در هر ۱ میلی‌لیتر (mL)؛ این واحد جدول است، نه مقدار مصرف.، سیمتیکون ۴۰ میلی‌گرم (mg)؛ روغن شوید ۰٫۰۰۵ میلی‌لیتر؛ روغن رازیانه ۰٫۰۰۰۷ میلی‌لیتر."
+      "genericOrActiveDisplayFa": "ترکیبات اعلام‌شده در هر ۱ میلی‌لیتر (mL)؛ این واحد جدول است، نه مقدار مصرف.، سیمتیکون ۴۰ میلی‌گرم (mg)؛ روغن شوید ۰٫۰۰۵ میلی‌لیتر؛ روغن رازیانه ۰٫۰۰۰۷ میلی‌لیتر.",
+      "storageReview147": {
+        "snapshotRow": 377,
+        "sources": [
+          "https://pharmeasy.in/online-medicine-order/colicaid-bottle-of-30ml-oral-drops-19544"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "general_guidance_only",
+        "afterOpening": null
+      }
     },
     {
       "key": "pack:artiman-sega-nose-syrup-200",
@@ -54434,7 +54558,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "از تماس مستقیم با چشم جلوگیری شود؛ در پوست آتوپیک یا خشک، ترکیبات ملایم و فاقد عطر با پزشک بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در دمای اتاق، دور از گرمای زیاد و نور مستقیم خورشید نگهداری شود.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -54451,7 +54575,8 @@
       "sources": [
         "https://iranavandfar.com/product/شامپو-ضد-شوره-اطفال/",
         "https://www.darukade.com",
-        "https://mosbatesabz.com"
+        "https://mosbatesabz.com",
+        "https://www.ramin24.com/products/83073"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -54471,7 +54596,16 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ گرم (g)",
-      "genericOrActiveDisplayFa": "فرمولاسیون شوینده ملایم پوست/موی کودک (فهرست کامل INCI روی بطری کنترل شود)"
+      "genericOrActiveDisplayFa": "فرمولاسیون شوینده ملایم پوست/موی کودک (فهرست کامل INCI روی بطری کنترل شود)",
+      "storageReview147": {
+        "snapshotRow": 359,
+        "sources": [
+          "https://www.ramin24.com/products/83073"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "general_guidance_only",
+        "afterOpening": null
+      }
     },
     {
       "key": "pack:irox-baby-moisturizer-50",
@@ -54582,7 +54716,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "از تماس مستقیم با چشم جلوگیری شود؛ در پوست آتوپیک یا خشک، ترکیبات ملایم و فاقد عطر با پزشک بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در دمای اتاق، در محل خشک و خنک، دور از نور مستقیم، حرارت زیاد و دسترس کودکان نگهداری شود. بعد از هر مصرف درپوش را ببندید.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -54599,7 +54733,8 @@
       "sources": [
         "https://ninisalam.com/product/3926/شامپو-بدن-کرمی-بچه-ایروکس/",
         "https://www.darukade.com",
-        "https://mosbatesabz.com"
+        "https://mosbatesabz.com",
+        "https://www.ramin24.com/products/83072"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -54619,7 +54754,16 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ گرم (g)",
-      "genericOrActiveDisplayFa": "فرمولاسیون شوینده ملایم پوست/موی کودک (فهرست کامل INCI روی بطری کنترل شود)"
+      "genericOrActiveDisplayFa": "فرمولاسیون شوینده ملایم پوست/موی کودک (فهرست کامل INCI روی بطری کنترل شود)",
+      "storageReview147": {
+        "snapshotRow": 358,
+        "sources": [
+          "https://www.ramin24.com/products/83072"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "general_guidance_only",
+        "afterOpening": null
+      }
     },
     {
       "key": "pack:cinere-baby-moisturizer-75",
@@ -56357,7 +56501,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "وجود یا عدم وجود فلوراید (ppm) و توصیه سنی روی تیوپ باید پیش از استفاده بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "storageFa": "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در دمای ۱۵ تا ۳۰ درجه سانتی‌گراد، دور از تابش آفتاب و دسترس اطفال نگهداری شود.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -56374,7 +56518,8 @@
       "sources": [
         "https://www.technolife.com/product-167691/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87-%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85",
         "https://parshayan.com",
-        "https://www.darukade.com"
+        "https://www.darukade.com",
+        "https://darumika.com/product/خمیر-دندان-ژله-ای-بچه-طعم-آبنبات-چوبی-d-22259-loll/"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -56394,7 +56539,16 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۷۰ گرم (g)",
       "genericOrActiveDisplayFa": "فرآورده بهداشت دهان/لثه کودک (وجود یا عدم وجود فلوراید از روی برچسب کنترل شود)",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "storageReview147": {
+        "snapshotRow": 414,
+        "sources": [
+          "https://darumika.com/product/خمیر-دندان-ژله-ای-بچه-طعم-آبنبات-چوبی-d-22259-loll/"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "general_guidance_only",
+        "afterOpening": null
+      }
     },
     {
       "key": "pack:frice-kids-gel",
@@ -57213,7 +57367,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: طبق اطلاعات ثانویه داروخانه بلغارستان: در بسته اصلی، جای خشک و دارای تهویه، دمای ۱۵ تا ۳۰ درجه سانتی‌گراد، دور از گرما، نور و دسترس کودکان نگهداری شود.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -57229,7 +57383,8 @@
       "sources": [
         "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6420-6436/IMG_6422.png",
         "https://www.darukade.com",
-        "https://mosbatesabz.com"
+        "https://mosbatesabz.com",
+        "https://www.apteka24.bg/healthy-kids-vitamin-d3-liquid-drops-30-ml-holland-barrett-vitamin-d3-techni-kapki-za-deca-30-ml-holland-barrett-1009746"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -57258,7 +57413,16 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۳۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "ویتامین D3 (طبق نمای بسته)"
+      "genericOrActiveDisplayFa": "ویتامین D3 (طبق نمای بسته)",
+      "storageReview147": {
+        "snapshotRow": 595,
+        "sources": [
+          "https://www.apteka24.bg/healthy-kids-vitamin-d3-liquid-drops-30-ml-holland-barrett-vitamin-d3-techni-kapki-za-deca-30-ml-holland-barrett-1009746"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "general_guidance_only",
+        "afterOpening": null
+      }
     },
     {
       "key": "pack:pedia-d3-30",
@@ -59938,8 +60102,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در جای خشک، دور از نور و دسترس کودکان، در دمای محیط کمتر از ۲۵ درجه سانتی‌گراد نگهداری شود. سازنده نگهداری در دمای محیط را مجاز دانسته است.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -59947,7 +60111,6 @@
         "active",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
@@ -59955,7 +60118,11 @@
       "sources": [
         "https://asamdaroo.com/product/gostaresh-milad-pharmed-prodigest-pouya-30-caps/",
         "https://www.darukade.com",
-        "https://mosbatesabz.com"
+        "https://mosbatesabz.com",
+        "https://gmp-co.ir/پرودایجست/",
+        "https://ebneyamin.ir/wp-content/uploads/2024/12/Gostaresh-Milad-Pharmed-Prodigest-Pouya.jpg",
+        "https://ebneyamin.ir/wp-content/uploads/2024/12/164853119632025111111.webp",
+        "https://ebneyamin.ir/Store/gostaresh-milad-pharmed-prodigest-pouya-30-caps/"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -59985,7 +60152,19 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۳۰ عدد",
-      "genericOrActiveDisplayFa": "مکمل تغذیه‌ای/گیاهی کودک (جدول دقیق ویتامین‌ها، مواد معدنی و دوز روی برچسب بررسی شود)"
+      "genericOrActiveDisplayFa": "مکمل تغذیه‌ای/گیاهی کودک (جدول دقیق ویتامین‌ها، مواد معدنی و دوز روی برچسب بررسی شود)",
+      "storageReview147": {
+        "snapshotRow": 589,
+        "sources": [
+          "https://gmp-co.ir/پرودایجست/",
+          "https://ebneyamin.ir/wp-content/uploads/2024/12/Gostaresh-Milad-Pharmed-Prodigest-Pouya.jpg",
+          "https://ebneyamin.ir/wp-content/uploads/2024/12/164853119632025111111.webp",
+          "https://ebneyamin.ir/Store/gostaresh-milad-pharmed-prodigest-pouya-30-caps/"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "iran_package_storage",
+        "afterOpening": null
+      }
     },
     {
       "key": "pack:ardene-healing-soothing-50",
@@ -60099,8 +60278,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در جای خشک، دور از نور و در دمای کمتر از ۲۵ درجه سانتی‌گراد نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -60108,7 +60287,6 @@
         "active",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
@@ -60116,7 +60294,10 @@
       "sources": [
         "https://gmp-co.ir/%da%a9%d9%be%d8%b3%d9%88%d9%84-%d9%be%d8%b1%d9%88%d9%81%d9%84%d9%88%d8%b1/",
         "https://www.darukade.com",
-        "https://mosbatesabz.com"
+        "https://mosbatesabz.com",
+        "https://darunex.com/wp-content/uploads/2025/09/Gostaresh-Milad-Pharmed-Proflor-Pouya-10-Cap.jpg",
+        "https://darunex.com/wp-content/uploads/2025/07/Gostaresh-Milad-Pharmed-Proflor-Pouya-10-Caps.jpg",
+        "https://gmp-co.ir/کپسول-پروفلور/"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -60146,7 +60327,18 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۰ عدد",
-      "genericOrActiveDisplayFa": "مکمل تغذیه‌ای/گیاهی کودک (جدول دقیق ویتامین‌ها، مواد معدنی و دوز روی برچسب بررسی شود)"
+      "genericOrActiveDisplayFa": "مکمل تغذیه‌ای/گیاهی کودک (جدول دقیق ویتامین‌ها، مواد معدنی و دوز روی برچسب بررسی شود)",
+      "storageReview147": {
+        "snapshotRow": 590,
+        "sources": [
+          "https://darunex.com/wp-content/uploads/2025/09/Gostaresh-Milad-Pharmed-Proflor-Pouya-10-Cap.jpg",
+          "https://darunex.com/wp-content/uploads/2025/07/Gostaresh-Milad-Pharmed-Proflor-Pouya-10-Caps.jpg",
+          "https://gmp-co.ir/کپسول-پروفلور/"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "iran_package_storage",
+        "afterOpening": null
+      }
     },
     {
       "key": "pack:iramox-kosar-125",
@@ -61806,21 +61998,22 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۳۰ درجه و دور از دید و دسترس کودکان نگهداری شود؛ در صورت آسیب یا دستکاری بسته مصرف نشود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
         "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/arvand-premilatic-20-tablets-60-front.webp",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://arvandpharmed.com/en/categories/auto-immune-osteoporosis/premilatic/",
+        "https://qr.orchidpharmed.com/wp-content/uploads/2024/02/Premilatic_Monograph.pdf"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -61840,7 +62033,17 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۶۰ قرص",
       "reportedStrengthDisplayFa": "۲۰ میلی‌گرم (mg) در هر قرص",
-      "genericOrActiveDisplayFa": "اپرمیلاست"
+      "genericOrActiveDisplayFa": "اپرمیلاست",
+      "storageReview147": {
+        "snapshotRow": 298,
+        "sources": [
+          "https://arvandpharmed.com/en/categories/auto-immune-osteoporosis/premilatic/",
+          "https://qr.orchidpharmed.com/wp-content/uploads/2024/02/Premilatic_Monograph.pdf"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "iran_package_storage",
+        "afterOpening": null
+      }
     },
     {
       "key": "pack:colda-maris-throat-carragelose-20",

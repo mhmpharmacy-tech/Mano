@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 247 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 244 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 247);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 464);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 244);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 467);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -683,7 +683,7 @@ test('original 75 reconciled storage records remain held except explicitly scope
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled.filter(row => !['family:azithromycin-farabi','family:coamoxiclav-jaber','family:clavonate-arad','family:tidiflu-toliddaru-120'].includes(row.key) && row.key !== 'family:ibukim-hakim' && row.key !== 'pack:alltone-allbone-liquid-200' && row.key !== 'base:alhavi-adokid' && !general359.has(row.key) && row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved48) && !(row.key in approved23) && !(row.key in approved15))) {
+  for (const row of reconciled.filter(row => !['family:ketof-behestan','pack:prodentine-kids-icecream-70','family:azithromycin-farabi','family:coamoxiclav-jaber','family:clavonate-arad','family:tidiflu-toliddaru-120'].includes(row.key) && row.key !== 'family:ibukim-hakim' && row.key !== 'pack:alltone-allbone-liquid-200' && row.key !== 'base:alhavi-adokid' && !general359.has(row.key) && row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved48) && !(row.key in approved23) && !(row.key in approved15))) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -2178,5 +2178,86 @@ test('Eight storage records: only Dana has Iranian package evidence, Pulmicort c
     if(key.startsWith('family:pulmicort-cobel-neb-')) {
       assert.match(row.afterOpeningNoteFa ?? '',/بازنشده.*سه ماه.*فویل.*ویال بازشده نیست/);
     }
+  }
+});
+
+test('Storage review: three Iranian packages, seven foreign references and nine general notes remain distinct', () => {
+  const cases: Record<string,string[]> = {
+  "pack:arvand-premilatic-20-tablets-60": [
+    "در دمای کمتر از ۳۰ درجه و دور از دید و دسترس کودکان نگهداری شود؛ در صورت آسیب یا دستکاری بسته مصرف نشود."
+  ],
+  "pack:gmp-prodigest-30": [
+    "در جای خشک، دور از نور و دسترس کودکان، در دمای محیط کمتر از ۲۵ درجه سانتی‌گراد نگهداری شود. سازنده نگهداری در دمای محیط را مجاز دانسته است."
+  ],
+  "pack:gmp-proflor-pouya-10": [
+    "در جای خشک، دور از نور و در دمای کمتر از ۲۵ درجه سانتی‌گراد نگهداری شود."
+  ],
+  "base:biomil-2": [
+    "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی؛ برچسب همین محصول ملاک است. پودر قوطی در جای خشک و خنک، خارج از یخچال نگهداری شود؛ پس از هر بار استفاده در قوطی محکم بسته شود.",
+    "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی: محتویات قوطی پودر حداکثر ۳۰ روز پس از نخستین بازشدن استفاده شود."
+  ],
+  "base:biomil-plus-1": [
+    "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی؛ برچسب همین محصول ملاک است. پودر قوطی در جای خشک و خنک، خارج از یخچال نگهداری شود؛ پس از هر بار استفاده در قوطی محکم بسته شود.",
+    "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی: محتویات قوطی پودر حداکثر ۳۰ روز پس از نخستین بازشدن استفاده شود."
+  ],
+  "base:biomil-soy": [
+    "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی؛ برچسب همین محصول ملاک است. پودر قوطی در جای خشک و خنک، خارج از یخچال نگهداری شود؛ پس از هر بار استفاده در قوطی محکم بسته شود.",
+    "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی: محتویات قوطی پودر حداکثر ۳۰ روز پس از نخستین بازشدن استفاده شود."
+  ],
+  "pack:nutricia-nutrinidrink-vanilla-400": [
+    "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط مدل وانیلی ۴۰۰ گرمی یونان: پودر در محل خشک و خنک و خارج از یخچال نگهداری شود.",
+    "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط مدل یونانی نوتریشیا ۴۰۰ گرمی: پودر ظرف یک ماه پس از بازشدن مصرف شود."
+  ],
+  "pack:neo-peques-probiotic-eight-vials": [
+    "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط مدل اسپانیایی ۸ ویال ۱۰ میلی‌لیتری؛ برچسب همین محصول ملاک است. ویال‌های بازنشده در دمای حداکثر ۳۰ درجه سانتی‌گراد، بی‌نیاز از یخچال نگهداری شوند."
+  ],
+  "family:ketof-behestan": [
+    "مرجع خارجی؛ نه تأیید بستهٔ ایران. طبق برچسب بازار رومانی، در بسته اصلی و دمای کمتر از ۲۵ درجه نگهداری شود.",
+    "مرجع خارجی؛ نه تأیید بستهٔ ایران. طبق برچسب بازار رومانی، بعد از بازکردن بطری تا ۴ هفته در بسته اصلی و دمای کمتر از ۲۵ درجه."
+  ],
+  "pack:drasanvi-sananitos-appetite-150": [
+    "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط برای مدل خارجی ۱۵۰ میلی‌لیتری: در جای خنک و خشک و دور از دسترس کودکان خردسال نگهداری شود."
+  ],
+  "family:stemcell-kids-hairbody-250": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط شامپو سر و بدن ۲۵۰ میلی‌لیتری: در محل خنک و دور از دسترس کودکان نگهداری شود."
+  ],
+  "pack:irox-creamy-baby-body-wash": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در دمای اتاق، در محل خشک و خنک، دور از نور مستقیم، حرارت زیاد و دسترس کودکان نگهداری شود. بعد از هر مصرف درپوش را ببندید."
+  ],
+  "pack:irox-kids-anti-dandruff-200": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در دمای اتاق، دور از گرمای زیاد و نور مستقیم خورشید نگهداری شود."
+  ],
+  "pack:meyer-colicaid-30": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط مدل مایر هند ۳۰ میلی‌لیتری: در دمای اتاق و دور از تابش آفتاب، رطوبت و گرما نگهداری شود."
+  ],
+  "family:hydroderm-diaper-75": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط برای کرم ۷۵ گرمی: در دمای اتاق، دور از نور مستقیم خورشید و دسترس کودکان نگهداری شود."
+  ],
+  "family:irox-kids-dental-banana": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در دمای اتاق نگهداری شود."
+  ],
+  "pack:prodentine-kids-icecream-70": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در دمای ۱۵ تا ۳۰ درجه سانتی‌گراد، دور از تابش آفتاب و دسترس اطفال نگهداری شود."
+  ],
+  "family:hydroderm-kids-spf30": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط کرم ۵۰ میلی‌لیتری، نه ۵۰ گرمی: در جای خشک و خنک نگهداری شود."
+  ],
+  "pack:holland-barrett-healthy-kids-vitamin-d3-30": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: طبق اطلاعات ثانویه داروخانه بلغارستان: در بسته اصلی، جای خشک و دارای تهویه، دمای ۱۵ تا ۳۰ درجه سانتی‌گراد، دور از گرما، نور و دسترس کودکان نگهداری شود."
+  ]
+};
+  const exactKeys = new Set(["pack:arvand-premilatic-20-tablets-60", "pack:gmp-prodigest-30", "pack:gmp-proflor-pouya-10"]);
+  assert.equal(Object.keys(cases).length,19);
+  assert.equal(Object.values(cases).filter(parts=>parts.length===2).length,5);
+  for (const [key,parts] of Object.entries(cases)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row,key);
+    const exact=exactKeys.has(key);
+    assert.equal(row.storageExact,exact,key);
+    assert.equal(row.missingFields.includes('storageExact'),!exact,key);
+    assert.equal(row.storageFa,parts[0],key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    for(const part of parts) assert.ok(html.includes(part),key);
+    if(parts.length===2) assert.equal(row.afterOpeningNoteFa,parts[1],key);
   }
 });
