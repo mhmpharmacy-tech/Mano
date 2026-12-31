@@ -34,6 +34,10 @@ function ProductPicker({ selected, onToggle, group, searchRef }: {
     <input id={id} ref={searchRef} type="search" dir="auto" value={query}
       onChange={e => setSearch({ group, query: e.target.value, limit: PICKER_PAGE_SIZE })}
       placeholder="نام، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3" />
+    {query && <button type="button" onClick={() => {
+      setSearch({ group, query: '', limit: PICKER_PAGE_SIZE });
+      document.getElementById(id)?.focus();
+    }} className="mano-btn-outline min-h-[44px] text-sm">پاک‌کردن جست‌وجو</button>}
     <p role="status" className="text-xs leading-6 text-[var(--mano-muted)]">
       {results.length ? `${visible.length.toLocaleString('fa-IR')} از ${results.length.toLocaleString('fa-IR')} نتیجه` : 'محصولی با این جست‌وجو پیدا نشد.'}
       {atLimit && ' · برای افزودن محصول دیگر، یکی از چهار انتخاب را بردارید.'}
