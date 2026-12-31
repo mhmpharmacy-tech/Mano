@@ -1,4 +1,4 @@
-import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
+import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
 import { useState, useRef, useId } from 'react';
 import { AccessibleDialog } from './AccessibleDialog.tsx';
 import { publishedPackageVisualFor, publishedPackageVisualCaption } from '../domain/publishedPackageVisual.ts';
@@ -69,7 +69,7 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
   return path && path !== failedUrl ? (
     <div className="w-[84px] shrink-0">
       <button type="button" className={frame + " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"} aria-label={'بزرگ‌نمایی ' + label} data-testid={'intake-photo-' + productId} onClick={() => { setZoomed(false); setOpened(true); }}>
-        <img src={normalizedPackshotPath(path)} alt="" loading="lazy" decoding="async" className="h-full w-full rounded-[11px] object-contain" onError={() => setFailedUrl(path)} />
+        <img src={normalizedPackshotPath(path)} alt="" loading="lazy" decoding="async" className="h-full w-full rounded-[11px] object-contain" onError={event => {if(!recoverPackshotImage(event.currentTarget,path))setFailedUrl(path);}} />
       </button>
       <p className="empty:hidden mt-1 text-center text-xs leading-4 font-normal text-[var(--mano-muted)]">{publishedVisual ? publishedPackageVisualCaption(publishedVisual) : approvedPath ? (processed ? (representative ? 'عکس پردازش‌شده نماینده · تأییدشده' : 'عکس پردازش‌شده · تأییدشده') : (representative ? 'عکس واقعی نماینده · تأییدشده' : 'عکس واقعی · تأییدشده')) : (referenceOnly ? 'مرجع همین بسته · در انتظار تأیید' : reconstructed ? 'بازسازی تصویری · عکس واقعی نیست · تأیید نشده' : (representative ? 'عکس نماینده · تأیید نشده' : 'تصویر پیشنهادی · تأیید نشده'))}</p>
       {opened && <AccessibleDialog id={dialogId} label={label} describedBy={dialogId + '-note'} initialFocusRef={titleRef}

@@ -5,7 +5,7 @@ import { isOwnerCatalogVisible } from '../domain/unifiedProductReview.ts';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
 import { correctedPackageVisualFor } from '../domain/correctedPackageVisuals.ts';
 import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
-import { atlasResidualReference, atlasResidualSearchNotice, atlasDisplayableIdentificationReference } from '../domain/atlasResidualReference.ts';
+import { atlasResidualReference, atlasResidualSearchNotice, atlasDisplayableIdentificationReference, atlasOwnerGalleryReference } from '../domain/atlasResidualReference.ts';
 import { useCallback, useMemo, useContext, useEffect, useId, useState, type ReactNode } from 'react';
 import { atlasDeviceBrowseGuides, atlasDeviceGuideSearch } from '../domain/atlasDeviceGuideSearch.ts';
 import { routeToHash } from '../navigation/routes.ts';
@@ -200,7 +200,13 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
         seenPaths.add(visual.path);
         return [{product, visual}];
       }) : [];
-  const visualCount = galleryCount + extraVisuals.length;
+  // Feroglobin is already in the general-reference gallery. Add the archive
+  // for Tamavir separately, without counting it as an exact package.
+  const ownerArchiveVisuals = category && !retiredQuery ? activeProducts.flatMap(product => {
+    const reference = atlasOwnerGalleryReference(product.key);
+    return reference?.kind==='reviewed_alternate' ? [{product,reference}] : [];
+  }) : [];
+  const visualCount = galleryCount + extraVisuals.length + ownerArchiveVisuals.length;
   const noVisualResults = visualCount === 0 && !showAlfaminoRecall && !showTriamcinoloneRelatedForm;
   const careDeviceGuides = atlasDeviceBrowseGuides(category, query, galleryCount);
   const isIdentificationSearch = atlasMode && query.trim().length > 0;
@@ -213,6 +219,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       <p className="text-xs leading-6">نتایج متنی و تصویری از کاتالوگ مرور محصولات؛ موجودی، برچسب و کاربرد بالینی تأیید نشده‌اند.</p>
       <ul className="space-y-2">{catalogMatches.slice(activeCatalogPage*20,(activeCatalogPage+1)*20).map(product=>{
         const photo=atlasPhotoState(product.key);
+        const ownerReference=atlasOwnerGalleryReference(product.key);
         const residualNotice=atlasResidualSearchNotice(product.key);
         const identification=atlasResidualReference(product.key);
         const identificationPath=identification && ['regional_pack','adult_pack','same_form_strength_other_brand','recall_only','general_only','reviewed_alternate'].includes(identification.kind) ? identification.path : undefined;
@@ -223,8 +230,8 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
           entry.visual.productKey === product.key && !entry.visual.identityConflictReferenceOnly &&
           !entry.visual.regionalPhotographicReference && entry.visual.imageOrigin !== 'manufacturer_pack_render'
           ? entry.visual.path : undefined;
-        const thumbnail = browsePackshot ?? ((isIdentificationSearch || product.packageIdentificationOnly) && entry && (entry.familyIdentityReference || entry.visual.regionalPhotographicReference || entry.visual.imageOrigin === 'manufacturer_pack_render' || !entry.representative) && !entry.visual.identityConflictReferenceOnly ? entry.visual.path : (isIdentificationSearch || product.packageIdentificationOnly) && identification && atlasDisplayableIdentificationReference(product.key) ? identificationPath : undefined);
-        const photoStatus = entry?(entry.visual.ownerVisualApproved === false?'مرجع تصویری نیازمند بازبینی؛ عکس دقیق بسته تأیید نشده است.':entry.visual.imageOrigin==='manufacturer_pack_render'?'طرح دیجیتال بسته برند مرجع؛ بسته دقیق این محصول نیست.':entry.familyIdentityReference?'نماینده از بستهٔ مرجع: '+entry.visual.sourceName+'؛ عکس دقیق این محصول نیست.':entry.representative?'تصویر نماینده؛ عکس دقیق این فرآورده نیست.':entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork'?'بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.':null):photo.kind==='different-strength'?([ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE,residualNotice].filter(Boolean).join(' ')):residualNotice??'مرجع تصویری عمومی ثبت نشده است.';
+        const thumbnail = ownerReference?.path ?? browsePackshot ?? ((isIdentificationSearch || product.packageIdentificationOnly) && entry && (entry.familyIdentityReference || entry.visual.regionalPhotographicReference || entry.visual.imageOrigin === 'manufacturer_pack_render' || !entry.representative) && !entry.visual.identityConflictReferenceOnly ? entry.visual.path : (isIdentificationSearch || product.packageIdentificationOnly) && identification && atlasDisplayableIdentificationReference(product.key) ? identificationPath : undefined);
+        const photoStatus = ownerReference?.kind==='general_only'?'مرجع تصویری عمومی؛ توصیه مصرف کودک نیست.':ownerReference?.kind==='reviewed_alternate'?'مرجع آرشیوی کم‌وضوح تاماویر ۶۰؛ حجم بسته از تصویر تأیید نشده است.':entry?(entry.visual.ownerVisualApproved === false?'مرجع تصویری نیازمند بازبینی؛ عکس دقیق بسته تأیید نشده است.':entry.visual.imageOrigin==='manufacturer_pack_render'?'طرح دیجیتال بسته برند مرجع؛ بسته دقیق این محصول نیست.':entry.familyIdentityReference?'نماینده از بستهٔ مرجع: '+entry.visual.sourceName+'؛ عکس دقیق این محصول نیست.':entry.representative?'تصویر نماینده؛ عکس دقیق این فرآورده نیست.':entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork'?'بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.':null):photo.kind==='different-strength'?([ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE,residualNotice].filter(Boolean).join(' ')):residualNotice??'مرجع تصویری عمومی ثبت نشده است.';
         return <li key={product.key} data-atlas-result-category={product.group} className="min-w-0 break-words rounded-xl border border-[var(--mano-border)] p-3 text-sm">
           <div className={thumbnail ? 'flex flex-wrap items-start gap-3' : ''}>
           {thumbnail && <div className="w-14 shrink-0"><AtlasResultThumbnail key={thumbnail} path={thumbnail}/></div>}
@@ -314,6 +321,19 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       <button type="button" aria-pressed={layout==='grid'} onClick={()=>setLayout('grid')} className={'mano-btn-outline min-h-[44px] '+(!compact?'ring-2 ring-[var(--mano-primary)]':'')}>شبکه تصویری</button>
     </div>}
     <p role="status" className="text-xs">{visualCount.toLocaleString('fa-IR')} رکورد تصویری</p>
+    {ownerArchiveVisuals.length > 0 && <section className="space-y-2" aria-label="مراجع تصویری آرشیوی" data-testid="atlas-owner-archive-gallery">
+      <h3 className="text-sm font-bold">مراجع تصویری آرشیوی</h3>
+      <div className={galleryGrid}>{ownerArchiveVisuals.map(({product,reference}) => <figure key={product.key} data-photo-category={product.group}
+        className={"m-0 min-w-0 rounded-xl border border-[var(--mano-border)] p-3 " + (compact ? "grid grid-cols-[96px_minmax(0,1fr)] items-start gap-3" : "")}>
+        <AtlasResultThumbnail path={reference.path}/>
+        <figcaption className="min-w-0 space-y-1 text-sm [overflow-wrap:anywhere]">
+          <p className="font-bold">{product.name}</p>
+          <p className="text-xs">{reference.title}</p>
+          <p className="text-xs leading-6">{reference.warning}</p>
+          <a className="inline-flex min-h-[44px] items-center font-semibold underline" href={'#/product-atlas/'+encodeURIComponent(product.key)}>جزئیات شناسایی بسته</a>
+        </figcaption>
+      </figure>)}</div>
+    </section>}
     {!retiredQuery && (careDeviceGuides.length > 0 || noVisualResults) && (careDeviceGuides.length ? <section aria-label="راهنمای تجهیزات مراقبتی" className="space-y-2 rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6" data-testid="atlas-care-device-guides">
       <p>راهنمای تجهیزات مستقل از تصاویر شناسایی است. این راهنماها برای آموزش‌اند، نه تأیید یک مدل.</p>
       <div className="flex flex-wrap gap-2">{careDeviceGuides.map(guide => <a key={guide.id} href={routeToHash({ name: 'devices', initialGuideId: guide.id })} className="mano-btn-outline inline-flex min-h-[44px] max-w-full items-center whitespace-normal px-3">{guide.labelFa}</a>)}</div>
