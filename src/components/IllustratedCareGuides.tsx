@@ -89,7 +89,15 @@ function Illustration({art}:{art:Motif}) {
     {art==='rinse'&&<g><path d="M29 35h36l-4 46H34z" fill="white"/><path d="M33 55h29l-2 23H35z" fill="#9bd4e6"/><path d="M107 25q-14 6-14 20l-6 10 11 4q0 14 15 20" fill="#f7dfc7"/></g>}
     {art==='wash'&&<g><path d="M28 23h40v10H43v11H32V29H28z" fill="#bedbdc"/><path d="M35 50v9m8-9v9m8-9v9" stroke="#1596b0"/><path d="M23 71q25-13 43-6l22 10q-15 12-37 9z" fill="#f7dfc7"/></g>}
     {art==='nose'&&<g transform="translate(13 5)">{nose}</g>}
-    {art==='dropper'&&<>{nose}<g><rect x="81" y="4" width="29" height="25" rx="7" fill="#b4e1d8"/><path d="M83 29h25l-8 12-4 3-4-3z" fill="white"/></g><g transform="translate(96 54) scale(.55)">{drop}</g></>}
+    {art==='dropper'&&<g>
+      {/* Reclined profile with the nostril facing upward. */}
+      <path d="M22 84Q15 54 41 36Q57 25 75 32L88 37Q95 34 100 40Q104 45 96 49L88 52Q92 56 88 60Q87 67 79 71L65 84Z" fill="#f7dfc7"/>
+      <path d="M68 41q5-4 10 0M84 60q3 1 5-1" fill="none"/>
+      <ellipse cx="95" cy="43" rx="3.5" ry="2.5" fill="#a77766"/>
+      <rect x="83" y="2" width="24" height="13" rx="5" fill="#b4e1d8"/>
+      <path d="M86 15h18l-7 5-2 2-2-2z" fill="white"/>
+      <g transform="translate(95 29) scale(.45)">{drop}</g>
+    </g>}
     {art==='spray'&&<g><g transform="translate(0 5) scale(.8)">{spray}</g><path d="M113 20q-12 22-19 39q-4 17 12 20l16-4 15 4q16-3 12-20-7-17-19-39" fill="#f7dfc7"/><path d="M122 35v42" stroke="#a77766"/><ellipse cx="107" cy="67" rx="6" ry="4" fill="#b98977"/><ellipse cx="137" cy="67" rx="6" ry="4" fill="#b98977"/><path d="M108 61l-8-9m0 0 1 6m-1-6 6 2M136 61l8-9m0 0-1 6m1-6-6 2" stroke="#168479"/></g>}
     {art==='wipe'&&<g><g transform="translate(10 4)">{nose}</g><path d="M103 65l26-22 22 24-27 18z" fill="white"/></g>}
     {art==='diaper'&&<g transform="translate(45 0)">{diaper}<path d="M26 39l15 5m32-5-15 5" stroke="#168479"/></g>}

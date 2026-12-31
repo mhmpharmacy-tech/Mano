@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 275 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 254 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 275);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 436);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 254);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 457);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -683,7 +683,7 @@ test('original 75 reconciled storage records remain held except explicitly scope
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved48) && !(row.key in approved23) && !(row.key in approved15))) {
+  for (const row of reconciled.filter(row => row.key !== 'family:ibukim-hakim' && row.key !== 'pack:alltone-allbone-liquid-200' && row.key !== 'base:alhavi-adokid' && !general359.has(row.key) && row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved48) && !(row.key in approved23) && !(row.key in approved15))) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -864,7 +864,10 @@ test('batch four applies only general storage and keeps Plus and Pro separate', 
     if(key==='pack:artiman-zingaman-120') assert.doesNotMatch(p.storageFa,/[۰-۹0-9]/);
     assert.doesNotMatch(p.afterOpeningNoteFa ?? '',/۷ تا ۱۴|قطره‌چکان/);
   }
-  assert.equal(getCatalogReferenceProfile('pack:alltone-allbone-liquid-200')?.storageExact,false);
+  const allbone = getCatalogReferenceProfile('pack:alltone-allbone-liquid-200');
+  assert.equal(allbone?.storageExact,true);
+  assert.match(allbone?.afterOpeningNoteFa ?? '',/محل خنک/);
+  assert.doesNotMatch(allbone?.afterOpeningNoteFa ?? '',/ماه|روز|یخچال/);
 });
 
 test('38 pharmacist-reviewed packages: verify both displayed storage fields independently', () => {
@@ -1127,7 +1130,7 @@ test('48 package-specific storage decisions preserve both phases and distinct ey
     assert.match(approved48[key][0],/۲ تا ۸/);
     assert.match(approved48[key][1],/زیر ۳۰.*۲۱ روز/);
   }
-  assert.equal(getCatalogReferenceProfile('family:ciplex-sina-5')?.storageExact,false);
+  assert.equal(getCatalogReferenceProfile('family:ciplex-sina-5')?.storageExact,true);
   assert.match(approved48['pack:simorgh-attentalin-120'][1],/۳۰ روز.*ترجیحی/);
 });
 
@@ -1444,5 +1447,593 @@ test('Verify 10 approved storage labels without changing treatment fields', () =
     assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null),note,key);
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
     assert.ok(html.includes(storage) && html.includes(note),key);
+  }
+});
+
+test('Verify 7 approved storage labels without changing treatment fields', () => {
+  const cases: Record<string,[string,string]> = {
+  "family:asmavit-vitabiotics": [
+    "در دمای کمتر از ۲۵ درجه سانتی‌گراد، در جای خشک و دور از نور و دید و دسترس کودکان نگهداری شود.",
+    "پس از مصرف درب بطری کاملاً بسته شود؛ خارج از یخچال نگهداری و حداکثر تا سه ماه بعد از اولین بازشدن بطری مصرف شود."
+  ],
+  "family:supramil-3-400": [
+    "قوطی را در جای خشک و خنک، نه در یخچال، نگهداری کنید و پس از هر بار استفاده در آن را محکم ببندید.",
+    "محتویات قوطی پس از بازشدن حداکثر تا ۳۰ روز مصرف شود. شیر آماده‌شده ظرف یک ساعت مصرف شود؛ شیر باقی‌مانده پس از تغذیه در شیشه نگهداری نشود."
+  ],
+  "family:mebendazole-nikan-100": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود. پس از انقضا مصرف نشود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:salbutamol-raha-120": [
+    "دور از نور، رطوبت و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود. دمای نگهداری را از روی برچسب همین بطری بررسی کنید.",
+    "پس از هر بار مصرف درپوش ظرف محکم بسته شود."
+  ],
+  "family:adra-baby-gel-250": [
+    "در دمای مناسب و دور از دسترس کودکان نگهداری شود. از قرار دادن در معرض تابش مستقیم آفتاب خودداری کنید.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:misswake-labubu-50": [
+    "فقط مدل آبی توتی‌فروتی: در محل خشک و خنک، دمای ۲۰ تا ۳۰ درجه سانتی‌گراد و دور از تابش مستقیم نور خورشید نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:misswake-labubu-mouthwash-blue": [
+    "فقط مدل آبی توتی‌فروتی: در محل خشک و خنک، دمای ۲۰ تا ۳۰ درجه سانتی‌گراد و دور از تابش مستقیم نور خورشید نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ]
+};
+  assert.equal(Object.keys(cases).length,7);
+  for(const [key,[storage,note]] of Object.entries(cases)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row,key);
+    const partial = key === 'pack:salbutamol-raha-120';
+    assert.equal(row.storageExact,!partial,key);
+    if (partial) assert.doesNotMatch(storage+note,/[0-9۰-۹]/);
+    assert.equal(row.missingFields.includes('storageExact'),partial,key);
+    assert.equal(row.storageFa,storage,key);
+    assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null),note,key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(html.includes(storage) && html.includes(note),key);
+  }
+});
+
+const general359 = new Set([
+  "base:aptamil-1",
+  "base:aptamil-2",
+  "base:aptamil-3",
+  "base:bebelac-1",
+  "base:bebelac-2",
+  "base:bebelac-3",
+  "base:guigoz-1",
+  "base:nan-optipro-1",
+  "base:nan-optipro-3",
+  "family:biomil-plus-2-400",
+  "family:biomil-plus-3-400",
+  "family:guigoz-2-400",
+  "family:guigoz-3-400",
+  "family:truvital-1-400",
+  "pack:hihealth-orix-ors-orange-12",
+  "family:biomil-lf-400",
+  "family:aptakid-pronutra-3plus-400",
+  "family:bebjunior-400",
+  "family:cerelac-multigrain-fruit",
+  "family:cerelac-rice-milk",
+  "family:cerelac-wheat-apple-milk",
+  "family:cerelac-wheat-banana-milk",
+  "family:cerelac-wheat-date-pieces",
+  "family:cerelac-wheat-honey-milk",
+  "family:cerelac-wheat-milk",
+  "family:majan-almond-135",
+  "family:majan-wheat-135",
+  "family:truvital-3-400",
+  "family:acetaminophen-hakim",
+  "family:mupirocin-najo-oint-15",
+  "family:pimoderm-tehranchemie-cream-15",
+  "family:tacril-tehranchemie-003-30",
+  "family:tacril-tehranchemie-01-30",
+  "family:matilda-atopic-cleanser",
+  "family:matilda-gentle-shampoo",
+  "pack:laminin-baby-cleanser-200",
+  "pack:artiman-sega-nose-syrup-200",
+  "pack:avival-pepazym-15",
+  "family:bronchotidi-toliddaru",
+  "family:ivoramy-kids-ahura",
+  "family:seagull-babyfirst-nappy-lotion-125",
+  "family:irox-kids-dental-strawberry",
+  "pack:misswake-kids-snowman-50",
+  "base:firooz-baby-lotion",
+  "base:firooz-nappy-cream-calendula",
+  "base:irox-baby-body-lotion",
+  "base:seagull-kids-sunscreen-spf30",
+  "family:matilda-atopic-200",
+  "family:matilda-cradle-cap-50",
+  "family:seagull-babyfirst-moisture-100",
+  "family:seagull-babyfirst-urea-6-100",
+  "pack:facedoux-keratosome-urea-10-75",
+  "pack:facedoux-keratosome-urea-5-75",
+  "pack:facedoux-pigmasome-face-wash-200",
+  "pack:firooz-baby-powder-120",
+  "pack:firooz-baby-powder-200",
+  "pack:firooz-oil-lavender-200",
+  "pack:firooz-oil-vitamin-e-200",
+  "pack:hydroderm-cradle-cap-30",
+  "pack:nini-love-kids-body-lotion-200",
+  "pack:wee-care-honey-argan-200",
+  "family:babyskin-kids-sun-35-50",
+  "family:elvina-kids-sun-spray-150",
+  "family:hydroderm-baby-sun-spray-100",
+  "family:matilda-kids-roll-spf50plus",
+  "base:amivital-melatonin-25",
+  "base:arsham-baby-sleep",
+  "base:hegmatan-ad-drops",
+  "base:hihealth-zinc-sulfate-drops",
+  "base:kharazmi-calcicare",
+  "base:vivakids-multivitamin-liquid",
+  "family:apovital-calcium-saft-150",
+  "family:shayegan-quatrekids-zinc-30",
+  "family:vitabiotics-ultra-omega-d-250",
+  "family:vitane-kids-plus-drops-30",
+  "family:vitane-vitaglobin-drops-30",
+  "family:zist-wellgut-d3-15",
+  "family:zist-wellgut-one-15",
+  "pack:alhavi-trid3-120-white-cap",
+  "pack:apovital-new-calciumsoft-200",
+  "pack:baby-and-dad-royal-sleep-30",
+  "pack:biocol-kids-ctr-orange-150",
+  "pack:healthimin-zinc-gluconate-120",
+  "pack:intrapharm-folico-15",
+  "pack:shayegan-quatrekids-multivitamins-30",
+  "pack:vana-bd-vitamin-e-30",
+  "pack:vitabiotics-ultra-vitamin-d-30",
+  "family:dentikid-barij"
+]);
+test('Separate six reviewed package labels from 88 general secondary storage notes', () => {
+  const labels = new Set([
+  "family:trulac-wheat-milk",
+  "family:phenolglycerin-kimiagar-10",
+  "family:restanex-sina-nasal-20",
+  "family:rinosaltin-sina",
+  "family:soloride-kharazmi",
+  "pack:pediamond-three-amino"
+]);
+  assert.equal(labels.size,6);
+  assert.equal(general359.size,88);
+  for (const key of [...labels,...general359]) {
+    if (['family:mupirocin-najo-oint-15','family:irox-kids-dental-strawberry','family:vitane-kids-plus-drops-30'].includes(key)) {
+      assert.equal(getCatalogReferenceProfile(key)?.storageExact,true,key);
+      continue;
+    }
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row,key);
+    assert.equal(row.storageExact,labels.has(key),key);
+    assert.equal(row.missingFields.includes('storageExact'),general359.has(key),key);
+    assert.equal(row.storageFa.startsWith('راهنمای عمومی بر اساس منبع ثانویه'),general359.has(key),key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(html.includes(row.storageFa),key);
+  }
+});
+
+test('36 approved notes distinguish exact, archival and secondary scopes', () => {
+  const cases: Record<string,string[]> = {
+  "family:salbutamol-ghazi-neb-2p5": [
+    "فقط محلول استنشاقی ۲٫۵ میلی‌گرم در ۲٫۵ میلی‌لیتر: دور از نور در دمای کمتر از ۲۵ درجه سانتی‌گراد نگهداری شود و از یخ‌زدگی محافظت گردد.",
+    "فقط محلول استنشاقی ۲٫۵ میلی‌گرم در ۲٫۵ میلی‌لیتر: فویل فقط هنگام آمادگی برای مصرف اولین آمپول باز شود؛ آمپول‌های بازنشده دوباره در فویل و جعبه قرار گیرند. هر آمپول یک‌بار مصرف است و باقیمانده آمپول پس از مصرف دور ریخته شود."
+  ],
+  "family:allegrax-omid-100": [
+    "دمای کمتر از ۳۰ درجه؛ از یخ‌زدگی محافظت شود؛ بطری برای محافظت از نور درون جعبه نگهداری و درپوش پس از هر مصرف محکم بسته شود. دور از دید و دسترس کودکان."
+  ],
+  "family:allerband-darudarman-120": [
+    "در دمای کمتر از ۳۰ درجه و دور از نور و رطوبت؛ در یخچال قرار ندهید؛ درپوش بطری پس از هر مصرف محکم بسته شود و دور از دید و دسترس کودکان نگهداری گردد."
+  ],
+  "family:behzinc-behvazan-oint-30": [
+    "در دمای کمتر از ۳۰ درجه نگهداری و از یخ‌زدگی محافظت شود؛ پس از هر بار مصرف در تیوب محکم بسته شود و دور از دسترس کودکان نگهداری گردد."
+  ],
+  "family:betamethasone-behsa-oint-15": [
+    "در دمای کمتر از ۳۰ درجه نگهداری و از یخ‌زدگی محافظت شود؛ پس از هر مصرف درپوش تیوب محکم بسته شود و دور از دسترس کودکان نگهداری گردد."
+  ],
+  "family:clotrimazole-betamethasone-caspian-15": [
+    "در دمای کمتر از ۳۰ درجه نگهداری و از یخ‌زدگی محافظت شود؛ پس از هر بار مصرف درپوش تیوب محکم بسته شود و دور از دسترس کودکان نگهداری گردد."
+  ],
+  "family:clotrimazole-pakdaru-sol-20": [
+    "در دمای کمتر از ۳۰ درجه و دور از رطوبت نگهداری، از یخ‌زدگی محافظت، پس از هر مصرف در ظرف محکم بسته شود و دور از دسترس کودکان نگهداری گردد."
+  ],
+  "family:clotrimazole-parsdaru-cream-15": [
+    "در ظرف محکم بسته در دمای کمتر از ۳۰ درجه نگهداری و از یخ‌زدگی محافظت شود؛ دور از دسترس کودکان."
+  ],
+  "family:clotrimazole-tehranchemie-cream-15": [
+    "در دمای کمتر از ۳۰ درجه و دور از یخ‌زدگی نگهداری شود؛ پس از هر بار مصرف در تیوب محکم بسته شود و دور از دسترس کودکان قرار گیرد."
+  ],
+  "family:dex-debet-alhavi-120": [
+    "دور از نور و در دمای کمتر از ۳۰ درجه؛ محافظت از یخ‌زدگی؛ درپوش پس از هر بار مصرف محکم بسته و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:dextromethorphan-amin-60": [
+    "دور از نور و در دمای کمتر از ۳۰ درجه، محافظت از یخ‌زدگی و دور از دسترس کودکان."
+  ],
+  "family:dextromethorphan-exir-120": [
+    "دارو در جعبه، دور از نور و در دمای کمتر از ۳۰ درجه نگهداری و از یخ‌زدگی محافظت شود؛ درپوش بعد از مصرف محکم بسته و دور از دسترس کودکان."
+  ],
+  "family:dimetimax-shahrdaru": [
+    "دارو درون جعبه و در دمای کمتر از ۳۰ درجه نگهداری و از یخ‌زدگی محافظت شود؛ دور از دسترس کودکان.",
+    "پس از بازکردن در فلزی و گذاشتن قطره‌چکان بر بطری، تا یک ماه قابل مصرف است."
+  ],
+  "family:domperidone-ofogh-200": [
+    "فقط مدل وارداتی ۲۰۰ میلی‌لیتری افق دارو: در دمای کمتر از ۲۵ درجه (پنل فارسی)، دور از نور و رطوبت و در جعبه اصلی، دور از دید و دسترس کودکان نگهداری شود.",
+    "فقط مدل وارداتی ۲۰۰ میلی‌لیتری افق دارو: پس از باز نمودن در بطری ظرف سه ماه مصرف شود."
+  ],
+  "family:hydrocortisone-irandarou-oint-15": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از دسترس کودکان و با محافظت از یخ‌زدگی نگهداری شود. درب ظرف محکم بسته بماند."
+  ],
+  "pack:alltone-allbone-liquid-200": [
+    "فقط مدل ۲۰۰ میلی‌لیتری وانیل و موز با K2: در دمای بالاتر از ۲۵ درجهٔ سانتی‌گراد نگهداری نشود و دور از دسترس کودکان قرار گیرد.",
+    "فقط مدل ۲۰۰ میلی‌لیتری وانیل و موز با K2: پس از بازکردن، در محل خنک نگهداری شود."
+  ],
+  "base:pediabest-ad-drops": [
+    "فقط در صورت تطابق با برچسب آرشیوی موزی ۳۰ میلی‌لیتری (انقضای نمونه ۲۰۲۲)؛ برچسب بستهٔ فعلی ملاک است. برای بستهٔ موزی ۳۰ میلی‌لیتری با همین برچسب: ایستاده، در جای خشک زیر ۲۵ درجه، دور از نور، گرما و دسترس کودک، محافظت از یخ‌زدگی.",
+    "فقط در صورت تطابق با برچسب آرشیوی موزی ۳۰ میلی‌لیتری (انقضای نمونه ۲۰۲۲)؛ برچسب بستهٔ فعلی ملاک است. پس از بازکردن در یخچال نگهداری شود و حداکثر تا ۳۰ روز مصرف شود."
+  ],
+  "pack:bioprosyn-liposomal-iron-30": [
+    "در جای خشک و خنک با دمای ۲۵ درجه سانتی‌گراد و دور از تابش مستقیم آفتاب و دسترس کودکان نگهداری شود."
+  ],
+  "base:supramil-1": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر در جای خشک و خنک خارج از یخچال نگهداری شود."
+  ],
+  "family:olantin-sina-5": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود."
+  ],
+  "family:biomil-ar-400": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر در جای خشک و خنک، خارج از یخچال و در قوطی بسته نگهداری شود."
+  ],
+  "family:firooz-soap-blueberry": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: صابون را خشک و دور از جریان مستقیم آب نگه دارید."
+  ],
+  "family:lovesea-kids-hairbody-pink-300": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در جای خنک و دور از تابش مستقیم خورشید نگهداری شود."
+  ],
+  "family:medipain-baby-syndet-100": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: دمای نگهداری مشخص نیست. دور از دسترس کودکان نگهداری شود."
+  ],
+  "pack:baby-first-detangling-150": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در محیط خنک و دور از حرارت زیاد نگهداری شود."
+  ],
+  "pack:babyland-cleansing-water-200": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در جای خشک و خنک و دور از نور مستقیم خورشید نگهداری شود."
+  ],
+  "pack:eviderm-evikids-head-body-200": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: درپوش شامپو را ببندید و در دمای معتدل نگهداری کنید."
+  ],
+  "pack:irox-baby-shampoo": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در دمای معتدل، دور از نور مستقیم خورشید و دسترس کودکان نگهداری شود."
+  ],
+  "family:aras-co-night-60": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در جای خشک و خنک، دور از نور و دسترس کودکان نگهداری شود."
+  ],
+  "family:matilda-nappy-3in1": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در محل خشک و خنک، دور از نور مستقیم و دسترس کودکان نگهداری شود. درپوش پس از هر بار مصرف محکم بسته شود."
+  ],
+  "pack:babyland-kids-toothbrush-379": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پس از مصرف، مسواک را در محل تمیز و خشک نگهداری کنید."
+  ],
+  "base:seagull-kids-sunscreen-spray-spf50": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در جای خشک و خنک و دور از دسترس کودکان نگهداری شود."
+  ],
+  "base:sudocrem-125g": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: مرجع بریتانیا شرط ویژه‌ای ذکر نکرده؛ پیشنهاد داروخانه برای این بسته: در دمای کمتر از ۲۵ درجه سانتی‌گراد و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:seagull-babyfirst-moisture-lotion-200": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در جای خشک و خنک و دور از دسترس کودکان نگهداری شود."
+  ],
+  "base:alhavi-adokid": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: برای حجم‌های ۱۵ و ۳۰ میلی‌لیتر: در جعبه، دور از نور و دسترس کودکان، در دمای کمتر از ۳۰ درجه سانتی‌گراد، محافظت‌شده از یخ‌زدگی نگهداری شود."
+  ],
+  "base:razak-zinc-sulfate-5": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در جای خشک و خنک، دور از نور مستقیم، رطوبت و دسترس کودکان نگهداری شود."
+  ]
+};
+  const exact = new Set([
+  "family:salbutamol-ghazi-neb-2p5",
+  "family:allegrax-omid-100",
+  "family:allerband-darudarman-120",
+  "family:behzinc-behvazan-oint-30",
+  "family:betamethasone-behsa-oint-15",
+  "family:clotrimazole-betamethasone-caspian-15",
+  "family:clotrimazole-pakdaru-sol-20",
+  "family:clotrimazole-parsdaru-cream-15",
+  "family:clotrimazole-tehranchemie-cream-15",
+  "family:dex-debet-alhavi-120",
+  "family:dextromethorphan-amin-60",
+  "family:dextromethorphan-exir-120",
+  "family:dimetimax-shahrdaru",
+  "family:domperidone-ofogh-200",
+  "family:hydrocortisone-irandarou-oint-15",
+  "pack:alltone-allbone-liquid-200",
+  "pack:bioprosyn-liposomal-iron-30"
+]);
+  assert.equal(Object.keys(cases).length,36);
+  assert.equal(exact.size,17);
+  for (const [key,parts] of Object.entries(cases)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row,key);
+    if (key==='family:olantin-sina-5') {
+      assert.equal(row.storageExact,true);
+      assert.match(row.afterOpeningNoteFa ?? '',/یک ماه/);
+      continue;
+    }
+    assert.equal(row.storageExact,exact.has(key),key);
+    assert.equal(row.missingFields.includes('storageExact'),!exact.has(key),key);
+    assert.equal(row.storageFa,parts[0],key);
+    if(key==='base:pediabest-ad-drops') {
+      assert.equal(parts.length,2);
+      for(const part of parts) assert.match(part,/فقط در صورت تطابق با برچسب آرشیوی/);
+    }
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    for(const part of parts) assert.ok(html.includes(part),key);
+  }
+});
+
+test('40 reviewed records: 30 exact, seven conditional and three general notes', () => {
+  const cases: Record<string,string[]> = {
+  "family:astalin-rayan-neb-2p5": [
+    "فقط با تطابق برچسب همین مدل: در دمای کمتر از ۲۵ درجه سانتی‌گراد، محافظت از نور و رطوبت.",
+    "فقط با تطابق برچسب همین مدل: محتوای هر ویال بلافاصله پس از باز شدن مصرف و ویال دور ریخته شود؛ برای هر نوبت ویال جدید."
+  ],
+  "family:ciplex-sina-5": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود.",
+    "یک ماه پس از باز شدن درپوش ظرف، باقیمانده دارو دور ریخته شود."
+  ],
+  "family:ciprofloxacin-dana-unitdose-05": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد نگهداری و از نور و یخ‌زدگی محافظت شود.",
+    "ویال یک‌بار مصرف است؛ مقدار مصرف‌نشده را دور بریزید."
+  ],
+  "family:lactulose-alborz": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و محافظت از یخ‌زدگی نگهداری شود."
+  ],
+  "family:lactulose-asa": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و محافظت از یخ‌زدگی نگهداری شود.",
+    "پس از هر بار مصرف درپوش شیشه را محکم ببندید."
+  ],
+  "family:lactulose-ramo": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و محافظت از یخ‌زدگی نگهداری شود.",
+    "پس از هر بار مصرف درپوش شیشه را محکم ببندید."
+  ],
+  "family:lactulose-razak": [
+    "در دمای زیر ۳۰ درجه سانتی‌گراد نگهداری و از نور و یخ‌زدگی محافظت شود."
+  ],
+  "family:lactulose-yarateb": [
+    "فقط مدل وارداتی H2 Pharma فرانسه ۶۶٫۵٪، ۲۰۰ میلی‌لیتر. فقط با تطابق برچسب همین مدل: قبل از باز شدن در دمای حداکثر ۲۵ درجه سانتی‌گراد نگهداری شود."
+  ],
+  "family:nystatin-emad": [
+    "پودر خشک در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور نگهداری شود.",
+    "سوسپانسیون آماده‌شده در یخچال تا ۷ روز پایدار است؛ از یخ‌زدگی محافظت شود."
+  ],
+  "family:olantin-sina-5": [
+    "درون جعبه در دمای کمتر از ۳۰ درجه سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود.",
+    "یک ماه پس از باز شدن درپوش ظرف، باقیمانده را دور بریزید."
+  ],
+  "family:sinatears-sina-10": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود؛ در ظرف محکم بسته باشد.",
+    "یک ماه بعد از باز شدن درپوش، باقی‌مانده دور ریخته شود."
+  ],
+  "family:catosin-plus-sina-mdi-25-125": [
+    "در دمای کمتر از ۳۰ درجه؛ محافظت از یخ‌زدگی، نور مستقیم آفتاب و گرما. دور از دسترس کودکان نگهداری شود؛ ظرف تحت فشار حتی پس از تخلیه سوراخ، شکسته یا سوزانده نشود. طبق سینادارو به یخچال نیاز ندارد؛ مهلت یک ماه پس از اولین مصرف طبق خوانش بروشور همین مدل توسط داروساز.",
+    "طبق خوانش بروشور همین مدل توسط داروساز: تا یک ماه پس از اولین مصرف."
+  ],
+  "family:ketoconazole-daroupakhsh-cream-30": [
+    "در دمای کمتر از ۳۰ درجه و دور از نور نگهداری، از یخ‌زدگی محافظت و پس از مصرف درپوش تیوب محکم بسته شود."
+  ],
+  "family:kingazole-rayan-400": [
+    "فقط با تطابق برچسب همین مدل: در جای خشک و خنک و دور از نور و دسترس کودکان نگهداری شود."
+  ],
+  "family:loratadine-nixada-60": [
+    "در دمای کمتر از ۳۰ درجه و دور از نور، محافظت از یخ‌زدگی؛ درپوش شیشه پس از مصرف محکم بسته و دور از دید و دسترس کودکان نگهداری شود."
+  ],
+  "family:mahbaflu-30": [
+    "در دمای کمتر از ۳۰ درجه و دور از نور و رطوبت و دور از دید و دسترس کودکان نگهداری شود."
+  ],
+  "family:mebendazole-mehr-100": [
+    "دور از نور و رطوبت در دمای زیر ۳۰ درجه و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:megacort-nasal-15": [
+    "در دمای کمتر از ۳۰ درجه و دور از نور و یخ‌زدگی، دور از دسترس کودکان؛ پس از هر بار مصرف ایستاده نگهداری شود."
+  ],
+  "family:metoclopramide-daroupakhsh-15": [
+    "در دمای کمتر از ۲۵ درجه، دور از نور و محافظت از یخ‌زدگی؛ پس از مصرف درپوش شیشه محکم بسته و دور از دسترس کودکان نگهداری شود.",
+    "پس از بازکردن در ظرف و قراردادن قطره‌چکان بر روی آن تا ۱۵ روز قابل مصرف است."
+  ],
+  "family:metromax-tehranchemie": [
+    "فقط با تطابق برچسب همین مدل: در دمای کمتر از ۳۰ درجه و دور از نور و محافظت از یخ‌زدگی؛ دور از دسترس کودکان."
+  ],
+  "family:mixacort-sina-5": [
+    "پیش از بازشدن در یخچال ۲ تا ۸ درجه؛ از نور و یخ‌زدگی محافظت شود و دور از دسترس کودکان نگهداری شود.",
+    "پس از بازشدن در دمای کمتر از ۳۰ درجه نگهداری و پس از یک ماه باقیمانده دور ریخته شود."
+  ],
+  "family:motilomid-omid-100": [
+    "در جعبه برای محافظت از نور، دمای کمتر از ۳۰ درجه، محافظت از یخ‌زدگی؛ درپوش پس از هر مصرف محکم بسته و دور از دید و دسترس کودکان نگهداری شود.",
+    "پس از بازشدن بطری تا سه ماه قابل مصرف است."
+  ],
+  "family:mupirocin-daroupakhsh-oint-15": [
+    "در دمای کمتر از ۳۰ درجه، دور از نور، محافظت از یخ‌زدگی و دور از دسترس کودکان؛ درپوش تیوب پس از هر مصرف محکم بسته شود."
+  ],
+  "family:mupirocin-najo-oint-15": [
+    "در دمای کمتر از ۳۰ درجه و محافظت از یخ‌زدگی؛ پس از هر مصرف درپوش تیوب محکم بسته و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:rasip-raha": [
+    "فقط با تطابق برچسب همین مدل: در دمای کمتر از ۳۰ درجه، دور از نور و رطوبت و محفوظ از یخ‌زدگی، دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:rhinop-drop-065": [
+    "در دمای کمتر از ۳۰ درجه و محافظت از یخ‌زدگی؛ پس از هر بار مصرف درپوش ظرف محکم بسته و دور از دید و دسترس کودکان نگهداری شود."
+  ],
+  "family:saline-amin-drop": [
+    "در دمای کمتر از ۳۰ درجه و محافظت از یخ‌زدگی؛ درپوش پس از مصرف محکم بسته و دور از دسترس کودکان نگهداری شود.",
+    "طبق پنل انگلیسی باقیمانده ۳۰ روز بعد از بازشدن دور ریخته شود (پنل فارسی یک ماه)."
+  ],
+  "family:saline-ani-spray-065": [
+    "در دمای کمتر از ۳۰ درجه و دور از نور و یخ‌زدگی؛ درپوش پس از هر مصرف محکم بسته و دور از دید و دسترس کودکان نگهداری شود."
+  ],
+  "family:saline-ani-spray-09": [
+    "در دمای کمتر از ۳۰ درجه و دور از نور و یخ‌زدگی؛ درپوش پس از هر مصرف محکم بسته و دور از دید و دسترس کودکان نگهداری شود."
+  ],
+  "family:seroflo-koushan-mdi-25-125": [
+    "در دمای کمتر از ۳۰ درجه و دور از یخ‌زدگی نگهداری شود؛ دور از چشم و دسترس کودکان."
+  ],
+  "family:simethicone-amin": [
+    "در دمای کمتر از ۳۰ درجه، دور از نور و محفوظ از یخ‌زدگی و دور از دسترس کودکان.",
+    "پس از بازکردن درب ظرف و قراردادن قطره‌چکان بر روی آن، تا یک ماه قابل مصرف است."
+  ],
+  "family:starix-pars-mdi-200": [
+    "فقط با تطابق برچسب همین مدل: در دمای کمتر از ۳۰ درجه در محل خشک و دور از نور و آفتاب و گرما؛ محفظه فشرده را سوراخ یا نسوزانید، حتی اگر ظاهراً خالی باشد؛ دور از دسترس کودکان."
+  ],
+  "family:triamcinolone-irandarou-oint-15": [
+    "در ظرف محکم بسته، دمای کمتر از ۳۰ درجه و محافظت از یخ‌زدگی."
+  ],
+  "family:trimizan-behvazan-oint-15": [
+    "در دمای کمتر از ۳۰ درجه و محافظت از یخ‌زدگی؛ پس از مصرف درپوش تیوب محکم بسته و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:irox-kids-dental-strawberry": [
+    "در دمای اتاق، دور از تابش نور خورشید و دور از دسترس کودکان نگهداری شود.",
+    "حداکثر شش ماه از بازکردن (نماد ظرف باز 6M)."
+  ],
+  "family:hihealth-felip-30": [
+    "فقط فلیپ معمولی ۷ میلی‌گرم در میلی‌لیتر. دور از دسترس کودکان نگهداری شود. دمای نگهداری پیش از آماده‌سازی در این پنل ذکر نشده است.",
+    "پس از باز شدن درب، طی مدت یک ماه مصرف شود. پس از آماده‌سازی در دمای ۲ تا ۸ درجه سانتی‌گراد نگهداری و از یخ‌زدگی جلوگیری شود."
+  ],
+  "family:vitane-kids-plus-drops-30": [
+    "در دمای اتاق کمتر از ۳۰ درجه سانتی‌گراد نگهداری شود؛ از یخ‌زدگی جلوگیری و دور از دید و دسترس کودکان قرار داده شود."
+  ],
+  "family:flixotide-armad-mdi-125": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: صرفاً مرجع بازار فرانسه، نه تأیید بستهٔ ایران: در دمای حداکثر ۳۰ درجه نگهداری شود. ظرف تحت فشار از گرمای زیاد، دمای بالاتر از ۵۰ درجه و آفتاب مستقیم دور بماند؛ حتی در حالت خالی سوراخ یا در آتش انداخته نشود. دور از دید و دسترس کودکان."
+  ],
+  "pack:sivand-calendula-vitamin-e-baby-soap": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط برای قالب ۹۰ گرمی ویتامین E و کالاندولا: در مکان خشک و خنک و دور از نور مستقیم نگهداری شود."
+  ],
+  "family:ardene-nappy": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط مدل ۱۰۰ میلی‌لیتری: در محیط خشک و خنک و دور از نور مستقیم و گرمای زیاد نگهداری شود."
+  ]
+};
+  const exact = new Set([
+  "family:ciplex-sina-5",
+  "family:ciprofloxacin-dana-unitdose-05",
+  "family:lactulose-alborz",
+  "family:lactulose-asa",
+  "family:lactulose-ramo",
+  "family:lactulose-razak",
+  "family:nystatin-emad",
+  "family:olantin-sina-5",
+  "family:sinatears-sina-10",
+  "family:catosin-plus-sina-mdi-25-125",
+  "family:ketoconazole-daroupakhsh-cream-30",
+  "family:loratadine-nixada-60",
+  "family:mahbaflu-30",
+  "family:mebendazole-mehr-100",
+  "family:megacort-nasal-15",
+  "family:metoclopramide-daroupakhsh-15",
+  "family:mixacort-sina-5",
+  "family:motilomid-omid-100",
+  "family:mupirocin-daroupakhsh-oint-15",
+  "family:mupirocin-najo-oint-15",
+  "family:rhinop-drop-065",
+  "family:saline-amin-drop",
+  "family:saline-ani-spray-065",
+  "family:saline-ani-spray-09",
+  "family:seroflo-koushan-mdi-25-125",
+  "family:simethicone-amin",
+  "family:triamcinolone-irandarou-oint-15",
+  "family:trimizan-behvazan-oint-15",
+  "family:irox-kids-dental-strawberry",
+  "family:vitane-kids-plus-drops-30"
+]);
+  assert.equal(Object.keys(cases).length,40);
+  assert.equal(exact.size,30);
+  for (const [key,parts] of Object.entries(cases)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row,key);
+    assert.equal(row.storageExact,exact.has(key),key);
+    assert.equal(row.missingFields.includes('storageExact'),!exact.has(key),key);
+    assert.equal(row.storageFa,parts[0],key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    for(const part of parts) assert.ok(html.includes(part),key);
+  }
+});
+
+test('Storage review: 2 volume-unspecified leaflets and 13 general notes retain exact package holds', () => {
+  const cases: Record<string,string[]> = {
+  "family:ibukim-hakim": [
+    "طبق بروشور حکیم برای همین شکل و قدرت، بدون ذکر حجم: در دمای کمتر از ۳۰ درجه و دور از نور، محفوظ از یخ‌زدگی و دور از دسترس کودکان."
+  ],
+  "family:metoclopramide-hakim-15": [
+    "طبق بروشور حکیم برای همین شکل و قدرت، بدون ذکر حجم: در جعبه، دور از نور و رطوبت، در دمای کمتر از ۳۰ درجه و محفوظ از یخ‌زدگی."
+  ],
+  "base:bebelac-ar": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر خشک در جای خشک و خنک نگهداری شود."
+  ],
+  "base:bebelac-lf": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر خشک در جای خشک و خنک نگهداری شود."
+  ],
+  "base:supramil-2": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر خشک در جای خشک و خنک و خارج از یخچال نگهداری شود."
+  ],
+  "base:irox-sweet-sleep-shampoo": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط شامپوی موی سوییت اسلیپ ۲۰۰ گرمی: در دمای اتاق و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:aptamil-ha2-400": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر خشک در جای خشک و خنک نگهداری شود."
+  ],
+  "family:aptamil-pdf-400": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر خشک در جای خشک و خنک و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:cerelac-nutribiscuit": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط برای مدل گندمی ۸۰ گرمی: در جای خشک و خنک و دور از نور خورشید نگهداری شود."
+  ],
+  "family:cerelac-wheat-date-milk": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر خشک در جای خشک و خنک نگهداری شود."
+  ],
+  "family:fluticomax-nasal-200": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط راهنمای عمومی اسپری ۲۰ میلی‌لیتری؛ تعداد پاف تأیید نشده. درون جعبه، زیر ۳۰ درجه سانتی‌گراد، از یخ‌زدگی محافظت شود؛ پس از هر بار مصرف درپوش محکم بسته شود. دور از دسترس کودکان."
+  ],
+  "family:pimoderm-tehranchemie-cream-30": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در جای خشک و خنک و دور از گرما و تابش مستقیم نور و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:misswake-kitty-50": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در جای خشک و خنک، دور از نور مستقیم و دسترس کودکان نگهداری شود."
+  ],
+  "pack:frice-kids-gel": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: دور از نور مستقیم خورشید و در دمای معتدل، دور از دسترس کودکان نگهداری شود."
+  ],
+  "pack:facedoux-hydrasome-hand-75": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: دور از دسترس کودکان نگهداری شود. دمای اختصاصی و مهلت پس از بازکردن مشخص نیست."
+  ]
+};
+  assert.equal(Object.keys(cases).length,15);
+  for (const [key,[text]] of Object.entries(cases)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row,key);
+    assert.equal(row.storageExact,false,key);
+    assert.ok(row.missingFields.includes('storageExact'),key);
+    assert.equal(row.storageFa,text,key);
+    const manufacturer = key==='family:ibukim-hakim' || key==='family:metoclopramide-hakim-15';
+    assert.ok(text.startsWith(manufacturer ? 'طبق بروشور حکیم برای همین شکل و قدرت، بدون ذکر حجم' : 'راهنمای عمومی بر اساس منبع ثانویه'),key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(html.includes(text),key);
+  }
+});
+
+test('Three cross-volume notes remain general and identify the source bottle', () => {
+  const cases: Record<string,string[]> = {
+  "family:bromhexine-kharazmi-120": [
+    "راهنمای عمومی از بستهٔ ۶۰ میلی‌لیتری همین شرکت با همان ماده، شکل و قدرت؛ برچسب بطری در دست شما ملاک است. در بسته‌بندی اصلی و در دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور، یخ‌زدگی و دسترس کودکان نگه دارید."
+  ],
+  "family:dex-debet-alhavi-60": [
+    "راهنمای عمومی از بستهٔ ۱۲۰ میلی‌لیتری همین شرکت با همان ماده، شکل و قدرت؛ برچسب بطری در دست شما ملاک است. دور از نور و در دمای کمتر از ۳۰ درجه؛ محافظت از یخ‌زدگی؛ درپوش پس از هر بار مصرف محکم بسته و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:dextromethorphan-exir-60": [
+    "راهنمای عمومی از بستهٔ ۱۲۰ میلی‌لیتری همین شرکت با همان ماده، شکل و قدرت؛ برچسب بطری در دست شما ملاک است. دارو در جعبه، دور از نور و در دمای کمتر از ۳۰ درجه نگهداری و از یخ‌زدگی محافظت شود؛ درپوش بعد از مصرف محکم بسته و دور از دسترس کودکان."
+  ]
+};
+  for (const [key,[text]] of Object.entries(cases)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row,key);
+    assert.equal(row.storageExact,false,key);
+    assert.ok(row.missingFields.includes('storageExact'),key);
+    assert.equal(row.storageFa,text,key);
+    assert.ok(text.startsWith('راهنمای عمومی از بستهٔ '+(key.endsWith('-120')?'۶۰':'۱۲۰')+' میلی‌لیتری'));
+    assert.ok(renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key})).includes(text),key);
   }
 });
