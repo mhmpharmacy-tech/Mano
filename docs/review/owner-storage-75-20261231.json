@@ -1472,5 +1472,90 @@
         "releaseApproved": false
       }
     ]
+  },
+  "followupBatch5": {
+    "scope": "Search-indexed registry identity only; storage and preparation not verified. Brand/holder differences require label review.",
+    "rows": [
+      {
+        "key": "family:clavonate-arad",
+        "source": "https://pillix.ir/medicine/med-f53m",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "releaseApproved": false,
+        "afterPreparation": null,
+        "afterOpening": null
+      },
+      {
+        "key": "family:coamoxiclav-jaber",
+        "source": "https://pillix.ir/medicine/med-skpz",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "releaseApproved": false,
+        "afterPreparation": null,
+        "afterOpening": null
+      },
+      {
+        "key": "family:zimexir-exir",
+        "source": "https://pillix.ir/medicine/med-6bcx",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "releaseApproved": false,
+        "afterPreparation": null,
+        "afterOpening": null
+      },
+      {
+        "key": "family:azithromycin-toliddaru",
+        "source": "https://pillix.ir/medicine/med-bvdj",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "releaseApproved": false,
+        "afterPreparation": null,
+        "afterOpening": null
+      },
+      {
+        "key": "family:azithromycin-farabi",
+        "source": "https://pillix.ir/medicine/med-wjia",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "releaseApproved": false,
+        "afterPreparation": null,
+        "afterOpening": null
+      },
+      {
+        "key": "family:ondansetron-exir",
+        "source": "https://pillix.ir/medicine/med-pac8",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "releaseApproved": false,
+        "afterPreparation": null,
+        "afterOpening": null
+      },
+      {
+        "key": "family:ondansetron-asa",
+        "source": "https://pillix.ir/medicine/med-0mij",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "releaseApproved": false,
+        "afterPreparation": null,
+        "afterOpening": null
+      },
+      {
+        "key": "family:ondansetron-daroupakhsh",
+        "source": "https://pillix.ir/medicine/med-54y0",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "releaseApproved": false,
+        "afterPreparation": null,
+        "afterOpening": null
+      },
+      {
+        "key": "family:amorax-dana-125",
+        "source": "https://pillix.ir/medicine/med-wk0f",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "releaseApproved": false,
+        "afterPreparation": null,
+        "afterOpening": null
+      },
+      {
+        "key": "family:amoxicillin-tehranchemie-125",
+        "source": "https://pillix.ir/medicine/med-wu33",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "releaseApproved": false,
+        "afterPreparation": null,
+        "afterOpening": null
+      }
+    ]
   }
 }
