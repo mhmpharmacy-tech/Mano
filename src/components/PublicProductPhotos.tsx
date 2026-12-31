@@ -280,7 +280,10 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     </>}
     {afterSearch}
     {atlasMode && !fixedCategory && <>
-      <AtlasCategoryBrowser selected={filter} counts={atlasCategoryCounts} mappedCounts={atlasMappedCounts} previews={categoryPreviews} onSelect={value => { selectCategory(value); updateQuery(''); }} />
+      <details open className="rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3" data-testid="atlas-category-disclosure">
+        <summary className="min-h-[44px] cursor-pointer rounded-lg font-bold leading-7 text-[var(--mano-primary)] focus-visible:outline-2 focus-visible:outline-offset-2">دسته‌بندی محصولات{scoped ? ' · ' + searchScope : ''}</summary>
+        <AtlasCategoryBrowser selected={filter} counts={atlasCategoryCounts} mappedCounts={atlasMappedCounts} previews={categoryPreviews} onSelect={value => { selectCategory(value); updateQuery(''); }} />
+      </details>
       {packageExamples.length > 0 && <section className="orbit-pack-examples" aria-label="نمونه‌های بسته‌بندی">
         <h2 className="font-bold">شناخت بسته‌بندی محصولات کودک</h2>
         <div>{packageExamples.map(photo => (

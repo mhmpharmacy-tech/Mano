@@ -89,6 +89,11 @@ function matchesReviewedRetailPhoto(row: OwnerPackageValidationInput): boolean {
       && row.sourceUrl === pin.listing && row.photo?.sourceImageUrl === pin.image
       && row.photo?.originalSha256 === pin.originalSha256;
   }
+  if (row.key === 'pack:vitarol-kharazmi-d3-30' && row.evidenceType === 'market_and_reviewed_pack') {
+    return row.market === 'iran-pack' && row.sourceUrl === 'https://darunet.com/product/kharazmi-vitarol/'
+      && row.photo?.rights === 'owner_attested_exact_retail_file' && row.photo.sourceImageUrl === 'https://darunet.com/wp-content/uploads/2025/01/%D9%88%DB%8C%D8%AA%D8%A7%D8%B1%D9%88%D9%84-2.jpg'
+      && row.photo.originalSha256 === '0caec6494c2e8b42eb437f1255915960128a4299c5f7663cb0c82c97964b4408' && row.photo.sha256 === '94001211991bbb686dab11e04621b2b234181b47656f31983ac44d422cc5cc79';
+  }
   const local = row.evidenceType === 'market_and_reviewed_pack';
   const foreign = row.evidenceType === 'market_and_reviewed_foreign_pack';
   if (!local && !foreign) return row.photo?.rights !== 'owner_attested_exact_foreign_retail_file';

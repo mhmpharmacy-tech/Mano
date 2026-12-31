@@ -74,6 +74,10 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
             <dd dir="auto" className="break-words font-bold leading-7">{facts.form || 'ثبت نشده'}</dd>
           </div>
         </dl>
+        {(facts.pack || facts.company) && <dl className="flex min-w-0 flex-wrap gap-x-4 gap-y-1 text-xs leading-6" aria-label="مشخصات بسته و سازنده">
+          {facts.pack && <div className="flex min-w-0 flex-wrap gap-1"><dt className="text-[var(--mano-muted)]">بسته:</dt><dd dir="auto" className="break-words font-bold">{facts.pack}</dd></div>}
+          {facts.company && <div className="flex min-w-0 flex-wrap gap-1"><dt className="text-[var(--mano-muted)]">سازنده:</dt><dd dir="auto" className="break-words font-bold">{facts.company}</dd></div>}
+        </dl>}
         <p className="text-xs leading-6 text-[var(--mano-ink)]">از روی بستهٔ خودتان تطبیق دهید؛ این اطلاعات تأیید برچسب یا توصیهٔ مصرف نیست.</p>
       </header>
       {manufacturerReference&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="atlas-manufacturer-reference">
