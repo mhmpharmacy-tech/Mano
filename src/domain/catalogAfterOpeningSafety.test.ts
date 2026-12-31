@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 296 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 293 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 296);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 415);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 293);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 418);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -1288,4 +1288,35 @@ test('13 pharmacist-approved storage updates: separate powder and feed, preserve
   assert.match(cases['family:sma-pro-2-400'][1],/۴ هفته.*بلافاصله/);
   assert.doesNotMatch(cases['pack:biocol-kids-gst-apple-90'][1],/[0-9۰-۹]/);
   assert.match(cases['family:meyer-kidicare-200'][1],/۳ ماه.*یخچال قرار نگیرد/);
+});
+
+test('Sync four previously reviewed BSK labels without changing their web display', () => {
+  const cases: Record<string,[string,string]> = {
+  "base:bsk-liposofer": [
+    "طبق سازنده زیر ۲۵ درجه و دور از نور و رطوبت.",
+    "مهلت عددی و شرایط اختصاصی پس از بازکردن روی بسته‌ای که داروساز بررسی کرد ذکر نشده است."
+  ],
+  "family:bsk-adzofer-30": [
+    "طبق سازنده زیر ۲۵ درجه و دور از نور و رطوبت.",
+    "مهلت عددی و شرایط اختصاصی پس از بازکردن روی بسته‌ای که داروساز بررسی کرد ذکر نشده است."
+  ],
+  "family:bsk-klevikids-30": [
+    "طبق سازنده زیر ۲۵ درجه، دور از نور، رطوبت و یخ‌زدگی.",
+    "طبق خوانش جعبهٔ همین محصول توسط داروساز: تا سه ماه پس از بازکردن."
+  ],
+  "family:liposofer-multi": [
+    "طبق سازنده زیر ۲۵ درجه، دور از نور و رطوبت.",
+    "طبق سازنده، همین مدل مولتی ۳۰ میلی‌لیتری تا سه ماه پس از بازکردن، در دمای زیر ۲۵ درجه."
+  ]
+};
+  assert.equal(Object.keys(cases).length,4);
+  for(const [key,[storage,note]] of Object.entries(cases)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row?.storageExact,key);
+    assert.ok(!row.missingFields.includes('storageExact'),key);
+    assert.equal(row.storageFa,storage,key);
+    assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null),note,key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(html.includes(storage) && html.includes(note),key);
+  }
 });

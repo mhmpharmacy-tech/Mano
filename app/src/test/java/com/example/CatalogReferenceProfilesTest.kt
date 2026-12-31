@@ -307,7 +307,13 @@ class CatalogReferenceProfilesTest {
             "family:meyer-kidicare-200",
             "pack:hihealth-camvit-fort-30"
         )
-        val verifiedStorageAdditions = review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val review393 = setOf(
+            "base:bsk-liposofer",
+            "family:bsk-adzofer-30",
+            "family:bsk-klevikids-30",
+            "family:liposofer-multi"
+        )
+        val verifiedStorageAdditions = review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids"
@@ -756,7 +762,17 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(358, storageQuarantinedCount)
+        assertEquals(354, storageQuarantinedCount)
+        assertEquals(review393, rawByKey.filterValues { it.has("review393StorageEvidence") }.keys)
+        assertEquals(4, review393.size)
+        for (key in review393) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertTrue(entry.storageExact)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val note = atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), note)
+        }
         assertEquals(review406, rawByKey.filterValues { it.has("review406StorageEvidence") }.keys)
         assertEquals(13, review406.size)
         for (key in review406) {
