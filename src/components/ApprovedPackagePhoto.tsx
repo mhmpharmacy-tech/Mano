@@ -1,4 +1,4 @@
-import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
+import { isReconstructedPackshot, normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
 import { useState, useRef, useId } from 'react';
 import { AccessibleDialog } from './AccessibleDialog.tsx';
 import { publishedPackageVisualFor, publishedPackageVisualCaption } from '../domain/publishedPackageVisual.ts';
@@ -43,7 +43,8 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
   const referenceOnly = Boolean(!publishedVisual && !approvedPath && !candidatePath && referencePath);
   const representative = publishedVisual || referenceOnly ? undefined : selectedRepresentative;
   const path = publishedVisual?.path ?? approvedPath ?? candidatePath ?? referencePath;
-  const reconstructed = publishedVisual ? publishedVisual.visualKind === 'reference_reconstruction' : Boolean(!approvedPath && candidatePath && (family ? familyRegistry : candidateRegistry).candidates.find(e => e.category + '/' + e.id === key)?.imageOrigin === 'reference_reconstruction');
+  const upgradedArtwork = Boolean(path && isReconstructedPackshot(normalizedPackshotPath(path)));
+  const reconstructed = upgradedArtwork || (publishedVisual ? publishedVisual.visualKind === 'reference_reconstruction' : Boolean(!approvedPath && candidatePath && (family ? familyRegistry : candidateRegistry).candidates.find(e => e.category + '/' + e.id === key)?.imageOrigin === 'reference_reconstruction'));
   const processed = Boolean(family && approvedPath && familyLibrary.entries.find(e => e.category + '/' + e.id === key)?.imageOrigin === 'processed_photograph');
   const region = atlasUrl && import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' && atlas.schemaVersion===1 && atlas.kind==='generated_dosage_form_illustration' && identity?.form ? atlas.regions[atlas.forms[identity.form]] : undefined;
   const atlasStyle = region ? {width:84*region[2]/region[3],height:84,backgroundImage:'url('+atlasUrl+')',backgroundSize:(atlas.width/region[2]*100)+'% '+(atlas.height/region[3]*100)+'%',backgroundPosition:(region[0]/(atlas.width-region[2])*100)+'% '+(region[1]/(atlas.height-region[3])*100)+'%'} : undefined;
@@ -71,7 +72,7 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
       <button type="button" className={frame + " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"} aria-label={'بزرگ‌نمایی ' + label} data-testid={'intake-photo-' + productId} onClick={() => { setZoomed(false); setOpened(true); }}>
         <img src={normalizedPackshotPath(path)} alt="" loading="lazy" decoding="async" className="h-full w-full rounded-[11px] object-contain" onError={event => {if(!recoverPackshotImage(event.currentTarget,path))setFailedUrl(path);}} />
       </button>
-      <p className="empty:hidden mt-1 text-center text-xs leading-4 font-normal text-[var(--mano-muted)]">{publishedVisual ? publishedPackageVisualCaption(publishedVisual) : approvedPath ? (processed ? (representative ? 'عکس پردازش‌شده نماینده · تأییدشده' : 'عکس پردازش‌شده · تأییدشده') : (representative ? 'عکس واقعی نماینده · تأییدشده' : 'عکس واقعی · تأییدشده')) : (referenceOnly ? 'مرجع همین بسته · در انتظار تأیید' : reconstructed ? 'بازسازی تصویری · عکس واقعی نیست · تأیید نشده' : (representative ? 'عکس نماینده · تأیید نشده' : 'تصویر پیشنهادی · تأیید نشده'))}</p>
+      <p className="empty:hidden mt-1 text-center text-xs leading-4 font-normal text-[var(--mano-muted)]">{upgradedArtwork ? 'بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.' : publishedVisual ? publishedPackageVisualCaption(publishedVisual) : approvedPath ? (processed ? (representative ? 'عکس پردازش‌شده نماینده · تأییدشده' : 'عکس پردازش‌شده · تأییدشده') : (representative ? 'عکس واقعی نماینده · تأییدشده' : 'عکس واقعی · تأییدشده')) : (referenceOnly ? 'مرجع همین بسته · در انتظار تأیید' : reconstructed ? 'بازسازی تصویری · عکس واقعی نیست · تأیید نشده' : (representative ? 'عکس نماینده · تأیید نشده' : 'تصویر پیشنهادی · تأیید نشده'))}</p>
       {opened && <AccessibleDialog id={dialogId} label={label} describedBy={dialogId + '-note'} initialFocusRef={titleRef}
         fallbackFocusId="mano-main-content" onClose={() => setOpened(false)} closeOnBackdrop
         backdropClassName="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-[12px]"

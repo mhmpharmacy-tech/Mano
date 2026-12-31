@@ -45,3 +45,8 @@ export function recoverPackshotImage(image: Pick<HTMLImageElement,'getAttribute'
   image.src=path;
   return true;
 }
+
+/** Reconstructed package artwork is for visual reference only. */
+export function isReconstructedPackshot(path:string):boolean {
+  return upgrades.entries.some(asset => 'visualKind' in asset && asset.visualKind === 'reference_reconstruction' && asset.displayPath === path);
+}
