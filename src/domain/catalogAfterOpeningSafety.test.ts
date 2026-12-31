@@ -201,3 +201,21 @@ test('four Cosar packs expose approved exact reconstitution clocks, not treatmen
     assert.equal(getCatalogReferenceProfile(key)?.storageExact, false, key);
   }
 });
+
+test('Iran Avandfar 20 mL Rhinop storage is spray-only and supplies no in-use duration', () => {
+  for (const key of ['family:rhinop-spray-065', 'family:rhinop-spray-09']) {
+    const p = getCatalogReferenceProfile(key);
+    assert.ok(p);
+    assert.equal(p.storageExact, true);
+    assert.ok(!p.missingFields.includes('storageExact'));
+    assert.match(p.storageFa, /کمتر از ۳۰.*یخ‌زدگی.*دسترس کودکان/);
+    assert.ok(p.sources.some(url => url.startsWith('https://iranavandfarpharma.com/')));
+    assert.match(atlasAfterOpeningDisplayNoteFa(p.afterOpeningNoteFa ?? null) ?? '', /مدت جداگانه‌ای ذکر نشده/);
+    const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey: key }));
+    assert.match(html, /کمتر از ۳۰/);
+    assert.match(html, /مدت جداگانه‌ای ذکر نشده/);
+  }
+  for (const key of ['family:rhinop-drop-065','family:saline-ani-spray-09']) {
+    assert.ok(!getCatalogReferenceProfile(key)?.afterOpeningNoteFa?.includes('در بروشور این اسپری'));
+  }
+});
