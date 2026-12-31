@@ -126,7 +126,8 @@ test('reviewed age for OsteoJuice does not activate a dose or clear FerroKids ho
   assert.equal(ferro?.storageExact, false);
 });
 
-test('original 75 reconciled storage records remain held except explicitly approved Clavicillin', () => {
+const syrupKeys = ["family:cetirizine-daroupakhsh", "family:stadin-g-raha-200", "family:stadin-dc-raha-200", "family:stadin-d-raha-200"];
+test('original 75 reconciled storage records remain held except Clavicillin and four scoped syrups', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ key: string; storageExact: boolean; missingFields: string[]; storageReconciliation20261226?: string }>;
   };
@@ -137,7 +138,7 @@ test('original 75 reconciled storage records remain held except explicitly appro
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar')) {
+  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key))) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -217,5 +218,16 @@ test('Iran Avandfar 20 mL Rhinop storage is spray-only and supplies no in-use du
   }
   for (const key of ['family:rhinop-drop-065','family:saline-ani-spray-09']) {
     assert.ok(!getCatalogReferenceProfile(key)?.afterOpeningNoteFa?.includes('در بروشور این اسپری'));
+  }
+});
+
+test('four syrups keep manufacturer storage distinct from opening duration', () => {
+  for (const key of syrupKeys) {
+    const profile = getCatalogReferenceProfile(key);
+    assert.ok(profile);
+    assert.equal(profile.storageExact,true);
+    assert.match(profile.storageFa,/کمتر از ۳۰.*نور و رطوبت/);
+    assert.equal(profile.storageFa.includes('یخ‌زدگی'),key.startsWith('family:stadin-'));
+    assert.match(profile.afterOpeningNoteFa ?? '',/مدت جداگانه‌ای ذکر نشده/);
   }
 });

@@ -56,7 +56,8 @@ class CatalogReferenceProfilesTest {
         val rawByKey = (0 until rawArr.length()).map { rawArr.getJSONObject(it) }.associateBy { it.getString("key") }
         val approvedCosarStorage = setOf("pack:iramox-kosar-125", "pack:iramox-bd-kosar-200", "pack:iramox-bd-kosar-400", "family:clavicillin-kowsar")
         val approvedSprayStorage = setOf("family:rhinop-spray-09", "family:rhinop-spray-065")
-        val verifiedStorageAdditions = approvedCosarStorage + approvedSprayStorage
+        val syrupKeys = setOf("family:cetirizine-daroupakhsh", "family:stadin-g-raha-200", "family:stadin-dc-raha-200", "family:stadin-d-raha-200")
+        val verifiedStorageAdditions = approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids"
@@ -209,7 +210,7 @@ class CatalogReferenceProfilesTest {
         assertEquals(archivedExactStorage - storageHolds, profiles.values.filter { it.storageExact }.map { it.key }.toSet())
         val reconciled = rawByKey.filterValues { it.optString("storageReconciliation20261226") == "exact_package_source_required" }.keys
         assertEquals(reviewedKeys, reconciled)
-        for (key in reconciled - approvedCosarStorage) {
+        for (key in reconciled - verifiedStorageAdditions) {
             val profile = requireNotNull(profiles[key])
             assertFalse(profile.storageExact)
             assertTrue(profile.storageFa.contains("بروشور همین بسته تأیید نشده"))
@@ -506,6 +507,14 @@ class CatalogReferenceProfilesTest {
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
         assertEquals(554, storageQuarantinedCount)
+        assertEquals(syrupKeys, rawByKey.filterValues { it.has("syrupStorageEvidence") }.keys)
+        for (key in syrupKeys) {
+            val syrup = requireNotNull(profiles[key])
+            assertTrue(syrup.storageExact)
+            assertTrue(syrup.storageFa.contains("کمتر از ۳۰"))
+            assertEquals(key.startsWith("family:stadin-"), syrup.storageFa.contains("یخ‌زدگی"))
+            assertTrue(rawByKey.getValue(key).getJSONObject("syrupStorageEvidence").isNull("firstOpeningDays"))
+        }
         assertEquals(approvedSprayStorage, rawByKey.filterValues { it.has("nasalStorageEvidence") }.keys)
         for (key in approvedSprayStorage) {
             val spray = requireNotNull(profiles[key])

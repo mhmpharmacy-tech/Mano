@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 75,
+    "withExactStorage": 79,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -11799,18 +11799,18 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "داروهای آرام‌بخش و سایر عوامل تضعیف‌کننده CNS ممکن است خواب‌آلودگی را افزایش دهند.",
       "warningsFa": "احتمال خواب‌آلودگی وجود دارد. سابقه حساسیت به ستیریزین یا هیدروکسی‌زین بررسی شود. اختلال کلیوی یا کبدی نیازمند ارزیابی پیش از تعیین دوز است. در کودک زیر ۶ ماه ایمنی و اثربخشی ثابت نشده است؛ دوز نسخه‌ای با دوز خودمراقبتی یکسان فرض نشود. هشدار FDA مه ۲۰۲۵: پس از قطع مصرف طولانی‌مدت ستیریزین خوراکی، به‌ندرت خارش شدید جدید گزارش شده است؛ در صورت بروز با پزشک تماس گرفته شود. میزان خطر اختصاصی اطفال مشخص نیست. خارش شدید گزارش‌شده پس از قطع ستیریزین معمولاً طی چند روز و پس از مصرف روزانه طولانی‌مدت (اغلب چند ماه یا بیشتر) ایجاد شده است؛ در صورت بروز با پزشک تماس گرفته شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت نگهداری شود. دور از دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
       "completenessTier": "high",
       "sources": [
+        "https://dppharma.com/content/uploads/files/leaflet%2F%D8%B3%DB%8C%D8%B3%D8%AA%D9%85%20%D8%B9%D8%B5%D8%A8%DB%8C%20%D8%AE%D9%88%D8%AF%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%2Fcetirizine.pdf",
         "https://pillix.ir/medicine/med-uv2l",
         "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=efabbad5-a162-45c8-a896-5af58e5d2d39",
         "https://www.darooyab.ir"
@@ -11827,13 +11827,21 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "در منبع سازنده برای پس از بازکردن مدت جداگانه‌ای ذکر نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۶۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "genericOrActiveDisplayFa": "ستیریزین",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "syrupStorageEvidence": {
+        "source": "https://dppharma.com/content/uploads/files/leaflet%2F%D8%B3%DB%8C%D8%B3%D8%AA%D9%85%20%D8%B9%D8%B5%D8%A8%DB%8C%20%D8%AE%D9%88%D8%AF%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%2Fcetirizine.pdf",
+        "section": "page 1",
+        "sha256": "acea6e4e9ab1bbab4d63b248ee620ac76d92d2ecef7325cba6be4d36976869a4",
+        "approvedOn": "2026-12-31",
+        "scope": "general_storage_only",
+        "firstOpeningDays": null
+      }
     },
     {
       "key": "family:cetirizine-nixada",
@@ -24413,18 +24421,18 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود.",
       "warningsFa": "FDA مصرف OTC سرماخوردگی زیر دو سال را توصیه نمی‌کند؛ برچسب‌های داوطلبانه آمریکا زیر چهار سال را منع می‌کنند. حد سنی ایران تایید نشده. خطر مصرف تکراری مواد موثره و اوردوز؛ اثربخشی فنیل افرین خوراکی برای احتقان مورد تردید FDA و موضوع پیشنهاد حذف است. مجموع استامینوفن از تمام فرآورده‌ها بررسی شود. قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: acetaminophen + guaifenesin + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست. در منابع AAP، زیر ۴ سال از داروهای OTC سرفه و سرماخوردگی استفاده نشود؛ ۴ تا ۶ سال تنها با توصیه پزشک. این مرجع عمومی جایگزین محدودیت اختصاصی فرآورده و کشور نیست. پیشنهاد FDA درباره فنیل‌افرین صرفاً به اثر ضداحتقان خوراکی مربوط است؛ اثربخشی اجزای دیگر یا فرم بینی از آن نتیجه‌گیری نمی‌شود. بررسی تا ۳ دسامبر ۲۰۲۶ حکم نهایی حذف را احراز نکرد. از فرآورده مخصوص بزرگسال یا ابزار اندازه‌گیری فرآورده دیگر برای کودک استفاده نشود؛ پیش از مصرف، همه مواد مؤثره مشترک از برچسب جاری بررسی شوند. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت نگهداری شود. از یخ‌زدگی محافظت شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
       "completenessTier": "high",
       "sources": [
+        "https://www.rahapharm.com/product/cetadin-g-syrup-acetaminophen-guaifenesin-phenylephrine/",
         "https://pillix.ir/medicine/med-20sw",
         "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
         "https://www.darooyab.ir"
@@ -24441,13 +24449,21 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "در منبع سازنده برای پس از بازکردن مدت جداگانه‌ای ذکر نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۲۵ میلی‌گرم (mg) + ۵۰ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "استامینوفن + گایافنزین + فنیل افرین",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "syrupStorageEvidence": {
+        "source": "https://www.rahapharm.com/product/cetadin-g-syrup-acetaminophen-guaifenesin-phenylephrine/",
+        "section": "شرایط نگهداری",
+        "sha256": "7c425f20462d3f55d274d927a905eac86f94dd35191c2e3460db2f1da80aaf45",
+        "approvedOn": "2026-12-31",
+        "scope": "general_storage_only",
+        "firstOpeningDays": null
+      }
     },
     {
       "key": "family:tidiflu-toliddaru-120",
@@ -25192,18 +25208,18 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود. در ترکیب حاوی دکسترومتورفان، مصرف همزمان MAOI یا تا ۱۴ روز پس از قطع آن طبق مرجع آمریکایی منع مصرف دارد؛ این هشدار ماده مؤثره است و تأیید برچسب ترکیب ایرانی نیست.",
       "warningsFa": "FDA مصرف OTC سرماخوردگی زیر دو سال را توصیه نمی‌کند؛ برچسب‌های داوطلبانه آمریکا زیر چهار سال را منع می‌کنند. حد سنی ایران تایید نشده. خطر مصرف تکراری مواد موثره و اوردوز؛ اثربخشی فنیل افرین خوراکی برای احتقان مورد تردید FDA و موضوع پیشنهاد حذف است. مجموع استامینوفن از تمام فرآورده‌ها بررسی شود. خواب آلودگی و اثرات آنتی کولینرژیک نیازمند بررسی است. قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: acetaminophen + chlorpheniramine + dextromethorphan + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست. در منابع AAP، زیر ۴ سال از داروهای OTC سرفه و سرماخوردگی استفاده نشود؛ ۴ تا ۶ سال تنها با توصیه پزشک. این مرجع عمومی جایگزین محدودیت اختصاصی فرآورده و کشور نیست. پیشنهاد FDA درباره فنیل‌افرین صرفاً به اثر ضداحتقان خوراکی مربوط است؛ اثربخشی اجزای دیگر یا فرم بینی از آن نتیجه‌گیری نمی‌شود. بررسی تا ۳ دسامبر ۲۰۲۶ حکم نهایی حذف را احراز نکرد. از فرآورده مخصوص بزرگسال یا ابزار اندازه‌گیری فرآورده دیگر برای کودک استفاده نشود؛ پیش از مصرف، همه مواد مؤثره مشترک از برچسب جاری بررسی شوند. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت نگهداری شود. از یخ‌زدگی محافظت شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
       "completenessTier": "high",
       "sources": [
+        "https://www.rahapharm.com/product/cetadin-dc-syrup-acetaminophen-chlorpheniramine-dextrometorphan-phenylephrine/",
         "https://pillix.ir/medicine/med-t782",
         "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
         "https://www.darooyab.ir"
@@ -25220,13 +25236,21 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "در منبع سازنده برای پس از بازکردن مدت جداگانه‌ای ذکر نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۶۰ میلی‌گرم (mg) + ۱ میلی‌گرم (mg) + ۵ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "syrupStorageEvidence": {
+        "source": "https://www.rahapharm.com/product/cetadin-dc-syrup-acetaminophen-chlorpheniramine-dextrometorphan-phenylephrine/",
+        "section": "شرایط نگهداری",
+        "sha256": "13b6650d281fa5664a8faa27e00573fb95c58e8b45ab1ad66a33f896fe50081b",
+        "approvedOn": "2026-12-31",
+        "scope": "general_storage_only",
+        "firstOpeningDays": null
+      }
     },
     {
       "key": "family:stadin-d-raha-200",
@@ -25258,18 +25282,18 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود.",
       "warningsFa": "FDA مصرف OTC سرماخوردگی زیر دو سال را توصیه نمی‌کند؛ برچسب‌های داوطلبانه آمریکا زیر چهار سال را منع می‌کنند. حد سنی ایران تایید نشده. خطر مصرف تکراری مواد موثره و اوردوز؛ اثربخشی فنیل افرین خوراکی برای احتقان مورد تردید FDA و موضوع پیشنهاد حذف است. مجموع استامینوفن از تمام فرآورده‌ها بررسی شود. خواب آلودگی و اثرات آنتی کولینرژیک نیازمند بررسی است. قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: acetaminophen + diphenhydramine + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست. برچسب تک‌جزئی دیفن‌هیدرامین خوراکی آمریکا: برای خواباندن کودک یا همراه فرآورده دیگر حاوی دیفن‌هیدرامین حتی موضعی مصرف نشود؛ این برچسب مجوز یا دوز ترکیب Stadin D نیست. در منابع AAP، زیر ۴ سال از داروهای OTC سرفه و سرماخوردگی استفاده نشود؛ ۴ تا ۶ سال تنها با توصیه پزشک. این مرجع عمومی جایگزین محدودیت اختصاصی فرآورده و کشور نیست. پیشنهاد FDA درباره فنیل‌افرین صرفاً به اثر ضداحتقان خوراکی مربوط است؛ اثربخشی اجزای دیگر یا فرم بینی از آن نتیجه‌گیری نمی‌شود. بررسی تا ۳ دسامبر ۲۰۲۶ حکم نهایی حذف را احراز نکرد. از فرآورده مخصوص بزرگسال یا ابزار اندازه‌گیری فرآورده دیگر برای کودک استفاده نشود؛ پیش از مصرف، همه مواد مؤثره مشترک از برچسب جاری بررسی شوند. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت نگهداری شود. از یخ‌زدگی محافظت شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
       "completenessTier": "high",
       "sources": [
+        "https://www.rahapharm.com/product/cetadin-d-syrup-acetaminophen-diphenhydramine-phe-nylephrine/",
         "https://pillix.ir/medicine/med-sf57",
         "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
         "https://www.darooyab.ir"
@@ -25286,13 +25310,21 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "در منبع سازنده برای پس از بازکردن مدت جداگانه‌ای ذکر نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۶۰ میلی‌گرم (mg) + ۱۲٫۵ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "استامینوفن + دیفن هیدرامین + فنیل افرین",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "syrupStorageEvidence": {
+        "source": "https://www.rahapharm.com/product/cetadin-d-syrup-acetaminophen-diphenhydramine-phe-nylephrine/",
+        "section": "شرایط نگهداری",
+        "sha256": "99b61a95ec6e04155530e03835838d80000a101311d8991ad1fff31c018c6bb3",
+        "approvedOn": "2026-12-31",
+        "scope": "general_storage_only",
+        "firstOpeningDays": null
+      }
     },
     {
       "key": "family:dextacold-c-amin-60",
