@@ -997,7 +997,8 @@ class CatalogReferenceProfilesTest {
                     assertTrue(obj.getJSONObject("storageReview306").getString("scope") in setOf("manufacturer_form_strength_no_volume", "general_guidance_only"))
                 } else if (obj.getString("key") in batch336) {
                     assertTrue(obj.getJSONObject("storageReview336").getString("scope") in setOf("matching_label_only", "general_guidance_only", "prepared_and_opened_only"))
-                } else if (obj.getString("key") in secondary359 || obj.getString("key") in batch353) assertTrue(obj.getString("storageFa").startsWith("راهنمای عمومی بر اساس منبع ثانویه")) else assertEquals("شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است." + mano306StorageSuffix(obj.getString("key")), obj.getString("storageFa"))
+                } else if (obj.getString("key") == "family:acetaminophen-hakim") assertEquals("طبق بروشور حکیم برای همین شکل و قدرت، بدون ذکر حجم: زیر ۳۰ درجه، در ظرف دربسته و دور از نور، رطوبت و دسترس کودکان نگهداری کنید. از یخ‌زدگی محافظت کنید و بعد از هر مصرف در بطری را محکم ببندید.", obj.getString("storageFa"))
+                else if (obj.getString("key") in secondary359 || obj.getString("key") in batch353) assertTrue(obj.getString("storageFa").startsWith("راهنمای عمومی بر اساس منبع ثانویه")) else assertEquals("شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است." + mano306StorageSuffix(obj.getString("key")), obj.getString("storageFa"))
                 assertTrue(obj.getJSONArray("missingFields").toString().contains("\"storageExact\""))
                 assertNotEquals("high", obj.getString("completenessTier"))
             }
@@ -1123,7 +1124,8 @@ class CatalogReferenceProfilesTest {
             val entry = profiles.getValue(key)
             assertEquals(key in review359, entry.storageExact)
             assertEquals(key in secondary359, "storageExact" in entry.missingFields)
-            assertEquals(key in secondary359, entry.storageFa.startsWith("راهنمای عمومی بر اساس منبع ثانویه"))
+            if (key == "family:acetaminophen-hakim") assertEquals("طبق بروشور حکیم برای همین شکل و قدرت، بدون ذکر حجم: زیر ۳۰ درجه، در ظرف دربسته و دور از نور، رطوبت و دسترس کودکان نگهداری کنید. از یخ‌زدگی محافظت کنید و بعد از هر مصرف در بطری را محکم ببندید.", entry.storageFa)
+            else assertEquals(key in secondary359, entry.storageFa.startsWith("راهنمای عمومی بر اساس منبع ثانویه"))
             assertEquals(rawByKey.getValue(key).getString("storageFa"), entry.storageFa)
         }
         assertEquals(review365, rawByKey.filterValues { it.has("review365StorageEvidence") }.keys)

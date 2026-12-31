@@ -1625,7 +1625,11 @@ test('Separate six reviewed package labels from 88 general secondary storage not
     assert.ok(row,key);
     assert.equal(row.storageExact,labels.has(key),key);
     assert.equal(row.missingFields.includes('storageExact'),general359.has(key),key);
-    assert.equal(row.storageFa.startsWith('راهنمای عمومی بر اساس منبع ثانویه'),general359.has(key),key);
+    if (key === 'family:acetaminophen-hakim') {
+      assert.equal(row.storageFa, 'طبق بروشور حکیم برای همین شکل و قدرت، بدون ذکر حجم: زیر ۳۰ درجه، در ظرف دربسته و دور از نور، رطوبت و دسترس کودکان نگهداری کنید. از یخ‌زدگی محافظت کنید و بعد از هر مصرف در بطری را محکم ببندید.');
+      assert.equal(row.storageExact, false);
+      assert.doesNotMatch(row.afterOpeningNoteFa ?? '', /[۰-۹0-9]|هفته|ماه|روز/);
+    } else assert.equal(row.storageFa.startsWith('راهنمای عمومی بر اساس منبع ثانویه'),general359.has(key),key);
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
     assert.ok(html.includes(row.storageFa),key);
   }
