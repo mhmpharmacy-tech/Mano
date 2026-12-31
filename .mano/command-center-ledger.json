@@ -3733,6 +3733,68 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1192"
       ],
       "note": "GitHub accepted automated merge only subject to required checks and mergeability. Current UI PR 1202 also gated; if main advances, recheck overlap and CI."
+    },
+    {
+      "id": "completion-20261231-main-1202-postmerge-8-green",
+      "type": "test",
+      "observed_main": "9e3b06f90ee7ed1b2d4c73c785885027f9b6d74b",
+      "status": "8_of_8_push_workflows_success",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1202",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/9e3b06f90ee7ed1b2d4c73c785885027f9b6d74b"
+      ],
+      "note": "Main verified after #1202; 8/8 push workflows successful. Deployed runtime not verified."
+    },
+    {
+      "id": "completion-20261231-atlas-reconciled-1192",
+      "type": "code",
+      "observed_main": "9e3b06f90ee7ed1b2d4c73c785885027f9b6d74b",
+      "status": "gated_auto_merge_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1192"
+      ],
+      "note": "Reconciled append-only CSS conflict against #1202; 18-file Atlas diff retains original changes. Corrected head 4347d9380598b77c8b0484707d41aeee083de54d: 7/8 checks passed, Android running."
+    },
+    {
+      "id": "completion-20261231-spacer-1116",
+      "type": "code",
+      "observed_main": "9e3b06f90ee7ed1b2d4c73c785885027f9b6d74b",
+      "status": "gated_auto_merge_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1116"
+      ],
+      "note": "Current main reconciliation: Web/Android seal before one puff, remove generic timers, preserve emergency instructions and suspension test, invalidate legacy spacer-only checklist indexes. Corrected head d2e8c8933cc146b1115e99c181fc406dab9d0bd3. Five reported checks successful, Android running; no dose/clinical release approval inferred."
+    },
+    {
+      "id": "completion-20261231-equipment-1228",
+      "type": "code",
+      "observed_main": "9e3b06f90ee7ed1b2d4c73c785885027f9b6d74b",
+      "status": "gated_auto_merge_new_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1228"
+      ],
+      "note": "Recovered only 15 equipment/academy step maps and measuring guide from #1180, with reduced-motion and mask-order guard. Initial Web syntax error corrected at 7996111791f6175f307671e38d069d0554c11176; new CI running. No local browser render or user-specific dose."
+    },
+    {
+      "id": "completion-20261231-photo-archive-1007",
+      "type": "code",
+      "observed_main": "9e3b06f90ee7ed1b2d4c73c785885027f9b6d74b",
+      "status": "gated_auto_merge_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1007"
+      ],
+      "note": "Recovered two missing originals and two alternate archive-only derivatives; eight approved public derivatives matched Git blobs exactly. Added manifest and ten original/derivative SHA-256 regression. Head 4cb2900e0092ccec59ed2f42d2080ef334a887da. No duplicate public display or clinical approval."
+    },
+    {
+      "id": "completion-20261231-superseded-storage-asmavit",
+      "type": "system-check",
+      "observed_main": "9e3b06f90ee7ed1b2d4c73c785885027f9b6d74b",
+      "status": "two_obsolete_prs_closed_without_merge",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1132",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1146"
+      ],
+      "note": "Main already contains Web/Android storage conflict guards, zero contradictory rows, and corrected Iranian Asmavit carton provenance. Closed stale PRs with comments, branches retained. Exact-package storage gaps and image quality flags remain open; no real authentication, security config or deployment changes."
     }
   ]
 }
