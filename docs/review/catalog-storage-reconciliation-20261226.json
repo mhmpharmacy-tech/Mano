@@ -2128,7 +2128,20 @@
             "تاریخ اعتبار پروانه": null
           },
           "needsExactIranianLeaflet": true,
-          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد.",
+          "identityFollowup": {
+            "irc": "5557463700731944",
+            "gtin": "6260136679141",
+            "secondaryListing": "https://www.darooyab.ir/B-1228077135/CEFIXIME-TEHRANCHEMIE-100MG-5ML-50ML-SUSP",
+            "packageImageLinks": [
+              "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=0f7045e1-0830-4a3d-8d6a-1fa30afd5e13",
+              "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=1064a713-a2c1-4d4a-9d88-8ac61d775551"
+            ],
+            "packageImagesRetrieved": 0,
+            "storageVerified": false,
+            "noteFa": "دارویاب حجم ۵۰ میلی‌لیتر را ذکر می‌کند. تصویر زیبالایف برای ۱۰۰ میلی‌لیتر است و شناسهٔ متفاوت دارد. برای این ردیف قابل استفاده نیست.",
+            "excludedCarton": "https://zibalife.ir/drug-search/app/img/d3bc61ff-027f-4ab1-871b-4e210eb501dc.jpg"
+          }
         },
         {
           "key": "family:afaxim-afachemi",
@@ -2156,7 +2169,16 @@
             "تاریخ اعتبار پروانه": null
           },
           "needsExactIranianLeaflet": true,
-          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد.",
+          "identityFollowup": {
+            "irc": "6750708269230408",
+            "gtin": "6262283421048",
+            "secondaryListing": "https://www.darooyab.ir/B-1228125096/CEFIXIGEN-100MG-5ML-100ML-SUSP",
+            "packageImageLinks": [],
+            "packageImagesRetrieved": 0,
+            "storageVerified": false,
+            "noteFa": "پیلیکس بهستان فارمد را صاحب پروانه می‌داند و تولیدکننده را مشخص نکرده است. دارویاب نام ژنیان فارمد را درج کرده است. نام و نقش هر شرکت باید از روی جعبه احراز شود."
+          }
         },
         {
           "key": "family:clavicillin-kowsar",
@@ -2226,7 +2248,19 @@
             "تاریخ اعتبار پروانه": null
           },
           "needsExactIranianLeaflet": true,
-          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد.",
+          "identityFollowup": {
+            "irc": "8254855376798104",
+            "gtin": "6260803002340",
+            "secondaryListing": "https://www.darooyab.ir/B-1228130274/AZITHROMYCIN-T-D-200MG-5ML-30ML-SUSP",
+            "packageImageLinks": [
+              "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a1ab0494-3bf0-41b3-be01-40a89208cc1e",
+              "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=52e3b53c-34aa-4059-a408-798cfa6f7178"
+            ],
+            "packageImagesRetrieved": 0,
+            "storageVerified": false,
+            "noteFa": "دارویاب آزیترومایسین تی.دی ۲۰۰ میلی‌گرم در ۵ میلی‌لیتر، بطری ۳۰ میلی‌لیتری را فهرست کرده است. مهلت پس از تهیه مشخص نیست."
+          }
         },
         {
           "key": "family:azithromycin-farabi",
@@ -2268,7 +2302,21 @@
             "تاریخ اعتبار پروانه": null
           },
           "needsExactIranianLeaflet": true,
-          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد.",
+          "identityFollowup": {
+            "irc": "6085460027032540",
+            "gtin": "6260136674344",
+            "secondaryListing": "https://www.darooyab.ir/B-1228054310/AMOXICILLIN-TEHRANCHEMI-125MG-5ML-100ML-POW-SUSP",
+            "packageImageLinks": [
+              "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=84cbaeff-635b-415f-b683-3d83441d098e",
+              "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=4c589a11-a3e0-40c2-8f35-893f1fa2c0cb",
+              "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f18df49e-9d17-460b-9ee1-b5c44e24f18e"
+            ],
+            "packageImagesRetrieved": 0,
+            "storageVerified": false,
+            "noteFa": "رکورد دارویاب برای غلظت ۱۲۵ میلی‌گرم در ۵ میلی‌لیتر است. رکورد زیبالایف ۴۸۱۳۰ غلظت ۲۵۰ دارد و قابل تعمیم نیست.",
+            "excludedListing": "https://zibalife.ir/drug-search/app/drug/48130/آموکسی-سیلین"
+          }
         },
         {
           "key": "family:coamoxiclav-tehranchemie-125",
@@ -2310,7 +2358,16 @@
             "تاریخ اعتبار پروانه": null
           },
           "needsExactIranianLeaflet": true,
-          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد.",
+          "identityFollowup": {
+            "irc": "3013562412275924",
+            "gtin": "6260343660253",
+            "secondaryListing": null,
+            "packageImageLinks": [],
+            "packageImagesRetrieved": 0,
+            "storageVerified": false,
+            "noteFa": "در پیلیکس فقط صاحب پروانه درج شده است. نام تولیدکننده و ترکیب ۱۲۵ به‌علاوهٔ ۳۱٫۲۵ میلی‌گرم در ۵ میلی‌لیتر باید با جعبهٔ ۱۰۰ میلی‌لیتری تطبیق داده شوند."
+          }
         },
         {
           "key": "family:coamoxiclav-afachemi-125",
@@ -2377,7 +2434,8 @@
           "url": "https://www.jaber-pharma.com/",
           "findingFa": "وب‌سایت ارجاع‌شده در این مرور در دسترس نبود."
         }
-      ]
+      ],
+      "identityFollowupPolicyFa": "شناسه‌های پنج ردیف از صفحات پیلیکس استخراج شده‌اند. جست‌وجوی IRC و GTIN چهارده‌رقمی در زیبالایف نتیجه نداشت. چهار صفحهٔ دارویاب اطلاعات هویتی داشتند. هفت پیوند تصاویر سازمان غذا و دارو باز نشدند. هیچ‌کدام از این یافته‌ها مجوز استفاده از دستور نگهداری نیست."
     },
     "archiveReview": {
       "sourcePullRequest": 1134,
