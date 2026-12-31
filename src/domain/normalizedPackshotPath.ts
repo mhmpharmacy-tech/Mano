@@ -25,6 +25,11 @@ export function packshotZoomPath(path:string,sourceSha256?:string):string {
   if (sourceSha256 !== undefined && display.get(path)?.sourceSha256 !== sourceSha256) return path;
   return replacements.get(path) ?? path;
 }
+export function isReconstructedPackshot(path:string,sourceSha256?:string):boolean {
+  return Boolean(sourceSha256 && upgrades.entries.some(asset => asset.sourcePath===path &&
+    asset.sourceSha256===sourceSha256 && 'visualKind' in asset &&
+    asset.visualKind==='reference_reconstruction' && replacements.get(path)===asset.displayPath));
+}
 export function isLowResolutionPackshot(path: string): boolean {
   return lowResolutionPaths.has(path);
 }

@@ -4,7 +4,7 @@ import upgrades from '../data/catalog-review/approved-packshot-upgrades.json';
 import { packshotZoomPath } from './normalizedPackshotPath.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { isLowResolutionPackshot, normalizedPackshotPath, recoverPackshotImage } from './normalizedPackshotPath.ts';
+import { isLowResolutionPackshot, isReconstructedPackshot, normalizedPackshotPath, recoverPackshotImage } from './normalizedPackshotPath.ts';
 import registry from '../data/catalog-review/normalized-display-photos.json';
 
 const clean=registry.entries.find(r=>r.displayAllowed && r.sourceFlags.length===0)!;
@@ -43,7 +43,7 @@ test('source quality follows both the original and the normalized image', () => 
 });
 
 test('approved upgrades replace only their own pinned source photo, including zoom', () => {
-  assert.deepEqual(upgrades.entries.map(x => x.key).sort(), ['base:mustela-vitamin-barrier-123','base:seagull-kids-sunscreen-spray-spf50','family:elvina-baby-hairbody-250','family:hydrocortisone-irandarou-cream-15','family:ondansetron-exir']);
+  assert.deepEqual(upgrades.entries.map(x => x.key).sort(), ['base:mustela-vitamin-barrier-123','base:seagull-kids-sunscreen-spray-spf50','family:elvina-baby-hairbody-250','family:hydrocortisone-irandarou-cream-15','family:ondansetron-exir','family:tacril-tehranchemie-003-30','family:tacril-tehranchemie-01-30']);
   for (const asset of upgrades.entries) {
     const matches = registry.entries.filter(r => r.sourcePath === asset.sourcePath);
     assert.equal(matches.length, 1);
@@ -61,6 +61,13 @@ test('approved upgrades replace only their own pinned source photo, including zo
       assert.equal(asset.displaySha256,'a38eb756b3554d8df382cd241413ffac5515b9cd79f7d2bd1a2c0c24fcb4828f');
       assert.equal(asset.labelTextVerified,false);
       assert.equal(asset.clinicalApprovalGranted,false);
+    }
+    if (asset.key.startsWith('family:tacril-')) {
+      assert.equal('visualKind' in asset && asset.visualKind,'reference_reconstruction');
+      assert.equal(asset.labelTextVerified,false);
+      assert.equal(asset.clinicalApprovalGranted,false);
+      assert.equal(isReconstructedPackshot(asset.sourcePath,asset.sourceSha256),true);
+      assert.equal(isReconstructedPackshot(asset.sourcePath,'0'.repeat(64)),false);
     }
     const path = normalizedPackshotPath(asset.sourcePath, asset.sourceSha256);
     assert.equal(path, asset.displayPath);

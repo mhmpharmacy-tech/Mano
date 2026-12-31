@@ -4,7 +4,7 @@ import { OrbitIndex } from './OrbitIndex.tsx';
 import { isOwnerCatalogVisible } from '../domain/unifiedProductReview.ts';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
 import { correctedPackageVisualFor } from '../domain/correctedPackageVisuals.ts';
-import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
+import { isReconstructedPackshot, normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
 import { atlasResidualReference, atlasResidualSearchNotice, atlasDisplayableIdentificationReference, atlasOwnerGalleryReference } from '../domain/atlasResidualReference.ts';
 import { useCallback, useMemo, useContext, useEffect, useId, useState, type ReactNode } from 'react';
 import { atlasDeviceBrowseGuides, atlasDeviceGuideSearch } from '../domain/atlasDeviceGuideSearch.ts';
@@ -414,7 +414,7 @@ function PublicPackagePhoto({ photo, atlasMode, compact=false }: { photo: (typeo
       </a>}
     <figcaption className={(compact?"min-w-0":"mt-2")+" space-y-1 text-sm leading-6"}>
       <p className="break-words font-medium">{galleryTitle(photo)}</p><p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[photo.category] ?? photo.category}</p><PackageIdentity photo={photo}/>
-      {photo.visualKind === 'reference_reconstruction' && <p className="text-[var(--mano-muted)]">بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.</p>}
+      {(photo.visualKind === 'reference_reconstruction' || isReconstructedPackshot(latest.path,latest.sha256)) && <p className="text-[var(--mano-muted)]">بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.</p>}
       {photo.productKey === 'family:salbutamol-jaber-mdi-200' && <p className="text-[var(--mano-muted)]">اصالت تصویر و متن برچسب تأیید نشده است.</p>}
     </figcaption>
     {atlasMode&&<div className={compact?"col-span-full":""}><AtlasDetailLink productKey={photo.productKey}/></div>}

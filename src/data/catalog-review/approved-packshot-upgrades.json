@@ -99,6 +99,42 @@
       "labelTextVerified": false,
       "clinicalApprovalGranted": false,
       "referenceImageUrl": "https://emaddarmanpars.com/Image/_MG_0013.JPG"
+    },
+    {
+      "key": "family:tacril-tehranchemie-003-30",
+      "sourcePath": "/assets/images/published-products/b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30.webp",
+      "sourceSha256": "b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30",
+      "referenceUrl": "https://digionlinepharmacy.com/product/tacril-0-03-topical-oint/",
+      "referenceImageSha256": "e67b13da221a86bd6f48f11c414ecfa31fb368f9d7a800e6da5b6e2f999d6ffc",
+      "referenceFile": "docs/review/packshots/20270101-tacril-reconstruction/tacril-003-generated.png",
+      "referenceSha256": "471b3c4653780d701969eb19713f3049a10cc7b0493f3d2c50adb38b831a4df1",
+      "displaySha256": "aa1c1e7ba394be662ae19ea7d0922f3754625936477854354e4f3703c0b9e324",
+      "displayPath": "/assets/images/packshot-upgrades/aa1c1e7ba394be662ae19ea7d0922f3754625936477854354e4f3703c0b9e324.webp",
+      "visualKind": "reference_reconstruction",
+      "imageOrigin": "generated_from_watermarked_market_reference",
+      "rights": "owner_attested_republication",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "limitation": "Visual reconstruction only; printed text is not verified. Do not use for dosing or package interchange."
+    },
+    {
+      "key": "family:tacril-tehranchemie-01-30",
+      "sourcePath": "/assets/images/published-products/d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3.webp",
+      "sourceSha256": "d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3",
+      "referenceUrl": "https://digionlinepharmacy.com/product/tacril-0-1-topical-oint/",
+      "referenceImageSha256": "3dda9b45e4c9a41375c17f50f1cc80cc178d6a5896168601bb4d7eb898d0f65e",
+      "referenceFile": "docs/review/packshots/20270101-tacril-reconstruction/tacril-01-generated.png",
+      "referenceSha256": "ed6e20e3b5d5423c2f496c5843632404b94cd37bad79f132f09f3c35c8b53c09",
+      "displaySha256": "74699e93e58d70a38a4c36890edfcf35d43e2242c93eee0a6f89783aac4be9ef",
+      "displayPath": "/assets/images/packshot-upgrades/74699e93e58d70a38a4c36890edfcf35d43e2242c93eee0a6f89783aac4be9ef.webp",
+      "visualKind": "reference_reconstruction",
+      "imageOrigin": "generated_from_watermarked_market_reference",
+      "rights": "owner_attested_republication",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "limitation": "Visual reconstruction only; printed text is not verified. Do not use for dosing or package interchange."
     }
   ]
 }
