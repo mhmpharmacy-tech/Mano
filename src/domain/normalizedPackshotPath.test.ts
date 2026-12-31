@@ -43,11 +43,18 @@ test('source quality follows both the original and the normalized image', () => 
 });
 
 test('approved upgrades replace only their own pinned source photo, including zoom', () => {
-  assert.deepEqual(upgrades.entries.map(x => x.key).sort(), ['base:mustela-vitamin-barrier-123','base:seagull-kids-sunscreen-spray-spf50','family:elvina-baby-hairbody-250','family:ondansetron-exir']);
+  assert.deepEqual(upgrades.entries.map(x => x.key).sort(), ['base:mustela-vitamin-barrier-123','base:seagull-kids-sunscreen-spray-spf50','family:elvina-baby-hairbody-250','family:hydrocortisone-irandarou-cream-15','family:ondansetron-exir']);
   for (const asset of upgrades.entries) {
     const matches = registry.entries.filter(r => r.sourcePath === asset.sourcePath);
     assert.equal(matches.length, 1);
     assert.deepEqual(matches[0].productKeys, [asset.key]);
+    if (asset.key === 'family:hydrocortisone-irandarou-cream-15') {
+      assert.equal(asset.representativeOnly,true);
+      assert.deepEqual(asset.representativeKeys,["family:hydrocortisone-irandarou-cream-15","family:hydrocortisone-toliddaru-cream-15","family:dermid-pouber-cream-15"]);
+      assert.equal(asset.displaySha256,'305462b59ae79920eddccbc28656893ee883b61b8a74a71ac7231f748bc93d4d');
+      assert.equal(asset.labelTextVerified,false);
+      assert.equal(asset.clinicalApprovalGranted,false);
+    }
     if (asset.key === 'family:ondansetron-exir') {
       assert.equal(asset.representativeOnly,true);
       assert.deepEqual(asset.representativeKeys,["family:ondansetron-exir","family:ondansetron-asa","family:ondansetron-daroupakhsh"]);
