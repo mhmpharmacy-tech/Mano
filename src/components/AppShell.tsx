@@ -571,7 +571,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               { label: 'خانه', route: { name: 'home' } as AppRoute, active: isNavActive('home'), iconKey: 'Home' as const, family: HARMONIC_FAMILIES.emerald },
               { label: 'علائم', route: { name: 'symptoms' } as AppRoute, active: isNavActive('symptoms'), iconKey: 'Stethoscope' as const, family: HARMONIC_FAMILIES.coral },
               { label: 'تب‌بر', route: { name: 'fever-dose' } as AppRoute, active: isNavActive('fever-dose'), iconKey: 'Calculator' as const, family: HARMONIC_FAMILIES.emerald },
-              { label: 'پروفایل', route: { name: 'my-child' } as AppRoute, active: isNavActive('my-child'), iconKey: 'Baby' as const, family: HARMONIC_FAMILIES.iris },
+              { label: 'پرونده', route: { name: 'my-child' } as AppRoute, active: isNavActive('my-child'), iconKey: 'Baby' as const, family: HARMONIC_FAMILIES.iris },
             ].map((tab) => (
               <button
                 key={tab.label}
