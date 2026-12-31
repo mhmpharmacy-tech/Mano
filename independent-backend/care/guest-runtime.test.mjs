@@ -40,12 +40,13 @@ test('preflight denies unsuitable grants, probes no provider, and retains issue 
   await assert.rejects(prepareGuestRuntime({query:async()=>({rows:[{ok:false}]})},db,env,{directory,fetchImpl}),/CARE_GUEST_RUNTIME_UNAVAILABLE/);
   const config=await prepareGuestRuntime(pool,db,env,{directory,fetchImpl});
   assert.equal(config.issueEnabled,false);
+  assert.equal((await prepareGuestRuntime(pool,db,{...env,MANO_CARE_GUEST_ISSUE_ENABLED:'true'},{directory,fetchImpl})).issueEnabled,true);
   assert.equal(typeof config.dispatchOtp,'function');
   assert.equal(typeof config.store.read,'function');
   assert.match(queries[0],/expected_functions/);
   await config.prune();
-  assert.match(queries[1],/purge_guest_handoffs/);
-  assert.match(queries[2],/purge_expired_family_sms/);
+  assert.match(queries[2],/purge_guest_handoffs/);
+  assert.match(queries[3],/purge_expired_family_sms/);
   assert.equal(sent,0);
  }finally{rmSync(directory,{recursive:true,force:true});}
 });

@@ -1,5 +1,5 @@
 // Optional real-runtime adapter, never a provider send on startup.
-// Keep guest issue disabled until durable pharmacist list/revocation is integrated.
+// Guest issue requires a separate explicit switch after directory/revocation preflight.
 import { closeSync, constants, fstatSync, lstatSync, openSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createGuestHandoffStore } from './guest-handoff-store.mjs';
@@ -35,7 +35,7 @@ export async function prepareGuestRuntime(pool,status,env=process.env,{directory
   if(rows.length!==1||rows[0]?.ok!==true)throw invalid();
   const provider=createHostIranSms(providerConfig,{fetchImpl,linksApproved:true});
   const store=createGuestHandoffStore(pool,keys.smsKey,keys.guestKey);
-  return {store,dispatchOtp:provider.dispatchOtp,issueEnabled:false,
+  return {store,dispatchOtp:provider.dispatchOtp,issueEnabled:env.MANO_CARE_GUEST_ISSUE_ENABLED==='true',
    async prune(){await pool.query('SELECT mano_care.purge_guest_handoffs()');await pool.query('SELECT mano_care.purge_expired_family_sms()');}};
  }catch{throw invalid();}
 }
