@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 442 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 441 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 442);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 269);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 441);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 270);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -143,6 +143,20 @@ const batchTwoNotes: Record<string,string> = {
   "family:dextacold-c-amin-60": "مهلت عددی",
   "family:fourcold-tidi-120": "مهلت عددی"
 };
+const batchThreeNotes: Record<string,string> = {
+  "family:ibuprofen-daroupakhsh": "مهلت عددی",
+  "family:ibuprofen-pharmachemi-100": "مهلت عددی",
+  "family:ketotifen-abidi": "مهلت عددی",
+  "family:ketotifen-alborz": "مهلت عددی",
+  "family:ondansetron-asa": "مهلت عددی",
+  "family:ondansetron-exir": "در یخچال نگذارید",
+  "family:sasfen-pharmachemi": "مهلت عددی",
+  "family:tylofen-exir": "مهلت عددی",
+  "family:volotil-kharazmi": "مهلت عددی",
+  "family:zadikid-alhavi": "ظرف یک ماه",
+  "family:zimexir-exir": "۱۰ روز پس از تهیه",
+  "pack:bildex-raha-250": "چهار ماه"
+};
 const syrupKeys = ["family:cetirizine-daroupakhsh", "family:stadin-g-raha-200", "family:stadin-dc-raha-200", "family:stadin-d-raha-200"];
 test('original 75 reconciled storage records remain held except explicitly scoped storage decisions', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
@@ -155,7 +169,7 @@ test('original 75 reconciled storage records remain held except explicitly scope
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes))) {
+  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes))) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -298,4 +312,18 @@ test('second batch distinguishes first opening, prepared suspensions and no nume
   for(const held of ['family:amoxicillin-loghman','family:amoxicillin-loghman-125','family:clavonate-arad']) {
     assert.equal(getCatalogReferenceProfile(held)?.storageExact,false,held);
   }
+});
+
+test('third batch isolates Exir refrigeration warning and three package-specific clocks', () => {
+  assert.equal(Object.keys(batchThreeNotes).length,12);
+  for (const [key,phrase] of Object.entries(batchThreeNotes)) {
+    const p=getCatalogReferenceProfile(key);
+    assert.ok(p?.storageExact,key);
+    assert.ok(!p.missingFields.includes('storageExact'),key);
+    assert.ok((p.storageFa+' '+p.afterOpeningNoteFa).includes(phrase),key);
+    assert.equal(p.storageFa.includes('در یخچال نگذارید'),key==='family:ondansetron-exir',key);
+    if (phrase==='مهلت عددی') assert.doesNotMatch(p.afterOpeningNoteFa ?? '',/روز|ماه|هفته/);
+    if (key==='family:zimexir-exir') assert.match(p.afterOpeningNoteFa ?? '',/یخچال.*۱۰ روز پس از تهیه.*طول درمان نیست/);
+  }
+  assert.equal(getCatalogReferenceProfile('family:tidiflu-toliddaru-120')?.storageExact,false);
 });
