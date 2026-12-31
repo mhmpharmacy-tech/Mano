@@ -451,7 +451,9 @@ class CatalogReferenceProfilesTest {
         val review353 = batch353.filterValues { it.getJSONObject("storageReview353").getString("scope") == "package_storage_only" }.keys
         val batch336 = rawByKey.filterValues { it.has("storageReview336") }
         val review336 = batch336.filterValues { it.getJSONObject("storageReview336").getString("scope") == "package_storage_only" }.keys
-        val verifiedStorageAdditions = review336 + review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val batch175 = rawByKey.filterValues { it.has("storageReview175") }
+        val review175 = batch175.filterValues { it.getJSONObject("storageReview175").getString("scope") == "package_storage_only" }.keys
+        val verifiedStorageAdditions = review175 + review336 + review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30"
@@ -604,7 +606,7 @@ class CatalogReferenceProfilesTest {
         assertEquals(archivedExactStorage - storageHolds, profiles.values.filter { it.storageExact }.map { it.key }.toSet())
         val reconciled = rawByKey.filterValues { it.optString("storageReconciliation20261226") == "exact_package_source_required" }.keys
         assertEquals(reviewedKeys, reconciled)
-        for (key in reconciled - verifiedStorageAdditions - secondary359 - "base:alhavi-adokid" - "family:ibukim-hakim") {
+        for (key in reconciled - verifiedStorageAdditions - secondary359 - "base:alhavi-adokid" - "family:ibukim-hakim" - "family:clavonate-arad") {
             val profile = requireNotNull(profiles[key])
             assertFalse(profile.storageExact)
             assertTrue(profile.storageFa.contains("بروشور همین بسته تأیید نشده"))
@@ -638,7 +640,7 @@ class CatalogReferenceProfilesTest {
         assertEquals(true, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
         assertEquals("وانا دارو گستر", profiles["pack:baby-and-dad-royal-sleep-30"]?.manufacturerFa)
         assertEquals(false, profiles["pack:baby-and-dad-royal-sleep-30"]?.storageExact)
-        assertEquals(false, profiles["family:coamoxiclav-jaber"]?.storageExact)
+        assertEquals(true, profiles["family:coamoxiclav-jaber"]?.storageExact)
         assertNull(profiles["family:lactulose-shahrdaru"]?.manufacturerFa)
         assertNull(profiles["family:lactulose-shahrdaru"]?.authorizationHolderFa)
 
@@ -892,6 +894,8 @@ class CatalogReferenceProfilesTest {
                 } else if (obj.getString("key") == "base:pediabest-ad-drops") {
                     assertTrue(obj.getString("storageFa").contains("برچسب آرشیوی"))
                     assertTrue(obj.getString("afterOpeningNoteFa").contains("برچسب آرشیوی"))
+                } else if (obj.has("storageReview175")) {
+                    assertTrue(obj.getString("key") in batch175.keys - review175)
                 } else if (obj.has("storageReview178")) {
                     assertEquals("general_storage_different_volume_only", obj.getJSONObject("storageReview178").getString("scope"))
                 } else if (obj.has("storageReview306")) {
@@ -915,7 +919,21 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(277, storageQuarantinedCount)
+        assertEquals(265, storageQuarantinedCount)
+        assertEquals(20, batch175.size)
+        assertEquals(15, review175.size)
+        assertFalse("family:clavonate-arad" in review175)
+        assertTrue(batch175.getValue("family:phenolglycerin-hannan-10").getJSONObject("storageReview175").isNull("afterOpening"))
+        for ((key, raw) in batch175) {
+            val entry = profiles.getValue(key)
+            assertEquals(key in review175, entry.storageExact)
+            assertEquals(key !in review175, "storageExact" in entry.missingFields)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val evidence = raw.getJSONObject("storageReview175")
+            if (!evidence.isNull("afterOpening") || !evidence.isNull("afterPreparation")) {
+                assertEquals(raw.getString("afterOpeningNoteFa"), atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa))
+            }
+        }
         val crossVolume = rawByKey.filterValues { it.has("storageReview178") }
         assertEquals(3, crossVolume.size)
         for ((key, raw) in crossVolume) {
@@ -1248,7 +1266,7 @@ class CatalogReferenceProfilesTest {
         assertTrue(iramox.isNonPersianReferenceLabel)
         assertTrue(iramox.afterOpeningNoteFa.orEmpty().contains("پس از تهیه: در یخچال"))
         assertTrue(iramox.afterOpeningNoteFa.orEmpty().contains("۷ روز"))
-        assertFalse(requireNotNull(profiles["family:coamoxiclav-jaber"]).storageExact)
+        assertTrue(requireNotNull(profiles["family:coamoxiclav-jaber"]).storageExact)
     }
 
     @Test
@@ -1259,8 +1277,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(148, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(563, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(147, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(564, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             4,
             notes.zip(displayNotes)
