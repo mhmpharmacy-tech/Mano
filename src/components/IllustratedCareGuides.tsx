@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-type Motif = 'wash'|'check'|'inhaler'|'breath'|'puff'|'spacer'|'mask'|'maskedPuff'|'rinse'|'dropper'|'nose'|'wipe'|'spray'|'diaper'|'water'|'dry'|'barrier'|'warning';
+type Motif = 'wash'|'check'|'inhaler'|'breath'|'puff'|'spacer'|'mask'|'maskedPuff'|'rinse'|'dropper'|'nose'|'wipe'|'spray'|'diaper'|'water'|'dry'|'barrier'|'warning'|'eyeDrops'|'eyeClose'|'eyeOintment';
 type Step = { title: string; text: string; art: Motif };
 type Guide = { id: string; title: string; note: string; steps: Step[]; sources: {title:string; url:string}[] };
 
@@ -22,6 +22,15 @@ export const ILLUSTRATED_CARE_GUIDES: Guide[] = [
       {title:'یک پاف',text:'یک پاف تجویزشده داخل محفظه بزنید و اجازه دهید کودک مطابق دستور دمیار آرام نفس بکشد. هر پاف جداگانه است.',art:'maskedPuff'},
       {title:'پایان',text:'ماسک را بردارید. پس از کورتون، در صورت توانایی دهان را آبکشی و آب را بیرون بریزید و پوست صورت را پاک کنید.',art:'rinse'},
     ], sources:[{title:'CHOP · دمیار و ماسک',url:'https://www.chop.edu/health-resources/how-use-metered-dose-inhaler-spacer-and-mask'}],
+  },
+  {
+    id:'eye-care', title:'قطره و پماد چشم', note:'فقط فرآورده مخصوص چشم را مطابق نسخه استفاده کنید. تاریخ انقضا، مدت مصرف پس از باز شدن و شرایط نگهداری را روی بسته بررسی کنید.',
+    steps:[
+      {title:'آماده‌سازی',text:'دست‌ها را بشویید. نام دارو و چشم مورد نظر را بررسی کنید. اگر کودک لنز دارد، درباره خارج کردن آن از پزشک یا داروساز بپرسید.',art:'wash'},
+      {title:'چکاندن قطره',text:'سر کودک را راحت به عقب متمایل کنید. پلک پایین را آرام پایین بکشید و مقدار تجویزشده را در فضای داخل پلک بچکانید. نوک قطره‌چکان به چشم، مژه یا پوست نخورد.',art:'eyeDrops'},
+      {title:'بستن چشم',text:'کودک چشم را آرام ببندد و نمالد. در صورت توصیه پزشک، کنار داخلی چشم نزدیک بینی را به‌آرامی و طبق دستور فشار دهید.',art:'eyeClose'},
+      {title:'اگر پماد هم تجویز شده',text:'در مصرف هم‌زمان، ابتدا قطره را بچکانید و دست‌کم ۵ دقیقه صبر کنید. سپس مقدار تجویزشده پماد چشمی را در فضای پلک پایین بگذارید، بدون تماس نوک تیوپ. تاری دید کوتاه‌مدت ممکن است رخ دهد.',art:'eyeOintment'},
+    ], sources:[{title:'Moorfields · قطره چشم',url:'https://www.moorfields.nhs.uk/for-patients/information-hub/how-to-use-your-eye-drops'},{title:'CUH · مراقبت چشم کودک',url:'https://www.cuh.nhs.uk/patient-information/eye-care-for-your-child/'}],
   },
   {
     id:'nasal-drops', title:'قطره بینی', note:'سالین استریل با قطره دارویی فرق دارد. در شیرخوار فقط فرآورده و مقدار مناسب سن را به کار ببرید.',
@@ -107,6 +116,14 @@ function Illustration({art}:{art:Motif}) {
       <ellipse cx="119" cy="64" rx="6" ry="4" fill="#b98977"/>
       <g transform="translate(75 71) rotate(38) scale(.55) translate(-38 -48)">{spray}</g>
       <path d="M83 59l-7-13m0 0 0 6m0-6 6 3" stroke="#168479"/>
+    </g>}
+    {(art==='eyeDrops'||art==='eyeClose'||art==='eyeOintment')&&<g>
+      <path d="M38 58Q62 34 91 35Q120 34 145 58Q120 81 91 81Q62 81 38 58Z" fill="white"/>
+      {art!=='eyeClose'&&<><circle cx="91" cy="58" r="13" fill="#b4e1d8"/><circle cx="91" cy="58" r="5" fill="#205b5b"/></>}
+      {art==='eyeClose'&&<path d="M44 58Q91 73 140 58" stroke="#205b5b" strokeWidth="3"/>}
+      {art==='eyeDrops'&&<g><path d="M81 3h20v14l-10 9-10-9z" fill="#b4e1d8"/><g transform="translate(91 29) scale(.45)">{drop}</g></g>}
+      {art==='eyeOintment'&&<g><path d="M29 19l26-8 14 19-25 11z" fill="#b4e1d8"/><path d="M64 28l9 5-6 3-5-3z" fill="white"/><path d="M75 70q17 8 32 0" stroke="#dda655" strokeWidth="4"/></g>}
+      {art==='eyeClose'&&<path d="M145 51l-7 5m0 0 2-5m-2 5 5 1" stroke="#168479"/>}
     </g>}
     {art==='wipe'&&<g><g transform="translate(10 4)">{nose}</g><path d="M103 65l26-22 22 24-27 18z" fill="white"/></g>}
     {art==='diaper'&&<g transform="translate(45 0)">{diaper}<path d="M26 39l15 5m32-5-15 5" stroke="#168479"/></g>}
