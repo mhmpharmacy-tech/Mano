@@ -40,7 +40,6 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.automirrored.rounded.CompareArrows
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Inventory2
-import androidx.compose.material.icons.rounded.ReportProblem
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -81,16 +80,19 @@ import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoCardSurface
 
-const val MAX_ATLAS_COMPARE_ITEMS = 3
+const val MAX_ATLAS_COMPARE_ITEMS = 4
 
-/** Pure selection helper enforcing max 3 unique keys while preserving insertion order. */
+/** Both touch targets use this gate. A missing group means identification only. */
 fun toggleAtlasCompareSelection(
     current: List<String>,
     key: String,
-    maxItems: Int = MAX_ATLAS_COMPARE_ITEMS,
+    categoryOf: (String) -> String?,
 ): Pair<List<String>, Boolean> {
     if (key in current) return (current - key) to true
-    if (current.size >= maxItems) return current to false
+    val group = categoryOf(key)
+    if (group.isNullOrBlank() || current.size >= MAX_ATLAS_COMPARE_ITEMS ||
+        current.any { categoryOf(it) != group }
+    ) return current to false
     return (current + key) to true
 }
 
@@ -109,7 +111,7 @@ internal data class AtlasCompareItem(
 
 /**
  * Pure-white photo stage that is directly tappable to add/remove a product
- * from the comparison tray (up to 3 items). Minimum 48.dp touch targets enforced.
+ * from the comparison tray (up to 4 items). Minimum 48.dp touch targets enforced.
  */
 @Composable
 internal fun AtlasSelectablePhotoStage(
@@ -274,7 +276,7 @@ internal fun AtlasFloatingCompareBar(
 ) {
     val activeFam = atlasDomainColor(AtlasInfoDomain.ACTIVE)
     val haptics = LocalHapticFeedback.current
-    val isReady = pickedItems.size >= 2
+    val isReady = pickedItems.size in 2..MAX_ATLAS_COMPARE_ITEMS
     val ctaPulse = remember { Animatable(1f) }
 
     // One-shot spring readiness pulse when the user reaches >= 2 selected products.
@@ -579,7 +581,7 @@ private fun evaluateRowDiff(values: List<String>, normalize: (String) -> String)
 }
 
 /**
- * Sticky-header, color-coded 2- or 3-product comparison matrix dialog.
+ * Sticky-header, color-coded 2–4 product comparison matrix dialog.
  * Preserves the exact 6 fixed MANO section families and highlights differences.
  */
 @Composable
@@ -597,9 +599,9 @@ internal fun AtlasMultiCompareDialog(
     val storageFam = atlasDomainColor(AtlasInfoDomain.STORAGE)
 
     val horizontalScroll = rememberScrollState()
-    val colWidth = if (items.size == 3) 148.dp else 168.dp
+    val colWidth = if (items.size >= 3) 148.dp else 168.dp
 
-    val distinctCategories = items.map { it.categoryLabel }.distinct()
+    if (items.size !in 2..MAX_ATLAS_COMPARE_ITEMS || items.map { it.categoryLabel }.distinct().size != 1) return
 
     Dialog(
         onDismissRequest = onClose,
@@ -641,33 +643,9 @@ internal fun AtlasMultiCompareDialog(
                     }
                 }
 
-                if (distinctCategories.size > 1) {
-                    Surface(
-                        color = warnFam.container,
-                        border = BorderStroke(1.dp, warnFam.border),
-                        shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 4.dp),
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(Icons.Rounded.ReportProblem, contentDescription = null, tint = warnFam.accent, modifier = Modifier.size(16.dp))
-                            Text(
-                                text = "محصولات انتخاب‌شده از دسته‌های متفاوت هستند؛ مقایسه فقط برای شناخت تفاوت‌ها است.",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = warnFam.accentInk,
-                            )
-                        }
-                    }
-                }
-
                 HorizontalDivider(color = manoBorderColor())
 
-                // Sticky Product Photo & Name Headers (horizontally scrollable for 3 cols)
+                // Sticky Product Photo & Name Headers (horizontally scrollable for narrow screens)
                 Column(modifier = Modifier.horizontalScroll(horizontalScroll)) {
                     Row(
                         modifier = Modifier
