@@ -66,7 +66,7 @@ function Plate({scene}:{scene:string}) {
         <path className="eq-flow" d="M118 68H151"/>
       </>}
     </g>}
-    {['chamber','sealedMask','maskedActuation'].includes(scene)&&<g><path d="M64 79V36H82V55H101V44H192V57Q210 57 228 33V103Q210 79 192 79V91H101V79Z" fill="#c0e8ee"/>{scene!=='chamber'&&<path d="M234 36V101" stroke="#087e76" strokeWidth="6"/>}{scene==='maskedActuation'&&<path className="eq-flow" d="M97 66H181" stroke="#087e76" strokeWidth="4" strokeDasharray="5 8"/>}</g>
+    {['chamber','sealedMask','maskedActuation'].includes(scene)&&<g><path d="M64 79V36H82V55H101V44H192V57Q210 57 228 33V103Q210 79 192 79V91H101V79Z" fill="#c0e8ee"/>{scene!=='chamber'&&<path d="M234 36V101" stroke="#087e76" strokeWidth="6"/>}{scene==='maskedActuation'&&<path className="eq-flow" d="M97 66H181" stroke="#087e76" strokeWidth="4" strokeDasharray="5 8"/>}</g>}
     {['mist','nebulizer'].includes(scene)&&<g>
       <rect x="92" y="62" width="98" height="50" rx="13" fill="white"/>
       <circle cx="119" cy="89" r="9" fill="#4ab4ac"/>
