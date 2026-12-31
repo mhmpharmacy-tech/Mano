@@ -11,7 +11,7 @@ function GuidePackTile({pack, detailed, prioritize}: {pack:GuidePack; detailed:b
   return <span className="guide-pack-tile" data-guide-pack={pack.key}>
     <span className="guide-pack-frame" data-image-state={state}>
       {state !== 'failed' && <img src={pack.path} alt={'نمونه بسته‌بندی: ' + pack.name}
-        width={1600} height={1600} loading="lazy" fetchPriority={prioritize ? 'high' : 'auto'} decoding="async"
+        width={1600} height={1600} loading={prioritize ? "eager" : "lazy"} fetchPriority={prioritize ? 'high' : 'auto'} decoding="async"
         onLoad={() => setState('loaded')}
         onError={event => {
           if (pack.sourcePath && recoverPackshotImage(event.currentTarget,pack.sourcePath,pack.sourceSha256)) return;

@@ -35,17 +35,29 @@ class CatalogReferenceProfilesTest {
         assertEquals("pharmacist", staff.getString("audience"))
         val notes = shared.getJSONObject("entries")
         val references = staff.getJSONObject("entries")
-        assertEquals(77, notes.length())
-        assertEquals(42, references.length())
-        assertTrue(references.has("family:aptamil-fms"))
+        assertEquals(76, notes.length())
+        assertTrue(notes.getJSONObject("pack:vitokid-alhavi-multivitamin-30").getString("text").contains("کمتر از ۳۰ درجه"))
+        assertEquals(5, notes.keys().asSequence().count { it.startsWith("family:majan-") && notes.getJSONObject(it).getString("text").contains("۲ ساعت") })
+        val secondaryKeys = setOf("base:aptamil-1", "base:nan-optipro-1", "family:guigoz-2-400", "family:guigoz-3-400", "base:bebelac-1", "family:biomil-plus-2-400")
+        val labelKeys = setOf("base:aptamil-2", "base:aptamil-3", "base:bebelac-2", "base:bebelac-ar", "base:bebelac-comfort", "base:bebelac-lf", "base:biomil-2", "base:biomil-plus-1", "base:biomil-soy", "base:supramil-2", "family:alfamino-400-recall-review", "family:aptamil-ha2-400", "family:bebelac-ha-400", "family:bebelac-premature-400", "family:biomil-lf-400", "family:biomil-plus-3-400", "family:pre-aptamil-400", "family:truvital-1-400", "family:truvital-2-400", "family:truvital-ar", "pack:nutricia-nutrinidrink-vanilla-400")
+        val preparedKeys = setOf("family:cefixime-tehranchemie", "family:cefixigen-behestan", "family:azithromycin-toliddaru", "family:amoxicillin-tehranchemie-125", "family:coamoxiclav-shafa-125", "pack:pepsomid-omid-50")
+        val manufacturerKeys = setOf("family:cetirizine-daroupakhsh", "family:stadin-g-raha-200", "family:stadin-dc-raha-200", "family:stadin-d-raha-200")
+        assertEquals(75, references.length())
+        assertFalse(notes.has("family:coral-calcium-d-citrate-180"))
+        assertEquals("foreign", references.getJSONObject("family:coral-calcium-d-citrate-180").getString("scope"))
+        assertTrue(preparedKeys.all { references.getJSONObject(it).getString("text").contains("پس از آماده‌سازی فقط در یخچال") })
+        assertTrue(labelKeys.all { references.getJSONObject(it).getString("text").contains("اولین بازکردن ۳ هفته") })
+        assertTrue(secondaryKeys.all { references.getJSONObject(it).getString("text").contains("اولین بازکردن ۳ هفته") })
+        assertTrue(references.getJSONObject("family:aptamil-fms").getString("text").contains("۲۰۰ گرمی پس از اولین بازکردن ۳ هفته"))
+        assertTrue(references.getJSONObject("family:alfamino-400-recall-review").getString("text").contains("مجوز مصرف یا عرضه نیست"))
         assertTrue(notes.has("pack:facedoux-hydrasome-face-wash-200"))
         assertTrue(notes.has("pack:nini-love-hair-body-foam-150"))
         notes.keys().forEach { key ->
-            assertFalse(references.has(key))
+            assertEquals(key in labelKeys || key == "pack:pepsomid-omid-50", references.has(key))
             assertTrue(notes.getJSONObject(key).getString("scope") in setOf("general", "secondary"))
         }
         references.keys().forEach { key ->
-            assertEquals("foreign", references.getJSONObject(key).getString("scope"))
+            assertEquals(if (key in labelKeys) "pharmacist_label_reading" else if (key in secondaryKeys) "secondary_pack_review" else if (key in preparedKeys) "prepared_suspension_review" else if (key in manufacturerKeys) "local_manufacturer" else "foreign", references.getJSONObject(key).getString("scope"))
         }
     }
 
@@ -484,7 +496,8 @@ class CatalogReferenceProfilesTest {
         val batch155 = rawByKey.filterValues { it.has("storageReview155") }
         val batch147 = rawByKey.filterValues { it.has("storageReview147") }
         val exact147 = setOf("pack:arvand-premilatic-20-tablets-60", "pack:gmp-prodigest-30", "pack:gmp-proflor-pouya-10")
-        val verifiedStorageAdditions = exact147 + setOf("pack:dana-omega3-plus-acde-60") + review175 + review336 + review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val openedPowder = mapOf("family:similac-total-comfort-1-400" to "۳ هفته", "family:similac-total-comfort-2-400" to "۳ هفته", "family:similac-neosure-400" to "۳ هفته", "family:pediasure-fsmp-400" to "۳ هفته", "base:guigoz-1" to "۳ هفته", "base:nan-optipro-3" to "۳ هفته", "base:bebelac-3" to "۴ هفته", "base:supramil-1" to "۳۰ روز", "family:biomil-ar-400" to "۳۰ روز", "family:aptamil-pdf-400" to "۴ هفته")
+        val verifiedStorageAdditions = setOf("family:salbutamol-jaber-mdi-200") + openedPowder.keys + setOf("family:nystat-jaber") + exact147 + setOf("pack:dana-omega3-plus-acde-60") + review175 + review336 + review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30"
@@ -644,23 +657,23 @@ class CatalogReferenceProfilesTest {
             assertEquals(profile.storageFa, profile.afterOpeningNoteFa)
             assertTrue("storageExact" in profile.missingFields)
         }
-        // The archived Dec 24 audit predates the NAN HA 1 historical notice.
-        val recallKeys = profiles.values.filter { it.recallNoticeFa != null }.map { it.key }.toSet()
-        assertEquals(setOf("base:arsham-baby-sleep", "family:alfamino-400-recall-review", "base:nan-ha-1"), recallKeys)
-        assertEquals(counts.getInt("withRecallNotice") + 1, recallKeys.size)
+        // The archived audit predates the NAN HA 1 notice. Check the live catalog and identities.
+        val recallKeys = profiles.filterValues { it.recallNoticeFa != null }.keys
+        assertEquals(setOf("base:arsham-baby-sleep", "base:nan-ha-1", "family:alfamino-400-recall-review"), recallKeys)
         assertEquals(root.getJSONObject("counts").getInt("withRecallNotice"), recallKeys.size)
-        val registry = JSONObject(readText("src/data/clinical-rules/recall-review.json")).getJSONArray("notices")
-        assertEquals(recallKeys.size, registry.length())
-        for (index in 0 until registry.length()) {
-            val item = registry.getJSONObject(index)
-            val noticeKey = item.getString("productKey")
-            assertTrue(noticeKey in recallKeys)
-            if (noticeKey == "base:arsham-baby-sleep") continue
-            val note = requireNotNull(profiles.getValue(noticeKey).recallNoticeFa)
-            val lots = item.getJSONArray("confirmedInMultipleReports")
-            assertEquals(if (noticeKey == "base:nan-ha-1") 2 else 8, lots.length())
-            assertEquals((0 until lots.length()).map { lots.getString(it) },
-                Regex("[0-9]{8}[YA][0-9]").findAll(note).map { it.value }.toList())
+        val notices = JSONObject(readText("src/data/clinical-rules/recall-review.json")).getJSONArray("notices")
+        val registeredKeys = (0 until notices.length()).map { notices.getJSONObject(it).getString("productKey") }
+        assertEquals(recallKeys, registeredKeys.toSet())
+        assertEquals(recallKeys.size, registeredKeys.size)
+        val formulaLotCounts = mapOf("base:nan-ha-1" to 2, "family:alfamino-400-recall-review" to 8)
+        for ((key, expectedSize) in formulaLotCounts) {
+            val lots = notices.getJSONObject(registeredKeys.indexOf(key)).getJSONArray("confirmedInMultipleReports")
+            val codes = (0 until lots.length()).map { lots.getString(it) }
+            assertEquals(expectedSize, codes.size)
+            assertEquals(expectedSize, codes.toSet().size)
+            val notice = requireNotNull(profiles.getValue(key).recallNoticeFa)
+            val displayedCodes = Regex("[0-9]{8}[YA][0-9]").findAll(notice).map { it.value }.toList()
+            assertEquals(key, codes.sorted(), displayedCodes.sorted())
         }
         assertEquals(counts.getInt("withG6pdRisk"), profiles.values.count { it.g6pdRiskFa != null })
         val archivedConflicts = rawByKey.filterValues(::hasArchiveConflict).keys
@@ -728,11 +741,36 @@ class CatalogReferenceProfilesTest {
         assertNull(aptamil.manufacturerFa)
         assertTrue(aptamil.authorizationHolderFa?.contains("Nutricia") == true)
 
+        assertEquals("500 mL", profiles["family:babyline-hair-body-shampoo"]?.reportedPackFa)
+        assertEquals("400 g", profiles["family:cerelac-almond-puree"]?.reportedPackFa)
+        assertEquals("400 g", profiles["family:cerelac-wheat-milk"]?.reportedPackFa)
+        assertEquals("۵ ساشهٔ ۵۰ گرمی", profiles["family:tru-vital-rice-milk"]?.reportedPackFa)
+        for (key in listOf("family:ketozifen-behvazan-5", "family:ketson-toliddaru-5")) {
+            val eye = profiles.getValue(key)
+            assertFalse(eye.storageExact)
+            assertTrue(atlasAfterOpeningDisplayNoteFa(eye.afterOpeningNoteFa).orEmpty().contains("۲۸ روز (۴ هفته)"))
+        }
+        for (key in listOf("family:lactulose-exir", "family:lactulose-shahrdaru", "family:budecort-koushan-neb-05")) {
+            val note = atlasAfterOpeningDisplayNoteFa(profiles.getValue(key).afterOpeningNoteFa).orEmpty()
+            assertTrue(note.contains(if (key.contains("budecort")) "پاکت فویلی" else "فقط دمای نگهداری"))
+            assertFalse(note.any { it.isDigit() })
+        }
+        val salbutrex = profiles.getValue("family:salbutamol-jaber-mdi-200")
+        assertTrue(salbutrex.storageExact)
+        assertTrue(salbutrex.storageFa.contains("زیر ۳۰ درجه"))
+        assertEquals("۲۰۰ گرم", profiles["pack:irox-baby-shampoo"]?.reportedPackFa)
         val conflict = requireNotNull(profiles["base:irox-sweet-sleep-shampoo"])
         assertNull(conflict.manufacturerFa)
         assertNull(conflict.authorizationHolderFa)
         assertNull(conflict.reportedPackFa)
         assertNotNull(conflict.identityConflictFa)
+        assertTrue(conflict.identityConflictFa.orEmpty().contains("سر و بدن"))
+        for (weight in listOf("15", "30")) {
+            val tube = profiles.getValue("family:pimoderm-tehranchemie-cream-$weight")
+            assertEquals("$weight گرم", tube.reportedPackFa)
+            assertFalse(tube.storageExact)
+            assertTrue(atlasAfterOpeningDisplayNoteFa(tube.afterOpeningNoteFa).orEmpty().contains("بازکردن تیوب ۲۱ روز"))
+        }
 
         // Verify Batch 3 Similac pack-size conflict re-reviews retain active conflict holds
         val neoSure = requireNotNull(profiles["family:similac-neosure-400"])
@@ -974,7 +1012,23 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(261, storageQuarantinedCount)
+        assertEquals(252, storageQuarantinedCount)
+        for ((key, period) in openedPowder) {
+            val formula = profiles.getValue(key)
+            assertTrue(formula.storageExact)
+            assertFalse("storageExact" in formula.missingFields)
+            assertTrue(formula.storageFa.contains("خشک و خنک"))
+            val shown = atlasAfterOpeningDisplayNoteFa(formula.afterOpeningNoteFa).orEmpty()
+            assertTrue(shown.contains("$period پس از اولین بازکردن"))
+            assertTrue(shown.contains("این مهلت برای شیر آماده نیست."))
+        }
+        val nistatJaber = profiles.getValue("family:nystat-jaber")
+        assertTrue(nistatJaber.storageExact)
+        assertEquals("12 mL", nistatJaber.reportedPackFa)
+        assertTrue(nistatJaber.storageFa.contains("کمتر از ۳۰"))
+        assertTrue(nistatJaber.administrationFa.orEmpty().contains("دو مرحله تا خط نشانه"))
+        assertTrue(nistatJaber.administrationFa.orEmpty().contains("حجم نهایی است، نه مقدار آب"))
+        assertTrue(nistatJaber.afterOpeningNoteFa.orEmpty().contains("۷ روز در یخچال"))
         assertEquals(19, batch147.size)
         assertEquals(exact147, batch147.filterValues { it.getBoolean("storageExact") }.keys)
         assertEquals(7, batch147.values.count { it.getJSONObject("storageReview147").getString("scope") == "foreign_label_only" })
@@ -1026,7 +1080,7 @@ class CatalogReferenceProfilesTest {
         }
         val general306 = rawByKey.filterValues { it.has("storageReview306") }
         assertEquals(15, general306.size)
-        for ((key, raw) in general306) {
+        for ((key, raw) in general306.filterKeys { it !in openedPowder }) {
             val entry = profiles.getValue(key)
             assertFalse(entry.storageExact)
             assertTrue("storageExact" in entry.missingFields)
@@ -1050,7 +1104,7 @@ class CatalogReferenceProfilesTest {
         }
         assertEquals(36, batch353.size)
         assertEquals(17, review353.size)
-        for ((key, raw) in batch353.filterKeys { it !in review336 }) {
+        for ((key, raw) in batch353.filterKeys { it !in review336 && it !in openedPowder }) {
             val entry = profiles.getValue(key)
             assertEquals(key in review353, entry.storageExact)
             assertEquals(key !in review353, "storageExact" in entry.missingFields)
@@ -1063,7 +1117,7 @@ class CatalogReferenceProfilesTest {
         assertEquals(review359, rawByKey.filterValues { it.has("review359StorageEvidence") }.keys)
         assertEquals(secondary359, rawByKey.filterValues { it.has("secondaryStorage359") }.keys)
         assertEquals(94, (review359 + secondary359).size)
-        for (key in (review359 + secondary359) - review336) {
+        for (key in (review359 + secondary359) - review336 - openedPowder.keys) {
             val entry = profiles.getValue(key)
             assertEquals(key in review359, entry.storageExact)
             assertEquals(key in secondary359, "storageExact" in entry.missingFields)
@@ -1356,8 +1410,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(351, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(360, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(329, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(382, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             6,
             notes.zip(displayNotes)
@@ -1538,11 +1592,9 @@ class CatalogReferenceProfilesTest {
         "family:montelukast-daroupakhsh-5-chew",
         "family:montex-aburaihan-5-chew",
         "family:mucolin-toliddaru-60",
-        "family:nystat-jaber",
         "family:plazilin-zahravi-15",
         "family:salbudic-caspian-120",
         "family:salbutamol-emad-120",
-        "family:salbutamol-jaber-mdi-200",
         "family:salbutamol-kharazmi-120",
         "family:salinal-sehat",
         "family:saline-ramo-drop-065",
@@ -1602,7 +1654,6 @@ class CatalogReferenceProfilesTest {
         "family:cerelac-almond-puree",
         "family:cerelac-wheat-fruit-milk",
         "family:kidowit-junior-vitap-500",
-        "family:pediasure-fsmp-400",
         "family:tru-vital-rice-milk" ->
             " دستور نگهداری پودر و غذای آماده را جداگانه روی بسته بررسی کنید. مهلت مصرف پودر را برای غذای آماده به کار نبرید."
         "family:adt-baby-vanilla" ->

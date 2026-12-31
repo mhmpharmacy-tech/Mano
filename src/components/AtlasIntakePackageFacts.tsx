@@ -1,4 +1,4 @@
-import { getCatalogReferenceProfile } from '../domain/catalogReferenceProfiles.ts';
+import { getCatalogReferenceProfile, isPharmacistOnlyStorage } from '../domain/catalogReferenceProfiles.ts';
 import { AtlasDisclosure } from './AtlasDisclosure.tsx';
 import facts from '../data/catalog-review/owner-intake-label-facts.json';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
@@ -30,7 +30,7 @@ export function AtlasIntakePackageFacts({ productKey }: { productKey: string }) 
     <AtlasDisclosure title="روش استفاده و نگهداری" tone="guidance">
       {row?.labelPopulationFa && <p className="pb-2 text-sm leading-7">{row.labelPopulationFa}</p>}
       {row?.handlingFa && <p className="pb-2 text-sm leading-7">{row.handlingFa}</p>}
-      <p className="pb-2 text-sm leading-7">{row?.storageFa ?? (
+      <p className="pb-2 text-sm leading-7">{isPharmacistOnlyStorage(productKey) ? 'برای شرایط اختصاصی نگهداری با داروساز مشورت کنید.' : row?.storageFa ?? (
         getCatalogReferenceProfile(productKey)
           ? 'شرایط نگهداری و نکات پس از بازکردن را در بخش «شرایط نگهداری» همین صفحه ببینید.'
           : 'نگهداری پیش و پس از بازکردن برای همین بسته هنوز تأیید نشده است.'

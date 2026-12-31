@@ -13,7 +13,7 @@ export function PharmacistStorageReferences({load}: {load:()=>Promise<StorageRef
     if(rows){setRows(null);setTerm('');return;}
     setBusy(true);setFailed(false);
     try {
-      const result=(await load()).filter(r=>r.scope==='foreign');
+      const result=(await load()).filter(r=>['foreign','local_manufacturer','secondary_pack_review','pharmacist_label_reading','prepared_suspension_review'].includes(r.scope));
       if(!result.length) throw Error();
       setRows(result);
     } catch {setFailed(true);} finally {setBusy(false);}
@@ -22,10 +22,10 @@ export function PharmacistStorageReferences({load}: {load:()=>Promise<StorageRef
   const matches=rows?.filter(r=>normalize(r.name).includes(query)||String(r.row)===query);
   return <section className="no-print space-y-3 rounded-xl border p-3" dir="rtl">
     <button type="button" className="mano-btn-outline min-h-11" disabled={busy} aria-expanded={Boolean(rows)}
-      onClick={()=>void open()}>{busy?'در حال دریافت…':rows?'بستن منابع خارجی نگهداری':'منابع خارجی نگهداری'}</button>
+      onClick={()=>void open()}>{busy?'در حال دریافت…':rows?'بستن منابع نگهداری':'منابع نگهداری'}</button>
     {failed && <p role="alert">دریافت منابع ممکن نشد. دوباره تلاش کنید.</p>}
     {matches && <>
-      <p>فقط برای داروساز؛ این منابع جای برچسب بستهٔ ایران را نمی‌گیرند.</p>
+      <p>فقط برای داروساز؛ محدوده و منبع هر رکورد را بررسی کنید.</p>
       <label className="block">نام فرآورده یا شماره ردیف
         <input type="search" className="block w-full rounded-lg border p-2" value={term}
           onChange={e=>setTerm(e.target.value)} maxLength={100} />

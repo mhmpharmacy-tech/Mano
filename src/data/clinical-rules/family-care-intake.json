@@ -32,7 +32,7 @@
         "active": null,
         "form": null,
         "strength": null,
-        "pack": null,
+        "pack": "400 g",
         "manufacturer": null,
         "authorizationHolder": null
       },
@@ -170,7 +170,7 @@
         "active": null,
         "form": null,
         "strength": null,
-        "pack": null,
+        "pack": "۵ ساشهٔ ۵۰ گرمی",
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -742,7 +742,7 @@
     {
       "id": "cerelac-almond-puree",
       "category": "food",
-      "name": "سرلاک حریره بادام (پوره بادام؛ وزن و نوع بسته نیازمند تطبیق)",
+      "name": "سرلاک حریره بادام (پوره بادام؛ ۴۰۰ گرم)",
       "brand": "نستله",
       "source": "https://www.nestle.ir/fa/brands/cerelac-6-months",
       "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
@@ -757,7 +757,7 @@
         "active": null,
         "form": null,
         "strength": null,
-        "pack": null,
+        "pack": "400 g",
         "manufacturer": null,
         "authorizationHolder": null
       },
@@ -2082,7 +2082,7 @@
     {
       "id": "nystat-jaber",
       "category": "medicine",
-      "name": "نیستات — نیستاتین پودر تهیه سوسپانسیون خوراکی 100000 IU/mL؛ حجم بسته نامعلوم",
+      "name": "نیستات جابر — نیستاتین پودر تهیه سوسپانسیون خوراکی 100000 IU/mL؛ حجم نهایی ۱۲ میلی‌لیتر",
       "brand": "جابرابن حیان",
       "source": "https://pillix.ir/medicine/med-yrlx",
       "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
@@ -3018,7 +3018,7 @@
         "active": null,
         "form": "شامپو",
         "strength": null,
-        "pack": null,
+        "pack": "500 mL",
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -5302,9 +5302,9 @@
     {
       "id": "salbutamol-jaber-mdi-200",
       "category": "medicine",
-      "name": "سالبوتامول جابر — سالبوتامول (به صورت سولفات) اسپری استنشاقی با دوز اندازه‌گیری‌شده 100 µg/dose، 200 دوز",
+      "name": "سالبوترکس ۱۰۰ جابر — سالبوتامول (به صورت سولفات) اسپری استنشاقی با دوز اندازه‌گیری‌شده 100 µg/dose، 200 دوز",
       "brand": "داروسازی جابرابن حیان",
-      "source": "https://pillix.ir/medicine/med-hrf3",
+      "source": "https://www.jaber-pharma.com/fa-IR/DouranPortal/5205/ModuleViewer/view/15472/8",
       "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
       "irc": null,
       "verifiedLabel": null,

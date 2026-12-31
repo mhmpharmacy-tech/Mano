@@ -191,6 +191,17 @@ export const HomeScreen: React.FC = () => {
                 <ManoFeatureGlyph iconKey="Utensils" className="h-[18px] w-[18px] shrink-0" />
                 <span className="min-w-0 break-words text-center leading-5">رشد، تغذیه و مکمل</span>
               </button>
+              {([
+                { id: 'skin', label: 'پوست و پوشک', icon: 'Shield' },
+                { id: 'devices', label: 'راهنمای تجهیزات', icon: 'Thermometer' },
+              ] as const).map(item => (
+                <button key={item.id} type="button" onClick={() => navigate(FEATURES[item.id].route)}
+                  data-testid={'home-quick-' + item.id}
+                  className="flex min-h-[54px] min-w-0 items-center justify-center gap-2.5 rounded-[18px] border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-3 py-3.5 text-xs font-bold text-[var(--mano-family-hero-ink)] transition-colors hover:bg-[var(--mano-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] sm:text-sm">
+                  <ManoFeatureGlyph iconKey={item.icon} className="h-[18px] w-[18px] shrink-0" />
+                  <span className="min-w-0 break-words text-center leading-5">{item.label}</span>
+                </button>
+              ))}
               <button
                 type="button"
                 onClick={() => navigate(FEATURES['ask-pharmacist'].route)}
