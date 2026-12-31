@@ -35,7 +35,7 @@ class CatalogReferenceProfilesTest {
         assertEquals("pharmacist", staff.getString("audience"))
         val notes = shared.getJSONObject("entries")
         val references = staff.getJSONObject("entries")
-        assertEquals(77, notes.length())
+        assertEquals(76, notes.length())
         assertEquals(42, references.length())
         assertTrue(references.has("family:aptamil-fms"))
         assertTrue(notes.has("pack:facedoux-hydrasome-face-wash-200"))
@@ -484,7 +484,7 @@ class CatalogReferenceProfilesTest {
         val batch155 = rawByKey.filterValues { it.has("storageReview155") }
         val batch147 = rawByKey.filterValues { it.has("storageReview147") }
         val exact147 = setOf("pack:arvand-premilatic-20-tablets-60", "pack:gmp-prodigest-30", "pack:gmp-proflor-pouya-10")
-        val verifiedStorageAdditions = exact147 + setOf("pack:dana-omega3-plus-acde-60") + review175 + review336 + review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val verifiedStorageAdditions = setOf("family:nystat-jaber") + exact147 + setOf("pack:dana-omega3-plus-acde-60") + review175 + review336 + review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30"
@@ -960,7 +960,14 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(261, storageQuarantinedCount)
+        assertEquals(260, storageQuarantinedCount)
+        val nistatJaber = profiles.getValue("family:nystat-jaber")
+        assertTrue(nistatJaber.storageExact)
+        assertEquals("12 mL", nistatJaber.reportedPackFa)
+        assertTrue(nistatJaber.storageFa.contains("کمتر از ۳۰"))
+        assertTrue(nistatJaber.administrationFa.orEmpty().contains("دو مرحله تا خط نشانه"))
+        assertTrue(nistatJaber.administrationFa.orEmpty().contains("حجم نهایی است، نه مقدار آب"))
+        assertTrue(nistatJaber.afterOpeningNoteFa.orEmpty().contains("۷ روز در یخچال"))
         assertEquals(19, batch147.size)
         assertEquals(exact147, batch147.filterValues { it.getBoolean("storageExact") }.keys)
         assertEquals(7, batch147.values.count { it.getJSONObject("storageReview147").getString("scope") == "foreign_label_only" })
@@ -1342,8 +1349,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(351, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(360, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(350, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(361, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             6,
             notes.zip(displayNotes)
@@ -1524,7 +1531,6 @@ class CatalogReferenceProfilesTest {
         "family:montelukast-daroupakhsh-5-chew",
         "family:montex-aburaihan-5-chew",
         "family:mucolin-toliddaru-60",
-        "family:nystat-jaber",
         "family:plazilin-zahravi-15",
         "family:salbudic-caspian-120",
         "family:salbutamol-emad-120",
