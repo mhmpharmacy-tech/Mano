@@ -36,7 +36,7 @@ const metadata: Record<string, { slug: string; title: string; sources: string[];
   },
 };
 
-export const PARENT_ILLUSTRATED_ARTICLES: Article[] = ILLUSTRATED_CARE_GUIDES.map(guide => {
+export const PARENT_ILLUSTRATED_ARTICLES: Article[] = ILLUSTRATED_CARE_GUIDES.filter(guide => Object.hasOwn(metadata, guide.id)).map(guide => {
   const meta = metadata[guide.id];
   return {
     slug: meta.slug, titleFa: meta.title, subtitleFa: guide.note,

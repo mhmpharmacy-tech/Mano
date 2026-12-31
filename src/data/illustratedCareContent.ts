@@ -1,4 +1,4 @@
-export type Motif = 'wash'|'check'|'inhaler'|'breath'|'puff'|'spacer'|'mask'|'maskedPuff'|'rinse'|'dropper'|'nose'|'wipe'|'spray'|'diaper'|'water'|'dry'|'barrier'|'warning';
+export type Motif = 'wash'|'check'|'inhaler'|'breath'|'puff'|'spacer'|'mask'|'maskedPuff'|'rinse'|'dropper'|'nose'|'wipe'|'spray'|'diaper'|'water'|'dry'|'barrier'|'warning'|'eyeDrops'|'eyeClose'|'eyeOintment';
 type Step = { title: string; text: string; art: Motif };
 export type Guide = { id: string; title: string; note: string; steps: Step[]; sources: {title:string; url:string}[] };
 
@@ -20,6 +20,15 @@ export const ILLUSTRATED_CARE_GUIDES: Guide[] = [
       {title:'یک پاف',text:'یک پاف تجویزشده داخل محفظه بزنید و اجازه دهید کودک مطابق دستور دمیار آرام نفس بکشد. هر پاف جداگانه است.',art:'maskedPuff'},
       {title:'پایان',text:'ماسک را بردارید. پس از کورتون، در صورت توانایی دهان را آبکشی و آب را بیرون بریزید و پوست صورت را پاک کنید.',art:'rinse'},
     ], sources:[{title:'MedlinePlus · دمیار',url:'https://www.medlineplus.gov/ency/patientinstructions/000042.htm'}],
+  },
+  {
+    id:'eye-care', title:'قطره و پماد چشم', note:'فقط فرآورده مخصوص چشم را مطابق نسخه استفاده کنید. تاریخ انقضا، مدت مصرف پس از باز شدن و شرایط نگهداری را روی بسته بررسی کنید.',
+    steps:[
+      {title:'آماده‌سازی',text:'دست‌ها را بشویید. نام دارو و چشم مورد نظر را بررسی کنید. اگر کودک لنز دارد، درباره خارج کردن آن از پزشک یا داروساز بپرسید.',art:'wash'},
+      {title:'چکاندن قطره',text:'سر کودک را راحت به عقب متمایل کنید. پلک پایین را آرام پایین بکشید و مقدار تجویزشده را در فضای داخل پلک بچکانید. نوک قطره‌چکان به چشم، مژه یا پوست نخورد.',art:'eyeDrops'},
+      {title:'بستن چشم',text:'کودک چشم را آرام ببندد و نمالد. در صورت توصیه پزشک، کنار داخلی چشم نزدیک بینی را به‌آرامی و طبق دستور فشار دهید.',art:'eyeClose'},
+      {title:'اگر پماد هم تجویز شده',text:'در مصرف هم‌زمان، ابتدا قطره را بچکانید و دست‌کم ۵ دقیقه صبر کنید. سپس مقدار تجویزشده پماد چشمی را در فضای پلک پایین بگذارید، بدون تماس نوک تیوپ. تاری دید کوتاه‌مدت ممکن است رخ دهد.',art:'eyeOintment'},
+    ], sources:[{title:'Moorfields · قطره چشم',url:'https://www.moorfields.nhs.uk/for-patients/information-hub/how-to-use-your-eye-drops'},{title:'CUH · مراقبت چشم کودک',url:'https://www.cuh.nhs.uk/patient-information/eye-care-for-your-child/'}],
   },
   {
     id:'nasal-drops', title:'قطره بینی', note:'سالین استریل با قطره دارویی فرق دارد. در شیرخوار فقط فرآورده و مقدار مناسب سن را به کار ببرید.',

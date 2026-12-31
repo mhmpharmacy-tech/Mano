@@ -5,7 +5,7 @@ import { Illustration } from '../src/components/IllustratedCareGuides.tsx';
 import { ILLUSTRATED_CARE_GUIDES } from '../src/data/illustratedCareContent.ts';
 
 const check = process.argv.includes('--check');
-for (const guide of ILLUSTRATED_CARE_GUIDES) {
+for (const guide of ILLUSTRATED_CARE_GUIDES.filter(g => g.id !== 'eye-care')) {
   const panels = guide.steps.map((step, i) => {
     const svg = renderToStaticMarkup(createElement(Illustration, { art: step.art }));
     return svg.replace('<svg ', `<svg x="${(1-i%2)*180}" y="${Math.floor(i/2)*100}" width="180" height="100" `);

@@ -51,6 +51,14 @@ export function Illustration({art}:{art:Motif}) {
       <g transform="translate(75 71) rotate(38) scale(.55) translate(-38 -48)">{spray}</g>
       <path d="M83 59l-7-13m0 0 0 6m0-6 6 3" stroke="#168479"/>
     </g>}
+    {(art==='eyeDrops'||art==='eyeClose'||art==='eyeOintment')&&<g>
+      <path d="M38 58Q62 34 91 35Q120 34 145 58Q120 81 91 81Q62 81 38 58Z" fill="white"/>
+      {art!=='eyeClose'&&<><circle cx="91" cy="58" r="13" fill="#b4e1d8"/><circle cx="91" cy="58" r="5" fill="#205b5b"/></>}
+      {art==='eyeClose'&&<path d="M44 58Q91 73 140 58" stroke="#205b5b" strokeWidth="3"/>}
+      {art==='eyeDrops'&&<g><path d="M81 3h20v14l-10 9-10-9z" fill="#b4e1d8"/><g transform="translate(91 29) scale(.45)">{drop}</g></g>}
+      {art==='eyeOintment'&&<g><path d="M29 19l26-8 14 19-25 11z" fill="#b4e1d8"/><path d="M64 28l9 5-6 3-5-3z" fill="white"/><path d="M75 70q17 8 32 0" stroke="#dda655" strokeWidth="4"/></g>}
+      {art==='eyeClose'&&<path d="M145 51l-7 5m0 0 2-5m-2 5 5 1" stroke="#168479"/>}
+    </g>}
     {art==='wipe'&&<g><g transform="translate(10 4)">{nose}</g><path d="M103 65l26-22 22 24-27 18z" fill="white"/></g>}
     {art==='diaper'&&<g transform="translate(45 0)">{diaper}<path d="M26 39l15 5m32-5-15 5" stroke="#168479"/></g>}
     {art==='water'&&<g transform="translate(45 7)"><g transform="translate(30 35)">{drop}</g><g transform="translate(49 44) scale(.75)">{drop}</g><path d="M0 65q28-13 58 0" stroke="#1596b0"/></g>}
