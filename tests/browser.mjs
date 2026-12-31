@@ -878,6 +878,15 @@ async function verifyAtlasComparePicker(browser, errors) {
     await unpicked.first().click();
     assert.equal(await cards.count(), 4);
     assert.equal(await unpicked.first().isDisabled(), true);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const boxes = await cards.evaluateAll(nodes => nodes.map(node => {
+      const rect = node.getBoundingClientRect();
+      return { top: rect.top, left: rect.left, right: rect.right };
+    }));
+    assert.ok(boxes.every(box => Math.abs(box.top - boxes[0].top) < 1), "Four comparison cards share a row on wide screens");
+    const ordered = [...boxes].sort((a, b) => a.left - b.left);
+    assert.ok(ordered.every((box, index) => index === 0 || box.left >= ordered[index - 1].right), "Comparison cards must not overlap");
+    await page.setViewportSize({ width: 360, height: 800 });
     await panel.getByRole("button", { name: "مشاهده نتیجهٔ مقایسه", exact: true }).click();
     assert.equal(await panel.getByRole("heading", { name: "نتیجهٔ مقایسه", exact: true }).evaluate(el => el === document.activeElement), true);
     await assertNoPageOverflow(page, "Four atlas product cards at 360px");
