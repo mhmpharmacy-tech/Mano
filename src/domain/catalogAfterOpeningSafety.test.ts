@@ -2271,13 +2271,13 @@ test('127 review: only the 76 shared notes appear in the atlas, never the 42 pha
   assert.equal(shared.audience,'shared');
   assert.equal(staff.audience,'pharmacist');
   assert.equal(Object.keys(shared.entries).length,76);
-  assert.equal(Object.keys(staff.entries).length,42);
-  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,118);
+  assert.equal(Object.keys(staff.entries).length,46);
+  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,122);
   for(const [key,note] of Object.entries({...shared.entries,...staff.entries})){
     const visible=Object.hasOwn(shared.entries,key);
-    assert.equal(note.scope==='foreign',!visible);
+    assert.equal(['foreign','local_manufacturer'].includes(note.scope),!visible);
     assert.ok(note.sources.length && note.sources.every(s=>s.startsWith('https://')));
-    assert.equal(getCatalogReferenceProfile(key)?.storageExact,false,key);
+    assert.equal(getCatalogReferenceProfile(key)?.storageExact,note.scope === 'local_manufacturer',key);
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
     assert.equal(html.includes('shared-storage-guidance'),visible,key);
     assert.equal(html.includes(note.text),visible,key);
@@ -2341,4 +2341,18 @@ test('Jaber Nistat: 12 mL is final volume, not water to add; only prepared suspe
   const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
   assert.match(html,/پس از آماده‌سازی، سوسپانسیون تا ۷ روز در یخچال.*یخ‌زدگی/);
   assert.doesNotMatch(html,/shared-storage-guidance|حجم بسته نامعلوم|۷ تا ۱۴ روز/);
+});
+
+
+test('four pharmacist storage records stay out of public atlas rendering', () => {
+  const staff = JSON.parse(readFileSync(new URL('../data/clinical-rules/storage-references-pharmacist.json', import.meta.url), 'utf8'));
+  for (const key of ["family:cetirizine-daroupakhsh","family:stadin-g-raha-200","family:stadin-dc-raha-200","family:stadin-d-raha-200"]) {
+    const profile = getCatalogReferenceProfile(key)!;
+    assert.equal(staff.entries[key].scope, 'local_manufacturer');
+    assert.ok(staff.entries[key].text.includes(profile.storageFa));
+    const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey: key }));
+    assert.ok(!html.includes(profile.storageFa), key);
+    assert.ok(!html.includes(profile.afterOpeningNoteFa!), key);
+    assert.ok(html.includes('برای شرایط اختصاصی نگهداری با داروساز مشورت کنید.'), key);
+  }
 });
