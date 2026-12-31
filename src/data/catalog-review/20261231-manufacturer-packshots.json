@@ -18,6 +18,40 @@
       "imageOrigin": "manufacturer_pack_render",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false
+    },
+    {
+      "key": "pack:iramox-bd-kosar-200",
+      "nameFa": "ایراموکس بی دی کوثر ۲۰۰",
+      "nameEn": "Iramox BD 200",
+      "brand": "داروسازی کوثر",
+      "form": "پودر تهیه سوسپانسیون خوراکی",
+      "pack": "۷۰ میلی‌لیتر",
+      "group": "medicine",
+      "source": "https://cosarpharm.com/wp-content/uploads/2025/11/iramox-BD-200-f-scaled.png",
+      "sourceSha256": "bced3ad5f255976b20afe5fc879cc4314dd332b3a53ddd8b45a195d87b43ddf8",
+      "path": "/assets/images/manufacturer-references/83cd5ca3f8042a3ae6eceb716fcf26f45a3b09d93d6b33b7a70a839bb81cf866.webp",
+      "sha256": "83cd5ca3f8042a3ae6eceb716fcf26f45a3b09d93d6b33b7a70a839bb81cf866",
+      "rights": "owner_attested_republication",
+      "imageOrigin": "manufacturer_pack_render",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "key": "pack:iramox-bd-kosar-400",
+      "nameFa": "ایراموکس بی دی کوثر ۴۰۰",
+      "nameEn": "Iramox BD 400",
+      "brand": "داروسازی کوثر",
+      "form": "پودر تهیه سوسپانسیون خوراکی",
+      "pack": "۷۰ میلی‌لیتر",
+      "group": "medicine",
+      "source": "https://cosarpharm.com/wp-content/uploads/2025/11/IRAMOX-BD-400-1-scaled.png",
+      "sourceSha256": "7c0674a621753039d34dc37a70fe3c74cc4e86bb71fe1ead332eadc5f0daae8d",
+      "path": "/assets/images/manufacturer-references/248291f46264f3dcaaaf9268aecfcb2be7e74d76a4177907742777836e89c814.webp",
+      "sha256": "248291f46264f3dcaaaf9268aecfcb2be7e74d76a4177907742777836e89c814",
+      "rights": "owner_attested_republication",
+      "imageOrigin": "manufacturer_pack_render",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
     }
   ]
 }
