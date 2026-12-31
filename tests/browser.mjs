@@ -1359,10 +1359,22 @@ async function verifyRetiredAtlasSearch(browser, errors) {
         assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /تصویر نماینده؛ عکس دقیق این فرآورده نیست/);
         assert.equal(await result.locator("img").count(), 1, "Folimax has a labeled photographic reference");
       } else {
-        assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /مرجع تصویری عمومی در صفحه اختصاصی؛ توصیه مصرف کودک نیست/);
-        assert.equal(await result.locator("img").count(), 0, "Restricted reference must remain detail-only");
+        assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /مرجع تصویری عمومی؛ توصیه مصرف کودک نیست/);
+        const photo = result.locator('img[src*="51cfc87aa08415b74"]');
+        assert.equal(await photo.count(), 1, "Owner-authorized Feroglobin general reference must be visible");
+        await photo.scrollIntoViewIfNeeded();
+        await photo.evaluate(img => img.decode());
+        assert.ok(await photo.evaluate(img => img.naturalWidth > 0));
       }
     }
+    await search.fill("تاماویر");
+    const tamavirResult = catalog.locator("ul > li").filter({ has: page.locator('[data-atlas-product-link="family:tamavir-60-75"]') });
+    await tamavirResult.waitFor();
+    assert.match(await tamavirResult.getByTestId("atlas-result-photo-status").textContent(), /مرجع آرشیوی کم‌وضوح.*حجم بسته از تصویر تأیید نشده/);
+    const tamavirPhoto = tamavirResult.locator('img[src*="7c21ee5ffaa084a5"]');
+    await tamavirPhoto.scrollIntoViewIfNeeded();
+    await tamavirPhoto.evaluate(img => img.decode());
+    assert.ok(await tamavirPhoto.evaluate(img => img.naturalWidth > 0));
     await search.fill("استامینوفن فارماشیمی");
     const resultFor = (key) => catalog.locator("ul > li").filter({ has: page.locator('[data-atlas-product-link="'+key+'"]') });
     const existing125 = resultFor("family:acetaminophen-pharmachemi-rectal-125");

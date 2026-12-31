@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { atlasResidualReference, atlasResidualSearchNotice, atlasDisplayableIdentificationReference } from './atlasResidualReference.ts';
+import { atlasResidualReference, atlasResidualSearchNotice, atlasDisplayableIdentificationReference, atlasOwnerGalleryReference } from './atlasResidualReference.ts';
 import { findPublicAtlasProduct, atlasProductPhotoState } from './publicAtlasProduct.ts';
 
 test('active residual products retain distinct limitations without becoming ordinary product images',()=>{
@@ -224,4 +224,20 @@ test('owner-retired packages have no active atlas reference',async()=>{
    assert.equal(atlasResidualReference(key),undefined);
    assert.equal(atlasProductPhotoState(key).kind,'missing');
  }
+});
+
+test('owner gallery references expose only Tamavir and Feroglobin without exact-photo promotion',()=>{
+  for (const [key,kind] of [
+    ['family:tamavir-60-75','reviewed_alternate'],
+    ['family:vitabiotics-feroglobin-plus-liquid-200','general_only'],
+  ] as const) {
+    const ref=atlasOwnerGalleryReference(key);
+    assert.equal(ref?.kind,kind);
+    assert.ok(ref?.path && ref.warning);
+    assert.equal(ref.path,atlasResidualReference(key)?.path);
+    assert.equal(findPublicAtlasProduct(key),undefined);
+    assert.notEqual(atlasProductPhotoState(key).kind,'available');
+  }
+  for (const key of ['family:alltone-folimax-30','family:alfamino-400-recall-review','family:oseltamivir-mahhakim-60','unknown']) assert.equal(atlasOwnerGalleryReference(key),undefined);
+  assert.equal(atlasDisplayableIdentificationReference('family:vitabiotics-feroglobin-plus-liquid-200'),undefined);
 });
