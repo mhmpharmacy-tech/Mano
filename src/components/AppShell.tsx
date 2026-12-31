@@ -519,7 +519,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       <nav
         ref={mobileNavRef}
         aria-label={isPharmacistWorkspace ? 'ناوبری موبایل پرتال داروسازان' : 'ناوبری موبایل'}
-        className={`fixed bottom-0 left-0 right-0 z-30 rounded-t-[24px] border-t px-1.5 shadow-[var(--mano-shadow-nav)] lg:hidden ${
+        className={`fixed bottom-0 left-0 right-0 z-30 rounded-t-[24px] border-t px-1.5 pb-[env(safe-area-inset-bottom)] shadow-[var(--mano-shadow-nav)] lg:hidden ${
           isPharmacistWorkspace
             ? 'border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/95 backdrop-blur-xl'
             : 'mano-glass-bar'
