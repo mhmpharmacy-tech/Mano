@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 398 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 387 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 398);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 313);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 387);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 324);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -156,6 +156,68 @@ const batchThreeNotes: Record<string,string> = {
   "family:zadikid-alhavi": "ظرف یک ماه",
   "family:zimexir-exir": "۱۰ روز پس از تهیه",
   "pack:bildex-raha-250": "چهار ماه"
+};
+const approved15: Record<string,[string,string]> = {
+  "family:biomil-plus-junior-400": [
+    "پودر در جای خشک و خنک نگهداری شود.",
+    "پودر خشک تا ۳۰ روز پس از باز کردن قوطی مصرف شود. شیر آماده‌شده را ظرف یک ساعت مصرف کنید."
+  ],
+  "family:amoxicillin-loghman": [
+    "پودر خشک آموکسی‌سیلین لقمان را در دمای زیر ۳۰ درجهٔ سانتی‌گراد و دور از نور نگه دارید.",
+    "پس از تهیه در یخچال نگهداری و از یخ‌زدگی محافظت شود. باقیمانده پس از ۱۴ روز از زمان تهیه دور ریخته شود."
+  ],
+  "family:amoxicillin-loghman-125": [
+    "پودر خشک آموکسی‌سیلین لقمان را در دمای زیر ۳۰ درجهٔ سانتی‌گراد و دور از نور و رطوبت نگه دارید.",
+    "پس از تهیه در یخچال نگهداری و از یخ‌زدگی محافظت شود. باقیمانده پس از ۱۴ روز از زمان تهیه دور ریخته شود."
+  ],
+  "family:fexofenadine-amin-120": [
+    "در دمای زیر ۳۰ درجه سانتی‌گراد و دور از نور و دسترس کودکان نگهداری شود؛ از یخ‌زدگی محافظت کنید.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:dilice-4-lotion-60": [
+    "دور از نور، رطوبت و دسترس کودکان و در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:argibest-nutribest": [
+    "در دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:kidssi-appetite": [
+    "در جای خشک و خنک، محافظت‌شده از گرما و نور نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:pediabest-colic-mint-30": [
+    "به صورت ایستاده، در جای خشک زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور، گرما و دید و دسترس کودکان نگهداری شود؛ یخ نزند.",
+    "پس از بازشدن در یخچال نگهداری و ظرف ۳۰ روز مصرف شود."
+  ],
+  "family:eczacin-atopy-control-50": [
+    "در دمای اتاق ۱۵ تا ۲۵ درجه سانتی‌گراد، دور از دسترس کودکان نگهداری شود.",
+    "پس از باز کردن، ۱۲ ماه (نماد ظرف باز 12M)."
+  ],
+  "pack:cinere-baby-moisturizer-75": [
+    "در جای خشک و خنک، دور از آفتاب و دسترس کودکان نگهداری شود.",
+    "طبق نماد ظرف باز ۱۲M تا ۱۲ ماه پس از بازکردن مصرف شود."
+  ],
+  "family:sunsafe-kids-spf30": [
+    "در دمای ۱۵ تا ۳۰ درجه سانتی‌گراد، دور از نور خورشید و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:bioformula-megakid-200": [
+    "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت و دید و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود.",
+    "حداکثر تا ۳ ماه پس از بازشدن بطری مصرف شود."
+  ],
+  "family:buddy-baby-arginine-multi-200": [
+    "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت و دسترس کودکان نگهداری شود.",
+    "پس از بازکردن بطری در یخچال نگهداری و طی ۳۰ روز مصرف شود."
+  ],
+  "family:dana-omega3-plus-kids-100": [
+    "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:vanda-bonizom-plus-150": [
+    "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، جای خشک و دور از نور مستقیم و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ]
 };
 const approved23: Record<string,[string|null,string]> = {
   "base:nan-optipro-2": [
@@ -427,7 +489,7 @@ test('original 75 reconciled storage records remain held except explicitly scope
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved23))) {
+  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved23) && !(row.key in approved15))) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -571,7 +633,13 @@ test('second batch distinguishes first opening, prepared suspensions and no nume
       assert.equal(p.afterOpeningNoteFa?.includes('دمای اتاق'),phrase.includes('دمای اتاق'),key);
     } else if (phrase==='مهلت عددی') assert.doesNotMatch(p.afterOpeningNoteFa ?? '',/روز|ماه|هفته/);
   }
-  for(const held of ['family:amoxicillin-loghman','family:amoxicillin-loghman-125','family:clavonate-arad']) {
+  for(const key of ['family:amoxicillin-loghman','family:amoxicillin-loghman-125']) {
+    const pack=getCatalogReferenceProfile(key);
+    assert.equal(pack?.storageExact,true);
+    assert.match(pack?.afterOpeningNoteFa ?? '', /یخچال.*۱۴ روز از زمان تهیه/);
+    assert.equal(pack?.storageFa.includes('رطوبت'),key.endsWith('-125'));
+  }
+  for(const held of ['family:clavonate-arad']) {
     assert.equal(getCatalogReferenceProfile(held)?.storageExact,false,held);
   }
 });
@@ -635,4 +703,18 @@ test('21 package storage decisions and two PAO-only creams preserve separate clo
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
     assert.ok((!storage || html.includes(storage)) && html.includes(note),key);
   }
+});
+
+test('15 package-specific storage decisions; no clock from unrelated products', () => {
+  assert.equal(Object.keys(approved15).length,15);
+  for(const [key,[storage,note]] of Object.entries(approved15)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row?.storageExact,key);
+    assert.ok(!row.missingFields.includes('storageExact'),key);
+    assert.equal(row.storageFa,storage,key);
+    assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null),note,key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(html.includes(storage) && html.includes(note),key);
+  }
+  assert.match(approved15['family:biomil-plus-junior-400'][1], /پودر خشک تا ۳۰ روز.*شیر آماده‌شده را ظرف یک ساعت/);
 });
