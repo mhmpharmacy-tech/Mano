@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 79,
+    "withExactStorage": 84,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -867,8 +867,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "در صورت وجود آهن یا کلسیم، با لووتیروکسین حداقل ۴ ساعت فاصله رعایت شود. فاصله از تتراسایکلین‌ها و فلوروکینولون‌ها طبق برچسب همان آنتی‌بیوتیک تعیین شود؛ برای زینک، آنتی‌بیوتیک حداقل ۲ ساعت قبل یا ۴ تا ۶ ساعت بعد مصرف شود. در صورت وجود ویتامین K، تداخل با وارفارین و دیگر آنتاگونیست‌های ویتامین K بررسی شود؛ دریافت پایدار ویتامین K و پایش INR با نظر پزشک ضروری است. این مکانیسم را به همه ضدانعقادهای خوراکی تعمیم ندهید. وجود ویتامین K در نسخه کیندر یوروویتال هنوز نیازمند تطبیق برچسب است.",
       "warningsFa": "سقف مجاز روزانه ویتامین D طبق NIH ODS (مجموع کل منابع): ۰ تا ۶ ماه ۱۰۰۰ واحد، ۷ تا ۱۲ ماه ۱۵۰۰ واحد، ۱ تا ۳ سال ۲۵۰۰ واحد، ۴ تا ۸ سال ۳۰۰۰ واحد. UL ویتامین A پیش‌ساخته (رتینول و رتینیل‌استرها) در کودکان از تولد تا ۳ سال ۶۰۰ mcg RAE/day است؛ UL مذکور برای کاروتنوئیدهای پیش‌ساز تعیین نشده است. تبدیل IU به RAE به شکل شیمیایی وابسته است؛ هم‌پوشانی با قطره A+D بررسی شود. در صورت وجود زینک در ترکیب، مجموع دریافت روزانه از سقف NIH ODS (۰ تا ۶ ماه ۴ میلی‌گرم، ۷ تا ۱۲ ماه ۵ میلی‌گرم، ۱ تا ۳ سال ۷ میلی‌گرم، ۴ تا ۸ سال ۱۲ میلی‌گرم) فراتر نرود. اگر فرآورده حاوی آهن است (مانند قطره میم حاوی آهن)، دور از دسترس کودک نگهداری شود؛ مصرف اتفاقی آهن از علل اصلی مسمومیت شدید کودکان است. طبق AAP، کودک سالم با تغذیه متعادل معمولاً نیاز به مولتی‌ویتامین اضافی فراتر از نیاز تغذیه‌ای ندارد؛ مکمل‌یاری هدفمند، برنامه ملی و شرایط کمبود یا بیماری جداگانه ارزیابی شوند. ادعای تقویت ایمنی یا جلوگیری از بیماری جدی برای همه کودکان تأیید نشده است. UL با RDA یا مقدار درمانی تحت نظارت پزشک یکسان نیست. مجموع دریافت از غذای غنی‌شده، شیرخشک، مکمل‌ها و داروها با توجه به واحد، شکل شیمیایی و سن کودک بررسی شود؛ در صورت نامعلوم بودن ترکیب، مقدار صفر فرض نشود. یادداشت ثبت‌شده بسته: دو صفحه داروخانه؛ برند الحاوی، تولیدکننده دقیق و IRC نیازمند تطبیق. فهرست اولیه ترکیبات؛ مقدار و واحد هر ترکیب از برچسب واقعی بررسی شود. با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "داخل جعبه، دور از نور و در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود. دور از دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -877,12 +877,12 @@
         "strength",
         "manufacturer",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
+        "https://statics.darukade.com/Images/Products/1257386732202341611.jpg",
         "https://sabads.com/product/alhavi-vitokid/",
         "https://www.davacenter.com/product/alhavi-vitokid-drop-15ml/",
         "https://drdanyali.com/",
@@ -908,7 +908,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از باز کردن در بطری و نصب قطره‌چکان، ظرف یک ماه مصرف شود.",
       "nutrientFacts": [
         {
           "ingredientFa": "ویتامین A",
@@ -995,7 +995,14 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "مولتی‌ویتامین کودکان (حاوی ویتامین‌های A تا E طبق بروشور)",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "supplementStorageEvidence": {
+        "source": "https://statics.darukade.com/Images/Products/1257386732202341611.jpg",
+        "sha256": "a2d9c77f613a6db1a50f253d7600b55d3dbe1cd480b2ffb036bd0cd734ca2a6a",
+        "approvedOn": "2026-12-31",
+        "scope": "storage_only",
+        "openingInterval": "P1M"
+      }
     },
     {
       "key": "base:meyer-mim-drops",
@@ -2950,8 +2957,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "مصرف هم‌زمان با سایر مکمل‌های حاوی ویتامین D یا A (از جمله روغن کبد ماهی و مولتی‌ویتامین‌ها) خطر هایپرکلسمی و مسمومیت ویتامین A را افزایش می‌دهد. داروهای ضدتشنج القاکننده آنزیم (مانند فنوباربیتال و فنی‌توئین) و کورتیکواستروئیدها نیاز به پایش سطح ویتامین D توسط پزشک دارند. رتینوئیدهای سیستمیک ممکن است خطر مسمومیت ویتامین A را افزایش دهند؛ مصرف هم‌زمان مکمل ویتامین A نیازمند بررسی پزشک/داروساز است.",
       "warningsFa": "دریافت معمول ویتامین D شیرخوار تا ۱۲ ماه ۴۰۰ IU/day (۱۰ mcg/day) است. UL دریافت کل از غذا، شیرخشک و مکمل طبق NIH: تولد تا ۶ ماه ۱۰۰۰ IU/day و ۷ تا ۱۲ ماه ۱۵۰۰ IU/day؛ UL دوز هدف یا سقف درمان تحت نظارت پزشکی نیست. UL ویتامین A پیش‌ساخته (رتینول و رتینیل‌استرها) در تولد تا ۱۲ ماه و ۱ تا ۳ سال ۶۰۰ mcg RAE/day است؛ برای کاروتنوئیدهای پیش‌ساز ویتامین A همین UL تعیین نشده است. در ترکیبات مخلوط سهم رتینول/رتینیل‌استر محاسبه شود؛ تبدیل IU به RAE به شکل شیمیایی وابسته است. تفاوت قطره‌چکان‌ها: اندازه قطره و حجم درجه‌بندی متفاوت‌اند؛ مقدار A و D در هر واحد مصرف باید از برچسب همان بسته بررسی شود. آستانه حجمی شیرخشک غنی‌شده در منابع آمریکایی متفاوت گزارش شده است: CDC و صفحه آموزشی AAP حدود ۳۲ اونس در روز و سیاست شیردهی AAP سال ۲۰۲۲ کمتر از ۲۸ اونس در روز را برای دریافت مکمل مطرح می‌کند. این اعداد به شیرخشک ایران با غلظت نامشخص تعمیم داده نشوند؛ مقدار ویتامین D واقعی دریافتی و سیاست محلی بررسی شود. WHO مکمل‌یاری جمعیتی ویتامین A برای کاهش مرگ‌ومیر و بیماری را در شیرخواران ۱ تا ۵ ماه توصیه نمی‌کند؛ مکمل‌یاری دوزبالا برای ۶ تا ۵۹ ماه فقط در مناطق دارای مشکل کمبود ویتامین A توصیه می‌شود. این توصیه‌ها با درمان کمبود، پروتکل‌های ملی و دریافت تغذیه‌ای روزمره یکسان نیستند. یادداشت ثبت‌شده بسته: غلظت به گزارش داروخانه، نه دستور مصرف. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص. با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "پیش از بازکردن در جای خشک و دمای کمتر از ۲۵ درجهٔ سانتی‌گراد نگهداری شود. دور از دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -2960,12 +2967,12 @@
         "strength",
         "manufacturer",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
+        "https://statics.darukade.com/Images/Products/125372174820241121.jpg",
         "https://sabads.com/product/eurho-vital-a-d-drops-30ml/",
         "https://darunex.com/product/eurovital-drops/",
         "https://www.darukade.com/",
@@ -2990,7 +2997,7 @@
       "excipientNoteFa": "پایه روغنی یا طعم‌دهنده و آنتی‌اکسیدان؛ در صورت حساسیت به طعم‌دهنده یا آلرژی به ماهی/سویا، فهرست ترکیبات جانبی روی بسته کنترل شود.",
       "timingNoteFa": "به‌دلیل محلول‌بودن در چربی، معمولاً همراه غذا یا شیر بهتر جذب می‌شود. با قطره‌چکان مدرج همان بطری اندازه‌گیری شود و از دادن هم‌زمان چند مکمل مشابه خودداری شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از بازکردن در یخچال نگهداری شود. روی این بخش از بسته مهلت عددی ذکر نشده است.",
       "nutrientFacts": [
         {
           "ingredientFa": "ویتامین A",
@@ -3013,7 +3020,14 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۳۰ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "ویتامین A — ۱۵۰۰ واحد بین‌المللی (IU) / ۱ میلی‌لیتر (mL)، ویتامین D3 — ۴۰۰ واحد بین‌المللی (IU) / ۱ میلی‌لیتر (mL)",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "supplementStorageEvidence": {
+        "source": "https://statics.darukade.com/Images/Products/125372174820241121.jpg",
+        "sha256": "71226195b7c5b4b649c37dcbbf814fe410df45fa422386a0afd67fc6a0f784b9",
+        "approvedOn": "2026-12-31",
+        "scope": "storage_only",
+        "openingInterval": null
+      }
     },
     {
       "key": "base:vivakids-ad-drops",
@@ -49316,8 +49330,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "دور از نور و رطوبت و در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود. دور از دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -49325,12 +49339,12 @@
         "strength",
         "pack",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
+        "https://statics.darukade.com/Images/Products/145252009520212331.jpg",
         "https://mosbatesabz.com/product/shaygan-darou-afshan-pedia-a-d-plus-k-oral-drops/",
         "https://www.darukade.com",
         "https://mosbatesabz.com"
@@ -49348,7 +49362,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از هر بار مصرف در بطری را محکم ببندید. تا ۳۰ روز پس از بازکردن قابل استفاده است.",
       "nutrientFacts": [
         {
           "ingredientFa": "ویتامین A",
@@ -49379,7 +49393,14 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۳۰ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "ویتامین‌های A، D و K",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "supplementStorageEvidence": {
+        "source": "https://statics.darukade.com/Images/Products/145252009520212331.jpg",
+        "sha256": "1f034e2048a5359753e37cb24ae5086061acb71f0acc6ec965e9a5e866136132",
+        "approvedOn": "2026-12-31",
+        "scope": "storage_only",
+        "openingInterval": "P30D"
+      }
     },
     {
       "key": "pack:osteo-healthimin-200",
@@ -52721,8 +52742,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "داخل جعبه، در جای خشک و خنک، دور از نور و در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد نگهداری شود. دور از دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -52730,12 +52751,12 @@
         "active",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 80,
       "completenessTier": "high",
       "sources": [
+        "https://vitaaria.com/vita-biotics/wp-content/uploads/2021/11/Immunace-Liquid-Back-New.webp",
         "https://genesabz.com/product/14750/vitabiotics-immunace",
         "https://www.darukade.com",
         "https://mosbatesabz.com"
@@ -52753,7 +52774,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از مصرف در بطری را کاملاً ببندید. حداکثر تا سه ماه پس از بازکردن مصرف شود.",
       "nutrientFacts": [
         {
           "ingredientFa": "ویتامین D3",
@@ -52904,7 +52925,14 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "مکمل تغذیه‌ای/گیاهی کودک (جدول دقیق ویتامین‌ها، مواد معدنی و دوز روی برچسب بررسی شود)",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "supplementStorageEvidence": {
+        "source": "https://vitaaria.com/vita-biotics/wp-content/uploads/2021/11/Immunace-Liquid-Back-New.webp",
+        "sha256": "61c041b3656c9a55880fbb65acb254ed78d5b309130e3bf4494c6ae494945283",
+        "approvedOn": "2026-12-31",
+        "scope": "storage_only",
+        "openingInterval": "P3M"
+      }
     },
     {
       "key": "pack:baby-and-dad-royal-sleep-30",
@@ -53013,8 +53041,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "داخل جعبه، در جای خشک و خنک، دور از نور و در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود. دور از دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -53022,12 +53050,12 @@
         "active",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 80,
       "completenessTier": "high",
       "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/cff972241d39c28ffa8a5e202283d359443202f6/docs/review/care-packshot-originals/20261221-residual-nine/vitane-irovit-lipo-forte-30.webp",
         "https://darunet.com/product/قطره-آیروویت-ویتان/",
         "https://www.darukade.com"
       ],
@@ -53043,7 +53071,7 @@
       "excipientNoteFa": "احتمال وجود طعم‌دهنده، شیرین‌کننده (سوربیتول/سوکروز) یا حامل لیپوزومال؛ برای حساسیت، دیابت یا عدم تحمل قندی، فهرست ترکیبات جانبی روی جعبه بررسی شود.",
       "timingNoteFa": "با فاصله از شیر و لبنیات، کلسیم و چای مصرف شود (جذب بهتر با ویتامین C). برای کاهش تیرگی دندان، پس از مصرف آب یا شست‌وشوی ملایم دهان مفید است.",
       "redFlagsFa": "بلع تصادفی بیش‌ازحد (اورژانس مسمومیت)، استفراغ مکرر، درد شدید شکم، سیاه‌شدن شدید/خونی مدفوع، بی‌حالی یا واکنش آلرژیک (کهیر، تورم صورت، تنگی نفس).",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "پس از هر بار مصرف در بطری را محکم ببندید. روی این بخش از بسته مهلت عددی ذکر نشده است.",
       "nutrientFacts": [
         {
           "ingredientFa": "آهن (لیپوزومال)",
@@ -53058,7 +53086,14 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۳۰ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "آهن لیپوزومال (مقدار دقیق آهن المنتال روی جعبه کنترل شود)",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "supplementStorageEvidence": {
+        "source": "https://github.com/mhmpharmacy-tech/Mano/blob/cff972241d39c28ffa8a5e202283d359443202f6/docs/review/care-packshot-originals/20261221-residual-nine/vitane-irovit-lipo-forte-30.webp",
+        "sha256": "c9d49d563280afd98ef178f81a3de7cd431a23898a0f080234f4ecac27b01fdb",
+        "approvedOn": "2026-12-31",
+        "scope": "storage_only",
+        "openingInterval": null
+      }
     },
     {
       "key": "pack:alltone-allbone-liquid-200",

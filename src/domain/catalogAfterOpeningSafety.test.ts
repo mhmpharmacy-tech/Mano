@@ -126,8 +126,9 @@ test('reviewed age for OsteoJuice does not activate a dose or clear FerroKids ho
   assert.equal(ferro?.storageExact, false);
 });
 
+const supplementNotes: Record<string,string> = {"base:alhavi-vitokid": "یک ماه", "base:eurhovital-ad-drops": "یخچال", "pack:darou-afshan-pedia-ad-plus-k": "۳۰ روز", "pack:vitabiotics-immunace-liquid-200": "سه ماه", "pack:vitane-irovit-lipo-forte-30": "محکم ببندید"};
 const syrupKeys = ["family:cetirizine-daroupakhsh", "family:stadin-g-raha-200", "family:stadin-dc-raha-200", "family:stadin-d-raha-200"];
-test('original 75 reconciled storage records remain held except Clavicillin and four scoped syrups', () => {
+test('original 75 reconciled storage records remain held except Clavicillin, four scoped syrups and five supplements', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ key: string; storageExact: boolean; missingFields: string[]; storageReconciliation20261226?: string }>;
   };
@@ -138,7 +139,7 @@ test('original 75 reconciled storage records remain held except Clavicillin and 
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key))) {
+  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes))) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -229,5 +230,16 @@ test('four syrups keep manufacturer storage distinct from opening duration', () 
     assert.match(profile.storageFa,/کمتر از ۳۰.*نور و رطوبت/);
     assert.equal(profile.storageFa.includes('یخ‌زدگی'),key.startsWith('family:stadin-'));
     assert.match(profile.afterOpeningNoteFa ?? '',/مدت جداگانه‌ای ذکر نشده/);
+  }
+});
+
+test('supplement labels distinguish calendar months, days and refrigeration without duration', () => {
+  for (const [key,phrase] of Object.entries(supplementNotes)) {
+    const p = getCatalogReferenceProfile(key);
+    assert.ok(p);
+    assert.equal(p.storageExact,true);
+    assert.ok(p.storageFa.includes(key.includes('eurhovital') || key.includes('immunace') ? '۲۵' : '۳۰'),key);
+    assert.ok(p.afterOpeningNoteFa?.includes(phrase),key);
+    if (key.includes('eurhovital') || key.includes('irovit')) assert.doesNotMatch(p.afterOpeningNoteFa ?? '', /روز|ماه|هفته/);
   }
 });

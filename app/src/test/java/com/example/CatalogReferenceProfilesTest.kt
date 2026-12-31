@@ -57,7 +57,8 @@ class CatalogReferenceProfilesTest {
         val approvedCosarStorage = setOf("pack:iramox-kosar-125", "pack:iramox-bd-kosar-200", "pack:iramox-bd-kosar-400", "family:clavicillin-kowsar")
         val approvedSprayStorage = setOf("family:rhinop-spray-09", "family:rhinop-spray-065")
         val syrupKeys = setOf("family:cetirizine-daroupakhsh", "family:stadin-g-raha-200", "family:stadin-dc-raha-200", "family:stadin-d-raha-200")
-        val verifiedStorageAdditions = approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val supplementKeys = setOf("base:alhavi-vitokid", "base:eurhovital-ad-drops", "pack:darou-afshan-pedia-ad-plus-k", "pack:vitabiotics-immunace-liquid-200", "pack:vitane-irovit-lipo-forte-30")
+        val verifiedStorageAdditions = supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids"
@@ -507,6 +508,19 @@ class CatalogReferenceProfilesTest {
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
         assertEquals(554, storageQuarantinedCount)
+        assertEquals(supplementKeys, rawByKey.filterValues { it.has("supplementStorageEvidence") }.keys)
+        for (key in supplementKeys) {
+            val profile = requireNotNull(profiles[key])
+            assertTrue(profile.storageExact)
+            val note = profile.afterOpeningNoteFa.orEmpty()
+            when (key) {
+                "base:alhavi-vitokid" -> assertTrue(note.contains("یک ماه"))
+                "base:eurhovital-ad-drops" -> assertTrue(note.contains("یخچال") && note.contains("مهلت عددی"))
+                "pack:darou-afshan-pedia-ad-plus-k" -> assertTrue(note.contains("۳۰ روز"))
+                "pack:vitabiotics-immunace-liquid-200" -> assertTrue(note.contains("سه ماه"))
+                "pack:vitane-irovit-lipo-forte-30" -> assertTrue(note.contains("مهلت عددی"))
+            }
+        }
         assertEquals(syrupKeys, rawByKey.filterValues { it.has("syrupStorageEvidence") }.keys)
         for (key in syrupKeys) {
             val syrup = requireNotNull(profiles[key])
