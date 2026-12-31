@@ -1553,14 +1553,20 @@ details[open] > *:not(summary) {
 .guide-group > button.mano-subrow:hover {border-color:var(--mano-primary)}
 .guide-group > button > div {min-width:0}
 .guide-filter-label {align-self:center;font-size:.85rem;min-width:92px}
-.guide-art {display:flex;flex-wrap:wrap;flex:none;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:.8rem}
-.guide-art > span {flex:1;min-width:0}
-.guide-art img,.profile-pack-shelf img {width:100%;aspect-ratio:1;object-fit:contain;background:white;border-radius:10px;border:1px solid var(--mano-hairline)}
-.guide-art > small {width:100%;color:var(--mano-muted)}
-.guide-art svg {width:54px;height:54px;padding:12px;margin:auto;border-radius:12px;background:var(--mano-primary-soft);color:var(--mano-primary)}
-.guide-art[data-detailed=false] {width:104px;flex-direction:column}
-.guide-art[data-detailed=false] > span {width:100%}
-.guide-art[data-detailed=true] > span {flex-basis:136px}
+.guide-art {display:grid;grid-template-columns:minmax(0,1fr);flex:none;align-content:start;gap:8px;text-align:center;font-size:.8rem;min-width:0}
+.guide-art > small {grid-column:1/-1;color:var(--mano-muted)}
+.guide-pack-tile {display:flex;flex-direction:column;gap:4px;min-width:0;align-items:stretch}
+.guide-pack-frame {display:grid;place-items:center;position:relative;aspect-ratio:1;min-width:0;width:100%;overflow:hidden;background:white;border:1px solid var(--mano-hairline);border-radius:10px}
+.guide-pack-frame img {display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center}
+.guide-pack-frame[data-image-state=loading] img {visibility:hidden}
+.guide-pack-status {position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:6px;color:#43565a;font-size:.72rem;line-height:1.35;text-align:center;overflow-wrap:anywhere}
+.guide-pack-status svg {width:30px;height:30px;flex:none}
+.guide-pack-status svg.guide-sachet {width:52%;height:auto;max-height:64%;padding:0}
+.guide-pack-caption {line-height:1.5;overflow-wrap:anywhere;color:var(--mano-ink)}
+.profile-pack-shelf img {width:100%;aspect-ratio:1;object-fit:contain;background:white;border-radius:10px;border:1px solid var(--mano-hairline)}
+.guide-art[data-detailed=false] {width:120px}
+.guide-art[data-detailed=false]:is([data-count="2"],[data-count="3"]) {width:184px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.guide-art[data-detailed=true] {grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr))}
 @media(min-width:68rem){
   .guide-group {grid-template-columns:repeat(2,minmax(0,1fr))}
   .guide-group > button:only-of-type {grid-column:1/-1}
@@ -1569,12 +1575,12 @@ details[open] > *:not(summary) {
   .guide-filter-label {width:100%}
   .guide-group > button.mano-subrow {padding:10px}
   .guide-group > button > div {display:grid;grid-template-columns:4px minmax(0,1fr);gap:8px;width:100%}
-  .guide-group .guide-art[data-detailed=false] {flex-direction:row;width:100%;justify-content:start}
-  .guide-group .guide-art[data-detailed=false] > span {flex:0 1 86px}
-  .guide-group .guide-art small {text-align:start}
+  .guide-group > button > div > span:first-child {grid-row:1 / span 2}
+  .guide-group .guide-art[data-detailed=false] {grid-column:2;width:min(100%,104px)}
+  .guide-group .guide-art[data-detailed=false]:is([data-count="2"],[data-count="3"]) {width:min(100%,312px);grid-template-columns:repeat(3,minmax(0,1fr))}
+  .guide-group .guide-art[data-count="2"] {width:min(100%,218px);grid-template-columns:repeat(2,minmax(0,1fr))}
   .guide-group > button > div > div {grid-column:2}
 }
-.guide-art svg.guide-sachet {width:84px;height:auto;padding:0;max-width:100%;background:transparent}
 
 [data-testid=my-child-screen] .mano-page-intro h1 {color:var(--mano-primary);overflow-wrap:anywhere}
 [data-testid=child-overview-clinical-history] > div > div {flex:1;min-width:0}
@@ -1586,8 +1592,8 @@ details[open] > *:not(summary) {
 .profile-pack-shelf figure:only-child {grid-column:1/-1}
 @media(min-width:1100px) {
   .profile-pack-summary:has(.profile-pack-shelf) {grid-template-columns:minmax(0,1fr) 45%}
-  .guide-group .guide-art[data-detailed=false] {width:128px}
-  .guide-group .guide-art[data-detailed=false]:has(>span+span) {width:108px}
+  .guide-group .guide-art[data-detailed=false] {width:148px}
+  .guide-group .guide-art[data-detailed=false]:is([data-count="2"],[data-count="3"]) {width:220px}
 }
 .profile-pack-shelf figure {position:relative;min-width:0}
 .profile-pack-shelf figcaption {position:absolute;inset-inline-start:0;bottom:0;background:var(--mano-primary);color:var(--mano-on-primary);border-radius:8px;line-height:1.6;min-width:1.6em;font-size:.8rem;text-align:center}

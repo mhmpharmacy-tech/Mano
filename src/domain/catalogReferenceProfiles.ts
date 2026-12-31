@@ -171,7 +171,10 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
     // Keep the generic strength gated; only this exact carton label is displayable.
     const exactIranSanostolIron = strengthHeld && obj.reportedPackFa === '155 mL';
     // Contradictory archive metadata cannot be presented as verified storage.
-    const storageHeld = STORAGE_LABEL_HOLDS.has(key) ||
+    const storageHeld = (STORAGE_LABEL_HOLDS.has(key) && !(key === 'base:eurhovital-ferrokids' &&
+      obj.reportedPackFa === '30 mL' && obj.storageExact === true &&
+      asNonEmptyString(obj.storageFa)?.includes('آهن ۱۵ میلی‌گرم در میلی‌لیتر') &&
+      asNonEmptyString(obj.afterOpeningNoteFa)?.includes('۳۰ روز'))) ||
       (obj.storageExact === true && asStringArray(obj.missingFields).includes('storageExact'));
     const ownerConfirmedFort = key === 'family:bsk-kid3-fort-15';
     const scoreRaw = typeof obj.completenessScore === 'number' ? obj.completenessScore : 0;
