@@ -32,7 +32,7 @@
         "active": null,
         "form": null,
         "strength": null,
-        "pack": null,
+        "pack": "400 g",
         "manufacturer": null,
         "authorizationHolder": null
       },
@@ -170,7 +170,7 @@
         "active": null,
         "form": null,
         "strength": null,
-        "pack": null,
+        "pack": "۵ ساشهٔ ۵۰ گرمی",
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -742,7 +742,7 @@
     {
       "id": "cerelac-almond-puree",
       "category": "food",
-      "name": "سرلاک حریره بادام (پوره بادام؛ وزن و نوع بسته نیازمند تطبیق)",
+      "name": "سرلاک حریره بادام (پوره بادام؛ ۴۰۰ گرم)",
       "brand": "نستله",
       "source": "https://www.nestle.ir/fa/brands/cerelac-6-months",
       "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
@@ -757,7 +757,7 @@
         "active": null,
         "form": null,
         "strength": null,
-        "pack": null,
+        "pack": "400 g",
         "manufacturer": null,
         "authorizationHolder": null
       },
@@ -3018,7 +3018,7 @@
         "active": null,
         "form": "شامپو",
         "strength": null,
-        "pack": null,
+        "pack": "500 mL",
         "manufacturer": null,
         "authorizationHolder": null
       }

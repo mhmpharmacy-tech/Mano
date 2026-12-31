@@ -2438,3 +2438,23 @@ test('Pimoderm 1% tube opening interval is scoped to both label weights; Irox va
   assert.match(getCatalogReferenceProfile('base:irox-sweet-sleep-shampoo')?.identityConflictFa ?? '',/سر و بدن/);
   assert.equal(getCatalogReferenceProfile('base:irox-sweet-sleep-hair-body')?.reportedPackFa,'200 g');
 });
+
+test('Baby Line hair/body pack is 500 mL without certifying storage or dosage',()=>{
+  const row=getCatalogReferenceProfile('family:babyline-hair-body-shampoo');
+  assert.equal(row?.reportedPackFa,'500 mL');
+  assert.equal(row?.storageExact,false);
+  const raw=JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json',import.meta.url),'utf8'));
+  assert.equal(raw.profiles.find((p:{key:string})=>p.key==='family:babyline-hair-body-shampoo').doseCalculationEligible,false);
+  assert.ok(!row?.missingFields.includes('pack'));
+});
+
+test('Iranian cereal packs distinguish net weight, sachet count and serving',()=>{
+  for(const id of ['cerelac-almond-puree','cerelac-wheat-milk','tru-vital-rice-milk']){
+    const key='family:'+id;
+    const row=getCatalogReferenceProfile(key);
+    assert.equal(row?.reportedPackFa,id==='tru-vital-rice-milk'?'۵ ساشهٔ ۵۰ گرمی':'400 g');
+    assert.ok(!row?.missingFields.includes('pack'));
+    assert.equal(row?.storageExact,false);
+    if(id==='tru-vital-rice-milk')assert.match(row?.indicationSummaryFa ?? '',/۲۵۰ گرم.*مقدار مصرف نیست/);
+  }
+});

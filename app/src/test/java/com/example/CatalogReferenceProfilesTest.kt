@@ -723,6 +723,10 @@ class CatalogReferenceProfilesTest {
         assertNull(aptamil.manufacturerFa)
         assertTrue(aptamil.authorizationHolderFa?.contains("Nutricia") == true)
 
+        assertEquals("500 mL", profiles["family:babyline-hair-body-shampoo"]?.reportedPackFa)
+        assertEquals("400 g", profiles["family:cerelac-almond-puree"]?.reportedPackFa)
+        assertEquals("400 g", profiles["family:cerelac-wheat-milk"]?.reportedPackFa)
+        assertEquals("۵ ساشهٔ ۵۰ گرمی", profiles["family:tru-vital-rice-milk"]?.reportedPackFa)
         val conflict = requireNotNull(profiles["base:irox-sweet-sleep-shampoo"])
         assertNull(conflict.manufacturerFa)
         assertNull(conflict.authorizationHolderFa)

@@ -18,7 +18,7 @@
     "mediumCompleteness": 181,
     "basicReference": 85,
     "withManufacturerOrHolder": 631,
-    "withPack": 706,
+    "withPack": 725,
     "withActiveOrComposition": 579,
     "withExactStorage": 436,
     "withIngredientClinicalReview": 326,
@@ -9701,8 +9701,8 @@
       "classNameFa": "غذای کمکی کودک",
       "dosageFormFa": "پودر غله‌ای کودک",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
-      "packOrigin": null,
+      "reportedPackFa": "400 g",
+      "packOrigin": "catalog_reported",
       "manufacturerFa": null,
       "authorizationHolderFa": "نستله (Nestlé)",
       "manufacturerOrigin": "brand_reference_20261222",
@@ -9723,7 +9723,6 @@
         "active",
         "form",
         "strength",
-        "pack",
         "manufacturer",
         "storageExact",
         "irc"
@@ -9764,7 +9763,8 @@
         ],
         "approvedOn": "2026-12-31",
         "scope": "general_guidance_only"
-      }
+      },
+      "reportedPackDisplayFa": "۴۰۰ گرم"
     },
     {
       "key": "family:cerelac-wheat-apple-milk",
@@ -10031,14 +10031,14 @@
       "classNameFa": "غذای کمکی کودک",
       "dosageFormFa": "پودر غله‌ای کودک",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
-      "packOrigin": null,
+      "reportedPackFa": "۵ ساشهٔ ۵۰ گرمی",
+      "packOrigin": "catalog_reported",
       "manufacturerFa": "نیکسان سلامت بهبود",
       "authorizationHolderFa": "نیکسان سلامت بهبود",
       "manufacturerOrigin": "brand_reference_20261222",
       "brandOriginNoteFa": "تولید داخل با مواد اولیه اروپایی (نیکسان سلامت بهبود)",
       "compositionItems": [],
-      "indicationSummaryFa": "عنوان دقیق تروویتال سرآل برنج و شیر در داروخانه؛ وزن، سن و ترکیب کمی احراز نشده. نام تروویتال و ترولاک بدون تطبیق بسته ادغام نشود.",
+      "indicationSummaryFa": "عنوان دقیق تروویتال سرآل برنج و شیر در داروخانه؛ ۵ ساشهٔ ۵۰ گرمی (مجموع ۲۵۰ گرم)؛ وزن هر ساشه مقدار مصرف نیست. سن و ترکیب کمی احراز نشده. نام تروویتال و ترولاک بدون تطبیق بسته ادغام نشود.",
       "ageGroupFa": "نامشخص — برچسب سنی روی بسته واقعی و نظر داروساز بررسی شود",
       "administrationFa": "معمولاً از حدود ۶ ماهگی در کنار شیر و رژیم متنوع، متناسب با بافت قابل‌بلع کودک تهیه شود. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید.",
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
@@ -10053,7 +10053,6 @@
         "active",
         "form",
         "strength",
-        "pack",
         "storageExact",
         "irc"
       ],
@@ -10086,7 +10085,8 @@
       "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
-      "genericOrActiveDisplayFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)"
+      "genericOrActiveDisplayFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
+      "reportedPackDisplayFa": "۵ ساشهٔ ۵۰ گرمی (مجموع ۲۵۰ گرم)"
     },
     {
       "key": "family:trulac-wheat-milk",
@@ -11830,7 +11830,7 @@
     },
     {
       "key": "family:cerelac-almond-puree",
-      "name": "سرلاک حریره بادام (پوره بادام؛ وزن و نوع بسته نیازمند تطبیق)",
+      "name": "سرلاک حریره بادام (پوره بادام؛ ۴۰۰ گرم)",
       "nameEn": null,
       "registryOrigin": "upr",
       "group": "food",
@@ -11845,14 +11845,14 @@
       "classNameFa": "غذای کمکی کودک",
       "dosageFormFa": "پودر غله‌ای کودک",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
-      "packOrigin": null,
+      "reportedPackFa": "400 g",
+      "packOrigin": "catalog_reported",
       "manufacturerFa": null,
       "authorizationHolderFa": "نستله (Nestlé)",
       "manufacturerOrigin": "brand_reference_20261222",
       "brandOriginNoteFa": "برند متعلق به Nestlé؛ بخشی در کارخانه نستله ایران (قزوین) و برخی نسخه‌های تخصصی به‌صورت وارداتی عرضه می‌شوند — روی قوطی/جعبه بررسی شود",
       "compositionItems": [],
-      "indicationSummaryFa": "حریره بادام با شیر و ۶+ ماه گزارش شده؛ فهرست دیگر ساشه ۲۵ g ده عددی را نشان می‌دهد. قوطی یا ساشه، وجود بادام/شیر/غلات و آلرژن متقاطع بررسی شود؛ بادام کامل برای شیرخوار مناسب نیست.",
+      "indicationSummaryFa": "حریره بادام با شیر و ۶+ ماه گزارش شده؛ این بستهٔ ۴۰۰ گرمی با بستهٔ ۱۰ ساشهٔ ۲۵ گرمی متفاوت است. وجود بادام/شیر/غلات و آلرژن متقاطع بررسی شود؛ بادام کامل برای شیرخوار مناسب نیست.",
       "ageGroupFa": "نامشخص — برچسب سنی روی بسته واقعی و نظر داروساز بررسی شود",
       "administrationFa": "معمولاً از حدود ۶ ماهگی در کنار شیر و رژیم متنوع، متناسب با بافت قابل‌بلع کودک تهیه شود. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید.",
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
@@ -11867,7 +11867,6 @@
         "active",
         "form",
         "strength",
-        "pack",
         "manufacturer",
         "storageExact",
         "irc"
@@ -11901,7 +11900,8 @@
       "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
-      "genericOrActiveDisplayFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)"
+      "genericOrActiveDisplayFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
+      "reportedPackDisplayFa": "۴۰۰ گرم"
     },
     {
       "key": "family:cerelac-nutribiscuit",
@@ -19356,8 +19356,8 @@
       "classNameFa": "شوینده و شامپو کودک",
       "dosageFormFa": "شامپو",
       "reportedStrengthFa": null,
-      "reportedPackFa": null,
-      "packOrigin": null,
+      "reportedPackFa": "500 mL",
+      "packOrigin": "catalog_reported",
       "manufacturerFa": "Nolken Hygiene Products (آلمان)",
       "authorizationHolderFa": null,
       "manufacturerOrigin": "brand_reference_20261222",
@@ -19377,7 +19377,6 @@
       "missingFields": [
         "active",
         "strength",
-        "pack",
         "authorizationHolder",
         "storageExact",
         "irc"
@@ -19388,7 +19387,8 @@
         "https://sabads.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D9%85%D9%84%D8%A7%DB%8C%D9%85-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%84%D8%A7%DB%8C%D9%86-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9/",
         "https://sabads.com/brand/baby-line/",
         "https://www.darukade.com",
-        "https://mosbatesabz.com"
+        "https://mosbatesabz.com",
+        "https://www.davacenter.com/product/baby-line-baby-care-bath-hair-body-500ml/"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -19407,7 +19407,8 @@
       "afterOpeningNoteFa": "مستند بروشوری: به نماد PAO (ماه مجاز مصرف پس از بازشدن، مانند 6M یا 12M) روی بسته توجه کنید و در صورت تغییر بو، رنگ یا دوفازشدن استفاده نکنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
-      "genericOrActiveDisplayFa": "فرمولاسیون شوینده ملایم پوست/موی کودک (فهرست کامل INCI روی بطری کنترل شود)"
+      "genericOrActiveDisplayFa": "فرمولاسیون شوینده ملایم پوست/موی کودک (فهرست کامل INCI روی بطری کنترل شود)",
+      "reportedPackDisplayFa": "۵۰۰ میلی‌لیتر"
     },
     {
       "key": "family:my-kids-roll-spf50plus",
