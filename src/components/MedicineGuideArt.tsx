@@ -38,7 +38,8 @@ function GuidePackTile({pack, detailed, prioritize}: {pack:GuidePack; detailed:b
 export function MedicineGuideArt({slug, filter = 'all', detailed = false, prioritize = false}: {
   slug: string; filter?: GuideFilter; detailed?: boolean; prioritize?:boolean;
 }) {
-  const packs = guidePacks(slug, filter);
+  const allPacks = guidePacks(slug, filter);
+  const packs = detailed ? allPacks : allPacks.slice(0, 1);
   return <span className="guide-art" data-detailed={detailed} data-count={packs.length} data-testid={'med-guide-art-'+slug}>
     {packs.length > 0 ? packs.map(pack => <GuidePackTile key={pack.key+':'+pack.path}
       pack={pack} detailed={detailed} prioritize={prioritize || detailed} />)
