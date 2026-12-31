@@ -5,13 +5,13 @@ import { recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
 
 type GuidePack = ReturnType<typeof guidePacks>[number];
 
-function GuidePackTile({pack, detailed, eager}: {pack:GuidePack; detailed:boolean; eager:boolean}) {
+function GuidePackTile({pack, detailed, prioritize}: {pack:GuidePack; detailed:boolean; prioritize:boolean}) {
   const [state, setState] = useState<'loading'|'loaded'|'failed'>('loading');
   const isOrs = pack.key === 'guide:ors-rouzdarou-10';
   return <span className="guide-pack-tile" data-guide-pack={pack.key}>
     <span className="guide-pack-frame" data-image-state={state}>
       {state !== 'failed' && <img src={pack.path} alt={'نمونه بسته‌بندی: ' + pack.name}
-        width={1600} height={1600} loading={eager ? 'eager' : 'lazy'} decoding="async"
+        width={1600} height={1600} loading="lazy" fetchPriority={prioritize ? 'high' : 'auto'} decoding="async"
         onLoad={() => setState('loaded')}
         onError={event => {
           if (pack.sourcePath && recoverPackshotImage(event.currentTarget,pack.sourcePath,pack.sourceSha256)) return;
@@ -35,13 +35,13 @@ function GuidePackTile({pack, detailed, eager}: {pack:GuidePack; detailed:boolea
   </span>;
 }
 
-export function MedicineGuideArt({slug, filter = 'all', detailed = false, eager = false}: {
-  slug: string; filter?: GuideFilter; detailed?: boolean; eager?:boolean;
+export function MedicineGuideArt({slug, filter = 'all', detailed = false, prioritize = false}: {
+  slug: string; filter?: GuideFilter; detailed?: boolean; prioritize?:boolean;
 }) {
   const packs = guidePacks(slug, filter);
   return <span className="guide-art" data-detailed={detailed} data-count={packs.length} data-testid={'med-guide-art-'+slug}>
     {packs.length > 0 ? packs.map(pack => <GuidePackTile key={pack.key+':'+pack.path}
-      pack={pack} detailed={detailed} eager={eager || detailed} />)
+      pack={pack} detailed={detailed} prioritize={prioritize || detailed} />)
       : <span className="guide-pack-tile"><span className="guide-pack-frame"><span className="guide-pack-status">
           <PackageOpen aria-hidden="true"/>عکس بسته در دسترس نیست
         </span></span></span>}

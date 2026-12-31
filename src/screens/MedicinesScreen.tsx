@@ -389,7 +389,7 @@ export const MedicinesScreen: React.FC = () => {
                     aria-hidden="true"
                     className={`mt-1 h-14 w-1 shrink-0 rounded-full ${leadingBarClass}`}
                   />
-                  <MedicineGuideArt key={dosageFormFilter} slug={med.slug} filter={dosageFormFilter} eager={hasFilters}/>
+                  <MedicineGuideArt key={dosageFormFilter} slug={med.slug} filter={dosageFormFilter} prioritize={hasFilters}/>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--mano-muted)]">
                       <ClinicalCategoryIcon
