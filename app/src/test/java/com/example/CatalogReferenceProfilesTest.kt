@@ -54,6 +54,7 @@ class CatalogReferenceProfilesTest {
         val profiles = parseCatalogReferenceProfiles(rawProfiles)
         val rawArr = root.getJSONArray("profiles")
         val rawByKey = (0 until rawArr.length()).map { rawArr.getJSONObject(it) }.associateBy { it.getString("key") }
+        val approvedCosarStorage = setOf("pack:iramox-kosar-125", "pack:iramox-bd-kosar-200", "pack:iramox-bd-kosar-400", "family:clavicillin-kowsar")
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids"
@@ -195,8 +196,8 @@ class CatalogReferenceProfilesTest {
             row.getString("key")
         }.toSet()
         assertEquals(75, reviewedKeys.size)
-        assertEquals(counts.getInt("withExactStorage") - reviewedKeys.size, archivedExactStorage.size)
-        assertEquals(69, root.getJSONObject("counts").getInt("withExactStorage"))
+        assertEquals(counts.getInt("withExactStorage") - reviewedKeys.size + approvedCosarStorage.size, archivedExactStorage.size)
+        assertEquals(archivedExactStorage.size, root.getJSONObject("counts").getInt("withExactStorage"))
         val contradictoryStorage = rawByKey.filterValues { row ->
             row.optBoolean("storageExact", false) && row.optJSONArray("missingFields")?.let { fields ->
                 (0 until fields.length()).any { fields.optString(it) == "storageExact" }
@@ -206,7 +207,7 @@ class CatalogReferenceProfilesTest {
         assertEquals(archivedExactStorage - storageHolds, profiles.values.filter { it.storageExact }.map { it.key }.toSet())
         val reconciled = rawByKey.filterValues { it.optString("storageReconciliation20261226") == "exact_package_source_required" }.keys
         assertEquals(reviewedKeys, reconciled)
-        for (key in reconciled) {
+        for (key in reconciled - approvedCosarStorage) {
             val profile = requireNotNull(profiles[key])
             assertFalse(profile.storageExact)
             assertTrue(profile.storageFa.contains("بروشور همین بسته تأیید نشده"))
@@ -297,7 +298,7 @@ class CatalogReferenceProfilesTest {
 
         // Verify zero active non-conflict items lack exact storage rules or dosageFormFa and 22 conflicts remain active
         assertEquals(
-            counts.getInt("activeMissingExactStorageNonConflict") + reviewedKeys.size,
+            counts.getInt("activeMissingExactStorageNonConflict") + reviewedKeys.size - approvedCosarStorage.size,
             rawByKey.values.count { it.optString("catalogScope", "active") == "active" && !it.optBoolean("storageExact", false) && !hasArchiveConflict(it) }
         )
         assertEquals(
@@ -482,7 +483,7 @@ class CatalogReferenceProfilesTest {
             assertTrue(obj.isNull("gtin"))
             assertEquals("unknown", obj.getString("stock"))
             val storageRule = obj.optString("storageRule20261224c", "")
-            if (storageRule.isNotEmpty()) {
+            if (storageRule.isNotEmpty() && obj.getString("key") !in approvedCosarStorage) {
                 storageQuarantinedCount++
                 assertFalse(obj.getBoolean("storageExact"))
                 assertEquals("شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.", obj.getString("storageFa"))
@@ -501,11 +502,51 @@ class CatalogReferenceProfilesTest {
                 packConflictReviewedCount++
             }
         }
-        assertEquals(counts.getInt("batchCStorageQuarantined"), storageQuarantinedCount)
-        assertEquals(559, storageQuarantinedCount)
+        assertEquals(counts.getInt("batchCStorageQuarantined") - approvedCosarStorage.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
+        assertEquals(556, storageQuarantinedCount)
         assertEquals(10, eyeDrop28dCount)
         assertEquals(1, orsStorageCount)
         assertEquals(3, packConflictReviewedCount)
+    }
+
+    @Test
+    fun approvedCosarStorageIsExactAndScopedToReconstitution() {
+        val raw = readText("src/data/clinical-rules/catalog-reference-profiles.json")
+        val profiles = parseCatalogReferenceProfiles(raw)
+        val rows = JSONObject(raw).getJSONArray("profiles")
+        val byKey = (0 until rows.length()).map { rows.getJSONObject(it) }.associateBy { it.getString("key") }
+        val clocks = mapOf(
+            "pack:iramox-kosar-125" to Pair("۷", 7),
+            "pack:iramox-bd-kosar-200" to Pair("۱۴", 14),
+            "pack:iramox-bd-kosar-400" to Pair("۱۴", 14),
+            "family:clavicillin-kowsar" to Pair("۱۰", 10)
+        )
+        assertEquals(clocks.keys, byKey.filterValues { it.has("storageApproval20261231") }.keys)
+        for ((key, clock) in clocks) {
+            val profile = requireNotNull(profiles[key])
+            val row = byKey.getValue(key)
+            val approval = row.getJSONObject("storageApproval20261231")
+            assertEquals("exact_package_storage_only", approval.getString("approvalScope"))
+            assertEquals(clock.second, approval.getInt("discardDaysAfterReconstitution"))
+            assertTrue(approval.isNull("firstOpeningDays"))
+            assertEquals(row.getString("reportedStrengthFa"), approval.getString("reportedStrengthFa"))
+            assertEquals(row.getString("reportedPackFa"), approval.getString("reportedPackFa"))
+            for (field in listOf("clinicalApproved", "doseCalculationEligible", "labelVerified", "photoApproved")) {
+                assertFalse(row.getBoolean(field))
+            }
+            assertTrue(profile.storageExact)
+            assertFalse("storageExact" in profile.missingFields)
+            assertTrue(profile.storageFa.contains("زیر ۳۰ درجه"))
+            assertTrue(profile.storageFa.contains("در یخچال؛ از یخ‌زدگی"))
+            assertTrue(profile.storageFa.contains(clock.first + " روز از آماده‌سازی"))
+            val note = atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa)
+            assertTrue(note?.contains("نه از نخستین بازکردن") == true)
+            assertTrue(note?.contains("مدت درمان مطابق نسخهٔ پزشک") == true)
+            assertFalse(note?.contains("معمولاً ۷ تا ۱۴ روز") == true)
+            assertTrue(profile.sources.any { it.startsWith("https://cosarpharm.com/") })
+        }
+        assertFalse(requireNotNull(profiles["family:amoxicillin-kowsar"]).storageExact)
+        assertFalse(requireNotNull(profiles["family:coamoxiclav-jaber"]).storageExact)
     }
 
     @Test
@@ -516,8 +557,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(211, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(500, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(208, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(503, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             4,
             notes.zip(displayNotes)
@@ -562,35 +603,25 @@ class CatalogReferenceProfilesTest {
     }
 
     @Test
-    fun compareSelectionEnforcesMaxThreeAndPreservesOrder() {
-        assertEquals(3, MAX_ATLAS_COMPARE_ITEMS)
-
-        val (one, ok1) = toggleAtlasCompareSelection(emptyList(), "family:a")
-        assertTrue(ok1)
-        assertEquals(listOf("family:a"), one)
-
-        val (two, ok2) = toggleAtlasCompareSelection(one, "family:b")
-        assertTrue(ok2)
-        assertEquals(listOf("family:a", "family:b"), two)
-
-        val (three, ok3) = toggleAtlasCompareSelection(two, "pack:c")
-        assertTrue(ok3)
-        assertEquals(listOf("family:a", "family:b", "pack:c"), three)
-
-        // 4th distinct item must be rejected without mutating existing selection
-        val (rejected, ok4) = toggleAtlasCompareSelection(three, "base:d")
-        assertFalse(ok4)
-        assertEquals(listOf("family:a", "family:b", "pack:c"), rejected)
-
-        // Toggling an existing item removes it and preserves the remaining order
-        val (afterRemove, okRemove) = toggleAtlasCompareSelection(three, "family:b")
-        assertTrue(okRemove)
-        assertEquals(listOf("family:a", "pack:c"), afterRemove)
-
-        // After removing one, a new 3rd item can be added
-        val (reFilled, okRefill) = toggleAtlasCompareSelection(afterRemove, "base:d")
-        assertTrue(okRefill)
-        assertEquals(listOf("family:a", "pack:c", "base:d"), reFilled)
+    fun compareSelectionEnforcesFourSameCategoryItemsAndPreservesOrder() {
+        assertEquals(4, MAX_ATLAS_COMPARE_ITEMS)
+        val candidates = listOf("family:a", "family:b", "base:c", "base:d", "family:e")
+        val groups = candidates.associateWith { "medicine" } + ("base:other" to "supplement")
+        var selection = emptyList<String>()
+        for (key in candidates.take(4)) {
+            val (items, accepted) = toggleAtlasCompareSelection(selection, key, groups::get)
+            assertTrue(accepted)
+            selection = items
+        }
+        assertEquals(candidates.take(4), selection)
+        assertEquals(selection to false, toggleAtlasCompareSelection(selection, candidates.last(), groups::get))
+        val (reduced, removed) = toggleAtlasCompareSelection(selection, "family:b", groups::get)
+        assertTrue(removed)
+        assertEquals(listOf("family:a", "base:c", "base:d"), reduced)
+        assertEquals(reduced to false, toggleAtlasCompareSelection(reduced, "base:other", groups::get))
+        assertEquals(reduced to false, toggleAtlasCompareSelection(reduced, "pack:unknown", groups::get))
+        assertEquals((reduced + candidates.last()) to true, toggleAtlasCompareSelection(reduced, candidates.last(), groups::get))
+        assertEquals(listOf("base:other") to true, toggleAtlasCompareSelection(emptyList(), "base:other", groups::get))
     }
 
     @Test

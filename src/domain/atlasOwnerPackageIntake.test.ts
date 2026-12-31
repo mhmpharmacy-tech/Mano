@@ -1,3 +1,4 @@
+import makerPacks from '../data/catalog-review/20261231-manufacturer-packshots.json';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -111,7 +112,22 @@ test('photo files are key-bound lossless WebP references, and held rows have no 
   const sums = new Set<string>();
   for (const row of intake.items) {
     const state = atlasProductPhotoState(row.key);
-    if (!row.photo) { assert.equal(state.kind, 'missing'); continue; }
+    if (!row.photo) {
+      const maker = makerPacks.entries.find(asset => asset.key === row.key);
+      if (!maker) { assert.equal(state.kind, 'missing'); continue; }
+      assert.ok(state.kind === 'available' && !state.entry.representative);
+      assert.equal(state.entry.visual.imageOrigin, 'manufacturer_pack_render');
+      assert.equal(state.entry.visual.path, maker.path);
+      assert.equal(state.entry.visual.clinicalApprovalGranted, false);
+      assert.equal(state.entry.visual.labelTextVerified, false);
+      const file = readFileSync(new URL('../../public' + maker.path, import.meta.url));
+      assert.equal(file.subarray(8,16).toString(), 'WEBPVP8L');
+      assert.equal(createHash('sha256').update(file).digest('hex'), maker.sha256);
+      assert.equal(file.readUInt32LE(21) & 0x3fff, 1599);
+      assert.equal((file.readUInt32LE(21) >>> 14) & 0x3fff, 1599);
+      assert.ok(!sums.has(maker.sha256)); sums.add(maker.sha256);
+      continue;
+    }
     assert.equal(state.kind, 'available');
     const bytes = readFileSync(new URL('../..' + '/public' + row.photo.path, import.meta.url));
     assert.equal(bytes.subarray(8, 16).toString(), 'WEBPVP8L');
@@ -521,7 +537,7 @@ test('the final two exact photos are tied to their specific cross-host source re
   assert.equal(intake.items.length, 166);
   assert.equal(intake.items.filter(item => item.photo).length, 162);
   for (const entry of intake.items) {
-    assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
+    assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo || makerPacks.entries.some(asset => asset.key === entry.key) ? 'available' : 'missing', entry.key);
   }
 });
 
@@ -1038,5 +1054,5 @@ test('Irox Vanilla 0508003 is a distinct manufacturer reference without a substi
   assert.equal(entry.pack, '۸۰ گرم');
   assert.equal(entry.photo, null);
   assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
-  assert.equal(atlasProductPhotoState(key).kind, 'missing');
+  assert.equal(atlasProductPhotoState(key).kind, 'available');
 });
