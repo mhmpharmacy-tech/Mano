@@ -25,6 +25,6 @@ export function MedicineGuideArt({slug, filter = 'all', detailed = false}: {
       </svg>
       <small>طرح ساشه</small>
     </span> : <span><Icon aria-hidden="true"/>{detailed && 'عکس بسته در دسترس نیست'}</span>}
-    {packs.length > 0 && detailed && <small>نمونهٔ بسته‌بندی برای شناخت محصول</small>}
+    {packs.length > 0 && detailed && <small>{slug === 'ors-oral-rehydration' ? 'نمونه جعبه؛ منبع کم‌وضوح است و نوشته‌ها قابل استناد نیستند.' : 'نمونهٔ بسته‌بندی برای شناخت محصول'}</small>}
   </span>;
 }

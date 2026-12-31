@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "scope": "display_only",
+  "entries": [
+    {
+      "key": "base:seagull-kids-sunscreen-spray-spf50",
+      "sourcePath": "/assets/images/published-products/57b29bf387bd9e91c19956480d71e1fde5f93b5e3e59674b0ca676f4807b17d2.png",
+      "sourceSha256": "57b29bf387bd9e91c19956480d71e1fde5f93b5e3e59674b0ca676f4807b17d2",
+      "referenceUrl": "https://ebneyamin.ir/Store/%D8%A8%DB%8C%D8%A8%DB%8C-%D9%81%D8%B1%D8%B3%D8%AA-%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8200/",
+      "referenceSha256": "a1c50054fb0289ebce0f2635b6a769a97f8374d60f717f50a1a1aa46c793d052",
+      "sourceForegroundPixels": [
+        192,
+        864
+      ],
+      "displayPath": "/assets/images/packshot-upgrades/f90783f8a94369c4e5f6fe497b233247c2b9181407317650d0bbe2c8227e1ada.webp",
+      "displaySha256": "f90783f8a94369c4e5f6fe497b233247c2b9181407317650d0bbe2c8227e1ada",
+      "rights": "owner_attested_republication",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "family:elvina-baby-hairbody-250",
+      "sourcePath": "/assets/images/published-products/bd52a72b80bca16fd7d4988187cdea1d092ffa4c492263417e77860cdf1e252d.webp",
+      "sourceSha256": "bd52a72b80bca16fd7d4988187cdea1d092ffa4c492263417e77860cdf1e252d",
+      "referenceUrl": "https://asamdaroo.com/product/elvina-baby-hair-and-body-shampoo-250-ml/",
+      "referenceSha256": "f324f7c4fac7692aae86647d5b2f4ad95a9519da3c095ce3f165090266a000c4",
+      "sourceForegroundPixels": [
+        336,
+        880
+      ],
+      "displayPath": "/assets/images/packshot-upgrades/38c69ac0ae480524050c4b89233547f5b77aba731dd459952a80feab6c3ab4bb.webp",
+      "displaySha256": "38c69ac0ae480524050c4b89233547f5b77aba731dd459952a80feab6c3ab4bb",
+      "rights": "owner_attested_republication",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "base:mustela-vitamin-barrier-123",
+      "sourcePath": "/assets/images/published-products/e44c7513927db9972f1e2c6ed9656ebce6706eae26a18f589f337759fb8e777d.png",
+      "sourceSha256": "e44c7513927db9972f1e2c6ed9656ebce6706eae26a18f589f337759fb8e777d",
+      "referenceUrl": "https://bizdanal.org/product/%DA%A9%D8%B1%D9%85-%D8%B3%D9%88%D8%AE%D8%AA%DA%AF%DB%8C-mustela-%D9%85%D9%88%D8%B3%D8%AA%D9%84%D8%A7-123-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A8%D8%B1%DB%8C%D8%B1-50-%D9%85%DB%8C%D9%84/",
+      "referenceImageUrl": "https://bizdanal.org/wp-content/uploads/2023/04/ACEFCFD5-68D7-4379-BBD1-31F280CBB3CD.webp",
+      "referenceSha256": "4cea425c12033a4d2cea0d2662abbb61d90548eb863f4fe29637de70d6d550a1",
+      "sourceForegroundPixels": [
+        294,
+        944
+      ],
+      "displayPath": "/assets/images/packshot-upgrades/4cea425c12033a4d2cea0d2662abbb61d90548eb863f4fe29637de70d6d550a1.webp",
+      "displaySha256": "4cea425c12033a4d2cea0d2662abbb61d90548eb863f4fe29637de70d6d550a1",
+      "rights": "owner_attested_republication",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    }
+  ]
+}

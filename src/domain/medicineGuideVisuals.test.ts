@@ -3,6 +3,9 @@ import { createHash } from 'node:crypto';
 import orsBox from '../data/catalog-review/ors-guide-example.json' with { type: 'json' };
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import published from '../data/catalog-review/published-product-photos.json';
+import { approvedFamilyBrowseVisuals, reviewOnlyFamilyVisualKeys } from './familyVisualRegistry.ts';
+import { atlasProductPhotoState } from './publicAtlasProduct.ts';
 import { ALL_MEDICATIONS } from '../data/contentRepository.ts';
 import { medicineGuides, guidePacks, exactProfilePack, profilePacks, profileGroups, type ProfileGroup } from './medicineGuideVisuals.ts';
 
@@ -68,4 +71,40 @@ test('ORS identification example retains both source and display and stays out o
   assert.equal(digest('public' + orsBox.path), orsBox.displaySha256);
   assert.equal(orsBox.clinicalApprovalGranted, false);
   assert.equal(exactProfilePack(orsBox.name), undefined);
+});
+
+test('historical alias collisions recover direct packages without equating different strengths or volumes', () => {
+  for (const key of ['family:bromhexine-kharazmi-60','variant:var_multi_fefol_kids_immunity']) {
+    const direct = published.entries.find(p=>p.productKey===key);
+    assert.ok(direct, key);
+    assert.equal(exactProfilePack(direct.name)?.key,key);
+  }
+  const mahbaflu75 = published.entries.find(p=>p.productKey==='family:mahbaflu-75');
+  assert.ok(mahbaflu75?.visualKind==='reference_reconstruction');
+  assert.equal(exactProfilePack(mahbaflu75.name), undefined, 'Reconstruction cannot become an exact profile photo');
+  assert.equal(exactProfilePack('مهبافلو ۳۰ — طرح مرجع کپسول ۳۰ میلی‌گرم'), undefined);
+  const updated = approvedFamilyBrowseVisuals.find(p=>p.productKey==='family:mahbaflu-30');
+  assert.match(updated?.sourceName ?? '', /۳۰/);
+  assert.equal(approvedFamilyBrowseVisuals.filter(p=>p.productKey==='family:mahbaflu-30').length,1);
+});
+
+test('unapproved family references never enter the default visual shelf or exact profile picker', () => {
+  assert.ok(reviewOnlyFamilyVisualKeys.has('family:asmavit-vitabiotics'));
+  assert.ok(reviewOnlyFamilyVisualKeys.has('family:clobiotic-sina-10'));
+  assert.ok(approvedFamilyBrowseVisuals.every(p=>!reviewOnlyFamilyVisualKeys.has(p.productKey)));
+  const asmavit = atlasProductPhotoState('family:asmavit-vitabiotics');
+  assert.ok(asmavit.kind === 'available' && asmavit.entry.representative);
+  assert.equal(asmavit.entry.visual.sha256, 'c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4');
+  assert.equal(asmavit.entry.visual.clinicalApprovalGranted, false);
+  assert.ok(!profilePacks('medicine','کلوبیوتیک سینا — قطره چشمی ۰٫۵٪، ۱۰ میلی‌لیتر').some(p=>p.key==='family:clobiotic-sina-5'));
+  for (const group of Object.keys(profileGroups) as ProfileGroup[]) {
+    for (const pack of profilePacks(group,'')) assert.ok(published.entries.some(row=>row.productKey===pack.key && row.name===pack.name));
+  }
+});
+
+test('corrected direct packaging cannot fall back to an older photo in the profile', () => {
+  const product = published.entries.find(p=>p.productKey==='base:alhavi-vitokid');
+  assert.ok(product);
+  const selected = exactProfilePack(product.name);
+  if(selected) assert.ok(!selected.path.includes(product.sha256));
 });
