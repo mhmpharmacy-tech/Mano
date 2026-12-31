@@ -1286,5 +1286,28 @@
         "finding": "Supplied manufacturer PDF and page inaccessible; 60 mL solution vs 120 mL suspension cannot be reconciled by name alone."
       }
     ]
-  }
+  },
+  "additionalImageReview": [
+    {
+      "filename": "Afamox-125.png",
+      "sha256": "a46b4250fee209be9e967c4aa66492957c502182bddc6f4200b1707381aa9e6b",
+      "status": "PRINT_ARTWORK_IDENTITY_REVIEW",
+      "finding": "Flat shipping artwork reads AFAMOX 125, Afa Chemie, powder for 100 mL oral suspension, contains 40 bottles. Not a single retail pack photo. Existing Afamox 250 mg/5 mL artwork cannot establish 125 strength. No post-preparation storage established."
+    },
+    {
+      "filename": "Pepsomid.png",
+      "sha256": "27d810269073159e1212f4840c83883e47e72d59449fd35f29d6a56d28f61278",
+      "status": "LOCAL_PACKAGE_FRONT_CANDIDATE",
+      "finding": "Shelf photograph shows Pepsomid famotidine 40 mg/5 mL, powder for 50 mL, alongside unrelated packages. Front identity matches registry candidate; no readable storage panel. Not a clean isolated image; retain as private review evidence.",
+      "source": "https://pillix.ir/medicine/med-6dsk"
+    },
+    {
+      "filename": "Nistat-Jaber.png",
+      "sha256": "986ab0d75465ff25d57cbb3b5dc04ab905d6c8602ee0b032cdc3d505bff24efe",
+      "status": "ALREADY_RECORDED_MAIN",
+      "finding": "Jaber leaflet shows 100,000 IU/mL and 12 mL final suspension, dry below 30°C away from light; prepared 7 days refrigerated, protect from freezing. Matches existing #1259 clinical storage correction. Do not duplicate or infer water volume.",
+      "existingCommit": "df0b0bda5bab9b33a3887b1dd351bb463ca79623",
+      "source": "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/112"
+    }
+  ]
 }
