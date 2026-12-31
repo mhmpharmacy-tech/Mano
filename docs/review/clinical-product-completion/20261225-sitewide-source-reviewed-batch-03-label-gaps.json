@@ -1,0 +1,71 @@
+{
+  "checkedOn": "2026-12-25",
+  "mode": "review_only",
+  "approvedForPublic": false,
+  "doseRulesEnabled": false,
+  "entries": [
+    {
+      "key": "base:eurhovital-baby-juice",
+      "name": "بیبی جویس یوروویتال، ۳۰ میلی‌لیتر",
+      "fields": {
+        "afterOpening": {
+          "status": "historical_manufacturer_response_not_current_carton",
+          "valueDays": null,
+          "notes": "حکیمان طب ۱۰ ژانویه ۲۰۲۴ در بخش دیدگاه‌ها یک ماه اعلام کرده، اما پاسخ شماره بچ یا نسخهٔ جدید را مشخص نمی‌کند. به نسخهٔ جدید منتقل نشود."
+        },
+        "storage": {
+          "status": "current_label_needed",
+          "notes": "متن اصلی منبع دمای نگهداری یا یخچال را مشخص نمی‌کند."
+        },
+        "age": {
+          "status": "manufacturer_web_positioning_only",
+          "notes": "متن سازنده نوزادان و زیر ۲ سال را ذکر می‌کند. شروع دقیق و نسخهٔ برچسب فعلی مشخص نیست."
+        },
+        "composition": {
+          "status": "current_label_needed",
+          "notes": "جدول کامل روی صفحه قابل خواندن نیست. برای نام و مقدار ۱۱ ویتامین و وضعیت ویتامین K، پشت جعبهٔ نسخهٔ حاضر لازم است."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://hakimanteb.com/products/بیبی-جویس/",
+          "role": "Iranian_authorization_holder",
+          "scope": "page lines 19–43; historical owner reply lines 129–140"
+        }
+      ]
+    },
+    {
+      "key": "family:eurhovital-calcikid-200",
+      "name": "کلسی‌کید جویس یوروویتال، ۲۰۰ میلی‌لیتر",
+      "fields": {
+        "vitaminDForm": {
+          "value": null,
+          "status": "same_holder_localization_conflict",
+          "notes": "صفحهٔ فارسی D3، انگلیسی D2؛ نام، حجم و طعم به‌تنهایی برای رفع تعارض کافی نیست."
+        },
+        "age": {
+          "status": "manufacturer_page_only",
+          "notes": "جدول فارسی از گروه ۴ تا ۸ سال شروع می‌کند؛ این به‌تنهایی منع مصرف زیر ۴ سال یا اجازهٔ انتشار دوز را ثابت نمی‌کند."
+        },
+        "afterOpening": {
+          "status": "current_label_needed"
+        },
+        "storage": {
+          "status": "current_label_needed"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://hakimanteb.com/products/سلامت-استخوانها-و-دندانها-در-کودکا/",
+          "role": "Iranian_authorization_holder_Persian",
+          "scope": "lines 19–48"
+        },
+        {
+          "url": "https://hakimanteb.com/en/products/calcikid-juice-2/",
+          "role": "same_holder_English",
+          "scope": "lines 22–29"
+        }
+      ]
+    }
+  ]
+}

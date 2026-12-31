@@ -1,0 +1,101 @@
+{
+  "checkedOn": "2026-12-25",
+  "mode": "review_only",
+  "approvedForPublic": false,
+  "doseRulesEnabled": false,
+  "track": "oral_devices",
+  "entries": [
+    {
+      "key": "pack:shelf-babyland-toothbrush-378",
+      "name": "مسواک تعلیمی بیبی‌لند کد ۳۷۸",
+      "fields": {
+        "identity": {
+          "status": "Iranian_brand_guide_exact_art_no",
+          "notes": "Art No. 378, one brush, package positioning 0–2 years, soft bristles and small head. Not code 379 or silicone finger brush 288."
+        },
+        "age": {
+          "status": "exact_model_positioning_distinct_from_first_tooth_guidance",
+          "notes": "Candidate for comparator correction: current Web hygiene guide hyg_babyland_brush_0_2 displays age from 6 months; supplier lists 0–2, and ADA says brush after actual eruption, not after a fixed birthday. Do not present 0 as an instruction to brush gums or 6 months as a strict minimum."
+        },
+        "image": {
+          "status": "reused_hygiene_comparator_path_exactness_unverified",
+          "notes": "Web comparator uses the same JPG path for 378 and 379; package-image identity must be verified visually before applying either exact label."
+        },
+        "ifu": {
+          "status": "no_exact_cleaning_or_replacement_IFU_observed",
+          "notes": "Do not apply code 288's sterilizable silicone statement to 378."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=29",
+          "role": "official_brand_group_catalog_exact_art_no"
+        },
+        {
+          "url": "https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes/",
+          "role": "general_dental_guidance_not_Sku_ifu"
+        }
+      ]
+    },
+    {
+      "key": "pack:babyland-kids-toothbrush-379",
+      "name": "مسواک کودک بیبی‌لند کد ۳۷۹",
+      "fields": {
+        "identity": {
+          "status": "Iranian_brand_guide_exact_art_no",
+          "notes": "Art No. 379, one brush, ages 3–5, soft bristles and small head. Actual comparator label is 3–5 notwithstanding the historic internal id hyg_babyland_brush_2_5; retain stable ID."
+        },
+        "image": {
+          "status": "reused_hygiene_comparator_path_exactness_unverified"
+        },
+        "ifu": {
+          "status": "exact_pack_cleaning_and_replacement_instructions_not_observed",
+          "notes": "ADA rinsing, air drying and 3–4 month or earlier fray replacement are general education, not manufacturer IFU."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=29",
+          "role": "official_brand_group_catalog_exact_art_no"
+        },
+        {
+          "url": "https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes/",
+          "role": "general_dental_guidance_not_Sku_ifu"
+        }
+      ]
+    },
+    {
+      "key": "pack:rejoy-reborn-toothbrush-202",
+      "name": "مسواک ریجوی ری‌بورن +۲ کد ۲۰۲",
+      "fields": {
+        "identity": {
+          "status": "maker_product_family_plus_owner_read_code",
+          "notes": "Iranian brand page confirms ReBorn +2, very soft tapered bristles, small head and non-slip handle; code 202 read by owner. The page's visible body does not identify R202S, which was seen only in a third-party listing; keep that code or variants unconfirmed from manufacturer text."
+        },
+        "ifu": {
+          "status": "current_exact_pack_needed",
+          "notes": "Manufacturer page describes a colored patch on the brush head but does not establish one amount of toothpaste for all ages in the +2 range. ADA age-stratified guidance remains separate; package cleaning, replacement, heat and disinfection not inferred."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://rejoy.com/Fa/Categories/Detail/40",
+          "role": "primary_Iranian_model_family_page"
+        },
+        {
+          "url": "https://rejoy.com/EN/Categories/Detail/40",
+          "role": "parallel_manufacturer_language_model_family"
+        },
+        {
+          "url": "https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes/",
+          "role": "general_education_not_exact_brand_instructions"
+        }
+      ]
+    }
+  ],
+  "general": {
+    "primary": "https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes/",
+    "secondary": "https://www.webmd.com/children/why-would-a-toddler-have-bad-breath",
+    "notes": "General pediatric brushing context only. No directly relevant accessible Medscape or UpToDate exact-device source retrieved; not counted as cited. Do not activate individual patient instructions."
+  }
+}
