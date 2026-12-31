@@ -88,3 +88,13 @@ test('approved upgrades replace only their own pinned source photo, including zo
     assert.equal(packshotZoomPath(row.sourcePath),row.sourcePath);
   }
 });
+
+test('detail and zoom never upgrade an image with a different or empty supplied digest', () => {
+  for (const asset of upgrades.entries) {
+    assert.equal(packshotZoomPath(asset.sourcePath,asset.sourceSha256),asset.displayPath);
+    for (const digest of ['', '0'.repeat(64)]) {
+      assert.equal(normalizedPackshotPath(asset.sourcePath,digest),asset.sourcePath);
+      assert.equal(packshotZoomPath(asset.sourcePath,digest),asset.sourcePath);
+    }
+  }
+});
