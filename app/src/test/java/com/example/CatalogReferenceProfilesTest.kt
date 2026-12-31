@@ -453,7 +453,8 @@ class CatalogReferenceProfilesTest {
         val review336 = batch336.filterValues { it.getJSONObject("storageReview336").getString("scope") == "package_storage_only" }.keys
         val batch175 = rawByKey.filterValues { it.has("storageReview175") }
         val review175 = batch175.filterValues { it.getJSONObject("storageReview175").getString("scope") == "package_storage_only" }.keys
-        val verifiedStorageAdditions = review175 + review336 + review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val batch155 = rawByKey.filterValues { it.has("storageReview155") }
+        val verifiedStorageAdditions = setOf("pack:dana-omega3-plus-acde-60") + review175 + review336 + review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30"
@@ -894,6 +895,8 @@ class CatalogReferenceProfilesTest {
                 } else if (obj.getString("key") == "base:pediabest-ad-drops") {
                     assertTrue(obj.getString("storageFa").contains("برچسب آرشیوی"))
                     assertTrue(obj.getString("afterOpeningNoteFa").contains("برچسب آرشیوی"))
+                } else if (obj.has("storageReview155")) {
+                    assertTrue(obj.getJSONObject("storageReview155").getString("scope") in setOf("device_care_only","swedish_foil_only","uk_150ml_only","eu_capsules_only"))
                 } else if (obj.has("storageReview175")) {
                     assertTrue(obj.getString("key") in batch175.keys - review175)
                 } else if (obj.has("storageReview178")) {
@@ -919,7 +922,19 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(265, storageQuarantinedCount)
+        assertEquals(264, storageQuarantinedCount)
+        assertEquals(8, batch155.size)
+        assertEquals(setOf("pack:dana-omega3-plus-acde-60"), batch155.filterValues { it.getBoolean("storageExact") }.keys)
+        for ((key, raw) in batch155) {
+            val entry = profiles.getValue(key)
+            val exactPack = key == "pack:dana-omega3-plus-acde-60"
+            assertEquals(exactPack, entry.storageExact)
+            assertEquals(!exactPack, "storageExact" in entry.missingFields)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            if (key.startsWith("family:pulmicort-cobel-neb-")) {
+                assertTrue(atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa).orEmpty().contains("ویال بازشده نیست"))
+            }
+        }
         assertEquals(20, batch175.size)
         assertEquals(15, review175.size)
         assertFalse("family:clavonate-arad" in review175)
@@ -1277,8 +1292,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(147, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(564, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(145, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(566, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             4,
             notes.zip(displayNotes)

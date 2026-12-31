@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 249 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 247 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 249);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 462);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 247);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 464);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -2132,4 +2132,51 @@ test('20 reviewed storage notes keep matching-label limitations and separate clo
   assert.match(cases['family:azithromycin-farabi'][1], /۷ روز در دمای اتاق/);
   assert.match(cases['family:clavonate-arad'][1], /۷ تا ۱۰ روز/);
   assert.equal(cases['family:phenolglycerin-hannan-10'].length,1);
+});
+
+test('Eight storage records: only Dana has Iranian package evidence, Pulmicort clock applies to foil only', () => {
+  const cases: Record<string,string[]> = {
+  "pack:dana-omega3-plus-acde-60": [
+    "در جای خشک و خنک، زیر ۲۵ درجه و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:pulmicort-cobel-neb-025": [
+    "فقط طبق بروشور سوئدی همین مدل: ویال‌ها ایستاده، داخل پاکت فویلی بسته، دور از نور و در دمای حداکثر ۳۰ درجه نگهداری شوند.",
+    "طبق بروشور سوئدی، ویال‌های بازنشدهٔ داخل پاکت را ظرف سه ماه از بازکردن فویل مصرف کنید. برچسب همین بسته ملاک است. این مهلت برای ویال بازشده نیست."
+  ],
+  "family:pulmicort-cobel-neb-05": [
+    "فقط طبق بروشور سوئدی همین مدل: ویال‌ها ایستاده، داخل پاکت فویلی بسته، دور از نور و در دمای حداکثر ۳۰ درجه نگهداری شوند.",
+    "طبق بروشور سوئدی، ویال‌های بازنشدهٔ داخل پاکت را ظرف سه ماه از بازکردن فویل مصرف کنید. برچسب همین بسته ملاک است. این مهلت برای ویال بازشده نیست."
+  ],
+  "family:tamiflu-roche-75": [
+    "طبق مرجع اروپایی، کپسول تامی‌فلو در دمای حداکثر ۲۵ درجه نگهداری شود. برچسب بستهٔ در دست شما ملاک است."
+  ],
+  "family:tamiflu-rojin-30": [
+    "طبق مرجع اروپایی، کپسول تامی‌فلو در دمای حداکثر ۲۵ درجه نگهداری شود. برچسب بستهٔ در دست شما ملاک است."
+  ],
+  "pack:vitabiotics-wellbaby-multivitamin-liquid-150": [
+    "فقط مدل ۱۵۰ میلی‌لیتری بریتانیا: زیر ۲۵ درجه، در محل خشک، با درِ بسته و دور از دید و دسترس کودکان نگهداری شود.",
+    "فقط مطابق برچسب بریتانیا: پس از بازکردن در یخچال نگهداری و ظرف ۸ تا ۱۰ هفته مصرف شود."
+  ],
+  "pack:vitabiotics-wellkid-multivitamin-liquid-150": [
+    "فقط مدل ۱۵۰ میلی‌لیتری بریتانیا: زیر ۲۵ درجه، در محل خشک، با درِ بسته و دور از دید و دسترس کودکان نگهداری شود.",
+    "فقط مطابق برچسب بریتانیا: پس از بازکردن در یخچال نگهداری و ظرف ۶ هفته مصرف شود."
+  ],
+  "pack:dr-browns-options-plus-narrow-120": [
+    "پس از شست‌وشو و پیش از جمع‌کردن و نگهداری، بگذارید تمام قطعات در هوا کاملاً خشک شوند."
+  ]
+};
+  assert.equal(Object.keys(cases).length,8);
+  for (const [key,parts] of Object.entries(cases)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row,key);
+    const exact=key==='pack:dana-omega3-plus-acde-60';
+    assert.equal(row.storageExact,exact,key);
+    assert.equal(row.missingFields.includes('storageExact'),!exact,key);
+    assert.equal(row.storageFa,parts[0],key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    for(const part of parts) assert.ok(html.includes(part),key);
+    if(key.startsWith('family:pulmicort-cobel-neb-')) {
+      assert.match(row.afterOpeningNoteFa ?? '',/بازنشده.*سه ماه.*فویل.*ویال بازشده نیست/);
+    }
+  }
 });
