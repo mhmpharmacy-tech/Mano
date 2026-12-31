@@ -191,7 +191,41 @@ class CatalogReferenceProfilesTest {
             "pack:gummy-galaxy-multi-60",
             "pack:kharazmi-calcium-200"
         )
-        val verifiedStorageAdditions = newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val newStorage32 = setOf(
+            "family:exidel-aburaihan-cream-30",
+            "family:flubaan-tehrandaru-30",
+            "family:guaifenesin-ramo-60",
+            "family:pedi-cough-dineh",
+            "family:pediabest-cough",
+            "family:pelargin-kids",
+            "family:tussiyan-kids-goldaru",
+            "family:firooz-zinc-10-50",
+            "pack:misswake-labubu-mouthwash-pink",
+            "base:firooz-baby-moisturizing-cream",
+            "pack:ardene-baby-moisturizing-75",
+            "pack:ardene-healing-soothing-50",
+            "pack:avival-mirabel-roll-on-40",
+            "base:eurhovital-baby-juice",
+            "base:eurhovital-omega3-plus",
+            "base:pediabest-sleep",
+            "family:alltone-albone-150",
+            "family:apovital-omega3-150",
+            "family:magnum-immumax-200",
+            "family:nova-liposomag-omega3-120",
+            "family:vitamediq-tallfactor-240",
+            "family:vitane-d-trol-30",
+            "family:vitane-multi-iron-zinc-30",
+            "family:vivakids-multivitamin-drops-30",
+            "family:zist-wellgut-gum-gut-30",
+            "pack:abian-liqo-multi-strawberry-250",
+            "pack:abian-liqo-mune-250",
+            "pack:abian-liqo-royal-jelly-250",
+            "pack:ams-pediawell-d800-30",
+            "pack:bioformula-zincokid-chocolate-200",
+            "pack:eurho-vital-gelee-royal-plus-200",
+            "pack:eurho-vital-multiplus-kids-60"
+        )
+        val verifiedStorageAdditions = newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids"
@@ -640,7 +674,21 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(465, storageQuarantinedCount)
+        assertEquals(433, storageQuarantinedCount)
+        assertEquals(newStorage32, rawByKey.filterValues { it.has("scopedStorageEvidence32") }.keys)
+        assertEquals(32, newStorage32.size)
+        for (key in newStorage32) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertTrue(entry.storageExact)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val note = atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), note)
+            if (key == "base:eurhovital-baby-juice") {
+                assertTrue(note.orEmpty().contains("یخچال"))
+                assertTrue(note.orEmpty().contains("یک ماه"))
+            }
+        }
         assertEquals(newStorage9, rawByKey.filterValues { it.has("scopedStorageEvidence9") }.keys)
         assertEquals(9, newStorage9.size)
         for (key in newStorage9) {
@@ -830,8 +878,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(179, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(532, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(174, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(537, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             4,
             notes.zip(displayNotes)
