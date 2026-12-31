@@ -45,6 +45,9 @@ test('source quality follows both the original and the normalized image', () => 
 test('approved upgrades replace only their own single-package photo, including zoom', () => {
   assert.deepEqual(upgrades.entries.map(x => x.key).sort(), ['base:seagull-kids-sunscreen-spray-spf50','family:elvina-baby-hairbody-250']);
   for (const asset of upgrades.entries) {
+    const matches = registry.entries.filter(r => r.sourcePath === asset.sourcePath);
+    assert.equal(matches.length, 1);
+    assert.deepEqual(matches[0].productKeys, [asset.key]);
     const path = normalizedPackshotPath(asset.sourcePath, asset.sourceSha256);
     assert.equal(path, asset.displayPath);
     assert.equal(packshotZoomPath(asset.sourcePath), path);

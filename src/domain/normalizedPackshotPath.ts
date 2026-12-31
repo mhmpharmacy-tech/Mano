@@ -11,9 +11,10 @@ const lowResolutionPaths = new Set(rows
 const replacements = new Map<string,string>();
 if (upgrades.schemaVersion === 1 && upgrades.scope === 'display_only') {
   for (const asset of upgrades.entries) {
-    const row = registry.entries.find(r => r.sourcePath === asset.sourcePath);
-    if (!row?.displayAllowed || row.productKeys.length !== 1 || row.productKeys[0] !== asset.key ||
-        row.sourceSha256 !== asset.sourceSha256 || !row.sourceFlags.includes('inspect_low_resolution') ||
+    // Product identity is checked against the full registry in CI; Vite omits productKeys.
+    const row = display.get(asset.sourcePath);
+    if (!row?.displayAllowed ||
+        row.sourceSha256 !== asset.sourceSha256 || !row.sourceFlags?.includes('inspect_low_resolution') ||
         asset.rights !== 'owner_attested_republication' || asset.clinicalApprovalGranted !== false ||
         asset.labelTextVerified !== false || !/^[a-f0-9]{64}$/.test(asset.displaySha256) ||
         asset.displayPath !== '/assets/images/packshot-upgrades/' + asset.displaySha256 + '.webp') continue;

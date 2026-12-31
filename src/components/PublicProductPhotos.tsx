@@ -6,7 +6,7 @@ import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
 import { correctedPackageVisualFor } from '../domain/correctedPackageVisuals.ts';
 import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
 import { atlasResidualReference, atlasResidualSearchNotice, atlasDisplayableIdentificationReference } from '../domain/atlasResidualReference.ts';
-import { useContext, useEffect, useId, useState, type ReactNode } from 'react';
+import { useCallback, useMemo, useContext, useEffect, useId, useState, type ReactNode } from 'react';
 import { atlasDeviceBrowseGuides, atlasDeviceGuideSearch } from '../domain/atlasDeviceGuideSearch.ts';
 import { routeToHash } from '../navigation/routes.ts';
 import { AtlasBrowseSession } from './atlasBrowseSession.ts';
@@ -17,7 +17,7 @@ import photos from '../data/catalog-review/published-product-photos.json';
 import { approvedFamilyBrowseVisuals as displayedRepresentatives } from '../domain/familyVisualRegistry.ts';
 import orsBox from '../data/catalog-review/ors-guide-example.json' with { type: 'json' };
 type FamilyRepresentative = (typeof displayedRepresentatives)[number];
-import { matchesPackageSearch } from '../domain/packagePhotoSearch.ts';
+import { createPackageSearchMatcher, matchesPackageSearch } from '../domain/packagePhotoSearch.ts';
 import catalog from '../data/clinical-rules/unified-product-review.json';
 
 type GalleryIdentity = { active?: string | null; form?: string | null; strength?: string | null };
@@ -101,6 +101,14 @@ function atlasSearchText(photo: GalleryPhoto, extras: string[] = []): string {
 type GalleryProps = { category: AtlasCategory; atlasMode?: false; afterSearch?: never }
   | { atlasMode: true; category?: never; afterSearch?: ReactNode };
 
+// Count image units, not individual brands. A missing per-product link does not
+// imply a missing package reference for its active/form/strength group.
+const unitKey = (p: (typeof publicAtlasProducts)[number]) => {
+  const identity = p.reportedIdentity;
+  const fields = [identity?.active, identity?.form, identity?.strength];
+  return p.group === 'medicine' && p.key.startsWith('family:') && fields.every(v => typeof v === 'string' && v.trim()) ? JSON.stringify(fields) : p.key;
+};
+
 export function PublicProductPhotos({ category: fixedCategory, atlasMode = false, afterSearch }: GalleryProps) {
   const session = useContext(AtlasBrowseSession);
   const saved = session?.snapshot;
@@ -113,20 +121,18 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const [query, setQuery] = useState(saved?.query ?? '');
   const [subCategory, setSubCategory] = useState(saved?.subCategory ?? '');
   const [showMissing, setShowMissing] = useState(saved?.showMissing ?? false);
-  const subcategories = categorySubgroups(category);
-  const matchesSubcategory = (key: string) => !subcategories || !subCategory || subcategoryFor(key, category) === subCategory;
-  const activeProducts = searchPublicAtlasProducts(query, category).filter(p => atlasScopeIncludes(scope, p.group) && matchesSubcategory(p.key));
-  // Count image units, not individual brands. A missing per-product link does not
-  // imply a missing package reference for its active/form/strength group.
-  const unitKey = (p: (typeof activeProducts)[number]) => {
-    const identity = p.reportedIdentity;
-    const fields = [identity?.active, identity?.form, identity?.strength];
-    return p.group === 'medicine' && p.key.startsWith('family:') && fields.every(v => typeof v === 'string' && v.trim()) ? JSON.stringify(fields) : p.key;
-  };
-  const allCategoryProducts = searchPublicAtlasProducts('', category).filter(p => atlasScopeIncludes(scope, p.group));
-  const coveredUnits = new Set(allCategoryProducts.filter(p => atlasPhotoState(p.key).kind==='available').map(unitKey));
-  const missingUnits = new Map(activeProducts.filter(p => !coveredUnits.has(unitKey(p))).map(p => [unitKey(p), p]));
-  const missingProducts = [...missingUnits.values()];
+  const subcategories = useMemo(() => categorySubgroups(category), [category]);
+  const matchesSubcategory = useCallback((key: string) => !subcategories || !subCategory || subcategoryFor(key, category) === subCategory, [subcategories, subCategory, category]);
+  const activeProducts = useMemo(() => searchPublicAtlasProducts(query, category).filter(p => atlasScopeIncludes(scope, p.group) && matchesSubcategory(p.key)), [query, category, scope, matchesSubcategory]);
+  // Coverage depends on the selected shelf, not typing, pagination or compare picks.
+  const coveredUnits = useMemo(() => {
+    const allCategoryProducts = searchPublicAtlasProducts('', category).filter(p => atlasScopeIncludes(scope, p.group));
+    return new Set(allCategoryProducts.filter(p => atlasPhotoState(p.key).kind==='available').map(unitKey));
+  }, [category, scope]);
+  const missingProducts = useMemo(() => {
+    const missingUnits = new Map(activeProducts.filter(p => !coveredUnits.has(unitKey(p))).map(p => [unitKey(p), p]));
+    return [...missingUnits.values()];
+  }, [activeProducts, coveredUnits]);
   const [page, setPage] = useState(saved?.page ?? 0);
   const [layout, setLayout] = useState<'compact'|'grid'>(saved?.layout ?? 'compact');
   const compact = layout === 'compact';
@@ -153,24 +159,28 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const catalogPageCount=Math.max(1,Math.ceil(catalogMatches.length/20));
   const activeCatalogPage=Math.min(catalogPage,catalogPageCount-1);
   const retiredQuery = isRetiredAtlasPackageSearch(query);
-  const exactNanLf = isExactNanLfSearch(query);
-  const matchesRequestedProduct = (key: string, searchText: string) => exactNanLf
-    ? key === 'family:nan-expertpro-lf'
-    : matchesPackageSearch(searchText, query);
-  const rows = retiredQuery ? [] : photos.entries.filter(p => isOwnerCatalogVisible(p.productKey) && atlasScopeIncludes(scope, p.category) && matchesSubcategory(p.productKey) &&
-    matchesRequestedProduct(p.productKey, atlasSearchText(p))).map(p => p.productKey === 'family:nan-expertpro-lf' ? {...p, name: atlasVisibleProductName(p.productKey,p.name)} : p);
+  const { rows, familyRows, generalRows } = useMemo(() => {
+    const matchLabel = createPackageSearchMatcher(query);
+    const exactNanLf = isExactNanLfSearch(query);
+    const matchesRequestedProduct = (key: string, searchText: string) => exactNanLf
+      ? key === 'family:nan-expertpro-lf'
+      : matchLabel(searchText);
+    const rows = retiredQuery ? [] : photos.entries.filter(p => isOwnerCatalogVisible(p.productKey) && atlasScopeIncludes(scope, p.category) && matchesSubcategory(p.productKey) &&
+      (!query || matchesRequestedProduct(p.productKey, atlasSearchText(p)))).map(p => p.productKey === 'family:nan-expertpro-lf' ? {...p, name: atlasVisibleProductName(p.productKey,p.name)} : p);
+    const matchingReferences = retiredQuery ? [] : displayedRepresentatives.filter(p => atlasScopeIncludes(scope, p.category) && matchesSubcategory(p.productKey) &&
+      (!query || matchesRequestedProduct(p.productKey, atlasSearchText(p, [p.sourceName, ...('otherBrandNames' in p && Array.isArray(p.otherBrandNames) ? p.otherBrandNames : [])]))));
+    // Do not duplicate an identical source image in the same family-facing shelf.
+    // Source records remain intact for individual identification and review.
+    const directHashes = new Set(rows.map(p => p.sha256));
+    const familyRows = matchingReferences.filter(p => p.displayScope !== 'general_reference' && !directHashes.has(p.sha256));
+    const generalRows = matchingReferences.filter(p => p.displayScope === 'general_reference');
+    return { rows, familyRows, generalRows };
+  }, [query, scope, matchesSubcategory, retiredQuery]);
   // Only promote records already visible in the public gallery.
   const packageExamples = atlasMode && !scoped && !subCategory && !query.trim() && page === 0
     ? orbitPackageKeys
         .flatMap(key => rows.filter(photo => photo.productKey === key && findActiveAtlasProduct(key)))
     : [];
-  const matchingReferences = retiredQuery ? [] : displayedRepresentatives.filter(p => atlasScopeIncludes(scope, p.category) && matchesSubcategory(p.productKey) &&
-    matchesRequestedProduct(p.productKey, atlasSearchText(p, [p.sourceName, ...('otherBrandNames' in p && Array.isArray(p.otherBrandNames) ? p.otherBrandNames : [])])));
-  // Do not duplicate an identical source image in the same family-facing shelf.
-  // Source records remain intact for individual identification and review.
-  const directHashes = new Set(rows.map(p => p.sha256));
-  const familyRows = matchingReferences.filter(p => p.displayScope !== 'general_reference' && !directHashes.has(p.sha256));
-  const generalRows = matchingReferences.filter(p => p.displayScope === 'general_reference');
   const visibleFamilyRows = familyRows.slice(0,familyLimit);
   const showAlfaminoRecall = (category === 'special_formula' || category === 'formula') && ((atlasMode && !query.trim()) || matchesPackageSearch('آلفامینو ۴۰۰ گرم', query) || matchesPackageSearch('Alfamino Nestlé 400g', query));
   const showTriamcinoloneRelatedForm = (!category || category === 'medicine') && (!subCategory || subCategory === 'dermatologic') && (matchesPackageSearch('تریامسینولون استوناید پماد تریلوتاپ سبحان دارو تریمیزان ایران دارو', query) || matchesPackageSearch('triamcinolone acetonide ointment Trilotop', query));

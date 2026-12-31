@@ -603,35 +603,25 @@ class CatalogReferenceProfilesTest {
     }
 
     @Test
-    fun compareSelectionEnforcesMaxThreeAndPreservesOrder() {
-        assertEquals(3, MAX_ATLAS_COMPARE_ITEMS)
-
-        val (one, ok1) = toggleAtlasCompareSelection(emptyList(), "family:a")
-        assertTrue(ok1)
-        assertEquals(listOf("family:a"), one)
-
-        val (two, ok2) = toggleAtlasCompareSelection(one, "family:b")
-        assertTrue(ok2)
-        assertEquals(listOf("family:a", "family:b"), two)
-
-        val (three, ok3) = toggleAtlasCompareSelection(two, "pack:c")
-        assertTrue(ok3)
-        assertEquals(listOf("family:a", "family:b", "pack:c"), three)
-
-        // 4th distinct item must be rejected without mutating existing selection
-        val (rejected, ok4) = toggleAtlasCompareSelection(three, "base:d")
-        assertFalse(ok4)
-        assertEquals(listOf("family:a", "family:b", "pack:c"), rejected)
-
-        // Toggling an existing item removes it and preserves the remaining order
-        val (afterRemove, okRemove) = toggleAtlasCompareSelection(three, "family:b")
-        assertTrue(okRemove)
-        assertEquals(listOf("family:a", "pack:c"), afterRemove)
-
-        // After removing one, a new 3rd item can be added
-        val (reFilled, okRefill) = toggleAtlasCompareSelection(afterRemove, "base:d")
-        assertTrue(okRefill)
-        assertEquals(listOf("family:a", "pack:c", "base:d"), reFilled)
+    fun compareSelectionEnforcesFourSameCategoryItemsAndPreservesOrder() {
+        assertEquals(4, MAX_ATLAS_COMPARE_ITEMS)
+        val candidates = listOf("family:a", "family:b", "base:c", "base:d", "family:e")
+        val groups = candidates.associateWith { "medicine" } + ("base:other" to "supplement")
+        var selection = emptyList<String>()
+        for (key in candidates.take(4)) {
+            val (items, accepted) = toggleAtlasCompareSelection(selection, key, groups::get)
+            assertTrue(accepted)
+            selection = items
+        }
+        assertEquals(candidates.take(4), selection)
+        assertEquals(selection to false, toggleAtlasCompareSelection(selection, candidates.last(), groups::get))
+        val (reduced, removed) = toggleAtlasCompareSelection(selection, "family:b", groups::get)
+        assertTrue(removed)
+        assertEquals(listOf("family:a", "base:c", "base:d"), reduced)
+        assertEquals(reduced to false, toggleAtlasCompareSelection(reduced, "base:other", groups::get))
+        assertEquals(reduced to false, toggleAtlasCompareSelection(reduced, "pack:unknown", groups::get))
+        assertEquals((reduced + candidates.last()) to true, toggleAtlasCompareSelection(reduced, candidates.last(), groups::get))
+        assertEquals(listOf("base:other") to true, toggleAtlasCompareSelection(emptyList(), "base:other", groups::get))
     }
 
     @Test

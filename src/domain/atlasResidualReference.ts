@@ -35,11 +35,6 @@ const special:Record<string,ResidualReference>={
 // Detail-only links to already published packages. Different strengths never become
 // the selected product photo or a clinical/label approval.
 const sameBrandOtherStrength: Record<string, {sourceKey:string; path:string; targetStrength:string; sourceStrength:string; manufacturer:string; title:string}> = {
-  'family:amorax-dana': {
-    sourceKey:'family:amorax-dana-125',
-    path:'/assets/images/published-products/5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0.webp',
-    targetStrength:'250 mg/5 mL', sourceStrength:'125 mg/5 mL', manufacturer:'داروسازی دانا', title:'آموراکس دانا ۱۲۵ mg/5 mL'
-  },
   'family:cephalexin-jaber-125': {
     sourceKey:'family:cephalexin-jaber-250',
     path:'/assets/images/published-products/80a6e229c39f9ee73788420147fc62836d36d873a56aa99a5d11cc04d6d46c8e.webp',
