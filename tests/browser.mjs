@@ -228,6 +228,21 @@ async function verifyIronProductDesign(browser) {
     await hph.locator('img').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('[data-testid="product-photo-published"] img')?.naturalWidth === 1600);
     assert.match(await hph.locator('img').getAttribute('src'), /normalized-display\/858540d284/);
+    // A failed derivative must recover only its own registered, unflagged source.
+    const hphDerivative = '**/normalized-display/858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5.webp';
+    await page.route(hphDerivative, route => route.abort());
+    try {
+      await page.reload({waitUntil:'networkidle'});
+      const recovered = page.getByTestId('supplement-variant-page-var_vit_ad_hph').getByTestId('product-photo-published').locator('img');
+      await recovered.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => {
+        const img = document.querySelector('[data-testid="product-photo-published"] img');
+        return img?.getAttribute('src')?.includes('/published-products/858540d284') && img.naturalWidth > 0;
+      });
+      assert.match(await recovered.getAttribute('src'), /published-products\/858540d284/);
+    } finally {
+      await page.unroute(hphDerivative);
+    }
     // Formula: lactose-free does not remove the allergy warning.
     const formulaVariant = 'var_form_bebelac_lf';
     await openRoute(page, 'supplements-hygiene?guide=supp_formula&variant='+formulaVariant, 'supplement-variant-page-'+formulaVariant);
