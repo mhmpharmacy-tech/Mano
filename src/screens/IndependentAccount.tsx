@@ -1,3 +1,4 @@
+import { PharmacistStorageReferences, type StorageReference } from '../components/PharmacistStorageReferences.tsx';
 import { groupPharmacistQueue } from '../domain/pharmacistCareQueue.ts';
 import {CareInstructionFields} from '../components/CareInstructionFields.tsx';
 import {structuredCareDirections,clearStructuredCareFields} from '../domain/structuredCareDirections.ts';
@@ -1102,6 +1103,9 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               </div>
               <p className="text-xs leading-6 text-[var(--mano-muted)]">وجود کارت به معنی فعال بودن درمان یا مجاز بودن مصرف مجدد نیست. زمان و دستور تأییدشده را بررسی کنید.</p>
             </div> : <h3 className="font-display-fa text-sm font-extrabold">{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>}
+            {pharmacistDesk && user.role === 'pharmacist' && (
+              <PharmacistStorageReferences key={user.context} load={() => api<StorageReference[]>('storage-references', undefined, user.context)} />
+            )}
             {pharmacistDesk && <FamilySmsCopy key={user.context+':invite-sms'}/>}
             {pharmacistDesk && <section className="space-y-3 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-4" aria-label="صف کاری داروساز" data-testid="pharmacist-care-queue">
               <h3 className="font-display-fa text-lg font-extrabold">MANO PRO · صف کاری داروساز</h3>

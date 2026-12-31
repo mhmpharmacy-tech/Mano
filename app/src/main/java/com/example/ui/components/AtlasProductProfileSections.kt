@@ -800,6 +800,20 @@ fun AtlasProfileDetailSections(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface,
             )
+            val storageAssets = androidx.compose.ui.platform.LocalContext.current.assets
+            val sharedNotes = remember(storageAssets) {
+                runCatching {
+                    val data = storageAssets.open("storage-guidance-shared.json").bufferedReader().use { JSONObject(it.readText()) }
+                    data.takeIf { it.optString("audience") == "shared" }?.getJSONObject("entries")
+                }.getOrNull()
+            }
+            if (!profile.storageExact) {
+                sharedNotes?.optJSONObject(profile.key)?.takeIf {
+                    it.optString("scope") in setOf("general", "secondary")
+                }?.optString("text")?.takeIf { it.isNotBlank() }?.let { note ->
+                    AtlasFieldLine("نکتهٔ عمومی نگهداری", note)
+                }
+            }
             atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa)?.let { afterOpen ->
                 HorizontalDivider(color = storageFam.border)
                 AtlasFieldLine("ماندگاری و نکات پس از بازشدن یا آماده‌سازی", afterOpen)

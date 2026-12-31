@@ -22,6 +22,25 @@ import java.io.File
 @Config(sdk = [34], application = Application::class)
 class CatalogReferenceProfilesTest {
     @Test
+    fun storageAudiencesRemainSeparate() {
+        val shared = JSONObject(readText("src/data/clinical-rules/storage-guidance-shared.json"))
+        val staff = JSONObject(readText("src/data/clinical-rules/storage-references-pharmacist.json"))
+        assertEquals("shared", shared.getString("audience"))
+        assertEquals("pharmacist", staff.getString("audience"))
+        val notes = shared.getJSONObject("entries")
+        val references = staff.getJSONObject("entries")
+        assertEquals(72, notes.length())
+        assertEquals(41, references.length())
+        notes.keys().forEach { key ->
+            assertFalse(references.has(key))
+            assertTrue(notes.getJSONObject(key).getString("scope") in setOf("general", "secondary"))
+        }
+        references.keys().forEach { key ->
+            assertEquals("foreign", references.getJSONObject(key).getString("scope"))
+        }
+    }
+
+    @Test
     fun supplementGuidanceIsEducationalAndExactKeyOnly() {
         val raw = readText("src/data/clinical-rules/catalog-reference-profiles.json")
         val guidance = readText("src/data/clinical-rules/supplement-counseling-display.json")

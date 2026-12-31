@@ -260,6 +260,50 @@ fun PharmacistStaffPanelContent(
           testTag = "refresh_staff_claims_btn",
         )
       } else {
+        // Only inside the verified pharmacist branch. Never copied to a care card.
+        var showReferences by remember(currentUser.uid, staffAccess.pharmacyId) { mutableStateOf(false) }
+        ManoButton(
+          text = if (showReferences) "بستن منابع خارجی نگهداری" else "منابع خارجی نگهداری",
+          onClick = { showReferences = !showReferences },
+          variant = ManoButtonVariant.Secondary,
+          fullWidth = true,
+          testTag = "staff_storage_references",
+        )
+        if (showReferences) {
+          val references = remember(context.assets) {
+            runCatching {
+              val source = context.assets.open("storage-references-pharmacist.json").bufferedReader().use {
+                org.json.JSONObject(it.readText())
+              }
+              require(source.getString("audience") == "pharmacist")
+              val entries = source.getJSONObject("entries")
+              entries.keys().asSequence().map { entries.getJSONObject(it) }
+                .filter { it.optString("scope") == "foreign" }.sortedBy { it.getInt("row") }.toList()
+            }.getOrDefault(emptyList())
+          }
+          var term by remember(currentUser.uid) { mutableStateOf("") }
+          Text("فقط برای داروساز؛ این منابع جای برچسب بستهٔ ایران را نمی‌گیرند.")
+          ManoInput(
+            value = term,
+            onValueChange = { term = it.take(100) },
+            label = "نام فرآورده یا شماره ردیف",
+            enabled = true,
+            singleLine = true,
+            testTag = "staff_storage_search",
+          )
+          val query = term.trim().map { it.digitToIntOrNull()?.digitToChar() ?: it }.joinToString("")
+          val matches = references.filter {
+            it.getString("name").contains(query, ignoreCase = true) || it.getInt("row").toString() == query
+          }
+          if (references.isEmpty()) Text("مرجع در دسترس نیست.")
+          else if (matches.isEmpty()) Text("موردی پیدا نشد.")
+          matches.forEach { ref ->
+            Text(ref.getInt("row").toString() + " • " + ref.getString("name"), fontWeight = FontWeight.Bold)
+            Text(ref.getString("text"))
+            Text(ref.getJSONArray("sources").getString(0), style = MaterialTheme.typography.bodySmall)
+            HorizontalDivider()
+          }
+        }
         Surface(
           color = manoTintedSurface(SuccessSurface, DarkSage, lightAlpha = 0.72f, darkAlpha = 0.16f),
           shape = RoundedCornerShape(12.dp),

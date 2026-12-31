@@ -2261,3 +2261,25 @@ test('Storage review: three Iranian packages, seven foreign references and nine 
     if(parts.length===2) assert.equal(row.afterOpeningNoteFa,parts[1],key);
   }
 });
+
+test('127 review: only the 72 shared notes appear in the atlas, never the 41 pharmacist references', () => {
+  const read = (file:string) => JSON.parse(readFileSync(new URL('../data/clinical-rules/'+file+'.json',import.meta.url),'utf8')) as {
+    audience:string; entries:Record<string,{text:string;scope:string;sources:string[]}>;
+  };
+  const shared=read('storage-guidance-shared');
+  const staff=read('storage-references-pharmacist');
+  assert.equal(shared.audience,'shared');
+  assert.equal(staff.audience,'pharmacist');
+  assert.equal(Object.keys(shared.entries).length,72);
+  assert.equal(Object.keys(staff.entries).length,41);
+  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,113);
+  for(const [key,note] of Object.entries({...shared.entries,...staff.entries})){
+    const visible=Object.hasOwn(shared.entries,key);
+    assert.equal(note.scope==='foreign',!visible);
+    assert.ok(note.sources.length && note.sources.every(s=>s.startsWith('https://')));
+    assert.equal(getCatalogReferenceProfile(key)?.storageExact,false,key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.equal(html.includes('shared-storage-guidance'),visible,key);
+    assert.equal(html.includes(note.text),visible,key);
+  }
+});
