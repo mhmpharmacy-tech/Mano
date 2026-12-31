@@ -289,11 +289,11 @@ fun PharmacistStaffPanelContent(
               require(source.getString("audience") == "pharmacist")
               val entries = source.getJSONObject("entries")
               entries.keys().asSequence().map { entries.getJSONObject(it) }
-                .filter { it.optString("scope") == "foreign" }.sortedBy { it.getInt("row") }.toList()
+                .filter { it.optString("scope") in setOf("foreign", "local_manufacturer") }.sortedBy { it.getInt("row") }.toList()
             }.getOrDefault(emptyList())
           }
           var term by remember(currentUser.uid) { mutableStateOf("") }
-          Text("فقط برای داروساز؛ این منابع جای برچسب بستهٔ ایران را نمی‌گیرند.")
+          Text("فقط برای داروساز؛ محدوده و منبع هر رکورد را بررسی کنید.")
           ManoInput(
             value = term,
             onValueChange = { term = it.take(100) },
