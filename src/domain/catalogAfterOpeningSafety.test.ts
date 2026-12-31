@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 308 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 307 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 308);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 403);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 307);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 404);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -1206,4 +1206,16 @@ test('15 reviewed packages: isolate Omega-3 Max clock and throat spray instructi
   }
   assert.match(cases['family:eurhovital-omega3-max-200'][1],/یخچال.*۳ ماه/);
   assert.match(cases['pack:colda-maris-throat-carragelose-20'][1],/۱۲ ماه/);
+});
+
+test('Zadiron orange 30 mL: confirm only current carton temperature after opening', () => {
+  const key = 'family:zadiron-30';
+  const p = getCatalogReferenceProfile(key);
+  assert.ok(p);
+  assert.equal(p.storageExact,false);
+  assert.ok(p.missingFields.includes('storageExact'));
+  const note = atlasAfterOpeningDisplayNoteFa(p.afterOpeningNoteFa ?? null) ?? '';
+  assert.match(note,/پرتقالی ۳۰ میلی‌لیتری.*پس از بازکردن در دمای زیر ۲۵ درجه/);
+  assert.doesNotMatch(note,/یخچال|روز|ماه|هفته/);
+  assert.ok(renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key})).includes(note));
 });
