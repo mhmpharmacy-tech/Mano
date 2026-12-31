@@ -1,0 +1,75 @@
+name: Care private PostgreSQL Docker candidate (synthetic)
+on:
+  pull_request:
+    paths:
+      - 'infra/care-postgres-candidate/**'
+      - 'independent-backend/care/database*.mjs'
+      - 'independent-backend/care/notice-worker.mjs'
+      - '.github/workflows/care-private-postgres-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  disposable-tls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test independent-backend/care/database-client-identity.test.mjs
+      - run: bash infra/care-postgres-candidate/smoke-docker.sh
+
+
+  disposable-pg18-care-migrations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply exact Care migrations on isolated PostgreSQL 18
+        shell: bash
+        run: |
+          set -euo pipefail
+          db=mano-pg18-schema-synthetic
+          trap 'docker rm -f "$db" >/dev/null 2>&1 || true' EXIT
+          docker run --detach --network none --name "$db" -e POSTGRES_PASSWORD=temporary-ci-database-only -e POSTGRES_DB=mano_care postgres:18-bookworm@sha256:d010eedf02d9fddccef1645e12d6ea4154b2b412606e130bc2149740613fcbc0
+          for i in $(seq 1 60); do
+            if docker exec "$db" pg_isready -h 127.0.0.1 -U postgres -d mano_care >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          pg() { docker exec -i "$db" psql -X -v ON_ERROR_STOP=1 -U postgres -d mano_care "$@"; }
+          pg -c 'CREATE ROLE mano_care_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS'
+          pg -c 'CREATE ROLE mano_care_notice_worker LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS NOREPLICATION'
+          for migration in schema.sql family-password.sql family-self-signup.sql notice-outbox.sql notice-worker.sql notice-card-link.sql; do
+            pg < "independent-backend/care/$migration"
+          done
+          pg <<'SQL'
+          DO $test$
+          BEGIN
+            IF current_setting('server_version_num')::integer / 10000 <> 18 THEN
+              RAISE EXCEPTION 'Unexpected PostgreSQL major';
+            END IF;
+            IF has_table_privilege('mano_care_app','mano_care.accounts','INSERT')
+              OR has_table_privilege('mano_care_notice_worker','mano_care.accounts','SELECT')
+              OR has_table_privilege('mano_care_notice_worker','mano_care.notice_outbox','SELECT')
+              OR has_function_privilege('mano_care_app','mano_care.notice_card_target(uuid)','EXECUTE')
+              OR NOT has_function_privilege('mano_care_notice_worker','mano_care.notice_card_target(uuid)','EXECUTE')
+              OR NOT has_function_privilege('mano_care_notice_worker','mano_care.notice_claim()','EXECUTE')
+              THEN RAISE EXCEPTION 'Role isolation failed';
+            END IF;
+            IF EXISTS (SELECT 1 FROM mano_care.accounts) THEN
+              RAISE EXCEPTION 'Unexpected accounts in disposable schema';
+            END IF;
+          END $test$;
+          SET ROLE mano_care_notice_worker;
+          DO $worker$
+          BEGIN
+            IF mano_care.notice_card_target('00000000-0000-0000-0000-000000000001'::uuid) IS NOT NULL
+              OR EXISTS(SELECT 1 FROM mano_care.notice_claim()) THEN
+                RAISE EXCEPTION 'Empty disposable notice queue returned a record';
+            END IF;
+          END $worker$;
+          RESET ROLE;
+          SQL
+          quarantine=$(pg -At < independent-backend/care/restore-quarantine-audit.sql)
+          test "$(printf '%s\n' "$quarantine" | grep -c '|t$')" = 10
+          test "$(printf '%s\n' "$quarantine" | grep -Ec '^[0-9]{2}_')" = 10
+          echo 'PASS: PostgreSQL 18 exact Care migrations, restricted roles, fresh quarantine; no actual accounts or email.'

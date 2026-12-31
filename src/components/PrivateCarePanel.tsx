@@ -18,8 +18,8 @@ export function PrivateCareScreen({ surface }: { surface: CareSurface }) {
   const titles = { profile: 'پرونده کودک', desk: 'ارتباط با داروساز', cards: 'کارت مراقبت' };
   const testIds = { profile: 'my-child-screen', desk: 'ask-pharmacist-screen', cards: 'care-cards-screen' };
   return (
-    <div className="mano-sheet" data-testid={testIds[surface]}>
-      <div className="mano-sheet-section mano-sheet-band-sage flex flex-wrap items-center justify-between gap-3">
+    <div className="mano-sheet min-w-0" data-testid={testIds[surface]}>
+      <div className="mano-sheet-section mano-sheet-band-sage flex min-w-0 flex-wrap items-center justify-between gap-3" data-testid={surface === 'profile' ? 'private-profile-shell' : undefined}>
         <div className="flex min-w-0 items-start gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
             <ShieldCheck className="h-5 w-5" />

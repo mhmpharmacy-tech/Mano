@@ -4886,19 +4886,19 @@
     {
       "productKey": "family:asmavit-vitabiotics",
       "group": "cough",
-      "name": "سوسپانسیون آسماویت ۲۰۰ میلی‌لیتر",
+      "name": "سوسپانسیون آسماویت دکتر مایر ۲۰۰ میلی‌لیتر",
       "reportedIdentity": {
         "active": "مولتی‌ویتامین و مواد معدنی + ال-لیزین + بیوفلاونوئیدهای مرکبات",
         "form": "سوسپانسیون خوراکی",
         "strength": null,
         "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
+        "manufacturer": "داروسازی بهامین فرابر پارس",
         "authorizationHolder": "ویتا آریا"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
       "sourceUrls": [
-        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+        "https://baladdaroo.com/product/dr-meyer-asmavit-suspension/"
       ],
       "duplicateCandidates": [],
       "status": "NEEDS_STRUCTURED_IDENTITY",

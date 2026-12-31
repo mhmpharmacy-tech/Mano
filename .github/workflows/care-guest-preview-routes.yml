@@ -1,0 +1,21 @@
+name: MANO guest preview routes (synthetic)
+on:
+  pull_request:
+    paths:
+      - 'independent-backend/care/guest-preview-routes*'
+      - 'src/domain/guestPreviewRoute*'
+      - 'src/screens/GuestPreviewScreen.tsx'
+      - '.github/workflows/care-guest-preview-routes.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guest-routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --experimental-strip-types --test independent-backend/care/guest-preview-routes.test.mjs src/domain/guestPreviewRoute.test.ts

@@ -22,6 +22,7 @@ import {
 } from '../api/geminiClient.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
+import { DisclosureSection } from '../components/DisclosureSection.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { GatewayMetaBanner } from '../components/GatewayMetaBanner.tsx';
@@ -160,27 +161,88 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
         <a className="mano-btn-outline min-h-[44px]" href="#/faq?guide=medicines">مصرف هم‌زمان داروها</a>
       </nav>
 
-      {/* Grounded Documented AI Q&A Band */}
-      <section className="mano-sheet-section mano-sheet-band-sage space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--mano-hairline)] pb-3.5">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary)] text-[var(--mano-on-primary)]">
-              <Sparkles className="h-5 w-5 shrink-0" />
-            </span>
-            <div>
-              <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
-                پاسخ‌گوی مستند بر پایه منابع مانو کید
-              </h2>
-              <p className="text-xs text-[var(--mano-muted)]">
-                ابتدا نزدیک‌ترین پرسش‌های تاییدشده پایگاه دانش پیدا می‌شوند و پاسخ فقط بر اساس همان منابع تنظیم می‌شود.
-              </p>
-            </div>
+      {/* Search & Filters */}
+      <section className="mano-sheet-section space-y-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div className="relative md:col-span-2">
+            <Search className="pointer-events-none absolute right-3 top-3.5 h-4 w-4 shrink-0 text-[var(--mano-muted)]" />
+            <input
+              type="search"
+              aria-label="جست‌وجو در پرسش‌های متداول"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={`جست‌وجو در ${toPersianDigits(ALL_FAQS.length)} پرسش و پاسخ: تب، دندان، واکسن، آهن، عسل...`}
+              className="mano-input min-h-[44px] pr-9 pl-10 text-sm"
+            />
+            {query.trim() ? (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="پاک کردن جست‌وجو"
+                className="absolute left-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            ) : null}
           </div>
+          <select
+            value={selectedAgeBand}
+            onChange={(e) => setSelectedAgeBand(e.target.value as AgeBandId | 'ALL')}
+            aria-label="فیلتر رده سنی"
+            className="mano-input text-xs font-bold"
+          >
+            <option value="ALL">همه رده‌های سنی</option>
+            {AGE_BANDS.map((band) => (
+              <option key={band.id} value={band.id}>
+                {band.labelFa}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              aria-pressed={selectedCategory === cat}
+              onClick={() => setSelectedCategory(cat)}
+              className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold transition-colors ${
+                selectedCategory === cat
+                  ? 'border-[var(--mano-gold)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
+                  : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-primary-border)]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex items-center justify-between border-t border-[var(--mano-hairline)] pt-2.5 text-xs text-[var(--mano-muted)]">
+          <span role="status">نتایج یافت‌شده: {toPersianDigits(filteredFaqs.length)} پرسش</span>
+          <button
+            type="button"
+            onClick={() => navigate({ name: 'ask-pharmacist' })}
+            className="inline-flex min-h-[44px] items-center gap-1.5 font-bold text-[var(--mano-primary)] hover:underline"
+          >
+            <Stethoscope className="h-4 w-4 shrink-0" />
+            <span>طرح پرسش در بخش داروساز</span>
+          </button>
+        </div>
+      </section>
+
+      <DisclosureSection
+        titleFa="پاسخ‌گوی مستند بر پایه منابع مانو کید"
+        subtitleFa="پاسخ آموزشی فقط بر پایه پرسش‌های مرور‌شده"
+        density="compact"
+        tone="sage"
+        summaryTestId="faq-documented-qa-toggle"
+        icon={<Sparkles aria-hidden="true" className="size-4" />}
+      >
+        <div className="space-y-3">
           <span className="rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-surface)]/80 px-3 py-1 text-xs font-bold text-[var(--mano-primary)] dark:border-[var(--mano-border)] dark:bg-[var(--mano-surface-soft)]">
             رده سنی فعلی: {activeAgeLabel}
           </span>
-        </div>
-
         <form onSubmit={handleDocumentedQaSubmit} className="space-y-3">
           <label htmlFor="documented-qa-input" className="block text-xs font-bold text-[var(--mano-ink)]">
             پرسش خود را بنویسید (مثال: برای تب ۳۹ درجه چه زمانی باید به پزشک مراجعه کرد؟)
@@ -271,77 +333,8 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
             </div>
           ) : null}
         </form>
-      </section>
-
-      {/* Search & Filters */}
-      <section className="mano-sheet-section space-y-3">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-          <div className="relative md:col-span-2">
-            <Search className="pointer-events-none absolute right-3 top-3.5 h-4 w-4 shrink-0 text-[var(--mano-muted)]" />
-            <input
-              type="search"
-              aria-label="جست‌وجو در پرسش‌های متداول"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={`جست‌وجو در ${toPersianDigits(ALL_FAQS.length)} پرسش و پاسخ: تب، دندان، واکسن، آهن، عسل...`}
-              className="mano-input min-h-[44px] pr-9 pl-10 text-sm"
-            />
-            {query.trim() ? (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                aria-label="پاک کردن جست‌وجو"
-                className="absolute left-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            ) : null}
-          </div>
-          <select
-            value={selectedAgeBand}
-            onChange={(e) => setSelectedAgeBand(e.target.value as AgeBandId | 'ALL')}
-            aria-label="فیلتر رده سنی"
-            className="mano-input text-xs font-bold"
-          >
-            <option value="ALL">همه رده‌های سنی</option>
-            {AGE_BANDS.map((band) => (
-              <option key={band.id} value={band.id}>
-                {band.labelFa}
-              </option>
-            ))}
-          </select>
         </div>
-
-        <div className="flex flex-wrap gap-2">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              aria-pressed={selectedCategory === cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold transition-colors ${
-                selectedCategory === cat
-                  ? 'border-[var(--mano-gold)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
-                  : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-primary-border)]'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex items-center justify-between border-t border-[var(--mano-hairline)] pt-2.5 text-xs text-[var(--mano-muted)]">
-          <span role="status">نتایج یافت‌شده: {toPersianDigits(filteredFaqs.length)} پرسش</span>
-          <button
-            type="button"
-            onClick={() => navigate({ name: 'ask-pharmacist' })}
-            className="inline-flex min-h-[44px] items-center gap-1.5 font-bold text-[var(--mano-primary)] hover:underline"
-          >
-            <Stethoscope className="h-4 w-4 shrink-0" />
-            <span>طرح پرسش در بخش داروساز</span>
-          </button>
-        </div>
-      </section>
+      </DisclosureSection>
 
       {/* Connected Hairline Accordion FAQ List */}
       <section>

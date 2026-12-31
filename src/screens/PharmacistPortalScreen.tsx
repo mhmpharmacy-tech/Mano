@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   ArrowLeft,
-  ArrowRight,
   ExternalLink,
   ShieldAlert,
   ShieldCheck,
@@ -109,15 +108,6 @@ export const PharmacistPortalScreen: React.FC = () => {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={returnToFamilyWorkspace}
-            data-testid="pharmacist-portal-back-family-btn"
-            className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-surface)] px-4 py-2.5 text-xs font-extrabold text-[var(--mano-plum-ink)] shadow-[var(--mano-shadow-card)] transition-colors hover:border-[var(--mano-plum)] hover:bg-[var(--mano-surface-soft)]"
-          >
-            <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-            <span>بازگشت به فضای خانواده</span>
-          </button>
         </div>
 
         {/* 3 Core Pharmacist Desk Tools */}

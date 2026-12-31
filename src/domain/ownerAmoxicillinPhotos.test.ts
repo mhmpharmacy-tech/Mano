@@ -21,7 +21,10 @@ test('amoxicillin package references retain distinct strengths and review status
   }
   for (const key of ['pack:iramox-bd-kosar-200', 'pack:iramox-bd-kosar-400']) {
     assert.ok(findActiveAtlasProduct(key));
-    assert.equal(atlasProductPhotoState(key).kind, 'missing');
+    const state = atlasProductPhotoState(key);
+    assert.ok(state.kind === 'available' && !state.entry.representative);
+    assert.equal(state.entry.visual.imageOrigin, 'manufacturer_pack_render');
+    assert.equal(state.entry.visual.sha256, key.endsWith('200') ? '83cd5ca3f8042a3ae6eceb716fcf26f45a3b09d93d6b33b7a70a839bb81cf866' : '248291f46264f3dcaaaf9268aecfcb2be7e74d76a4177907742777836e89c814');
   }
 });
 test('owner amoxicillin source and derivative hashes remain intact', () => {

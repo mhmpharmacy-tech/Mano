@@ -25,7 +25,7 @@ import { FEATURES } from '../navigation/featureCatalog.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { useSafetyClock } from '../hooks/useSafetyClock.ts';
 
-export const HomeActiveSafetyDigestCard: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
+export const HomeActiveSafetyDigestCard: React.FC<{ embedded?: boolean; urgentOnly?: boolean }> = ({ embedded = false, urgentOnly = false }) => {
   const { navigate } = useMano();
 
   const now = useSafetyClock();
@@ -141,6 +141,26 @@ export const HomeActiveSafetyDigestCard: React.FC<{ embedded?: boolean }> = ({ e
   const openTarget = (target: 'medicines' | 'symptoms') => {
     navigate(target === 'medicines' ? FEATURES.medicines.route : FEATURES.symptoms.route);
   };
+
+  if (urgentOnly) {
+    if (digest.urgentItems.length === 0) return null;
+    return (
+      <section aria-label="هشدارهای فوری ثبت‌شده" data-testid="home-urgent-safety-strip"
+        className="rounded-2xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-[var(--mano-danger-ink)]">
+        <h2 className="text-sm font-extrabold">هشدارهای فوری ثبت‌شده</h2>
+        <ul className="mt-1 flex flex-wrap gap-2">
+          {digest.urgentItems.map(item => (
+            <li key={item.id}>
+              <button type="button" onClick={() => openTarget(item.target)}
+                className="min-h-[44px] rounded-lg px-2 text-start text-xs font-bold leading-6 underline underline-offset-2 focus-visible:outline-2">
+                {item.textFa}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  }
 
   const toneClass =
     digest.urgentItems.length > 0

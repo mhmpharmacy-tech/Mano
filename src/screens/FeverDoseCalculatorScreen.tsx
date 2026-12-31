@@ -1,5 +1,6 @@
+const CoughSyrupGuide = React.lazy(() => import('../components/CoughSyrupGuide.tsx'));
 import React, { useEffect, useMemo, useState } from 'react';
-import { CheckSquare, ClipboardCopy, Clock, Minus, Plus, Save, ShieldCheck } from 'lucide-react';
+import { CheckSquare, ClipboardCopy, Clock, Minus, Plus, ShieldCheck, Syringe } from 'lucide-react';
 import {
   LIQUID_FORMULATION_LIST,
   evaluateLiquidDose,
@@ -11,12 +12,10 @@ import {
 } from '../domain/liquidDoseVisualizerEngine.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { parseClinicalDecimal } from '../domain/clinicalNumberInput.ts';
-import { validateActualLiquidAdministration, formatTimelineDateTimeInput, parseReportedLiquidLabel } from '../domain/timelineEntryInput.ts';
 import { resolveClinicalAge } from '../domain/clinicalAge.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { VisualSyringeCanvas } from '../components/VisualSyringeCanvas.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
-import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { evaluateDoseCountdown } from '../domain/feverDoseCountdown.ts';
@@ -25,7 +24,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
   const { childProfile, vaccineBirthDateEpochMs } = useMano();
   const profileAge = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
   // Remount the entire draft when the child, saved measurements or scanner prefill changes.
-  // A prior label or administration confirmation must never follow a different child.
+  // A prior label confirmation must never follow a different child.
   const profileKey = JSON.stringify([
     childProfile.id, childProfile.birthDateEpochMs, childProfile.birthDateOrAgeFa,
     childProfile.ageMonthsExact, childProfile.weightKgText, vaccineBirthDateEpochMs,
@@ -37,7 +36,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
 const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }> = ({
   prefillFormulationId,
 }) => {
-  const { childProfile, vaccineBirthDateEpochMs, doseLogs, addDoseLog, navigate, notify } = useMano();
+  const { childProfile, vaccineBirthDateEpochMs, doseLogs, navigate, notify } = useMano();
   const [countdownNowMs, setCountdownNowMs] = useState(() => Date.now());
   useEffect(() => {
     const id = window.setInterval(() => setCountdownNowMs(Date.now()), 1_000);
@@ -59,17 +58,8 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
     const inferred = initialWeightKgFromProfile(childProfile);
     return inferred === null ? '' : String(inferred);
   });
+  const [coughMode, setCoughMode] = useState(false);
   const [confirmedInputKey, setConfirmedInputKey] = useState<string | null>(null);
-  const [administeredConfirmed, setAdministeredConfirmed] = useState(false);
-  const [actualVolume, setActualVolume] = useState('');
-  const [actualTime, setActualTime] = useState('');
-  const [entryNowMs, setEntryNowMs] = useState(() => Date.now());
-  const clearAdministration = () => {
-    setAdministeredConfirmed(false);
-    setActualVolume('');
-    setActualTime('');
-    setEntryNowMs(Date.now());
-  };
   const ageMonths = profileAge.status === 'known' ? profileAge.ageMonths : parseClinicalDecimal(ageInput);
   const weightKg = parseClinicalDecimal(weightInput);
   const canAdjustAge = profileAge.status === 'unknown' && ageMonths !== null && ageMonths >= 0 && ageMonths <= 144;
@@ -78,12 +68,10 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
   const updateAge = (value: string) => {
     setAgeInput(value);
     setConfirmedInputKey(null);
-    clearAdministration();
   };
   const updateWeight = (value: string) => {
     setWeightInput(value);
     setConfirmedInputKey(null);
-    clearAdministration();
   };
 
   const result = useMemo(
@@ -100,34 +88,12 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
   const canRevealDose = labelConfirmed;
   const setLabelConfirmed = (confirmed: boolean) => setConfirmedInputKey(confirmed ? inputKey : null);
 
-  const actualAdministration = validateActualLiquidAdministration(actualVolume, actualTime, entryNowMs);
-  const handleSaveToTimeline = () => {
-    const validated = validateActualLiquidAdministration(actualVolume, actualTime);
-    if (!canRevealDose || !administeredConfirmed || !validated) return;
-    const medicationSlug = formulation.key.startsWith('IBUPROFEN')
-      ? 'ibuprofen'
-      : formulation.key.startsWith('CETIRIZINE')
-        ? 'cetirizine'
-        : 'acetaminophen';
-    addDoseLog({
-      medicationSlug,
-      medicationNameFa: formulation.shortLabelFa,
-      dosageFormFa: formulation.concentrationLabelFa,
-      volumeMlText: validated.amountText,
-      // The label is caregiver-confirmed; current weight is not necessarily weight at administration.
-      reportedLiquidLabel: parseReportedLiquidLabel({
-        medication: medicationSlug, strengthMg: String(formulation.mgPerMl), perMl: '1', confirmed: labelConfirmed,
-      }),
-      noteFa: 'مقدار و زمان واقعی مصرف به گزارش مراقب؛ نه حجم پیشنهادی محاسبه‌گر',
-      administeredAtMs: validated.administeredAtMs,
-    });
-    clearAdministration();
-  };
-
+  const copyBlocked = ['waiting', 'overlap_review', 'cap_reached'].includes(countdown.state);
   const handleCopyCaregiverShare = async () => {
-    if (!canRevealDose) return;
+    if (!canRevealDose || copyBlocked) return;
     const text = [
-      `نمایش آموزشی حجم داروی مایع — مانو کید`,
+      `نمایش آموزشی حجم داروی مایع — مانو کید؛ مجوز مصرف نیست.`,
+      `وضعیت هنگام کپی: ${countdown.headlineFa} — ${countdown.sublineFa}`,
       `فرآورده: ${formulation.titleFa}`,
       `سن: ${formatAgeFa(ageMonths)} | وزن: ${formatKg(weightKg)}`,
       `حجم پیشنهادی آموزشی: ${result.recommendedMl.toFixed(1)} mL (${result.recommendedMg} mg)`,
@@ -144,7 +110,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
   };
 
   return (
-    <div className="mano-sheet" data-testid="fever-dose-screen">
+    <div className="mano-sheet mano-reference-route" data-testid="fever-dose-screen">
       <ManoPageHeader
         variant="sheet"
         accentTone="emerald"
@@ -152,15 +118,92 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         titleFa="نمایش آموزشی حجم داروی مایع کودک"
         descriptionFa="نمایش حجم بر پایه اطلاعات واردشده؛ این محاسبه صرفاً آموزشی است و توصیه مصرف یا جایگزین نسخه نیست."
         onBackHome={() => navigate({ name: 'home' })}
+        actions={
+          <button
+            type="button"
+            data-testid="dose-profile-timeline-link"
+            onClick={() => navigate({ name: 'my-child' })}
+            className="mano-secondary-action inline-flex min-h-[44px] items-center gap-2 px-3 text-sm font-bold"
+          >
+            <Clock aria-hidden="true" className="size-4 shrink-0" />
+            <span>پرونده کودک</span>
+          </button>
+        }
       />
 
+      {coughMode ? <>
+      <button type="button" className="mano-btn-outline min-h-11" onClick={() => {
+        setConfirmedInputKey(null);
+        setCoughMode(false);
+      }}>بازگشت به محاسبه‌گر قطره و شربت</button>
+      <React.Suspense fallback={<p role="status">در حال دریافت فهرست شربت‌ها…</p>}>
+        <CoughSyrupGuide />
+      </React.Suspense></> : <>
+      <section
+        data-testid={canRevealDose ? "dose-calculated-result" : "dose-syringe-preview"}
+        className={canRevealDose && !copyBlocked ? "mano-sheet-section space-y-3 bg-[var(--mano-success-soft)]/55" : "mano-sheet-section space-y-3"}
+        aria-labelledby="dose-syringe-heading"
+      >
+        <h2 id="dose-syringe-heading" className="flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
+          <Syringe aria-hidden="true" className="size-4 shrink-0" />
+          نمای شماتیک حجم دارو ({formulation.shortLabelFa})
+        </h2>
+        <div data-testid={canRevealDose && !copyBlocked ? "dose-visual-result" : undefined} className="grid min-w-0 gap-3 sm:gap-4 grid-cols-1">
+          {!copyBlocked && <VisualSyringeCanvas formulation={formulation} result={result} showExactValues={canRevealDose} previewEmpty embedded />}
+          {copyBlocked ? (
+            <div className="orbit-dose-hold" role="alert">
+              <strong>{countdown.headlineFa}</strong>
+              <p>{countdown.sublineFa}</p>
+              <p>برای بررسی نوبت مصرف با داروساز تماس بگیرید.</p>
+            </div>
+          ) : canRevealDose ? (
+            <div className="min-w-0 self-start">
+              <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-success)]">
+                <ShieldCheck className="h-4 w-4 shrink-0" />
+                <span>{result.alertTitleFa}</span>
+              </div>
+              <div className="font-display-fa mt-1 flex flex-wrap items-baseline gap-2 tabular-nums text-3xl font-extrabold text-[var(--mano-ink)]">
+                <bdi data-testid="confirmed-dose-volume">{toPersianDigits(result.recommendedMl.toFixed(1))} mL</bdi>{' '}
+                <span className="text-sm font-semibold text-[var(--mano-muted)]">
+                  (معادل {toPersianDigits(result.recommendedMg)} میلی‌گرم)
+                </span>
+              </div>
+              <div className="mt-1 text-xs text-[var(--mano-success-ink)]">
+                بازه محاسبه‌شده آموزشی: {toPersianDigits(result.minSafeMl.toFixed(1))} تا{' '}
+                {toPersianDigits(result.maxSafeMl.toFixed(1))} mL · {formulation.intervalFa}
+              </div>
+            </div>
+          ) : null}
+        </div>
+        {canRevealDose && (
+          <button type="button" disabled={copyBlocked} onClick={handleCopyCaregiverShare}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-primary)] disabled:opacity-60">
+            <ClipboardCopy aria-hidden="true" className="h-4 w-4 shrink-0" />
+            <span>{copyBlocked ? 'کپی متوقف است؛ هشدار نوبت‌ها را بررسی کنید' : 'کپی برای مراقب / همسر'}</span>
+          </button>
+        )}
+        {canRevealDose && !copyBlocked && <p className="text-xs leading-5 text-[var(--mano-success-ink)]">
+          <CheckSquare aria-hidden="true" className="ml-1 inline h-4 w-4 shrink-0" />
+          {result.alertBodyFa}
+        </p>}
+      </section>
+
+      {formulation.id === 'acetaminophen_drops_100' && <p className="text-sm leading-7">
+        واحد سرنگ میلی‌لیتر است. هر خط کوچک برابر ۰٫۱ میلی‌لیتر است. اگر دستور به تعداد قطره است، برای تبدیل از داروساز بپرسید.
+      </p>}
+      <button type="button" className="mano-btn-outline min-h-11" onClick={() => {
+        setConfirmedInputKey(null);
+        setCoughMode(true);
+      }}>شربت‌های سرفه · نمایش حجم تجویزشده</button>
       {/* Step 1: Select Formulation */}
       <section className="mano-sheet-section space-y-3">
         <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
           ۱. نوع و غلظت دقیق دارو روی بطری را انتخاب کنید
         </h2>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {LIQUID_FORMULATION_LIST.map((item) => {
+        <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 lg:grid-cols-3">
+          {[...LIQUID_FORMULATION_LIST].sort((a,b) =>
+            Number(b.id === 'acetaminophen_syrup_120_5') - Number(a.id === 'acetaminophen_syrup_120_5')
+          ).map((item) => {
             const active = item.id === formulation.id;
             return (
               <button
@@ -171,9 +214,8 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
                 onClick={() => {
                   setFormulation(item);
                   setConfirmedInputKey(null);
-                  clearAdministration();
                 }}
-                className={`min-h-[56px] min-w-0 rounded-[16px] p-3.5 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
+                className={`min-h-[56px] min-w-0 rounded-[14px] p-2.5 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                   active
                     ? 'bg-[var(--mano-primary-soft)] ring-1 ring-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
                     : 'bg-[var(--mano-surface-soft)]/55 hover:bg-[var(--mano-primary-soft)]/45'
@@ -193,12 +235,11 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
       {/* Live Next-Dose Interval Countdown & Cross-Formulation Overlap Guard */}
       <section
         data-testid="dose-countdown-card"
+        data-review-required={copyBlocked}
         className={`mano-sheet-section space-y-3 border-y ${
           countdown.state === 'waiting' || countdown.state === 'cap_reached' || countdown.state === 'overlap_review'
             ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/55'
-            : countdown.state === 'elapsed'
-              ? 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)]/45'
-              : 'border-[var(--mano-hairline)] bg-[var(--mano-surface-soft)]/50'
+            : 'border-[var(--mano-hairline)] bg-[var(--mano-surface-soft)]/50'
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -233,6 +274,9 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
             </div>
           ) : null}
         </div>
+        <p data-testid="dose-countdown-safety-note" className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-xs font-semibold leading-6 text-[var(--mano-ink)]">
+          این شمارشگر فقط نوبت‌های ثبت‌شده را می‌بیند و پایان فاصله یا تعداد نوبت‌ها به‌تنهایی ایمنی مصرف بعدی را تأیید نمی‌کند. مقدار مصرف‌شده، همه داروهای حاوی همان ماده و دستور اختصاصی کودک را با پزشک یا داروساز بررسی کنید. اگر به مصرف بیش‌ازحد شک دارید، منتظر شمارشگر نمانید و فوراً با اورژانس یا مرکز اطلاع‌رسانی مسمومیت‌ها تماس بگیرید.
+        </p>
         {countdown.family !== 'other' && countdown.dosesLast24h > 0 ? (
           <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--mano-border)]/60">
             <div
@@ -264,7 +308,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         </div>
       ) : null}
 
-      <section className="mano-sheet-band-sage mano-split-grid">
+      <section className="mano-sheet-band-sage grid grid-cols-1 gap-3 md:grid-cols-2">
         <div className="mano-sheet-section space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">۲. سن دقیق کودک (به ماه)</h2>
@@ -387,7 +431,6 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
               checked={labelConfirmed}
               onChange={(e) => {
                 setLabelConfirmed(e.target.checked);
-                clearAdministration();
               }}
               className="mt-1 h-5 w-5 shrink-0 accent-[var(--mano-primary)]"
             />
@@ -398,94 +441,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         </section>
       )}
 
-      {/* Step 4: Visual Syringe & Numeric Output */}
-      <VisualSyringeCanvas
-        formulation={formulation}
-        result={result}
-        showExactValues={canRevealDose}
-        embedded
-      />
-
-      {canRevealDose ? (
-        <section
-          data-testid="dose-calculated-result"
-          className="mano-sheet-section bg-[var(--mano-success-soft)]/55 space-y-4"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-success)]">
-                <ShieldCheck className="h-4 w-4 shrink-0" />
-                <span>{result.alertTitleFa}</span>
-              </div>
-              <div className="font-display-fa mt-1 flex flex-wrap items-baseline gap-2 tabular-nums text-3xl font-extrabold text-[var(--mano-ink)]">
-                <bdi>{toPersianDigits(result.recommendedMl.toFixed(1))} mL</bdi>{' '}
-                <span className="text-sm font-semibold text-[var(--mano-muted)]">
-                  (معادل {toPersianDigits(result.recommendedMg)} میلی‌گرم)
-                </span>
-              </div>
-              <div className="mt-1 text-xs text-[var(--mano-success-ink)]">
-                بازه محاسبه‌شده آموزشی: {toPersianDigits(result.minSafeMl.toFixed(1))} تا{' '}
-                {toPersianDigits(result.maxSafeMl.toFixed(1))} mL · {formulation.intervalFa}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                data-testid="dose-save-timeline-btn"
-                disabled={!administeredConfirmed || !actualAdministration}
-                onClick={handleSaveToTimeline}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:opacity-40"
-              >
-                <Save className="h-4 w-4" />
-                <span>ثبت این نوبت در خط زمانی ۲۴س</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleCopyCaregiverShare}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-primary)]"
-              >
-                <ClipboardCopy className="h-4 w-4" />
-                <span>کپی برای مراقب / همسر</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="space-y-3 border-t border-[var(--mano-hairline)] pt-4">
-            <h3 className="text-sm font-bold">ثبت مصرف انجام‌شده (مستقل از محاسبه آموزشی)</h3>
-            <p className="text-xs leading-5">فقط مقدار واقعاً داده‌شده و زمان واقعی مصرف را وارد کنید؛ حتی اگر با مقدار محاسبه‌شده متفاوت باشد. ثبت مصرف به معنی تأیید ایمنی آن نیست.</p>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="block space-y-1 text-xs font-bold">
-                <span>حجم واقعی مصرف‌شده (mL)</span>
-                <input data-testid="dose-actual-volume" type="text" inputMode="decimal" dir="ltr" value={actualVolume}
-                  onChange={(e) => { setEntryNowMs(Date.now()); setActualVolume(e.target.value); setAdministeredConfirmed(false); }}
-                  className="mano-input w-full min-w-0" placeholder="مقدار واقعی به میلی‌لیتر" />
-              </label>
-              <label className="block space-y-1 text-xs font-bold">
-                <span>تاریخ و ساعت واقعی مصرف (زمان محلی)</span>
-                <input data-testid="dose-actual-time" type="datetime-local" dir="ltr" value={actualTime}
-                  max={formatTimelineDateTimeInput(entryNowMs)}
-                  onFocus={() => setEntryNowMs(Date.now())}
-                  onChange={(e) => { setEntryNowMs(Date.now()); setActualTime(e.target.value); setAdministeredConfirmed(false); }}
-                  className="mano-input w-full min-w-0" />
-              </label>
-            </div>
-            <label className="flex items-start gap-2 text-xs font-bold leading-6">
-              <input type="checkbox" data-testid="dose-administered-confirm" checked={administeredConfirmed} disabled={!actualAdministration}
-                onChange={(e) => setAdministeredConfirmed(e.target.checked)} className="mt-1 h-5 w-5 accent-[var(--mano-primary)]" />
-              <span>تأیید می‌کنم این حجم در تاریخ و ساعت واردشده واقعاً به همین کودک داده شده است.</span>
-            </label>
-          </div>
-
-          <p className="text-xs leading-5 text-[var(--mano-success-ink)]">
-            <CheckSquare className="ml-1 inline h-4 w-4 shrink-0" />
-            {result.alertBodyFa}
-          </p>
-        </section>
-      ) : null}
-
-      <FeverDoseTimelineCard embedded />
-
+      </>}
       <SourceBadge embedded sourceIds={['aap_med_safety', 'aap_fever', 'applied12_medication']} />
     </div>
   );

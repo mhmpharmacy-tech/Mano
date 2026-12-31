@@ -3,9 +3,15 @@ import { ArrowLeftRight, CheckCircle2, Shield, AlertTriangle, Verified } from 'l
 import { SCIENTIFIC_PRODUCT_COMPARISONS } from '../data/productComparison.ts';
 import { CLINICAL_REVIEWER_IDENTITY_FA } from '../data/contentRepository.ts';
 
-export const ProductComparisonSection: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
+export const ProductComparisonSection: React.FC<{ embedded?: boolean; scope?: 'skin' | 'devices' }> = ({ embedded = false, scope }) => {
   const [selectedIdx, setSelectedIdx] = useState(0);
-  const activeCategory = SCIENTIFIC_PRODUCT_COMPARISONS[selectedIdx] ?? SCIENTIFIC_PRODUCT_COMPARISONS[0];
+  const categories = scope === 'skin'
+    ? SCIENTIFIC_PRODUCT_COMPARISONS.filter(category => category.id === 'skin_barrier')
+    : scope === 'devices'
+      ? SCIENTIFIC_PRODUCT_COMPARISONS.filter(category => ['dosing_tools', 'respiratory_devices'].includes(category.id))
+      : SCIENTIFIC_PRODUCT_COMPARISONS;
+  const activeCategory = categories[selectedIdx] ?? categories[0];
+  if (!activeCategory) return null;
 
   return (
     <section
@@ -16,10 +22,10 @@ export const ProductComparisonSection: React.FC<{ embedded?: boolean }> = ({ emb
         <div>
           <h2 className="flex items-center gap-2 text-base font-extrabold text-[var(--mano-ink)]">
             <ArrowLeftRight className="h-5 w-5 text-[var(--mano-primary)]" />
-            <span>مقایسه علمی محصولات سلامت کودک (بدون تبلیغ تجاری)</span>
+            <span>{scope === 'skin' ? 'مقایسه علمی مراقبت پوست' : scope === 'devices' ? 'مقایسه علمی ابزارهای مراقبت خانگی' : 'مقایسه علمی محصولات سلامت کودک (بدون تبلیغ تجاری)'}</span>
           </h2>
           <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">
-            مقایسه بی‌طرفانه ابزارهای اندازه‌گیری، اشکال تب‌بر، محلول‌های آبرسانی و وسایل تنفسی بر پایه AAP، WHO و FDA.
+            {scope === 'skin' ? 'مقایسه گزینه‌های محافظت از سد پوستی' : scope === 'devices' ? 'مقایسه ابزارهای اندازه‌گیری و وسایل تنفسی' : 'مقایسه بی‌طرفانه ابزارهای اندازه‌گیری، اشکال تب‌بر، محلول‌های آبرسانی و وسایل تنفسی بر پایه AAP، WHO و FDA.'}
           </p>
         </div>
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--mano-primary)]">
@@ -28,8 +34,8 @@ export const ProductComparisonSection: React.FC<{ embedded?: boolean }> = ({ emb
         </span>
       </div>
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="دسته‌بندی مقایسه علمی">
-        {SCIENTIFIC_PRODUCT_COMPARISONS.map((cat, idx) => (
+      {categories.length > 1 ? <div className="flex flex-wrap gap-2" role="tablist" aria-label="دسته‌بندی مقایسه علمی">
+        {categories.map((cat, idx) => (
           <button
             key={cat.id}
             type="button"
@@ -45,7 +51,7 @@ export const ProductComparisonSection: React.FC<{ embedded?: boolean }> = ({ emb
             {cat.chipLabelFa}
           </button>
         ))}
-      </div>
+      </div> : null}
 
       <div className="border-t border-[var(--mano-hairline)] pt-3">
         <h3 className="text-sm font-bold text-[var(--mano-primary)]">{activeCategory.titleFa}</h3>
