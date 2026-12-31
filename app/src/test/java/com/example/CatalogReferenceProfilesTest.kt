@@ -940,7 +940,7 @@ class CatalogReferenceProfilesTest {
                     assertTrue(obj.getJSONObject("storageReview306").getString("scope") in setOf("manufacturer_form_strength_no_volume", "general_guidance_only"))
                 } else if (obj.getString("key") in batch336) {
                     assertTrue(obj.getJSONObject("storageReview336").getString("scope") in setOf("matching_label_only", "general_guidance_only", "prepared_and_opened_only"))
-                } else if (obj.getString("key") in secondary359 || obj.getString("key") in batch353) assertTrue(obj.getString("storageFa").startsWith("راهنمای عمومی بر اساس منبع ثانویه")) else assertEquals("شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.", obj.getString("storageFa"))
+                } else if (obj.getString("key") in secondary359 || obj.getString("key") in batch353) assertTrue(obj.getString("storageFa").startsWith("راهنمای عمومی بر اساس منبع ثانویه")) else assertEquals("شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است." + mano306StorageSuffix(obj.getString("key")), obj.getString("storageFa"))
                 assertTrue(obj.getJSONArray("missingFields").toString().contains("\"storageExact\""))
                 assertNotEquals("high", obj.getString("completenessTier"))
             }
@@ -1478,5 +1478,120 @@ class CatalogReferenceProfilesTest {
         // Root-level approval flag must reject the entire payload
         payload.put("clinicalApprovalGranted", true)
         assertTrue(parseCatalogReferenceProfiles(payload.toString()).isEmpty())
+    }
+
+    private fun mano306StorageSuffix(key: String): String = when (key) {
+        "base:freshmorning-lipoferrous",
+        "base:multi-sanostol",
+        "base:razak-zinc-sulfate-10",
+        "base:sandrous-multivitamin-zinc",
+        "family:acetaminophen-pharmachemi-rectal-125",
+        "family:actolukast-4-gran",
+        "family:albendazole-cipla-400",
+        "family:alenda-sina-400",
+        "family:asflu-dorna-75",
+        "family:bb-cold-goldaru",
+        "family:betamethasone-aburaihan-cream-15",
+        "family:betamethasone-behsa-cream-15",
+        "family:betazone-caspian-oint-15",
+        "family:bromosil-daroupakhsh-60",
+        "family:budecort-koushan-neb-05",
+        "family:clotrimazole-hydrocortisone-tolid-15",
+        "family:coral-calcium-d-citrate-180",
+        "family:dermid-pouber-cream-15",
+        "family:dezokid-alhavi-120",
+        "family:domperidone-nona-100",
+        "family:domperidone-sinapishgam-120",
+        "family:guaiaphax-kharazmi-60",
+        "family:guaifenesin-shahrdaru-60",
+        "family:hydrocortisone-kharazmi-oint-15",
+        "family:influvir-fakhr-75",
+        "family:ketoconazole-daroupakhsh-lotion-20",
+        "family:ketozifen-behvazan-5",
+        "family:ketson-toliddaru-5",
+        "family:kidofast-alhavi-120",
+        "family:lactulose-exir",
+        "family:lactulose-shahrdaru",
+        "family:mebendazole-modava-100",
+        "family:mebendazole-rouz-100",
+        "family:metronidazole-alhavi",
+        "family:metronidazole-emad",
+        "family:metronidazole-pakdaru",
+        "family:mometasone-irandarou-cream-15",
+        "family:montelukast-daroupakhsh-5-chew",
+        "family:montex-aburaihan-5-chew",
+        "family:mucolin-toliddaru-60",
+        "family:nystat-jaber",
+        "family:plazilin-zahravi-15",
+        "family:salbudic-caspian-120",
+        "family:salbutamol-emad-120",
+        "family:salbutamol-jaber-mdi-200",
+        "family:salbutamol-kharazmi-120",
+        "family:salinal-sehat",
+        "family:saline-ramo-drop-065",
+        "family:simorgh-ferrosomal-30",
+        "family:sina-icough-kids-60",
+        "family:vitane-immusense-30",
+        "family:zadiron-30",
+        "family:zinc-irandarou-oint-30",
+        "pack:arginine-chocolate-180",
+        "pack:arian-dr-kids-orange-300",
+        "pack:arti-cold-kids-artiman-60",
+        "pack:behestan-zinc-gluconate-orange-120",
+        "pack:biofant-baby-15",
+        "pack:bioformula-lipokid-15",
+        "pack:calciren-kharazmi-200",
+        "pack:giah-essence-kolitic-30",
+        "pack:hydroxyzine-alborz-120",
+        "pack:nixetrin-1-shampoo-60",
+        "pack:nora-calci-plus",
+        "pack:nutri-fizz-calcium-forte-500",
+        "pack:optimum-vitamin-d3-30",
+        "pack:osteo-healthimin-200",
+        "pack:pedicold-alborz-60",
+        "pack:pepsomid-omid-50",
+        "pack:salbutamol-alborz-120",
+        "pack:salbutamol-exir-120",
+        "pack:vita-khosh-arginine-200",
+        "pack:vitokid-alhavi-multivitamin-30" ->
+            " در بستهٔ اصلی، دور از دید و دسترس کودک و دور از گرما و رطوبت نگه دارید. دمای مجاز و نیاز به یخچال را از برچسب یا داروساز بپرسید."
+        "base:mustela-vitamin-barrier-123",
+        "family:ardene-solaris-newgen-kids-100",
+        "family:babyline-hair-body-shampoo",
+        "family:firooz-shampoo-tropical",
+        "family:firooz-soap-aloe",
+        "family:my-kids-roll-spf50plus",
+        "family:proderma-cicavest",
+        "family:seagull-babyfirst-nappy",
+        "pack:babyland-detangling-200",
+        "pack:facedoux-hydrasome-face-wash-200",
+        "pack:facedoux-hydrasome-micellar-water",
+        "pack:facedoux-keratosome-urea-15-75",
+        "pack:nini-love-hair-body-foam-150",
+        "pack:rejoy-reborn-toothbrush-202" ->
+            " تاریخ بازکردن را روی بسته بنویسید. اگر روی بسته نماد قوطی باز با عدد و حرف M وجود دارد، عدد نشان‌دهندهٔ تعداد ماه‌های مجاز پس از بازکردن است. تاریخ انقضای چاپی را نیز رعایت کنید."
+        "base:bebelac-comfort",
+        "family:aptamil-ha1-400",
+        "family:bebelac-ha-400",
+        "family:bebelac-premature-400",
+        "family:pre-aptamil-400",
+        "family:truvital-2-400",
+        "family:truvital-ar" ->
+            " قوطی پودر را در جای خشک و خنک و بیرون یخچال بگذارید. پس از هر بار استفاده درِ آن را محکم ببندید. تاریخ بازکردن را بنویسید و مهلت مصرف را از روی قوطی بخوانید."
+        "family:cerelac-almond-puree",
+        "family:cerelac-wheat-fruit-milk",
+        "family:kidowit-junior-vitap-500",
+        "family:majan-grains-date",
+        "family:majan-rice-135",
+        "family:majan-wheat-honey-135",
+        "family:pediasure-fsmp-400",
+        "family:tru-vital-rice-milk" ->
+            " دستور نگهداری پودر و غذای آماده را جداگانه روی بسته بررسی کنید. مهلت مصرف پودر را برای غذای آماده به کار نبرید."
+        "family:adt-baby-vanilla" ->
+            " در بستهٔ اصلی و دور از دسترس کودک نگه دارید."
+        "pack:fteco-nasal-aspirator",
+        "pack:fteco-pediatric-spacer" ->
+            " قطعات تمیز و خشک را طبق دفترچهٔ سازنده در محل دور از گردوغبار نگه دارید."
+        else -> ""
     }
 }
