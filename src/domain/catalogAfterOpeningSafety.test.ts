@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 356 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 319 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 356);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 355);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 319);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 392);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -313,6 +313,200 @@ const approved23: Record<string,[string|null,string]> = {
     "پس از هر بار مصرف در بطری بسته شود. برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
   ]
 };
+const approved48: Record<string,[string,string]> = {
+  "family:ciplex-sina-10": [
+    "در دمای زیر ۳۰ درجهٔ سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود.",
+    "پس از هر بار استفاده در بطری را ببندید. یک ماه پس از اولین بازکردن بطری، باقیمانده را دور بریزید."
+  ],
+  "family:clobiotic-sina-10": [
+    "پیش از باز شدن در یخچال، ۲ تا ۸ درجهٔ سانتی‌گراد و در جعبهٔ اصلی نگهداری شود. از یخ‌زدگی محافظت شود.",
+    "پس از باز شدن زیر ۳۰ درجهٔ سانتی‌گراد نگهداری کنید. پس از هر بار استفاده در بطری را ببندید و ۲۱ روز پس از اولین بازکردن، باقیمانده را دور بریزید."
+  ],
+  "family:clobiotic-sina-5": [
+    "پیش از باز شدن در یخچال، ۲ تا ۸ درجهٔ سانتی‌گراد و در جعبهٔ اصلی نگهداری شود. از یخ‌زدگی محافظت شود.",
+    "پس از باز شدن زیر ۳۰ درجهٔ سانتی‌گراد نگهداری کنید. پس از هر بار استفاده در بطری را ببندید و ۲۱ روز پس از اولین بازکردن، باقیمانده را دور بریزید."
+  ],
+  "family:ketoftalmic-sina-5": [
+    "در دمای زیر ۳۰ درجهٔ سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود.",
+    "پس از هر بار استفاده در بطری را ببندید. یک ماه پس از اولین بازکردن بطری، باقیمانده را دور بریزید."
+  ],
+  "family:normonix-jaber": [
+    "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری کنید؛ از یخ‌زدگی محافظت شود.",
+    "درپوش پس از مصرف دوباره گذاشته شود."
+  ],
+  "family:pediabest-appetite": [
+    "بطری را ایستاده در جای خشک و خنک، زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور، گرما و دسترس کودکان نگهداری و از یخ‌زدگی محافظت کنید.",
+    "پس از باز کردن در یخچال نگهداری و حداکثر طی ۳۰ روز مصرف شود."
+  ],
+  "family:seagull-babyfirst-shampoo-250g": [
+    "در جای خشک و خنک، دور از نور مستقیم آفتاب و دسترس کودکان نگهداری شود.",
+    "طبق نماد ۱۲M روی بطری، مهلت پس از باز کردن ۱۲ ماه است."
+  ],
+  "pack:babyland-aloe-shampoo-200": [
+    "در دمای مناسب و دور از دسترس اطفال نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:babyland-vitamin-e-200": [
+    "در دمای مناسب و دور از دسترس اطفال نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:babyland-wheat-germ-200": [
+    "در دمای مناسب و دور از دسترس اطفال نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:cerita-kids-fortifying-200": [
+    "در جای خشک و خنک و دور از نور آفتاب و دسترس کودکان نگهداری شود. پس از تاریخ انقضا استفاده نشود.",
+    "طبق نماد ۲۴M، مهلت پس از باز کردن ۲۴ ماه است."
+  ],
+  "family:colicez-vitane": [
+    "در دمای اتاق و کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از دید و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:gripe-mixture-nurse-harveyse": [
+    "داخل جعبه در محل خشک و خنک، دور از نور و دسترس کودکان نگهداری شود.",
+    "پس از هر بار مصرف در بطری را محکم ببندید و حداکثر تا ۴ هفته پس از اولین بازکردن مصرف کنید."
+  ],
+  "pack:dayonix-kidssi-colic-strawberry-30": [
+    "در جای خشک و خنک، دور از نور و گرما نگهداری شود.",
+    "پس از بازکردن در یخچال نگهداری و ظرف ۳۰ روز مصرف شود."
+  ],
+  "family:behestan-prospan-cherry-100": [
+    "در دمای زیر ۲۵ درجهٔ سانتی‌گراد و دور از دید و دسترس کودکان نگهداری شود.",
+    "فقط شربت گیلاسی ۱۰۰ میلی‌لیتری: تا ۶ ماه پس از اولین بازکردن در بطری قابل استفاده است."
+  ],
+  "family:respovit-vitane": [
+    "داخل جعبه در جای خشک و خنک با دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور مستقیم و دسترس کودکان نگهداری شود. از یخ‌زدگی محافظت شود.",
+    "پس از هر مصرف در بطری را محکم ببندید."
+  ],
+  "family:zingavish-artiman": [
+    "در دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود. از یخ‌زدگی محافظت شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "base:alhavi-neo-zinc": [
+    "دور از نور و دسترس کودکان، دمای کمتر از ۳۰ درجه سانتی‌گراد و محافظت از یخ‌زدگی.",
+    "پس از بازکردن ظرف یک ماه مصرف شود؛ پس از هر بار مصرف در بطری محکم بسته شود."
+  ],
+  "base:dayonix-kidssi-ad": [
+    "در محل خشک و خنک، دور از گرما و نور نگهداری شود.",
+    "پس از بازکردن در یخچال نگهداری شود و حداکثر تا ۳۰ روز مصرف شود."
+  ],
+  "base:eurhovital-osteo-juice": [
+    "در دمای کمتر از ۲۵ درجه سانتی‌گراد در محل خشک و دور از دسترس کودکان نگهداری شود.",
+    "پس از بازکردن در یخچال نگهداری شود."
+  ],
+  "base:eurhovital-zinc-plus": [
+    "در دمای کمتر از ۲۵ درجه سانتی‌گراد، جای خشک و دور از نور مستقیم و دسترس کودکان نگهداری شود.",
+    "پس از بازکردن حتماً در یخچال نگهداری شود."
+  ],
+  "base:hihealth-camvit-ad": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و رطوبت و دید و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود. در بطری محکم بسته شود.",
+    "پس از بازکردن حداکثر ۴ هفته مصرف شود؛ در بطری محکم بسته شود."
+  ],
+  "base:vitaviva-melatonight": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و دسترس کودکان و محافظت‌شده از یخ‌زدگی نگهداری شود.",
+    "پس از بازکردن حداکثر تا ۳۰ روز مصرف شود."
+  ],
+  "family:arian-calcipower-300": [
+    "درون جعبه، دور از نور و رطوبت و دسترس کودکان، در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد و با محافظت در برابر یخ‌زدگی نگهداری شود.",
+    "پس از مصرف در بطری کاملاً بسته شود."
+  ],
+  "family:eurhovital-calcikid-200": [
+    "در جای خشک، زیر ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+    "پس از بازشدن در یخچال و طی ۳ ماه مصرف شود."
+  ],
+  "family:kharazmi-calcicare-200": [
+    "در جای خشک و خنک، زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم خورشید و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:smartymax-arginine-lysine-150": [
+    "در جای خشک و دمای پایین‌تر از ۲۵ درجهٔ سانتی‌گراد، دور از دسترس اطفال نگهداری شود.",
+    "پس از هر مصرف در بطری کاملاً بسته شود."
+  ],
+  "family:vitabiotics-ultra-d3-30": [
+    "داخل جعبه، در جای خشک و خنک، دور از نور و دسترس کودکان نگهداری شود.",
+    "پس از باز شدن بطری حداکثر تا ۳ ماه مصرف شود؛ درب ظرف کاملاً بسته شود."
+  ],
+  "family:vitalogic-immune-wellchild-200": [
+    "در دمای زیر ۲۵ درجهٔ سانتی‌گراد، جای خشک و دور از نور و دید و دسترس اطفال نگهداری شود.",
+    "پس از مصرف در بطری را کاملاً ببندید."
+  ],
+  "family:vivakids-ferosis-drops-30": [
+    "در جای خشک و دمای پایین‌تر از ۲۵ درجهٔ سانتی‌گراد نگهداری شود.",
+    "پس از اولین بازشدن در یخچال نگهداری شود."
+  ],
+  "family:zist-bbcare-15": [
+    "بهترین شرایط نگهداری در یخچال، در دمای ۲ تا ۸ درجهٔ سانتی‌گراد است.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:zist-wellgut-eczema-30": [
+    "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:apovital-immu-aktiv-family-200": [
+    "در دمای پایین‌تر از ۲۵ درجهٔ سانتی‌گراد، جای خشک و دور از نور و دسترس کودکان نگهداری شود.",
+    "پس از بازشدن در شیشه، حتماً داخل یخچال و ظرف سه ماه مصرف شود."
+  ],
+  "pack:bio-basics-children-30": [
+    "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:bio-sleep-melatonin-180": [
+    "درون جعبه، دور از نور، در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد و با محافظت در برابر یخ‌زدگی نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:bioformula-ad3-strawberry-15": [
+    "در جای خشک و خنک و در ظرف کاملاً دربسته، دور از دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:eurho-vital-argizink-plus-30": [
+    "در دمای پایین‌تر از ۲۵ درجهٔ سانتی‌گراد، دور از نور و دسترس اطفال نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:eurho-vital-b12-folic-c-30": [
+    "در جای خشک، زیر ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+    "پس از بازشدن در یخچال نگهداری شود."
+  ],
+  "pack:eurho-vital-fokusplus-kids-60": [
+    "در دمای پایین‌تر از ۲۵ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:eurho-vital-minajuice-200": [
+    "در جای خشک، زیر ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+    "پس از بازشدن در یخچال نگهداری شود."
+  ],
+  "pack:eurhovital-ad3k2-30": [
+    "در جای خشک، در دمای پایین‌تر از ۲۵ درجهٔ سانتی‌گراد و دور از نور و دسترس کودکان نگهداری شود.",
+    "پس از بازکردن بطری، در یخچال نگهداری شود."
+  ],
+  "pack:hakim-multikim-120": [
+    "در جای خشک و خنک در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:magnum-zincomax-200": [
+    "در جای خشک، زیر ۲۵ درجهٔ سانتی‌گراد، دور از دید و دسترس کودکان و نور نگهداری شود.",
+    "پس از هر بار بازشدن در بطری محکم بسته شود؛ ظرف ۳ ماه بعد از بازشدن مصرف شود."
+  ],
+  "pack:pedia-d3-30": [
+    "در جای خشک و خنک و دور از دسترس کودکان نگهداری شود.",
+    "پس از مصرف درب فرآورده کاملاً بسته شود."
+  ],
+  "pack:simorgh-attentalin-120": [
+    "در دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+    "پس از هر بار مصرف درب بطری بسته شود؛ تا ۳۰ روز پس از بازشدن مصرف گردد. متن انگلیسی روی بسته نگهداری در یخچال را ترجیحی معرفی کرده است."
+  ],
+  "pack:supplex-calcium-300": [
+    "دور از نور و دسترس کودکان و در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری، و از یخ‌زدگی محافظت شود.",
+    "پس از بازشدن درب، در یخچال نگهداری شود."
+  ],
+  "pack:vitaland-vitamin-c-syrup-200": [
+    "در جای خشک و خنک، دور از نور و رطوبت و زیر ۲۵ درجهٔ سانتی‌گراد نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:vivatune-osticap-liquid-200": [
+    "در محل خشک، دور از نور و دید و دسترس کودکان، در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد نگهداری شود.",
+    "پس از بازکردن پلمپ شیشه، در یخچال نگهداری شود."
+  ]
+};
 const approved38: Record<string,[string,string]> = {
   "family:zoviramin-amin-120": [
     "دارو در بسته‌بندی اصلی و دمای زیر ۳۰ درجهٔ سانتی‌گراد و دور از نور و رطوبت نگهداری شود. از یخ‌زدگی محافظت شود.",
@@ -489,7 +683,7 @@ test('original 75 reconciled storage records remain held except explicitly scope
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved23) && !(row.key in approved15))) {
+  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved48) && !(row.key in approved23) && !(row.key in approved15))) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -503,11 +697,11 @@ test('original 75 reconciled storage records remain held except explicitly scope
 test('OsteoJuice syrup does not present a shared dropper note as verified labeling', () => {
   const key = 'base:eurhovital-osteo-juice';
   const p = getCatalogReferenceProfile(key);
-  assert.match(p?.afterOpeningNoteFa ?? '', /سر قطره‌چکان/);
-  assert.equal(atlasAfterOpeningDisplayNoteFa(p?.afterOpeningNoteFa ?? null), ATLAS_AFTER_OPENING_UNVERIFIED_FA);
+  assert.doesNotMatch(p?.afterOpeningNoteFa ?? '', /سر قطره‌چکان|روز|ماه|هفته/);
+  assert.equal(atlasAfterOpeningDisplayNoteFa(p?.afterOpeningNoteFa ?? null), 'پس از بازکردن در یخچال نگهداری شود.');
   const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey: key }));
   assert.match(html, /۴ سال به بالا/);
-  assert.match(html, /مدت و شرایط نگهداری پس از بازشدن یا آماده‌سازی برای همین بسته تأیید نشده است/);
+  assert.match(html, /پس از بازکردن در یخچال نگهداری شود/);
   assert.doesNotMatch(html, /سر قطره‌چکان|مستند بروشوری:/);
   const ferro = getCatalogReferenceProfile('base:eurhovital-ferrokids');
   assert.match(atlasAfterOpeningDisplayNoteFa(ferro?.afterOpeningNoteFa ?? null) ?? '', /یک ماه پس از بازکردن/);
@@ -916,4 +1110,23 @@ test('32 scoped package decisions keep storage clocks and use directions indepen
   assert.match(cases['base:eurhovital-baby-juice'][1],/یخچال.*یک ماه.*داروساز/);
   assert.doesNotMatch(cases['family:alltone-albone-150'][1],/یخچال/);
   assert.doesNotMatch(cases['family:vivakids-multivitamin-drops-30'][1],/روز|ماه|هفته/);
+});
+
+test('48 package-specific storage decisions preserve both phases and distinct eye-drop volumes', () => {
+  assert.equal(Object.keys(approved48).length,48);
+  for (const [key,[storage,note]] of Object.entries(approved48)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row?.storageExact,key);
+    assert.ok(!row.missingFields.includes('storageExact'),key);
+    assert.equal(row.storageFa,storage,key);
+    assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null),note,key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(html.includes(storage) && html.includes(note),key);
+  }
+  for (const key of ['family:clobiotic-sina-5','family:clobiotic-sina-10']) {
+    assert.match(approved48[key][0],/۲ تا ۸/);
+    assert.match(approved48[key][1],/زیر ۳۰.*۲۱ روز/);
+  }
+  assert.equal(getCatalogReferenceProfile('family:ciplex-sina-5')?.storageExact,false);
+  assert.match(approved48['pack:simorgh-attentalin-120'][1],/۳۰ روز.*ترجیحی/);
 });

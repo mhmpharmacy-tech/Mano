@@ -225,7 +225,57 @@ class CatalogReferenceProfilesTest {
             "pack:eurho-vital-gelee-royal-plus-200",
             "pack:eurho-vital-multiplus-kids-60"
         )
-        val verifiedStorageAdditions = newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val newStorage48 = setOf(
+            "family:ciplex-sina-10",
+            "family:clobiotic-sina-10",
+            "family:clobiotic-sina-5",
+            "family:ketoftalmic-sina-5",
+            "family:normonix-jaber",
+            "family:pediabest-appetite",
+            "family:seagull-babyfirst-shampoo-250g",
+            "pack:babyland-aloe-shampoo-200",
+            "pack:babyland-vitamin-e-200",
+            "pack:babyland-wheat-germ-200",
+            "pack:cerita-kids-fortifying-200",
+            "family:colicez-vitane",
+            "family:gripe-mixture-nurse-harveyse",
+            "pack:dayonix-kidssi-colic-strawberry-30",
+            "family:behestan-prospan-cherry-100",
+            "family:respovit-vitane",
+            "family:zingavish-artiman",
+            "base:alhavi-neo-zinc",
+            "base:dayonix-kidssi-ad",
+            "base:eurhovital-osteo-juice",
+            "base:eurhovital-zinc-plus",
+            "base:hihealth-camvit-ad",
+            "base:vitaviva-melatonight",
+            "family:arian-calcipower-300",
+            "family:eurhovital-calcikid-200",
+            "family:kharazmi-calcicare-200",
+            "family:smartymax-arginine-lysine-150",
+            "family:vitabiotics-ultra-d3-30",
+            "family:vitalogic-immune-wellchild-200",
+            "family:vivakids-ferosis-drops-30",
+            "family:zist-bbcare-15",
+            "family:zist-wellgut-eczema-30",
+            "pack:apovital-immu-aktiv-family-200",
+            "pack:bio-basics-children-30",
+            "pack:bio-sleep-melatonin-180",
+            "pack:bioformula-ad3-strawberry-15",
+            "pack:eurho-vital-argizink-plus-30",
+            "pack:eurho-vital-b12-folic-c-30",
+            "pack:eurho-vital-fokusplus-kids-60",
+            "pack:eurho-vital-minajuice-200",
+            "pack:eurhovital-ad3k2-30",
+            "pack:hakim-multikim-120",
+            "pack:magnum-zincomax-200",
+            "pack:pedia-d3-30",
+            "pack:simorgh-attentalin-120",
+            "pack:supplex-calcium-300",
+            "pack:vitaland-vitamin-c-syrup-200",
+            "pack:vivatune-osticap-liquid-200"
+        )
+        val verifiedStorageAdditions = newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids"
@@ -674,7 +724,22 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(433, storageQuarantinedCount)
+        assertEquals(386, storageQuarantinedCount)
+        assertEquals(newStorage48, rawByKey.filterValues { it.has("scopedStorageEvidence48") }.keys)
+        assertEquals(48, newStorage48.size)
+        for (key in newStorage48) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertTrue(entry.storageExact)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val note = atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), note)
+            if (key.startsWith("family:clobiotic-sina-")) {
+                assertTrue(entry.storageFa.contains("۲ تا ۸"))
+                assertTrue(note.orEmpty().contains("۲۱ روز"))
+            }
+        }
+        assertFalse(requireNotNull(profiles["family:ciplex-sina-5"]).storageExact)
         assertEquals(newStorage32, rawByKey.filterValues { it.has("scopedStorageEvidence32") }.keys)
         assertEquals(32, newStorage32.size)
         for (key in newStorage32) {
@@ -878,8 +943,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(174, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(537, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(168, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(543, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             4,
             notes.zip(displayNotes)
