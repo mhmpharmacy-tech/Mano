@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 447 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 443 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 447);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 264);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 443);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 268);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -241,5 +241,17 @@ test('supplement labels distinguish calendar months, days and refrigeration with
     assert.ok(p.storageFa.includes(key.includes('eurhovital') || key.includes('immunace') ? '۲۵' : '۳۰'),key);
     assert.ok(p.afterOpeningNoteFa?.includes(phrase),key);
     if (key.includes('eurhovital') || key.includes('irovit')) assert.doesNotMatch(p.afterOpeningNoteFa ?? '', /روز|ماه|هفته/);
+  }
+});
+
+test('seven exact storage records keep first opening and reconstitution distinct', () => {
+  const expected = {"family:lactulose-kimazi-120": "محکم ببندید", "pack:kidizol-ddp-90": "۲ تا ۸", "family:majan-kid-350": "چهار هفته", "family:bsk-colief-30": "مهلت عددی", "family:bsk-dear-bear-d3-60": "مهلت عددی", "family:bsk-kid3-15": "مهلت عددی", "pack:bebewink-ad-dha-30": "یک ماه"};
+  for (const [key, phrase] of Object.entries(expected)) {
+    const p = getCatalogReferenceProfile(key);
+    assert.ok(p?.storageExact,key);
+    assert.ok((p.storageFa+' '+p.afterOpeningNoteFa).includes(phrase),key);
+    assert.equal(p.missingFields.includes('storageExact'),false);
+    if (key === 'pack:kidizol-ddp-90') assert.match(p.afterOpeningNoteFa ?? '', /آماده‌سازی.*یخچال.*یک ماه/);
+    if (key === 'family:majan-kid-350') assert.match(p.afterOpeningNoteFa ?? '', /پودر.*چهار هفته.*شیر آماده.*دور بریزید/);
   }
 });
