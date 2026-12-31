@@ -5,6 +5,12 @@ on:
     branches: [main, fix/release-build-recovery-20261202]
     paths:
       - 'public/pharmacist/**'
+      - 'liara.json'
+      - 'scripts/stage-liara-review-inputs.py'
+      - 'scripts/verify-liara-review-inputs.py'
+      - 'tests/test-stage-liara-review-inputs.py'
+      - 'tests/test-verify-liara-review-inputs.py'
+      - 'independent-backend/care/**'
       - 'scripts/photo-review/**'
       - 'docs/review/packshots/**'
       - 'docs/review/**'

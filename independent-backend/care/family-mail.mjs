@@ -14,12 +14,15 @@ export function createFamilyMailer(env=process.env, transportFactory=nodemailer.
     auth:{user:env.MANO_CARE_SMTP_USER,pass:env.MANO_CARE_SMTP_PASSWORD},
     tls:{rejectUnauthorized:true,minVersion:'TLSv1.2'},connectionTimeout:5000,greetingTimeout:5000,socketTimeout:8000,
     disableFileAccess:true,disableUrlAccess:true,logger:false,debug:false});
-  return async function send(email,code,invitation=false) {
+  return async function send(email,code,invitation=false,purpose='login') {
     email=emailAddress(email);
     if(email===from || !(invitation?/^[a-f0-9]{32}$/:/^[0-9]{8}$/).test(code))throw Error('Family mail invalid');
     try {
-      const result=await transport.sendMail({from,to:email,subject:'MANO Kid | '+(invitation?'فعال‌سازی حساب '+audience:'کد ورود '+audience),
-        text:(invitation?'کد فعال‌سازی حساب '+audience+': ':'کد ورود '+audience+': ')+code+'\n\nاعتبار: '+(invitation?'۱۵':role==='pharmacist'?'۵':'۱۰')+' دقیقه. این کد یک‌بارمصرف است. کد و رمز را در اختیار دیگران نگذارید. نشانی مانوکید را مستقیماً در مرورگر باز کنید. اگر درخواست نکرده‌اید، این پیام را نادیده بگیرید.',
+      const recovery=purpose==='recovery'&&role==='family'&&!invitation;
+      const dual=purpose==='dual-signup'&&role==='family'&&!invitation;
+      const title=recovery?'کد مستقل بازیابی حساب خانواده':dual?'کد مستقل ایمیل برای ساخت حساب خانواده':purpose==='signup'&&role==='family'&&!invitation?'کد ساخت حساب خانواده':invitation?'فعال‌سازی حساب '+audience:'کد ورود '+audience;
+      const result=await transport.sendMail({from,to:email,subject:'MANO Kid | '+title,
+        text:title+': '+code+'\n\nاعتبار: '+(invitation?'۱۵':role==='pharmacist'||recovery||dual?'۵':'۱۰')+' دقیقه. این کد یک‌بارمصرف است. کد و رمز را در اختیار دیگران نگذارید. نشانی مانوکید را مستقیماً در مرورگر باز کنید. اگر درخواست نکرده‌اید، این پیام را نادیده بگیرید.',
         disableFileAccess:true,disableUrlAccess:true});
       if(result.rejected?.length || result.accepted?.length!==1 || String(result.accepted[0]).toLowerCase()!==email)throw Error();
     } catch(error) {

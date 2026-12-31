@@ -3,6 +3,7 @@ import { digest, tokenPattern } from '../policy.mjs';
 import { transaction, CareError } from './database.mjs';
 import { emailAddress, familyKey, emailLookup, decryptEmail, passwordHash, passwordMatches, passwordValue } from './family-crypto.mjs';
 import { createFamilyMailer } from './family-mail.mjs';
+import { prepareFamilySignup } from './family-self-signup.mjs';
 const denied=()=>new CareError(401,'AUTH_FAILED');
 const lock=(client,id)=>client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[id]);
 
@@ -46,8 +47,9 @@ export async function createFamilyAuth(pool,env=process.env,mail) {
         AND contype='f' AND confrelid='mano_care.family_email_bindings'::regclass AND convalidated) AS ok`);
     if(!r?.ok)throw Error('Email-only review grants unsuitable');
   }
+  const signup=await prepareFamilySignup(pool,env,key,send);
   return {
-    emailOnly,
+    emailOnly,signup,
     async enroll(invitation,password) {
       passwordValue(password);
       if(typeof invitation!=='string'||!/^[a-f0-9]{32}$/.test(invitation))throw denied();

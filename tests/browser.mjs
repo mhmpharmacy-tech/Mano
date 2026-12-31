@@ -65,6 +65,44 @@ async function assertNoPageOverflow(page, name) {
   assert.ok(diagnostic.overflow < 3, `${name}: unexpected horizontal overflow (${diagnostic.overflow}px); elements: ${JSON.stringify(diagnostic.offenders)}`);
 }
 
+async function verifyGuestPreviewScreen(browser){
+  const guest=await browser.newContext({viewport:{width:360,height:800},locale:'fa-IR'});
+  try{
+    const page=await guest.newPage(),locator='A'.repeat(43);
+    let authorized=false,enabled=false,beginCount=0;
+    await page.route('**/api/care/auth/guest/**',async route=>{
+      const step=new URL(route.request().url()).pathname.split('/').pop();
+      let status=200,body={};
+      if(step==='options')body={enabled};
+      else if(step==='begin'){beginCount++;body={expiresIn:300};}
+      else if(step==='finish'){authorized=route.request().postDataJSON().code==='12345678';status=authorized?200:401;body={ok:authorized};}
+      else if(step==='view'){status=authorized?200:401;body=authorized?{card:{medicine:'Synthetic medication fixture',strength:'Synthetic strength',instructions:'Synthetic fixture direction',followUp:'Synthetic follow-up',issuerLabel:'Synthetic pharmacist',issuedAt:'2026-01-01',patientSnapshot:{ageMonths:36,weightGrams:10000,ageDate:'2026-01-01',weightDate:'2026-01-01'}}}:{code:'GUEST_UNAVAILABLE'};}
+      else if(step==='leave'){authorized=false;body={ok:true};}
+      await route.fulfill({status,contentType:'application/json',headers:{'Cache-Control':'no-store'},body:JSON.stringify(body)});
+    });
+    const target=origin+'/#/guest-care?invite='+locator;
+    await page.goto(target);
+    await page.getByText('مشاهدهٔ مهمان فعلاً در دسترس نیست.',{exact:false}).waitFor();
+    assert.equal(await page.getByTestId('guest-private-card').count(),0);
+    enabled=true;await page.reload();
+    await page.getByRole('button',{name:'ارسال کد مشاهده'}).waitFor();
+    assert.equal(await page.getByTestId('guest-private-card').count(),0);
+    await page.getByRole('button',{name:'ارسال کد مشاهده'}).click();
+    await page.getByLabel('کد ۸ رقمی پیامک').fill('۱۲۳۴۵۶۷۸');
+    await page.getByRole('button',{name:'مشاهده دستور'}).click();
+    await page.getByTestId('guest-private-card').waitFor();
+    await page.getByText('Synthetic fixture direction',{exact:true}).waitFor();
+    assert.equal(beginCount,1);
+    assert.ok(!(await page.evaluate(()=>JSON.stringify(Object.values(localStorage))+JSON.stringify(Object.values(sessionStorage)))).includes('Synthetic medication fixture'));
+    await assertNoPageOverflow(page,'Guest preview mobile');
+    await page.screenshot({path:'web-artifacts/guest-preview-synthetic-360.png',fullPage:true});
+    await page.getByRole('button',{name:'ساخت حساب یا ورود (اختیاری)'}).click();
+    await page.waitForURL(/#\/family-login$/);
+    assert.equal(await page.getByTestId('guest-private-card').count(),0);
+    console.log('Guest preview browser: disabled default, synthetic OTP, card only after proof, optional account, 360px reflow.');
+  }finally{await guest.close();}
+}
+
 async function openRoute(page, routeName, testId) {
   await page.evaluate(route => { window.location.hash = `/${route}`; }, routeName);
   if (testId) await page.getByTestId(testId).waitFor({ state: "visible" });
@@ -2118,6 +2156,7 @@ try {
   assert.match(await page.getByTestId("triage-outcome-panel").textContent(), /فوری|اورژانس/);
   await page.screenshot({ path: "web-artifacts/react-infant-fever-triage.png", fullPage: true });
 
+  await verifyGuestPreviewScreen(browser);
   await verifyHistoricalCareCardPrintIdentity(browser, errors);
   await verifyIronProductDesign(browser);
   await verifyClinicalPrivacyAndDeletion(browser, errors);

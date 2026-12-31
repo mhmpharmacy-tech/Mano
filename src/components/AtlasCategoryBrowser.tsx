@@ -42,7 +42,7 @@ export function AtlasCategoryBrowser({ selected, counts, mappedCounts, previews,
       </div>
       <div role="group" aria-label={shelf.label} className="atlas-leaf-grid grid grid-cols-2 gap-2 min-[420px]:grid-cols-3 lg:grid-cols-4">
         {shelf.categories.map(id => (
-          <button key={id} type="button" aria-pressed={selected === id} onClick={() => onSelect(id)}
+          <button key={id} type="button" data-atlas-leaf={id} aria-pressed={selected === id} onClick={() => onSelect(id)}
             className="atlas-leaf-button min-w-0 min-h-[44px] rounded-xl border border-[var(--mano-border)] p-2 text-start text-[var(--mano-ink)] aria-pressed:border-[var(--mano-primary)] aria-pressed:bg-[var(--mano-primary-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]">
             <CategoryPreview key={previews.get(id) ?? id} path={previews.get(id)}/>
             <span className="block break-words text-sm font-bold">{ATLAS_CATEGORIES[id]}</span>

@@ -225,7 +225,8 @@ try{
   assert.equal(await atlasPage.evaluate(query=>[...Object.values(localStorage),...Object.values(sessionStorage)].some(value=>value.includes(query)),returnQuery),false,'The Atlas query is kept out of browser storage');
   await atlasPage.close();
   async function account(invitation,mobile,role=mobile?'family':'pharmacist'){
-    const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1100,height:800}});
+    const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1100,height:800}});
+    const page=await context.newPage();
     const cdp=await page.context().newCDPSession(page);await cdp.send('WebAuthn.enable');
     await cdp.send('WebAuthn.addVirtualAuthenticator',{options:{protocol:'ctap2',transport:'internal',hasResidentKey:true,hasUserVerification:true,isUserVerified:true}});
     await page.goto(site.origin+'/?autostart=1#/'+(role==='family'?'family-login':'professional-login'));
@@ -553,6 +554,61 @@ try{
   assert.equal(await continueCare.getAttribute('aria-describedby'),'home-continue-care-description');
   await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه (کارت مراقبت)',exact:true}).click();
   await cards.getByText('مقدار هر نوبت: ۲٫۵ میلی‌لیتر (معادل ۶ میلی‌گرم) نمونه instructions',{exact:true}).waitFor();
+  // Reuse only the email fragment. Never send a synthetic record to the public site.
+  const {careCardNoticeLink}=await import('./care-notice-template.mjs');
+  const cardFragment=new URL(careCardNoticeLink('card',activeCaseId)).hash;
+  const openMailCard=async (session,owner)=>{
+    const tab=await session.context().newPage();
+    try{
+      await tab.goto(site.origin+'/?autostart=1'+cardFragment);
+      await tab.getByRole('button',{name:'نمایش همهٔ کارت‌های حساب',exact:true}).waitFor({timeout:12000});
+      const articles=tab.locator('article[id^="consultation-"]');
+      if(owner){
+        assert.equal(await articles.count(),1);
+        assert.equal(await articles.getAttribute('id'),'consultation-'+activeCaseId);
+        await articles.getByTestId('family-care-directions').waitFor({timeout:5000});
+      }else{
+        await tab.getByText('این کارت برای حساب فعلی در دسترس نیست یا دیگر قابل نمایش نیست.',{exact:true}).waitFor({timeout:5000});
+        assert.equal(await articles.count(),0);
+        assert.equal(await tab.getByTestId('family-care-directions').count(),0);
+        assert.equal((await tab.locator('body').innerText()).includes('نمونه medicine'),false);
+      }
+    }finally{await tab.close();}
+  };
+  await openMailCard(f,true);
+  console.log('PASS: owner opens the issued card through the synthetic email fragment.');
+  // A family email locator is not a session or authorization grant.
+  const guestCardContext=await browser.newContext({viewport:{width:390,height:844}});
+  try {
+    const guest=await guestCardContext.newPage();
+    await guest.goto(site.origin+'/?autostart=1'+cardFragment);
+    await guest.locator('[data-testid="care-entry-family"][aria-pressed="true"]:not([disabled])').waitFor();
+    assert.equal(await guest.evaluate(async()=> (await fetch('/api/care/session',{headers:{'x-mano-care':'1'}})).status),401);
+    assert.equal(await guest.locator('article[id^="consultation-"]').count(),0);
+    assert.equal(await guest.getByTestId('family-care-directions').count(),0);
+  } finally {await guestCardContext.close();}
+  const pharmacistCardTab=await s.context().newPage();
+  try {
+    // Chromium may leave the prior context's page visible. The account loader
+    // deliberately refuses to publish a workspace into a hidden document.
+    await pharmacistCardTab.bringToFront();
+    await pharmacistCardTab.goto(site.origin+'/?autostart=1'+cardFragment);
+    await pharmacistCardTab.bringToFront();
+    const staffLinkState=await pharmacistCardTab.evaluate(async()=>{
+      const response=await fetch('/api/care/session',{headers:{'x-mano-care':'1'},cache:'no-store'});
+      const account=response.ok?await response.json():null;
+      return {status:response.status,role:account?.role??null,route:location.hash.split('?')[0],visibility:document.visibilityState};
+    });
+    console.log('Staff family-link preflight (no IDs or tokens):',JSON.stringify(staffLinkState));
+    assert.deepEqual(staffLinkState,{status:200,role:'pharmacist',route:'#/care-cards',visibility:'visible'});
+    await pharmacistCardTab.getByRole('button',{name:'خروج از حساب مستقل',exact:true}).waitFor();
+    assert.equal(await pharmacistCardTab.locator('article[id^="consultation-"]').count(),0);
+    assert.equal(await pharmacistCardTab.getByTestId('family-care-directions').count(),0);
+    console.log('PASS: confirmed pharmacist session renders no family card or pharmacy case entries through a family link.');
+    await pharmacistCardTab.getByTestId('family-card-role-mismatch').waitFor();
+    await pharmacistCardTab.getByRole('button',{name:'بازگشت به میز داروساز',exact:true}).waitFor();
+  } finally {await pharmacistCardTab.close();}
+  console.log('PASS: signed-out and pharmacist sessions cannot render a family email card.');
   const cardDirections=cards.getByTestId('family-care-directions');
   await cardDirections.waitFor();
   const issuer=cards.getByTestId('care-issuer-signature');
@@ -844,6 +900,15 @@ try{
   await refresh(cards);
   await cards.getByText('بازبینی ایمنی آزمایشی',{exact:true}).waitFor();
   await cards.getByText(expectedInstructions,{exact:true}).waitFor({state:'hidden'});
+  const recalledEmailTab=await f.context().newPage();
+  try {
+    await recalledEmailTab.goto(site.origin+'/?autostart=1'+cardFragment);
+    const recalledArticle=recalledEmailTab.locator('article[id="consultation-'+activeCaseId+'"]');
+    await recalledArticle.getByText('این کارت باطل شده است؛ دستور قبلی معتبر نیست.',{exact:true}).waitFor();
+    assert.equal(await recalledArticle.getByTestId('family-care-directions').count(),0);
+    assert.equal(await recalledArticle.getByText(expectedInstructions,{exact:true}).count(),0);
+  } finally {await recalledEmailTab.close();}
+  console.log('PASS: an old email link shows recall warning, never prior directions.');
   await desk.getByRole('button',{name:'صدور کارت مراقبت'}).waitFor({state:'hidden'});
   const stored=await admin.query('SELECT (SELECT count(*)::int FROM mano_care.cards) AS cards,(SELECT count(*)::int FROM mano_care.card_recalls) AS recalls');
   assert.deepEqual(stored.rows[0],{cards:1,recalls:1});
@@ -1017,6 +1082,8 @@ try{
     return {children:ws.children.length,cases:ws.cases.length,status:denied.status,revisions:ws.profileRevisions.length,revisionStatus:deniedRevision.status,tracking:ws.trackingRecords.length,trackingStatus:deniedTracking.status};
   },{childId:freshData.children[0].id,pharmacyId:pharmacy.id});
   assert.deepEqual(isolation,{children:0,cases:0,status:409,revisions:0,revisionStatus:409,tracking:0,trackingStatus:409});
+  await openMailCard(other,false);
+  console.log('PASS: second family cannot open the same email card or see instructions.');
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.child_profile_revisions WHERE child_id=$1',[lostId])).rows[0].n,2);
   // Exercise both absolute and inactivity expiry without waiting or touching real records.
   for(const expiry of ['idle','absolute']){

@@ -37,6 +37,8 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
 
     await openRoute('medicines', 'medicines-screen');
     const medicineSearch = page.getByRole('searchbox', { name: 'جست‌وجوی نام دارو' });
+    await page.getByRole('button', {name:'جست‌وجو در فهرست داروها'}).click();
+    assert.ok(await medicineSearch.evaluate(el => document.activeElement === el));
     await medicineSearch.waitFor();
     assert.equal(await medicineSearch.evaluate(input => Boolean(input.compareDocumentPosition(document.querySelector('[data-testid="scoped-photos-open"]')) & Node.DOCUMENT_POSITION_FOLLOWING)), true);
     assert.ok(await page.getByTestId('parent-medication-guard-banner').isVisible());
@@ -143,6 +145,7 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     assert.equal(await page.getByTestId('devices-academy-open').count(), 0);
 
     await openRoute('product-atlas', 'product-atlas-screen');
+    assert.equal(await page.locator('.mano-reference-atlas-steps button').evaluateAll(nodes => new Set(nodes.map(el => el.offsetTop)).size), 1);
     const atlas = page.getByTestId('published-product-photos');
     await atlas.getByTestId('atlas-choose-category').waitFor();
     assert.equal(await atlas.getByTestId('atlas-public-results').count(), 0, 'Atlas landing must not load a mixed image wall');
@@ -240,13 +243,16 @@ export async function verifyAtlasNarrowViewports(browser, origin) {
       await scoped.getByRole('button',{name:'تغذیه و رشد',exact:true}).click();
       assert.equal(await scoped.evaluate(el=>el.scrollWidth<=el.clientWidth+1),true, 'Nutrition shelf fits '+width);
       const leaf = scoped.getByRole('button',{name:/^شیر خشک معمولی/});
-      await leaf.click();
-      assert.equal(await leaf.getAttribute('aria-pressed'),'true');
-      const preview = leaf.locator('img');
+      const leafId = await leaf.getAttribute('data-atlas-leaf');
+      assert.ok(leafId);
+      const stableLeaf = scoped.locator('[data-atlas-leaf="'+leafId+'"]');
+      await stableLeaf.click();
+      assert.equal(await stableLeaf.getAttribute('aria-pressed'),'true');
+      const preview = stableLeaf.locator('img');
       if(await preview.count()) {
         await preview.evaluate(img=>img.dispatchEvent(new Event('error')));
-        await leaf.getByText('نمونه تصویری موجود نیست',{exact:true}).waitFor();
       }
+      await stableLeaf.getByText('نمونه تصویری موجود نیست',{exact:true}).waitFor();
     } finally { await context.close(); }
   }
 }

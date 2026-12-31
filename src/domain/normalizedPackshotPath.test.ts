@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { normalizedPackshotPath, recoverPackshotImage } from './normalizedPackshotPath.ts';
+import { isLowResolutionPackshot, normalizedPackshotPath, recoverPackshotImage } from './normalizedPackshotPath.ts';
 import registry from '../data/catalog-review/normalized-display-photos.json';
 
 const clean=registry.entries.find(r=>r.displayAllowed && r.sourceFlags.length===0)!;
@@ -27,4 +27,13 @@ test('flagged originals remain blocked even when their derivative was approved',
     assert.equal(recoverPackshotImage(asset,row.sourcePath,row.sourceSha256),false);
     assert.equal(asset.src,row.displayPath);
   }
+});
+
+test('source quality follows both the original and the normalized image', () => {
+  for (const row of registry.entries) {
+    const expected = row.displayAllowed && row.sourceFlags.some(flag => flag === 'inspect_low_resolution');
+    assert.equal(isLowResolutionPackshot(row.sourcePath), expected);
+    assert.equal(isLowResolutionPackshot(row.displayPath), expected);
+  }
+  assert.equal(isLowResolutionPackshot('/unregistered.webp'), false);
 });

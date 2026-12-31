@@ -1677,6 +1677,26 @@ details[open] > *:not(summary) {
   .practice-tube span {transition:transform 120ms ease-out}
 }
 
+@media (max-width: 40rem) {
+  [data-testid=product-atlas-screen] .mano-reference-atlas-steps {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:4px;
+  }
+  [data-testid=product-atlas-screen] .mano-reference-atlas-steps button {
+    padding:6px 2px;
+    justify-content:center;
+    overflow-wrap:anywhere;
+  }
+  .mano-reference-atlas-steps button span:last-child {
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+  }
+}
+#medicine-search {scroll-margin-block:clamp(100px,25vh,180px)}
+
 /* Atlas and profile: readable images and no nested shelf scroll on small screens. */
 .atlas-category-preview {height:clamp(84px,24vw,128px)}
 .atlas-shelf-button {display:flex;align-items:center;min-width:0}
