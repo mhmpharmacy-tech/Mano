@@ -1,0 +1,1165 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "f09a2424ab708da6ea89e95475e9a2b220797f6c",
+  "reviewDate": "2026-12-31",
+  "status": "REVIEW_ONLY_NOT_RUNTIME",
+  "priorEvidencePR": "https://github.com/mhmpharmacy-tech/Mano/pull/1245",
+  "scope": "Manufacturer/market-specific storage evidence; no approved clinical rules or patient-facing changes.",
+  "count": 34,
+  "counts": {
+    "EXACT_PACKAGE_EVIDENCE_FOR_PHARMACIST": 4,
+    "EXACT_PACKAGE_PARTIAL_STORAGE": 4,
+    "IDENTITY_COMPOSITION_REVIEW_HOLD": 1,
+    "FORMULATION_EVIDENCE_PACK_NOT_PRINTED": 4,
+    "CATEGORY_EVIDENCE_ONLY_HOLD": 8,
+    "FOREIGN_PACK_MISMATCH_HOLD": 1,
+    "FOREIGN_STRENGTH_PACK_MISMATCH_HOLD": 1,
+    "FOREIGN_MARKET_HOLD": 1,
+    "FOREIGN_STRENGTH_MISMATCH_HOLD": 1,
+    "LOCAL_MARKET_IDENTITY_ONLY": 5,
+    "SECONDARY_ONLY_HOLD": 3,
+    "ARCHIVE_IMAGE_STORAGE_UNREADABLE": 1
+  },
+  "notes": [
+    "Null means not evidenced, not zero or not applicable.",
+    "For foreign-market and conflicting identity sources, retain only non-operational observations, never local recommendations.",
+    "Exact package evidence still requires explicit pharmacist review to publish, including partial evidence. No treatment or dose instructions copied."
+  ],
+  "classificationFindings": [
+    {
+      "kind": "incorrect_storage_rule_family_review_required",
+      "keys": [
+        "family:lactulose-exir",
+        "family:lactulose-shahrdaru",
+        "family:lactulose-yarateb",
+        "family:lactulose-razak",
+        "family:lactulose-asa",
+        "family:lactulose-alborz",
+        "family:lactulose-ramo",
+        "family:lactulose-kimazi-120"
+      ],
+      "observedRule": "probiotic_storage",
+      "finding": "Lactulose is an osmotic laxative not a probiotic. Existing storage rule family should be assessed and corrected in a separately tested runtime change; no generic storage clock should be inferred.",
+      "status": "REVIEW_ONLY"
+    }
+  ],
+  "rows": [
+    {
+      "key": "base:nan-ha-1",
+      "name": "شیر خشک نان اچ آ ۱ نستله (۴۰۰ گرم)",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "نستله (Nestlé)",
+        "strength": null,
+        "pack": "400 g",
+        "form": "پودر شیر خشک"
+      },
+      "status": "EXACT_PACKAGE_EVIDENCE_FOR_PHARMACIST",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://www.nestle.ir/fa/brands/nan-ha1",
+          "kind": "official_iran_market_brand_page",
+          "locator": "هشدارها، شرایط نگهداری و وزن محتویات قوطی ۴۰۰ گرم (جدول محصول)",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "coolDry": true,
+          "useBeforePrintedExpiry": true
+        },
+        "afterOpening": {
+          "coolDry": true,
+          "closeAfterUse": true
+        },
+        "afterPreparation": {
+          "useImmediately": true
+        },
+        "discard": {
+          "trigger": "first_open",
+          "duration": 3,
+          "unit": "week",
+          "preparedLeftovers": "discard"
+        }
+      },
+      "notes": "شاهد مخصوص همان عنوان و بسته ۴۰۰ گرمی بازار ایران؛ به سایر فرمول‌ها تعمیم داده نشود. هیچ دستور سن یا مقدار مصرف ثبت نشده است."
+    },
+    {
+      "key": "family:nan-ha-2",
+      "name": "شیر خشک نان اچ آ ۲ نستله (۴۰۰ گرم)",
+      "marketIdentity": {
+        "brandAndManufacturer": "نستله سوئیس",
+        "authorizationHolder": null,
+        "strength": null,
+        "pack": "400 g",
+        "form": "پودر"
+      },
+      "status": "EXACT_PACKAGE_EVIDENCE_FOR_PHARMACIST",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://www.nestle.ir/fa/brands/nan-ha2",
+          "kind": "official_iran_market_brand_page",
+          "locator": "هشدارها، شرایط نگهداری و وزن محتویات قوطی ۴۰۰ گرم (جدول محصول)",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "coolDry": true,
+          "useBeforePrintedExpiry": true
+        },
+        "afterOpening": {
+          "coolDry": true,
+          "closeAfterUse": true
+        },
+        "afterPreparation": {
+          "useImmediately": true
+        },
+        "discard": {
+          "trigger": "first_open",
+          "duration": 3,
+          "unit": "week",
+          "preparedLeftovers": "discard"
+        }
+      },
+      "notes": "شاهد مخصوص همان عنوان و بسته ۴۰۰ گرمی بازار ایران؛ به سایر فرمول‌ها تعمیم داده نشود. هیچ دستور سن یا مقدار مصرف ثبت نشده است."
+    },
+    {
+      "key": "family:pre-nan-400",
+      "name": "پری نان نستله — ۴۰۰ گرم",
+      "marketIdentity": {
+        "brandAndManufacturer": "نستله هلند",
+        "authorizationHolder": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "form": "پودر"
+      },
+      "status": "EXACT_PACKAGE_EVIDENCE_FOR_PHARMACIST",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://www.nestle.ir/fa/brands/pre-nan",
+          "kind": "official_iran_market_brand_page",
+          "locator": "هشدارها، شرایط نگهداری و وزن محتویات قوطی ۴۰۰ گرم (جدول محصول)",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "coolDry": true,
+          "useBeforePrintedExpiry": true
+        },
+        "afterOpening": {
+          "coolDry": true,
+          "closeAfterUse": true
+        },
+        "afterPreparation": {
+          "useImmediately": true
+        },
+        "discard": {
+          "trigger": "first_open",
+          "duration": 3,
+          "unit": "week",
+          "preparedLeftovers": "discard"
+        }
+      },
+      "notes": "شاهد مخصوص همان عنوان و بسته ۴۰۰ گرمی بازار ایران؛ به سایر فرمول‌ها تعمیم داده نشود. هیچ دستور سن یا مقدار مصرف ثبت نشده است."
+    },
+    {
+      "key": "family:zoviramin-amin-120",
+      "name": "زوویرامین — آسیکلوویر پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 120 میلی‌لیتر؛ یک ساشه",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی امین",
+        "authorizationHolder": "داروسازی امین",
+        "strength": "200 mg/5 mL",
+        "pack": "120 میلی‌لیتر؛ یک ساشه",
+        "form": "پودر تهیه سوسپانسیون خوراکی"
+      },
+      "status": "EXACT_PACKAGE_EVIDENCE_FOR_PHARMACIST",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://aminpharma.com/product/%D8%B2%D9%88%D9%88%D8%A8%D8%B1%D8%A7%D9%85%DB%8C%D9%86/",
+          "kind": "manufacturer_product_page",
+          "locator": "مشخصات حجم ۱۲۰ میلی‌لیتر، روش آماده‌سازی و شرایط نگهداری",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://aminpharma.com/wp-content/uploads/2024/06/zoviramin.pdf.pdf",
+          "kind": "manufacturer_leaflet_pdf",
+          "locator": "بروشور تصویری رسمی، صفحه ۱: ۲۰۰ میلی‌گرم در ۵ میلی‌لیتر؛ شرایط نگهداری؛ خوانده‌شده از تصویر PDF",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 30
+          },
+          "protectFromLight": true,
+          "protectFromMoisture": true,
+          "protectFromFreezing": true,
+          "originalPackage": true
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": {
+          "trigger": "reconstitution",
+          "duration": 30,
+          "unit": "day"
+        }
+      },
+      "notes": "بروشور و صفحه محصول هم‌خوان‌اند. متن، دمای مستقل مرحله پس از آماده‌سازی یا لزوم یخچال را صریحاً بیان نمی‌کند؛ این فیلد عمداً null است."
+    },
+    {
+      "key": "family:lactulose-kimazi-120",
+      "name": "لاکتولوز کیمازی — شربت خوراکی 10 g/15 mL، 120 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی کیمیا کالای رازی",
+        "authorizationHolder": "داروسازی کیمیا کالای رازی",
+        "strength": "10 g/15 mL",
+        "pack": "120 میلی‌لیتر",
+        "form": "شربت خوراکی"
+      },
+      "status": "EXACT_PACKAGE_PARTIAL_STORAGE",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://kimiakalarazi.com/%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%84%D9%88%D8%B2/",
+          "kind": "manufacturer_product_page",
+          "locator": "معرفی ۱۲۰ میلی‌لیتر، ۱۰ گرم در ۱۵ میلی‌لیتر؛ بندهای ۱۰۷–۱۰۸",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 30
+          },
+          "protectFromLight": true,
+          "protectFromFreezing": true
+        },
+        "afterOpening": {
+          "closeAfterUse": true
+        },
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "مهلت بعد از اولین بازکردن در منبع تعیین نشده؛ مقدار فرضی یا یخچال اضافه نشود."
+    },
+    {
+      "key": "pack:joyfast-ofogh-120",
+      "name": "جوی فست افق تولید دارو",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "افق تولید دارو پارس",
+        "strength": "30 میلی‌گرم در 5 میلی‌لیتر (فکسوفنادین)",
+        "pack": "۱۲۰ میلی‌لیتر",
+        "form": "سوسپانسیون خوراکی ۳۰ mg/5 mL"
+      },
+      "status": "EXACT_PACKAGE_PARTIAL_STORAGE",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://ofoghdarou.com/medical/allergy/joyfast/",
+          "kind": "manufacturer_product_page",
+          "locator": "مشخصات ۳۰ میلی‌گرم در ۵ میلی‌لیتر، حجم ۱۲۰ میلی‌لیتر، جدول شرایط نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 30
+          },
+          "originalPackage": true,
+          "protectFromLight": true,
+          "protectFromMoisture": true,
+          "protectFromFreezing": true
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "مهلت بازشدن ذکر نشده؛ داروی آماده را با پودر تهیه سوسپانسیون اشتباه نگیرید."
+    },
+    {
+      "key": "pack:bioformula-osteokid-chocolate-200",
+      "name": "استئوکید شکلاتی بایوفرمول",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "افق تولید دارو پارس",
+        "strength": null,
+        "pack": "۲۰۰ میلی‌لیتر",
+        "form": "شربت"
+      },
+      "status": "EXACT_PACKAGE_PARTIAL_STORAGE",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://ofoghdarou.com/supplements/bioformula/osteokid-syrup/",
+          "kind": "manufacturer_product_page",
+          "locator": "مشخصات ۲۰۰ میلی‌لیتر طعم شکلات و شرایط نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "coolDry": true,
+          "protectFromDirectSunlight": true
+        },
+        "afterOpening": {
+          "closeAfterUse": true
+        },
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "مهلت و دمای عددی پس از بازکردن ذکر نشده است."
+    },
+    {
+      "key": "pack:natures-plenty-kids-multi-effervescent-strawberry-20",
+      "name": "مولتی‌ویتامین جوشان توت‌فرنگی کودک نیچرز پلنتی",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "نیچرز پلنتی",
+        "strength": null,
+        "pack": "۲۰ عدد",
+        "form": "قرص جوشان"
+      },
+      "status": "EXACT_PACKAGE_PARTIAL_STORAGE",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://natures-plenty.ir/product/%D9%82%D8%B1%D8%B5-%D8%AC%D9%88%D8%B4%D8%A7%D9%86-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D8%AA/",
+          "kind": "official_iran_market_brand_page",
+          "locator": "مشخصات ۲۰ عدد، طعم توت‌فرنگی و بخش نکات نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "coolDry": true
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "دما یا مهلت پس از بازشدن تیوب در متن به‌صورت عددی گزارش نشده؛ از قرص‌های جوشان دیگر تسری داده نشود."
+    },
+    {
+      "key": "pack:gmp-proflor-pouya-10",
+      "name": "کپسول پروفلور پویا",
+      "marketIdentity": {
+        "brandAndManufacturer": "گسترش میلاد فارمد",
+        "authorizationHolder": "گسترش میلاد فارمد",
+        "strength": null,
+        "pack": "۱۰ عدد",
+        "form": "کپسول خوراکی"
+      },
+      "status": "IDENTITY_COMPOSITION_REVIEW_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://gmp-co.ir/%DA%A9%D9%BE%D8%B3%D9%88%D9%84-%D9%BE%D8%B1%D9%88%D9%81%D9%84%D9%88%D8%B1/",
+          "kind": "manufacturer_product_page",
+          "locator": "بسته ۱۰ کپسول، ترکیب و شرایط نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "نام/تعداد و تولیدکننده می‌خوانند، اما پروفایل ترکیب اختصاصی را مشخص نکرده است. منبع سازنده ساکارومایسس بولاردی با پره‌بیوتیک مانان الیگوساکارید و نگهداری خشک، دور از نور، زیر ۲۵ درجه را ذکر می‌کند. ابتدا هویت ترکیب و نام عرضه تأیید گردد.",
+      "nonOperationalObservation": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 25
+          },
+          "protectFromLight": true,
+          "dry": true
+        }
+      }
+    },
+    {
+      "key": "base:kimiakala-lipiferr-forte",
+      "name": "قطره آهن لیپیفر فورت کیمیا کالای رازی",
+      "marketIdentity": {
+        "brandAndManufacturer": "کیمیا کالای رازی",
+        "authorizationHolder": "کیمیا کالای رازی",
+        "strength": "15 mg / 1 mL (آهن؛ فرآورده ترکیبی)",
+        "pack": "30 mL",
+        "form": "قطره خوراکی"
+      },
+      "status": "FORMULATION_EVIDENCE_PACK_NOT_PRINTED",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://kimiakalarazi.com/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%86%D8%A7%D9%86%D9%88%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%D9%BE%DB%8C%D9%81-2/",
+          "kind": "manufacturer_product_page",
+          "locator": "هویت لیپیفر یا لیپیفر فورت، مقدار آهن، شیوه نگهداری و زمان پس از بازکردن",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 25
+          },
+          "protectFromLight": true,
+          "protectFromMoisture": true
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": {
+          "trigger": "first_open",
+          "duration": 1,
+          "unit": "month"
+        }
+      },
+      "notes": "نام و قدرت با پروفایل سازگار است، ولی حجم ۳۰ میلی‌لیتری در متن شاهد رسمی تصریح نشده؛ تأیید روی بسته لازم است."
+    },
+    {
+      "key": "family:kimazi-lipiferr-drops-30",
+      "name": "قطره لیپیفر کیمازی — 30 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "کیمیا کالای رازی",
+        "authorizationHolder": "کیمیا کالای رازی",
+        "strength": "7 mg / 1 mL (آهن)",
+        "pack": "30 میلی‌لیتر",
+        "form": "قطره خوراکی"
+      },
+      "status": "FORMULATION_EVIDENCE_PACK_NOT_PRINTED",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://kimiakalarazi.com/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%86%D8%A7%D9%86%D9%88%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%D9%BE%DB%8C%D9%81/",
+          "kind": "manufacturer_product_page",
+          "locator": "هویت لیپیفر یا لیپیفر فورت، مقدار آهن، شیوه نگهداری و زمان پس از بازکردن",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 25
+          },
+          "protectFromLight": true,
+          "protectFromMoisture": true
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": {
+          "trigger": "first_open",
+          "duration": 1,
+          "unit": "month"
+        }
+      },
+      "notes": "نام و قدرت با پروفایل سازگار است، ولی حجم ۳۰ میلی‌لیتری در متن شاهد رسمی تصریح نشده؛ تأیید روی بسته لازم است."
+    },
+    {
+      "key": "pack:doobis-protein-child-chocolate-300",
+      "name": "پروتئین چایلد دوبیس شکلاتی",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "دوبیس",
+        "strength": null,
+        "pack": "۳۰۰ گرم",
+        "form": "پودر خوراکی"
+      },
+      "status": "FORMULATION_EVIDENCE_PACK_NOT_PRINTED",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://doobis.ir/product/doobis-protein-child/",
+          "kind": "manufacturer_product_page",
+          "locator": "نام Protein Child، طعم شکلات و بخش لطفاً دقت کنید",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 25
+          },
+          "protectFromLight": true
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "صفحه رسمی مقدار خالص ۳۰۰ گرم را مشخص نکرده؛ شواهد نگهداری بسته کامل نیست."
+    },
+    {
+      "key": "base:vitalogic-osteo-wellchild",
+      "name": "شربت استئو ول چایلد ویتالوجیک",
+      "marketIdentity": {
+        "brandAndManufacturer": "ویتا آریا",
+        "authorizationHolder": "ویتالوجیک",
+        "strength": null,
+        "pack": "200 mL",
+        "form": "شربت خوراکی"
+      },
+      "status": "FORMULATION_EVIDENCE_PACK_NOT_PRINTED",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://vitalogicpharma.ir/wellchild/osteo-wellchild/",
+          "kind": "manufacturer_product_page",
+          "locator": "شرایط نگهداری و مشخصات شربت استئو ول‌چایلد",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 25
+          },
+          "dry": true,
+          "protectFromDirectSunlight": true
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "حجم بطری ۲۰۰ میلی‌لیتر در متن بررسی‌شده مشخص نشده است؛ فقط شاهد فرمول/نام."
+    },
+    {
+      "key": "pack:gmp-prokid-capsules-10",
+      "name": "پروکید گسترش میلاد فارمد، کپسول",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "گسترش میلاد فارمد",
+        "strength": null,
+        "pack": "۱۰ عدد",
+        "form": "کپسول"
+      },
+      "status": "CATEGORY_EVIDENCE_ONLY_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://gmp-co.ir/",
+          "kind": "manufacturer_category_page",
+          "locator": "فهرست محصولات و ادعای کلی عدم نیاز به یخچال",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://asamdaroo.com/product/gostaresh-milad-pharmed-prokid-10-caps/",
+          "kind": "secondary_market_identity",
+          "locator": "نام بسته ۱۰ عدد در داروخانه",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "سایت تولیدکننده به‌طور کلی عدم نیاز به یخچال را ذکر می‌کند، اما برچسب اختصاصی کپسول ۱۰ عدد و محدوده دما در دسترس نیست."
+    },
+    {
+      "key": "family:astalin-rayan-neb-2p5",
+      "name": "آستالین رسپیولز — سالبوتامول (به صورت سولفات) محلول استنشاقی نبولایزر 2.5 mg/2.5 mL، 40 واحد در جعبه",
+      "marketIdentity": {
+        "brandAndManufacturer": "Cipla Ltd",
+        "authorizationHolder": "رایان دارو ایرانیان",
+        "strength": "2.5 mg/2.5 mL",
+        "pack": "40 واحد در جعبه",
+        "form": "محلول استنشاقی نبولایزر"
+      },
+      "status": "FOREIGN_PACK_MISMATCH_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/39070/pharma/225247/V_74679_20221214_142812_D3.pdf",
+          "kind": "foreign_regulator_product_record",
+          "locator": "ثبت مالزی، سازنده Cipla و کارتن ۴×۵ واحد",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://www.darooha.com/brands/asthalin-respules-2-5-mg-2-5ml-solution-respiratory-40-ampule",
+          "kind": "secondary_market_identity",
+          "locator": "فهرست عرضه بازار ایران ۴۰ آمپول",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "کارتن مالزی ۲۰ و بازار ایران ۴۰ واحد. عبارت نگهداری/زمان بازشدن فویل از برچسب مالزی قابل انتقال خودکار نیست."
+    },
+    {
+      "key": "family:budecort-koushan-neb-05",
+      "name": "بودکورت رسپیول — بودزوناید سوسپانسیون استنشاقی نبولایزر 0.5 mg/mL، 2 میلی‌لیتر در واحد؛ 40 واحد در جعبه",
+      "marketIdentity": {
+        "brandAndManufacturer": "Cipla",
+        "authorizationHolder": "کوشان فارمد",
+        "strength": "0.5 mg/mL",
+        "pack": "2 میلی‌لیتر در واحد؛ 40 واحد در جعبه",
+        "form": "سوسپانسیون استنشاقی نبولایزر"
+      },
+      "status": "FOREIGN_STRENGTH_PACK_MISMATCH_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/39070/pharma/228244/V_33726_20191220_120153_D3.pdf#page=8",
+          "kind": "foreign_regulator_leaflet",
+          "locator": "بخش PRESENTATION (۰٫۵ میلی‌گرم در هر رسپیول، ۴×۵ واحد ۲ میلی‌لیتر)",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://pillix.ir/medicine/med-49jj",
+          "kind": "secondary_market_identity",
+          "locator": "محصول کوشان ۰٫۵ mg/mL، ۲ میلی‌لیتر",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "بروشور مالزی به ۰٫۵ میلی‌گرم کل و ۲۰ واحد اشاره دارد؛ پروفایل بازار ایران ۰٫۵ میلی‌گرم در میلی‌لیتر و ۴۰ واحد است. هیچ توصیه‌ای به رکورد ایران تسری داده نشود."
+    },
+    {
+      "key": "family:pulmicort-cobel-neb-025",
+      "name": "پالمیکورت نبولایزر — بودزوناید سوسپانسیون استنشاقی نبولایزر 0.25 mg/mL، 2 میلی‌لیتر در واحد",
+      "marketIdentity": {
+        "brandAndManufacturer": "AstraZeneca",
+        "authorizationHolder": "کوبل دارو",
+        "strength": "0.25 mg/mL",
+        "pack": "2 میلی‌لیتر در واحد",
+        "form": "سوسپانسیون استنشاقی نبولایزر"
+      },
+      "status": "FOREIGN_MARKET_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://medicinesauthority.gov.mt/file.ashx?f=1A9AE3C6C044254D0C73AD1C3D5D9D96C0FACC60CFFDD15C#page=5",
+          "kind": "foreign_regulator_leaflet",
+          "locator": "بروشور مالتی ۰٫۵ میلی‌گرم در ۲ میلی‌لیتر",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://pillix.ir/medicine/med-9ugn",
+          "kind": "secondary_market_identity",
+          "locator": "عرضه کوبل دارو ۰٫۲۵ mg/mL",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "غلظت قابل تطبیق است، اما برچسب بازار مالتی و هویت بسته وارداتی ایران یکی اثبات نشده؛ مهلت فویل/واحد باز را وارد runtime نکنید."
+    },
+    {
+      "key": "family:pulmicort-cobel-neb-05",
+      "name": "پالمیکورت نبولایزر — بودزوناید سوسپانسیون استنشاقی نبولایزر 0.5 mg/mL، 2 میلی‌لیتر در واحد",
+      "marketIdentity": {
+        "brandAndManufacturer": "AstraZeneca",
+        "authorizationHolder": "کوبل دارو",
+        "strength": "0.5 mg/mL",
+        "pack": "2 میلی‌لیتر در واحد",
+        "form": "سوسپانسیون استنشاقی نبولایزر"
+      },
+      "status": "FOREIGN_STRENGTH_MISMATCH_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://medicinesauthority.gov.mt/file.ashx?f=1A9AE3C6C044254D0C73AD1C3D5D9D96C0FACC60CFFDD15C#page=5",
+          "kind": "foreign_regulator_leaflet",
+          "locator": "بروشور مالتی ۰٫۵ میلی‌گرم در ۲ میلی‌لیتر",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://pillix.ir/medicine/med-3fk8",
+          "kind": "secondary_market_identity",
+          "locator": "عرضه کوبل دارو ۰٫۵ mg/mL",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "بروشور ۰٫۵ mg/2mL با غلظت ۰٫۵ mg/mL این پروفایل متفاوت است؛ به آن تعمیم داده نشود."
+    },
+    {
+      "key": "family:ciprofloxacin-dana-unitdose-05",
+      "name": "سیپروفلوکساسین دانا — سیپروفلوکساسین (به صورت هیدروکلراید) محلول قطره چشمی 0.3%، 20 ویال یک‌بار مصرف؛ 0.5 میلی‌لیتر در واحد",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی دانا",
+        "authorizationHolder": "داروسازی دانا",
+        "strength": "0.3%",
+        "pack": "20 ویال یک‌بار مصرف؛ 0.5 میلی‌لیتر در واحد",
+        "form": "محلول قطره چشمی"
+      },
+      "status": "LOCAL_MARKET_IDENTITY_ONLY",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://pillix.ir/medicine/med-i7zs",
+          "kind": "secondary_market_identity",
+          "locator": "ثبت هویت/قدرت محصول بازار؛ نه مدرک نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "شاهد اختصاصی شرایط نگهداری/مرحله بازشدن در منبع یافت نشد. بروشور یا تصویر خوانای پشت/کناره بسته لازم است."
+    },
+    {
+      "key": "family:salbutamol-ghazi-neb-2p5",
+      "name": "سالبوتامول شهید قاضی — سالبوتامول (به صورت سولفات) محلول استنشاقی نبولایزر 2.5 mg/2.5 mL، 20 واحد در جعبه",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی شهید قاضی",
+        "authorizationHolder": "داروسازی شهید قاضی",
+        "strength": "2.5 mg/2.5 mL",
+        "pack": "20 واحد در جعبه",
+        "form": "محلول استنشاقی نبولایزر"
+      },
+      "status": "LOCAL_MARKET_IDENTITY_ONLY",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://pillix.ir/medicine/med-zj13",
+          "kind": "secondary_market_identity",
+          "locator": "ثبت هویت/قدرت محصول بازار؛ نه مدرک نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "شاهد اختصاصی شرایط نگهداری/مرحله بازشدن در منبع یافت نشد. بروشور یا تصویر خوانای پشت/کناره بسته لازم است."
+    },
+    {
+      "key": "family:nystatin-emad",
+      "name": "نیستاتین عماد — پودر تهیه سوسپانسیون خوراکی 100000 IU/mL، حجم نهایی ۱۲ میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی عماد درمان پارس",
+        "authorizationHolder": "داروسازی عماد درمان پارس",
+        "strength": "100000 IU/mL",
+        "pack": "12 میلی‌لیتر",
+        "form": "پودر تهیه سوسپانسیون خوراکی"
+      },
+      "status": "LOCAL_MARKET_IDENTITY_ONLY",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://pillix.ir/medicine/med-puis",
+          "kind": "secondary_market_identity",
+          "locator": "ثبت هویت/قدرت محصول بازار؛ نه مدرک نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "شاهد اختصاصی شرایط نگهداری/مرحله بازشدن در منبع یافت نشد. بروشور یا تصویر خوانای پشت/کناره بسته لازم است."
+    },
+    {
+      "key": "family:nystat-jaber",
+      "name": "نیستات — نیستاتین پودر تهیه سوسپانسیون خوراکی 100000 IU/mL؛ حجم بسته نامعلوم",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی جابرابن حیان",
+        "authorizationHolder": "داروسازی جابرابن حیان",
+        "strength": "100000 IU/mL",
+        "pack": "12 mL",
+        "form": "پودر تهیه سوسپانسیون خوراکی"
+      },
+      "status": "LOCAL_MARKET_IDENTITY_ONLY",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://pillix.ir/medicine/med-yrlx",
+          "kind": "secondary_market_identity",
+          "locator": "ثبت هویت/قدرت محصول بازار؛ نه مدرک نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "شاهد اختصاصی شرایط نگهداری/مرحله بازشدن در منبع یافت نشد. بروشور یا تصویر خوانای پشت/کناره بسته لازم است."
+    },
+    {
+      "key": "family:ketson-toliddaru-5",
+      "name": "کتسون — کتوتیفن (به صورت فومارات) محلول قطره چشمی 0.025%، 5 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی تولید دارو",
+        "authorizationHolder": "داروسازی تولید دارو",
+        "strength": "0.025%",
+        "pack": "5 میلی‌لیتر",
+        "form": "محلول قطره چشمی"
+      },
+      "status": "LOCAL_MARKET_IDENTITY_ONLY",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://pillix.ir/medicine/med-h9zf",
+          "kind": "secondary_market_identity",
+          "locator": "ثبت هویت/قدرت محصول بازار؛ نه مدرک نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "شاهد اختصاصی شرایط نگهداری/مرحله بازشدن در منبع یافت نشد. بروشور یا تصویر خوانای پشت/کناره بسته لازم است."
+    },
+    {
+      "key": "pack:norm-life-mct-oil-250",
+      "name": "روغن ام سی تی نورم لایف",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "نورم لایف",
+        "strength": null,
+        "pack": "۲۵۰ میلی‌لیتر",
+        "form": "روغن خوراکی"
+      },
+      "status": "SECONDARY_ONLY_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://ebneyamin.ir/Store/norm-life-mct-oil-250-ml/",
+          "kind": "secondary_market_identity",
+          "locator": "منبع فروش/مشخصات همان نام و حجم؛ شاهد اولیه محسوب نمی‌شود",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://github.com/mhmpharmacy-tech/Mano/blob/f09a2424ab708da6ea89e95475e9a2b220797f6c/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6525.jpeg",
+          "kind": "owner_archive_photo_identity_only",
+          "locator": "نمای جلوی ۲۵۰ میلی‌لیتر؛ شرایط نگهداری خوانا نیست",
+          "accessed": "2026-12-31",
+          "gitBlobSha": "f897861a23cf1a2bc58d941351313f1ab189982a"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "متن داروخانه یا نمای جلو برای تأیید اختصاصی شرایط نگهداری کفایت ندارد. برچسب پشت/بروشور سازنده لازم است."
+    },
+    {
+      "key": "pack:simorgh-mct-oil-120",
+      "name": "روغن ام سی تی سیمرغ داروی عطار",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "سیمرغ داروی عطار",
+        "strength": null,
+        "pack": "۱۲۰ میلی‌لیتر",
+        "form": "مایع خوراکی"
+      },
+      "status": "SECONDARY_ONLY_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://mosbatesabz.com/product/simorgh-darou-attar-mct-oil/",
+          "kind": "secondary_market_identity",
+          "locator": "منبع فروش/مشخصات همان نام و حجم؛ شاهد اولیه محسوب نمی‌شود",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://github.com/mhmpharmacy-tech/Mano/blob/f09a2424ab708da6ea89e95475e9a2b220797f6c/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6524.webp",
+          "kind": "owner_archive_photo_identity_only",
+          "locator": "نمای جلوی ۱۲۰ میلی‌لیتر؛ شرایط نگهداری خوانا نیست",
+          "accessed": "2026-12-31",
+          "gitBlobSha": "13930b5cd552663516b185d34a17358d0b6350c0"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "متن داروخانه یا نمای جلو برای تأیید اختصاصی شرایط نگهداری کفایت ندارد. برچسب پشت/بروشور سازنده لازم است."
+    },
+    {
+      "key": "pack:hihealth-orix-ors-orange-12",
+      "name": "اوریکس اوآراس پرتقالی های‌هلث",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "های‌هلث",
+        "strength": null,
+        "pack": "۱۲ عدد",
+        "form": "قرص جوشان"
+      },
+      "status": "SECONDARY_ONLY_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://asamdaroo.com/product/hi-health-orix-ors-12-effervescent-tablets/",
+          "kind": "secondary_market_identity",
+          "locator": "منبع فروش/مشخصات همان نام و حجم؛ شاهد اولیه محسوب نمی‌شود",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "متن داروخانه یا نمای جلو برای تأیید اختصاصی شرایط نگهداری کفایت ندارد. برچسب پشت/بروشور سازنده لازم است."
+    },
+    {
+      "key": "pack:pepsomid-omid-50",
+      "name": "پپسومید",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "داروئی امید بهبود",
+        "strength": "40 میلی‌گرم در 5 میلی‌لیتر (فاموتیدین)",
+        "pack": "۵۰ میلی‌لیتر",
+        "form": "پودر برای تهیه سوسپانسیون خوراکی ۴۰ mg/5 mL"
+      },
+      "status": "ARCHIVE_IMAGE_STORAGE_UNREADABLE",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://github.com/mhmpharmacy-tech/Mano/blob/f09a2424ab708da6ea89e95475e9a2b220797f6c/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6527.webp",
+          "kind": "owner_archive_photo_identity_only",
+          "locator": "نمای قفسه و روی جعبه پپسومید؛ متن شرایط نگهداری کناره خوانا نیست",
+          "accessed": "2026-12-31",
+          "gitBlobSha": "6ef3edf9123434dbbd5530484bda90b6e4d3d153"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "هیچ دما یا مهلت پس از آماده‌سازی از تصویر ناخوانا استخراج نشد."
+    },
+    {
+      "key": "family:cerelac-wheat-milk",
+      "name": "سرلاک گندم و شیر",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "نستله (Nestlé)",
+        "strength": null,
+        "pack": null,
+        "form": "پودر غله‌ای کودک"
+      },
+      "status": "CATEGORY_EVIDENCE_ONLY_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://www.nestle.ir/fa/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%AF%D8%B1-%D9%87%D8%B1-%D8%B3%D9%86-%DA%A9%D9%88%D8%AF%DA%A9",
+          "kind": "official_brand_category_page",
+          "locator": "راهنمای عمومی سرلاک؛ تهیه برای هر وعده و توصیه به عدم ذخیره غذای آماده",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "راهنمای عمومی برند، وضعیت غذای آماده را پوشش می‌دهد نه مهلت بازشدن بسته اختصاصی؛ نام، وزن و متن پشت بسته هر طعم جداگانه لازم است."
+    },
+    {
+      "key": "family:cerelac-wheat-apple-milk",
+      "name": "سرلاک گندم و سیب به همراه شیر ۴۰۰ گرم",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "نستله (Nestlé)",
+        "strength": null,
+        "pack": "400 گرم",
+        "form": "پودر غله‌ای کودک"
+      },
+      "status": "CATEGORY_EVIDENCE_ONLY_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://www.nestle.ir/fa/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%AF%D8%B1-%D9%87%D8%B1-%D8%B3%D9%86-%DA%A9%D9%88%D8%AF%DA%A9",
+          "kind": "official_brand_category_page",
+          "locator": "راهنمای عمومی سرلاک؛ تهیه برای هر وعده و توصیه به عدم ذخیره غذای آماده",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "راهنمای عمومی برند، وضعیت غذای آماده را پوشش می‌دهد نه مهلت بازشدن بسته اختصاصی؛ نام، وزن و متن پشت بسته هر طعم جداگانه لازم است."
+    },
+    {
+      "key": "family:cerelac-rice-milk",
+      "name": "سرلاک فرنی برنج همراه شیر ۴۰۰ گرم",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "نستله (Nestlé)",
+        "strength": null,
+        "pack": "400 گرم",
+        "form": "پودر فرنی کودک"
+      },
+      "status": "CATEGORY_EVIDENCE_ONLY_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://www.nestle.ir/fa/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%AF%D8%B1-%D9%87%D8%B1-%D8%B3%D9%86-%DA%A9%D9%88%D8%AF%DA%A9",
+          "kind": "official_brand_category_page",
+          "locator": "راهنمای عمومی سرلاک؛ تهیه برای هر وعده و توصیه به عدم ذخیره غذای آماده",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "راهنمای عمومی برند، وضعیت غذای آماده را پوشش می‌دهد نه مهلت بازشدن بسته اختصاصی؛ نام، وزن و متن پشت بسته هر طعم جداگانه لازم است."
+    },
+    {
+      "key": "family:cerelac-wheat-date-milk",
+      "name": "سرلاک گندم و خرما همراه شیر ۴۰۰ گرم",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "نستله (Nestlé)",
+        "strength": null,
+        "pack": "400 گرم",
+        "form": "پودر غله‌ای کودک"
+      },
+      "status": "CATEGORY_EVIDENCE_ONLY_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://www.nestle.ir/fa/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%AF%D8%B1-%D9%87%D8%B1-%D8%B3%D9%86-%DA%A9%D9%88%D8%AF%DA%A9",
+          "kind": "official_brand_category_page",
+          "locator": "راهنمای عمومی سرلاک؛ تهیه برای هر وعده و توصیه به عدم ذخیره غذای آماده",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "راهنمای عمومی برند، وضعیت غذای آماده را پوشش می‌دهد نه مهلت بازشدن بسته اختصاصی؛ نام، وزن و متن پشت بسته هر طعم جداگانه لازم است."
+    },
+    {
+      "key": "family:cerelac-wheat-banana-milk",
+      "name": "سرلاک گندم و موز با شیر ۴۰۰ گرم",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "نستله (Nestlé)",
+        "strength": null,
+        "pack": "400 گرم",
+        "form": "پودر غله‌ای کودک"
+      },
+      "status": "CATEGORY_EVIDENCE_ONLY_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://www.nestle.ir/fa/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%AF%D8%B1-%D9%87%D8%B1-%D8%B3%D9%86-%DA%A9%D9%88%D8%AF%DA%A9",
+          "kind": "official_brand_category_page",
+          "locator": "راهنمای عمومی سرلاک؛ تهیه برای هر وعده و توصیه به عدم ذخیره غذای آماده",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "راهنمای عمومی برند، وضعیت غذای آماده را پوشش می‌دهد نه مهلت بازشدن بسته اختصاصی؛ نام، وزن و متن پشت بسته هر طعم جداگانه لازم است."
+    },
+    {
+      "key": "family:cerelac-almond-puree",
+      "name": "سرلاک حریره بادام (پوره بادام؛ وزن و نوع بسته نیازمند تطبیق)",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "نستله (Nestlé)",
+        "strength": null,
+        "pack": null,
+        "form": "پودر غله‌ای کودک"
+      },
+      "status": "CATEGORY_EVIDENCE_ONLY_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://www.nestle.ir/fa/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%AF%D8%B1-%D9%87%D8%B1-%D8%B3%D9%86-%DA%A9%D9%88%D8%AF%DA%A9",
+          "kind": "official_brand_category_page",
+          "locator": "راهنمای عمومی سرلاک؛ تهیه برای هر وعده و توصیه به عدم ذخیره غذای آماده",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "راهنمای عمومی برند، وضعیت غذای آماده را پوشش می‌دهد نه مهلت بازشدن بسته اختصاصی؛ نام، وزن و متن پشت بسته هر طعم جداگانه لازم است."
+    },
+    {
+      "key": "family:cerelac-wheat-date-pieces",
+      "name": "سرلاک گندم و تکه‌های خرما",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "نستله (Nestlé)",
+        "strength": null,
+        "pack": "400 گرم",
+        "form": "غذای غله‌ای کودک"
+      },
+      "status": "CATEGORY_EVIDENCE_ONLY_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://www.nestle.ir/fa/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%AF%D8%B1-%D9%87%D8%B1-%D8%B3%D9%86-%DA%A9%D9%88%D8%AF%DA%A9",
+          "kind": "official_brand_category_page",
+          "locator": "راهنمای عمومی سرلاک؛ تهیه برای هر وعده و توصیه به عدم ذخیره غذای آماده",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "راهنمای عمومی برند، وضعیت غذای آماده را پوشش می‌دهد نه مهلت بازشدن بسته اختصاصی؛ نام، وزن و متن پشت بسته هر طعم جداگانه لازم است."
+    }
+  ]
+}
