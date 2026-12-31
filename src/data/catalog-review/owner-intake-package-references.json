@@ -3329,6 +3329,21 @@
       "evidenceType": "market_reference",
       "sourceUrl": "https://pillix.ir/medicine/med-jgqc",
       "photo": null
+    },
+    {
+      "key": "pack:irox-milk-tooth-gel-vanilla-80g-0508003",
+      "group": "oral_care",
+      "subcategory": "other",
+      "nameFa": "ژل دندان شیری ایروکس وانیلی — ۸۰ گرم",
+      "nameEn": "Irox Milk Tooth Gel Vanilla 80 g 0508003",
+      "brand": "ایروکس | ایران‌آوندفر",
+      "form": "ژل دندان شیری",
+      "pack": "۸۰ گرم",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://iranavandfar.com/product/ژل-دندان-شیری/",
+      "photo": null
     }
   ]
 }

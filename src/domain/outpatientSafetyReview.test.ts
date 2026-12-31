@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { getMedicationBridgeBySlug, getMedicationClinicalBridgeManifest } from './medicationClinicalBridge.ts';
+import { getMedicationBridgeBySlug, getMedicationClinicalBridgeManifest, reviewOutpatientExposure } from './medicationClinicalBridge.ts';
 
 type RecordFields = Record<string, unknown>;
 type Scenario = {
@@ -108,6 +108,14 @@ test('804 | 34 outpatient scenarios and 53 independent controls exercise every r
     assert.equal(typeof row.urgentAssessmentReview, 'boolean', label);
     assert.equal(result.disposition, row.urgentAssessmentReview ? 'URGENT' : 'HOLD', label);
     assert.deepEqual(result.codes, [...row.expectedCodes].sort(), label);
+    const expected = {
+      codes: [...row.expectedCodes].sort(),
+      disposition: row.urgentAssessmentReview ? 'URGENT' : 'HOLD',
+      clinicalApproved: false,
+      doseCalculationEligible: false,
+    };
+    assert.deepEqual(reviewOutpatientExposure(drug, row.ageMonths, row.facts), expected, label + ' web bridge');
+    assert.deepEqual(reviewOutpatientExposure(drug, row.ageMonths, [...row.facts, ...row.facts].reverse()), expected, label + ' repeated/reordered facts');
     for (const rule of result.matched) observed.add(rule);
   }
   for (const group of candidates) {
@@ -125,9 +133,48 @@ test('804 | missing or malformed age cannot turn a poisoning concern into routin
     const result = assess('unknown', age, ['overdose:suspected', 'weight:unknown']);
     assert.equal(result.disposition, 'URGENT');
     assert.deepEqual(result.codes, ['AGE_UNKNOWN', 'MISSING_WEIGHT', 'POSSIBLE_POISONING', 'UNKNOWN_DRUG']);
+    assert.deepEqual(reviewOutpatientExposure('unknown', age, ['overdose:suspected', 'weight:unknown']), {
+      codes: result.codes, disposition: 'URGENT', clinicalApproved: false, doseCalculationEligible: false,
+    });
   }
   for (const drug of drugs) {
     assert.equal(assess(drug, 120, []).disposition, 'HOLD');
     assert.equal(assess(drug, 0, ['ingestion:accidental']).disposition, 'URGENT');
+    assert.deepEqual(reviewOutpatientExposure(drug, 120, []), {
+      codes: [], disposition: 'HOLD', clinicalApproved: false, doseCalculationEligible: false,
+    });
+    assert.equal(reviewOutpatientExposure(drug, 0, ['ingestion:accidental']).disposition, 'URGENT');
+  }
+});
+
+test('804 | P0 exposure boundaries remain review-only', async t => {
+  type Boundary = Pick<Scenario, 'id' | 'ageMonths' | 'facts'> & {
+    drug: string;
+    disposition: 'HOLD' | 'URGENT';
+    requiredCodes: string[];
+    forbiddenCodes: string[];
+  };
+
+  const fixture = read<{ status: string; controls: Boundary[] }>('p0-boundaries');
+  assert.equal(fixture.status, 'REVIEW_ONLY');
+  assert.deepEqual(new Set(fixture.controls.map(row => row.drug)), new Set(safetyIds));
+  assert.equal(new Set(fixture.controls.map(row => row.id)).size, fixture.controls.length);
+
+  for (const row of fixture.controls) {
+    await t.test(row.id, () => {
+      const actual = reviewOutpatientExposure(row.drug, row.ageMonths, row.facts);
+      assert.equal(actual.disposition, row.disposition);
+      assert.equal(actual.clinicalApproved, false);
+      assert.equal(actual.doseCalculationEligible, false);
+      assert.deepEqual(Object.keys(actual).sort(), [
+        'clinicalApproved', 'codes', 'disposition', 'doseCalculationEligible',
+      ]);
+      for (const code of row.requiredCodes) assert.ok(actual.codes.includes(code), code);
+      for (const code of row.forbiddenCodes) assert.ok(!actual.codes.includes(code), code);
+      assert.deepEqual(
+        reviewOutpatientExposure(row.drug, row.ageMonths, [...row.facts, ...row.facts].reverse()),
+        actual,
+      );
+    });
   }
 });

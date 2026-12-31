@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "bb328189c307127c2131fd874b8b975940a7dad5",
+  "sourceScope": "Family and country-specific source evidence. Opened dry powder and made-up feed are distinct. Not instructions for families and never override recall holds.",
+  "records": [
+    {
+      "key": "base:aptamil-pepti-1",
+      "sources": [
+        "https://www.nutricia.co.uk/hcp/products/aptamil-pepti-1/"
+      ],
+      "sourceMarket": "UK",
+      "evidence": {
+        "family": "فرمول بر پایه پروتئین آب‌پنیر هیدرولیزشدهٔ گسترده (eHF)، منشأ شیر گاو",
+        "openedPowder": "طبق صفحه بریتانیا: جای خنک و خشک، نه یخچال؛ چهار هفته پس از بازشدن."
+      },
+      "hold": "اطلاعات قوطی و پیمانهٔ بریتانیا به برچسب عرضهٔ ایران تعمیم داده نشود.",
+      "iranLabelVerified": false,
+      "ageEligibility": null,
+      "preparationRatio": null,
+      "preparedFeedStorage": null,
+      "approvedForRuntime": false,
+      "reviewStatus": "foreign_manufacturer_evidence_only"
+    },
+    {
+      "key": "base:aptamil-pepti-2",
+      "sources": [
+        "https://www.nutricia.co.uk/hcp/products/aptamil-pepti-2/"
+      ],
+      "sourceMarket": "UK",
+      "evidence": {
+        "family": "مرحله ۲ از گروه eHF بر پایه آب‌پنیر؛ رکورد مستقل از پپتی ۱",
+        "openedPowder": "طبق صفحه بریتانیا: جای خنک و خشک، نه یخچال؛ چهار هفته پس از بازشدن."
+      },
+      "hold": "وزن و سن درج‌شده روی بسته در ایران هنوز تطبیق نشده‌اند.",
+      "iranLabelVerified": false,
+      "ageEligibility": null,
+      "preparationRatio": null,
+      "preparedFeedStorage": null,
+      "approvedForRuntime": false,
+      "reviewStatus": "foreign_manufacturer_evidence_only"
+    },
+    {
+      "key": "family:aptamil-pepti-junior-400",
+      "sources": [
+        "https://www.nutricia.com/products/allergy/pepti-junior",
+        "https://www.nutricia.ie/hcp/products/aptamil-pepti-junior/"
+      ],
+      "sourceMarket": "GLOBAL_AND_IRELAND",
+      "evidence": {
+        "family": "eHF آب‌پنیر حاوی MCT طبق سازنده؛ نه AAF و نه پپتی ۲.",
+        "openedPowder": "در مرجع ایرلند: چهار هفته، جای خنک و خشک، نه یخچال؛ صرفاً برای نسخه آن بازار."
+      },
+      "hold": "نسبت پیمانه، حجم آب و شرایط نسخهٔ ایرانی ۴۰۰ گرم وارد نشد.",
+      "iranLabelVerified": false,
+      "ageEligibility": null,
+      "preparationRatio": null,
+      "preparedFeedStorage": null,
+      "approvedForRuntime": false,
+      "reviewStatus": "foreign_manufacturer_evidence_only"
+    },
+    {
+      "key": "family:nan-althera",
+      "sources": [
+        "https://www.nestlehealthscience.co.uk/brands/althera-and-alfamino/althera-hcp"
+      ],
+      "sourceMarket": "UK",
+      "evidence": {
+        "family": "SMA Althéra بریتانیا: eHF آب‌پنیر با لاکتوز؛ فرمول آمینواسیدی یا بدون لاکتوز محسوب نمی‌شود.",
+        "openedPowder": "برای قوطی ۴۰۰ گرمی بریتانیا: سه هفته، پس از بستن مجدد در جای خنک و خشک."
+      },
+      "hold": "بستهٔ بریتانیا شاهد تأیید وزن، نسخه HMO یا مهلت نگهداری بستهٔ عرضه‌شده در ایران نیست.",
+      "iranLabelVerified": false,
+      "ageEligibility": null,
+      "preparationRatio": null,
+      "preparedFeedStorage": null,
+      "approvedForRuntime": false,
+      "reviewStatus": "foreign_manufacturer_evidence_only"
+    },
+    {
+      "key": "family:alfamino-400-recall-review",
+      "sources": [
+        "https://www.nestle-mena.com/en/media/pressreleases/allpressreleases/voluntary-recall-notice-limited-infant-formula-batches",
+        "https://www.nestle-mena.com/sites/g/files/pydnoa581/files/2026-01/Iran%20Batch.pdf",
+        "https://www.nestlehealthscience.co.uk/brands/althera-and-alfamino/alfamino-hcp"
+      ],
+      "sourceMarket": "IRAN_RECALL_AND_UK_FORMULATION",
+      "evidence": {
+        "family": "نسخهٔ بریتانیا: آمینواسیدی (AAF) ۴۰۰ گرم، مستقل از Althéra و Alfamino Junior.",
+        "recall": "فهرست ایران شامل ۸ سری آلفامینو ۴۰۰ گرمی است؛ اطلاعیه به سری ساخت وابسته است. دو سری NAN HA 1 در همان جدول محصول جداگانه‌اند."
+      },
+      "hold": "رکورد بررسی فراخوان فعال بماند؛ وضعیت قوطی مشخص بدون شماره سری و اطلاعیهٔ به‌روز تعیین نمی‌شود.",
+      "iranLabelVerified": false,
+      "ageEligibility": null,
+      "preparationRatio": null,
+      "preparedFeedStorage": null,
+      "approvedForRuntime": false,
+      "reviewStatus": "retain_existing_recall_review"
+    }
+  ]
+}

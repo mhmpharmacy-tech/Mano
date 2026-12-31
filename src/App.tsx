@@ -3,6 +3,8 @@ import { ManoProvider, useMano } from './state/ManoStore.tsx';
 import { AppShell } from './components/AppShell.tsx';
 import { HomeScreen } from './screens/HomeScreen.tsx';
 import { OnlineProvider } from './online/OnlineProvider.tsx';
+import {isGuestPreviewHash,guestPreviewLocator} from './domain/guestPreviewRoute.ts';
+const GuestPreviewScreen = React.lazy(() => import('./screens/GuestPreviewScreen.tsx').then(module=>({default:module.GuestPreviewScreen})));
 const SymptomNavigatorScreen = React.lazy(() => import('./screens/SymptomNavigatorScreen.tsx').then((module) => ({ default: module.SymptomNavigatorScreen })));
 const FeverDoseCalculatorScreen = React.lazy(() => import('./screens/FeverDoseCalculatorScreen.tsx').then((module) => ({ default: module.FeverDoseCalculatorScreen })));
 const SyrupScannerScreen = React.lazy(() => import('./screens/SyrupScannerScreen.tsx').then((module) => ({ default: module.SyrupScannerScreen })));
@@ -14,6 +16,7 @@ const MedicinesScreen = React.lazy(() => import('./screens/MedicinesScreen.tsx')
 const MedicineDetailScreen = React.lazy(() => import('./screens/MedicineDetailScreen.tsx').then((module) => ({ default: module.MedicineDetailScreen })));
 const TopicsScreen = React.lazy(() => import('./screens/TopicsScreen.tsx').then((module) => ({ default: module.TopicsScreen })));
 const TopicDetailScreen = React.lazy(() => import('./screens/TopicDetailScreen.tsx').then((module) => ({ default: module.TopicDetailScreen })));
+const FamilyGuideScreen = React.lazy(() => import('./screens/FamilyGuideScreen.tsx').then((module) => ({ default: module.FamilyGuideScreen })));
 const FaqScreen = React.lazy(() => import('./screens/FaqScreen.tsx').then((module) => ({ default: module.FaqScreen })));
 const SupplementsHygieneScreen = React.lazy(() => import('./screens/SupplementsHygieneScreen.tsx').then((module) => ({ default: module.SupplementsHygieneScreen })));
 const SkinScreen = React.lazy(() => import('./screens/SkinScreen.tsx').then((module) => ({ default: module.SkinScreen })));
@@ -63,6 +66,7 @@ const RouteView: React.FC = () => {
     case 'topic-detail':
       return <TopicDetailScreen key={route.slug} slug={route.slug} />;
     case 'faq':
+      if (route.guide) return <FamilyGuideScreen key={route.guide} guide={route.guide} />;
       return <FaqScreen key={route.initialQuery || 'default'} initialQuery={route.initialQuery} />;
     case 'supplements-hygiene':
       return (
@@ -158,12 +162,15 @@ const AppContent: React.FC = () => {
   const routeTransitionKey =
     route.name === 'medicine-detail' || route.name === 'topic-detail'
       ? `${route.name}:${route.slug}`
-      : ('loginEntry' in route && route.loginEntry ? route.name+':'+route.loginEntry : route.name);
+      : route.name === 'symptoms'
+        ? `${route.name}:${route.initialFlowId || 'default'}`
+        : ('loginEntry' in route && route.loginEntry ? route.name+':'+route.loginEntry : route.name);
+  const screenEnterClass = route.name === 'symptoms' ? 'mano-symptom-screen-enter' : 'mano-screen-enter';
   return (
     <AppShell key={dataGeneration}>
       <RouteErrorBoundary key={routeTransitionKey} onHome={route.name === 'home' ? undefined : () => navigate({ name: 'home' })}>
         <React.Suspense fallback={<RouteLoadingSkeleton />}>
-          <div className="mano-screen-enter">
+          <div className={screenEnterClass}>
             <RouteView />
           </div>
         </React.Suspense>
@@ -172,7 +179,11 @@ const AppContent: React.FC = () => {
   );
 };
 
+const subscribeHash=(callback:()=>void)=>{window.addEventListener('hashchange',callback);return ()=>window.removeEventListener('hashchange',callback);};
 export const App: React.FC = () => {
+  const hash=React.useSyncExternalStore(subscribeHash,()=>window.location.hash,()=> '');
+  // Guest viewing intentionally bypasses the account/app providers and normal navigation.
+  if(isGuestPreviewHash(hash))return <RouteErrorBoundary key={guestPreviewLocator(hash)??'invalid'} onHome={()=>{window.location.hash='#/home';}}><React.Suspense fallback={<p role="status">در حال باز کردن کارت…</p>}><GuestPreviewScreen locator={guestPreviewLocator(hash)}/></React.Suspense></RouteErrorBoundary>;
   return (
     <OnlineProvider>
       <ManoProvider>

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "bb328189c307127c2131fd874b8b975940a7dad5",
+  "sourceScope": "Exact manufacturer IFU is distinct from general device education. Does not modify catalog, articles or runtime.",
+  "records": [
+    {
+      "key": "pack:dr-browns-options-plus-narrow-120",
+      "sourceStatus": "manufacturer_guide_and_exact_foreign_sku",
+      "sources": [
+        "https://drbrownsbaby.com/products/dr-browns-natural-flow-anti-colic-options-baby-bottle-4oz-120ml",
+        "https://cdn.shopify.com/s/files/1/0831/9071/0549/files/BFW001_F6_Universal_Bottle_WEB_ADA.pdf?v=1772126718"
+      ],
+      "evidence": {
+        "exactModel": "SB41005, Options+ گردن‌باریک ۱۲۰ میلی‌لیتر، سرشیشهٔ سطح ۱",
+        "handling": [
+          "پیش از استفاده سرشیشه را از همه جهت بررسی کنید؛ در صورت ترک، فرسودگی یا تغییر شکل تعویض شود.",
+          "برای گرم‌کردن شیشهٔ پر از مایکروویو استفاده نشود؛ این با استریل‌کردن قطعات خالی طبق بروشور یکی نیست.",
+          "ماشین ظرفشویی فقط سبد بالایی؛ برس سیمی برای سوراخ‌های دریچه است، نه سرشیشه."
+        ]
+      },
+      "hold": "اطلاعات بسته مرجع خارجی است؛ برای نسخهٔ شیشه‌ای یا دهانه‌گشاد به‌عنوان راهنمای همان مدل استفاده نمی‌شود.",
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:fteco-pediatric-spacer",
+      "sourceStatus": "generic_education_only_exact_ifu_missing",
+      "sources": [
+        "https://health.ucdavis.edu/media-resources/internal-medicine/documents/divisions/pulmonary/inhaled-medical-edu/mdi-w-spacer-and-mask-children.pdf",
+        "https://www.lung.org/getmedia/ee743a2e-11f5-48ac-a763-be68a0dd25ec/MDI-w-Spacer-and-Mask.pdf"
+      ],
+      "evidence": {
+        "genericSequence": "در منابع آموزش عمومی MDI با محفظه و ماسک اطفال، ماسک ابتدا روی بینی و دهان بدون نشتی قرار می‌گیرد؛ سپس پاف وارد محفظه می‌شود.",
+        "exactModel": "مدل اطفال فناور طب اسپادانا، مطابق رکورد شناسایی موجود؛ نه آسم‌یار فارافن."
+      },
+      "hold": "تعداد تنفس، سازگاری با افشانه، شست‌وشو و زمان تعویض طبق بروشور همین مدل لازم است؛ راهنمای عمومی جای آن نیست.",
+      "approvedForRuntime": false
+    },
+    {
+      "key": "pack:fteco-nasal-aspirator",
+      "sourceStatus": "exact_ifu_not_verified",
+      "sources": [],
+      "evidence": {
+        "exactModel": "پوآر بینی فناور طب اسپادانا، مطابق رکورد شناسایی موجود؛ بروشور رسمی در منابع بررسی‌شده در دسترس نبود."
+      },
+      "hold": "روش استریل‌کردن، قطعات قابل شست‌وشو و شیوهٔ استفاده از پوآر بیبی‌لند یا برند دیگر منتقل نمی‌شود.",
+      "approvedForRuntime": false
+    }
+  ]
+}

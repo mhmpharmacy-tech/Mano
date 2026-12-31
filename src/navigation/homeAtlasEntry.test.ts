@@ -13,7 +13,8 @@ test('home has a distinct atlas link, without replacing family, pharmacist or co
   for (const id of ['home-continue-care','home-family-entry','home-pharmacist-entry']) {
     assert.ok(position(id) > -1 && position(id) < position('home-atlas-shortcut'));
   }
-  assert.ok(position('home-product-atlas') > position('home-atlas-shortcut'));
+  assert.equal(position('home-product-atlas'), -1, 'Do not repeat the atlas entry as a separate lower panel');
+  assert.match(page, /data-testid="reference-care-tiles"[\s\S]*?id: 'product-atlas'/);
 });
 
 test('both homepage roles share the same visual card while retaining different route targets', () => {

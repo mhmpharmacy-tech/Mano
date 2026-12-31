@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "reviewScope": "web_product_reference_only",
+  "doseCalculationEnabled": false,
+  "clinicalRuleActivation": false,
+  "independentExactLabelVerification": false,
+  "referencePR": 1084,
+  "reviewedRows": 51,
+  "webDisplayRows": 25,
+  "rows": [
+    {
+      "row": 1,
+      "key": "pack:ipranasal-21mcg-25ml",
+      "name": "pack:ipranasal-21mcg-25ml",
+      "disposition": "web_reference_display",
+      "clinicalReference": {
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=40e37c2f-a2c0-419b-8451-1aa0458bc420",
+        "scope": "foreign_reference_only",
+        "doseCalculationEnabled": false,
+        "note": "Ipratropium nasal 21 mcg per spray, 0.03%, US label for perennial rhinitis, age 6 years and up. Drug, route and reported per-spray amount match; local pack/device/indication and pediatric instructions are not independently matched.",
+        "corroboratingGuidelines": [
+          "https://www.aaaai.org/Aaaai/media/MediaLibrary/PDF%20Documents/Practice%20and%20Parameters/Rhinitis-2020-A-practice-parameter-update.pdf#page=26"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "key": "pack:ipranasal-42mcg-15ml",
+      "name": "pack:ipranasal-42mcg-15ml",
+      "disposition": "web_reference_display",
+      "clinicalReference": {
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e8fdd92-1e55-47e2-aa85-e48cfebbb8d7",
+        "scope": "foreign_reference_only",
+        "doseCalculationEnabled": false,
+        "note": "Ipratropium nasal 42 mcg per spray, 0.06%, US label for cold-associated or seasonal-allergic rhinorrhea, age 5 years and up. Cold and seasonal allergy have different schedules. Local pump and pediatrics not independently matched.",
+        "corroboratingGuidelines": [
+          "https://www.aaaai.org/Aaaai/media/MediaLibrary/PDF%20Documents/Practice%20and%20Parameters/Rhinitis-2020-A-practice-parameter-update.pdf#page=26"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "key": "pack:phitokid-baby-shampoo-200ml",
+      "name": "pack:phitokid-baby-shampoo-200ml",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 4,
+      "key": "pack:phitokid-creamy-cleanser-200ml",
+      "name": "pack:phitokid-creamy-cleanser-200ml",
+      "disposition": "no_new_verified_display_field"
+    },
+    {
+      "row": 5,
+      "key": "pack:phitokid-baby-nappy-cream-50ml",
+      "name": "pack:phitokid-baby-nappy-cream-50ml",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 6,
+      "key": "variant:hyg_irox_atopix",
+      "name": "variant:hyg_irox_atopix",
+      "disposition": "no_new_verified_display_field"
+    },
+    {
+      "row": 7,
+      "key": "pack:sandrous-vitamin-d3-pineapple-200ml",
+      "name": "pack:sandrous-vitamin-d3-pineapple-200ml",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 8,
+      "key": null,
+      "name": "emozact-actoverco-10mg-28-sachets",
+      "disposition": "review_only_variant_or_preparation",
+      "note": "User reviewed a sachet preparation water amount. Exact active SKU / leaflet remains unbound; do not activate preparation or pediatric dosing.",
+      "clinicalReference": {
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f4853677-1622-4037-688b-fdf533a11d96",
+        "scope": "foreign_reference_only",
+        "doseCalculationEnabled": false,
+        "note": "Nexium delayed-release granules for suspension, including 10 mg strength; distinct manufacturer. This is not a substitute for the EmoZact sachet leaflet."
+      }
+    },
+    {
+      "row": 9,
+      "key": null,
+      "name": "pidrolax-plus-sepidaj-orange-200ml",
+      "disposition": "review_only_variant_or_preparation",
+      "note": "Package-specific dilution and prepared refrigeration window were reviewed; pending exact production SKU and indication binding. No open-bottle expiry inferred."
+    },
+    {
+      "row": 10,
+      "key": "family:bsk-kid3-fort-15",
+      "name": "کید۳ فورت BSK، ۱۵ میلی‌لیتر",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 11,
+      "key": "family:fefolipo-chocolate-14",
+      "name": "ففولیپو شکلاتی ۱۴",
+      "disposition": "review_only_variant_or_preparation",
+      "note": "Chocolate 14 mg/mL: separate from 7 mg and other flavors. Owner reviewed specific leaflet for opened refrigerated window; exact active profile not bound."
+    },
+    {
+      "row": 12,
+      "key": "family:dayonix-irofix-forte-drops-30",
+      "name": "ایروفیکس فورت ۳۰ میلی‌لیتر",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 13,
+      "key": "base:eurhovital-baby-juice",
+      "name": "بیبی جویس یوروویتال، ۳۰ میلی‌لیتر",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 14,
+      "key": "family:eurhovital-calcikid-200",
+      "name": "کلسی‌کید جویس یوروویتال، ۲۰۰ میلی‌لیتر",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 15,
+      "key": "base:eurhovital-ferrokids",
+      "name": "فروکیدز یوروویتال",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 16,
+      "key": "family:bsk-adzofer-30",
+      "name": "آدزوفر BSK، ۳۰ میلی‌لیتر",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 17,
+      "key": null,
+      "name": "NAN Comfort 400 g",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 18,
+      "key": null,
+      "name": "NAN HA1 400 g",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 19,
+      "key": null,
+      "name": "NAN HA2 400 g",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 20,
+      "key": null,
+      "name": "Pre-NAN 400 g",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 21,
+      "key": "family:liposofer-multi",
+      "name": "لیپوزوفر مولتی BSK ۳۰ میلی‌لیتر",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 22,
+      "key": "base:bsk-liposofer",
+      "name": "لیپوزوفر معمولی BSK ۳۰ میلی‌لیتر",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 23,
+      "key": "family:bsk-liposofer-forte-30",
+      "name": "لیپوزوفر فورت BSK ۳۰ میلی‌لیتر",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 24,
+      "key": "family:bsk-klevikids-30",
+      "name": "کلوی کیدز BSK ۳۰ میلی‌لیتر",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 25,
+      "key": "family:catosin-plus-sina-mdi-25-125",
+      "name": "کاتوسین پلاس سینادارو ۲۵/۱۲۵، ۱۲۰ پاف",
+      "disposition": "web_reference_display",
+      "clinicalReference": {
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfaca6f9-3277-47b2-319d-1377917cb54c",
+        "scope": "foreign_reference_only",
+        "doseCalculationEnabled": false,
+        "note": "Advair HFA says age 12 years and older. Its valve-metered fluticasone/salmeterol 50/25, 125/25 and 250/25 mcg differ from its own mouthpiece-delivered 45/21, 115/21 and 230/21 mcg. Catosin nominal 125/25 or 250/25 matches the corresponding valve values numerically, not proven device equivalence. Follow the Iranian manufacturer age wording; do not infer under-12 use. GINA and WHO distinguish maintenance ICS-LABA from formoterol-containing reliever approaches.",
+        "corroboratingGuidelines": [
+          "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=29",
+          "https://www.ncbi.nlm.nih.gov/books/NBK622554/"
+        ]
+      },
+      "localManufacturerReference": {
+        "source": "https://sinadarou.com/product/%DA%A9%D8%A7%D8%AA%D9%88%D8%B3%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3-125-%D9%81%D9%84%D9%88%D8%AA%DB%8C%DA%A9%D8%A7%D8%B2%D9%88%D9%86%D8%B3%D8%A7%D9%84%D9%85%D8%AA%D8%B1%D9%88%D9%84/",
+        "scope": "exact manufacturer product page; not an activated dose rule",
+        "ageBoundary": "strictly older than 12 years, as worded by the Iranian manufacturer",
+        "notes": "Asthma maintenance, not relief of a sudden attack. The manufacturer label describes 2 oral inhalations about every 12 hours in the stated eligible age group. No under-12 regimen or automatic calculation activated."
+      }
+    },
+    {
+      "row": 26,
+      "key": null,
+      "name": "کاتوسین پلاس سینادارو ۲۵/۲۵۰، ۱۲۰ پاف",
+      "disposition": "review_only_variant_or_preparation",
+      "clinicalReference": {
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfaca6f9-3277-47b2-319d-1377917cb54c",
+        "scope": "foreign_reference_only",
+        "doseCalculationEnabled": false,
+        "note": "Advair HFA says age 12 years and older. Its valve-metered fluticasone/salmeterol 50/25, 125/25 and 250/25 mcg differ from its own mouthpiece-delivered 45/21, 115/21 and 230/21 mcg. Catosin nominal 125/25 or 250/25 matches the corresponding valve values numerically, not proven device equivalence. Follow the Iranian manufacturer age wording; do not infer under-12 use. GINA and WHO distinguish maintenance ICS-LABA from formoterol-containing reliever approaches.",
+        "corroboratingGuidelines": [
+          "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=29",
+          "https://www.ncbi.nlm.nih.gov/books/NBK622554/"
+        ]
+      },
+      "localManufacturerReference": {
+        "source": "https://sinadarou.com/product/%DA%A9%D8%A7%D8%AA%D9%88%D8%B3%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3-250-%D9%81%D9%84%D9%88%D8%AA%DB%8C%DA%A9%D8%A7%D8%B2%D9%88%D9%86%D8%B3%D8%A7%D9%84%D9%85%D8%AA%D8%B1%D9%88%D9%84/",
+        "scope": "exact manufacturer product page; not an activated dose rule",
+        "ageBoundary": "strictly older than 12 years, as worded by the Iranian manufacturer",
+        "notes": "Asthma maintenance, not relief of a sudden attack. The manufacturer label describes 2 oral inhalations about every 12 hours in the stated eligible age group. No under-12 regimen or automatic calculation activated."
+      }
+    },
+    {
+      "row": 27,
+      "key": "hyg_irox_pre_nappy_20",
+      "name": "کرم پیش‌محافظ پای کودک ایروکس ۲۰٪، ۹۰ گرم",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 28,
+      "key": "pack:hihealth-orix-ors-orange-12",
+      "name": "اوریکس او آر اس های هلث پرتقالی ۱۲ عدد",
+      "disposition": "review_only_variant_or_preparation",
+      "note": "Owner reviewed the orange effervescent preparation ratio. Preserve distinct flavor/count; no child volume or universal ORS instructions."
+    },
+    {
+      "row": 29,
+      "key": null,
+      "name": "ساشه او آر اس داروپخش ۲۰٫۵۷ گرم، بسته ۱۵ ساشه",
+      "disposition": "review_only_variant_or_preparation",
+      "note": "Exact Darou Pakhsh leaflet and under-one physician oversight reviewed; separate unbound reference, no family or professional dosing table published."
+    },
+    {
+      "row": 30,
+      "key": null,
+      "name": "او آر اس روز دارو، بسته ۱۰ ساشه",
+      "disposition": "review_only_variant_or_preparation",
+      "note": "Final owner reconciliation matches market listing for 20.654 g and 1 L; 24 h refrigerated was owner-reported. No primary leaflet matched and no active exact product binding; not exported as public preparation. Earlier 100/200 mL and 30 g readings superseded."
+    },
+    {
+      "row": 31,
+      "key": "pack:shelf-babyland-toothbrush-378",
+      "name": "مسواک تعلیمی بیبی‌لند کد ۳۷۸",
+      "disposition": "no_new_verified_display_field"
+    },
+    {
+      "row": 32,
+      "key": "pack:babyland-kids-toothbrush-379",
+      "name": "مسواک کودک بیبی‌لند کد ۳۷۹",
+      "disposition": "no_new_verified_display_field"
+    },
+    {
+      "row": 33,
+      "key": "pack:rejoy-reborn-toothbrush-202",
+      "name": "مسواک ریجوی ری‌بورن +۲ کد ۲۰۲",
+      "disposition": "no_new_verified_display_field"
+    },
+    {
+      "row": 34,
+      "key": "family:irox-kids-dental-strawberry",
+      "name": "ژل دندان بچه ایروکس توت‌فرنگی ۸۰ گرم",
+      "disposition": "no_new_verified_display_field"
+    },
+    {
+      "row": 35,
+      "key": "family:irox-kids-dental-banana",
+      "name": "ژل دندان بچه ایروکس موزی ۸۰ گرم",
+      "disposition": "no_new_verified_display_field",
+      "note": "Manufacturer corroborates fluoride presence only. Compound and ppm stay unknown and must not be copied from strawberry."
+    },
+    {
+      "row": 36,
+      "key": "lead:irox-milk-tooth-gel-vanilla-80g-0508003",
+      "name": "ژل دندان شیری ایروکس وانیل ۸۰ گرم",
+      "disposition": "review_only_variant_or_preparation"
+    },
+    {
+      "row": 37,
+      "key": null,
+      "name": "Restanex nasal suspension spray 20 mL — Sinadarou",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 38,
+      "key": null,
+      "name": "Rinosaltin nasal spray 0.65% 20 mL — Sinadarou",
+      "disposition": "no_new_verified_display_field"
+    },
+    {
+      "row": 39,
+      "key": null,
+      "name": "RhinoP sodium chloride nasal spray 0.65% 20 mL — Iran Avandfar",
+      "disposition": "no_new_verified_display_field"
+    },
+    {
+      "row": 40,
+      "key": null,
+      "name": "RhinoP sodium chloride nasal spray 0.9% 20 mL — Iran Avandfar",
+      "disposition": "no_new_verified_display_field"
+    },
+    {
+      "row": 41,
+      "key": "family:lactulose-kimazi-120",
+      "name": "Kimazi/Kimia Kala Razi lactulose oral syrup 120 mL",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 42,
+      "key": "family:lactulose-alborz",
+      "name": "Alborz Darou lactulose oral syrup 240 mL",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 43,
+      "key": null,
+      "name": "Sepidaj Pidrolax 10 g powder sachet",
+      "disposition": "review_only_variant_or_preparation",
+      "note": "PEG4000 10 g documented as distinct from 70 g and Plus; owner preparation reading retained for review, not activated."
+    },
+    {
+      "row": 44,
+      "key": null,
+      "name": "Sepidaj Pidrolax 70 g powder sachet",
+      "disposition": "review_only_variant_or_preparation",
+      "note": "PEG4000 70 g distinct from 10 g and Plus. Owner reviewed full-sachet 1 L and prepared 24 h refrigerated; independent exact indication/leaflet and active binding pending."
+    },
+    {
+      "row": 45,
+      "key": "hyg_hydroderm_diaper",
+      "name": "Hydroderm Baby diaper barrier cream, owner read 75 g",
+      "disposition": "web_reference_display"
+    },
+    {
+      "row": 46,
+      "key": "hyg_matilda_atopic_cleansing",
+      "name": "Matilda Baby Atopic Cleansing Cream 200 mL, rinse-off category",
+      "disposition": "no_new_verified_display_field"
+    },
+    {
+      "row": 47,
+      "key": null,
+      "name": "Matilda Baby Atopic Emollient Cream 200 mL, leave-on",
+      "disposition": "no_new_verified_display_field"
+    },
+    {
+      "row": 48,
+      "key": null,
+      "name": "Kharazmi Velotyl oral solution 120 mg per 5 mL, 60 mL",
+      "disposition": "no_new_verified_display_field"
+    },
+    {
+      "row": 49,
+      "key": null,
+      "name": "Kharazmi Velotyl oral drops 100 mg per mL, 15 mL",
+      "disposition": "no_new_verified_display_field"
+    },
+    {
+      "row": 50,
+      "key": null,
+      "name": "Abidi Children Corizan Pain & Fever oral solution 120 mg per 5 mL, 60 mL",
+      "disposition": "review_only_variant_or_preparation",
+      "note": "Do not display a numeric age threshold or attribute physician-referral wording to the 60-mL leaflet without available same-package evidence."
+    },
+    {
+      "row": 51,
+      "key": null,
+      "name": "Abidi Children Corizan Pain & Fever oral solution 120 mg per 5 mL, 120 mL",
+      "disposition": "review_only_variant_or_preparation",
+      "note": "Owner and registry distinguish acetaminophen-only 120 mL from cold combinations; manufacturer has separate 120-mL solution and suspension leaflets. No cross-form or cross-volume dose transfer."
+    }
+  ]
+}

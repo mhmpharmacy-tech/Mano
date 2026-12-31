@@ -34,7 +34,7 @@ import com.example.ui.theme.ManoTheme
 
 /**
  * Shared editorial page introduction across all clinical screens.
- * Applies a subtle category-tinted atmospheric wash, vertical accent hairline, Readex Pro
+ * Applies a subtle category-tinted atmospheric wash, vertical accent hairline, Vazirmatn
  * heading hierarchy, and framed MANO mascot / icon medallion in both Light and Dark modes.
  */
 @Composable

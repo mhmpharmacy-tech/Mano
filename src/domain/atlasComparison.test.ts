@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { compareAtlasField, compareAtlasIdentities } from './atlasComparison.ts';
+import { compareAtlasField, compareAtlasIdentities, summarizeAtlasComparison, toggleAtlasSelection, atlasComparisonTip } from './atlasComparison.ts';
 
 test('different concentrations and dosage forms are never collapsed', () => {
   const result = compareAtlasIdentities(
@@ -16,4 +16,22 @@ test('same text is not equivalence; missing information is unknown', () => {
   assert.equal(compareAtlasField('125 mg/5 mL', '250 mg/5 mL'), 'different_text');
   assert.equal(compareAtlasField('0.1%', '1%'), 'different_text');
   assert.equal(compareAtlasField('کرم', 'پماد'), 'different_text');
+});
+
+test('selection caps at four unique eligible products from one group', () => {
+  const items = Array.from({length: 5}, (_, i) => ({ key: String(i), group: 'medicine' }));
+  const full = items.reduce<readonly (typeof items)[number][]>((selection, item) => toggleAtlasSelection(selection, item), []);
+  assert.equal(full.length, 4);
+  assert.equal(toggleAtlasSelection(full, items[0]).length, 3);
+  assert.equal(toggleAtlasSelection([items[1]], { key: 'x', group: 'formula' }).length, 1);
+  assert.equal(toggleAtlasSelection([], items[1], 'formula').length, 0);
+  assert.equal(toggleAtlasSelection([], { ...items[1], packageIdentificationOnly: true }).length, 0);
+});
+
+test('a field can have both a known difference and an unknown value', () => {
+  const rows = summarizeAtlasComparison([{ strength: '0.25 mg/mL' }, {}, { strength: '0.5 mg/mL' }, { strength: 'نامشخص' }]);
+  assert.deepEqual(rows.filter(row => row.differs).map(row => row.key), ['strength']);
+  assert.ok(rows.every(row => row.incomplete));
+  assert.match(atlasComparisonTip('medicine', {}), /غلظت ثبت نشده/);
+  assert.match(atlasComparisonTip('formula', {}), /همین بسته/);
 });

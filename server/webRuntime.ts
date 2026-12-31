@@ -2,6 +2,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import type { Server } from 'node:http';
 import express, { type Express, type RequestHandler } from 'express';
+import compression from 'compression';
 
 export interface WebRuntimeState {
   shuttingDown: boolean;
@@ -89,10 +90,12 @@ export function productionContentSecurityPolicy(
   ].join('; ');
 }
 
+const hashedWebAsset = /^assets\/[^/]+-[A-Za-z0-9_-]{8,}\.(?:js|css)$/;
+
 /** Cache only Vite's content-addressed JS/CSS; images with stable names can change. */
 export function productionAssetCache(filePath: string, distDir: string): string {
   const relative = path.relative(distDir, filePath).split(path.sep).join('/');
-  return /^assets\/[^/]+-[A-Za-z0-9_-]{8,}\.(?:js|css)$/.test(relative)
+  return hashedWebAsset.test(relative)
     ? 'public, max-age=31536000, immutable'
     : 'no-store';
 }
@@ -143,6 +146,17 @@ export const unknownApiRoute: RequestHandler = (_req, res) => {
 
 /** React uses hash routes: unknown files/routes must not become a 200 HTML response. */
 export function serveProductionWeb(app: Express, distDir: string): void {
+  // Compress only public, content-addressed Vite bundles. Keep APIs, HTML,
+  // photos and byte-range responses outside content encoding.
+  const compressBundle = compression({ threshold: 1024 });
+  app.use('/assets', (req, res, next) => {
+    if ((req.method !== 'GET' && req.method !== 'HEAD') || !hashedWebAsset.test(`assets${req.path}`)) {
+      return next();
+    }
+    res.vary('Accept-Encoding');
+    if (req.headers.range) return next();
+    return compressBundle(req, res, next);
+  });
   app.use(express.static(distDir, {
     dotfiles: 'ignore',
     index: 'index.html',

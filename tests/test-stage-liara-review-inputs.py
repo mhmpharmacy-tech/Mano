@@ -38,6 +38,21 @@ class StageAllowlist(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not tracked"):
             gate.select(self.fixtures(), self.exact | {"untracked.txt"})
 
+    def test_offline_labs_are_excluded_without_blocking_normal_scripts(self):
+        tracked = self.fixtures()
+        labs = (
+            "mano-before-visit-lab", "mano-medicine-rescue-lab", "mano-near-miss-lab",
+            "mano-reconcile-lab", "mano-supply-lab",
+        )
+        denied = {f"scripts/{lab}/nested/review.py" for lab in labs}
+        kept = {"scripts/main.py", "scripts/mano-supply-lab-helper.py", "scripts/mano-supply-lab-export/run.py"}
+        tracked.update({path: ("100644", "blob", "0" * 40) for path in denied | kept})
+        chosen = set(gate.select(tracked, self.exact))
+        self.assertTrue(kept <= chosen)
+        self.assertFalse(denied & chosen)
+        with self.assertRaisesRegex(ValueError, "violates exclusions"):
+            gate.select(tracked, self.exact | {min(denied)})
+
     def test_reject_selected_symlink(self):
         fixtures = self.fixtures()
         fixtures["src/main.ts"] = ("120000", "blob", "0" * 40)

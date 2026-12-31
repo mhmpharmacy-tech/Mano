@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "bb328189c307127c2131fd874b8b975940a7dad5",
+  "sourceScope": "Final bottle volume is never the amount of water to add. An exact Iranian manufacturer leaflet for each strength and volume is required for use/storage/reconstitution fields. No runtime import.",
+  "records": [
+    {
+      "key": "family:loprax-exir",
+      "marketIdentity": {
+        "name": "لوپراکس — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر",
+        "strength": "100 mg/5 mL",
+        "finalVolumeMl": 50,
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "manufacturer": "اکسیر",
+        "sourceTier": "catalog_identity_and_primary_brand_page_without_exact_leaflet",
+        "catalogIdentityReference": "https://pillix.ir/medicine/med-29kk"
+      },
+      "primaryBrandPage": "https://exir.co.ir/product/loprax-100-50/",
+      "foreignReference": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=068e6edd-a5fe-40d8-8dcf-ac82b78dced4",
+        "scope": "US formulation context only; do not copy any preparation, storage, pediatric age, or dose value to the Iranian product."
+      },
+      "sourceFinding": "صفحه سازنده وجود محصول را تأیید می‌کند، اما بخش نگهداری و دستور تهیه در متن عمومی صفحه حاوی اطلاعات قابل استناد نیست.",
+      "variantWarning": "100 mg/5 mL در بسته ۱۰۰ میلی‌لیتری نیز در بازار گزارش شده؛ نسخه ۵۰ میلی‌لیتری با آن یکسان نیست.",
+      "reconstitutionWaterMl": null,
+      "postMixStorage": null,
+      "postMixDiscardAfter": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "reviewStatus": "blocked_exact_iranian_leaflet_unavailable",
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:cefixime-tehranchemie",
+      "marketIdentity": {
+        "name": "سفیکسیم — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر",
+        "strength": "100 mg/5 mL",
+        "finalVolumeMl": 50,
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "manufacturer": "تهران شیمی",
+        "sourceTier": "catalog_identity_not_an_official_leaflet",
+        "catalogIdentityReference": "https://pillix.ir/medicine/med-csf6"
+      },
+      "primaryBrandPage": null,
+      "foreignReference": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=068e6edd-a5fe-40d8-8dcf-ac82b78dced4",
+        "scope": "US formulation context only; do not copy any preparation, storage, pediatric age, or dose value to the Iranian product."
+      },
+      "sourceFinding": "بروشور اولیهٔ همین قدرت و بسته در منابع بررسی‌شده به دست نیامد.",
+      "variantWarning": "بسته‌های ۵۰ و ۱۰۰ میلی‌لیتری با غلظت یکسان گزارش شده‌اند. بروشور اختصاصی تهران شیمی برای ۵۰ میلی‌لیتر لازم است.",
+      "reconstitutionWaterMl": null,
+      "postMixStorage": null,
+      "postMixDiscardAfter": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "reviewStatus": "blocked_exact_iranian_leaflet_unavailable",
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:zimexir-exir",
+      "marketIdentity": {
+        "name": "زیمکسیر — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
+        "strength": "200 mg/5 mL",
+        "finalVolumeMl": 30,
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "manufacturer": "اکسیر",
+        "sourceTier": "catalog_identity_and_primary_brand_page_without_exact_leaflet",
+        "catalogIdentityReference": "https://pillix.ir/medicine/med-0lic"
+      },
+      "primaryBrandPage": "https://exir.co.ir/product/zimexir-suspension-100-200/",
+      "foreignReference": {
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/050710s054lbl.pdf",
+        "scope": "US formulation context only; do not copy any preparation, storage, pediatric age, or dose value to the Iranian product."
+      },
+      "sourceFinding": "صفحه سازنده وجود محصول را تأیید می‌کند، اما بخش نگهداری و دستور تهیه در متن عمومی صفحه حاوی اطلاعات قابل استناد نیست.",
+      "variantWarning": "صفحه اکسیر هر دو قدرت را در یک عنوان آورده؛ ۱۰۰ و ۲۰۰ میلی‌گرم بر ۵ میلی‌لیتر جدا هستند.",
+      "reconstitutionWaterMl": null,
+      "postMixStorage": null,
+      "postMixDiscardAfter": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "reviewStatus": "blocked_exact_iranian_leaflet_unavailable",
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:amorax-dana",
+      "marketIdentity": {
+        "name": "آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+        "strength": "250 mg/5 mL",
+        "finalVolumeMl": 100,
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "manufacturer": "دانا",
+        "sourceTier": "catalog_identity_not_an_official_leaflet",
+        "catalogIdentityReference": "https://pillix.ir/medicine/med-xlhx"
+      },
+      "primaryBrandPage": null,
+      "foreignReference": {
+        "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9cad7ff5-5151-47d9-bc66-2ded25deefc2",
+        "scope": "US formulation context only; do not copy any preparation, storage, pediatric age, or dose value to the Iranian product."
+      },
+      "sourceFinding": "بروشور اولیهٔ همین قدرت و بسته در منابع بررسی‌شده به دست نیامد.",
+      "variantWarning": "نسخه ۲۵۰ با نسخه ۱۲۵ در همین حجم نهایی اشتباه نشود.",
+      "reconstitutionWaterMl": null,
+      "postMixStorage": null,
+      "postMixDiscardAfter": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "reviewStatus": "blocked_exact_iranian_leaflet_unavailable",
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:amorax-dana-125",
+      "marketIdentity": {
+        "name": "آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر",
+        "strength": "125 mg/5 mL",
+        "finalVolumeMl": 100,
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "manufacturer": "داروسازی دانا",
+        "sourceTier": "catalog_identity_not_an_official_leaflet",
+        "catalogIdentityReference": "https://pillix.ir/medicine/med-wk0f"
+      },
+      "primaryBrandPage": null,
+      "foreignReference": {
+        "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9cad7ff5-5151-47d9-bc66-2ded25deefc2",
+        "scope": "US formulation context only; do not copy any preparation, storage, pediatric age, or dose value to the Iranian product."
+      },
+      "sourceFinding": "بروشور اولیهٔ همین قدرت و بسته در منابع بررسی‌شده به دست نیامد.",
+      "variantWarning": "نسخه ۱۲۵ با نسخه ۲۵۰ در همین حجم نهایی اشتباه نشود.",
+      "reconstitutionWaterMl": null,
+      "postMixStorage": null,
+      "postMixDiscardAfter": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "reviewStatus": "blocked_exact_iranian_leaflet_unavailable",
+      "approvedForRuntime": false
+    }
+  ]
+}

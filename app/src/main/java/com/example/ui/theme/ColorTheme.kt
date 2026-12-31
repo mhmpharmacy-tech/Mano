@@ -97,8 +97,8 @@ object ManoIdentityPalette {
   // 3. Terracotta-Coral
   val Danger = Color(0xFFB84231)
   val DangerCrimson = Danger
-  val DangerSurface = Color(0xFFFCECE7)
-  val DangerBorder = Color(0xFFF2C9BE)
+  val DangerSurface = Color(0xFFFDF0EC)
+  val DangerBorder = Color(0xFFEDC4B9)
   // 4. Warm Honey-Amber
   val Caution = Color(0xFF945B10)
   val CautionAmber = Caution
@@ -108,7 +108,7 @@ object ManoIdentityPalette {
   val Success = Color(0xFF266B45)
   val SuccessSage = Success
   val SuccessSurface = Color(0xFFE7F3E8)
-  val SuccessBorder = Color(0xFFC4E0C7)
+  val SuccessBorder = Color(0xFFBFE0C3)
   // 6. Muted Iris-Plum
   val PlumCare = Color(0xFF5B458B)
   val PlumInk = Color(0xFF483572)
@@ -148,15 +148,15 @@ object ManoIdentityPalette {
   val DarkPlumContainer = Color(0xFF231E33)
   val DarkPlumBorder = Color(0xFF423861)
 
-  // Deep Calming Navy-Teal Night Glass & Nocturnal Atmosphere Tokens
+  // Deep Calming Pine-Slate Night Glass & Nocturnal Atmosphere Tokens
   val DarkNocturneNavyWash = Color(0xFF0E2938)
   val DarkNocturneTealGlow = Color(0xFF144B52)
   val DarkNocturneIndigoDepth = Color(0xFF132236)
-  val DarkGlassNavySurface = Color(0xFF11222B)
-  val DarkGlassNavyStrong = Color(0xFF142A35)
+  val DarkGlassNavySurface = Color(0xFF152122)
+  val DarkGlassNavyStrong = Color(0xFF182627)
   val DarkGlassMoonlightRim = Color(0xFF84E0D6)
   val PackshotStageLight = Color(0xFFFFFFFF)
-  val PackshotStageDark = Color(0xFFF3F7F6)
+  val PackshotStageDark = Color(0xFFFFFFFF)
 }
 
 // Core Identity Aliases
@@ -235,7 +235,7 @@ val PlumCareInk = ManoIdentityPalette.PlumInk
 val PlumSurface = ManoIdentityPalette.SoftLavender
 val MangoCare = ManoIdentityPalette.CautionAmber
 val MangoSurface = ManoIdentityPalette.CautionSurface
-val AquaCare = ManoIdentityPalette.InfoBlue
+val AquaCare = Color(0xFF116A73)
 val StrawberryCare = ManoIdentityPalette.DangerCrimson
 
 val DangerCrimson = ManoIdentityPalette.DangerCrimson
@@ -264,7 +264,7 @@ val DarkCoral = ManoIdentityPalette.DarkCoral
 val DarkSky = ManoIdentityPalette.DarkSky
 val DarkOlive = ManoIdentityPalette.DarkSage
 val DarkOrange = ManoIdentityPalette.DarkGold
-val DarkAqua = ManoIdentityPalette.DarkSky
+val DarkAqua = Color(0xFF63C7CA)
 val DarkSage = ManoIdentityPalette.DarkSage
 val DarkPlum = ManoIdentityPalette.DarkPlum
 val DarkGold = ManoIdentityPalette.DarkGold
@@ -436,18 +436,18 @@ data class ManoSpacing(
   val md: Dp = 12.dp,
   val lg: Dp = 16.dp,
   val xl: Dp = 24.dp,
-  val screenHorizontal: Dp = 16.dp,
+  val screenHorizontal: Dp = 14.dp,
   val screenBottomClearance: Dp = 96.dp,
-  val sectionGap: Dp = 16.dp,
-  val cardPadding: Dp = 16.dp,
-  val cardPaddingCompact: Dp = 12.dp,
-  val cardItemGap: Dp = 10.dp,
-  val inlineGap: Dp = 8.dp,
+  val sectionGap: Dp = 12.dp,
+  val cardPadding: Dp = 14.dp,
+  val cardPaddingCompact: Dp = 10.dp,
+  val cardItemGap: Dp = 8.dp,
+  val inlineGap: Dp = 6.dp,
   val textPairGap: Dp = 4.dp,
-  val chipGap: Dp = 8.dp,
+  val chipGap: Dp = 6.dp,
 ) {
   val screenContentPadding: PaddingValues
-    get() = PaddingValues(start = screenHorizontal, top = 12.dp, end = screenHorizontal, bottom = screenBottomClearance)
+    get() = PaddingValues(start = screenHorizontal, top = 10.dp, end = screenHorizontal, bottom = screenBottomClearance)
 }
 
 val DefaultManoSpacing = ManoSpacing()

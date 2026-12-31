@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "outputFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+  "profileModel": "darooyab_darukade_reference_v1",
+  "batches20261223Integrated": [
+    {
+      "file": "20261223-cough-variant-batch-09.json",
+      "records": 7
+    },
+    {
+      "file": "20261223-device-ifu-batch-06.json",
+      "records": 3
+    },
+    {
+      "file": "20261223-exact-formulation-conflicts-batch-08.json",
+      "records": 5
+    },
+    {
+      "file": "20261223-iran-label-batch-01.json",
+      "records": 4
+    },
+    {
+      "file": "20261223-iran-label-batch-02.json",
+      "records": 5
+    },
+    {
+      "file": "20261223-iran-label-batch-03.json",
+      "records": 5
+    },
+    {
+      "file": "20261223-iran-label-batch-04.json",
+      "records": 5
+    },
+    {
+      "file": "20261223-iran-label-batch-05.json",
+      "records": 5
+    },
+    {
+      "file": "20261223-iran-label-batch-07.json",
+      "records": 5
+    },
+    {
+      "file": "20261223-priority-conflict-batch-10.json",
+      "records": 6
+    },
+    {
+      "file": "20261223-priority-conflict-batch-11.json",
+      "records": 10
+    }
+  ],
+  "counts": {
+    "totalProfiles": 732,
+    "activeProfiles": 711,
+    "excludedProfiles": 21,
+    "uprProfiles": 548,
+    "packageRefProfiles": 165,
+    "marketIdProfiles": 19,
+    "withBatch20261223": 60,
+    "withLabelFacts": 58,
+    "highCompleteness": 466,
+    "mediumCompleteness": 181,
+    "basicReference": 85,
+    "withManufacturerOrHolder": 631,
+    "withPack": 706,
+    "withActiveOrComposition": 579,
+    "withExactStorage": 69,
+    "withIngredientClinicalReview": 326,
+    "withInternationalDossier": 83,
+    "withCompositionEvidence": 174,
+    "withRecallNotice": 2,
+    "withG6pdRisk": 7,
+    "withIdentityConflict": 24,
+    "brandReferenceOverrides20261222": 96,
+    "packReferenceOverrides20261222": 6,
+    "withValidSources": 732
+  },
+  "safetyAssertions": {
+    "allClinicalApprovedFalse": true,
+    "allLabelVerifiedFalse": true,
+    "allPhotoApprovedFalse": true,
+    "allDoseCalculationEligibleFalse": true,
+    "allIrcNull": true,
+    "allGtinNull": true,
+    "allStockUnknown": true,
+    "zeroVertexAiSearchUrls": true
+  }
+}

@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "sourcePriorityOrder": [
+    "brochure",
+    "darukade",
+    "darooyab",
+    "manufacturer",
+    "mosbatesabz"
+  ],
+  "policy": "Exact matches only; unconfirmed local packers and pre-existing conflicts preserved null/held. All clinical/label/photo/dose gates remain false and irc/gtin remain null.",
+  "explicitRecordsCount": 90,
+  "brandPackEnrichedCount": 44,
+  "totalEnrichedKeys": 134,
+  "records": {
+    "family:adwikid-alhavi": {
+      "manufacturerFa": "داروسازی الحاوی",
+      "authorizationHolderFa": "داروسازی الحاوی",
+      "primarySourceTier": "manufacturer",
+      "storageExact": false,
+      "storageNoteFa": "در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و یخ‌زدگی نگهداری شود؛ پیش از مصرف تکان دهید.",
+      "sources": [
+        "https://alhavipharma.com",
+        "https://www.darooyab.ir"
+      ],
+      "verificationNoteFa": "سازنده بر اساس صفحه رسمی داروسازی الحاوی و پایگاه دارویاب تأیید شد؛ بروشور دقیق بچ نیاز به بررسی نهایی دارد."
+    },
+    "family:cefixigen-behestan": {
+      "manufacturerFa": "داروسازی ژنیان فارمد",
+      "authorizationHolderFa": null,
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "storageNoteFa": "پودر خشک زیر ۲۵–۳۰ درجه سانتی‌گراد نگهداری شود؛ پس از آماده‌سازی دقیقاً طبق بروشور داخل جعبه در یخچال یا دمای اتاق و بازه زمانی مجاز مصرف و باقیمانده دور ریخته شود.",
+      "sources": [
+        "https://www.darooyab.ir"
+      ],
+      "verificationNoteFa": "تطابق نام تجاری سفکسی‌ژن با داروسازی ژنیان فارمد در دارویاب ثبت شد؛ نسبت دقیق به بهستان نیاز به کنترل روی جعبه دارد."
+    },
+    "family:lactulose-shahrdaru": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": null,
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "storageNoteFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور مستقیم و یخ‌زدگی نگهداری شود؛ جزئیات دقیق پس‌ازباز طبق بروشور کارتن است.",
+      "sources": [
+        "https://www.darooyab.ir"
+      ],
+      "verificationNoteFa": "در منابع عمومی جدید صفحه رسمی لاکتولوز شهردارو تأیید نشد؛ نام سازنده تا مشاهده جعبه یا بروشور رسمی خالی نگه داشته شد."
+    },
+    "family:nystatin-emad": {
+      "manufacturerFa": "داروسازی عماد درمان پارس",
+      "authorizationHolderFa": "داروسازی عماد درمان پارس",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "storageNoteFa": "پودر پیش از آماده‌سازی در جای خشک و زیر ۲۵–۳۰ درجه؛ سوسپانسیون آماده‌شده در یخچال (۲ تا ۸ درجه) و دور از یخ‌زدگی نگهداری و طبق بازه زمانی بروشور (معمولاً ۷ تا ۱۴ روز) دور ریخته شود.",
+      "sources": [
+        "https://www.darooyab.ir"
+      ],
+      "verificationNoteFa": "سازنده عماد درمان پارس در دارویاب تأیید شد؛ مدت ماندگاری دقیق پس از آماده‌سازی از بروشور روی جعبه کنترل شود."
+    },
+    "family:saline-amin-drop": {
+      "manufacturerFa": "داروسازی امین",
+      "authorizationHolderFa": "داروسازی امین",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "storageNoteFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از یخ‌زدگی نگهداری شود؛ از شفافیت محلول پیش از مصرف اطمینان حاصل کنید.",
+      "sources": [
+        "https://www.darooyab.ir"
+      ],
+      "verificationNoteFa": "تولید قطره بینی سدیم کلراید در داروسازی امین ثبت شد؛ غلظت و حجم بطری از روی برچسب تطبیق داده شود."
+    },
+    "family:fexofenadine-amin-120": {
+      "manufacturerFa": "داروسازی امین",
+      "authorizationHolderFa": "داروسازی امین",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "storageNoteFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور و رطوبت و محیط‌های مرطوب نگهداری شود.",
+      "sources": [
+        "https://www.darooyab.ir"
+      ],
+      "verificationNoteFa": "سازنده داروسازی امین در پایگاه دارویاب تأیید شد."
+    },
+    "family:allegrax-omid-100": {
+      "manufacturerFa": "دارویی امید بهبود",
+      "authorizationHolderFa": "دارویی امید بهبود",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "storageNoteFa": "در دمای اتاق، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پیش از مصرف تکان دهید و بازه پس‌ازباز بروشور را بررسی کنید.",
+      "sources": [
+        "https://www.darooyab.ir"
+      ],
+      "verificationNoteFa": "الگراکس (فکسوفنادین ۳۰ میلی‌گرم در ۵ میلی‌لیتر) محصول شرکت دارویی امید بهبود تأیید شد."
+    },
+    "family:betamethasone-behsa-cream-15": {
+      "manufacturerFa": "داروسازی بهسا",
+      "authorizationHolderFa": "داروسازی بهسا",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "storageNoteFa": "در دمای اتاق (۲۰ تا ۲۵ درجه سانتی‌گراد)، دور از یخ‌زدگی و نور مستقیم با درپوش کاملاً بسته نگهداری شود.",
+      "sources": [
+        "https://www.darooyab.ir",
+        "https://mosbatesabz.com"
+      ],
+      "verificationNoteFa": "سازنده داروسازی بهسا تأیید شد؛ مصرف طولانی‌مدت کورتون موضعی در کودک نیازمند تجویز پزشک است."
+    },
+    "family:lactulose-kimazi-120": {
+      "manufacturerFa": "داروسازی کیمیا کالای رازی",
+      "authorizationHolderFa": "داروسازی کیمیا کالای رازی",
+      "primarySourceTier": "manufacturer",
+      "storageExact": false,
+      "storageNoteFa": "در دمای اتاق (۱۵ تا ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم و یخ‌زدگی نگهداری شود.",
+      "sources": [
+        "https://kimiakalarazi.com",
+        "https://www.darooyab.ir"
+      ],
+      "verificationNoteFa": "وجود لاکتولوز در سبد رسمی کیمیا کالای رازی تأیید شد؛ جزئیات پس‌ازباز از بروشور جعبه کنترل شود."
+    },
+    "family:nystatin-kimazi": {
+      "manufacturerFa": "داروسازی کیمیا کالای رازی",
+      "authorizationHolderFa": "داروسازی کیمیا کالای رازی",
+      "primarySourceTier": "manufacturer",
+      "storageExact": false,
+      "storageNoteFa": "پودر خشک زیر ۲۵–۳۰ درجه سانتی‌گراد؛ پس از آماده‌سازی در یخچال (۲ تا ۸ درجه) و دور از یخ‌زدگی مطابق بروشور نگهداری شود.",
+      "sources": [
+        "https://kimiakalarazi.com",
+        "https://www.darooyab.ir"
+      ],
+      "verificationNoteFa": "سازنده کیمیا کالای رازی تأیید شد؛ حجم نهایی بسته همچنان روی برچسب واقعی بررسی شود."
+    },
+    "family:chymublock-kimazi-10": {
+      "manufacturerFa": "داروسازی کیمیا کالای رازی",
+      "authorizationHolderFa": "داروسازی کیمیا کالای رازی",
+      "primarySourceTier": "darooyab",
+      "storageExact": true,
+      "storageFa": "در جای خشک، دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از رطوبت در بسته‌بندی اصلی نگهداری شود؛ ساشه را پیش از زمان مصرف باز نکنید.",
+      "sources": [
+        "https://www.darooyab.ir",
+        "https://kimiakalarazi.com"
+      ],
+      "verificationNoteFa": "سازنده کیمیا کالای رازی و حساسیت گرانول به رطوبت از دارویاب تأیید شد."
+    },
+    "base:alhavi-vitokid": {
+      "manufacturerFa": "داروسازی الحاوی",
+      "authorizationHolderFa": "داروسازی الحاوی",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "در جای خشک و خنک، دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از یخ‌زدگی؛ حداکثر تا ۱ ماه پس از باز کردن درب مصرف شود.",
+      "activeSummaryFa": "مولتی‌ویتامین کودکان (حاوی ویتامین‌های A تا E طبق بروشور)",
+      "sources": [
+        "https://www.darukade.com",
+        "https://mosbatesabz.com",
+        "https://alhavipharma.com"
+      ]
+    },
+    "base:alhavi-adokid": {
+      "manufacturerFa": "داروسازی الحاوی",
+      "authorizationHolderFa": "داروسازی الحاوی",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور، رطوبت و یخ‌زدگی؛ پس از باز کردن درب و قراردادن قطره‌چکان حداکثر تا ۱ ماه مصرف شود.",
+      "activeSummaryFa": "ویتامین A و ویتامین D3 خوراکی کودکان",
+      "sources": [
+        "https://www.darukade.com",
+        "https://mosbatesabz.com",
+        "https://alhavipharma.com"
+      ]
+    },
+    "base:alhavi-neo-zinc": {
+      "manufacturerFa": "داروسازی الحاوی",
+      "authorizationHolderFa": "داروسازی الحاوی",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "storageNoteFa": "در جای خشک و خنک، دمای زیر ۲۵–۳۰ درجه سانتی‌گراد و دور از نور و یخ‌زدگی با درب کاملاً بسته نگهداری شود؛ نگهداری در یخچال پس‌ازباز طبق بروشور چک شود.",
+      "activeSummaryFa": "زینک گلوکونات خوراکی کودکان",
+      "sources": [
+        "https://www.darukade.com",
+        "https://mosbatesabz.com",
+        "https://alhavipharma.com"
+      ]
+    },
+    "base:zisttakhmir-pedilact": {
+      "manufacturerFa": "زیست تخمیر",
+      "authorizationHolderFa": "زیست تخمیر",
+      "primarySourceTier": "manufacturer",
+      "storageExact": true,
+      "storageFa": "بهترین نگهداری در یخچال (۲ تا ۸ درجه سانتی‌گراد)؛ حداکثر ۲ هفته در دمای محیط زیر ۲۵ درجه پایدار است؛ پس از باز کردن ظرف ۲ ماه در یخچال مصرف شود.",
+      "sources": [
+        "https://zisttakhmir.com",
+        "https://www.darooyab.ir",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "base:zisttakhmir-kidilact": {
+      "manufacturerFa": "زیست تخمیر",
+      "authorizationHolderFa": "زیست تخمیر",
+      "primarySourceTier": "manufacturer",
+      "storageExact": true,
+      "storageFa": "به دلیل باکتری‌های پروبیوتیک زنده در یخچال (۲ تا ۸ درجه سانتی‌گراد) و دور از نور و رطوبت نگهداری شود.",
+      "sources": [
+        "https://zisttakhmir.com",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "base:zisttakhmir-kidilact-zinc": {
+      "manufacturerFa": "زیست تخمیر",
+      "authorizationHolderFa": "زیست تخمیر",
+      "primarySourceTier": "mosbatesabz",
+      "storageExact": true,
+      "storageFa": "در یخچال (۲ تا ۸ درجه سانتی‌گراد)، دور از نور و رطوبت نگهداری شود؛ رعایت زنجیره سرما توصیه می‌شود.",
+      "sources": [
+        "https://mosbatesabz.com",
+        "https://zisttakhmir.com"
+      ]
+    },
+    "base:zisttakhmir-kidiguard": {
+      "manufacturerFa": "زیست تخمیر",
+      "authorizationHolderFa": "زیست تخمیر",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "در جای خشک و خنک، دمای کمتر از ۲۵ درجه سانتی‌گراد و ترجیحاً در یخچال، دور از نور و رطوبت نگهداری شود.",
+      "activeSummaryFa": "پروبیوتیک دهانی Streptococcus salivarius K12",
+      "sources": [
+        "https://www.darukade.com",
+        "https://zisttakhmir.com"
+      ]
+    },
+    "base:takgene-biolact": {
+      "manufacturerFa": "تک ژن فارما",
+      "authorizationHolderFa": "تک ژن فارما",
+      "primarySourceTier": "manufacturer",
+      "storageExact": true,
+      "storageFa": "در جای خشک و خنک، دمای کمتر از ۲۵ درجه سانتی‌گراد و دور از نور و رطوبت؛ پیش از مصرف تکان دهید و بازه پس‌ازباز روی جعبه (معمولاً ۱ تا ۳ ماه) رعایت شود.",
+      "sources": [
+        "https://takgene.com",
+        "https://www.darukade.com",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "base:takgene-biokid": {
+      "manufacturerFa": "تک ژن فارما",
+      "authorizationHolderFa": "تک ژن فارما",
+      "primarySourceTier": "manufacturer",
+      "storageExact": true,
+      "storageFa": "ساشه پودری در جای خشک و خنک (زیر ۲۵ درجه سانتی‌گراد)، دور از نور و رطوبت نگهداری شود؛ با مایعات داغ مخلوط نشود.",
+      "sources": [
+        "https://takgene.com",
+        "https://www.darukade.com"
+      ]
+    },
+    "base:gmp-prokid-drops": {
+      "manufacturerFa": "گسترش میلاد فارمد",
+      "authorizationHolderFa": "گسترش میلاد فارمد",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "در جای خشک و خنک و دمای کمتر از ۲۵ درجه سانتی‌گراد، دور از نور و رطوبت؛ پیش از مصرف تکان داده شود.",
+      "sources": [
+        "https://www.darukade.com",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "base:gmp-prokid-sachet": {
+      "manufacturerFa": "گسترش میلاد فارمد",
+      "authorizationHolderFa": "گسترش میلاد فارمد",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "در جای خشک و خنک و دمای کمتر از ۲۵ درجه سانتی‌گراد نگهداری شود؛ با غذا یا شیر داغ مخلوط نشود.",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:gmp-protect-pouya": {
+      "manufacturerFa": "گسترش میلاد فارمد",
+      "authorizationHolderFa": "گسترش میلاد فارمد",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "در جای خشک و خنک و دمای کمتر از ۲۵ درجه سانتی‌گراد، دور از نور مستقیم نگهداری شود.",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:yomogi-capsule": {
+      "manufacturerFa": "داروسازی میم دارو",
+      "authorizationHolderFa": "آیریانیک",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "storageNoteFa": "در جای خشک و خنک، دور از نور و رطوبت نگهداری شود؛ دمای دقیق از روی بروشور بسته کنترل شود.",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:pharmanutra-sideral-gocce": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "کیمیا سلامت ایرانیان (پروانه) / فارمانوترا ایتالیا (صاحب برند)",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "در جای خشک و خنک و دمای زیر ۲۵–۳۰ درجه سانتی‌گراد و دور از گرما؛ پس از حل کردن پودر ساشه نیاز اجباری به یخچال ندارد، پیش از مصرف تکان دهید.",
+      "sources": [
+        "https://www.darukade.com",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "base:freshmorning-lipoferrous": {
+      "manufacturerFa": "هگمتان داروی غرب",
+      "authorizationHolderFa": "هگمتان داروی غرب",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:vivakids-ferosis-liposomal": {
+      "manufacturerFa": "پوراطب گستر ایرانیان",
+      "authorizationHolderFa": "پوراطب گستر ایرانیان (تحت لیسانس Vitapharmed سوئیس)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "family:vivakids-ferosis-drops-30": {
+      "manufacturerFa": "پوراطب گستر ایرانیان",
+      "authorizationHolderFa": "پوراطب گستر ایرانیان (تحت لیسانس Vitapharmed سوئیس)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "base:vivakids-multivitamin-liquid": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "تحت لیسانس Vitapharmed سوئیس",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "family:vivakids-multivitamin-drops-30": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "تحت لیسانس Vitapharmed سوئیس",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:vivakids-zinc-plus": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "تحت لیسانس Vitapharmed سوئیس",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:vivakids-ad-drops": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "تحت لیسانس Vitapharmed سوئیس",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:eurhovital-baby-juice": {
+      "manufacturerFa": "هگمتان داروی غرب",
+      "authorizationHolderFa": "حکیمان طب کار (تحت لیسانس Euro OTC Pharma آلمان)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "base:eurhovital-ad-drops": {
+      "manufacturerFa": "حکیمان طب کار",
+      "authorizationHolderFa": "حکیمان طب کار (تحت لیسانس Euro OTC Pharma آلمان)",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "پیش از باز کردن در جای خشک و خنک زیر ۲۵ درجه سانتی‌گراد؛ پس از باز کردن درب حتماً در یخچال نگهداری و طی ۳۰ روز مصرف شود.",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:meyer-mim-drops": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "Meyer Organics انگلستان (زیرمجموعه Vitabiotics)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "verificationNoteFa": "نام چند شرکت همکار ایرانی در منابع ذکر شده است؛ نام تولیدکننده دقیق داخلی تا کنترل روی کارتن خالی نگه داشته شد.",
+      "sources": [
+        "https://www.darukade.com",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "base:meyer-mim-syrup": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "Meyer Organics انگلستان (زیرمجموعه Vitabiotics)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "verificationNoteFa": "نام چند شرکت همکار ایرانی در منابع ذکر شده است؛ نام تولیدکننده دقیق داخلی تا کنترل روی کارتن خالی نگه داشته شد.",
+      "sources": [
+        "https://www.darukade.com",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "base:sandrous-multivitamin-zinc": {
+      "manufacturerFa": "آریا داروساز (سندروس)",
+      "authorizationHolderFa": "آریا داروساز (سندروس)",
+      "primarySourceTier": "mosbatesabz",
+      "storageExact": false,
+      "sources": [
+        "https://mosbatesabz.com"
+      ]
+    },
+    "base:alborzdarou-zinc-sulfate": {
+      "manufacturerFa": "البرز دارو",
+      "authorizationHolderFa": "البرز دارو",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "sources": [
+        "https://www.darooyab.ir"
+      ]
+    },
+    "base:razak-zinc-sulfate-5": {
+      "manufacturerFa": "لابراتوارهای رازک",
+      "authorizationHolderFa": "لابراتوارهای رازک",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "sources": [
+        "https://www.darooyab.ir"
+      ]
+    },
+    "base:razak-zinc-sulfate-10": {
+      "manufacturerFa": "لابراتوارهای رازک",
+      "authorizationHolderFa": "لابراتوارهای رازک",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "sources": [
+        "https://www.darooyab.ir"
+      ]
+    },
+    "base:abyan-liqo-zinc": {
+      "manufacturerFa": "ابیان فارمد",
+      "authorizationHolderFa": "ابیان فارمد",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "base:hihealth-zinc-sulfate-drops": {
+      "manufacturerFa": "دارو سلامت فارمد",
+      "authorizationHolderFa": "دارو سلامت فارمد (برند های هلث)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:hihealth-camvit-ad": {
+      "manufacturerFa": "دارو سلامت فارمد",
+      "authorizationHolderFa": "دارو سلامت فارمد (برند های هلث)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:hegmatan-ad-drops": {
+      "manufacturerFa": "هگمتان داروی غرب",
+      "authorizationHolderFa": "هگمتان داروی غرب",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:kharazmi-adsol": {
+      "manufacturerFa": "داروسازی خوارزمی",
+      "authorizationHolderFa": "داروسازی خوارزمی",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "sources": [
+        "https://www.darooyab.ir"
+      ]
+    },
+    "base:kharazmi-calcicare": {
+      "manufacturerFa": "داروسازی خوارزمی",
+      "authorizationHolderFa": "داروسازی خوارزمی",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "activeSummaryFa": "کلسیم، منیزیم، زینک و ویتامین D3",
+      "sources": [
+        "https://www.darukade.com",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "base:kharazmi-meldox": {
+      "manufacturerFa": "داروسازی خوارزمی",
+      "authorizationHolderFa": "داروسازی خوارزمی",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "activeSummaryFa": "ملاتونین و ویتامین B6",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:pediabest-ad-drops": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "کیان سلامت پایدار (تحت لیسانس Pedorifamp پرتغال)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:pediabest-omega3": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "کیان سلامت پایدار (تحت لیسانس Pedorifamp پرتغال)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:pediabest-sleep": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "کیان سلامت پایدار (تحت لیسانس Pedorifamp پرتغال)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "family:pediabest-colic-mint-30": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "کیان سلامت پایدار (تحت لیسانس Pedorifamp پرتغال)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:eternivit-omega3": {
+      "manufacturerFa": "زاویه دارویی طب آریانا",
+      "authorizationHolderFa": "روشا زیست پارسین (تحت لیسانس انگلستان)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "base:healthaid-argitall": {
+      "manufacturerFa": "امید پارسینا دماوند",
+      "authorizationHolderFa": "تحت لیسانس HealthAid انگلستان",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "activeSummaryFa": "ال-آرژنین (به عنوان مکمل رشد)",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:kinder-l-arginine-plus": {
+      "manufacturerFa": "هگمتان داروی غرب",
+      "authorizationHolderFa": "تحت لیسانس فیشر کیندر بلژیک",
+      "primarySourceTier": "mosbatesabz",
+      "storageExact": false,
+      "activeSummaryFa": "ال-آرژنین پلاس کودکان",
+      "sources": [
+        "https://mosbatesabz.com"
+      ]
+    },
+    "base:arsham-baby-sleep": {
+      "manufacturerFa": "داروسازی سپیداج",
+      "authorizationHolderFa": "آرشام دارو",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:amivital-melatonin-25": {
+      "manufacturerFa": "داروسازی امین",
+      "authorizationHolderFa": "داروسازی امین (برند امی‌ویتال)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:vitaviva-melatonight": {
+      "manufacturerFa": "داروسازی گل دارو",
+      "authorizationHolderFa": "داروسازی گل دارو (برند ویتاویوا)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "family:kidssi-appetite": {
+      "manufacturerFa": "داروسازی الحاوی",
+      "authorizationHolderFa": "امید دارو سلامت (برند دایونیکس فارما آلمان)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "family:argibest-nutribest": {
+      "manufacturerFa": "لابراتوار پرارین پارس",
+      "authorizationHolderFa": "آریا فارمد پیشگامان سلامت (برند نوتری‌بست)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com",
+        "https://mosbatesabz.com"
+      ]
+    },
+    "pack:arginine-chocolate-180": {
+      "manufacturerFa": "وانا دارو گستر",
+      "authorizationHolderFa": "وانا دارو گستر",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "activeSummaryFa": "ال-آرژنین طعم شکلات (مطابق برچسب بسته ۵۰۰ میلی‌گرم کنترل شود)",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "family:dentikid-barij": {
+      "manufacturerFa": "داروسازی باریج اسانس",
+      "authorizationHolderFa": "داروسازی باریج اسانس",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "activeSummaryFa": "ژل گیاهی تسکین‌دهنده التهاب لثه کودک",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "family:adt-baby-vanilla": {
+      "manufacturerFa": "آذرین در طب",
+      "authorizationHolderFa": "آذرین در طب",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "activeSummaryFa": "ژل دهانی کودک طعم وانیل",
+      "sources": [
+        "https://www.darooyab.ir"
+      ]
+    },
+    "family:vione-bubblegum-60": {
+      "manufacturerFa": "تولیدی بهداشتی روژین (وی‌وان)",
+      "authorizationHolderFa": "تولیدی بهداشتی روژین",
+      "primarySourceTier": "manufacturer",
+      "storageExact": false,
+      "sources": [
+        "https://vione.ir"
+      ]
+    },
+    "family:misswake-kitty-50": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "تحت لیسانس Misswake سوئیس",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "verificationNoteFa": "تولیدکننده داخلی در منابع میان پارس حیان/کندر نیازمند تطابق با تیوپ واقعی است.",
+      "sources": [
+        "https://www.darooyab.ir"
+      ]
+    },
+    "family:misswake-labubu-50": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "تحت لیسانس Misswake سوئیس",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "verificationNoteFa": "تولیدکننده داخلی در منابع نیازمند تطابق با تیوپ واقعی است.",
+      "sources": [
+        "https://www.darooyab.ir"
+      ]
+    },
+    "family:eczacin-atopy-control-50": {
+      "manufacturerFa": "فارمد سلامت سینا",
+      "authorizationHolderFa": "فارمد سلامت سینا",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:mustela-vitamin-barrier-123": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "Mustela / Expanscience (فرانسه)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "family:lovesea-kids-hairbody-pink-300": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "برند لاوسی (تولید ایران)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "verificationNoteFa": "کشور سازنده ایران تأیید شد؛ نام حقوقی دقیق تولیدکننده تا بررسی پشت بطری خالی ماند.",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "family:stemcell-kids-hairbody-250": {
+      "manufacturerFa": "مانا بهداشت پارس",
+      "authorizationHolderFa": "مانا بهداشت پارس",
+      "primarySourceTier": "mosbatesabz",
+      "storageExact": false,
+      "sources": [
+        "https://mosbatesabz.com",
+        "https://www.darukade.com"
+      ]
+    },
+    "family:elvina-baby-hairbody-250": {
+      "manufacturerFa": "سایا طب مانا",
+      "authorizationHolderFa": "سایا طب مانا",
+      "primarySourceTier": "manufacturer",
+      "storageExact": false,
+      "sources": [
+        "https://sayateb.com"
+      ]
+    },
+    "family:elvina-kids-sun-spray-150": {
+      "manufacturerFa": "سایا طب مانا",
+      "authorizationHolderFa": "سایا طب مانا",
+      "primarySourceTier": "manufacturer",
+      "storageExact": false,
+      "sources": [
+        "https://sayateb.com"
+      ]
+    },
+    "family:adra-baby-gel-250": {
+      "manufacturerFa": "شمیم طبیعت آرا",
+      "authorizationHolderFa": "شمیم طبیعت آرا",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "family:medipain-baby-syndet-100": {
+      "manufacturerFa": "لابراتوار گل افشان آرایش",
+      "authorizationHolderFa": "لابراتوار گل افشان آرایش",
+      "primarySourceTier": "manufacturer",
+      "storageExact": false,
+      "sources": [
+        "https://medipainbrand.com"
+      ]
+    },
+    "family:babyskin-kids-sun-35-50": {
+      "manufacturerFa": "طناز گستر آسیا",
+      "authorizationHolderFa": "طناز گستر آسیا (فرمولاسیون فرانسه)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "base:supramil-1": {
+      "manufacturerFa": "داروسازی بهداشت کار",
+      "authorizationHolderFa": "تحت لیسانس Fasska بلژیک",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "sources": [
+        "https://www.darooyab.ir"
+      ]
+    },
+    "base:supramil-2": {
+      "manufacturerFa": "داروسازی بهداشت کار",
+      "authorizationHolderFa": "تحت لیسانس Fasska بلژیک",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "sources": [
+        "https://www.darooyab.ir"
+      ]
+    },
+    "family:supramil-3-400": {
+      "manufacturerFa": "داروسازی بهداشت کار",
+      "authorizationHolderFa": "تحت لیسانس Fasska بلژیک",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "sources": [
+        "https://www.darooyab.ir"
+      ]
+    },
+    "base:guigoz-1": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "نستله ایران (Nestlé سوئیس)",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "sources": [
+        "https://www.darooyab.ir"
+      ]
+    },
+    "family:guigoz-2-400": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "نستله ایران (Nestlé سوئیس)",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "sources": [
+        "https://www.darooyab.ir"
+      ]
+    },
+    "family:guigoz-3-400": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "نستله ایران (Nestlé سوئیس)",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "sources": [
+        "https://www.darooyab.ir"
+      ]
+    },
+    "family:bebjunior-400": {
+      "manufacturerFa": "صنایع پودر شیر مشهد",
+      "authorizationHolderFa": "تحت لیسانس Milupa آلمان (گروه دانون)",
+      "primarySourceTier": "darooyab",
+      "storageExact": false,
+      "sources": [
+        "https://www.darooyab.ir"
+      ]
+    },
+    "family:aptakid-pronutra-3plus-400": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "Nutricia (هلند / گروه دانون)",
+      "primarySourceTier": "mosbatesabz",
+      "storageExact": false,
+      "sources": [
+        "https://mosbatesabz.com",
+        "https://www.darooyab.ir"
+      ]
+    },
+    "family:sma-pro-1-400": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "Nestlé Nutrition (سوئیس)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "family:sma-pro-2-400": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "Nestlé Nutrition (سوئیس)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "family:pediasure-fsmp-400": {
+      "manufacturerFa": null,
+      "authorizationHolderFa": "Abbott (آمریکا)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "family:kidowit-junior-vitap-500": {
+      "manufacturerFa": "ستارگان نیک",
+      "authorizationHolderFa": "ستارگان نیک (برند ویتاپی)",
+      "primarySourceTier": "darukade",
+      "storageExact": false,
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "pack:artiman-zingaman-120": {
+      "manufacturerFa": "سلامت گستر آرتیمان",
+      "authorizationHolderFa": "سلامت گستر آرتیمان",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "در دمای کمتر از ۲۵ درجه سانتی‌گراد، دور از نور، گرما و رطوبت؛ پس‌ازباز در صورت توصیه بروشور در یخچال نگهداری شود.",
+      "activeSummaryFa": "شربت گیاهی و ریزمغذی/زینک اشتهاآور کودک (مقادیر دقیق روی برچسب کنترل شود)",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "pack:pelaroka-kids-120": {
+      "manufacturerFa": "فاران شیمی",
+      "authorizationHolderFa": "فاران شیمی",
+      "primarySourceTier": "darukade",
+      "storageExact": true,
+      "storageFa": "در دمای زیر ۲۵–۳۰ درجه و دور از یخ‌زدگی؛ پس از باز کردن درب در یخچال نگهداری و طی بازه اعلامی بروشور (معمولاً ۴ هفته) مصرف شود.",
+      "activeSummaryFa": "عصاره ریشه پلارگونیوم سیدوایدس (و زینک/ویتامین C در تیپ‌های مرتبط؛ روی برچسب تطبیق دهید)",
+      "sources": [
+        "https://www.darukade.com"
+      ]
+    },
+    "pack:colda-maris-pro-20": {
+      "manufacturerFa": "سیگمافارم (اتریش)",
+      "authorizationHolderFa": "Sigma Pharm / MoNo chem-pharm",
+      "primarySourceTier": "mosbatesabz",
+      "storageExact": true,
+      "storageFa": "در دمای کمتر از ۲۵–۳۰ درجه سانتی‌گراد، دور از نور مستقیم و رطوبت نگهداری شود.",
+      "activeSummaryFa": "محلول بینی حاوی کاراژینان (از جلبک قرمز؛ تطبیق تیپ دقیق روی جعبه)",
+      "sources": [
+        "https://mosbatesabz.com",
+        "https://www.darukade.com"
+      ]
+    },
+    "pack:colda-maris-plus-20": {
+      "manufacturerFa": "سیگمافارم (اتریش)",
+      "authorizationHolderFa": "Sigma Pharm / MoNo chem-pharm",
+      "primarySourceTier": "mosbatesabz",
+      "storageExact": true,
+      "storageFa": "در دمای کمتر از ۲۵–۳۰ درجه سانتی‌گراد، دور از نور مستقیم و رطوبت نگهداری شود.",
+      "activeSummaryFa": "محلول بینی حاوی کاراژینان (از جلبک قرمز؛ تطبیق تیپ دقیق روی جعبه)",
+      "sources": [
+        "https://mosbatesabz.com",
+        "https://www.darukade.com"
+      ]
+    }
+  }
+}

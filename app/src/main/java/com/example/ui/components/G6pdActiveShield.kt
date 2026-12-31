@@ -385,14 +385,18 @@ object G6pdActiveShieldEngine {
       )
     }
 
-    val exact = ENTRIES.firstOrNull { entry ->
-      (listOf(entry.nameFa, entry.nameEn) + entry.aliases).any { normalize(it) == norm }
-    }
-    val matched = exact ?: ENTRIES.firstOrNull { entry ->
-      (listOf(entry.nameFa, entry.nameEn) + entry.aliases)
-        .map { normalize(it) }
-        .any { c -> c.length >= 3 && (norm.contains(c) || c.contains(norm)) }
-    }
+    // Match a reviewed name, not an arbitrary fragment or a combination.
+    // Only a single recognized dosage-form prefix may be stripped.
+    val withoutForm = norm.replaceFirst(
+      Regex("^(?:قرص|کپسول|شربت|قطره|سوسپانسیون|tablet|capsule|syrup|drops|suspension) "),
+      "",
+    )
+    val matched = ENTRIES.filter { entry ->
+      (listOf(entry.nameFa, entry.nameEn) + entry.aliases).any {
+        val canonical = normalize(it)
+        canonical == norm || canonical == withoutForm
+      }
+    }.singleOrNull()
 
     if (matched != null) {
       return G6pdLookupResult(
@@ -455,6 +459,17 @@ object G6pdActiveShieldEngine {
               isCritical = false,
               titleFa = "بررسی فاویسم برای شربت ترکیبی: ${item.productNameFa}",
               bodyFa = "شربت‌های ترکیبی سرماخوردگی چند ماده مؤثره دارند؛ در کودک مبتلا به فاویسم پیش از مصرف، برچسب تمام اجزا را با داروساز بررسی کنید.",
+            ),
+          )
+        }
+        lookup.tier == G6pdShieldRiskTier.UNKNOWN_REQUIRE_REVIEW -> {
+          flags.add(
+            G6pdCabinetFlag(
+              itemId = item.id,
+              productNameFa = item.productNameFa,
+              isCritical = false,
+              titleFa = "فاویسم: نام فرآورده هنوز تطبیق نشده است: ${item.productNameFa}",
+              bodyFa = "از روی نام ثبت‌شده نمی‌توان وضعیت این فرآورده را تعیین کرد. برچسب و همهٔ مواد مؤثره را با داروساز تطبیق دهید.",
             ),
           )
         }
@@ -794,9 +809,9 @@ fun G6pdActiveShieldCard(
       }
 
       Surface(
-        color = colors.coral.container.copy(alpha = 0.72f),
+        color = colors.coral.container.copy(alpha = 0.88f),
         shape = RoundedCornerShape(14.dp),
-        border = BorderStroke(1.dp, colors.coral.border),
+        border = BorderStroke(1.2.dp, colors.coral.accent.copy(alpha = 0.42f)),
         modifier = Modifier.fillMaxWidth().testTag("g6pd_hemolysis_red_flags"),
       ) {
         Column(

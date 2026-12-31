@@ -25,6 +25,9 @@ test('Sanostol exact records preserve distinct ingredients and do not reuse anot
  const zinc=buildAtlasNutritionCounseling('base:sanostol-plus-zinc')!;
  assert.ok(!plain.ingredients.some(v=>v.includes('آهن —')));
  assert.ok(iron.ingredients.some(v=>v.includes('آهن —')));
+ assert.ok(iron.faqs.some(q=>/۱۰ میلی‌گرم در هر ۵ میلی‌لیتر.*۱۵۵ میلی‌لیتری.*نه دوز مصرف/.test(q.answer)));
+ assert.match(iron.source.url,/Multi-Sanostol-With-Iron-Syrup/);
+ for (const sibling of [plain,zinc]) assert.ok(!sibling.faqs.some(q=>q.answer.includes('آهن: ۱۰ میلی‌گرم')));
  assert.ok(zinc.ingredients.some(v=>v.includes('روی —')));
 });
 test('conflicting strength is not shown as a quantitative table and specialty products remain cautious',()=>{
@@ -63,7 +66,7 @@ test('all 14 reviewed vitamin A/D records retain identity-specific education and
  const questions=new Set<string>();
  for(const key of keys){const g=buildAtlasNutritionCounseling(key);assert.ok(g,key);assert.equal(g.key,key);assert.ok(g.faqs.length>=5,key);assert.ok(!questions.has(g.faqs[0].question),key);questions.add(g.faqs[0].question);}
  const get=(key:string)=>buildAtlasNutritionCounseling(key)!;
- assert.match(get('family:bsk-kid3-fort-15').faqs[0].answer,/ده‌برابری/);
+ assert.match(get('family:bsk-kid3-fort-15').faqs[0].answer,/۱۲٬۰۰۰.*نه دوز مصرف/);
  assert.match(get('base:hihealth-camvit-ad').faqs[0].answer,/متعارض/);
  assert.match(get('family:bsk-dear-bear-d3-60').faqs[0].answer,/خفگی/);
  assert.match(get('base:vivakids-ad-drops').faqs[0].answer,/مجموع/);
@@ -132,4 +135,40 @@ test('24 probiotic records preserve strain-specific education and safety boundar
  assert.match(get('family:farabiotic-sabular-sachet-10').faqs[0].answer,/ضدقارچ/);
  assert.match(get('family:farabiotic-reuteflor-sachet-10').faqs[0].answer,/شواهد کافی/);
  assert.match(get('family:zist-wellgut-multi-kids-30').faqs[0].answer,/مجموع دریافت/);
+});
+
+test('Reuteflor sachet FAQ distinguishes pack storage and Arta Baby does not assert a default strain',()=>{
+  const reuteflor=buildAtlasNutritionCounseling('family:farabiotic-reuteflor-sachet-10');
+  assert.ok(reuteflor);
+  assert.match(reuteflor.source.url,/farabiotic\.com/);
+  assert.match(reuteflor.faqs[0].answer,/۸۰۰ میلیون CFU/);
+  const storage=reuteflor.faqs.find(x=>x.question.includes('نگهداری'));
+  assert.ok(storage);
+  assert.match(storage.answer,/۱۰ عددی.*۲۸ عددی.*تعمیم ندهید/);
+  const arta=buildAtlasNutritionCounseling('family:arta-baby-synbiotic-30');
+  assert.ok(arta);
+  assert.doesNotMatch(arta.faqs.map(x=>x.answer).join(' '),/BB-12/);
+ });
+
+test('omega-3 and Osteo Quinone counseling preserves exact label table bases',()=>{
+ const eu=buildAtlasNutritionCounseling('base:eurhovital-omega3-plus');
+ const san=buildAtlasNutritionCounseling('base:sanostol-omega3');
+ const osteo=buildAtlasNutritionCounseling('base:osteo-quinone-syrup');
+ assert.ok(eu && san && osteo);
+ assert.match(eu.faqs[0].answer,/۱۲۰۰.*۵ میلی‌لیتر.*نه وزن کل روغن/);
+ assert.match(eu.faqs[0].answer,/پلاس زینک کیدز یا مکس تعمیم ندارد/);
+ assert.deepEqual(san.ingredients,['روغن ماهی','مجموع اسیدهای چرب امگا ۳']);
+ assert.match(san.faqs[0].answer,/فهرست کامل ویتامین‌ها.*همان بطری/);
+ assert.match(osteo.faqs[0].answer,/هر ۵ میلی‌لیتر.*نه هر قرص یا دستور مصرف/);
+});
+
+test('exact Iranian NAN HA2 and AR counseling separates stages and cites the matching instructions',()=>{
+ const ha=buildAtlasNutritionCounseling('family:nan-ha-2');
+ const ar=buildAtlasNutritionCounseling('family:nan-ar-iran-370');
+ assert.ok(ha); assert.ok(ar);
+ assert.equal(ha.source.url,'https://www.nestle.ir/fa/brands/nan-ha2');
+ assert.equal(ar.source.url,'https://www.nestle.ir/fa/brands/nan-ar');
+ assert.ok(ha.faqs.some(row=>row.answer.includes('۶ ماهگی') && row.answer.includes('همین قوطی')));
+ assert.ok(ar.faqs.some(row=>row.answer.includes('بدو تولد') && row.answer.includes('تحت نظر پزشک')));
+ assert.ok(!ha.faqs.some(row=>row.answer.includes('بدو تولد')));
 });

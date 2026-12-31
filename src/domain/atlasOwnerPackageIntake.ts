@@ -97,6 +97,13 @@ function matchesReviewedRetailPhoto(row: OwnerPackageValidationInput): boolean {
   if (row.market !== expectedMarket || !row.photo
     || row.photo.rights !== expectedRights
     || typeof row.photo.sourceImageUrl !== 'string') return false;
+  // This exact foreign-market listing serves its 8H photograph from LaSante's image host.
+  if (foreign && row.key === "pack:dermagor-atopicalm-visage-8h-40ml") {
+    return row.sourceUrl === "https://lasante.net/espace-para/beaute-et-soins/beaute-soins-visage/hydratants-et-nourrissants-visage/dhygie-dermagor-atopicalm-creme-nourrissante-visage-40-ml.html"
+      && row.photo.sourceImageUrl === "https://images.lasante.net/50185-175334-large.webp"
+      && row.photo.originalSha256 === "d5e8d4b9a50edce506dc5edd82797ef89ee6cf435a72640cf31e51aea9369765"
+      && row.photo.sha256 === "cf5b653d0a6badc9151a73833d3e6a689846fb8cda4e278cae6fb47bf4304618";
+  }
   try {
     const listing = new URL(row.sourceUrl);
     const image = new URL(row.photo.sourceImageUrl);

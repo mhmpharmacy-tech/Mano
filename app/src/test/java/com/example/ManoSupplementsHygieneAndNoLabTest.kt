@@ -393,27 +393,39 @@ class ManoSupplementsHygieneAndNoLabTest {
     // Switch to Hygiene tab and verify studio photos for hygiene guides
     composeTestRule.onNodeWithTag("tab_hygiene").performClick()
     composeTestRule.waitForIdle()
+    // A lazy list does not keep all five cards in the viewport at once.
+    listOf("oral_teeth", "bath_skin", "diaper", "nose_eye_ear", "hands_nails_bottles").forEach { guide ->
+      composeTestRule.onNodeWithTag("supplements_hygiene_list")
+        .performScrollToNode(hasTestTag("guide_card_hyg_$guide"))
+      composeTestRule.onNodeWithTag("guide_card_photo_hyg_$guide", useUnmergedTree = true)
+        .assertIsDisplayed()
+    }
     composeTestRule.onNodeWithTag("supplements_hygiene_list")
       .performScrollToNode(hasTestTag("guide_card_hyg_diaper"))
-    composeTestRule.onNodeWithTag("guide_card_photo_hyg_oral_teeth", useUnmergedTree = true).assertIsDisplayed()
-    composeTestRule.onNodeWithTag("guide_card_photo_hyg_bath_skin", useUnmergedTree = true).assertIsDisplayed()
-    composeTestRule.onNodeWithTag("guide_card_photo_hyg_diaper", useUnmergedTree = true).assertIsDisplayed()
-    composeTestRule.onNodeWithTag("guide_card_photo_hyg_nose_eye_ear", useUnmergedTree = true).assertIsDisplayed()
-    composeTestRule.onNodeWithTag("guide_card_photo_hyg_hands_nails_bottles", useUnmergedTree = true).assertIsDisplayed()
 
     // Open Diaper Hygiene sheet -> Iranian brands (Irox, Ardene, Hydroderm) with studio photo & ingredients table
     composeTestRule.onNodeWithTag("guide_card_hyg_diaper").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("variant_card_hyg_irox_diaper").performScrollTo().assertIsDisplayed()
     composeTestRule.onNodeWithTag("variant_ingredients_hyg_irox_diaper").performScrollTo().assertIsDisplayed()
-    composeTestRule.onNodeWithTag("variant_compare_btn_hyg_irox_diaper").performScrollTo().performClick()
+    // Use the exposed modal Button action, as in the pharmacist sheet test above.
+    // Robolectric pointer injection at the scrolled dialog edge already failed to
+    // dispatch; the subsequent assertions verify a real selection and navigation.
+    val compareIrox = composeTestRule.onNodeWithTag("variant_compare_btn_hyg_irox_diaper")
+    compareIrox.performScrollTo().assertIsDisplayed().assertHasClickAction()
+    compareIrox.performSemanticsAction(SemanticsActions.OnClick)
     composeTestRule.waitForIdle()
 
-    // Brand comparator is displayed and shows pure elemental per-mL comparison + switches categories & brands
+    // Finding the always-present hub must not depend on a drawer animation.
+    // The variant Compare action itself must dismiss the sheet and open Brands.
+    composeTestRule.onNodeWithTag("variant_compare_btn_hyg_irox_diaper").assertDoesNotExist()
     composeTestRule.onNodeWithTag("supplements_hygiene_list")
-      .performScrollToNode(hasTestTag("iranian_brand_comparator_card"))
-    composeTestRule.onNodeWithTag("iranian_brand_comparator_card").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("compare_ingredients_table").assertIsDisplayed()
+      .performScrollToNode(hasTestTag("unified_comparison_hub"))
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("iranian_brand_comparator_card", useUnmergedTree = true).assertExists()
+    composeTestRule.onNodeWithTag("compare_panel_left_hyg_irox_diaper", useUnmergedTree = true)
+      .performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("compare_ingredients_table").performScrollTo().assertIsDisplayed()
     composeTestRule.onNodeWithTag("compare_cat_cmp_iron").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("compare_left_var_iron_sideral").performClick()

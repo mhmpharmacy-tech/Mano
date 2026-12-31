@@ -33,3 +33,23 @@ test('synthetic reserved dose heading variants cannot enter liquid free text', (
     'دستور ساختگی؛ مقدارهرنوبت: ۲۵ میلی‌لیتر',
   ]) assert.equal(composeCareInstructions('liquid', text, '6', '2.5'), null);
 });
+
+test('explicit repeated liquid dose volumes in free text must be entered only in the reviewed fields', () => {
+  for (const text of [
+    'هر نوبت ۲۵ میلی‌لیتر',
+    'حجم هر نوبت: ۲۵ mL',
+    'در هر دفعه ٢٥ سی سی',
+    '۲۵ میلی لیتر در هر نوبت',
+    'دوز هر بار： ۲۵ ML',
+  ]) assert.equal(composeCareInstructions('liquid', text, '6', '2.5'), null, text);
+});
+
+test('liquid preparation and device volumes remain unchanged in the handover', () => {
+  for (const text of [
+    'برای آماده‌سازی ۲۵ میلی‌لیتر آب اضافه شود.',
+    'برای آماده‌سازی هر نوبت ۲۵ میلی‌لیتر آب اضافه شود.',
+    'غلظت روی بسته: مقدار درج‌شده در ۵ میلی‌لیتر؛ سرنگ ۵ mL.',
+    'در هر نوبت وسیله اندازه‌گیری را بشویید. ظرفیت سرنگ ۵ میلی لیتر است.',
+  ]) assert.equal(composeCareInstructions('liquid', text, '6', '2.5')?.split('\n')[1], text);
+  assert.equal(composeCareInstructions('other', 'هر نوبت ۲۵ میلی‌لیتر', null, null), 'هر نوبت ۲۵ میلی‌لیتر');
+});

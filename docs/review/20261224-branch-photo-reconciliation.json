@@ -1,0 +1,224 @@
+{
+  "snapshot": {
+    "activeBranchRefs": 227,
+    "main": "c8b073afe712182b1415aa789b572b1790e60a02"
+  },
+  "reconciledPhotos": [
+    {
+      "pr": 1007,
+      "disposition": "8 named owner identification records already present on main; preserve branch with open PR and source originals"
+    },
+    {
+      "pr": 1008,
+      "disposition": "8 normalized eye/supplement candidates have corresponding main identification records. Calcipotriol original unavailable in this branch. Preserve alternate and quarantined evidence."
+    },
+    {
+      "pr": 1009,
+      "disposition": "3 owner assets and 2 replacement images have equivalent public intake records in main; keep open PR-source refs used by main provenance"
+    },
+    {
+      "pr": 1005,
+      "disposition": "4 named eye references present on main; shelf-only source material remains review evidence"
+    }
+  ],
+  "photoRelease": {
+    "pr": 1068,
+    "head": "14fa29f0e469b6c95d4a5a9fbb9c9507a9f88c2a",
+    "scope": "Approved La Farrerr SPF30+ 40g and Rassan Girls SPF30 40mL unchanged normalized bytes; visual only",
+    "localFocusedPass": 14,
+    "localTypecheck": "pass",
+    "localBuild": "pass",
+    "publicationStatus": "waiting for hosted checks"
+  },
+  "checkedFixBranches": [
+    {
+      "branch": "fix/android-atlas-retired-nan-search-20261219",
+      "a": 1,
+      "b": 824,
+      "status": "diverged",
+      "files": [
+        "app/src/main/java/com/example/ui/screens/ProductAtlasNativeScreen.kt",
+        "app/src/test/java/com/example/ProductAtlasNativeSearchTest.kt"
+      ],
+      "base": "c8b073afe712182b1415aa789b572b1790e60a02"
+    },
+    {
+      "branch": "fix/atlas-compare-picker-results-20261219",
+      "a": 1,
+      "b": 824,
+      "status": "diverged",
+      "files": [
+        "src/components/AtlasCompare.tsx",
+        "tests/browser.mjs"
+      ],
+      "base": "c8b073afe712182b1415aa789b572b1790e60a02"
+    },
+    {
+      "branch": "fix/atlas-retired-nan-search-20261219",
+      "a": 2,
+      "b": 824,
+      "status": "diverged",
+      "files": [
+        "src/components/PublicProductPhotos.tsx",
+        "src/domain/publicAtlasProduct.test.ts",
+        "src/domain/publicAtlasProduct.ts",
+        "tests/browser.mjs"
+      ],
+      "base": "c8b073afe712182b1415aa789b572b1790e60a02"
+    },
+    {
+      "branch": "fix/babyland-212-display-checksum-20261221",
+      "a": 2,
+      "b": 414,
+      "status": "diverged",
+      "files": [
+        "src/data/catalog-review/babyland-guide-packages.json",
+        "src/domain/shelfFollowup.test.ts"
+      ],
+      "base": "c8b073afe712182b1415aa789b572b1790e60a02"
+    },
+    {
+      "branch": "fix/babyland-212-image-integrity-20261221",
+      "a": 1,
+      "b": 407,
+      "status": "diverged",
+      "files": [
+        "public/assets/images/products/babyland-guide-212.webp",
+        "src/data/catalog-review/babyland-guide-packages.json"
+      ],
+      "base": "c8b073afe712182b1415aa789b572b1790e60a02"
+    },
+    {
+      "branch": "fix/babyland-212-truncated-20261221",
+      "a": 2,
+      "b": 410,
+      "status": "diverged",
+      "files": [
+        "public/assets/images/products/babyland-guide-212.webp",
+        "src/data/catalog-review/babyland-guide-packages.json",
+        "src/domain/shelfFollowup.test.ts"
+      ],
+      "base": "c8b073afe712182b1415aa789b572b1790e60a02"
+    },
+    {
+      "branch": "fix/main-npm-lock-sync-20261221",
+      "a": 1,
+      "b": 288,
+      "status": "diverged",
+      "files": [
+        "package-lock.json"
+      ],
+      "base": "c8b073afe712182b1415aa789b572b1790e60a02"
+    },
+    {
+      "branch": "fix/publish-tamavir-main-domain-20261221",
+      "a": 2,
+      "b": 296,
+      "status": "diverged",
+      "files": [
+        "src/data/clinical-rules/owner-catalog-scope-v71.json",
+        "src/domain/ownerLabelReference.test.ts"
+      ],
+      "base": "c8b073afe712182b1415aa789b572b1790e60a02"
+    },
+    {
+      "branch": "fix/pediatric-shelf-archive-manifest-20261221",
+      "a": 2,
+      "b": 387,
+      "status": "diverged",
+      "files": [
+        "docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json",
+        "scripts/photo-review/build-complete-image-queue.py"
+      ],
+      "base": "c8b073afe712182b1415aa789b572b1790e60a02"
+    },
+    {
+      "branch": "fix/sync-npm-lock-main-20261219",
+      "a": 4,
+      "b": 808,
+      "status": "diverged",
+      "files": [
+        "app/src/test/java/com/example/ManoDoctorPdfExporterTest.kt",
+        "independent-backend/package-lock.json",
+        "package-lock.json",
+        "public/assets/images/published-products/a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194.webp"
+      ],
+      "base": "c8b073afe712182b1415aa789b572b1790e60a02"
+    },
+    {
+      "branch": "catalog/sam-health-vanilla-owner-photo-20261222-6650",
+      "a": 1,
+      "b": 154,
+      "status": "diverged",
+      "files": [
+        "docs/review/catalog-photo-discovery/20261222-public-market-photo-provenance.json",
+        "docs/review/source-originals/20261222-owner-sam-health/IMG_6650.jpeg",
+        "public/assets/images/products/mano-intake-sam-health-vanilla-30.webp",
+        "src/data/catalog-review/pediatric-shelf-package-intake.json",
+        "src/domain/publicMarketDecember22.test.ts"
+      ],
+      "base": "c8b073afe712182b1415aa789b572b1790e60a02"
+    },
+    {
+      "branch": "catalog/sam-health-vanilla-reconstruction-20261222",
+      "a": 5,
+      "b": 154,
+      "status": "diverged",
+      "files": [
+        "docs/review/catalog-photo-discovery/20261221-pediatric-shelf-photo-provenance.json",
+        "docs/review/source-originals/20261222-sam-health-vanilla/generated.png",
+        "docs/review/source-originals/20261222-sam-health-vanilla/source.jpg",
+        "public/assets/images/products/mano-intake-sam-health-vanilla-30.webp",
+        "src/data/catalog-review/pediatric-shelf-package-intake.json",
+        "src/domain/atlasOwnerPackageIntake.ts",
+        "src/domain/pediatricShelfIntake.test.ts"
+      ],
+      "base": "c8b073afe712182b1415aa789b572b1790e60a02"
+    },
+    {
+      "branch": "catalog/public-market-identities-20261222",
+      "a": 8,
+      "b": 179,
+      "status": "diverged",
+      "files": [
+        "docs/review/catalog-photo-discovery/20261222-public-market-photo-provenance.json",
+        "docs/review/source-originals/20261222-public-market/baby-first-eczema-urea-3-100.jpg",
+        "docs/review/source-originals/20261222-public-market/eyesol-baby-wipes-14.webp",
+        "docs/review/source-originals/20261222-public-market/goldaru-golgripe-120.jpg",
+        "docs/review/source-originals/20261222-public-market/nela-lice-stop-spray.webp",
+        "public/assets/images/products/mano-intake-baby-first-eczema-urea-3-100.webp",
+        "public/assets/images/products/mano-intake-eyesol-baby-wipes-14.webp",
+        "public/assets/images/products/mano-intake-goldaru-golgripe-120.webp",
+        "public/assets/images/products/mano-intake-nela-lice-stop-spray.webp",
+        "src/data/catalog-review/pediatric-shelf-package-intake.json",
+        "src/domain/atlasOwnerPackageIntake.ts",
+        "src/domain/pediatricShelfIntake.test.ts",
+        "src/domain/publicMarketDecember22.test.ts"
+      ],
+      "base": "c8b073afe712182b1415aa789b572b1790e60a02"
+    },
+    {
+      "branch": "fix/atlas-reconstruction-inventory-20261221",
+      "a": 2,
+      "b": 360,
+      "status": "diverged",
+      "files": [
+        "scripts/photo-review/build-complete-image-queue.py",
+        "scripts/photo-review/test-complete-image-queue-aliases.py",
+        "scripts/photo-review/verify-web-photo-bundle.py"
+      ],
+      "base": "c8b073afe712182b1415aa789b572b1790e60a02"
+    }
+  ],
+  "cleanup": {
+    "deleted": 0,
+    "reason": "No authenticated guarded ref-delete method available. Open PR, archive and deploy refs excluded.",
+    "duplicateTip": {
+      "candidate": "approved/visual-reference-three-20261219",
+      "retainedSibling": "approved/visual-reference-three-release-20261219",
+      "sha": "37a740f41cf0f6a6d39becea69e43e92476ff968",
+      "associatedClosedPr": 758,
+      "guardedDryRun": "authentication_unavailable"
+    }
+  }
+}

@@ -3736,14 +3736,14 @@
       "key": "family:asmavit-vitabiotics",
       "id": "asmavit-vitabiotics",
       "origin": "family",
-      "name": "سوسپانسیون آسماویت ۲۰۰ میلی‌لیتر",
+      "name": "سوسپانسیون آسماویت دکتر مایر ۲۰۰ میلی‌لیتر",
       "group": "cough",
       "sourceCategory": "cough",
-      "company": "ویتابیوتیکس",
+      "company": "دکتر مایر",
       "pack": null,
       "ingredients": [],
       "sources": [
-        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+        "https://baladdaroo.com/product/dr-meyer-asmavit-suspension/"
       ],
       "sourceStatus": "market_reference",
       "photoReference": null,
@@ -3762,7 +3762,7 @@
         "form": "سوسپانسیون خوراکی",
         "strength": null,
         "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
+        "manufacturer": "داروسازی بهامین فرابر پارس",
         "authorizationHolder": "ویتا آریا"
       }
     },
@@ -16212,14 +16212,14 @@
       "key": "family:hydroderm-diaper-75",
       "id": "hydroderm-diaper-75",
       "origin": "family",
-      "name": "کرم سوختگی پای کودک هیدرودرم — 75 میلی‌لیتر",
+      "name": "کرم سوختگی پای کودک هیدرودرم — ۷۵ گرم",
       "group": "diaper_care",
       "sourceCategory": "diaper_care",
       "company": "هیدرودرم",
       "pack": null,
       "ingredients": [],
       "sources": [
-        "https://www.davacenter.com/product/%DA%A9%D8%B1%D9%85-%D8%B3%D9%88%D8%AE%D8%AA%DA%AF%DB%8C-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9/"
+        "https://www.hydroderm.co/product/diaper-rash-cream/"
       ],
       "sourceStatus": "market_reference",
       "photoReference": null,
@@ -16237,7 +16237,7 @@
         "active": "ترکیب دقیق نیازمند برچسب",
         "form": "کرم موضعی",
         "strength": null,
-        "pack": "75 میلی‌لیتر",
+        "pack": "۷۵ گرم",
         "manufacturer": null,
         "authorizationHolder": null
       }

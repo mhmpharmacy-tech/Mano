@@ -27,11 +27,22 @@ test('evaluateG6pdQuery classifies CPIC high-risk drugs, household triggers, cau
   assert.equal(ACUTE_HEMOLYSIS_RED_FLAGS_FA.length, 4);
 });
 
+test('unreviewed fragments, brands and combinations cannot inherit a G6PD result', () => {
+  for (const q of ['para', 'ras', 'Asacol', 'sulfasalazine', 'acetaminophen + unknown',
+    'acetaminophen / ibuprofen', 'dapsone + ibuprofen', 'شربت کوتریموکسازول فارابی']) {
+    const result = evaluateG6pdQuery(q);
+    assert.equal(result.matchedEntry, null, q);
+    assert.equal(result.tier, 'UNKNOWN_REQUIRE_REVIEW', q);
+  }
+  assert.equal(evaluateG6pdQuery('قرص داپسون').tier, 'HIGH_AVOID');
+  assert.equal(evaluateG6pdQuery('شربت کوتریموکسازول').tier, 'CPIC_LOW_TO_NO_REVIEW');
+});
+
 test('auditCabinetForG6pd scans cabinet bottles only when G6PD shield is enabled', () => {
   const items = [
     createHomeCabinetItem({
       id: 'i1',
-      productNameFa: 'شربت کوتریموکسازول فارابی',
+      productNameFa: 'شربت کوتریموکسازول',
       ingredientGroup: 'other',
       expiryJalaliYear: 1407,
       expiryJalaliMonth: 6,
@@ -66,6 +77,11 @@ test('auditCabinetForG6pd scans cabinet bottles only when G6PD shield is enabled
   assert.equal(flags.length, 3);
   assert.equal(flags.filter((f) => f.severity === 'critical').length, 1);
   assert.ok(flags.some((f) => f.itemId === 'i3' && f.severity === 'critical'));
+  const unknown = {...items[0], id: 'unknown', productNameFa: 'acetaminophen + unknown'};
+  const unknownFlag = auditCabinetForG6pd([unknown], true)[0];
+  assert.equal(unknownFlag.severity, 'warning');
+  assert.match(unknownFlag.titleFa, /هنوز تطبیق نشده/);
+  assert.deepEqual(auditCabinetForG6pd([unknown], false), []);
 });
 
 test('buildClinicVisitSheet includes prominent G6PD alert in plain text and HTML when enabled', () => {

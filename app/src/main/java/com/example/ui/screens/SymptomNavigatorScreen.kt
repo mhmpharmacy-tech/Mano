@@ -1,6 +1,18 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -23,6 +35,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -82,6 +95,7 @@ import com.example.ui.components.SourceBadge
 import com.example.ui.components.SymptomChip
 import com.example.ui.components.VisitDraftEntryBannerCard
 import com.example.ui.theme.CautionAmber
+import com.example.ui.theme.ManoMotion
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.CautionSurface
 import com.example.ui.theme.DangerCrimson
@@ -146,8 +160,18 @@ fun SymptomNavigatorScreen(
   var selectedCompanionSymptoms by rememberSaveable { mutableStateOf(emptyList<String>()) }
   var showEmergencyDialog by rememberSaveable { mutableStateOf(false) }
 
+  val listState = rememberLazyListState()
+  var previousStep by rememberSaveable { mutableStateOf(wizard.step) }
+
   androidx.compose.runtime.LaunchedEffect(wizard, selectedCompanionSymptoms) {
     onResetChecklist()
+  }
+
+  androidx.compose.runtime.LaunchedEffect(wizard.step) {
+    if (previousStep != wizard.step) {
+      previousStep = wizard.step
+      listState.animateScrollToItem(0)
+    }
   }
 
   BackHandler(enabled = wizard.step > 0) {
@@ -157,6 +181,7 @@ fun SymptomNavigatorScreen(
   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     Column(modifier = Modifier.fillMaxSize().widthIn(max = 840.dp)) {
       LazyColumn(
+        state = listState,
         modifier = Modifier.weight(1f).fillMaxWidth().imePadding().testTag("symptom_navigator_list"),
         contentPadding = ManoTheme.spacing.screenContentPadding,
         verticalArrangement = Arrangement.spacedBy(ManoTheme.spacing.sectionGap),
@@ -203,320 +228,356 @@ fun SymptomNavigatorScreen(
           )
         }
 
-        when (wizard.step) {
-          // Step 0: Choose symptom
-          0 -> {
-            item {
-              Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                  ManoFramedIllustration(R.drawable.mano_orbit_attentive, "مانو کید، همراه بررسی علائم کودک", width = 48.dp, aspectRatio = 1f)
-                  ManoInput(
-                    value = search,
-                    onValueChange = { search = it },
-                    label = "جست‌وجوی علامت",
-                    placeholder = "مثلاً گوششو می‌گیره",
-                    singleLine = true,
-                    trailingIcon = {
-                      if (searching) {
-                        ManoIconButton(
-                          icon = Icons.Rounded.Close,
-                          contentDescription = "پاک کردن",
-                          onClick = { search = "" },
-                        )
-                      }
-                    },
-                    modifier = Modifier.weight(1f),
-                    testTag = "symptom_search",
-                  )
-                }
-                if (matches.isEmpty()) Text("علامتی پیدا نشد. عبارت کوتاه‌تری بنویسید یا جست‌وجو را پاک کنید.")
-                FlowRow(
-                  horizontalArrangement = Arrangement.spacedBy(8.dp),
-                  verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                  matches.forEach { flow ->
-                    SymptomChip(
-                      label = flow.titleFa,
-                      selected = flow.id == wizard.selectedSymptomId,
-                      onClick = { onSelectSymptom(flow.id); search = ""; focus.clearFocus() },
-                      modifier = Modifier.testTag("symptom_choice_${flow.id}"),
-                    )
-                  }
-                }
-                if (searching) return@Column
-                SourceBadge(reviewStatus = currentFlow.review.status)
-                Text(currentFlow.subtitleFa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (currentFlow.guideImageResId != null) {
-                  SectionCard(modifier = Modifier.testTag("symptom_guide_card_${currentFlow.id}")) {
-                    Image(
-                      painter = androidx.compose.ui.res.painterResource(id = currentFlow.guideImageResId),
-                      contentDescription = "راهنمای تصویری ${currentFlow.titleFa}",
-                      contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                      modifier =
-                        Modifier
-.fillMaxWidth()
-.aspectRatio(4f / 3f)
-.clip(RoundedCornerShape(14.dp))
-.testTag("symptom_guide_image_${currentFlow.id}"),
-                    )
-                    Text(
-                      text = currentFlow.guideImageCaptionFa ?: currentFlow.subtitleFa,
-                      style = MaterialTheme.typography.bodySmall,
-                      color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                  }
-                }
-
-                ManoButton(
-                  text = when {
-                    showCompanions -> "بستن فهرست علائم همراه"
-                    selectedCompanionSymptoms.isEmpty() -> "افزودن علامت همراه (اختیاری)"
-                    else -> "علائم همراه: ${selectedCompanionSymptoms.joinToString("، ")}"
-                  },
-                  onClick = { showCompanions = !showCompanions },
-                  variant = ManoButtonVariant.Outlined,
-                  contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                  testTag = "symptom_toggle_companions",
-                )
-                if (showCompanions) FlowRow(
-                  horizontalArrangement = Arrangement.spacedBy(6.dp),
-                  verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                  companionSymptomOptions.forEachIndexed { idx, symptomLabel ->
-                    val isSelected = symptomLabel in selectedCompanionSymptoms
-                    FilterChip(
-                      selected = isSelected,
-                      onClick = {
-                        selectedCompanionSymptoms =
-                          if (isSelected) selectedCompanionSymptoms - symptomLabel
-                          else selectedCompanionSymptoms + symptomLabel
+        item(key = "symptom_wizard_step_content") {
+          AnimatedContent(
+            targetState = wizard.step,
+            transitionSpec = {
+              ManoMotion.symptomStepTransform(movingForward = targetState >= initialState) using
+                SizeTransform(clip = false)
+            },
+            label = "symptom_wizard_step_transition",
+          ) { activeStep ->
+            when (activeStep) {
+              // Step 0: Choose symptom
+              0 -> {
+                Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                  Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    ManoFramedIllustration(R.drawable.mano_orbit_attentive, "مانو کید، همراه بررسی علائم کودک", width = 48.dp, aspectRatio = 1f)
+                    ManoInput(
+                      value = search,
+                      onValueChange = { search = it },
+                      label = "جست‌وجوی علامت",
+                      placeholder = "مثلاً گوششو می‌گیره",
+                      singleLine = true,
+                      trailingIcon = {
+                        if (searching) {
+                          ManoIconButton(
+                            icon = Icons.Rounded.Close,
+                            contentDescription = "پاک کردن",
+                            onClick = { search = "" },
+                          )
+                        }
                       },
-                      label = { Text(symptomLabel, style = MaterialTheme.typography.labelMedium) },
-                      modifier = Modifier.minimumInteractiveComponentSize().testTag("companion_symptom_chip_$idx"),
+                      modifier = Modifier.weight(1f),
+                      testTag = "symptom_search",
                     )
                   }
-                }
-              }
-            }
-          }
-
-          // Step 1: Age + optional temperature & duration
-          1 -> {
-            item {
-              Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                  ManoPoseAvatar(pose = MascotPose.EXPLAIN, size = 56.dp)
-                  Column {
-                    Text("گام ۲: سن کودک را مشخص کنید", style = MaterialTheme.typography.titleMedium)
-                    Text("علامت انتخاب‌شده: ${currentFlow.titleFa}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
-                  }
-                }
-                FlowRow(
-                  horizontalArrangement = Arrangement.spacedBy(8.dp),
-                  verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                  AgeBand.entries.forEach { band ->
-                    SymptomChip(
-                      label = "${band.labelFa} (${band.rangeFa})",
-                      selected = wizard.selectedAgeBand == band,
-                      onClick = { onSelectAgeBand(band) },
-                      modifier = Modifier.testTag("wizard_age_${band.id}"),
-                    )
-                  }
-                }
-
-                if (wizard.selectedAgeBand == AgeBand.INFANT_3_12M) {
-                  ManoInput(
-                    value = wizard.ageMonthsText,
-                    onValueChange = onUpdateAgeMonths,
-                    label = "سن دقیق به ماه (اگر می‌دانید)",
-                    supportingText = "در نبود سن دقیق، برای تب بالا مسیر محتاطانه انتخاب می‌شود.",
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    forceLtrValue = true,
-                    testTag = "wizard_exact_age_input",
-                  )
-                }
-                if (currentFlow.asksTemperature || wizard.temperatureText.isNotBlank() ||
-                  wizard.selectedAgeBand in setOf(AgeBand.NEWBORN, AgeBand.INFANT_3_12M)) {
-                  ManoInput(
-                    value = wizard.temperatureText,
-                    onValueChange = onUpdateTemp,
-                    label = "دمای ثبت‌شده دماسنج به سانتی‌گراد (مثلاً 38.0)",
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    forceLtrValue = true,
-                    testTag = "wizard_temp_input",
-                  )
-                }
-
-                ManoInput(
-                  value = wizard.durationHoursText,
-                  onValueChange = onUpdateDuration,
-                  label = "مدت زمان تقریبی علامت بر حسب ساعت (اختیاری)",
-                  keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                  singleLine = true,
-                  forceLtrValue = true,
-                  testTag = "wizard_duration_input",
-                )
-              }
-            }
-          }
-
-          // Step 2: Red flag check BEFORE any self-care guidance
-          2 -> {
-            item {
-              SectionCard {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                  ManoPoseAvatar(pose = MascotPose.CAUTION, size = 56.dp)
-                  Column {
-                    Text("گام ۳: بررسی علائم هشدار فوری", style = MaterialTheme.typography.titleMedium)
-                    Text(
-                      text = "اگر هر یک از موارد زیر وجود دارد، علامت بزنید. در نبود آن‌ها گزینه ادامه را بزنید.",
-                      style = MaterialTheme.typography.bodySmall,
-                      color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                  }
-                }
-
-                currentFlow.redFlags.forEach { flag ->
-                  val checked = flag.id in wizard.selectedRedFlagIds
-                  Surface(
-                    color = if (checked) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f) else ManoTheme.colors.elevated,
-                    shape = RoundedCornerShape(14.dp),
-                    border = if (checked) BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.55f)) else null,
-                    modifier =
-                      Modifier
-.fillMaxWidth()
-.clickable { onToggleRedFlag(flag.id) }
-.minimumInteractiveComponentSize()
-.testTag("red_flag_${flag.id}"),
+                  if (matches.isEmpty()) Text("علامتی پیدا نشد. عبارت کوتاه‌تری بنویسید یا جست‌وجو را پاک کنید.")
+                  FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                   ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(10.dp)) {
-                      Checkbox(checked = checked, onCheckedChange = { onToggleRedFlag(flag.id) })
-                      Spacer(Modifier.width(8.dp))
-                      Text(flag.labelFa, style = MaterialTheme.typography.bodyMedium)
+                    matches.forEach { flow ->
+                      SymptomChip(
+                        label = flow.titleFa,
+                        selected = flow.id == wizard.selectedSymptomId,
+                        onClick = { onSelectSymptom(flow.id); search = ""; focus.clearFocus() },
+                        modifier = Modifier.testTag("symptom_choice_${flow.id}"),
+                      )
+                    }
+                  }
+                  AnimatedVisibility(
+                    visible = !searching,
+                    enter = ManoMotion.screeningFieldEnter(),
+                    exit = ManoMotion.screeningFieldExit(),
+                  ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                      AnimatedContent(
+                        targetState = currentFlow.id,
+                        transitionSpec = {
+                          ManoMotion.symptomFlowContentTransform() using SizeTransform(clip = false)
+                        },
+                        label = "symptom_selected_flow_transition",
+                      ) { flowId ->
+                        val previewFlow = flows.firstOrNull { it.id == flowId } ?: currentFlow
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                          SourceBadge(reviewStatus = previewFlow.review.status)
+                          Text(
+                            previewFlow.subtitleFa,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                          )
+                          if (previewFlow.guideImageResId != null) {
+                            SectionCard(modifier = Modifier.testTag("symptom_guide_card_${previewFlow.id}")) {
+                              Image(
+                                painter = androidx.compose.ui.res.painterResource(id = previewFlow.guideImageResId),
+                                contentDescription = "راهنمای تصویری ${previewFlow.titleFa}",
+                                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                modifier =
+                                  Modifier
+                                    .fillMaxWidth()
+                                    .aspectRatio(4f / 3f)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .testTag("symptom_guide_image_${previewFlow.id}"),
+                              )
+                              Text(
+                                text = previewFlow.guideImageCaptionFa ?: previewFlow.subtitleFa,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                              )
+                            }
+                          }
+                        }
+                      }
+
+                      ManoButton(
+                        text = when {
+                          showCompanions -> "بستن فهرست علائم همراه"
+                          selectedCompanionSymptoms.isEmpty() -> "افزودن علامت همراه (اختیاری)"
+                          else -> "علائم همراه: ${selectedCompanionSymptoms.joinToString("، ")}"
+                        },
+                        onClick = { showCompanions = !showCompanions },
+                        variant = ManoButtonVariant.Outlined,
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                        testTag = "symptom_toggle_companions",
+                      )
+                      AnimatedVisibility(
+                        visible = showCompanions,
+                        enter = ManoMotion.screeningFieldEnter(),
+                        exit = ManoMotion.screeningFieldExit(),
+                      ) {
+                        FlowRow(
+                          horizontalArrangement = Arrangement.spacedBy(6.dp),
+                          verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                          companionSymptomOptions.forEachIndexed { idx, symptomLabel ->
+                            val isSelected = symptomLabel in selectedCompanionSymptoms
+                            FilterChip(
+                              selected = isSelected,
+                              onClick = {
+                                selectedCompanionSymptoms =
+                                  if (isSelected) selectedCompanionSymptoms - symptomLabel
+                                  else selectedCompanionSymptoms + symptomLabel
+                              },
+                              label = { Text(symptomLabel, style = MaterialTheme.typography.labelMedium) },
+                              modifier = Modifier.minimumInteractiveComponentSize().testTag("companion_symptom_chip_$idx"),
+                            )
+                          }
+                        }
+                      }
                     }
                   }
                 }
               }
-            }
-          }
 
-          // Step 3: Outcome
-          3 -> {
-            val result = wizard.evaluation
-            if (result != null) {
-              item {
-                val severity =
-                  when (result.outcome) {
-                    TriageOutcome.URGENT_EMERGENCY -> AlertSeverity.DANGER
-                    TriageOutcome.NEEDS_TIMELY_REVIEW -> AlertSeverity.CAUTION
-                    TriageOutcome.GENERAL_EDUCATIONAL -> AlertSeverity.INFO
+              // Step 1: Age + optional temperature & duration (with smooth fever/abdominal-pain field transitions)
+              1 -> {
+                Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                  Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    ManoPoseAvatar(pose = MascotPose.EXPLAIN, size = 56.dp)
+                    Column {
+                      Text("گام ۲: سن کودک را مشخص کنید", style = MaterialTheme.typography.titleMedium)
+                      Text(
+                        "علامت انتخاب‌شده: ${currentFlow.titleFa}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                      )
+                    }
                   }
-                SeverityAlert(
-                  severity = severity,
-                  title = result.titleFa,
-                  body = result.summaryFa,
-                  showCautionMascot = result.outcome == TriageOutcome.URGENT_EMERGENCY,
-                  modifier = Modifier.testTag("triage_outcome_card"),
-                )
-              }
-
-              item {
-                SectionCard {
-                  Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
+                  FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                   ) {
-                    Text(
-                      text = if (result.canShowSelfCare) "گام‌های آموزشی و مراقبت حمایتی" else "اقدامات فوری پیشنهادی",
-                      style = MaterialTheme.typography.titleMedium,
-                      color = MaterialTheme.colorScheme.primary,
-                    )
-                    SourceBadge(reviewStatus = result.triggeredRule.reviewStatus)
+                    AgeBand.entries.forEach { band ->
+                      SymptomChip(
+                        label = "${band.labelFa} (${band.rangeFa})",
+                        selected = wizard.selectedAgeBand == band,
+                        onClick = { onSelectAgeBand(band) },
+                        modifier = Modifier.testTag("wizard_age_${band.id}"),
+                      )
+                    }
                   }
-                  ClinicalBulletList(
-                    items = result.immediateActionsFa,
-                    bulletColor = MaterialTheme.colorScheme.primary,
+
+                  AnimatedVisibility(
+                    visible = wizard.selectedAgeBand == AgeBand.INFANT_3_12M,
+                    enter = ManoMotion.screeningFieldEnter(),
+                    exit = ManoMotion.screeningFieldExit(),
+                  ) {
+                    ManoInput(
+                      value = wizard.ageMonthsText,
+                      onValueChange = onUpdateAgeMonths,
+                      label = "سن دقیق به ماه (اگر می‌دانید)",
+                      supportingText = "در نبود سن دقیق، برای تب بالا مسیر محتاطانه انتخاب می‌شود.",
+                      keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                      singleLine = true,
+                      forceLtrValue = true,
+                      testTag = "wizard_exact_age_input",
+                    )
+                  }
+                  AnimatedVisibility(
+                    visible = currentFlow.asksTemperature || wizard.temperatureText.isNotBlank() ||
+                      wizard.selectedAgeBand in setOf(AgeBand.NEWBORN, AgeBand.INFANT_3_12M),
+                    enter = ManoMotion.screeningFieldEnter(),
+                    exit = ManoMotion.screeningFieldExit(),
+                  ) {
+                    ManoInput(
+                      value = wizard.temperatureText,
+                      onValueChange = onUpdateTemp,
+                      label = "دمای ثبت‌شده دماسنج به سانتی‌گراد (مثلاً 38.0)",
+                      keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                      singleLine = true,
+                      forceLtrValue = true,
+                      testTag = "wizard_temp_input",
+                    )
+                  }
+
+                  ManoInput(
+                    value = wizard.durationHoursText,
+                    onValueChange = onUpdateDuration,
+                    label = "مدت زمان تقریبی علامت بر حسب ساعت (اختیاری)",
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    singleLine = true,
+                    forceLtrValue = true,
+                    testTag = "wizard_duration_input",
                   )
                 }
               }
 
-              item {
-                SeverityAlert(
-                  severity = AlertSeverity.CAUTION,
-                  title = "معیارهای مراجعه فوری یا پیگیری پزشک",
-                  body = result.escalationCriteriaFa.joinToString("\n\n• ", prefix = "• "),
-                )
-              }
+              // Step 2: Red flag check BEFORE any self-care guidance
+              2 -> {
+                SectionCard {
+                  Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    ManoPoseAvatar(pose = MascotPose.CAUTION, size = 56.dp)
+                    Column {
+                      Text("گام ۳: بررسی علائم هشدار فوری", style = MaterialTheme.typography.titleMedium)
+                      Text(
+                        text = "اگر هر یک از موارد زیر وجود دارد، علامت بزنید. در نبود آن‌ها گزینه ادامه را بزنید.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                      )
+                    }
+                  }
 
-              if (result.outcome != TriageOutcome.URGENT_EMERGENCY) {
-                item {
-                  ExpectedRecoveryCard(contextHint = "${currentFlow.id} ${currentFlow.titleFa}")
+                  currentFlow.redFlags.forEach { flag ->
+                    val checked = flag.id in wizard.selectedRedFlagIds
+                    val flagSurfaceColor by animateColorAsState(
+                      targetValue = if (checked) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f) else ManoTheme.colors.elevated,
+                      animationSpec = ManoMotion.DrawerColorSpec,
+                      label = "red_flag_bg_${flag.id}",
+                    )
+                    Surface(
+                      color = flagSurfaceColor,
+                      shape = RoundedCornerShape(14.dp),
+                      border = if (checked) BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.55f)) else null,
+                      modifier =
+                        Modifier
+                          .fillMaxWidth()
+                          .clickable { onToggleRedFlag(flag.id) }
+                          .minimumInteractiveComponentSize()
+                          .testTag("red_flag_${flag.id}"),
+                    ) {
+                      Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(10.dp)) {
+                        Checkbox(checked = checked, onCheckedChange = { onToggleRedFlag(flag.id) })
+                        Spacer(Modifier.width(8.dp))
+                        Text(flag.labelFa, style = MaterialTheme.typography.bodyMedium)
+                      }
+                    }
+                  }
                 }
               }
 
-              if (result.showPharmacistOption) item {
-                GeminiPediatricianSafetyChecklistCard(
-                  currentFlow = currentFlow,
-                  companionSymptoms = selectedCompanionSymptoms,
-                  companionOptions = companionSymptomOptions,
-                  onToggleCompanionSymptom = { item ->
-                    selectedCompanionSymptoms =
-                      if (item in selectedCompanionSymptoms) selectedCompanionSymptoms - item
-                      else selectedCompanionSymptoms + item
-                  },
-                  checklistState = safetyChecklistState,
-                  onGenerate = {
-                    onGenerateSafetyChecklist(currentFlow, selectedCompanionSymptoms)
-                  },
-                  onToggleCheckItem = onToggleSafetyChecklistItem,
-                )
-              }
+              // Step 3: Outcome
+              3 -> {
+                val result = wizard.evaluation
+                if (result != null) {
+                  Column(verticalArrangement = Arrangement.spacedBy(ManoTheme.spacing.sectionGap)) {
+                    val severity =
+                      when (result.outcome) {
+                        TriageOutcome.URGENT_EMERGENCY -> AlertSeverity.DANGER
+                        TriageOutcome.NEEDS_TIMELY_REVIEW -> AlertSeverity.CAUTION
+                        TriageOutcome.GENERAL_EDUCATIONAL -> AlertSeverity.INFO
+                      }
+                    SeverityAlert(
+                      severity = severity,
+                      title = result.titleFa,
+                      body = result.summaryFa,
+                      showCautionMascot = result.outcome == TriageOutcome.URGENT_EMERGENCY,
+                      modifier = Modifier.testTag("triage_outcome_card"),
+                    )
 
-              item {
-                ManoButton(
-                  text = "مطالعه مقاله کامل مرتبط",
-                  onClick = { onOpenArticle(result.relatedArticleSlug) },
-                  variant = ManoButtonVariant.Secondary,
-                  fullWidth = true,
-                  testTag = "triage_related_article_btn",
-                )
-              }
+                    SectionCard {
+                      Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                      ) {
+                        Text(
+                          text = if (result.canShowSelfCare) "گام‌های آموزشی و مراقبت حمایتی" else "اقدامات فوری پیشنهادی",
+                          style = MaterialTheme.typography.titleMedium,
+                          color = MaterialTheme.colorScheme.primary,
+                        )
+                        SourceBadge(reviewStatus = result.triggeredRule.reviewStatus)
+                      }
+                      ClinicalBulletList(
+                        items = result.immediateActionsFa,
+                        bulletColor = MaterialTheme.colorScheme.primary,
+                      )
+                    }
 
-              if (result.showPharmacistOption) {
-                item {
-                  PharmacistCtaCard(
-                    title = "پرسش از داروساز درباره مراقبت حمایتی",
-                    onClick = onNavigateAskPharmacist,
-                  )
+                    SeverityAlert(
+                      severity = AlertSeverity.CAUTION,
+                      title = "معیارهای مراجعه فوری یا پیگیری پزشک",
+                      body = result.escalationCriteriaFa.joinToString("\n\n• ", prefix = "• "),
+                    )
+
+                    if (result.outcome != TriageOutcome.URGENT_EMERGENCY) {
+                      ExpectedRecoveryCard(contextHint = "${currentFlow.id} ${currentFlow.titleFa}")
+                    }
+
+                    if (result.showPharmacistOption) {
+                      GeminiPediatricianSafetyChecklistCard(
+                        currentFlow = currentFlow,
+                        companionSymptoms = selectedCompanionSymptoms,
+                        companionOptions = companionSymptomOptions,
+                        onToggleCompanionSymptom = { item ->
+                          selectedCompanionSymptoms =
+                            if (item in selectedCompanionSymptoms) selectedCompanionSymptoms - item
+                            else selectedCompanionSymptoms + item
+                        },
+                        checklistState = safetyChecklistState,
+                        onGenerate = {
+                          onGenerateSafetyChecklist(currentFlow, selectedCompanionSymptoms)
+                        },
+                        onToggleCheckItem = onToggleSafetyChecklistItem,
+                      )
+                    }
+
+                    ManoButton(
+                      text = "مطالعه مقاله کامل مرتبط",
+                      onClick = { onOpenArticle(result.relatedArticleSlug) },
+                      variant = ManoButtonVariant.Secondary,
+                      fullWidth = true,
+                      testTag = "triage_related_article_btn",
+                    )
+
+                    if (result.showPharmacistOption) {
+                      PharmacistCtaCard(
+                        title = "پرسش از داروساز درباره مراقبت حمایتی",
+                        onClick = onNavigateAskPharmacist,
+                      )
+                    }
+
+                    VisitDraftEntryBannerCard(
+                      snapshot = timelineSnapshot,
+                      selectedSymptomFlow = currentFlow,
+                      savedDraftsCount = savedVisitDraftsCount,
+                      buttonTag = "symptom_open_visit_draft_btn",
+                      onOpenStudio = onOpenVisitDraftStudio,
+                    )
+
+                    ClinicalNote(
+                      title = "شفافیت قاعده بالینی (غیرتشخیصی)",
+                      items =
+                        listOf(
+                          "شناسه قاعده فعال: ${result.triggeredRule.id}",
+                          "توضیح قاعده: ${result.triggeredRule.descriptionFa}",
+                          "مانو تشخیص بیماری صادر نمی‌کند و ابزار آموزشی سرنگ mL جایگزین نسخه پزشک یا داروساز نیست.",
+                        ),
+                      sources = currentFlow.sources,
+                      reviewStatus = currentFlow.review.status,
+                    )
+                  }
                 }
-              }
-
-              item {
-                VisitDraftEntryBannerCard(
-                  snapshot = timelineSnapshot,
-                  selectedSymptomFlow = currentFlow,
-                  savedDraftsCount = savedVisitDraftsCount,
-                  buttonTag = "symptom_open_visit_draft_btn",
-                  onOpenStudio = onOpenVisitDraftStudio,
-                )
-              }
-
-              item {
-                ClinicalNote(
-                  title = "شفافیت قاعده بالینی (غیرتشخیصی)",
-                  items =
-                    listOf(
-                      "شناسه قاعده فعال: ${result.triggeredRule.id}",
-                      "توضیح قاعده: ${result.triggeredRule.descriptionFa}",
-                      "مانو تشخیص بیماری صادر نمی‌کند و ابزار آموزشی سرنگ mL جایگزین نسخه پزشک یا داروساز نیست.",
-                    ),
-                  sources = currentFlow.sources,
-                  reviewStatus = currentFlow.review.status,
-                )
               }
             }
           }
@@ -543,18 +604,28 @@ fun SymptomNavigatorScreen(
           com.example.ui.components.PediatricOrsTrackerCard()
         }
 
-        if (wizard.validationErrorFa != null) {
-          item {
-            SeverityAlert(
-              severity = AlertSeverity.CAUTION,
-              title = "اطلاعات ورودی ناقص است",
-              body = wizard.validationErrorFa,
-            )
+        item(key = "wizard_validation_alert") {
+          AnimatedVisibility(
+            visible = wizard.validationErrorFa != null,
+            enter = ManoMotion.screeningFieldEnter(),
+            exit = ManoMotion.screeningFieldExit(),
+          ) {
+            wizard.validationErrorFa?.let { errorMsg ->
+              SeverityAlert(
+                severity = AlertSeverity.CAUTION,
+                title = "اطلاعات ورودی ناقص است",
+                body = errorMsg,
+              )
+            }
           }
         }
       }
 
-      if (wizard.step < 3) {
+      AnimatedVisibility(
+        visible = wizard.step < 3,
+        enter = slideInVertically(animationSpec = ManoMotion.slideSpec(240)) { it } + fadeIn(ManoMotion.fadeEnterSpec(180)),
+        exit = slideOutVertically(animationSpec = ManoMotion.exitSlideSpec(180)) { it } + fadeOut(ManoMotion.fadeExitSpec(130)),
+      ) {
         Surface(
           color = MaterialTheme.colorScheme.surface,
           tonalElevation = 0.dp,
@@ -564,15 +635,23 @@ fun SymptomNavigatorScreen(
           Column(modifier = Modifier.fillMaxWidth()) {
             HorizontalDivider(color = manoBorderColor())
             Row(
-              modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+              modifier =
+                Modifier
+                  .fillMaxWidth()
+                  .animateContentSize(animationSpec = ManoMotion.DrawerSizeSpring)
+                  .padding(horizontal = 16.dp, vertical = 10.dp),
               horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-              if (wizard.step > 0) {
+              AnimatedVisibility(
+                visible = wizard.step > 0,
+                enter = expandHorizontally(tween(220, easing = ManoMotion.EmphasizedDecelerate)) + fadeIn(ManoMotion.fadeEnterSpec(180)),
+                exit = shrinkHorizontally(tween(170, easing = ManoMotion.EmphasizedAccelerate)) + fadeOut(ManoMotion.fadeExitSpec(120)),
+              ) {
                 ManoButton(
                   text = "مرحله قبل",
                   onClick = onBack,
                   variant = ManoButtonVariant.Secondary,
-                  modifier = Modifier.weight(1f),
+                  modifier = Modifier.widthIn(min = 116.dp),
                   testTag = "wizard_back_btn",
                 )
               }

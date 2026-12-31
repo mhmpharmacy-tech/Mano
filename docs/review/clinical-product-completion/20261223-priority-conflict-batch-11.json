@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only_no_runtime_import",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "bb328189c307127c2131fd874b8b975940a7dad5",
+  "items": [
+    {
+      "key": "base:eurhovital-omega3-zinc-kids",
+      "group": "supplement",
+      "finding": "صفحه انگلیسی صاحب برند وجود مدل Omega-3 Plus Zinc KIDS را تأیید می‌کند؛ برای تعیین طعم دوگانه متن فارسی کافی نیست.",
+      "requiredEvidence": "نمای جلوی بطری دقیق ۲۰۰ mL و پشت برچسب همان بسته برای تعیین طعم، مبنای مقادیر و نگهداری پس از بازشدن.",
+      "storagePriorEvidence": {
+        "key": "base:eurhovital-omega3-zinc-kids",
+        "before": "گزارش داروخانه ایرانی برای مدل زینک کیدز: محل خشک، دور از نور و زیر ۲۵ درجه. بروشور بسته باید تطبیق داده شود.",
+        "after": "برای همین مدل، داروخانه نگهداری در یخچال پس از باز شدن را ذکر می‌کند.",
+        "discard": "۳ ماه پس از باز شدن طبق منبع داروخانه؛ مهلت بسته ایران مستقلاً تأیید نشده است.",
+        "sources": [
+          "https://darunex.com/product/omega-3-plus-zinc-kids-syrup/"
+        ]
+      },
+      "sources": [
+        "https://hakimanteb.com/products/%D8%A8%D9%87%D8%A8%D9%88%D8%AF-%D8%B9%D9%85%D9%84%DA%A9%D8%B1%D8%AF-%D8%B4%D9%86%D8%A7%D8%AE%D8%AA%DB%8C/",
+        "https://hakimanteb.com/en/products/omega-3-plus-zinc-kids/",
+        "https://darunex.com/product/omega-3-plus-zinc-kids-syrup/"
+      ],
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "hold": "no_age_dose_comparison_or_unverified_storage_activation"
+    },
+    {
+      "key": "base:osteo-quinone-syrup",
+      "group": "supplement",
+      "finding": "در رونویسی تصویر بسته فارسی، مبنا ۵ mL است؛ برای همان بسته ۱۲۵ mg کلسیم، ۲۰۰ IU ویتامین D3 و ۲۲٫۵ µg ویتامین K2. عنوان جدولِ قرص برای این شربت معتبر نیست.",
+      "requiredEvidence": "برچسب کامل نسخه در گردش و متن نگهداری/مهلت پس از بازشدن.",
+      "storagePriorEvidence": {
+        "key": "base:osteo-quinone-syrup",
+        "before": "منبع داروخانه ایرانی دمای کمتر از ۲۵ درجه، محافظت از نور، رطوبت و یخ‌زدگی را گزارش می‌کند. بروشور همان بسته باید تطبیق داده شود.",
+        "after": "بستن در بطری پس از مصرف گزارش شده است. الزام یخچال برای بطری بازشده از شواهد بررسی‌شده تعیین نشد.",
+        "discard": "مهلت اختصاصی مصرف پس از باز شدن در منابع بررسی‌شده مشخص نشده است.",
+        "sources": [
+          "https://shafacenter.com/product/osteokinon-syrup/"
+        ]
+      },
+      "sources": [
+        "https://hivaj.com/product/holistica-osteo-quinone-syrup-300-ml/",
+        "https://shafacenter.com/product/osteokinon-syrup/",
+        "https://github.com/mhmpharmacy-tech/Mano/blob/5d25443479abb769766282bda69780dd1a5da812/docs/review/catalog-photo-discovery/20261208-v24-calcium-and-arta-rejection.json",
+        "https://darunet.com/product/استئوکینون/"
+      ],
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "hold": "no_age_dose_comparison_or_unverified_storage_activation"
+    },
+    {
+      "key": "base:sanostol-omega3",
+      "group": "supplement",
+      "finding": "رونویسی بسته فارسی ۱۵۵ mL: در هر ۱۰ mL، روغن ماهی ۲۰۰۰ mg و مجموع امگا۳ ۶۰۰ mg. عدد ۶۰۰۰ با مبنای کپسول به این شربت مربوط نیست؛ EPA و DHA جداگانه استنباط نشوند.",
+      "requiredEvidence": "برچسب پشت بطری جاری و دستور نگهداری پس از بازشدن؛ ذخیره فروشگاهی تأیید نسخه نیست.",
+      "storagePriorEvidence": {
+        "key": "base:sanostol-omega3",
+        "before": "داروخانه ایرانی برای شربت امگا ۳ سانستول زیر ۲۵ درجه و دور از نور گزارش می‌کند.",
+        "after": "منبع داروخانه نگهداری در یخچال پس از باز شدن را ذکر می‌کند. دستور نسخه‌های دیگر سانستول جدا بررسی شود.",
+        "discard": "حداکثر یک ماه پس از باز شدن طبق منبع داروخانه؛ نیازمند تطبیق با بطری ایران.",
+        "sources": [
+          "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%B1%D9%88%DA%98%DB%8C%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%AF/"
+        ]
+      },
+      "sources": [
+        "https://digionlinepharmacy.com/product/sanostol-omega-3/",
+        "https://daroohome.com/p/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-155-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%B1%D9%88%DA%98%DB%8C%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%AF/",
+        "https://github.com/mhmpharmacy-tech/Mano/blob/5d25443479abb769766282bda69780dd1a5da812/docs/review/catalog-photo-discovery/20261208-v22-sanostol-label-evidence.json"
+      ],
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "hold": "no_age_dose_comparison_or_unverified_storage_activation"
+    },
+    {
+      "key": "base:sanostol-plus-iron",
+      "group": "supplement",
+      "finding": "رونویسی بسته فارسی روژین‌فارمد ۱۵۵ mL در هر ۵ mL مقدار آهن ۱۰ mg و فروس‌گلوکونات ۸۶٫۴ mg را جدا ثبت کرده؛ تصویر جایگزین با طرح دیگر و خوانایی محدود ظاهراً ۵ mg را نشان می‌دهد. اعداد را معادل یا جایگزین نکنید.",
+      "requiredEvidence": "جدول خوانای هر دو ارائه با زیرنویس ترکیب، مبنای حجم و شناسه نسخه؛ هیچ محاسبه آهن.",
+      "storagePriorEvidence": null,
+      "sources": [
+        "https://darunet.com/wp-content/uploads/2023/10/jaja-29.jpg",
+        "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json"
+      ],
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "hold": "no_age_dose_comparison_or_unverified_storage_activation"
+    },
+    {
+      "key": "base:vitabiotics-osteocare",
+      "group": "supplement",
+      "finding": "رونویسی بسته فارسی ۲۰۰ mL: کلسیم ۵۰۰ mg در ۱۰ mL؛ صفحه سازنده بریتانیا ۳۰۰ mg در همان حجم. همان صفحه بریتانیا درباره مناسب‌بودن برای کودکان نیز متن متناقض دارد. فرمول، سن و یخچال نسخه‌های مختلف منتقل نشوند.",
+      "requiredEvidence": "بروشور دقیق ایران و تطبیق نسخه جاری، به‌ویژه دستور پس از بازشدن و سن.",
+      "storagePriorEvidence": {
+        "key": "base:vitabiotics-osteocare",
+        "before": "برای فرمول بریتانیا محل خشک و زیر ۲۵ درجه ذکر شده است. منبع داروخانه ایرانی نیز زیر ۲۵ درجه گزارش می‌کند؛ برچسب بسته ایران هنوز تأیید نشده است.",
+        "after": "سازنده برای بازار بریتانیا پس از باز شدن یخچال را ذکر می‌کند. منبع ایرانی توصیه کرده بطری در یخچال قرار نگیرد. دستور بسته ایران تا تطبیق بروشور نامشخص است.",
+        "discard": "۸ هفته پس از باز شدن برای نسخه بریتانیا ذکر شده است. مهلت بطری ایران تأیید نشده است.",
+        "sources": [
+          "https://www.vitabiotics.com/products/osteocare-liquid",
+          "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/"
+        ]
+      },
+      "sources": [
+        "https://www.vitabiotics.com/products/osteocare-liquid",
+        "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/",
+        "https://github.com/mhmpharmacy-tech/Mano/blob/5d25443479abb769766282bda69780dd1a5da812/docs/review/catalog-photo-discovery/20261208-v24-calcium-and-arta-rejection.json",
+        "https://www.fereshtesafaei.com/product/vitabiotics-osteocare-syrup"
+      ],
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "hold": "no_age_dose_comparison_or_unverified_storage_activation"
+    },
+    {
+      "key": "family:alltone-folimax-30",
+      "group": "supplement",
+      "finding": "قطره خوراکی ۳۰ mL شناسایی شده؛ جلوی کارتن بر پیش از بارداری/بارداری/شیردهی متمرکز است. این موضوع منع قطعی کودک نیست؛ ادعای بازار درباره بدو تولد و قدرت را اثبات نمی‌کند.",
+      "requiredEvidence": "پشت کارتن و بروشور رسمی که غلظت، سن و نگهداری را برای همان بسته نشان دهد.",
+      "storagePriorEvidence": null,
+      "sources": [
+        "https://sabads.com/product/alltone-asid-folic-folimax-drop/",
+        "https://darunet.com/product/alltone-folimax/"
+      ],
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "hold": "no_age_dose_comparison_or_unverified_storage_activation"
+    },
+    {
+      "key": "family:asmavit-vitabiotics",
+      "group": "cough",
+      "finding": "رکورد قفسه و فروشگاه‌ها برای نسبت برندهای Meyer/Vitabiotics و جدول زینک/حجم واحد هم‌خوان نیستند. طبقه‌بندی سابق سرفه، مدرک کاربرد تنفسی نیست؛ به مسیر کنترل یا نجات آسم وصل نشود.",
+      "requiredEvidence": "پشت کارتن ۲۰۰ mL، صاحب پروانه، تولیدکننده، شکل دقیق و پنل ترکیبات؛ سپس تعیین دسته دقیق.",
+      "storagePriorEvidence": null,
+      "sources": [
+        "https://www.fereshtesafaei.com/product/meyer-asmavit-syrup",
+        "https://sabads.com/product/vitabiotics-asmavit-suspension/",
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D8%B3%D9%85%D8%A7%D9%88%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9%D8%B3-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D8%B3%D9%85%D8%A7%D9%88%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9%D8%B3/",
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      ],
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "hold": "no_age_dose_comparison_or_unverified_storage_activation"
+    },
+    {
+      "key": "family:fefol-kids-immunity-120",
+      "group": "supplement",
+      "finding": "کاتالوگ انگلیسی افق‌دارو وجود آهن در شربت ۱۲۰ mL را تأیید می‌کند. مستند قبلی گزارش بسته توت‌فرنگی را جدا از فیلد بدون طعم ثبت کرده؛ گفته قفسه (بدون آهن) مبنای حذف آهن نیست. دستور نگهداری مستند برای همان بسته به نسخه دیگر منتقل نشود.",
+      "requiredEvidence": "تطبیق نسخه واقعی، تصویر خوانای برچسب و مبنای حجم جدول؛ سن یا مقدار مصرف فعال نشود.",
+      "storagePriorEvidence": {
+        "key": "family:fefol-kids-immunity-120",
+        "before": "طبق نوشته قابل خواندن روی تصویر رسمی بسته توت‌فرنگی ففول کیدز پلاس ایمیونیتی ۱۲۰ میلی‌لیتر: خشک و خنک، کمتر از ۲۵ درجه سانتی‌گراد، دور از نور و گرما و محافظت از یخ‌زدگی؛ دور از دسترس کودکان. بسته واقعی تطبیق شود.",
+        "after": "فقط برای بسته توت‌فرنگی ۱۲۰ میلی‌لیتر مطابق تصویر رسمی سازنده: پس از بازشدن در یخچال نگهداری شود. محدوده عددی دمای یخچال در نوشته مشاهده‌شده تصریح نشده؛ به سایر طعم‌ها یا قطره آهن تعمیم داده نشود.",
+        "discard": "طبق نوشته روی همان بسته توت‌فرنگی: حداکثر تا ۳۰ روز مصرف شود و پس از بازشدن در یخچال نگهداری شود. مهلت پس از بازشدن با ۲۴ وعده چاپ‌شده یکسان نیست؛ از تاریخ انقضای بسته عبور نکند و برچسب فیزیکی تطبیق شود.",
+        "sources": [
+          "https://ofoghdarou.com/supplements/fefol/fefolkids-immunity-syrup/",
+          "https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp"
+        ]
+      },
+      "sources": [
+        "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolkids-immunity-syrup/",
+        "https://fefolfamily.com/fefol-kids/",
+        "https://ofoghdarou.com/supplements/fefol/fefolkids-immunity-syrup/",
+        "https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp",
+        "https://ofoghdarou.com/en/catalog/products/"
+      ],
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "hold": "no_age_dose_comparison_or_unverified_storage_activation"
+    },
+    {
+      "key": "family:peliom-plus-behshad-120",
+      "group": "cough",
+      "finding": "دو عدد ۰٫۲۴۴ و ۱٫۸ g در ۱۰۰ mL در گزارش بازار، بدون برچسب سازنده و نسبت عصاره قابل معادل‌سازی نیستند. شربت پلاس و ساده یکی نشوند.",
+      "requiredEvidence": "بروشور رسمی پلاس ۱۲۰ mL با نوع عصاره، مبنای حجمی، نسبت استخراج و مهلت پس از بازشدن.",
+      "storagePriorEvidence": {
+        "key": "family:peliom-plus-behshad-120",
+        "before": "دو منبع داروخانه‌ای برای پلیوم پلاس ۱۲۰ میلی‌لیتری کمتر از ۳۰ درجه و دور از نور مستقیم را گزارش می‌کنند؛ مرحله قبل یا پس از بازشدن تفکیک نشده.",
+        "after": "شرایط اختصاصی پس از بازشدن مشخص نشده؛ الزام یخچال تأیید نشده.",
+        "discard": "مهلت مصرف پس از بازشدن مشخص نشده؛ دستور پلیوم ساده قابل انتقال نیست.",
+        "sources": [
+          "https://darunex.com/product/pelium-plus-behshad-daro-syrup/",
+          "https://baladdaroo.com/product/peliom-plus-syrup-behshad-darou/"
+        ]
+      },
+      "sources": [
+        "https://darunet.com/product/شربت-پلیوم-پلاس-بهشاد-دارو/",
+        "https://darunex.com/product/pelium-plus-behshad-daro-syrup/",
+        "https://darumika.com/product/شربت-پلیوم-پلاس-peliom-plus-syrup/",
+        "https://baladdaroo.com/product/peliom-plus-syrup-behshad-darou/"
+      ],
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "hold": "no_age_dose_comparison_or_unverified_storage_activation"
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "group": "supplement",
+      "finding": "ویتـابیوتیکس نسخه بریتانیا را نامناسب برای کودکان و نگهداری در یخچال تا ۸ هفته پس از بازشدن می‌داند. ادعاهای ایرانی برای آهن، سن و نگهداری نسخه محلی متفاوت‌اند؛ نسخه‌ها جایگزین نشوند.",
+      "requiredEvidence": "بروشور و پشت بسته ایرانی Liquid Plus (نه Liquid ساده) برای مقادیر، سن و نگهداری.",
+      "storagePriorEvidence": {
+        "key": "family:vitabiotics-feroglobin-plus-liquid-200",
+        "before": "منبع ایرانی مدی‌سیب و سازنده بازار بریتانیا زیر ۲۵ درجه و خشک را گزارش می‌کنند؛ برچسب ایران تطبیق نشده.",
+        "after": "تعارض بین بازارها: منبع ایرانی خارج از یخچال، سازنده بریتانیا در یخچال پس از بازشدن؛ دستور قطعی بسته ایران تأیید نشده.",
+        "discard": "منابع ایرانی ۳ ماه و سازنده بریتانیا ۸ هفته پس از بازشدن گزارش می‌کنند؛ مهلت قطعی بسته ایران تأیید نشده. نسخه بریتانیا برای کودکان مناسب نیست.",
+        "sources": [
+          "https://www.vitabiotics.com/products/feroglobin-liquid-plus",
+          "https://www.medicib.com/product/2710/%D9%81%D8%B1%D9%88%DA%AF%D9%84%D9%88%D8%A8%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3",
+          "https://digionlinepharmacy.com/product/feroglobin-plus-syrup/"
+        ]
+      },
+      "sources": [
+        "https://www.vitabiotics.com/products/feroglobin-liquid-plus",
+        "https://www.davacenter.com/product/vitabiotics-feroglobin-liquid-200ml/",
+        "https://www.medicib.com/product/2710/%D9%81%D8%B1%D9%88%DA%AF%D9%84%D9%88%D8%A8%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3",
+        "https://digionlinepharmacy.com/product/feroglobin-plus-syrup/"
+      ],
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "hold": "no_age_dose_comparison_or_unverified_storage_activation"
+    }
+  ]
+}

@@ -164,12 +164,12 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
   Column(modifier = Modifier.width(92.dp), horizontalAlignment = Alignment.CenterHorizontally) {
   Surface(
     color = if (bitmap == null) colors.glassSurface else colors.packshotStage,
-    shape = RoundedCornerShape(14.dp),
+    shape = RoundedCornerShape(16.dp),
     border = BorderStroke(1.dp, manoBorderColor().copy(alpha = 0.72f)),
-    shadowElevation = if (colors.isDark) 2.dp else 1.dp,
+    shadowElevation = 2.dp,
     modifier = Modifier.size(84.dp).then(if (bitmap != null) Modifier.clickable(onClickLabel = "بزرگ‌نمایی تصویر") { zoomed = false; opened = true } else Modifier),
   ) {
-    Box(contentAlignment = Alignment.Center) {
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth().padding(4.dp)) {
       if (bitmap != null) {
         Image(bitmap = bitmap, contentDescription = if (representative != null) "تصویر نماینده برای بازبینی $imageName" else if (photo?.second == true) "تصویر پیشنهادی برای بازبینی $name" else "تصویر بسته‌بندی $name", contentScale = ContentScale.Fit, modifier = Modifier.size(76.dp))
       } else {
@@ -177,7 +177,7 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
           painter = painterResource(formKind.drawableRes),
           contentDescription = "${formKind.labelFa} — ${formKind.captionFa}",
           contentScale = ContentScale.Crop,
-          modifier = Modifier.size(78.dp),
+          modifier = Modifier.size(76.dp),
         )
       }
     }
@@ -215,12 +215,20 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
               onClick = { zoomed = !zoomed },
               variant = ManoButtonVariant.Outlined,
             )
-            if (zoomed) {
-              Box(Modifier.fillMaxWidth().heightIn(max = 320.dp).verticalScroll(rememberScrollState()).horizontalScroll(rememberScrollState())) {
-                Image(bitmap = full, contentDescription = imageName, contentScale = ContentScale.Fit, modifier = Modifier.size(640.dp))
+            Surface(
+              color = colors.packshotStage,
+              shape = RoundedCornerShape(14.dp),
+              border = BorderStroke(1.dp, manoBorderColor().copy(alpha = 0.72f)),
+              shadowElevation = 2.dp,
+              modifier = Modifier.fillMaxWidth(),
+            ) {
+              if (zoomed) {
+                Box(Modifier.fillMaxWidth().heightIn(max = 320.dp).padding(6.dp).verticalScroll(rememberScrollState()).horizontalScroll(rememberScrollState())) {
+                  Image(bitmap = full, contentDescription = imageName, contentScale = ContentScale.Fit, modifier = Modifier.size(720.dp))
+                }
+              } else {
+                Image(bitmap = full, contentDescription = imageName, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp).padding(6.dp))
               }
-            } else {
-              Image(bitmap = full, contentDescription = imageName, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp))
             }
           } else Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
           ManoButton(

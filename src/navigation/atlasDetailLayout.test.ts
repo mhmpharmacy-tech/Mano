@@ -34,7 +34,8 @@ test('product disclosures preserve visible identity and use accessible native co
   const disclosure = readFileSync(new URL('../components/AtlasDisclosure.tsx', import.meta.url), 'utf8');
   const facts = readFileSync(new URL('../components/AtlasIntakePackageFacts.tsx', import.meta.url), 'utf8');
   assert.match(detail, /atlas-detail-key-strength/);
-  assert.match(detail, /product\.reportedIdentity\?\.active/);
+  assert.match(detail, /atlasReportedFacts\(product\?\.reportedIdentity,compositionEvidence,product\)/);
+  assert.match(detail, /facts\.active \? <p/);
   assert.match(detail, /\{babyCare\.warning\}/);
   assert.match(disclosure, /<details /);
   assert.match(disclosure, /<summary /);

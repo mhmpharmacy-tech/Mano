@@ -1,13 +1,15 @@
+import { CompactToolGroup } from '../components/CompactToolGroup.tsx';
+import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
 import React, { useState } from 'react';
-import { BookOpen, CheckCircle2, Cpu, ShieldAlert, SlidersHorizontal, Thermometer, Wrench } from 'lucide-react';
+import { BookOpen, CheckCircle2, ShieldAlert, Wrench } from 'lucide-react';
 import { DEVICE_GUIDES } from '../data/contentRepository.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { DisclosureSection } from '../components/DisclosureSection.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { InteractiveOralSyringeLabCard, InteractiveThermometerLabCard } from '../components/PediatricLabComponents.tsx';
 import { ProductComparisonSection } from '../components/ProductComparisonSection.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
-import { DisclosureSection } from '../components/DisclosureSection.tsx';
 import { MedicationUseAcademyPanel } from '../components/MedicationUseAcademyPanel.tsx';
 
 export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideId}) => {
@@ -28,26 +30,7 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      {/* Interactive Medication Use Academy (Checklists, Timers & Discard-Date Trackers) */}
-      <MedicationUseAcademyPanel initialGuideId={initialGuideId} />
-
-      {/* Intro Banner */}
-      <section className="mano-sheet-section mano-sheet-band-sage grid grid-cols-1 items-center gap-5 md:grid-cols-3">
-        <div className="space-y-2.5 md:col-span-2">
-          <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[var(--mano-info)]">
-            <Cpu className="h-5 w-5 shrink-0" />
-            <span>انتخاب وسیله درست، نیمی از ایمنی درمان خانگی است</span>
-          </h2>
-          <p className="text-xs leading-6 text-[var(--mano-muted)]">
-            خطای قاشق آشپزخانه در دوز شربت، اشتباه گرفتن کاربرد دستگاه بخور سرد با نبولایزر دارویی یا استفاده از دماسنج نامناسب سن، از رایج‌ترین خطاهای خانگی هستند. راهنمای هر تجهیز را در ادامه ببینید و در آزمایشگاه تعاملی تمرین کنید.
-          </p>
-        </div>
-        <img
-          src="/assets/images/img_devices_kit.jpg"
-          alt="تجهیزات خانگی مراقبت از کودک"
-          className="h-40 w-full rounded-2xl border border-[var(--mano-info-border)] object-cover"
-        />
-      </section>
+      {initialGuideId && <MedicationUseAcademyPanel initialGuideId={initialGuideId} />}
 
       {/* Device Guides Selector & Active Panel */}
       <section className="mano-sheet-section space-y-4">
@@ -69,6 +52,10 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
             </button>
           ))}
         </div>
+
+          <p className="text-xs leading-6 text-[var(--mano-muted)]">
+            خطای قاشق آشپزخانه در دوز شربت، اشتباه گرفتن کاربرد دستگاه بخور سرد با نبولایزر دارویی یا استفاده از دماسنج نامناسب سن، از رایج‌ترین خطاهای خانگی هستند. راهنمای هر تجهیز را در ادامه ببینید و در آزمایشگاه تعاملی تمرین کنید.
+          </p>
 
         <div role="tabpanel" aria-label={activeGuide.titleFa} className="space-y-4 border-t border-[var(--mano-hairline)] pt-4">
           <div>
@@ -127,33 +114,17 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
         </div>
       </section>
 
-      {/* Collapsible Interactive Practice Labs & Scientific Comparison */}
-      <DisclosureSection
-        titleFa="آزمایشگاه بصری سرنگ خوراکی و غلظت مایعات"
-        subtitleFa="تمرین تبدیل سن، وزن و غلظت قطره یا شربت روی سرنگ مدرج"
-        tone="sage"
-        icon={<SlidersHorizontal className="h-4 w-4 shrink-0" />}
-        defaultOpen
-      >
-        <InteractiveOralSyringeLabCard embedded />
-      </DisclosureSection>
+      {!initialGuideId && <DisclosureSection titleFa="آموزش استفاده از دارو و وسایل" density="compact" summaryTestId="devices-academy-open">
+        <MedicationUseAcademyPanel />
+      </DisclosureSection>}
 
-      <DisclosureSection
-        titleFa="آزمایشگاه انتخاب دماسنج و روش صحیح تب‌سنجی"
-        subtitleFa="بررسی روش استاندارد اندازه‌گیری تب متناسب با سن کودک"
-        tone="info"
-        icon={<Thermometer className="h-4 w-4 shrink-0" />}
-      >
-        <InteractiveThermometerLabCard embedded />
-      </DisclosureSection>
+      <CompactToolGroup title="تمرین و مقایسه ابزارها" tools={[
+        { id: 'syringe', label: 'تمرین با سرنگ خوراکی', content: <InteractiveOralSyringeLabCard embedded /> },
+        { id: 'thermometer', label: 'تمرین با دماسنج', content: <InteractiveThermometerLabCard embedded /> },
+        { id: 'compare', label: 'مقایسه تجهیزات', content: <ProductComparisonSection embedded scope="devices" /> },
+      ]} />
 
-      <DisclosureSection
-        titleFa="مقایسه علمی تجهیزات و اشکال دارویی کودک"
-        subtitleFa="مقایسه بی‌طرفانه ابزارهای اندازه‌گیری، دماسنج و وسایل تنفسی"
-        tone="warm"
-      >
-        <ProductComparisonSection embedded />
-      </DisclosureSection>
+      <ScopedPackageGallery title="تصاویر و راهنمای تجهیزات مراقبتی" categories={['care_device', 'feeding_device']} />
     </div>
   );
 };

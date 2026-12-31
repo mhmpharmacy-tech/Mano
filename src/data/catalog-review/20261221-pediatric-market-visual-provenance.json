@@ -235,6 +235,162 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "rightsStatus": "owner_supplied; independent_rights_not_verified"
+    },
+    {
+      "productKey": "pack:vitaland-vitamin-c-syrup-200",
+      "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/vitaland-vitamin-c-syrup-200-front.webp",
+      "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/main/docs/review/source-originals/20261223-owner-shelf-fronts/vitaland-vitamin-c-syrup-200-front.webp",
+      "originalPath": "docs/review/source-originals/20261223-owner-shelf-fronts/vitaland-vitamin-c-syrup-200-front.webp",
+      "originalSha256": "8f4ae169d3d45239be8699ea5d5a7351cedaece9b49788de5bed428a4bbafd35",
+      "displayPath": "/assets/images/products/mano-intake-vitaland-vitamin-c-syrup-200.webp",
+      "displaySha256": "69ee118e743194470175e83e5170bde9b6cdc2597efd9c5be0d5a40da4907444",
+      "imageOrigin": "owner_shelf_photo_crop",
+      "retrievedOn": "2026-12-23",
+      "visualOwnerDecision": "owner_approved_direct_crop_for_public_visual_identification",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "rightsStatus": "owner_supplied; independent_rights_not_verified",
+      "marketReferenceUrl": "https://www.davacenter.com/product/c-vit-vitaland-syrup-200-ml/",
+      "ownerShelfReference": {
+        "filename": "IMG_6800.jpg",
+        "retainedReferenceSha256": "26537eac87f91ca9e7c3769c44ca8752c8b87b9bfce6e6dace835d398cbd08dd",
+        "frontQuadrilateral": [
+          [
+            263,
+            351
+          ],
+          [
+            273,
+            892
+          ],
+          [
+            503,
+            887
+          ],
+          [
+            489,
+            338
+          ]
+        ],
+        "method": "direct perspective correction and white canvas only; no reconstruction; retained shelf reference not republished"
+      }
+    },
+    {
+      "productKey": "pack:simorgh-calmerz-orange-syrup-200",
+      "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/simorgh-calmerz-orange-syrup-200-front.webp",
+      "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/main/docs/review/source-originals/20261223-owner-shelf-fronts/simorgh-calmerz-orange-syrup-200-front.webp",
+      "originalPath": "docs/review/source-originals/20261223-owner-shelf-fronts/simorgh-calmerz-orange-syrup-200-front.webp",
+      "originalSha256": "250a2051acf8cf4ed2cc9eb52c623427a3ed3e6e1885a582aa1c9bfcc04645a3",
+      "displayPath": "/assets/images/products/mano-intake-simorgh-calmerz-orange-syrup-200.webp",
+      "displaySha256": "6e7baf896dd0762493c110465c07277a094c3176210fb226f32fe97a2587deba",
+      "imageOrigin": "owner_shelf_photo_crop",
+      "retrievedOn": "2026-12-23",
+      "visualOwnerDecision": "owner_approved_direct_crop_for_public_visual_identification",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "rightsStatus": "owner_supplied; independent_rights_not_verified",
+      "marketReferenceUrl": "https://darunex.com/product/calmers-syrup/",
+      "ownerShelfReference": {
+        "filename": "IMG_6799.jpg",
+        "retainedReferenceSha256": "e09fd0e8e58d27327e4e411df6ed04324baaf44eee5beab5ca60c7397b1162fc",
+        "frontQuadrilateral": [
+          [
+            290,
+            160
+          ],
+          [
+            308,
+            898
+          ],
+          [
+            625,
+            888
+          ],
+          [
+            604,
+            157
+          ]
+        ],
+        "method": "direct perspective correction and white canvas only; no reconstruction; retained shelf reference not republished"
+      }
+    },
+    {
+      "productKey": "pack:arvand-premilatic-20-tablets-60",
+      "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/arvand-premilatic-20-tablets-60-front.webp",
+      "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/main/docs/review/source-originals/20261223-owner-shelf-fronts/arvand-premilatic-20-tablets-60-front.webp",
+      "originalPath": "docs/review/source-originals/20261223-owner-shelf-fronts/arvand-premilatic-20-tablets-60-front.webp",
+      "originalSha256": "926ea200b524533c9ddecae6f4c74d957fa95102e40753308fc2bedc5ad018ec",
+      "displayPath": "/assets/images/products/mano-intake-arvand-premilatic-20-tablets-60.webp",
+      "displaySha256": "3cd7fff1cf319c024219c5e2522d9172bfbdb2c074e3a3bc218dbf4106bf347a",
+      "imageOrigin": "owner_shelf_photo_crop",
+      "retrievedOn": "2026-12-23",
+      "visualOwnerDecision": "owner_approved_direct_crop_for_public_visual_identification",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "rightsStatus": "owner_supplied; independent_rights_not_verified",
+      "marketReferenceUrl": "https://esinohe.ir/37B0B8AC",
+      "ownerShelfReference": {
+        "filename": "IMG_6797.jpg",
+        "retainedReferenceSha256": "c01911c827424a2b63e0bfc8db89a743dd0597cc91499135e498b14edaa8734a",
+        "frontQuadrilateral": [
+          [
+            492,
+            273
+          ],
+          [
+            500,
+            718
+          ],
+          [
+            809,
+            706
+          ],
+          [
+            797,
+            262
+          ]
+        ],
+        "method": "direct perspective correction and white canvas only; no reconstruction; retained shelf reference not republished"
+      }
+    },
+    {
+      "productKey": "pack:colda-maris-throat-carragelose-20",
+      "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/colda-maris-throat-carragelose-20-front.webp",
+      "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/main/docs/review/source-originals/20261223-owner-shelf-fronts/colda-maris-throat-carragelose-20-front.webp",
+      "originalPath": "docs/review/source-originals/20261223-owner-shelf-fronts/colda-maris-throat-carragelose-20-front.webp",
+      "originalSha256": "8d728785354cb6540335ea96a012394e6baeebff0536359f3e35271b5675cbe4",
+      "displayPath": "/assets/images/products/mano-intake-colda-maris-throat-carragelose-20.webp",
+      "displaySha256": "0a979023258fc933bd276a0c9eb65d93be44071e68fcbcfee5544501675070b4",
+      "imageOrigin": "owner_shelf_photo_crop",
+      "retrievedOn": "2026-12-23",
+      "visualOwnerDecision": "owner_requested_public_visual_reference_after_preview",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "rightsStatus": "owner_supplied; independent_rights_not_verified",
+      "marketReferenceUrl": "https://ebneyamin.ir/Store/sigma-pharm-coldamaris-rachenspray-20-ml/",
+      "ownerShelfReference": {
+        "filename": "IMG_6794.jpg",
+        "retainedReferenceSha256": "63837ddc0c3bce1f2cccdb75c29eb0dd266070917965cab9dfcd830af7c2b7e1",
+        "frontQuadrilateral": [
+          [
+            416,
+            362
+          ],
+          [
+            432,
+            917
+          ],
+          [
+            611,
+            917
+          ],
+          [
+            621,
+            365
+          ]
+        ],
+        "method": "Direct crop, perspective correction, mild light/sharpness adjustment, centered white canvas. No reconstruction. Fine print remains unreadable."
+      }
     }
   ]
 }

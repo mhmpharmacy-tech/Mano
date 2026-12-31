@@ -133,7 +133,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
 
   return (
     <section
-      data-testid={testId}
+      data-testid={testId} data-orbit-report=""
       className={`${
         embedded
           ? 'bg-transparent'
@@ -192,7 +192,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
       <div className="flex flex-wrap items-center gap-1.5 text-xs">
         <button
           type="button"
-          data-testid="clinic-window-24h"
+          data-testid="clinic-window-24h" aria-pressed={windowHours===24}
           onClick={() => setWindowHours(24)}
           className={`min-h-[36px] rounded-xl border px-2.5 font-bold transition-colors ${
             windowHours === 24
@@ -204,7 +204,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </button>
         <button
           type="button"
-          data-testid="clinic-window-72h"
+          data-testid="clinic-window-72h" aria-pressed={windowHours===72}
           onClick={() => setWindowHours(72)}
           className={`min-h-[36px] rounded-xl border px-2.5 font-bold transition-colors ${
             windowHours === 72
@@ -216,6 +216,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </button>
         <button
           type="button"
+          aria-pressed={includeFeverAndDoses}
           onClick={() => setIncludeFeverAndDoses((v) => !v)}
           className={`min-h-[36px] rounded-xl border px-2.5 font-bold ${
             includeFeverAndDoses
@@ -227,6 +228,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </button>
         <button
           type="button"
+          aria-pressed={includeSuspensionsAndCabinet}
           onClick={() => setIncludeSuspensionsAndCabinet((v) => !v)}
           className={`min-h-[36px] rounded-xl border px-2.5 font-bold ${
             includeSuspensionsAndCabinet
@@ -238,6 +240,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </button>
         <button
           type="button"
+          aria-pressed={includeOrs}
           onClick={() => setIncludeOrs((v) => !v)}
           className={`min-h-[36px] rounded-xl border px-2.5 font-bold ${
             includeOrs
@@ -249,6 +252,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </button>
         <button
           type="button"
+          aria-pressed={includeDevelopmental}
           onClick={() => setIncludeDevelopmental((v) => !v)}
           className={`min-h-[36px] rounded-xl border px-2.5 font-bold ${
             includeDevelopmental
@@ -286,7 +290,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </div>
         <span
           dir="ltr"
-          className="shrink-0 rounded-full border border-current/30 bg-[var(--mano-surface)]/80 px-2 py-0.5 text-[10px] font-extrabold tracking-wide"
+          className="shrink-0 rounded-full border border-current/30 bg-[var(--mano-surface)]/80 px-2 py-0.5 text-[11px] font-extrabold tracking-wide"
         >
           {visitSheet.allergyBadge.codeEn}
         </span>
@@ -312,17 +316,11 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 divide-y divide-[var(--mano-hairline)] border-t border-b border-[var(--mano-hairline)] sm:grid-cols-3 sm:divide-x sm:divide-x-reverse sm:divide-y-0">
+      <div className="clinic-facts grid grid-cols-1 gap-2 sm:grid-cols-2" data-expanded={Boolean(visitSheet.windowSummary)}>
         <div className="py-2.5 sm:px-3">
-          <div className="text-xs text-[var(--mano-muted)]">کودک و سن</div>
+          <div className="text-xs text-[var(--mano-muted)]">مشخصات کودک</div>
           <div className="mt-0.5 text-xs font-extrabold text-[var(--mano-ink)]">
-            {summary.childAliasFa} · {summary.ageLabelFa}
-          </div>
-        </div>
-        <div className="py-2.5 sm:px-3">
-          <div className="text-xs text-[var(--mano-muted)]">وزن ثبت‌شده</div>
-          <div className="mt-0.5 text-xs font-extrabold text-[var(--mano-primary)]">
-            {summary.weightLabelFa}
+            {summary.childAliasFa} · {summary.ageLabelFa} · {summary.weightLabelFa}
           </div>
         </div>
         <div className="py-2.5 sm:px-3">
@@ -331,6 +329,16 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
             {summary.allergiesFa}
           </div>
         </div>
+        {visitSheet.windowSummary && <>
+          <div className="py-2.5 sm:px-3">
+            <div>آخرین دمای ثبت‌شده</div>
+            <strong>{visitSheet.windowSummary.feverHeadlineFa}</strong>
+          </div>
+          <div className="py-2.5 sm:px-3">
+            <div>نوبت‌های دارویی ثبت‌شده</div>
+            <strong>{visitSheet.windowSummary.doseCount === null ? 'نامشخص' : toPersianDigits(visitSheet.windowSummary.doseCount)} در {toPersianDigits(windowHours)} ساعت</strong>
+          </div>
+        </>}
       </div>
 
       <div className="space-y-1.5 pt-1 text-xs leading-6">
@@ -342,24 +350,24 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
           <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">داروهای فعلی: </strong>
           <span className="text-[var(--mano-ink)]">{summary.currentMedsFa}</span>
         </div>
-        {includeFeverAndDoses ? (
+        {visitSheet.windowSummary ? (
           <>
             <div>
               <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
                 تب {toPersianDigits(windowHours)} ساعت اخیر:{' '}
               </strong>
               <span className="text-[var(--mano-ink)]">
-                {summary.latestFeverLabelFa}
-                {summary.peakFeverLabelFa ? ` (بیشینه: ${summary.peakFeverLabelFa})` : ''}
+                {visitSheet.windowSummary.feverHeadlineFa}
+                {visitSheet.windowSummary.peakHeadlineFa ? ` (بیشینه: ${visitSheet.windowSummary.peakHeadlineFa})` : ''}
               </span>
             </div>
             <div>
               <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
                 تب‌برهای {toPersianDigits(windowHours)}س:{' '}
               </strong>
-              {summary.recentDosesSummaryFa.length > 0 ? (
+              {visitSheet.windowSummary.doseRowsFa.length > 0 ? (
                 <ul className="mt-1 space-y-0.5 text-xs text-[var(--mano-muted)]">
-                  {summary.recentDosesSummaryFa.map((line, i) => (
+                  {visitSheet.windowSummary.doseRowsFa.map((line, i) => (
                     <li key={i}>• {line}</li>
                   ))}
                 </ul>

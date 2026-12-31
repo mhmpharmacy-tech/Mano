@@ -225,7 +225,7 @@ export const PharmacistMedicationReferenceTab: React.FC<PharmacistMedicationRefe
                         </a>
                       ) : null}
                     </div>
-                    <span dir="ltr" className="font-mono text-[10px] text-[var(--mano-muted)]">
+                    <span dir="ltr" className="text-[11px] tabular-nums text-[var(--mano-muted)]">
                       SHA-256: {fingerprint.slice(0, 14)}…
                     </span>
                   </div>

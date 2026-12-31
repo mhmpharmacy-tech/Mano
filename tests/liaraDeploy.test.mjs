@@ -142,6 +142,11 @@ test('liara-verify.mjs validates URLs, strict Pharmacist CSP, secret redaction, 
       res.end('/* ok */');
       return;
     }
+    if (url.startsWith('/assets/') && url.endsWith('.webp')) {
+      res.writeHead(200, { 'Content-Type': 'image/webp' });
+      res.end('test-webp');
+      return;
+    }
     if (url.startsWith('/assets/images/') && url.endsWith('.jpg')) {
       res.writeHead(200, { 'Content-Type': 'image/jpeg' });
       res.end(Buffer.from([0xff, 0xd8, 0xff, 0xd9]));

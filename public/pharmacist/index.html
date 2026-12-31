@@ -22,7 +22,7 @@
       </div>
       <nav class="header-actions" aria-label="ناوبری پرتال">
         <a class="portal-btn portal-btn--ghost" href="/">ورود به نسخه خانواده</a>
-        <a class="portal-btn portal-btn--primary" href="/care/">میز کارت مراقبت و صندوق آنلاین</a>
+        <a class="portal-btn portal-btn--primary" href="/care/">صفحهٔ کارت مراقبت</a>
       </nav>
     </header>
 
@@ -36,9 +36,14 @@
 
         <div class="status-grid">
           <article class="status-tile">
-            <span class="tile-label">وضعیت سرویس بک‌اند</span>
+            <span class="tile-label">وضعیت وب عمومی</span>
             <strong id="server-health-status" role="status">در حال بررسی سلامت سرور…</strong>
             <small id="server-health-detail">بررسی مسیر /api/health بدون افشای کلیدهای محیطی</small>
+          </article>
+          <article class="status-tile">
+            <span>وضعیت سرویس آنلاین مراقبت</span>
+            <strong id="care-readiness-status" role="status">در حال بررسی اتصال مراقبت…</strong>
+            <small>این وضعیت، ورود یا رسیدن ایمیل را تأیید نمی‌کند.</small>
           </article>
           <article class="status-tile">
             <span class="tile-label">احراز هویت داروساز</span>

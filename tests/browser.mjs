@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 import assert from "node:assert/strict";
 import { verifyMagazine } from "./magazine-browser.mjs";
+import { verifyScopedCatalogNavigation } from "./catalog-navigation-browser.mjs";
 
 const browserName = process.env.MANO_BROWSER || "chromium";
 const browserType = new Map([["chromium", chromium], ["firefox", firefox], ["webkit", webkit]]).get(browserName);
@@ -64,6 +65,44 @@ async function assertNoPageOverflow(page, name) {
   assert.ok(diagnostic.overflow < 3, `${name}: unexpected horizontal overflow (${diagnostic.overflow}px); elements: ${JSON.stringify(diagnostic.offenders)}`);
 }
 
+async function verifyGuestPreviewScreen(browser){
+  const guest=await browser.newContext({viewport:{width:360,height:800},locale:'fa-IR'});
+  try{
+    const page=await guest.newPage(),locator='A'.repeat(43);
+    let authorized=false,enabled=false,beginCount=0;
+    await page.route('**/api/care/auth/guest/**',async route=>{
+      const step=new URL(route.request().url()).pathname.split('/').pop();
+      let status=200,body={};
+      if(step==='options')body={enabled};
+      else if(step==='begin'){beginCount++;body={expiresIn:300};}
+      else if(step==='finish'){authorized=route.request().postDataJSON().code==='12345678';status=authorized?200:401;body={ok:authorized};}
+      else if(step==='view'){status=authorized?200:401;body=authorized?{card:{medicine:'Synthetic medication fixture',strength:'Synthetic strength',instructions:'Synthetic fixture direction',followUp:'Synthetic follow-up',issuerLabel:'Synthetic pharmacist',issuedAt:'2026-01-01',patientSnapshot:{ageMonths:36,weightGrams:10000,ageDate:'2026-01-01',weightDate:'2026-01-01'}}}:{code:'GUEST_UNAVAILABLE'};}
+      else if(step==='leave'){authorized=false;body={ok:true};}
+      await route.fulfill({status,contentType:'application/json',headers:{'Cache-Control':'no-store'},body:JSON.stringify(body)});
+    });
+    const target=origin+'/#/guest-care?invite='+locator;
+    await page.goto(target);
+    await page.getByText('مشاهدهٔ مهمان فعلاً در دسترس نیست.',{exact:false}).waitFor();
+    assert.equal(await page.getByTestId('guest-private-card').count(),0);
+    enabled=true;await page.reload();
+    await page.getByRole('button',{name:'ارسال کد مشاهده'}).waitFor();
+    assert.equal(await page.getByTestId('guest-private-card').count(),0);
+    await page.getByRole('button',{name:'ارسال کد مشاهده'}).click();
+    await page.getByLabel('کد ۸ رقمی پیامک').fill('۱۲۳۴۵۶۷۸');
+    await page.getByRole('button',{name:'مشاهده دستور'}).click();
+    await page.getByTestId('guest-private-card').waitFor();
+    await page.getByText('Synthetic fixture direction',{exact:true}).waitFor();
+    assert.equal(beginCount,1);
+    assert.ok(!(await page.evaluate(()=>JSON.stringify(Object.values(localStorage))+JSON.stringify(Object.values(sessionStorage)))).includes('Synthetic medication fixture'));
+    await assertNoPageOverflow(page,'Guest preview mobile');
+    await page.screenshot({path:'web-artifacts/guest-preview-synthetic-360.png',fullPage:true});
+    await page.getByRole('button',{name:'ساخت حساب یا ورود (اختیاری)'}).click();
+    await page.waitForURL(/#\/family-login$/);
+    assert.equal(await page.getByTestId('guest-private-card').count(),0);
+    console.log('Guest preview browser: disabled default, synthetic OTP, card only after proof, optional account, 360px reflow.');
+  }finally{await guest.close();}
+}
+
 async function openRoute(page, routeName, testId) {
   await page.evaluate(route => { window.location.hash = `/${route}`; }, routeName);
   if (testId) await page.getByTestId(testId).waitFor({ state: "visible" });
@@ -80,8 +119,8 @@ async function verifyLazyRouteFailureRecovery(browser) {
     await page.route(chunk, async route => { blocked++; await route.abort("failed"); });
     await page.goto(`${origin}/?autostart=1`, { waitUntil: "networkidle" });
     await page.getByTestId("home-screen").waitFor({ state: "visible" });
-    await page.getByTestId("home-drawer-supplements-toggle").click();
-    await page.getByTestId("home-supplement-rec_probiotic").click();
+    await page.getByTestId("open-hub-drawer-btn").click();
+    await page.getByTestId("toolbar-supplement-rec_probiotic").click();
     await page.getByTestId("route-load-error").waitFor({ state: "visible" });
     assert.ok(blocked > 0, "The test must actually fail a lazy route asset");
     assert.match(page.url(), /#\/supplements-hygiene\?guide=supp_probiotic$/);
@@ -248,6 +287,7 @@ async function verifyRemainingFormDialogs(browser, errors) {
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(`${origin}/?autostart=1`, { waitUntil: "networkidle" });
 
+  await openRoute(page, "my-child", "my-child-screen");
   const tempTrigger = page.getByTestId("timeline-add-temp-btn");
   await tempTrigger.click();
   const temperature = page.locator("#mano-temperature-entry-dialog");
@@ -391,7 +431,7 @@ async function verifyRemainingFormDialogs(browser, errors) {
   await page.keyboard.press("Escape");
 
   await page.getByTestId("tab-supplements").click();
-  await openChildDisclosure(page, "مرور سریع مکمل‌ها و محصولات بهداشتی داروخانه‌ای ایران (۱۰ دسته)");
+  await openChildDisclosure(page, "مرور سریع مکمل‌های کودک");
   const productTrigger = page.locator('[data-testid^="supplement-product-"]').first();
   await productTrigger.click();
   const product = page.locator("#mano-supplement-product-dialog");
@@ -484,25 +524,28 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
   await page.getByRole("button", { name: "ذخیره مشخصات کودک", exact: true }).click();
   await waitForSavedAge(page, 18);
   await openRoute(page, "home", "home-screen");
-  await page.getByTestId("home-drawer-supplements-toggle").click();
-  const supplementsDrawer = page.getByRole("dialog", { name: "کشوی قفسه مکمل‌ها و بهداشت کودک" });
+  await page.getByTestId("open-hub-drawer-btn").click();
+  const supplementsDrawer = page.locator("#mano-tools-dialog");
   await supplementsDrawer.waitFor({ state: "visible" });
   for (const id of ["rec_vit_d3", "rec_iron_drops", "rec_zinc_multi", "rec_probiotic", "rec_omega3"]) {
-    const card = page.getByTestId("home-supplement-" + id);
+    const card = page.getByTestId("toolbar-supplement-" + id);
     await card.waitFor();
     const glyph = card.getByTestId("supplement-glyph-" + id);
     assert.equal(await glyph.count(), 1, "Each supplement category must have its own glyph");
     assert.equal(await glyph.getAttribute("aria-hidden"), "true");
     const categoryArt = {
-      rec_vit_d3: "img_supp_3d_vit_d3.jpg",
-      rec_iron_drops: "img_supp_3d_iron.jpg",
-      rec_zinc_multi: "img_supp_3d_zinc_multi.jpg",
-      rec_probiotic: "img_supp_3d_probiotic.jpg",
-      rec_omega3: "img_supp_3d_omega3.jpg",
+      rec_vit_d3: [290,330],
+      rec_iron_drops: [777,330],
+      rec_zinc_multi: [1758,330],
+      rec_probiotic: [290,975],
+      rec_omega3: [777,975],
     };
     const art = glyph.locator("img");
     if (await art.count()) {
-      assert.equal(await art.getAttribute("src"), "/assets/images/" + categoryArt[id], "Category art must use the exact generic illustration, not a package photo");
+      assert.equal(await art.getAttribute("src"), "/assets/images/orbit-supplement-sprite.webp", "Only the supplied category sheet belongs here");
+      const [x,y] = categoryArt[id];
+      const [left,top,width] = await art.evaluate(i => [i.style.left,i.style.top,i.style.width].map(parseFloat));
+      assert.ok(Math.abs(left-(230-x)/4.6)<0.01 && Math.abs(top-(230-y)/4.6)<0.01 && Math.abs(width-2048/4.6)<0.01, "Wrong illustration cell for "+id);
       assert.equal(await art.getAttribute("alt"), "");
       await art.scrollIntoViewIfNeeded();
       await page.waitForFunction(testId => {
@@ -520,6 +563,7 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
   await supplementsDrawer.waitFor({ state: "hidden" });
   assert.equal(await page.locator("#root").evaluate(element => element.inert), false);
 
+  await openRoute(page, "my-child", "my-child-screen");
   await page.getByTestId("timeline-add-temp-btn").click();
   await page.getByTestId("timeline-temp-input").fill("37.3");
   await page.getByTestId("timeline-temp-site-select").selectOption("زیر بغل (دیجیتال)");
@@ -739,6 +783,7 @@ async function verifyShortScreenCareDialogs(browser, errors) {
   await comfort.waitFor({ state: "hidden" });
   assert.equal(await comfortTrigger.evaluate(element => element === document.activeElement), true, "The bottom acknowledgement must remain reachable and restore focus");
 
+  await openRoute(page, "my-child", "my-child-screen");
   await page.getByTestId("timeline-add-temp-btn").click();
   await page.getByTestId("timeline-temp-input").fill("38.1");
   await page.getByTestId("timeline-temp-site-select").selectOption("زیر بغل (دیجیتال)");
@@ -787,25 +832,41 @@ async function verifyAtlasComparePicker(browser, errors) {
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(`${origin}/?autostart=1#/product-atlas`, { waitUntil: "networkidle" });
     const panel = page.getByTestId("atlas-comparison");
+    await page.getByTestId("product-atlas-screen").waitFor();
+    await page.screenshot({ path: "web-artifacts/reference-atlas-360.png" });
     await panel.locator("summary").first().click();
-    const searchFirst = panel.getByRole("searchbox", { name: "محصول اول", exact: true });
-    const searchSecond = panel.getByRole("searchbox", { name: "محصول دوم", exact: true });
-    const first = panel.getByRole("group", { name: "محصول اول — انتخاب تصویری", exact: true });
-    const second = panel.getByRole("group", { name: "محصول دوم — انتخاب تصویری", exact: true });
-    await first.waitFor();
-    assert.equal(await first.locator("[data-atlas-choice]").count(), 12);
-    await panel.getByRole("button", { name: "نمایش گزینه‌های بیشتر", exact: true }).first().click();
-    assert.equal(await first.locator("[data-atlas-choice]").count(), 24);
-    await searchFirst.fill("Pulmicort 0.25 mg/mL");
-    await first.locator('[data-atlas-choice="family:pulmicort-cobel-neb-025"]').click();
-    await searchSecond.fill("Pulmicort 0.5 mg/mL");
-    await second.locator('[data-atlas-choice="family:pulmicort-cobel-neb-05"]').click();
+    const search = panel.getByRole("searchbox", { name: "جست‌وجوی محصول برای مقایسه", exact: true });
+    const picker = panel.getByRole("group", { name: "انتخاب تصویری محصولات", exact: true });
+    const category = panel.getByLabel("دستهٔ مقایسه");
+    const cards = panel.getByTestId("atlas-compare-card");
+    await picker.waitFor();
+    assert.equal(await picker.locator("[data-atlas-choice]").count(), 12);
+    await panel.getByRole("button", { name: "نمایش گزینه‌های بیشتر", exact: true }).click();
+    assert.equal(await picker.locator("[data-atlas-choice]").count(), 24);
+    await search.fill("Pulmicort 0.25 mg/mL");
+    await picker.locator('[data-atlas-choice="family:pulmicort-cobel-neb-025"]').click();
+    assert.equal(await category.inputValue(), "medicine");
+    await search.fill("Pulmicort 0.5 mg/mL");
+    await picker.locator('[data-atlas-choice="family:pulmicort-cobel-neb-05"]').click();
     await panel.getByTestId("atlas-compare-differences").waitFor();
-    await searchFirst.fill("zzzz-unknown-pack");
-    await panel.getByText("انتخاب فعلی حفظ شده و جزو نتایج این جست‌وجو نیست.", { exact: true }).waitFor();
-    assert.equal(await first.locator("[data-atlas-choice]").count(), 0);
-    assert.equal(await panel.locator('[data-atlas-choice="family:pulmicort-cobel-neb-025"]').getAttribute("aria-pressed"), "true");
-    assert.match(await panel.getByTestId("atlas-compare-differences").textContent(), /0\.25|۰٫۲۵/);
+    await search.fill("zzzz-unknown-pack");
+    assert.equal(await picker.locator("[data-atlas-choice]").count(), 0);
+    assert.equal(await cards.count(), 2);
+    assert.match(await cards.first().textContent(), /0\.25|۰٫۲۵/);
+    await search.fill("");
+    const unpicked = picker.locator('[data-atlas-choice][aria-pressed="false"]');
+    await unpicked.first().click();
+    await unpicked.first().click();
+    assert.equal(await cards.count(), 4);
+    assert.equal(await unpicked.first().isDisabled(), true);
+    await panel.getByRole("button", { name: "مشاهده نتیجهٔ مقایسه", exact: true }).click();
+    assert.equal(await panel.getByRole("heading", { name: "نتیجهٔ مقایسه", exact: true }).evaluate(el => el === document.activeElement), true);
+    await assertNoPageOverflow(page, "Four atlas product cards at 360px");
+    await panel.getByRole("button", { name: /^برداشتن / }).last().click();
+    assert.equal(await cards.count(), 3);
+    assert.equal(await unpicked.first().isEnabled(), true);
+    await category.selectOption("formula");
+    assert.equal(await cards.count(), 0);
     await assertNoPageOverflow(page, "360px Atlas comparison");
   } finally {
     await context.close();
@@ -823,7 +884,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     await page.setViewportSize({ width, height: 820 });
     await page.evaluate(() => window.scrollTo(0, 0));
     const navTop = (await page.getByRole("navigation", { name: "ناوبری موبایل" }).boundingBox()).y;
-    for (const id of ["home-cta-symptoms", "home-cta-fever-dose"]) {
+    for (const id of ["home-cta-symptoms", "home-cta-fever-guide"]) {
       const rect = await page.getByTestId(id).boundingBox();
       assert.ok(rect && rect.y >= 0 && rect.y + rect.height <= navTop, `${id} must be reachable in the first ${width}px viewport`);
       assert.ok(rect.height >= 44, "Primary touch targets must remain usable on mobile");
@@ -831,8 +892,37 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     await assertNoPageOverflow(page, `Task-first home ${width}px`);
   }
 
-  const mainHash = new URL(page.url()).hash;
+  await page.getByTestId("home-cta-nutrition-guide").click();
+  const nutrition = page.getByTestId("family-guide-nutrition");
+  await nutrition.waitFor();
+  await assertNoPageOverflow(page, "Family nutrition guide");
+  assert.match(await nutrition.textContent(), /مولتی‌ویتامین اضافه نیاز ندارند/);
+  await nutrition.getByRole("link", { name: "مشاهدهٔ برچسب و اطلاعات مکمل‌ها" }).click();
+  await page.getByTestId("nutrition-family-guide").click();
+  await nutrition.waitFor();
+  await page.goto(`${origin}/?autostart=1#/medicines`, { waitUntil: "networkidle" });
+  await page.getByTestId("medicine-overlap-open").click();
+  await page.getByLabel("داروی اول").waitFor({ state: "visible" });
+  await page.getByTestId("medicine-family-safety-guide").click();
+  await page.getByTestId("family-guide-medicines").getByText(/بی‌خطر بودن مصرف هم‌زمان را ثابت نمی‌کند/).waitFor();
+  await page.goto(`${origin}/?autostart=1#/topics`, { waitUntil: "networkidle" });
+  const topics = page.getByTestId("topics-screen");
+  const groups = topics.getByTestId("topics-category-filters");
+  await groups.waitFor();
+  assert.ok(await groups.getByRole("button").count() > 2);
+  assert.equal(await groups.getByRole("button", { name: "همه", exact: true }).getAttribute("aria-pressed"), "true");
+  await groups.getByRole("button", { name: "خواب و روتین", exact: true }).click();
+  await topics.getByRole("heading", { name: /راهنمای جامع خواب ایمن/ }).waitFor();
+  assert.equal(await topics.getByRole("heading", { name: /رشد و تکامل کودک/ }).count(), 0);
+  await assertNoPageOverflow(page, "Topic categories");
+  // Use a fresh document for the cold-start keyboard check. A fragment-only
+  // goto can resolve before Firefox commits the route/history entry.
+  await page.goto(`${origin}/?autostart=1&qa=keyboard#/home`, { waitUntil: "networkidle" });
+  await page.getByTestId("home-screen").waitFor();
   await page.reload({ waitUntil: "networkidle" });
+  await page.getByTestId("home-screen").waitFor();
+  const mainHash = new URL(page.url()).hash;
+  assert.equal(mainHash, "#/home", "Keyboard test must start on the home route after reload");
   await page.keyboard.press("Tab");
   const skip = page.getByTestId("skip-to-main-link");
   assert.equal(await skip.evaluate(element => element === document.activeElement), true, "The first keyboard stop must offer a visible skip link");
@@ -884,7 +974,9 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.ok(await page.getByTestId("mobile-nav-pharmacist").isVisible());
   assert.equal(await page.getByTestId("mobile-nav-family").count(), 0);
   assert.equal(await page.getByTestId("pharmacist-portal-external-link").getAttribute("href"), "/pharmacist/", "The server-authenticated staff entry must remain reachable");
-  await page.getByTestId("pharmacist-portal-back-family-btn").click();
+  const familyReturn = page.getByTestId("pharmacist-portal-screen").getByRole("button", { name: "بازگشت به فضای خانواده", exact: true });
+  assert.equal(await familyReturn.count(), 1);
+  await familyReturn.click();
   await page.getByTestId("home-screen").waitFor();
   assert.ok(await page.getByTestId("mobile-nav-family").isVisible());
   assert.equal(await page.getByTestId("mobile-nav-pharmacist").count(), 0);
@@ -965,6 +1057,9 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.equal(await report.count(), 0);
 
   await openRoute(page, "fever-dose", "fever-dose-screen");
+  const countdownSafety = await page.getByTestId("dose-countdown-safety-note").textContent();
+  assert.match(countdownSafety, /فقط نوبت‌های ثبت‌شده/);
+  assert.match(countdownSafety, /مصرف بیش‌ازحد/);
   await page.getByTestId("dose-age-input").fill("18");
   await page.getByTestId("dose-weight-input").fill("11");
   await page.getByTestId("formulation-btn-acetaminophen_drops_100").click();
@@ -1013,41 +1108,78 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   const homeOrder = await page.getByTestId("home-screen").evaluate(root => {
     const role = root.querySelector('[data-testid="home-role-entry"]');
     const hero = root.querySelector('[data-testid="home-hero-banner"]');
-    const atlas = root.querySelector('[data-testid="home-product-atlas"]');
-    const toolbox = root.querySelector('[data-testid="home-apothecary-toolbox"]');
-    return Boolean(role && hero && atlas && toolbox &&
+    const tasks = root.querySelector('[data-testid="reference-care-tiles"]');
+    return Boolean(role && hero && tasks &&
       (role.compareDocumentPosition(hero) & Node.DOCUMENT_POSITION_FOLLOWING) &&
-      (hero.compareDocumentPosition(atlas) & Node.DOCUMENT_POSITION_FOLLOWING) &&
-      (atlas.compareDocumentPosition(toolbox) & Node.DOCUMENT_POSITION_FOLLOWING));
+      (hero.compareDocumentPosition(tasks) & Node.DOCUMENT_POSITION_FOLLOWING));
   });
-  assert.equal(homeOrder, true, "Role access, primary care, atlas and extended tools follow the intended reading order");
+  assert.equal(homeOrder, true, "Role access and primary care stay on the shortened homepage");
+  for (const id of ["home-product-atlas", "home-active-safety-digest", "home-vaccine-next-summary", "fever-dose-timeline-card", "home-pharmacist-spotlight", "home-apothecary-toolbox"]) {
+    assert.equal(await page.getByTestId(id).count(), 0, `Repeated homepage section must be removed: ${id}`);
+  }
+  assert.equal(await page.getByTestId("home-urgent-safety-strip").count(), 0, "No empty warnings panel on Home");
+  const toolbarTools = page.getByTestId("open-hub-drawer-btn");
+  await toolbarTools.focus();
+  await page.keyboard.press("Enter");
+  const toolsDialog = page.locator("#mano-tools-dialog");
+  await toolsDialog.waitFor();
+  await toolsDialog.screenshot({ path: "web-artifacts/reference-toolbox-412.png" });
+  for (const id of ["care", "tracking", "learn", "profile"]) {
+    const group = toolsDialog.getByTestId(`tool-group-${id}`);
+    await group.click();
+    assert.equal(await group.getAttribute("aria-pressed"), "true");
+    assert.ok(await toolsDialog.getByTestId(/^hub-destination-/).count(), "Each group retains actual destinations");
+  }
+  await page.keyboard.press("Escape");
+  await toolsDialog.waitFor({ state: "detached" });
+  assert.equal(await toolbarTools.evaluate(el => el === document.activeElement), true);
+  await openRoute(page, "my-child", "my-child-screen");
+  const profileTimeline = page.getByTestId("profile-fever-timeline-section");
+  await profileTimeline.getByTestId("fever-dose-timeline-card").screenshot({ path: "web-artifacts/reference-timeline-412.png" });
+  const vaccineRow = page.getByTestId("child-hub-vaccines");
+  await vaccineRow.getByTestId("profile-vaccine-next-summary").waitFor();
+  assert.equal(await page.getByTestId("profile-vaccine-next-summary").count(), 1);
+  await page.getByTestId("home-active-safety-digest").waitFor();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await assertNoPageOverflow(page, "Reference child profile 412px");
+  await page.screenshot({ path: "web-artifacts/reference-child-profile-412.png" });
+  await openRoute(page, "home", "home-screen");
+  assert.equal(await page.getByTestId("reference-care-tiles").getByRole("button").count(), 4);
+  await page.getByTestId("reference-care-symptoms").click();
+  await page.getByTestId("symptom-category-breathing").click();
+  assert.equal(await page.getByTestId("symptom-category-breathing").getAttribute("aria-pressed"), "true");
+  assert.ok(await page.getByTestId("symptom-flow-btn-cough").isVisible());
+  assert.equal(await page.getByTestId("symptom-flow-btn-fever").count(), 0);
+  assert.ok(await page.getByTestId("symptom-emergency-guide-btn").isVisible());
+  await page.getByTestId("symptom-category-all").click();
+  assert.ok(await page.getByTestId("symptom-flow-btn-fever").isVisible());
+  await openRoute(page, "home", "home-screen");
   assert.equal(await page.getByTestId("hero-emergency-status").count(), 0);
   assert.equal(await page.getByTestId("hero-quick-call-115-btn").count(), 0);
   assert.ok(await page.getByTestId("hero-quick-emergency-btn").isVisible());
-  assert.doesNotMatch(await page.getByTestId("orbit-hero-trust-strip").textContent(), /پاسخ سریع/);
-  assert.match(await page.getByTestId("home-pharmacist-spotlight").textContent(), /برای علائم خطر منتظر پاسخ نمانید/);
-  const coreToggle = page.getByTestId("home-drawer-core-toggle");
-  assert.equal(await coreToggle.getAttribute("aria-expanded"), "false");
-  await coreToggle.click();
-  await page.getByTestId("home-tool-faq").waitFor({ state: "visible" });
-  await page.getByTestId("toolbox-sheet-close-btn").click();
-  const moreToggle = page.getByTestId("home-more-tools-toggle");
-  assert.equal(await moreToggle.getAttribute("aria-expanded"), "false", "Secondary tools drawer should initially reduce visual load");
-  await moreToggle.click();
-  const moreToolsDetails = page.getByTestId("home-more-tools-panel");
-  await moreToolsDetails.waitFor({ state: "visible" });
-  assert.equal(await moreToggle.getAttribute("aria-expanded"), "true");
-  assert.equal(await page.getByRole("dialog", { name: "کشوی سایر ابزارها و راهنماهای تخصصی" }).isVisible(), true);
-  for (const group of ["care", "tracking", "learn"]) {
-    assert.ok(await page.getByTestId(`home-guide-group-${group}`).isVisible());
-  }
-  const reduced = await moreToggle.locator("svg").last().evaluate(element => ({
-    matches: matchMedia('(prefers-reduced-motion: reduce)').matches,
-    duration: getComputedStyle(element).transitionDuration,
-  }));
-  assert.equal(reduced.matches, true);
-  assert.ok(reduced.duration.split(',').every(value => Number.parseFloat(value) <= 0.001), "Reduced-motion preference must suppress decorative transitions");
-
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await toolbarTools.hover();
+  const tabletFlyout = page.getByTestId("header-tools-flyout");
+  await tabletFlyout.waitFor({ state: "visible" });
+  const tabletPanel = await tabletFlyout.boundingBox();
+  assert.ok(tabletPanel && tabletPanel.x >= 0 && tabletPanel.x + tabletPanel.width <= 1025, "Flyout remains visible when tablet navigation wraps");
+  await page.keyboard.press("Escape");
+  await tabletFlyout.waitFor({ state: "detached" });
+  await page.mouse.move(500, 630);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await toolbarTools.hover();
+  const flyout = page.getByTestId("header-tools-flyout");
+  await flyout.waitFor({ state: "visible" });
+  const panelBounds = await flyout.boundingBox();
+  assert.ok(panelBounds && panelBounds.x >= 0 && panelBounds.x + panelBounds.width <= 1441, "RTL flyout stays inside the desktop viewport");
+  await page.keyboard.press("Escape");
+  await flyout.waitFor({ state: "detached" });
+  await page.mouse.move(720, 620);
+  await toolbarTools.hover();
+  await flyout.getByTestId("header-tool-vaccines").click();
+  await page.waitForURL(url => url.hash === "#/vaccines");
+  await flyout.waitFor({ state: "detached" });
+  await openRoute(page, "home", "home-screen");
   await page.setViewportSize({ width: 360, height: 820 });
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
   const roleLayout = await page.getByTestId('home-role-entry').evaluate(async section => {
@@ -1055,9 +1187,31 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const family = section.querySelector('[data-testid="home-family-entry"]')?.getBoundingClientRect();
     const pharmacist = section.querySelector('[data-testid="home-pharmacist-entry"]')?.getBoundingClientRect();
+    const brokenWords = [];
+    for (const id of ['home-family-title', 'home-family-description', 'home-pharmacist-title', 'home-pharmacist-description']) {
+      const label = section.querySelector('#' + id);
+      const bounds = label?.getBoundingClientRect();
+      if (!bounds?.width || !bounds.height || !label.textContent.trim()) {
+        brokenWords.push([id, 'missing or hidden label']);
+        continue;
+      }
+      const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        for (const match of node.data.matchAll(/\S+/gu)) {
+          range.setStart(node, match.index);
+          range.setEnd(node, match.index + match[0].length);
+          const parts = [...range.getClientRects()].filter(rect => rect.width > 0);
+          if (!parts.length || parts.some(rect =>
+            Math.abs(rect.top - parts[0].top) > 2 || rect.left < bounds.left - 1 || rect.right > bounds.right + 1
+          )) brokenWords.push([id, match[0]]);
+        }
+      }
+    }
     // Read both positions in the same frame so Chromium scroll anchoring after
     // changing root text size cannot shift the coordinate origin between reads.
     return family && pharmacist ? {
+      brokenWords,
       familyBottom: family.bottom, pharmacistTop: pharmacist.top,
       familyWidth: family.width, pharmacistWidth: pharmacist.width,
       familyLeft: family.left, pharmacistLeft: pharmacist.left,
@@ -1071,28 +1225,13 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     `Role entry cards must stack rather than split Persian words into narrow columns at 200% text size: ${JSON.stringify(roleLayout)}`);
   assert.ok(roleLayout.familyTextWidth >= 160 && roleLayout.pharmacistTextWidth >= 160,
     `Role cards must leave space for Persian text at 200% size: ${JSON.stringify(roleLayout)}`);
+  assert.deepEqual(roleLayout.brokenWords, [], 'Persian role titles and descriptions must wrap between words at 200%');
   await assertNoPageOverflow(page, "200% text-size home reflow");
-  const atlasCopy = await page.getByTestId('home-atlas-copy').boundingBox();
-  assert.ok(atlasCopy && atlasCopy.width >= 160,
-    'Atlas text must retain at least 160px at 360px viewport with 200% text size');
+  assert.ok(await page.getByTestId('home-atlas-shortcut').isVisible(), 'Atlas remains directly accessible at 200%');
   for (const control of await page.locator('header button').all()) {
     const rect = await control.boundingBox();
     if (rect) assert.ok(rect.x >= 0 && rect.x + rect.width <= 361, "Header controls must not clip at 200% text size");
   }
-  // At 200% root text size, every expanded task must fit the unobscured
-  // viewport. Keep its entire title and description, including safety caveats.
-  const availableTaskHeight = await page.evaluate(() =>
-    document.querySelector('nav[aria-label="ناوبری موبایل"]').getBoundingClientRect().top -
-    document.querySelector('header').getBoundingClientRect().height - 14);
-  for (const task of await page.locator('[data-testid^="home-tool-"], [data-testid="home-more-tools-toggle"], [data-testid^="home-drawer-"][aria-haspopup="dialog"]').all()) {
-    if (!(await task.isVisible())) continue;
-    const bounds = await task.boundingBox();
-    assert.ok(bounds && bounds.height <= availableTaskHeight,
-      `Enlarged task must fit the unobscured viewport: ${await task.getAttribute("data-testid")} (${bounds?.height}px / ${availableTaskHeight}px)`);
-  }
-  await page.keyboard.press("Escape");
-  await moreToolsDetails.waitFor({ state: "hidden" });
-  assert.equal(await moreToggle.getAttribute("aria-expanded"), "false");
   await page.evaluate(() => { window.scrollTo(0, 0); document.activeElement?.blur(); });
   await page.keyboard.press("Control+Home");
   const assertVisibleKeyboardFocus = async (key, stops) => {
@@ -1145,12 +1284,16 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const catalog = section.getByTestId("atlas-catalog-results");
     // No query: opening the catalog shows a registered product image on the first page.
     if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
-    const ordinaryRow = catalog.locator("ul > li").filter({ hasText: "مرجع تصویری عمومی" })
-      .filter({ hasNotText: "فقط شناسایی بسته" }).filter({ has: page.locator("img") }).first();
+    const ordinaryRow = catalog.locator("ul > li")
+      .filter({ hasNotText: "فقط شناسایی بسته" }).filter({ has: page.locator("img") })
+      .filter({ hasNot: page.getByTestId("atlas-result-photo-status") }).first();
     const browsePhoto = ordinaryRow.locator("img");
     await browsePhoto.scrollIntoViewIfNeeded();
     await browsePhoto.evaluate(image => image.decode());
     assert.equal(await search.inputValue(), "");
+    assert.doesNotMatch(await ordinaryRow.innerText(), /مرجع تصویری عمومی/);
+    const gallery = section.getByTestId("atlas-public-results");
+    assert.equal(await gallery.count(), 0, "Unscoped atlas has no mixed photo gallery");
     for (const q of ["NAN AL 110", "نان ال ۱۱۰"]) {
       await search.fill(q);
       await notice.waitFor();
@@ -1167,6 +1310,17 @@ async function verifyRetiredAtlasSearch(browser, errors) {
       await notice.waitFor({ state: "detached" });
       await catalog.getByText(/NAN Expertpro LF/).waitFor();
       assert.equal(await catalog.locator("ul > li").count(), 1, "Only the active LF record should match an exact LF query");
+    }
+    await search.fill("NAN HA2");
+    await catalog.locator('[data-atlas-product-link="family:nan-ha-2"]').waitFor();
+    assert.equal(await catalog.getByTestId("atlas-result-open").getAttribute("href"), "#/product-atlas/" + encodeURIComponent("family:nan-ha-2"));
+    assert.equal(await catalog.locator("ul > li").count(), 1);
+    for (const [query, guideId] of [["تب‌سنج", "thermometry"], ["ترمومتر", "thermometry"], ["سرنگ", "oral_syringe_liquid"]]) {
+      await search.fill(query);
+      const guide = catalog.getByTestId("atlas-device-guide");
+      await guide.waitFor();
+      assert.equal(await guide.getAttribute("href"), "#/devices?guide=" + guideId);
+      assert.equal(await catalog.locator("ul > li").count(), 0, "A device guide is not a product");
     }
     for (const [q, key] of [
       ["فولیمکس", "family:alltone-folimax-30"],
@@ -1201,14 +1355,13 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     const status = section.getByTestId("atlas-search-status");
-    const category = section.getByLabel("دسته‌بندی", { exact: true });
     const subcategory = section.getByTestId("atlas-subcategory-filters").getByRole("combobox");
     const shelves = section.getByTestId("atlas-quick-categories");
-    await shelves.locator("summary").filter({ hasText: "دارو و مکمل" }).click();
+    await shelves.getByRole("button", { name: "دارو و مکمل", exact: true }).click();
     const medicine = shelves.getByRole("button", { name: /^داروها/ });
     await medicine.click();
     assert.equal(await medicine.getAttribute("aria-pressed"), "true");
-    assert.equal(await category.inputValue(), "medicine");
+    assert.equal(await medicine.getAttribute("aria-pressed"), "true");
     await subcategory.selectOption("antiviral");
     const pulmicort = "پالمیکورت ۰٫۲۵ mg/mL";
     await search.fill(pulmicort);
@@ -1222,10 +1375,16 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     await catalog.locator('[data-atlas-product-link="family:pulmicort-cobel-neb-025"]').waitFor();
     assert.equal(await catalog.locator("ul > li").count(), 1);
     assert.equal(await search.inputValue(), pulmicort, "Widening the subcategory must keep the original query");
-    assert.equal(await category.inputValue(), "medicine");
+    assert.equal(await medicine.getAttribute("aria-pressed"), "true");
     assert.equal(await subcategory.inputValue(), "");
     assert.equal(await search.evaluate(element => element === document.activeElement), true);
     assert.doesNotMatch(await status.textContent(), /ضد ویروس/);
+    const atlasHash = await page.evaluate(() => location.hash);
+    await section.getByRole("link", { name: "رفتن به نتایج", exact: true }).click();
+    const resultJump = section.locator("#atlas-browse-results");
+    assert.equal(await resultJump.evaluate(node => node === document.activeElement), true);
+    assert.equal(await page.evaluate(() => location.hash), atlasHash);
+
     await assertNoPageOverflow(page, "320px Atlas query widening at 200% text size");
 
     // A detail round-trip belongs to the same mounted browse session.
@@ -1236,13 +1395,13 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     await detail.getByRole("button", { name: "بازگشت به اطلس", exact: true }).click();
     await result.waitFor();
     assert.equal(await search.inputValue(), pulmicort);
-    assert.equal(await category.inputValue(), "medicine");
+    assert.equal(await medicine.getAttribute("aria-pressed"), "true");
     assert.equal(await subcategory.inputValue(), "respiratory");
     assert.equal(await result.evaluate(element => element === document.activeElement), true, "Returning should focus the opened product");
 
     const clearFilters = section.getByRole("button", { name: "پاک‌کردن فیلتر", exact: true });
     await clearFilters.click();
-    assert.equal(await category.inputValue(), "");
+    assert.equal(await shelves.getByRole("button", { name: "همه محصولات", exact: true }).getAttribute("aria-pressed"), "true");
     assert.equal(await subcategory.count(), 0);
     assert.ok(await clearFilters.isDisabled());
     assert.equal(await search.inputValue(), pulmicort, "Clearing filters must not erase the exact package query");
@@ -1490,6 +1649,21 @@ async function verifyHistoricalCareCardPrintIdentity(browser, errors) {
     await openRoute(page, "my-child", "my-child-screen");
     await saveProfile(otherAlias, 48);
     await openRoute(page, "care-cards", "care-cards-screen");
+    const localSummaryNotice = await page.getByTestId("local-care-summary-notice").textContent();
+    assert.match(localSummaryNotice, /دستور صادرشده یا تأییدشده داروساز نیستند/);
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { async writeText(text) { window.__manoTestCopiedCareCard = text; } },
+      });
+    });
+    const printButton = page.getByTestId(`care-card-print-${card.id}`);
+    await printButton.locator("..").getByRole("button", { name: "کپی", exact: true }).click();
+    const copied = await page.evaluate(() => window.__manoTestCopiedCareCard);
+    assert.equal(typeof copied, "string", "Copy handler must provide text to the clipboard");
+    assert.ok(copied.includes(localSummaryNotice), "Copied care card must retain its local-summary trust boundary");
+    assert.ok(copied.includes(card.footerNoteFa));
+    assert.ok(copied.includes(originalAlias) && !copied.includes(otherAlias), "Copy must use only saved card data");
     // Capture the actual DOM generated by the print handler without opening an OS print dialog.
     await page.evaluate(() => {
       const printDocument = document.implementation.createHTMLDocument("synthetic print");
@@ -1502,6 +1676,8 @@ async function verifyHistoricalCareCardPrintIdentity(browser, errors) {
     await page.getByTestId(`care-card-print-${card.id}`).click();
     const printed = await page.evaluate(() => window.__manoTestPrintedCareCard);
     assert.equal(typeof printed, "string", "Print handler must create a printable document");
+    assert.ok(printed.includes(localSummaryNotice), "Printed care card must retain its local-summary trust boundary");
+    assert.ok(printed.includes(card.footerNoteFa));
     assert.ok(printed.includes(originalAlias), "Historical card must retain the original child identity");
     assert.ok(!printed.includes(otherAlias), "Historical print must not contain the current profile identity");
     assert.deepEqual((await savedSnapshot(page)).careCards.find(entry => entry.id === card.id), card);
@@ -1588,8 +1764,7 @@ async function verifyClinicalPrivacyAndDeletion(browser, errors) {
     localStorage.setItem("mano_kid_v2_store", JSON.stringify(state));
   });
   await page.reload({ waitUntil: "networkidle" });
-  await openRoute(page, "home", "home-screen");
-  await page.getByTestId("home-screen").waitFor();
+  await openRoute(page, "my-child", "my-child-screen");
   await page.getByTestId("timeline-add-temp-btn").click();
   const tempDialog = page.getByRole("dialog", { name: "ثبت دمای جدید کودک" });
   assert.equal(await page.getByTestId("timeline-temp-input").inputValue(), "", "Temperature must not be fabricated");
@@ -1635,6 +1810,25 @@ async function verifyClinicalPrivacyAndDeletion(browser, errors) {
   await page.getByTestId("timeline-add-temp-btn").click();
   assert.equal(await page.getByTestId("timeline-temp-input").inputValue(), "", "A new record must not reuse a previous measured value");
   await tempDialog.getByRole("button", { name: "بستن", exact: true }).click();
+  // Use synthetic local records to confirm that compaction never hides earlier events permanently.
+  for (let index = 0; index < 4; index += 1) {
+    await page.getByTestId("timeline-add-temp-btn").click();
+    await page.getByTestId("timeline-temp-input").fill("36.5");
+    await page.getByTestId("timeline-temp-site-select").selectOption("زیر بغل (دیجیتال)");
+    await page.getByTestId("timeline-temp-time-input").fill(await recordedTime(page));
+    await page.getByTestId("timeline-temp-save-btn").click();
+    await tempDialog.waitFor({ state: "hidden" });
+  }
+  const historyCard = page.getByTestId("profile-fever-timeline-section");
+  const historyToggle = historyCard.getByTestId("timeline-expand-history");
+  const historyRows = historyCard.getByRole("button", { name: "حذف ثبت", exact: true });
+  assert.equal(await historyToggle.getAttribute("aria-expanded"), "false");
+  assert.equal(await historyRows.count(), 4);
+  await historyToggle.click();
+  assert.equal(await historyToggle.getAttribute("aria-expanded"), "true");
+  assert.equal(await historyRows.count(), 6);
+  await historyToggle.click();
+  assert.equal(await historyRows.count(), 4);
   console.log("Extended clinical browser checks passed: fractional age, DOB reconciliation, empty timeline forms, exact-age neonatal fever.");
 
   // Same-origin tabs must both forget saved records and dirty form drafts.
@@ -1695,6 +1889,9 @@ async function verifyClinicalPrivacyAndDeletion(browser, errors) {
 
   await openRoute(page, "faq", "faq-screen");
   const canonicalQuestion = await page.locator("article button[aria-expanded]").first().innerText();
+  const documentedQaToggle = page.getByTestId("faq-documented-qa-toggle");
+  assert.equal(await documentedQaToggle.getAttribute("aria-expanded"), "false");
+  await documentedQaToggle.click();
   await page.locator("#documented-qa-input").fill(canonicalQuestion);
   await page.getByRole("button", { name: "دریافت پاسخ مستند", exact: true }).click();
   await page.getByText(localAiError).first().waitFor();
@@ -1755,6 +1952,7 @@ try {
 
   browser = await browserType.launch({ headless: true });
   await verifyMagazine(browser, origin);
+  await verifyScopedCatalogNavigation(browser, origin);
   await verifyLazyRouteFailureRecovery(browser);
   const context = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, locale: "fa-IR" });
   const page = await context.newPage();
@@ -1767,10 +1965,7 @@ try {
   assert.ok(await page.getByRole("navigation", { name: "ناوبری موبایل" }).isVisible());
   assert.equal(await page.locator(".shell").count(), 0, "Primary entry must mount React rather than the separate design demo");
   assert.match(await page.getByTestId("home-child-age").textContent(), /ثبت نشده|نامشخص/);
-  const vaccineHome = page.getByTestId("home-vaccine-next-summary");
-  assert.ok(await vaccineHome.isVisible());
-  assert.match(await vaccineHome.textContent(), /تاریخ تولد کودک/);
-  assert.doesNotMatch(await vaccineHome.textContent(), /موعد بعدی/);
+  assert.equal(await page.getByTestId("home-vaccine-next-summary").count(), 0);
   const followUpSafety = page.getByTestId("home-follow-up-safety");
   assert.ok(await followUpSafety.isVisible());
   assert.match(await followUpSafety.textContent(), /علائم خطر فوراً/);
@@ -1800,18 +1995,37 @@ try {
     await page.screenshot({ path: `web-artifacts/react-home-${width}.png`, fullPage: true });
   }
 
-  await page.getByTestId("home-cta-fever-dose").click();
+
+  await page.getByTestId("home-cta-fever-guide").click();
+  const familyFever = page.getByTestId("family-guide-fever");
+  await familyFever.waitFor();
+  await familyFever.getByRole("button", { name: "علائم خطر و مراجعهٔ فوری" }).click();
+  await page.locator("#mano-offline-emergency-dialog").waitFor();
+  await page.keyboard.press("Escape");
+  assert.match(await familyFever.textContent(), /دو فرآوردهٔ حاوی استامینوفن/);
+  await familyFever.getByTestId("family-guide-fever-dose").click();
   const age = page.getByTestId("dose-age-input");
   const weight = page.getByTestId("dose-weight-input");
   const checkbox = page.getByTestId("dose-label-confirm-checkbox");
   const result = page.getByTestId("dose-calculated-result");
-  const save = page.getByTestId("dose-save-timeline-btn");
+  const calculator = page.getByTestId("fever-dose-screen");
   await age.waitFor({ state: "visible" });
   assert.equal(await age.inputValue(), "", "A missing age must remain empty");
   assert.equal(await weight.inputValue(), "", "A missing measured weight must remain empty");
   assert.equal(await result.count(), 0, "A fresh profile must not receive a numerical dose");
   assert.equal(await checkbox.count(), 0, "Bottle confirmation cannot bypass missing age or weight");
-  assert.equal(await save.count(), 0, "A fabricated dose cannot be saved");
+  const calculatorUrl = page.url();
+  const preview = calculator.getByTestId("dose-syringe-preview");
+  assert.ok(await preview.isVisible());
+  const emptySyringe = preview.getByTestId("empty-oral-syringe");
+  assert.ok(await emptySyringe.locator("svg").isVisible());
+  assert.ok(await emptySyringe.getByTestId("oral-syringe-graduation").count() > 1, "An empty syringe shows non-dose graduation labels");
+  assert.equal(await emptySyringe.getByTestId("oral-syringe-liquid").count(), 0);
+  const emptyPistonStyle = await emptySyringe.getByTestId("oral-syringe-piston").getAttribute("style");
+  assert.match(emptyPistonStyle, /translateX\(0px\)/);
+  assert.ok(await preview.evaluate(el => el.previousElementSibling?.tagName === "HEADER"), "Syringe preview is the first section");
+  assert.equal(await calculator.getByTestId("dose-save-timeline-btn").count(), 0);
+  assert.equal(await calculator.getByTestId("fever-dose-timeline-card").count(), 0);
 
   await age.fill("18");
   assert.equal(await result.count(), 0, "Age alone must not reveal a dose");
@@ -1821,62 +2035,44 @@ try {
   assert.equal(await page.getByTestId("educational-syringe-scale").count(), 0, "Unconfirmed volume must not reveal a syringe marker");
   await checkbox.check();
   await result.waitFor({ state: "visible" });
-  assert.ok(await page.getByTestId("educational-syringe-scale").isVisible(), "Confirmed in-range educational volume can show a schematic");
-  assert.ok(await page.getByTestId("oral-volume-units-guide").isVisible(), "Existing safe unit guide is reachable from calculator");
-  assert.ok(await save.isVisible());
-  assert.ok(await save.isDisabled(), "A calculated dose is not an administered dose until explicitly confirmed");
-  const actualVolume = page.getByTestId("dose-actual-volume");
-  const actualTimeInput = page.getByTestId("dose-actual-time");
-  const administered = page.getByTestId("dose-administered-confirm");
-  assert.equal(await actualVolume.inputValue(), "");
-  assert.equal(await actualTimeInput.inputValue(), "");
-  assert.ok(await administered.isDisabled(), "A checkbox alone cannot record a calculated dose");
-  const localTime = (date) => {
-    const pad = n => String(n).padStart(2, "0");
-    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-  };
-  const past = await page.evaluate(() => Date.now() - 30 * 60 * 1000);
-  await actualVolume.fill("۲٫۷۵");
-  await actualTimeInput.fill(localTime(new Date(past + 3600000)));
-  assert.ok(await administered.isDisabled(), "Future administration must be blocked");
-  await actualTimeInput.fill(localTime(new Date(past)));
-  await administered.check();
-  assert.equal(await save.isDisabled(), false);
-  await actualVolume.fill("2 75");
-  assert.equal(await administered.isChecked(), false);
-  assert.ok(await save.isDisabled());
-  await actualVolume.fill("۲٫۷۵");
-  await administered.check();
-  assert.equal(await save.isDisabled(), false);
-  await save.click();
-  const timeline = page.getByTestId("fever-dose-timeline-card");
-  await timeline.getByText("2.75 mL", { exact: true }).waitFor();
-  const expectedAdministeredAt = await page.evaluate(value => new Date(value).getTime(), localTime(new Date(past)));
-  await page.waitForFunction(expected => JSON.parse(localStorage.getItem("mano_kid_v2_store") || "null")?.doseLogs.some(log => log.volumeMlText === "2.75 mL" && log.timestampMs === expected), expectedAdministeredAt);
-  const recorded = (await savedSnapshot(page)).doseLogs.find(log => log.volumeMlText === "2.75 mL");
-  assert.equal(recorded.timestampMs, expectedAdministeredAt, "Store the actual administration time, not save time");
-  assert.ok(recorded.recordedAtMs > recorded.timestampMs);
-  assert.equal(recorded.reportedLiquidLabel?.provenance, "caregiver-reported");
-  assert.equal(recorded.reportedLiquidLabel?.weightAtDoseKg, undefined);
-  assert.equal(await actualVolume.inputValue(), "", "A saved entry clears the previous draft");
-  assert.equal(await actualTimeInput.inputValue(), "");
-  assert.ok(await save.isDisabled(), "A second click cannot repeat the prior administration");
-  await actualVolume.fill("۲٫۷۵");
-  await actualTimeInput.fill(localTime(new Date(past)));
-  await administered.check();
-
+  const visualResult = result.getByTestId("dose-visual-result");
+  const doseSchematic = visualResult.getByTestId("educational-syringe-scale");
+  assert.ok(await doseSchematic.isVisible(), "The confirmed marked syringe must be visible with the numeric result");
+  assert.ok(await result.evaluate(el => el.previousElementSibling?.tagName === "HEADER" && !el.closest("details")), "The marked syringe and numeric result are at the top without disclosure");
+  assert.ok(await page.getByTestId("oral-volume-units-guide").isVisible());
+  assert.equal(await calculator.getByTestId("dose-actual-volume").count(), 0);
+  const numericVolume = visualResult.getByTestId("confirmed-dose-volume");
+  const shownVolume = await numericVolume.innerText();
+  const markerLabel = doseSchematic.locator("svg[aria-label]");
+  const shownMarker = await markerLabel.getAttribute("aria-label");
+  const piston = doseSchematic.getByTestId("oral-syringe-piston");
+  const liquid = doseSchematic.getByTestId("oral-syringe-liquid");
+  const pistonStyle = await piston.getAttribute("style");
+  const liquidStyle = await liquid.getAttribute("style");
+  assert.notEqual(pistonStyle, emptyPistonStyle);
+  assert.match(await piston.getAttribute("class"), /mano-syringe-piston-moving/);
+  assert.match(await liquid.getAttribute("class"), /mano-syringe-liquid-moving/);
+  assert.equal(await emptySyringe.count(), 0);
   await weight.fill("12");
   await result.waitFor({ state: "hidden" });
-  assert.equal(await checkbox.isChecked(), false, "Changing measured weight must invalidate previous confirmation");
+  assert.equal(await checkbox.isChecked(), false, "Weight changes invalidate confirmation");
+  assert.ok(await emptySyringe.isVisible());
+  assert.equal(await emptySyringe.getByTestId("oral-syringe-liquid").count(), 0);
+  assert.equal(await emptySyringe.getByTestId("oral-syringe-piston").getAttribute("style"), emptyPistonStyle);
+  assert.equal(await calculator.getByTestId("educational-syringe-scale").count(), 0);
   await checkbox.check();
-  await result.waitFor({ state: "visible" });
-  assert.equal(await page.getByTestId("dose-administered-confirm").isChecked(), false, "Changing the proposed dose must also invalidate administration confirmation");
-  assert.equal(await actualVolume.inputValue(), "");
-  assert.equal(await actualTimeInput.inputValue(), "");
-  assert.ok(await save.isDisabled());
+  assert.notEqual(await numericVolume.innerText(), shownVolume, "Changing weight updates the confirmed numeric volume");
+  assert.notEqual(await markerLabel.getAttribute("aria-label"), shownMarker, "The syringe changes with the confirmed volume");
+  assert.notEqual(await piston.getAttribute("style"), pistonStyle);
+  assert.notEqual(await liquid.getAttribute("style"), liquidStyle);
   await age.fill("19");
   await result.waitFor({ state: "hidden" });
-  assert.equal(await checkbox.isChecked(), false, "Changing age must invalidate previous confirmation");
+  assert.equal(await checkbox.isChecked(), false, "Age changes invalidate confirmation");
+  await checkbox.check();
+  await page.getByTestId("formulation-btn-ibuprofen_syrup_100_5").click();
+  assert.equal(await checkbox.isChecked(), false, "Drug and concentration changes invalidate confirmation");
+  assert.equal(await calculator.getByTestId("educational-syringe-scale").count(), 0);
+  await page.getByTestId("formulation-btn-acetaminophen_syrup_120_5").click();
   await weight.fill("");
   await page.getByTestId("dose-blocked-alert").waitFor({ state: "visible" });
   assert.equal(await checkbox.count(), 0, "Clearing a measurement must restore the missing-data lock");
@@ -1896,9 +2092,58 @@ try {
     await assertNoPageOverflow(page, `React dose ${width}px`);
   }
   await page.screenshot({ path: "web-artifacts/react-dose-infant-locked.png", fullPage: true });
+  await page.getByTestId("dose-profile-timeline-link").click();
+  await page.getByTestId("my-child-screen").waitFor();
+  const profileTimeline = page.getByTestId("profile-fever-timeline-section");
+  assert.ok(await profileTimeline.getByTestId("timeline-add-temp-btn").isVisible());
+  await profileTimeline.getByTestId("timeline-add-dose-btn").click();
+  const actualDoseDialog = page.getByRole("dialog", { name: "ثبت نوبت داروی تب‌بر" });
+  const profileSave = actualDoseDialog.getByTestId("timeline-dose-save-btn");
+  const actualTime = actualDoseDialog.getByTestId("timeline-dose-time-input");
+  assert.ok(await profileSave.isDisabled(), "No calculation is copied to the actual-administration form");
+  await actualDoseDialog.getByTestId("timeline-dose-acetaminophen-btn").click();
+  await actualDoseDialog.getByTestId("timeline-dose-form-input").fill("شربت");
+  await actualDoseDialog.getByTestId("timeline-dose-amount-input").fill("۲٫۷۵");
+  await actualDoseDialog.getByTestId("timeline-dose-unit-select").selectOption("mL");
+  await actualDoseDialog.getByTestId("timeline-label-mg").fill("120");
+  await actualDoseDialog.getByTestId("timeline-label-ml").fill("5");
+  await actualDoseDialog.getByTestId("timeline-label-confirm").check();
+  await actualTime.fill("2099-01-01T10:00");
+  assert.ok(await profileSave.isDisabled(), "Future administration must be blocked");
+  const pastActualTime = await recordedTime(page);
+  await actualTime.fill(pastActualTime);
+  await profileSave.click();
+  await actualDoseDialog.waitFor({ state: "hidden" });
+  await profileTimeline.getByText("2.75 mL", { exact: true }).waitFor();
+  const expectedAdministeredAt = await page.evaluate(value => new Date(value).getTime(), pastActualTime);
+  await page.waitForFunction(expected => JSON.parse(localStorage.getItem("mano_kid_v2_store") || "null")?.doseLogs.some(log => log.volumeMlText === "2.75 mL" && log.timestampMs === expected), expectedAdministeredAt);
+  const recorded = (await savedSnapshot(page)).doseLogs.find(log => log.volumeMlText === "2.75 mL");
+  assert.ok(recorded.recordedAtMs > recorded.timestampMs);
+  assert.equal(recorded.reportedLiquidLabel?.provenance, "caregiver-reported");
+  assert.equal(recorded.reportedLiquidLabel?.weightAtDoseKg, undefined);
+  await page.goto(calculatorUrl);
+  await age.fill("18");
+  await weight.fill("11");
+  await page.getByTestId("formulation-btn-acetaminophen_syrup_120_5").click();
+  await checkbox.check();
+  const blockedCopy = page.getByRole("button", { name: /کپی متوقف است/ });
+  await blockedCopy.waitFor();
+  assert.ok(await blockedCopy.isDisabled());
+  assert.equal(await page.getByTestId("educational-syringe-scale").count(), 0, "A recent recorded dose hides the marker");
+  assert.equal(await result.locator("bdi").count(), 0);
 
   await page.getByRole("navigation", { name: "ناوبری موبایل" }).getByRole("button", { name: "خانه", exact: true }).click();
   await page.getByTestId("home-cta-symptoms").click();
+  const navigator = page.getByTestId("symptom-navigator-screen");
+  for (const [heading, ids] of [
+    ["تب", ["fever"]], ["سرفه، تنفس و بینی", ["cough", "wet_cough", "runny_nose"]],
+    ["گوارش", ["diarrhea_vomiting", "abdominal_pain", "constipation"]],
+    ["پوست و پوشک", ["skin_rash", "diaper_rash"]], ["چشم و گوش", ["eye", "ear"]],
+  ]) {
+    const group = navigator.getByRole("region", { name: heading, exact: true });
+    for (const id of ids) await group.getByTestId(`symptom-flow-btn-${id}`).waitFor();
+  }
+  assert.equal(await navigator.locator('[data-testid^="symptom-flow-btn-"]').count(), 11);
   assert.equal(await page.getByTestId("triage-temp-input").inputValue(), "", "Triage must not invent a measured temperature");
   assert.equal(await page.getByTestId("triage-duration-input").inputValue(), "", "Triage must not invent symptom duration");
   assert.equal(await page.getByTestId("triage-result-GENERAL_EDUCATIONAL").count(), 0, "Unknown age and measurements must not produce a home-care conclusion");
@@ -1910,6 +2155,7 @@ try {
   assert.match(await page.getByTestId("triage-outcome-panel").textContent(), /فوری|اورژانس/);
   await page.screenshot({ path: "web-artifacts/react-infant-fever-triage.png", fullPage: true });
 
+  await verifyGuestPreviewScreen(browser);
   await verifyHistoricalCareCardPrintIdentity(browser, errors);
   await verifyIronProductDesign(browser);
   await verifyClinicalPrivacyAndDeletion(browser, errors);

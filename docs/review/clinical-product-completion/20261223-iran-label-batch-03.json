@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "bb328189c307127c2131fd874b8b975940a7dad5",
+  "sourceScope": "Manufacturer instructions for identified bottle size only. Do not copy post-opening windows across PediaBest variants; these records do not modify product/runtime data.",
+  "records": [
+    {
+      "key": "family:pediabest-multivitamin-drops-30",
+      "manufacturerPage": "https://www.pediabest.com/multivitamin-drop/",
+      "presenceOfExactIranLabel": false,
+      "manufacturerEvidence": {
+        "manufacturerProductFa": "قطره مولتی‌ویتامین پرتقالی",
+        "packageVolumeMl": 30,
+        "postOpeningDays": 30,
+        "postOpeningStorage": "یخچال؛ شرکت در متن صفحه برای این شرط دمای عددی درج نکرده است."
+      },
+      "holdReason": "بازبینی برچسب همین عرضهٔ ایران و شرایط نسخه جاری پیش از نمایش به خانواده؛ مقدار مواد، سن، دوز و ادعاهای بالینی اعمال نشد.",
+      "reviewStatus": "manufacturer_page_evidence_pending_exact_local_label_and_pharmacist",
+      "ingredientsConcentration": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:pediabest-d3-30",
+      "manufacturerPage": "https://www.pediabest.com/vitamin-d/",
+      "presenceOfExactIranLabel": false,
+      "manufacturerEvidence": {
+        "manufacturerProductFa": "قطره ویتامین D3",
+        "packageVolumeMl": 30,
+        "postOpeningDays": 50,
+        "postOpeningStorage": "یخچال؛ شرکت در متن صفحه برای این شرط دمای عددی درج نکرده است."
+      },
+      "holdReason": "بازبینی برچسب همین عرضهٔ ایران و شرایط نسخه جاری پیش از نمایش به خانواده؛ مقدار مواد، سن، دوز و ادعاهای بالینی اعمال نشد.",
+      "reviewStatus": "manufacturer_page_evidence_pending_exact_local_label_and_pharmacist",
+      "ingredientsConcentration": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:pediabest-zinc-plus-multi-150",
+      "manufacturerPage": "https://www.pediabest.com/zinc-plus-multi/",
+      "presenceOfExactIranLabel": false,
+      "manufacturerEvidence": {
+        "manufacturerProductFa": "مایع زینک پلاس مولتی با طعم لیمو",
+        "packageVolumeMl": 150,
+        "postOpeningDays": 30,
+        "postOpeningStorage": "یخچال؛ شرکت در متن صفحه برای این شرط دمای عددی درج نکرده است."
+      },
+      "holdReason": "بازبینی برچسب همین عرضهٔ ایران و شرایط نسخه جاری پیش از نمایش به خانواده؛ مقدار مواد، سن، دوز و ادعاهای بالینی اعمال نشد.",
+      "reviewStatus": "manufacturer_page_evidence_pending_exact_local_label_and_pharmacist",
+      "ingredientsConcentration": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:pediabest-multivitamin",
+      "manufacturerPage": "https://www.pediabest.com/multivitamin/",
+      "presenceOfExactIranLabel": false,
+      "manufacturerEvidence": {
+        "manufacturerProductFa": "مایع مولتی‌ویتامین با طعم گیلاس",
+        "packageVolumeMl": 150,
+        "postOpeningDays": 30,
+        "postOpeningStorage": "یخچال؛ شرکت در متن صفحه برای این شرط دمای عددی درج نکرده است."
+      },
+      "holdReason": "بازبینی برچسب همین عرضهٔ ایران و شرایط نسخه جاری پیش از نمایش به خانواده؛ مقدار مواد، سن، دوز و ادعاهای بالینی اعمال نشد.",
+      "reviewStatus": "manufacturer_page_evidence_pending_exact_local_label_and_pharmacist",
+      "ingredientsConcentration": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:pediabest-arginine",
+      "manufacturerPage": "https://www.pediabest.com/l-arginine/",
+      "presenceOfExactIranLabel": false,
+      "manufacturerEvidence": {
+        "manufacturerProductFa": "مایع ال‌آرژینین با طعم پرتقال",
+        "packageVolumeMl": 150,
+        "postOpeningDays": 30,
+        "postOpeningStorage": "یخچال؛ شرکت در متن صفحه برای این شرط دمای عددی درج نکرده است."
+      },
+      "holdReason": "حجم ۱۵۰ میلی‌لیتر روی صفحه سازنده ثبت شد؛ کلید مانو هنوز تطبیق بسته می‌خواهد. ادعای افزایش قد و شرایط مصرف وارد نشد.",
+      "reviewStatus": "manufacturer_page_evidence_pending_exact_local_label_and_pharmacist",
+      "ingredientsConcentration": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    }
+  ]
+}

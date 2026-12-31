@@ -1,0 +1,557 @@
+{
+  "scope": "Branch tip inventory and disposition, documentation only; ahead counts are not proof of missing or safe functionality.",
+  "capturedAtTehran": "2026-12-25T00:25:00+03:30",
+  "main": "02cd32e2fce4e639db34d4881707e8716e1e90a5",
+  "openPullRequests": 22,
+  "refs": [
+    {
+      "branch": "catalog/owner-6658-6663-visual-review-20261222",
+      "head": "0310df7f93dd53068e0fdddb694dfd25c2a490f7",
+      "ahead": 1,
+      "behind": 199,
+      "diffFileCount": 9,
+      "disposition": "keep_release_or_evidence_ref"
+    },
+    {
+      "branch": "catalog/owner-eternivit-zito-vitapedia-20261222",
+      "head": "7c2b11d7809d779b0eb21b648b5c6cfd761fb58d",
+      "ahead": 4,
+      "behind": 132,
+      "diffFileCount": 32,
+      "disposition": "keep_release_or_evidence_ref"
+    },
+    {
+      "branch": "catalog/owner-eye-and-supplement-review-20261222",
+      "head": "3cf6b01abd281643aba32ec80dbd2f392ac84124",
+      "ahead": 3,
+      "behind": 195,
+      "diffFileCount": 18,
+      "disposition": "keep_release_or_evidence_ref"
+    },
+    {
+      "branch": "catalog/pediatric-atopic-review-20261224",
+      "head": "774f7b05c1fc0227ae3c8cdac2e794c5b71410e3",
+      "ahead": 6,
+      "behind": 24,
+      "diffFileCount": 1,
+      "disposition": "recover_docs_only_in_this_pr"
+    },
+    {
+      "branch": "chore/liara-deployment-config",
+      "head": "9b8a026daf4249e00153ce1af6a37b964f8c2ec6",
+      "ahead": 0,
+      "behind": 3607,
+      "diffFileCount": 0,
+      "disposition": "no_unique_commits_keep_ref"
+    },
+    {
+      "branch": "experiment/mano-before-visit-mic-20261217-05",
+      "head": "91f6293862eee7ddacd3db65e36e6a5de111330a",
+      "ahead": 4,
+      "behind": 325,
+      "diffFileCount": 9,
+      "disposition": "keep_isolated_until_target_validation"
+    },
+    {
+      "branch": "experiment/mano-near-miss-mic-20261217-04",
+      "head": "e4186fb24e899ded2da34657c8b4d514e61f4c63",
+      "ahead": 6,
+      "behind": 325,
+      "diffFileCount": 9,
+      "disposition": "keep_isolated_until_target_validation"
+    },
+    {
+      "branch": "feat/aistudio-care-home-web-2026-11-24",
+      "head": "be5f880ae9194c535f745c952b0acae29a8a956c",
+      "ahead": 21,
+      "behind": 3628,
+      "diffFileCount": 11,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "feat/explicit-family-pharmacy-entry-20261209",
+      "head": "fb3f1d1dd52710339a34ec6027a46504396ccf98",
+      "ahead": 4,
+      "behind": 1839,
+      "diffFileCount": 4,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "feat/mano-kids-web-mvp",
+      "head": "f702a2d523c407d8e03e3f7b376beb428dbdbbee",
+      "ahead": 59,
+      "behind": 3798,
+      "diffFileCount": 57,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "feat/manokid-care-home-compose-2026-11-23",
+      "head": "563f1abed953cc8a51fd0a65403cd1552f815f75",
+      "ahead": 18,
+      "behind": 3631,
+      "diffFileCount": 10,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "feat/pharmacist-backend-foundation",
+      "head": "89b5b3a2984a0188a08159ab2433700b9029bf11",
+      "ahead": 26,
+      "behind": 3798,
+      "diffFileCount": 7,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "feat/v128-unified-remaining-verified-visuals",
+      "head": "c8bded4d7af6d27ca43a5fa42e0f4a1dd92af8b7",
+      "ahead": 1,
+      "behind": 1516,
+      "diffFileCount": 5,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "feature/family-care-notices-386",
+      "head": "ad3d9053411cb5b84b41fbba1027fad53468ca58",
+      "ahead": 143,
+      "behind": 1615,
+      "diffFileCount": 54,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "feature/isolated-liara-devops-agent-20261213",
+      "head": "de6c45097e1d531f08622c236d8b96018baf65ba",
+      "ahead": 0,
+      "behind": 1646,
+      "diffFileCount": 0,
+      "disposition": "no_unique_commits_keep_ref"
+    },
+    {
+      "branch": "feature/mano-character-family",
+      "head": "b5b12afeeff7ed5466be6822d17cc8c9db932559",
+      "ahead": 2,
+      "behind": 3798,
+      "diffFileCount": 10,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "feature/mano-integration-staging",
+      "head": "74ac1fbfb949916c629c315514564345d5773e75",
+      "ahead": 126,
+      "behind": 3572,
+      "diffFileCount": 221,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "feature/manokid-drug-catalog-foundation-20261129",
+      "head": "2b6b55c53ea2597fa3a8b346aadfa47481dc1298",
+      "ahead": 136,
+      "behind": 3572,
+      "diffFileCount": 234,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "feature/verified-iron-packshots-20261211",
+      "head": "4dbb9378819e92f2ba00c4d2a9f15ad7bf7775d3",
+      "ahead": 11,
+      "behind": 1773,
+      "diffFileCount": 8,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/android-offline-readiness-20261209",
+      "head": "6fbfd21c52222509c67ac3d2636a5b98019ef89b",
+      "ahead": 3,
+      "behind": 1841,
+      "diffFileCount": 3,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/android-release-link-gate-20261209",
+      "head": "f82ba43cc345e5c0f3f78a740b9a1f4a75d8ca7e",
+      "ahead": 3,
+      "behind": 1846,
+      "diffFileCount": 3,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/aptamil-fms-market-pack-evidence-20261214",
+      "head": "454aa8aa3872e2143f11d13dd828e4f67dee4bd6",
+      "ahead": 2,
+      "behind": 1515,
+      "diffFileCount": 1,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/care-live-readiness-gate-20261209",
+      "head": "1e08550c8c06bc289f0e51ab1ff6f7739dd8c617",
+      "ahead": 3,
+      "behind": 1849,
+      "diffFileCount": 3,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/care-session-recovery-20261209",
+      "head": "34cff8a2663da782ed27d9fc088457090cf746c8",
+      "ahead": 3,
+      "behind": 1849,
+      "diffFileCount": 2,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/clinical-racip-drug-classification-20261217",
+      "head": "b52b665eaf14f940cc2a81a6a0d8ac3c14f06a5e",
+      "ahead": 19,
+      "behind": 1024,
+      "diffFileCount": 16,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/dedupe-product-photo-review-20261210",
+      "head": "186f88d90caf0948122d37b365cf7a8247ff193c",
+      "ahead": 26,
+      "behind": 1778,
+      "diffFileCount": 11,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/family-profile-onboarding-20261209",
+      "head": "905cdf12af3c05afbe00193776388e262628478b",
+      "ahead": 5,
+      "behind": 1850,
+      "diffFileCount": 4,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/integrated-child-tracking-editorial-20261209",
+      "head": "7b98e792e4cb91a9b96e71cc7ca7a0daa320fdac",
+      "ahead": 16,
+      "behind": 1843,
+      "diffFileCount": 15,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/integrated-private-child-profile-20261209",
+      "head": "7fe3f62273b8b3dcc063707a06deada3d7e960f3",
+      "ahead": 13,
+      "behind": 1847,
+      "diffFileCount": 10,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/integrated-release-validation-20261209",
+      "head": "dc72a1a279aa11b6e655c184fd0058af4203c038",
+      "ahead": 17,
+      "behind": 1836,
+      "diffFileCount": 15,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/liara-compact-photo-input-parity-20261221",
+      "head": "d9646ec186dfb19d985d207f5bcc054494367bf2",
+      "ahead": 5,
+      "behind": 327,
+      "diffFileCount": 2,
+      "disposition": "keep_isolated_until_target_validation"
+    },
+    {
+      "branch": "fix/liara-review-residual-photo-inputs",
+      "head": "9225d58af266ae65451425b74485f8d7b12f6983",
+      "ahead": 7,
+      "behind": 322,
+      "diffFileCount": 4,
+      "disposition": "keep_isolated_until_target_validation"
+    },
+    {
+      "branch": "fix/local-android-release-verifier-20261209",
+      "head": "067062052b28339500035b1f564c6a9aac4ca5d0",
+      "ahead": 4,
+      "behind": 1846,
+      "diffFileCount": 3,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/mano-kids-clinical-safety-2026-11-16",
+      "head": "119d7885453c9d43a6657bd650cef4058639b509",
+      "ahead": 74,
+      "behind": 3798,
+      "diffFileCount": 40,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/manokid-care-schema-20261129",
+      "head": "c7361d2b07666730c54977cc098cddf079691ca2",
+      "ahead": 138,
+      "behind": 3572,
+      "diffFileCount": 234,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/post-merge-g6pd-build-20261209",
+      "head": "855bc5d70e480cd78d16d3c7726fb7564ed8fa0d",
+      "ahead": 13,
+      "behind": 1834,
+      "diffFileCount": 5,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/release-build-recovery-20261202",
+      "head": "8871bb484bfa93a64ebade581be15237a08de455",
+      "ahead": 0,
+      "behind": 3438,
+      "diffFileCount": 0,
+      "disposition": "no_unique_commits_keep_ref"
+    },
+    {
+      "branch": "fix/remove-watermarked-packshots-mainline-20261210",
+      "head": "3bff89ba8f7f8d3ea2f5e7c4a6df164dfbe8b3b8",
+      "ahead": 4,
+      "behind": 1775,
+      "diffFileCount": 4,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/v130-aptakid-exact-archive-visual-20261214",
+      "head": "ed72c4efbd0a63653854d78875a0f672183326f0",
+      "ahead": 1,
+      "behind": 1513,
+      "diffFileCount": 4,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/v8-clinical-release-quarantine",
+      "head": "72f00232c0982ac7f2a6edb3c45b606df60670f4",
+      "ahead": 9,
+      "behind": 309,
+      "diffFileCount": 1,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "fix/watermark-quarantine-path-consistency-20261211",
+      "head": "b7f0d22fd1a60e2ebd5f9e93310df9f93a0949f5",
+      "ahead": 3,
+      "behind": 1774,
+      "diffFileCount": 3,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "main",
+      "head": "02cd32e2fce4e639db34d4881707e8716e1e90a5",
+      "ahead": 0,
+      "behind": 0,
+      "diffFileCount": 0,
+      "disposition": "canonical"
+    },
+    {
+      "branch": "mano-command-center-ledger",
+      "head": "4591b472a14ef91d49d393e3018e485b92a52c4f",
+      "ahead": 165,
+      "behind": 1183,
+      "diffFileCount": 1,
+      "disposition": "keep_isolated_ledger"
+    },
+    {
+      "branch": "qa/local-review-apk-20261202",
+      "head": "dd62365d9ebbed4078efbc6c21c948c04a56a9a9",
+      "ahead": 0,
+      "behind": 3396,
+      "diffFileCount": 0,
+      "disposition": "no_unique_commits_keep_ref"
+    },
+    {
+      "branch": "release/mano-kids-1.0-integration",
+      "head": "d7cafd27f15d905ee5f1cf37ce1d68e84ffbbe7a",
+      "ahead": 187,
+      "behind": 3798,
+      "diffFileCount": 117,
+      "disposition": "keep_release_or_evidence_ref"
+    },
+    {
+      "branch": "release/nan-ha2-public-image-20261213",
+      "head": "c8082b37f4e212f8967d38abc94bf84714d9d651",
+      "ahead": 0,
+      "behind": 1565,
+      "diffFileCount": 0,
+      "disposition": "no_unique_commits_keep_ref"
+    },
+    {
+      "branch": "release/public-bulk-product-photos-20261213",
+      "head": "a55ae17939e27d740f0fcb8b2667731965581d4b",
+      "ahead": 0,
+      "behind": 1617,
+      "diffFileCount": 0,
+      "disposition": "no_unique_commits_keep_ref"
+    },
+    {
+      "branch": "release/public-product-photos-20261213",
+      "head": "4ab015f82ae1ae78caf05e6f20d2028f103ca6d1",
+      "ahead": 0,
+      "behind": 1619,
+      "diffFileCount": 0,
+      "disposition": "no_unique_commits_keep_ref"
+    },
+    {
+      "branch": "release/v21-main-reconciled-20261212",
+      "head": "fef96bdcb08e2afd37b29aca916bb77abf40df8e",
+      "ahead": 0,
+      "behind": 1689,
+      "diffFileCount": 0,
+      "disposition": "no_unique_commits_keep_ref"
+    },
+    {
+      "branch": "research/darooyab-pediatric-discovery-20261218",
+      "head": "674d076bf4c63b375ae1ad1644687599674528f2",
+      "ahead": 20,
+      "behind": 938,
+      "diffFileCount": 8,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "review/bsk-iron-family-source-reconciliation-20261211",
+      "head": "936a1d0c54e48f849221d95cad022c6dec56f80c",
+      "ahead": 1,
+      "behind": 1772,
+      "diffFileCount": 1,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "review/care-card-seven-paths-20261224",
+      "head": "ef842a31cd4bd9b25238878eaa1c17c040650c81",
+      "ahead": 3,
+      "behind": 72,
+      "diffFileCount": 1,
+      "disposition": "recover_docs_only_in_this_pr"
+    },
+    {
+      "branch": "review/catalog-labels-next-20261223",
+      "head": "3bec029bb751f5780aac2fed98e79e0775f61ff9",
+      "ahead": 250,
+      "behind": 81,
+      "diffFileCount": 196,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "review/catalog-storage-batch-c-on-main-20261224",
+      "head": "abb43eada22bf66e6dfd17e67994037feb1aaee0",
+      "ahead": 3,
+      "behind": 74,
+      "diffFileCount": 6,
+      "disposition": "do_not_merge_old_storage_versions"
+    },
+    {
+      "branch": "review/catalog-storage-field-quarantine-20261224",
+      "head": "f42df1700138f446655df1f36a881ffd1e475173",
+      "ahead": 3,
+      "behind": 75,
+      "diffFileCount": 3,
+      "disposition": "do_not_merge_old_storage_versions"
+    },
+    {
+      "branch": "review/catalog-storage-safety-on-batch-g-20261224",
+      "head": "15e9eadd59eba80fa369d1455024ed2666dca234",
+      "ahead": 3,
+      "behind": 49,
+      "diffFileCount": 3,
+      "disposition": "do_not_merge_old_storage_versions"
+    },
+    {
+      "branch": "review/liara-public-source-bundle-20261217",
+      "head": "7e7c1c06a8c503d0492e01d64f7689eeaa605032",
+      "ahead": 28,
+      "behind": 322,
+      "diffFileCount": 2,
+      "disposition": "keep_isolated_until_target_validation"
+    },
+    {
+      "branch": "review/live-image-coverage-20261224",
+      "head": "059759dbdd2ccd98d7486ec6ec61f67c518bec3c",
+      "ahead": 5,
+      "behind": 0,
+      "diffFileCount": 3,
+      "disposition": "active_scoped_ci"
+    },
+    {
+      "branch": "review/manokid-release-hardening-20261129",
+      "head": "7c4923ac55f6bcac40142954b5c1dc42cc690885",
+      "ahead": 139,
+      "behind": 3572,
+      "diffFileCount": 234,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "review/manokid-science-forms-visuals-2026-11-20",
+      "head": "d7501be7159e0c24f946fccaef39a2a1ae0d66be",
+      "ahead": 10,
+      "behind": 3791,
+      "diffFileCount": 49,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "review/manual-public-liara-release-gate",
+      "head": "afd6ed529de1ffbd94af57eabede49cf16f515a1",
+      "ahead": 11,
+      "behind": 324,
+      "diffFileCount": 2,
+      "disposition": "keep_isolated_until_target_validation"
+    },
+    {
+      "branch": "review/medication-administration-education-v2-20261216",
+      "head": "9b1028a6c97727e4f3ac3177462604a5149cb13e",
+      "ahead": 6,
+      "behind": 325,
+      "diffFileCount": 5,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "review/npm-lock-manifest-sync-20261224",
+      "head": "a510f41a8da07435bc4afb5c729505a7359a81d3",
+      "ahead": 1,
+      "behind": 74,
+      "diffFileCount": 2,
+      "disposition": "both_lockfiles_exactly_on_main"
+    },
+    {
+      "branch": "review/preserve-v114-v122-acquisition-history-20261210",
+      "head": "5b3b559d775e8ab95213ad2eabe10fd900a53da0",
+      "ahead": 8,
+      "behind": 1831,
+      "diffFileCount": 8,
+      "disposition": "keep_release_or_evidence_ref"
+    },
+    {
+      "branch": "review/storage-exactness-batch-c-quarantine-20261224",
+      "head": "7905311db368ccc7fadb5b5e53957dba7ea99663",
+      "ahead": 1,
+      "behind": 77,
+      "diffFileCount": 4,
+      "disposition": "do_not_merge_old_storage_versions"
+    },
+    {
+      "branch": "review/visual-studio-highres-batch01-20261217",
+      "head": "195b2524d700814640e548f701bebb9e4d5afe4b",
+      "ahead": 21,
+      "behind": 1020,
+      "diffFileCount": 5,
+      "disposition": "compare_semantics_before_any_recovery"
+    },
+    {
+      "branch": "test/care-isolated-restore-drill-20261209",
+      "head": "c46aea3c79caa5422baaf612592516a0c73557ed",
+      "ahead": 19,
+      "behind": 1843,
+      "diffFileCount": 18,
+      "disposition": "keep_isolated_until_target_validation"
+    },
+    {
+      "branch": "test/outpatient-review-804-runtime-parity-20261221",
+      "head": "b1bcd09b30ff83214bc4f5cc8653468682ea4f85",
+      "ahead": 3,
+      "behind": 0,
+      "diffFileCount": 3,
+      "disposition": "active_scoped_ci"
+    }
+  ],
+  "invariants": [
+    "No refs deleted; branch protection and deployment untouched.",
+    "No clinical, family runtime, notification or data changes.",
+    "No automatic merge of historic, review or release branch trees."
+  ]
+}

@@ -135,7 +135,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
                   x={padLeft - 6}
                   y={y + 4}
                   textAnchor="end"
-                  className="fill-[var(--mano-muted)] text-[10px] tabular-nums"
+                  className="fill-[var(--mano-muted)] text-[11px] tabular-nums"
                 >
                   {val.toFixed(0)}
                 </text>
@@ -159,7 +159,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
                 x={xForMonth(24)}
                 y={padTop + 12}
                 textAnchor="middle"
-                className="fill-[var(--mano-gold-ink)] text-[9px] font-bold"
+                className="fill-[var(--mano-gold-ink)] text-[11px] font-bold"
               >
                 ۲۴ ماه (ایستاده)
               </text>
@@ -202,7 +202,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
               x={xForMonth(m)}
               y={height - 10}
               textAnchor="middle"
-              className="fill-[var(--mano-muted)] text-[10px] tabular-nums"
+              className="fill-[var(--mano-muted)] text-[11px] tabular-nums"
             >
               {m}m
             </text>

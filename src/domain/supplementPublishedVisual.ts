@@ -1,9 +1,18 @@
+import atopixReceipt from '../../docs/review/catalog-photo-discovery/20261224-atopic-irox-intake.json';
 import { correctedPackageVisualFor } from './correctedPackageVisuals.ts';
 import registry from '../data/catalog-review/published-product-photos.json';
 import { publishedPackageVisualCaption, type PublishedPackageVisual } from './publishedPackageVisual.ts';
 
 // Explicit visual-only associations. Never infer product identity from names or photo paths.
 const pins: Record<string,{productKey:string;sha256:string;path:string}> = {
+  "hyg_hydroderm_diaper": {"productKey":"family:hydroderm-diaper-75","sha256":"197ece27d2b4ec1112e3ca4f2815a5efbcfd243e8fa8bc0ad3e99798c26854d7","path":"/assets/images/published-products/197ece27d2b4ec1112e3ca4f2815a5efbcfd243e8fa8bc0ad3e99798c26854d7.png"},
+  "hyg_hydroderm_sunblock_spray": {"productKey":"family:hydroderm-baby-sun-spray-100","sha256":"fa3fbc46db77d251f72c6318e0192a6f9897517ef2564f0b4ec0cf8729434d78","path":"/assets/images/published-products/fa3fbc46db77d251f72c6318e0192a6f9897517ef2564f0b4ec0cf8729434d78.jpg"},
+  "hyg_misswake_kids_toothpaste": {"productKey":"family:misswake-kitty-50","sha256":"433104c6f9ac3200fc9ca281ba5d2ad939a63d00f8d0fb4bbf4a2f7e77726611","path":"/assets/images/published-products/433104c6f9ac3200fc9ca281ba5d2ad939a63d00f8d0fb4bbf4a2f7e77726611.webp"},
+  "hyg_ardene_solaris_kids": {"productKey":"family:ardene-solaris-newgen-kids-100","sha256":"337d09b04c1f69f649e20932ce38d96c87d88b3d2a2d167fb2108c17e69ed319","path":"/assets/images/published-products/337d09b04c1f69f649e20932ce38d96c87d88b3d2a2d167fb2108c17e69ed319.png"},
+  "hyg_irox_body_lotion_100": {"productKey":"base:irox-baby-body-lotion","sha256":"274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50","path":"/assets/images/published-products/274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50.webp"},
+  "hyg_matilda_gentle_shampoo": {"productKey":"family:matilda-gentle-shampoo","sha256":"302f981ac532ec05ddeafbd5d51c2601d522153707a95f78d0f7a7511f22a4f0","path":"/assets/images/published-products/302f981ac532ec05ddeafbd5d51c2601d522153707a95f78d0f7a7511f22a4f0.webp"},
+  "hyg_matilda_sun_rollon": {"productKey":"family:matilda-kids-roll-spf50plus","sha256":"418d6a06e4f453087d5a948cd4ca9923c6f3502bb5c3d917db4414678efe2cfb","path":"/assets/images/published-products/418d6a06e4f453087d5a948cd4ca9923c6f3502bb5c3d917db4414678efe2cfb.webp"},
+  "hyg_matilda_atopic_cleansing": {"productKey":"family:matilda-atopic-cleanser","sha256":"474f4e44027cff7bc3e7c530ff0797a3b33c848b5c9f9560f9636a8a12e86330","path":"/assets/images/published-products/474f4e44027cff7bc3e7c530ff0797a3b33c848b5c9f9560f9636a8a12e86330.webp"},
   "var_vit_ad_hph": {
     "productKey": "base:hegmatan-ad-drops",
     "path": "/assets/images/published-products/858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5.webp",
@@ -303,6 +312,21 @@ const pins: Record<string,{productKey:string;sha256:string;path:string}> = {
   }
 };
 export function supplementPublishedVisualFor(variantId:string) {
+  if (variantId === 'hyg_irox_atopix') {
+    const row = atopixReceipt.photo;
+    const path = '/assets/images/products/irox-atopix-75g-archive.webp';
+    const sha256 = '9ffe5292cd87797e3a787bd677d6f8adbe5bc93ec98a031150c711dee5ee83a5';
+    if (atopixReceipt.schemaVersion !== 1 || row.existingProductId !== variantId ||
+      row.webPath !== 'public' + path || row.webSha256 !== sha256 ||
+      row.labelVerified !== false || row.clinicalApproved !== false) return undefined;
+    const visual: PublishedPackageVisual = {
+      productKey: 'variant:hyg_irox_atopix',
+      name: 'نمای آرشیوی تیوب آتوپیکس ایروکس',
+      path, sha256, visualKind: 'photographic_reference',
+      publicationAuthorizedOn: '2026-12-24', clinicalApprovalGranted: false, labelTextVerified: false,
+    };
+    return { visual, caption: 'عکس آرشیوی تیوب؛ وزن و متن کامل برچسب از روی عکس تأیید نشده است.' };
+  }
   if (variantId === 'var_multi_vitokid_drops') {
     const visual = correctedPackageVisualFor('base:alhavi-vitokid');
     if (visual) return {visual, caption: publishedPackageVisualCaption(visual) + ' · متن برچسب و مصرف بالینی تأیید نشده است.'};

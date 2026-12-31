@@ -22,24 +22,20 @@
     {
       "productKey": "base:vitabiotics-osteocare",
       "ingredients": [
-        "کلسیم — گزارش منابع ایرانی 500 mg / 10 mL؛ سازنده 300 mg / 10 mL (اختلاف حل‌نشده)",
+        "کلسیم — 500 mg / 10 mL",
         "منیزیم — 150 mg / 10 mL",
         "روی — 6 mg / 10 mL",
-        "ویتامین D3 — 400 IU (10 mcg) / 10 mL"
+        "ویتامین D3 — 400 IU / 10 mL"
       ],
       "reportedStrength": null,
       "pack": "200 mL",
       "sources": [
-        "https://www.vitabiotics.com/products/osteocare-liquid",
-        "https://daroocheh.com/Product/vitabiotics-osteocare-orginal-liquid-200-ml/",
-        "https://daru365.com/product/استئوکر-ویتابیوتیکس-شربت-200-میلی-لیتر/",
-        "https://salamdaro.ir/product/شربت-استئوکر-ویتابیوتیکس/",
-        "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/",
-        "https://drahmadipharmacy.com/product/sharbat-osteocare-vitabiotics-200-ml/"
+        "https://github.com/mhmpharmacy-tech/Mano/blob/5d25443479abb769766282bda69780dd1a5da812/docs/review/catalog-photo-discovery/20261208-v24-calcium-and-arta-rejection.json",
+        "https://www.vitabiotics.com/products/osteocare-liquid"
       ],
-      "note": "سازنده برای Osteocare Liquid در هر ۱۰ میلی‌لیتر کلسیم ۳۰۰، منیزیم ۱۵۰، روی ۶ میلی‌گرم و ویتامین D3 معادل ۴۰۰ واحد گزارش می‌کند. چند منبع ایرانی کلسیم ۵۰۰ میلی‌گرم نوشته‌اند و یک منبع ایرانی ۳۰۰ میلی‌گرم گزارش می‌کند. تا تطبیق برچسب بسته ایران، مقدار کلسیم قطعی نیست.",
+      "note": "این جدول فقط برای بسته فارسی ۲۰۰ میلی‌لیتریِ مشاهده‌شده است. ۳۰۰ میلی‌گرم کلسیم مربوط به فرمول سازنده در بازار بریتانیاست. سن و نگهداری پس از بازشدن از نسخه بریتانیا به بسته ایران تعمیم داده نشده‌اند.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "base:intrapharm-fefol-kids",
@@ -49,17 +45,15 @@
       "reportedStrength": "7 mg / 1 mL (بسته مشاهده‌شده)",
       "pack": "15 mL",
       "sources": [
-        "https://ofoghdarou.com/supplements/fefol/fefolkids-liposomal-iron-drops/",
-        "https://fefolfamily.com/fefol-kids/",
-        "https://asamdaroo.com/product/interpharm-fefol-kids-drops/",
         "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json",
-        "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/",
-        "https://fefolfamily.com/",
-        "https://darunet.com/product/interpharm-fefol-kids-drops/"
+        "https://ofoghdarou.com/en/catalog/products/",
+        "https://ofoghdarou.com/supplements/ففول/fefolipo-14mg-drops/",
+        "https://mosbatesabz.com/wp-content/uploads/2026/09/Intrapharm-Fefolipo-14-Mg-15.webp",
+        "https://mosbatesabz.com/wp-content/uploads/2026/09/Intrapharm-Fefolipo-14-Mg-15-Ml.webp"
       ],
-      "note": "جدول بسته ایرانی ۱۵ میلی‌لیتری ۷ میلی‌گرم آهن در هر میلی‌لیتر و ۱۵ وعده را نشان می‌دهد. نسخه ۱۴ میلی‌گرمی جداست؛ مبنای حجمی آن تأیید نشده و طعم تعیین‌کننده قدرت نیست.",
+      "note": "برای رکورد بسته ۷ میلی‌گرمی، مقدار همان ۷ میلی‌گرم آهن لیپوزومال در هر میلی‌لیتر است. روی پنل جعبهٔ ففولیپو ۱۴ طعم شکلاتِ افق‌دارو، ستون «در هر میلی‌لیتر» صراحتاً ۱۴ میلی‌گرم را نشان می‌دهد، نه در هر قطره. این دو جعبه با هم ادغام نشده‌اند.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "base:eurhovital-ferrokids",
@@ -107,20 +101,7 @@
     {
       "productKey": "base:sanostol-plus-iron",
       "ingredients": [
-        "ویتامین A — 1200 IU / 5 mL",
-        "ویتامین C — 50 mg / 5 mL",
-        "ویتامین E — 9 IU / 5 mL",
-        "ویتامین D3 — 400 IU / 5 mL",
-        "ویتامین B1 — 0.8 mg / 5 mL",
-        "ویتامین B2 — 0.8 mg / 5 mL",
-        "نیاسین — 5 mg / 5 mL",
-        "ویتامین B5 — 2 mg / 5 mL",
-        "ویتامین B6 — 0.4 mg / 5 mL",
-        "کلسیم (از گلوکونات) — 5 mg / 5 mL",
-        "کلسیم (از فسفولاکتات) — 2.3 mg / 5 mL",
-        "فولیک اسید — 150 mcg / 5 mL",
-        "ویتامین B12 — 5 mcg / 5 mL",
-        "آهن — 10 mg / 5 mL"
+        "مولتی‌ویتامین همراه آهن؛ مقدار آهن بین طرح‌های دیده‌شده یکسان نیست."
       ],
       "reportedStrength": null,
       "pack": "155 mL",
@@ -128,11 +109,12 @@
         "https://mer30daru.com/product/110444/sanostol-multi-vitamin-with-iron-syrup-155ml/",
         "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json",
         "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/",
-        "https://digionlinepharmacy.com/product/multi-sanostol-with-iron/"
+        "https://digionlinepharmacy.com/product/multi-sanostol-with-iron/",
+        "https://darunet.com/wp-content/uploads/2023/10/jaja-29.jpg"
       ],
-      "note": "پنل کمی کامل از مرجع کارتن ایرانی ثبت‌شده (حاوی آهن ۱۰ میلی‌گرم در ۵ میلی‌لیتر، D3 برابر ۴۰۰ IU و ویتامین B12 برابر ۵ mcg)؛ با مدل ساده یا پلاس زینک اشتباه نشود.",
+      "note": "در پنل سفید جعبهٔ ارسالی، در هر ۵ میلی‌لیتر شربت، آهن ۱۰ میلی‌گرم (از ۸۶٫۴ میلی‌گرم فروس گلوکونات) است. نگهداری همان بسته: زیر ۲۵ درجه، دور از نور، حداکثر یک ماه پس از نخستین بازشدن. این مقدار برای پنل سفید است؛ کارتن زرد/نارنجی مشاهده‌شده ۵ میلی‌گرم آهن در ۵ میلی‌لیتر درج کرده و غلظت آن نباید با این نسخه یکی فرض شود.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "family:aptamil-fms",
@@ -244,16 +226,16 @@
     {
       "productKey": "family:pediabest-iron",
       "ingredients": [
-        "آهن لیپوزومال — 7 mg / 1 mL (گزارش نسخه معمولی؛ نسخه فورت 15 mg/mL جداست)"
+        "آهن المنتال لیپوزومال — 7 mg / 1 mL"
       ],
       "reportedStrength": "7 mg / 1 mL",
       "pack": "30 mL",
       "sources": [
-        "https://www.darukade.com/",
-        "https://roshapharmacy.com/"
+        "https://www.kiansalamat.com/product/iron-drop/",
+        "https://www.kiansalamat.com/product/iron-forte-drop/"
       ],
-      "note": "نسخه معمولی قطره آهن پدیابست ۷ میلی‌گرم در میلی‌لیتر و حجم ۳۰ میلی‌لیتر گزارش می‌شود. با نسخه فورت (۱۵ میلی‌گرم در میلی‌لیتر) اشتباه نشود؛ برچسب بطری تطبیق داده شود.",
-      "retrievedOn": "2026-12-21",
+      "note": "دارندهٔ پروانه در ایران، قطره معمولی توت‌فرنگی ۳۰ میلی‌لیتری را با ۷ میلی‌گرم آهن المنتال در هر میلی‌لیتر و فورت ۳۰ میلی‌لیتری را جداگانه با ۱۵ میلی‌گرم در هر میلی‌لیتر معرفی کرده است. حجم یکسان به معنی غلظت یکسان نیست. مقدار درج‌شده غلظت است، نه دستور مصرف. بستهٔ واقعی و نگهداری پس از بازشدن جداگانه بررسی شوند.",
+      "retrievedOn": "2026-12-23",
       "labelVerified": false
     },
     {
@@ -300,31 +282,35 @@
       "reportedStrength": null,
       "pack": "۱۲۰ میلی‌لیتر",
       "sources": [
-        "https://ofoghdarou.com/supplements/ففول/fefolkids-immunity-syrup/"
+        "https://ofoghdarou.com/supplements/ففول/fefolkids-immunity-syrup/",
+        "https://ofoghdarou.com/en/catalog/products/"
       ],
-      "note": "رونویسی از تصویر برچسب ارائه‌شده توسط مالک (شربت بدون طعم ۱۲۰ میلی‌لیتری، هر وعده ۵ میلی‌لیتر). تأیید مستقل بالینی انجام نشده است.",
-      "retrievedOn": "2026-12-21",
+      "note": "این جدول از برچسب بستهٔ بدون طعم ۱۲۰ میلی‌لیتری ارسالی مالک است. این بسته حاوی آهن است؛ گزارش «بدون آهن» مبنای این رکورد نیست. دستور نگهداریِ بسته توت‌فرنگی به این بسته تعمیم داده نشده است.",
+      "retrievedOn": "2026-12-23",
       "labelVerified": false
     },
     {
       "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
       "ingredients": [
-        "آهن (فروس بیس‌گلیسینات) — 12 mg / 5 mL (24 mg / 10 mL)",
-        "زینک (روی) — 5 mg / 5 mL (10 mg / 10 mL)",
-        "مس — 0.2 mg / 5 mL (0.4 mg / 10 mL)",
-        "ویتامین‌های B1، B2، B3، B6، B12، اسید فولیک، پانتوتنیک اسید، بیوتین، C و D3",
-        "عصاره‌های گیاهی (جینسینگ سیبری، چای سبز، چغندر)، عسل و مالت"
+        "آهن — 24 mg / 10 mL",
+        "روی — 10 mg / 10 mL",
+        "مس — 0.4 mg / 10 mL",
+        "ویتامین C — 60 mg / 10 mL",
+        "فولیک اسید — 300 mcg / 10 mL",
+        "ویتامین B12 — 10 mcg / 10 mL",
+        "بیوتین — 10 mcg / 10 mL",
+        "کولین بی‌تارترات — 20 mg / 10 mL",
+        "عصاره مالت — 1000 mg / 10 mL"
       ],
       "reportedStrength": null,
       "pack": "200 mL",
       "sources": [
-        "https://www.vitabiotics.com/",
-        "https://www.darukade.com/",
-        "https://darukade.com/",
-        "https://mosbatesabz.com/"
+        "https://api.sabads.com/api/v1/media/01M77Y8XXM51DJN1DBNVE96G2E/variants/product_main",
+        "https://api.sabads.com/api/v1/media/01M77Y9XBHFD09CSN486Z61MQH/variants/product_main",
+        "https://www.vitabiotics.com/products/feroglobin-liquid-plus"
       ],
-      "note": "توجه ایمنی: مرجع بریتانیا نسخه Liquid Plus را برای کودکان مناسب نمی‌داند (حاوی عصاره‌های گیاهی و عسل است؛ عسل زیر ۱ سال ممنوع است). دوز آهن آن از نسخه معمولی بالاتر است.",
-      "retrievedOn": "2026-12-21",
+      "note": "روی بستهٔ فارسی مشاهده‌شدهٔ فروگلوبین پلاس ۲۰۰ میلی‌لیتری، آهن به فرم فروس بیس‌گلیسینات معرفی شده است. نگهداری درج‌شده: در جای خشک و دور از نور، زیر ۲۵ درجه، خارج از یخچال؛ پس از بازشدن حداکثر ۳ ماه. فرمول و دستور نگهداری نسخهٔ بریتانیا به بستهٔ ایران تعمیم ندارد. مقدارهای جدول دستور مصرف نیستند و سن مصرف مستقلاً تأیید نشده است.",
+      "retrievedOn": "2026-12-23",
       "labelVerified": false
     },
     {
@@ -336,9 +322,10 @@
       "pack": "30 mL",
       "sources": [
         "https://www.sideral.it/",
-        "https://www.darukade.com/"
+        "https://www.darukade.com/",
+        "https://www.pharmanutra.it/wp-content/uploads/2025/04/Sideral-Gocce-Int.-Leaflet-Eng_WEB-1.pdf"
       ],
-      "note": "منابع سازنده و داروکده ۷ میلی‌گرم آهن عنصری در هر میلی‌لیتر (۱۰ قطره) گزارش می‌کنند. پیش از مصرف، دستور آماده‌سازی ساشه و بطری از روی برچسب بررسی شود.",
+      "note": "بروشور SiderAL Gocce Int. سازنده برای بسته بطری ۳۰ میلی‌لیتر و ساشه ۱٫۹ گرم، ۷ میلی‌گرم آهن در میلی‌لیتر پس از بازسازی گزارش می‌کند. این مقدار برای فورته نیست. برچسب بسته ایران و دستور آماده‌سازی بررسی شود.",
       "retrievedOn": "2026-12-21",
       "labelVerified": false
     },
@@ -589,14 +576,24 @@
     {
       "productKey": "base:alhavi-vitokid",
       "ingredients": [
-        "ویتامین‌های A، D، C و گروه B (مقادیر دقیق نیازمند تطبیق برچسب)"
+        "ویتامین A — 1500 IU / 1 mL",
+        "ویتامین D3 — 400 IU / 1 mL",
+        "ویتامین E — 5 IU / 1 mL",
+        "ویتامین C — 35 mg / 1 mL",
+        "ویتامین B1 — 0.5 mg / 1 mL",
+        "ویتامین B2 — 0.6 mg / 1 mL",
+        "ویتامین B6 — 0.4 mg / 1 mL",
+        "ویتامین B12 — 1.5 mcg / 1 mL",
+        "اسید فولیک — 100 mcg / 1 mL",
+        "نیکوتینامید — 8 mg / 1 mL"
       ],
       "reportedStrength": null,
       "pack": "15 mL",
       "sources": [
-        "https://drdanyali.com/"
+        "https://drdanyali.com/",
+        "https://darunet.com/product/قطره-ویتوکید-الحاوی-15-میلی-لیتری/"
       ],
-      "note": "بسته ۱۵ میلی‌لیتری گزارش شده است؛ جدول دقیق مقادیر در هر میلی‌لیتر از روی برچسب بسته کنترل شود.",
+      "note": "جدول دارونت برای قطره ۱۵ میلی‌لیتری این مقادیر را در هر میلی‌لیتر گزارش می‌کند. تأیید مستقل برچسب و سری ساخت انجام نشده است.",
       "retrievedOn": "2026-12-21",
       "labelVerified": false
     },
@@ -680,9 +677,10 @@
       "reportedStrength": null,
       "pack": "15 mL",
       "sources": [
-        "https://mofidteb.com/"
+        "https://mofidteb.com/",
+        "https://asamdaroo.com/product/zist-takhmir-pedilact-15-ml-oral-drops/"
       ],
-      "note": "قطره سین‌بیوتیک ۱۵ میلی‌لیتری (بدون گلوتن) گزارش شده است؛ شرایط نگهداری یخچالی/دمایی روی برچسب بررسی شود.",
+      "note": "داروخانه آسام‌دارو سه گونه و FOS را برای قطره ۱۵ میلی‌لیتری گزارش می‌کند. شناسه دقیق سویه و شمارش در هر واحد مصرف از برچسب بررسی شود.",
       "retrievedOn": "2026-12-21",
       "labelVerified": false
     },
@@ -712,9 +710,10 @@
       "pack": "15 ساشه",
       "sources": [
         "https://zisttakhmir.com/",
-        "https://mosbatesabz.com/"
+        "https://mosbatesabz.com/",
+        "https://asamdaroo.com/product/zist-takhmir-kidi-lact-zinc-15-sachets/"
       ],
-      "note": "ساشه حاوی ۵ میلی‌گرم زینک گلوکونات است (نه زینک المنتال)؛ در صورت مصرف هم‌زمان شربت زینک محاسبه شود.",
+      "note": "منابع تعداد سویه متفاوتی گزارش می‌کنند. مقدار ۵ میلی‌گرم زینک گلوکونات در گزارش قبلی نیازمند تطبیق با برچسب و مقدار زینک عنصری است؛ از این داده برای تعیین دوز استفاده نشود.",
       "retrievedOn": "2026-12-21",
       "labelVerified": false
     },
@@ -830,9 +829,10 @@
       "pack": "20 کپسول",
       "sources": [
         "https://www.darooyab.ir/",
-        "https://mosbatesabz.com/"
+        "https://mosbatesabz.com/",
+        "https://www.yomogi.de/produkte/"
       ],
-      "note": "تعداد ۲۰ کپسول گزارش شده است؛ برای کودکان خردسال در صورت نیاز به باز کردن کپسول و احتیاط در نقص ایمنی/کاتتر وریدی مرکزی حتماً با پزشک مشورت شود.",
+      "note": "سازنده شکل‌های کپسولی متفاوت، از جمله یوموگی ۲۵۰ میلی‌گرم، معرفی می‌کند. قدرت و نوع پوسته رکورد ایران هنوز مشخص نیست؛ برچسب همان بسته بررسی شود.",
       "retrievedOn": "2026-12-21",
       "labelVerified": false
     },
@@ -848,29 +848,28 @@
       "reportedStrength": null,
       "pack": "200 mL",
       "sources": [
-        "https://www.darukade.com/",
-        "https://darunet.com/"
+        "https://hakimanteb.com/en/products/omega-3-plus-zinc-kids/",
+        "https://hakimanteb.com/products/بهبود-عملکرد-شناختی/",
+        "https://darunex.com/wp-content/uploads/2024/12/ترکیبات-شربت-امگا-3-پلاس-زینک-کیدز-یوروویتال.webp"
       ],
-      "note": "با نسخه ساده امگا ۳ یوروویتال (بدون زینک) متفاوت است. در صورت مصرف هم‌زمان قطره D3 یا مولتی‌ویتامین، جمع ویتامین D3 بررسی شود.",
-      "retrievedOn": "2026-12-21",
+      "note": "برچسب فارسی کارتن امگا۳ پلاس زینک کیدز ۲۰۰ میلی‌لیتریِ مشاهده‌شده صراحتاً طعم لیمو را درج کرده است. پیش از بازشدن زیر ۲۵ درجه در جای خشک و دور از نور؛ پس از بازشدن در یخچال، حداکثر سه ماه، طبق همان بسته. به امگا۳ ساده یا کارتن دیگر تعمیم داده نشود.",
+      "retrievedOn": "2026-12-23",
       "labelVerified": false
     },
     {
       "productKey": "base:sanostol-omega3",
       "ingredients": [
-        "روغن ماهی تن — 2000 mg / 10 mL",
-        "DHA — 500 mg / 10 mL",
-        "EPA — 100 mg / 10 mL",
-        "ویتامین‌های A، D3، C، E، B6 و K1"
+        "روغن ماهی — 2000 mg / 10 mL",
+        "مجموع امگا ۳ — 600 mg / 10 mL"
       ],
       "reportedStrength": null,
       "pack": "155 mL",
       "sources": [
-        "https://www.darukade.com/",
-        "https://mosbatesabz.com/"
+        "https://github.com/mhmpharmacy-tech/Mano/blob/5d25443479abb769766282bda69780dd1a5da812/docs/review/catalog-photo-discovery/20261208-v22-sanostol-label-evidence.json",
+        "https://asamdaroo.com/product/sanostol-omega-3-syrup-155-ml/"
       ],
-      "note": "مقادیر گزارش‌شده به ازای ۱۰ میلی‌لیتر (وعده روزانه) است. به‌دلیل وجود ویتامین A و D3، هم‌پوشانی با سایر مکمل‌ها بررسی شود.",
-      "retrievedOn": "2026-12-21",
+      "note": "مقادیر از پنل بسته فارسی شربت ۱۵۵ میلی‌لیتری ثبت شده‌اند؛ ۱۰ میلی‌لیتر مبنای جدول است، نه مقدار مصرف. مقدار جداگانه EPA و DHA روی همین پنل تأیید نشده است.",
+      "retrievedOn": "2026-12-23",
       "labelVerified": false
     },
     {
@@ -926,18 +925,18 @@
     {
       "productKey": "base:osteo-quinone-syrup",
       "ingredients": [
-        "کلسیم (کربنات) — 125 mg / 5 mL (250 mg / 10 mL)",
-        "ویتامین D3 (کوله کلسیفرول) — 200 IU / 5 mL (400 IU / 10 mL)",
-        "ویتامین K2-7 — 22.5 mcg / 5 mL (45 mcg / 10 mL)"
+        "کلسیم — 125 mg / 5 mL",
+        "ویتامین D3 — 200 IU / 5 mL",
+        "ویتامین K2 — 22.5 mcg / 5 mL"
       ],
       "reportedStrength": null,
       "pack": "300 mL",
       "sources": [
-        "https://mahtateb.com/",
-        "https://darukade.com/"
+        "https://github.com/mhmpharmacy-tech/Mano/blob/5d25443479abb769766282bda69780dd1a5da812/docs/review/catalog-photo-discovery/20261208-v24-calcium-and-arta-rejection.json",
+        "https://darunet.com/product/osteo-quinone-liquid/"
       ],
-      "note": "حجم بسته ۳۰۰ میلی‌لیتر تأیید شده است. هشدار ایمنی: به دلیل وجود ویتامین K2، در صورت مصرف داروهای ضدانعقاد (مثل وارفارین) با پزشک بررسی شود.",
-      "retrievedOn": "2026-12-21",
+      "note": "مقادیر از پنل بسته فارسی شربت ۳۰۰ میلی‌لیتری ثبت شده‌اند و بر مبنای هر ۵ میلی‌لیترند، نه هر قرص. این جدول دستور مصرف نیست. در صورت مصرف وارفارین، وجود ویتامین K2 را با تیم درمان بررسی کنید.",
+      "retrievedOn": "2026-12-23",
       "labelVerified": false
     },
     {
@@ -1241,23 +1240,34 @@
     {
       "productKey": "family:asmavit-vitabiotics",
       "ingredients": [
-        "ویتامین A — 1500 IU / 10 mL (750 IU / 5 mL)",
-        "ویتامین D3 — 1000 IU (25 mcg) / 10 mL (500 IU / 5 mL)",
+        "ویتامین A — 1500 IU / 10 mL",
+        "ویتامین D3 — 25 mcg (1000 IU) / 10 mL",
         "ویتامین E — 10 mg / 10 mL",
+        "ویتامین B1 — 3 mg / 10 mL",
+        "ویتامین B6 — 1.5 mg / 10 mL",
+        "ویتامین B2 — 1 mg / 10 mL",
+        "فولیک اسید — 200 mcg / 10 mL",
+        "ویتامین B12 — 2.5 mcg / 10 mL",
         "ویتامین C — 40 mg / 10 mL",
-        "ویتامین‌های گروه B: B1 3 mg، B2 1 mg، B3 10 mg، B5 5 mg، B6 1.5 mg، B9 200 mcg، B12 2.5 mcg / 10 mL",
-        "آهن — 5 mg؛ منیزیم — 50 mg؛ منگنز — 0.5 mg؛ سلنیوم — 40 mcg / 10 mL",
-        "ال-لیزین — 25 mg؛ بیوفلاونوئیدهای مرکبات — 10 mg / 10 mL"
+        "نیاسین — 10 mg / 10 mL",
+        "اسید پانتوتنیک — 5 mg / 10 mL",
+        "آهن — 5 mg / 10 mL",
+        "منیزیم — 50 mg / 10 mL",
+        "منگنز — 0.5 mg / 10 mL",
+        "سلنیوم — 40 mcg / 10 mL",
+        "ال-لیزین — 25 mg / 10 mL",
+        "بیوفلاونوئیدهای مرکبات — 10 mg / 10 mL"
       ],
       "reportedStrength": null,
       "pack": "200 mL",
       "sources": [
-        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
-        "https://darukade.com/"
+        "https://darunex.com/wp-content/uploads/2025/01/a83f48ea574bec7c74de37b819b8475334c7e144_1685458663-600x600.jpg",
+        "https://darunex.com/wp-content/uploads/2025/01/97697c8bafda4eaa0f6322701a80385ec0ad0200_1685458668.jpg",
+        "https://mosbatesabz.com/wp-content/uploads/2019/01/Vitabiotics-Asmavit-Suspension-200.webp"
       ],
-      "note": "مبنای رسمی برچسب ۱۰ میلی‌لیتر است (مقادیر ۵ میلی‌لیتر نصف می‌شوند). جایگزین درمان دارویی آسم نیست و تعارض برند/ترکیب در ممیزی داخلی باید مدنظر باشد.",
+      "note": "پنل خوانای عکس ارسالی آسماویت مقادیر را به ازای ۱۰ میلی‌لیتر شربت درج کرده و روی در جدول این بسته ذکر نشده است. روی پنل فارسی مرجع: ویتاآریا دارندهٔ پروانه، البرز دارو محل ساخت؛ زیر ۲۵ درجه و پس از بازشدن خارج از یخچال، حداکثر سه ماه. این محصول جایگزین درمان آسم نیست.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "family:bb-cold-goldaru",
@@ -1447,18 +1457,18 @@
     {
       "productKey": "family:peliom-plus-behshad-120",
       "ingredients": [
-        "عصاره ریشه پلارگونیوم سیدوئیدز — 1.8 g / 100 mL (معادل 90 mg / 5 mL)",
-        "عصاره خشک برگ پیچک (عشقه / Hedera helix) — 0.7 g / 100 mL (معادل 35 mg / 5 mL)"
+        "عصاره ریشه پلارگونیوم سیدوئیدز — 0.244 g / 100 mL",
+        "عصاره خشک برگ پیچک — 0.7 g / 100 mL"
       ],
       "reportedStrength": null,
-      "pack": "120 mL (نسخه 200 mL نیز در بازار ایران عرضه می‌شود)",
+      "pack": "120 mL",
       "sources": [
-        "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/",
-        "https://darukade.com/"
+        "https://asamdaroo.com/wp-content/uploads/2024/06/Behshad-Darou-Syrup-Peliom-Plus-120-1.jpg",
+        "https://darunex.com/wp-content/uploads/2024/08/df8a5c.webp"
       ],
-      "note": "ترکیب دوگیاهی متفاوت و غلیظ‌تر نسبت به پلیوم ساده؛ با پلیوم ساده جابه‌جا نشود.",
+      "note": "نوشتهٔ کارتن توت‌فرنگی پلیوم پلاس ۱۲۰ میلی‌لیتری: مقادیر در هر ۱۰۰ میلی‌لیتر شربت‌اند. عدد متفاوت جدول اینترنتی مبنای این بسته نیست. بطری دور از نور و در دمای زیر ۳۰ درجه نگهداری شود؛ مدت پس از بازشدن از این نما مشخص نیست. دارندهٔ پروانه بهشاد دارو و تولیدکننده البرز دارو درج شده‌اند. به پلیوم ساده تعمیم داده نشود.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "family:thymex-irandarouk",
@@ -1673,22 +1683,22 @@
     {
       "productKey": "base:eurhovital-omega3-plus",
       "ingredients": [
-        "روغن کبد ماهی (امگا ۳ کل) — 1200 mg / 5 mL",
+        "کل اسیدهای چرب امگا ۳ — 1200 mg / 5 mL",
         "EPA — 450 mg / 5 mL",
         "DHA — 590 mg / 5 mL",
-        "ویتامین‌های A، D و E (مقدار دقیق IU/mg نیازمند تطبیق با برچسب فارسی)"
+        "ویتامین A — 250 mcg (833 IU) / 5 mL",
+        "ویتامین D — 10 mcg (400 IU) / 5 mL",
+        "ویتامین E — 10 mg / 5 mL"
       ],
       "reportedStrength": null,
       "pack": "200 mL",
       "sources": [
         "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-plus/",
-        "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-omega-3-plus/",
-        "https://hivaj.com/product/eurho-vital-omega-3-plus-syrup/",
-        "https://darukade.com/"
+        "https://hakimanteb.com/en/products/omega-3-plus-2/"
       ],
-      "note": "با نسخه Omega-3 Max (مبنای ۱۰ میلی‌لیتر) اشتباه نشود. در صورت مصرف همزمان با قطره A+D یا مولتی‌ویتامین، تجمیع ویتامین A و D کنترل شود.",
+      "note": "ترکیب پنل ارسالی با جدول شربت Omega-3 Plus هم‌خوان است. در جدول، ۱۲۰۰ میلی‌گرم مجموع اسیدهای چرب امگا ۳ است، نه وزن کل روغن. اطلاعات برای امگا۳ پلاس است، نه پلاس زینک کیدز یا مکس؛ حجم مبنای جدول دستور مصرف نیست.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "base:eurhovital-osteo-juice",
@@ -2040,17 +2050,17 @@
     {
       "productKey": "family:bsk-kid3-fort-15",
       "ingredients": [
-        "ویتامین D3 — گزارش‌شده به‌صورت 12000 IU در کل بطری 15 mL (معادل 800 IU/mL) یا 400 IU/drop"
+        "ویتامین D3؛ غلظت بسته فیزیکی مورد مراجعه در مانو تأیید نشده است."
       ],
       "reportedStrength": null,
       "pack": "15 mL",
       "sources": [
-        "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/",
-        "https://darukade.com/"
+        "https://bsk.ir/products/کید3-فورت/",
+        "https://bsk.ir/wp-content/uploads/2025/10/kid3-fort.png"
       ],
-      "note": "تعارض برچسب/گزارش فروشگاهی: واحد دوز (در هر قطره در برابر هر میلی‌لیتر) باید پیش از مصرف حتماً از روی بطری فیزیکی بررسی شود تا خطر بیش‌مصرفی ویتامین D رخ ندهد.",
+      "note": "مبنای این رکورد نوشتهٔ جلوی کارتن رسمی ۱۵ میلی‌لیتری است: ۱۲٬۰۰۰ واحد بین‌المللی ویتامین D3 در هر میلی‌لیتر، فقط برای همین کارتن. جدول متنی سایت سازنده با جعبه اختلاف دارد؛ عددِ سایت مبنای این رکورد نیست. این مشاهدهٔ برچسب دستور مصرف نیست و برای تبدیل قطره به میلی‌لیتر استفاده نمی‌شود.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "family:vitane-d-trol-30",
@@ -2264,34 +2274,36 @@
     {
       "productKey": "family:farabiotic-reuteflor-sachet-10",
       "ingredients": [
-        "Lactobacillus reuteri — حدود 8 × 10^8 CFU (۸۰۰ میلیون) / ساشه 1 g (گزارش فروشگاهی)"
+        "Lactobacillus reuteri — 8 × 10^8 CFU (۸۰۰ میلیون) در هر ساشه، طبق صفحه ایرانی سازنده؛ سویه دقیق اعلام نشده"
       ],
-      "reportedStrength": "800 میلیون CFU / ساشه (نیازمند تطبیق)",
+      "reportedStrength": "800 میلیون CFU / ساشه (گزارش سازنده، نه دوز)",
       "pack": "10 ساشه",
       "sources": [
-        "https://ebneyamin.ir/Store/farabiotic-reuteflor-300-mg-sachets-10-pack/",
-        "https://darooyab.ir/"
+        "https://farabiotic.com/fa_ir/ساشه-روتفلور/",
+        "https://farabiotic.com/wp-content/uploads/2025/02/2.png",
+        "https://farabiotic.com/wp-content/uploads/2022/08/Reuteflor-Sachet-Leaflet-1400-12.pdf",
+        "https://farabiotic.com/en/reuteflor-sachets/"
       ],
-      "note": "تفاوت مقدار/وزن گزارش‌شده بین منابع فروشگاهی (۳۰۰ میلی‌گرم در URL در برابر ساشه ۱ گرمی) نیازمند تطبیق بسته است.",
+      "note": "تصویر جعبه و صفحه فارسی سازنده بسته ۱۰ عددی را نشان می‌دهند. در بروشور بسته ۲۸ عددی، ۳۰۰ میلی‌گرم وزن ماده لیوفیلیزه در ساشه‌ای با وزن کل ۱ گرم است؛ این دو مقدار متناقض نیستند و وزن یا مواد جانبی بسته ۱۰ عددی از آنها نتیجه‌گیری نمی‌شود. صفحه فارسی سازنده برای ۱۰ عددی یخچال ۲ تا ۸ درجه و حداکثر یک هفته زیر ۲۵ درجه خارج یخچال می‌گوید؛ بروشور پیوندشده برای ۲۸ عددی دمای اتاق زیر ۲۵ درجه می‌گوید. نگهداری بسته دقیق تا رؤیت پنل یا بروشور همراه همان جعبه باز می‌ماند. اطلاعات نسخه قطره منتقل نشود.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "family:arta-baby-synbiotic-30",
       "ingredients": [
-        "Bifidobacterium lactis BB-12 — حدود 1.5 × 10^9 CFU / ساشه 1 g",
-        "فروکتوالیگوساکارید (FOS؛ پری‌بیوتیک) — 500 mg / ساشه",
-        "ویتامین D3 (مقدار دقیق نیازمند تطبیق)"
+        "در بسته تصویری سازنده: Lacticaseibacillus rhamnosus GG و Bifidobacterium lactis BS01",
+        "در همان بسته: فروکتوالیگوساکارید و ویتامین D3"
       ],
       "reportedStrength": null,
       "pack": "30 ساشه",
       "sources": [
-        "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A2%D8%B1%D8%AA%D8%A7-%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%B3%DB%8C%D9%86/",
-        "https://darukade.com/"
+        "https://artabiotic.com/products/artabiotic-baby-sachets/",
+        "https://artabiotic.com/images/products/artabiotic-baby-synbiotic-sachets-package-20261008-640.webp",
+        "https://artabiotic.com/en/products/artabiotic-baby-sachets/"
       ],
-      "note": "سین‌بیوتیک؛ تعارض/ابهام محدوده سنی در ممیزی داخلی (تا ۱۲ سال یا نوزادان) روی برچسب فارسی کنترل شود.",
+      "note": "ترکیب فقط مربوط به بستهٔ زرد ۳۰ ساشه‌ای با پنل خوانای سازنده است. این تصویر ادعای BB-12 را برای همین بسته تأیید نمی‌کند. این ترکیب به بستهٔ قدیمی یا قطره تعمیم داده نمی‌شود؛ عنوان «بی‌بی» به معنی مجاز بودن برای نوزاد نیست.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "family:zist-bbcare-15",
@@ -2923,19 +2935,21 @@
     {
       "productKey": "family:dayonix-irofix-syrup-150",
       "ingredients": [
-        "آهن لیپوزومال (فریک پیروفسفات) — 20 mg / 5 mL (40 mg / 10 mL)",
+        "آهن میکروکپسوله — 20 mg / 5 mL",
         "ویتامین B6 — 3 mg / 5 mL",
         "ویتامین B12 — 2.5 mcg / 5 mL"
       ],
       "reportedStrength": null,
       "pack": "150 mL",
       "sources": [
+        "https://dayonixpharma.com/irofix-syrup/",
+        "https://asamdaroo.com/wp-content/uploads/2024/06/Dayonix-Pharma-Irofix-Syrup-150-ml-1-150x150.jpg",
         "https://medicib.com/product/2645/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3",
         "https://darukade.com/"
       ],
-      "note": "طعم توت‌فرنگی؛ حجم مرجع وعده ۵ میلی‌لیتر تأیید شد. با قطره‌های آیروفیکس معمولی (۷ mg/mL) و فورت (۱۵ mg/mL) اشتباه نشود.",
+      "note": "جدول سازنده مقادیر را بر مبنای هر ۵ میلی‌لیتر گزارش می‌کند؛ مقدار ۱۰ میلی‌لیتری، مبنای برچسب نیست. تصویر نمای جلوی شربت ایرانی ۱۵۰ میلی‌لیتری مرجع هویت تصویری است، نه تأیید پنل پشتی. نمک دقیق آهن و دما/مدت نگهداری پس از باز شدن تا مشاهده برچسب همان بسته وارد نمی‌شود. به قطره معمولی و فورت تعمیم نشود.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "family:vitane-vitaglobin-tonic-200",
@@ -2978,17 +2992,18 @@
     {
       "productKey": "family:dayonix-irofix-forte-drops-30",
       "ingredients": [
-        "آهن لیپوزومال/میکروکپسوله — 15 mg / 1 mL"
+        "آهن لیپوزومال — 15 mg / 1 mL (روی جعبه ۳۰ میلی‌لیتری)"
       ],
-      "reportedStrength": "15 mg / 1 mL",
+      "reportedStrength": null,
       "pack": "30 mL",
       "sources": [
-        "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/",
-        "https://darukade.com/"
+        "https://darunex.com/wp-content/uploads/2024/11/ec550f.webp",
+        "https://darunex.com/wp-content/uploads/2024/11/aa466a-600x600.webp",
+        "https://www.dayonixpharma.com/irofix-forte/"
       ],
-      "note": "همراه با سرنگ مدرج؛ با آیروفیکس معمولی (۷ میلی‌گرم در میلی‌لیتر) اشتباه نشود. تصویر اختصاصی بسته هنوز تأیید نشده است.",
+      "note": "پنل پشت کارتن قطره آیروفیکس فورت ۳۰ میلی‌لیتری، آهن لیپوزومال را ۱۵ میلی‌گرم در هر میلی‌لیتر نشان می‌دهد. این مقدار فقط ترکیب بسته مشاهده‌شده است، نه دستور مصرف؛ به قطره معمولی یا کپسول فورت تعمیم ندارد.",
       "labelVerified": false,
-      "retrievedOn": "2026-12-21"
+      "retrievedOn": "2026-12-23"
     },
     {
       "productKey": "family:gripe-mixture-nurse-harveyse",

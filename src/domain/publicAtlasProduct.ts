@@ -1,4 +1,9 @@
 import ownerEternivitZitoVitapedia from '../data/catalog-review/20261222-owner-eternivit-zito-vitapedia.json';
+import owner6755Extra from '../data/catalog-review/20261223-owner-6755-6763.json';
+import owner6736 from '../data/catalog-review/20261223-owner-6736-6745.json';
+import owner6755 from '../data/catalog-review/20261223-owner-6755.json';
+import ownerDec23 from '../data/catalog-review/20261223-owner-package-images.json';
+import zilineWeeCare from '../data/catalog-review/20261222-ziline-wee-care-n508.json';
 import ownerEyeSupplement from '../data/catalog-review/20261222-owner-eye-supplement-packs.json';
 import ownerEye from '../data/catalog-review/20261222-owner-eye-packages.json';
 import ownerEyePacks from '../data/catalog-review/20261222-owner-eye-packs.json';
@@ -26,7 +31,7 @@ import { compareAtlasField, compareAtlasIdentities, type AtlasIdentity } from '.
 import { readIdentityConflictKeys } from './identityConflictGate.ts';
 
 type Visual = { sha256?: string; productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean; imageOrigin?: string; ownerVisualApproved?: boolean; regionalPhotographicReference?: true };
-export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null; packageIdentificationOnly?: boolean };
+export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; pack?: string | null; ingredients?: string[]; sources?: string[]; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null; packageIdentificationOnly?: boolean };
 type Entry = { visual: Visual; representative: boolean; familyIdentityReference?: true };
 const NAN_LF_KEY = 'family:nan-expertpro-lf';
 export function atlasVisibleProductName(key: string, name: string) {
@@ -37,7 +42,26 @@ const excluded = new Set<string>(scope.excludedKeys);
 const retiredFromPublicAtlas = new Set<string>(['family:oseltamivir-mahhakim-60', 'pack:shelf-pelargin-adult-120']);
 // Owner confirmed this identity for public package identification only. Clinical review scope remains unchanged.
 const publicIdentityExceptions = new Set<string>(['family:tamavir-60-75']);
-const products = new Map((catalog.items as AtlasProduct[]).filter(p=>(!excluded.has(p.key)||publicIdentityExceptions.has(p.key))&&!retiredFromPublicAtlas.has(p.key)).map(p=>[p.key,p.key === NAN_LF_KEY ? {...p, name: atlasVisibleProductName(p.key,p.name)} : p]));
+// Preserve the conflicting source figures in the review registry, not as public package strength.
+const publicStrengthHolds = new Set<string>(['base:sanostol-plus-iron']);
+const products = new Map((catalog.items as AtlasProduct[]).filter(p=>(!excluded.has(p.key)||publicIdentityExceptions.has(p.key))&&!retiredFromPublicAtlas.has(p.key)).map(p=>[
+  p.key,
+  p.key === NAN_LF_KEY ? {...p, name: atlasVisibleProductName(p.key,p.name)}
+    : p.key === 'family:bsk-kid3-fort-15' && p.reportedIdentity ? {
+      ...p, name: 'قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر',
+      reportedIdentity: {...p.reportedIdentity, strength: '12000 IU/mL'},
+    }
+    : p.key === 'family:eurhovital-calcikid-200' && p.reportedIdentity ? {
+      ...p, ingredients: ['کلسیم', 'ویتامین D3 (نوع طبق خوانش بسته؛ مقدار تأیید نشده)', 'ویتامین K2'],
+      reportedIdentity: {...p.reportedIdentity, active: 'کلسیم، ویتامین D3 و ویتامین K2', strength: null},
+    }
+    : p.key === 'base:eurhovital-baby-juice' ? {...p, ingredients: ['ویتامین A','ویتامین D','فهرست کامل طبق برچسب همین بسته']}
+    : publicStrengthHolds.has(p.key) && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, strength: null}}
+    : p.key === 'base:sanostol-omega3' ? {...p, ingredients:['روغن ماهی','مجموع اسیدهای چرب امگا ۳']}
+    : p.key === 'family:farabiotic-reuteflor-sachet-10' && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, active:'Lactobacillus reuteri؛ سویه دقیق تأیید نشده'}}
+    : p.key === 'family:arta-baby-synbiotic-30' && p.reportedIdentity ? {...p, reportedIdentity: {...p.reportedIdentity, active: 'سین‌بیوتیک؛ سویه‌های بسته نیازمند تطبیق'}}
+    : p,
+]));
 const photos = new Map<string, Entry>();
 for (const row of [...atlasBrowsablePackageEntries, ...zilineWeeCare.items.filter(isAtlasOwnerPackageEntry)]) {
   if (products.has(row.key) || excluded.has(row.key)) continue;
@@ -56,7 +80,7 @@ for (const row of [...atlasBrowsablePackageEntries, ...zilineWeeCare.items.filte
     productKey: row.key, name, category: row.group, path: row.photo.path,
     clinicalApprovalGranted: false, labelTextVerified: false, visualKind: manufacturerRender || marketVisual?.imageOrigin === 'manufacturer_pack_render' ? 'manufacturer_pack_render' : (shelfVisual?.origin === 'published_pack_render_normalized' || shelfVisual?.origin === 'owner_authorized_reference_reconstruction') ? 'reference_reconstruction' : 'photographic_reference',
     imageOrigin: manufacturerRender ? 'manufacturer_pack_render' : shelfVisual?.origin ?? marketVisual?.imageOrigin,
-    limitation: manufacturerRender ? 'طرح بسته از سایت سازنده؛ تطابق با بسته فعلی بازار ایران و متن برچسب تأیید نشده است.' : shelfVisual?.origin === 'owner_authorized_reference_reconstruction' ? 'بازسازی تصویری؛ جزئیات بسته ممکن است متفاوت باشد و متن برچسب تأیید نشده است.' : shelfVisual?.origin === 'published_pack_render_normalized' ? 'رندر مرجع بسته؛ برای تأیید متن برچسب معتبر نیست.' : row.key === 'pack:fteco-pediatric-spacer' ? 'نمای دمیار و ماسک؛ جعبه در تصویر نیست.' : row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
+    limitation: manufacturerRender ? 'طرح بسته از سایت سازنده؛ تطابق با بسته فعلی بازار ایران و متن برچسب تأیید نشده است.' : shelfVisual?.origin === 'owner_authorized_reference_reconstruction' ? 'بازسازی تصویری؛ جزئیات بسته ممکن است متفاوت باشد و متن برچسب تأیید نشده است.' : shelfVisual?.origin === 'published_pack_render_normalized' ? 'رندر مرجع بسته؛ برای تأیید متن برچسب معتبر نیست.' : row.key === 'pack:colda-maris-throat-carragelose-20' ? 'عکس مرجعِ بستهٔ واقعی برای شناسایی محصول؛ نوشته‌های ریز خوانا نیست و این عکس برای تأیید برچسب یا دستور مصرف نیست.' : row.key === 'pack:fteco-pediatric-spacer' ? 'نمای دمیار و ماسک؛ جعبه در تصویر نیست.' : row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
   }, representative: false });
 }
 
@@ -361,24 +385,131 @@ if (ownerBiliStop.schemaVersion === 1 && ownerBiliStop.ownerVisualApproved &&
   }});
 }
 
-// Owner-supplied photographs identify these exact packages only.
+// Owner-approved package visuals remain identification-only. Foreign packages
+// retain separate identities and never replace Iranian brand photographs.
+if (ownerDec23.schemaVersion === 1 && ownerDec23.scope === 'owner_package_visual_only' &&
+    ownerDec23.clinicalApprovalGranted === false && ownerDec23.labelTextVerified === false) {
+  for (const row of ownerDec23.entries) {
+    if (!row.ownerVisualApproved || row.clinicalApprovalGranted !== false ||
+        row.labelTextVerified !== false || row.iranianRetailPackVerified !== false ||
+        row.watermarkOnLabel || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp') continue;
+    const key = row.catalogKey ?? row.key;
+    if (excluded.has(key) || retiredFromPublicAtlas.has(key)) continue;
+    if (row.catalogKey) {
+      const existing = products.get(key);
+      if (existing && (key === 'family:flixotide-armad-mdi-125' || key === 'family:pulmicort-cobel-neb-025')) {
+        if (existing.reportedIdentity?.strength !== row.identity.strength) continue;
+        photos.set(key, {representative:true, visual:{productKey:key, name:row.name,
+          sourceName:key === 'family:pulmicort-cobel-neb-025' ? 'Pulmicort 0.25 mg/mL · بسته مرجع خارجی' : row.name, category:row.group, path:row.path, sha256:row.sha256,
+          visualKind:'photographic_reference', regionalPhotographicReference:true,
+          clinicalApprovalGranted:false, labelTextVerified:false, limitation:row.limitation+' تطابق دقیق بسته بازار ایران و متن برچسب مستقل تأیید نشده است.'}});
+        continue;
+      }
+      if (!existing || key !== 'family:acetaminophen-emad' ||
+          existing.reportedIdentity?.strength !== '120 mg/5mL' ||
+          existing.reportedIdentity?.pack !== '120 میلی‌لیتر') continue;
+    } else {
+      if (products.has(key) || !/^pack:owner-dec23-[a-z0-9-]+$/.test(key)) continue;
+      products.set(key, {key, name:row.name, group:row.group, company:row.company,
+        sourceStatus:row.origin, packageIdentificationOnly:true, reportedIdentity:row.identity});
+    }
+    photos.set(key, {representative:false, visual:{productKey:key, name:row.name,
+      category:row.group, path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
+      regionalPhotographicReference:true, clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:row.limitation}});
+  }
+}
+
+// Owner package intake. Existing catalog identities retain their clinical data.
+if (owner6755.schemaVersion === 1 && owner6755.scope === 'owner_package_visual_only' &&
+    owner6755.clinicalApprovalGranted === false && owner6755.labelTextVerified === false) {
+  const existingKeys = new Set(['family:simethicone-amin', 'family:dimetin-toliddaru', 'family:respovit-vitane']);
+  for (const row of owner6755.entries) {
+    const key = row.catalogKey ?? row.key;
+    if (excluded.has(key) || retiredFromPublicAtlas.has(key) || !row.ownerVisualApproved ||
+        row.clinicalApprovalGranted !== false || row.labelTextVerified !== false ||
+        row.iranianRetailPackVerified !== false || !/^[a-f0-9]{64}$/.test(row.sourceSha256)) continue;
+    if (row.catalogKey) {
+      if (!existingKeys.has(key) || !products.has(key)) continue;
+    } else {
+      if (products.has(key) || !/^pack:owner-dec23-[a-z0-9-]+$/.test(key)) continue;
+      products.set(key, {key, name:row.name + ' (' + row.nameEn + ')', company:row.company, group:row.group,
+        sourceStatus:'owner_supplied_image', packageIdentificationOnly:true, reportedIdentity:row.identity});
+    }
+    if (!row.path || !row.sha256 || row.watermarkOnLabel || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp') continue;
+    photos.set(key, {representative:false, visual:{productKey:key, name:row.name, category:row.group,
+      path:row.path, sha256:row.sha256, visualKind:row.origin === 'owner_authorized_reference_reconstruction' ? 'reference_reconstruction' : 'photographic_reference',
+      imageOrigin:row.origin, ...(row.origin !== 'owner_authorized_reference_reconstruction' ? {regionalPhotographicReference:true as const} : {}),
+      clinicalApprovalGranted:false, labelTextVerified:false, limitation:row.limitation}});
+  }
+}
+
+// Owner-authorized package photographs. Existing identities are reused explicitly.
+const owner6736Existing = new Set(['family:aras-co-night-60', 'family:bsk-liposofer-forte-30', 'pack:shelf-attentin-3-jahan-24']);
+for (const row of owner6736.entries) {
+  if (!row.ownerVisualApproved || row.clinicalApprovalGranted !== false ||
+      row.labelTextVerified !== false || row.watermarkOnLabel ||
+      !/^[a-f0-9]{64}$/.test(row.sha256) ||
+      row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp' ||
+      excluded.has(row.key) || retiredFromPublicAtlas.has(row.key)) continue;
+  if (row.existing) {
+    if (!owner6736Existing.has(row.key) || !products.has(row.key)) continue;
+  } else {
+    if (!/^pack:owner-dec23b-[a-z0-9-]+$/.test(row.key) || products.has(row.key)) continue;
+    products.set(row.key, {key:row.key, name:row.name + ' (' + row.nameEn + ')', group:row.group,
+      sourceStatus:row.origin, packageIdentificationOnly:true, reportedIdentity:row.identity});
+  }
+  photos.set(row.key, {representative:false, visual:{productKey:row.key, name:row.name,
+    category:row.group, path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
+    imageOrigin:row.origin, ownerVisualApproved:true, clinicalApprovalGranted:false,
+    labelTextVerified:false, limitation:row.limitation}});
+}
+
+// Owner-supplied package visuals for identification only.
+if (owner6755Extra.schemaVersion === 1 && owner6755Extra.scope === 'owner_package_visual_only' &&
+    owner6755Extra.clinicalApprovalGranted === false && owner6755Extra.labelTextVerified === false) {
+  for (const row of owner6755Extra.entries) {
+    if (!row.ownerVisualApproved || row.clinicalApprovalGranted !== false ||
+        row.labelTextVerified !== false || row.iranianRetailPackVerified !== false ||
+        row.watermarkOnLabel || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp') continue;
+    const key = row.catalogKey ?? row.key;
+    if (excluded.has(key) || retiredFromPublicAtlas.has(key)) continue;
+    if (row.catalogKey) {
+      if (!products.has(key)) continue;
+    } else {
+      if (products.has(key) || !/^pack:owner-dec23c-[a-z0-9-]+$/.test(key)) continue;
+      products.set(key, {key, name:row.name, group:row.group, company:row.company,
+        sourceStatus:row.origin, packageIdentificationOnly:true, reportedIdentity:row.identity});
+    }
+    photos.set(key, {representative:false, visual:{productKey:key, name:row.name,
+      category:row.group, path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
+      regionalPhotographicReference:true, clinicalApprovalGranted:false,
+      labelTextVerified:false, limitation:row.limitation}});
+  }
+}
+
+// Owner-supplied photographs: visual identification only.
 if (ownerEternivitZitoVitapedia.schemaVersion === 1 &&
     ownerEternivitZitoVitapedia.scope === 'visual_identification_only' &&
     ownerEternivitZitoVitapedia.clinicalApprovalGranted === false &&
     ownerEternivitZitoVitapedia.labelTextVerified === false) {
   for (const row of ownerEternivitZitoVitapedia.entries) {
-    if (!row.ownerVisualApproved || row.clinicalApprovalGranted !== false || row.labelTextVerified !== false ||
-        !/^pack:owner-[a-z0-9-]+$/.test(row.productKey) || !/^[a-f0-9]{64}$/.test(row.sha256) ||
-        row.path !== '/assets/images/products/mano-' + row.productKey.replace('pack:', '') + '.webp' ||
+    if (!row.ownerVisualApproved || row.clinicalApprovalGranted !== false ||
+        row.labelTextVerified !== false || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        !/^pack:owner-(eternivit|alhavi-zitokid|vitapedia)-[a-z0-9-]+$/.test(row.productKey) ||
+        !/^\/assets\/images\/products\/mano-owner-[a-z0-9-]+\.webp$/.test(row.path) ||
         products.has(row.productKey) || excluded.has(row.productKey) || retiredFromPublicAtlas.has(row.productKey)) continue;
-    const name = row.name + ' (' + row.nameEn + ')';
-    products.set(row.productKey, {key:row.productKey, name, group:'supplement', company:row.brand,
-      sourceStatus:'owner_supplied_photograph', packageIdentificationOnly:true,
+    const key = row.productKey;
+    products.set(key, {key, name:row.name, group:'supplement', company:row.brand,
+      sourceStatus:'owner_supplied_image', packageIdentificationOnly:true,
       reportedIdentity:{form:row.form, pack:row.pack, strength:null}});
-    photos.set(row.productKey, {representative:false, visual:{productKey:row.productKey, name,
+    photos.set(key, {representative:false, visual:{productKey:key, name:row.name,
       category:'supplement', path:row.path, sha256:row.sha256, visualKind:'photographic_reference',
-      imageOrigin:'owner_supplied_photograph', clinicalApprovalGranted:false, labelTextVerified:false,
-      limitation:'تصویر برای شناسایی بسته است؛ متن برچسب و مصرف بالینی مستقلاً تأیید نشده است.'}});
+      regionalPhotographicReference:true, clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:'عکس ارسالی برای شناسایی ظاهری بسته؛ متن برچسب و تأیید بالینی مستقلاً بررسی نشده‌اند.'}});
   }
 }
 
@@ -490,6 +621,9 @@ export function isRetiredAtlasPackageSearch(query: string): boolean {
 
 // Search on the active product name only; the excluded SKU is never an alias.
 export function atlasSearchableName(key: string, name: string): string {
+  // Written Latin names identify specific formula stages, never equivalents.
+  if (key === 'base:nan-ha-1') return name+' NAN HA1 NAN HA 1 NAN-HA1';
+  if (key === 'family:nan-ha-2') return name+' NAN HA2 NAN HA 2 NAN-HA2';
   // A transliteration of this exact written brand variant, not a supplement equivalence.
   if (key === 'family:vitabiotics-feroglobin-plus-liquid-200') return name+' Feroglobin Plus فروگلوبین پلاس فروگلوبین لیکوئید پلاس فروگلوبین لیکویید پلاس';
   const intake = atlasOwnerPackageEntry(key) ?? zilineWeeCare.items.find(row => row.key === key && isAtlasOwnerPackageEntry(row));
@@ -535,9 +669,17 @@ export function findLensLabelCandidates(nameOrBrand:string,observed:AtlasIdentit
  if(query.length<2||query.length>160||!/[\p{L}]/u.test(query))return {total:0,candidates:[]};
  const matches=createPackageSearchMatcher(query);
  const exactNanLf=isExactNanLfSearch(query);
- const matched=publicAtlasProducts.filter(product=>!product.packageIdentificationOnly && (exactNanLf
-   ? product.key===NAN_LF_KEY
-   : matches([atlasSearchableName(product.key, product.name),product.company??''].join(' '))));
+ const matched=publicAtlasProducts.filter(product=>{
+   if (product.packageIdentificationOnly) return false;
+   if (exactNanLf) return product.key===NAN_LF_KEY;
+   const strength=product.reportedIdentity?.strength?.trim();
+   const pack=product.reportedIdentity?.pack?.trim();
+   const writtenLabel=[strength,pack].filter((value): value is string=>!!value);
+   // A transliteration for these two exact active presentations only.
+   const alias=product.key==='family:pulmicort-cobel-neb-025'||product.key==='family:pulmicort-cobel-neb-05'?'Pulmicort':'';
+   return matches([atlasSearchableName(product.key,product.name),product.company??'',alias,...writtenLabel].join(' '),
+     writtenLabel.length?writtenLabel:[product.name]);
+ });
  return {total:matched.length,candidates:matched.slice(0,20).map(product=>{
    const photo=atlasProductPhotoState(product.key);
    const visual=photo.kind==='available'?photo.entry:undefined;
@@ -547,4 +689,7 @@ export function findLensLabelCandidates(nameOrBrand:string,observed:AtlasIdentit
    return {product,rows,conflict,referenceKind} as const;
  })};
 }
+
+
+
 

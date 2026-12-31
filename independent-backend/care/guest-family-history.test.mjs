@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createGuestFamilyHistory,prepareGuestFamilyHistory} from './guest-family-history.mjs';
+import {guestDigest,sealGuestHandoff} from './guest-card-envelope.mjs';
+import {composeCareInstructions} from '../../src/domain/careHandover.ts';
+const issuerId='20000000-0000-4000-8000-000000000001',pharmacyId='10000000-0000-4000-8000-000000000001',key=Buffer.alloc(32,5),locator='A'.repeat(43),view='B'.repeat(43),phone='+989120000000',digest=guestDigest(locator);
+const review={mode:'liquid',source:'Synthetic test only',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:{weightKg:'10',labelMg:'10',labelMl:'1',enteredMg:'5',enteredMl:'0.5'},patientSnapshot:{ageMonths:36,weightGrams:10000,weightDate:'2026-01-01',ageDate:'2026-01-01'}};
+const card={medicine:'Synthetic medication fixture',strength:'Synthetic strength',instructions:composeCareInstructions('liquid','Synthetic fixture directions only','5','0.5'),followUp:'Synthetic test only',attested:true,review};
+const sealed=sealGuestHandoff({phone,card,role:'pharmacist',consent:'guest-sms-v1',key,issuerLabel:'Synthetic issuer',context:{locatorDigest:digest,issuerId,pharmacyId}});
+test('save exact guest-view proof and explicit consent under authenticated family only',async()=>{
+ const service=createGuestFamilyHistory(key),calls=[],family={role:'family'},body={locator,consent:'guest-history-v1'};
+ const client={query:async(sql,args)=>{calls.push({sql,args});return {rows:[{ok:true}]};}};
+ await assert.rejects(service.adopt(client,{role:'pharmacist'},body,view));
+ await assert.rejects(service.adopt(client,family,{...body,consent:'missing'},view));
+ await assert.rejects(service.adopt(client,family,body,''));
+ assert.deepEqual(await service.adopt(client,family,body,view),{ok:true});
+ assert.deepEqual(calls[0].args,[digest,guestDigest(view),'guest-history-v1']);
+ assert.ok(!JSON.stringify(calls).includes(locator)&&!JSON.stringify(calls).includes(view)&&!JSON.stringify(calls).includes(phone));
+ await assert.rejects(service.adopt({query:async()=>({rows:[{ok:false}]})},family,body,view));
+ assert.equal(await prepareGuestFamilyHistory({},null,{}),null);
+});
+test('historical output excludes cipher, phone, owner and unavailable/revoked clinical content',async()=>{
+ const service=createGuestFamilyHistory(key),family={role:'family'};
+ const row={locator_digest:digest,card_cipher:sealed.cardCipher,issuer_id:issuerId,pharmacy_id:pharmacyId,issued_at:'synthetic date',saved_at:'synthetic save',status:'saved'};
+ const client={query:async()=>({rows:[row,{...row,locator_digest:'a'.repeat(64),status:'withdrawn'},{...row,locator_digest:'b'.repeat(64),status:'saved'}]})};
+ await assert.rejects(service.list(client,{role:'pharmacist'},{cursor:null}));
+ const result=await service.list(client,family,{cursor:null});
+ assert.equal(result.items[0].card.medicine,card.medicine);
+ assert.equal(result.items[1].status,'withdrawn');assert.equal(result.items[1].card,undefined);
+ assert.equal(result.items[2].status,'unavailable');assert.equal(result.items[2].card,undefined);
+ for(const secret of [phone,sealed.cardCipher,issuerId,pharmacyId,locator,view])assert.ok(!JSON.stringify(result).includes(secret));
+ assert.deepEqual(await service.discard({query:async()=>({rows:[{ok:true}]})},family,{id:digest}),{ok:true});
+ await assert.rejects(service.discard(client,{role:'pharmacist'},{id:digest}));
+});

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "batch": "2026-12-24-d",
+  "sourcePriorityOrder": [
+    "brochure",
+    "darukade",
+    "darooyab",
+    "manufacturer",
+    "mosbatesabz"
+  ],
+  "policy": "Conservative deterministic completion of missing dosageFormFa solely from explicit Persian product titles on non-conflict active items, plus mirroring existing verified compositionItems into empty genericOrActiveFa. Zero invented strengths, packs, doses, or manufacturers. All 22 identity conflicts and safety gates preserved.",
+  "filledDosageFormCount": 93,
+  "syncedGenericOrActiveFromCompositionCount": 65,
+  "totalBatch4TouchedKeys": 114,
+  "upgradedToHighCount": 20,
+  "dosageFormBreakdown": {
+    "پودر شیر خشک": 24,
+    "قطره خوراکی": 19,
+    "شربت خوراکی": 16,
+    "پودر غله‌ای کودک": 10,
+    "کرم موضعی": 7,
+    "ساشه / پودر خوراکی": 4,
+    "پودر فرنی کودک": 3,
+    "لوسیون موضعی": 2,
+    "پودر": 1,
+    "کپسول خوراکی": 1,
+    "شامپو سر و بدن": 1,
+    "اسپری موضعی": 1,
+    "بیسکوئیت کودک": 1,
+    "رول موضعی": 1,
+    "پودر مکمل غذایی": 1,
+    "پوره غذایی کودک": 1
+  }
+}

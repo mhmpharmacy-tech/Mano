@@ -38,6 +38,15 @@ const tones: Record<string, string> = {
   supp_formula: 'bg-[var(--mano-info-soft)] ring-[var(--mano-info-border)]',
 };
 
+// Decorative cells of the supplied 2048px sheet, excluding its text captions.
+const orbitCells: Record<string, [number,number]> = {
+  rec_vit_d3:[290,330], supp_vit_ad_d3:[290,330],
+  rec_iron_drops:[777,330], supp_iron:[777,330],
+  rec_zinc_multi:[1758,330], supp_zinc_multi:[1758,330],
+  rec_probiotic:[290,975], supp_probiotic:[290,975],
+  rec_omega3:[777,975], supp_omega3:[777,975],
+};
+
 export function hasManoSupplementGlyph(productId: string) {
   return Object.hasOwn(spec.icons, productId) || Object.hasOwn(SUPPLEMENT_3D_ICON_PATHS, productId);
 }
@@ -51,6 +60,7 @@ export function ManoSupplementGlyph({
 }) {
   const uid = useId();
   const [imgFailed, setImgFailed] = useState(false);
+  const cell = orbitCells[productId];
   const layers = spec.icons[productId];
   const art3d = SUPPLEMENT_3D_ICON_PATHS[productId];
   if (!layers && !art3d) return null;
@@ -68,7 +78,11 @@ export function ManoSupplementGlyph({
       data-testid={`supplement-glyph-${productId}`}
       className={`relative flex shrink-0 items-center justify-center overflow-hidden ring-1 shadow-[0_6px_14px_-6px_rgba(12,48,46,0.26)] transition-transform duration-150 group-hover:scale-105 ${boxClass} ${tones[productId] ?? 'bg-[var(--mano-surface-soft)] ring-[var(--mano-border)]'}`}
     >
-      {art3d && !imgFailed ? (
+      {cell && !imgFailed ? (
+        <img src="/assets/images/orbit-supplement-sprite.webp" alt="" loading="lazy"
+          className="absolute max-w-none" onError={()=>setImgFailed(true)}
+          style={{width:'445.2174%',height:'445.2174%',left:(230-cell[0])/4.6+'%',top:(230-cell[1])/4.6+'%'}} />
+      ) : art3d && !imgFailed ? (
         <img
           src={art3d}
           alt=""

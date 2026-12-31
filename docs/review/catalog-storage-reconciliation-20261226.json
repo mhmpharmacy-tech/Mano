@@ -1,0 +1,2484 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "basisCommit": "cff972241d39c28ffa8a5e202283d359443202f6",
+  "policyFa": "تمام متن‌های پیشین برای ردیابی حفظ شده‌اند؛ شواهد ثانویه و نسخه بازار خارجی فقط نامزد بررسی‌اند. هیچ داده بالینی یا دستور مصرف تأیید نشده است. محدوده این پرونده صرفاً ۷۵ تناقض شناخته‌شده است.",
+  "counts": {
+    "reviewed": 75,
+    "metadataConflictsResolved": 75,
+    "withCandidateEvidence": 34,
+    "exactPackageVerified": 0,
+    "pendingExactPackage": 75,
+    "currentExactStorage": 69,
+    "currentActiveMissingExactStorageNonConflict": 634
+  },
+  "records": [
+    {
+      "key": "base:alhavi-vitokid",
+      "name": "قطره مولتی ویتامین ویتوکید الحاوی",
+      "pack": "15 mL",
+      "strength": null,
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در جای خشک و خنک، دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از یخ‌زدگی؛ حداکثر تا ۱ ماه پس از باز کردن درب مصرف شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://sabads.com/product/alhavi-vitokid/",
+          "https://www.davacenter.com/product/alhavi-vitokid-drop-15ml/",
+          "https://drdanyali.com/",
+          "https://darunet.com/product/قطره-ویتوکید-الحاوی-15-میلی-لیتری/",
+          "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "https://reference.medscape.com/drug/multivitamins-pediatric-999457",
+          "https://www.darukade.com",
+          "https://mosbatesabz.com",
+          "https://alhavipharma.com"
+        ]
+      },
+      "status": "retail_candidate",
+      "candidateEvidenceFa": "در جعبه و دور از نور، کمتر از ۳۰ درجه، محافظت از یخ‌زدگی؛ پس از نصب قطره‌چکان تا یک ماه گزارش شده. نیازمند تطبیق برچسب ۱۵ میلی‌لیتر.",
+      "candidateSources": [
+        "https://epiilator.ir/قطره-خوراکی-ویتوکید-الحاوی-15-میلی-لیتر/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "base:alhavi-adokid",
+      "name": "قطره ویتامین آ د آدوکید الحاوی",
+      "pack": "15 mL یا 30 mL (نیازمند تطبیق بسته)",
+      "strength": null,
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور، رطوبت و یخ‌زدگی؛ پس از باز کردن درب و قراردادن قطره‌چکان حداکثر تا ۱ ماه مصرف شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: دور از نور و گرما و با درپوش محکم نگهداری شود؛ قطره‌چکان پس از مصرف تمیز/خشک شود و تاریخ بازشدن روی بطری یادداشت گردد.",
+        "sourceLinks": [
+          "https://www.davacenter.com/product/alhavi-adokid-ad-drop-15ml/",
+          "https://darunex.com/product/drops-of-adokide-vitamin-a-d/",
+          "https://mofidteb.com/",
+          "https://darunex.com/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Vitamin-D-On-the-Double.aspx",
+          "https://reference.medscape.com/drug/vitamin-d-cholecalciferol-344417",
+          "https://www.darukade.com",
+          "https://mosbatesabz.com",
+          "https://alhavipharma.com"
+        ]
+      },
+      "status": "retail_candidate",
+      "candidateEvidenceFa": "برای ۱۵ میلی‌لیتر، کمتر از ۳۰ درجه، دور از نور و رطوبت، عدم یخ‌زدگی؛ یک ماه پس از نصب قطره‌چکان. حجم رکورد مبهم است.",
+      "candidateSources": [
+        "https://www.medicib.com/product/3653/آدوکید-15-میلی-لیتر-قطره",
+        "https://ebneyamin.ir/Store/alhavi-adokid-oral-drop-15-ml/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "base:eurhovital-ad-drops",
+      "name": "قطره خوراکی ویتامین آ د یوروویتال (۳۰ میلی‌لیتر)",
+      "pack": "30 mL",
+      "strength": null,
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پیش از باز کردن در جای خشک و خنک زیر ۲۵ درجه سانتی‌گراد؛ پس از باز کردن درب حتماً در یخچال نگهداری و طی ۳۰ روز مصرف شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: دور از نور و گرما و با درپوش محکم نگهداری شود؛ قطره‌چکان پس از مصرف تمیز/خشک شود و تاریخ بازشدن روی بطری یادداشت گردد.",
+        "sourceLinks": [
+          "https://sabads.com/product/eurho-vital-a-d-drops-30ml/",
+          "https://darunex.com/product/eurovital-drops/",
+          "https://www.darukade.com/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Vitamin-D-On-the-Double.aspx",
+          "https://reference.medscape.com/drug/vitamin-d-cholecalciferol-344417",
+          "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/vitamin-d.html",
+          "https://www.darukade.com"
+        ]
+      },
+      "status": "identity_conflict",
+      "candidateEvidenceFa": "منابع ۳۰ میلی‌لیتری مقدار ویتامین D متفاوت گزارش می‌کنند؛ مهلت و یخچال تا تطبیق فرمول تعمیم داده نشود. | صفحه رسمی حکیمان طب بسته ۳۰ میلی‌لیتر را معرفی می‌کند؛ پاسخ شرکت به پرسش خروج از یخچال (۲۲ اوت ۲۰۲۶) بدون بیان بازه دمایی یا فرمول دقیق است و جایگزین بروشور نیست. آسام دارو ۶۰۰ واحد D و زیر ۲۵ درجه، هگمتان داروی غرب؛ دارونکس ۴۰۰ واحد D و حکیمان طب کار را گزارش می‌کند و اظهارات مدت مصرف یک بطری به معنی مهلت معتبر پس از بازکردن نیست. عکس‌های بندانگشتی آسام خوانایی کافی ندارند.",
+      "candidateSources": [
+        "https://www.davacenter.com/product/eurho-vital-ad-drops-30-ml/",
+        "https://asamdaroo.com/product/eurho-vital-a-d-drops-30-ml/",
+        "https://hakimanteb.com/products/%D9%82%D8%B7%D8%B1%D9%87-a-d-drops-a-d/",
+        "https://darunex.com/product/eurovital-drops/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:tylofen-exir",
+      "name": "تایلوفن، استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "120 mg/5mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-b161",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:minophen-minoo",
+      "name": "مینوفن، استامینوفن محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر",
+      "pack": "60 میلی‌لیتر",
+      "strength": "120 mg/5mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-s020",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:volotil-kharazmi",
+      "name": "ولوتیل، استامینوفن محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر",
+      "pack": "60 میلی‌لیتر",
+      "strength": "120 mg/5mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-l3df",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:acetaminophen-shafa",
+      "name": "استامینوفن شفا، محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر",
+      "pack": "60 میلی‌لیتر",
+      "strength": "120 mg/5mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-bawh",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+          "https://www.fda.gov/drugs/drug-safety-and-availability/questions-and-answers-important-change-concentration-over-counter-otc-liquid-acetaminophen-marketed",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:acetaminophen-soha",
+      "name": "استامینوفن سها — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "120 mg/5mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-quu7",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:acetaminophen-emad",
+      "name": "استامینوفن عماد — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "120 mg/5mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-c8kf",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:acetaminophen-kharazmi-susp",
+      "name": "استامینوفن خوارزمی — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "120 mg/5mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-o6o5",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+          "https://www.fda.gov/drugs/drug-safety-and-availability/questions-and-answers-important-change-concentration-over-counter-otc-liquid-acetaminophen-marketed",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:sasfen-pharmachemi",
+      "name": "ساسفن — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "120 mg/5mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-lmto",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:novafen-children-alhavi",
+      "name": "نوافن کودکان — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "120 mg/5mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-dl8m",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:acetaminophen-hakim",
+      "name": "استامینوفن حکیم — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "120 mg/5mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-u0ji",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:adwikid-alhavi",
+      "name": "ادوی کید — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "100 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای محیط (۱۵ تا ۲۵ یا زیر ۳۰ درجه)، ظرف دربسته و دور از نور، رطوبت و یخ‌زدگی نگهداری شود؛ پیش از هر مصرف به خوبی تکان دهید.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-94u6",
+          "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2cf2f35b-5d66-e3ff-e063-6294a90a9b45&type=display",
+          "https://alhavipharma.com",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:ibukim-hakim",
+      "name": "ایبوکیم — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "100 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای محیط (۱۵ تا ۲۵ یا زیر ۳۰ درجه)، ظرف دربسته و دور از نور، رطوبت و یخ‌زدگی نگهداری شود؛ پیش از هر مصرف به خوبی تکان دهید.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-bbmc",
+          "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2cf2f35b-5d66-e3ff-e063-6294a90a9b45&type=display",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:ibuprofen-kharazmi",
+      "name": "ایبوپروفن — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "100 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای محیط (۱۵ تا ۲۵ یا زیر ۳۰ درجه)، ظرف دربسته و دور از نور، رطوبت و یخ‌زدگی نگهداری شود؛ پیش از هر مصرف به خوبی تکان دهید.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-amd6",
+          "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2cf2f35b-5d66-e3ff-e063-6294a90a9b45&type=display",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:ibuprofen-daroupakhsh",
+      "name": "ایبوپروفن — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "100 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای محیط (۱۵ تا ۲۵ یا زیر ۳۰ درجه)، ظرف دربسته و دور از نور، رطوبت و یخ‌زدگی نگهداری شود؛ پیش از هر مصرف به خوبی تکان دهید.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-rvda",
+          "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2cf2f35b-5d66-e3ff-e063-6294a90a9b45&type=display",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:cetirizine-amin",
+      "name": "ستیریزین — ستیریزین هیدروکلراید شربت خوراکی 1 mg/mL، 60 میلی‌لیتر",
+      "pack": "60 میلی‌لیتر",
+      "strength": "1 mg/mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور، رطوبت و یخ‌زدگی و با درپوش کاملاً بسته نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-wmoz",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=efabbad5-a162-45c8-a896-5af58e5d2d39",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:cetirizine-daroupakhsh",
+      "name": "ستیریزین — ستیریزین هیدروکلراید شربت خوراکی 1 mg/mL، 60 میلی‌لیتر",
+      "pack": "60 میلی‌لیتر",
+      "strength": "1 mg/mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور، رطوبت و یخ‌زدگی و با درپوش کاملاً بسته نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-uv2l",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=efabbad5-a162-45c8-a896-5af58e5d2d39",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:cetirizine-nixada",
+      "name": "ستیریزین نیکسادا — ستیریزین هیدروکلراید شربت خوراکی 1 mg/mL، 60 میلی‌لیتر",
+      "pack": "60 میلی‌لیتر",
+      "strength": "1 mg/mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور، رطوبت و یخ‌زدگی و با درپوش کاملاً بسته نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-i31r",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=efabbad5-a162-45c8-a896-5af58e5d2d39",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:ketotifen-alborz",
+      "name": "کتوتیفن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "1 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (۱۵ تا ۲۵ یا حداکثر ۳۰ درجه)، دور از نور و رطوبت نگهداری شود؛ در بسیاری از بروشورها پس از باز کردن درب حداکثر تا ۳ ماه قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-p3e6",
+          "https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf",
+          "https://www.darooyab.ir",
+          "https://mosbatesabz.com"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:amiten-amin",
+      "name": "آمیتن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 60 میلی‌لیتر",
+      "pack": "60 میلی‌لیتر",
+      "strength": "1 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (۱۵ تا ۲۵ یا حداکثر ۳۰ درجه)، دور از نور و رطوبت نگهداری شود؛ در بسیاری از بروشورها پس از باز کردن درب حداکثر تا ۳ ماه قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-hifx",
+          "https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf",
+          "https://www.darooyab.ir",
+          "https://mosbatesabz.com"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:ketotifen-kharazmi-60",
+      "name": "کتوتیفن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 60 میلی‌لیتر",
+      "pack": "60 میلی‌لیتر",
+      "strength": "1 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (۱۵ تا ۲۵ یا حداکثر ۳۰ درجه)، دور از نور و رطوبت نگهداری شود؛ در بسیاری از بروشورها پس از باز کردن درب حداکثر تا ۳ ماه قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-gpmq",
+          "https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf",
+          "https://www.darooyab.ir",
+          "https://mosbatesabz.com"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:ketotifen-abidi",
+      "name": "کتوتیفن عبیدی — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "1 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (۱۵ تا ۲۵ یا حداکثر ۳۰ درجه)، دور از نور و رطوبت نگهداری شود؛ در بسیاری از بروشورها پس از باز کردن درب حداکثر تا ۳ ماه قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-ea9p",
+          "https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf",
+          "https://www.darooyab.ir",
+          "https://mosbatesabz.com"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:zadikid-alhavi",
+      "name": "زادی کید — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "1 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (۱۵ تا ۲۵ یا حداکثر ۳۰ درجه)، دور از نور و رطوبت نگهداری شود؛ در بسیاری از بروشورها پس از باز کردن درب حداکثر تا ۳ ماه قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-4thj",
+          "https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf",
+          "https://www.darooyab.ir",
+          "https://mosbatesabz.com"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:ketof-behestan",
+      "name": "کتوف — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "1 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (۱۵ تا ۲۵ یا حداکثر ۳۰ درجه)، دور از نور و رطوبت نگهداری شود؛ در بسیاری از بروشورها پس از باز کردن درب حداکثر تا ۳ ماه قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-ftk9",
+          "https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf",
+          "https://www.darooyab.ir",
+          "https://mosbatesabz.com"
+        ]
+      },
+      "status": "source_conflict",
+      "candidateEvidenceFa": "فهرست ایرانی بهستان دارو/Hexal/Salutas Pharma GmbH آلمان، شربت ۱ mg/5 mL بطری ۱۰۰ mL؛ تاریخ اعتبار ثبت قدیمی است (۱۳۹۵/۱۰/۲۲). PIL رومانی (نوامبر ۲۰۲۵، بخش ۵ و ۶) همین برند/سازنده/حجم را با کمتر از ۲۵ درجه قبل و بعد از باز کردن در بسته اصلی نشان می‌دهد. SmPC رومانی (ژوئیه ۲۰۱۷، بخش ۶.۳–۶.۵): ۴ هفته پس از بازکردن. بروشور آلمان (ژوئیه ۲۰۱۵، بخش ۵–۶، همین سازنده و حجم‌های ۱۰۰ و ۲۰۰) سقف ۲۵ درجه و ۲۴ ماه بعد از بازکردن گزارش می‌کند. اختلاف جدی بازار/نسخه؛ هیچ مهلت یا شرایطی برای ایران تصویب نشود تا بروشور همان بسته/سری ساخت دریافت شود. بروشور هم‌نام بنگلادش به علت سازنده متفاوت رد شد.",
+      "candidateSources": [
+        "https://pillix.ir/medicine/med-uzeh",
+        "https://www.anm.ro/_/_PRO/PRO_9184_02.08.16.pdf",
+        "https://www.anm.ro/_/_RCP/RCP_9184_02.08.16.pdf",
+        "https://static.shop-apotheke.com/pdf/beipackzettel-ketof-sirup-200-ml-03910263-bz.pdf"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:amoxicillin-kowsar",
+      "name": "آموکسی سیلین — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "250 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک در جای خشک زیر ۲۵–۳۰ درجه؛ پس از آماده‌سازی در یخچال (ترجیحاً) نگهداری و طبق بروشور معمولاً تا ۱۴ روز (در برخی برندها ۷ روز) مصرف و باقی‌مانده دور ریخته شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-oo0p",
+          "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": "نقل از بررسی پیشین مانو، بدون بازبینی مستقل اصل منبع و بدون تأیید انتشار. بروشور AW.LIF.IRAM.00 مورخ ۱۴۰۴/۰۲/۱۷، تصویر صفحه ۱؛ بخش شرایط نگهداری و بسته‌بندی، ۲۵۰ mg/5 mL و ۱۰۰ mL را تصریح می‌کند. رکورد ژنریک کوثر با آن مطابق است. طبق بروشور رسمی ایراموکس ۲۵۰ کوثر، ۱۰۰ میلی‌لیتر: پودر خشک را زیر ۳۰ درجه سانتی‌گراد، محافظت‌شده از نور مستقیم و رطوبت نگهداری کنید. سوسپانسیون آماده‌شده در یخچال نگهداری شود، از یخ‌زدگی محافظت شود و پس از ۷ روز دور ریخته شود.",
+      "candidateSources": [
+        "https://cosarpharm.com/wp-content/uploads/2025/05/AW.LIF_.IRAM_.00-qr-code-1404-02-17.pdf",
+        "https://cosarpharm.com/iramox/",
+        "https://pillix.ir/medicine/med-oo0p"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:amoxicillin-farabi",
+      "name": "آموکسی سیلین — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "250 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک در جای خشک زیر ۲۵–۳۰ درجه؛ پس از آماده‌سازی در یخچال (ترجیحاً) نگهداری و طبق بروشور معمولاً تا ۱۴ روز (در برخی برندها ۷ روز) مصرف و باقی‌مانده دور ریخته شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-mys7",
+          "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": "فارابی، بخش شرایط نگهداری و بسته‌بندی، ۲۵۰ میلی‌گرم در ۵ میلی‌لیتر، حجم ۱۰۰ میلی‌لیتر. پودر در جای خشک، زیر ۳۰ درجهٔ سانتی‌گراد و دور از نور. از یخ‌زدگی محافظت شود. پس از تهیه ۱۴ روز در یخچال (۲ تا ۸ درجه) یا ۷ روز در اتاق (۲۰ تا ۲۵ درجه). تطابق نام روی بسته با بروشور فاراموکس بررسی شود.",
+      "candidateSources": [
+        "https://farabipharma.ir/آموکسی-سیلین/",
+        "https://farabipharma.ir/wp-content/uploads/brochures/faramox-brochure.pdf"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:amoxicillin-loghman",
+      "name": "آموکسی سیلین — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "250 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک در جای خشک زیر ۲۵–۳۰ درجه؛ پس از آماده‌سازی در یخچال (ترجیحاً) نگهداری و طبق بروشور معمولاً تا ۱۴ روز (در برخی برندها ۷ روز) مصرف و باقی‌مانده دور ریخته شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-1qgb",
+          "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": "لقمان، بخش بسته‌بندی و شرایط نگهداری، ۲۵۰ میلی‌گرم در ۵ میلی‌لیتر، شیشهٔ ۱۰۰ میلی‌لیتری. پودر خشک دور از نور و زیر ۳۰ درجهٔ سانتی‌گراد. پس از تهیه تا ۱۴ روز در یخچال و سپس دورریزی باقی‌مانده. از یخ‌زدگی محافظت شود. دمای عددی یخچال ذکر نشده است. واحد غلظت در منوی انتخاب با بخش بسته‌بندی ناسازگار است. غلظت و نسخهٔ بروشور همان شیشه بررسی شود.",
+      "candidateSources": [
+        "https://www.loghmanpharma.com/product/آموکسی-سیلین-2/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:amorax-dana",
+      "name": "آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "250 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک در جای خشک زیر ۲۵–۳۰ درجه؛ پس از آماده‌سازی در یخچال (ترجیحاً) نگهداری و طبق بروشور معمولاً تا ۱۴ روز (در برخی برندها ۷ روز) مصرف و باقی‌مانده دور ریخته شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-xlhx",
+          "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9cad7ff5-5151-47d9-bc66-2ded25deefc2",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": "نقل از بررسی پیشین مانو، بدون بازبینی مستقل اصل منبع و بدون تأیید انتشار. طبق برچسب آموراکس با شکر دانا ۲۵۰ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۰۰ میلی‌لیتری، پودر خشک را زیر ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید. پس از تهیه، سوسپانسیون حداکثر ۷ روز در دمای اتاق یا ۱۴ روز در یخچال قابل نگهداری است. از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/2cf71895-8ceb-452f-a552-4f13920e9fa4.jpg",
+        "https://zibalife.ir/drug-search/app/img/cd0ad453-4145-4a55-b00f-94f2479791c4.jpg",
+        "https://zibalife.ir/drug-search/app/img/593f067c-4710-48a1-878b-acf0f6a2f182.jpg",
+        "https://zibalife.ir/drug-search/app/drug/38445/%D8%A2%D9%85%D9%88%D8%B1%D8%A7%DA%A9%D8%B3-%D8%A8%D8%A7-%D8%B9%D9%85%D8%B1%D9%82%D9%81%D8%B3%D9%87-%D8%A7%DB%8C-3-%D8%B3%D8%A7%D9%84-%D8%A8%D8%A7-%D8%B4%DA%A9%D8%B1"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:afamox-afachemi",
+      "name": "آفاموکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "250 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک در جای خشک زیر ۲۵–۳۰ درجه؛ پس از آماده‌سازی در یخچال (ترجیحاً) نگهداری و طبق بروشور معمولاً تا ۱۴ روز (در برخی برندها ۷ روز) مصرف و باقی‌مانده دور ریخته شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-69x5",
+          "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": "نقل از بررسی پیشین مانو، بدون بازبینی مستقل اصل منبع و بدون تأیید انتشار. صفحه رسمی محصول آفاموکس آفا شیمی (بخش «بروشور دارو») قدرت‌های ۱۲۵ و ۲۵۰ میلی‌گرم را ذکر می‌کند و برای پودر خشک نگهداری زیر ۳۰ درجه و دور از رطوبت؛ برای سوسپانسیون آماده تا ۷ روز در دمای اتاق یا ۱۴ روز در یخچال را بیان می‌کند. پیلیکس برای همین برند/غلظت، بطری ۱۰۰ میلی‌لیتر را ثبت کرده است.",
+      "candidateSources": [
+        "https://afachemi.com/products/afamox-suspension/",
+        "https://pillix.ir/medicine/med-69x5"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:amoxil-jaber",
+      "name": "آموکسیل — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "250 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک در جای خشک زیر ۲۵–۳۰ درجه؛ پس از آماده‌سازی در یخچال (ترجیحاً) نگهداری و طبق بروشور معمولاً تا ۱۴ روز (در برخی برندها ۷ روز) مصرف و باقی‌مانده دور ریخته شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-i6sn",
+          "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": "نقل از بررسی پیشین مانو، بدون بازبینی مستقل اصل منبع و بدون تأیید انتشار. تصویر بروشور رسمی Amoxcill 250، بخش شرایط نگهداری و شکل دارویی: ۲۵۰ mg/5 mL، ۱۰۰ mL؛ صفحه رسمی سازنده همان شرایط را تأیید می‌کند. طبق بروشور رسمی آموکسیل ۲۵۰ جابر ابن حیان، ۱۰۰ میلی‌لیتر: پودر خشک را زیر ۳۰ درجه سانتی‌گراد و محافظت‌شده از نور نگهداری کنید. پس از تهیه، ۷ روز در دمای اتاق یا ۱۴ روز در یخچال قابل نگهداری است؛ از یخ‌زدگی محافظت و درب بطری پس از هر بار مصرف بسته شود.",
+      "candidateSources": [
+        "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C%20%D8%B3%DB%8C%D9%84%DB%8C%D9%86.png",
+        "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/114",
+        "https://pillix.ir/medicine/med-i6sn"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:cefixime-tehranchemie",
+      "name": "سفیکسیم — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر",
+      "pack": "50 میلی‌لیتر",
+      "strength": "100 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک زیر ۲۵–۳۰ درجه؛ پس از آماده‌سازی در یخچال نگهداری و حداکثر ظرف ۱۰ تا ۱۴ روز (مطابق بروشور برند) باقی‌مانده دور ریخته شود. پیش از هر بار مصرف به خوبی تکان دهید.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-csf6",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3194433c-c04e-442b-9668-fbeb0a15bac7",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=068e6edd-a5fe-40d8-8dcf-ac82b78dced4",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:afaxim-afachemi",
+      "name": "آفاکسیم — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر",
+      "pack": "50 میلی‌لیتر",
+      "strength": "100 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک زیر ۲۵–۳۰ درجه؛ پس از آماده‌سازی در یخچال نگهداری و حداکثر ظرف ۱۰ تا ۱۴ روز (مطابق بروشور برند) باقی‌مانده دور ریخته شود. پیش از هر بار مصرف به خوبی تکان دهید.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-5auk",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3194433c-c04e-442b-9668-fbeb0a15bac7",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": "نقل از بررسی پیشین مانو، بدون بازبینی مستقل اصل منبع و بدون تأیید انتشار. طبق برچسب آفاکسیم ۱۰۰ میلی‌گرم در ۵ میلی‌لیتر، ۵۰ میلی‌لیتری، پودر خشک را زیر ۳۰ درجه سانتی‌گراد و دور از نور و رطوبت نگهداری کنید. پس از تهیه، سوسپانسیون را در یخچال و دور از یخ‌زدگی نگهداری کنید و پس از ۱۴ روز باقی‌مانده را دور بریزید.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/a765cc57-14da-40e1-8da5-5162b89d4261.jpg",
+        "https://zibalife.ir/drug-search/app/img/0de08182-9d37-41d8-bc45-810d8b1162fb.jpg",
+        "https://zibalife.ir/drug-search/app/img/f3ca7533-1972-453c-b5ab-48c0d936a75c.jpg",
+        "https://zibalife.ir/drug-search/app/img/30b197d6-5456-4308-9728-72e491fb33de.jpg",
+        "https://afachemi.com/products/afixim/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:cefixigen-behestan",
+      "name": "سفکسی ژن — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "100 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک زیر ۲۵–۳۰ درجه؛ پس از آماده‌سازی در یخچال نگهداری و حداکثر ظرف ۱۰ تا ۱۴ روز (مطابق بروشور برند) باقی‌مانده دور ریخته شود. پیش از هر بار مصرف به خوبی تکان دهید.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-wxp4",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3194433c-c04e-442b-9668-fbeb0a15bac7",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:clavicillin-kowsar",
+      "name": "کلاویسیلین — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 400 mg + 57 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "400 mg + 57 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک زیر ۲۵ درجه سانتی‌گراد؛ پس از آماده‌سازی حتماً در یخچال (۲ تا ۸ درجه) نگهداری و حداکثر ظرف ۷ روز باقی‌مانده دور ریخته شود. از یخ‌زدگی محافظت و پیش از مصرف تکان دهید.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-g30o",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=04a31a42-d79e-bbb4-e063-6394a90a63ee",
+          "https://daanapharma.com",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": "نقل از بررسی پیشین مانو، بدون بازبینی مستقل اصل منبع و بدون تأیید انتشار. بروشور AW.LIF.SUS.CLAV.01 مورخ ۱۴۰۴/۰۱/۲۷، تصویر صفحه ۱؛ جدول ۴۰۰+۵۷ mg/5 mL، شیشه ۱۰۰ mL و تفاوت مهلت ۷ روز برای ۱۵۶/۳۱۲ با ۱۰ روز برای ۲۲۸/۴۵۷ ثبت شده است. طبق بروشور رسمی کلاویسیلین ۴۵۷ کوثر، ۱۰۰ میلی‌لیتر: پودر خشک را زیر ۳۰ درجه سانتی‌گراد، دور از تابش مستقیم و رطوبت نگهداری کنید. پس از تهیه، بطری در یخچال نگهداری شود، یخ نزند و باقی‌مانده همین غلظت ۴۵۷ پس از ۱۰ روز دور ریخته شود.",
+      "candidateSources": [
+        "https://cosarpharm.com/wp-content/uploads/2025/04/AW.LIF_.SUS_.CLAV_.01-1404-01-27-1.pdf",
+        "https://cosarpharm.com/clavicillin/",
+        "https://pillix.ir/medicine/med-g30o"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:clavonate-arad",
+      "name": "کلاوونات — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 400 mg + 57 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "400 mg + 57 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک زیر ۲۵ درجه سانتی‌گراد؛ پس از آماده‌سازی حتماً در یخچال (۲ تا ۸ درجه) نگهداری و حداکثر ظرف ۷ روز باقی‌مانده دور ریخته شود. از یخ‌زدگی محافظت و پیش از مصرف تکان دهید.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-f53m",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=04a31a42-d79e-bbb4-e063-6394a90a63ee",
+          "https://daanapharma.com",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "source_conflict",
+      "candidateEvidenceFa": "نامزد قوی اختصاصی با تطابق نام تجاری، سازنده Atabay Kimya، غلظت ۴۰۰/۵۷ در ۵ میلی‌لیتر و حجم ۱۰۰ میلی‌لیتر در رکورد پیلیکس و بروشور رسمی TİTCK ترکیه (بخش ۵، ص ۱۱): پودر خشک زیر ۲۵ درجه در محیط خشک؛ پس از تهیه ۲–۸ درجه، عدم انجماد؛ ۱۰۰ میلی‌لیتر تا ۱۰ روز، ۷۰ میلی‌لیتر تا ۷ روز. متن آرشیوی ۷ روز را بدون تفکیک حجم ذکر می‌کرد. بروشور قدیمی سازنده (۲۰۰۵) برای بسته ۷۰ میلی‌لیتر ۷ روز درج کرده است. تاریخ اعتبار پروانه رکورد ایران در پیلیکس ۱۴۰۲/۰۳/۱۸ است؛ وجود و نسخه بروشور بسته واردشده به ایران و تطابق سری ساخت/فرمول هنوز احراز نشده. این صرفاً شاهد پیشنهادی است و نباید در دستور خانواده یا فیلد exact فعال شود.",
+      "candidateSources": [
+        "https://pillix.ir/medicine/med-f53m",
+        "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/KlavunatBID400mgkt_ddf03e9b-520d-4e1d-85cd-c7d0ef9982b4.pdf#page=11",
+        "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/KlavunatBID400mgkb_608a0f1b-7059-4985-88e0-7dc13da5cb3e.pdf#page=1",
+        "https://www.atabay.com/wp-content/uploads/2019/01/klavunatbid2_file_3620_20133743529.pdf#page=6"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:coamoxiclav-jaber",
+      "name": "کوآموکسی کلاو — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 400 mg + 57 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "400 mg + 57 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک زیر ۲۵ درجه سانتی‌گراد؛ پس از آماده‌سازی حتماً در یخچال (۲ تا ۸ درجه) نگهداری و حداکثر ظرف ۷ روز باقی‌مانده دور ریخته شود. از یخ‌زدگی محافظت و پیش از مصرف تکان دهید.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-skpz",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=04a31a42-d79e-bbb4-e063-6394a90a63ee",
+          "https://daanapharma.com",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": "نقل از بررسی پیشین مانو، بدون بازبینی مستقل اصل منبع و بدون تأیید انتشار. بروشور رسمی Colactam، بخش شرایط نگهداری و چهار غلظت از جمله ۴۰۰+۵۷ mg/5 mL؛ عکس رسمی بسته ۴۵۷، ۱۰۰ mL را تأیید می‌کند. طبق بروشور رسمی کوآموکسی‌کلاو ۴۵۷ جابر ابن حیان، ۱۰۰ میلی‌لیتر: پودر خشک را زیر ۲۵ درجه سانتی‌گراد، دور از حرارت و تابش مستقیم، در ظرف بسته نگهداری کنید. سوسپانسیون آماده در یخچال نگهداری شود و یخ نزند؛ باقیمانده پس از ۷ روز دور ریخته شود.",
+      "candidateSources": [
+        "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%DA%A9%D9%88%D9%84%D8%A7%DA%A9%D8%AA%D8%A7%D9%85.png",
+        "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/116",
+        "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/15504/Modules/Media/Download/c5799519-5bba-4afd-b27d-f8613a88e65c",
+        "https://pillix.ir/medicine/med-skpz"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:zimexir-exir",
+      "name": "زیمکسیر — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
+      "pack": "30 میلی‌لیتر",
+      "strength": "200 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک زیر ۲۵–۳۰ درجه؛ پس از آماده‌سازی با آب جوشیده سرد شده و طبق بروشور برند در یخچال یا جای خنک تا ۱۰ روز (حداکثر ۱۰ تا ۱۴ روز حسب کارخانه) نگهداری و از یخ‌زدگی محافظت شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-0lic",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+          "https://exir.co.ir/product/zimexir-suspension-100-200/",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/050710s054lbl.pdf",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": "نقل از بررسی پیشین مانو، بدون بازبینی مستقل اصل منبع و بدون تأیید انتشار. طبق برچسب زیمکسیر ۲۰۰ اکسیر (۲۰۰ میلی‌گرم در ۵ میلی‌لیتر، ۳۰ میلی‌لیتر)، پودر خشک را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور و رطوبت نگهداری کنید. پس از تهیه، سوسپانسیون را در یخچال نگهداری و از یخ‌زدگی محافظت کنید. باقی‌مانده را ۱۰ روز پس از تهیه دور بریزید. دستور جعبه ۳۶۴۱ با نسخه پوشاننده طعم ۳۳۷۷۵ همخوان است. تطبیق شناسه تصاویر پیلیکس و بروشور مستقل سازنده انجام نشده است.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/f01a4db0-947e-4896-a188-e694e19ce9e8.jpg",
+        "https://zibalife.ir/drug-search/app/img/76487ee1-e11a-4496-aeae-51fe39bffa3b.jpg",
+        "https://zibalife.ir/drug-search/app/img/886e15b0-227b-4194-a60f-59a90deaf3be.jpg",
+        "https://zibalife.ir/drug-search/app/drug/3641/%D8%B2%DB%8C%D9%85%DA%A9%D8%B3%DB%8C%D8%B1-%D8%B9%D9%85%D8%B1-%D9%82%D9%81%D8%B3%D9%87-%D8%A7%DB%8C-2%D8%B3%D8%A7%D9%84",
+        "https://zibalife.ir/drug-search/app/img/0f98b736-49eb-4be0-be5e-0e3ab31ac366.jpg",
+        "https://zibalife.ir/drug-search/app/img/1629d8cb-4bd1-42d6-b985-b7b1ba59ac26.jpg",
+        "https://zibalife.ir/drug-search/app/drug/33775/%D8%B2%DB%8C%D9%85%DA%A9%D8%B3%DB%8C%D8%B1-%D9%BE%D9%88%D8%B4%D8%A7%D9%86%D9%86%D8%AF%D9%87-%D8%B7%D8%B9%D9%85",
+        "https://exir.co.ir/product/zimexir-suspension-100-200/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:azithromycin-toliddaru",
+      "name": "آزیترومایسین — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
+      "pack": "30 میلی‌لیتر",
+      "strength": "200 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک زیر ۲۵–۳۰ درجه؛ پس از آماده‌سازی با آب جوشیده سرد شده و طبق بروشور برند در یخچال یا جای خنک تا ۱۰ روز (حداکثر ۱۰ تا ۱۴ روز حسب کارخانه) نگهداری و از یخ‌زدگی محافظت شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-bvdj",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:azithromycin-farabi",
+      "name": "آزیترومایسین — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
+      "pack": "30 میلی‌لیتر",
+      "strength": "200 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک زیر ۲۵–۳۰ درجه؛ پس از آماده‌سازی با آب جوشیده سرد شده و طبق بروشور برند در یخچال یا جای خنک تا ۱۰ روز (حداکثر ۱۰ تا ۱۴ روز حسب کارخانه) نگهداری و از یخ‌زدگی محافظت شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-wjia",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": "فارابی، بخش شرایط نگهداری آزیترومایسین، ۲۰۰ میلی‌گرم در ۵ میلی‌لیتر. پودر زیر ۳۰ درجهٔ سانتی‌گراد و دور از نور مستقیم و رطوبت. پس از تهیه حداکثر ۷ روز در دمای اتاق (۲۰ تا ۲۵ درجه). تطابق نام و حجم ۳۰ میلی‌لیتر با بروشور زیتروفار و وضعیت انجماد بررسی شود.",
+      "candidateSources": [
+        "https://farabipharma.ir/آزيترومايسين-azithromyicin/",
+        "https://farabipharma.ir/wp-content/uploads/brochures/zitrofar-brochure.pdf"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:ondansetron-exir",
+      "name": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+      "pack": "60 میلی‌لیتر",
+      "strength": "4 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، در جعبه اصلی (دور از نور) و محافظت‌شده از رطوبت و یخ‌زدگی با درپوش کاملاً بسته نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-1qy5",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68a4d845-0c1c-4867-bfca-c0fb11dc93cd",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:ondansetron-asa",
+      "name": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+      "pack": "60 میلی‌لیتر",
+      "strength": "4 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، در جعبه اصلی (دور از نور) و محافظت‌شده از رطوبت و یخ‌زدگی با درپوش کاملاً بسته نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-0mij",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68a4d845-0c1c-4867-bfca-c0fb11dc93cd",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:ondansetron-daroupakhsh",
+      "name": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+      "pack": "60 میلی‌لیتر",
+      "strength": "4 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، در جعبه اصلی (دور از نور) و محافظت‌شده از رطوبت و یخ‌زدگی با درپوش کاملاً بسته نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-ur14",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68a4d845-0c1c-4867-bfca-c0fb11dc93cd",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:amorax-dana-125",
+      "name": "آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "125 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک در جای خشک زیر ۲۵–۳۰ درجه؛ پس از آماده‌سازی در یخچال (ترجیحاً) نگهداری و طبق بروشور معمولاً تا ۱۴ روز (در برخی برندها ۷ روز) مصرف و باقی‌مانده دور ریخته شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-wk0f",
+          "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9cad7ff5-5151-47d9-bc66-2ded25deefc2",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": "نقل از بررسی پیشین مانو، بدون بازبینی مستقل اصل منبع و بدون تأیید انتشار. طبق برچسب آموراکس بدون شکر دانا ۱۲۵ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۰۰ میلی‌لیتری، پودر خشک را زیر ۳۰ درجه سانتی‌گراد و دور از نور نگهداری کنید. پس از تهیه، سوسپانسیون حداکثر ۷ روز در دمای اتاق یا ۱۴ روز در یخچال قابل نگهداری است. از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید. این دستور فقط برای همین غلظت و حجم است.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/6e8b635a-f26e-4024-bd2c-9aac669a0214.jpg",
+        "https://zibalife.ir/drug-search/app/img/dc380988-073f-425e-8694-a8b29ec11c66.jpg",
+        "https://zibalife.ir/drug-search/app/img/3e4e3420-34b4-4062-ac04-d750379f4a78.jpg",
+        "https://zibalife.ir/drug-search/app/img/077cf908-47a4-4da1-9cdb-648fc65c3c22.jpg",
+        "https://pillix.ir/medicine/med-wk0f"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:amoxicillin-tehranchemie-125",
+      "name": "آموکسی‌سیلین تهران شیمی — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "125 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک در جای خشک زیر ۲۵–۳۰ درجه؛ پس از آماده‌سازی در یخچال (ترجیحاً) نگهداری و طبق بروشور معمولاً تا ۱۴ روز (در برخی برندها ۷ روز) مصرف و باقی‌مانده دور ریخته شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-wu33",
+          "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:coamoxiclav-tehranchemie-125",
+      "name": "کوآموکسی‌کلاو تهران شیمی — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "125 mg + 31.25 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک زیر ۲۵ درجه سانتی‌گراد؛ پس از آماده‌سازی حتماً در یخچال (۲ تا ۸ درجه) نگهداری و حداکثر ظرف ۷ روز باقی‌مانده دور ریخته شود. از یخ‌زدگی محافظت و پیش از مصرف تکان دهید.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-hy2i",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=04a31a42-d79e-bbb4-e063-6394a90a63ee",
+          "https://daanapharma.com",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": "نقل از بررسی پیشین مانو، بدون بازبینی مستقل اصل منبع و بدون تأیید انتشار. طبق برچسب کوآموکسی‌کلاو تهران شیمی ۱۲۵/۳۱٫۲۵ میلی‌گرم در ۵ میلی‌لیتر، ۱۰۰ میلی‌لیتری، تولید آفا شیمی، پودر خشک را زیر ۲۵ درجه سانتی‌گراد و دور از نور و رطوبت نگهداری کنید. پس از آماده‌سازی با آب، در یخچال نگهداری و از یخ‌زدگی محافظت کنید. پس از ۷ روز باقی‌مانده را دور بریزید.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/865771e7-45a1-494e-a376-3bb2b7e1cdcc.jpg",
+        "https://zibalife.ir/drug-search/app/img/8865a5e4-f7b3-4e63-9ac3-1ce52c51f8d1.jpg"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:amoxicillin-loghman-125",
+      "name": "آموکسی‌سیلین لقمان — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "125 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک در جای خشک زیر ۲۵–۳۰ درجه؛ پس از آماده‌سازی در یخچال (ترجیحاً) نگهداری و طبق بروشور معمولاً تا ۱۴ روز (در برخی برندها ۷ روز) مصرف و باقی‌مانده دور ریخته شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-ejo8",
+          "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": "لقمان، بخش بسته‌بندی و شرایط نگهداری، ۱۲۵ میلی‌گرم در ۵ میلی‌لیتر، شیشهٔ ۱۰۰ میلی‌لیتری. پودر خشک دور از نور و زیر ۳۰ درجهٔ سانتی‌گراد. پس از تهیه تا ۱۴ روز در یخچال و سپس دورریزی باقی‌مانده. از یخ‌زدگی محافظت شود. دمای عددی یخچال ذکر نشده است. واحد غلظت در منوی انتخاب با بخش بسته‌بندی ناسازگار است. غلظت و نسخهٔ بروشور همان شیشه بررسی شود.",
+      "candidateSources": [
+        "https://www.loghmanpharma.com/product/آموکسی-سیلین-2/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:coamoxiclav-shafa-125",
+      "name": "کوآموکسی‌کلاو شفا — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "125 mg + 31.25 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک زیر ۲۵ درجه سانتی‌گراد؛ پس از آماده‌سازی حتماً در یخچال (۲ تا ۸ درجه) نگهداری و حداکثر ظرف ۷ روز باقی‌مانده دور ریخته شود. از یخ‌زدگی محافظت و پیش از مصرف تکان دهید.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-1kf5",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=04a31a42-d79e-bbb4-e063-6394a90a63ee",
+          "https://daanapharma.com",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:coamoxiclav-afachemi-125",
+      "name": "کوآموکسی‌کلاو آفا شیمی — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر",
+      "pack": "100 میلی‌لیتر",
+      "strength": "125 mg + 31.25 mg/5 mL",
+      "priority": "P0_reconstitution",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پودر خشک زیر ۲۵ درجه سانتی‌گراد؛ پس از آماده‌سازی حتماً در یخچال (۲ تا ۸ درجه) نگهداری و حداکثر ظرف ۷ روز باقی‌مانده دور ریخته شود. از یخ‌زدگی محافظت و پیش از مصرف تکان دهید.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-nped",
+          "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=04a31a42-d79e-bbb4-e063-6394a90a63ee",
+          "https://daanapharma.com",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": "نقل از بررسی پیشین مانو، بدون بازبینی مستقل اصل منبع و بدون تأیید انتشار. پودر خشک آفاکلاو ۱۵۶ آفا شیمی (حجم نهایی ۱۰۰ میلی‌لیتر) را در دمای کمتر از ۲۵ درجه سانتی‌گراد و دور از نور و رطوبت نگهداری کنید. پس از تهیه، سوسپانسیون را در یخچال نگهداری و از یخ‌زدگی محافظت کنید. باقی‌مانده را پس از ۷ روز دور بریزید. برچسب بطری پرونده ۲۸۶۱۰ با ترکیب ۱۲۵ و ۳۱٫۲۵ در ۵ میلی‌لیتر، با بخش سوسپانسیون بروشور آنلاین آفا شیمی همخوان است. عنوان صفحه قرص است. شناسه‌های تصاویر پیلیکس متفاوت‌اند.",
+      "candidateSources": [
+        "https://zibalife.ir/drug-search/app/img/c7c0233e-d122-47d5-ad82-21b55e4e008c.jpg",
+        "https://zibalife.ir/drug-search/app/drug/28610/%D8%A2%D9%81%D8%A7%DA%A9%D9%84%D8%A7%D9%88",
+        "https://afachemi.com/products/afaclav/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:stadin-g-raha-200",
+      "name": "ستادین جی — استامینوفن + گایافنزین + فنیل افرین شربت خوراکی 125 mg + 50 mg + 2.5 mg/5 mL، 200 میلی‌لیتر",
+      "pack": "200 میلی‌لیتر",
+      "strength": "125 mg + 50 mg + 2.5 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-20sw",
+          "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:tidiflu-toliddaru-120",
+      "name": "تیدی فلو — استامینوفن + گایافنزین + فنیل افرین شربت خوراکی 125 mg + 50 mg + 2.5 mg/5 mL، 120 میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "125 mg + 50 mg + 2.5 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-8keb",
+          "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:stadin-dc-raha-200",
+      "name": "ستادین دی‌سی — استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین شربت خوراکی 160 mg + 1 mg + 5 mg + 2.5 mg/5 mL، 200 میلی‌لیتر",
+      "pack": "200 میلی‌لیتر",
+      "strength": "160 mg + 1 mg + 5 mg + 2.5 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-t782",
+          "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:stadin-d-raha-200",
+      "name": "ستادین دی — استامینوفن + دیفن هیدرامین + فنیل افرین شربت خوراکی 160 mg + 12.5 mg + 2.5 mg/5 mL، 200 میلی‌لیتر",
+      "pack": "200 میلی‌لیتر",
+      "strength": "160 mg + 12.5 mg + 2.5 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-sf57",
+          "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:dextacold-c-amin-60",
+      "name": "دکستا کلد سی — استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین شربت خوراکی 160 mg + 1 mg + 5 mg + 2.5 mg/5 mL، 60 میلی‌لیتر",
+      "pack": "60 میلی‌لیتر",
+      "strength": "160 mg + 1 mg + 5 mg + 2.5 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-wvcf",
+          "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:fourcold-tidi-120",
+      "name": "فور کلد تیدی — استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین شربت خوراکی 160 mg + 1 mg + 5 mg + 2.5 mg/5 mL، 120 میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "160 mg + 1 mg + 5 mg + 2.5 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-k4g8",
+          "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:cetirizine-abidi-60",
+      "name": "ستیریزین عبیدی — شربت خوراکی 1 mg/mL، 60 میلی‌لیتر",
+      "pack": "60 میلی‌لیتر",
+      "strength": "1 mg/mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور، رطوبت و یخ‌زدگی و با درپوش کاملاً بسته نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://darunet.com/drugs/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%AA%DB%8C%D8%B1%DB%8C%D8%B2%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C/",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=efabbad5-a162-45c8-a896-5af58e5d2d39",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41d7af88-87b4-370e-e063-6294a90a8af6",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": "دارونت برای شربت ستیریزین عبیدی ۶۰ میلی‌لیتر دمای کمتر از ۳۰ درجه و حفاظت از نور را گزارش می‌کند. پیلیکس قدرت ۱ mg/mL را برای همین نام و حجم ثبت کرده است. منبع دارونت ثانویه است و بروشور رسمی یا برچسب بسته بررسی نشده؛ مهلت پس از بازکردن احراز نشده و تأیید انتشار همچنان بسته است.",
+      "candidateSources": [
+        "https://darunet.com/drugs/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%AA%DB%8C%D8%B1%DB%8C%D8%B2%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C/",
+        "https://pillix.ir/medicine/med-hy50"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:acetagrophen-drops-100",
+      "name": "استاگروفن — استامینوفن قطره خوراکی 100 mg/mL، 15 میلی‌لیتر",
+      "pack": "15 میلی‌لیتر",
+      "strength": "100 mg/mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای اتاق (کمتر از ۳۰ درجه سانتی‌گراد)، دور از نور مستقیم، رطوبت و یخ‌زدگی نگهداری شود؛ پس از باز کردن درب بطری معمولاً تا ۱ ماه طبق بروشور قابل مصرف است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-ecmh",
+          "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Acetaminophen-for-Fever-and-Pain.aspx?os=vbkn42",
+          "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=3561bbc3-53b0-4857-8b71-39e165ed95ce",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3162733b-9382-39f1-e063-6294a90ac420",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "family:ibuprofen-pharmachemi-100",
+      "name": "ایبوپروفن فارماشیمی — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+      "pack": "120 میلی‌لیتر",
+      "strength": "100 mg/5 mL",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای محیط (۱۵ تا ۲۵ یا زیر ۳۰ درجه)، ظرف دربسته و دور از نور، رطوبت و یخ‌زدگی نگهداری شود؛ پیش از هر مصرف به خوبی تکان دهید.",
+        "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+        "sourceLinks": [
+          "https://pillix.ir/medicine/med-pwsq",
+          "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx/?form=HealthyChildren",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bc816597-a85a-4143-9f99-bb0699ca57c5",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:artiman-zingaman-120",
+      "name": "زینگامان آرتیمان",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "strength": null,
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای کمتر از ۲۵ درجه سانتی‌گراد، دور از نور، گرما و رطوبت؛ پس‌ازباز در صورت توصیه بروشور در یخچال نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://digionlinepharmacy.com/product/zingaman-apptizer/",
+          "https://www.darukade.com"
+        ]
+      },
+      "status": "retail_candidate",
+      "candidateEvidenceFa": "زیر ۳۰ درجه، داخل جعبه، محافظت از نور و رطوبت و یخ‌زدگی گزارش شده؛ مهلت پس از بازشدن مشخص نیست.",
+      "candidateSources": [
+        "https://shafacenter.com/product/syrup-zyngaman/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:minoo-gripe-mixture-120",
+      "name": "گرایپ میکسچر مینو",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "strength": null,
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از تابش مستقیم نور خورشید و دور از دسترس کودکان نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://mosbatesabz.com/product/minoo-pharmaceutical-company-gripe-mixture-syrup-120-ml/",
+          "https://www.darukade.com"
+        ]
+      },
+      "status": "source_conflict",
+      "candidateEvidenceFa": "دو مرجع دمای کمتر از ۲۵ یا ۳۰ درجه را گزارش کرده‌اند؛ یک مرجع چهار هفته پس از بازشدن را ذکر می‌کند. تطبیق برچسب لازم است.",
+      "candidateSources": [
+        "https://sabads.com/product/minoo-pharmaceutical-company-gripe-mixture-syrup/",
+        "https://darumika.com/product/گرایپ-میکسچر-gripe-mixture/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:darou-afshan-pedia-ad-plus-k",
+      "name": "قطره پدیا آ د پلاس کا",
+      "pack": "30 میلی‌لیتر",
+      "strength": null,
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور مستقیم آفتاب و دسترس کودکان؛ پس از هر بار مصرف درپوش ظرف را کاملاً ببندید.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://mosbatesabz.com/product/shaygan-darou-afshan-pedia-a-d-plus-k-oral-drops/",
+          "https://www.darukade.com",
+          "https://mosbatesabz.com"
+        ]
+      },
+      "status": "retail_candidate",
+      "candidateEvidenceFa": "زیر ۳۰ درجه و دور از نور و رطوبت، پس از مصرف در بسته و در جعبه؛ مهلت اختصاصی اعلام نشده.",
+      "candidateSources": [
+        "https://mosbatesabz.com/product/shaygan-darou-afshan-pedia-a-d-plus-k-oral-drops/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:healthimin-zinc-gluconate-120",
+      "name": "شربت زینک گلوکونات هلثی‌مین",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "strength": null,
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در جای خشک و خنک (زیر ۲۵–۳۰ درجه سانتی‌گراد)، دور از رطوبت، نور مستقیم و دسترس کودکان نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://asamdaroo.com/product/healthimin-zinc-gluconate-syrup-120-ml/",
+          "https://www.darukade.com",
+          "https://minoopharma.com"
+        ]
+      },
+      "status": "retail_candidate",
+      "candidateEvidenceFa": "کمتر از ۳۰ درجه، دور از نور و محافظت از یخ‌زدگی؛ مهلت پس از بازشدن گزارش نشده.",
+      "candidateSources": [
+        "https://mosbatesabz.com/product/healthimin-zinc-gluconate-syrup/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:pelaroka-kids-120",
+      "name": "شربت پلاروکا کیدز فاران شیمی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "strength": null,
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای زیر ۲۵–۳۰ درجه و دور از یخ‌زدگی؛ پس از باز کردن درب در یخچال نگهداری و طی بازه اعلامی بروشور (معمولاً ۴ هفته) مصرف شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://asamdaroo.com/product/pharan-shimi-pelaroka-kids-syrup-120-ml/",
+          "https://www.darukade.com"
+        ]
+      },
+      "status": "source_conflict",
+      "candidateEvidenceFa": "دو داروخانه زیر ۳۰ درجه و ۶ ماه پس از بازشدن گزارش کرده‌اند، نه ۴ هفته یا الزام یخچال. مهلت جدید بدون برچسب تایید نشود.",
+      "candidateSources": [
+        "https://mosbatesabz.com/product/pharan-shimi-pelaroka-kids-syrup/",
+        "https://asamdaroo.com/product/pharan-shimi-pelaroka-kids-syrup-120-ml/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:prodentine-kids-icecream-70",
+      "name": "خمیردندان ژلی کودک پرودنتین مدل بستنی",
+      "pack": "۷۰ گرم",
+      "strength": null,
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای ۱۵ تا ۳۰ درجه سانتی‌گراد، دور از تابش مستقیم نور آفتاب و دسترس کودکان نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: به نماد PAO (ماه مجاز مصرف پس از بازشدن، مانند 6M یا 12M) روی بسته توجه کنید و در صورت تغییر بو، رنگ یا دوفازشدن استفاده نکنید.",
+        "sourceLinks": [
+          "https://www.technolife.com/product-167691/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87-%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85",
+          "https://parshayan.com",
+          "https://www.darukade.com"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:vivakids-lacinfant-baby-15",
+      "name": "لاکت اینفنت بیبی ویواکیدز",
+      "pack": "۱۵ میلی‌لیتر",
+      "strength": null,
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای کمتر از ۲۵ درجه سانتی‌گراد، دور از نور مستقیم آفتاب، رطوبت و دسترس کودکان نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: دمای یخچال/اتاق بسته به سویه و فرم روی بسته متفاوت است؛ در جای خشک، با درِ کاملاً بسته و دور از رطوبت نگه دارید و تاریخ پس از بازشدن را روی جعبه ثبت کنید.",
+        "sourceLinks": [
+          "https://darunet.com/product/قطره-لاکت-اینفنت-ویواکیدز/",
+          "https://www.darukade.com"
+        ]
+      },
+      "status": "retail_candidate",
+      "candidateEvidenceFa": "زیر ۲۵ درجه و دور از نور و رطوبت گزارش شده؛ مهلت پس از بازشدن باید بررسی شود.",
+      "candidateSources": [
+        "https://darunet.com/product/قطره-لاکت-اینفنت-ویواکیدز/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:vitabiotics-immunace-liquid-200",
+      "name": "ایمیونس مایع ویتابیوتیکس",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "strength": null,
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "درب بطری پس از مصرف کاملاً بسته و در جای خشک و خنک (پس از باز شدن ترجیحاً در یخچال) و دور از دسترس کودکان نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+        "sourceLinks": [
+          "https://genesabz.com/product/14750/vitabiotics-immunace",
+          "https://www.darukade.com",
+          "https://mosbatesabz.com"
+        ]
+      },
+      "status": "retail_candidate",
+      "candidateEvidenceFa": "در بسته و جای خشک و خنک؛ یک فروشگاه مهلت ۳ ماه ذکر می‌کند؛ الزام یخچال اثبات نشده.",
+      "candidateSources": [
+        "https://digionlinepharmacy.com/product/immunace-syrup/",
+        "https://nariix.com/خرید/مکمل-دارویی/pid_15373215/شربت-ایمیونس-ویتابیوتیکس-200-میلی-لیتر/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:baby-and-dad-royal-sleep-30",
+      "name": "رویال اسلیپ بیبی اند دد",
+      "pack": "۳۰ میلی‌لیتر",
+      "strength": null,
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "درون جعبه، دور از نور و یخ‌زدگی و در دمای کمتر از ۲۵ درجه سانتی‌گراد؛ پس از باز شدن درب حداکثر تا ۱ ماه قابل استفاده است.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://prodaru.ir/product/قطره-ملاتونین-رویال-اسلیپ-30-میلی-لیتر/",
+          "https://www.darukade.com"
+        ]
+      },
+      "status": "retail_candidate",
+      "candidateEvidenceFa": "زیر ۲۵ درجه دور از نور و محافظت از یخ‌زدگی؛ تا یک ماه بعد از بازشدن گزارش شده.",
+      "candidateSources": [
+        "https://limoeepharmacy.com/product/ملاتونین-رویال-اسلیپ/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:vitane-irovit-lipo-forte-30",
+      "name": "آیروویت لیپو فورت ویتان",
+      "pack": "۳۰ میلی‌لیتر",
+      "strength": null,
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "پس از هر بار مصرف در بطری را بسته و داخل جعبه در جای خشک و خنک (زیر ۳۰ درجه سانتی‌گراد)، دور از نور، رطوبت و یخ‌زدگی نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: دور از نور و گرما و با درپوش محکم نگهداری شود؛ قطره‌چکان پس از مصرف تمیز/خشک شود و تاریخ بازشدن روی بطری یادداشت گردد.",
+        "sourceLinks": [
+          "https://darunet.com/product/قطره-آیروویت-ویتان/",
+          "https://www.darukade.com"
+        ]
+      },
+      "status": "retail_candidate",
+      "candidateEvidenceFa": "بستن در بطری، محل خشک و خنک و دمای ۳۰ درجه گزارش شده؛ مهلت اختصاصی و حد دقیق باید از برچسب بررسی شود.",
+      "candidateSources": [
+        "https://darunet.com/product/قطره-آیروویت-ویتان/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:alltone-allbone-liquid-200",
+      "name": "آل‌بون مایع آلتون",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "strength": null,
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "درون جعبه اصلی در جای خشک، خنک و زیر ۲۵ درجه سانتی‌گراد؛ پس از باز شدن درب در جای خنک (ترجیحاً یخچال) نگهداری و حداکثر تا ۱ ماه مصرف شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+        "sourceLinks": [
+          "https://alltone.info/products/allbone/",
+          "https://www.darukade.com"
+        ]
+      },
+      "status": "source_conflict",
+      "candidateEvidenceFa": "صفحه فارسی هلیوس فارمد (AllBone Liquid + K2) همراه تصویر جلوی بسته ۲۰۰ میلی‌لیتری با ترکیبات K2 و طعم وانیل-موز، هم‌خوان با کلید محصول مانو است. در بخش «نکات مهم و نگهداری»، دمای کمتر از ۲۵ درجه، دور از نور و مهلت حداکثر ۲ ماه پس از بازکردن درج شده؛ الزام یخچال ذکر نشده. منبع داروبانک برای بسته متفاوت ۱۵۰ میلی‌لیتری بدون K2 مدت یک ماه در جای خنک و زیر ۲۵ درجه گزارش می‌کند. صفحه Alltone نیز فرمول بدون K2 را با مقادیر در ۵ میلی‌لیتر نشان می‌دهد؛ صفحه هلیوس فرمول K2 را در ۱۰ میلی‌لیتر ارائه می‌کند. به دلیل تفاوت حجم/فرمول و تعارض منبع، از تعمیم مهلت یک‌ماهه یا یخچال به ۲۰۰ میلی‌لیتر خودداری شود. تطبیق متن بروشور و برچسب همان بسته ایران، نسخه و سری ساخت و تأیید داروساز باقی است. شواهد فقط برای بررسی؛ هیچ دستور خانواده یا دوز/ترکیبی تغییر نمی‌کند.",
+      "candidateSources": [
+        "https://heliospharmed.com/%D8%A7%D9%84%D8%A8%D9%86/",
+        "https://heliospharmed.com/wp-content/uploads/2026/12/allbone.png",
+        "https://alltone.info/products/allbone/",
+        "https://daroubank.com/product/%D8%A2%D9%84%D8%A8%D9%86-%D8%A2%D9%84%D8%AA%D9%88%D9%86/",
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D9%84%D8%B3%DB%8C%D9%85-%D9%85%D9%86%DB%8C%D8%B2%DB%8C%D9%85-%D8%B1%D9%88%DB%8C-%D8%A2%D9%84%D8%A8%D9%88%D9%86-%D8%A2%D9%84%D8%AA%D9%88%D9%86-150-%D9%85%DB%8C%D9%84/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:simorgh-attentalin-120",
+      "name": "اتنتالین سیمرغ دارو عطار",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "strength": null,
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان؛ پس از باز کردن درب بطری حتماً در یخچال نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "sourceLinks": [
+          "https://asamdaroo.com/product/simorgh-darou-attar-attentalin-syrup-120-ml/",
+          "https://www.darukade.com"
+        ]
+      },
+      "status": "source_conflict",
+      "candidateEvidenceFa": "منبع داروخانه‌ای زیر ۳۰ درجه و ۳۰ روز پس از بازشدن را ذکر کرده، الزام یخچال گزارش نشده؛ تطبیق لازم است.",
+      "candidateSources": [
+        "https://digionlinepharmacy.com/product/attentalin/",
+        "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D8%AA%D9%86%D8%AA%D8%A7%D9%84%DB%8C%D9%86-%D8%B3%DB%8C%D9%85%D8%B1%D8%BA/"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:colda-maris-pro-20",
+      "name": "اسپری بینی کلداماریس پرو",
+      "pack": "۲۰ میلی‌لیتر",
+      "strength": "1.2 میلی‌گرم در 1 میلی‌لیتر (یوتاکاراژینان)",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای کمتر از ۲۵–۳۰ درجه سانتی‌گراد، دور از نور مستقیم و رطوبت نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+        "sourceLinks": [
+          "https://darunet.com/product/colda-maris-prophylactic/",
+          "https://mosbatesabz.com",
+          "https://www.darukade.com"
+        ]
+      },
+      "status": "market_label_conflict",
+      "candidateEvidenceFa": "بروشور اتریش ۲۰ میلی‌لیتر: ۵ تا ۳۰ درجه، حفاظت از نور، استفاده تا انقضای درج‌شده پس از بازشدن؛ مرجع ایرانی زیر ۲۵ درجه ذکر می‌کند. نسخه بازار ایران لازم است. | تچرا دارو، واردکننده ایرانی: MoNo Chem-Pharm، اتریش، یک اسپری ۲۰ میلی‌لیتر، یوتاکاراژینان؛ بخش نگهداری: کمتر از ۲۵ درجه و دور از نور؛ IRC 262611614364235. مهلت پس از بازشدن در صفحه واردکننده مشخص نیست. بروشور ایرانی لازم است؛ عدم تعمیم بازه/مهلت اتریش.",
+      "candidateSources": [
+        "https://sigmapharm.at/de/wp-content/uploads/sites/3/2023/06/coldamaris-pro-cdmp-at20-bp-03.pdf",
+        "https://mosbatesabz.com/product/sigma-pharm-coldamaris-prophylactic-nasal-spray/",
+        "https://darunet.com/product/colda-maris-prophylactic/",
+        "https://tachra.com/fa/%DA%A9%D9%84%D8%AF%D8%A7%D9%85%D8%A7%D8%B1%DB%8C%D8%B3-%D9%BE%D8%B1%D9%88"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:colda-maris-plus-20",
+      "name": "اسپری بینی کلداماریس پلاس",
+      "pack": "۲۰ میلی‌لیتر",
+      "strength": "1.2 میلی‌گرم یوتاکاراژینان + 0.4 میلی‌گرم کاپاکاراژینان در 1 میلی‌لیتر",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای کمتر از ۲۵–۳۰ درجه سانتی‌گراد، دور از نور مستقیم و رطوبت نگهداری شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+        "sourceLinks": [
+          "https://coldamaris.at/",
+          "https://mosbatesabz.com",
+          "https://www.darukade.com"
+        ]
+      },
+      "status": "market_label_conflict",
+      "candidateEvidenceFa": "بروشور اتریش ۲۰ میلی‌لیتر: ۵ تا ۳۰ درجه، حفاظت از نور، استفاده تا انقضا پس از بازشدن؛ مرجع ایرانی کمتر از ۲۵ درجه ذکر می‌کند. تطبیق نسخه ایران لازم است. | صفحه رسمی تچرا دارو: Coldamaris Flu (Plus)، یوتا و کاپاکاراژینان، MoNo Chem-Pharm اتریش، ۲۰ میلی‌لیتر، IRC 105503881578588؛ کمتر از ۲۵ درجه و محافظت از نور. صفحه واردکننده مهلت پس از بازشدن را مشخص نکرده است. عدم تعمیم متن اتریش.",
+      "candidateSources": [
+        "https://sigmapharm.at/de/wp-content/uploads/sites/3/2023/06/coldamaris-plus-cdpl-at20-bp-07.pdf",
+        "https://digionlinepharmacy.com/product/coldamaris-plus/",
+        "https://tachra.com/en/coldamaris-flu-plus"
+      ],
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:flutizox-jaber-mdi-125-120",
+      "name": "فلوتیزوکس ۱۲۵ جابر ابن حیان",
+      "pack": "۱۲۰ پاف",
+      "strength": "125 میکروگرم در هر پاف (فلوتیکازون پروپیونات)",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، جای خشک و دور از رطوبت و نور مستقیم نگهداری شود؛ قوطی تحت فشار است و نباید سوراخ یا سوزانده شود. پس از مصرف دهان شسته شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+        "sourceLinks": [
+          "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/flutizox-jaber-mdi-125-120-scene.webp",
+          "https://jaber-pharma.com",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    },
+    {
+      "key": "pack:salmex-sina-mdi-25-200",
+      "name": "سالمکس سینادارو ۲۵ میکروگرم در دوز",
+      "pack": "۲۰۰ پاف",
+      "strength": "25 میکروگرم در هر پاف (سالمترول)",
+      "priority": "P1",
+      "previous": {
+        "storageExact": true,
+        "storageFa": "نیازی به یخچال ندارد؛ در دمای اتاق (زیر ۳۰ درجه سانتی‌گراد)، دور از آفتاب مستقیم، حرارت و یخ‌زدگی نگهداری شود. قوطی تحت فشار است و نباید سوراخ شود.",
+        "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+        "sourceLinks": [
+          "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp",
+          "https://sinadarou.com",
+          "https://www.darooyab.ir"
+        ]
+      },
+      "status": "exact_package_source_required",
+      "candidateEvidenceFa": null,
+      "candidateSources": [],
+      "releaseApproved": false
+    }
+  ],
+  "p0ReconstitutionEvidenceReview": {
+    "date": "2026-12-26",
+    "scope": "review_only",
+    "policyFa": "فقط برای بررسی داروساز. ۴ ردیف با شواهد صفحات سازندهٔ ایرانی، یک ردیف با شاهد بازار ترکیه، ۱۱ ردیف با شواهد آرشیوی نیازمند بازبینی و ۵ ردیف فاقد منبع اختصاصی نگهداری هستند. اطلاعات پیلیکس فقط برای تطبیق هویت است. هیچ ردیفی برای انتشار یا دستور مصرف تأیید نشده است.",
+    "counts": {
+      "reviewed": 21,
+      "withNewBrandManufacturerStrengthPackCandidate": 1,
+      "pendingWithoutProductSpecificStorageSource": 5,
+      "exactIranianPackVerified": 0,
+      "groupCounts": {
+        "amoxicillin": 9,
+        "cefixime": 3,
+        "coamoxiclav": 6,
+        "azithromycin": 3
+      },
+      "withManufacturerPagePendingPack": 4,
+      "archivedCandidatesPendingRecheck": 11
+    },
+    "comparatorSources": {
+      "amoxicillin": [
+        {
+          "market": "UK",
+          "product": "Flamingo Pharma sugar-free amoxicillin 125/250 mg per 5 mL, 100 mL",
+          "url": "https://www.medicines.org.uk/emc/product/14146/pil",
+          "locator": "Section 5; revised November 2024",
+          "findingFa": "پودر خشک حداکثر ۲۵ درجه؛ سوسپانسیون آماده‌شده ۷ روز در ۲ تا ۸ درجه."
+        },
+        {
+          "market": "US",
+          "product": "Amoxicillin (RemedyRepack)",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=81fe142e-a163-4632-93fb-7cd8d80c50bd&type=display",
+          "locator": "Storage and Special Handling Instructions",
+          "findingFa": "یخچال ترجیح دارد اما الزامی نیست؛ دورریزی پس از ۱۴ روز."
+        }
+      ],
+      "cefixime": [
+        {
+          "market": "US",
+          "product": "Lupin cefixime oral suspension, 100/200 mg per 5 mL",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec&setid=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec",
+          "locator": "Section 2, reconstitution directions",
+          "findingFa": "در این فراورده پس از تهیه، ۱۴ روز در دمای اتاق یا یخچال؛ ظرف دربسته. برای بسته ایرانی ۵۰ یا ۱۰۰ میلی‌لیتری قابل تعمیم نیست."
+        },
+        {
+          "market": "Turkey",
+          "product": "FIXEF 100 mg/5 mL DEVA",
+          "url": "https://devaholding.com.tr/uploads/product_files/0IhSnHM6mmey2MAEVCdm.pdf",
+          "locator": "Package leaflet, p. 4",
+          "findingFa": "این فرآورده مشخص، پس از تهیه ۱۴ روز زیر ۲۵ درجه و صراحتاً بدون یخچال؛ در تضاد با اجازه یخچال در بعضی فرآورده‌های دیگر. صرفاً comparator؛ به هیچ‌یک از سه رکورد ایرانی تعمیم داده نشود."
+        }
+      ],
+      "coamoxiclav": [
+        {
+          "market": "US",
+          "product": "AUGMENTIN FDA label (includes 125/31.25 and 400/57 mg per 5 mL)",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/050575s053lbl.pdf",
+          "locator": "Section 16, pp. 41–42",
+          "findingFa": "پودر حداکثر ۲۵ درجه؛ سوسپانسیون آماده در ظرف اصلی در یخچال و دورریزی پس از ۱۰ روز. نسخه بازار آمریکا."
+        }
+      ],
+      "azithromycin": [
+        {
+          "market": "UK",
+          "product": "Zithromax 200 mg/5 mL, 30 mL among listed sizes",
+          "url": "https://www.medicines.org.uk/emc/product/3006/smpc",
+          "locator": "Sections 6.3–6.5",
+          "findingFa": "مهلت پس از تهیه ۵ روز؛ برای این محصول احتیاط اختصاصی نگهداری ذکر نشده است."
+        },
+        {
+          "market": "UK",
+          "product": "Azithromycin 200 mg/5 mL, different formulation",
+          "url": "https://www.medicines.org.uk/emc/product/441/smpc",
+          "locator": "Sections 6.3–6.4",
+          "findingFa": "مهلت پس از تهیه ۱۰ روز؛ بطری بازنشده حداکثر ۳۰ درجه. اختلاف مهلت با زیتروماکس."
+        }
+      ]
+    },
+    "items": [
+      {
+        "key": "family:amoxicillin-kowsar",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-oo0p",
+        "assessment": "archived_storage_candidate_pending_source_recheck",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "اصل منبع و تطابق بسته با متن آرشیوی بررسی شود. صاحب پروانه داروسازی کوثر، سازنده داروسازی کوثر. مدت مجاز در اتاق و یخچال جداگانه ثبت شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:amoxicillin-farabi",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-mys7",
+        "assessment": "manufacturer_storage_pending_exact_iranian_pack",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "تطابق نام روی بسته با بروشور فاراموکس بررسی شود."
+      },
+      {
+        "key": "family:amoxicillin-loghman",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-1qgb",
+        "assessment": "manufacturer_storage_pending_exact_iranian_pack",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "واحد غلظت در منوی انتخاب با بخش بسته‌بندی ناسازگار است. غلظت و نسخهٔ بروشور همان شیشه بررسی شود."
+      },
+      {
+        "key": "family:amorax-dana",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-xlhx",
+        "assessment": "archived_storage_candidate_pending_source_recheck",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "اصل منبع و تطابق بسته با متن آرشیوی بررسی شود. صاحب پروانه داروسازی دانا، سازنده داروسازی دانا. مدت مجاز در اتاق و یخچال جداگانه ثبت شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر. سه پیوست بررسی‌نشدهٔ سامانهٔ غذا و دارو در docs/review/antibiotic-manufacturer-and-leaflet-gaps-20261205.json باید از نظر نام و غلظت ۱۲۵ یا ۲۵۰ تطبیق داده شوند."
+      },
+      {
+        "key": "family:afamox-afachemi",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-69x5",
+        "assessment": "archived_storage_candidate_pending_source_recheck",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "اصل منبع و تطابق بسته با متن آرشیوی بررسی شود. صاحب پروانه آفا شیمی، سازنده آفا شیمی. مدت مجاز در اتاق و یخچال جداگانه ثبت شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:amoxil-jaber",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-i6sn",
+        "assessment": "archived_storage_candidate_pending_source_recheck",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "اصل منبع و تطابق بسته با متن آرشیوی بررسی شود. صاحب پروانه داروسازی جابرابن حیان، سازنده داروسازی جابرابن حیان. مدت مجاز در اتاق و یخچال جداگانه ثبت شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:cefixime-tehranchemie",
+        "comparatorGroup": "cefixime",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-csf6",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "صاحب پروانه داروسازی تهران شیمی، سازنده آفا شیمی. مجاز یا ممنوع بودن یخچال صریحاً بررسی شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:afaxim-afachemi",
+        "comparatorGroup": "cefixime",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-5auk",
+        "assessment": "archived_storage_candidate_pending_source_recheck",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "اصل منبع و تطابق بسته با متن آرشیوی بررسی شود. صاحب پروانه آفا شیمی، سازنده آفا شیمی. مجاز یا ممنوع بودن یخچال صریحاً بررسی شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:cefixigen-behestan",
+        "comparatorGroup": "cefixime",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-wxp4",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "صاحب پروانه بهستان فارمد، سازنده نامشخص در پیلیکس. مجاز یا ممنوع بودن یخچال صریحاً بررسی شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:clavicillin-kowsar",
+        "comparatorGroup": "coamoxiclav",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-g30o",
+        "assessment": "archived_storage_candidate_pending_source_recheck",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "اصل منبع و تطابق بسته با متن آرشیوی بررسی شود. صاحب پروانه داروسازی کوثر، سازنده داروسازی کوثر. نسبت دو جزء و حجم نهایی با مهلت دورریزی تطبیق داده شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:clavonate-arad",
+        "comparatorGroup": "coamoxiclav",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-f53m",
+        "assessment": "foreign_brand_manufacturer_pack_match_pending_iran_label",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "بروشور داخل جعبه وارداتی ایران، نسخه/سری ساخت و تطابق ۱۰۰ میلی‌لیتر با بروشور TİTCK."
+      },
+      {
+        "key": "family:coamoxiclav-jaber",
+        "comparatorGroup": "coamoxiclav",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-skpz",
+        "assessment": "archived_storage_candidate_pending_source_recheck",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "اصل منبع و تطابق بسته با متن آرشیوی بررسی شود. صاحب پروانه داروسازی جابرابن حیان، سازنده داروسازی جابرابن حیان. نسبت دو جزء و حجم نهایی با مهلت دورریزی تطبیق داده شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:zimexir-exir",
+        "comparatorGroup": "azithromycin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-0lic",
+        "assessment": "archived_storage_candidate_pending_source_recheck",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "اصل منبع و تطابق بسته با متن آرشیوی بررسی شود. صاحب پروانه داروسازی اکسیر، سازنده داروسازی اکسیر. دمای پس از تهیه و مهلت دورریزی از روی همین حجم بررسی شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر. صفحهٔ https://exir.co.ir/product/zimexir-suspension-100-200/ فقط برای هویت محصول است و متن نگهداری قابل استناد ندارد."
+      },
+      {
+        "key": "family:azithromycin-toliddaru",
+        "comparatorGroup": "azithromycin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-bvdj",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "صاحب پروانه داروسازی تولید دارو، سازنده داروسازی تولید دارو. دمای پس از تهیه و مهلت دورریزی از روی همین حجم بررسی شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:azithromycin-farabi",
+        "comparatorGroup": "azithromycin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-wjia",
+        "assessment": "manufacturer_storage_pending_exact_iranian_pack",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "تطابق نام و حجم ۳۰ میلی‌لیتر با بروشور زیتروفار و وضعیت انجماد بررسی شود."
+      },
+      {
+        "key": "family:amorax-dana-125",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-wk0f",
+        "assessment": "archived_storage_candidate_pending_source_recheck",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "اصل منبع و تطابق بسته با متن آرشیوی بررسی شود. صاحب پروانه داروسازی دانا، سازنده داروسازی دانا. مدت مجاز در اتاق و یخچال جداگانه ثبت شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر. سه پیوست بررسی‌نشدهٔ سامانهٔ غذا و دارو در docs/review/antibiotic-manufacturer-and-leaflet-gaps-20261205.json باید از نظر نام و غلظت ۱۲۵ یا ۲۵۰ تطبیق داده شوند."
+      },
+      {
+        "key": "family:amoxicillin-tehranchemie-125",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-wu33",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "صاحب پروانه داروسازی تهران شیمی، سازنده آفا شیمی. مدت مجاز در اتاق و یخچال جداگانه ثبت شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:coamoxiclav-tehranchemie-125",
+        "comparatorGroup": "coamoxiclav",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-hy2i",
+        "assessment": "archived_storage_candidate_pending_source_recheck",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "اصل منبع و تطابق بسته با متن آرشیوی بررسی شود. صاحب پروانه داروسازی تهران شیمی، سازنده آفا شیمی. نسبت دو جزء و حجم نهایی با مهلت دورریزی تطبیق داده شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:amoxicillin-loghman-125",
+        "comparatorGroup": "amoxicillin",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-ejo8",
+        "assessment": "manufacturer_storage_pending_exact_iranian_pack",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "واحد غلظت در منوی انتخاب با بخش بسته‌بندی ناسازگار است. غلظت و نسخهٔ بروشور همان شیشه بررسی شود."
+      },
+      {
+        "key": "family:coamoxiclav-shafa-125",
+        "comparatorGroup": "coamoxiclav",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-1kf5",
+        "assessment": "no_exact_iranian_storage_label_found",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "صاحب پروانه لابراتوار داروسازی و بهداشتی شفا، سازنده نامشخص در پیلیکس. نسبت دو جزء و حجم نهایی با مهلت دورریزی تطبیق داده شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      },
+      {
+        "key": "family:coamoxiclav-afachemi-125",
+        "comparatorGroup": "coamoxiclav",
+        "iranianIdentityLocator": "https://pillix.ir/medicine/med-nped",
+        "assessment": "archived_storage_candidate_pending_source_recheck",
+        "exactPackVerified": false,
+        "releaseApproved": false,
+        "nextEvidenceFa": "اصل منبع و تطابق بسته با متن آرشیوی بررسی شود. صاحب پروانه آفا شیمی، سازنده آفا شیمی. نسبت دو جزء و حجم نهایی با مهلت دورریزی تطبیق داده شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+      }
+    ],
+    "identityAndLeafletAcquisition": {
+      "date": "2026-12-26",
+      "policyFa": "فقط اطلاعات هویت فهرست ثانویه دارو و وضعیت دسترسی ثبت شده؛ درج هویت، تأیید موجودی بازار، پروانه فعال، برچسب یا نگهداری نیست. پاسخ خالی یا عدم دسترسی به معنای عدم وجود محصول نیست.",
+      "counts": {
+        "p0Records": 21,
+        "registryPagesWithMatchedIdentity": 21,
+        "manufacturerListed": 19,
+        "manufacturerUnspecified": 2,
+        "exactRegistryPageNotRetrievableInThisPass": 0,
+        "exactIranianStorageLeafletFound": 0
+      },
+      "records": [
+        {
+          "key": "family:amoxicillin-kowsar",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-oo0p",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروسازی کوثر",
+            "صاحب برند": "داروسازی کوثر",
+            "تولیدکننده": "داروسازی کوثر",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": "1401/03/21"
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:amoxicillin-farabi",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-mys7",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "دارو سازی فارابی",
+            "صاحب برند": "دارو سازی فارابی",
+            "تولیدکننده": "دارو سازی فارابی",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": "1406/08/24"
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:amoxicillin-loghman",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-1qgb",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروئی و بهداشتی لقمان",
+            "صاحب برند": "داروئی و بهداشتی لقمان",
+            "تولیدکننده": "داروئی و بهداشتی لقمان",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": null
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:amorax-dana",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-xlhx",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروسازی دانا",
+            "صاحب برند": "داروسازی دانا",
+            "تولیدکننده": "داروسازی دانا",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": "1404/11/13"
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:afamox-afachemi",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-69x5",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "آفا شیمی",
+            "صاحب برند": "آفا شیمی",
+            "تولیدکننده": "آفا شیمی",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": "1405/09/25"
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:amoxil-jaber",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-i6sn",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروسازی جابرابن حیان",
+            "صاحب برند": "داروسازی جابرابن حیان",
+            "تولیدکننده": "داروسازی جابرابن حیان",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": null
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:cefixime-tehranchemie",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-csf6",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروسازی تهران شیمی",
+            "صاحب برند": "داروسازی تهران شیمی",
+            "تولیدکننده": "آفا شیمی",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": null
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:afaxim-afachemi",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-5auk",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "آفا شیمی",
+            "صاحب برند": "آفا شیمی",
+            "تولیدکننده": "آفا شیمی",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": "1404/01/21"
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:cefixigen-behestan",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-wxp4",
+          "identityStatus": "registry_holder_only",
+          "listedFields": {
+            "صاحب پروانه": "بهستان فارمد",
+            "صاحب برند": null,
+            "تولیدکننده": null,
+            "کشور تولیدکننده": null,
+            "تاریخ اعتبار پروانه": null
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:clavicillin-kowsar",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-g30o",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروسازی کوثر",
+            "صاحب برند": "داروسازی کوثر",
+            "تولیدکننده": "داروسازی کوثر",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": "1403/08/10"
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:clavonate-arad",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-f53m",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "سلامت سازان آراد دارو",
+            "صاحب برند": "Atabay Kimya Sanayi Ve Ticaret As",
+            "تولیدکننده": "Atabay Kimya Sanayi Ve Ticaret As",
+            "کشور تولیدکننده": "ترکیه",
+            "تاریخ اعتبار پروانه": "1402/03/18"
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:coamoxiclav-jaber",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-skpz",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروسازی جابرابن حیان",
+            "صاحب برند": "داروسازی جابرابن حیان",
+            "تولیدکننده": "داروسازی جابرابن حیان",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": "1404/04/27"
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:zimexir-exir",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-0lic",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروسازی اکسیر",
+            "صاحب برند": "داروسازی اکسیر",
+            "تولیدکننده": "داروسازی اکسیر",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": "1403/08/18"
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:azithromycin-toliddaru",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-bvdj",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروسازی تولید دارو",
+            "صاحب برند": "داروسازی تولید دارو",
+            "تولیدکننده": "داروسازی تولید دارو",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": null
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:azithromycin-farabi",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-wjia",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "دارو سازی فارابی",
+            "صاحب برند": "دارو سازی فارابی",
+            "تولیدکننده": "دارو سازی فارابی",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": null
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:amorax-dana-125",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-wk0f",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروسازی دانا",
+            "صاحب برند": "داروسازی دانا",
+            "تولیدکننده": "داروسازی دانا",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": null
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:amoxicillin-tehranchemie-125",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-wu33",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروسازی تهران شیمی",
+            "صاحب برند": "داروسازی تهران شیمی",
+            "تولیدکننده": "آفا شیمی",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": null
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:coamoxiclav-tehranchemie-125",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-hy2i",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروسازی تهران شیمی",
+            "صاحب برند": "داروسازی تهران شیمی",
+            "تولیدکننده": "آفا شیمی",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": "1400/07/21"
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:amoxicillin-loghman-125",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-ejo8",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروئی و بهداشتی لقمان",
+            "صاحب برند": "داروئی و بهداشتی لقمان",
+            "تولیدکننده": "داروئی و بهداشتی لقمان",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": null
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:coamoxiclav-shafa-125",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-1kf5",
+          "identityStatus": "registry_holder_only",
+          "listedFields": {
+            "صاحب پروانه": "لابراتوار داروسازی و بهداشتی شفا",
+            "صاحب برند": null,
+            "تولیدکننده": null,
+            "کشور تولیدکننده": null,
+            "تاریخ اعتبار پروانه": null
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        },
+        {
+          "key": "family:coamoxiclav-afachemi-125",
+          "exactRegistryUrl": "https://pillix.ir/medicine/med-nped",
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "آفا شیمی",
+            "صاحب برند": "آفا شیمی",
+            "تولیدکننده": "آفا شیمی",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": "1399/12/21"
+          },
+          "needsExactIranianLeaflet": true,
+          "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
+        }
+      ],
+      "manufacturerSourceAttempts": [
+        {
+          "keys": [
+            "family:amorax-dana-125",
+            "family:amorax-dana"
+          ],
+          "url": "https://www.daanapharma.com/ProductsShape.php?SE=Vmtab2QxUnJNVzVRVkRBOQ%3D%3D",
+          "detailPage": "https://www.daanapharma.com/ProductsDetails.php?id=403",
+          "findingFa": "فهرست سازنده آموراکس ۱۲۵ را نشان می‌دهد؛ صفحه جزئیات در این بررسی قابل دسترسی نبود. مقدار نگهداری اثبات نشد."
+        },
+        {
+          "keys": [
+            "family:cefixime-tehranchemie",
+            "family:amoxicillin-tehranchemie-125",
+            "family:coamoxiclav-tehranchemie-125"
+          ],
+          "url": "https://tehranchemie.com/category/antibiotic-and-antifungal/",
+          "findingFa": "صفحه دسته سازنده بررسی شد؛ بروشور همین محصولات بازیابی نشد. دو رکورد سفیکسیم و کوآموکسی‌کلاو، آفا شیمی را سازنده و تهران شیمی را صاحب پروانه معرفی می‌کنند؛ درخواست بروشور از سازنده و صاحب پروانه."
+        },
+        {
+          "keys": [
+            "family:zimexir-exir"
+          ],
+          "url": "https://exir.co.ir/product/zimexir-suspension-100-200/",
+          "findingFa": "صفحه ارجاع‌شده در این مرور در دسترس نبود؛ نه تأیید و نه رد محتوا."
+        },
+        {
+          "keys": [
+            "family:amoxicillin-kowsar",
+            "family:clavicillin-kowsar"
+          ],
+          "url": "https://cosarpharm.com/fa",
+          "findingFa": "وب‌سایت ارجاع‌شده در این مرور در دسترس نبود."
+        },
+        {
+          "keys": [
+            "family:amoxicillin-farabi",
+            "family:azithromycin-farabi"
+          ],
+          "url": "https://farabipharma.com/",
+          "findingFa": "وب‌سایت ارجاع‌شده در این مرور در دسترس نبود."
+        },
+        {
+          "keys": [
+            "family:amoxil-jaber",
+            "family:coamoxiclav-jaber"
+          ],
+          "url": "https://www.jaber-pharma.com/",
+          "findingFa": "وب‌سایت ارجاع‌شده در این مرور در دسترس نبود."
+        }
+      ]
+    },
+    "archiveReview": {
+      "sourcePullRequest": 1134,
+      "sourceCommit": "fce64d71a58f354ef9256e9b2fb085a6fa5a28ae",
+      "sourcePath": "docs/review/catalog-storage-reconciliation-20261226.json",
+      "keys": [
+        "family:amoxicillin-kowsar",
+        "family:amorax-dana",
+        "family:afamox-afachemi",
+        "family:amoxil-jaber",
+        "family:afaxim-afachemi",
+        "family:clavicillin-kowsar",
+        "family:coamoxiclav-jaber",
+        "family:zimexir-exir",
+        "family:amorax-dana-125",
+        "family:coamoxiclav-tehranchemie-125",
+        "family:coamoxiclav-afachemi-125"
+      ],
+      "independentlyReverified": false
+    }
+  },
+  "followupEvidenceReview": {
+    "date": "2026-12-26",
+    "scope": "review_only",
+    "policyFa": "حفظ تمام ۷۵ قفل انتشار؛ تأیید بخشی از نگهداری توسط واردکننده با تکمیل بروشور و تأیید نهایی یکسان نیست. منابع هویتی بدون نگهداری در شمارش نامزد نگهداری وارد نشوند.",
+    "strongerStorageEvidenceKeys": [
+      "pack:colda-maris-pro-20",
+      "pack:colda-maris-plus-20",
+      "base:eurhovital-ad-drops",
+      "family:ketof-behestan"
+    ],
+    "identityOnly": [
+      {
+        "key": "pack:flutizox-jaber-mdi-125-120",
+        "url": "https://pillix.ir/medicine/med-a82z",
+        "findingFa": "فلوتیزوکس ۱۲۵ میکروگرم/دوز ۱۲۰ پاف جابر در فهرست ثانویه؛ شرایط نگهداری بازیابی نشد. رکورد ۵۰ میکروگرم جایگزین نیست."
+      },
+      {
+        "key": "pack:salmex-sina-mdi-25-200",
+        "url": "https://www.daroosazi.com/drug-brands/salmex-25mcg-dose-200dose-inhaler/",
+        "findingFa": "سالمکس سینادارو ۲۵ میکروگرم/دوز ۲۰۰ دوز در فهرست ثانویه؛ اطلاعات نگهداری ندارد."
+      },
+      {
+        "key": "pack:prodentine-kids-icecream-70",
+        "url": "https://www.technolife.com/product-167691/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87-%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85",
+        "findingFa": "مدل Brave بستنی ۷۰ گرم، پروانه 38/11106؛ متن نگهداری ندارد. داده خمیر دندان حساس بزرگسال به آن منتقل نشود."
+      },
+      {
+        "key": "family:cetirizine-abidi-60",
+        "url": "https://pillix.ir/medicine/med-hy50",
+        "findingFa": "همان قدرت ۱ mg/mL و ۶۰ mL؛ نه منبع نگهداری."
+      },
+      {
+        "key": "family:stadin-dc-raha-200",
+        "url": "https://pillix.ir/medicine/med-t782",
+        "findingFa": "چهار جزء و حجم ۲۰۰ mL مطابق؛ متن نگهداری یافت نشد."
+      },
+      {
+        "key": "family:cefixigen-behestan",
+        "url": "https://www.daroosazi.com/drug-brands/cefixigen-100mg-5ml-100ml-susp/",
+        "findingFa": "فهرست ثانویه دیگری ژنیان فارمد را کارخانه معرفی می‌کند؛ پیلیکس صاحب پروانه بهستان فارمد را ذکر کرده ولی کارخانه ندارد. مسیر جستجوی جدید فقط؛ سازنده قطعی نشده و نگهداری تعیین نشده."
+      }
+    ],
+    "requestedNextEvidence": [
+      {
+        "keys": [
+          "pack:colda-maris-pro-20",
+          "pack:colda-maris-plus-20"
+        ],
+        "contactUrl": "https://tachra.com/fa/contact",
+        "requestFa": "بروشور بازار ایران به تفکیک دو IRC بالا، دمای نگهداری، مهلت بازشدن، نسخه بروشور."
+      },
+      {
+        "keys": [
+          "family:ketof-behestan"
+        ],
+        "contactUrl": "https://behestandarou.com/contact/",
+        "requestFa": "بروشور بازار ایران و سری ساخت ۱۰۰ mL از Salutas/Hexal، رفع اختلاف ۴ هفته در مقابل ۲۴ ماه."
+      },
+      {
+        "keys": [
+          "base:eurhovital-ad-drops"
+        ],
+        "contactUrl": "https://hakimanteb.com/products/%D9%82%D8%B7%D8%B1%D9%87-a-d-drops-a-d/",
+        "requestFa": "تصویر خوانای جدول ترکیبات و نگهداری ۳۰ mL برای فرمول و سازنده فعلی؛ دما و مهلت بعد از بازکردن."
+      }
+    ],
+    "outreachSent": false
+  },
+  "reviewTransfer": {
+    "sourcePullRequest": 1148,
+    "sourceBasisCommit": "12e8d45fb5c29e78b5b47a7cfb696bb06310ee39",
+    "scope": "review_only",
+    "noteFa": "انتقال شواهد بررسی شاخه ۱۱۴۸ به مبنای فعلی؛ منابع پیشنهادی نیازمند تطبیق بروشور بسته ایران هستند. هیچ تأیید بالینی یا انتشار اعطا نشده است."
+  },
+  "storageFollowup20261230": {
+    "scope": "secondary_candidate_only",
+    "key": "family:cetirizine-abidi-60",
+    "checkedDate": "2026-12-30",
+    "officialLeafletVerified": false,
+    "releaseApproved": false,
+    "nextEvidenceFa": "بروشور یا تصویر خوانای برچسب ستیریزین عبیدی ۱ mg/mL، بطری ۶۰ میلی‌لیتر، با شرایط نگهداری و مهلت پس از بازکردن از سازنده دریافت شود."
+  }
+}

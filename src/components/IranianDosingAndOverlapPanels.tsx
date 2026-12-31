@@ -104,7 +104,7 @@ export function InlineIranianSyringeCalculator({
                       style={{ width: `${fillPct}%` }}
                     />
                   </div>
-                  <div className="flex justify-between text-[10px] opacity-80" dir="ltr">
+                  <div className="flex justify-between text-[11px] tabular-nums opacity-85" dir="ltr">
                     <span>0 mL</span>
                     <span>{(formulation.maxSyringeScaleMl / 2).toFixed(1)} mL</span>
                     <span>{formulation.maxSyringeScaleMl.toFixed(1)} mL</span>

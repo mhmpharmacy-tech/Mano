@@ -125,7 +125,7 @@ const GuideTimerRow: React.FC<{
         </div>
         <div
           aria-live="polite"
-          className={`rounded-[12px] border px-3 py-1.5 font-mono text-base font-extrabold tabular-nums ${
+          className={`rounded-[12px] border px-3 py-1.5 text-base font-extrabold tabular-nums ${
             done
               ? 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] text-[var(--mano-success-ink)]'
               : 'border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'

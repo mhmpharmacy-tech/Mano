@@ -1,5 +1,5 @@
 import { AtlasDisclosure } from '../components/AtlasDisclosure.tsx';
-import { PublicProductPhotos } from '../components/PublicProductPhotos.tsx';
+import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
 import {ComplementaryFoodGuide} from '../components/FamilyCareIntake.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Baby, Loader2, ShieldAlert, Sparkles, Utensils, XCircle } from 'lucide-react';
@@ -143,7 +143,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
       />
 
       <div
-        className="mano-sheet-section grid grid-cols-1 gap-2 sm:grid-cols-3"
+        className="mano-sheet-section grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-2"
         role="tablist"
         aria-label="بخش‌های تغذیه کودک"
         data-testid="nutrition-section-tabs"
@@ -195,6 +195,9 @@ export const NutritionAdvisorScreen: React.FC = () => {
         </button>
       </div>
 
+      {nutritionSection === 'planner' && <nav className="mano-sheet-section" aria-label="راهنمای خانواده درباره مکمل">
+        <a href="#/faq?guide=nutrition" className="mano-btn-outline min-h-[44px]" data-testid="nutrition-family-guide">آیا کودک به مکمل نیاز دارد؟</a>
+      </nav>}
       {nutritionSection === 'formula' ? (
         <section className="mano-sheet-section">
           <InfantFormulaHubAndComparatorSection
@@ -203,6 +206,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
             childAliasFa={childProfile.aliasFa?.trim() || 'کودک'}
             onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
           />
+          <ScopedPackageGallery title="تصاویر بسته‌بندی شیر خشک" categories={['formula', 'special_formula']} />
         </section>
       ) : nutritionSection === 'food_cereal' ? (
         <section className="mano-sheet-section">
@@ -211,11 +215,10 @@ export const NutritionAdvisorScreen: React.FC = () => {
             childAgeMonths={hasValidAge ? ageMonths : null}
             onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
           />
+          <ScopedPackageGallery title="تصاویر بسته‌بندی غذا و غلات کودک" categories={['food', 'special_nutrition', 'appetite_growth']} />
         </section>
       ) : (
         <>
-          <PublicProductPhotos category="special_formula" />
-
           <ComplementaryFoodGuide embedded />
 
           <form

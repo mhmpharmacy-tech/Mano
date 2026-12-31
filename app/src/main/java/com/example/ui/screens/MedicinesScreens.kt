@@ -32,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -1219,14 +1220,26 @@ fun MedicineDetailScreen(
             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
           )
           Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            val detailCategoryFamily =
+              when {
+                medication.isHighRiskWarning -> ManoTheme.colors.coral
+                medication.category == MedicationSafetyCategory.FEVER_PAIN -> ManoTheme.colors.sage
+                medication.category == MedicationSafetyCategory.HYDRATION_GI ||
+                  medication.category == MedicationSafetyCategory.RESPIRATORY_ALLERGY -> ManoTheme.colors.cyan
+                medication.category == MedicationSafetyCategory.ANTIBIOTICS -> ManoTheme.colors.lavender
+                medication.category == MedicationSafetyCategory.VITAMINS_SUPPLEMENTS -> ManoTheme.colors.gold
+                else -> ManoTheme.colors.olive
+              }
             Surface(
-              color = MaterialTheme.colorScheme.primaryContainer,
+              color = detailCategoryFamily.container,
+              border = BorderStroke(0.8.dp, detailCategoryFamily.border),
               shape = RoundedCornerShape(50),
             ) {
               Text(
                 text = medication.category.labelFa,
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Bold,
+                color = detailCategoryFamily.accentInk,
                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
               )
             }
@@ -1260,6 +1273,12 @@ fun MedicineDetailScreen(
               color =
                 if (medication.isPrescriptionOnly) ManoTheme.colors.coral.container
                 else ManoTheme.colors.sage.container,
+              border =
+                BorderStroke(
+                  0.8.dp,
+                  if (medication.isPrescriptionOnly) ManoTheme.colors.coral.border
+                  else ManoTheme.colors.sage.border,
+                ),
               shape = RoundedCornerShape(50),
               modifier = Modifier.testTag("medicine_detail_rx_badge_${medication.slug}"),
             ) {
@@ -1350,39 +1369,53 @@ fun MedicineDetailScreen(
                   hasEducationalDrawable = true,
                 )
               }
-            val (provBg, provInk) =
+            val provDotColor =
               when (provenance.kind) {
-                com.example.domain.util.AssetProvenanceKind.VERIFIED_PACKAGING ->
-                  ManoTheme.colors.sage.container to ManoTheme.colors.sage.accentInk
-                com.example.domain.util.AssetProvenanceKind.EDUCATIONAL_ILLUSTRATION ->
-                  ManoTheme.colors.cyan.container to ManoTheme.colors.cyan.accentInk
-                com.example.domain.util.AssetProvenanceKind.PENDING_VERIFICATION ->
-                  ManoTheme.colors.gold.container to ManoTheme.colors.gold.accentInk
+                com.example.domain.util.AssetProvenanceKind.VERIFIED_PACKAGING -> ManoTheme.colors.olive.accent
+                com.example.domain.util.AssetProvenanceKind.EDUCATIONAL_ILLUSTRATION -> ManoTheme.colors.cyan.accent
+                com.example.domain.util.AssetProvenanceKind.PENDING_VERIFICATION -> ManoTheme.colors.gold.accent
               }
             SectionCard(modifier = Modifier.testTag("medicine_detail_photo_card_${medication.slug}")) {
-              Image(
-                painter = androidx.compose.ui.res.painterResource(id = medication.photoResId),
-                contentDescription = "${provenance.labelFa} برای ${medication.nameFa}",
-                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                modifier =
-                  Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(4f / 3f)
-                    .clip(RoundedCornerShape(16.dp))
-                    .testTag("medicine_detail_photo_${medication.slug}"),
-              )
               Surface(
-                color = provBg,
+                color = ManoTheme.colors.packshotStage,
+                shape = RoundedCornerShape(18.dp),
+                border = BorderStroke(1.dp, manoBorderColor().copy(alpha = 0.72f)),
+                shadowElevation = 2.dp,
+                modifier = Modifier.fillMaxWidth().aspectRatio(1f),
+              ) {
+                Image(
+                  painter = androidx.compose.ui.res.painterResource(id = medication.photoResId),
+                  contentDescription = "${provenance.labelFa} برای ${medication.nameFa}",
+                  contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                  modifier =
+                    Modifier
+                      .fillMaxSize()
+                      .padding(12.dp)
+                      .clip(RoundedCornerShape(12.dp))
+                      .testTag("medicine_detail_photo_${medication.slug}"),
+                )
+              }
+              Surface(
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                border = BorderStroke(0.8.dp, manoBorderColor().copy(alpha = 0.72f)),
                 shape = RoundedCornerShape(8.dp),
                 modifier = Modifier.testTag("medicine_detail_provenance_${medication.slug}"),
               ) {
-                Text(
-                  text = provenance.labelFa,
-                  style = MaterialTheme.typography.labelSmall,
-                  fontWeight = FontWeight.Bold,
-                  color = provInk,
+                Row(
+                  verticalAlignment = Alignment.CenterVertically,
+                  horizontalArrangement = Arrangement.spacedBy(5.dp),
                   modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                )
+                ) {
+                  Box(
+                    modifier = Modifier.size(6.dp).clip(CircleShape).background(provDotColor),
+                  )
+                  Text(
+                    text = provenance.labelFa,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = ManoTheme.colors.muted,
+                  )
+                }
               }
               Text(
                 text = "${provenance.detailFa} پیش از مصرف همیشه نام ژنریک انگلیسی و غلظت (mg/mL) روی شیشه واقعی خود را با داروساز تطبیق دهید.",

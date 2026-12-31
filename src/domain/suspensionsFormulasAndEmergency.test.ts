@@ -61,8 +61,17 @@ test('OFFLINE_EMERGENCY_PROTOCOLS provides 4 deterministic offline protocols and
 
   const choking = OFFLINE_EMERGENCY_PROTOCOLS.find((p) => p.id === 'emg_choking_age_split');
   assert.ok(choking);
-  assert.ok(choking.immediateDoFa.some((line) => line.includes('زیر ۱ سال')));
-  assert.ok(choking.immediateDoFa.some((line) => line.includes('بالای ۱ سال') && line.includes('هایملیخ')));
+  const infant = choking.immediateDoFa.find((line) => line.includes('زیر ۱ سال'));
+  const child = choking.immediateDoFa.find((line) => line.includes('یک‌ساله یا بزرگ‌تر'));
+  for (const instruction of [infant, child]) {
+    assert.ok(instruction);
+    assert.match(instruction, /فوراً با ۱۱۵ تماس بگیرید/);
+    assert.match(instruction, /اپراتور/);
+  }
+  assert.doesNotMatch(choking.immediateDoFa.join(' '), /دو انگشت|هایملیخ/);
+  const seizure = OFFLINE_EMERGENCY_PROTOCOLS.find((p) => p.titleFa.includes('تشنج'));
+  assert.ok(seizure);
+  assert.ok(seizure.immediateDoFa.some((line) => /اولین تشنج.*فوراً با ۱۱۵ تماس بگیرید.*منتظر ۵ دقیقه نمانید/.test(line)));
   assert.ok(choking.neverDoFa.some((line) => line.includes('کور')));
 
   const snapshot = buildTimelineSnapshot([], [], Date.now());

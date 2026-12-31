@@ -70,3 +70,13 @@ test('opened bottle discard tracker requires leaflet confirmation and evaluates 
   assert.equal(expiredEval.status, 'expired');
   assert.ok(expiredEval.remainingDays < 0);
 });
+
+test('generic suspension guide leaves water, shaking and discard to the exact package', () => {
+  const guide = MEDICATION_ACADEMY_GUIDES.find(g => g.id === 'antibiotic_suspension');
+  assert.ok(guide);
+  assert.equal(guide.trackerMode, 'suspension');
+  assert.deepEqual(guide.timers, []);
+  assert.ok(guide.checklistStepsFa.some(s => s.includes('دوباره آب اضافه نکنید')));
+  assert.match(guide.storageSummaryFa, /همین بطری/);
+  assert.doesNotMatch(guide.checklistStepsFa.join(' '), /دو مرحله|خط نشان|۱۵ ثانیه/);
+});

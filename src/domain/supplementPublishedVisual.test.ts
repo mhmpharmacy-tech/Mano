@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import registry from '../data/catalog-review/published-product-photos.json';
@@ -65,4 +67,92 @@ test('HPH uses the independently retained clean, normalized bottle reference',()
  assert.equal(result.visual.sha256,'858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5');
  assert.match(result.caption,/نمای بطری ۳۰ میلی‌لیتری/);
  assert.equal(result.visual.clinicalApprovalGranted,false);
+});
+
+
+test('audited comparator references have their actual hash-bound public bytes', () => {
+ const ids = [
+  'var_vit_ad_vivakids',
+  'var_vit_ad_camvit',
+  'var_vit_ad_eurhovital',
+  'var_vit_d3_dearbear',
+  'var_vit_adc_vitane_kidsplus',
+  'var_iron_felip_fort',
+  'var_iron_adzofer',
+  'var_iron_liposofer_multi',
+  'var_multi_mim_zinc',
+  'var_zinc_sulfate_syrup',
+  'var_multi_eurhovital_babyjuice',
+  'var_multi_pediabest_syrup',
+  'var_multi_dearbear_gummies',
+  'var_zinc_quatrekids_drops',
+  'var_calc_coral_citrate',
+  'var_growth_argitall_syrup',
+  'var_growth_smartymax_arginine',
+  'var_prob_yomogi_caps',
+  'var_prob_wellgut_eczema',
+  'var_prob_wellgut_gg',
+  'var_omega3_syrup',
+  'var_omega3_liposomeg',
+  'hyg_irox_sweet_sleep',
+  'hyg_hydroderm_diaper',
+  'hyg_hydroderm_sunblock_spray',
+  'hyg_misswake_kids_toothpaste',
+  'hyg_ardene_solaris_kids',
+  'hyg_irox_body_lotion_100',
+  'hyg_matilda_gentle_shampoo',
+  'hyg_matilda_sun_rollon',
+  'hyg_matilda_atopic_cleansing',
+ ];
+ for (const id of ids) {
+   const row = supplementPublishedVisualFor(id);
+   assert.ok(row, id);
+   const {path, sha256, visualKind} = row.visual;
+   assert.equal(visualKind, 'package_reference', id);
+   assert.match(path, /^\/assets\/images\/published-products\/[a-f0-9]{64}\.(webp|png|jpe?g)$/, id);
+   const bytes = readFileSync(new URL('../../public' + path, import.meta.url));
+   assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256, id);
+ }
+});
+
+test('comparator items awaiting exact photos do not resolve to another product reference', () => {
+ const ids = [
+  'var_calc_osteocare_liquid',
+  'var_omega3_eurhovital_kids_zink',
+  'hyg_hydroderm_sunblock_cream',
+ ];
+ for (const id of ids) {
+   assert.equal(supplementPublishedVisualFor(id), undefined, id);
+ }
+});
+
+test('atopic wash does not use either Matilda emollient photo', () => {
+ const row = supplementPublishedVisualFor('hyg_matilda_atopic_cleansing');
+ assert.ok(row);
+ assert.equal(row.visual.productKey, 'family:matilda-atopic-cleanser');
+ const emollient = registry.entries.find(x => x.productKey === 'family:matilda-atopic-200');
+ assert.ok(emollient);
+ assert.notEqual(row.visual.sha256, emollient.sha256);
+});
+
+test('Misswake strawberry selects the Kitty pack, not other character packs', () => {
+ const row = supplementPublishedVisualFor('hyg_misswake_kids_toothpaste');
+ assert.equal(row?.visual.productKey, 'family:misswake-kitty-50');
+ assert.notEqual(row?.visual.sha256, registry.entries.find(x => x.productKey === 'family:misswake-labubu-50')?.sha256);
+});
+
+test('Hydroderm physical SPF30 spray cannot borrow the SPF30 cream photo', () => {
+ const row = supplementPublishedVisualFor('hyg_hydroderm_sunblock_spray');
+ assert.equal(row?.visual.productKey, 'family:hydroderm-baby-sun-spray-100');
+ assert.notEqual(row?.visual.sha256, registry.entries.find(x => x.productKey === 'family:hydroderm-kids-spf30')?.sha256);
+});
+
+test('Hydroderm Baby diaper reference retains corrected 75 g identity without clinical upgrade', () => {
+ const row = supplementPublishedVisualFor('hyg_hydroderm_diaper');
+ assert.ok(row);
+ assert.equal(row.visual.productKey, 'family:hydroderm-diaper-75');
+ assert.match(row.visual.name, /۷۵ گرم/);
+ assert.doesNotMatch(row.visual.name, /میلی‌لیتر/);
+ assert.equal(row.visual.clinicalApprovalGranted, false);
+ assert.notEqual(row.visual.sha256, registry.entries.find(x => x.productKey === 'family:hydroderm-kids-spf30')?.sha256);
 });

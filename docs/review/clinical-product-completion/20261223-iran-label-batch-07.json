@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-23",
+  "mainCatalogRevision": "bb328189c307127c2131fd874b8b975940a7dad5",
+  "sourceScope": "Generic regulator evidence flags safety checks but does not certify Iranian product instructions. No changes to public catalog or clinical logic.",
+  "records": [
+    {
+      "key": "family:acetaminophen-shafa",
+      "identity": {
+        "nameFa": "استامینوفن شفا، محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر",
+        "manufacturer": "شفا",
+        "strength": "120 mg/5 mL",
+        "packMl": 60,
+        "packCount": null,
+        "form": "محلول خوراکی",
+        "provenance": "Existing Iranian catalog identity; not independently verified manufacturer carton."
+      },
+      "catalogReferences": [
+        "https://pillix.ir/medicine/med-bawh"
+      ],
+      "sourceReferences": [
+        "https://www.fda.gov/drugs/drug-safety-and-availability/questions-and-answers-important-change-concentration-over-counter-otc-liquid-acetaminophen-marketed"
+      ],
+      "hold": "غلظت عددی مشترک با سوسپانسیون ۱۲۰ میلی‌لیتری دلیل یکسان‌بودن شکل و نگهداری پس از بازکردن نیست.",
+      "reviewStatus": "exact_iranian_leaflet_unavailable",
+      "postOpeningDays": null,
+      "storage": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:acetaminophen-kharazmi-susp",
+      "identity": {
+        "nameFa": "استامینوفن خوارزمی — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+        "manufacturer": "خوارزمی",
+        "strength": "120 mg/5 mL",
+        "packMl": 120,
+        "packCount": null,
+        "form": "سوسپانسیون خوراکی",
+        "provenance": "Existing Iranian catalog identity; not independently verified manufacturer carton."
+      },
+      "catalogReferences": [
+        "https://pillix.ir/medicine/med-o6o5"
+      ],
+      "sourceReferences": [
+        "https://www.fda.gov/drugs/drug-safety-and-availability/questions-and-answers-important-change-concentration-over-counter-otc-liquid-acetaminophen-marketed"
+      ],
+      "hold": "محلول ۶۰ میلی‌لیتری خوارزمی و قطرهٔ غلیظ برند یا شرکت یکسان را جایگزین این رکورد نکنید.",
+      "reviewStatus": "exact_iranian_leaflet_unavailable",
+      "postOpeningDays": null,
+      "storage": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:neotadine-abidi-120",
+      "identity": {
+        "nameFa": "نئوتادین عبیدی — دس لوراتادین شربت خوراکی 2.5 mg/5 mL، 120 میلی‌لیتر",
+        "manufacturer": "داروسازی عبیدی",
+        "strength": "2.5 mg/5 mL",
+        "packMl": 120,
+        "packCount": null,
+        "form": "شربت خوراکی",
+        "provenance": "Existing Iranian catalog identity; not independently verified manufacturer carton."
+      },
+      "catalogReferences": [
+        "https://darunet.com/drugs/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%86%D8%A6%D9%88%D8%AA%D8%A7%D8%AF%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C/"
+      ],
+      "sourceReferences": [
+        "https://abidipharma.com/neotadin-otc-allergy-treatment/",
+        "https://www.dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=41d5e0d4-6188-847b-e063-6294a90a2e2f&type=pdf"
+      ],
+      "hold": "مقالهٔ عبیدی مرجع نام برند است نه بروشور همین شربت. پرسش‌وپاسخ صفحه منبع تعیین سن، افزودنی‌ها یا نگهداری نیست.",
+      "reviewStatus": "exact_iranian_leaflet_unavailable",
+      "postOpeningDays": null,
+      "storage": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:cetirizine-abidi-60",
+      "identity": {
+        "nameFa": "ستیریزین عبیدی — شربت خوراکی 1 mg/mL، 60 میلی‌لیتر",
+        "manufacturer": "داروسازی عبیدی",
+        "strength": "1 mg/mL",
+        "packMl": 60,
+        "packCount": null,
+        "form": "شربت خوراکی",
+        "provenance": "Existing Iranian catalog identity; not independently verified manufacturer carton."
+      },
+      "catalogReferences": [
+        "https://darunet.com/drugs/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%AA%DB%8C%D8%B1%DB%8C%D8%B2%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C/"
+      ],
+      "sourceReferences": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41d7af88-87b4-370e-e063-6294a90a8af6"
+      ],
+      "hold": "اطلاعات محلول بازار آمریکا به بطری ۶۰ میلی‌لیتری عبیدی منتقل نشود؛ با قطرهٔ ستیریزین یا دس‌لوراتادین یکی نیست.",
+      "reviewStatus": "exact_iranian_leaflet_unavailable",
+      "postOpeningDays": null,
+      "storage": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    },
+    {
+      "key": "family:airokast-abidi-5-chew",
+      "identity": {
+        "nameFa": "ایروکاست — مونته لوکاست (به صورت سدیم) قرص جویدنی خوراکی 5 mg، 30 قرص",
+        "manufacturer": "داروسازی دکتر عبیدی",
+        "strength": "5 mg",
+        "packMl": null,
+        "packCount": 30,
+        "form": "قرص جویدنی",
+        "provenance": "Existing Iranian catalog identity; not independently verified manufacturer carton."
+      },
+      "catalogReferences": [
+        "https://pillix.ir/medicine/med-2l8u"
+      ],
+      "sourceReferences": [
+        "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug"
+      ],
+      "hold": "هشدار جدی عوارض روان‌عصبی مونته‌لوکاست و محدودیت تجویز برای رینیت آلرژیک در FDA باید در بازبینی مستقل برجسته بماند؛ تأیید سن، کاربرد و بروشور ایران انجام نشده. قرص ۵ جویدنی با ۱۰ خوراکی یا گرانول معادل نیست.",
+      "reviewStatus": "exact_iranian_leaflet_unavailable",
+      "postOpeningDays": null,
+      "storage": null,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "approvedForRuntime": false
+    }
+  ]
+}

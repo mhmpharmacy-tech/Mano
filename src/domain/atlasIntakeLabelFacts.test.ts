@@ -105,3 +105,51 @@ test('local packaging facts do not promote conflicting formula or dosing', () =>
   assert.equal(by.get('pack:ahura-nini-syrup-120')!.handlingFa, null);
   assert.equal(by.get('pack:smarty-max-attention-focus-150')!.labelPopulationFa, null);
 });
+
+test('approved atopic notes remain exact-pack, with no imported age or opening interval', () => {
+  const keys = ["pack:elvina-atopic-emollient-cream-100ml","pack:elvina-atopic-emollient-balm-30ml","pack:elvina-atopic-cleansing-cream-gel-200ml","pack:matilda-baby-atopic-emollient-50ml","pack:dermagor-atopicalm-visage-8h-40ml","pack:dermagor-atopicalm-corps-250ml"];
+  const by = new Map(facts.items.map(f => [f.key, f]));
+  for (const key of keys) {
+    const row = by.get(key);
+    assert.ok(row);
+    assert.equal(atlasOwnerPackageEntry(key)?.ingredients, null);
+    if (!key.includes('visage')) {
+      assert.match(row.storageFa!, /زیر ۳۰/);
+      assert.match(row.storageFa!, /درج نشده/);
+    }
+  }
+  assert.equal(by.get('pack:elvina-atopic-emollient-cream-100ml')!.labelPopulationFa, null);
+  assert.equal(by.get('pack:elvina-atopic-emollient-balm-30ml')!.labelPopulationFa, null);
+  assert.match(by.get('pack:elvina-atopic-cleansing-cream-gel-200ml')!.labelPopulationFa!, /بدو تولد/);
+  assert.equal(by.get('pack:matilda-baby-atopic-emollient-50ml')!.compositionFa.length, 0);
+  assert.equal(by.get('pack:dermagor-atopicalm-visage-8h-40ml')!.storageFa, null);
+  assert.equal(by.get('pack:dermagor-atopicalm-visage-8h-40ml')!.labelPopulationFa, null);
+  assert.match(by.get('pack:dermagor-atopicalm-corps-250ml')!.labelPopulationFa!, /۳ سالگی/);
+});
+
+test('manufacturer fluoride wording is restricted to Irox Vanilla without invented age or ppm', () => {
+  const row = facts.items.find(item => item.key === 'pack:irox-milk-tooth-gel-vanilla-80g-0508003')!;
+  assert.match(row.labelScopeFa, /0508003.*فاقد فلوراید/);
+  assert.deepEqual(row.compositionFa, ['فلوراید: فاقد فلوراید، طبق اعلام سازنده برای همین مدل.']);
+  assert.equal(row.compositionBasisFa, null);
+  assert.equal(row.labelPopulationFa, null);
+  assert.equal(row.storageFa, null);
+  assert.equal(row.handlingFa, null);
+});
+
+test('Goldaru Golgripe composition and opening duration stay limited to the Iranian 120 mL carton', () => {
+  const key = 'pack:goldaru-golgripe-120';
+  const row = facts.items.find(item => item.key === key)!;
+  const item = atlasOwnerPackageEntry(key);
+  assert.equal(item?.pack, '۱۲۰ میلی‌لیتر');
+  assert.match(item?.brand ?? '', /گل دارو/);
+  assert.match(row.compositionBasisFa!, /هر ۵ میلی‌لیتر.*نه مقدار مصرف/);
+  assert.match(row.compositionFa[0], /شوید.*۲٫۳ میلی‌گرم/);
+  assert.match(row.compositionFa[1], /۵۲٫۵ میلی‌گرم/);
+  assert.match(row.compositionFa[2], /استانداردسازی.*جداگانه نیست/);
+  assert.match(row.storageFa!, /۱۴ روز پس از اولین بازکردن/);
+  assert.doesNotMatch(row.storageFa!, /یخچال|۲۵ درجه/);
+  assert.equal(row.labelPopulationFa, null);
+  assert.equal(row.handlingFa, null);
+  assert.match(row.distinctionFa!, /هاروی ۱۴۵ میلی‌لیتری.*تعمیم داده نمی‌شود/);
+});

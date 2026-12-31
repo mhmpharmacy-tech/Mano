@@ -17,6 +17,7 @@ import {
   type VerifiedInfantFormulaGroup,
 } from '../data/pediatricSuspensionsAndFormulas.ts';
 import { formatChildAgeLabelFa } from '../domain/supplementAgeContext.ts';
+import { resolveStudioPackshotPath } from '../domain/studioPackshot.ts';
 
 function FormulaFilterIcon({ id }: { id: FormulaCategoryFilterId }) {
   switch (id) {
@@ -289,28 +290,35 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
                   data-testid={`formula-stage-packshots-${group.id}`}
                   className="grid grid-cols-2 gap-2 pt-1"
                 >
-                  {packshots.map((pack) => (
+                  {packshots.map((pack) => {
+                    const displayPath = resolveStudioPackshotPath(pack.photoPath) ?? pack.photoPath;
+                    return (
                     <a
                       key={pack.id}
-                      href={pack.photoPath}
+                      href={displayPath}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-testid={`formula-packshot-${pack.id}`}
-                      className="flex flex-col items-center gap-1.5 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2 text-center transition-colors hover:border-[var(--mano-primary)]"
+                      className="flex flex-col items-center gap-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5 text-center transition-colors hover:border-[var(--mano-primary)]"
                     >
-                      <img
-                        src={pack.photoPath}
-                        alt={pack.nameFa}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-24 w-full object-contain"
-                      />
+                      <div className="mano-packshot-stage w-full max-w-[132px] p-2">
+                        <img
+                          src={displayPath}
+                          alt={pack.nameFa}
+                          loading="lazy"
+                          decoding="async"
+                          width={320}
+                          height={320}
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
                       <span className="text-xs font-extrabold text-[var(--mano-ink)]">{pack.nameFa}</span>
                       <span className="rounded-full bg-[var(--mano-success-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--mano-success)]">
                         {pack.stageTagFa}
                       </span>
                     </a>
-                  ))}
+                    );
+                  })}
                 </div>
               ) : null}
 
@@ -336,7 +344,21 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
         })}
       </div>
 
-      {/* Verified Complementary Baby Cereals Strip */}
+      <div className={embedded ? 'border-t border-[var(--mano-hairline)] pt-4 space-y-1.5 text-xs leading-6 text-[var(--mano-ink)]' : 'mano-band-warm space-y-1.5 p-4 text-xs leading-6 text-[var(--mano-ink)]'}>
+        <div className="font-extrabold text-[var(--mano-gold-ink)]">اصول عمومی ایمنی آماده‌سازی و نگهداری پودر شیرخشک</div>
+        <ul className="space-y-1 text-xs">
+          {FORMULA_UNIVERSAL_SAFETY_RULES_FA.map((rule, idx) => (
+            <li key={idx}>• {rule}</li>
+          ))}
+        </ul>
+        <p className="text-xs leading-6">منابع عمومی، نه تأیید برچسب ایران: <a href="https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html" target="_blank" rel="noopener noreferrer" className="underline">CDC</a> · <a href="https://www.who.int/publications/i/item/9789241595414" target="_blank" rel="noopener noreferrer" className="underline">WHO</a> · <a href="https://www.fda.gov/food/buy-store-serve-safe-food/handling-infant-formula-safely-what-you-need-know" target="_blank" rel="noopener noreferrer" className="underline">FDA</a></p>
+      </div>
+    </section>
+  );
+};
+
+export function VerifiedBabyCerealsGallery({ embedded = false }: { embedded?: boolean }) {
+  return (
       <div
         data-testid="verified-baby-cereals-gallery"
         className={embedded ? 'space-y-3 border-t border-[var(--mano-hairline)] pt-4' : 'space-y-3 rounded-[20px] bg-[var(--mano-surface)]/90 p-4'}
@@ -355,22 +377,28 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
           </span>
         </div>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          {VERIFIED_BABY_CEREALS.map((cereal) => (
+          {VERIFIED_BABY_CEREALS.map((cereal) => {
+            const displayPath = resolveStudioPackshotPath(cereal.photoPath) ?? cereal.photoPath;
+            return (
             <a
               key={cereal.id}
-              href={cereal.photoPath}
+              href={displayPath}
               target="_blank"
               rel="noopener noreferrer"
               data-testid={`cereal-packshot-${cereal.id}`}
-              className="flex flex-col items-center justify-between gap-1.5 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5 text-center transition-colors hover:border-[var(--mano-primary)]"
+              className="flex flex-col items-center justify-between gap-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5 text-center transition-colors hover:border-[var(--mano-primary)]"
             >
-              <img
-                src={cereal.photoPath}
-                alt={cereal.nameFa}
-                loading="lazy"
-                decoding="async"
-                className="h-24 w-full object-contain"
-              />
+              <div className="mano-packshot-stage w-full max-w-[132px] p-2">
+                <img
+                  src={displayPath}
+                  alt={cereal.nameFa}
+                  loading="lazy"
+                  decoding="async"
+                  width={320}
+                  height={320}
+                  className="h-full w-full object-contain"
+                />
+              </div>
               <span className="text-xs font-extrabold leading-4 text-[var(--mano-ink)]">{cereal.nameFa}</span>
               <span className="rounded-full bg-[var(--mano-info-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--mano-info-ink)]">
                 {cereal.ageBadgeFa}
@@ -381,19 +409,9 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
                 </span>
               ) : null}
             </a>
-          ))}
+            );
+          })}
         </div>
       </div>
-
-      <div className={embedded ? 'border-t border-[var(--mano-hairline)] pt-4 space-y-1.5 text-xs leading-6 text-[var(--mano-ink)]' : 'mano-band-warm space-y-1.5 p-4 text-xs leading-6 text-[var(--mano-ink)]'}>
-        <div className="font-extrabold text-[var(--mano-gold-ink)]">اصول عمومی ایمنی آماده‌سازی و نگهداری پودر شیرخشک</div>
-        <ul className="space-y-1 text-xs">
-          {FORMULA_UNIVERSAL_SAFETY_RULES_FA.map((rule, idx) => (
-            <li key={idx}>• {rule}</li>
-          ))}
-        </ul>
-        <p className="text-xs leading-6">منابع عمومی، نه تأیید برچسب ایران: <a href="https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html" target="_blank" rel="noopener noreferrer" className="underline">CDC</a> · <a href="https://www.who.int/publications/i/item/9789241595414" target="_blank" rel="noopener noreferrer" className="underline">WHO</a> · <a href="https://www.fda.gov/food/buy-store-serve-safe-food/handling-infant-formula-safely-what-you-need-know" target="_blank" rel="noopener noreferrer" className="underline">FDA</a></p>
-      </div>
-    </section>
   );
-};
+}

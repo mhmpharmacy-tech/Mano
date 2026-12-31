@@ -242,7 +242,7 @@ export function PharmacotherapyKbDesk() {
               </div>
               <p className="text-xs text-[var(--mano-muted)]">
                 <strong>اثرانگشت قفل نسخه (SHA-256):</strong>{' '}
-                <span dir="ltr" className="font-mono">
+                <span dir="ltr" className="tabular-nums">
                   {activeFingerprint.slice(0, 24)}...
                 </span>
               </p>

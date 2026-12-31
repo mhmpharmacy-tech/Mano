@@ -23,6 +23,14 @@ ROOT_INPUTS = {
 REQUIRED_ROOTS = {"package.json", "package-lock.json", "index.html", "vite.config.ts", "preview/index.html"}
 DENIED_DIRS = {"node_modules", "dist", "dist-care-review", "coverage", "test", "tests", "preview", "build", "web-artifacts",
                "secrets", "credentials", "backups", "archives"}
+# Research experiments stay available in Git and CI, not in provider bundles.
+REVIEW_ONLY_LABS = {
+    "mano-before-visit-lab",
+    "mano-medicine-rescue-lab",
+    "mano-near-miss-lab",
+    "mano-reconcile-lab",
+    "mano-supply-lab",
+}
 DENIED_EXTENSIONS = {".key", ".pem", ".p12", ".pfx", ".jks", ".keystore", ".apk", ".aab",
                      ".sqlite", ".sqlite3", ".db", ".dump", ".zip", ".tgz", ".tar"}
 
@@ -35,6 +43,8 @@ def protected(path):
     if path in {"public/.well-known/assetlinks.json", "preview/index.html"}:
         return False  # Exact Android association and Vite entry; sibling paths stay excluded.
     parts = PurePosixPath(path).parts
+    if len(parts) >= 2 and parts[0] == "scripts" and parts[1] in REVIEW_ONLY_LABS:
+        return True
     return (not parts or path.startswith("/") or ".." in parts or "\\" in path
             or any(part.startswith(".") or part.casefold() in DENIED_DIRS for part in parts)
             or PurePosixPath(path).suffix.casefold() in DENIED_EXTENSIONS

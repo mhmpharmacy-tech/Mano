@@ -36,7 +36,10 @@ class MedicationUseAcademyTest {
   fun trackersAndTimersAreConfiguredForHighRiskForms() {
     val suspension = MedicationUseAcademyCatalog.GUIDES.first { it.id == "antibiotic_suspension" }
     assertEquals(AcademyTrackerMode.SUSPENSION, suspension.trackerMode)
-    assertTrue(suspension.timers.any { it.seconds == 15 })
+    assertTrue(suspension.timers.isEmpty())
+    assertTrue(suspension.checklistStepsFa.any { it.contains("دوباره آب اضافه نکنید") })
+    assertTrue(suspension.checklistStepsFa.none { it.contains("خط نشان") || it.contains("دو مرحله") })
+    assertTrue(suspension.storageSummaryFa.orEmpty().contains("همین بطری"))
 
     val eyeDrops = MedicationUseAcademyCatalog.GUIDES.first { it.id == "eye_drops" }
     assertEquals(AcademyTrackerMode.OPENED_BOTTLE, eyeDrops.trackerMode)

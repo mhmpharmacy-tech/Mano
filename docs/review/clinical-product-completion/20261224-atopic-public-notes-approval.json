@@ -1,0 +1,22 @@
+{
+  "scope": "scoped_pharmacist_approved_public_label_notes_no_dose_engine",
+  "date": "2026-12-24",
+  "approvedProductKeys": [
+    "hyg_irox_atopix",
+    "pack:elvina-atopic-emollient-cream-100ml",
+    "pack:elvina-atopic-emollient-balm-30ml",
+    "pack:elvina-atopic-cleansing-cream-gel-200ml",
+    "pack:matilda-baby-atopic-emollient-50ml",
+    "pack:dermagor-atopicalm-visage-8h-40ml",
+    "pack:dermagor-atopicalm-corps-250ml"
+  ],
+  "reviewEvidence": "https://github.com/mhmpharmacy-tech/Mano/blob/e1377eba5bb3bcdb999c5dc9982dc1e14b260f40/docs/review/clinical-product-completion/20261224-atopic-seven-product-review.json",
+  "publicSources": {
+    "irox": "https://iroxcare.com/product/%DA%A9%D8%B1%D9%85-%D8%A2%D8%AA%D9%88%D9%BE%DB%8C%DA%A9%D8%B3-%D8%A7%D9%88%D8%B3%D8%B1%DB%8C%D9%86-3-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%A7%D9%88%D8%B1%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+    "urea": "https://dermnetnz.org/topics/urea",
+    "eczema": "https://www.nice.org.uk/guidance/cg57/chapter/Recommendations",
+    "pediatrics": "https://www.aap.org/en/patient-care/atopic-dermatitis/treatment-of-atopic-dermatitis/"
+  },
+  "automaticDosingEnabled": false,
+  "notes": "Owner pharmacist approved the reviewed seven-pack subset. Where current pack evidence is limited, output uses explicit source/market caveats, omits uncertain age, does not extrapolate storage to the foreign Visage pack, and avoids quantitative drug dosing or unsupported application timing."
+}

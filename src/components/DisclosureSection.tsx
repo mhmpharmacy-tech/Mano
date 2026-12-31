@@ -25,8 +25,11 @@ interface DisclosureSectionProps {
   badgeFa?: string;
   icon?: React.ReactNode;
   defaultOpen?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   tone?: DisclosureTone;
   variant?: 'sheet' | 'standalone';
+  density?: 'comfortable' | 'compact';
   className?: string;
   bodyClassName?: string;
   testId?: string;
@@ -40,15 +43,24 @@ export const DisclosureSection: React.FC<DisclosureSectionProps> = ({
   badgeFa,
   icon,
   defaultOpen = false,
+  open: controlledOpen,
+  onOpenChange,
   tone = 'default',
   variant = 'sheet',
+  density = 'comfortable',
   className = '',
   bodyClassName = '',
   testId,
   summaryTestId,
   children,
 }) => {
-  const [open, setOpen] = useState(defaultOpen);
+  const [internalOpen, setInternalOpen] = useState(defaultOpen);
+  const open = controlledOpen ?? internalOpen;
+  const toggleOpen = () => {
+    const next = !open;
+    if (controlledOpen === undefined) setInternalOpen(next);
+    onOpenChange?.(next);
+  };
   const contentId = useId();
   const wrapperClass =
     variant === 'standalone'
@@ -66,8 +78,8 @@ export const DisclosureSection: React.FC<DisclosureSectionProps> = ({
         data-testid={summaryTestId}
         aria-expanded={open}
         aria-controls={contentId}
-        onClick={() => setOpen((prev) => !prev)}
-        className={`flex min-h-[52px] w-full cursor-pointer select-none items-center justify-between gap-3 px-4 py-3.5 text-right transition-all duration-300 ease-[var(--mano-ease-spring)] active:scale-[0.992] sm:px-6 ${TONE_SUMMARY_MAP[tone]}`}
+        onClick={toggleOpen}
+        className={`flex ${density === 'compact' ? 'min-h-[44px] py-2' : 'min-h-[48px] py-3'} w-full cursor-pointer select-none items-center justify-between gap-3 px-4 text-right transition-all duration-300 ease-[var(--mano-ease-spring)] active:scale-[0.992] sm:px-5 ${TONE_SUMMARY_MAP[tone]}`}
       >
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           {icon ? (
@@ -101,7 +113,7 @@ export const DisclosureSection: React.FC<DisclosureSectionProps> = ({
         className="mano-disclosure-collapse"
       >
         <div className="mano-disclosure-collapse-inner">
-          <div className={`mano-disclosure-content border-t border-[var(--mano-hairline)] px-4 py-4 sm:px-6 sm:py-5 ${TONE_BODY_MAP[tone]} ${bodyClassName}`}>
+          <div className={`mano-disclosure-content border-t border-[var(--mano-hairline)] px-4 py-3.5 sm:px-5 sm:py-4 ${TONE_BODY_MAP[tone]} ${bodyClassName}`}>
             {children}
           </div>
         </div>

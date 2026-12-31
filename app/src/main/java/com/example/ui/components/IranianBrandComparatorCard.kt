@@ -64,6 +64,7 @@ fun IranianBrandComparatorCard(
   showHygieneByDefault: Boolean = false,
   lockedCategoryId: String? = null,
   modifier: Modifier = Modifier,
+  compareRequestId: Int = 0,
 ) {
   val categories = remember { PediatricSupplementCatalog.allCompareCategories() }
   val effectivePreferredId = lockedCategoryId ?: preferredCategoryId
@@ -77,7 +78,7 @@ fun IranianBrandComparatorCard(
   var leftVariantId by rememberSaveable(lockedCategoryId) { mutableStateOf("") }
   var rightVariantId by rememberSaveable(lockedCategoryId) { mutableStateOf("") }
 
-  LaunchedEffect(effectivePreferredId, preferredLeftVariantId) {
+  LaunchedEffect(effectivePreferredId, preferredLeftVariantId, compareRequestId) {
     if (!effectivePreferredId.isNullOrBlank()) {
       activeCategoryId = effectivePreferredId
       val cat = categories.firstOrNull { it.id == effectivePreferredId }

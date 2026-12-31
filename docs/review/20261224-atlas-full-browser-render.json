@@ -1,0 +1,32 @@
+{
+  "scope": "Public atlas browser render, not exact packaging or clinical verification",
+  "url": "https://manokid.com/#/product-atlas",
+  "date": "2026-12-24",
+  "mainGalleryPagesVisited": 14,
+  "expandedFamilyRepresentativeDisplay": true,
+  "browserImageRecords": 402,
+  "decodedRecords": 402,
+  "uniqueDisplayedImageURLs": 399,
+  "brokenRecords": 0,
+  "notLoadedRecords": 0,
+  "method": "Expanded representative rows; paginated through full default gallery, scrolling each page; accumulated unique alt/source records with native image width >0.",
+  "reviewOnly": [
+    {
+      "key": "family:alltone-folimax-30",
+      "reference": "https://alltone.info/products/folimax/",
+      "image": "https://alltone.info/wp-content/uploads/2022/08/Folimax-1.jpg",
+      "note": "Brand source image explicitly shows 30 mL; confirm local Iranian revision; outside-pack decoration not part of asset."
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "reference": "https://genesabz.com/product/956/vitabiotics-ferroglobin-plus",
+      "image": "https://genesabz.com/storage/uploads/all/2022/08/Vitabiotics-Feroglobin-Plus-Liqui.webp",
+      "note": "Retailer photo shows Plus 200 mL; verify exact local pack rather than B12 or UK-only pack."
+    },
+    {
+      "key": "family:alfamino-400-recall-review",
+      "note": "Recall identification only; do not promote to ordinary catalog."
+    }
+  ],
+  "productionChanged": false
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "scope": "packaging_identification_only",
+  "status": "owner_crop_visual_reference_ready_for_ci",
+  "productKey": "pack:colda-maris-throat-carragelose-20",
+  "ownerShelfReference": {
+    "photo": "IMG_6794.jpg",
+    "suppliedFrontLanguage": "English",
+    "sha256": "63837ddc0c3bce1f2cccdb75c29eb0dd266070917965cab9dfcd830af7c2b7e1",
+    "observation": "Direct, non-generative crop was prepared, privately reviewed and authorized by the owner for publication as a visual reference. Brand and throat-spray form distinguish it; fine print is not usable."
+  },
+  "references": [
+    {
+      "url": "https://sigmapharm.at/de/wp-content/uploads/sites/3/2023/06/coldamaris-rachenspray-cdrs-at20-bp-04.pdf",
+      "scope": "Manufacturer's German-language leaflet for the 20 mL Carragelose throat spray; no clinical fields imported."
+    },
+    {
+      "url": "https://www.davacenter.com/wp-content/uploads/2023/10/Colda-Maris-Throat-Oral-Spray-20ml-600x600.jpg",
+      "scope": "German-language carton reference; not the exact English front seen on the shelf; not approved for publication."
+    }
+  ],
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "doNotSubstitute": [
+    "Colda Maris Pro Nasal Spray",
+    "Colda Maris Plus Nasal Spray",
+    "Colda Maris Nasal and Throat Spray (sea salt/tyloxapol)"
+  ],
+  "displayPhoto": {
+    "path": "/assets/images/products/mano-intake-colda-maris-throat-carragelose-20.webp",
+    "sha256": "0a979023258fc933bd276a0c9eb65d93be44071e68fcbcfee5544501675070b4",
+    "quality": "recognition_reference_only"
+  }
+}

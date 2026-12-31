@@ -1,0 +1,5 @@
+# Goldaru Golgripe oral solution 120 mL — exact label facts
+
+Draft, 25 December 2026. Use the [full carton side](https://mosbatesabz.com/wp-content/uploads/2022/09/goldaru-golgripe-2.jpg) and [legible composition panel](https://mosbatesabz.com/wp-content/uploads/2022/09/goldaru-golgripe-3.jpg) together. Carton and current catalogue entry confirm Iranian Goldaru oral solution 120 mL. The panel gives each 5 mL: 2.3 mg terpeneless dill-seed oil, 52.5 mg sodium bicarbonate; carvone 1–1.5 mg is the listed standardization marker, not an extra separate ingredient amount. Prefer the legible pack over the retailer's ambiguous “serving” column.
+
+The manufacturer Goldaru handbook, sixth edition (1400), PDF page 27, gives a 14-day after-opening period for this presentation; current [Asam Darou](https://asamdaroo.com/product/goldaru-golgripe-120-ml/) and [Positive Green](https://mosbatesabz.com/product/goldaru-golgripe/) listings corroborate it. No temperature, dose, age, clinical or comparison rule activated. Does not apply to Nurse Harvey's or any other product. Clinical signoff and exact release tests still required.

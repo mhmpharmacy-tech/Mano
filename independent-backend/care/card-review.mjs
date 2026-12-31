@@ -34,7 +34,7 @@ export function reviewedInstructionsMatch(review,instructions){
   const index=instructions.indexOf('\n');
   if(index<0)return false;
   const directions=instructions.slice(index+1);
-  // Avoid a second conflicting canonical amount heading in free text.
+  // Use the same authoring guard for duplicate per-administration volume in free text.
   if(directions.split(/\r?\n/).some(line=>line.trimStart().startsWith('مقدار هر نوبت:')))return false;
   return composeCareInstructions('liquid',directions,enteredMg,enteredMl)===instructions;
 }

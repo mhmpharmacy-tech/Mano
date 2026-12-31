@@ -938,10 +938,11 @@ private fun VerifiedNutritionPackshotTile(
       verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
       Surface(
-        color = Color.White,
-        shape = RoundedCornerShape(10.dp),
-        border = BorderStroke(0.8.dp, manoBorderColor()),
-        modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f),
+        color = colors.packshotStage,
+        shape = RoundedCornerShape(14.dp),
+        border = BorderStroke(1.dp, manoBorderColor().copy(alpha = 0.72f)),
+        shadowElevation = 2.dp,
+        modifier = Modifier.fillMaxWidth().aspectRatio(1f),
       ) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
           if (item.photoResId != 0) {
@@ -949,7 +950,7 @@ private fun VerifiedNutritionPackshotTile(
               painter = painterResource(id = item.photoResId),
               contentDescription = item.titleFa,
               contentScale = ContentScale.Fit,
-              modifier = Modifier.fillMaxSize().padding(6.dp).clip(RoundedCornerShape(6.dp)),
+              modifier = Modifier.fillMaxSize().padding(6.dp).clip(RoundedCornerShape(8.dp)),
             )
           } else {
             Text(

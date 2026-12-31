@@ -18,6 +18,7 @@
   const elements = {
     serverStatus: document.getElementById('server-health-status'),
     serverDetail: document.getElementById('server-health-detail'),
+    careStatus: document.getElementById('care-readiness-status'),
     status: document.getElementById('pharmacy-status'),
     id: document.getElementById('pharmacy-id'),
     actions: document.getElementById('invitation-actions'),
@@ -43,7 +44,7 @@
       }
       const payload = await response.json();
       elements.serverStatus.textContent =
-        payload && payload.ok ? 'سرور مانوکید فعال و آماده است' : 'سرور در حالت محدود است';
+        payload && payload.ok ? 'وب عمومی مانوکید در دسترس است' : 'سرور در حالت محدود است';
       if (elements.serverDetail && payload) {
         elements.serverDetail.textContent = payload.gatewayConfigured
           ? 'گذرگاه محدود AI در سرور پیکربندی شده است (بدون افشای کلید).'
@@ -51,6 +52,35 @@
       }
     } catch {
       elements.serverStatus.textContent = 'حالت آفلاین / بدون دسترسی به سرور';
+    }
+  };
+
+  // Web health does not imply a reachable Care API or successful sign-in.
+  const checkCareReadiness = async () => {
+    if (!elements.careStatus) return;
+    const unconfirmed = 'آمادگی سرویس آنلاین مراقبت تأیید نشد.';
+    try {
+      const response = await fetch('/api/care/ready', {
+        headers: { Accept: 'application/json' },
+        cache: 'no-store',
+        signal: AbortSignal.timeout(7000),
+      });
+      if (response.status === 503) {
+        elements.careStatus.textContent = 'سرویس آنلاین مراقبت فعلاً در دسترس نیست.';
+        return;
+      }
+      if (!response.ok) {
+        elements.careStatus.textContent = unconfirmed;
+        return;
+      }
+      const payload = await response.json();
+      if (payload?.contract === 'mano-care-v1' && payload.ready === true && payload.databaseTls === true) {
+        elements.careStatus.textContent = 'سرویس مراقبت پاسخ می‌دهد؛ ورود به حساب جداگانه بررسی می‌شود.';
+      } else {
+        elements.careStatus.textContent = unconfirmed;
+      }
+    } catch {
+      elements.careStatus.textContent = unconfirmed;
     }
   };
 
@@ -66,7 +96,7 @@
     if (!id) {
       if (elements.status) {
         elements.status.textContent =
-          'پرتال در حالت استاندارد داروسازان باز شده است. برای ورود به صندوق آنلاین یا صدور کارت مراقبت از دکمه «میز کارت مراقبت» استفاده کنید.';
+          'پیوند معرفی داروخانه انتخاب نشده است. وضعیت سرویس آنلاین در بالای صفحه آمده است.';
       }
       return;
     }
@@ -150,6 +180,7 @@
   };
 
   checkServerHealth();
+  checkCareReadiness();
   initPharmacyInvitation();
   initChecklist();
   initTemplates();

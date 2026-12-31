@@ -57,8 +57,41 @@ class IranianCompositionEvidenceTest {
     assertEquals("0.7–0.9 mg تیمول / 5 mL", tussiyan.reportedStrength)
 
     val peliomPlus = requireNotNull(parsed["family:peliom-plus-behshad-120"])
-    assertTrue(peliomPlus.ingredients.any { it.contains("90 mg / 5 mL") })
-    assertTrue(peliomPlus.ingredients.any { it.contains("35 mg / 5 mL") })
+    assertEquals("120 mL", peliomPlus.pack)
+    assertNull(peliomPlus.reportedStrength)
+    assertTrue(peliomPlus.ingredients.any { "0.244 g / 100 mL" in it })
+    assertTrue(peliomPlus.ingredients.any { "0.7 g / 100 mL" in it })
+    assertTrue(peliomPlus.ingredients.none { "1.8 g" in it || "/ 5 mL" in it })
+
+    val osteocare = requireNotNull(parsed["base:vitabiotics-osteocare"])
+    assertTrue(osteocare.ingredients.contains("کلسیم — 500 mg / 10 mL"))
+    assertTrue(osteocare.ingredients.none { "300 mg" in it })
+
+    val kid3Fort = requireNotNull(parsed["family:bsk-kid3-fort-15"])
+    assertNull(kid3Fort.reportedStrength)
+    assertTrue(kid3Fort.note.contains("۱۲٬۰۰۰"))
+    assertTrue(kid3Fort.ingredients.none { "IU" in it || "/mL" in it })
+
+    val fefolDrops = requireNotNull(parsed["base:intrapharm-fefol-kids"])
+    assertTrue(fefolDrops.reportedStrength?.startsWith("7 mg / 1 mL") == true)
+    assertTrue(fefolDrops.note.contains("۱۴ میلی‌گرم"))
+    assertTrue(fefolDrops.ingredients.none { "14 mg" in it })
+
+    val irofixForte = requireNotNull(parsed["family:dayonix-irofix-forte-drops-30"])
+    assertNull(irofixForte.reportedStrength)
+    assertTrue(irofixForte.ingredients.single().contains("15 mg / 1 mL"))
+
+    val feroglobinPlus = requireNotNull(parsed["family:vitabiotics-feroglobin-plus-liquid-200"])
+    assertNull(feroglobinPlus.reportedStrength)
+    assertTrue(feroglobinPlus.ingredients.contains("آهن — 24 mg / 10 mL"))
+    assertTrue(feroglobinPlus.note.contains("خارج از یخچال"))
+    assertTrue(feroglobinPlus.note.contains("۳ ماه"))
+
+    val asmavit = requireNotNull(parsed["family:asmavit-vitabiotics"])
+    assertNull(asmavit.reportedStrength)
+    assertTrue(asmavit.ingredients.contains("آهن — 5 mg / 10 mL"))
+    assertTrue(asmavit.ingredients.none { "زینک" in it || "/ 5 mL" in it })
+    assertTrue(asmavit.note.contains("البرز دارو"))
 
     val thymex = requireNotNull(parsed["family:thymex-irandarouk"])
     assertEquals("1.1 mg تیمول / 5 mL", thymex.reportedStrength)
@@ -66,6 +99,19 @@ class IranianCompositionEvidenceTest {
     val osteoQuinone = requireNotNull(parsed["base:osteo-quinone-syrup"])
     assertEquals("300 mL", osteoQuinone.pack)
     assertTrue(osteoQuinone.note?.contains("وارفارین") == true)
+    assertNull(osteoQuinone.reportedStrength)
+    assertEquals(
+      listOf("کلسیم — 125 mg / 5 mL", "ویتامین D3 — 200 IU / 5 mL", "ویتامین K2 — 22.5 mcg / 5 mL"),
+      osteoQuinone.ingredients,
+    )
+
+    val sanostol = requireNotNull(parsed["base:sanostol-omega3"])
+    assertEquals("155 mL", sanostol.pack)
+    assertNull(sanostol.reportedStrength)
+    assertEquals(
+      listOf("روغن ماهی — 2000 mg / 10 mL", "مجموع امگا ۳ — 600 mg / 10 mL"),
+      sanostol.ingredients,
+    )
 
     val irofixSyrup = requireNotNull(parsed["family:dayonix-irofix-syrup-150"])
     assertTrue(irofixSyrup.ingredients.any { it.contains("20 mg / 5 mL") })

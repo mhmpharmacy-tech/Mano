@@ -246,6 +246,10 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
         onBackHome={() => navigate({ name: 'home' })}
       />
 
+      <nav className="mano-sheet-section" aria-label="راهنمای خانواده درباره مکمل">
+        <a href="#/faq?guide=nutrition" className="mano-btn-outline min-h-[44px]" data-testid="nutrition-family-guide">آیا کودک به مکمل نیاز دارد؟</a>
+      </nav>
+
       {privateCareEnabled && (
         <aside className="mano-sheet-section mano-sheet-band-warm flex flex-wrap items-center justify-between gap-3 text-sm" data-testid="local-tracking-separation">
           <p>این ابزار از ثبت محلی همین دستگاه استفاده می‌کند و به پرونده حساب آنلاین متصل نیست.</p>

@@ -700,13 +700,12 @@ private fun CareCardPresentation(
       }
     }
 
-    // Main Card Title
-    Row(
+    // Keep identity full-width when the action label grows with Android font scaling.
+    Column(
       modifier = Modifier.fillMaxWidth(),
-      horizontalArrangement = Arrangement.SpaceBetween,
-      verticalAlignment = Alignment.CenterVertically,
+      verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-      Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+      Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(
           text = card.medicine,
           style = MaterialTheme.typography.titleLarge,
@@ -714,10 +713,17 @@ private fun CareCardPresentation(
           color = colors.ink,
         )
         Text(
-          text = "${card.child}${card.strength.takeIf { it.isNotBlank() }?.let { " • $it" }.orEmpty()}",
+          text = card.child,
           style = MaterialTheme.typography.bodyMedium,
           color = colors.muted,
         )
+        if (card.strength.isNotBlank()) {
+          Text(
+            text = card.strength,
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.muted,
+          )
+        }
         if (card.pharmacyNameFa.isNotBlank()) {
           Text(
             text = "داروخانه: ${card.pharmacyNameFa}",
