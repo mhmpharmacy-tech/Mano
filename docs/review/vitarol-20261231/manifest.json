@@ -12,8 +12,10 @@
     1600
   ],
   "format": "lossless_webp",
-  "rightsStatus": "not_verified",
+  "rightsStatus": "owner_attested_exact_retail_file",
   "clinicalApprovalGranted": false,
-  "publicationStatus": "review_candidate",
-  "limitations": "Carton extracted from a promotional image; native carton resolution approximately 228 x 390 px. No bottle pictured."
+  "publicationStatus": "approved_visual_identification",
+  "limitations": "Carton extracted from a promotional image; native carton resolution approximately 228 x 390 px. No bottle pictured.",
+  "ownerRightsAttestation": "User confirmed permission to publish this exact Darunet image",
+  "publicPath": "/assets/images/products/mano-intake-vitarol-kharazmi-d3-30.webp"
 }
