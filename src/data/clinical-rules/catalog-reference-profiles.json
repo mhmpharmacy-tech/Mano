@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 291,
+    "withExactStorage": 306,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -2734,8 +2734,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فلوروکینولون‌ها و تتراسایکلین‌ها، آنتی‌بیوتیک حداقل ۲ ساعت پیش از زینک یا ۴ تا ۶ ساعت پس از آن مصرف شود؛ دستور اختصاصی دارو بررسی شود. مصرف هم‌زمان مکمل آهن با ۲۵ میلی‌گرم یا بیشتر آهن می‌تواند جذب زینک را کاهش دهد؛ در فرآورده‌های ترکیبی، مقدار تجمعی روی بررسی شود. پنی‌سیلامین و زینک حداقل یک ساعت از یکدیگر فاصله داشته باشند؛ برچسب داروی خاص بررسی شود.",
       "warningsFa": "سقف مجاز روزانه (UL) زینک طبق NIH ODS: ۰ تا ۶ ماه ۴ میلی‌گرم، ۷ تا ۱۲ ماه ۵ میلی‌گرم، ۱ تا ۳ سال ۷ میلی‌گرم، ۴ تا ۸ سال ۱۲ میلی‌گرم، ۹ تا ۱۳ سال ۲۳ میلی‌گرم. تفاوت غلظت بحرانی: شربت‌های زینک سولفات در ایران با دو قدرت ۵ میلی‌گرم و ۱۰ میلی‌گرم در هر ۵ میلی‌لیتر وجود دارند و برخی فرآورده‌ها (زینک پلاس) ویتامین‌های گروه B و C نیز دارند. مصرف مزمن بیش‌ازحد زینک باعث کمبود مس، کم‌خونی، تهوع، استفراغ و افت ایمنی می‌شود. راهنمای WHO منتشرشده ۳۱ دسامبر ۲۰۲۴ برای اسهال آبکی حاد یا پایدار در کودکان تا ۱۰ سال، ۵ mg/day زینک المنتال خوراکی به مدت ۱۰ تا ۱۴ روز پیشنهاد می‌کند (توصیه مشروط، قطعیت پایین شواهد). توصیه قدیمی WHO/UNICEF (۱۰ یا ۲۰ mg/day) مرجع تاریخی است. انتخاب پروتکل محلی و دوز فردی با پزشک/داروساز؛ زینک جایگزین ORS نیست. UL دریافت معمول به معنی سقف مطلق درمان پزشکی نیست؛ دوز کوتاه‌مدت درمانی را نباید از UL تغذیه‌ای استنتاج کرد. یادداشت ثبت‌شده بسته: حجم و هویت گزارش فروشگاهی؛ غلظت و سایر ترکیبات نیازمند بررسی. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص. با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در جای خشک، دور از نور و دید و دسترس کودکان، در دمای زیر ۳۰ درجه سانتی‌گراد نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -2743,12 +2743,13 @@
         "form",
         "manufacturer",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://asamdaroo.com/wp-content/uploads/2024/10/Liqo-Zinc3.webp",
+        "https://asamdaroo.com/wp-content/uploads/2024/10/Liqo-Zinc2.webp",
         "https://sabads.com/product/abian-pharmed-liqo-zinc/",
         "https://daroozhi.com/product/abian-pharmed-liqo-zinc-syrup/",
         "https://www.darukade.com/",
@@ -2775,7 +2776,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "برای کاهش تهوع معمولاً همراه یا پس از غذا بهتر تحمل می‌شود و با مکمل آهن یا کلسیم فاصله زمانی رعایت گردد.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+      "afterOpeningNoteFa": "بعد از هر بار مصرف در بطری کاملاً بسته شود؛ شرایط دمای زیر ۳۰ درجه، خشک و دور از نور رعایت گردد.",
       "nutrientFacts": [
         {
           "ingredientFa": "زینک المنتال (به‌فرم زینک گلوکونات)",
@@ -2790,7 +2791,18 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۵۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "زینک المنتال (به‌فرم زینک گلوکونات) — ۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)"
+      "genericOrActiveDisplayFa": "زینک المنتال (به‌فرم زینک گلوکونات) — ۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
+      "review421StorageEvidence": {
+        "snapshotRow": 463,
+        "sources": [
+          "https://asamdaroo.com/wp-content/uploads/2024/10/Liqo-Zinc3.webp",
+          "https://asamdaroo.com/wp-content/uploads/2024/10/Liqo-Zinc2.webp"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": "بعد از هر بار مصرف در بطری کاملاً بسته شود؛ شرایط دمای زیر ۳۰ درجه، خشک و دور از نور رعایت گردد.",
+        "afterPreparation": null
+      }
     },
     {
       "key": "base:hihealth-zinc-sulfate-drops",
@@ -6030,8 +6042,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "یادداشت ثبت‌شده بسته: فیشر کیندر طبق منبع؛ با آرژی پلاس یوروویتال ادغام نشود. مقدار دقیق اجزا و تولیدکننده نیازمند تطبیق. IRC، موجودی، برچسب و تأیید بالینی نامشخص. با مولتی‌ویتامین‌ها و مکمل‌های حاوی زینک، ویتامین D یا آرژنین از نظر هم‌پوشانی دوز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در جای خشک و خنک و دور از گرما نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -6040,12 +6052,13 @@
         "strength",
         "manufacturer",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://mosbatesabz.com/wp-content/uploads/2022/08/Fisher-Kinder-L-Arginine-Plus-200.jpg",
+        "https://kinder.ir/l-arginine-plus-syrup/",
         "https://www.ramin24.com/products/77530",
         "https://darukade.com/",
         "https://mosbatesabz.com",
@@ -6065,7 +6078,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "ترجیحاً همراه غذا یا با فاصله از مکمل آهن مصرف شود؛ در دوزهای بالاتر از یک وعده، طبق دستور پزشک تقسیم وعده‌ها به جذب بهتر کمک می‌کند.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+      "afterOpeningNoteFa": "پس از بازشدن در یخچال در دمای ۲ تا ۸ درجهٔ سانتی‌گراد نگهداری شود و فقط تا یک ماه قابل مصرف است.",
       "nutrientFacts": [
         {
           "ingredientFa": "ال-آرژینین",
@@ -6103,7 +6116,18 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "ال-آرژنین پلاس کودکان"
+      "genericOrActiveDisplayFa": "ال-آرژنین پلاس کودکان",
+      "review421StorageEvidence": {
+        "snapshotRow": 316,
+        "sources": [
+          "https://mosbatesabz.com/wp-content/uploads/2022/08/Fisher-Kinder-L-Arginine-Plus-200.jpg",
+          "https://kinder.ir/l-arginine-plus-syrup/"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": "پس از بازشدن در یخچال در دمای ۲ تا ۸ درجهٔ سانتی‌گراد نگهداری شود و فقط تا یک ماه قابل مصرف است.",
+        "afterPreparation": null
+      }
     },
     {
       "key": "base:pediabest-sleep",
@@ -6381,8 +6405,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تشدید خواب‌آلودگی با آنتی‌هیستامین‌های خواب‌آور و سایر داروهای مضعف سیستم عصبی مرکزی. احتمال تداخل ملاتونین با مهارکننده‌های CYP1A2 (مانند فلووکسامین)، داروهای ضدتشنج و ضدانعقادها.",
       "warningsFa": "اصلاح عادت خواب و مداخلات رفتاری خط اول هستند؛ پیش از شروع ملاتونین، اختلال ریتم شبانه‌روزی، آپنه خواب، علل پزشکی و داروهای مؤثر بر خواب بررسی شوند. مرور سیستماتیک JAMA Network Open در ۲ ژانویه ۲۰۲۶ شامل ۱۹ مطالعه: کارآزمایی‌ها در کودکان کم‌سن با اختلال تکامل عصبی بهبود شروع خواب را نشان دادند؛ داده کارآزمایی اثربخشی در کودکان ۰ تا ۶ سال با تکامل معمول و داده کافی پیامدهای بلندمدت در دسترس نبود. نتایج به فرآورده گیاهی یا همه کودکان منتقل نشوند. در ایالات متحده مکمل ملاتونین مانند داروی تجویزی تحت الزامات تأیید پیش از عرضه نیست؛ اختلاف مقدار واقعی با برچسب و وجود مواد اعلام‌نشده گزارش شده است. وضعیت مقررات و کیفیت محصول ایران مستقلاً بررسی شود. خواب‌آلودگی صبحگاهی و احتمال تداخل دارویی از عوارض مهم‌اند؛ اثرات بلندمدت بر رشد و بلوغ نامطمئن است. طبیعی بودن یا فروش بدون نسخه دلیل ایمنی نیست. مصرف اتفاقی در کودک نیازمند تماس فوری برای ارزیابی مسمومیت است؛ در اختلال تنفس، تشنج، بیهوشی یا بیدار نشدن فوراً اورژانس. فرآورده دور از دسترس کودک نگهداری شود. غلظت، ترکیب، نوع رهش و حجم قطره‌چکان هر فرآورده جداگانه تأیید شود؛ هیچ دستور مصرف یا تبدیل دوز از روی نام تجاری یا شواهد عمومی فعال نشود. یادداشت ثبت‌شده بسته: هویت و حجم گزارش شده؛ غلظت، سن و مدت مصرف تأیید نشده. نه توصیه خواب‌آور کودک. IRC، موجودی، برچسب و تأیید بالینی نامشخص. با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۲۵ درجه سانتی‌گراد، در بسته‌بندی اصلی، دور از نور مستقیم، دسترس کودکان و محافظت از یخ‌زدگی نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -6391,12 +6415,12 @@
         "strength",
         "manufacturer",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://asamdaroo.com/wp-content/uploads/2024/10/Kharazmi-Melatonin-And-Vitamin-B6-Oral-Drops.jpg",
         "https://sabads.com/product/kharazmi-melatonin-vitamin-b6/",
         "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%85%D9%84%D8%AF%D8%A7%DA%A9%D8%B3%D8%8C-%D8%AE%D9%88%D8%A7%D8%A8-%D8%A2%D9%88%D8%B1-meldax-30-ml-drop/",
         "https://www.darukade.com/",
@@ -6422,7 +6446,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+      "afterOpeningNoteFa": "پس از هر بار مصرف در بطری محکم بسته شود.",
       "nutrientFacts": [
         {
           "ingredientFa": "ملاتونین و ویتامین B6 (مقدار دقیق در میلی‌لیتر نیازمند تطبیق برچسب)",
@@ -6436,7 +6460,17 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۳۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "ملاتونین و ویتامین B6"
+      "genericOrActiveDisplayFa": "ملاتونین و ویتامین B6",
+      "review421StorageEvidence": {
+        "snapshotRow": 481,
+        "sources": [
+          "https://asamdaroo.com/wp-content/uploads/2024/10/Kharazmi-Melatonin-And-Vitamin-B6-Oral-Drops.jpg"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": "پس از هر بار مصرف در بطری محکم بسته شود.",
+        "afterPreparation": null
+      }
     },
     {
       "key": "base:amivital-melatonin-25",
@@ -10455,18 +10489,19 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "مواد مؤثره تمام داروهای سرماخوردگی هم‌زمان را مقایسه کنید؛ دو نام تجاری متفاوت ممکن است یک ماده مشترک داشته باشند. در فرآورده‌های حاوی ریزمغذی، مجموع دریافت از سایر مکمل‌ها نیز بررسی شود. تک‌نگار EMA برای ریشه ختمی به احتمال تأخیر در جذب داروهای خوراکی هم‌زمان اشاره دارد. در شرح کو نایت گل ختمی ذکر شده است؛ فاصله مصرف مربوط به ریشه را بدون تطبیق بخش گیاه و بروشور وارد نکنید. هم‌پوشانی استامینوفن، آنتی‌هیستامین و ضداحتقان در داروهای سرماخوردگی هم‌زمان بررسی شود؛ این هشدار عمومی به معنی وجود این مواد در هر یک از ده محصول نیست.",
       "warningsFa": "وجود عسل در فرآورده خوراکی برای شیرخوار زیر ۱۲ ماه خطر بوتولیسم دارد. EMA مصرف فرآورده برگ پیچک را زیر ۲ سال به‌دلیل خطر تشدید علائم تنفسی منع می‌کند. عبور از این سن‌ها مجوز مصرف محصول ترکیبی نیست. تک‌نگار آویشن EMA به Thymus vulgaris و Thymus zygis مربوط است. حد سن به نوع آماده‌سازی بستگی دارد. برای برونکوتیدی، آویشن شیرازی (Zataria multiflora) گزارش شده است؛ سن یا اثربخشی تک‌نگار را به این گونه تعمیم ندهید. برای عصاره ریشه پلارگونیوم گزارش‌هایی از مشکلات کبدی با فراوانی نامعلوم وجود دارد. سن مصرف قطره پلارژین باید با مشخصات عصاره و بروشور ایران تطبیق داده شود. فرآورده‌های این گروه جایگزین درمان آسم نیستند. کبودی لب، فرورفتگی قفسه سینه یا تقلا برای نفس کشیدن نیاز به ارزیابی اورژانسی دارد. تک‌نگار نهایی EMA، بازنگری دوم مورخ ۲۹ مه ۲۰۲۴، برای آماده‌سازی‌های مشمول مصرف خوراکی زیر ۳ سال را توصیه نمی‌کند و در ۳ تا ۵ سال فقط شکل مایع را مطرح می‌کند؛ خلاصه عمومی قدیمی سن ۶ سال را ذکر کرده است. این تغییر مجوز سن یا دوز برای فرآورده ایران نیست. اندیکاسیون مشمول تک‌نگار تسکین علائم سرماخوردگی بر پایه مصرف سنتی است؛ دستور فروشگاه برای شیرخوار تأیید نیست. آسماویت در چند منبع داروخانه‌ای ایران مکمل مولتی‌ویتامین و مینرال همراه لیزین و بیوفلاونوئید معرفی شده است. این داده‌ها هویت دقیق یا مقدار ترکیبات را تأیید نمی‌کنند؛ از توصیه آن به عنوان ضدسرفه، درمان کنترل‌کننده آسم یا داروی نجات‌بخش پرهیز شود. در تک‌نگار بازنگری دوم، سمیت کبدی و هپاتیت گزارش شده است؛ در صورت علائم آسیب کبدی مصرف قطع و ارزیابی پزشکی انجام شود. تداوم علائم بیش از یک هفته یا تشدید آنها نیازمند بررسی پزشکی است. نکته بازبینی ۲۰۲۶۱۲۲۳: نسبت عصاره، پایه هر قطره/میلی‌لیتر و شرایط نگهداری از بروشور همین قطره لازم است. در کودکان زیر ۴ تا ۶ سال، داروهای ترکیبی سرفه/سرماخوردگی بدون تجویز پزشک توصیه نمی‌شوند.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای زیر ۳۰ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://darunet.com/wp-content/uploads/2023/10/avali-18.jpg",
+        "https://darunet.com/wp-content/uploads/2023/10/avali-17.jpg",
         "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
         "https://darukade.com/",
         "https://digidaroo.org/",
@@ -10491,12 +10526,23 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۳۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۳۶٫۵ میلی‌گرم (mg) / ۳۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "عصاره ریشه پلارگونیوم سیدوئیدز"
+      "genericOrActiveDisplayFa": "عصاره ریشه پلارگونیوم سیدوئیدز",
+      "review421StorageEvidence": {
+        "snapshotRow": 389,
+        "sources": [
+          "https://darunet.com/wp-content/uploads/2023/10/avali-18.jpg",
+          "https://darunet.com/wp-content/uploads/2023/10/avali-17.jpg"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": null,
+        "afterPreparation": null
+      }
     },
     {
       "key": "family:asmavit-vitabiotics",
@@ -30201,18 +30247,19 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است.",
       "warningsFa": "حساسیت و مقاومت میکروبی؛ در عفونت منتشر یا تب ارزیابی پزشکی لازم است. در برچسب پماد ۲٪ آمریکا شواهد اطفال از دو ماهگی برای زردزخم وجود دارد. پایه پلی‌اتیلن گلیکول در سطح آسیب‌دیده وسیع، به‌خصوص اختلال کلیوی متوسط یا شدید، خطر جذب دارد؛ پایه ایرانی باید تأیید شود. پماد پوستی برای داخل بینی نیست. بدحالی، تب، گسترش سریع یا درد نامتناسب نیازمند ارزیابی فوری است؛ انتخاب آنتی‌بیوتیک به شدت، محل، سن و مقاومت محلی وابسته است. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای زیر ۳۰ درجه سانتی‌گراد نگهداری و از یخ‌زدگی محافظت کنید. دور از دسترس کودکان باشد و درب تیوب بسته بماند.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://iranavandfar.com/wp-content/uploads/2020/12/Afirocin-2-Mupirocin.png",
+        "https://iranavandfar.com/product/%D8%A2%D9%81%DB%8C-%D8%B1%D9%88%D8%B3%DB%8C%D9%86-2-%D9%85%D9%88%D9%BE%DB%8C%D8%B1%D9%88%D8%B3%DB%8C%D9%86/",
         "https://pillix.ir/medicine/med-uzpu",
         "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6c9cd7fc-b72e-406e-b9aa-0f1bc035b832",
         "https://www.darooyab.ir"
@@ -30230,12 +30277,23 @@
       "excipientNoteFa": "ممکن است حاوی عطر، نگهدارنده، الکل یا عصاره‌های گیاهی باشد؛ برای پوست حساس، آتوپیک یا نوزاد، فهرست INCI روی بسته بررسی شود.",
       "timingNoteFa": "روی پوست/مو تمیز و طبق راهنمای بسته استفاده شود؛ در نخستین مصرف تست حساسیت روی ناحیه کوچک پوست انجام گیرد و از تماس با چشم پرهیز شود.",
       "redFlagsFa": "قرمزی شدید، تاول، تورم، خارش پیشرونده، تب همراه با ضایعه پوستی یا تماس گسترده با چشم/بلع تصادفی فرآورده.",
-      "afterOpeningNoteFa": "مستند بروشوری: به نماد PAO (ماه مجاز مصرف پس از بازشدن، مانند 6M یا 12M) روی بسته توجه کنید و در صورت تغییر بو، رنگ یا دوفازشدن استفاده نکنید.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۵ گرم (g)",
       "reportedStrengthDisplayFa": "۲%",
-      "genericOrActiveDisplayFa": "موپیروسین"
+      "genericOrActiveDisplayFa": "موپیروسین",
+      "review421StorageEvidence": {
+        "snapshotRow": 128,
+        "sources": [
+          "https://iranavandfar.com/wp-content/uploads/2020/12/Afirocin-2-Mupirocin.png",
+          "https://iranavandfar.com/product/%D8%A2%D9%81%DB%8C-%D8%B1%D9%88%D8%B3%DB%8C%D9%86-2-%D9%85%D9%88%D9%BE%DB%8C%D8%B1%D9%88%D8%B3%DB%8C%D9%86/"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": null,
+        "afterPreparation": null
+      }
     },
     {
       "key": "family:mupirocin-daroupakhsh-oint-15",
@@ -31562,18 +31620,19 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "داروهای بالقوه نفروتوکسیک؛ احتمال افزایش خطر آسیب کلیوی و علائم عصبی.",
       "warningsFa": "حساسیت شدید به آسیکلوویر یا والاسیکلوویر منع مصرف است. خطر آسیب کلیوی؛ وضعیت آب بدن و عملکرد کلیه بررسی شود. راش شدید یا درگیری مخاط نیازمند قطع دارو و ارزیابی فوری است. در بیماران دچار نقص ایمنی خطر TTP/HUS گزارش شده است. رژیم خوراکی آبله‌مرغان در برچسب آمریکا از دو سالگی و در مطالعات با شروع درمان طی ۲۴ ساعت از بروز بثورات بررسی شده است. این رژیم برای هر کودک مبتلا به آبله‌مرغان، HSV نوزادی یا زونا قابل تعمیم نیست. در آبله‌مرغان شدید یا در بیمار دچار نقص ایمنی، CDC درمان وریدی آسیکلوویر را در شرایط مشخص توصیه می‌کند؛ سوسپانسیون خوراکی نباید جایگزین خودکار درمان بیمارستانی شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از یخ‌زدگی و دسترس کودکان نگهداری کنید. برای محافظت از نور، بطری را در جعبه اصلی قرار دهید. در صورت تغییر رنگ یا ظاهر فرآورده، مصرف نشود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://razanpharmed.com/wp-content/uploads/2025/09/10-1.webp",
+        "https://razanpharmed.com/products/cloviraz/",
         "https://pillix.ir/medicine/med-qot1",
         "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62bdcf22-51f3-4c81-9bd4-a2dc48bec580",
         "https://www.darooyab.ir"
@@ -31591,12 +31650,23 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+      "afterOpeningNoteFa": "پس از هر بار مصرف درب بطری را محکم ببندید و بطری را برای محافظت از نور در جعبه اصلی قرار دهید؛ مهلت عددی پس از باز شدن در برچسب مشاهده نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "آسیکلوویر"
+      "genericOrActiveDisplayFa": "آسیکلوویر",
+      "review421StorageEvidence": {
+        "snapshotRow": 170,
+        "sources": [
+          "https://razanpharmed.com/wp-content/uploads/2025/09/10-1.webp",
+          "https://razanpharmed.com/products/cloviraz/"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": "پس از هر بار مصرف درب بطری را محکم ببندید و بطری را برای محافظت از نور در جعبه اصلی قرار دهید؛ مهلت عددی پس از باز شدن در برچسب مشاهده نشده است.",
+        "afterPreparation": null
+      }
     },
     {
       "key": "family:zoviramin-amin-120",
@@ -36856,18 +36926,18 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "مصرف همزمان ضدانعقادها و مکمل‌های حاوی ویتامین A و D بررسی شود.",
       "warningsFa": "مقدار جداگانه EPA و DHA، منبع روغن، آلرژن‌ها و ویتامین‌های همراه بررسی شود. در اختلال خونریزی یا مصرف ضدانعقاد ارزیابی اختصاصی لازم است. مقدار EPA و DHA به تفکیک در هر وعده از برچسب تأیید شود؛ وزن کل روغن یا ادعای لیپوزومال بودن معادل مقدار ماده مؤثره یا برتری بالینی نیست. طبق NICE NG87 مکمل اسیدهای چرب برای درمان ADHD کودکان و نوجوانان توصیه نمی‌شود؛ مرور Cochrane نشان می‌دهد بیشتر شواهد بهبود علائم اصلی را تأیید نمی‌کنند. این یافته نفی نقش تغذیه‌ای امگا ۳ نیست. در فرآورده دارای ویتامین‌های همراه، دریافت تجمعی هر ویتامین و شکل ویتامین A در صورت وجود بررسی شود؛ در کودک مصرف‌کننده ضدانعقاد ارزیابی اختصاصی لازم است. با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در جای خشک، زیر ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://asamdaroo.com/wp-content/uploads/2024/06/Eurho-Vital-Omega-3-Max-200.jpg",
         "https://ebneyamin.ir/Store/eurho-vital-omega-3-max-200-ml/",
         "https://darukade.com/",
         "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
@@ -36887,7 +36957,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+      "afterOpeningNoteFa": "پس از بازشدن در یخچال نگهداری و طی ۳ ماه مصرف شود.",
       "nutrientFacts": [
         {
           "ingredientFa": "امگا ۳ کل",
@@ -36942,7 +37012,18 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "امگا ۳ کل ۲۸۸۰ میلی‌گرم (mg)؛ EPA ۱۲۴۰ میلی‌گرم (mg)؛ DHA ۱۰۹۰ میلی‌گرم (mg)؛ A ۸۳۳ واحد بین‌المللی (IU)؛ D ۴۰۰ واحد بین‌المللی (IU)؛ E ۱۰ میلی‌گرم (mg) / ۱۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E"
+      "genericOrActiveDisplayFa": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+      "review421StorageEvidence": {
+        "snapshotRow": 516,
+        "sources": [
+          "https://asamdaroo.com/wp-content/uploads/2024/06/Eurho-Vital-Omega-3-Max-200.jpg"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": "پس از بازشدن در یخچال نگهداری و طی ۳ ماه مصرف شود.",
+        "afterPreparation": null,
+        "basis": "printed_panel_over_conflicting_website_replies"
+      }
     },
     {
       "key": "family:vitabiotics-ultra-omega-d-250",
@@ -38798,8 +38879,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "از تماس مستقیم با چشم جلوگیری شود؛ در پوست آتوپیک یا خشک، ترکیبات ملایم و فاقد عطر با پزشک بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای ۴ تا ۲۸ درجهٔ سانتی‌گراد، دور از نور مستقیم آفتاب و دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -38808,12 +38889,13 @@
         "strength",
         "manufacturer",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://ebneyamin.ir/wp-content/uploads/2024/07/1729111950220269621.webp",
+        "https://ebneyamin.ir/wp-content/uploads/2024/07/172971950220269611.webp",
         "https://www.davacenter.com/product/elvina-baby-hair-shampoo-250ml/",
         "https://darooshafa.com/product/شامپو-سر-و-بدن-کودک-250-میل-الوینا/",
         "https://sayateb.com",
@@ -38834,11 +38916,22 @@
       "excipientNoteFa": "ممکن است حاوی عطر، نگهدارنده، الکل یا عصاره‌های گیاهی باشد؛ برای پوست حساس، آتوپیک یا نوزاد، فهرست INCI روی بسته بررسی شود.",
       "timingNoteFa": "روی پوست/مو تمیز و طبق راهنمای بسته استفاده شود؛ در نخستین مصرف تست حساسیت روی ناحیه کوچک پوست انجام گیرد و از تماس با چشم پرهیز شود.",
       "redFlagsFa": "قرمزی شدید، تاول، تورم، خارش پیشرونده، تب همراه با ضایعه پوستی یا تماس گسترده با چشم/بلع تصادفی فرآورده.",
-      "afterOpeningNoteFa": "مستند بروشوری: به نماد PAO (ماه مجاز مصرف پس از بازشدن، مانند 6M یا 12M) روی بسته توجه کنید و در صورت تغییر بو، رنگ یا دوفازشدن استفاده نکنید.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۵۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "فرمولاسیون شوینده ملایم پوست/موی کودک (فهرست کامل INCI روی بطری کنترل شود)"
+      "genericOrActiveDisplayFa": "فرمولاسیون شوینده ملایم پوست/موی کودک (فهرست کامل INCI روی بطری کنترل شود)",
+      "review421StorageEvidence": {
+        "snapshotRow": 335,
+        "sources": [
+          "https://ebneyamin.ir/wp-content/uploads/2024/07/1729111950220269621.webp",
+          "https://ebneyamin.ir/wp-content/uploads/2024/07/172971950220269611.webp"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": null,
+        "afterPreparation": null
+      }
     },
     {
       "key": "family:seagull-babyfirst-shampoo-250g",
@@ -44034,20 +44127,21 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "مدل Multi+Zinc برند Fisher Kinder است، نه مولتی‌ویتامین ساده Kinder یوروویتال. مقادیر در واحد حجم از این صفحه استخراج نشده‌اند. با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در جای خشک و خنک و دور از دسترس اطفال نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://kinder.ir/multi-zinc/",
+        "https://mosbatesabz.com/wp-content/uploads/2019/01/Fisher-Kinder-Multi-Zinc-Syrup.jpg",
         "https://institutfisher.com/shop/multi-zinc/",
         "https://www.darukade.com",
         "https://mosbatesabz.com"
@@ -44065,7 +44159,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "برای کاهش تهوع معمولاً همراه یا پس از غذا بهتر تحمل می‌شود و با مکمل آهن یا کلسیم فاصله زمانی رعایت گردد.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+      "afterOpeningNoteFa": "پس از بازشدن در بطری در یخچال و حداکثر یک ماه مصرف شود.",
       "nutrientFacts": [
         {
           "ingredientFa": "روی، ویتامین‌های A، D3، E، K1، C و گروه B",
@@ -44087,7 +44181,18 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "مولتی‌ویتامین و روی"
+      "genericOrActiveDisplayFa": "مولتی‌ویتامین و روی",
+      "review421StorageEvidence": {
+        "snapshotRow": 588,
+        "sources": [
+          "https://kinder.ir/multi-zinc/",
+          "https://mosbatesabz.com/wp-content/uploads/2019/01/Fisher-Kinder-Multi-Zinc-Syrup.jpg"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": "پس از بازشدن در بطری در یخچال و حداکثر یک ماه مصرف شود.",
+        "afterPreparation": null
+      }
     },
     {
       "key": "pack:nutricia-nutrinidrink-vanilla-400",
@@ -46613,20 +46718,20 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در جای خشک و خنک، دور از نور و رطوبت و دسترس کودکان، در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://mosbatesabz.com/wp-content/uploads/2025/10/Natures-Plenty-Multivitamin-For-Teenagers-30-Caps.webp",
         "https://mosbatesabz.com/product/natures-plenty-multivitamin-for-teenagers/",
         "https://www.darukade.com",
         "https://mosbatesabz.com"
@@ -46644,7 +46749,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "nutrientFacts": [
         {
           "ingredientFa": "مولتی‌ویتامین",
@@ -46658,7 +46763,17 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۳۰ عدد",
-      "genericOrActiveDisplayFa": "مولتی‌ویتامین"
+      "genericOrActiveDisplayFa": "مولتی‌ویتامین",
+      "review421StorageEvidence": {
+        "snapshotRow": 600,
+        "sources": [
+          "https://mosbatesabz.com/wp-content/uploads/2025/10/Natures-Plenty-Multivitamin-For-Teenagers-30-Caps.webp"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": null,
+        "afterPreparation": null
+      }
     },
     {
       "key": "pack:artiman-zingaman-120",
@@ -47574,20 +47689,21 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "این ورودی شربت اهورا نی‌نی است، نه گرایپ‌واتر دینه یا گرایپ میکسچر مینو. نسبت‌ها، سن و دستور مصرف چاپی با راهنمای بالینی مانو تأیید نشده‌اند. در صورت تب، استفراغ صفراوی، خون در مدفوع یا بی‌قراری شدید، بررسی فوری پزشکی لازم است.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://darunet.com/wp-content/uploads/2024/03/شربت-اهورا-نی-نی-اهورا-دارو-2.jpg",
+        "https://darunet.com/wp-content/uploads/2024/03/شربت-اهورا-نی-نی-اهورا-دارو-1.jpg",
         "https://asamdaroo.com/product/ahura-darou-company-ahura-nini-syrup-120-ml/",
         "https://asamdaroo.com/wp-content/uploads/2024/10/Ahura-Darou-Company-Ahura-Nini-Syrup-120.jpg",
         "https://www.darukade.com",
@@ -47607,7 +47723,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "پیش از مصرف بطری به‌آرامی تکان داده شود؛ با سرنگ/قطره‌چکان مدرج و معمولاً پیش یا پس از شیر طبق راهنمای روی بسته و نظر پزشک.",
       "redFlagsFa": "تب در نوزاد زیر ۳ ماه، استفراغ صفراوی/جهنده، مدفوع خونی، بی‌حالی غیرعادی، امتناع از شیرخوردن یا گریه‌های مداوم و غیرقابل آرام‌کردن.",
-      "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "nutrientFacts": [
         {
           "ingredientFa": "اسانس زیرهٔ سیاه (Carum carvi)، اسانس شوید و بی‌کربنات سدیم روی بطری درج شده‌اند.",
@@ -47621,7 +47737,18 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "اسانس زیرهٔ سیاه (Carum carvi)، اسانس شوید و بی‌کربنات سدیم روی بطری درج شده‌اند."
+      "genericOrActiveDisplayFa": "اسانس زیرهٔ سیاه (Carum carvi)، اسانس شوید و بی‌کربنات سدیم روی بطری درج شده‌اند.",
+      "review421StorageEvidence": {
+        "snapshotRow": 369,
+        "sources": [
+          "https://darunet.com/wp-content/uploads/2024/03/شربت-اهورا-نی-نی-اهورا-دارو-2.jpg",
+          "https://darunet.com/wp-content/uploads/2024/03/شربت-اهورا-نی-نی-اهورا-دارو-1.jpg"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": null,
+        "afterPreparation": null
+      }
     },
     {
       "key": "pack:giah-essence-kolitic-30",
@@ -48553,20 +48680,20 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "مایع پرتقالی ویتان با ویتاگلوبین، آیروویت یا قطره‌های همین برند یکی نیست. واحد بعضی سطرهای جدول سازنده روشن نیست؛ عددهای همان سطرها نقل نشده‌اند و سن یا دوز برای بسته ایران تأیید نشده است. با مولتی‌ویتامین‌ها و مکمل‌های حاوی زینک، ویتامین D یا آرژنین از نظر هم‌پوشانی دوز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "داخل جعبه در جای خشک و خنک و زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری شود. از یخ‌زدگی محافظت شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://darunet.com/wp-content/uploads/2023/10/105-2.jpg",
         "https://www.vitanepharma.com/products/vitane-liquid/",
         "https://sfda.gov.sa/en/details_data?id=1602&nid=17584&page=180&row=7",
         "https://www.darukade.com",
@@ -48585,7 +48712,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "پس از هر بار استفاده در بطری کاملاً بسته شود.",
       "nutrientFacts": [
         {
           "ingredientFa": "مقادیر در هر ۵ میلی‌لیتر از جدول سازنده؛ این واحدِ جدول است، نه مقدار مصرف.",
@@ -48623,7 +48750,17 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "ویتامین‌ها، مواد معدنی و ال‌لیزین"
+      "genericOrActiveDisplayFa": "ویتامین‌ها، مواد معدنی و ال‌لیزین",
+      "review421StorageEvidence": {
+        "snapshotRow": 332,
+        "sources": [
+          "https://darunet.com/wp-content/uploads/2023/10/105-2.jpg"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": "پس از هر بار استفاده در بطری کاملاً بسته شود.",
+        "afterPreparation": null
+      }
     },
     {
       "key": "pack:hihealth-orix-ors-orange-12",
@@ -49195,20 +49332,20 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "مدل هلویی خوارزمی با شربت توت‌فرنگی بهستان یا ال‌آرژینین پرتقالی پدیابست یکی نیست. عدد غلظت و شرایط نگهداری تا تأیید برچسب خوانا یا بروشور همین بسته نمایش داده نشده‌اند. با مولتی‌ویتامین‌ها و مکمل‌های حاوی زینک، ویتامین D یا آرژنین از نظر هم‌پوشانی دوز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در جای خشک و خنک، زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور مستقیم و دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://mer30daru.com/wp-content/uploads/2025/04/Mer30daru-kharazmi-l-arginine-syrup.jpg",
         "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_74547366/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%84-%D8%A2%D8%B1%DA%98%D9%86%DB%8C%D9%86-%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85%DB%8C-200-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
         "https://www.darukade.com",
         "https://mosbatesabz.com"
@@ -49226,7 +49363,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+      "afterOpeningNoteFa": "پس از هر بار مصرف در بطری محکم بسته شود.",
       "nutrientFacts": [
         {
           "ingredientFa": "ال‌آرژنین (L-Arginine)",
@@ -49240,7 +49377,17 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "ال‌آرژینین"
+      "genericOrActiveDisplayFa": "ال‌آرژینین",
+      "review421StorageEvidence": {
+        "snapshotRow": 329,
+        "sources": [
+          "https://mer30daru.com/wp-content/uploads/2025/04/Mer30daru-kharazmi-l-arginine-syrup.jpg"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": "پس از هر بار مصرف در بطری محکم بسته شود.",
+        "afterPreparation": null
+      }
     },
     {
       "key": "pack:pediabest-multi-iron-zinc-30",
@@ -57853,20 +58000,21 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "از تماس مستقیم با چشم جلوگیری شود؛ در پوست آتوپیک یا خشک، ترکیبات ملایم و فاقد عطر با پزشک بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در جای خشک و خنک و دور از دسترس اطفال نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://ebneyamin.ir/wp-content/uploads/2026/07/16511215422202592721.webp",
+        "https://ebneyamin.ir/wp-content/uploads/2026/07/1651815422202592711.webp",
         "https://www.ninisalamat.com/product/1212_صابون-گلیسیرینه-فیروز-مناسب-پوست-های/",
         "https://www.darukade.com",
         "https://mosbatesabz.com"
@@ -57884,11 +58032,22 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۰۰ گرم (g)",
-      "genericOrActiveDisplayFa": "گلیسیرین"
+      "genericOrActiveDisplayFa": "گلیسیرین",
+      "review421StorageEvidence": {
+        "snapshotRow": 356,
+        "sources": [
+          "https://ebneyamin.ir/wp-content/uploads/2026/07/16511215422202592721.webp",
+          "https://ebneyamin.ir/wp-content/uploads/2026/07/1651815422202592711.webp"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": null,
+        "afterPreparation": null
+      }
     },
     {
       "key": "pack:wee-care-honey-argan-200",
@@ -58907,20 +59066,20 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "دور از نور و در دمای ۵ تا ۳۰ درجهٔ سانتی‌گراد، دور از دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://darunet.com/wp-content/uploads/2024/02/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%AF%D9%87%D8%A7%D9%86%DB%8C-%D8%AA%D8%B1%D9%88%D8%AA-%DA%A9%D9%84%D8%AF%D8%A7%D9%85%D8%A7%D8%B1%DB%8C%D8%B3-20-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-3.jpg",
         "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/colda-maris-throat-carragelose-20-front.webp",
         "https://www.darooyab.ir",
         "https://www.darukade.com"
@@ -58939,12 +59098,22 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "تا ۱۲ ماه پس از آغاز استفاده قابل مصرف است و استریل باقی می‌ماند.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱٫۲ میلی‌گرم (mg) در ۱ میلی‌لیتر (mL) (یوتاکاراژینان)",
-      "genericOrActiveDisplayFa": "کاراژلوز"
+      "genericOrActiveDisplayFa": "کاراژلوز",
+      "review421StorageEvidence": {
+        "snapshotRow": 303,
+        "sources": [
+          "https://darunet.com/wp-content/uploads/2024/02/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%AF%D9%87%D8%A7%D9%86%DB%8C-%D8%AA%D8%B1%D9%88%D8%AA-%DA%A9%D9%84%D8%AF%D8%A7%D9%85%D8%A7%D8%B1%DB%8C%D8%B3-20-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-3.jpg"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": "تا ۱۲ ماه پس از آغاز استفاده قابل مصرف است و استریل باقی می‌ماند.",
+        "afterPreparation": null
+      }
     }
   ],
   "lastEnrichedDate": "2026-12-24",

@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 319 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 308 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 319);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 392);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 308);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 403);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -1129,4 +1129,81 @@ test('48 package-specific storage decisions preserve both phases and distinct ey
   }
   assert.equal(getCatalogReferenceProfile('family:ciplex-sina-5')?.storageExact,false);
   assert.match(approved48['pack:simorgh-attentalin-120'][1],/۳۰ روز.*ترجیحی/);
+});
+
+test('15 reviewed packages: isolate Omega-3 Max clock and throat spray instructions', () => {
+  const cases: Record<string,[string,string]> = {
+  "family:afirocin-oint-15": [
+    "در دمای زیر ۳۰ درجه سانتی‌گراد نگهداری و از یخ‌زدگی محافظت کنید. دور از دسترس کودکان باشد و درب تیوب بسته بماند.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:cloviraz-razan-120": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از یخ‌زدگی و دسترس کودکان نگهداری کنید. برای محافظت از نور، بطری را در جعبه اصلی قرار دهید. در صورت تغییر رنگ یا ظاهر فرآورده، مصرف نشود.",
+    "پس از هر بار مصرف درب بطری را محکم ببندید و بطری را برای محافظت از نور در جعبه اصلی قرار دهید؛ مهلت عددی پس از باز شدن در برچسب مشاهده نشده است."
+  ],
+  "pack:colda-maris-throat-carragelose-20": [
+    "دور از نور و در دمای ۵ تا ۳۰ درجهٔ سانتی‌گراد، دور از دسترس کودکان نگهداری شود.",
+    "تا ۱۲ ماه پس از آغاز استفاده قابل مصرف است و استریل باقی می‌ماند."
+  ],
+  "base:kinder-l-arginine-plus": [
+    "در جای خشک و خنک و دور از گرما نگهداری شود.",
+    "پس از بازشدن در یخچال در دمای ۲ تا ۸ درجهٔ سانتی‌گراد نگهداری شود و فقط تا یک ماه قابل مصرف است."
+  ],
+  "pack:kharazmi-l-arginine-peach-200": [
+    "در جای خشک و خنک، زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور مستقیم و دسترس کودکان نگهداری شود.",
+    "پس از هر بار مصرف در بطری محکم بسته شود."
+  ],
+  "pack:vitane-liquid-orange-200": [
+    "داخل جعبه در جای خشک و خنک و زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری شود. از یخ‌زدگی محافظت شود.",
+    "پس از هر بار استفاده در بطری کاملاً بسته شود."
+  ],
+  "family:elvina-baby-hairbody-250": [
+    "در دمای ۴ تا ۲۸ درجهٔ سانتی‌گراد، دور از نور مستقیم آفتاب و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:firooz-glycerin-soap-100": [
+    "در جای خشک و خنک و دور از دسترس اطفال نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:ahura-nini-syrup-120": [
+    "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:pelargin-drops": [
+    "در دمای زیر ۳۰ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "base:abyan-liqo-zinc": [
+    "در جای خشک، دور از نور و دید و دسترس کودکان، در دمای زیر ۳۰ درجه سانتی‌گراد نگهداری شود.",
+    "بعد از هر بار مصرف در بطری کاملاً بسته شود؛ شرایط دمای زیر ۳۰ درجه، خشک و دور از نور رعایت گردد."
+  ],
+  "base:kharazmi-meldox": [
+    "در دمای کمتر از ۲۵ درجه سانتی‌گراد، در بسته‌بندی اصلی، دور از نور مستقیم، دسترس کودکان و محافظت از یخ‌زدگی نگهداری شود.",
+    "پس از هر بار مصرف در بطری محکم بسته شود."
+  ],
+  "family:eurhovital-omega3-max-200": [
+    "در جای خشک، زیر ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+    "پس از بازشدن در یخچال نگهداری و طی ۳ ماه مصرف شود."
+  ],
+  "pack:fisher-kinder-multi-zinc-200": [
+    "در جای خشک و خنک و دور از دسترس اطفال نگهداری شود.",
+    "پس از بازشدن در بطری در یخچال و حداکثر یک ماه مصرف شود."
+  ],
+  "pack:natures-plenty-teens-multi-30": [
+    "در جای خشک و خنک، دور از نور و رطوبت و دسترس کودکان، در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ]
+};
+  assert.equal(Object.keys(cases).length,15);
+  for(const [key,[storage,note]] of Object.entries(cases)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row?.storageExact,key);
+    assert.ok(!row.missingFields.includes('storageExact'),key);
+    assert.equal(row.storageFa,storage,key);
+    assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null),note,key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(html.includes(storage) && html.includes(note),key);
+  }
+  assert.match(cases['family:eurhovital-omega3-max-200'][1],/یخچال.*۳ ماه/);
+  assert.match(cases['pack:colda-maris-throat-carragelose-20'][1],/۱۲ ماه/);
 });
