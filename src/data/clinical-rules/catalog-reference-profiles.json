@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 725,
     "withActiveOrComposition": 579,
-    "withExactStorage": 437,
+    "withExactStorage": 438,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -60052,8 +60052,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "زیر ۳۰ درجه، دور از رطوبت زیاد، سرما، یخ‌زدگی و دسترس کودکان. به مخزن تحت فشار ضربه نزنید و حتی پس از خالی شدن آن را در آتش نیندازید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -60061,12 +60061,12 @@
         "active",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
+        "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/inhaler/flutizox/flutizox125.jpg",
         "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/flutizox-jaber-mdi-125-120-scene.webp",
         "https://jaber-pharma.com",
         "https://www.darooyab.ir"
@@ -60084,13 +60084,19 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "در بروشور این بسته مهلت جداگانه‌ای پس از شروع مصرف ذکر نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ پاف",
       "reportedStrengthDisplayFa": "۱۲۵ میکروگرم (mcg) در هر پاف (فلوتیکازون پروپیونات)",
       "genericOrActiveDisplayFa": "فلوتیکازون پروپیونات ۱۲۵ میکروگرم (mcg) در پاف",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "storageReviewFlutizox": {
+        "scope": "manufacturer_storage_only",
+        "source": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/inhaler/flutizox/flutizox125.jpg",
+        "approvedOn": "2027-01-01",
+        "afterOpening": null
+      }
     },
     {
       "key": "pack:salmex-sina-mdi-25-200",

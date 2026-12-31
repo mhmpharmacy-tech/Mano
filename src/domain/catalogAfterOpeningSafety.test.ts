@@ -683,7 +683,7 @@ test('original 75 reconciled storage records remain held except explicitly scope
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled.filter(row => !['family:ketof-behestan','pack:prodentine-kids-icecream-70','family:azithromycin-farabi','family:coamoxiclav-jaber','family:clavonate-arad','family:tidiflu-toliddaru-120'].includes(row.key) && row.key !== 'family:ibukim-hakim' && row.key !== 'pack:alltone-allbone-liquid-200' && row.key !== 'base:alhavi-adokid' && !general359.has(row.key) && row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved48) && !(row.key in approved23) && !(row.key in approved15))) {
+  for (const row of reconciled.filter(row => row.key !== 'pack:flutizox-jaber-mdi-125-120' && !['family:ketof-behestan','pack:prodentine-kids-icecream-70','family:azithromycin-farabi','family:coamoxiclav-jaber','family:clavonate-arad','family:tidiflu-toliddaru-120'].includes(row.key) && row.key !== 'family:ibukim-hakim' && row.key !== 'pack:alltone-allbone-liquid-200' && row.key !== 'base:alhavi-adokid' && !general359.has(row.key) && row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved48) && !(row.key in approved23) && !(row.key in approved15))) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -2504,4 +2504,16 @@ test('Salbutrex maker storage applies only to Jaber 100 and Irox regular baby sh
  const shampoo=getCatalogReferenceProfile('pack:irox-baby-shampoo');
  assert.equal(shampoo?.reportedPackFa,'۲۰۰ گرم');
  assert.equal(shampoo?.storageExact,false);
+});
+
+test('Jaber Flutizox 125 storage is scoped to the 120-puff pack, not a discard interval', () => {
+  const productKey = 'pack:flutizox-jaber-mdi-125-120';
+  const row = getCatalogReferenceProfile(productKey);
+  assert.ok(row?.storageExact);
+  assert.equal(row.reportedPackFa, '۱۲۰ پاف');
+  assert.ok(!row.missingFields.includes('storageExact'));
+  assert.equal(row.storageFa, 'زیر ۳۰ درجه، دور از رطوبت زیاد، سرما، یخ‌زدگی و دسترس کودکان. به مخزن تحت فشار ضربه نزنید و حتی پس از خالی شدن آن را در آتش نیندازید.');
+  assert.doesNotMatch(row.afterOpeningNoteFa ?? '', /[0-9۰-۹]|هفته|ماه|روز/);
+  const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey }));
+  assert.match(html, /زیر ۳۰ درجه.*رطوبت زیاد.*یخ‌زدگی.*تحت فشار.*آتش/);
 });
