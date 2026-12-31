@@ -1,0 +1,202 @@
+name: MANO isolated public release synthetic gate review
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mano-public-liara-release.yml'
+      - '.github/workflows/mano-public-liara-release-review.yml'
+  push:
+    branches: [review/manual-public-liara-release-gate]
+    paths:
+      - '.github/workflows/mano-public-liara-release.yml'
+      - '.github/workflows/mano-public-liara-release-review.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exercise exact target guard with synthetic provider responses only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib,re,subprocess,os,json,copy
+          path=pathlib.Path(".github/workflows/mano-public-liara-release.yml")
+          source=path.read_text()
+          assert "on:\n  workflow_dispatch:" in source
+          assert "environment: mano-public-release" in source
+          assert "if: github.ref == 'refs/heads/main'" in source
+          assert '==report["archiveSha256"]==os.environ["ARCHIVE_SHA"]' in source
+          assert 'run["head_sha"]==os.environ["REVIEW_SHA"]' in source
+          assert "MANO_DEVOPS_LIARA_TOKEN" not in source
+          block=source.split("      - name: Verify isolated target and disabled patient functions\n")[1].split("      - name: Deploy only existing isolated public app\n")[0]
+          js=block.split("          node --input-type=module <<'JS'\n")[1].split("\n          JS")[0]
+          js="\n".join(line.removeprefix("          ") for line in js.splitlines())
+          flags=["MANO_CARE_LIARA_REVIEW","MANO_CARE_ENABLED","VITE_MANO_PRIVATE_CARE","VITE_MANO_ONLINE_ENABLED","MANO_CLINICAL_SERVICE_ENABLED","VITE_MANO_CATALOG_REVIEW"]
+          good={"project_id":"manokid-public","type":"node","network":{"name":"mano-public-network"},"scale":1,"envs":[{"key":k,"value":"false"} for k in flags]+[{"key":"PORT","value":"3000"},{"key":"NODE_ENV","value":"production"}]}
+          cases=[("valid isolated app",good,True,True)]
+          for key,value in [("project_id","manokid"),("type","docker"),("network",{"name":"my-network"}),("scale",0),("envs",None)]:
+              p=copy.deepcopy(good);p[key]=value;cases.append(("wrong "+key,p,False,True))
+          for i,k in enumerate(flags):
+              p=copy.deepcopy(good);p["envs"][i]["value"]="true";cases.append(("enabled "+k,p,False,True))
+          p=copy.deepcopy(good);p["envs"].pop(0);cases.append(("missing flag",p,False,True))
+          for key in ["DATABASE_URL","OTHER_UNKNOWN_FLAG","PORT"]:
+              p=copy.deepcopy(good);p["envs"].append({"key":key,"value":"SYNTHETIC"});cases.append(("unexpected "+key,p,False,True))
+          cases.extend([("unauthorized response",good,False,False),("missing token",good,False,True)])
+          for name,project,expected,ok in cases:
+              prelude="globalThis.fetch=async (url,options)=>{if(String(url)!=='https://api.liara.ir/v1/projects/manokid-public?teamID=')throw Error('unexpected endpoint');if(options.headers.Authorization!=='Bearer synthetic-token')throw Error('unexpected authorization');return {ok:"+json.dumps(ok)+",json:async()=>({project:"+json.dumps(project)+"})}};\n"
+              env=dict(os.environ,LIARA_TOKEN="" if name=="missing token" else "synthetic-token",LIARA_TEAM="")
+              result=subprocess.run(["node","--input-type=module"],input=prelude+js,text=True,capture_output=True,env=env)
+              assert (result.returncode==0)==expected,name
+              print("PASS",name)
+          print("All",len(cases),"synthetic target guard cases passed; no live calls or credentials.")
+          PY
+      - name: Test exact source and archive gates with local synthetic files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib,subprocess,os,json,hashlib,zipfile,tempfile,shutil
+          source=pathlib.Path(".github/workflows/mano-public-liara-release.yml").read_text()
+          def python_blocks(start,end):
+              block=source.split("      - name: "+start+"\n")[1].split("      - name: "+end+"\n")[0]
+              return ["\n".join(l.removeprefix("          ") for l in body.split("\n          PY")[0].splitlines()) for body in block.split("          python3 - <<'PY'\n")[1:]]
+          ci,archive=python_blocks("Check exact source and review run","Checkout independently approved source (read only)")
+          compare,=python_blocks("Independently compare archive source against main before credentials","Install exact provider CLI without credentials")
+          pin="a"*40
+          review="b"*40
+          repo="mhmpharmacy-tech/Mano"
+          required=["MANO web validation","MANO Android recovery build and tests","MANO complete catalog image inventory","MANO independent PostgreSQL staging","MANO private passkey pilot (disposable)","MANO cross-platform synthetic care contract","MANO Persian care browser flow (synthetic)"]
+          def run(code,env,cwd,ok,label):
+              r=subprocess.run(["python3","-c",code],cwd=cwd,env=env,text=True,capture_output=True)
+              if (r.returncode==0)!=ok:
+                  raise AssertionError(label+": "+r.stderr[-500:])
+              print("PASS",label)
+          with tempfile.TemporaryDirectory() as d:
+              root=pathlib.Path(d)
+              env=dict(os.environ,RUNNER_TEMP=str(root),SOURCE_SHA=pin,REVIEW_SHA=review,GITHUB_REPOSITORY=repo)
+              r={"repository":{"full_name":repo},"head_repository":{"full_name":repo},"path":".github/workflows/mano-liara-source-input-review.yml","head_branch":"review/liara-public-source-bundle-20261217","event":"push","conclusion":"success","head_sha":review}
+              rows=[{"name":name,"head_sha":pin,"id":i+1,"run_attempt":1,"status":"completed","conclusion":"success"} for i,name in enumerate(required)]
+              def ci_case(label,rr,rs,ok):
+                  (root/"review-run.json").write_text(json.dumps(rr))
+                  (root/"source-runs.jsonl").write_text("\n".join(map(json.dumps,rs)))
+                  run(ci,env,root,ok,label)
+              ci_case("approved exact green source",r,rows,True)
+              ci_case("wrong review commit",{**r,"head_sha":"c"*40},rows,False)
+              ci_case("wrong review branch",{**r,"head_branch":"main"},rows,False)
+              ci_case("failed review",{**r,"conclusion":"failure"},rows,False)
+              ci_case("missing required CI",r,rows[:-1],False)
+              ci_case("failed CI",r,[{**rows[0],"conclusion":"failure"},*rows[1:]],False)
+              ci_case("newer pending CI",r,rows+[{**rows[0],"id":99,"status":"queued","conclusion":None}],False)
+              ci_case("foreign CI SHA",r,[{**rows[0],"head_sha":"d"*40},*rows[1:]],False)
+              reference=root/"release-reference"
+              reference.mkdir()
+              subprocess.run(["git","init","-q",str(reference)],check=True)
+              files={"package.json":json.dumps({"scripts":{"prebuild":"node scripts/validate-published-product-photos.mjs","postbuild":"node scripts/prepare-care-build.mjs finish && node scripts/write-web-release.mjs"}}),
+                     ".liaraignore":"app/\ndocs/\npreview/\n.git/\n",
+                     "package-lock.json":"{}",
+                     "liara.json":json.dumps({"port":3000,"node":{"version":"24"},"build":{"location":"iran"},"disks":[]}),
+                     "server.ts":"// synthetic server",
+                     "src/synthetic-app.ts":"// required app module",
+                     "scripts/mano-supply-lab/offline-research.html":"synthetic research lab",
+                     "scripts/mano-supply-lab-runtime/required.mjs":"// legitimate runtime sibling",
+                     "public/assets/images/normalized-display/synthetic.webp":"synthetic recoverable image",
+                     "scripts/validate-published-product-photos.mjs":"// synthetic validator",
+                     "scripts/write-web-release.mjs":"// synthetic release marker",
+                     "app/src/main/res/drawable/img_mano_orbit_hero.png":"synthetic mascot",
+                     "docs/product-photo-review.json":"{}",
+                     "src/data/catalog-review/normalized-display-photos.json":"{}"}
+              for name,value in files.items():
+                  p=reference/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(value)
+              subprocess.run(["git","-C",str(reference),"add","."],check=True)
+              candidate=dict(files)
+              candidate.pop("public/assets/images/normalized-display/synthetic.webp")
+              candidate.pop("scripts/mano-supply-lab/offline-research.html")
+              candidate["package.json"]=json.dumps({"scripts":{"prebuild":"node scripts/restore-pinned-display-assets.mjs && node scripts/validate-published-product-photos.mjs","postbuild":"node scripts/prepare-care-build.mjs finish && MANO_BUILD_SOURCE_SHA="+pin+" node scripts/write-web-release.mjs"}})
+              candidate[".liaraignore"]=".git/\n\n# Staged review inputs only; retain mascot and provenance files\n*.pem\n*.cms\n*.zip\n*.tar\n*.gz\n*.base64\n".replace(".git/\n\n",".git/\n")
+              candidate["scripts/restore-pinned-display-assets.mjs"]="const pin='"+pin+"';"
+              artifact=root/"mano-release-artifact";artifact.mkdir()
+              dest=root/"mano-release-source"
+              def archive_case(label,contents,ok,wrong_hash=False,wrong_source=False):
+                  if dest.exists():shutil.rmtree(dest)
+                  zpath=artifact/"mano-liara-compact-upload-review.zip"
+                  with zipfile.ZipFile(zpath,"w") as z:
+                      for name,value in contents.items():z.writestr(name,value)
+                  h=hashlib.sha256(zpath.read_bytes()).hexdigest()
+                  (artifact/"compact-candidate.json").write_text(json.dumps({"sourceCommit":"c"*40 if wrong_source else pin,"archiveBytes":zpath.stat().st_size,"archiveSha256":h}))
+                  (artifact/"cli-archive-review.json").write_text(json.dumps({"cliVersion":"9.7.0","allFileHashesMatch":True}))
+                  run(archive,dict(env,ARCHIVE_SHA="0"*64 if wrong_hash else h),root,ok,label)
+              archive_case("approved archive",candidate,True)
+              run(compare,env,root,True,"exact tracked source comparison")
+              for name,value in [("server.ts","tampered"),("package.json","{}"),(".liaraignore","")]:
+                  target=dest/name;original=target.read_text();target.write_text(value)
+                  run(compare,env,root,False,"tampered "+name);target.write_text(original)
+              target=dest/"package.json";original=target.read_text();target.write_text(original.replace(pin,"d"*40))
+              run(compare,env,root,False,"wrong embedded build source SHA");target.write_text(original)
+              (dest/"untracked.js").write_text("unexpected")
+              run(compare,env,root,False,"unexpected added source")
+              (dest/"untracked.js").unlink()
+              missing=dest/"src/synthetic-app.ts";original=missing.read_text();missing.unlink()
+              run(compare,env,root,False,"missing tracked application module");missing.write_text(original)
+              runtime=dest/"scripts/mano-supply-lab-runtime/required.mjs";original=runtime.read_text();runtime.unlink()
+              run(compare,env,root,False,"missing legitimate runtime sibling");runtime.write_text(original)
+              lab=dest/"scripts/mano-supply-lab/offline-research.html";lab.parent.mkdir(parents=True,exist_ok=True);lab.write_text(files["scripts/mano-supply-lab/offline-research.html"])
+              run(compare,env,root,False,"offline research lab in archive");lab.unlink()
+              (dest/"package-lock.json").unlink()
+              run(compare,env,root,False,"missing required lockfile")
+              archive_case("wrong approved archive hash",candidate,False,wrong_hash=True)
+              archive_case("wrong source SHA",candidate,False,wrong_source=True)
+              archive_case("unsafe traversal path",{**candidate,"../escape.txt":"no"},False)
+              archive_case("secret file excluded",{**candidate,".env":"synthetic"},False)
+              print("All source and archive gate fixtures passed; no provider calls.")
+          PY
+  real-archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: f6f1fa77350b348da9bfd5267e1bcfa8af1a8264
+          path: release-reference
+          persist-credentials: false
+      - name: Download independently pinned real review artifact (no provider calls)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/mhmpharmacy-tech/Mano/actions/runs/50069704343 --jq .head_sha)" = "2d4d069368f9977a0cd6c1175f278ec821b7fd5c"
+          test "$(gh api repos/mhmpharmacy-tech/Mano/actions/runs/50069704343 --jq .conclusion)" = success
+          mkdir "$RUNNER_TEMP/mano-release-artifact"
+          gh run download 50069704343 --repo mhmpharmacy-tech/Mano --name mano-liara-compact-upload-review --dir "$RUNNER_TEMP/mano-release-artifact"
+      - name: Run exact release archive and source guards on genuine package without credentials
+        env:
+          SOURCE_SHA: f6f1fa77350b348da9bfd5267e1bcfa8af1a8264
+          ARCHIVE_SHA: 40c7d46bab6e99b48efbe0004638fb0c23ab99bfbf82b5caab708d8325ea3771
+        run: |
+          set -euo pipefail
+          test "$(git -C release-reference rev-parse HEAD)" = "$SOURCE_SHA"
+          python3 - <<'PY'
+          import pathlib,subprocess
+          source=pathlib.Path(".github/workflows/mano-public-liara-release.yml").read_text()
+          def blocks(start,end):
+              block=source.split("      - name: "+start+"\n")[1].split("      - name: "+end+"\n")[0]
+              return ["\n".join(l.removeprefix("          ") for l in body.split("\n          PY")[0].splitlines()) for body in block.split("          python3 - <<'PY'\n")[1:]]
+          _,archive=blocks("Check exact source and review run","Checkout independently approved source (read only)")
+          compare,=blocks("Independently compare archive source against main before credentials","Install exact provider CLI without credentials")
+          for code in (archive,compare):
+              subprocess.run(["python3","-c",code],check=True)
+          print("Real compact artifact passed exact release guards. Historical pinned source for regression only; no current main approval or provider calls.")
+          PY

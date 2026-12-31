@@ -1,0 +1,263 @@
+name: MANO isolated public Liara release
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_run:
+        description: Successful compact source review run ID
+        required: true
+        type: string
+      review_sha:
+        description: Independently reviewed source-review workflow commit SHA
+        required: true
+        type: string
+      archive_sha256:
+        description: Independently reviewed compact ZIP SHA-256
+        required: true
+        type: string
+      source_sha:
+        description: Exact fully tested current main SHA
+        required: true
+        type: string
+      confirm:
+        description: Type DEPLOY manokid-public
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: mano-isolated-public-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    environment: mano-public-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check exact source and review run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_RUN: ${{ inputs.candidate_run }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          REVIEW_SHA: ${{ inputs.review_sha }}
+          ARCHIVE_SHA: ${{ inputs.archive_sha256 }}
+          CONFIRM: ${{ inputs.confirm }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CONFIRM" == "DEPLOY manokid-public" ]]
+          [[ "$REVIEW_RUN" =~ ^[0-9]{1,20}$ ]]
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$REVIEW_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$ARCHIVE_SHA" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$GITHUB_REPOSITORY" == "mhmpharmacy-tech/Mano" ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$SOURCE_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REVIEW_RUN" > "$RUNNER_TEMP/review-run.json"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$SOURCE_SHA&event=push&per_page=100" --jq '.workflow_runs[] | {name,status,conclusion,head_sha,run_attempt,id}' > "$RUNNER_TEMP/source-runs.jsonl"
+          python3 - <<'PY'
+          import json,os,pathlib
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          run=json.loads((root/"review-run.json").read_text())
+          assert run["repository"]["full_name"]==os.environ["GITHUB_REPOSITORY"]
+          assert run["head_repository"]["full_name"]==os.environ["GITHUB_REPOSITORY"]
+          assert run["path"].split("@")[0]==".github/workflows/mano-liara-source-input-review.yml"
+          assert run["head_branch"]=="review/liara-public-source-bundle-20261217"
+          assert run["event"]=="push" and run["conclusion"]=="success"
+          assert run["head_sha"]==os.environ["REVIEW_SHA"],"Review workflow commit not approved"
+          required={"MANO web validation","MANO Android recovery build and tests","MANO complete catalog image inventory","MANO independent PostgreSQL staging","MANO private passkey pilot (disposable)","MANO cross-platform synthetic care contract","MANO Persian care browser flow (synthetic)"}
+          latest={}
+          for line in (root/"source-runs.jsonl").read_text().splitlines():
+              r=json.loads(line)
+              assert r["head_sha"]==os.environ["SOURCE_SHA"]
+              if r["name"] not in latest or (r["id"],r["run_attempt"])>(latest[r["name"]]["id"],latest[r["name"]]["run_attempt"]):
+                  latest[r["name"]]=r
+          assert required.issubset(latest), "Missing required main workflows"
+          assert all(r["status"]=="completed" and r["conclusion"]=="success" for r in latest.values()),"Main CI not fully green"
+          print("Current main and review workflow verified; no deployment yet.")
+          PY
+          mkdir "$RUNNER_TEMP/mano-release-artifact"
+          gh run download "$REVIEW_RUN" --repo "$GITHUB_REPOSITORY" --name mano-liara-compact-upload-review --dir "$RUNNER_TEMP/mano-release-artifact"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,zipfile,stat
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          source=root/"mano-release-artifact"
+          report=json.loads((source/"compact-candidate.json").read_text())
+          cli=json.loads((source/"cli-archive-review.json").read_text())
+          assert report["sourceCommit"]==os.environ["SOURCE_SHA"]
+          assert cli["cliVersion"]=="9.7.0" and cli["allFileHashesMatch"] is True
+          archive=source/"mano-liara-compact-upload-review.zip"
+          assert archive.stat().st_size==report["archiveBytes"] and archive.stat().st_size<128000000
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()==report["archiveSha256"]==os.environ["ARCHIVE_SHA"],"Archive not independently approved"
+          dest=root/"mano-release-source"
+          dest.mkdir(exist_ok=False)
+          denied={".git",".github","node_modules","dist","dist-care-review"}
+          with zipfile.ZipFile(archive) as z:
+              seen=set()
+              total=0
+              for entry in z.infolist():
+                  p=pathlib.PurePosixPath(entry.filename)
+                  assert not p.is_absolute() and ".." not in p.parts and not denied.intersection(p.parts)
+                  assert not entry.is_dir() and not stat.S_ISLNK(entry.external_attr>>16)
+                  assert not any(x==".env" or x.startswith(".env.") for x in p.parts)
+                  assert p.suffix.lower() not in {".key",".pem",".p12",".pfx",".jks",".keystore",".cms",".base64"}
+                  assert entry.filename not in seen
+                  seen.add(entry.filename)
+                  total+=entry.file_size
+                  assert total<500000000
+              assert z.testzip() is None
+              z.extractall(dest)
+          cfg=json.loads((dest/"liara.json").read_text())
+          assert cfg["port"]==3000 and cfg["node"]["version"]=="24"
+          assert cfg["build"]["location"]=="iran" and cfg.get("disks")==[]
+          assert not any(k in cfg for k in ("envs","api-token","account","app","team-id"))
+          helper=(dest/"scripts/restore-pinned-display-assets.mjs").read_text()
+          assert ("const pin='"+os.environ["SOURCE_SHA"]+"'") in helper
+          print("Candidate ZIP validated against reviewed metadata.")
+          PY
+      - name: Checkout independently approved source (read only)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.source_sha }}
+          path: release-reference
+          persist-credentials: false
+      - name: Independently compare archive source against main before credentials
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          set -euo pipefail
+          test "$(git -C release-reference rev-parse HEAD)" = "$SOURCE_SHA"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          reference=pathlib.Path("release-reference").resolve()
+          stage=pathlib.Path(os.environ["RUNNER_TEMP"])/"mano-release-source"
+          tracked={os.fsdecode(x) for x in subprocess.check_output(["git","-C",str(reference),"ls-files","-z"]).split(b"\0") if x}
+          modified={"package.json",".liaraignore"}
+          added={"scripts/restore-pinned-display-assets.mjs"}
+          paths={p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file()}
+          assert modified|added <= paths
+          required={"package-lock.json","liara.json","server.ts","scripts/validate-published-product-photos.mjs","scripts/write-web-release.mjs","app/src/main/res/drawable/img_mano_orbit_hero.png","docs/product-photo-review.json","src/data/catalog-review/normalized-display-photos.json"}
+          assert required<=paths
+          # Independently require every tracked application/build input, not just a minimal sentinel set.
+          # Exact provenance extras are checked by the existing image validator in the reviewed build.
+          roots={"src","server","public","scripts","preview","independent-backend"}
+          root_files={".liaraignore","package.json","package-lock.json","index.html","server.ts","app.cjs","tsconfig.json","vite.config.ts","eslint.config.js","liara.json","liara.care.json","liara_post_build.sh"}
+          denied={".git",".github","node_modules",".gradle",".kotlin","build",".build-outputs","dist","dist-care-review"}
+          denied_suffix={".key",".pem",".p12",".pfx",".jks",".keystore",".apk",".aab",".base64",".zip",".tar",".gz",".cms"}
+          # Exact offline research roots are deliberately excluded by bounded staging (#806).
+          review_only_labs={"mano-before-visit-lab","mano-medicine-rescue-lab","mano-near-miss-lab","mano-reconcile-lab","mano-supply-lab"}
+          def review_lab(name):
+              parts=pathlib.PurePosixPath(name).parts
+              return len(parts)>=2 and parts[0]=="scripts" and parts[1] in review_only_labs
+          assert not any(review_lab(name) for name in paths),"Offline research lab included in release archive"
+          expected_core=set()
+          for name in tracked:
+              p=pathlib.PurePosixPath(name)
+              if name not in root_files and p.parts[0] not in roots:
+                  continue
+              if denied.intersection(p.parts) or any(x==".env" or x.startswith(".env.") for x in p.parts) or p.suffix.lower() in denied_suffix:
+                  continue
+              if review_lab(name) or name.startswith("public/assets/images/normalized-display/"):
+                  continue
+              expected_core.add(name)
+          assert expected_core<=paths,"Missing tracked application inputs: "+str(sorted(expected_core-paths)[:20])
+          for name in sorted(paths-added-modified):
+              assert name in tracked,"Unexpected source file: "+name
+              original=reference/name
+              assert original.is_file() and not original.is_symlink()
+              assert hashlib.sha256(original.read_bytes()).digest()==hashlib.sha256((stage/name).read_bytes()).digest(),"Source bytes differ: "+name
+          expected=json.loads((reference/"package.json").read_text())
+          expected["scripts"]["prebuild"]="node scripts/restore-pinned-display-assets.mjs && "+expected["scripts"]["prebuild"]
+          assert expected["scripts"]["postbuild"]=="node scripts/prepare-care-build.mjs finish && node scripts/write-web-release.mjs"
+          expected["scripts"]["postbuild"]="node scripts/prepare-care-build.mjs finish && MANO_BUILD_SOURCE_SHA="+os.environ["SOURCE_SHA"]+" node scripts/write-web-release.mjs"
+          assert json.loads((stage/"package.json").read_text())==expected,"Unexpected package manifest modification"
+          remove={"app/","docs/","preview/"}
+          original=(reference/".liaraignore").read_text().splitlines()
+          assert remove.issubset(original)
+          ignore="\n".join(line for line in original if line not in remove)+"\n# Staged review inputs only; retain mascot and provenance files\n*.pem\n*.cms\n*.zip\n*.tar\n*.gz\n*.base64\n"
+          assert (stage/".liaraignore").read_text()==ignore,"Unexpected upload filter change"
+          assert not (stage/"public/assets/images/normalized-display").exists()
+          print("Independent source comparison passed:",len(paths-added-modified),"unchanged tracked files; exactly two permitted modifications and one independently hash-approved helper.")
+          PY
+      - name: Install exact provider CLI without credentials
+        run: npm install --prefix "$RUNNER_TEMP/liara-tool" --ignore-scripts --no-audit --no-fund --save-exact @liara/cli@9.7.0
+      - name: Verify isolated target and disabled patient functions
+        env:
+          LIARA_TOKEN: ${{ secrets.LIARA_PUBLIC_DEPLOY_TOKEN }}
+          LIARA_TEAM: ${{ vars.LIARA_PUBLIC_TEAM_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const token=process.env.LIARA_TOKEN;
+          if(!token) throw Error('Missing dedicated public deployment credential');
+          const team=process.env.LIARA_TEAM||'';
+          if(team&&!/^[a-f0-9]{24}$/.test(team))throw Error('Invalid team identifier');
+          const u=new URL('https://api.liara.ir/v1/projects/manokid-public');
+          u.searchParams.set('teamID',team);
+          const r=await fetch(u,{headers:{Authorization:'Bearer '+token},redirect:'error',signal:AbortSignal.timeout(15000)});
+          if(!r.ok)throw Error('Provider authorization or target lookup failed');
+          const {project:p}=await r.json();
+          assert(p?.project_id==='manokid-public'&&p.type==='node'&&p.network?.name==='mano-public-network'&&p.scale>0,'Wrong target or network');
+          assert(Array.isArray(p.envs),'Environment inventory unavailable');
+          const e=new Map(p.envs.map(x=>[x.key,x.value]));
+          const allowed=new Set(['PORT','NODE_ENV','MANO_CARE_LIARA_REVIEW','MANO_CARE_ENABLED','VITE_MANO_PRIVATE_CARE','VITE_MANO_ONLINE_ENABLED','MANO_CLINICAL_SERVICE_ENABLED','VITE_MANO_CATALOG_REVIEW']);
+          assert(e.size===p.envs.length,'Duplicate environment keys');
+          assert([...e.keys()].every(k=>allowed.has(k)),'Unexpected public environment variable; review privately');
+          for(const k of ['MANO_CARE_LIARA_REVIEW','MANO_CARE_ENABLED','VITE_MANO_PRIVATE_CARE','VITE_MANO_ONLINE_ENABLED','MANO_CLINICAL_SERVICE_ENABLED','VITE_MANO_CATALOG_REVIEW']){
+            if(e.get(k)!=='false')throw Error('Public release flag not explicitly disabled: '+k);
+          }
+          assert(e.get('PORT')==='3000'&&e.get('NODE_ENV')==='production','Unexpected public runtime configuration');
+          if([...e.keys()].some(k=>/DATABASE_URL|POSTGRES|FIREBASE_ADMIN|PRIVATE_KEY|SERVICE_ACCOUNT/i.test(k)))throw Error('Sensitive backend configuration present; release blocked');
+          console.log('Isolated public Node app and disabled patient functions verified.');
+          JS
+      - name: Deploy only existing isolated public app
+        env:
+          LIARA_TOKEN: ${{ secrets.LIARA_PUBLIC_DEPLOY_TOKEN }}
+          LIARA_TEAM: ${{ vars.LIARA_PUBLIC_TEAM_ID }}
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$LIARA_TOKEN"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$SOURCE_SHA"
+          cli="$RUNNER_TEMP/liara-tool/node_modules/.bin/liara"
+          if ! "$cli" deploy --api-token "$LIARA_TOKEN" --team-id "$LIARA_TEAM" --app manokid-public --platform node --port 3000 --path "$RUNNER_TEMP/mano-release-source" --build-location iran --no-app-logs --message "MANO public source $SOURCE_SHA" > "$RUNNER_TEMP/liara-deploy-private.log" 2>&1; then
+            echo "::error::Provider deployment failed or could not be verified. Inspect Liara release history privately."
+            exit 1
+          fi
+          echo "Provider CLI returned success; independent HTTPS verification follows."
+      - name: Verify isolated public endpoint without credentials
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import fs from 'node:fs/promises';
+          const base='https://manokid-public.liara.run';
+          const get=async path=>{const r=await fetch(base+path,{redirect:'error',signal:AbortSignal.timeout(20000),headers:{'cache-control':'no-cache'}});if(!r.ok)throw Error('Public endpoint unavailable: '+path);return r};
+          const digest=b=>createHash('sha256').update(b).digest('hex');
+          const marker=await (await get('/mano-release.json')).json();
+          assert.equal(marker.buildKind,'public');
+          assert.equal(digest(Buffer.from(await (await get('/')).arrayBuffer())),marker.indexSha256);
+          const registry=await fs.readFile(process.env.RUNNER_TEMP+'/mano-release-source/src/data/catalog-review/normalized-display-photos.json');
+          assert.equal(digest(registry),marker.displayRegistrySha256);
+          const rows=JSON.parse(registry).entries.filter(e=>e.displayAllowed===true);
+          assert.equal(marker.displayAssetCount,rows.length);
+          for(let i=0;i<rows.length;i+=4)await Promise.all(rows.slice(i,i+4).map(async e=>{
+            assert(/^\/assets\/images\/normalized-display\/[a-f0-9]{64}\.webp$/.test(e.displayPath));
+            const b=Buffer.from(await (await get(e.displayPath)).arrayBuffer());
+            assert.equal(digest(b),e.displaySha256);
+          }));
+          assert.equal((await (await get('/api/ready')).json()).ready,true);
+          console.log('Public image bytes, index and readiness verified.');
+          assert.equal(marker.checkoutCommit,process.env.SOURCE_SHA,'Reported source identity unverified: no domain transfer or release approval');
+          console.log('Reported source SHA matches. No clinical activation or domain migration performed.');
+          JS
