@@ -1652,5 +1652,153 @@
         "releaseApproved": false
       }
     ]
+  },
+  "followupBatch7": {
+    "scope": "Final 19 records triaged; links alone do not verify package storage.",
+    "rows": [
+      {
+        "key": "family:cetirizine-abidi-60",
+        "source": "https://pillix.ir/medicine/med-hy50",
+        "status": "SECONDARY_IDENTITY_LEAD",
+        "releaseApproved": false,
+        "afterOpening": null
+      },
+      {
+        "key": "family:acetagrophen-drops-100",
+        "source": "https://pillix.ir/medicine/med-ecmh",
+        "status": "SECONDARY_IDENTITY_LEAD",
+        "releaseApproved": false,
+        "afterOpening": null
+      },
+      {
+        "key": "family:ibuprofen-pharmachemi-100",
+        "source": "https://pillix.ir/medicine/med-pwsq",
+        "status": "SECONDARY_IDENTITY_LEAD",
+        "releaseApproved": false,
+        "afterOpening": null
+      },
+      {
+        "key": "pack:artiman-zingaman-120",
+        "source": "https://darunet.com/product/شربت-زینگامان-سلامت-گستر-آرتیمان/",
+        "status": "SECONDARY_IDENTITY_LEAD",
+        "releaseApproved": false,
+        "afterOpening": null
+      },
+      {
+        "key": "pack:minoo-gripe-mixture-120",
+        "source": "https://mosbatesabz.com/wp-content/uploads/2019/01/Minoo-Pharmaceutical-Company-Gripe-Mixture-Syrup.jpg",
+        "status": "SOURCE_REVIEW_PENDING",
+        "releaseApproved": false,
+        "afterOpening": null
+      },
+      {
+        "key": "pack:darou-afshan-pedia-ad-plus-k",
+        "source": "https://mosbatesabz.com/product/shaygan-darou-afshan-pedia-a-d-plus-k-oral-drops/",
+        "status": "SECONDARY_IDENTITY_LEAD",
+        "releaseApproved": false,
+        "afterOpening": null
+      },
+      {
+        "key": "pack:healthimin-zinc-gluconate-120",
+        "source": "https://asamdaroo.com/wp-content/uploads/2024/06/Healthimin-Zinc-Gluconate-Syrup.jpg",
+        "status": "PREVIOUS_REVIEW",
+        "releaseApproved": false,
+        "afterOpening": null,
+        "finding": "See followupReview; no storage panel verified."
+      },
+      {
+        "key": "pack:pelaroka-kids-120",
+        "source": "https://darunet.com/product/pelaroka-kids-syrup/",
+        "status": "SECONDARY_IDENTITY_LEAD",
+        "releaseApproved": false,
+        "afterOpening": null
+      },
+      {
+        "key": "pack:prodentine-kids-icecream-70",
+        "source": "https://mer30daru.com/product/27506/prodentine-gel-toothpaste/",
+        "status": "PREVIOUS_REVIEW",
+        "releaseApproved": false,
+        "afterOpening": null,
+        "finding": "See followupReview; no storage panel verified."
+      },
+      {
+        "key": "pack:vivakids-lacinfant-baby-15",
+        "source": "https://darunet.com/wp-content/uploads/2024/05/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%D8%A7%DA%A9%D8%AA-%D8%A7%DB%8C%D9%86%D9%81%D9%86%D8%AA-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2-2.jpg",
+        "status": "SOURCE_REVIEW_PENDING",
+        "releaseApproved": false,
+        "afterOpening": null
+      },
+      {
+        "key": "pack:vitabiotics-immunace-liquid-200",
+        "source": "https://vitaaria.com/vita-biotics/wp-content/uploads/2021/11/Immunace-Liquid-Back-New.webp",
+        "status": "SOURCE_REVIEW_PENDING",
+        "releaseApproved": false,
+        "afterOpening": null
+      },
+      {
+        "key": "pack:baby-and-dad-royal-sleep-30",
+        "source": "https://statics.darukade.com/Images/Products/13494931272202521611.jpg",
+        "status": "SOURCE_REVIEW_PENDING",
+        "releaseApproved": false,
+        "afterOpening": null
+      },
+      {
+        "key": "pack:vitane-irovit-lipo-forte-30",
+        "source": "https://github.com/mhmpharmacy-tech/Mano/blob/cff972241d39c28ffa8a5e202283d359443202f6/docs/review/care-packshot-originals/20261221-residual-nine/vitane-irovit-lipo-forte-30.webp",
+        "status": "SOURCE_REVIEW_PENDING",
+        "releaseApproved": false,
+        "afterOpening": null
+      },
+      {
+        "key": "pack:alltone-allbone-liquid-200",
+        "source": "https://github.com/mhmpharmacy-tech/Mano/blob/359e73485398bce887604db121dcd9ed3d23025d/docs/review/care-packshot-originals/20261221-residual-nine/alltone-allbone-liquid-200.jpg",
+        "status": "SOURCE_REVIEW_PENDING",
+        "releaseApproved": false,
+        "afterOpening": null
+      },
+      {
+        "key": "pack:simorgh-attentalin-120",
+        "source": "https://simorghdarou.com/product/attentalin/",
+        "status": "MANUFACTURER_LABEL_PACK_SIZE_PENDING",
+        "releaseApproved": false,
+        "afterOpening": {
+          "durationDays": 30
+        },
+        "finding": "Manufacturer page states below 30°C, away from direct sunlight, discard 30 days after opening. Page text did not establish 120 mL; verify package before approval.",
+        "unopened": {
+          "temperatureMaxCExclusive": 30,
+          "protectFromDirectSunlight": true
+        }
+      },
+      {
+        "key": "pack:colda-maris-pro-20",
+        "source": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/colda-maris-pro-20.original",
+        "status": "SOURCE_REVIEW_PENDING",
+        "releaseApproved": false,
+        "afterOpening": null
+      },
+      {
+        "key": "pack:colda-maris-plus-20",
+        "source": "https://tachra.com/en/coldamaris-flu-plus",
+        "status": "PRODUCT_NAME_CONFLICT_HOLD",
+        "releaseApproved": false,
+        "afterOpening": null,
+        "finding": "Linked page is COLDAMARIS flu, 20 mL, below 25°C protected from light. Target says Plus; do not transfer storage until exact variant matched."
+      },
+      {
+        "key": "pack:flutizox-jaber-mdi-125-120",
+        "source": "https://pillix.ir/medicine/med-a82z",
+        "status": "SECONDARY_IDENTITY_LEAD",
+        "releaseApproved": false,
+        "afterOpening": null
+      },
+      {
+        "key": "pack:salmex-sina-mdi-25-200",
+        "source": "https://www.daroosazi.com/drug-brands/salmex-25mcg-dose-200dose-inhaler/",
+        "status": "SECONDARY_IDENTITY_LEAD",
+        "releaseApproved": false,
+        "afterOpening": null
+      }
+    ]
   }
 }
