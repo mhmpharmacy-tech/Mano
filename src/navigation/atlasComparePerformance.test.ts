@@ -58,3 +58,15 @@ test('atlas provides direct access to search, categories and comparison',()=>{
   assert.match(source,/disclosure.open=true/);
   assert.ok(source.includes("<AtlasCompare initialCategory={snapshot?.filter} />"));
 });
+
+test('gallery reuses label parsing and compare choices only retry guarded sources', () => {
+  const gallery = readFileSync(new URL('../components/PublicProductPhotos.tsx', import.meta.url), 'utf8');
+  assert.match(gallery, /const coveredUnits = useMemo/);
+  assert.match(gallery, /const matchLabel = createPackageSearchMatcher\(query\)/);
+  assert.doesNotMatch(gallery, /matchesPackageSearch\(searchText, query\)/);
+  const compare = readFileSync(new URL('../components/AtlasCompare.tsx', import.meta.url), 'utf8');
+  assert.match(compare, /memo\(function ProductChoice/);
+  assert.match(compare, /onSelect=\{onToggle\}/);
+  assert.equal(compare.match(/recoverPackshotImage\(event\.currentTarget,/g)?.length, 3);
+  assert.match(compare, /fetchPriority=\{selected \? 'auto' : 'low'\}/);
+});

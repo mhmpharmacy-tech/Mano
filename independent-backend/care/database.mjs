@@ -3,6 +3,7 @@ import { checkServerIdentity } from 'node:tls';
 import pg from 'pg';
 import { digest } from '../policy.mjs';
 import { CareError, requireValue } from './errors.mjs';
+import { readDatabaseClientIdentity } from './database-client-identity.mjs';
 
 export { CareError, requireValue };
 // Default is authenticated TLS. Runtime and operator private-network exceptions
@@ -23,8 +24,9 @@ export function connectDatabase(connectionString, caFile, operator = false, env 
       !(url.hostname === 'mano-db' || (env.MANO_CARE_TEST_DISPOSABLE === 'true' && url.hostname === 'localhost')))) {
     throw new Error('Unencrypted care database transport not explicitly authorized for this private host');
   }
+  const clientIdentity = readDatabaseClientIdentity({ operator, env, plaintext, caFile });
   const pool = new pg.Pool({
-    connectionString, ssl: plaintext ? false : { rejectUnauthorized: true, ...(caFile && { ca: readFileSync(caFile, 'utf8') }),
+    connectionString, ssl: plaintext ? false : { rejectUnauthorized: true, ...clientIdentity, ...(caFile && { ca: readFileSync(caFile, 'utf8') }),
       checkServerIdentity: (_name, certificate) => checkServerIdentity(url.hostname, certificate) },
     max: 6, connectionTimeoutMillis: 4000, idleTimeoutMillis: 15000,
     statement_timeout: 5000, idle_in_transaction_session_timeout: 10000, application_name: 'mano-care',

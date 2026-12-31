@@ -48,6 +48,7 @@ export const PediatricSuspensionReferenceCard: React.FC<{ embedded?: boolean }> 
         <Search className="pointer-events-none absolute right-3.5 top-3.5 h-4 w-4 text-[var(--mano-muted)]" />
         <input
           type="search"
+          aria-label="جست‌وجوی نام دارو در راهنمای آماده‌سازی سوسپانسیون"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           data-testid="suspension-reference-search"

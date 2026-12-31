@@ -19,7 +19,7 @@ on:
       - "scripts/*care*"
       - "scripts/liara-shared-review.mjs"
       - "liara_post_build.sh"
-      - "independent-backend/care/liara-host.mjs"
+      - "independent-backend/care/**"
       - "scripts/iran-packshot-review.ts"
       - "scripts/iran-visual-review.ts"
       - "src/**"
@@ -48,6 +48,16 @@ jobs:
         with:
           node-version: "24"
           cache: npm
+      - name: Validate filtered Liara inputs and exact photo parity
+        run: |
+          set -euo pipefail
+          python3 tests/test-verify-liara-review-inputs.py
+          python3 tests/test-stage-liara-review-inputs.py
+          stage="$(mktemp -d)"
+          rmdir "$stage"
+          trap 'rm -rf -- "$stage"' EXIT
+          python3 scripts/stage-liara-review-inputs.py --checkout "$GITHUB_WORKSPACE" --commit "$(git rev-parse HEAD)" --stage "$stage" > /tmp/mano-liara-input-parity.json
+          (cd "$stage" && node scripts/validate-published-product-photos.mjs)
       - run: npm ci
       - run: npm run check
       - run: npm run build

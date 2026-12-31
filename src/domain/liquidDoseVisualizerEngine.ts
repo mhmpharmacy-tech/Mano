@@ -195,6 +195,11 @@ export function evaluateLiquidDose(
     );
   }
 
+  if (formulation.key === 'ACETAMINOPHEN_DROPS_100' &&
+      (!Number.isInteger(ageMonths) || Number(weightKg.toFixed(1)) !== weightKg ||
+       formulation.mgPerMl !== 100 || formulation.stepMl !== 0.1 || formulation.maxSyringeScaleMl !== 3)) {
+    return makeBlocked('سن را به ماه کامل و وزن را با حداکثر یک رقم اعشار وارد کنید. غلظت قطره و درجه سرنگ را بررسی کنید.');
+  }
   const safeAge = ageMonths;
   const safeWeight = weightKg;
 

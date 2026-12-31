@@ -1,0 +1,18 @@
+export const equipmentScenes: Readonly<Record<string, readonly string[]>>={
+  measuring:['cup','spoon','dropper'],
+  inhaler_spacer:['chamber','chamber','sealedMask','maskedActuation','leaflet','rinse'],
+  nasal_spray:['wash','prime','tilt','tilt','wipe'],
+  antibiotic_suspension:['label','noWater','leaflet','shake','date'],
+  eye_drops:['wash','wipe','eye','eyeDrop','close','wait'],
+  ear_drops:['check','warm','ear','ear','earDrop'],
+  multivitamin_drops:['label','check','dropper','leaflet'],
+  vitamin_ad_d3:['label','units','dropper'],
+  oral_syringe_dropper:['label','syringe','syringe','wipe','rinse'],
+  thermometry:['thermometer','probe','record'],
+  nebulizer_vs_spacer_humidifier:['chamber','nebulizer','mist'],
+  oral_syringe_liquid:['syringe','shake','syringe'],
+  nasal_wash:['saline','wait'],
+  weight_height_measurement:['scale','ruler'],
+  nasal_oral_inhaler_spacer:['tilt','sealedMask','leaflet'],
+  dropper_and_iron_dental_care:['dropper','wipe','label'],
+};

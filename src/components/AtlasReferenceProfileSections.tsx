@@ -340,13 +340,13 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
       <article className="space-y-2.5 rounded-xl border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/55 p-3">
         <h3 className="text-sm font-bold text-[var(--mano-plum-ink)]">
           {profile.storageExact
-            ? 'شرایط نگهداری و پس از بازشدن (مستند)'
+            ? 'شرایط نگهداری و ماندگاری (مستند)'
             : 'شرایط نگهداری (راهنمای عمومی دسته)'}
         </h3>
         <p className="text-sm leading-6">{profile.storageFa}</p>
         {afterOpeningDisplayNoteFa && (
           <dl className="border-t border-[var(--mano-plum-border)] pt-2">
-            <FieldLine label="ماندگاری و نکات پس از بازشدن" value={afterOpeningDisplayNoteFa} />
+            <FieldLine label="ماندگاری و نکات پس از بازشدن یا آماده‌سازی" value={afterOpeningDisplayNoteFa} />
           </dl>
         )}
       </article>

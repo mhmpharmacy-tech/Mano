@@ -24,7 +24,7 @@ export type AppRoute =
   | { name: 'devices'; initialGuideId?: string }
   | { name: 'ask-pharmacist'; initialTopic?: string; loginEntry?: 'family' | 'professional' }
   | { name: 'pharmacist-portal' }
-  | { name: 'care-cards'; loginEntry?: 'family' | 'professional' }
+  | { name: 'care-cards'; loginEntry?: 'family' | 'professional'; linkedCaseId?: string }
   | { name: 'visit-sheet' }
   | { name: 'labs' }
   | { name: 'my-child'; loginEntry?: 'family' | 'professional' };
@@ -39,7 +39,10 @@ export function explicitCareEntryRole(route: AppRoute): 'family' | 'pharmacist' 
   return null;
 }
 
+const careCaseId = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 export function routeToHash(route: AppRoute): string {
+  if(route.name==='care-cards' && route.linkedCaseId && careCaseId.test(route.linkedCaseId))
+    return '#/care-cards?'+new URLSearchParams({login:'family',case:route.linkedCaseId}).toString();
   if ('loginEntry' in route && route.loginEntry) {
     if(route.name === 'my-child' && route.loginEntry === 'family') return '#/family-login';
     if(route.name === 'ask-pharmacist' && route.loginEntry === 'professional' && !route.initialTopic) return '#/professional-login';
@@ -158,8 +161,12 @@ export function parseHashToRoute(hash: string): AppRoute {
         return { name: 'pharmacist-portal' };
       case 'ask-pharmacist':
         return { name: 'ask-pharmacist', initialTopic: query.get('topic') || undefined, ...(loginEntry?{loginEntry}:{}) };
-      case 'care-cards':
-        return { name: 'care-cards', ...(loginEntry?{loginEntry}:{}) };
+      case 'care-cards': {
+        const linkedCaseId=query.get('case');
+        return linkedCaseId && careCaseId.test(linkedCaseId)
+          ? {name:'care-cards',loginEntry:'family',linkedCaseId}
+          : {name:'care-cards',...(loginEntry?{loginEntry}:{})};
+      }
       case 'visit-sheet':
         return { name: 'visit-sheet' };
       case 'labs':

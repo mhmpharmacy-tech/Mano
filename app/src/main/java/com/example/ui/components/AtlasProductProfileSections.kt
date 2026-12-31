@@ -790,7 +790,7 @@ fun AtlasProfileDetailSections(
 
         // 6. Storage & Post-Opening Conditions (Muted Iris-Plum / lavender)
         AtlasColoredSectionCard(
-            title = if (profile.storageExact) "شرایط نگهداری و پس از بازشدن (مستند)" else "شرایط نگهداری (راهنمای عمومی دسته)",
+            title = if (profile.storageExact) "شرایط نگهداری و ماندگاری (مستند)" else "شرایط نگهداری (راهنمای عمومی دسته)",
             icon = Icons.Rounded.Thermostat,
             family = storageFam,
         ) {
@@ -801,7 +801,7 @@ fun AtlasProfileDetailSections(
             )
             atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa)?.let { afterOpen ->
                 HorizontalDivider(color = storageFam.border)
-                AtlasFieldLine("ماندگاری و نکات پس از بازشدن", afterOpen)
+                AtlasFieldLine("ماندگاری و نکات پس از بازشدن یا آماده‌سازی", afterOpen)
             }
         }
 
