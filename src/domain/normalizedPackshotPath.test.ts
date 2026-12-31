@@ -42,12 +42,19 @@ test('source quality follows both the original and the normalized image', () => 
   assert.equal(isLowResolutionPackshot('/unregistered.webp'), false);
 });
 
-test('approved upgrades replace only their own single-package photo, including zoom', () => {
-  assert.deepEqual(upgrades.entries.map(x => x.key).sort(), ['base:mustela-vitamin-barrier-123','base:seagull-kids-sunscreen-spray-spf50','family:elvina-baby-hairbody-250']);
+test('approved upgrades replace only their own pinned source photo, including zoom', () => {
+  assert.deepEqual(upgrades.entries.map(x => x.key).sort(), ['base:mustela-vitamin-barrier-123','base:seagull-kids-sunscreen-spray-spf50','family:elvina-baby-hairbody-250','family:ondansetron-exir']);
   for (const asset of upgrades.entries) {
     const matches = registry.entries.filter(r => r.sourcePath === asset.sourcePath);
     assert.equal(matches.length, 1);
     assert.deepEqual(matches[0].productKeys, [asset.key]);
+    if (asset.key === 'family:ondansetron-exir') {
+      assert.equal(asset.representativeOnly,true);
+      assert.deepEqual(asset.representativeKeys,["family:ondansetron-exir","family:ondansetron-asa","family:ondansetron-daroupakhsh"]);
+      assert.equal(asset.displaySha256,'a38eb756b3554d8df382cd241413ffac5515b9cd79f7d2bd1a2c0c24fcb4828f');
+      assert.equal(asset.labelTextVerified,false);
+      assert.equal(asset.clinicalApprovalGranted,false);
+    }
     const path = normalizedPackshotPath(asset.sourcePath, asset.sourceSha256);
     assert.equal(path, asset.displayPath);
     assert.equal(packshotZoomPath(asset.sourcePath), path);
