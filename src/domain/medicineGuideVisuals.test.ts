@@ -4,20 +4,24 @@ import orsBox from '../data/catalog-review/ors-guide-example.json' with { type: 
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import published from '../data/catalog-review/published-product-photos.json';
+import displayRegistry from '../data/catalog-review/normalized-display-photos.json';
+import upgrades from '../data/catalog-review/approved-packshot-upgrades.json';
 import { approvedFamilyBrowseVisuals, reviewOnlyFamilyVisualKeys } from './familyVisualRegistry.ts';
 import { atlasProductPhotoState } from './publicAtlasProduct.ts';
 import { ALL_MEDICATIONS } from '../data/contentRepository.ts';
-import { medicineGuides, guidePacks, exactProfilePack, profilePacks, profileGroups, type ProfileGroup } from './medicineGuideVisuals.ts';
+import { medicineGuides, additionalGuideExamples, guidePacks, exactProfilePack, profilePacks, profileGroups, type ProfileGroup } from './medicineGuideVisuals.ts';
 
 test('each guide declares its own forms and only published normalized examples', () => {
   assert.deepEqual(Object.keys(medicineGuides).sort(), ALL_MEDICATIONS.map(m=>m.slug).sort());
   for (const [slug,guide] of Object.entries(medicineGuides)) {
     assert.ok(guide.forms.length);
     const examples = guidePacks(slug);
-    assert.equal(examples.length,new Set(Object.values(guide.examples)).size);
+    const expected = [...Object.values(guide.examples), ...(additionalGuideExamples[slug] ?? []).map(p=>p.key)];
+    assert.equal(new Set(expected).size,expected.length);
+    assert.deepEqual(examples.map(p=>p.key), expected);
     for (const example of examples) {
       if (slug === 'ors-oral-rehydration') assert.equal(example.path, orsBox.path);
-      else assert.match(example.path,/^\/assets\/images\/normalized-display\/[a-f0-9]{64}\.webp$/);
+      else assert.match(example.path,/^\/assets\/images\/(normalized-display|packshot-upgrades)\/[a-f0-9]{64}\.webp$/);
     }
   }
 });
@@ -107,4 +111,29 @@ test('corrected direct packaging cannot fall back to an older photo in the profi
   assert.ok(product);
   const selected = exactProfilePack(product.name);
   if(selected) assert.ok(!selected.path.includes(product.sha256));
+});
+
+
+test('every guide visual exists with its registered display digest, including ORS', () => {
+  const all = Object.keys(medicineGuides).flatMap(slug=>guidePacks(slug));
+  assert.equal(all.length,17);
+  for (const photo of all) {
+    const row = displayRegistry.entries.find(r=>r.sourcePath===photo.sourcePath && r.sourceSha256===photo.sourceSha256 && r.displayAllowed);
+    const approved = upgrades.entries.find(r=>r.sourcePath===photo.sourcePath && r.sourceSha256===photo.sourceSha256 && r.displayPath===photo.path);
+    const digest = photo.key===orsBox.key ? orsBox.displaySha256 : approved?.displaySha256 ?? row?.displaySha256;
+    assert.ok(digest,photo.key);
+    if (photo.key!==orsBox.key) assert.equal(photo.path,approved?.displayPath ?? row?.displayPath);
+    assert.equal(createHash('sha256').update(readFileSync('public'+photo.path)).digest('hex'),digest,photo.key);
+  }
+});
+
+test('compound subject guides show distinct named examples without broadening formulation filters', () => {
+  assert.deepEqual(guidePacks('vitamin-d3-iron-drops','drops').map(p=>p.key), ['base:bsk-liposofer','family:pediabest-d3-30','base:vivakids-ad-drops']);
+  assert.deepEqual(guidePacks('antibiotic-suspensions-pediatric','syrup_suspension').map(p=>p.key), ['family:loprax-exir','family:faramox-bd-200','family:zimexir-exir']);
+  const azithro = guidePacks('antibiotic-suspensions-pediatric').find(p=>p.key==='family:zimexir-exir');
+  assert.match(azithro?.name ?? '', /آزیروسین/);
+  assert.equal(exactProfilePack(azithro?.name ?? ''),undefined);
+  const steroid=guidePacks('topical-zinc-vs-steroid-cream','topical').find(p=>p.key==='family:hydrocortisone-irandarou-oint-15');
+  assert.match(steroid?.caption ?? '', /هشدار/);
+  assert.deepEqual(guidePacks('topical-zinc-vs-steroid-cream','drops'),[]);
 });

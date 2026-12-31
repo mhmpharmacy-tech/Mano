@@ -177,3 +177,15 @@ export function atlasDisplayableIdentificationReference(key:string) {
     (reference.kind==='regional_pack' || reference.kind==='adult_pack' || reference.kind==='same_form_strength_other_brand' || reference.kind==='reviewed_alternate')
     ? reference : undefined;
 }
+
+// Owner-authorized public identification thumbnails. Keep these out of the
+// exact-photo resolver and never use them as label or clinical evidence.
+export function atlasOwnerGalleryReference(key:string) {
+  const reference=atlasResidualReference(key);
+  if (!reference?.path) return undefined;
+  if ((key===tamavirReference.productKey && reference.kind==='reviewed_alternate') ||
+      (key==='family:vitabiotics-feroglobin-plus-liquid-200' && reference.kind==='general_only')) {
+    return {...reference,path:reference.path};
+  }
+  return undefined;
+}

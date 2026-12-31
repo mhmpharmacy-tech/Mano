@@ -21,7 +21,8 @@ if (upgrades.schemaVersion === 1 && upgrades.scope === 'display_only') {
     replacements.set(row.sourcePath, asset.displayPath);
   }
 }
-export function packshotZoomPath(path:string):string {
+export function packshotZoomPath(path:string,sourceSha256?:string):string {
+  if (sourceSha256 !== undefined && display.get(path)?.sourceSha256 !== sourceSha256) return path;
   return replacements.get(path) ?? path;
 }
 export function isLowResolutionPackshot(path: string): boolean {
@@ -31,7 +32,7 @@ export function isLowResolutionPackshot(path: string): boolean {
 /** Presentation only; source URL and all clinical/identity bindings remain untouched. */
 export function normalizedPackshotPath(path:string,sourceSha256?:string):string{
   const r=display.get(path);
-  if(!r || (sourceSha256 && r.sourceSha256!==sourceSha256))return path;
+  if(!r || (sourceSha256 !== undefined && r.sourceSha256!==sourceSha256))return path;
   return replacements.get(path) ?? r.displayPath;
 }
 
