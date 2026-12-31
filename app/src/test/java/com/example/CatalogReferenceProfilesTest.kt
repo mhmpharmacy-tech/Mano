@@ -604,7 +604,7 @@ class CatalogReferenceProfilesTest {
         assertEquals(archivedExactStorage - storageHolds, profiles.values.filter { it.storageExact }.map { it.key }.toSet())
         val reconciled = rawByKey.filterValues { it.optString("storageReconciliation20261226") == "exact_package_source_required" }.keys
         assertEquals(reviewedKeys, reconciled)
-        for (key in reconciled - verifiedStorageAdditions - secondary359 - "base:alhavi-adokid") {
+        for (key in reconciled - verifiedStorageAdditions - secondary359 - "base:alhavi-adokid" - "family:ibukim-hakim") {
             val profile = requireNotNull(profiles[key])
             assertFalse(profile.storageExact)
             assertTrue(profile.storageFa.contains("بروشور همین بسته تأیید نشده"))
@@ -892,6 +892,8 @@ class CatalogReferenceProfilesTest {
                 } else if (obj.getString("key") == "base:pediabest-ad-drops") {
                     assertTrue(obj.getString("storageFa").contains("برچسب آرشیوی"))
                     assertTrue(obj.getString("afterOpeningNoteFa").contains("برچسب آرشیوی"))
+                } else if (obj.has("storageReview306")) {
+                    assertTrue(obj.getJSONObject("storageReview306").getString("scope") in setOf("manufacturer_form_strength_no_volume", "general_guidance_only"))
                 } else if (obj.getString("key") in batch336) {
                     assertTrue(obj.getJSONObject("storageReview336").getString("scope") in setOf("matching_label_only", "general_guidance_only", "prepared_and_opened_only"))
                 } else if (obj.getString("key") in secondary359 || obj.getString("key") in batch353) assertTrue(obj.getString("storageFa").startsWith("راهنمای عمومی بر اساس منبع ثانویه")) else assertEquals("شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.", obj.getString("storageFa"))
@@ -912,6 +914,16 @@ class CatalogReferenceProfilesTest {
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
         assertEquals(277, storageQuarantinedCount)
+        val general306 = rawByKey.filterValues { it.has("storageReview306") }
+        assertEquals(15, general306.size)
+        for ((key, raw) in general306) {
+            val entry = profiles.getValue(key)
+            assertFalse(entry.storageExact)
+            assertTrue("storageExact" in entry.missingFields)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val makerNote = key == "family:ibukim-hakim" || key == "family:metoclopramide-hakim-15"
+            assertTrue(entry.storageFa.startsWith(if (makerNote) "طبق بروشور حکیم برای همین شکل و قدرت، بدون ذکر حجم" else "راهنمای عمومی بر اساس منبع ثانویه"))
+        }
         assertEquals(40, batch336.size)
         assertEquals(30, review336.size)
         assertEquals(setOf("family:olantin-sina-5"), review336.intersect(batch353.keys))

@@ -683,7 +683,7 @@ test('original 75 reconciled storage records remain held except explicitly scope
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled.filter(row => row.key !== 'pack:alltone-allbone-liquid-200' && row.key !== 'base:alhavi-adokid' && !general359.has(row.key) && row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved48) && !(row.key in approved23) && !(row.key in approved15))) {
+  for (const row of reconciled.filter(row => row.key !== 'family:ibukim-hakim' && row.key !== 'pack:alltone-allbone-liquid-200' && row.key !== 'base:alhavi-adokid' && !general359.has(row.key) && row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved48) && !(row.key in approved23) && !(row.key in approved15))) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -1950,5 +1950,67 @@ test('40 reviewed records: 30 exact, seven conditional and three general notes',
     assert.equal(row.storageFa,parts[0],key);
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
     for(const part of parts) assert.ok(html.includes(part),key);
+  }
+});
+
+test('Storage review: 2 volume-unspecified leaflets and 13 general notes retain exact package holds', () => {
+  const cases: Record<string,string[]> = {
+  "family:ibukim-hakim": [
+    "طبق بروشور حکیم برای همین شکل و قدرت، بدون ذکر حجم: در دمای کمتر از ۳۰ درجه و دور از نور، محفوظ از یخ‌زدگی و دور از دسترس کودکان."
+  ],
+  "family:metoclopramide-hakim-15": [
+    "طبق بروشور حکیم برای همین شکل و قدرت، بدون ذکر حجم: در جعبه، دور از نور و رطوبت، در دمای کمتر از ۳۰ درجه و محفوظ از یخ‌زدگی."
+  ],
+  "base:bebelac-ar": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر خشک در جای خشک و خنک نگهداری شود."
+  ],
+  "base:bebelac-lf": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر خشک در جای خشک و خنک نگهداری شود."
+  ],
+  "base:supramil-2": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر خشک در جای خشک و خنک و خارج از یخچال نگهداری شود."
+  ],
+  "base:irox-sweet-sleep-shampoo": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط شامپوی موی سوییت اسلیپ ۲۰۰ گرمی: در دمای اتاق و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:aptamil-ha2-400": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر خشک در جای خشک و خنک نگهداری شود."
+  ],
+  "family:aptamil-pdf-400": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر خشک در جای خشک و خنک و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:cerelac-nutribiscuit": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط برای مدل گندمی ۸۰ گرمی: در جای خشک و خنک و دور از نور خورشید نگهداری شود."
+  ],
+  "family:cerelac-wheat-date-milk": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر خشک در جای خشک و خنک نگهداری شود."
+  ],
+  "family:fluticomax-nasal-200": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط راهنمای عمومی اسپری ۲۰ میلی‌لیتری؛ تعداد پاف تأیید نشده. درون جعبه، زیر ۳۰ درجه سانتی‌گراد، از یخ‌زدگی محافظت شود؛ پس از هر بار مصرف درپوش محکم بسته شود. دور از دسترس کودکان."
+  ],
+  "family:pimoderm-tehranchemie-cream-30": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در جای خشک و خنک و دور از گرما و تابش مستقیم نور و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:misswake-kitty-50": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در جای خشک و خنک، دور از نور مستقیم و دسترس کودکان نگهداری شود."
+  ],
+  "pack:frice-kids-gel": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: دور از نور مستقیم خورشید و در دمای معتدل، دور از دسترس کودکان نگهداری شود."
+  ],
+  "pack:facedoux-hydrasome-hand-75": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: دور از دسترس کودکان نگهداری شود. دمای اختصاصی و مهلت پس از بازکردن مشخص نیست."
+  ]
+};
+  assert.equal(Object.keys(cases).length,15);
+  for (const [key,[text]] of Object.entries(cases)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row,key);
+    assert.equal(row.storageExact,false,key);
+    assert.ok(row.missingFields.includes('storageExact'),key);
+    assert.equal(row.storageFa,text,key);
+    const manufacturer = key==='family:ibukim-hakim' || key==='family:metoclopramide-hakim-15';
+    assert.ok(text.startsWith(manufacturer ? 'طبق بروشور حکیم برای همین شکل و قدرت، بدون ذکر حجم' : 'راهنمای عمومی بر اساس منبع ثانویه'),key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(html.includes(text),key);
   }
 });
