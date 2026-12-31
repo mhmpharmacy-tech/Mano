@@ -1,0 +1,27 @@
+name: MANO Tacril source quality review
+on:
+  pull_request:
+    paths:
+      - 'scripts/photo-review/review-tacril-source-quality.py'
+      - '.github/workflows/mano-tacril-source-quality.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - run: python scripts/photo-review/review-tacril-source-quality.py "$RUNNER_TEMP/tacril-review"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tacril-source-quality-review
+          path: ${{ runner.temp }}/tacril-review/
+          retention-days: 3
+          if-no-files-found: error
