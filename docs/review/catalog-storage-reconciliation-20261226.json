@@ -1891,7 +1891,28 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "صاحب پروانه داروسازی تهران شیمی، سازنده آفا شیمی. مجاز یا ممنوع بودن یخچال صریحاً بررسی شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه داروسازی تهران شیمی، سازنده آفا شیمی. مجاز یا ممنوع بودن یخچال صریحاً بررسی شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر.",
+        "comparativeStorageReview": {
+          "scope": "review_only",
+          "appliesToIranianPack": false,
+          "comparisonFa": "اجازهٔ نگهداری در دمای اتاق بین منابع یکسان نیست.",
+          "sources": [
+            {
+              "productFa": "سفیکسیم Aurobindo آمریکا، ۵۰ میلی‌لیتر",
+              "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=068e6edd-a5fe-40d8-8dcf-ac82b78dced4",
+              "locator": "§§2, 16 · NDC 65862-751-50",
+              "findingFa": "پودر در ۲۰ تا ۲۵ درجهٔ سانتی‌گراد. پس از تهیه، در ظرف کاملاً بسته تا ۱۴ روز در دمای اتاق یا یخچال. باقی‌مانده پس از ۱۴ روز دور ریخته شود.",
+              "match": "ingredient_strength_form_and_volume"
+            },
+            {
+              "productFa": "آفاکسیم آفا شیمی",
+              "url": "https://afachemi.com/products/afixim/",
+              "locator": "بخش سوسپانسیون و شرایط نگهداری عمومی",
+              "findingFa": "پودر زیر ۳۰ درجه و دور از نور و رطوبت. پس از تهیه تا ۱۴ روز در یخچال، دور از یخ‌زدگی. برند متفاوت است و حجم در بخش نگهداری مشخص نشده است.",
+              "match": "additional_comparator"
+            }
+          ]
+        }
       },
       {
         "key": "family:afaxim-afachemi",
@@ -1909,7 +1930,21 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "صاحب پروانه بهستان فارمد، سازنده نامشخص در پیلیکس. مجاز یا ممنوع بودن یخچال صریحاً بررسی شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه بهستان فارمد، سازنده نامشخص در پیلیکس. مجاز یا ممنوع بودن یخچال صریحاً بررسی شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر.",
+        "comparativeStorageReview": {
+          "scope": "review_only",
+          "appliesToIranianPack": false,
+          "comparisonFa": "برچسب آمریکایی با حجم و غلظت یکسان است. نقش سازنده و صاحب پروانهٔ ایرانی و شرایط یخچال باید از روی بسته تأیید شود.",
+          "sources": [
+            {
+              "productFa": "سفیکسیم Aurobindo آمریکا، ۱۰۰ میلی‌لیتر",
+              "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=068e6edd-a5fe-40d8-8dcf-ac82b78dced4",
+              "locator": "§§2, 16 · NDC 65862-751-01",
+              "findingFa": "پودر در ۲۰ تا ۲۵ درجهٔ سانتی‌گراد. پس از تهیه، در ظرف کاملاً بسته تا ۱۴ روز در دمای اتاق یا یخچال. باقی‌مانده پس از ۱۴ روز دور ریخته شود.",
+              "match": "ingredient_strength_form_and_volume"
+            }
+          ]
+        }
       },
       {
         "key": "family:clavicillin-kowsar",
@@ -1954,7 +1989,28 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "صاحب پروانه داروسازی تولید دارو، سازنده داروسازی تولید دارو. دمای پس از تهیه و مهلت دورریزی از روی همین حجم بررسی شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه داروسازی تولید دارو، سازنده داروسازی تولید دارو. دمای پس از تهیه و مهلت دورریزی از روی همین حجم بررسی شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر.",
+        "comparativeStorageReview": {
+          "scope": "review_only",
+          "appliesToIranianPack": false,
+          "comparisonFa": "مهلت‌های ۵ و ۱۰ روز به دو برچسب متفاوت تعلق دارند.",
+          "sources": [
+            {
+              "productFa": "زیتروماکس آمریکا، ۳۰ میلی‌لیتر",
+              "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+              "locator": "§§2, 16 · NDC 0069-3140-19",
+              "findingFa": "پودر زیر ۳۰ درجهٔ سانتی‌گراد. پس از تهیه در ۵ تا ۳۰ درجه، حداکثر ۱۰ روز. باقی‌مانده در پایان دورهٔ تجویزشده دور ریخته شود.",
+              "match": "ingredient_strength_form_and_volume"
+            },
+            {
+              "productFa": "زیتروماکس بریتانیا، ۳۰ میلی‌لیتر",
+              "url": "https://www.medicines.org.uk/emc/product/3006/smpc",
+              "locator": "§§6.3–6.5",
+              "findingFa": "پس از تهیه ۵ روز. در بخش نگهداری احتیاط ویژه‌ای درج نشده است.",
+              "match": "additional_comparator"
+            }
+          ]
+        }
       },
       {
         "key": "family:azithromycin-farabi",
@@ -1981,7 +2037,28 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "صاحب پروانه داروسازی تهران شیمی، سازنده آفا شیمی. مدت مجاز در اتاق و یخچال جداگانه ثبت شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه داروسازی تهران شیمی، سازنده آفا شیمی. مدت مجاز در اتاق و یخچال جداگانه ثبت شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر.",
+        "comparativeStorageReview": {
+          "scope": "review_only",
+          "appliesToIranianPack": false,
+          "comparisonFa": "مدت مجاز و امکان نگهداری در اتاق به فرمول وابسته است.",
+          "sources": [
+            {
+              "productFa": "آموکسی‌سیلین بدون قند Flamingo بریتانیا، ۱۰۰ میلی‌لیتر",
+              "url": "https://www.medicines.org.uk/emc/product/14146/pil",
+              "locator": "§5",
+              "findingFa": "پودر در بطری کاملاً بسته، حداکثر ۲۵ درجهٔ سانتی‌گراد. پس از تهیه تا ۷ روز در یخچال در ۲ تا ۸ درجه.",
+              "match": "ingredient_strength_form_and_volume"
+            },
+            {
+              "productFa": "آفاموکس آفا شیمی",
+              "url": "https://afachemi.com/products/afamox-suspension/",
+              "locator": "شرایط نگهداری",
+              "findingFa": "پودر زیر ۳۰ درجه و دور از رطوبت. پس از تهیه تا ۷ روز در دمای اتاق یا ۱۴ روز در یخچال. حجم و فرمول بستهٔ تهران شیمی احراز نشده‌اند.",
+              "match": "additional_comparator"
+            }
+          ]
+        }
       },
       {
         "key": "family:coamoxiclav-tehranchemie-125",
@@ -2008,7 +2085,35 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "صاحب پروانه لابراتوار داروسازی و بهداشتی شفا، سازنده نامشخص در پیلیکس. نسبت دو جزء و حجم نهایی با مهلت دورریزی تطبیق داده شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه لابراتوار داروسازی و بهداشتی شفا، سازنده نامشخص در پیلیکس. نسبت دو جزء و حجم نهایی با مهلت دورریزی تطبیق داده شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر.",
+        "comparativeStorageReview": {
+          "scope": "review_only",
+          "appliesToIranianPack": false,
+          "comparisonFa": "حتی در حجم و غلظت یکسان، مهلت‌های ۷ و ۱۰ روز متفاوت‌اند.",
+          "sources": [
+            {
+              "productFa": "آگمنتین بریتانیا، ۱۰۰ میلی‌لیتر",
+              "url": "https://www.medicines.org.uk/emc/product/278/smpc",
+              "locator": "§§6.3–6.5",
+              "findingFa": "پودر در ظرف اصلی حداکثر ۲۵ درجهٔ سانتی‌گراد. پس از تهیه حداکثر ۷ روز در ۲ تا ۸ درجه، بدون انجماد.",
+              "match": "ingredient_strength_form_and_volume"
+            },
+            {
+              "productFa": "آگمنتین آمریکا، ۱۰۰ میلی‌لیتر",
+              "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04a31a42-d79e-bbb4-e063-6394a90a63ee",
+              "locator": "§16 · NDC 71297-240-35",
+              "findingFa": "پودر حداکثر ۲۵ درجه. پس از تهیه در یخچال، دورریزی باقی‌مانده پس از ۱۰ روز.",
+              "match": "additional_comparator"
+            },
+            {
+              "productFa": "آفاکلاو آفا شیمی",
+              "url": "https://afachemi.com/products/afaclav/",
+              "locator": "بخش سوسپانسیون آماده",
+              "findingFa": "پودر خشک زیر ۲۵ درجه و در جای خشک. پس از تهیه در یخچال، بدون انجماد، دورریزی پس از ۷ روز. این برند با محصول شفا متفاوت است.",
+              "match": "additional_comparator"
+            }
+          ]
+        }
       },
       {
         "key": "family:coamoxiclav-afachemi-125",
@@ -2455,7 +2560,8 @@
         "family:coamoxiclav-afachemi-125"
       ],
       "independentlyReverified": false
-    }
+    },
+    "comparativeReviewPolicyFa": "برای پنج ردیف فاقد منبع اختصاصی، نخستین مرجع بر پایهٔ مادهٔ مؤثره، شکل خوراکی، غلظت و حجم نهایی انتخاب شده است. این اطلاعات تنها برای مقایسهٔ داروساز است. مهلت‌ها از زمان تهیه با آب محاسبه می‌شوند. دستور نگهداری بستهٔ ایرانی همچنان نیازمند تأیید است."
   },
   "followupEvidenceReview": {
     "date": "2026-12-26",
