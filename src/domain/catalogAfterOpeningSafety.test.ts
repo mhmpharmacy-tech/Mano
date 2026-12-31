@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 340 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 338 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 340);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 371);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 338);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 373);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -2423,4 +2423,18 @@ test('six pharmacist readings cover only prepared suspension and never appear on
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
     assert.ok(!html.includes(row.text),key);
   }
+});
+
+test('Pimoderm 1% tube opening interval is scoped to both label weights; Irox variants remain distinct',()=>{
+  for(const [size,fa] of [['15','۱۵'],['30','۳۰']]){
+    const productKey='family:pimoderm-tehranchemie-cream-'+size;
+    const row=getCatalogReferenceProfile(productKey);
+    assert.equal(row?.reportedPackFa,size+' گرم');
+    assert.equal(row?.storageExact,false);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey}));
+    assert.ok(html.includes('تیوب '+fa+' گرمی: مهلت مصرف پس از اولین بازکردن تیوب ۲۱ روز'));
+    assert.ok(html.includes('طول دورهٔ درمان نیست'));
+  }
+  assert.match(getCatalogReferenceProfile('base:irox-sweet-sleep-shampoo')?.identityConflictFa ?? '',/سر و بدن/);
+  assert.equal(getCatalogReferenceProfile('base:irox-sweet-sleep-hair-body')?.reportedPackFa,'200 g');
 });

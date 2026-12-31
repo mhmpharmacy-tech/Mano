@@ -728,6 +728,13 @@ class CatalogReferenceProfilesTest {
         assertNull(conflict.authorizationHolderFa)
         assertNull(conflict.reportedPackFa)
         assertNotNull(conflict.identityConflictFa)
+        assertTrue(conflict.identityConflictFa.orEmpty().contains("سر و بدن"))
+        for (weight in listOf("15", "30")) {
+            val tube = profiles.getValue("family:pimoderm-tehranchemie-cream-$weight")
+            assertEquals("$weight گرم", tube.reportedPackFa)
+            assertFalse(tube.storageExact)
+            assertTrue(atlasAfterOpeningDisplayNoteFa(tube.afterOpeningNoteFa).orEmpty().contains("بازکردن تیوب ۲۱ روز"))
+        }
 
         // Verify Batch 3 Similac pack-size conflict re-reviews retain active conflict holds
         val neoSure = requireNotNull(profiles["family:similac-neosure-400"])
@@ -1367,8 +1374,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(340, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(371, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(338, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(373, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             6,
             notes.zip(displayNotes)
