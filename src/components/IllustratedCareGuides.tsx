@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-type Motif = 'wash'|'check'|'inhaler'|'breath'|'puff'|'spacer'|'mask'|'rinse'|'dropper'|'nose'|'wipe'|'spray'|'diaper'|'water'|'dry'|'barrier'|'warning';
+type Motif = 'wash'|'check'|'inhaler'|'breath'|'puff'|'spacer'|'mask'|'maskedPuff'|'rinse'|'dropper'|'nose'|'wipe'|'spray'|'diaper'|'water'|'dry'|'barrier'|'warning';
 type Step = { title: string; text: string; art: Motif };
 type Guide = { id: string; title: string; note: string; steps: Step[]; sources: {title:string; url:string}[] };
 
@@ -19,7 +19,7 @@ const guides: Guide[] = [
     steps:[
       {title:'اتصال',text:'درپوش‌ها را بررسی کنید و اسپری سازگار را به دمیار وصل کنید.',art:'spacer'},
       {title:'قرار دادن ماسک',text:'ماسک مناسب سن را بدون فشار آزاردهنده روی بینی و دهان بگذارید تا هوا نشت نکند.',art:'mask'},
-      {title:'یک پاف',text:'یک پاف تجویزشده داخل محفظه بزنید و اجازه دهید کودک مطابق دستور دمیار آرام نفس بکشد. هر پاف جداگانه است.',art:'puff'},
+      {title:'یک پاف',text:'یک پاف تجویزشده داخل محفظه بزنید و اجازه دهید کودک مطابق دستور دمیار آرام نفس بکشد. هر پاف جداگانه است.',art:'maskedPuff'},
       {title:'پایان',text:'ماسک را بردارید. پس از کورتون، در صورت توانایی دهان را آبکشی و آب را بیرون بریزید و پوست صورت را پاک کنید.',art:'rinse'},
     ], sources:[{title:'CDC · اسپری و دمیار',url:'https://www.cdc.gov/asthma/pdfs/Inhaler_Spacer_FactSheet.pdf'}],
   },
@@ -73,12 +73,13 @@ function Illustration({art}:{art:Motif}) {
     {art==='breath'&&<g><path d="M76 15q-18 8-16 22l-7 11 11 4q-1 16 15 22l8 10" fill="#f7dfc7"/><path d="M55 50H25m0 0 7-6m-7 6 7 6" stroke="#178d99"/></g>}
     {art==='puff'&&<><g transform="translate(1 0)">{inhaler}</g><path d="M100 20q-18 9-16 23l-7 11 13 4q-1 15 15 21" fill="#f7dfc7"/><path d="M77 54H67" stroke="#178d99"/></>}
     {art==='spacer'&&<g transform="translate(4 0)">{inhaler}{chamber}</g>}
-    {art==='mask'&&<g transform="translate(0 0)">{chamber}<path d="M170 13q-17 7-18 18l-6 11 10 5q-2 24 14 34" fill="#f7dfc7" opacity=".85"/></g>}
+    {(art==='mask'||art==='maskedPuff')&&<g transform="translate(0 0)">{chamber}<path d="M170 13q-17 7-18 18l-6 11 10 5q-2 24 14 34" fill="#f7dfc7" opacity=".85"/></g>}
+    {art==='maskedPuff'&&<g stroke="#168479" strokeWidth="3"><path d="M76 58h53" strokeDasharray="3 5"/><path d="M40 8v8m-5-4 5 4 5-4"/></g>}
     {art==='rinse'&&<g><path d="M29 35h36l-4 46H34z" fill="white"/><path d="M33 55h29l-2 23H35z" fill="#9bd4e6"/><path d="M107 25q-14 6-14 20l-6 10 11 4q0 14 15 20" fill="#f7dfc7"/></g>}
     {art==='wash'&&<g><path d="M28 23h40v10H43v11H32V29H28z" fill="#bedbdc"/><path d="M35 50v9m8-9v9m8-9v9" stroke="#1596b0"/><path d="M23 71q25-13 43-6l22 10q-15 12-37 9z" fill="#f7dfc7"/></g>}
     {art==='nose'&&<g transform="translate(13 5)">{nose}</g>}
-    {art==='dropper'&&<><g transform="translate(17 7)">{nose}</g><g transform="translate(120 -5) rotate(160)">{bottle}</g><g transform="translate(116 39) scale(.55)">{drop}</g></>}
-    {art==='spray'&&<g><g transform="translate(-8 10)">{spray}</g><path d="M112 24q12-12 22 0l22 34q6 18-10 20l-24-7-25 7q-15-2-9-20z" fill="#f7dfc7"/><path d="M122 31v37" stroke="#a77766"/><ellipse cx="101" cy="64" rx="8" ry="5" fill="#b98977"/><ellipse cx="143" cy="64" rx="8" ry="5" fill="#b98977"/><path d="M52 31l13 9" stroke="#1596b0" strokeDasharray="2 4"/></g>}
+    {art==='dropper'&&<>{nose}<g><rect x="81" y="4" width="29" height="25" rx="7" fill="#b4e1d8"/><path d="M83 29h25l-8 12-4 3-4-3z" fill="white"/></g><g transform="translate(96 54) scale(.55)">{drop}</g></>}
+    {art==='spray'&&<g><g transform="translate(0 5) scale(.8)">{spray}</g><path d="M113 20q-12 22-19 39q-4 17 12 20l16-4 15 4q16-3 12-20-7-17-19-39" fill="#f7dfc7"/><path d="M122 35v42" stroke="#a77766"/><ellipse cx="107" cy="67" rx="6" ry="4" fill="#b98977"/><ellipse cx="137" cy="67" rx="6" ry="4" fill="#b98977"/><path d="M108 61l-8-9m0 0 1 6m-1-6 6 2M136 61l8-9m0 0-1 6m1-6-6 2" stroke="#168479"/></g>}
     {art==='wipe'&&<g><g transform="translate(10 4)">{nose}</g><path d="M103 65l26-22 22 24-27 18z" fill="white"/></g>}
     {art==='diaper'&&<g transform="translate(45 0)">{diaper}<path d="M26 39l15 5m32-5-15 5" stroke="#168479"/></g>}
     {art==='water'&&<g transform="translate(45 7)"><g transform="translate(30 35)">{drop}</g><g transform="translate(49 44) scale(.75)">{drop}</g><path d="M0 65q28-13 58 0" stroke="#1596b0"/></g>}
