@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 438 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 415 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 438);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 273);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 415);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 296);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -157,6 +157,160 @@ const batchThreeNotes: Record<string,string> = {
   "family:zimexir-exir": "۱۰ روز پس از تهیه",
   "pack:bildex-raha-250": "چهار ماه"
 };
+const approved38: Record<string,[string,string]> = {
+  "family:zoviramin-amin-120": [
+    "دارو در بسته‌بندی اصلی و دمای زیر ۳۰ درجهٔ سانتی‌گراد و دور از نور و رطوبت نگهداری شود. از یخ‌زدگی محافظت شود.",
+    "پس از تهیه: ۳۰ روز؛ سپس دورریز. دمای مستقل محلول تصریح نشده است."
+  ],
+  "pack:doobis-protein-child-chocolate-300": [
+    "دور از نور و در دمای زیر ۲۵ درجهٔ سانتی‌گراد نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:karen-enterameal-pediatrics-vanilla-400": [
+    "پودر را جای خشک و خنک، زیر ۲۵ درجهٔ سانتی‌گراد و دور از تابش نور نگه دارید.",
+    "محتویات قوطی را پس از باز کردن حداکثر تا دو هفته مصرف کنید. قوطی بازشده را در یخچال نگذارید. محلول آماده بلافاصله مصرف شود."
+  ],
+  "pack:gmp-prokid-capsules-10": [
+    "در جای خشک، دور از نور، زیر ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:pediamond-lactoferrin-orange-30": [
+    "زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت و دور از دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:vivakids-kidybiome-inulin-baby-15": [
+    "در محل تاریک و خشک، زیر ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:acetaminophen-kharazmi-susp": [
+    "در دمای زیر ۳۰ درجهٔ سانتی‌گراد و دور از نور و دسترس کودکان نگه دارید. از یخ‌زدگی محافظت کنید. پس از انقضا مصرف نکنید.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:afamox-afachemi": [
+    "پودر خشک آفاموکس را در دمای زیر ۳۰ درجهٔ سانتی‌گراد و دور از رطوبت نگه دارید.",
+    "پس از تهیه: ۷ روز در دمای اتاق یا ۱۴ روز در یخچال؛ سپس دورریز."
+  ],
+  "family:amoxicillin-kowsar": [
+    "پودر خشک آموکسی‌سیلین کوثر را در دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم، رطوبت و دسترس کودکان نگه دارید.",
+    "پس از تهیه: در یخچال، دور از یخ‌زدگی؛ پس از ۷ روز دورریز."
+  ],
+  "family:bromhexine-kharazmi-60": [
+    "در بسته‌بندی اصلی و در دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور، یخ‌زدگی و دسترس کودکان نگه دارید.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:dicolic-gut-kharazmi": [
+    "در دمای زیر ۳۰ درجهٔ سانتی‌گراد و دور از نور و دسترس کودکان نگه دارید. از یخ‌زدگی محافظت کنید.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:fexofenadine-kharazmi-120": [
+    "در دمای زیر ۳۰ درجهٔ سانتی‌گراد نگه دارید و از یخ‌زدگی محافظت کنید.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:neotadine-abidi-120": [
+    "شربت را در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و دور از دسترس و دید کودکان نگه دارید. از یخ‌زدگی محافظت کنید.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:plamid-gut-kharazmi-15": [
+    "در بسته‌بندی اصلی، در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگه دارید. از یخ‌زدگی محافظت کنید.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:ravizone-raha-nasal-20": [
+    "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و دور از دید و دسترس کودکان نگه دارید. از یخ‌زدگی محافظت کنید.",
+    "بعد از هر بار مصرف درپوش را محکم ببندید. یک ماه پس از بازشدن درپوش ظرف، باقی‌ماندهٔ دارو را دور بریزید."
+  ],
+  "family:stadex-raha-200": [
+    "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگه دارید. از یخ‌زدگی محافظت کنید.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:children-advalgin-abidi-120": [
+    "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و دور از دسترس و دید کودکان نگه دارید. از یخ‌زدگی محافظت کنید.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "base:irox-nappy-cream-10": [
+    "در دمای اتاق، دور از نور خورشید و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "base:irox-nappy-cream-20": [
+    "در دمای اتاق، دور از دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "base:irox-sweet-sleep-hair-body": [
+    "در دمای اتاق، دور از دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:irox-baby-moisturizer-50": [
+    "در دمای اتاق، دور از نور خورشید و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "base:abidi-ferro-fort-children": [
+    "پیش از بازکردن، بطری را ایستاده و در بسته‌بندی اصلی، دور از نور و در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد نگهداری کنید. دور از دید و دسترس کودکان باشد و یخ نزند.",
+    "پس از بازکردن، بطری را ایستاده و در بسته‌بندی اصلی در یخچال بگذارید. از یخ‌زدگی محافظت کنید و پس از گذشت یک ماه از اولین بازکردن، مصرف نکنید."
+  ],
+  "base:kharazmi-adsol": [
+    "در بسته‌بندی اصلی، در محل خشک و خنک با دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از دسترس کودکان و محافظت‌شده از یخ‌زدگی نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "base:kimiakala-lipiferr-forte": [
+    "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:bsk-dear-bear-multi-60": [
+    "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:kasra-vitargin-200": [
+    "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور، رطوبت، یخ‌زدگی و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:kimazi-lipiferr-drops-30": [
+    "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+    "یک ماه پس از بازشدن، باقی‌ماندهٔ بطری را دور بریزید."
+  ],
+  "pack:bebewink-defense-strawberry-150": [
+    "در بسته‌بندی اصلی، به‌صورت ایستاده در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد و دور از دید و دسترس کودکان نگهداری شود.",
+    "پس از باز کردن بطری در یخچال نگهداری شود؛ مهلت مصرف از زمان بازشدن یک ماه است."
+  ],
+  "pack:bsk-clever-kids-200-30": [
+    "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دید و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:natures-plenty-kids-multi-effervescent-strawberry-20": [
+    "در جای خشک و خنک، دور از دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:pediabest-multi-iron-zinc-30": [
+    "در جای خشک و خنک، دور از گرما، نور و دسترس کودکان و در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد نگهداری شود.",
+    "پس از بازشدن در یخچال نگهداری و حداکثر تا ۳۰ روز مصرف شود."
+  ],
+  "pack:simorgh-simovit-multivitamin-30": [
+    "داخل جعبه، زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+    "پس از هر بار مصرف در بطری بسته شود. پس از بازشدن تا یک ماه قابل مصرف است؛ نگهداری در یخچال ترجیح دارد."
+  ],
+  "pack:smarty-max-attention-focus-150": [
+    "در جای خشک، زیر ۲۵ درجهٔ سانتی‌گراد و دور از دسترس اطفال نگهداری شود.",
+    "پس از مصرف در بطری کاملاً بسته شود. برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:suprabion-calcitra-200": [
+    "در جای خشک و خنک، در دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:vanda-hemosom-plus-150": [
+    "در بسته‌بندی اصلی، در دمای اتاق و زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور مستقیم، رطوبت و دسترس اطفال نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:vitarol-kharazmi-d3-30": [
+    "در محل خشک و خنک، زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم و دسترس کودکان نگهداری شود.",
+    "پس از هر بار مصرف در بطری محکم بسته شود. برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:vivakids-calcijoy-200": [
+    "در جای خشک و خنک، زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و دور از دید و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:vivakids-lacinfant-baby-15": [
+    "در محل تاریک و خشک، در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ]
+};
 const batchFourStorage: Record<string,string> = {
   "pack:colda-maris-plus-20": "مدل پلاس",
   "pack:colda-maris-pro-20": "۵ تا ۳۰",
@@ -179,7 +333,7 @@ test('original 75 reconciled storage records remain held except explicitly scope
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage))) {
+  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38))) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -239,7 +393,11 @@ test('four Cosar packs expose approved exact reconstitution clocks, not treatmen
     assert.match(html, /پس از بازشدن یا آماده‌سازی/);
     assert.doesNotMatch(html, /معمولاً ۷ تا ۱۴ روز/);
   }
-  for (const key of ['family:amoxicillin-kowsar', 'family:coamoxiclav-jaber']) {
+  const iramox = getCatalogReferenceProfile('family:amoxicillin-kowsar');
+  assert.equal(iramox?.storageExact,true);
+  assert.match(iramox?.afterOpeningNoteFa ?? '',/پس از تهیه: در یخچال.*۷ روز/);
+  assert.ok(iramox?.sources.some(url=>url.includes('AW.LIF_.IRAM_')));
+  for (const key of ['family:coamoxiclav-jaber']) {
     assert.equal(getCatalogReferenceProfile(key)?.storageExact, false, key);
   }
 });
@@ -351,4 +509,17 @@ test('batch four applies only general storage and keeps Plus and Pro separate', 
     assert.doesNotMatch(p.afterOpeningNoteFa ?? '',/۷ تا ۱۴|قطره‌چکان/);
   }
   assert.equal(getCatalogReferenceProfile('pack:alltone-allbone-liquid-200')?.storageExact,false);
+});
+
+test('38 pharmacist-reviewed packages: verify both displayed storage fields independently', () => {
+  assert.equal(Object.keys(approved38).length,38);
+  for(const [key,[storage,note]] of Object.entries(approved38)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row?.storageExact,key);
+    assert.ok(!row.missingFields.includes('storageExact'),key);
+    assert.equal(row.storageFa,storage,key);
+    assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null),note,key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(html.includes(storage) && html.includes(note),key);
+  }
 });
