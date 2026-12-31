@@ -122,6 +122,7 @@ export const G6pdActiveShieldCard: React.FC<{ embedded?: boolean }> = ({ embedde
         <Search className="pointer-events-none absolute right-3.5 top-4 h-4 w-4 text-[var(--mano-muted)]" />
         <input
           type="search"
+          aria-label="جست‌وجوی دارو یا محرک خانگی برای بررسی فاویسم"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           data-testid="g6pd-search-input"
