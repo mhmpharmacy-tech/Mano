@@ -1800,5 +1800,58 @@
         "afterOpening": null
       }
     ]
+  },
+  "followupLabelReview": {
+    "scope": "Archived package images and secondary product pages, review only. No clinical publication approval.",
+    "rows": [
+      {
+        "key": "pack:vitane-irovit-lipo-forte-30",
+        "status": "ARCHIVED_LABEL_REVIEW",
+        "source": "https://github.com/mhmpharmacy-tech/Mano/blob/cff972241d39c28ffa8a5e202283d359443202f6/docs/review/care-packshot-originals/20261221-residual-nine/vitane-irovit-lipo-forte-30.webp",
+        "observed": "Front reads IroVit Lipo Forte 30 mL, 15 mg/mL. Persian side instructs tightly close bottle, keep in carton in a dry cool place below 30°C, away from light and children. No opening clock legible.",
+        "releaseApproved": false
+      },
+      {
+        "key": "pack:alltone-allbone-liquid-200",
+        "status": "ARCHIVED_LABEL_PARTIAL",
+        "source": "https://github.com/mhmpharmacy-tech/Mano/blob/359e73485398bce887604db121dcd9ed3d23025d/docs/review/care-packshot-originals/20261221-residual-nine/alltone-allbone-liquid-200.jpg",
+        "observed": "Front reads AllBone Liquid 200 mL. Side panel angled; storage text requires clearer direct photo before assigning temperature or opening duration.",
+        "releaseApproved": false
+      },
+      {
+        "key": "pack:colda-maris-pro-20",
+        "status": "ARCHIVED_LABEL_PARTIAL",
+        "source": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/colda-maris-pro-20.original",
+        "observed": "Prophylactic spray front, side shows 5–30°C and light-protection symbols. Confirm full instructions and exact variant before clinical use.",
+        "releaseApproved": false
+      },
+      {
+        "key": "pack:minoo-gripe-mixture-120",
+        "status": "SECONDARY_STORAGE_LEAD",
+        "source": "https://sabads.com/product/minoo-pharmaceutical-company-gripe-mixture-syrup/",
+        "observed": "Retailer lists 120 mL, below 30°C away from direct light and moisture. No opening duration established.",
+        "releaseApproved": false
+      },
+      {
+        "key": "pack:vivakids-lacinfant-baby-15",
+        "status": "SECONDARY_STORAGE_LEAD",
+        "source": "https://darunet.com/product/قطره-لاکت-اینفنت-ویواکیدز/",
+        "observed": "Retailer gives below 25°C away from light and moisture. Exact Baby 15 mL variant not independently matched; do not infer opening period.",
+        "releaseApproved": false
+      },
+      {
+        "key": "pack:baby-and-dad-royal-sleep-30",
+        "status": "SECONDARY_IDENTITY_LEAD",
+        "source": "https://mer30daru.com/product/480761/vana-darou-gostar-royal-sleep-oral-drop/",
+        "observed": "Retailer title lists 30 mL; no verified storage label.",
+        "releaseApproved": false
+      },
+      {
+        "key": "pack:vitabiotics-immunace-liquid-200",
+        "status": "SOURCE_REVIEW_PENDING",
+        "observed": "Supplied back image link inaccessible; exact Iranian label needed.",
+        "releaseApproved": false
+      }
+    ]
   }
 }
