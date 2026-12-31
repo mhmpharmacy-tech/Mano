@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 type Motif = 'wash'|'check'|'inhaler'|'breath'|'puff'|'spacer'|'mask'|'maskedPuff'|'rinse'|'dropper'|'nose'|'wipe'|'spray'|'diaper'|'water'|'dry'|'barrier'|'warning';
 type Step = { title: string; text: string; art: Motif };
@@ -64,7 +64,6 @@ function Illustration({art}:{art:Motif}) {
   const chamber=<g><rect x="70" y="43" width="75" height="33" rx="12" fill="#c5e7eb"/><path d="M145 49q12-2 23-14v50q-11-12-23-14z" fill="#f7dfc7"/></g>;
   const nose=<g><path d="M94 17q-6 25-19 41q-4 9 10 11l15 1q9-1 11-8" fill="#f7dfc7"/><path d="M90 67q6-7 13-2" fill="none"/></g>;
   const drop=<g><path d="M0-10Q-10 3 0 8Q10 3 0-10" fill="#58b8ce"/></g>;
-  const bottle=<g><rect x="24" y="43" width="33" height="40" rx="7" fill="#b4e1d8"/><path d="M30 43V32h21v11M35 32V20h11v12" fill="white"/></g>;
   const spray=<g><rect x="24" y="48" width="33" height="35" rx="6" fill="#b4e1d8"/><path d="M34 48V30h13v18M27 32h28M38 30V17h5v13" fill="white"/></g>;
   const diaper=<path d="M20 27q29 11 58 0l-5 34q-12 24-24 25Q35 83 25 61z" fill="#e1f2ed"/>;
   return <svg viewBox="0 0 180 100" aria-hidden="true" className="w-full rounded-xl" fill="none" stroke="#205b5b" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
