@@ -50,6 +50,30 @@
       "rights": "owner_attested_republication",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "key": "family:ondansetron-exir",
+      "sourcePath": "/assets/images/family-representatives/a3250b9f01af20e6d80bd7ccd90297e6e93d2189ee929373dd0aed83b9096967.webp",
+      "sourceSha256": "a3250b9f01af20e6d80bd7ccd90297e6e93d2189ee929373dd0aed83b9096967",
+      "referenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/3a2b5216ff062081e832ba2e3e71de9ee9b819b8/docs/review/packshots/20261215-owner-demitron/manifest.json",
+      "referenceScope": "prior_representative_identity_only",
+      "referenceFile": "Demitron-MANO-1600.webp",
+      "referenceSha256": "a38eb756b3554d8df382cd241413ffac5515b9cd79f7d2bd1a2c0c24fcb4828f",
+      "sourceForegroundPixels": [
+        739,
+        1306
+      ],
+      "displayPath": "/assets/images/packshot-upgrades/a38eb756b3554d8df382cd241413ffac5515b9cd79f7d2bd1a2c0c24fcb4828f.webp",
+      "displaySha256": "a38eb756b3554d8df382cd241413ffac5515b9cd79f7d2bd1a2c0c24fcb4828f",
+      "rights": "owner_attested_republication",
+      "representativeOnly": true,
+      "representativeKeys": [
+        "family:ondansetron-exir",
+        "family:ondansetron-asa",
+        "family:ondansetron-daroupakhsh"
+      ],
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }
