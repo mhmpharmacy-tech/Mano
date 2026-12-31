@@ -59,7 +59,8 @@ class CatalogReferenceProfilesTest {
         val syrupKeys = setOf("family:cetirizine-daroupakhsh", "family:stadin-g-raha-200", "family:stadin-dc-raha-200", "family:stadin-d-raha-200")
         val supplementKeys = setOf("base:alhavi-vitokid", "base:eurhovital-ad-drops", "pack:darou-afshan-pedia-ad-plus-k", "pack:vitabiotics-immunace-liquid-200", "pack:vitane-irovit-lipo-forte-30")
         val batchStorage = setOf("family:lactulose-kimazi-120", "pack:kidizol-ddp-90", "family:majan-kid-350", "family:bsk-colief-30", "family:bsk-dear-bear-d3-60", "family:bsk-kid3-15", "pack:bebewink-ad-dha-30")
-        val verifiedStorageAdditions = batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val powderStorage = setOf("base:nan-ha-1", "family:nan-ha-2", "family:pre-nan-400")
+        val verifiedStorageAdditions = powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids"
@@ -508,7 +509,15 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(547, storageQuarantinedCount)
+        assertEquals(544, storageQuarantinedCount)
+        assertEquals(powderStorage, rawByKey.filterValues { it.has("powderStorageEvidence") }.keys)
+        for (key in powderStorage) {
+            val powder = requireNotNull(profiles[key])
+            assertTrue(powder.storageExact)
+            assertTrue(powder.storageFa.contains("خشک و خنک"))
+            assertTrue(powder.afterOpeningNoteFa.orEmpty().contains("سه هفته"))
+            assertTrue(powder.afterOpeningNoteFa.orEmpty().contains("برای شیر آماده نیست"))
+        }
         assertEquals(batchStorage, rawByKey.filterValues { it.has("packageStorageReview") }.keys)
         for (key in batchStorage) {
             val entry = requireNotNull(profiles[key])
@@ -604,8 +613,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(206, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(505, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(205, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(506, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             4,
             notes.zip(displayNotes)

@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 443 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 442 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 443);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 268);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 442);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 269);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -253,5 +253,15 @@ test('seven exact storage records keep first opening and reconstitution distinct
     assert.equal(p.missingFields.includes('storageExact'),false);
     if (key === 'pack:kidizol-ddp-90') assert.match(p.afterOpeningNoteFa ?? '', /آماده‌سازی.*یخچال.*یک ماه/);
     if (key === 'family:majan-kid-350') assert.match(p.afterOpeningNoteFa ?? '', /پودر.*چهار هفته.*شیر آماده.*دور بریزید/);
+  }
+});
+
+test('Nestle Iran 400 g HA1, HA2 and Pre-NAN keep the three weeks on dry powder only', () => {
+  for (const key of ['base:nan-ha-1','family:nan-ha-2','family:pre-nan-400']) {
+    const p = getCatalogReferenceProfile(key);
+    assert.ok(p?.storageExact,key);
+    assert.match(p.storageFa,/۴۰۰ گرمی.*خشک و خنک/);
+    assert.match(p.afterOpeningNoteFa ?? '', /سه هفته.*پیش از انقضای چاپ‌شده.*برای شیر آماده نیست/);
+    assert.equal(p.missingFields.includes('storageExact'),false);
   }
 });
