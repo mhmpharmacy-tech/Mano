@@ -73,7 +73,7 @@ function Illustration({art}:{art:Motif}) {
     {art==='breath'&&<g><path d="M76 15q-18 8-16 22l-7 11 11 4q-1 16 15 22l8 10" fill="#f7dfc7"/><path d="M55 50H25m0 0 7-6m-7 6 7 6" stroke="#178d99"/></g>}
     {art==='puff'&&<><g transform="translate(1 0)">{inhaler}</g><path d="M100 20q-18 9-16 23l-7 11 13 4q-1 15 15 21" fill="#f7dfc7"/><path d="M77 54H67" stroke="#178d99"/></>}
     {art==='spacer'&&<g transform="translate(4 0)">{inhaler}{chamber}</g>}
-    {(art==='mask'||art==='maskedPuff')&&<g transform="translate(0 0)">{chamber}<path d="M170 13q-17 7-18 18l-6 11 10 5q-2 24 14 34" fill="#f7dfc7" opacity=".85"/></g>}
+    {(art==='mask'||art==='maskedPuff')&&<g>{inhaler}{chamber}<path d="M170 12q-8 5-9 18l-2 8 5 4q-4 8-3 14l4 9q-1 14 12 22" fill="#f7dfc7"/><path d="M166 34q-9 13-3 31" stroke="#168479" strokeWidth="3"/></g>}
     {art==='maskedPuff'&&<g stroke="#168479" strokeWidth="3"><path d="M76 58h53" strokeDasharray="3 5"/><path d="M40 8v8m-5-4 5 4 5-4"/></g>}
     {art==='rinse'&&<g><path d="M29 35h36l-4 46H34z" fill="white"/><path d="M33 55h29l-2 23H35z" fill="#9bd4e6"/><path d="M107 25q-14 6-14 20l-6 10 11 4q0 14 15 20" fill="#f7dfc7"/></g>}
     {art==='wash'&&<g><path d="M28 23h40v10H43v11H32V29H28z" fill="#bedbdc"/><path d="M35 50v9m8-9v9m8-9v9" stroke="#1596b0"/><path d="M23 71q25-13 43-6l22 10q-15 12-37 9z" fill="#f7dfc7"/></g>}
