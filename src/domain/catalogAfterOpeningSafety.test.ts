@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 441 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 438 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 441);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 270);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 438);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 273);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -157,6 +157,16 @@ const batchThreeNotes: Record<string,string> = {
   "family:zimexir-exir": "۱۰ روز پس از تهیه",
   "pack:bildex-raha-250": "چهار ماه"
 };
+const batchFourStorage: Record<string,string> = {
+  "pack:colda-maris-plus-20": "مدل پلاس",
+  "pack:colda-maris-pro-20": "۵ تا ۳۰",
+  "pack:joyfast-ofogh-120": "نور، رطوبت و یخ‌زدگی",
+  "pack:lorextadin-kharazmi-120": "نور، یخ‌زدگی و دسترس کودکان",
+  "pack:salmex-sina-mdi-25-200": "قوطی تحت فشار",
+  "pack:artiman-zingaman-120": "خشک و خنک",
+  "pack:bioformula-osteokid-chocolate-200": "نور مستقیم خورشید",
+  "pack:pelaroka-kids-120": "نور، رطوبت و دسترس کودکان"
+};
 const syrupKeys = ["family:cetirizine-daroupakhsh", "family:stadin-g-raha-200", "family:stadin-dc-raha-200", "family:stadin-d-raha-200"];
 test('original 75 reconciled storage records remain held except explicitly scoped storage decisions', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
@@ -169,7 +179,7 @@ test('original 75 reconciled storage records remain held except explicitly scope
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes))) {
+  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage))) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -326,4 +336,19 @@ test('third batch isolates Exir refrigeration warning and three package-specific
     if (key==='family:zimexir-exir') assert.match(p.afterOpeningNoteFa ?? '',/یخچال.*۱۰ روز پس از تهیه.*طول درمان نیست/);
   }
   assert.equal(getCatalogReferenceProfile('family:tidiflu-toliddaru-120')?.storageExact,false);
+});
+
+test('batch four applies only general storage and keeps Plus and Pro separate', () => {
+  assert.equal(Object.keys(batchFourStorage).length,8);
+  for (const [key,phrase] of Object.entries(batchFourStorage)) {
+    const p=getCatalogReferenceProfile(key);
+    assert.ok(p?.storageExact,key);
+    assert.ok(!p.missingFields.includes('storageExact'),key);
+    assert.ok(p.storageFa.includes(phrase),key);
+    if(key==='pack:colda-maris-plus-20') assert.match(p.storageFa,/کمتر از ۲۵/);
+    if(key==='pack:colda-maris-pro-20') assert.doesNotMatch(p.storageFa,/۲۵/);
+    if(key==='pack:artiman-zingaman-120') assert.doesNotMatch(p.storageFa,/[۰-۹0-9]/);
+    assert.doesNotMatch(p.afterOpeningNoteFa ?? '',/۷ تا ۱۴|قطره‌چکان/);
+  }
+  assert.equal(getCatalogReferenceProfile('pack:alltone-allbone-liquid-200')?.storageExact,false);
 });

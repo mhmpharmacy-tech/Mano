@@ -90,7 +90,17 @@ class CatalogReferenceProfilesTest {
             "family:zimexir-exir",
             "pack:bildex-raha-250"
         )
-        val verifiedStorageAdditions = batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val batchFourStorage = setOf(
+            "pack:colda-maris-plus-20",
+            "pack:colda-maris-pro-20",
+            "pack:joyfast-ofogh-120",
+            "pack:lorextadin-kharazmi-120",
+            "pack:salmex-sina-mdi-25-200",
+            "pack:artiman-zingaman-120",
+            "pack:bioformula-osteokid-chocolate-200",
+            "pack:pelaroka-kids-120"
+        )
+        val verifiedStorageAdditions = batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids"
@@ -274,7 +284,7 @@ class CatalogReferenceProfilesTest {
         assertEquals("داروسازی جابربن حیان", profiles["pack:flutizox-jaber-mdi-125-120"]?.manufacturerFa)
         assertEquals(false, profiles["pack:flutizox-jaber-mdi-125-120"]?.storageExact)
         assertEquals("داروسازی سینادارو", profiles["pack:salmex-sina-mdi-25-200"]?.manufacturerFa)
-        assertEquals(false, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
+        assertEquals(true, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
         assertEquals("وانا دارو گستر", profiles["pack:baby-and-dad-royal-sleep-30"]?.manufacturerFa)
         assertEquals(false, profiles["pack:baby-and-dad-royal-sleep-30"]?.storageExact)
         assertEquals(false, profiles["family:coamoxiclav-jaber"]?.storageExact)
@@ -539,7 +549,20 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(543, storageQuarantinedCount)
+        assertEquals(540, storageQuarantinedCount)
+        assertEquals(batchFourStorage, rawByKey.filterValues { it.has("batchFourStorageEvidence") }.keys)
+        assertEquals(8, batchFourStorage.size)
+        for (key in batchFourStorage) {
+            val entry = requireNotNull(profiles[key])
+            assertTrue(entry.storageExact)
+            assertFalse(entry.afterOpeningNoteFa.orEmpty().contains("۷ تا ۱۴"))
+            when (key) {
+                "pack:colda-maris-plus-20" -> assertTrue(entry.storageFa.contains("کمتر از ۲۵"))
+                "pack:colda-maris-pro-20" -> assertTrue(entry.storageFa.contains("۵ تا ۳۰"))
+                "pack:salmex-sina-mdi-25-200" -> assertTrue(entry.storageFa.contains("قوطی تحت فشار"))
+                else -> assertTrue(entry.storageFa.isNotBlank())
+            }
+        }
         assertEquals(batchThreeStorage, rawByKey.filterValues { it.has("batchThreeStorageEvidence") }.keys)
         assertEquals(12, batchThreeStorage.size)
         for (key in batchThreeStorage) {
@@ -671,8 +694,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(204, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(507, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(203, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(508, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             4,
             notes.zip(displayNotes)

@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 120,
+    "withExactStorage": 128,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -42612,15 +42612,14 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "استئوکید شکلاتی بایوفرمول با استئوکر ۲۰۰ میلی‌لیتری یکی نیست. جدول و متن سازنده درباره مقدار ویتامین D3 و مقدار نمک در برابر عنصر یکسان نیستند؛ مقدار عددی تا تطبیق با بروشور همین بسته نمایش داده نمی‌شود. با مولتی‌ویتامین‌ها و مکمل‌های حاوی زینک، ویتامین D یا آرژنین از نظر هم‌پوشانی دوز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در جای خشک و خنک، دور از نور مستقیم خورشید و دسترس کودکان نگهداری شود. پس از مصرف در بطری را محکم ببندید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
@@ -42643,7 +42642,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "nutrientFacts": [
         {
           "ingredientFa": "کلسیم، منیزیم، روی، مس و ویتامین D3؛ در منبع ساکارز و سوربیتول هم ذکر شده‌اند.",
@@ -42657,7 +42656,14 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "کلسیم، منیزیم، روی و مس"
+      "genericOrActiveDisplayFa": "کلسیم، منیزیم، روی و مس",
+      "batchFourStorageEvidence": {
+        "snapshotRow": 325,
+        "source": "https://ofoghdarou.com/supplements/bioformula/osteokid-syrup/",
+        "sha256": null,
+        "approvedOn": "2026-12-31",
+        "scope": "general_storage_only"
+      }
     },
     {
       "key": "pack:eurho-vital-minajuice-200",
@@ -45458,8 +45464,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "با مولتی‌ویتامین‌ها و مکمل‌های حاوی زینک، ویتامین D یا آرژنین از نظر هم‌پوشانی دوز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در جای خشک و خنک و دور از دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -45467,12 +45473,12 @@
         "active",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 85,
       "completenessTier": "high",
       "sources": [
+        "https://statics.darukade.com/Images/Products/1249128449202282011.jpg",
         "https://digionlinepharmacy.com/product/zingaman-apptizer/",
         "https://www.darukade.com"
       ],
@@ -45488,7 +45494,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "nutrientFacts": [
         {
           "ingredientFa": "شربت گیاهی و ریزمغذی/زینک اشتهاآور کودک (مقادیر دقیق روی برچسب کنترل شود)",
@@ -45503,7 +45509,14 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "شربت گیاهی و ریزمغذی/زینک اشتهاآور کودک (مقادیر دقیق روی برچسب کنترل شود)",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "batchFourStorageEvidence": {
+        "snapshotRow": 322,
+        "source": "https://statics.darukade.com/Images/Products/1249128449202282011.jpg",
+        "sha256": "794a2890b8dc992ed8c3119a86dce9a39fb0769663e289fcb6877aeed306030b",
+        "approvedOn": "2026-12-31",
+        "scope": "general_storage_only"
+      }
     },
     {
       "key": "pack:smarty-max-attention-focus-150",
@@ -51379,8 +51392,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "در کودکان زیر ۴ تا ۶ سال، داروهای ترکیبی سرفه/سرماخوردگی بدون تجویز پزشک توصیه نمی‌شوند.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -51388,12 +51401,12 @@
         "active",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 85,
       "completenessTier": "high",
       "sources": [
+        "https://statics.darukade.com/Images/Products/14525128737202421031.jpg",
         "https://asamdaroo.com/product/pharan-shimi-pelaroka-kids-syrup-120-ml/",
         "https://www.darukade.com"
       ],
@@ -51409,12 +51422,19 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "عصاره ریشه پلارگونیوم سیدوایدس (و زینک/ویتامین C در تیپ‌های مرتبط؛ روی برچسب تطبیق دهید)",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "batchFourStorageEvidence": {
+        "snapshotRow": 395,
+        "source": "https://statics.darukade.com/Images/Products/14525128737202421031.jpg",
+        "sha256": "236144754000f5b321b9173629dab15164557426376b7fab74a25fae2e81f1ec",
+        "approvedOn": "2026-12-31",
+        "scope": "general_storage_only"
+      }
     },
     {
       "key": "pack:eurhovital-kids-fizz-cola-20",
@@ -53813,15 +53833,14 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در بسته‌بندی اصلی و دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و یخ‌زدگی نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
@@ -53844,12 +53863,19 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۳۰ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL) (فکسوفنادین)",
-      "genericOrActiveDisplayFa": "Fexofenadine hydrochloride"
+      "genericOrActiveDisplayFa": "Fexofenadine hydrochloride",
+      "batchFourStorageEvidence": {
+        "snapshotRow": 307,
+        "source": "https://ofoghdarou.com/medical/allergy/joyfast/",
+        "sha256": null,
+        "approvedOn": "2026-12-31",
+        "scope": "general_storage_only"
+      }
     },
     {
       "key": "pack:children-advalgin-abidi-120",
@@ -53951,8 +53977,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "مخصوص مدل پرو: در دمای ۵ تا ۳۰ درجهٔ سانتی‌گراد و دور از نور نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -53960,12 +53986,12 @@
         "active",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/42392d8006749f29a3d14188d34ea41cb318719a/docs/review/care-packshot-originals/20261221-owner-shelf-sources/colda-maris-pro-20.original",
         "https://darunet.com/product/colda-maris-prophylactic/",
         "https://mosbatesabz.com",
         "https://www.darukade.com"
@@ -53983,13 +54009,20 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱٫۲ میلی‌گرم (mg) در ۱ میلی‌لیتر (mL) (یوتاکاراژینان)",
       "genericOrActiveDisplayFa": "محلول بینی حاوی کاراژینان (از جلبک قرمز؛ تطبیق تیپ دقیق روی جعبه)",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "batchFourStorageEvidence": {
+        "snapshotRow": 302,
+        "source": "https://github.com/mhmpharmacy-tech/Mano/blob/42392d8006749f29a3d14188d34ea41cb318719a/docs/review/care-packshot-originals/20261221-owner-shelf-sources/colda-maris-pro-20.original",
+        "sha256": "dfa3e5db46a548ce263b2fc70ab6a636f888074caffa3d91a40a68dd45be888e",
+        "approvedOn": "2026-12-31",
+        "scope": "general_storage_only"
+      }
     },
     {
       "key": "pack:sivand-calendula-vitamin-e-baby-soap",
@@ -54719,8 +54752,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "مخصوص مدل پلاس: در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد و دور از نور نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -54728,12 +54761,12 @@
         "active",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
+        "https://tachra.com/en/coldamaris-flu-plus",
         "https://coldamaris.at/",
         "https://mosbatesabz.com",
         "https://www.darukade.com"
@@ -54751,13 +54784,20 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱٫۲ میلی‌گرم (mg) یوتاکاراژینان + ۰٫۴ میلی‌گرم کاپاکاراژینان در ۱ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "محلول بینی حاوی کاراژینان (از جلبک قرمز؛ تطبیق تیپ دقیق روی جعبه)",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "batchFourStorageEvidence": {
+        "snapshotRow": 301,
+        "source": "https://tachra.com/en/coldamaris-flu-plus",
+        "sha256": "446edd64d41b16fb18c8739e0cdc15528addda39c0145e62c8a34bd4de771bd5",
+        "approvedOn": "2026-12-31",
+        "scope": "general_storage_only"
+      }
     },
     {
       "key": "pack:flutizox-jaber-mdi-125-120",
@@ -54859,8 +54899,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از یخ‌زدگی، آفتاب مستقیم و گرما نگهداری شود. قوطی تحت فشار را حتی پس از خالی شدن سوراخ یا گرم نکنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -54868,12 +54908,12 @@
         "active",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/42392d8006749f29a3d14188d34ea41cb318719a/docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp",
         "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp",
         "https://sinadarou.com",
         "https://www.darooyab.ir"
@@ -54891,13 +54931,20 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ پاف",
       "reportedStrengthDisplayFa": "۲۵ میکروگرم (mcg) در هر پاف (سالمترول)",
       "genericOrActiveDisplayFa": "سالمترول زینافوات ۲۵ میکروگرم (mcg) در پاف",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "batchFourStorageEvidence": {
+        "snapshotRow": 314,
+        "source": "https://github.com/mhmpharmacy-tech/Mano/blob/42392d8006749f29a3d14188d34ea41cb318719a/docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp",
+        "sha256": "0b89f8a6f67fa2447bc70b61c2d0d45af41119766e8a3e84dcd9831728adad65",
+        "approvedOn": "2026-12-31",
+        "scope": "general_storage_only"
+      }
     },
     {
       "key": "pack:pepsomid-omid-50",
@@ -56001,19 +56048,19 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در بسته‌بندی اصلی و دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور، یخ‌زدگی و دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Lorextadin_120ml_V02.pdf",
         "https://kharazmipharm.com/product/lorextadin/",
         "https://www.darooyab.ir"
       ],
@@ -56030,12 +56077,19 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۲٫۵ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "دسلوراتادین"
+      "genericOrActiveDisplayFa": "دسلوراتادین",
+      "batchFourStorageEvidence": {
+        "snapshotRow": 308,
+        "source": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Lorextadin_120ml_V02.pdf",
+        "sha256": "bd240b29b77526a42e8bb1e19e3fb9e107160ce656bd19a40d569a2bfde2a41e",
+        "approvedOn": "2026-12-31",
+        "scope": "general_storage_only"
+      }
     },
     {
       "key": "pack:firooz-glycerin-soap-100",
