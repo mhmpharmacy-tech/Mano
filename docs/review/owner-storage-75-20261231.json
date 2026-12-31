@@ -13,27 +13,32 @@
     {
       "filename": "images/3-ketof-behestan0.jpeg",
       "sha256": "509761ed5a9d9c2ff9c96f91f9a9e0c5760883994e4b21223c742e438cc94a3f",
-      "publicationApproved": false
+      "publicationApproved": false,
+      "visualReview": "Background not white; verify Hexal manufacturer and 100 mL against exact Iranian pack."
     },
     {
       "filename": "images/7-am2.png",
       "sha256": "e899e5dd98e6a7416edb9594e73a57c5f295ce02dcb779067025edbdff7fd69d",
-      "publicationApproved": false
+      "publicationApproved": false,
+      "visualReview": "Two isolated box views; identity and exact pack unreadable at preview scale."
     },
     {
       "filename": "images/9-zinc.jpeg",
       "sha256": "261acd8eb675530fd1a469f60328bbef3df979447ff8624ef0f76bc1b412959a",
-      "publicationApproved": false
+      "publicationApproved": false,
+      "visualReview": "Bottle plus carton; verify Healthimin 120 mL and label panel before publication."
     },
     {
       "filename": "images/9-zinc2.jpeg",
       "sha256": "b1fa46a4b10521b66946bba90670e7934d04be984a22c0827c6ac3dd53f255b4",
-      "publicationApproved": false
+      "publicationApproved": false,
+      "visualReview": "Bottle only, likely alternate view of zinc candidate; do not count as a separate product."
     },
     {
       "filename": "images/10-gel1.jpeg",
       "sha256": "d4a93727aa51da4f01b23af79a70d40f1722b6415cb26f698f201465e22584e4",
-      "publicationApproved": false
+      "publicationApproved": false,
+      "visualReview": "Prodentine tube with additional graphic outside product; remove external overlay only after identity and rights verification."
     }
   ],
   "rows": [
