@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 293 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 282 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 293);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 418);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 282);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 429);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -1310,6 +1310,77 @@ test('Sync four previously reviewed BSK labels without changing their web displa
   ]
 };
   assert.equal(Object.keys(cases).length,4);
+  for(const [key,[storage,note]] of Object.entries(cases)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row?.storageExact,key);
+    assert.ok(!row.missingFields.includes('storageExact'),key);
+    assert.equal(row.storageFa,storage,key);
+    assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null),note,key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(html.includes(storage) && html.includes(note),key);
+  }
+});
+
+test('Verify 14 approved storage labels without changing treatment fields', () => {
+  const cases: Record<string,[string,string]> = {
+  "family:asmasol-arang-mdi-200": [
+    "در دمای زیر ۳۰ درجه سانتی‌گراد و دور از نور مستقیم خورشید، گرما و دسترس کودکان نگهداری شود؛ در یخچال یا فریزر قرار ندهید. قوطی تحت فشار است؛ حتی اگر خالی است آن را سوراخ نکنید، نشکنید و نسوزانید.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:hydrocortisone-jaber-oint-15": [
+    "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از دسترس کودکان و محافظت‌شده از انجماد نگهداری شود. پس از انقضا مصرف نشود.",
+    "پس از هر بار مصرف درب تیوب محکم بسته شود."
+  ],
+  "family:momenix-jaber-nasal-15": [
+    "دور از نور مستقیم آفتاب، در دمای کمتر از ۲۵ درجه سانتی‌گراد و دور از دسترس کودکان نگهداری کنید. از یخ‌زدگی و نگهداری در دمای پایین اجتناب شود. پس از انقضا استفاده نشود.",
+    "درپوش پس از هر بار مصرف در جای خود قرار گیرد."
+  ],
+  "pack:barij-appetizer-elephant-120": [
+    "دور از نور، دید و دسترس کودکان، در دمای ۱۵ تا ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "base:alborzdarou-zinc-sulfate": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "base:meyer-mim-drops": [
+    "در جای خنک و خشک، دور از نور و دسترس کودکان نگهداری شود و در ظرف محکم بسته باشد.",
+    "در ظرف محکم بسته نگهداری شود."
+  ],
+  "base:vivakids-ad-drops": [
+    "در محل خشک و دمای کمتر از ۲۵ درجه سانتی‌گراد، دور از دید و دسترس کودکان نگهداری شود.",
+    "پس از بازکردن در یخچال نگهداری شود."
+  ],
+  "base:vivakids-ferosis-liposomal": [
+    "در جای خشک و خنک، دمای کمتر از ۲۵ درجه سانتی‌گراد، دور از نور و دید و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:abian-liquo-up-250": [
+    "در جای خشک، دور از نور و دید و دسترس کودکان، در دمای زیر ۳۰ درجه سانتی‌گراد نگهداری شود.",
+    "بعد از مصرف در بطری کاملاً بسته شود."
+  ],
+  "family:alhavi-zitokid-15": [
+    "در جعبه، دور از نور، در دمای کمتر از ۳۰ درجه سانتی‌گراد و محافظت‌شده از یخ‌زدگی و دور از دسترس کودکان نگهداری شود.",
+    "پس از بازکردن در ظرف و قرار دادن قطره‌چکان روی آن، حداکثر یک ماه مصرف شود."
+  ],
+  "family:vitabiotics-wellbaby-iron-30": [
+    "در جای خشک، زیر ۲۵ درجه سانتی‌گراد، دور از نور و دید و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود.",
+    "پس از هر بار مصرف در بطری کاملاً بسته شود و حداکثر تا ۳ ماه پس از بازشدن مصرف شود."
+  ],
+  "family:vitabiotics-wellkid-liposomal-iron-200": [
+    "در جای خشک، زیر ۲۵ درجه سانتی‌گراد، دور از نور و دسترس اطفال نگهداری شود. از یخ‌زدگی محافظت شود.",
+    "پس از هر بار مصرف در بطری کاملاً بسته شود و حداکثر تا ۳ ماه پس از بازشدن مصرف شود."
+  ],
+  "pack:sanostol-immuno-orange-155": [
+    "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور و دید و دسترس کودکان نگهداری شود.",
+    "پس از بازکردن در بطری، حداکثر طی یک ماه مصرف شود."
+  ],
+  "pack:simosed-sleep-120": [
+    "دور از نور، رطوبت و دسترس کودکان در دمای زیر ۳۰ درجهٔ سانتی‌گراد نگهداری شود؛ نگهداری در یخچال ترجیحی است.",
+    "پس از هر بار مصرف در بطری بسته شود و ظرف ۳۰ روز پس از بازشدن مصرف گردد."
+  ]
+};
+  assert.equal(Object.keys(cases).length,14);
   for(const [key,[storage,note]] of Object.entries(cases)) {
     const row=getCatalogReferenceProfile(key);
     assert.ok(row?.storageExact,key);
