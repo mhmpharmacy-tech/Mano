@@ -1,6 +1,9 @@
 package com.example
 
 import com.example.ui.screens.categoryLabels
+import com.example.ui.screens.nativeAtlasCompareGroup
+import org.json.JSONObject
+import org.junit.Assert.assertNull
 import com.example.ui.screens.nativeAtlasCategoryIcons
 import com.example.ui.screens.nativeAtlasShelves
 import com.example.ui.screens.matchesAtlasSearch
@@ -20,6 +23,18 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class ProductAtlasNativeSearchTest {
+    @Test fun comparisonRequiresTheMatchingSharedReviewEntry() {
+        val key = "family:test"
+        val source = JSONObject().put("key", key).put("group", "medicine")
+        assertEquals("medicine", nativeAtlasCompareGroup(key, "medicine", source))
+        assertNull(nativeAtlasCompareGroup(key, "supplement", source))
+        assertNull(nativeAtlasCompareGroup(key, "medicine", null))
+        assertNull(nativeAtlasCompareGroup("family:different", "medicine", source))
+        assertNull(nativeAtlasCompareGroup(key, "medicine", source.put("packageIdentificationOnly", true)))
+        val retired = "family:oseltamivir-mahhakim-60"
+        assertNull(nativeAtlasCompareGroup(retired, "medicine", JSONObject().put("key", retired).put("group", "medicine")))
+    }
+
     @Test fun visualShelvesCoverEachRealCategoryExactlyOnce() {
         val shelfCategories = nativeAtlasShelves.flatMap { it.second }
         assertEquals(shelfCategories.size, shelfCategories.toSet().size)
