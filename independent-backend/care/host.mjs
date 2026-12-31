@@ -143,6 +143,13 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
       if(req.method==='GET' && req.path==='/session') return {role:actor.role,label:actor.label,context:actor.context};
       requireValue(req.headers['x-mano-context']===actor.context,409,'SESSION_CHANGED');
       if(req.method==='GET' && req.path==='/guest-history/options') return {enabled:actor.role==='family'&&Boolean(options.guestPreview?.history)};
+      if(req.method==='GET' && req.path==='/storage-references') {
+        requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
+        res.set('Cache-Control','private, no-store');
+        const source = JSON.parse(readFileSync(new URL('../../src/data/clinical-rules/storage-references-pharmacist.json',import.meta.url),'utf8'));
+        requireValue(source.audience==='pharmacist',503,'UNAVAILABLE');
+        return Object.values(source.entries).filter(row=>row.scope==='foreign');
+      }
       if(req.method==='GET' && req.path==='/notifications') {
         requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
         if(!notifications)return {enabled:false,items:[]};

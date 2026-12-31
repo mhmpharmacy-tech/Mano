@@ -22,6 +22,34 @@ import java.io.File
 @Config(sdk = [34], application = Application::class)
 class CatalogReferenceProfilesTest {
     @Test
+    fun referenceSearchNormalizesBothInputs() {
+        assertEquals("کید120", com.example.ui.screens.normalizeStorageQuery("كي‌د ۱۲۰"))
+        assertEquals("کید120", com.example.ui.screens.normalizeStorageQuery("کید ١٢٠"))
+    }
+
+    @Test
+    fun storageAudiencesRemainSeparate() {
+        val shared = JSONObject(readText("src/data/clinical-rules/storage-guidance-shared.json"))
+        val staff = JSONObject(readText("src/data/clinical-rules/storage-references-pharmacist.json"))
+        assertEquals("shared", shared.getString("audience"))
+        assertEquals("pharmacist", staff.getString("audience"))
+        val notes = shared.getJSONObject("entries")
+        val references = staff.getJSONObject("entries")
+        assertEquals(77, notes.length())
+        assertEquals(42, references.length())
+        assertTrue(references.has("family:aptamil-fms"))
+        assertTrue(notes.has("pack:facedoux-hydrasome-face-wash-200"))
+        assertTrue(notes.has("pack:nini-love-hair-body-foam-150"))
+        notes.keys().forEach { key ->
+            assertFalse(references.has(key))
+            assertTrue(notes.getJSONObject(key).getString("scope") in setOf("general", "secondary"))
+        }
+        references.keys().forEach { key ->
+            assertEquals("foreign", references.getJSONObject(key).getString("scope"))
+        }
+    }
+
+    @Test
     fun supplementGuidanceIsEducationalAndExactKeyOnly() {
         val raw = readText("src/data/clinical-rules/catalog-reference-profiles.json")
         val guidance = readText("src/data/clinical-rules/supplement-counseling-display.json")
@@ -616,7 +644,10 @@ class CatalogReferenceProfilesTest {
             assertEquals(profile.storageFa, profile.afterOpeningNoteFa)
             assertTrue("storageExact" in profile.missingFields)
         }
-        assertEquals(counts.getInt("withRecallNotice"), profiles.values.count { it.recallNoticeFa != null })
+        // The archived audit predates the NAN HA 1 notice. Check the live catalog and identities.
+        val recallKeys = profiles.filterValues { it.recallNoticeFa != null }.keys
+        assertEquals(setOf("base:arsham-baby-sleep", "base:nan-ha-1", "family:alfamino-400-recall-review"), recallKeys)
+        assertEquals(root.getJSONObject("counts").getInt("withRecallNotice"), recallKeys.size)
         assertEquals(counts.getInt("withG6pdRisk"), profiles.values.count { it.g6pdRiskFa != null })
         val archivedConflicts = rawByKey.filterValues(::hasArchiveConflict).keys
         assertEquals(counts.getInt("withIdentityConflict"), archivedConflicts.size)
@@ -671,6 +702,9 @@ class CatalogReferenceProfilesTest {
 
         val proderma = requireNotNull(profiles["family:proderma-cicavest"])
         assertEquals("آراشیمی پارس", proderma.manufacturerFa)
+        assertEquals("100 میلی‌لیتر", proderma.reportedPackFa)
+        assertEquals("فرنی آمادهٔ مصرف", profiles["family:majan-rice-135"]?.dosageFormFa)
+        assertEquals("فرنی آمادهٔ مصرف", profiles["family:majan-wheat-honey-135"]?.dosageFormFa)
 
         val babyFirst = requireNotNull(profiles["family:seagull-babyfirst-nappy"])
         assertEquals("لابراتوار دکتر اخوی", babyFirst.manufacturerFa)
@@ -1308,10 +1342,10 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(142, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(569, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(351, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(360, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
-            4,
+            6,
             notes.zip(displayNotes)
                 .filter { (_, display) -> display == ATLAS_AFTER_OPENING_UNVERIFIED_FA }
                 .map { (raw, _) -> raw.substringAfter(": ") }
@@ -1536,9 +1570,9 @@ class CatalogReferenceProfilesTest {
         "pack:facedoux-hydrasome-face-wash-200",
         "pack:facedoux-hydrasome-micellar-water",
         "pack:facedoux-keratosome-urea-15-75",
-        "pack:nini-love-hair-body-foam-150",
-        "pack:rejoy-reborn-toothbrush-202" ->
+        "pack:nini-love-hair-body-foam-150" ->
             " تاریخ بازکردن را روی بسته بنویسید. اگر روی بسته نماد قوطی باز با عدد و حرف M وجود دارد، عدد نشان‌دهندهٔ تعداد ماه‌های مجاز پس از بازکردن است. تاریخ انقضای چاپی را نیز رعایت کنید."
+        "pack:rejoy-reborn-toothbrush-202" -> " پس از مصرف، مسواک را آبکشی کنید و عمودی بگذارید تا در هوا خشک شود. سر مسواک‌ها با هم تماس نداشته باشد."
         "base:bebelac-comfort",
         "family:aptamil-ha1-400",
         "family:bebelac-ha-400",
@@ -1547,12 +1581,13 @@ class CatalogReferenceProfilesTest {
         "family:truvital-2-400",
         "family:truvital-ar" ->
             " قوطی پودر را در جای خشک و خنک و بیرون یخچال بگذارید. پس از هر بار استفاده درِ آن را محکم ببندید. تاریخ بازکردن را بنویسید و مهلت مصرف را از روی قوطی بخوانید."
+        "family:majan-grains-date",
+        "family:majan-rice-135",
+        "family:majan-wheat-honey-135" ->
+            " پیش از بازکردن، سالم بودن بسته را بررسی کنید. پس از بازکردن، دما و مهلت مصرف را از برچسب همین بسته بخوانید."
         "family:cerelac-almond-puree",
         "family:cerelac-wheat-fruit-milk",
         "family:kidowit-junior-vitap-500",
-        "family:majan-grains-date",
-        "family:majan-rice-135",
-        "family:majan-wheat-honey-135",
         "family:pediasure-fsmp-400",
         "family:tru-vital-rice-milk" ->
             " دستور نگهداری پودر و غذای آماده را جداگانه روی بسته بررسی کنید. مهلت مصرف پودر را برای غذای آماده به کار نبرید."

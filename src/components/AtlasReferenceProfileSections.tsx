@@ -1,5 +1,10 @@
+import sharedStorage from '../data/clinical-rules/storage-guidance-shared.json';
 import { useState, type ReactNode } from 'react';
 import { getCatalogReferenceProfile, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, type AtlasNutrientFact } from '../domain/catalogReferenceProfiles.ts';
+
+const sharedNotes = new Map(Object.entries(sharedStorage.entries).filter(([, entry]) =>
+  sharedStorage.audience === 'shared' && ['general', 'secondary'].includes(entry.scope)
+));
 
 const INTL_UNIT_PAREN = /\((?:[0-9.,]+\s*)?(?:mg|mcg|IU|CFU|mL|g|L|kg|kcal)(?:\s*\/\s*(?:[0-9.,]+\s*)?(?:mg|mcg|IU|CFU|mL|g|L|kg|kcal))?\)/g;
 
@@ -141,6 +146,7 @@ function NutrientFactsTable({ facts }: { facts: AtlasNutrientFact[] }) {
 export function AtlasReferenceProfileSections({ productKey }: { productKey: string }) {
   const profile = getCatalogReferenceProfile(productKey);
   if (!profile) return null;
+  const guidance = sharedNotes.get(profile.key);
   const afterOpeningDisplayNoteFa = atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa);
   const timingDisplayNoteFa = atlasTimingDisplayNoteFa(profile.timingNoteFa);
 
@@ -165,7 +171,9 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
       {profile.recallNoticeFa && (
         <div className="rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
           <p className="text-sm font-bold">هشدار فراخوان ثبت‌شده</p>
-          <p className="mt-1 text-xs leading-6">{profile.recallNoticeFa}</p>
+          <p className="mt-1 text-xs leading-6">{profile.recallNoticeFa.split(/([0-9]{8}[YA][0-9])/g).map((part,i)=>
+            i%2 ? <bdi dir="ltr" className="inline-block font-mono font-bold" key={part}>{part}</bdi> : part
+          )}</p>
         </div>
       )}
       {profile.identityConflictFa && (
@@ -344,6 +352,12 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
             : 'شرایط نگهداری (راهنمای عمومی دسته)'}
         </h3>
         <p className="text-sm leading-6">{profile.storageFa}</p>
+        {guidance && !profile.storageExact && (
+          <aside data-testid="shared-storage-guidance" className="border-t border-[var(--mano-plum-border)] pt-2 text-sm leading-6">
+            <strong>{guidance.scope === 'secondary' ? 'نگهداری به نقل از منبع ثانویه' : 'نکتهٔ عمومی نگهداری'}</strong>
+            <p>{guidance.text}</p>
+          </aside>
+        )}
         {afterOpeningDisplayNoteFa && (
           <dl className="border-t border-[var(--mano-plum-border)] pt-2">
             <FieldLine label="ماندگاری و نکات پس از بازشدن یا آماده‌سازی" value={afterOpeningDisplayNoteFa} />

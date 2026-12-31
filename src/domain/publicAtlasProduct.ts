@@ -49,6 +49,12 @@ const publicStrengthHolds = new Set<string>(['base:sanostol-plus-iron']);
 const products = new Map((catalog.items as AtlasProduct[]).filter(p=>(!excluded.has(p.key)||publicIdentityExceptions.has(p.key))&&!retiredFromPublicAtlas.has(p.key)).map(p=>[
   p.key,
   p.key === NAN_LF_KEY ? {...p, name: atlasVisibleProductName(p.key,p.name)}
+    : p.key === 'family:proderma-cicavest' && p.reportedIdentity ? {
+      ...p, pack: '100 mL', reportedIdentity: {...p.reportedIdentity, pack: '100 mL'},
+    }
+    : (p.key === 'family:majan-rice-135' || p.key === 'family:majan-wheat-honey-135') && p.reportedIdentity ? {
+      ...p, reportedIdentity: {...p.reportedIdentity, form: 'فرنی آمادهٔ مصرف'},
+    }
     : p.key === 'family:bsk-kid3-fort-15' && p.reportedIdentity ? {
       ...p, name: 'قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر',
       reportedIdentity: {...p.reportedIdentity, strength: '12000 IU/mL'},

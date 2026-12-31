@@ -66,6 +66,17 @@ import com.example.ui.theme.manoSemanticAccent
 import com.example.ui.theme.manoTintedSurface
 import com.google.firebase.auth.FirebaseUser
 
+internal fun normalizeStorageQuery(input: String): String = buildString {
+  for (c in input) {
+    if (c.isWhitespace() || c == '‌') continue
+    append(when (c) {
+      'ي', 'ى' -> 'ی'
+      'ك' -> 'ک'
+      else -> c.digitToIntOrNull()?.digitToChar() ?: c.lowercaseChar()
+    })
+  }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PharmacistStaffPanelContent(
@@ -260,6 +271,74 @@ fun PharmacistStaffPanelContent(
           testTag = "refresh_staff_claims_btn",
         )
       } else {
+        // Only inside the verified pharmacist branch. Never copied to a care card.
+        var showReferences by remember(currentUser.uid, staffAccess.pharmacyId) { mutableStateOf(false) }
+        ManoButton(
+          text = if (showReferences) "بستن منابع خارجی نگهداری" else "منابع خارجی نگهداری",
+          onClick = { showReferences = !showReferences },
+          variant = ManoButtonVariant.Secondary,
+          fullWidth = true,
+          testTag = "staff_storage_references",
+        )
+        if (showReferences) {
+          val references = remember(context.assets) {
+            runCatching {
+              val source = context.assets.open("storage-references-pharmacist.json").bufferedReader().use {
+                org.json.JSONObject(it.readText())
+              }
+              require(source.getString("audience") == "pharmacist")
+              val entries = source.getJSONObject("entries")
+              entries.keys().asSequence().map { entries.getJSONObject(it) }
+                .filter { it.optString("scope") == "foreign" }.sortedBy { it.getInt("row") }.toList()
+            }.getOrDefault(emptyList())
+          }
+          var term by remember(currentUser.uid) { mutableStateOf("") }
+          Text("فقط برای داروساز؛ این منابع جای برچسب بستهٔ ایران را نمی‌گیرند.")
+          ManoInput(
+            value = term,
+            onValueChange = { term = it.take(100) },
+            label = "نام فرآورده یا شماره ردیف",
+            enabled = true,
+            singleLine = true,
+            testTag = "staff_storage_search",
+          )
+          val query = normalizeStorageQuery(term)
+          val matches = references.filter {
+            normalizeStorageQuery(it.getString("name")).contains(query) || it.getInt("row").toString() == query
+          }
+          val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+          var selected by remember(term, currentUser.uid) { mutableStateOf<Int?>(null) }
+          var limit by remember(term, currentUser.uid) { mutableStateOf(4) }
+          if (references.isEmpty()) Text("مرجع در دسترس نیست.")
+          else if (matches.isEmpty()) Text("موردی پیدا نشد.")
+          else Text("تعداد نتایج: " + matches.size)
+          matches.take(limit).forEach { ref ->
+            val number = ref.getInt("row")
+            androidx.compose.material3.TextButton(onClick = { selected = if (selected == number) null else number }) {
+              Text(number.toString() + " • " + ref.getString("name"), fontWeight = FontWeight.Bold)
+            }
+            if (selected == number) {
+              Text(ref.getString("text"))
+              val sources = ref.optJSONArray("sources")
+              if (sources != null) {
+                for (i in 0 until sources.length()) {
+                  val link = sources.optString(i)
+                  if (link.startsWith("https://") && !android.net.Uri.parse(link).host.isNullOrBlank()) {
+                    androidx.compose.material3.TextButton(onClick = {
+                      runCatching { uriHandler.openUri(link) }.onFailure {
+                        android.widget.Toast.makeText(context, "پیوند باز نشد", android.widget.Toast.LENGTH_SHORT).show()
+                      }
+                    }) { Text("منبع " + (i + 1) + " • " + android.net.Uri.parse(link).host) }
+                  }
+                }
+              }
+            }
+            HorizontalDivider()
+          }
+          if (matches.size > limit) {
+            androidx.compose.material3.TextButton(onClick = { limit += 4 }) { Text("نمایش بیشتر") }
+          }
+        }
         Surface(
           color = manoTintedSurface(SuccessSurface, DarkSage, lightAlpha = 0.72f, darkAlpha = 0.16f),
           shape = RoundedCornerShape(12.dp),
