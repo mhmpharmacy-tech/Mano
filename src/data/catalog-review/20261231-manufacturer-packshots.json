@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "scope": "package_identification_only",
+  "entries": [
+    {
+      "key": "pack:irox-milk-tooth-gel-vanilla-80g-0508003",
+      "nameFa": "ژل دندان شیری ایروکس وانیلی — ۸۰ گرم",
+      "nameEn": "Irox Milk Tooth Gel Vanilla 80 g 0508003",
+      "brand": "ایروکس | ایران‌آوندفر",
+      "form": "ژل دندان شیری",
+      "pack": "۸۰ گرم",
+      "group": "oral_care",
+      "source": "https://iranavandfar.com/wp-content/uploads/2020/11/Irox-Milk-Tooth-Gel.png",
+      "sourceSha256": "97650865b983ada4b5aac07f38e455c62df24c4d780572f7eaf1d74d9e44e4e2",
+      "path": "/assets/images/manufacturer-references/b312cb64253c0854514577af9ca21326f7fa6efd776e9c249d82e79d64e01707.webp",
+      "sha256": "b312cb64253c0854514577af9ca21326f7fa6efd776e9c249d82e79d64e01707",
+      "rights": "owner_attested_republication",
+      "imageOrigin": "manufacturer_pack_render",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "key": "pack:iramox-bd-kosar-200",
+      "nameFa": "ایراموکس بی دی کوثر ۲۰۰",
+      "nameEn": "Iramox BD 200",
+      "brand": "داروسازی کوثر",
+      "form": "پودر تهیه سوسپانسیون خوراکی",
+      "pack": "۷۰ میلی‌لیتر",
+      "group": "medicine",
+      "source": "https://cosarpharm.com/wp-content/uploads/2025/11/iramox-BD-200-f-scaled.png",
+      "sourceSha256": "bced3ad5f255976b20afe5fc879cc4314dd332b3a53ddd8b45a195d87b43ddf8",
+      "path": "/assets/images/manufacturer-references/83cd5ca3f8042a3ae6eceb716fcf26f45a3b09d93d6b33b7a70a839bb81cf866.webp",
+      "sha256": "83cd5ca3f8042a3ae6eceb716fcf26f45a3b09d93d6b33b7a70a839bb81cf866",
+      "rights": "owner_attested_republication",
+      "imageOrigin": "manufacturer_pack_render",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "key": "pack:iramox-bd-kosar-400",
+      "nameFa": "ایراموکس بی دی کوثر ۴۰۰",
+      "nameEn": "Iramox BD 400",
+      "brand": "داروسازی کوثر",
+      "form": "پودر تهیه سوسپانسیون خوراکی",
+      "pack": "۷۰ میلی‌لیتر",
+      "group": "medicine",
+      "source": "https://cosarpharm.com/wp-content/uploads/2025/11/IRAMOX-BD-400-1-scaled.png",
+      "sourceSha256": "7c0674a621753039d34dc37a70fe3c74cc4e86bb71fe1ead332eadc5f0daae8d",
+      "path": "/assets/images/manufacturer-references/248291f46264f3dcaaaf9268aecfcb2be7e74d76a4177907742777836e89c814.webp",
+      "sha256": "248291f46264f3dcaaaf9268aecfcb2be7e74d76a4177907742777836e89c814",
+      "rights": "owner_attested_republication",
+      "imageOrigin": "manufacturer_pack_render",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    }
+  ]
+}
