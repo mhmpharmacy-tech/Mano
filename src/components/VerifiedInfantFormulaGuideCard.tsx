@@ -344,7 +344,21 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
         })}
       </div>
 
-      {/* Verified Complementary Baby Cereals Strip */}
+      <div className={embedded ? 'border-t border-[var(--mano-hairline)] pt-4 space-y-1.5 text-xs leading-6 text-[var(--mano-ink)]' : 'mano-band-warm space-y-1.5 p-4 text-xs leading-6 text-[var(--mano-ink)]'}>
+        <div className="font-extrabold text-[var(--mano-gold-ink)]">اصول عمومی ایمنی آماده‌سازی و نگهداری پودر شیرخشک</div>
+        <ul className="space-y-1 text-xs">
+          {FORMULA_UNIVERSAL_SAFETY_RULES_FA.map((rule, idx) => (
+            <li key={idx}>• {rule}</li>
+          ))}
+        </ul>
+        <p className="text-xs leading-6">منابع عمومی، نه تأیید برچسب ایران: <a href="https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html" target="_blank" rel="noopener noreferrer" className="underline">CDC</a> · <a href="https://www.who.int/publications/i/item/9789241595414" target="_blank" rel="noopener noreferrer" className="underline">WHO</a> · <a href="https://www.fda.gov/food/buy-store-serve-safe-food/handling-infant-formula-safely-what-you-need-know" target="_blank" rel="noopener noreferrer" className="underline">FDA</a></p>
+      </div>
+    </section>
+  );
+};
+
+export function VerifiedBabyCerealsGallery({ embedded = false }: { embedded?: boolean }) {
+  return (
       <div
         data-testid="verified-baby-cereals-gallery"
         className={embedded ? 'space-y-3 border-t border-[var(--mano-hairline)] pt-4' : 'space-y-3 rounded-[20px] bg-[var(--mano-surface)]/90 p-4'}
@@ -399,16 +413,5 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
           })}
         </div>
       </div>
-
-      <div className={embedded ? 'border-t border-[var(--mano-hairline)] pt-4 space-y-1.5 text-xs leading-6 text-[var(--mano-ink)]' : 'mano-band-warm space-y-1.5 p-4 text-xs leading-6 text-[var(--mano-ink)]'}>
-        <div className="font-extrabold text-[var(--mano-gold-ink)]">اصول عمومی ایمنی آماده‌سازی و نگهداری پودر شیرخشک</div>
-        <ul className="space-y-1 text-xs">
-          {FORMULA_UNIVERSAL_SAFETY_RULES_FA.map((rule, idx) => (
-            <li key={idx}>• {rule}</li>
-          ))}
-        </ul>
-        <p className="text-xs leading-6">منابع عمومی، نه تأیید برچسب ایران: <a href="https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html" target="_blank" rel="noopener noreferrer" className="underline">CDC</a> · <a href="https://www.who.int/publications/i/item/9789241595414" target="_blank" rel="noopener noreferrer" className="underline">WHO</a> · <a href="https://www.fda.gov/food/buy-store-serve-safe-food/handling-infant-formula-safely-what-you-need-know" target="_blank" rel="noopener noreferrer" className="underline">FDA</a></p>
-      </div>
-    </section>
   );
-};
+}

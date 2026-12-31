@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import { Clock, Copy, Pill, Plus, Thermometer, Trash2, X } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
 import {
@@ -23,11 +23,12 @@ import { PharmacyClinicSummaryCard } from './PharmacyClinicSummaryCard.tsx';
 import { RecordedFeverChart } from './RecordedFeverChart.tsx';
 
 interface FeverDoseTimelineCardProps {
+  shieldEnabled?: boolean;
   compact?: boolean;
   embedded?: boolean;
 }
 
-export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ compact = false, embedded = false }) => {
+export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ compact = false, embedded = false, shieldEnabled }) => {
   const {
     timelineSnapshot,
     childProfile,
@@ -66,7 +67,9 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
   const [entryNowMs, setEntryNowMs] = useState(() => Date.now());
 
   const events = mergedChronologicalEvents(timelineSnapshot);
-  const displayEvents = compact ? events.slice(0, 4) : events;
+  const [showAllEvents, setShowAllEvents] = useState(false);
+  const feedId = useId();
+  const displayEvents = compact && !showAllEvents ? events.slice(0, 4) : events;
   const validTemperature = validateTimelineTemperature(tempInput, tempSite, tempTime, entryNowMs);
   const validDose = validateTimelineDose({ medication: doseMedSlug, formulation: doseForm, amount: doseMl, unit: doseUnit, dateTime: doseTime }, entryNowMs);
 
@@ -179,7 +182,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             data-testid="timeline-add-dose-btn"
             className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] px-4 py-3 text-xs font-bold text-[var(--mano-info-ink)] transition-colors hover:border-[var(--mano-info)] dark:text-[var(--mano-info)]"
           >
-            <Pill className="h-4 w-4 shrink-0 text-[var(--mano-info)]" />
+            <Pill className="h-4 w-4 shrink-0" />
             <span>ثبت نوبت دارو</span>
           </button>
 
@@ -196,10 +199,16 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
         </div>
       </div>
 
-      {!compact && <RecordedFeverChart snapshot={timelineSnapshot} />}
+      <RecordedFeverChart snapshot={timelineSnapshot} />
+      {shieldEnabled !== undefined && (
+        <div className="orbit-chart-facts">
+          <span>پایش فاویسم (G6PD) · {shieldEnabled ? 'فعال' : 'غیرفعال'}</span>
+          <span>حساسیت دارویی · {childProfile.allergiesFa.trim() || 'ثبت نشده'}</span>
+        </div>
+      )}
 
       {/* Dual Visual Safety-Interval Tracks (Emerald Acetaminophen & Lagoon Ibuprofen) */}
-      <div className={`mt-4 grid grid-cols-1 gap-2.5 ${compact ? '' : 'md:grid-cols-2'}`}>
+      <div className={`mt-4 grid grid-cols-1 gap-2.5 ${compact ? 'lg:grid-cols-2' : 'md:grid-cols-2'}`}>
         {trackMeta.map(({ status: st, latinName, barClass, countClass }) => {
           const pct = st.maxDoses24h > 0 ? Math.min(100, Math.round((st.dosesLast24h / st.maxDoses24h) * 100)) : 0;
           const activeBarClass = st.severity === 'danger' ? 'bg-[var(--mano-danger)]' : barClass;
@@ -278,7 +287,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             هنوز دما یا دارویی در ۲۴ ساعت گذشته ثبت نشده است. با دکمه‌های بالا اولین نوبت را ثبت کنید.
           </div>
         ) : (
-          <ul className="divide-y divide-[var(--mano-border)]">
+          <ul id={feedId} className="divide-y divide-[var(--mano-border)]">
             {displayEvents.map((ev) => (
               <li key={ev.key} className="flex items-center justify-between gap-3 py-3 text-sm">
                 <div className="flex items-center gap-3">
@@ -344,6 +353,18 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             ))}
           </ul>
         )}
+        {compact && events.length > 4 ? (
+          <button
+            type="button"
+            aria-controls={feedId}
+            aria-expanded={showAllEvents}
+            onClick={() => setShowAllEvents(previous => !previous)}
+            data-testid="timeline-expand-history"
+            className="mano-btn-outline mt-2 min-h-[44px] text-xs"
+          >
+            {showAllEvents ? 'نمایش چهار ثبت اخیر' : `نمایش هر ${toPersianDigits(String(events.length))} ثبت در ۲۴ ساعت`}
+          </button>
+        ) : null}
       </div>
 
       {!compact ? (

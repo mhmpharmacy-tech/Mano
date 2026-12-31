@@ -145,6 +145,33 @@ def inventory(root):
         for manifest in atlas_provenance:
             if f'"../../{manifest}"' in source or f"'../../{manifest}'" in source:
                 paths.add(manifest)
+    # The current validator resolves these reviewed sources dynamically. Pin
+    # only the exact current release inputs, never entire review archives.
+    if "docs/review/catalog-photo-discovery/20261222-owner-amoxicillin-250-photo.json" in paths:
+        paths.update({
+            "docs/review/source-originals/20261222-amoxicillin/IMG_6711.webp",
+            "docs/review/source-originals/20261222-amoxicillin/IMG_6709.jpeg",
+            "docs/review/source-originals/20261222-amoxicillin/IMG_6708.webp",
+            "docs/review/visual-derivatives/20261222-amoxicillin/amorax-dana-125.webp",
+            "docs/review/source-originals/20261222-amoxicillin/IMG_6710.webp",
+            "docs/review/visual-derivatives/20261222-amoxicillin/iramox-bd-200-review.webp",
+            "docs/review/source-originals/20261222-amoxicillin/IMG_6707.jpeg",
+            "docs/review/visual-derivatives/20261222-amoxicillin/iramox-bd-400-review.webp",
+            "docs/review/catalog-photo-discovery/20261222-owner-actolukast-4-granules.json",
+            "docs/review/source-originals/20261222-actolukast-4/IMG_6626.webp",
+            "docs/review/catalog-photo-discovery/20261222-owner-mucolin-8-photo.json",
+            "docs/review/source-originals/20261222-mucolin/owner-IMG_6651.jpeg",
+            "docs/review/source-originals/20261222-image-corrections/ff50d5e29c7e4679cb498167d387b5ba85b7f5e7877868e038f963d28be35dd9.webp",
+            "docs/review/source-originals/20261222-image-corrections/c7bfa971efb0632f57ecddadf7abb7848dcb67cdf43b8db681f4fadb734c553e.jpg",
+            "docs/review/source-originals/20261222-image-corrections/804e5991a82c964164c31ef2a59d74c10137164889fc3b023b1ddc72e67d78c3.jpg",
+            "docs/review/assets/picodrop-nona-30-representative/source.jpg",
+        })
+    # The supplement atlas imports this exact receipt at build time.
+    atopix = "docs/review/catalog-photo-discovery/20261224-atopic-irox-intake.json"
+    supplement = resolve_inside(root, "src/domain/supplementPublishedVisual.ts")
+    if supplement.is_file() and (f'"../../{atopix}"' in supplement.read_text(encoding="utf-8")
+                                 or f"'../../{atopix}'" in supplement.read_text(encoding="utf-8")):
+        paths.add(atopix)
     return sorted(paths)
 
 

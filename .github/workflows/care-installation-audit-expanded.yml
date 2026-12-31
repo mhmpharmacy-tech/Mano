@@ -1,0 +1,92 @@
+name: MANO expanded installation audit (synthetic)
+on:
+  pull_request:
+    paths:
+      - 'independent-backend/care/*.sql'
+      - '.github/workflows/care-installation-audit-expanded.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'independent-backend/care/*.sql'
+      - '.github/workflows/care-installation-audit-expanded.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit-disposable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate base and account-enabled schemas, reject unsafe drift
+        shell: bash
+        run: |
+          set -euo pipefail
+          db=mano-installation-audit-synthetic
+          trap 'docker rm -f "$db" >/dev/null 2>&1 || true' EXIT
+          docker run --detach --network none --name "$db" -e POSTGRES_PASSWORD=temporary-ci-database-only -e POSTGRES_DB=mano_care postgres:17-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+          for i in $(seq 1 60); do
+            if docker exec "$db" pg_isready -h 127.0.0.1 -U postgres -d mano_care >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          pg() { docker exec -i "$db" psql -X -v ON_ERROR_STOP=1 -U postgres -d mano_care "$@"; }
+          audit() { pg -At < independent-backend/care/installation-audit.sql; }
+          all_pass() {
+            local result
+            result=$(audit)
+            printf '%s\n' "$result"
+            test "$(printf '%s\n' "$result" | grep -c '|t$')" = 19
+            test "$(printf '%s\n' "$result" | wc -l)" = 19
+          }
+          reject_check() {
+            local result
+            result=$(audit)
+            printf '%s\n' "$result" | grep -Fx "$1|f"
+          }
+          pg -c 'CREATE ROLE mano_care_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS'
+          for m in schema.sql history-records.sql; do pg < "independent-backend/care/$m"; done
+          all_pass
+          for m in family-password.sql staff-email.sql owner-audit.sql family-self-signup.sql notice-outbox.sql; do
+            pg < "independent-backend/care/$m"
+          done
+          all_pass
+          pg -c 'CREATE TABLE mano_care.unexpected_audit_fixture(id integer)'
+          reject_check 03_exact_tables
+          pg -c 'DROP TABLE mano_care.unexpected_audit_fixture'
+          pg -c 'GRANT SELECT(purpose) ON mano_care.family_signup_budget TO mano_care_app'
+          reject_check 09_required_table_grants
+          pg -c 'REVOKE SELECT(purpose) ON mano_care.family_signup_budget FROM mano_care_app'
+          pg -c 'GRANT SELECT ON mano_care.notice_outbox TO mano_care_app'
+          reject_check 09_required_table_grants
+          pg -c 'REVOKE SELECT ON mano_care.notice_outbox FROM mano_care_app'
+          pg -c 'REVOKE EXECUTE ON FUNCTION mano_care.finish_family_signup(text,text,text,text) FROM mano_care_app'
+          reject_check 14_required_functions
+          pg -c 'GRANT EXECUTE ON FUNCTION mano_care.finish_family_signup(text,text,text,text) TO mano_care_app'
+          pg -c 'GRANT EXECUTE ON FUNCTION mano_care.notice_email_preference() TO PUBLIC'
+          reject_check 14_required_functions
+          pg -c 'REVOKE EXECUTE ON FUNCTION mano_care.notice_email_preference() FROM PUBLIC'
+          all_pass
+          for m in family-sms-challenges guest-handoff guest-issue-idempotency guest-directory family-phone sms-notices guest-invite-delivery guest-family-history family-dual-signup owner-web-limited; do
+            pg < "independent-backend/care/$m.sql"
+          done
+          all_pass
+          pg -c 'GRANT SELECT(email_cipher) ON mano_care.family_dual_signup_flows TO mano_care_app'
+          reject_check 09_required_table_grants
+          pg -c 'REVOKE SELECT(email_cipher) ON mano_care.family_dual_signup_flows FROM mano_care_app'
+          pg -c 'GRANT SELECT ON mano_care.guest_family_history TO mano_care_app'
+          reject_check 09_required_table_grants
+          pg -c 'REVOKE SELECT ON mano_care.guest_family_history FROM mano_care_app'
+          pg -c 'REVOKE EXECUTE ON FUNCTION mano_care.finish_family_dual_signup(text,text,text,text,text,text,text) FROM mano_care_app'
+          reject_check 14_required_functions
+          pg -c 'GRANT EXECUTE ON FUNCTION mano_care.finish_family_dual_signup(text,text,text,text,text,text,text) TO mano_care_app'
+          pg -c 'GRANT EXECUTE ON FUNCTION mano_care.family_phone_status() TO PUBLIC'
+          reject_check 14_required_functions
+          pg -c 'REVOKE EXECUTE ON FUNCTION mano_care.family_phone_status() FROM PUBLIC'
+          pg -c 'GRANT USAGE ON SCHEMA mano_owner_web TO mano_care_app'
+          reject_check 07_no_schema_create
+          pg -c 'REVOKE USAGE ON SCHEMA mano_owner_web FROM mano_care_app'
+          pg -c 'GRANT EXECUTE ON FUNCTION mano_sms_delivery.claim() TO mano_care_app'
+          reject_check 14_required_functions
+          pg -c 'REVOKE EXECUTE ON FUNCTION mano_sms_delivery.claim() FROM mano_care_app'
+          all_pass
+          echo 'PASS: base, account, SMS and owner schema inventory; forbidden direct, column, function and schema grants rejected.'

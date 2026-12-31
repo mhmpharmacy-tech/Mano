@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 69,
+    "withExactStorage": 75,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -12996,18 +12996,18 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "پروبنسید؛ مصرف همزمان توصیه نمی‌شود. ضدانعقاد خوراکی؛ احتمال تغییر INR. آلوپورینول؛ افزایش احتمال راش.",
       "warningsFa": "سابقه حساسیت شدید به بتالاکتام‌ها یا آسیب کبدی ناشی از همین ترکیب منع مصرف است. واکنش پوستی شدید یا اسهال شدید پس از مصرف نیازمند ارزیابی است. در مونونوکلئوز از مصرف اجتناب شود. دوز وزنی بر اساس جزء آموکسی‌سیلین محاسبه می‌شود؛ نسبت کلاوولانات و فاصله مصرف باید با همان فرمولاسیون تطبیق داشته باشد. در سن کمتر از ۱۲ هفته و اختلال کلیوی ارزیابی جداگانه ضروری است. برچسب آمریکا در بازبینی ۲۰۲۶ بر تطابق نسبت دو جزء هنگام جایگزینی تأکید دارد؛ قدرت اسمی یا مقدار آموکسی‌سیلین به‌تنهایی برای جایگزینی کافی نیست. انتروکولیت ناشی از دارو (DIES) ممکن است با استفراغ طولانی ۱ تا ۴ ساعت پس از مصرف، حتی بدون راش یا علائم تنفسی، همراه باشد. رنگ‌پریدگی، بی‌حالی یا افت فشار نیازمند ارزیابی فوری است؛ در شک به DIES دارو قطع و ارزیابی پزشکی انجام شود. در اختلال کبدی، پایش عملکرد کبد طبق مرجع لازم است؛ بروز علائم هپاتیت یا زردی نیازمند قطع دارو و ارزیابی فوری است. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "پودر خشک: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم و رطوبت. سوسپانسیون آماده‌شده: در یخچال؛ از یخ‌زدگی محافظت شود. باقیمانده پس از ۱۰ روز از آماده‌سازی دور ریخته شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
       "completenessTier": "high",
       "sources": [
+        "https://cosarpharm.com/wp-content/uploads/2025/04/AW.LIF_.SUS_.CLAV_.01-1404-01-27.pdf",
         "https://pillix.ir/medicine/med-g30o",
         "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=04a31a42-d79e-bbb4-e063-6394a90a63ee",
         "https://daanapharma.com",
@@ -13025,13 +13025,30 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "مهلت ۱۰ روزه از زمان آماده‌سازی محاسبه می‌شود، نه از نخستین بازکردن درپوش. مهلت مستقلی برای بازشدن پودر خشک در منبع مشخص نشده است؛ مدت درمان مطابق نسخهٔ پزشک است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۰۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۴۰۰ میلی‌گرم (mg) + ۵۷ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "آموکسی‌سیلین + کلاوولانات",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "storageApproval20261231": {
+        "approvalScope": "exact_package_storage_only",
+        "approvedOn": "2026-12-31",
+        "approvedBy": "owner_pharmacist",
+        "evidenceReview": "https://github.com/mhmpharmacy-tech/Mano/pull/1234",
+        "reportedStrengthFa": "400 mg + 57 mg/5 mL",
+        "reportedPackFa": "100 میلی‌لیتر",
+        "discardDaysAfterReconstitution": 10,
+        "firstOpeningDays": null,
+        "evidence": [
+          {
+            "url": "https://cosarpharm.com/wp-content/uploads/2025/04/AW.LIF_.SUS_.CLAV_.01-1404-01-27.pdf",
+            "sha256": "0f2c7530c5caed268c01dd2cd193d2043730567c79b991671655e6af844d55cf",
+            "locator": "Page 1, روش تهیه سوسپانسیون در شیشه ۱۰۰ میلی لیتری، شرایط نگهداری، بسته بندی و اشکال دارویی: 457 row only; 156 and 312 use a different clock."
+          }
+        ]
+      }
     },
     {
       "key": "family:clavonate-arad",
@@ -15261,18 +15278,18 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "فهرست جامع تداخلات نیازمند بررسی مستقل است.",
       "warningsFa": "از اشتراک ابزار بینی اجتناب شود؛ در نوزاد از فشار زیاد اجتناب شود. FDA سالین بینی و تخلیه ملایم ترشحات با پوآر را از اقدامات حمایتی کودک معرفی می‌کند؛ غلظت، استریلیتی و روش مصرف هر بسته جداگانه بررسی شوند. رژیم حجمی واحد برای تمام اسپری‌ها و قطره‌ها تعیین نشود. برای شست‌وشوی بینی با وسیله قابل پر کردن، تنها آب استریل، مقطر یا جوشانده و سردشده استفاده شود؛ آب لوله‌کشی مستقیم حتی اگر آشامیدنی باشد مناسب نیست. این توصیه جایگزین بررسی استریلیتی بسته آماده نیست. وسیله شست‌وشوی قابل پرکردن مطابق دستور سازنده تمیز شود؛ توصیه آب سالم مربوط به آماده‌سازی شست‌وشو است، نه افزودن آب به فرآورده استریل آماده. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از یخ‌زدگی و دور از دید و دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://iranavandfarpharma.com/wp%2Dcontent/uploads/file/Rhnop%30%2E%39%2Epdf",
         "https://pillix.ir/medicine/med-5vno",
         "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
         "https://www.darooyab.ir"
@@ -15290,12 +15307,20 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "در بروشور این اسپری برای پس از بازکردن مدت جداگانه‌ای ذکر نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۰٫۹%",
-      "genericOrActiveDisplayFa": "سدیم کلراید"
+      "genericOrActiveDisplayFa": "سدیم کلراید",
+      "nasalStorageEvidence": {
+        "source": "https://iranavandfarpharma.com/wp%2Dcontent/uploads/file/Rhnop%30%2E%39%2Epdf",
+        "page": 1,
+        "sha256": "5686c26d27192c7dd4fde2265ad6db7fd88a7fe6ef92de73d56e4371962dd109",
+        "approvedOn": "2026-12-31",
+        "scope": "storage_only",
+        "firstOpeningDays": null
+      }
     },
     {
       "key": "family:db-saline-spray",
@@ -15593,18 +15618,18 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "فهرست جامع تداخلات نیازمند بررسی مستقل است.",
       "warningsFa": "از اشتراک ابزار بینی اجتناب شود؛ در نوزاد از فشار زیاد اجتناب شود. FDA سالین بینی و تخلیه ملایم ترشحات با پوآر را از اقدامات حمایتی کودک معرفی می‌کند؛ غلظت، استریلیتی و روش مصرف هر بسته جداگانه بررسی شوند. رژیم حجمی واحد برای تمام اسپری‌ها و قطره‌ها تعیین نشود. برای شست‌وشوی بینی با وسیله قابل پر کردن، تنها آب استریل، مقطر یا جوشانده و سردشده استفاده شود؛ آب لوله‌کشی مستقیم حتی اگر آشامیدنی باشد مناسب نیست. این توصیه جایگزین بررسی استریلیتی بسته آماده نیست. وسیله شست‌وشوی قابل پرکردن مطابق دستور سازنده تمیز شود؛ توصیه آب سالم مربوط به آماده‌سازی شست‌وشو است، نه افزودن آب به فرآورده استریل آماده. یادداشت ثبت‌شده بسته: نمای مستقل جعبه روی زمینه سفید، راینوپ ۰٫۶۵ درصد سدیم کلراید، اسپری بینی ۲۰ میلی‌لیتر؛ مستقیم مشاهده شد. فایل محلی و مجوز بازنشر تأیید نشده‌اند. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از یخ‌زدگی و دور از دید و دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://iranavandfarpharma.com/wp%2Dcontent/uploads/file/Rhnop%30%2E%39%2Epdf",
         "https://pillix.ir/medicine/med-ycby",
         "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
         "https://www.darooyab.ir"
@@ -15622,12 +15647,20 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "در بروشور این اسپری برای پس از بازکردن مدت جداگانه‌ای ذکر نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۰٫۶۵%",
-      "genericOrActiveDisplayFa": "سدیم کلراید"
+      "genericOrActiveDisplayFa": "سدیم کلراید",
+      "nasalStorageEvidence": {
+        "source": "https://iranavandfarpharma.com/wp%2Dcontent/uploads/file/Rhnop%30%2E%39%2Epdf",
+        "page": 1,
+        "sha256": "5686c26d27192c7dd4fde2265ad6db7fd88a7fe6ef92de73d56e4371962dd109",
+        "approvedOn": "2026-12-31",
+        "scope": "storage_only",
+        "firstOpeningDays": null
+      }
     },
     {
       "key": "family:pediabest-appetite",
@@ -55120,19 +55153,21 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "پودر خشک: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم و رطوبت. سوسپانسیون آماده‌شده: در یخچال؛ از یخ‌زدگی محافظت شود. باقیمانده پس از ۷ روز از آماده‌سازی دور ریخته شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://cosarpharm.com/wp-content/uploads/2025/07/Iramox-125-FA.webp",
+        "https://cosarpharm.com/wp-content/uploads/2025/11/Iramox-125-EN-scaled.png",
+        "https://cosarpharm.com/wp-content/uploads/2025/03/Amoxicillin-Brochure.pdf",
         "https://pillix.ir/medicine/med-4915",
         "https://www.darooyab.ir"
       ],
@@ -55149,12 +55184,39 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+      "afterOpeningNoteFa": "مهلت ۷ روزه از زمان آماده‌سازی محاسبه می‌شود، نه از نخستین بازکردن درپوش. مهلت مستقلی برای بازشدن پودر خشک در منبع مشخص نشده است؛ مدت درمان مطابق نسخهٔ پزشک است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۰۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "آموکسی‌سیلین"
+      "genericOrActiveDisplayFa": "آموکسی‌سیلین",
+      "storageApproval20261231": {
+        "approvalScope": "exact_package_storage_only",
+        "approvedOn": "2026-12-31",
+        "approvedBy": "owner_pharmacist",
+        "evidenceReview": "https://github.com/mhmpharmacy-tech/Mano/pull/1234",
+        "reportedStrengthFa": "۱۲۵ mg/5 mL",
+        "reportedPackFa": "۱۰۰ میلی‌لیتر",
+        "discardDaysAfterReconstitution": 7,
+        "firstOpeningDays": null,
+        "evidence": [
+          {
+            "url": "https://cosarpharm.com/wp-content/uploads/2025/07/Iramox-125-FA.webp",
+            "sha256": "4ede3fc7f55e5c6e23ca90ef9cc0783b39b87ccee83539da1991b13c0a262a87",
+            "locator": "Persian face + right side panel, green prepared-suspension warning and following discard line."
+          },
+          {
+            "url": "https://cosarpharm.com/wp-content/uploads/2025/11/Iramox-125-EN-scaled.png",
+            "sha256": "64327a7ecc25a0d19aca28cce609573eb89815aeccd19c939832d13301e75287",
+            "locator": "English face: strength, final volume and storage/discard bullets."
+          },
+          {
+            "url": "https://cosarpharm.com/wp-content/uploads/2025/03/Amoxicillin-Brochure.pdf",
+            "sha256": "cafe59ff8d86b5a984db15d2a692df9f958b7d1fe16b8313f857ca0d172d2058",
+            "locator": "Page 2, Storage Conditions; Packaging and Dosage Forms (non-BD only)."
+          }
+        ]
+      }
     },
     {
       "key": "pack:iramox-bd-kosar-200",
@@ -55188,19 +55250,20 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "پودر خشک: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم و رطوبت. سوسپانسیون آماده‌شده: در یخچال؛ از یخ‌زدگی محافظت شود. باقیمانده پس از ۱۴ روز از آماده‌سازی دور ریخته شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://cosarpharm.com/wp-content/uploads/2025/12/iramox-bd-brochure.pdf",
+        "https://cosarpharm.com/wp-content/uploads/2025/11/IRAMOX-BD-200-scaled.png",
         "https://pillix.ir/medicine/med-lthx",
         "https://www.darooyab.ir"
       ],
@@ -55217,12 +55280,34 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+      "afterOpeningNoteFa": "مهلت ۱۴ روزه از زمان آماده‌سازی محاسبه می‌شود، نه از نخستین بازکردن درپوش. مهلت مستقلی برای بازشدن پودر خشک در منبع مشخص نشده است؛ مدت درمان مطابق نسخهٔ پزشک است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۷۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "آموکسی‌سیلین"
+      "genericOrActiveDisplayFa": "آموکسی‌سیلین",
+      "storageApproval20261231": {
+        "approvalScope": "exact_package_storage_only",
+        "approvedOn": "2026-12-31",
+        "approvedBy": "owner_pharmacist",
+        "evidenceReview": "https://github.com/mhmpharmacy-tech/Mano/pull/1234",
+        "reportedStrengthFa": "200 mg/5 mL",
+        "reportedPackFa": "۷۰ میلی‌لیتر",
+        "discardDaysAfterReconstitution": 14,
+        "firstOpeningDays": null,
+        "evidence": [
+          {
+            "url": "https://cosarpharm.com/wp-content/uploads/2025/12/iramox-bd-brochure.pdf",
+            "sha256": "9668160aa102895d7f292179dd7eee56bbb30d932a30d9c534c3a01ea6b04e14",
+            "locator": "Page 1, شرایط نگهداری and بسته بندی و اشکال دارویی (200 and 400 BD only)."
+          },
+          {
+            "url": "https://cosarpharm.com/wp-content/uploads/2025/11/IRAMOX-BD-200-scaled.png",
+            "sha256": "af6a6ae47c2241157fbd3dc05cce6c56757d64619e5b525c9291b908dde76fdc",
+            "locator": "English face: BD 200, final volume and storage/discard bullets."
+          }
+        ]
+      }
     },
     {
       "key": "pack:iramox-bd-kosar-400",
@@ -55256,19 +55341,20 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "پودر خشک: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم و رطوبت. سوسپانسیون آماده‌شده: در یخچال؛ از یخ‌زدگی محافظت شود. باقیمانده پس از ۱۴ روز از آماده‌سازی دور ریخته شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://cosarpharm.com/wp-content/uploads/2025/12/iramox-bd-brochure.pdf",
+        "https://cosarpharm.com/wp-content/uploads/2025/11/IRAMOX-BD-400-1-scaled.png",
         "https://pillix.ir/medicine/med-jgqc",
         "https://www.darooyab.ir"
       ],
@@ -55285,12 +55371,34 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+      "afterOpeningNoteFa": "مهلت ۱۴ روزه از زمان آماده‌سازی محاسبه می‌شود، نه از نخستین بازکردن درپوش. مهلت مستقلی برای بازشدن پودر خشک در منبع مشخص نشده است؛ مدت درمان مطابق نسخهٔ پزشک است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۷۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۴۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "آموکسی‌سیلین"
+      "genericOrActiveDisplayFa": "آموکسی‌سیلین",
+      "storageApproval20261231": {
+        "approvalScope": "exact_package_storage_only",
+        "approvedOn": "2026-12-31",
+        "approvedBy": "owner_pharmacist",
+        "evidenceReview": "https://github.com/mhmpharmacy-tech/Mano/pull/1234",
+        "reportedStrengthFa": "400 mg/5 mL",
+        "reportedPackFa": "۷۰ میلی‌لیتر",
+        "discardDaysAfterReconstitution": 14,
+        "firstOpeningDays": null,
+        "evidence": [
+          {
+            "url": "https://cosarpharm.com/wp-content/uploads/2025/12/iramox-bd-brochure.pdf",
+            "sha256": "9668160aa102895d7f292179dd7eee56bbb30d932a30d9c534c3a01ea6b04e14",
+            "locator": "Page 1, شرایط نگهداری and بسته بندی و اشکال دارویی (200 and 400 BD only)."
+          },
+          {
+            "url": "https://cosarpharm.com/wp-content/uploads/2025/11/IRAMOX-BD-400-1-scaled.png",
+            "sha256": "7c0674a621753039d34dc37a70fe3c74cc4e86bb71fe1ead332eadc5f0daae8d",
+            "locator": "English face: BD 400, final volume and storage/discard bullets."
+          }
+        ]
+      }
     },
     {
       "key": "pack:salbutamol-exir-120",

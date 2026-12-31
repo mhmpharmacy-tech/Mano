@@ -1,10 +1,11 @@
+import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
 import React from 'react';
 import { AlertTriangle, Baby, Pill, ShieldCheck, Sparkles, Stethoscope } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
-import { UnifiedComparisonHub } from '../components/UnifiedComparisonHub.tsx';
+import { ProductComparisonSection } from '../components/ProductComparisonSection.tsx';
 import { AtlasDisclosure } from '../components/AtlasDisclosure.tsx';
 import { DisclosureSection } from '../components/DisclosureSection.tsx';
 
@@ -245,7 +246,8 @@ export const SkinScreen: React.FC = () => {
 
         <button
           type="button"
-          onClick={() => navigate({ name: 'supplements-hygiene' })}
+          data-testid="skin-hygiene-catalog-btn"
+          onClick={() => navigate({ name: 'supplements-hygiene', initialTab: 'hygiene' })}
           className="mano-subrow rounded-none p-4 text-right sm:p-5"
         >
           <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)]">
@@ -253,7 +255,7 @@ export const SkinScreen: React.FC = () => {
             <span>کاتالوگ محصولات ایران</span>
           </div>
           <h3 className="font-display-fa mt-1.5 text-sm font-extrabold text-[var(--mano-ink)]">
-            مقایسه کرم‌ها و شوینده‌های کودک ایران
+            کاتالوگ پوست و بهداشت کودک
           </h3>
           <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">
             بررسی ترکیبات زینک، پانتنول، سرامید و ضدآفتاب مینرال برندهای ایرانی
@@ -262,15 +264,16 @@ export const SkinScreen: React.FC = () => {
       </section>
 
       <DisclosureSection
-        titleFa="مرکز یکپارچه مقایسه محصولات و ابزارهای مراقبت کودک"
-        subtitleFa="مقایسه علمی اشکال دارویی، برندهای ایرانی و تطبیق ظاهر بسته‌ها"
+        titleFa="مقایسه روش‌های محافظت از پوست"
+        subtitleFa="گزینه‌های محافظت از سد پوستی و نکات ایمنی"
         tone="sage"
         icon={<Sparkles className="h-4 w-4 shrink-0" />}
       >
-        <UnifiedComparisonHub embedded initialTab="scientific" />
+        <ProductComparisonSection embedded scope="skin" />
       </DisclosureSection>
 
       <SourceBadge sourceIds={['applied12_diaper', 'nelson_22_general']} reviewStatus="VERIFIED" embedded />
+      <ScopedPackageGallery title="تصاویر بسته‌بندی محصولات پوست کودک" categories={['skin_care', 'baby_cleanser', 'diaper_care', 'sun_care']} />
     </div>
   );
 };
