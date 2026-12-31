@@ -1,0 +1,320 @@
+{
+  "snapshot": "2026-12-31",
+  "sourceCommit": "e05c42b060b7018adb4c62be9c29c50c261bd70e",
+  "comparedWith": "f09a2424ab708da6ea89e95475e9a2b220797f6c",
+  "scope": "Review leads only; no label, clinical, storage, or publication approval. Same-key, pack and strength matches from PR 1242 with a new general storage source relative to docs/review/catalog-storage-reconciliation-20261226.json. Excludes previously resolved Clavicillin. HTTP status is not evidence of package identity. Inspect primary label before use.",
+  "records": [
+    {
+      "key": "base:alhavi-vitokid",
+      "pack": "15 mL",
+      "strength": null,
+      "source": "https://statics.darukade.com/Images/Products/1257386732202341611.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "base:eurhovital-ad-drops",
+      "pack": "30 mL",
+      "strength": null,
+      "source": "https://statics.darukade.com/Images/Products/125372174820241121.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:tylofen-exir",
+      "pack": "120 میلی‌لیتر",
+      "strength": "120 mg/5mL",
+      "source": "https://zibalife.ir/drug-search/app/img/5acdb06c-80bf-48eb-841d-8d6cf6572f95.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:minophen-minoo",
+      "pack": "60 میلی‌لیتر",
+      "strength": "120 mg/5mL",
+      "source": "https://zibalife.ir/drug-search/app/img/e641935d-15e3-4108-bea9-91dce8c43f94.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:volotil-kharazmi",
+      "pack": "60 میلی‌لیتر",
+      "strength": "120 mg/5mL",
+      "source": "https://zibalife.ir/drug-search/app/img/a9536fe7-a8d1-4734-90a8-7e4af97b3578.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:sasfen-pharmachemi",
+      "pack": "120 میلی‌لیتر",
+      "strength": "120 mg/5mL",
+      "source": "https://zibalife.ir/drug-search/app/img/bc910306-ff66-4ac3-ac1c-1b262e9e5242.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:acetaminophen-hakim",
+      "pack": "120 میلی‌لیتر",
+      "strength": "120 mg/5mL",
+      "source": "https://hakimpharm.com/wp-content/uploads/2023/07/Acetaminophen.pdf",
+      "reviewOnly": true,
+      "linkCheck": "200 application/pdf"
+    },
+    {
+      "key": "family:adwikid-alhavi",
+      "pack": "120 میلی‌لیتر",
+      "strength": "100 mg/5 mL",
+      "source": "https://zibalife.ir/drug-search/app/img/34b487a3-93cd-47cc-9192-ac23e442e7ae.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:ibukim-hakim",
+      "pack": "120 میلی‌لیتر",
+      "strength": "100 mg/5 mL",
+      "source": "https://hakimpharm.com/wp-content/uploads/2025/09/Ibukim-syrup.pdf",
+      "reviewOnly": true,
+      "linkCheck": "200 application/pdf"
+    },
+    {
+      "key": "family:ibuprofen-daroupakhsh",
+      "pack": "120 میلی‌لیتر",
+      "strength": "100 mg/5 mL",
+      "source": "https://zibalife.ir/drug-search/app/img/ffcf0ab1-deb6-4f46-ae8c-7bfcffd8298c.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:cetirizine-amin",
+      "pack": "60 میلی‌لیتر",
+      "strength": "1 mg/mL",
+      "source": "https://zibalife.ir/drug-search/app/img/d8710bc9-08de-4877-9108-d96410638c40.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:cetirizine-daroupakhsh",
+      "pack": "60 میلی‌لیتر",
+      "strength": "1 mg/mL",
+      "source": "https://dppharma.com/content/uploads/files/leaflet%2F%D8%B3%DB%8C%D8%B3%D8%AA%D9%85%20%D8%B9%D8%B5%D8%A8%DB%8C%20%D8%AE%D9%88%D8%AF%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%2Fcetirizine.pdf",
+      "reviewOnly": true,
+      "linkCheck": "200 application/pdf"
+    },
+    {
+      "key": "family:cetirizine-nixada",
+      "pack": "60 میلی‌لیتر",
+      "strength": "1 mg/mL",
+      "source": "https://zibalife.ir/drug-search/app/img/574ea24a-add6-4283-9c9c-b4093a9350ca.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:ketotifen-alborz",
+      "pack": "120 میلی‌لیتر",
+      "strength": "1 mg/5 mL",
+      "source": "https://zibalife.ir/drug-search/app/img/2e9a32a6-087b-438f-994b-5cbd2784a66b.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:amiten-amin",
+      "pack": "60 میلی‌لیتر",
+      "strength": "1 mg/5 mL",
+      "source": "https://zibalife.ir/drug-search/app/img/0bee11ef-ebb7-40b0-8eb1-d39cb0fe6cae.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:ketotifen-abidi",
+      "pack": "120 میلی‌لیتر",
+      "strength": "1 mg/5 mL",
+      "source": "https://zibalife.ir/drug-search/app/img/00db7ece-9b94-44a8-8eeb-54abf3d7c405.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:zadikid-alhavi",
+      "pack": "120 میلی‌لیتر",
+      "strength": "1 mg/5 mL",
+      "source": "https://zibalife.ir/drug-search/app/img/dbafccbe-27ab-4471-adc3-05f691d79fbc.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:amoxicillin-loghman",
+      "pack": "100 میلی‌لیتر",
+      "strength": "250 mg/5 mL",
+      "source": "https://www.loghmanpharma.com/product/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86-2/",
+      "reviewOnly": true,
+      "linkCheck": "200 text/html; charset=UTF-8"
+    },
+    {
+      "key": "family:clavonate-arad",
+      "pack": "100 میلی‌لیتر",
+      "strength": "400 mg + 57 mg/5 mL",
+      "source": "https://zibalife.ir/drug-search/app/img/82ee7c36-1aff-4f71-97d5-6310ba4b20ab.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:ondansetron-exir",
+      "pack": "60 میلی‌لیتر",
+      "strength": "4 mg/5 mL",
+      "source": "https://zibalife.ir/drug-search/app/img/dfe0da5f-18c3-44bf-9632-4792ab742e23.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:ondansetron-asa",
+      "pack": "60 میلی‌لیتر",
+      "strength": "4 mg/5 mL",
+      "source": "https://zibalife.ir/drug-search/app/img/08f8d4f6-deb8-46fa-94ff-5780a5df2d75.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:amoxicillin-loghman-125",
+      "pack": "100 میلی‌لیتر",
+      "strength": "125 mg/5 mL",
+      "source": "https://www.loghmanpharma.com/product/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86-2/",
+      "reviewOnly": true,
+      "linkCheck": "200 text/html; charset=UTF-8"
+    },
+    {
+      "key": "family:stadin-g-raha-200",
+      "pack": "200 میلی‌لیتر",
+      "strength": "125 mg + 50 mg + 2.5 mg/5 mL",
+      "source": "https://www.rahapharm.com/product/cetadin-g-syrup-acetaminophen-guaifenesin-phenylephrine/",
+      "reviewOnly": true,
+      "linkCheck": "200 text/html; charset=UTF-8"
+    },
+    {
+      "key": "family:tidiflu-toliddaru-120",
+      "pack": "120 میلی‌لیتر",
+      "strength": "125 mg + 50 mg + 2.5 mg/5 mL",
+      "source": "https://zibalife.ir/drug-search/app/img/6347c0fd-af83-488e-905e-faa82064b525.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:stadin-dc-raha-200",
+      "pack": "200 میلی‌لیتر",
+      "strength": "160 mg + 1 mg + 5 mg + 2.5 mg/5 mL",
+      "source": "https://www.rahapharm.com/product/cetadin-dc-syrup-acetaminophen-chlorpheniramine-dextrometorphan-phenylephrine/",
+      "reviewOnly": true,
+      "linkCheck": "200 text/html; charset=UTF-8"
+    },
+    {
+      "key": "family:stadin-d-raha-200",
+      "pack": "200 میلی‌لیتر",
+      "strength": "160 mg + 12.5 mg + 2.5 mg/5 mL",
+      "source": "https://www.rahapharm.com/product/cetadin-d-syrup-acetaminophen-diphenhydramine-phe-nylephrine/",
+      "reviewOnly": true,
+      "linkCheck": "200 text/html; charset=UTF-8"
+    },
+    {
+      "key": "family:dextacold-c-amin-60",
+      "pack": "60 میلی‌لیتر",
+      "strength": "160 mg + 1 mg + 5 mg + 2.5 mg/5 mL",
+      "source": "https://zibalife.ir/drug-search/app/img/f497e1de-f300-4a37-a9c7-ecaaf629b6f3.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:fourcold-tidi-120",
+      "pack": "120 میلی‌لیتر",
+      "strength": "160 mg + 1 mg + 5 mg + 2.5 mg/5 mL",
+      "source": "https://zibalife.ir/drug-search/app/img/739a6ffe-c61d-4ff7-b0b0-908977c11d66.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:cetirizine-abidi-60",
+      "pack": "60 میلی‌لیتر",
+      "strength": "1 mg/mL",
+      "source": "https://zibalife.ir/drug-search/app/img/38464217-bac9-437d-ad20-8ac16c3e644e.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:acetagrophen-drops-100",
+      "pack": "15 میلی‌لیتر",
+      "strength": "100 mg/mL",
+      "source": "https://zibalife.ir/drug-search/app/img/6476b572-770f-4977-987d-bfc3d5c10411.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "family:ibuprofen-pharmachemi-100",
+      "pack": "120 میلی‌لیتر",
+      "strength": "100 mg/5 mL",
+      "source": "https://zibalife.ir/drug-search/app/img/1a586531-6a39-4512-bae1-96ca4e106332.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "pack:artiman-zingaman-120",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "strength": null,
+      "source": "https://statics.darukade.com/Images/Products/1249128449202282011.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "pack:darou-afshan-pedia-ad-plus-k",
+      "pack": "30 میلی‌لیتر",
+      "strength": null,
+      "source": "https://statics.darukade.com/Images/Products/145252009520212331.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "pack:pelaroka-kids-120",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "strength": null,
+      "source": "https://statics.darukade.com/Images/Products/14525128737202421031.jpg",
+      "reviewOnly": true,
+      "linkCheck": "200 image/jpeg"
+    },
+    {
+      "key": "pack:vitabiotics-immunace-liquid-200",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "strength": null,
+      "source": "https://vitaaria.com/vita-biotics/wp-content/uploads/2021/11/Immunace-Liquid-Back-New.webp",
+      "reviewOnly": true,
+      "linkCheck": "200 image/webp"
+    },
+    {
+      "key": "pack:vitane-irovit-lipo-forte-30",
+      "pack": "۳۰ میلی‌لیتر",
+      "strength": null,
+      "source": "https://github.com/mhmpharmacy-tech/Mano/blob/cff972241d39c28ffa8a5e202283d359443202f6/docs/review/care-packshot-originals/20261221-residual-nine/vitane-irovit-lipo-forte-30.webp",
+      "reviewOnly": true,
+      "linkCheck": "archive"
+    },
+    {
+      "key": "pack:alltone-allbone-liquid-200",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "strength": null,
+      "source": "https://github.com/mhmpharmacy-tech/Mano/blob/359e73485398bce887604db121dcd9ed3d23025d/docs/review/care-packshot-originals/20261221-residual-nine/alltone-allbone-liquid-200.jpg",
+      "reviewOnly": true,
+      "linkCheck": "archive"
+    },
+    {
+      "key": "pack:simorgh-attentalin-120",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "strength": null,
+      "source": "https://simorghdarou.com/product/attentalin/",
+      "reviewOnly": true,
+      "linkCheck": "200 text/html; charset=UTF-8"
+    },
+    {
+      "key": "pack:colda-maris-pro-20",
+      "pack": "۲۰ میلی‌لیتر",
+      "strength": "1.2 میلی‌گرم در 1 میلی‌لیتر (یوتاکاراژینان)",
+      "source": "https://github.com/mhmpharmacy-tech/Mano/blob/e05c42b060b7018adb4c62be9c29c50c261bd70e/docs/review/care-packshot-originals/20261221-owner-shelf-sources/colda-maris-pro-20.original",
+      "reviewOnly": true,
+      "linkCheck": "archive"
+    }
+  ]
+}
