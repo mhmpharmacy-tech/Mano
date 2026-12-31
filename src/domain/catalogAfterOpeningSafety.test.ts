@@ -2282,7 +2282,7 @@ test('Storage review: three Iranian packages, seven foreign references and nine 
   }
 });
 
-test('127 review: only the 75 shared notes appear in the atlas, never the 69 pharmacist references', () => {
+test('127 review: only the 75 shared notes appear in the atlas, never the 74 pharmacist references', () => {
   const read = (file:string) => JSON.parse(readFileSync(new URL('../data/clinical-rules/'+file+'.json',import.meta.url),'utf8')) as {
     audience:string; entries:Record<string,{text:string;scope:string;sources:string[]}>;
   };
@@ -2298,8 +2298,8 @@ test('127 review: only the 75 shared notes appear in the atlas, never the 69 pha
   assert.equal(shared.audience,'shared');
   assert.equal(staff.audience,'pharmacist');
   assert.equal(Object.keys(shared.entries).length,75);
-  assert.equal(Object.keys(staff.entries).length,69);
-  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,138);
+  assert.equal(Object.keys(staff.entries).length,74);
+  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,142);
   const readings=Object.entries(staff.entries).filter(([,n])=>n.scope==='pharmacist_label_reading');
   assert.deepEqual(readings.map(([k])=>k).sort(),["base:aptamil-2","base:aptamil-3","base:bebelac-2","base:bebelac-ar","base:bebelac-comfort","base:bebelac-lf","base:biomil-2","base:biomil-plus-1","base:biomil-soy","base:supramil-2","family:alfamino-400-recall-review","family:aptamil-ha2-400","family:bebelac-ha-400","family:bebelac-premature-400","family:biomil-lf-400","family:biomil-plus-3-400","family:pre-aptamil-400","family:truvital-1-400","family:truvital-2-400","family:truvital-ar","pack:nutricia-nutrinidrink-vanilla-400"]);
   assert.match(staff.entries['family:alfamino-400-recall-review'].text,/مجوز مصرف یا عرضه نیست/);
@@ -2311,11 +2311,11 @@ test('127 review: only the 75 shared notes appear in the atlas, never the 69 pha
     assert.ok(!html.includes(note.text),key);
     assert.ok(!html.includes('خوانش برچسب توسط داروساز'),key);
   }
-  for(const [key,note] of [...Object.entries(shared.entries),...Object.entries(staff.entries).filter(([,n])=>n.scope!=='pharmacist_label_reading')]){
+  for(const [key,note] of [...Object.entries(shared.entries),...Object.entries(staff.entries).filter(([,n])=>!['pharmacist_label_reading','prepared_suspension_review'].includes(n.scope))]){
     const visible=Object.hasOwn(shared.entries,key);
-    assert.equal(['foreign','secondary_pack_review'].includes(note.scope),!visible);
+    assert.equal(['foreign','secondary_pack_review','local_manufacturer'].includes(note.scope),!visible);
     assert.ok(note.sources.length && note.sources.every(s=>s.startsWith('https://')));
-    assert.equal(getCatalogReferenceProfile(key)?.storageExact,false,key);
+    assert.equal(getCatalogReferenceProfile(key)?.storageExact,note.scope==="local_manufacturer",key);
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
     assert.equal(html.includes('shared-storage-guidance'),visible,key);
     assert.equal(html.includes(note.text),visible,key);
@@ -2396,5 +2396,31 @@ test('Three weeks for opened powder only: actual pack weights override historica
     assert.ok(html.includes(weight+' گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن'),key);
     assert.ok(html.includes('این مهلت برای شیر آماده نیست.'),key);
     assert.doesNotMatch(html,/shared-storage-guidance|۳ تا ۴ هفته/);
+  }
+});
+
+test('four pharmacist storage records stay out of public atlas rendering', () => {
+  const staff = JSON.parse(readFileSync(new URL('../data/clinical-rules/storage-references-pharmacist.json', import.meta.url), 'utf8'));
+  for (const key of ["family:cetirizine-daroupakhsh","family:stadin-g-raha-200","family:stadin-dc-raha-200","family:stadin-d-raha-200"]) {
+    const profile = getCatalogReferenceProfile(key)!;
+    assert.equal(staff.entries[key].scope, 'local_manufacturer');
+    assert.ok(staff.entries[key].text.includes(profile.storageFa));
+    const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey: key }));
+    assert.ok(!html.includes(profile.storageFa), key);
+    assert.ok(!html.includes(profile.afterOpeningNoteFa!), key);
+    assert.ok(html.includes('برای شرایط اختصاصی نگهداری با داروساز مشورت کنید.'), key);
+  }
+});
+
+test('six pharmacist readings cover only prepared suspension and never appear on family cards',()=>{
+  const staff=JSON.parse(readFileSync(new URL('../data/clinical-rules/storage-references-pharmacist.json',import.meta.url),'utf8'));
+  for(const key of ["family:cefixime-tehranchemie","family:cefixigen-behestan","family:azithromycin-toliddaru","family:amoxicillin-tehranchemie-125","family:coamoxiclav-shafa-125","pack:pepsomid-omid-50"]){
+    const row=staff.entries[key];
+    assert.equal(row.scope,'prepared_suspension_review');
+    assert.match(row.text,/پس از آماده‌سازی فقط در یخچال/);
+    assert.doesNotMatch(row.text,/[۰-۹0-9]/);
+    assert.ok(!getCatalogReferenceProfile(key)?.storageExact);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(!html.includes(row.text),key);
   }
 });

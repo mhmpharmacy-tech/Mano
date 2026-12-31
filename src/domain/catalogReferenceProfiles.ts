@@ -277,3 +277,12 @@ export const ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA = "روش آماده‌سا
 export function atlasTimingDisplayNoteFa(note: string | null): string | null {
   return note === BATCH_F_FORMULA_TIMING_TEMPLATE ? ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA : note;
 }
+
+// These storage details are displayed in the pharmacist workspace only.
+export const PHARMACIST_ONLY_STORAGE_KEYS = new Set([
+  "family:cetirizine-daroupakhsh",
+  "family:stadin-g-raha-200",
+  "family:stadin-dc-raha-200",
+  "family:stadin-d-raha-200",
+]);
+export const isPharmacistOnlyStorage = (key: string) => PHARMACIST_ONLY_STORAGE_KEYS.has(key);
