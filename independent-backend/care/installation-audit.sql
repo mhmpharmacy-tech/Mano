@@ -8,13 +8,36 @@ WITH base_tables(name) AS (
   VALUES ('family_email_bindings'),('family_passwords'),('family_auth_limits'),('family_login_challenges')
 ), staff_tables(name) AS (
   VALUES ('staff_email_bindings'),('staff_setup_tokens'),('staff_passwords'),('staff_auth_limits'),('staff_login_challenges')
+), signup_tables(name) AS (
+  VALUES ('family_signup_challenges'),('family_signup_budget')
+), notice_tables(name) AS (
+  VALUES ('notice_email_consent'),('notice_outbox'),('notice_verified_binding')
 ), expected_tables(name) AS (
   SELECT name FROM base_tables
   UNION ALL SELECT name FROM family_tables WHERE to_regclass('mano_care.family_passwords') IS NOT NULL
   UNION ALL SELECT name FROM staff_tables WHERE to_regclass('mano_care.staff_email_bindings') IS NOT NULL
+  UNION ALL SELECT name FROM signup_tables WHERE EXISTS (
+    SELECT 1 FROM signup_tables t WHERE to_regclass(format('mano_care.%I',t.name)) IS NOT NULL)
+  UNION ALL SELECT name FROM notice_tables WHERE EXISTS (
+    SELECT 1 FROM notice_tables t WHERE to_regclass(format('mano_care.%I',t.name)) IS NOT NULL)
   UNION ALL SELECT 'owner_audit' WHERE to_regclass('mano_care.owner_audit') IS NOT NULL
   UNION ALL SELECT 'handover_consent_events' WHERE to_regclass('mano_care.handover_consent_events') IS NOT NULL
   UNION ALL SELECT 'followup_review_receipts' WHERE to_regclass('mano_care.followup_review_receipts') IS NOT NULL
+), protected_optional_tables(name) AS (
+  SELECT name FROM expected_tables WHERE name IN
+    ('family_signup_budget','notice_email_consent','notice_outbox','notice_verified_binding','owner_audit')
+), optional_api_functions(signature) AS (
+  SELECT signature FROM (VALUES
+    ('mano_care.consume_family_signup_budget(text)'),
+    ('mano_care.finish_family_signup(text,text,text,text)')) f(signature)
+    WHERE EXISTS (SELECT 1 FROM expected_tables WHERE name='family_signup_budget')
+  UNION ALL
+  SELECT signature FROM (VALUES
+    ('mano_care.record_notice_email_proof()'),
+    ('mano_care.notice_email_preference()'),
+    ('mano_care.set_notice_email_preference(boolean)'),
+    ('mano_care.notice_case_status()')) f(signature)
+    WHERE EXISTS (SELECT 1 FROM expected_tables WHERE name='notice_outbox')
 ), expected_rls(name) AS (
   VALUES ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements'),
     ('lab_records'),('followup_records'),('child_profile_revisions'),('child_tracking_records')
@@ -74,6 +97,14 @@ SELECT check_name,passed FROM (
   UNION ALL SELECT '08_no_database_create',NOT has_database_privilege('mano_care_app',current_database(),'CREATE')
   UNION ALL SELECT '09_required_table_grants',NOT EXISTS(SELECT 1 FROM required_table_grants
     WHERE NOT has_table_privilege('mano_care_app',format('mano_care.%I',rel),priv))
+    AND CASE WHEN to_regclass('mano_care.family_signup_challenges') IS NULL THEN true ELSE (
+      NOT EXISTS(SELECT 1 FROM unnest(ARRAY['SELECT','INSERT','UPDATE','DELETE']) AS p(priv)
+        WHERE NOT has_table_privilege('mano_care_app','mano_care.family_signup_challenges',priv))
+      AND NOT has_table_privilege('mano_care_app','mano_care.family_signup_challenges','TRUNCATE,REFERENCES,TRIGGER')
+    ) END
+    AND NOT EXISTS(SELECT 1 FROM protected_optional_tables t WHERE
+      has_table_privilege('mano_care_app',format('mano_care.%I',t.name),'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')
+      OR has_any_column_privilege('mano_care_app',format('mano_care.%I',t.name),'SELECT,INSERT,UPDATE,REFERENCES'))
   UNION ALL SELECT '10_required_column_grants',NOT EXISTS(SELECT 1 FROM required_columns
     WHERE NOT has_column_privilege('mano_care_app',format('mano_care.%I',rel),col,priv))
   UNION ALL SELECT '11_no_account_updates',NOT has_any_column_privilege('mano_care_app','mano_care.accounts','UPDATE')
@@ -107,11 +138,22 @@ SELECT check_name,passed FROM (
   UNION ALL SELECT '14_required_functions',NOT EXISTS (
     SELECT 1 FROM (VALUES ('actor'),('touch_session'),('logout'),('prune_expired')) f(name)
     WHERE NOT has_function_privilege('mano_care_app',format('mano_care.%I()',f.name),'EXECUTE'))
+    AND NOT EXISTS (
+      SELECT 1 FROM optional_api_functions f
+      LEFT JOIN pg_proc p ON p.oid=to_regprocedure(f.signature)
+      WHERE p.oid IS NULL OR NOT p.prosecdef
+        OR p.proowner=(SELECT oid FROM runtime_role)
+        OR NOT COALESCE(p.proconfig @> ARRAY['search_path=pg_catalog'],false)
+        OR NOT has_function_privilege('mano_care_app',p.oid,'EXECUTE')
+        OR EXISTS(SELECT 1 FROM aclexplode(COALESCE(p.proacl,acldefault('f',p.proowner))) acl
+          WHERE acl.grantee=0 AND acl.privilege_type='EXECUTE'))
   UNION ALL SELECT '15_no_clinical_table_delete',NOT EXISTS(SELECT 1 FROM expected_rls
     WHERE has_table_privilege('mano_care_app',format('mano_care.%I',name),'DELETE'))
   UNION ALL SELECT '16_no_public_clinical_grants',NOT EXISTS(
     SELECT 1 FROM information_schema.table_privileges
     WHERE table_schema='mano_care' AND grantee='PUBLIC')
+    AND NOT EXISTS(SELECT 1 FROM information_schema.column_privileges
+      WHERE table_schema='mano_care' AND grantee='PUBLIC')
   UNION ALL SELECT '17_no_direct_account_access',NOT has_any_column_privilege('mano_care_app','mano_care.accounts','SELECT')
     AND NOT has_any_column_privilege('mano_care_app','mano_care.accounts','INSERT')
     AND NOT has_table_privilege('mano_care_app','mano_care.accounts','DELETE,TRUNCATE')
