@@ -57,6 +57,6 @@ function VolumeCheck({name}:{name:string}) {
       <input type="checkbox" checked={confirmed} onChange={event => confirm(event.target.checked)}/>
       پزشک یا داروساز این شربت و حجم هر نوبت را برای سن کودک تأیید کرده و نام، غلظت و سرنگ را تطبیق داده‌ام.
     </label>}
-    {confirmed && layout && <SyringeScale layout={layout} volume={(layout.ticks.find(tick => tick.selected)!.volumeUl / 1000).toLocaleString('fa-IR')}/>}
+    {confirmed && layout && <SyringeScale highlight layout={layout} volume={(layout.ticks.find(tick => tick.selected)!.volumeUl / 1000).toLocaleString('fa-IR')}/>}
   </>;
 }
