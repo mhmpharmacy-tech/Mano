@@ -878,6 +878,15 @@ async function verifyAtlasComparePicker(browser, errors) {
     await unpicked.first().click();
     assert.equal(await cards.count(), 4);
     assert.equal(await unpicked.first().isDisabled(), true);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const boxes = await cards.evaluateAll(nodes => nodes.map(node => {
+      const rect = node.getBoundingClientRect();
+      return { top: rect.top, left: rect.left, right: rect.right };
+    }));
+    assert.ok(boxes.every(box => Math.abs(box.top - boxes[0].top) < 1), "Four comparison cards share a row on wide screens");
+    const ordered = [...boxes].sort((a, b) => a.left - b.left);
+    assert.ok(ordered.every((box, index) => index === 0 || box.left >= ordered[index - 1].right), "Comparison cards must not overlap");
+    await page.setViewportSize({ width: 360, height: 800 });
     await panel.getByRole("button", { name: "مشاهده نتیجهٔ مقایسه", exact: true }).click();
     assert.equal(await panel.getByRole("heading", { name: "نتیجهٔ مقایسه", exact: true }).evaluate(el => el === document.activeElement), true);
     await assertNoPageOverflow(page, "Four atlas product cards at 360px");
@@ -911,6 +920,13 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     await assertNoPageOverflow(page, `Task-first home ${width}px`);
   }
 
+  for (const [shortcut, destination] of [["home-quick-skin", "skin-screen"], ["home-quick-devices", "devices-screen"]]) {
+    await page.getByTestId(shortcut).click();
+    await page.getByTestId(destination).waitFor();
+    await assertNoPageOverflow(page, `${destination} at mobile width`);
+    await page.goto(`${origin}/?autostart=1`, { waitUntil: "networkidle" });
+    await page.getByTestId("home-screen").waitFor();
+  }
   await page.getByTestId("home-cta-nutrition-guide").click();
   const nutrition = page.getByTestId("family-guide-nutrition");
   await nutrition.waitFor();
@@ -929,6 +945,8 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     await art.scrollIntoViewIfNeeded();
     await art.locator('[data-image-state="loaded"]').waitFor();
     const img = art.locator("img");
+    assert.equal(await img.getAttribute("loading"), "eager", slug+" filtered images must load eagerly");
+    assert.equal(await img.getAttribute("fetchpriority"), "high");
     assert.ok(await img.evaluate(el=>el.complete && el.naturalWidth===1600 && el.naturalHeight===1600));
     const box = await img.boundingBox();
     assert.ok(box && box.width>=80 && Math.abs(box.width-box.height)<=2,slug+" image must be visible in a square frame");
@@ -1417,6 +1435,11 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const medicine = shelves.getByRole("button", { name: /^داروها/ });
     await medicine.click();
     assert.equal(await medicine.getAttribute("aria-pressed"), "true");
+    const categoryDisclosure = section.getByTestId("atlas-category-disclosure");
+    await categoryDisclosure.locator("summary").click();
+    assert.equal(await categoryDisclosure.evaluate(node => node.open), false);
+    await categoryDisclosure.locator("summary").click();
+    assert.equal(await medicine.getAttribute("aria-pressed"), "true", "Collapsing the category filter must preserve the selected category");
     const browseResults = section.locator("#atlas-browse-results");
     await section.getByRole("link", { name: "رفتن به نتایج", exact: true }).click();
     assert.equal(await browseResults.locator("details").evaluate(node => node.open), true, "Jumping to category results must open the list");

@@ -1743,7 +1743,3 @@ details[open] > *:not(summary) {
   [data-testid=product-atlas-screen] .mano-reference-atlas-steps button {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   [data-testid=product-atlas-screen] .orbit-pack-examples > div {gap:6px}
 }
-
-/* Keep distinct guide examples readable without hiding package identities. */
-.guide-group .guide-art[data-detailed=false] { width: min(100%, 148px); grid-template-columns: minmax(0, 1fr); }
-.guide-group .guide-art[data-detailed=false]:is([data-count="2"],[data-count="3"]) { width: min(100%, 148px); grid-template-columns: minmax(0, 1fr); }

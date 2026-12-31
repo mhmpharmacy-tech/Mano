@@ -3183,7 +3183,7 @@
         "active": null,
         "form": null,
         "strength": null,
-        "pack": null,
+        "pack": "400 g",
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -3319,7 +3319,7 @@
         "active": null,
         "form": null,
         "strength": null,
-        "pack": null,
+        "pack": "۵ ساشهٔ ۵۰ گرمی",
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -4042,7 +4042,7 @@
       "key": "family:cerelac-almond-puree",
       "id": "cerelac-almond-puree",
       "origin": "family",
-      "name": "سرلاک حریره بادام (پوره بادام؛ وزن و نوع بسته نیازمند تطبیق)",
+      "name": "سرلاک حریره بادام (پوره بادام؛ ۴۰۰ گرم)",
       "group": "food",
       "sourceCategory": "food",
       "company": "نستله",
@@ -4067,7 +4067,7 @@
         "active": null,
         "form": null,
         "strength": null,
-        "pack": null,
+        "pack": "400 g",
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -7293,7 +7293,7 @@
         "active": null,
         "form": "شامپو",
         "strength": null,
-        "pack": null,
+        "pack": "500 mL",
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -10396,14 +10396,14 @@
       "key": "family:salbutamol-jaber-mdi-200",
       "id": "salbutamol-jaber-mdi-200",
       "origin": "family",
-      "name": "سالبوتامول جابر — سالبوتامول (به صورت سولفات) اسپری استنشاقی با دوز اندازه‌گیری‌شده 100 µg/dose، 200 دوز",
+      "name": "سالبوترکس ۱۰۰ جابر — سالبوتامول (به صورت سولفات) اسپری استنشاقی با دوز اندازه‌گیری‌شده 100 µg/dose، 200 دوز",
       "group": "medicine",
       "sourceCategory": "medicine",
       "company": "داروسازی جابرابن حیان",
       "pack": null,
       "ingredients": [],
       "sources": [
-        "https://pillix.ir/medicine/med-hrf3"
+        "https://www.jaber-pharma.com/fa-IR/DouranPortal/5205/ModuleViewer/view/15472/8"
       ],
       "sourceStatus": "market_reference",
       "photoReference": null,
