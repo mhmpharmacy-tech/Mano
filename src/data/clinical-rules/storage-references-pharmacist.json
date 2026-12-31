@@ -382,6 +382,42 @@
         "https://shop.apotal.de/images/products/apotal/lmiv/02731966_lmiv.pdf#page=4"
       ],
       "scope": "foreign"
+    },
+    "family:cetirizine-daroupakhsh": {
+      "row": 1001,
+      "name": "ستیریزین — ستیریزین هیدروکلراید شربت خوراکی 1 mg/mL، 60 میلی‌لیتر",
+      "text": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت نگهداری شود. دور از دسترس کودکان نگهداری شود. در منبع سازنده برای پس از بازکردن مدت جداگانه‌ای ذکر نشده است.",
+      "sources": [
+        "https://dppharma.com/content/uploads/files/leaflet%2F%D8%B3%DB%8C%D8%B3%D8%AA%D9%85%20%D8%B9%D8%B5%D8%A8%DB%8C%20%D8%AE%D9%88%D8%AF%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%2Fcetirizine.pdf"
+      ],
+      "scope": "local_manufacturer"
+    },
+    "family:stadin-g-raha-200": {
+      "row": 1002,
+      "name": "ستادین جی — استامینوفن + گایافنزین + فنیل افرین شربت خوراکی 125 mg + 50 mg + 2.5 mg/5 mL، 200 میلی‌لیتر",
+      "text": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت نگهداری شود. از یخ‌زدگی محافظت شود. در منبع سازنده برای پس از بازکردن مدت جداگانه‌ای ذکر نشده است.",
+      "sources": [
+        "https://www.rahapharm.com/product/cetadin-g-syrup-acetaminophen-guaifenesin-phenylephrine/"
+      ],
+      "scope": "local_manufacturer"
+    },
+    "family:stadin-dc-raha-200": {
+      "row": 1003,
+      "name": "ستادین دی‌سی — استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین شربت خوراکی 160 mg + 1 mg + 5 mg + 2.5 mg/5 mL، 200 میلی‌لیتر",
+      "text": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت نگهداری شود. از یخ‌زدگی محافظت شود. در منبع سازنده برای پس از بازکردن مدت جداگانه‌ای ذکر نشده است.",
+      "sources": [
+        "https://www.rahapharm.com/product/cetadin-dc-syrup-acetaminophen-chlorpheniramine-dextrometorphan-phenylephrine/"
+      ],
+      "scope": "local_manufacturer"
+    },
+    "family:stadin-d-raha-200": {
+      "row": 1004,
+      "name": "ستادین دی — استامینوفن + دیفن هیدرامین + فنیل افرین شربت خوراکی 160 mg + 12.5 mg + 2.5 mg/5 mL، 200 میلی‌لیتر",
+      "text": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت نگهداری شود. از یخ‌زدگی محافظت شود. در منبع سازنده برای پس از بازکردن مدت جداگانه‌ای ذکر نشده است.",
+      "sources": [
+        "https://www.rahapharm.com/product/cetadin-d-syrup-acetaminophen-diphenhydramine-phe-nylephrine/"
+      ],
+      "scope": "local_manufacturer"
     }
   }
 }
