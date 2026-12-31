@@ -1,11 +1,11 @@
 import {useState} from 'react';
 import {BookOpenCheck,CalendarCheck,Clock3,Hand,ShieldCheck,Scale,Wind,GlassWater,NotebookPen,ScanLine,Timer,SoapDispenserDroplet} from 'lucide-react';
 
-import { equipmentFrames } from '../domain/equipmentScenes.ts';
+import { equipmentScenes } from '../domain/equipmentScenes.ts';
 
 const icons:Record<string,typeof Hand>={
   wash:SoapDispenserDroplet,check:ShieldCheck,leaflet:BookOpenCheck,wait:Clock3,
-  date:CalendarCheck,record:NotebookPen,scale:Scale,wipe:Hand,rinse:GlassWater,mouthRinse:GlassWater,
+  date:CalendarCheck,record:NotebookPen,scale:Scale,wipe:Hand,rinse:GlassWater,
   label:ScanLine,units:BookOpenCheck,warm:Hand,nebulizer:Wind,probe:Timer,
 };
 
@@ -17,23 +17,8 @@ function Plate({scene}:{scene:string}) {
   const bottle=['date','label','units','check','warm','shake','noWater','leaflet'].includes(scene);
   const drops=['eyeDrop','earDrop','dropper','saline'].includes(scene);
   const syringe=scene==='syringe'||scene==='rinse';
-  return <svg aria-hidden="true" viewBox="0 0 300 136" className="eq-reveal mx-auto w-full max-w-sm" fill="none" stroke="#164d50" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-    <style>{`
-      @media (prefers-reduced-motion: no-preference) {
-        .eq-reveal { animation: mano-eq-reveal .55s ease-out both; }
-        .eq-flow { transform-box: fill-box; transform-origin: left center; animation: mano-eq-flow .6s ease-out both; }
-        .eq-drop { animation: mano-eq-drop .65s ease-in both; }
-        .eq-shake { transform-origin: center; transform-box: fill-box; animation: mano-eq-shake .6s ease-out both; }
-        .eq-seal { animation: mano-eq-seal .5s ease-out both; }
-        .eq-puff { animation: mano-eq-puff .65s ease-in-out both; }
-        @keyframes mano-eq-reveal { from { opacity:.4 } to { opacity:1 } }
-        @keyframes mano-eq-flow { from { transform:scaleX(.2); opacity:.25 } to { transform:scaleX(1); opacity:1 } }
-        @keyframes mano-eq-drop { from { transform:translateY(-8px); opacity:.25 } to { transform:translateY(0); opacity:1 } }
-        @keyframes mano-eq-seal { from { transform:translateX(12px); opacity:.25 } to { transform:translateX(0); opacity:1 } }
-        @keyframes mano-eq-puff { 0%,100% { transform:translateY(0) } 28% { transform:translateY(5px) } }
-        @keyframes mano-eq-shake { 0%,100% { transform:rotate(0) } 35% { transform:rotate(-5deg) } 65% { transform:rotate(5deg) } }
-      }
-    `}</style>
+  return <svg aria-hidden="true" viewBox="0 0 300 136" className="mx-auto w-full max-w-sm" fill="none" stroke="#164d50" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+    <style>{'@media (prefers-reduced-motion: no-preference) { .eq-flow,.eq-drop,.eq-reveal { animation: mano-eq-reveal .6s ease-out both; } .eq-shake { transform-origin: center; transform-box: fill-box; animation: mano-eq-shake .6s ease-out both; } @keyframes mano-eq-reveal { from { opacity:.4; } to { opacity:1; } } @keyframes mano-eq-shake { 0%,100% { transform:rotate(0); } 35% { transform:rotate(-5deg); } 65% { transform:rotate(5deg); } } }'}</style>
     <rect width="300" height="136" rx="20" fill="#eef9f6" stroke="none"/>
     <ellipse cx="150" cy="119" rx="85" ry="5" fill="#d5ebe5" stroke="none"/>
     {scene==='cup'&&<g>
@@ -61,7 +46,7 @@ function Plate({scene}:{scene:string}) {
       <path d="M-16 18H16V27H6V46L0 51L-6 46V27H-16Z" fill="white"/>
       {[32,38,44].map(y=><path key={y} d={'M-5 '+y+'h5'}/>)}
     </g>}
-    {drops && <circle className="eq-drop" cx={eye||ear?153:159} cy={eye||ear?63:75} r="4" stroke="none" fill="#097f95"/>}
+    {drops && <circle className="eq-drop" cx={eye||ear?153:159} cy={eye||ear?54:64} r="4" stroke="none" fill="#097f95"/>}
     {pump && <g transform="rotate(20 150 72)">
       <rect x="131" y="70" width="38" height="46" rx="8" fill="white"/>
       <path d="M144 70V47H156V70M125 58H175M145 47L147 30H153L155 47" fill="#4ebbaa"/>
@@ -81,13 +66,7 @@ function Plate({scene}:{scene:string}) {
         <path className="eq-flow" d="M118 68H151"/>
       </>}
     </g>}
-    {['chamber','sealedMask','maskedActuation'].includes(scene)&&<g>
-      <rect x="64" y="21" width="18" height="31" rx="4" fill="white" className={scene==='maskedActuation'?'eq-puff':''}/>
-      <path d="M58 79V36H88V55H101V44H192V57Q210 57 228 33V103Q210 79 192 79V91H101V79Z" fill="#c0e8ee"/>
-      <path d="M101 55V79M192 57V79" stroke="#46888f"/>
-      {scene!=='chamber'&&<path className={scene==='sealedMask'?'eq-seal':''} d="M233 36V101" stroke="#087e76" strokeWidth="6"/>}
-      {scene==='maskedActuation'&&<path className="eq-flow" d="M97 66H181" stroke="#087e76" strokeWidth="4" strokeDasharray="5 8"/>}
-    </g>}
+    {['chamber','sealedMask','maskedActuation'].includes(scene)&&<g><path d="M64 79V36H82V55H101V44H192V57Q210 57 228 33V103Q210 79 192 79V91H101V79Z" fill="#c0e8ee"/>{scene!=='chamber'&&<path d="M234 36V101" stroke="#087e76" strokeWidth="6"/>}{scene==='maskedActuation'&&<path className="eq-flow" d="M97 66H181" stroke="#087e76" strokeWidth="4" strokeDasharray="5 8"/>}</g>}
     {['mist','nebulizer'].includes(scene)&&<g>
       <rect x="92" y="62" width="98" height="50" rx="13" fill="white"/>
       <circle cx="119" cy="89" r="9" fill="#4ab4ac"/>
@@ -99,19 +78,18 @@ function Plate({scene}:{scene:string}) {
 
 export function EquipmentSequence({id,steps,title}:{id:string;steps:readonly string[];title:string}){
   const [index,change]=useState(0);
-  const [replay,restart] = useState(0);
-  const frames = equipmentFrames(id,steps);
-  if (!frames?.[index]) return null;
-  const {scene,caption} = frames[index];
+  const sequence=equipmentScenes[id];
+  if(!steps.length||!sequence||sequence.length!==steps.length)return null;
+  // Only render masked actuation after clinical copy has been corrected on main.
+  if(id==='inhaler_spacer' && !(steps[2]?.includes('بدون نشت') && steps[3]?.includes('یک پاف بزنید'))) return null;
   return <details className="rounded-2xl border border-[var(--mano-border)] p-3" data-testid={'equipment-sequence-'+id}>
     <summary className="min-h-11 cursor-pointer text-sm font-bold">نمایش مرحله‌ای · {title}</summary>
-    <div data-equipment-scene={scene}><Plate key={index+':'+replay} scene={scene}/></div>
+    <div data-equipment-scene={sequence[index]}><Plate key={index} scene={sequence[index]}/></div>
     <p className="mt-2 text-xs text-[var(--mano-muted)]">طرح شماتیک؛ تصویر برای اندازه‌گیری، تعیین تعداد قطره یا زمان مصرف نیست.</p>
-    <p aria-live="polite" aria-atomic="true" className="py-3 text-sm leading-7">{(index+1).toLocaleString('fa-IR')} از {frames.length.toLocaleString('fa-IR')} · {caption}</p>
-    <div className="flex flex-wrap items-center justify-between gap-2">
+    <p aria-live="polite" className="py-3 text-sm leading-7">{(index+1).toLocaleString('fa-IR')} از {steps.length.toLocaleString('fa-IR')} · {steps[index]}</p>
+    <div className="flex justify-between gap-3">
       <button type="button" className="mano-btn-outline min-h-11" disabled={!index} onClick={()=>change(i=>Math.max(0,i-1))}>قبلی</button>
-      <button type="button" className="min-h-11 min-w-11 text-xs font-bold motion-reduce:hidden" onClick={()=>restart(i=>i+1)}>بازپخش تصویر</button>
-      <button type="button" className="mano-btn-primary min-h-11" onClick={()=>change(i=>(i+1)%frames.length)}>{index===frames.length-1?'از ابتدا':'مرحله بعد'}</button>
+      <button type="button" className="mano-btn-primary min-h-11" onClick={()=>change(i=>(i+1)%steps.length)}>{index===steps.length-1?'از ابتدا':'مرحله بعد'}</button>
     </div>
   </details>;
 }
