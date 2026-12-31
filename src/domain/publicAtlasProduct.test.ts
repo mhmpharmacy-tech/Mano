@@ -312,3 +312,13 @@ test('specific oral-care product facts never transfer fluoride quantities to a f
   assert.doesNotMatch(brush.administrationFa,/فلوراید/);
  }
 });
+
+test('Owner-reviewed Majan and Cicavest identities also apply to search', () => {
+  const cream = 'family:proderma-cicavest';
+  assert.equal(publicAtlasProducts.find(p=>p.key===cream)?.reportedIdentity?.pack,'100 mL');
+  assert.ok(searchPublicAtlasProducts('سیکاوست 100 ml').some(p=>p.key===cream));
+  assert.ok(!searchPublicAtlasProducts('سیکاوست 40 ml').some(p=>p.key===cream));
+  for (const key of ['family:majan-rice-135','family:majan-wheat-honey-135']) {
+    assert.equal(publicAtlasProducts.find(p=>p.key===key)?.reportedIdentity?.form,'فرنی آمادهٔ مصرف');
+  }
+});

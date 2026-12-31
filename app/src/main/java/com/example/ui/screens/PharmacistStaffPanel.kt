@@ -66,6 +66,17 @@ import com.example.ui.theme.manoSemanticAccent
 import com.example.ui.theme.manoTintedSurface
 import com.google.firebase.auth.FirebaseUser
 
+internal fun normalizeStorageQuery(input: String): String = buildString {
+  for (c in input) {
+    if (c.isWhitespace() || c == '‌') continue
+    append(when (c) {
+      'ي', 'ى' -> 'ی'
+      'ك' -> 'ک'
+      else -> c.digitToIntOrNull()?.digitToChar() ?: c.lowercaseChar()
+    })
+  }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PharmacistStaffPanelContent(
@@ -291,17 +302,41 @@ fun PharmacistStaffPanelContent(
             singleLine = true,
             testTag = "staff_storage_search",
           )
-          val query = term.trim().map { it.digitToIntOrNull()?.digitToChar() ?: it }.joinToString("")
+          val query = normalizeStorageQuery(term)
           val matches = references.filter {
-            it.getString("name").contains(query, ignoreCase = true) || it.getInt("row").toString() == query
+            normalizeStorageQuery(it.getString("name")).contains(query) || it.getInt("row").toString() == query
           }
+          val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+          var selected by remember(term, currentUser.uid) { mutableStateOf<Int?>(null) }
+          var limit by remember(term, currentUser.uid) { mutableStateOf(4) }
           if (references.isEmpty()) Text("مرجع در دسترس نیست.")
           else if (matches.isEmpty()) Text("موردی پیدا نشد.")
-          matches.forEach { ref ->
-            Text(ref.getInt("row").toString() + " • " + ref.getString("name"), fontWeight = FontWeight.Bold)
-            Text(ref.getString("text"))
-            Text(ref.getJSONArray("sources").getString(0), style = MaterialTheme.typography.bodySmall)
+          else Text("تعداد نتایج: " + matches.size)
+          matches.take(limit).forEach { ref ->
+            val number = ref.getInt("row")
+            androidx.compose.material3.TextButton(onClick = { selected = if (selected == number) null else number }) {
+              Text(number.toString() + " • " + ref.getString("name"), fontWeight = FontWeight.Bold)
+            }
+            if (selected == number) {
+              Text(ref.getString("text"))
+              val sources = ref.optJSONArray("sources")
+              if (sources != null) {
+                for (i in 0 until sources.length()) {
+                  val link = sources.optString(i)
+                  if (link.startsWith("https://") && !android.net.Uri.parse(link).host.isNullOrBlank()) {
+                    androidx.compose.material3.TextButton(onClick = {
+                      runCatching { uriHandler.openUri(link) }.onFailure {
+                        android.widget.Toast.makeText(context, "پیوند باز نشد", android.widget.Toast.LENGTH_SHORT).show()
+                      }
+                    }) { Text("منبع " + (i + 1) + " • " + android.net.Uri.parse(link).host) }
+                  }
+                }
+              }
+            }
             HorizontalDivider()
+          }
+          if (matches.size > limit) {
+            androidx.compose.material3.TextButton(onClick = { limit += 4 }) { Text("نمایش بیشتر") }
           }
         }
         Surface(

@@ -24,7 +24,7 @@
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
-    "withRecallNotice": 2,
+    "withRecallNotice": 3,
     "withG6pdRisk": 7,
     "withIdentityConflict": 24,
     "brandReferenceOverrides20261222": 96,
@@ -8537,7 +8537,7 @@
       "warningsFa": "موارد نیازمند بررسی روی قوطی: درجه هیدرولیز واقعی، پروتئین، مرحله و اندیکاسیون یادداشت ثبت‌شده بسته: صفحه رسمی نستله ایران: IRC گزارش‌شده 8978765730360055؛ هنوز تطبیق TTAC و بسته انجام نشده. HA معادل فرمول درمانی آلرژی پروتئین شیر گاو نیست. داده اولیه هویت، نه توصیه انتخاب یا آماده‌سازی؛ IRC، برچسب و موجودی فعلی تأیید نشده. هرگونه تغییر برند یا مرحله شیر خشک یا مصرف هم‌زمان با شیر گاو زیر ۱۲ ماه باید با نظر پزشک باشد.",
       "storageFa": "قوطی پودر ۴۰۰ گرمی را در جای خشک و خنک نگه دارید و پس از هر بار مصرف در آن را محکم ببندید.",
       "storageExact": true,
-      "recallNoticeFa": null,
+      "recallNoticeFa": "فراخوان تاریخی نستله در ایران، ژانویهٔ ۲۰۲۶ • نان اچ آ ۱ ۴۰۰ گرمی. سری‌های اعلام‌شده: 52680017A1، 52690017A1 . در صورت تطابق، مصرف و عرضه را متوقف کنید و با داروساز تماس بگیرید. نبودن کد در این فهرست مجوز مصرف یا عرضه نیست؛ اطلاعیهٔ جاری را بررسی کنید.",
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
@@ -8549,6 +8549,8 @@
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://www.nestle-mena.com/sites/g/files/pydnoa581/files/2026-01/Iran%20Batch.pdf",
+        "https://www.nestle-mena.com/en/media/pressreleases/allpressreleases/voluntary-recall-notice-limited-infant-formula-batches",
         "https://www.nestle.ir/fa/brands/nan-ha1",
         "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%DA%86-%D8%A2-1/",
         "https://onlinelibrary.wiley.com/doi/full/10.1097/MPG.0000000000003897",
@@ -36538,7 +36540,7 @@
       "warningsFa": "نکته بازبینی ۲۰۲۶۱۲۲۳: رکورد بررسی فراخوان فعال بماند؛ وضعیت قوطی مشخص بدون شماره سری و اطلاعیهٔ به‌روز تعیین نمی‌شود. هشدار تاریخی حفظ شود؛ هیچ وضعیت فراخوان جاری ادعا نشده. موارد نیازمند بررسی روی قوطی: نسخه، ترکیب، سن، شماره سری و اطلاعیه رسمی جاری این فرآورده‌ها جایگزین خودسرانه شیر خشک معمولی نیستند؛ در آلرژی، ریفلاکس یا عدم تحمل لاکتوز پیگیری پزشکی ضروری است.",
       "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
       "storageExact": false,
-      "recallNoticeFa": "اطلاعیه فراخوان ثبت‌شده (2026-01-21 — بازار: IR): 2Y51480017",
+      "recallNoticeFa": "فراخوان تاریخی نستله در ایران، ژانویهٔ ۲۰۲۶ • آلفامینو ۴۰۰ گرمی. سری‌های اعلام‌شده: 51480017Y2، 51550017Y1، 51560017Y1، 51990017Y1، 52040017Y2، 52050017Y1، 52060017Y1، 52090017Y1 . در صورت تطابق، مصرف و عرضه را متوقف کنید و با داروساز تماس بگیرید. نبودن کد در این فهرست مجوز مصرف یا عرضه نیست؛ اطلاعیهٔ جاری را بررسی کنید.",
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
@@ -36549,9 +36551,9 @@
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
-        "https://www.tasnimnews.ir/fa/news/1404/11/01/3498124/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D9%87%D8%A7%DB%8C-%D8%A2%D9%84%D9%81%D8%A7%D9%85%DB%8C%D9%86%D9%88-%D8%A7%D8%B2-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%AC%D9%85%D8%B9-%D8%A2%D9%88%D8%B1%DB%8C-%D9%85%DB%8C-%D8%B4%D9%88%D9%86%D8%AF",
-        "https://www.nestle-mena.com/en/media/pressreleases/allpressreleases/voluntary-recall-notice-limited-infant-formula-batches",
         "https://www.nestle-mena.com/sites/g/files/pydnoa581/files/2026-01/Iran%20Batch.pdf",
+        "https://www.nestle-mena.com/en/media/pressreleases/allpressreleases/voluntary-recall-notice-limited-infant-formula-batches",
+        "https://www.tasnimnews.ir/fa/news/1404/11/01/3498124/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D9%87%D8%A7%DB%8C-%D8%A2%D9%84%D9%81%D8%A7%D9%85%DB%8C%D9%86%D9%88-%D8%A7%D8%B2-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%AC%D9%85%D8%B9-%D8%A2%D9%88%D8%B1%DB%8C-%D9%85%DB%8C-%D8%B4%D9%88%D9%86%D8%AF",
         "https://www.nestlehealthscience.co.uk/brands/althera-and-alfamino/alfamino-hcp",
         "https://onlinelibrary.wiley.com/doi/full/10.1097/MPG.0000000000003897",
         "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",

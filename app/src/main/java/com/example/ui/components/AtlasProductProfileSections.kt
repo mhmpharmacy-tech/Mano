@@ -346,6 +346,8 @@ fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}"): Ma
 }
 
 private val batchFUnverifiedAfterOpeningTemplates = setOf(
+    "پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+    "در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
     "دمای یخچال/اتاق بسته به سویه و فرم روی بسته متفاوت است؛ در جای خشک، با درِ کاملاً بسته و دور از رطوبت نگه دارید و تاریخ پس از بازشدن را روی جعبه ثبت کنید.",
     "به نماد PAO (ماه مجاز مصرف پس از بازشدن، مانند 6M یا 12M) روی بسته توجه کنید و در صورت تغییر بو، رنگ یا دوفازشدن استفاده نکنید.",
     "درِ قوطی را محکم ببندید و در جای خشک و خنک (نه یخچال) نگه دارید؛ مهلت مصرف پس از بازشدن (معمولاً ۳ تا ۴ هفته) روی قوطی کنترل شود.",
@@ -438,7 +440,7 @@ fun AtlasProfileCardColorBlocks(
                 AtlasFamilyPill(label = "بسته ورودی جدید", family = strengthFam)
             }
             if (profile.recallNoticeFa != null) {
-                AtlasFamilyPill(label = "فراخوان فعال", family = warnFam)
+                AtlasFamilyPill(label = "فراخوان ثبت‌شده", family = warnFam)
             }
             if (profile.identityConflictFa != null) {
                 AtlasFamilyPill(label = "تعارض هویت", family = warnFam)
@@ -478,7 +480,7 @@ fun AtlasProfileCardColorBlocks(
         )
         AtlasCompactColorStrip(
             title = "هشدارها",
-            value = profile.recallNoticeFa ?: profile.identityConflictFa ?: profile.warningsFa,
+            value = profile.recallNoticeFa?.let(::isolateRecallLots) ?: profile.identityConflictFa ?: profile.warningsFa,
             icon = if (profile.recallNoticeFa != null || profile.identityConflictFa != null) {
                 Icons.Rounded.ReportProblem
             } else {
@@ -570,7 +572,7 @@ fun AtlasProfileDetailSections(
         profile.recallNoticeFa?.let { notice ->
             AtlasAlertBanner(
                 title = "هشدار فراخوان ثبت‌شده",
-                body = notice,
+                body = isolateRecallLots(notice),
                 family = warnFam,
                 icon = Icons.Rounded.ReportProblem,
             )
@@ -810,8 +812,9 @@ fun AtlasProfileDetailSections(
             if (!profile.storageExact) {
                 sharedNotes?.optJSONObject(profile.key)?.takeIf {
                     it.optString("scope") in setOf("general", "secondary")
-                }?.optString("text")?.takeIf { it.isNotBlank() }?.let { note ->
-                    AtlasFieldLine("نکتهٔ عمومی نگهداری", note)
+                }?.takeIf { it.optString("text").isNotBlank() }?.let { note ->
+                    val label = if (note.optString("scope") == "secondary") "نگهداری به نقل از منبع ثانویه" else "نکتهٔ عمومی نگهداری"
+                    AtlasFieldLine(label, note.optString("text"))
                 }
             }
             atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa)?.let { afterOpen ->
@@ -1245,3 +1248,7 @@ private fun formatDualUnitAnnotatedString(
         append(text.substring(cursor))
     }
 }
+
+
+internal fun isolateRecallLots(text: String): String =
+    Regex("[0-9]{8}[YA][0-9]").replace(text) { "\u2066" + it.value + "\u2069" }

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 export type StorageReference = { row: number; name: string; text: string; sources: string[]; scope: string };
-const normalize = (s: string) => s.trim().toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک')
+const normalize = (s: string) => s.trim().toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک')
   .replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)%16)).replace(/[\s‌]+/g,'');
 
 export function PharmacistStorageReferences({load}: {load:()=>Promise<StorageReference[]>}) {

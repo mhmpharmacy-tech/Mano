@@ -22,6 +22,12 @@ import java.io.File
 @Config(sdk = [34], application = Application::class)
 class CatalogReferenceProfilesTest {
     @Test
+    fun referenceSearchNormalizesBothInputs() {
+        assertEquals("کید120", com.example.ui.screens.normalizeStorageQuery("كي‌د ۱۲۰"))
+        assertEquals("کید120", com.example.ui.screens.normalizeStorageQuery("کید ١٢٠"))
+    }
+
+    @Test
     fun storageAudiencesRemainSeparate() {
         val shared = JSONObject(readText("src/data/clinical-rules/storage-guidance-shared.json"))
         val staff = JSONObject(readText("src/data/clinical-rules/storage-references-pharmacist.json"))
@@ -1333,10 +1339,10 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(142, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(569, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(351, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(360, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
-            4,
+            6,
             notes.zip(displayNotes)
                 .filter { (_, display) -> display == ATLAS_AFTER_OPENING_UNVERIFIED_FA }
                 .map { (raw, _) -> raw.substringAfter(": ") }

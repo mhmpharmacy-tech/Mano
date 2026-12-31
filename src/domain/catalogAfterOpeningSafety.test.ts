@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 244 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 351 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 244);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 467);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 351);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 360);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -2293,4 +2293,22 @@ test('Ready-to-eat Majan and 100 mL Cicavest match the pictured presentations; F
   assert.equal(cream?.reportedPackDisplayFa,'۱۰۰ میلی‌لیتر (mL)');
   const fms=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:'family:aptamil-fms'}));
   assert.ok(!fms.includes('فقط مرجع خارجی برای مدل ۲۰۰ گرمی'));
+});
+
+test('Generic carton and dropper defaults are not package-specific leaflet evidence', () => {
+  for (const key of ['family:majan-rice-135','family:sina-icough-kids-60']) {
+    const row = getCatalogReferenceProfile(key);
+    assert.ok(row);
+    assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa), ATLAS_AFTER_OPENING_UNVERIFIED_FA);
+  }
+});
+
+test('Iran recall notices show every printed lot left to right on the correct profile',()=>{
+  const lots={"family:alfamino-400-recall-review": ["51480017Y2", "51550017Y1", "51560017Y1", "51990017Y1", "52040017Y2", "52050017Y1", "52060017Y1", "52090017Y1"], "base:nan-ha-1": ["52680017A1", "52690017A1"]};
+  for(const [key,codes] of Object.entries(lots)){
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    for(const code of codes) assert.match(html,new RegExp('<bdi dir="ltr"[^>]*>'+code+'</bdi>'));
+    assert.ok(html.includes('مجوز مصرف یا عرضه نیست'));
+  }
+  assert.equal(getCatalogReferenceProfile('family:nan-ha-2')?.recallNoticeFa,null);
 });
