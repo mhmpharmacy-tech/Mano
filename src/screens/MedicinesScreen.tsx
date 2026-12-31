@@ -273,7 +273,7 @@ export const MedicinesScreen: React.FC = () => {
               پاک‌کردن فیلترها و جست‌وجو
             </button>
           )}
-          <div className="relative w-full sm:w-72">
+          <div className="relative w-full sm:w-[min(100%,32rem)]">
             <Search className="pointer-events-none absolute right-3 top-4 h-4 w-4 text-[var(--mano-muted)]" />
             <input
               type="search"

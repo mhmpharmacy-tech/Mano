@@ -1697,6 +1697,20 @@ details[open] > *:not(summary) {
 }
 #medicine-search {scroll-margin-block:clamp(100px,25vh,180px)}
 
+/* Home only: retain the four recognizable tones while making text legible at both gradient endpoints. */
+.mano-reference-home-tiles .mano-reference-tile[data-tone=rose] {
+  background: linear-gradient(110deg, #ad343b, #8f2935);
+  color: #fff;
+  text-shadow: none;
+}
+.mano-reference-home-tiles .mano-reference-tile[data-tone=rose] small { color: #fff; }
+.mano-reference-home-tiles .mano-reference-tile[data-tone=amber] {
+  background: linear-gradient(110deg, #ffb94b, #e89a20);
+  color: #311c00;
+  text-shadow: none;
+}
+.mano-reference-home-tiles .mano-reference-tile[data-tone=amber] small { color: #311c00; }
+
 /* Atlas and profile: readable images and no nested shelf scroll on small screens. */
 .atlas-category-preview {height:clamp(84px,24vw,128px)}
 .atlas-shelf-button {display:flex;align-items:center;min-width:0}
