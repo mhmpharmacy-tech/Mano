@@ -297,7 +297,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       {<div className="flex flex-wrap items-center gap-2">
         <button type="button" disabled={!scoped && !subCategory} className="mano-btn-outline min-h-[44px] disabled:opacity-40" onClick={() => { selectCategory(''); focusSearch(); }}>پاک‌کردن فیلتر</button>
         {scoped && <p className="text-sm font-bold text-[var(--mano-ink)]">دسته انتخاب‌شده · {searchScope}</p>}
-        {scoped && !retiredQuery && <a href="#atlas-browse-results" onClick={event => { event.preventDefault(); document.getElementById('atlas-browse-results')?.focus(); document.getElementById('atlas-browse-results')?.scrollIntoView({block:'start'}); }} className="mano-btn-outline inline-flex min-h-[44px] items-center">رفتن به نتایج</a>}
+        {scoped && !retiredQuery && <a href="#atlas-browse-results" onClick={event => { event.preventDefault(); const results = document.getElementById('atlas-browse-results'); const list = results?.querySelector('details'); if (list) list.open = true; results?.focus(); results?.scrollIntoView({block:'start'}); }} className="mano-btn-outline inline-flex min-h-[44px] items-center">رفتن به نتایج</a>}
       </div>}
     </>}
     {subcategories && <div className="space-y-2" data-testid="atlas-subcategory-filters">
