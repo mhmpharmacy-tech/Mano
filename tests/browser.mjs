@@ -901,6 +901,31 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await page.getByTestId("nutrition-family-guide").click();
   await nutrition.waitFor();
   await page.goto(`${origin}/?autostart=1#/medicines`, { waitUntil: "networkidle" });
+  // The GI filter previously exposed an empty ORS frame and a clipped drop image.
+  await page.getByTestId("med-cat-filter-hydration_gi").click();
+  const guideArt = page.locator('[data-testid^="med-guide-art-"]');
+  assert.equal(await guideArt.count(), 2);
+  for (const slug of ["ors-oral-rehydration","simethicone-dimethicone-drops"]) {
+    const art = page.getByTestId("med-guide-art-"+slug);
+    await art.scrollIntoViewIfNeeded();
+    await art.locator('[data-image-state="loaded"]').waitFor();
+    const img = art.locator("img");
+    assert.ok(await img.evaluate(el=>el.complete && el.naturalWidth===1600 && el.naturalHeight===1600));
+    const box = await img.boundingBox();
+    assert.ok(box && box.width>=80 && Math.abs(box.width-box.height)<=2,slug+" image must be visible in a square frame");
+  }
+  await assertNoPageOverflow(page,"GI guide images");
+  await page.getByTestId("med-form-filter-sachet_powder").click();
+  assert.equal(await guideArt.count(),1);
+  await page.getByTestId("med-guide-art-ors-oral-rehydration").locator('[data-image-state="loaded"]').waitFor();
+  await page.getByTestId("med-form-filter-all").click();
+  await page.getByTestId("med-cat-filter-vitamins_supplements").click();
+  const vitaminArt=page.getByTestId("med-guide-art-vitamin-d3-iron-drops");
+  await vitaminArt.scrollIntoViewIfNeeded();
+  await vitaminArt.locator('[data-image-state="loaded"]').nth(2).waitFor();
+  assert.equal(await vitaminArt.locator('[data-guide-pack]').count(),3);
+  await assertNoPageOverflow(page,"Multi-package guide images");
+  await page.getByTestId("med-cat-filter-all").click();
   await page.getByTestId("medicine-overlap-open").click();
   await page.getByLabel("داروی اول").waitFor({ state: "visible" });
   await page.getByTestId("medicine-family-safety-guide").click();

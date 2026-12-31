@@ -210,6 +210,7 @@ export const MedicinesScreen: React.FC = () => {
         </button>
         <a className="mano-btn-outline min-h-[44px]" href="#/faq?guide=medicines" data-testid="medicine-family-safety-guide">پرسش‌های مصرف هم‌زمان داروها</a>
         <a className="mano-btn-outline min-h-[44px]" href="#/faq?guide=fever">راهنمای تب و درد</a>
+        <button type="button" className="mano-btn-outline min-h-[44px]" onClick={() => navigate({name:'product-atlas'})} data-testid="medicine-full-atlas"><Package className="h-4 w-4" aria-hidden="true"/>اطلس همه محصولات</button>
       </nav>
 
       <DisclosureSection
@@ -262,11 +263,11 @@ export const MedicinesScreen: React.FC = () => {
         </div>
       </DisclosureSection>
 
-      {/* Searchable 10 Medications List */}
+      {/* Clinical guide topics are separate from the complete product atlas. */}
       <section className="mano-sheet-section space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
-            فهرست داروهای کودک ({toPersianDigits(filteredMeds.length)})
+            راهنماهای دارویی کودک ({toPersianDigits(filteredMeds.length)})
           </h2>
           {hasFilters && filteredMeds.length > 0 && (
             <button type="button" className="mano-btn-outline min-h-[44px]" onClick={resetFilters}>
@@ -287,6 +288,7 @@ export const MedicinesScreen: React.FC = () => {
           </div>
         </div>
 
+        <p className="text-xs leading-5 text-[var(--mano-muted)]">کارت‌ها راهنمای مصرف ایمن‌اند و تصاویر، نمونه‌های شناخت بسته‌بندی هستند. برای جست‌وجوی تمام برندها و غلظت‌ها، اطلس محصولات را باز کنید.</p>
         <div className="space-y-2">
           <div className="flex flex-wrap gap-1.5" data-testid="medicines-clinical-category-filters" role="group" aria-label="گروه دارویی">
             <strong className="guide-filter-label">گروه دارویی</strong>
@@ -387,7 +389,7 @@ export const MedicinesScreen: React.FC = () => {
                     aria-hidden="true"
                     className={`mt-1 h-14 w-1 shrink-0 rounded-full ${leadingBarClass}`}
                   />
-                  <MedicineGuideArt key={dosageFormFilter} slug={med.slug} filter={dosageFormFilter}/>
+                  <MedicineGuideArt key={dosageFormFilter} slug={med.slug} filter={dosageFormFilter} eager={hasFilters}/>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--mano-muted)]">
                       <ClinicalCategoryIcon
@@ -450,7 +452,7 @@ export const MedicinesScreen: React.FC = () => {
         ) : null}
       </section>
 
-      <ScopedPackageGallery title="تصاویر بسته‌بندی داروها" categories={['medicine']} />
+      <ScopedPackageGallery title="تصاویر بسته‌بندی داروها و مکمل‌ها" categories={['medicine','supplement','cough','colic_support','oral_rehydration','diaper_care']} />
 
       {/* Active G6PD / Favism Shield — permanent safety shield band */}
       <G6pdActiveShieldCard embedded />
