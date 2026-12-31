@@ -12,6 +12,51 @@ WITH base_tables(name) AS (
   VALUES ('family_signup_challenges'),('family_signup_budget')
 ), notice_tables(name) AS (
   VALUES ('notice_email_consent'),('notice_outbox'),('notice_verified_binding')
+), additional_tables(layer,name) AS (
+  VALUES ('sms','family_sms_challenges'),
+    ('sms','family_sms_budget'),
+    ('guest','guest_handoffs'),
+    ('guest','guest_sms_bindings'),
+    ('guest','guest_view_sessions'),
+    ('phone','family_phone_bindings'),
+    ('phone','family_phone_flows'),
+    ('sms_notices','family_sms_notice_consent'),
+    ('sms_notices','sms_notice_jobs'),
+    ('guest_invite','guest_invite_jobs'),
+    ('guest_history','guest_family_history'),
+    ('dual_signup','family_dual_signup_flows'),
+    ('dual_signup','family_dual_signup_email_budget')
+), installed_layers(layer) AS (
+  SELECT DISTINCT layer FROM additional_tables WHERE to_regclass(format('mano_care.%I',name)) IS NOT NULL
+), additional_api(layer,signature) AS (
+  VALUES ('sms','mano_care.issue_family_sms_challenge(text,text,text,text,text)'),
+    ('sms','mano_care.settle_family_sms_challenge(text,boolean)'),
+    ('sms','mano_care.verify_family_sms_challenge(text,text,text,text,text)'),
+    ('sms','mano_care.purge_expired_family_sms()'),
+    ('guest','mano_care.create_guest_handoff(text,text,text,text,text)'),
+    ('guest','mano_care.guest_handoff_destination(text)'),
+    ('guest','mano_care.bind_guest_sms_challenge(text,text)'),
+    ('guest','mano_care.redeem_guest_sms(text,text,text,text,text,text)'),
+    ('guest','mano_care.read_guest_handoff(text,text)'),
+    ('guest','mano_care.revoke_guest_handoff(text)'),
+    ('guest','mano_care.purge_guest_handoffs()'),
+    ('phone','mano_care.family_phone_attempt(text)'),
+    ('phone','mano_care.family_phone_identity(text)'),
+    ('phone','mano_care.family_phone_begin(text,text,text,text,text,text,text,text)'),
+    ('phone','mano_care.family_phone_finish(text,text,text,text,text,text,text,text,text,text,text)'),
+    ('phone','mano_care.family_phone_status()'),
+    ('phone','mano_care.family_phone_revoke(text)'),
+    ('sms_notices','mano_care.family_sms_notice_preference()'),
+    ('sms_notices','mano_care.set_family_sms_notice_preference(boolean)'),
+    ('guest_invite','mano_care.queue_guest_invite(text,uuid)'),
+    ('guest_history','mano_care.adopt_guest_history(text,text,text)'),
+    ('guest_history','mano_care.list_my_guest_history(timestamptz,text)'),
+    ('guest_history','mano_care.discard_my_guest_history(text)'),
+    ('guest_history','mano_care.list_my_guest_handoffs(timestamptz,text)'),
+    ('guest_history','mano_care.revoke_my_guest_handoff(text)'),
+    ('dual_signup','mano_care.begin_family_dual_signup(text,text,text,text,uuid,text,text,text,text,text)'),
+    ('dual_signup','mano_care.settle_family_dual_signup(text,boolean)'),
+    ('dual_signup','mano_care.finish_family_dual_signup(text,text,text,text,text,text,text)')
 ), expected_tables(name) AS (
   SELECT name FROM base_tables
   UNION ALL SELECT name FROM family_tables WHERE to_regclass('mano_care.family_passwords') IS NOT NULL
@@ -20,12 +65,14 @@ WITH base_tables(name) AS (
     SELECT 1 FROM signup_tables t WHERE to_regclass(format('mano_care.%I',t.name)) IS NOT NULL)
   UNION ALL SELECT name FROM notice_tables WHERE EXISTS (
     SELECT 1 FROM notice_tables t WHERE to_regclass(format('mano_care.%I',t.name)) IS NOT NULL)
+  UNION ALL SELECT t.name FROM additional_tables t JOIN installed_layers l USING(layer)
   UNION ALL SELECT 'owner_audit' WHERE to_regclass('mano_care.owner_audit') IS NOT NULL
   UNION ALL SELECT 'handover_consent_events' WHERE to_regclass('mano_care.handover_consent_events') IS NOT NULL
   UNION ALL SELECT 'followup_review_receipts' WHERE to_regclass('mano_care.followup_review_receipts') IS NOT NULL
 ), protected_optional_tables(name) AS (
   SELECT name FROM expected_tables WHERE name IN
     ('family_signup_budget','notice_email_consent','notice_outbox','notice_verified_binding','owner_audit')
+  UNION ALL SELECT t.name FROM additional_tables t JOIN installed_layers l USING(layer)
 ), optional_api_functions(signature) AS (
   SELECT signature FROM (VALUES
     ('mano_care.consume_family_signup_budget(text)'),
@@ -38,6 +85,14 @@ WITH base_tables(name) AS (
     ('mano_care.set_notice_email_preference(boolean)'),
     ('mano_care.notice_case_status()')) f(signature)
     WHERE EXISTS (SELECT 1 FROM expected_tables WHERE name='notice_outbox')
+  UNION ALL SELECT a.signature FROM additional_api a JOIN installed_layers l USING(layer)
+  UNION ALL SELECT 'mano_care.issue_guest_handoff_retry(text,text,text,text,text,text)'
+    WHERE to_regprocedure('mano_care.issue_guest_handoff_retry(text,text,text,text,text,text)') IS NOT NULL
+  UNION ALL SELECT signature FROM (VALUES
+    ('mano_care.list_my_guest_handoffs(timestamptz,text)'),
+    ('mano_care.revoke_my_guest_handoff(text)')) f(signature)
+    WHERE NOT EXISTS (SELECT 1 FROM installed_layers WHERE layer='guest_history')
+    AND to_regprocedure(f.signature) IS NOT NULL
 ), expected_rls(name) AS (
   VALUES ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements'),
     ('lab_records'),('followup_records'),('child_profile_revisions'),('child_tracking_records')
@@ -94,6 +149,8 @@ SELECT check_name,passed FROM (
   UNION ALL SELECT '05_nonruntime_table_owners',NOT EXISTS(SELECT 1 FROM actual_tables t JOIN runtime_role r ON r.oid=t.relowner)
   UNION ALL SELECT '06_schema_usage',has_schema_privilege('mano_care_app','mano_care','USAGE')
   UNION ALL SELECT '07_no_schema_create',NOT has_schema_privilege('mano_care_app','mano_care','CREATE')
+    AND NOT EXISTS(SELECT 1 FROM pg_namespace n WHERE n.nspname IN ('mano_sms_delivery','mano_guest_delivery','mano_owner_web')
+      AND has_schema_privilege('mano_care_app',n.oid,'USAGE,CREATE'))
   UNION ALL SELECT '08_no_database_create',NOT has_database_privilege('mano_care_app',current_database(),'CREATE')
   UNION ALL SELECT '09_required_table_grants',NOT EXISTS(SELECT 1 FROM required_table_grants
     WHERE NOT has_table_privilege('mano_care_app',format('mano_care.%I',rel),priv))
@@ -103,8 +160,8 @@ SELECT check_name,passed FROM (
       AND NOT has_table_privilege('mano_care_app','mano_care.family_signup_challenges','TRUNCATE,REFERENCES,TRIGGER')
     ) END
     AND NOT EXISTS(SELECT 1 FROM protected_optional_tables t WHERE
-      has_table_privilege('mano_care_app',format('mano_care.%I',t.name),'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')
-      OR has_any_column_privilege('mano_care_app',format('mano_care.%I',t.name),'SELECT,INSERT,UPDATE,REFERENCES'))
+      has_table_privilege('mano_care_app',to_regclass(format('mano_care.%I',t.name)),'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')
+      OR has_any_column_privilege('mano_care_app',to_regclass(format('mano_care.%I',t.name)),'SELECT,INSERT,UPDATE,REFERENCES'))
   UNION ALL SELECT '10_required_column_grants',NOT EXISTS(SELECT 1 FROM required_columns
     WHERE NOT has_column_privilege('mano_care_app',format('mano_care.%I',rel),col,priv))
   UNION ALL SELECT '11_no_account_updates',NOT has_any_column_privilege('mano_care_app','mano_care.accounts','UPDATE')
@@ -147,6 +204,11 @@ SELECT check_name,passed FROM (
         OR NOT has_function_privilege('mano_care_app',p.oid,'EXECUTE')
         OR EXISTS(SELECT 1 FROM aclexplode(COALESCE(p.proacl,acldefault('f',p.proowner))) acl
           WHERE acl.grantee=0 AND acl.privilege_type='EXECUTE'))
+    AND NOT EXISTS(SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+      WHERE n.nspname IN ('mano_sms_delivery','mano_guest_delivery','mano_owner_web')
+      AND (has_function_privilege('mano_care_app',p.oid,'EXECUTE')
+        OR EXISTS(SELECT 1 FROM aclexplode(COALESCE(p.proacl,acldefault('f',p.proowner))) acl
+          WHERE acl.grantee=0 AND acl.privilege_type='EXECUTE')))
   UNION ALL SELECT '15_no_clinical_table_delete',NOT EXISTS(SELECT 1 FROM expected_rls
     WHERE has_table_privilege('mano_care_app',format('mano_care.%I',name),'DELETE'))
   UNION ALL SELECT '16_no_public_clinical_grants',NOT EXISTS(
