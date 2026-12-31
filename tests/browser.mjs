@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 import assert from "node:assert/strict";
 import { verifyMagazine } from "./magazine-browser.mjs";
-import { verifyScopedCatalogNavigation } from "./catalog-navigation-browser.mjs";
+import { verifyScopedCatalogNavigation, verifyAtlasNarrowViewports } from "./catalog-navigation-browser.mjs";
 
 const browserName = process.env.MANO_BROWSER || "chromium";
 const browserType = new Map([["chromium", chromium], ["firefox", firefox], ["webkit", webkit]]).get(browserName);
@@ -1953,6 +1953,7 @@ try {
   browser = await browserType.launch({ headless: true });
   await verifyMagazine(browser, origin);
   await verifyScopedCatalogNavigation(browser, origin);
+  await verifyAtlasNarrowViewports(browser, origin);
   await verifyLazyRouteFailureRecovery(browser);
   const context = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, locale: "fa-IR" });
   const page = await context.newPage();
