@@ -504,4 +504,9 @@ export const ALL_SOURCES: EvidenceSource[] = [
     "categoryFa": "آموزش مصرف دارو",
     "summaryFa": "مرجع آموزش مصرف برای مراقبان کودک."
   },
+  {"id": "mano_medline_mdi", "titleFa": "روش اسپری فشاری", "organization": "MedlinePlus", "url": "https://www.medlineplus.gov/druginfo/meds/a601172.html", "year": "بازدید ۲۰۲۷", "categoryFa": "آموزش مراقبت", "summaryFa": "مرجع آموزش عمومی مراقبان کودک."},
+  {"id": "mano_medline_spacer", "titleFa": "روش استفاده از دمیار", "organization": "MedlinePlus", "url": "https://www.medlineplus.gov/ency/patientinstructions/000042.htm", "year": "بازدید ۲۰۲۷", "categoryFa": "آموزش مراقبت", "summaryFa": "مرجع آموزش عمومی مراقبان کودک."},
+  {"id": "mano_aap_stuffy_nose", "titleFa": "گرفتگی بینی شیرخوار", "organization": "AAP / HealthyChildren", "url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/my-baby-has-a-stuffy-nose-how-can-i-help-them-sleep-safely.aspx", "year": "بازدید ۲۰۲۷", "categoryFa": "آموزش مراقبت", "summaryFa": "مرجع آموزش عمومی مراقبان کودک."},
+  {"id": "mano_nhs_nasal_spray", "titleFa": "روش استفاده از اسپری بینی", "organization": "Sheffield Children’s NHS", "url": "https://library.sheffieldchildrens.nhs.uk/how-to-use-your-nasal-spray/", "year": "بازدید ۲۰۲۷", "categoryFa": "آموزش مراقبت", "summaryFa": "مرجع آموزش عمومی مراقبان کودک."},
+  {"id": "mano_nhs_nappy", "titleFa": "التهاب پوشک", "organization": "NHS", "url": "https://www.nhs.uk/baby/caring-for-a-newborn/nappy-rash/", "year": "بازدید ۲۰۲۷", "categoryFa": "آموزش مراقبت", "summaryFa": "مرجع آموزش عمومی مراقبان کودک."},
 ];

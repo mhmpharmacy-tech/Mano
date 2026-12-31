@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { DIAPER_SITUATIONS, ILLUSTRATED_CARE_GUIDES, IllustratedCareGuides } from '../components/IllustratedCareGuides.tsx';
 
 test('care guides include all requested topics and sources', () => {
-  assert.deepEqual(ILLUSTRATED_CARE_GUIDES.map(g => g.id), ['inhaler','spacer','nasal-drops','nasal-spray','diaper']);
+  assert.deepEqual(ILLUSTRATED_CARE_GUIDES.map(g => g.id), ['inhaler','spacer','eye-care','nasal-drops','nasal-spray','diaper']);
   for (const guide of ILLUSTRATED_CARE_GUIDES) {
     assert.equal(guide.steps.length, 4);
     assert.ok(guide.note.length > 0);
@@ -33,4 +33,14 @@ test('diaper-only view contains five illustrated situations', () => {
 test('diaper guidance distinguishes possible fungal rash and urgent signs', () => {
   assert.ok(DIAPER_SITUATIONS.some(([title]) => title.includes('چین‌ها')));
   assert.ok(DIAPER_SITUATIONS.some(([title, text]) => title.includes('زخم') && text.includes('۳ ماه')));
+});
+
+test('eye guide explains clean application and drop-before-ointment timing', () => {
+  const guide = ILLUSTRATED_CARE_GUIDES.find(g => g.id === 'eye-care');
+  assert.ok(guide);
+  assert.match(guide.steps[1].text, /پلک پایین/);
+  assert.match(guide.steps[1].text, /مژه یا پوست نخورد/);
+  assert.match(guide.steps[3].text, /ابتدا قطره/);
+  assert.match(guide.steps[3].text, /۵ دقیقه/);
+  assert.ok(guide.sources.some(source => source.url.includes('moorfields.nhs.uk')));
 });
