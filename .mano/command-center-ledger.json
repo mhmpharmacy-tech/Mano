@@ -3723,6 +3723,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/issues/540#issuecomment-8248068068"
       ],
       "note": "1082 three identical main documents; now five duplicate closures; current profile census 711 active, 68 exact-storage, zero contradictory storage flags. 22 raw identity notes not assumed current visible defects."
+    },
+    {
+      "id": "completion-20261231-1192-gated-auto-merge",
+      "type": "system-check",
+      "observed_main": "47169d94afda7a65578efd3f7f9ce2c58875535b",
+      "status": "auto-merge-enabled-checks-pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1192"
+      ],
+      "note": "GitHub accepted automated merge only subject to required checks and mergeability. Current UI PR 1202 also gated; if main advances, recheck overlap and CI."
     }
   ]
 }
