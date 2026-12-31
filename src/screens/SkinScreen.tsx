@@ -1,3 +1,4 @@
+import { IllustratedCareGuides } from '../components/IllustratedCareGuides.tsx';
 import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
 import React from 'react';
 import { AlertTriangle, Baby, Pill, ShieldCheck, Sparkles, Stethoscope } from 'lucide-react';
@@ -95,6 +96,7 @@ export const SkinScreen: React.FC = () => {
         onBackHome={() => navigate({ name: 'home' })}
       />
 
+      <IllustratedCareGuides onlyDiaper />
       {/* Quick Triage CTAs */}
       <section className="mano-sheet-section mano-sheet-band-coral grid grid-cols-1 items-center gap-5 md:grid-cols-3">
         <div className="space-y-3 md:col-span-2">
