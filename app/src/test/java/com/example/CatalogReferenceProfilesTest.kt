@@ -56,10 +56,295 @@ class CatalogReferenceProfilesTest {
         val rawByKey = (0 until rawArr.length()).map { rawArr.getJSONObject(it) }.associateBy { it.getString("key") }
         val approvedCosarStorage = setOf("pack:iramox-kosar-125", "pack:iramox-bd-kosar-200", "pack:iramox-bd-kosar-400", "family:clavicillin-kowsar")
         val approvedSprayStorage = setOf("family:rhinop-spray-09", "family:rhinop-spray-065")
-        val verifiedStorageAdditions = approvedCosarStorage + approvedSprayStorage
+        val syrupKeys = setOf("family:cetirizine-daroupakhsh", "family:stadin-g-raha-200", "family:stadin-dc-raha-200", "family:stadin-d-raha-200")
+        val supplementKeys = setOf("base:alhavi-vitokid", "base:eurhovital-ad-drops", "pack:darou-afshan-pedia-ad-plus-k", "pack:vitabiotics-immunace-liquid-200", "pack:vitane-irovit-lipo-forte-30")
+        val batchStorage = setOf("family:lactulose-kimazi-120", "pack:kidizol-ddp-90", "family:majan-kid-350", "family:bsk-colief-30", "family:bsk-dear-bear-d3-60", "family:bsk-kid3-15", "pack:bebewink-ad-dha-30")
+        val powderStorage = setOf("base:nan-ha-1", "family:nan-ha-2", "family:pre-nan-400")
+        val batchTwoStorage = setOf(
+            "family:acetagrophen-drops-100",
+            "family:adwikid-alhavi",
+            "family:afaxim-afachemi",
+            "family:amiten-amin",
+            "family:amorax-dana",
+            "family:amorax-dana-125",
+            "family:amoxil-jaber",
+            "family:cetirizine-abidi-60",
+            "family:cetirizine-amin",
+            "family:cetirizine-nixada",
+            "family:coamoxiclav-afachemi-125",
+            "family:coamoxiclav-tehranchemie-125",
+            "family:dextacold-c-amin-60",
+            "family:fourcold-tidi-120"
+        )
+        val batchThreeStorage = setOf(
+            "family:ibuprofen-daroupakhsh",
+            "family:ibuprofen-pharmachemi-100",
+            "family:ketotifen-abidi",
+            "family:ketotifen-alborz",
+            "family:ondansetron-asa",
+            "family:ondansetron-exir",
+            "family:sasfen-pharmachemi",
+            "family:tylofen-exir",
+            "family:volotil-kharazmi",
+            "family:zadikid-alhavi",
+            "family:zimexir-exir",
+            "pack:bildex-raha-250"
+        )
+        val batchFourStorage = setOf(
+            "pack:colda-maris-plus-20",
+            "pack:colda-maris-pro-20",
+            "pack:joyfast-ofogh-120",
+            "pack:lorextadin-kharazmi-120",
+            "pack:salmex-sina-mdi-25-200",
+            "pack:artiman-zingaman-120",
+            "pack:bioformula-osteokid-chocolate-200",
+            "pack:pelaroka-kids-120"
+        )
+        val approved38 = setOf(
+            "family:zoviramin-amin-120",
+            "pack:doobis-protein-child-chocolate-300",
+            "pack:karen-enterameal-pediatrics-vanilla-400",
+            "pack:gmp-prokid-capsules-10",
+            "pack:pediamond-lactoferrin-orange-30",
+            "pack:vivakids-kidybiome-inulin-baby-15",
+            "family:acetaminophen-kharazmi-susp",
+            "family:afamox-afachemi",
+            "family:amoxicillin-kowsar",
+            "family:bromhexine-kharazmi-60",
+            "family:dicolic-gut-kharazmi",
+            "family:fexofenadine-kharazmi-120",
+            "family:neotadine-abidi-120",
+            "family:plamid-gut-kharazmi-15",
+            "family:ravizone-raha-nasal-20",
+            "family:stadex-raha-200",
+            "pack:children-advalgin-abidi-120",
+            "base:irox-nappy-cream-10",
+            "base:irox-nappy-cream-20",
+            "base:irox-sweet-sleep-hair-body",
+            "pack:irox-baby-moisturizer-50",
+            "base:abidi-ferro-fort-children",
+            "base:kharazmi-adsol",
+            "base:kimiakala-lipiferr-forte",
+            "family:bsk-dear-bear-multi-60",
+            "family:kasra-vitargin-200",
+            "family:kimazi-lipiferr-drops-30",
+            "pack:bebewink-defense-strawberry-150",
+            "pack:bsk-clever-kids-200-30",
+            "pack:natures-plenty-kids-multi-effervescent-strawberry-20",
+            "pack:pediabest-multi-iron-zinc-30",
+            "pack:simorgh-simovit-multivitamin-30",
+            "pack:smarty-max-attention-focus-150",
+            "pack:suprabion-calcitra-200",
+            "pack:vanda-hemosom-plus-150",
+            "pack:vitarol-kharazmi-d3-30",
+            "pack:vivakids-calcijoy-200",
+            "pack:vivakids-lacinfant-baby-15"
+        )
+        val newStorage21 = setOf(
+            "base:nan-optipro-2",
+            "family:sma-pro-1-400",
+            "family:actolukast-5-chew",
+            "family:airokast-abidi-5-chew",
+            "family:amoxicillin-farabi",
+            "family:ketoconazole-behvazan-shampoo-100",
+            "base:healthaid-argitall",
+            "pack:behestan-l-arginine-strawberry-200",
+            "pack:hihealth-app-fizz-20",
+            "pack:hihealth-app-fizz-kids-20",
+            "pack:babyland-lavender-shampoo-200",
+            "pack:cerita-kids-anti-dandruff-200",
+            "pack:firooz-baby-body-lavender-300",
+            "pack:dineh-gripe-water-120",
+            "pack:minoo-gripe-mixture-120",
+            "family:behestan-prospan-menthol-100",
+            "family:dineh-avipact-120",
+            "base:vitalogic-osteo-wellchild",
+            "family:hihealth-felip-fort-30",
+            "pack:daymond-pediamond-dha-vitamin-d-30",
+            "pack:simorgh-calmerz-orange-syrup-200"
+        )
+        val newStorage15 = setOf(
+            "family:biomil-plus-junior-400",
+            "family:amoxicillin-loghman",
+            "family:amoxicillin-loghman-125",
+            "family:fexofenadine-amin-120",
+            "pack:dilice-4-lotion-60",
+            "family:argibest-nutribest",
+            "family:kidssi-appetite",
+            "family:pediabest-colic-mint-30",
+            "family:eczacin-atopy-control-50",
+            "pack:cinere-baby-moisturizer-75",
+            "family:sunsafe-kids-spf30",
+            "family:bioformula-megakid-200",
+            "family:buddy-baby-arginine-multi-200",
+            "family:dana-omega3-plus-kids-100",
+            "family:vanda-bonizom-plus-150"
+        )
+        val newStorage9 = setOf(
+            "family:eadeh-sunactin-forte-30",
+            "family:vitane-calcisure-200",
+            "family:zist-wellgut-multi-kids-30",
+            "pack:alltone-and-infants-30",
+            "pack:ams-pedia-well-multi-30",
+            "pack:bioformula-vitamin-d3-babies-15",
+            "pack:eurhovital-kids-fizz-cola-20",
+            "pack:gummy-galaxy-multi-60",
+            "pack:kharazmi-calcium-200"
+        )
+        val newStorage32 = setOf(
+            "family:exidel-aburaihan-cream-30",
+            "family:flubaan-tehrandaru-30",
+            "family:guaifenesin-ramo-60",
+            "family:pedi-cough-dineh",
+            "family:pediabest-cough",
+            "family:pelargin-kids",
+            "family:tussiyan-kids-goldaru",
+            "family:firooz-zinc-10-50",
+            "pack:misswake-labubu-mouthwash-pink",
+            "base:firooz-baby-moisturizing-cream",
+            "pack:ardene-baby-moisturizing-75",
+            "pack:ardene-healing-soothing-50",
+            "pack:avival-mirabel-roll-on-40",
+            "base:eurhovital-baby-juice",
+            "base:eurhovital-omega3-plus",
+            "base:pediabest-sleep",
+            "family:alltone-albone-150",
+            "family:apovital-omega3-150",
+            "family:magnum-immumax-200",
+            "family:nova-liposomag-omega3-120",
+            "family:vitamediq-tallfactor-240",
+            "family:vitane-d-trol-30",
+            "family:vitane-multi-iron-zinc-30",
+            "family:vivakids-multivitamin-drops-30",
+            "family:zist-wellgut-gum-gut-30",
+            "pack:abian-liqo-multi-strawberry-250",
+            "pack:abian-liqo-mune-250",
+            "pack:abian-liqo-royal-jelly-250",
+            "pack:ams-pediawell-d800-30",
+            "pack:bioformula-zincokid-chocolate-200",
+            "pack:eurho-vital-gelee-royal-plus-200",
+            "pack:eurho-vital-multiplus-kids-60"
+        )
+        val newStorage48 = setOf(
+            "family:ciplex-sina-10",
+            "family:clobiotic-sina-10",
+            "family:clobiotic-sina-5",
+            "family:ketoftalmic-sina-5",
+            "family:normonix-jaber",
+            "family:pediabest-appetite",
+            "family:seagull-babyfirst-shampoo-250g",
+            "pack:babyland-aloe-shampoo-200",
+            "pack:babyland-vitamin-e-200",
+            "pack:babyland-wheat-germ-200",
+            "pack:cerita-kids-fortifying-200",
+            "family:colicez-vitane",
+            "family:gripe-mixture-nurse-harveyse",
+            "pack:dayonix-kidssi-colic-strawberry-30",
+            "family:behestan-prospan-cherry-100",
+            "family:respovit-vitane",
+            "family:zingavish-artiman",
+            "base:alhavi-neo-zinc",
+            "base:dayonix-kidssi-ad",
+            "base:eurhovital-osteo-juice",
+            "base:eurhovital-zinc-plus",
+            "base:hihealth-camvit-ad",
+            "base:vitaviva-melatonight",
+            "family:arian-calcipower-300",
+            "family:eurhovital-calcikid-200",
+            "family:kharazmi-calcicare-200",
+            "family:smartymax-arginine-lysine-150",
+            "family:vitabiotics-ultra-d3-30",
+            "family:vitalogic-immune-wellchild-200",
+            "family:vivakids-ferosis-drops-30",
+            "family:zist-bbcare-15",
+            "family:zist-wellgut-eczema-30",
+            "pack:apovital-immu-aktiv-family-200",
+            "pack:bio-basics-children-30",
+            "pack:bio-sleep-melatonin-180",
+            "pack:bioformula-ad3-strawberry-15",
+            "pack:eurho-vital-argizink-plus-30",
+            "pack:eurho-vital-b12-folic-c-30",
+            "pack:eurho-vital-fokusplus-kids-60",
+            "pack:eurho-vital-minajuice-200",
+            "pack:eurhovital-ad3k2-30",
+            "pack:hakim-multikim-120",
+            "pack:magnum-zincomax-200",
+            "pack:pedia-d3-30",
+            "pack:simorgh-attentalin-120",
+            "pack:supplex-calcium-300",
+            "pack:vitaland-vitamin-c-syrup-200",
+            "pack:vivatune-osticap-liquid-200"
+        )
+        val review421 = setOf(
+            "family:afirocin-oint-15",
+            "family:cloviraz-razan-120",
+            "pack:colda-maris-throat-carragelose-20",
+            "base:kinder-l-arginine-plus",
+            "pack:kharazmi-l-arginine-peach-200",
+            "pack:vitane-liquid-orange-200",
+            "family:elvina-baby-hairbody-250",
+            "pack:firooz-glycerin-soap-100",
+            "pack:ahura-nini-syrup-120",
+            "family:pelargin-drops",
+            "base:abyan-liqo-zinc",
+            "base:kharazmi-meldox",
+            "family:eurhovital-omega3-max-200",
+            "pack:fisher-kinder-multi-zinc-200",
+            "pack:natures-plenty-teens-multi-30"
+        )
+        val review406 = setOf(
+            "family:sma-pro-2-400",
+            "pack:simorgh-mct-oil-120",
+            "family:db-saline-spray",
+            "family:fexofenadine-shayegan-120",
+            "family:mometomax-nasal-20",
+            "pack:barij-baby-colic-120",
+            "pack:biocol-kids-gst-apple-90",
+            "base:sanostol-plus-zinc",
+            "base:vivakids-zinc-plus",
+            "family:apovital-multivitamin-tropfen-30",
+            "family:eurhovital-argi-plus-200",
+            "family:meyer-kidicare-200",
+            "pack:hihealth-camvit-fort-30"
+        )
+        val review393 = setOf(
+            "base:bsk-liposofer",
+            "family:bsk-adzofer-30",
+            "family:bsk-klevikids-30",
+            "family:liposofer-multi"
+        )
+        val review389 = setOf(
+            "family:asmasol-arang-mdi-200",
+            "family:hydrocortisone-jaber-oint-15",
+            "family:momenix-jaber-nasal-15",
+            "pack:barij-appetizer-elephant-120",
+            "base:alborzdarou-zinc-sulfate",
+            "base:meyer-mim-drops",
+            "base:vivakids-ad-drops",
+            "base:vivakids-ferosis-liposomal",
+            "family:abian-liquo-up-250",
+            "family:alhavi-zitokid-15",
+            "family:vitabiotics-wellbaby-iron-30",
+            "family:vitabiotics-wellkid-liposomal-iron-200",
+            "pack:sanostol-immuno-orange-155",
+            "pack:simosed-sleep-120"
+        )
+        val review375 = setOf(
+            "pack:norm-life-mct-oil-250",
+            "base:eurhovital-ferrokids",
+            "base:eurhovital-kinder-multivitamin",
+            "base:sanostol-plus-iron",
+            "family:alltone-folimax-30",
+            "pack:babyeast-zist-takhmir-15",
+            "family:artiman-thyme-120",
+            "family:vione-bubblegum-60",
+            "pack:firooz-oil-aloe-200",
+            "pack:saponine-sapo-zinc-200"
+        )
+        val verifiedStorageAdditions = review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
-            "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids"
+            "family:arta-baby-synbiotic-30"
         )
         val ownerConfirmedFort = "family:bsk-kid3-fort-15"
         val confirmedIronCarton = "base:sanostol-plus-iron"
@@ -209,7 +494,7 @@ class CatalogReferenceProfilesTest {
         assertEquals(archivedExactStorage - storageHolds, profiles.values.filter { it.storageExact }.map { it.key }.toSet())
         val reconciled = rawByKey.filterValues { it.optString("storageReconciliation20261226") == "exact_package_source_required" }.keys
         assertEquals(reviewedKeys, reconciled)
-        for (key in reconciled - approvedCosarStorage) {
+        for (key in reconciled - verifiedStorageAdditions) {
             val profile = requireNotNull(profiles[key])
             assertFalse(profile.storageExact)
             assertTrue(profile.storageFa.contains("بروشور همین بسته تأیید نشده"))
@@ -240,7 +525,7 @@ class CatalogReferenceProfilesTest {
         assertEquals("داروسازی جابربن حیان", profiles["pack:flutizox-jaber-mdi-125-120"]?.manufacturerFa)
         assertEquals(false, profiles["pack:flutizox-jaber-mdi-125-120"]?.storageExact)
         assertEquals("داروسازی سینادارو", profiles["pack:salmex-sina-mdi-25-200"]?.manufacturerFa)
-        assertEquals(false, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
+        assertEquals(true, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
         assertEquals("وانا دارو گستر", profiles["pack:baby-and-dad-royal-sleep-30"]?.manufacturerFa)
         assertEquals(false, profiles["pack:baby-and-dad-royal-sleep-30"]?.storageExact)
         assertEquals(false, profiles["family:coamoxiclav-jaber"]?.storageExact)
@@ -300,7 +585,7 @@ class CatalogReferenceProfilesTest {
 
         // Verify zero active non-conflict items lack exact storage rules or dosageFormFa and 22 conflicts remain active
         assertEquals(
-            counts.getInt("activeMissingExactStorageNonConflict") + reviewedKeys.size - verifiedStorageAdditions.size,
+            counts.getInt("activeMissingExactStorageNonConflict") + reviewedKeys.size - verifiedStorageAdditions.count { !hasArchiveConflict(rawByKey.getValue(it)) },
             rawByKey.values.count { it.optString("catalogScope", "active") == "active" && !it.optBoolean("storageExact", false) && !hasArchiveConflict(it) }
         )
         assertEquals(
@@ -440,7 +725,7 @@ class CatalogReferenceProfilesTest {
         assertEquals("10 mg", ironCarton.nutrientFacts.single().amountText)
         assertEquals("5 mL", ironCarton.nutrientFacts.single().servingUnit)
         assertTrue(ironCarton.doseReferenceFa.contains("بدون دوز محاسبه‌پذیر"))
-        assertFalse(ironCarton.storageExact)
+        assertTrue(ironCarton.storageExact)
         assertTrue(ironCarton.sources.first().contains("Multi-Sanostol-With-Iron-Syrup"))
         val fort = requireNotNull(profiles["family:bsk-kid3-fort-15"])
         assertEquals("12,000 IU/mL", fort.reportedStrengthFa)
@@ -505,7 +790,217 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(554, storageQuarantinedCount)
+        assertEquals(334, storageQuarantinedCount)
+        assertEquals(review375, rawByKey.filterValues { it.has("review375StorageEvidence") }.keys)
+        assertEquals(10, review375.size)
+        for (key in review375) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertTrue(entry.storageExact)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val note = atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), note)
+        }
+        assertEquals(review389, rawByKey.filterValues { it.has("review389StorageEvidence") }.keys)
+        assertEquals(14, review389.size)
+        for (key in review389) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertTrue(entry.storageExact)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val note = atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), note)
+        }
+        assertEquals(review393, rawByKey.filterValues { it.has("review393StorageEvidence") }.keys)
+        assertEquals(4, review393.size)
+        for (key in review393) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertTrue(entry.storageExact)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val note = atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), note)
+        }
+        assertEquals(review406, rawByKey.filterValues { it.has("review406StorageEvidence") }.keys)
+        assertEquals(13, review406.size)
+        for (key in review406) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertTrue(entry.storageExact)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val note = atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), note)
+            if (key == "family:meyer-kidicare-200") {
+                assertTrue(note.orEmpty().contains("یخچال قرار نگیرد"))
+                assertTrue(note.orEmpty().contains("۳ ماه"))
+            }
+        }
+        assertEquals(review421, rawByKey.filterValues { it.has("review421StorageEvidence") }.keys)
+        assertEquals(15, review421.size)
+        for (key in review421) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertTrue(entry.storageExact)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val note = atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), note)
+            if (key == "family:eurhovital-omega3-max-200") {
+                assertTrue(note.orEmpty().contains("یخچال"))
+                assertTrue(note.orEmpty().contains("۳ ماه"))
+            }
+        }
+        assertEquals(newStorage48, rawByKey.filterValues { it.has("scopedStorageEvidence48") }.keys)
+        assertEquals(48, newStorage48.size)
+        for (key in newStorage48) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertTrue(entry.storageExact)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val note = atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), note)
+            if (key.startsWith("family:clobiotic-sina-")) {
+                assertTrue(entry.storageFa.contains("۲ تا ۸"))
+                assertTrue(note.orEmpty().contains("۲۱ روز"))
+            }
+        }
+        assertFalse(requireNotNull(profiles["family:ciplex-sina-5"]).storageExact)
+        assertEquals(newStorage32, rawByKey.filterValues { it.has("scopedStorageEvidence32") }.keys)
+        assertEquals(32, newStorage32.size)
+        for (key in newStorage32) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertTrue(entry.storageExact)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val note = atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), note)
+            if (key == "base:eurhovital-baby-juice") {
+                assertTrue(note.orEmpty().contains("یخچال"))
+                assertTrue(note.orEmpty().contains("یک ماه"))
+            }
+        }
+        assertEquals(newStorage9, rawByKey.filterValues { it.has("scopedStorageEvidence9") }.keys)
+        assertEquals(9, newStorage9.size)
+        for (key in newStorage9) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertTrue(entry.storageExact)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val note = atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), note)
+            assertEquals(key == "pack:alltone-and-infants-30", note.orEmpty().contains("۳۰ روز"))
+        }
+        assertEquals(newStorage15, rawByKey.filterValues { it.has("scopedStorageEvidence15") }.keys)
+        assertEquals(15, newStorage15.size)
+        for (key in newStorage15) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertTrue(entry.storageExact)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa))
+            if (key.startsWith("family:amoxicillin-loghman")) assertTrue(entry.afterOpeningNoteFa.orEmpty().contains("۱۴ روز از زمان تهیه"))
+        }
+        val openingOnly = setOf("pack:facedoux-keratosome-urea-10-75","pack:facedoux-keratosome-urea-5-75")
+        assertEquals(newStorage21 + openingOnly, rawByKey.filterValues { it.has("scopedStorageEvidence23") }.keys)
+        assertEquals(21, newStorage21.size)
+        for (key in newStorage21 + openingOnly) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertEquals(key in newStorage21, entry.storageExact)
+            if (key in openingOnly) assertTrue(entry.afterOpeningNoteFa.orEmpty().contains("۶ ماه"))
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa))
+        }
+        assertEquals(approved38, rawByKey.filterValues { it.has("scopedStorageEvidence38") }.keys)
+        assertEquals(38, approved38.size)
+        for (key in approved38) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertTrue(entry.storageExact)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa))
+        }
+        assertEquals(batchFourStorage, rawByKey.filterValues { it.has("batchFourStorageEvidence") }.keys)
+        assertEquals(8, batchFourStorage.size)
+        for (key in batchFourStorage) {
+            val entry = requireNotNull(profiles[key])
+            assertTrue(entry.storageExact)
+            assertFalse(entry.afterOpeningNoteFa.orEmpty().contains("۷ تا ۱۴"))
+            when (key) {
+                "pack:colda-maris-plus-20" -> assertTrue(entry.storageFa.contains("کمتر از ۲۵"))
+                "pack:colda-maris-pro-20" -> assertTrue(entry.storageFa.contains("۵ تا ۳۰"))
+                "pack:salmex-sina-mdi-25-200" -> assertTrue(entry.storageFa.contains("قوطی تحت فشار"))
+                else -> assertTrue(entry.storageFa.isNotBlank())
+            }
+        }
+        assertEquals(batchThreeStorage, rawByKey.filterValues { it.has("batchThreeStorageEvidence") }.keys)
+        assertEquals(12, batchThreeStorage.size)
+        for (key in batchThreeStorage) {
+            val entry = requireNotNull(profiles[key])
+            assertTrue(entry.storageExact)
+            val note = entry.afterOpeningNoteFa.orEmpty()
+            assertEquals(key == "family:ondansetron-exir", entry.storageFa.contains("در یخچال نگذارید"))
+            when (key) {
+                "family:zadikid-alhavi" -> assertTrue(note.contains("ظرف یک ماه"))
+                "family:zimexir-exir" -> assertTrue(note.contains("۱۰ روز پس از تهیه") && note.contains("یخچال"))
+                "pack:bildex-raha-250" -> assertTrue(note.contains("چهار ماه"))
+                else -> assertTrue(note.contains("مهلت عددی"))
+            }
+        }
+        assertEquals(batchTwoStorage, rawByKey.filterValues { it.has("batchTwoStorageEvidence") }.keys)
+        assertEquals(14, batchTwoStorage.size)
+        for (key in batchTwoStorage) {
+            val entry = requireNotNull(profiles[key])
+            assertTrue(entry.storageExact)
+            val note = entry.afterOpeningNoteFa.orEmpty()
+            when (key) {
+                "family:acetagrophen-drops-100" -> assertTrue(note.contains("نصب قطره‌چکان، یک ماه"))
+                "family:afaxim-afachemi" -> assertTrue(note.contains("۱۴ روز در یخچال") && !note.contains("دمای اتاق"))
+                "family:coamoxiclav-afachemi-125", "family:coamoxiclav-tehranchemie-125" -> assertTrue(note.contains("۷ روز در یخچال") && entry.storageFa.contains("۲۵"))
+                "family:amorax-dana", "family:amorax-dana-125", "family:amoxil-jaber" -> assertTrue(note.contains("۷ روز در دمای اتاق یا ۱۴ روز در یخچال"))
+                else -> assertTrue(note.contains("مهلت عددی"))
+            }
+        }
+        assertEquals(powderStorage, rawByKey.filterValues { it.has("powderStorageEvidence") }.keys)
+        for (key in powderStorage) {
+            val powder = requireNotNull(profiles[key])
+            assertTrue(powder.storageExact)
+            assertTrue(powder.storageFa.contains("خشک و خنک"))
+            assertTrue(powder.afterOpeningNoteFa.orEmpty().contains("سه هفته"))
+            assertTrue(powder.afterOpeningNoteFa.orEmpty().contains("برای شیر آماده نیست"))
+        }
+        assertEquals(batchStorage, rawByKey.filterValues { it.has("packageStorageReview") }.keys)
+        for (key in batchStorage) {
+            val entry = requireNotNull(profiles[key])
+            assertTrue(entry.storageExact)
+            val note = entry.afterOpeningNoteFa.orEmpty()
+            when (key) {
+                "pack:kidizol-ddp-90" -> assertTrue(note.contains("آماده‌سازی") && note.contains("۲ تا ۸") && note.contains("یک ماه"))
+                "family:majan-kid-350" -> assertTrue(note.contains("چهار هفته") && note.contains("باقی‌مانده"))
+                "pack:bebewink-ad-dha-30" -> assertTrue(note.contains("یک ماه"))
+                else -> assertTrue(note.contains("مهلت عددی"))
+            }
+        }
+        assertEquals(supplementKeys, rawByKey.filterValues { it.has("supplementStorageEvidence") }.keys)
+        for (key in supplementKeys) {
+            val profile = requireNotNull(profiles[key])
+            assertTrue(profile.storageExact)
+            val note = profile.afterOpeningNoteFa.orEmpty()
+            when (key) {
+                "base:alhavi-vitokid" -> assertTrue(note.contains("یک ماه"))
+                "base:eurhovital-ad-drops" -> assertTrue(note.contains("یخچال") && note.contains("مهلت عددی"))
+                "pack:darou-afshan-pedia-ad-plus-k" -> assertTrue(note.contains("۳۰ روز"))
+                "pack:vitabiotics-immunace-liquid-200" -> assertTrue(note.contains("سه ماه"))
+                "pack:vitane-irovit-lipo-forte-30" -> assertTrue(note.contains("مهلت عددی"))
+            }
+        }
+        assertEquals(syrupKeys, rawByKey.filterValues { it.has("syrupStorageEvidence") }.keys)
+        for (key in syrupKeys) {
+            val syrup = requireNotNull(profiles[key])
+            assertTrue(syrup.storageExact)
+            assertTrue(syrup.storageFa.contains("کمتر از ۳۰"))
+            assertEquals(key.startsWith("family:stadin-"), syrup.storageFa.contains("یخ‌زدگی"))
+            assertTrue(rawByKey.getValue(key).getJSONObject("syrupStorageEvidence").isNull("firstOpeningDays"))
+        }
         assertEquals(approvedSprayStorage, rawByKey.filterValues { it.has("nasalStorageEvidence") }.keys)
         for (key in approvedSprayStorage) {
             val spray = requireNotNull(profiles[key])
@@ -556,7 +1051,11 @@ class CatalogReferenceProfilesTest {
             assertFalse(note?.contains("معمولاً ۷ تا ۱۴ روز") == true)
             assertTrue(profile.sources.any { it.startsWith("https://cosarpharm.com/") })
         }
-        assertFalse(requireNotNull(profiles["family:amoxicillin-kowsar"]).storageExact)
+        val iramox = requireNotNull(profiles["family:amoxicillin-kowsar"])
+        assertTrue(iramox.storageExact)
+        assertTrue(iramox.isNonPersianReferenceLabel)
+        assertTrue(iramox.afterOpeningNoteFa.orEmpty().contains("پس از تهیه: در یخچال"))
+        assertTrue(iramox.afterOpeningNoteFa.orEmpty().contains("۷ روز"))
         assertFalse(requireNotNull(profiles["family:coamoxiclav-jaber"]).storageExact)
     }
 
@@ -568,8 +1067,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(208, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(503, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(156, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(555, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             4,
             notes.zip(displayNotes)
