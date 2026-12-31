@@ -3795,6 +3795,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1146"
       ],
       "note": "Main already contains Web/Android storage conflict guards, zero contradictory rows, and corrected Iranian Asmavit carton provenance. Closed stale PRs with comments, branches retained. Exact-package storage gaps and image quality flags remain open; no real authentication, security config or deployment changes."
+    },
+    {
+      "id": "storage-primary-evidence-20261231-pr1245",
+      "type": "system-check",
+      "observed_main": "f09a2424ab708da6ea89e95475e9a2b220797f6c",
+      "status": "review_evidence_committed_auto_merge_enabled_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1245"
+      ],
+      "note": "Main snapshot 711 active, 74 storageExact flags, 637 gaps; 17 source-reviewed keys: 6 exact package candidates for pharmacist review, 2 exact partial, 9 held/unresolved. Exact key queue P0 90/P1 228/P2 319. Storage phases separated, conflicting clocks preserved only as claims. Two review-only files, read back and matched Git blobs; no runtime approval, release, or flag changes."
     }
   ]
 }
