@@ -1,3 +1,4 @@
+import { IllustratedCareGuides } from '../components/IllustratedCareGuides.tsx';
 import { EquipmentSequence } from '../components/EquipmentSequence.tsx';
 import { CompactToolGroup } from '../components/CompactToolGroup.tsx';
 import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
@@ -31,6 +32,7 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
         onBackHome={() => navigate({ name: 'home' })}
       />
 
+      <IllustratedCareGuides />
       {initialGuideId && <MedicationUseAcademyPanel initialGuideId={initialGuideId} />}
 
       <EquipmentSequence id="measuring" title="پیمانه، قاشق مدرج و قطره‌چکان" steps={[
