@@ -16,3 +16,12 @@ test('FaceDoux 5% and 10%: missing intake text does not deny the reviewed PAO', 
     assert.match(profile, /راهنمای عمومی بر اساس منبع ثانویه/);
   }
 });
+
+test('Majan plain wheat 135 g: unresolved honey panel rules out a six-month suggestion', () => {
+  const view = (productKey: string) => renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey }));
+  const plain = view('family:majan-wheat-135');
+  assert.ok(plain.includes('تا وقتی مطمئن نیستید محصول فاقد عسل است، به کودک زیر ۱۲ ماه ندهید.'));
+  assert.doesNotMatch(plain, /(?:۶|6)\s*ماه/);
+  assert.match(plain, /حداکثر تا ۲ ساعت/);
+  assert.match(view('family:majan-wheat-honey-135'), /مصرف زیر یک سال مجاز نیست/);
+});
