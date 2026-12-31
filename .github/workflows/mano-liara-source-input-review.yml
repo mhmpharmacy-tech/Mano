@@ -1,0 +1,480 @@
+name: MANO isolated Liara source input review
+on:
+  push:
+    branches: [review/liara-public-source-bundle-20261217]
+    paths:
+      - '.github/workflows/mano-liara-source-input-review.yml'
+  pull_request:
+    paths:
+      - '.github/workflows/mano-liara-source-input-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-input-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 841e4095b6a73b6709ae5e89daf025c496422608
+          persist-credentials: false
+      - name: Verify pinned source commit
+        run: test "$(git rev-parse HEAD)" = 841e4095b6a73b6709ae5e89daf025c496422608
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Stage bounded source inputs outside checkout (no upload)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re, shutil, subprocess
+          from pathlib import Path, PurePosixPath
+          root = Path.cwd()
+          stage = Path(os.environ["RUNNER_TEMP"]) / "mano-liara-source-review"
+          stage.mkdir(exist_ok=False)
+          tracked = set(os.fsdecode(x) for x in subprocess.check_output(["git","ls-files","-z"]).split(b"\0") if x)
+          root_files = {".liaraignore","package.json","package-lock.json","index.html","server.ts",
+                        "app.cjs","tsconfig.json","vite.config.ts","eslint.config.js","liara.json",
+                        "liara.care.json","liara_post_build.sh"}
+          roots = {"src","server","public","scripts","preview","independent-backend"}
+          selected = {p for p in tracked if p in root_files or PurePosixPath(p).parts[0] in roots}
+          selected.add("app/src/main/res/drawable/img_mano_orbit_hero.png")
+          # Explicit runtime JSON dependency imported by the public catalog UI.
+          selected.add("docs/product-photo-review.json")
+          # Explicit provenance files only: no entire historical archive or Android tree.
+          validator = (root / "scripts/validate-published-product-photos.mjs").read_text()
+          for value in re.findall(r"""['"](docs/review/[^'"]+)['"]""", validator):
+              if value in tracked:
+                  selected.add(value)
+                  manifest = str(PurePosixPath(value).parent / "manifest.json")
+                  if manifest in tracked:
+                      selected.add(manifest)
+          for folder in ("20261215-owner-selected-ten","20261215-owner-nine-originals","20261215-owner-cetadin-eight-originals"):
+              manifest = f"docs/review/packshots/{folder}/manifest.json"
+              selected.add(manifest)
+              archive = json.loads((root / manifest).read_text())
+              # Published selections are also verified against original bytes by the existing validator.
+              for entry in archive["entries"] + archive.get("publishedSelections", []):
+                  name = entry.get("file")
+                  if not isinstance(name,str) or not re.fullmatch(r"[a-zA-Z0-9._-]+\.(?:png|webp|jpg|jpeg)",name):
+                      raise SystemExit("Unexpected provenance file name; review required")
+                  selected.add(f"docs/review/packshots/{folder}/{name}")
+          denied = {".git",".github","node_modules",".gradle",".kotlin","build",".build-outputs","dist","dist-care-review"}
+          denied_suffix = {".key",".pem",".p12",".pfx",".jks",".keystore",".apk",".aab",".base64",".zip",".tar",".gz",".cms"}
+          copied = 0
+          for p in sorted(selected):
+              parts = PurePosixPath(p).parts
+              if not parts or ".." in parts or p.startswith("/") or denied.intersection(parts):
+                  continue
+              if any(x == ".env" or x.startswith(".env.") for x in parts) or PurePosixPath(p).suffix.lower() in denied_suffix:
+                  continue
+              src = root / p
+              if p not in tracked or not src.is_file() or src.is_symlink() or any(parent.is_symlink() for parent in src.parents if parent != root):
+                  raise SystemExit("Missing or nonregular tracked input: " + p)
+              dst = stage / p
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(src,dst)
+              copied += 1
+          print("Staged regular tracked files:",copied)
+          print("Candidate source input review only; existing .liaraignore and CLI preflight remain unchanged.")
+          PY
+      - name: Create and independently round-trip review source ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, subprocess, zipfile
+          from pathlib import Path
+          temp = Path(os.environ["RUNNER_TEMP"])
+          stage = temp / "mano-liara-source-review"
+          out = temp / "mano-liara-review-artifact"
+          out.mkdir(exist_ok=False)
+          archive = out / "mano-liara-source-review.zip"
+          files = sorted(p for p in stage.rglob("*") if p.is_file())
+          def digest(p):
+              with p.open("rb") as h:
+                  return hashlib.file_digest(h,"sha256").hexdigest()
+          expected = {p.relative_to(stage).as_posix(): digest(p) for p in files}
+          with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
+              for p in files:
+                  z.write(p,p.relative_to(stage).as_posix())
+          extracted = temp / "mano-liara-source-roundtrip"
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              assert len(z.namelist()) == len(expected) and set(z.namelist()) == set(expected)
+              # ZIP compressed size breakdown: measure before proposing any exclusion.
+              from collections import defaultdict
+              groups = defaultdict(lambda: {"files":0,"rawBytes":0,"compressedBytes":0})
+              for item in z.infolist():
+                  parts = item.filename.split("/")
+                  group = "/".join(parts[:3]) if item.filename.startswith(("public/assets/","docs/review/")) else parts[0]
+                  if item.filename.startswith("public/assets/images/"):
+                      group = "/".join(parts[:4])
+                  bucket = groups[group]
+                  bucket["files"] += 1
+                  bucket["rawBytes"] += item.file_size
+                  bucket["compressedBytes"] += item.compress_size
+              duplicates = defaultdict(list)
+              for name, sha256 in expected.items():
+                  duplicates[sha256].append(name)
+              compressed_by_name = {item.filename:item.compress_size for item in z.infolist()}
+              duplicate_groups = [{"sha256":h,"paths":names,"potentialDuplicateCompressedBytes":sum(compressed_by_name[n] for n in names)-min(compressed_by_name[n] for n in names)} for h,names in duplicates.items() if len(names)>1]
+              size_report = {"zipBytes":archive.stat().st_size,"comparisonLimitBytes":128000000,"withinComparisonLimit":archive.stat().st_size<=128000000,"limitIsNotProviderVerified":True,"groups":dict(sorted(groups.items(),key=lambda pair:pair[1]["compressedBytes"],reverse=True)),"largestFiles":[{"path":item.filename,"compressedBytes":item.compress_size,"rawBytes":item.file_size} for item in sorted(z.infolist(),key=lambda item:item.compress_size,reverse=True)[:30]],"duplicateGroups":sorted(duplicate_groups,key=lambda item:item["potentialDuplicateCompressedBytes"],reverse=True),"note":"Identical bytes do not establish that a path can be removed; no files are removed."}
+              (out / "source-size-review.json").write_text(json.dumps(size_report,indent=2)+"\n")
+              print("ZIP size profile:",json.dumps({"zipBytes":size_report["zipBytes"],"withinComparisonLimit":size_report["withinComparisonLimit"],"largestGroups":list(size_report["groups"].items())[:15],"potentialDuplicateCompressedBytes":sum(item["potentialDuplicateCompressedBytes"] for item in duplicate_groups)}))
+              for item in z.infolist():
+                  assert not item.filename.startswith("/") and ".." not in Path(item.filename).parts
+                  assert not item.is_dir()
+              z.extractall(extracted)
+          actual = {p.relative_to(extracted).as_posix(): digest(p) for p in extracted.rglob("*") if p.is_file()}
+          assert actual == expected, "ZIP round-trip changed source inputs"
+          sha = subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+          (out / "review-manifest.json").write_text(json.dumps({"checkoutCommit":sha,"archiveSha256":digest(archive),"archiveBytes":archive.stat().st_size,"fileCount":len(expected),"purpose":"review-only; not provider upload approval","files":expected},indent=2)+"\n")
+          shutil.rmtree(stage)
+          extracted.rename(stage)
+          print("Verified archive round-trip:",len(expected),"files",archive.stat().st_size,"bytes")
+          # Measure compressed size by directory without removing required inputs.
+          with zipfile.ZipFile(archive) as z:
+              totals={}
+              for item in z.infolist():
+                  group=item.filename.split("/")[0]
+                  totals[group]=totals.get(group,0)+item.compress_size
+          print("ZIP compressed bytes by root:",json.dumps(dict(sorted(totals.items(),key=lambda kv:-kv[1]))))
+          (out/"archive-size-report.json").write_text(json.dumps({"archiveBytes":archive.stat().st_size,"compressedBytesByRoot":totals,"providerLimitVerified":False},indent=2)+"\n")
+          # Review-only split, not a claim that Liara accepts multi-part uploads.
+          # Keep every byte and path; restore both archives before normal validators run.
+          prefix = "public/assets/images/normalized-display/"
+          buckets = {
+              "mano-liara-code-review.zip": sorted(p for p in expected if not p.startswith(prefix)),
+              "mano-liara-display-assets-review.zip": sorted(p for p in expected if p.startswith(prefix)),
+          }
+          limit = 256_000_000  # conservative decimal comparison with Gold plan's advertised 256 MB
+          assert all(buckets.values()), "Missing source or display assets"
+          restored = temp / "mano-liara-split-roundtrip"
+          restored.mkdir(exist_ok=False)
+          seen = set()
+          split_parts = []
+          for name, names in buckets.items():
+              part = out / name
+              with zipfile.ZipFile(part, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=3) as z:
+                  for name_in_archive in names:
+                      z.write(stage / name_in_archive, name_in_archive)
+              if part.stat().st_size > limit:
+                  raise SystemExit("Review part exceeds conservative Gold source size comparison")
+              with zipfile.ZipFile(part) as z:
+                  assert z.testzip() is None
+                  assert len(z.namelist()) == len(names) and set(z.namelist()) == set(names)
+                  assert not seen.intersection(names)
+                  for item in z.infolist():
+                      assert not item.filename.startswith("/") and ".." not in Path(item.filename).parts
+                      assert not item.is_dir()
+                  z.extractall(restored)
+              seen.update(names)
+              split_parts.append({"name": name, "bytes": part.stat().st_size, "sha256": digest(part), "fileCount": len(names)})
+          assert seen == set(expected)
+          assert {p.relative_to(restored).as_posix(): digest(p) for p in restored.rglob("*") if p.is_file()} == expected
+          shutil.rmtree(stage)
+          restored.rename(stage)
+          full_reference = {"name": archive.name, "bytes": archive.stat().st_size, "sha256": digest(archive)}
+          (out / "split-review-manifest.json").write_text(json.dumps({
+              "checkoutCommit": sha, "parts": split_parts, "fileCount": len(expected),
+              "comparisonLimitBytesPerPart": limit, "providerMultiPartSupportVerified": False,
+              "fullReferenceArchive": full_reference, "fullReferenceArchiveIncluded": False,
+              "purpose": "review-only; both parts required; reconstructed source must pass unchanged validators"
+          }, indent=2)+"\n")
+          manifest_path = out / "review-manifest.json"
+          manifest = json.loads(manifest_path.read_text())
+          manifest["purpose"] = "full reference archive metadata and exact file hashes; full ZIP not included; use both split review archives"
+          manifest["archiveIncluded"] = False
+          manifest_path.write_text(json.dumps(manifest, indent=2)+"\n")
+          archive.unlink()
+          print("Verified split round-trip:", len(expected), "files", json.dumps(split_parts))
+          print("Each part is below 256,000,000 bytes; combined upload support remains unverified.")
+          PY
+      - name: Prove compact source can recover exact display assets from public pinned GitHub (review only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil, zipfile
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          out = temp / "mano-liara-review-artifact"
+          stage = temp / "mano-liara-source-review"
+          compact = temp / "mano-liara-network-roundtrip"
+          manifest = json.loads((out / "review-manifest.json").read_text())
+          pin = manifest["checkoutCommit"]
+          assert pin == "841e4095b6a73b6709ae5e89daf025c496422608"
+          with zipfile.ZipFile(out / "mano-liara-code-review.zip") as z:
+              z.extractall(compact)
+          assert not (compact / "public/assets/images/normalized-display").exists()
+          # The helper is evidence only. No package lifecycle or production startup change.
+          helper = out / "restore-display-assets-review.py"
+          helper.write_text(r'''import concurrent.futures, hashlib, json, pathlib, re, sys, time, urllib.request
+          ROOT = pathlib.Path(sys.argv[1]).resolve()
+          PIN = "841e4095b6a73b6709ae5e89daf025c496422608"
+          REGISTRY = ROOT / "src/data/catalog-review/normalized-display-photos.json"
+          entries = json.loads(REGISTRY.read_text())["entries"]
+          expected = {}
+          for e in entries:
+              path, digest = e["displayPath"], e["displaySha256"]
+              if not re.fullmatch(r"/assets/images/normalized-display/[a-f0-9]{64}\.webp", path):
+                  raise SystemExit("Unexpected display path")
+              if not re.fullmatch(r"[a-f0-9]{64}", digest):
+                  raise SystemExit("Unexpected display hash")
+              if path in expected and expected[path] != digest:
+                  raise SystemExit("Conflicting display hashes")
+              expected[path] = digest
+          if not expected or len(expected) > 2000:
+              raise SystemExit("Unexpected registry size")
+          dest = ROOT / "public/assets/images/normalized-display"
+          if dest.exists():
+              raise SystemExit("Destination must not exist: use isolated compact extraction")
+          tempdest = dest.with_name("normalized-display-download-review")
+          tempdest.mkdir(parents=True, exist_ok=False)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          def acquire(item):
+              path, digest = item
+              filename = path.rsplit("/", 1)[1]
+              url = "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/" + PIN + "/public" + path
+              for attempt in range(3):
+                  try:
+                      request = urllib.request.Request(url, headers={"User-Agent": "MANO-pinned-display-review/1", "Accept": "application/octet-stream"})
+                      with urllib.request.build_opener(NoRedirect()).open(request, timeout=30) as response:
+                          if response.status != 200:
+                              raise ValueError("Unexpected HTTP status")
+                          data = response.read(16 * 1024 * 1024 + 1)
+                      if len(data) > 16 * 1024 * 1024 or hashlib.sha256(data).hexdigest() != digest:
+                          raise ValueError("Display bytes failed SHA-256 or size validation")
+                      if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+                          raise ValueError("Display bytes not WebP")
+                      (tempdest / filename).write_bytes(data)
+                      return len(data)
+                  except Exception:
+                      if attempt == 2:
+                          raise RuntimeError("Pinned image recovery failed: " + filename) from None
+                      time.sleep(2 ** attempt)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              sizes = list(pool.map(acquire, sorted(expected.items())))
+          tempdest.rename(dest)
+          print(json.dumps({"checkoutCommit": PIN, "verifiedFiles": len(sizes), "downloadedBytes": sum(sizes), "credentialUsed": False}))
+          ''')
+          # Remove workflow YAML indentation from the standalone helper's source.
+          import textwrap, subprocess
+          # The first line of the raw string has no indentation in the generated Python;
+          # all remaining lines are aligned by the YAML block's indentation.
+          result = subprocess.run(["python3", str(helper), str(compact)], check=True, capture_output=True, text=True)
+          proof = json.loads(result.stdout)
+          actual = {p.relative_to(compact).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in compact.rglob("*") if p.is_file()}
+          assert actual == manifest["files"], "Recovered network candidate differs from pinned original"
+          assert proof["verifiedFiles"] == len([p for p in actual if p.startswith("public/assets/images/normalized-display/")])
+          proof["completeFileCount"] = len(actual)
+          proof["allFileHashesMatch"] = True
+          proof["providerBuildNetworkVerified"] = False
+          (out / "network-recovery-review.json").write_text(json.dumps(proof, indent=2)+"\n")
+          print("Pinned network recovery:", json.dumps(proof))
+          shutil.rmtree(stage)
+          compact.rename(stage)
+          PY
+      - name: Build reconstructed split candidate with unchanged provenance and mascot validators
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mano-liara-source-review"
+          npm ci
+          # Record advisory evidence; never force-upgrade dependencies or treat a failed audit as clean.
+          set +e
+          npm audit --omit=dev --json > "$RUNNER_TEMP/mano-runtime-audit.json"
+          audit_status=$?
+          set -e
+          python3 - "$audit_status" <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          temp=Path(os.environ["RUNNER_TEMP"])
+          data=json.loads((temp/"mano-runtime-audit.json").read_text())
+          counts=data.get("metadata",{}).get("vulnerabilities")
+          if not isinstance(counts,dict):
+              raise SystemExit("npm audit result unavailable; do not infer safety")
+          items=[{"package":name,"severity":item.get("severity"),"direct":item.get("isDirect"),"fixAvailable":item.get("fixAvailable")} for name,item in sorted(data.get("vulnerabilities",{}).items())]
+          summary={"auditExitCode":int(sys.argv[1]),"productionOnly":True,"counts":counts,"packages":items}
+          (temp/"mano-liara-review-artifact"/"runtime-audit-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print("Production dependency advisory counts:",json.dumps(counts))
+          for item in items:
+              print("Advisory package:",json.dumps({"package":item["package"],"severity":item["severity"],"direct":item["direct"],"fixAvailable":item["fixAvailable"]}))
+          if int(sys.argv[1]) != 0 or any(counts.get(k,0) for k in ("high","critical")):
+              raise SystemExit("Production dependency audit not clean; review artifact publication blocked")
+          PY
+          MANO_CARE_LIARA_REVIEW=false VITE_MANO_PRIVATE_CARE=false VITE_MANO_ONLINE_ENABLED=false VITE_MANO_CATALOG_REVIEW=false npm run build
+          npm run verify:web-build
+          node --input-type=module -e 'import assert from "node:assert/strict"; import fs from "node:fs"; const m=JSON.parse(fs.readFileSync("dist/mano-release.json","utf8")); assert.equal(m.buildKind,"public"); assert.equal(m.checkoutCommit,null); assert.ok(m.displayAssetCount>0);'
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/mano-public-source-review.sha256"
+          env -u MANO_CARE_LIARA_REVIEW -u VITE_MANO_PRIVATE_CARE -u VITE_MANO_ONLINE_ENABLED sh liara_post_build.sh
+          sha256sum --quiet -c "$RUNNER_TEMP/mano-public-source-review.sha256"
+          npm run verify:web-build -- dist-care-review
+          echo "Candidate ZIP rebuilt successfully; provider upload and deployment remain unverified. No token used, no application deployed."
+      - name: Build standalone compact Node upload candidate (no provider calls)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          temp=pathlib.Path(os.environ["RUNNER_TEMP"])
+          source=temp/"mano-liara-review-artifact"
+          stage=temp/"mano-liara-standalone-compact"
+          stage.mkdir(exist_ok=False)
+          with zipfile.ZipFile(source/"mano-liara-code-review.zip") as z:
+              z.extractall(stage)
+          helper=stage/"scripts/restore-pinned-display-assets.mjs"
+          assert not helper.exists()
+          helper.write_text("import {readFile,writeFile,mkdir,readdir,rename,rm,lstat} from 'node:fs/promises';\nimport {createHash} from 'node:crypto';\nimport {fileURLToPath} from 'node:url';\nimport path from 'node:path';\nconst root=fileURLToPath(new URL('../',import.meta.url));\nconst pin='841e4095b6a73b6709ae5e89daf025c496422608';\nconst manifest=JSON.parse(await readFile(path.join(root,'src/data/catalog-review/normalized-display-photos.json'),'utf8'));\nconst expected=new Map();\nfor(const row of manifest.entries){\n  const p=row.displayPath,h=row.displaySha256;\n  if(!/^\\/assets\\/images\\/normalized-display\\/[a-f0-9]{64}\\.webp$/.test(p)||!/^[a-f0-9]{64}$/.test(h))throw Error('Invalid display registry');\n  const name=p.split('/').at(-1);\n  if(expected.has(name)&&expected.get(name)!==h)throw Error('Conflicting hashes');\n  expected.set(name,h);\n}\nif(expected.size!==380)throw Error('Pinned registry count changed');\nconst dest=path.join(root,'public/assets/images/normalized-display');\nconst hash=b=>createHash('sha256').update(b).digest('hex');\nfunction valid(b,h){return b.length<=16777216&&b.subarray(0,4).toString()==='RIFF'&&b.subarray(8,12).toString()==='WEBP'&&hash(b)===h}\nasync function verify(dir){\n  const st=await lstat(dir);if(!st.isDirectory()||st.isSymbolicLink())throw Error('Unsafe asset directory');\n  const files=await readdir(dir);if(files.length!==expected.size)throw Error('Wrong asset count');\n  for(const name of files){\n    const st=await lstat(path.join(dir,name));\n    if(!expected.has(name)||!st.isFile()||st.isSymbolicLink()||st.size>16777216||!valid(await readFile(path.join(dir,name)),expected.get(name)))throw Error('Asset verification failed: '+name);\n  }\n}\nlet exists=true;try{await lstat(dest)}catch(e){if(e.code!=='ENOENT')throw e;exists=false}\nif(exists){await verify(dest);console.log('Pinned display assets already verified:',expected.size)}\nelse{\n  const tmp=dest+'.download-'+process.pid;\n  await mkdir(tmp,{recursive:false});\n  try{\n    const rows=[...expected];let cursor=0;\n    async function worker(){while(cursor<rows.length){const [name,h]=rows[cursor++];let ok=false;\n      for(let attempt=0;attempt<3&&!ok;attempt++){\n        try{\n          const url='https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/'+pin+'/public/assets/images/normalized-display/'+name;\n          const response=await fetch(url,{redirect:'error',credentials:'omit',signal:AbortSignal.timeout(45000)});\n          if(response.status!==200||!response.body)throw Error('HTTP download failure');\n          const chunks=[];let count=0;\n          for await(const chunk of response.body){count+=chunk.byteLength;if(count>16777216)throw Error('Image exceeds bound');chunks.push(Buffer.from(chunk))}\n          const b=Buffer.concat(chunks);if(!valid(b,h))throw Error('Hash or format mismatch');\n          await writeFile(path.join(tmp,name),b,{flag:'wx'});ok=true;\n        }catch{if(attempt===2)throw Error('Pinned image recovery failed: '+name);await new Promise(r=>setTimeout(r,1000*(2**attempt)))}\n      }\n    }}\n    const results=await Promise.allSettled(Array.from({length:6},()=>worker()));\n    if(results.some(r=>r.status==='rejected'))throw Error('Display recovery failed; release stopped');\n    await verify(tmp);await rename(tmp,dest);\n    console.log('Pinned display assets recovered and verified:',expected.size);\n  }catch(e){await rm(tmp,{recursive:true,force:true});throw e}\n}\n")
+          pkg=stage/"package.json"
+          data=json.loads(pkg.read_text())
+          assert data["scripts"]["prebuild"].startswith("node scripts/validate-published-product-photos.mjs")
+          data["scripts"]["prebuild"]="node scripts/restore-pinned-display-assets.mjs && "+data["scripts"]["prebuild"]
+          assert data["scripts"]["postbuild"]=="node scripts/prepare-care-build.mjs finish && node scripts/write-web-release.mjs"
+          data["scripts"]["postbuild"]="node scripts/prepare-care-build.mjs finish && MANO_BUILD_SOURCE_SHA=841e4095b6a73b6709ae5e89daf025c496422608 node scripts/write-web-release.mjs"
+          pkg.write_text(json.dumps(data,indent=2)+"\n")
+          # Only the already bounded compact stage receives a filter adjustment.
+          # Never weaken the original repository's upload filter or preflight.
+          ignore=stage/".liaraignore"
+          original=ignore.read_text().splitlines()
+          remove={"app/","docs/","preview/"}
+          assert remove.issubset(original)
+          ignore.write_text("\n".join(line for line in original if line not in remove)+"\n# Staged review inputs only; retain mascot and provenance files\n*.pem\n*.cms\n*.zip\n*.tar\n*.gz\n*.base64\n")
+          assert not (stage/"public/assets/images/normalized-display").exists()
+          out=temp/"mano-liara-compact-candidate"
+          out.mkdir(exist_ok=False)
+          archive=out/"mano-liara-compact-upload-review.zip"
+          with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
+              for p in sorted(stage.rglob("*")):
+                  if p.is_file(): z.write(p,p.relative_to(stage).as_posix())
+          assert archive.stat().st_size < 128000000
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              restored=temp/"mano-liara-compact-upload-rebuild"
+              z.extractall(restored)
+          report={"sourceCommit":"841e4095b6a73b6709ae5e89daf025c496422608","archiveBytes":archive.stat().st_size,"archiveSha256":hashlib.sha256(archive.read_bytes()).hexdigest(),"modifiedSourceFiles":["package.json",".liaraignore"],"addedSourceFiles":["scripts/restore-pinned-display-assets.mjs"],"providerVerified":False,"purpose":"isolated public app review only"}
+          (out/"compact-candidate.json").write_text(json.dumps(report,indent=2)+"\n")
+          print("Compact upload candidate:",json.dumps(report))
+          PY
+          # Exercise the actual published CLI archiver locally, without running deploy or authentication.
+          tool="$RUNNER_TEMP/mano-liara-cli-tool"
+          mkdir -p "$tool"
+          npm install --prefix "$tool" --ignore-scripts --no-audit --no-fund --save-exact @liara/cli@9.7.0
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {pathToFileURL} from 'node:url';
+          const tmp=process.env.RUNNER_TEMP;
+          const base=path.join(tmp,'mano-liara-cli-tool/node_modules/@liara/cli');
+          const pkg=JSON.parse(fs.readFileSync(path.join(base,'package.json'),'utf8'));
+          if(pkg.version!=='9.7.0')throw Error('CLI version mismatch');
+          const {default:createArchive}=await import(pathToFileURL(path.join(base,'lib/utils/create-archive.js')).href);
+          await createArchive(path.join(tmp,'mano-liara-compact-candidate/mano-liara-cli-source-review.tar.gz'),path.join(tmp,'mano-liara-compact-upload-rebuild'),'node');
+          JS
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,tarfile
+          tmp=pathlib.Path(os.environ["RUNNER_TEMP"])
+          stage=tmp/"mano-liara-compact-upload-rebuild"
+          out=tmp/"mano-liara-compact-candidate"
+          archive=out/"mano-liara-cli-source-review.tar.gz"
+          assert archive.stat().st_size < 128000000
+          def digest(p):
+              with p.open("rb") as f:
+                  return hashlib.file_digest(f,"sha256").hexdigest()
+          expected={p.relative_to(stage).as_posix():digest(p) for p in stage.rglob("*") if p.is_file()}
+          # Liara CLI reads liara.json before archiving and excludes it by default.
+          assert "liara.json" in expected
+          expected.pop("liara.json")
+          # CLI 9.7.0 intentionally omits these observed test-only inputs.
+          # No broad pattern exemption: every other source byte must match.
+          cli_test_omissions = {
+              "independent-backend/backup.test.mjs",
+              "independent-backend/browser-bridge.mjs",
+              "independent-backend/browser-http-ci.mjs",
+              "independent-backend/integration.test.mjs",
+              "independent-backend/migration.test.mjs",
+              "independent-backend/reconcile.test.mjs",
+              "independent-backend/unit.test.mjs",
+          }
+          assert cli_test_omissions.issubset(expected), "Pinned test-only exclusion set changed"
+          for name in cli_test_omissions:
+              expected.pop(name)
+          dest=tmp/"mano-liara-cli-source-rebuild"
+          dest.mkdir(exist_ok=False)
+          with tarfile.open(archive,"r:gz") as tar:
+              names=[]
+              for member in tar.getmembers():
+                  name=pathlib.PurePosixPath(member.name)
+                  assert not name.is_absolute() and ".." not in name.parts
+                  assert member.isdir() or member.isfile(), "Unexpected tar entry type"
+                  if member.isfile():
+                      names.append(name.as_posix())
+              assert len(names)==len(set(names)), "Duplicate archive paths"
+              assert set(names)==set(expected), "Missing or unexpected CLI archived paths: "+str(sorted(set(expected)^set(names))[:25])
+              tar.extractall(dest,filter="data")
+          actual={p.relative_to(dest).as_posix():digest(p) for p in dest.rglob("*") if p.is_file()}
+          assert actual==expected
+          report={"cliVersion":"9.7.0","archiveBytes":archive.stat().st_size,"archiveSha256":digest(archive),"verifiedFiles":len(actual),"allFileHashesMatch":True,"expectedCliOmissions":sorted(cli_test_omissions | {"liara.json"}),"providerNetworkVerified":False,"deploymentPerformed":False}
+          (out/"cli-archive-review.json").write_text(json.dumps(report,indent=2)+"\n")
+          print("Actual Liara CLI archive round-trip:",json.dumps(report))
+          PY
+          cd "$RUNNER_TEMP/mano-liara-cli-source-rebuild"
+          # CI orchestrator supplies the independently checked source pin; archive has no Git metadata.
+          # This validates reported identity, not provider attestation.
+          unset MANO_BUILD_SOURCE_SHA
+          export EXPECTED_REVIEW_SOURCE_SHA=841e4095b6a73b6709ae5e89daf025c496422608
+          sha256sum package-lock.json > "$RUNNER_TEMP/mano-compact-lock.sha256"
+          npm ci
+          sha256sum -c "$RUNNER_TEMP/mano-compact-lock.sha256"
+          export MANO_CARE_LIARA_REVIEW=false MANO_CARE_ENABLED=false VITE_MANO_PRIVATE_CARE=false VITE_MANO_ONLINE_ENABLED=false MANO_CLINICAL_SERVICE_ENABLED=false VITE_MANO_CATALOG_REVIEW=false
+          npm run build
+          npm run verify:web-build
+          npm audit --omit=dev --audit-level=high
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/mano-compact-public.sha256"
+          sh liara_post_build.sh
+          sha256sum --quiet -c "$RUNNER_TEMP/mano-compact-public.sha256"
+          npm run verify:web-build -- dist-care-review
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const digest=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+          for(const [dir,kind] of [['dist','public'],['dist-care-review','care-review']]){
+            const m=JSON.parse(fs.readFileSync(dir+'/mano-release.json','utf8'));
+            assert.equal(m.checkoutCommit,process.env.EXPECTED_REVIEW_SOURCE_SHA);
+            assert.equal(m.buildKind,kind);
+            assert.equal(m.indexSha256,digest(dir+'/index.html'));
+            assert.equal(m.displayRegistrySha256,digest('src/data/catalog-review/normalized-display-photos.json'));
+            assert.equal(m.displayAssetCount,380);
+          }
+          console.log('Both archive release markers match independently checked package source pin and built bytes; no provider attestation claimed.');
+          JS
+          echo "Standalone compact archive rebuilt using normal npm lifecycle; provider acceptance remains unverified."
+      - name: Publish compact upload review candidate
+        if: github.event_name == 'push' && github.ref == 'refs/heads/review/liara-public-source-bundle-20261217'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-liara-compact-upload-review
+          path: ${{ runner.temp }}/mano-liara-compact-candidate/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Publish standalone compact ZIP for manual review
+        if: github.event_name == 'push' && github.ref == 'refs/heads/review/liara-public-source-bundle-20261217'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-liara-compact-zip-review-841e4095b6a73b6709ae5e89daf025c496422608
+          path: ${{ runner.temp }}/mano-liara-compact-candidate/mano-liara-compact-upload-review.zip
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload review-only split archives and evidence after successful rebuild
+        if: github.event_name == 'push' && github.ref == 'refs/heads/review/liara-public-source-bundle-20261217'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-liara-source-review-841e4095b6a73b6709ae5e89daf025c496422608
+          path: ${{ runner.temp }}/mano-liara-review-artifact/
+          if-no-files-found: error
+          retention-days: 7
