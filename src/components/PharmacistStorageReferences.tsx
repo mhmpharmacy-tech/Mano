@@ -13,7 +13,7 @@ export function PharmacistStorageReferences({load}: {load:()=>Promise<StorageRef
     if(rows){setRows(null);setTerm('');return;}
     setBusy(true);setFailed(false);
     try {
-      const result=(await load()).filter(r=>['foreign','local_manufacturer'].includes(r.scope));
+      const result=(await load()).filter(r=>['foreign','local_manufacturer','secondary_pack_review','pharmacist_label_reading','prepared_suspension_review'].includes(r.scope));
       if(!result.length) throw Error();
       setRows(result);
     } catch {setFailed(true);} finally {setBusy(false);}

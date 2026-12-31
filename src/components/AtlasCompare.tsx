@@ -133,7 +133,7 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
       if (!hasOpened && !selected.length && initialCategory && availableGroups.includes(initialCategory)) setCategory(initialCategory);
       setHasOpened(true);
     }}>
-    <summary className="min-h-[44px] cursor-pointer rounded-lg font-extrabold text-[var(--mano-primary)] focus-visible:outline-2"><span className="inline-flex items-center gap-2"><span className="flex size-9 items-center justify-center rounded-xl bg-[var(--mano-primary-soft)]"><Scale aria-hidden="true" className="size-5"/></span>مقایسهٔ کارت‌محور محصولات</span></summary>
+    <summary className="min-h-[44px] cursor-pointer rounded-lg font-extrabold text-[var(--mano-primary)] focus-visible:outline-2"><span className="inline-flex flex-wrap items-center gap-2"><span className="flex size-9 items-center justify-center rounded-xl bg-[var(--mano-primary-soft)]"><Scale aria-hidden="true" className="size-5"/></span>مقایسهٔ کارت‌محور محصولات{selected.length > 0 && <span className="rounded-full bg-[var(--mano-primary-soft)] px-2 py-1 text-xs">{selected.length.toLocaleString('fa-IR')} محصول انتخاب شده</span>}</span></summary>
     {hasOpened && <div className="space-y-4">
       <p className="text-sm leading-6" data-testid="atlas-compare-category-hint">از یک دسته، دو تا چهار محصول انتخاب کنید. یکسان بودن متن، معادل‌بودن یا مجوز جایگزینی نیست.</p>
       <div className="space-y-1">
@@ -172,7 +172,7 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
           onClick={() => setExpanded(value => !value)}>
           {expanded ? 'فقط تفاوت‌ها و داده‌های ناقص' : 'نمایش همه مشخصات'}
         </button>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" data-testid="atlas-compare-differences">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4" data-testid="atlas-compare-differences">
           {selected.map((product, index) => <article key={product.key} data-testid="atlas-compare-card"
             className="flex min-w-0 flex-col gap-3 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 shadow-sm">
             <h3 className="text-sm font-extrabold" data-testid="atlas-compare-selected-identity"><ProductName product={product}/></h3>
