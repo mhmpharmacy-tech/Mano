@@ -868,7 +868,11 @@ async function verifyAtlasComparePicker(browser, errors) {
     assert.equal(await picker.locator("[data-atlas-choice]").count(), 0);
     assert.equal(await cards.count(), 2);
     assert.match(await cards.first().textContent(), /0\.25|۰٫۲۵/);
-    await search.fill("");
+    await panel.getByRole("button", { name: "پاک‌کردن جست‌وجو", exact: true }).click();
+    assert.equal(await search.inputValue(), "");
+    assert.equal(await search.evaluate(el => el === document.activeElement), true);
+    assert.equal(await cards.count(), 2, "Clearing search must preserve comparison selections");
+    assert.equal(await picker.locator("[data-atlas-choice]").count(), 12, "Clearing restores the initial result limit");
     const unpicked = picker.locator('[data-atlas-choice][aria-pressed="false"]');
     await unpicked.first().click();
     await unpicked.first().click();
