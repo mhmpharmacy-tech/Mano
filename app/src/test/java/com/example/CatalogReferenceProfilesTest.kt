@@ -349,7 +349,105 @@ class CatalogReferenceProfilesTest {
             "family:misswake-labubu-50",
             "pack:misswake-labubu-mouthwash-blue"
         )
-        val verifiedStorageAdditions = review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val review359 = setOf(
+            "family:trulac-wheat-milk",
+            "family:phenolglycerin-kimiagar-10",
+            "family:restanex-sina-nasal-20",
+            "family:rinosaltin-sina",
+            "family:soloride-kharazmi",
+            "pack:pediamond-three-amino"
+        )
+        val secondary359 = setOf(
+            "base:aptamil-1",
+            "base:aptamil-2",
+            "base:aptamil-3",
+            "base:bebelac-1",
+            "base:bebelac-2",
+            "base:bebelac-3",
+            "base:guigoz-1",
+            "base:nan-optipro-1",
+            "base:nan-optipro-3",
+            "family:biomil-plus-2-400",
+            "family:biomil-plus-3-400",
+            "family:guigoz-2-400",
+            "family:guigoz-3-400",
+            "family:truvital-1-400",
+            "pack:hihealth-orix-ors-orange-12",
+            "family:biomil-lf-400",
+            "family:aptakid-pronutra-3plus-400",
+            "family:bebjunior-400",
+            "family:cerelac-multigrain-fruit",
+            "family:cerelac-rice-milk",
+            "family:cerelac-wheat-apple-milk",
+            "family:cerelac-wheat-banana-milk",
+            "family:cerelac-wheat-date-pieces",
+            "family:cerelac-wheat-honey-milk",
+            "family:cerelac-wheat-milk",
+            "family:majan-almond-135",
+            "family:majan-wheat-135",
+            "family:truvital-3-400",
+            "family:acetaminophen-hakim",
+            "family:mupirocin-najo-oint-15",
+            "family:pimoderm-tehranchemie-cream-15",
+            "family:tacril-tehranchemie-003-30",
+            "family:tacril-tehranchemie-01-30",
+            "family:matilda-atopic-cleanser",
+            "family:matilda-gentle-shampoo",
+            "pack:laminin-baby-cleanser-200",
+            "pack:artiman-sega-nose-syrup-200",
+            "pack:avival-pepazym-15",
+            "family:bronchotidi-toliddaru",
+            "family:ivoramy-kids-ahura",
+            "family:seagull-babyfirst-nappy-lotion-125",
+            "family:irox-kids-dental-strawberry",
+            "pack:misswake-kids-snowman-50",
+            "base:firooz-baby-lotion",
+            "base:firooz-nappy-cream-calendula",
+            "base:irox-baby-body-lotion",
+            "base:seagull-kids-sunscreen-spf30",
+            "family:matilda-atopic-200",
+            "family:matilda-cradle-cap-50",
+            "family:seagull-babyfirst-moisture-100",
+            "family:seagull-babyfirst-urea-6-100",
+            "pack:facedoux-keratosome-urea-10-75",
+            "pack:facedoux-keratosome-urea-5-75",
+            "pack:facedoux-pigmasome-face-wash-200",
+            "pack:firooz-baby-powder-120",
+            "pack:firooz-baby-powder-200",
+            "pack:firooz-oil-lavender-200",
+            "pack:firooz-oil-vitamin-e-200",
+            "pack:hydroderm-cradle-cap-30",
+            "pack:nini-love-kids-body-lotion-200",
+            "pack:wee-care-honey-argan-200",
+            "family:babyskin-kids-sun-35-50",
+            "family:elvina-kids-sun-spray-150",
+            "family:hydroderm-baby-sun-spray-100",
+            "family:matilda-kids-roll-spf50plus",
+            "base:amivital-melatonin-25",
+            "base:arsham-baby-sleep",
+            "base:hegmatan-ad-drops",
+            "base:hihealth-zinc-sulfate-drops",
+            "base:kharazmi-calcicare",
+            "base:vivakids-multivitamin-liquid",
+            "family:apovital-calcium-saft-150",
+            "family:shayegan-quatrekids-zinc-30",
+            "family:vitabiotics-ultra-omega-d-250",
+            "family:vitane-kids-plus-drops-30",
+            "family:vitane-vitaglobin-drops-30",
+            "family:zist-wellgut-d3-15",
+            "family:zist-wellgut-one-15",
+            "pack:alhavi-trid3-120-white-cap",
+            "pack:apovital-new-calciumsoft-200",
+            "pack:baby-and-dad-royal-sleep-30",
+            "pack:biocol-kids-ctr-orange-150",
+            "pack:healthimin-zinc-gluconate-120",
+            "pack:intrapharm-folico-15",
+            "pack:shayegan-quatrekids-multivitamins-30",
+            "pack:vana-bd-vitamin-e-30",
+            "pack:vitabiotics-ultra-vitamin-d-30",
+            "family:dentikid-barij"
+        )
+        val verifiedStorageAdditions = review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30"
@@ -502,7 +600,7 @@ class CatalogReferenceProfilesTest {
         assertEquals(archivedExactStorage - storageHolds, profiles.values.filter { it.storageExact }.map { it.key }.toSet())
         val reconciled = rawByKey.filterValues { it.optString("storageReconciliation20261226") == "exact_package_source_required" }.keys
         assertEquals(reviewedKeys, reconciled)
-        for (key in reconciled - verifiedStorageAdditions) {
+        for (key in reconciled - verifiedStorageAdditions - secondary359) {
             val profile = requireNotNull(profiles[key])
             assertFalse(profile.storageExact)
             assertTrue(profile.storageFa.contains("بروشور همین بسته تأیید نشده"))
@@ -787,7 +885,7 @@ class CatalogReferenceProfilesTest {
                     assertTrue(partial.storageFa.contains("یخ‌زدگی"))
                     assertTrue(partial.afterOpeningNoteFa.orEmpty().contains("درپوش"))
                     assertFalse((partial.storageFa + partial.afterOpeningNoteFa.orEmpty()).any { it.isDigit() })
-                } else assertEquals("شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.", obj.getString("storageFa"))
+                } else if (obj.getString("key") in secondary359) assertTrue(obj.getString("storageFa").startsWith("راهنمای عمومی بر اساس منبع ثانویه")) else assertEquals("شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.", obj.getString("storageFa"))
                 assertTrue(obj.getJSONArray("missingFields").toString().contains("\"storageExact\""))
                 assertNotEquals("high", obj.getString("completenessTier"))
             }
@@ -804,7 +902,17 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(329, storageQuarantinedCount)
+        assertEquals(323, storageQuarantinedCount)
+        assertEquals(review359, rawByKey.filterValues { it.has("review359StorageEvidence") }.keys)
+        assertEquals(secondary359, rawByKey.filterValues { it.has("secondaryStorage359") }.keys)
+        assertEquals(94, (review359 + secondary359).size)
+        for (key in review359 + secondary359) {
+            val entry = profiles.getValue(key)
+            assertEquals(key in review359, entry.storageExact)
+            assertEquals(key in secondary359, "storageExact" in entry.missingFields)
+            assertEquals(key in secondary359, entry.storageFa.startsWith("راهنمای عمومی بر اساس منبع ثانویه"))
+            assertEquals(rawByKey.getValue(key).getString("storageFa"), entry.storageFa)
+        }
         assertEquals(review365, rawByKey.filterValues { it.has("review365StorageEvidence") }.keys)
         assertEquals(6, review365.size)
         for (key in review365) {

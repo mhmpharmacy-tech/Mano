@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 273 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 272 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 273);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 438);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 272);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 439);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -683,7 +683,7 @@ test('original 75 reconciled storage records remain held except explicitly scope
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved48) && !(row.key in approved23) && !(row.key in approved15))) {
+  for (const row of reconciled.filter(row => !general359.has(row.key) && row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved48) && !(row.key in approved23) && !(row.key in approved15))) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -1490,5 +1490,117 @@ test('Verify 7 approved storage labels without changing treatment fields', () =>
     assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null),note,key);
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
     assert.ok(html.includes(storage) && html.includes(note),key);
+  }
+});
+
+const general359 = new Set([
+  "base:aptamil-1",
+  "base:aptamil-2",
+  "base:aptamil-3",
+  "base:bebelac-1",
+  "base:bebelac-2",
+  "base:bebelac-3",
+  "base:guigoz-1",
+  "base:nan-optipro-1",
+  "base:nan-optipro-3",
+  "family:biomil-plus-2-400",
+  "family:biomil-plus-3-400",
+  "family:guigoz-2-400",
+  "family:guigoz-3-400",
+  "family:truvital-1-400",
+  "pack:hihealth-orix-ors-orange-12",
+  "family:biomil-lf-400",
+  "family:aptakid-pronutra-3plus-400",
+  "family:bebjunior-400",
+  "family:cerelac-multigrain-fruit",
+  "family:cerelac-rice-milk",
+  "family:cerelac-wheat-apple-milk",
+  "family:cerelac-wheat-banana-milk",
+  "family:cerelac-wheat-date-pieces",
+  "family:cerelac-wheat-honey-milk",
+  "family:cerelac-wheat-milk",
+  "family:majan-almond-135",
+  "family:majan-wheat-135",
+  "family:truvital-3-400",
+  "family:acetaminophen-hakim",
+  "family:mupirocin-najo-oint-15",
+  "family:pimoderm-tehranchemie-cream-15",
+  "family:tacril-tehranchemie-003-30",
+  "family:tacril-tehranchemie-01-30",
+  "family:matilda-atopic-cleanser",
+  "family:matilda-gentle-shampoo",
+  "pack:laminin-baby-cleanser-200",
+  "pack:artiman-sega-nose-syrup-200",
+  "pack:avival-pepazym-15",
+  "family:bronchotidi-toliddaru",
+  "family:ivoramy-kids-ahura",
+  "family:seagull-babyfirst-nappy-lotion-125",
+  "family:irox-kids-dental-strawberry",
+  "pack:misswake-kids-snowman-50",
+  "base:firooz-baby-lotion",
+  "base:firooz-nappy-cream-calendula",
+  "base:irox-baby-body-lotion",
+  "base:seagull-kids-sunscreen-spf30",
+  "family:matilda-atopic-200",
+  "family:matilda-cradle-cap-50",
+  "family:seagull-babyfirst-moisture-100",
+  "family:seagull-babyfirst-urea-6-100",
+  "pack:facedoux-keratosome-urea-10-75",
+  "pack:facedoux-keratosome-urea-5-75",
+  "pack:facedoux-pigmasome-face-wash-200",
+  "pack:firooz-baby-powder-120",
+  "pack:firooz-baby-powder-200",
+  "pack:firooz-oil-lavender-200",
+  "pack:firooz-oil-vitamin-e-200",
+  "pack:hydroderm-cradle-cap-30",
+  "pack:nini-love-kids-body-lotion-200",
+  "pack:wee-care-honey-argan-200",
+  "family:babyskin-kids-sun-35-50",
+  "family:elvina-kids-sun-spray-150",
+  "family:hydroderm-baby-sun-spray-100",
+  "family:matilda-kids-roll-spf50plus",
+  "base:amivital-melatonin-25",
+  "base:arsham-baby-sleep",
+  "base:hegmatan-ad-drops",
+  "base:hihealth-zinc-sulfate-drops",
+  "base:kharazmi-calcicare",
+  "base:vivakids-multivitamin-liquid",
+  "family:apovital-calcium-saft-150",
+  "family:shayegan-quatrekids-zinc-30",
+  "family:vitabiotics-ultra-omega-d-250",
+  "family:vitane-kids-plus-drops-30",
+  "family:vitane-vitaglobin-drops-30",
+  "family:zist-wellgut-d3-15",
+  "family:zist-wellgut-one-15",
+  "pack:alhavi-trid3-120-white-cap",
+  "pack:apovital-new-calciumsoft-200",
+  "pack:baby-and-dad-royal-sleep-30",
+  "pack:biocol-kids-ctr-orange-150",
+  "pack:healthimin-zinc-gluconate-120",
+  "pack:intrapharm-folico-15",
+  "pack:shayegan-quatrekids-multivitamins-30",
+  "pack:vana-bd-vitamin-e-30",
+  "pack:vitabiotics-ultra-vitamin-d-30",
+  "family:dentikid-barij"
+]);
+test('Separate six reviewed package labels from 88 general secondary storage notes', () => {
+  const labels = new Set([
+  "family:trulac-wheat-milk",
+  "family:phenolglycerin-kimiagar-10",
+  "family:restanex-sina-nasal-20",
+  "family:rinosaltin-sina",
+  "family:soloride-kharazmi",
+  "pack:pediamond-three-amino"
+]);
+  assert.equal(labels.size,6);
+  assert.equal(general359.size,88);
+  for (const key of [...labels,...general359]) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row,key);
+    assert.equal(row.storageExact,labels.has(key),key);
+    assert.equal(row.missingFields.includes('storageExact'),general359.has(key),key);
+    assert.equal(row.storageFa.startsWith('راهنمای عمومی بر اساس منبع ثانویه'),general359.has(key),key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(html.includes(row.storageFa),key);
   }
 });
