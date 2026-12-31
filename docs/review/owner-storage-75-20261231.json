@@ -1396,5 +1396,81 @@
         "releaseApproved": false
       }
     ]
+  },
+  "followupBatch4": {
+    "scope": "Manufacturer source review; exact package must be reviewed by pharmacist before runtime use.",
+    "rows": [
+      {
+        "key": "family:amoxicillin-kowsar",
+        "status": "SOURCE_UNAVAILABLE_OR_IDENTITY_ONLY",
+        "source": "https://cosarpharm.com/wp-content/uploads/2025/05/AW.LIF_.IRAM_.00-qr-code-1404-02-17.pdf",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:amoxicillin-farabi",
+        "status": "SOURCE_UNAVAILABLE_OR_IDENTITY_ONLY",
+        "source": "https://farabipharma.ir/wp-content/uploads/brochures/faramox-brochure.pdf",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:amoxicillin-loghman",
+        "status": "MANUFACTURER_LABEL_FOR_PHARMACIST_REVIEW",
+        "source": "https://www.loghmanpharma.com/product/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86-2/",
+        "releaseApproved": false,
+        "finding": "Loghman product page lists 100 mL bottle and 125 or 250 mg per 5 mL in packaging text. Dry powder below 30°C away from light; prepared suspension refrigerated for 14 days, discard remainder and protect from freezing. Product selection field has inconsistent mg/mL units; verify exact bottle label before approval.",
+        "unopened": {
+          "temperatureMaxCExclusive": 30,
+          "protectFromLight": true
+        },
+        "afterPreparation": {
+          "refrigerate": true,
+          "durationDays": 14,
+          "protectFromFreezing": true
+        },
+        "afterOpening": null
+      },
+      {
+        "key": "family:amorax-dana",
+        "status": "SOURCE_UNAVAILABLE_OR_IDENTITY_ONLY",
+        "source": "https://zibalife.ir/drug-search/app/img/2cf71895-8ceb-452f-a552-4f13920e9fa4.jpg",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:afamox-afachemi",
+        "status": "SOURCE_UNAVAILABLE_OR_IDENTITY_ONLY",
+        "source": "https://afachemi.com/products/afamox-suspension/",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:amoxil-jaber",
+        "status": "SOURCE_UNAVAILABLE_OR_IDENTITY_ONLY",
+        "source": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C%20%D8%B3%DB%8C%D9%84%DB%8C%D9%86.png",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:cefixime-tehranchemie",
+        "status": "SOURCE_UNAVAILABLE_OR_IDENTITY_ONLY",
+        "source": "https://www.darooyab.ir/B-1228077135/CEFIXIME-TEHRANCHEMIE-100MG-5ML-50ML-SUSP",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:afaxim-afachemi",
+        "status": "SOURCE_UNAVAILABLE_OR_IDENTITY_ONLY",
+        "source": "https://zibalife.ir/drug-search/app/img/a765cc57-14da-40e1-8da5-5162b89d4261.jpg",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:cefixigen-behestan",
+        "status": "SOURCE_UNAVAILABLE_OR_IDENTITY_ONLY",
+        "source": "https://www.darooyab.ir/B-1228125096/CEFIXIGEN-100MG-5ML-100ML-SUSP",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:clavicillin-kowsar",
+        "status": "SOURCE_UNAVAILABLE_OR_IDENTITY_ONLY",
+        "source": "https://cosarpharm.com/wp-content/uploads/2025/04/AW.LIF_.SUS_.CLAV_.01-1404-01-27-1.pdf",
+        "releaseApproved": false
+      }
+    ]
   }
 }
