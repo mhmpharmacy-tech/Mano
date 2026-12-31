@@ -375,6 +375,39 @@ function FollowupRecordForm({ children, cases, onSubmit, initialTarget }: {
   </form>;
 }
 
+type GuestDirectoryCursor={before:string;digest:string};
+type GuestDirectoryPage={items:{id:string;medicine:string;strength:string;createdAt:string;expiresAt:string}[];nextCursor:GuestDirectoryCursor|null};
+function GuestDirectory({load,cancel,onRevoked}:{load:(cursor:GuestDirectoryCursor|null)=>Promise<GuestDirectoryPage>;cancel:(id:string)=>Promise<{ok:true}>;onRevoked:()=>void}){
+  const [page,setPage]=useState<GuestDirectoryPage|null>(null);
+  const [busy,setBusy]=useState(false);
+  const [selected,setSelected]=useState<string|null>(null);
+  const [status,setStatus]=useState('');
+  async function refresh(cursor:GuestDirectoryCursor|null){
+    setBusy(true);setSelected(null);setStatus('');
+    try{const result=await load(cursor);if(!Array.isArray(result.items))throw Error();setPage(result);}
+    catch{setPage(null);setStatus('فهرست تأیید نشد؛ اتصال را بررسی و دوباره به‌روزرسانی کنید.');}
+    finally{setBusy(false);}
+  }
+  async function revoke(id:string){
+    setBusy(true);setStatus('');setSelected(null);
+    try{
+      const result=await cancel(id);if(result.ok!==true)throw Error();
+      onRevoked();setPage(await load(null));setStatus('دسترسی مهمان لغو شد؛ برای اصلاح دستور، کارت جدید صادر کنید.');
+    }catch{setPage(null);setStatus('وضعیت لغو مشخص نیست؛ ابتدا فهرست را دوباره بررسی کنید.');}
+    finally{setBusy(false);}
+  }
+  return <details className="space-y-3 rounded-xl border border-[var(--mano-border)] p-3" data-testid="guest-directory-panel">
+    <summary className="min-h-11 cursor-pointer font-extrabold">دستورهای فعال مهمان و لغو دسترسی</summary>
+    <p className="text-sm leading-7">فقط دستورهای فعال صادرشده توسط همین حساب. لغو دسترسی لینک و مشاهدهٔ مهمان را متوقف می‌کند؛ برای اصلاح، دستور تازه صادر کنید.</p>
+    <button className="mano-btn-secondary min-h-11" disabled={busy} type="button" onClick={()=>void refresh(null)}>به‌روزرسانی فهرست</button>
+    {page&&<>{page.items.length===0?<p className="text-sm">دستور فعال مهمان وجود ندارد.</p>:<ul className="space-y-2">{page.items.map(item=><li key={item.id} className="space-y-2 rounded-lg border border-[var(--mano-border)] p-3">
+      <p className="font-bold">{item.medicine} {item.strength}</p><p className="text-xs">زمان صدور: <bdi>{item.createdAt}</bdi> · پایان دسترسی: <bdi>{item.expiresAt}</bdi></p>
+      {selected===item.id?<div className="space-y-2"><p className="text-sm font-bold">دسترسی خانواده به همین دستور لغو شود؟</p><button className="mano-btn-secondary min-h-11" type="button" disabled={busy} onClick={()=>void revoke(item.id)}>تأیید لغو دسترسی</button><button className="mano-btn-secondary min-h-11" type="button" onClick={()=>setSelected(null)}>انصراف</button></div>:<button className="mano-btn-secondary min-h-11" type="button" disabled={busy} onClick={()=>setSelected(item.id)}>لغو دسترسی</button>}
+    </li>)}</ul>}{page.nextCursor&&<button className="mano-btn-secondary min-h-11" type="button" disabled={busy} onClick={()=>void refresh(page.nextCursor)}>صفحهٔ بعد</button>}</>}
+    {status&&<p role="status" className="text-sm">{status}</p>}
+  </details>;
+}
+
 export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const { navigate, route } = useMano();
   const [user, setUser] = useState<Account | null>(null);
@@ -388,9 +421,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const [data, setData] = useState<Workspace | null>(null);
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
-  const [guestIssueAvailability,setGuestIssueAvailability]=useState<{context:string;enabled:boolean}|null>(null);
+  const [guestIssueAvailability,setGuestIssueAvailability]=useState<{context:string;enabled:boolean;directoryEnabled:boolean}|null>(null);
   const [guestInvitation,setGuestInvitation]=useState<{context:string;text:string}|null>(null);
   const guestIssueEnabled=user?.role==='pharmacist'&&surface==='desk'&&guestIssueAvailability?.context===user.context&&guestIssueAvailability?.enabled===true;
+  const guestDirectoryEnabled=user?.role==='pharmacist'&&surface==='desk'&&guestIssueAvailability?.context===user.context&&guestIssueAvailability?.directoryEnabled===true;
   const guestInviteText=guestInvitation&&guestInvitation.context===user?.context?guestInvitation.text:'';
   const guestIssueAttempt=useRef<{signature:string;id:string}|null>(null);
   const [sessionCheck, setSessionCheck] = useState<'checking' | 'signed-out' | 'unavailable' | 'confirmed'>('checking');
@@ -689,8 +723,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   useEffect(()=>{
     let valid=true;guestIssueAttempt.current=null;
     if(user?.role==='pharmacist'&&surface==='desk'){
-      void api<{enabled:boolean;issueEnabled?:boolean}>('auth/guest/options',undefined,user.context).then(result=>{
-        if(valid&&current.current===user.context)setGuestIssueAvailability({context:user.context,enabled:result.enabled===true&&result.issueEnabled===true});
+      void api<{enabled:boolean;issueEnabled?:boolean;directoryEnabled?:boolean}>('auth/guest/options',undefined,user.context).then(result=>{
+        if(valid&&current.current===user.context)setGuestIssueAvailability({context:user.context,enabled:result.enabled===true&&result.issueEnabled===true,directoryEnabled:result.enabled===true&&result.directoryEnabled===true});
       }).catch(()=>{});
     }
     return ()=>{valid=false;};
@@ -915,6 +949,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           else document.getElementById('consultation-' + caseId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }} />}
         {surface === 'desk' && !family && data && guestIssueEnabled && <details className={section} data-testid="guest-issue-panel"><summary className="min-h-11 cursor-pointer font-extrabold">صدور دستور برای خانواده بدون حساب</summary><CareIssueForm guestMode onSubmit={issueGuest}/>{guestInviteText&&<div className="space-y-2"><label className="block text-sm">پیامک آماده ارسال<textarea readOnly value={guestInviteText} dir="auto" rows={3} className={inputStyle}/></label><button type="button" className={button} onClick={async()=>{try{await navigator.clipboard.writeText(guestInviteText);setNotice('پیامک کپی شد؛ از پنل پیامک ارسال دستی کنید.');}catch{setNotice('متن را دستی کپی کنید.');}}}>کپی پیامک نخست</button><button type="button" className={button} onClick={()=>setGuestInvitation(null)}>بستن متن پیامک</button><p className="text-xs">اطلاعات دارویی در پیامک نیست؛ مشاهده از طریق کد تأیید شماره است.</p></div>}</details>}
+        {surface==='desk'&&!family&&data&&guestDirectoryEnabled&&<GuestDirectory key={'guest-directory:'+user.context} load={cursor=>api<GuestDirectoryPage>('guest-directory',{cursor},user.context)} cancel={id=>api<{ok:true}>('guest-revoke',{id},user.context)} onRevoked={()=>setGuestInvitation(null)}/>}
         {surface === 'desk' && !family && data && <div className={section}><UnifiedProductReviewDesk /></div>}
         {surface === 'desk' && !family && data && <div className={section}><PrivateLiquidConsistency key={'liquid-check:'+user.context}
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/></div>}
