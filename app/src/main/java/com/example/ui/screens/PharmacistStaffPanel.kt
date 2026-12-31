@@ -274,7 +274,7 @@ fun PharmacistStaffPanelContent(
         // Only inside the verified pharmacist branch. Never copied to a care card.
         var showReferences by remember(currentUser.uid, staffAccess.pharmacyId) { mutableStateOf(false) }
         ManoButton(
-          text = if (showReferences) "بستن منابع خارجی نگهداری" else "منابع خارجی نگهداری",
+          text = if (showReferences) "بستن منابع نگهداری داروساز" else "منابع نگهداری داروساز",
           onClick = { showReferences = !showReferences },
           variant = ManoButtonVariant.Secondary,
           fullWidth = true,
@@ -289,7 +289,7 @@ fun PharmacistStaffPanelContent(
               require(source.getString("audience") == "pharmacist")
               val entries = source.getJSONObject("entries")
               entries.keys().asSequence().map { entries.getJSONObject(it) }
-                .filter { it.optString("scope") == "foreign" }.sortedBy { it.getInt("row") }.toList()
+                .filter { it.optString("scope") in setOf("foreign", "secondary_pack_review") }.sortedBy { it.getInt("row") }.toList()
             }.getOrDefault(emptyList())
           }
           var term by remember(currentUser.uid) { mutableStateOf("") }

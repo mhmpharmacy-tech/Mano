@@ -382,6 +382,66 @@
         "https://shop.apotal.de/images/products/apotal/lmiv/02731966_lmiv.pdf#page=4"
       ],
       "scope": "foreign"
+    },
+    "base:aptamil-1": {
+      "row": 2,
+      "name": "آپتامیل ۱ — ۴۰۰ گرم",
+      "text": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: هر دو صفحه ۴ هفته نوشته‌اند؛ این عدد جایگزین برچسب نیست.",
+      "sources": [
+        "https://digionlinepharmacy.com/product/aptamil-1-infant-milk-formula/",
+        "https://asamdaroo.com/product/nutricia-aptamil-1milk-powder-400g/"
+      ],
+      "scope": "secondary_pack_review"
+    },
+    "base:nan-optipro-1": {
+      "row": 16,
+      "name": "نان اپتی‌پرو ۱ — ۴۰۰ گرم",
+      "text": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: هر دو منبع ۳ هفته گزارش کرده‌اند.",
+      "sources": [
+        "https://genesabz.com/product/898/nan-1-opti-pro-milk-powder",
+        "https://www.davacenter.com/product/nan-1-optipro-optimized-protein/"
+      ],
+      "scope": "secondary_pack_review"
+    },
+    "family:guigoz-2-400": {
+      "row": 23,
+      "name": "گیگوز ۲ — ۴۰۰ گرم",
+      "text": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: هر دو منبع ۳ هفته گزارش کرده‌اند.",
+      "sources": [
+        "https://khayyampharmacy.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-%DB%B2-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%DB%B4%DB%B0%DB%B0-%DA%AF%D8%B1%D9%85/",
+        "https://asamdaroo.com/product/nestle-guigoz-2-milk-powder-400-g/"
+      ],
+      "scope": "secondary_pack_review"
+    },
+    "family:guigoz-3-400": {
+      "row": 24,
+      "name": "گیگوز ۳ — ۴۰۰ گرم",
+      "text": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: هر دو منبع ۳ هفته گزارش کرده‌اند.",
+      "sources": [
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-3-%D8%A8%D8%A7%D9%84%D8%A7%DB%8C-%DB%8C%DA%A9-%D8%B3%D8%A7%D9%84/",
+        "https://asamdaroo.com/product/nestle-guigoz-3-milk-powder-400g/"
+      ],
+      "scope": "secondary_pack_review"
+    },
+    "base:bebelac-1": {
+      "row": 5,
+      "name": "ببلاک ۱ — ۴۰۰ گرم",
+      "sources": [
+        "https://daroosell.com/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%DB%B1-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%B4%DB%8C%D8%B1%D8%AE%D9%88%D8%A7%D8%B1%D8%A7%D9%86-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA/",
+        "https://asamdaroo.com/product/milupa-bebelac-1-milk-powder-for-infants-from-birth-onwards-400-g/"
+      ],
+      "scope": "secondary_pack_review",
+      "text": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: گزارش‌ها ۳ و ۴ هفته‌اند؛ وزن بسته در منبع اول روشن نیست."
+    },
+    "family:biomil-plus-2-400": {
+      "row": 21,
+      "name": "بیومیل پلاس ۲ — ۴۰۰ گرم",
+      "sources": [
+        "https://mer30daru.com/product/18254/fasska-biomil-plus-2-milk-powder/",
+        "https://khayyampharmacy.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%DB%B2-%DB%B4%DB%B0%DB%B0-%DA%AF%D8%B1%D9%85/"
+      ],
+      "scope": "secondary_pack_review",
+      "text": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: منبع اول ۳۰ روز و منبع دوم ۳ هفته نوشته است."
     }
   }
 }

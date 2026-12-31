@@ -36,7 +36,9 @@ class CatalogReferenceProfilesTest {
         val notes = shared.getJSONObject("entries")
         val references = staff.getJSONObject("entries")
         assertEquals(75, notes.length())
-        assertEquals(42, references.length())
+        val secondaryKeys = setOf("base:aptamil-1", "base:nan-optipro-1", "family:guigoz-2-400", "family:guigoz-3-400", "base:bebelac-1", "family:biomil-plus-2-400")
+        assertEquals(48, references.length())
+        assertTrue(secondaryKeys.all { references.getJSONObject(it).getString("text").contains("اولین بازکردن ۳ هفته") })
         assertTrue(references.has("family:aptamil-fms"))
         assertTrue(notes.has("pack:facedoux-hydrasome-face-wash-200"))
         assertTrue(notes.has("pack:nini-love-hair-body-foam-150"))
@@ -45,7 +47,7 @@ class CatalogReferenceProfilesTest {
             assertTrue(notes.getJSONObject(key).getString("scope") in setOf("general", "secondary"))
         }
         references.keys().forEach { key ->
-            assertEquals("foreign", references.getJSONObject(key).getString("scope"))
+            assertEquals(if (key in secondaryKeys) "secondary_pack_review" else "foreign", references.getJSONObject(key).getString("scope"))
         }
     }
 

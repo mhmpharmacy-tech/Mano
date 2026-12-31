@@ -2282,20 +2282,27 @@ test('Storage review: three Iranian packages, seven foreign references and nine 
   }
 });
 
-test('127 review: only the 75 shared notes appear in the atlas, never the 42 pharmacist references', () => {
+test('127 review: only the 75 shared notes appear in the atlas, never the 48 pharmacist references', () => {
   const read = (file:string) => JSON.parse(readFileSync(new URL('../data/clinical-rules/'+file+'.json',import.meta.url),'utf8')) as {
     audience:string; entries:Record<string,{text:string;scope:string;sources:string[]}>;
   };
   const shared=read('storage-guidance-shared');
   const staff=read('storage-references-pharmacist');
+  const secondary=Object.entries(staff.entries).filter(([,n])=>n.scope==='secondary_pack_review');
+  assert.deepEqual(secondary.map(([k])=>k).sort(),["base:aptamil-1","base:bebelac-1","base:nan-optipro-1","family:biomil-plus-2-400","family:guigoz-2-400","family:guigoz-3-400"]);
+  for (const [k,n] of secondary) {
+    assert.equal(new Set(n.sources).size,2);
+    assert.ok(n.text.includes('منبع ثانویه، نیازمند تطبیق با قوطی'));
+    assert.ok(n.text.includes('اولین بازکردن ۳ هفته'),k);
+  }
   assert.equal(shared.audience,'shared');
   assert.equal(staff.audience,'pharmacist');
   assert.equal(Object.keys(shared.entries).length,75);
-  assert.equal(Object.keys(staff.entries).length,42);
-  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,117);
+  assert.equal(Object.keys(staff.entries).length,48);
+  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,123);
   for(const [key,note] of Object.entries({...shared.entries,...staff.entries})){
     const visible=Object.hasOwn(shared.entries,key);
-    assert.equal(note.scope==='foreign',!visible);
+    assert.equal(['foreign','secondary_pack_review'].includes(note.scope),!visible);
     assert.ok(note.sources.length && note.sources.every(s=>s.startsWith('https://')));
     assert.equal(getCatalogReferenceProfile(key)?.storageExact,false,key);
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
