@@ -33,6 +33,23 @@
       "rights": "owner_attested_republication",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "key": "base:mustela-vitamin-barrier-123",
+      "sourcePath": "/assets/images/published-products/e44c7513927db9972f1e2c6ed9656ebce6706eae26a18f589f337759fb8e777d.png",
+      "sourceSha256": "e44c7513927db9972f1e2c6ed9656ebce6706eae26a18f589f337759fb8e777d",
+      "referenceUrl": "https://bizdanal.org/product/%DA%A9%D8%B1%D9%85-%D8%B3%D9%88%D8%AE%D8%AA%DA%AF%DB%8C-mustela-%D9%85%D9%88%D8%B3%D8%AA%D9%84%D8%A7-123-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A8%D8%B1%DB%8C%D8%B1-50-%D9%85%DB%8C%D9%84/",
+      "referenceImageUrl": "https://bizdanal.org/wp-content/uploads/2023/04/ACEFCFD5-68D7-4379-BBD1-31F280CBB3CD.webp",
+      "referenceSha256": "4cea425c12033a4d2cea0d2662abbb61d90548eb863f4fe29637de70d6d550a1",
+      "sourceForegroundPixels": [
+        294,
+        944
+      ],
+      "displayPath": "/assets/images/packshot-upgrades/4cea425c12033a4d2cea0d2662abbb61d90548eb863f4fe29637de70d6d550a1.webp",
+      "displaySha256": "4cea425c12033a4d2cea0d2662abbb61d90548eb863f4fe29637de70d6d550a1",
+      "rights": "owner_attested_republication",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }
