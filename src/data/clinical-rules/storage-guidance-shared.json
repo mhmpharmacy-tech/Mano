@@ -155,8 +155,11 @@
     "family:majan-grains-date": {
       "row": 107,
       "name": "پوره چندغله با خرما ماجان",
-      "text": "راهنمای عمومی، نه برچسب این بسته: غذای آماده را برای هر وعده جدا کنید؛ باقی‌ماندهٔ سهمی را که با قاشق کودک تماس داشته برای بعد نگه ندارید. برای بستهٔ اصلی از برچسب پیروی کنید.",
+      "text": "راهنمای عمومی سازنده برای غذای آمادهٔ ماجان: پس از بازکردن پاکت، بخش دست‌نخورده را بلافاصله در یخچال بگذارید و حداکثر تا ۲ ساعت مصرف کنید. باقی‌ماندهٔ غذای در تماس با قاشق کودک را دور بریزید. اگر روی پاکت مهلت کوتاه‌تری آمده، همان ملاک است. زمان درج‌شده در صفحهٔ این طعم با راهنمای عمومی متفاوت است؛ اینجا زمان کوتاه‌تر آمده است.",
       "sources": [
+        "https://majan-food.com/product-cat/ready-meal/",
+        "https://majan-food.com/faq/",
+        "https://majan-food.com/product/%DA%86%D9%86%D8%AF-%D8%BA%D9%84%D9%87-%D8%A8%D8%A7-%D8%AE%D8%B1%D9%85%D8%A7/",
         "https://www.fda.gov/food/people-risk-foodborne-illness/once-baby-arrives-food-safety-moms-be"
       ],
       "scope": "general"
@@ -649,12 +652,12 @@
     "pack:vitokid-alhavi-multivitamin-30": {
       "row": 623,
       "name": "قطره ویتوکید مولتی‌ویتامین الحاوی",
-      "text": "راهنمای عمومی مولتی‌ویتامین خوراکی مایع: در ظرف اصلی با درپوش بسته، دور از گرمای زیاد، رطوبت و دسترس کودک نگهداری شود. دمای دقیق و مدت پس از بازشدن صرفاً از برچسب همان مدل و حجم.",
+      "text": "طبق تصویر جعبهٔ قطرهٔ ویتوکید الحاوی ۳۰ میلی‌لیتری، در جعبه، دور از نور و در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود. مهلت پس از بازکردن از این تصویر مشخص نیست.",
       "sources": [
-        "https://medlineplus.gov/druginfo/meds/a626028.html",
-        "https://www.cdc.gov/medication-safety/php/toolkit/index.html"
+        "https://asamdaroo.com/wp-content/uploads/2024/06/Zahravi-Vito-kid-Multivitamin-Drop1.jpg",
+        "https://asamdaroo.com/wp-content/uploads/2024/06/Zahravi-Vito-kid-Multivitamin-Drop2.jpg"
       ],
-      "scope": "general"
+      "scope": "secondary"
     },
     "family:adt-baby-vanilla": {
       "row": 627,
@@ -669,8 +672,11 @@
     "family:majan-rice-135": {
       "row": 109,
       "name": "فرنی برنج ماجان کاله ۱۳۵ گرم",
-      "text": "فرنی آمادهٔ مصرف است، نه پودر. برای نگهداری پس از بازکردن، نوشتهٔ همین پاکت ملاک است.",
+      "text": "راهنمای عمومی سازنده برای غذای آمادهٔ ماجان: پس از بازکردن پاکت، بخش دست‌نخورده را بلافاصله در یخچال بگذارید و حداکثر تا ۲ ساعت مصرف کنید. باقی‌ماندهٔ غذای در تماس با قاشق کودک را دور بریزید. اگر روی پاکت مهلت کوتاه‌تری آمده، همان ملاک است. زمان درج‌شده در صفحهٔ این طعم با راهنمای عمومی متفاوت است؛ اینجا زمان کوتاه‌تر آمده است.",
       "sources": [
+        "https://majan-food.com/product-cat/ready-meal/",
+        "https://majan-food.com/faq/",
+        "https://majan-food.com/product/%D9%81%D8%B1%D9%86%DB%8C-%D8%A8%D8%B1%D9%86%D8%AC/",
         "https://mosbatesabz.com/product/kale-majan-rice-puree-135-g/"
       ],
       "scope": "general"
@@ -678,11 +684,13 @@
     "family:majan-wheat-honey-135": {
       "row": 111,
       "name": "فرنی گندم و عسل ماجان کاله ۱۳۵ گرم",
-      "text": "فرنی آمادهٔ مصرف؛ طبق منبع ثانویه، پاکت سالم و بازنشده در دمای اتاق نگهداری شود. پس از بازکردن فقط طبق برچسب پاکت.",
+      "text": "راهنمای عمومی سازنده برای غذای آمادهٔ ماجان: پس از بازکردن پاکت، بخش دست‌نخورده را بلافاصله در یخچال بگذارید و حداکثر تا ۲ ساعت مصرف کنید. باقی‌ماندهٔ غذای در تماس با قاشق کودک را دور بریزید. اگر روی پاکت مهلت کوتاه‌تری آمده، همان ملاک است.",
       "sources": [
+        "https://majan-food.com/product-cat/ready-meal/",
+        "https://majan-food.com/faq/",
         "https://mosbatesabz.com/product/kaleh-majan-wheat-and-honey-puree-135-g/"
       ],
-      "scope": "secondary"
+      "scope": "general"
     },
     "family:proderma-cicavest": {
       "row": 400,
@@ -711,6 +719,27 @@
         "https://ebneyamin.ir/Store/nini-love-baby-hair-body-wash-foam-150-g/",
         "https://shirazbaby.ir/shop/baby-bath-accessories/shampoo-lotion-cream/ninilove-hairand-body/",
         "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely"
+      ],
+      "scope": "general"
+    },
+    "family:majan-wheat-135": {
+      "row": 110,
+      "name": "فرنی گندم ماجان کاله ۱۳۵ گرم",
+      "text": "راهنمای عمومی سازنده برای غذای آمادهٔ ماجان: پس از بازکردن پاکت، بخش دست‌نخورده را بلافاصله در یخچال بگذارید و حداکثر تا ۲ ساعت مصرف کنید. باقی‌ماندهٔ غذای در تماس با قاشق کودک را دور بریزید. اگر روی پاکت مهلت کوتاه‌تری آمده، همان ملاک است.",
+      "sources": [
+        "https://majan-food.com/product-cat/ready-meal/",
+        "https://majan-food.com/faq/"
+      ],
+      "scope": "general"
+    },
+    "family:majan-almond-135": {
+      "row": 106,
+      "name": "حریره بادام ماجان کاله ۱۳۵ گرم",
+      "text": "راهنمای عمومی سازنده برای غذای آمادهٔ ماجان: پس از بازکردن پاکت، بخش دست‌نخورده را بلافاصله در یخچال بگذارید و حداکثر تا ۲ ساعت مصرف کنید. باقی‌ماندهٔ غذای در تماس با قاشق کودک را دور بریزید. اگر روی پاکت مهلت کوتاه‌تری آمده، همان ملاک است. زمان درج‌شده در صفحهٔ این طعم با راهنمای عمومی متفاوت است؛ اینجا زمان کوتاه‌تر آمده است.",
+      "sources": [
+        "https://majan-food.com/product-cat/ready-meal/",
+        "https://majan-food.com/faq/",
+        "https://majan-food.com/product/%D8%AD%D8%B1%DB%8C%D8%B1%D9%87-%D8%A8%D8%A7%D8%AF%D8%A7%D9%85/"
       ],
       "scope": "general"
     }

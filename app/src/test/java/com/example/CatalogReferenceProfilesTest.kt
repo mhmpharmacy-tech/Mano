@@ -35,7 +35,9 @@ class CatalogReferenceProfilesTest {
         assertEquals("pharmacist", staff.getString("audience"))
         val notes = shared.getJSONObject("entries")
         val references = staff.getJSONObject("entries")
-        assertEquals(75, notes.length())
+        assertEquals(77, notes.length())
+        assertTrue(notes.getJSONObject("pack:vitokid-alhavi-multivitamin-30").getString("text").contains("کمتر از ۳۰ درجه"))
+        assertEquals(5, notes.keys().asSequence().count { it.startsWith("family:majan-") && notes.getJSONObject(it).getString("text").contains("۲ ساعت") })
         val secondaryKeys = setOf("base:aptamil-1", "base:nan-optipro-1", "family:guigoz-2-400", "family:guigoz-3-400", "base:bebelac-1", "family:biomil-plus-2-400")
         val labelKeys = setOf("base:aptamil-2", "base:aptamil-3", "base:bebelac-2", "base:bebelac-ar", "base:bebelac-comfort", "base:bebelac-lf", "base:biomil-2", "base:biomil-plus-1", "base:biomil-soy", "base:supramil-2", "family:alfamino-400-recall-review", "family:aptamil-ha2-400", "family:bebelac-ha-400", "family:bebelac-premature-400", "family:biomil-lf-400", "family:biomil-plus-3-400", "family:pre-aptamil-400", "family:truvital-1-400", "family:truvital-2-400", "family:truvital-ar", "pack:nutricia-nutrinidrink-vanilla-400")
         val preparedKeys = setOf("family:cefixime-tehranchemie", "family:cefixigen-behestan", "family:azithromycin-toliddaru", "family:amoxicillin-tehranchemie-125", "family:coamoxiclav-shafa-125", "pack:pepsomid-omid-50")
@@ -1388,8 +1390,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(333, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(378, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(330, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(381, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             6,
             notes.zip(displayNotes)

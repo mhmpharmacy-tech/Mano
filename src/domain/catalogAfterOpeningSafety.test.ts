@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 333 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 330 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 333);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 378);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 330);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 381);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -2282,7 +2282,7 @@ test('Storage review: three Iranian packages, seven foreign references and nine 
   }
 });
 
-test('127 review: only the 75 shared notes appear in the atlas, never the 74 pharmacist references', () => {
+test('127 review: only the 77 shared notes appear in the atlas, never the 74 pharmacist references', () => {
   const read = (file:string) => JSON.parse(readFileSync(new URL('../data/clinical-rules/'+file+'.json',import.meta.url),'utf8')) as {
     audience:string; entries:Record<string,{text:string;scope:string;sources:string[]}>;
   };
@@ -2297,9 +2297,9 @@ test('127 review: only the 75 shared notes appear in the atlas, never the 74 pha
   }
   assert.equal(shared.audience,'shared');
   assert.equal(staff.audience,'pharmacist');
-  assert.equal(Object.keys(shared.entries).length,75);
+  assert.equal(Object.keys(shared.entries).length,77);
   assert.equal(Object.keys(staff.entries).length,74);
-  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,142);
+  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,144);
   const readings=Object.entries(staff.entries).filter(([,n])=>n.scope==='pharmacist_label_reading');
   assert.deepEqual(readings.map(([k])=>k).sort(),["base:aptamil-2","base:aptamil-3","base:bebelac-2","base:bebelac-ar","base:bebelac-comfort","base:bebelac-lf","base:biomil-2","base:biomil-plus-1","base:biomil-soy","base:supramil-2","family:alfamino-400-recall-review","family:aptamil-ha2-400","family:bebelac-ha-400","family:bebelac-premature-400","family:biomil-lf-400","family:biomil-plus-3-400","family:pre-aptamil-400","family:truvital-1-400","family:truvital-2-400","family:truvital-ar","pack:nutricia-nutrinidrink-vanilla-400"]);
   assert.match(staff.entries['family:alfamino-400-recall-review'].text,/مجوز مصرف یا عرضه نیست/);
@@ -2474,4 +2474,17 @@ test('Two exact ophthalmic bottle intervals; no derived foil deadline or lactulo
       assert.match(note,productKey.includes('budecort')?/ویال‌های هنوز بسته.*پاکت فویلی مهلتی ذکر نشده/:/فقط دمای نگهداری.*مهلت جداگانه‌ای/);
     }
   }
+});
+
+test('Scoped Majan guidance, VitoKid 30 carton and owner readings remain product specific',()=>{
+  const render=(productKey:string)=>renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey}));
+  for(const id of ['rice-135','wheat-135','wheat-honey-135','almond-135','grains-date']){
+    const html=render('family:majan-'+id);
+    assert.match(html,/راهنمای عمومی سازنده.*یخچال.*۲ ساعت.*قاشق کودک/);
+    assert.doesNotMatch(html,/۲۴ ساعت/);
+  }
+  assert.match(render('pack:vitokid-alhavi-multivitamin-30'),/۳۰ میلی‌لیتری.*کمتر از ۳۰ درجه.*یخ‌زدگی/);
+  for(const id of ['003','01'])assert.match(render('family:tacril-tehranchemie-'+id+'-30'),/بازکردن تیوب ۲۱ روز/);
+  assert.match(render('family:zist-wellgut-one-15'),/ول‌گات وان ۱۵ میلی‌لیتری.*یخچال.*۳۰ روز/);
+  assert.doesNotMatch(render('family:zist-wellgut-d3-15'),/فقط ول‌گات وان/);
 });
