@@ -48,8 +48,11 @@ class MedicationUseAcademyTest {
     assertTrue(eyeDrops.timers.any { it.seconds == 300 })
 
     val inhaler = MedicationUseAcademyCatalog.GUIDES.first { it.id == "inhaler_spacer" }
-    assertTrue(inhaler.timers.any { it.seconds == 5 })
-    assertTrue(inhaler.timers.any { it.seconds == 30 })
+    val seal = inhaler.checklistStepsFa.indexOfFirst { it.contains("بدون نشت") }
+    val puff = inhaler.checklistStepsFa.indexOfFirst { it.contains("یک پاف بزنید") }
+    assertTrue(seal >= 0 && puff > seal)
+    assertTrue(inhaler.timers.isEmpty())
+    assertTrue(inhaler.cautionsFa.any { it.contains("ارزیابی فوری") })
   }
 
   @Test
@@ -130,6 +133,9 @@ class MedicationUseAcademyTest {
     val decoded = MedicationUseAcademyCatalog.deserializeCheckedKeys(encoded)
 
     assertEquals(setOf("eye_drops_0", "eye_drops_2", "inhaler_spacer_1"), decoded)
+
+    val legacy = MedicationUseAcademyCatalog.deserializeCheckedKeys("[\"inhaler_spacer_1\",\"eye_drops_0\"]")
+    assertEquals(setOf("eye_drops_0"), legacy)
 
     val corrupted = MedicationUseAcademyCatalog.deserializeCheckedKeys("{\"not\":\"array\"}")
     assertEquals(emptySet<String>(), corrupted)

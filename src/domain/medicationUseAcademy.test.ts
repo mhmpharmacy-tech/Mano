@@ -4,6 +4,8 @@ import {
   MEDICATION_ACADEMY_GROUPS,
   MEDICATION_ACADEMY_GUIDES,
   createOpenedBottleTracker,
+  decodeAcademyChecklists,
+  encodeAcademyChecklists,
   evaluateOpenedBottleTracker,
   formatCountdownMmSsFa,
   mapInitialGuideToAcademyId,
@@ -79,4 +81,20 @@ test('generic suspension guide leaves water, shaking and discard to the exact pa
   assert.ok(guide.checklistStepsFa.some(s => s.includes('دوباره آب اضافه نکنید')));
   assert.match(guide.storageSummaryFa, /همین بطری/);
   assert.doesNotMatch(guide.checklistStepsFa.join(' '), /دو مرحله|خط نشان|۱۵ ثانیه/);
+});
+
+test('masked spacer seals before actuation and does not offer universal timers', () => {
+  const guide = MEDICATION_ACADEMY_GUIDES.find(item => item.id === 'inhaler_spacer');
+  assert.ok(guide);
+  const seal = guide.checklistStepsFa.findIndex(step => step.includes('بدون نشت'));
+  const puff = guide.checklistStepsFa.findIndex(step => step.includes('یک پاف بزنید'));
+  assert.ok(seal >= 0 && puff > seal);
+  assert.deepEqual(guide.timers, []);
+  assert.ok(guide.cautionsFa.some(note => note.includes('ارزیابی فوری')));
+});
+
+test('spacer checklist migration drops old indexes but preserves other guides', () => {
+  assert.deepEqual(decodeAcademyChecklists({ inhaler_spacer: [true], eye_drops: [true] }), { eye_drops: [true] });
+  const next = { inhaler_spacer: [false, true], eye_drops: [true] };
+  assert.deepEqual(decodeAcademyChecklists(encodeAcademyChecklists(next)), next);
 });

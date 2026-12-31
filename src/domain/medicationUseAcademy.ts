@@ -97,51 +97,26 @@ export const MEDICATION_ACADEMY_GUIDES: readonly MedicationAcademyGuide[] = [
     group: 'sprays',
     titleFa: 'اسپری تنفسی دهانی با آسم‌یار (MDI + Spacer)',
     shortTitleFa: 'اسپری تنفسی و دمیار',
-    subtitleFa: 'چک‌لیست مرحله‌به‌مرحله، زمان‌سنج تکان دادن، مکث بین پاف‌ها و شست‌وشوی آسم‌یار',
+    subtitleFa: 'روش استفاده از اسپری فشاری سازگار با آسم‌یار و ماسک',
     badgeFa: 'تنفسی',
     routeHintFa: 'استنشاقی با دمیار و ماسک مناسب سن',
     accent: 'info',
-    leafletNoteFa: 'تعداد پاف و فاصله بین نوبت‌ها فقط از نسخه پزشک و برچسب داروخوانی است.',
+    leafletNoteFa: 'تعداد پاف و فاصله بین نوبت‌ها فقط از نسخه پزشک و برچسب داروساز است.',
     checklistStepsFa: [
       'درپوش اسپری را بردارید و وجود جسم خارجی داخل دهانه و آسم‌یار را بررسی کنید.',
-      'کپسول اسپری را پیش از پاف به صورت عمودی به‌خوبی تکان دهید (از تایمر ۵ ثانیه کمک بگیرید).',
-      'فقط ۱ پاف داخل محفظه آسم‌یار بزنید؛ چند پاف را هم‌زمان داخل محفظه نزنید.',
-      'ماسک را آرام و بدون نشت هوا روی بینی و دهان کودک قرار دهید تا ۵ تا ۶ نفس آرام بکشد (در کودکان همکار می‌توان تا ۱۰ ثانیه حبس نفس را تمرین کرد).',
-      'اگر بیش از یک پاف تجویز شده است، بین پاف‌ها صبر کنید (از تایمر ۳۰ یا ۶۰ ثانیه استفاده کنید) و مراحل را از تکان دادن تکرار کنید.',
+      'اسپری فشاری سازگار را طبق بروشور همان اسپری آماده کنید و به آسم‌یار وصل کنید.',
+      'ابتدا ماسک را بدون نشت هوا روی بینی و دهان کودک بگذارید.',
+      'وقتی ماسک درست قرار گرفت، هم‌زمان با شروع دم آرام کودک فقط یک پاف بزنید و ماسک را برای نفس‌های آرام طبق راهنمای همان آسم‌یار در جای خود نگه دارید.',
+      'اگر پاف دیگری تجویز شده است، فاصله و آماده‌کردن دوباره را طبق دستور همان دارو رعایت کنید؛ پاف‌ها را جداگانه بدهید.',
       'پس از اسپری‌های کورتونی، دهان را بشویید (یا در شیرخوار لب/داخل دهان و پوست زیر ماسک را با دستمال مرطوب پاک کنید).',
     ],
-    timers: [
-      {
-        id: 'mdi_shake',
-        labelFa: 'تکان دادن اسپری',
-        descriptionFa: 'پیش از هر پاف در آسم‌یار',
-        seconds: 5,
-      },
-      {
-        id: 'mdi_breath_hold',
-        labelFa: 'نگه‌داشتن آرام نفس',
-        descriptionFa: 'برای کودک بزرگ‌تر یا ۵ تا ۶ نفس آرام',
-        seconds: 10,
-      },
-      {
-        id: 'mdi_between_puffs_30',
-        labelFa: 'فاصله تا پاف دوم (۳۰ ثانیه)',
-        descriptionFa: 'مکث استاندارد پیش از پاف بعدی',
-        seconds: 30,
-      },
-      {
-        id: 'mdi_between_puffs_60',
-        labelFa: 'فاصله تا پاف دوم (۶۰ ثانیه)',
-        descriptionFa: 'در صورت توصیه پزشک/بروشور',
-        seconds: 60,
-      },
-    ],
+    timers: [],
     cautionsFa: [
       'زدن پاف مستقیم بدون آسم‌یار در کودکان باعث رسوب دارو در حلق و کاهش اثر در ریه می‌شود.',
       'در تنفس دشوار، کبودی لب‌ها یا ناتوانی در صحبت، منتظر این راهنما نمانید و ارزیابی فوری پزشکی بگیرید.',
-      'آسم‌یار را با دستمال یا اسکاج خشک نکنید؛ هواخشک کنید تا الکتریسیته ساکن ایجاد نشود.',
+      'روش شستن و خشک‌کردن آسم‌یار را از راهنمای همان مدل بخوانید.',
     ],
-    storageSummaryFa: 'اسپری را دور از گرمای مستقیم نگه دارید و آسم‌یار را هفته‌ای یک‌بار طبق بروشور با آب ولرم و شوینده ملایم شسته و در هوای اتاق خشک کنید.',
+    storageSummaryFa: 'شرایط نگهداری اسپری و زمان و روش شست‌وشوی آسم‌یار را از راهنمای همان محصولات بخوانید.',
     trackerMode: 'none',
   },
   {
@@ -431,20 +406,31 @@ export function formatCountdownMmSsFa(seconds: number): string {
   return `${toPersianDigits(String(mins).padStart(2, '0'))}:${toPersianDigits(String(secs).padStart(2, '0'))}`;
 }
 
+// The masked spacer order changed; legacy checked indexes must not attest to new steps.
+const SPACER_CHECKLIST_WIRE_KEY = 'inhaler_spacer_v2';
+
+export function decodeAcademyChecklists(parsed: unknown): Record<string, boolean[]> {
+  if (!parsed || typeof parsed !== 'object') return {};
+  const result: Record<string, boolean[]> = {};
+  for (const [k, v] of Object.entries(parsed as Record<string, unknown>)) {
+    if (!Array.isArray(v) || k === 'inhaler_spacer') continue;
+    if (!MEDICATION_ACADEMY_GUIDES.some(guide => guide.id === k) && k !== SPACER_CHECKLIST_WIRE_KEY) continue;
+    result[k === SPACER_CHECKLIST_WIRE_KEY ? 'inhaler_spacer' : k] = v.map(Boolean);
+  }
+  return result;
+}
+
+export function encodeAcademyChecklists(state: Record<string, boolean[]>): Record<string, boolean[]> {
+  const { inhaler_spacer, ...other } = state;
+  return inhaler_spacer ? { ...other, [SPACER_CHECKLIST_WIRE_KEY]: inhaler_spacer } : other;
+}
+
 export function loadAcademyChecklists(): Record<string, boolean[]> {
   if (typeof window === 'undefined') return {};
   try {
     const raw = window.localStorage.getItem(ACADEMY_CHECKLIST_STORAGE_KEY);
     if (!raw) return {};
-    const parsed = JSON.parse(raw) as unknown;
-    if (!parsed || typeof parsed !== 'object') return {};
-    const result: Record<string, boolean[]> = {};
-    for (const [k, v] of Object.entries(parsed as Record<string, unknown>)) {
-      if (Array.isArray(v)) {
-        result[k] = v.map(Boolean);
-      }
-    }
-    return result;
+    return decodeAcademyChecklists(JSON.parse(raw));
   } catch {
     return {};
   }
@@ -453,7 +439,7 @@ export function loadAcademyChecklists(): Record<string, boolean[]> {
 export function saveAcademyChecklists(state: Record<string, boolean[]>): void {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.setItem(ACADEMY_CHECKLIST_STORAGE_KEY, JSON.stringify(state));
+    window.localStorage.setItem(ACADEMY_CHECKLIST_STORAGE_KEY, JSON.stringify(encodeAcademyChecklists(state)));
   } catch {
     // ignore storage quota errors safely
   }
