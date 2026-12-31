@@ -159,6 +159,28 @@ class PackageParity(unittest.TestCase):
             self.assertTrue({manifest, original, normalized, retired, display} <= required)
             self.assertNotIn(extra, required)
 
+    def test_pins_current_dynamic_sources_and_atopix_production_receipt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def write(rel, data):
+                p = root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(data, encoding="utf-8")
+            write("src/data/catalog-review/published-product-photos.json", '{"entries":[]}')
+            for name in ("20261215-owner-selected-ten", "20261215-owner-nine-originals", "20261215-owner-cetadin-eight-originals"):
+                write(f"docs/review/packshots/{name}/manifest.json", '{"entries":[]}')
+            amox = "docs/review/catalog-photo-discovery/20261222-owner-amoxicillin-250-photo.json"
+            atopix = "docs/review/catalog-photo-discovery/20261224-atopic-irox-intake.json"
+            write(amox, '{"entries":[]}')
+            write("scripts/validate-published-product-photos.mjs", f'const proof = "{amox}";')
+            write("src/domain/supplementPublishedVisual.ts", f'import source from "../../{atopix}";')
+            required = set(gate.inventory(root))
+            self.assertIn("docs/review/source-originals/20261222-amoxicillin/IMG_6711.webp", required)
+            self.assertIn("docs/review/catalog-photo-discovery/20261222-owner-mucolin-8-photo.json", required)
+            self.assertIn("docs/review/assets/picodrop-nona-30-representative/source.jpg", required)
+            self.assertIn(atopix, required)
+            self.assertNotIn("docs/review/source-originals/20261222-amoxicillin/unrelated.webp", required)
+
     def test_reject_escape(self):
         for rel in ("../proof.json", "/outside", "a\\b"):
             with self.subTest(rel=rel), self.assertRaises(ValueError):

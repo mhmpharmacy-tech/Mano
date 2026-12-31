@@ -1,0 +1,80 @@
+name: MANO family signup migration (synthetic)
+on:
+  pull_request:
+    paths:
+      - 'independent-backend/care/schema.sql'
+      - 'independent-backend/care/restore-quarantine-audit.sql'
+      - 'independent-backend/care/family-password.sql'
+      - 'independent-backend/care/family-self-signup.sql'
+      - '.github/workflows/care-family-signup-migration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  disposable-signup-migration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply exact migrations and check limited role
+        shell: bash
+        run: |
+          set -euo pipefail
+          db=mano-signup-synthetic
+          trap 'docker rm -f "$db" >/dev/null 2>&1 || true' EXIT
+          docker run --detach --network none --name "$db" -e POSTGRES_PASSWORD=temporary-ci-database-only -e POSTGRES_DB=mano_care postgres:17-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+          for i in $(seq 1 60); do
+            if docker exec "$db" pg_isready -h 127.0.0.1 -U postgres -d mano_care >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          pg() { docker exec -i "$db" psql -X -v ON_ERROR_STOP=1 -U postgres -d mano_care "$@"; }
+          pg -c 'CREATE ROLE mano_care_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS'
+          for migration in schema.sql family-password.sql family-self-signup.sql; do
+            pg < "independent-backend/care/$migration"
+          done
+          pg <<'SQL'
+          SET ROLE mano_care_app;
+          DO $test$
+          DECLARE i integer; id uuid; created uuid; wrong uuid;
+          BEGIN
+            FOR i IN 1..30 LOOP
+              IF mano_care.consume_family_signup_budget('begin') IS DISTINCT FROM true THEN RAISE EXCEPTION 'begin cap too low'; END IF;
+            END LOOP;
+            IF mano_care.consume_family_signup_budget('begin') IS DISTINCT FROM false THEN RAISE EXCEPTION 'begin cap bypass'; END IF;
+            FOR i IN 1..20 LOOP
+              IF mano_care.consume_family_signup_budget('finish') IS DISTINCT FROM true THEN RAISE EXCEPTION 'finish cap too low'; END IF;
+            END LOOP;
+            IF mano_care.consume_family_signup_budget('finish') IS DISTINCT FROM false OR mano_care.consume_family_signup_budget('unknown') IS DISTINCT FROM false THEN RAISE EXCEPTION 'finish cap bypass'; END IF;
+            IF has_table_privilege(current_user,'mano_care.family_signup_budget','UPDATE') OR has_table_privilege(current_user,'mano_care.accounts','INSERT') THEN RAISE EXCEPTION 'runtime grants too broad'; END IF;
+            id := gen_random_uuid();
+            INSERT INTO mano_care.family_signup_challenges(email_lookup,flow_digest,code_digest,account_id,email_cipher)
+              VALUES(repeat('a',64),repeat('b',64),repeat('c',64),id,repeat('d',40));
+            wrong := mano_care.finish_family_signup(repeat('b',64),repeat('e',64),repeat('f',32),repeat('f',64));
+            IF wrong IS NOT NULL THEN RAISE EXCEPTION 'wrong proof accepted'; END IF;
+            created := mano_care.finish_family_signup(repeat('b',64),repeat('c',64),repeat('f',32),repeat('f',64));
+            IF created IS DISTINCT FROM id THEN RAISE EXCEPTION 'valid signup failed'; END IF;
+            IF mano_care.finish_family_signup(repeat('b',64),repeat('c',64),repeat('f',32),repeat('f',64)) IS NOT NULL THEN RAISE EXCEPTION 'replay accepted'; END IF;
+            IF NOT EXISTS (SELECT 1 FROM mano_care.family_passwords WHERE account_id=id) THEN RAISE EXCEPTION 'missing persistent password'; END IF;
+          END $test$;
+          RESET ROLE;
+          DO $test$
+          BEGIN
+            IF (SELECT count(*) FROM mano_care.accounts WHERE role='family') <> 1 OR EXISTS(SELECT 1 FROM mano_care.accounts WHERE role='pharmacist') THEN RAISE EXCEPTION 'role isolation failed'; END IF;
+          END $test$;
+          SQL
+          echo 'PASS: actual migrations, shared caps, proof and replay, family-only role.'
+
+          # Disposable, network-isolated fixture. Check login and signup independently.
+          check_codes() {
+            local result
+            result=$(pg -At < independent-backend/care/restore-quarantine-audit.sql | grep '^08_no_restored_challenges|')
+            test "$result" = "08_no_restored_challenges|$1"
+          }
+          check_codes t
+          pg -c "INSERT INTO mano_care.family_login_challenges(digest,account_id,code_digest) SELECT repeat('a',64),account_id,repeat('b',64) FROM mano_care.family_passwords"
+          check_codes f
+          pg -c "DELETE FROM mano_care.family_login_challenges"
+          check_codes t
+          pg -c "INSERT INTO mano_care.family_signup_challenges(email_lookup,flow_digest,code_digest,account_id,email_cipher) VALUES(repeat('e',64),repeat('a',64),repeat('b',64),gen_random_uuid(),repeat('c',40))"
+          check_codes f
+          echo 'PASS: quarantine rejects restored family login and signup challenges independently.'

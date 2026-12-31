@@ -10,3 +10,9 @@ export function atlasDeviceGuideSearch(query: string) {
   if (/^(?:سرنگ|سرنگخوراکی|سرنگمدرج|سرنگمدرجخوراکی|سرنگخوراکیمدرج|oralsyringe)$/.test(name)) return oralSyringe;
   return undefined;
 }
+
+export function atlasDeviceBrowseGuides(category: string | undefined, query: string, visualCount: number) {
+  return category === 'care_device' && !query.trim() && visualCount === 0
+    ? [thermometry, oralSyringe] as const
+    : [] as const;
+}

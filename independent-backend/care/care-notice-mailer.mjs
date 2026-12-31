@@ -16,10 +16,10 @@ export function createCareNoticeMailer(env=process.env, transportFactory=nodemai
     auth:{user,pass},tls:{rejectUnauthorized:true,minVersion:'TLSv1.2'},
     connectionTimeout:5000,greetingTimeout:5000,socketTimeout:8000,
     disableFileAccess:true,disableUrlAccess:true,logger:false,debug:false});
-  return async function sendVerifiedNotice(email,kind) {
+  return async function sendVerifiedNotice(email,kind,caseId) {
     const recipient=emailAddress(email);
     if(recipient===from)throw Error('Care notice recipient invalid');
-    const notice=buildBrandedCareNotice(kind);
+    const notice=buildBrandedCareNotice(kind,caseId);
     // Acceptance is not delivery. A timeout/rejection may be ambiguous: caller must
     // reconcile the outbox state rather than retrying this function blindly.
     try{

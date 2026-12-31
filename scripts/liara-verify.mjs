@@ -202,6 +202,10 @@ export async function runLiaraVerification(options = {}) {
     '/assets/images/img_guide_abdominal_pain.jpg',
     '/assets/images/img_guide_skin_glass_test.jpg',
     '/assets/images/img_med_acetaminophen_ir.jpg',
+    '/assets/orbit/companion.webp',
+    '/assets/orbit/fever.webp',
+    '/assets/orbit/care.webp',
+    '/assets/images/orbit-supplement-sprite.webp',
   ]) {
     try {
       const res = await fetchChecked(`${baseOrigin}${imgPath}`, {}, timeoutMs);

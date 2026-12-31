@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-31",
+  "reviewedCommit": "d71e4f935e2cde0df8ef1e3856d3f3a675e18ec1",
+  "clinicalApproved": false,
+  "publishAllowed": false,
+  "doseCalculationEligible": false,
+  "clinicalRuleActivation": false,
+  "physicalLabelVerified": false,
+  "scope": "Identity checks and pharmacist review notes. No storage, age, dosing, preparation or substitution rule. Manufacturer artwork is not a current physical carton or a complete local leaflet.",
+  "records": [
+    {
+      "key": "pack:iramox-bd-kosar-200",
+      "ingredient": "آموکسی‌سیلین",
+      "form": "پودر تهیه سوسپانسیون خوراکی",
+      "pack": "۷۰ میلی‌لیتر",
+      "strength": "200 mg/5 mL",
+      "source": "https://cosarpharm.com/wp-content/uploads/2025/11/IRAMOX-BD-200-scaled.png",
+      "sourceSha256": "af6a6ae47c2241157fbd3dc05cce6c56757d64619e5b525c9291b908dde76fdc",
+      "sourceType": "manufacturer_pack_artwork",
+      "section": "Each measure (5 ml) contains",
+      "disposition": "strength_form_and_final_volume_match_artwork_only",
+      "catalogSource": "https://pillix.ir/medicine/med-lthx"
+    },
+    {
+      "key": "pack:iramox-bd-kosar-400",
+      "ingredient": "آموکسی‌سیلین",
+      "form": "پودر تهیه سوسپانسیون خوراکی",
+      "pack": "۷۰ میلی‌لیتر",
+      "strength": "400 mg/5 mL",
+      "source": "https://cosarpharm.com/wp-content/uploads/2025/11/IRAMOX-BD-400-1-scaled.png",
+      "sourceSha256": "7c0674a621753039d34dc37a70fe3c74cc4e86bb71fe1ead332eadc5f0daae8d",
+      "sourceType": "manufacturer_pack_artwork",
+      "section": "Each measure (5 ml) contains",
+      "disposition": "strength_form_and_final_volume_match_artwork_only",
+      "catalogSource": "https://pillix.ir/medicine/med-jgqc"
+    },
+    {
+      "key": "family:volotil-kharazmi",
+      "source": "https://pillix.ir/medicine/med-l3df",
+      "sourceType": "secondary_registry_mirror",
+      "form": "محلول خوراکی",
+      "strength": "120 mg/5mL",
+      "pack": "60 میلی‌لیتر",
+      "manufacturer": "داروسازی خوارزمی",
+      "authorizationHolder": "داروسازی خوارزمی",
+      "representativePhotoOnly": "family:minophen-minoo",
+      "disposition": "row_48_no_exact_pack_evidence_do_not_inherit_120mL_suspension",
+      "ingredient": "استامینوفن"
+    },
+    {
+      "key": "pack:owner-dec23-velotyl-kharazmi-120",
+      "source": "docs/review/source-originals/20261223-owner-images/IMG_6722.jpeg",
+      "sourceType": "owner_pack_artwork",
+      "sourceSha256": "827e40a9f6bf72fbfac739df14e5237936bd9dbb287605e42525ae430724d5a2",
+      "reviewedVisualSha256": "a44f2a6a2982974bbcf8bcd8ccde660b2c896da7a399ab9d66ee8284172f2ccb",
+      "form": "سوسپانسیون خوراکی",
+      "strength": "120 mg/5 mL",
+      "pack": "120 mL",
+      "disposition": "front_panel_suspension_not_solution",
+      "excludedSource": "https://pillix.ir/medicine/med-ubx6",
+      "reason": "The Lito solution listing is not a match for the photographed 120 mL suspension.",
+      "ingredient": "استامینوفن"
+    },
+    {
+      "key": "pack:velotyl-kharazmi-15",
+      "source": "https://pillix.ir/medicine/med-o1tz",
+      "sourceType": "secondary_registry_mirror",
+      "ingredient": "استامینوفن",
+      "form": "قطره خوراکی",
+      "strength": "100 mg/mL",
+      "pack": "۱۵ میلی‌لیتر",
+      "disposition": "row_49_drops_only_no_solution_or_suspension_volume_transfer",
+      "reviewedVisualSha256": "9892591bd4d0cee4e4e7162ea62f380f907de073b29fc6a3889b74c3b8f9779a",
+      "visualListing": "https://www.darooyab.ir/B-9576548097302236/VELOTYL-100-mg-ml-15-ml-Drop",
+      "alternateListing": "https://pillix.ir/medicine/med-eww8",
+      "formHold": "The mirror lists both solution and suspension drops for this volume and nominal strength. The front identifies oral drops; retain that common description only, pending exact package/leaflet matching. No drops-per-mL inference."
+    }
+  ],
+  "review": [
+    {
+      "keys": [
+        "pack:iramox-bd-kosar-200",
+        "pack:iramox-bd-kosar-400"
+      ],
+      "findingFa": "حجم نهایی هر دو سوسپانسیون ایراموکس بی‌دی ۷۰ میلی‌لیتر است، نه مقدار آب افزودنی. در حجم مساوی، فرآوردهٔ ۴۰۰ دو برابر فرآوردهٔ ۲۰۰ آموکسی‌سیلین دارد. دستور حجمی یکی را برای دیگری کپی نکنید.",
+      "reference": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d46f1091-33dc-4f8f-9c34-75dcfedb4b4c",
+      "scope": "US amoxicillin oral suspension label, ingredient safety only",
+      "notesFa": {
+        "4": "سابقهٔ واکنش حساسیتی شدید به آموکسی‌سیلین یا سایر بتالاکتام‌ها منع مصرف است.",
+        "7.1": "پروبنسید می‌تواند سطح خونی آموکسی‌سیلین را افزایش دهد و اثر آن را طولانی کند.",
+        "7.2": "هنگام مصرف همزمان با ضدانعقادهای خوراکی افزایش INR گزارش شده است؛ پایش مناسب با توجه به نوع ضدانعقاد بررسی شود.",
+        "7.3": "مصرف همزمان آلوپورینول احتمال بثورات پوستی را بالا می‌برد."
+      },
+      "localLeaflet": {
+        "source": "https://cosarpharm.com/wp-content/uploads/2025/12/iramox-bd-brochure.pdf",
+        "sha256": "9668160aa102895d7f292179dd7eee56bbb30d932a30d9c534c3a01ea6b04e14",
+        "locator": "p.1: هشدارها، بسته بندی و اشکال دارویی، مصرف داروی فراموش شده",
+        "ingredientBasisFa": "برای هر دو قدرت، مقدار مادهٔ مؤثره بر مبنای ۵ میلی‌لیتر سوسپانسیون آماده است.",
+        "excipientReviewFa": "هشدار بنزوات سدیم دربارهٔ احتمال زردی نوزاد تا ۴ هفتگی در بروشور آمده است. در سطر بنزوات قدرت ۴۰۰، مبنای ۶٫۵ میلی‌لیتر چاپ شده، در حالی که سطر بنزوات ۲۰۰ بر مبنای ۵ میلی‌لیتر است. این اختلاف مبنا تعارض قدرت آموکسی‌سیلین نیست. عدد مادهٔ جانبی را به قدرت دیگر منتقل یا با ساخارین سدیمِ تصویر جعبه ادغام نکنید.",
+        "excipientAmountsAccepted": false,
+        "counselingFa": "برای نوبت فراموش‌شده مقدار را دوبرابر نکنید. در صورت اسهال خودسرانه داروی ضداسهال مصرف نشود."
+      }
+    },
+    {
+      "keys": [
+        "family:volotil-kharazmi",
+        "pack:owner-dec23-velotyl-kharazmi-120",
+        "pack:velotyl-kharazmi-15"
+      ],
+      "findingFa": "برای ولوتیل، محلول ۶۰ و سوسپانسیون ۱۲۰ میلی‌لیتری با قدرت اسمی یکسان دو بستهٔ متفاوت‌اند. قطرهٔ ۱۵ میلی‌لیتری اساس غلظت متفاوت دارد. تصویر نمایندهٔ مینوفن مدرک برچسب ولوتیل نیست.",
+      "reference": "https://www.fda.gov/drugs/safe-use-over-counter-pain-relievers-and-fever-reducers/acetaminophen",
+      "scope": "FDA ingredient safety only; not evidence for local age, strength or treatment",
+      "notesFa": "برای جلوگیری از مصرف تکراری، استامینوفن موجود در فرآورده‌های ترکیبی را هم بررسی کنید. از ابزار اندازه‌گیری محصول دیگری یا قاشق آشپزخانه استفاده نشود."
+    }
+  ]
+}

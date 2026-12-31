@@ -7,5 +7,10 @@
     "version": "24",
     "timezone": "Asia/Tehran"
   },
-  "disks": []
+  "disks": [
+    {
+      "name": "mano-client-keys",
+      "mountTo": "/run/mano-client-secrets"
+    }
+  ]
 }

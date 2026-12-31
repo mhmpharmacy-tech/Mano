@@ -93,7 +93,7 @@ export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProd
       <a href={published.path} target="_blank" rel="noopener noreferrer" aria-label={`مشاهده تصویر بزرگ ${variant.nameFa} (پنجره جدید)`} data-testid="product-photo-published" className="block rounded-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]">
         <img src={normalizedPackshotPath(published.path,published.sha256)} alt={published.name} width={1600} height={1600} loading="lazy" decoding="async" onError={()=>setFailedPath(published.path)} className="mano-product-photo aspect-square w-full object-contain" />
       </a>
-      <figcaption className="mt-1 text-xs leading-5">{reference?.caption ?? publishedPackageVisualCaption(published as PublishedPackageVisual)} · تصویر تأیید بالینی نیست.</figcaption>
+      <figcaption className="mt-1 text-xs leading-5">{[reference?.caption ?? publishedPackageVisualCaption(published as PublishedPackageVisual), 'تصویر تأیید بالینی نیست.'].filter(Boolean).join(' · ')}</figcaption>
     </figure>;
   }
   const review = photoReview.records.find((record) => record.id === variant.id) as

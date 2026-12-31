@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-26",
+  "policy": "Four exact catalog keys; three targeted follow-ups plus newly reviewed Omega-3 Max. Supersedes inconsistent field observations only; preserves historical evidence. Never imported by runtime. No clinical approval, publication, dose calculation or age eligibility. Source priority: current exact Iranian pack, local manufacturer, brand owner, then secondary sources; historical responses not current labels.",
+  "records": [
+    {
+      "key": "base:eurhovital-osteo-juice",
+      "identity": {
+        "brand": "EuRho Vital",
+        "product": "Osteo Juice",
+        "volumeMl": 200
+      },
+      "reviewStatus": "evidence_only_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "compositionObservations": [
+        {
+          "basisMl": 7.5,
+          "amounts": [
+            {
+              "name": "Calcium",
+              "mg": 375
+            },
+            {
+              "name": "Magnesium",
+              "mg": 75
+            },
+            {
+              "name": "Zinc",
+              "mg": 6.8
+            },
+            {
+              "name": "Vitamin D",
+              "microgram": 1.9
+            }
+          ],
+          "source": "brand_owner_Germany_rounded"
+        },
+        {
+          "basisMl": 20,
+          "amounts": [
+            {
+              "name": "Calcium",
+              "mg": 1000
+            },
+            {
+              "name": "Magnesium",
+              "mg": 200
+            },
+            {
+              "name": "Zinc",
+              "mg": 18
+            },
+            {
+              "name": "Vitamin D",
+              "microgram": 5
+            }
+          ],
+          "source": "brand_owner_Germany"
+        }
+      ],
+      "manufacturerServingObservations": [
+        {
+          "ageYearsMin": 4,
+          "ageYearsMax": 10,
+          "volumeMl": 7.5,
+          "frequency": "daily",
+          "source": "local manufacturer and brand owner"
+        },
+        {
+          "ageYearsMin": 11,
+          "volumeMl": 20,
+          "frequency": "daily",
+          "source": "German brand owner; local product uses above 11, so exact Iranian boundary remains unresolved"
+        }
+      ],
+      "storage": {
+        "before": "market reports cool and away from light; exact temperature unverified",
+        "after": "market reports refrigerator",
+        "durationCandidates": [
+          {
+            "months": 1,
+            "source": "secondary Iranian pharmacy; not exact pack"
+          }
+        ],
+        "canonicalDuration": null
+      },
+      "decision": "Prefer manufacturer over inconsistent younger-child retail schedules. No routine recommendation below 4; do not resolve Iranian age 11 by inference. Do not treat rounded serving numbers as independently exact concentration.",
+      "safety": "Review renal disease, cumulative calcium, zinc and vitamin D, and mineral–drug absorption interactions; not a growth treatment claim.",
+      "sources": [
+        {
+          "url": "https://www.eurho-vital.com/produkte/eurho-vital-osteojuice/",
+          "type": "brand_owner",
+          "accessed": "2026-12-26"
+        },
+        {
+          "url": "https://hakimanteb.com/products/شربت-استئوجویس-osteojuice-2/",
+          "type": "local_manufacturer",
+          "accessed": "2026-12-26"
+        },
+        {
+          "url": "https://digionlinepharmacy.com/product/osteo-juice/",
+          "type": "secondary_market",
+          "accessed": "2026-12-26"
+        },
+        {
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "type": "clinical_reference",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "holds": [
+        "Current Iranian label and serving age boundary, exact storage temperature/duration and composition."
+      ]
+    },
+    {
+      "key": "base:eurhovital-omega3-plus",
+      "identity": {
+        "brand": "EuRho Vital",
+        "product": "Omega-3 Plus",
+        "volumeMl": 200
+      },
+      "reviewStatus": "evidence_only_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "compositionObservations": [
+        {
+          "basisMl": 5,
+          "amounts": [
+            {
+              "name": "Total omega-3",
+              "mg": 1200
+            },
+            {
+              "name": "EPA",
+              "mg": 450
+            },
+            {
+              "name": "DHA",
+              "mg": 590
+            },
+            {
+              "name": "Vitamin A",
+              "microgramRE": 250,
+              "IU": 833
+            },
+            {
+              "name": "Vitamin D",
+              "microgram": 10,
+              "IU": 400
+            },
+            {
+              "name": "Vitamin E",
+              "mgAlphaTE": 10
+            }
+          ],
+          "source": "brand owner and local manufacturer"
+        }
+      ],
+      "manufacturerServingObservations": [
+        {
+          "ageYearsMin": 2,
+          "volumeMl": 5,
+          "frequency": "daily",
+          "withFood": true,
+          "source": "local manufacturer"
+        }
+      ],
+      "storage": {
+        "before": "secondary market: below 25 °C, dry and away from children",
+        "after": "secondary market reports refrigerator",
+        "durationCandidates": [
+          {
+            "months": 1,
+            "source": "digitandorost"
+          },
+          {
+            "months": 3,
+            "source": "darunet"
+          }
+        ],
+        "canonicalDuration": null
+      },
+      "decision": "EPA 450/DHA 590 per 5 mL; do not swap. Do not import Max opening duration or serving. No household spoon conversion.",
+      "safety": "Fish allergy; review concomitant A/D and antithrombotics. Not a treatment claim for ADHD or asthma.",
+      "sources": [
+        {
+          "url": "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-plus/",
+          "type": "brand_owner",
+          "accessed": "2026-12-26"
+        },
+        {
+          "url": "https://hakimanteb.com/products/شربت-امگا-3-پلاس-omega-3-plus/",
+          "type": "local_manufacturer",
+          "accessed": "2026-12-26"
+        },
+        {
+          "url": "https://digitandorost.com/product/شربت-امگا3-پلاس-یوروویتال/",
+          "type": "secondary_market",
+          "accessed": "2026-12-26"
+        },
+        {
+          "url": "https://darunet.com/product/شربت-امگا3-پلاس-یوروویتال/",
+          "type": "secondary_market",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "holds": [
+        "Exact Iranian label and opening duration/temperature."
+      ]
+    },
+    {
+      "key": "family:eurhovital-omega3-max-200",
+      "identity": {
+        "brand": "EuRho Vital",
+        "product": "Omega-3 Max",
+        "volumeMl": 200
+      },
+      "reviewStatus": "evidence_only_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "compositionObservations": [
+        {
+          "basisMl": 10,
+          "amounts": [
+            {
+              "name": "Total omega-3",
+              "mg": 2880
+            },
+            {
+              "name": "EPA",
+              "mg": 1240
+            },
+            {
+              "name": "DHA",
+              "mg": 1090
+            },
+            {
+              "name": "Vitamin A",
+              "microgramRE": 250,
+              "IU": 833
+            },
+            {
+              "name": "Vitamin D",
+              "microgram": 10,
+              "IU": 400
+            },
+            {
+              "name": "Vitamin E",
+              "mgAlphaTE": 10
+            }
+          ],
+          "source": "brand owner; local manufacturer corroborates omega/EPA/DHA",
+          "additionalAmounts": [
+            {
+              "name": "Fish oil",
+              "g": 4.52
+            },
+            {
+              "name": "Cod liver oil",
+              "g": 4.52
+            }
+          ]
+        }
+      ],
+      "manufacturerServingObservations": [
+        {
+          "population": "adults",
+          "volumeMlMin": 5,
+          "volumeMlMax": 10,
+          "frequency": "daily",
+          "withFood": true,
+          "source": "local manufacturer"
+        }
+      ],
+      "pediatricUseObservation": "Local manufacturer prefers Plus for children and Max for adults; no routine pediatric recommendation; individual physician-directed use is not a pediatric label indication.",
+      "storage": {
+        "before": "secondary market: below 25 °C and protected from light",
+        "after": "secondary market reports refrigerator",
+        "durationCandidates": [
+          {
+            "months": 1,
+            "source": "Iranian pharmacy and manufacturer historical reply: best potency"
+          },
+          {
+            "months": 3,
+            "source": "manufacturer replies 2021-09-13 and 2025-02-15: outer limit; not a universal current pack instruction"
+          },
+          {
+            "weeks": 6,
+            "source": "secondary market conflicting"
+          }
+        ],
+        "canonicalDuration": null,
+        "decision": "Follow specific current pack; never extend a shorter printed period based on historical response."
+      },
+      "decision": "Separate 10 mL composition basis from Plus 5 mL basis. Keep Max adult product, no pediatric substitution or auto-conversion.",
+      "safety": "Review fish allergy, active bleeding, antiplatelets/anticoagulants, combined fat-soluble vitamins; pregnancy requires clinician review because of preformed vitamin A/cod liver oil.",
+      "sources": [
+        {
+          "url": "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-max/",
+          "type": "brand_owner",
+          "accessed": "2026-12-26"
+        },
+        {
+          "url": "https://hakimanteb.com/en/products/omega-3-max-2/",
+          "type": "local_manufacturer",
+          "accessed": "2026-12-26"
+        },
+        {
+          "url": "https://hakimanteb.com/products/شربت-امگا-3-مکس-omega-3-max/",
+          "type": "local_manufacturer",
+          "accessed": "2026-12-26"
+        },
+        {
+          "url": "https://hakimanteb.com/products/شربت-امگا-3-مکس-omega-3-max/comment-page-2/",
+          "type": "manufacturer_historical_reply",
+          "accessed": "2026-12-26"
+        },
+        {
+          "url": "https://hakimanteb.com/products/شربت-امگا-3-مکس-omega-3-max/comment-page-3/",
+          "type": "manufacturer_historical_reply",
+          "accessed": "2026-12-26"
+        },
+        {
+          "url": "https://digionlinepharmacy.com/product/omega-3-max-2880-ml/",
+          "type": "secondary_market",
+          "accessed": "2026-12-26"
+        },
+        {
+          "url": "https://genesabz.com/product/953/eurovital-omega3",
+          "type": "secondary_market",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "holds": [
+        "Current Iranian pack-specific opening duration, adult directions, exact label confirmation."
+      ]
+    },
+    {
+      "key": "base:eurhovital-ferrokids",
+      "identity": {
+        "brand": "EuRho Vital",
+        "product": "FerroKids",
+        "volumeMl": 30
+      },
+      "reviewStatus": "evidence_only_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "requestedName": "فلوکیدز",
+      "identityNote": "Assumed requested name is FerroKids based on existing catalog; literal FLU Kids identity not verified; no new alias or SKU created.",
+      "canonicalConcentration": null,
+      "compositionObservations": [
+        {
+          "basisMl": 1,
+          "elementalIronMgReported": 10,
+          "formReported": "microencapsulated iron pyrophosphate",
+          "source": "local manufacturer Persian"
+        },
+        {
+          "basisMl": 1,
+          "ironMgReported": 15,
+          "source": "local manufacturer English; chemical form not established for same current pack"
+        }
+      ],
+      "manufacturerServingObservations": [
+        {
+          "population": "under two years",
+          "volumeMl": 1,
+          "frequency": "daily",
+          "source": "Persian local manufacturer; unverified current pack"
+        }
+      ],
+      "storage": {
+        "before": "market: cool, protected from light",
+        "after": "market: refrigerator; historical manufacturer 2013 preferably refrigerator",
+        "durationCandidates": [
+          {
+            "months": 1,
+            "source": "manufacturer reply 2023-04-24"
+          },
+          {
+            "days": 40,
+            "source": "older reply 2017"
+          },
+          {
+            "months": 3,
+            "source": "older reply 2019"
+          }
+        ],
+        "canonicalDuration": null
+      },
+      "decision": "Neither 10 nor 15 assigned to canonical strength. No calculation, age-specific dosing, per-drop conversion or newly invented SKU before exact pack; one month only a newer evidence candidate, not an active instruction.",
+      "safety": "P0 concentration discrepancy: a fixed volume at 15 vs 10 mg/mL delivers 50% more iron; keep out of reach of children and prevent accidental overdose.",
+      "sources": [
+        {
+          "url": "https://hakimanteb.com/products/فرو-كيدز/",
+          "type": "local_manufacturer_Persian_and_replies",
+          "accessed": "2026-12-26"
+        },
+        {
+          "url": "https://hakimanteb.com/en/products/ferrokids-drops/",
+          "type": "local_manufacturer_English",
+          "accessed": "2026-12-26"
+        },
+        {
+          "url": "https://hakimanteb.com/products/شربت-زینک-پلاس/",
+          "type": "manufacturer_reply_mentions_FerroKids_15",
+          "accessed": "2026-12-26"
+        },
+        {
+          "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+          "type": "clinical_reference",
+          "accessed": "2026-12-26"
+        }
+      ],
+      "holds": [
+        "Confirm requested identity if not FerroKids; readable Iranian label including strength, elemental iron, salt, age, directions, storage and batch/GTIN."
+      ]
+    }
+  ]
+}

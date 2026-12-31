@@ -4,7 +4,6 @@ import {
   Loader2,
   Pill,
   Sparkles,
-  Stethoscope,
   XCircle,
 } from 'lucide-react';
 import { SYMPTOM_FLOWS, getMedicationBySlug } from '../data/contentRepository.ts';
@@ -61,6 +60,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
   const [emergencyOpen, setEmergencyOpen] = useState(false);
+  const [browseGroup, setBrowseGroup] = useState('all');
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -69,6 +69,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
     };
   }, []);
 
+  const triageQuestions = useRef<HTMLHeadingElement>(null);
   const flow = useMemo(
     () => SYMPTOM_FLOWS.find((f) => f.id === selectedFlowId) ?? SYMPTOM_FLOWS[0],
     [selectedFlowId],
@@ -185,7 +186,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
   const selectedFlagLabels = flow.redFlags.filter((r) => checkedFlags.has(r.id)).map((r) => r.labelFa);
 
   return (
-    <div data-testid="symptom-navigator-screen">
+    <div data-testid="symptom-navigator-screen" className="mano-reference-route">
       <div className="mano-sheet">
         <ManoPageHeader
           variant="sheet"
@@ -222,7 +223,20 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
           <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
             ۱. علامت اصلی کودک را انتخاب کنید
           </h2>
-          {symptomGroups.map(group => (
+          <div role="group" aria-label="دسته‌بندی علائم" className="mano-reference-filter-row" data-testid="symptom-category-filters">
+            {[{ id: 'all', titleFa: 'همه علائم' }, ...symptomGroups].map(group => (
+              <button key={group.id} type="button" aria-pressed={browseGroup === group.id}
+                data-testid={'symptom-category-' + group.id} onClick={() => setBrowseGroup(group.id)}>{group.titleFa}</button>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--mano-border)] px-3 py-1.5">
+            <p className="text-xs leading-6" role="status" data-testid="symptom-current-flow">در حال بررسی: <strong>{flow.titleFa}</strong></p>
+            <button type="button" className="mano-btn-outline min-h-[44px]" data-testid="symptom-jump-to-questions"
+              onClick={() => { triageQuestions.current?.focus({ preventScroll: true }); triageQuestions.current?.scrollIntoView({ block: 'start' }); }}>
+              رفتن به پرسش‌های همین علامت
+            </button>
+          </div>
+          {symptomGroups.filter(group => browseGroup === 'all' || browseGroup === group.id).map(group => (
             <section key={group.id} aria-labelledby={`symptom-group-${group.id}`} className="space-y-2">
               <h3 id={`symptom-group-${group.id}`} className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">{group.titleFa}</h3>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -239,13 +253,13 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                         setSelectedFlowId(f.id);
                         setCheckedFlags(new Set());
                       }}
-                      className={`flex min-h-[48px] min-w-0 items-start gap-3 rounded-[16px] border p-3.5 text-start transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
+                      className={`mano-reference-symptom-tile flex min-h-[48px] min-w-0 items-start gap-3 rounded-[16px] border p-3.5 text-start transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                         active
                           ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] ring-1 ring-[var(--mano-primary)]'
                           : 'border-transparent bg-[var(--mano-surface-soft)]/55 hover:bg-[var(--mano-primary-soft)]/40'
                       }`}
                     >
-                      <Stethoscope aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[var(--mano-primary)]" />
+                      <span aria-hidden="true" className="orbit-symbol">{({fever:"🌡️",constipation:"🍎",cough:"🫁",diaper_rash:"🧴",diarrhea_vomiting:"🤢",runny_nose:"🤧",wet_cough:"💧",eye:"👁️",ear:"👂",abdominal_pain:"🩹",skin_rash:"🩺"} as Record<string,string>)[f.id] ?? "🩺"}</span>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                           <span className="text-sm font-bold text-[var(--mano-ink)]">{f.titleFa}</span>
@@ -306,7 +320,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
             key={`screening-step-${flow.id}`}
             className="mano-sheet-section mano-sheet-band-warm mano-screening-step-enter space-y-4"
           >
-            <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
+            <h2 ref={triageQuestions} tabIndex={-1} className="scroll-mt-4 font-display-fa text-sm font-extrabold text-[var(--mano-primary)] focus-visible:outline-2" data-testid="symptom-questions-heading">
               ۲. سن کودک و بررسی نشانه‌های خطر
             </h2>
 
@@ -398,7 +412,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                 {flow.redFlags.map((rf) => (
                   <label
                     key={rf.id}
-                    className="flex cursor-pointer items-start gap-2.5 py-2.5 text-xs leading-5"
+                    className="flex min-h-[44px] cursor-pointer items-start gap-2.5 py-1.5 text-xs leading-5"
                   >
                     <input
                       type="checkbox"

@@ -1114,6 +1114,17 @@
         "سوسپانسیون قطره خوراکی",
         "40 mg/mL"
       ]
+    },
+    {
+      "targetKey": "family:amorax-dana",
+      "sourceKey": "family:amoxicillin-kowsar",
+      "sourcePath": "/assets/images/published-products/673e0af223b3a2732d66408d691ecf2ae48e4f1013952aa1eaad5947ade5607e.webp",
+      "sourceSha256": "673e0af223b3a2732d66408d691ecf2ae48e4f1013952aa1eaad5947ade5607e",
+      "identity": [
+        "آموکسی‌سیلین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "250 mg/5 mL"
+      ]
     }
   ]
 }

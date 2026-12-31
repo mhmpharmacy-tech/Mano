@@ -80,7 +80,7 @@ private fun differenceLabel(status: AtlasTextDifference) = when(status) {
     AtlasTextDifference.DIFFERENT_TEXT -> "متفاوت؛ نیازمند بررسی"
     AtlasTextDifference.UNKNOWN -> "اطلاعات کافی نیست"
 }
-private val categoryLabels = linkedMapOf(
+internal val categoryLabels = linkedMapOf(
     "" to "همه محصولات", "medicine" to "داروها", "supplement" to "مکمل‌ها",
     "formula" to "شیر خشک معمولی", "special_formula" to "شیر خشک تخصصی",
     "food" to "غذای کمکی", "cough" to "سرفه", "skin_care" to "پوست",
@@ -108,6 +108,16 @@ private fun atlasLookup(query: String, retiredNan: Boolean): AtlasLookup {
     }
 }
 
+// The web picker excludes appearance-only additions outside the shared review catalog.
+internal fun nativeAtlasCompareGroup(key: String, group: String, source: JSONObject?): String? {
+    if (source == null || source.optString("key") != key ||
+        source.optBoolean("packageIdentificationOnly", false) ||
+        key == "family:oseltamivir-mahhakim-60" || key == "pack:shelf-pelargin-adult-120" ||
+        group.isBlank() || group !in categoryLabels || source.optString("group") != group
+    ) return null
+    return group
+}
+
 private data class AtlasRow(
     val key: String,
     val name: String,
@@ -117,6 +127,7 @@ private data class AtlasRow(
     val strength: String,
     val pack: String,
     val manufacturer: String,
+    val comparisonGroup: String?,
     val extraSearchTerms: String = "",
 ) {
     // Keep the caution visible on cards without indexing the retired name as an alias.
@@ -217,7 +228,7 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
     val excluded = (0 until exclusions.length()).map { exclusions.getString(it) }.toSet()
     val compositionByKey = runCatching { parseCompositionEvidence(read("iranian-composition-evidence.json")) }
         .getOrDefault(emptyMap())
-    val profilesByKey = runCatching { parseCatalogReferenceProfiles(read("catalog-reference-profiles.json")) }
+    val profilesByKey = runCatching { parseCatalogReferenceProfiles(read("catalog-reference-profiles.json"), runCatching { read("supplement-counseling-display.json") }.getOrDefault("{}")) }
         .getOrDefault(emptyMap())
 
     fun extraTermsFor(profile: CatalogReferenceProfile?): String {
@@ -254,6 +265,7 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
             key = key,
             name = name,
             category = product.optString("group"),
+            comparisonGroup = nativeAtlasCompareGroup(key, product.optString("group"), product),
             active = active,
             form = form,
             strength = strength,
@@ -273,6 +285,7 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
             key = profile.key,
             name = name,
             category = profile.group,
+            comparisonGroup = nativeAtlasCompareGroup(profile.key, profile.group, byKey[profile.key]),
             active = profile.genericOrActiveDisplayFa ?: profile.genericOrActiveFa.orEmpty(),
             form = profile.dosageFormFa.orEmpty(),
             strength = profile.reportedStrengthDisplayFa ?: profile.reportedStrengthFa.orEmpty(),
@@ -287,7 +300,7 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
 
 /**
  * Bounded LRU cache for decoded/SHA-verified product visuals so scrolling
- * up and down in the 711-item Atlas never repeats disk I/O or SHA-256 hashing.
+ * among recently viewed Atlas entries never repeats disk I/O or SHA-256 hashing.
  */
 private class AtlasVisualCache(private val maxEntries: Int = 64) {
     private val map = object : LinkedHashMap<String, PublishedNativeVisual?>(maxEntries, 0.75f, true) {
@@ -328,15 +341,17 @@ fun ProductAtlasNativeScreen(
     var category by remember { mutableStateOf("") }
     var matchChildAge by remember { mutableStateOf(false) }
     var preferPersianLabel by remember { mutableStateOf(true) }
-    var expanded by remember { mutableStateOf(false) }
+    var atlasShelf by remember { mutableIntStateOf(0) }
     var selected by remember { mutableStateOf<List<String>>(emptyList()) }
     var compareOpen by remember { mutableStateOf(false) }
     var detailKey by remember { mutableStateOf<String?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val visualCache = remember(data?.registry) { AtlasVisualCache(maxEntries = 64) }
-    val picked = selected.mapNotNull { key -> data?.rows?.find { it.key == key } }
-    val detail = data?.rows?.find { it.key == detailKey }
+    val rowsByKey = remember(data) { data?.rows.orEmpty().associateBy { it.key } }
+    val picked = selected.mapNotNull { rowsByKey[it] }
+    val detail = detailKey?.let { rowsByKey[it] }
+    val compareLimit = com.example.domain.util.PersianNormalizer.toPersianDigits(MAX_ATLAS_COMPARE_ITEMS.toString())
     val lookup = remember(data, query) { atlasLookup(query, data?.retiredNan == true) }
     val results = remember(data, query, category, lookup, matchChildAge, childAgeMonths, preferPersianLabel) {
         val filtered = data?.search(query, category, lookup).orEmpty().filter { row ->
@@ -381,14 +396,17 @@ fun ProductAtlasNativeScreen(
     }
     val haptics = LocalHapticFeedback.current
     val onToggleCompare: (String) -> Unit = { key ->
-        val (updated, accepted) = toggleAtlasCompareSelection(selected, key, MAX_ATLAS_COMPARE_ITEMS)
+        val (updated, accepted) = toggleAtlasCompareSelection(selected, key) { rowsByKey[it]?.comparisonGroup }
         if (accepted) {
             selected = updated
         } else {
             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-            scope.launch {
-                snackbarHostState.showSnackbar("حداکثر ۳ محصول را می‌توان هم‌زمان مقایسه کرد؛ ابتدا یکی را حذف کنید.")
+            val feedback = if (selected.size >= MAX_ATLAS_COMPARE_ITEMS) {
+                "حداکثر $compareLimit محصول را می‌توان مقایسه کرد؛ ابتدا یکی را حذف کنید."
+            } else {
+                "برای مقایسه، از همان دسته انتخاب کنید یا انتخاب‌های قبلی را پاک کنید."
             }
+            scope.launch { snackbarHostState.showSnackbar(feedback) }
         }
     }
     if (compareOpen && pickedCompareItems.size >= 2) {
@@ -428,28 +446,39 @@ fun ProductAtlasNativeScreen(
                 OutlinedButton(onClick = onBack) { Text("بازگشت") }
                 Text("MANO ATLAS", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 Text("اطلس شناسایی محصولات", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                Text("تصویر برای شناخت بسته است؛ با لمس عکس تا ۳ محصول را برای مقایسه انتخاب کنید.", style = MaterialTheme.typography.bodySmall)
-                Text("همه ۷۱۱ قلم فعال (شامل بسته‌های ورودی جدید ۲۰۲۶۱۲۲۳) قابل جست‌وجو هستند؛ اطلاعات کاتالوگ و موجودی تأیید نشده‌اند.", style = MaterialTheme.typography.bodySmall)
+                Text("برای مقایسه، عکس ۲ تا $compareLimit محصول از یک دسته را لمس کنید.", style = MaterialTheme.typography.bodySmall)
+                Text("تصویر برای شناخت بسته است؛ اطلاعات کاتالوگ و موجودی تأیید نشده‌اند.", style = MaterialTheme.typography.bodySmall)
                 OutlinedTextField(
                     value = query, onValueChange = { query = it.take(100) },
                     label = { Text("نام، برند یا غلظت") }, singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag("native_atlas_search")
                 )
+                val shelves = nativeAtlasShelves
+                Column(Modifier.fillMaxWidth().testTag("native_atlas_categories"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("دسته‌بندی فشرده", style = MaterialTheme.typography.titleMedium)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        FilterChip(selected = category.isEmpty(), onClick = { category = "" }, label = { Text("همه محصولات") })
+                        shelves.forEachIndexed { index, shelf ->
+                            FilterChip(selected = atlasShelf == index, onClick = { atlasShelf = index }, label = { Text(shelf.first) })
+                        }
+                    }
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        shelves[atlasShelf].second.forEach { id ->
+                            FilterChip(
+                                selected = category == id,
+                                onClick = { category = if (category == id) "" else id },
+                                leadingIcon = { Text(nativeAtlasCategoryIcons[id].orEmpty()) },
+                                label = { Text(categoryLabels[id] ?: id) },
+                                modifier = Modifier.testTag("native_atlas_category_$id"),
+                            )
+                        }
+                    }
+                    Text("دسته انتخاب‌شده · ${categoryLabels[category] ?: "همه محصولات"}", style = MaterialTheme.typography.bodySmall)
+                }
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Box {
-                        OutlinedButton(
-                            onClick = { expanded = true },
-                            modifier = Modifier.heightIn(min = 48.dp),
-                        ) { Text(categoryLabels[category] ?: category) }
-                        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                            categoryLabels.forEach { (key, label) ->
-                                DropdownMenuItem(text = { Text(label) }, onClick = { category = key; expanded = false })
-                            }
-                        }
-                    }
                     FilterChip(
                         selected = preferPersianLabel,
                         onClick = { preferPersianLabel = !preferPersianLabel },
@@ -513,14 +542,27 @@ fun ProductAtlasNativeScreen(
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(row.name, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
                         Text(categoryLabels[row.category] ?: row.category, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        AtlasSelectablePhotoStage(
-                            productName = row.name,
-                            productKey = row.key,
-                            visual = visual,
-                            isSelected = isSelected,
-                            selectionOrder = selectionOrder,
-                            onToggleSelect = { onToggleCompare(row.key) },
-                        )
+                        if (row.comparisonGroup == null) {
+                            val photo = visual
+                            if (photo == null) {
+                                Text("تصویر در دسترس نیست")
+                            } else {
+                                if (!PublishedNativePackagePhoto(photo)) Text("تصویر در دسترس نیست")
+                                if (photo.productKey != row.key) {
+                                    Text("مرجع تصویری مرتبط: ${photo.name}؛ عکس دقیق محصول انتخابی نیست.", style = MaterialTheme.typography.labelSmall)
+                                }
+                            }
+                            Text("فقط برای شناسایی بسته؛ امکان مقایسه ندارد.", style = MaterialTheme.typography.labelSmall)
+                        } else {
+                            AtlasSelectablePhotoStage(
+                                productName = row.name,
+                                productKey = row.key,
+                                visual = visual,
+                                isSelected = isSelected,
+                                selectionOrder = selectionOrder,
+                                onToggleSelect = { onToggleCompare(row.key) },
+                            )
+                        }
                         if (profile != null) {
                             AtlasProfileCardColorBlocks(profile = profile)
                         } else {
@@ -547,11 +589,13 @@ fun ProductAtlasNativeScreen(
                             ) {
                                 Text("مشخصات کامل")
                             }
-                            OutlinedButton(
-                                onClick = { onToggleCompare(row.key) },
-                                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                            ) {
-                                Text(if (isSelected) "حذف از مقایسه" else "انتخاب مقایسه")
+                            if (row.comparisonGroup != null) {
+                                OutlinedButton(
+                                    onClick = { onToggleCompare(row.key) },
+                                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                                ) {
+                                    Text(if (isSelected) "حذف از مقایسه" else "انتخاب مقایسه")
+                                }
                             }
                         }
                     }
@@ -716,3 +760,18 @@ internal fun readAtlasVisual(registry: JSONObject, key: String, read: (String) -
         it.productKey == "family:faramox-bd-200" && it.sha256 == "4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9" && it.kind == "package_reference"
     }
 }
+
+internal val nativeAtlasShelves = listOf(
+    "دارو و مکمل" to listOf("medicine", "supplement"),
+    "تغذیه و رشد" to listOf("formula", "special_formula", "food", "special_nutrition", "appetite_growth", "feeding_device"),
+    "پوست و بهداشت" to listOf("skin_care", "baby_cleanser", "diaper_care", "sun_care", "oral_care", "teething"),
+    "تجهیزات مراقبتی" to listOf("care_device"),
+    "سرفه و گوارش" to listOf("cough", "colic_support", "oral_rehydration"),
+)
+internal val nativeAtlasCategoryIcons = mapOf(
+    "medicine" to "💊", "supplement" to "🧴", "formula" to "🍼", "special_formula" to "🍼",
+    "food" to "🥣", "special_nutrition" to "🥣", "appetite_growth" to "📏", "feeding_device" to "🍼",
+    "skin_care" to "🧴", "baby_cleanser" to "🫧", "diaper_care" to "🧴", "sun_care" to "☀️",
+    "oral_care" to "🦷", "teething" to "🦷", "care_device" to "🩺", "cough" to "🥄",
+    "colic_support" to "🥄", "oral_rehydration" to "💧",
+)

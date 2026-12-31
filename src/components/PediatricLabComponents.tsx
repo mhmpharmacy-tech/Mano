@@ -110,6 +110,7 @@ export const InteractiveOralSyringeLabCard: React.FC<{ embedded?: boolean }> = (
           formulation={formulation}
           result={result}
           showExactValues={confirmedLabel}
+          previewEmpty
           embedded={embedded}
         />
         {confirmedLabel ? (
@@ -152,16 +153,25 @@ export const InteractiveThermometerLabCard: React.FC<{ embedded?: boolean }> = (
         </label>
       </div>
 
-      <input
-        type="range"
-        min={35.5}
-        max={41.0}
-        step={0.1}
-        value={temp}
-        aria-label="دمای تمرینی"
-        onChange={(e) => setTemp(Number(e.target.value))}
-        className="w-full accent-[var(--mano-gold)]"
-      />
+      <div className="practice-thermometer" dir="ltr">
+        <div className="practice-tube" aria-hidden="true">
+          <span style={{ transform: `scaleX(${(temp - 35.5) / 5.5})` }} />
+        </div>
+        <div className="flex justify-between tabular-nums text-xs" aria-hidden="true">
+          <span>۳۵٫۵°C</span><span>۴۱°C</span>
+        </div>
+        <input
+          type="range"
+          min={35.5}
+          max={41.0}
+          step={0.1}
+          value={temp}
+          aria-label="دمای تمرینی"
+          aria-valuetext={toPersianDigits(temp.toFixed(1)) + ' درجه سانتی‌گراد'}
+          onChange={(e) => setTemp(Number(e.target.value))}
+          className="w-full min-h-[44px] accent-[var(--mano-primary)]"
+        />
+      </div>
 
       <div>
         {isUrgentNewborn ? (

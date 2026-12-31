@@ -1,3 +1,5 @@
+import { PackageSelection, usePackageSelection } from '../components/AtlasQuickCompare.tsx';
+import { Search, Package, Scale } from 'lucide-react';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { AtlasBrowseSession, type AtlasBrowseState } from '../components/atlasBrowseSession.ts';
@@ -10,12 +12,15 @@ import { useMano } from '../state/ManoStore.tsx';
 export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
   const { navigate } = useMano();
   const [snapshot, remember] = useState<AtlasBrowseState | null>(null);
+  const selection = usePackageSelection();
   const listRef = useRef<HTMLDivElement>(null);
   const compareRef = useRef<HTMLDivElement>(null);
+  const [activeStep, setActiveStep] = useState('search');
   const goToAtlasStep = (step: 'search'|'categories'|'compare') => {
     const target = step==='compare' ? compareRef.current
       : listRef.current?.querySelector<HTMLElement>(step==='search' ? 'input[type="search"]' : '[data-testid="atlas-quick-categories"]');
     if (!target) return;
+    setActiveStep(step);
     if (step==='compare') {
       const disclosure=target.querySelector('details');
       if (disclosure) disclosure.open=true;
@@ -41,37 +46,41 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
     target?.scrollIntoView({ block: 'center', behavior: 'instant' });
   }, [productKey]);
   if(productKey) return <AtlasProductDetail key={productKey} productKey={productKey}/>;
-  return <div ref={listRef} dir="rtl" className="mano-flow-page min-w-0 space-y-4" data-testid="product-atlas-screen">
+  return <div ref={listRef} dir="rtl" className="mano-reference-route mano-flow-page min-w-0 space-y-4" data-testid="product-atlas-screen">
     <ManoPageHeader
       density="compact"
       accentTone="emerald"
       eyebrowFa="شناخت بسته‌بندی"
-      titleFa="اطلس بسته‌بندی مانو"
+      titleFa="اطلس بسته‌بندی و محصولات دارویی مانو"
       descriptionFa="برای شناخت ظاهر بسته. انتخاب دارو، جایگزینی و تعیین دوز نیازمند بررسی با داروساز است."
-      withMascot={false}
+      withMascot
       testId="atlas-catalog-hero"
       onBackHome={() => navigate({ name: 'home' })}
     />
-    <nav aria-label="مسیر دسترسی به محصولات" className="grid grid-cols-3 gap-2">
+    <nav aria-label="مسیر دسترسی به محصولات" className="mano-reference-atlas-steps grid grid-cols-3 gap-2">
       {([
-        ['search','جست‌وجو','نام یا غلظت'],
-        ['categories','دسته‌ها','مرور تصویری'],
-        ['compare','مقایسه','تطبیق کنارهم بسته‌ها'],
-      ] as const).map(([step,title,hint],index)=><button key={step} type="button" onClick={()=>goToAtlasStep(step)}
+        ['search','جست‌وجوی محصول','نام، غلظت یا برند'],
+        ['categories','دسته‌بندی تصویری','مرور گروه‌های محصول'],
+        ['compare','مقایسه بسته‌ها','تطبیق کنارهم بسته‌ها'],
+      ] as const).map(([step,title,hint],index)=><button key={step} aria-current={activeStep === step ? 'step' : undefined} type="button" onClick={()=>goToAtlasStep(step)}
         className={'min-h-[48px] min-w-0 rounded-xl border p-2 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] '+[
           'border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-ink)]',
           'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]',
           'border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum-ink)]',
         ][index]}>
-        <span className="block text-xs tabular-nums text-[var(--mano-muted)]">{(index+1).toLocaleString('fa-IR')}</span>
-        <span className="block text-sm font-bold">{title}</span>
+        <span className="orbit-step-icon" aria-hidden="true">
+          {step === 'search' ? <Search/> : step === 'categories' ? <Package/> : <Scale/>}
+        </span>
+        <span className="block text-sm font-bold">{(index+1).toLocaleString('fa-IR')}. {title}</span>
         <span className="block text-xs leading-5 text-[var(--mano-muted)]">{hint}</span>
       </button>)}
     </nav>
+    <PackageSelection.Provider value={{...selection, open: () => goToAtlasStep('compare')}}>
     <AtlasBrowseSession.Provider value={{snapshot, remember}}>
       <PublicProductPhotos atlasMode afterSearch={<LensLabelLookup />} />
     </AtlasBrowseSession.Provider>
     <div ref={compareRef} className="scroll-mt-4"><AtlasCompare initialCategory={snapshot?.filter} /></div>
+    </PackageSelection.Provider>
     <section className="space-y-2 rounded-2xl border border-[var(--mano-border)] p-4">
       <h2 className="font-bold">برای تطبیق با دستور مصرف نیاز به کمک دارید؟</h2>
       <div className="flex flex-wrap gap-2">
