@@ -3805,6 +3805,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1245"
       ],
       "note": "Main snapshot 711 active, 74 storageExact flags, 637 gaps; 17 source-reviewed keys: 6 exact package candidates for pharmacist review, 2 exact partial, 9 held/unresolved. Exact key queue P0 90/P1 228/P2 319. Storage phases separated, conflicting clocks preserved only as claims. Two review-only files, read back and matched Git blobs; no runtime approval, release, or flag changes."
+    },
+    {
+      "id": "storage-primary-evidence-20261231-pr1246",
+      "type": "system-check",
+      "observed_main": "f09a2424ab708da6ea89e95475e9a2b220797f6c",
+      "status": "review_evidence_committed_auto_merge_enabled_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1246"
+      ],
+      "note": "34 new distinct active gap records reviewed; 4 exact candidates for pharmacist review, 4 exact-package partial storage, 26 held/incomplete/identity only. Prior batch 17 distinct; combined 51/637 reviewed, 10 exact candidates and 6 exact partial; no storage flag altered. Eight lactulose rows have probiotic_storage classification; recorded review-only correction finding. Exact file content and Git blob readback confirmed; CI pending; no publication."
     }
   ]
 }
