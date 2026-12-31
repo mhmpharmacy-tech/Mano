@@ -661,6 +661,20 @@ class CatalogReferenceProfilesTest {
         val recallKeys = profiles.filterValues { it.recallNoticeFa != null }.keys
         assertEquals(setOf("base:arsham-baby-sleep", "base:nan-ha-1", "family:alfamino-400-recall-review"), recallKeys)
         assertEquals(root.getJSONObject("counts").getInt("withRecallNotice"), recallKeys.size)
+        val notices = JSONObject(readText("src/data/clinical-rules/recall-review.json")).getJSONArray("notices")
+        val registeredKeys = (0 until notices.length()).map { notices.getJSONObject(it).getString("productKey") }
+        assertEquals(recallKeys, registeredKeys.toSet())
+        assertEquals(recallKeys.size, registeredKeys.size)
+        val formulaLotCounts = mapOf("base:nan-ha-1" to 2, "family:alfamino-400-recall-review" to 8)
+        for ((key, expectedSize) in formulaLotCounts) {
+            val lots = notices.getJSONObject(registeredKeys.indexOf(key)).getJSONArray("confirmedInMultipleReports")
+            val codes = (0 until lots.length()).map { lots.getString(it) }
+            assertEquals(expectedSize, codes.size)
+            assertEquals(expectedSize, codes.toSet().size)
+            val notice = requireNotNull(profiles.getValue(key).recallNoticeFa)
+            val displayedCodes = Regex("[0-9]{8}[YA][0-9]").findAll(notice).map { it.value }.toList()
+            assertEquals(key, codes.sorted(), displayedCodes.sorted())
+        }
         assertEquals(counts.getInt("withG6pdRisk"), profiles.values.count { it.g6pdRiskFa != null })
         val archivedConflicts = rawByKey.filterValues(::hasArchiveConflict).keys
         assertEquals(counts.getInt("withIdentityConflict"), archivedConflicts.size)

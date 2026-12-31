@@ -61,7 +61,14 @@ test('Iran manufacturer lots remain product-scoped and in printed order',()=>{
  const ids={"family:alfamino-400-recall-review": ["51480017Y2", "51550017Y1", "51560017Y1", "51990017Y1", "52040017Y2", "52050017Y1", "52060017Y1", "52090017Y1"], "base:nan-ha-1": ["52680017A1", "52690017A1"]};
  for(const [product, codes] of Object.entries(ids)){
   assert.deepEqual(recallNotices.find(n=>n.productKey===product)?.confirmedInMultipleReports,codes);
-  for(const code of codes) assert.equal(checkHistoricalRecall(product,code),'reported_match');
+  for(const code of codes){
+   const localized=code.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.charAt(Number(d)));
+   assert.equal(checkHistoricalRecall(product,code),'reported_match');
+   assert.equal(checkHistoricalRecall(product,localized),'reported_match');
+   for(const other of Object.keys(ids)){
+    if(other!==product) assert.equal(checkHistoricalRecall(other,localized),'not_listed');
+   }
+  }
  }
  assert.equal(checkHistoricalRecall(key,'52680017A1'),'not_listed');
  assert.equal(checkHistoricalRecall('family:nan-ha-2','52680017A1'),'unavailable');
