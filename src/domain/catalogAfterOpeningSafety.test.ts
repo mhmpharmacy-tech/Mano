@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 275 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 273 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 275);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 436);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 273);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 438);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -1440,6 +1440,52 @@ test('Verify 10 approved storage labels without changing treatment fields', () =
     const row=getCatalogReferenceProfile(key);
     assert.ok(row?.storageExact,key);
     assert.ok(!row.missingFields.includes('storageExact'),key);
+    assert.equal(row.storageFa,storage,key);
+    assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null),note,key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(html.includes(storage) && html.includes(note),key);
+  }
+});
+
+test('Verify 7 approved storage labels without changing treatment fields', () => {
+  const cases: Record<string,[string,string]> = {
+  "family:asmavit-vitabiotics": [
+    "در دمای کمتر از ۲۵ درجه سانتی‌گراد، در جای خشک و دور از نور و دید و دسترس کودکان نگهداری شود.",
+    "پس از مصرف درب بطری کاملاً بسته شود؛ خارج از یخچال نگهداری و حداکثر تا سه ماه بعد از اولین بازشدن بطری مصرف شود."
+  ],
+  "family:supramil-3-400": [
+    "قوطی را در جای خشک و خنک، نه در یخچال، نگهداری کنید و پس از هر بار استفاده در آن را محکم ببندید.",
+    "محتویات قوطی پس از بازشدن حداکثر تا ۳۰ روز مصرف شود. شیر آماده‌شده ظرف یک ساعت مصرف شود؛ شیر باقی‌مانده پس از تغذیه در شیشه نگهداری نشود."
+  ],
+  "family:mebendazole-nikan-100": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود. پس از انقضا مصرف نشود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:salbutamol-raha-120": [
+    "دور از نور، رطوبت و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود. دمای نگهداری را از روی برچسب همین بطری بررسی کنید.",
+    "پس از هر بار مصرف درپوش ظرف محکم بسته شود."
+  ],
+  "family:adra-baby-gel-250": [
+    "در دمای مناسب و دور از دسترس کودکان نگهداری شود. از قرار دادن در معرض تابش مستقیم آفتاب خودداری کنید.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:misswake-labubu-50": [
+    "فقط مدل آبی توتی‌فروتی: در محل خشک و خنک، دمای ۲۰ تا ۳۰ درجه سانتی‌گراد و دور از تابش مستقیم نور خورشید نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:misswake-labubu-mouthwash-blue": [
+    "فقط مدل آبی توتی‌فروتی: در محل خشک و خنک، دمای ۲۰ تا ۳۰ درجه سانتی‌گراد و دور از تابش مستقیم نور خورشید نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ]
+};
+  assert.equal(Object.keys(cases).length,7);
+  for(const [key,[storage,note]] of Object.entries(cases)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row,key);
+    const partial = key === 'pack:salbutamol-raha-120';
+    assert.equal(row.storageExact,!partial,key);
+    if (partial) assert.doesNotMatch(storage+note,/[0-9۰-۹]/);
+    assert.equal(row.missingFields.includes('storageExact'),partial,key);
     assert.equal(row.storageFa,storage,key);
     assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null),note,key);
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));

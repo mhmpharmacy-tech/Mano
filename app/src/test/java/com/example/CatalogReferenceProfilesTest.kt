@@ -341,7 +341,15 @@ class CatalogReferenceProfilesTest {
             "pack:firooz-oil-aloe-200",
             "pack:saponine-sapo-zinc-200"
         )
-        val verifiedStorageAdditions = review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val review365 = setOf(
+            "family:asmavit-vitabiotics",
+            "family:supramil-3-400",
+            "family:mebendazole-nikan-100",
+            "family:adra-baby-gel-250",
+            "family:misswake-labubu-50",
+            "pack:misswake-labubu-mouthwash-blue"
+        )
+        val verifiedStorageAdditions = review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30"
@@ -773,7 +781,13 @@ class CatalogReferenceProfilesTest {
             if (storageRule.isNotEmpty() && obj.getString("key") !in verifiedStorageAdditions) {
                 storageQuarantinedCount++
                 assertFalse(obj.getBoolean("storageExact"))
-                assertEquals("شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.", obj.getString("storageFa"))
+                if (obj.getString("key") == "pack:salbutamol-raha-120") {
+                    val partial = profiles.getValue("pack:salbutamol-raha-120")
+                    assertFalse(partial.storageExact)
+                    assertTrue(partial.storageFa.contains("یخ‌زدگی"))
+                    assertTrue(partial.afterOpeningNoteFa.orEmpty().contains("درپوش"))
+                    assertFalse((partial.storageFa + partial.afterOpeningNoteFa.orEmpty()).any { it.isDigit() })
+                } else assertEquals("شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.", obj.getString("storageFa"))
                 assertTrue(obj.getJSONArray("missingFields").toString().contains("\"storageExact\""))
                 assertNotEquals("high", obj.getString("completenessTier"))
             }
@@ -790,7 +804,17 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(334, storageQuarantinedCount)
+        assertEquals(329, storageQuarantinedCount)
+        assertEquals(review365, rawByKey.filterValues { it.has("review365StorageEvidence") }.keys)
+        assertEquals(6, review365.size)
+        for (key in review365) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertTrue(entry.storageExact)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val note = atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), note)
+        }
         assertEquals(review375, rawByKey.filterValues { it.has("review375StorageEvidence") }.keys)
         assertEquals(10, review375.size)
         for (key in review375) {
@@ -1067,8 +1091,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(156, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(555, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(155, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(556, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             4,
             notes.zip(displayNotes)

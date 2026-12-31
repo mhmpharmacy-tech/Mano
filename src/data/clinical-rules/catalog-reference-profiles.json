@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 347,
+    "withExactStorage": 353,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -10698,20 +10698,21 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "مواد مؤثره تمام داروهای سرماخوردگی هم‌زمان را مقایسه کنید؛ دو نام تجاری متفاوت ممکن است یک ماده مشترک داشته باشند. در فرآورده‌های حاوی ریزمغذی، مجموع دریافت از سایر مکمل‌ها نیز بررسی شود. تک‌نگار EMA برای ریشه ختمی به احتمال تأخیر در جذب داروهای خوراکی هم‌زمان اشاره دارد. در شرح کو نایت گل ختمی ذکر شده است؛ فاصله مصرف مربوط به ریشه را بدون تطبیق بخش گیاه و بروشور وارد نکنید. هم‌پوشانی استامینوفن، آنتی‌هیستامین و ضداحتقان در داروهای سرماخوردگی هم‌زمان بررسی شود؛ این هشدار عمومی به معنی وجود این مواد در هر یک از ده محصول نیست.",
       "warningsFa": "وجود عسل در فرآورده خوراکی برای شیرخوار زیر ۱۲ ماه خطر بوتولیسم دارد. EMA مصرف فرآورده برگ پیچک را زیر ۲ سال به‌دلیل خطر تشدید علائم تنفسی منع می‌کند. عبور از این سن‌ها مجوز مصرف محصول ترکیبی نیست. تک‌نگار آویشن EMA به Thymus vulgaris و Thymus zygis مربوط است. حد سن به نوع آماده‌سازی بستگی دارد. برای برونکوتیدی، آویشن شیرازی (Zataria multiflora) گزارش شده است؛ سن یا اثربخشی تک‌نگار را به این گونه تعمیم ندهید. برای عصاره ریشه پلارگونیوم گزارش‌هایی از مشکلات کبدی با فراوانی نامعلوم وجود دارد. سن مصرف قطره پلارژین باید با مشخصات عصاره و بروشور ایران تطبیق داده شود. فرآورده‌های این گروه جایگزین درمان آسم نیستند. کبودی لب، فرورفتگی قفسه سینه یا تقلا برای نفس کشیدن نیاز به ارزیابی اورژانسی دارد. تک‌نگار نهایی EMA، بازنگری دوم مورخ ۲۹ مه ۲۰۲۴، برای آماده‌سازی‌های مشمول مصرف خوراکی زیر ۳ سال را توصیه نمی‌کند و در ۳ تا ۵ سال فقط شکل مایع را مطرح می‌کند؛ خلاصه عمومی قدیمی سن ۶ سال را ذکر کرده است. این تغییر مجوز سن یا دوز برای فرآورده ایران نیست. اندیکاسیون مشمول تک‌نگار تسکین علائم سرماخوردگی بر پایه مصرف سنتی است؛ دستور فروشگاه برای شیرخوار تأیید نیست. آسماویت در چند منبع داروخانه‌ای ایران مکمل مولتی‌ویتامین و مینرال همراه لیزین و بیوفلاونوئید معرفی شده است. این داده‌ها هویت دقیق یا مقدار ترکیبات را تأیید نمی‌کنند؛ از توصیه آن به عنوان ضدسرفه، درمان کنترل‌کننده آسم یا داروی نجات‌بخش پرهیز شود. در تک‌نگار بازنگری دوم، سمیت کبدی و هپاتیت گزارش شده است؛ در صورت علائم آسیب کبدی مصرف قطع و ارزیابی پزشکی انجام شود. تداوم علائم بیش از یک هفته یا تشدید آنها نیازمند بررسی پزشکی است. نکته بازبینی ۲۰۲۶۱۲۲۳: no_age_dose_comparison_or_unverified_storage_activation نکته بازبینی ۲۰۲۶۱۲۲۳: پشت کارتن ۲۰۰ mL، صاحب پروانه، تولیدکننده، شکل دقیق و پنل ترکیبات؛ سپس تعیین دسته دقیق. در کودکان زیر ۴ تا ۶ سال، داروهای ترکیبی سرفه/سرماخوردگی بدون تجویز پزشک توصیه نمی‌شوند.",
-      "storageFa": "در دمای اتاق، دور از گرما، نور مستقیم و دسترس کودک نگهداری شود؛ درب بطری پس از هر بار مصرف محکم بسته شود.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۲۵ درجه سانتی‌گراد، در جای خشک و دور از نور و دید و دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
+        "https://drugkade.com/wp-content/uploads/2026/07/InShot_20260712_221210903.jpg",
+        "https://drugkade.com/wp-content/uploads/2026/07/InShot_20260712_221052761.jpg",
         "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
         "https://darunex.com/wp-content/uploads/2025/01/a83f48ea574bec7c74de37b819b8475334c7e144_1685458663-600x600.jpg",
         "https://darunex.com/wp-content/uploads/2025/01/97697c8bafda4eaa0f6322701a80385ec0ad0200_1685458668.jpg",
@@ -10731,11 +10732,22 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "راهنمای عمومی دسته: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+      "afterOpeningNoteFa": "پس از مصرف درب بطری کاملاً بسته شود؛ خارج از یخچال نگهداری و حداکثر تا سه ماه بعد از اولین بازشدن بطری مصرف شود.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "مولتی‌ویتامین و مواد معدنی + ال-لیزین + بیوفلاونوئیدهای مرکبات"
+      "genericOrActiveDisplayFa": "مولتی‌ویتامین و مواد معدنی + ال-لیزین + بیوفلاونوئیدهای مرکبات",
+      "review365StorageEvidence": {
+        "snapshotRow": 1,
+        "sources": [
+          "https://drugkade.com/wp-content/uploads/2026/07/InShot_20260712_221210903.jpg",
+          "https://drugkade.com/wp-content/uploads/2026/07/InShot_20260712_221052761.jpg"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": "پس از مصرف درب بطری کاملاً بسته شود؛ خارج از یخچال نگهداری و حداکثر تا سه ماه بعد از اولین بازشدن بطری مصرف شود.",
+        "afterPreparation": null
+      }
     },
     {
       "key": "family:bb-cold-goldaru",
@@ -17643,8 +17655,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "وجود یا عدم وجود فلوراید (ppm) و توصیه سنی روی تیوپ باید پیش از استفاده بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "فقط مدل آبی توتی‌فروتی: در محل خشک و خنک، دمای ۲۰ تا ۳۰ درجه سانتی‌گراد و دور از تابش مستقیم نور خورشید نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -17653,12 +17665,12 @@
         "strength",
         "manufacturer",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://darunet.com/wp-content/uploads/2026/09/خمیر-دندان-ژله-ای-کودک-لبوبو-میس-3.jpg",
         "https://ebneyamin.ir/Store/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%DB%8C%D8%B3%D9%88%DB%8C%DA%A9-%D9%85%D8%AF%D9%84-%D9%84%D8%A8%D9%88%D8%A8%D9%88-%D8%AD%D8%AC%D9%85-50-%D9%85/",
         "https://daroozhi.com/product/misswake-labubu-kids-toothpaste/",
         "https://ebneyamin.ir/Store/misswake-labubu-kids-toothpaste-50-ml/",
@@ -17679,11 +17691,21 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۵۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "فرآورده بهداشت دهان/لثه کودک (وجود یا عدم وجود فلوراید از روی برچسب کنترل شود)"
+      "genericOrActiveDisplayFa": "فرآورده بهداشت دهان/لثه کودک (وجود یا عدم وجود فلوراید از روی برچسب کنترل شود)",
+      "review365StorageEvidence": {
+        "snapshotRow": 407,
+        "sources": [
+          "https://darunet.com/wp-content/uploads/2026/09/خمیر-دندان-ژله-ای-کودک-لبوبو-میس-3.jpg"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": null,
+        "afterPreparation": null
+      }
     },
     {
       "key": "family:firooz-zinc-10-50",
@@ -31600,18 +31622,18 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "مترونیدازول: اجتناب از مصرف همزمان؛ سایر تداخلات نیازمند بررسی.",
       "warningsFa": "در کودک خردسال خطر خفگی و محدودیت سنی بررسی شود. مصرف همزمان مترونیدازول به دلیل خطر واکنش شدید پوستی اجتناب شود. در انتروبیاز طبق CDC تکرار درمان پس از دو هفته برای کرم‌های تازه خارج‌شده از تخم ضروری است؛ در کودک زیر دو سال ارزیابی سود و زیان لازم است. رژیم سایر انگل‌ها متفاوت است. در انتروبیاز، رعایت بهداشت دست و ارزیابی درمان همزمان افراد خانواده و مراقبان برای کاهش عفونت مجدد اهمیت دارد؛ سن، بارداری و شرایط منع مصرف هر فرد جداگانه بررسی شوند. برچسب EMVERM آمریکا مصرف از دو سالگی را پوشش می‌دهد؛ در شیرخوار زیر یک سال تشنج گزارش شده است. در درمان طولانی یا دوز بالاتر از رژیم معمول خطر نوتروپنی و آگرانولوسیتوز نیازمند پایش CBC است. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود. پس از انقضا مصرف نشود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://www.mofidpharma.com/ProductDetail/10",
         "https://pillix.ir/medicine/med-uxuh",
         "https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html",
         "https://www.darooyab.ir"
@@ -31629,12 +31651,22 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ قرص در ۱۰ بلیستر",
       "reportedStrengthDisplayFa": "۱۰۰ میلی‌گرم (mg)",
-      "genericOrActiveDisplayFa": "مبندازول"
+      "genericOrActiveDisplayFa": "مبندازول",
+      "review365StorageEvidence": {
+        "snapshotRow": 229,
+        "sources": [
+          "https://www.mofidpharma.com/ProductDetail/10"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": null,
+        "afterPreparation": null
+      }
     },
     {
       "key": "family:albendazole-cipla-400",
@@ -34326,8 +34358,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "وجود آلرژن‌ها (گندم، شیر، بادام/مغزها، سویا)، قند افزوده و آهن روی جدول تغذیه‌ای بسته بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "قوطی را در جای خشک و خنک، نه در یخچال، نگهداری کنید و پس از هر بار استفاده در آن را محکم ببندید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -34335,14 +34367,16 @@
         "strength",
         "manufacturer",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
-        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-3/",
+        "https://payadaroo.com/wp-content/uploads/2021/11/سوپرامیل-3-شیر-خشک-Supramil-3-Milk-Powder-3.jpg",
+        "https://payadaroo.com/wp-content/uploads/2021/11/سوپرامیل-3-شیر-خشک-Supramil-3-Milk-Powder-2.jpg",
+        "https://payadaroo.com/wp-content/uploads/2021/11/سوپرامیل-3-شیر-خشک-Supramil-3-Milk-Powder-1.jpg",
         "https://payadaroo.com/product/شیر-خشک-سوپرامیل-3/",
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-3/",
         "https://publications.aap.org/pediatrics/article/152/5/e2023064050/194469/Older-Infant-Young-Child-Formulas?autologincheck=redirected",
         "https://www.darooyab.ir",
         "https://www.darukade.com"
@@ -34360,11 +34394,24 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "محتویات قوطی پس از بازشدن حداکثر تا ۳۰ روز مصرف شود. شیر آماده‌شده ظرف یک ساعت مصرف شود؛ شیر باقی‌مانده پس از تغذیه در شیشه نگهداری نشود.",
       "labelScriptPriority": "persian_primary",
       "labelScriptNoteFa": "تصویر جلو با برچسب فارسی در بررسی V33 ثبت شده است؛ وزن دقیق روی بسته نیازمند تطبیق نهایی است.",
       "reportedPackDisplayFa": "۴۰۰ گرم (g)",
-      "genericOrActiveDisplayFa": "شیر کودکان در حال رشد؛ DHA و AA گزارش‌شده"
+      "genericOrActiveDisplayFa": "شیر کودکان در حال رشد؛ DHA و AA گزارش‌شده",
+      "review365StorageEvidence": {
+        "snapshotRow": 112,
+        "sources": [
+          "https://payadaroo.com/wp-content/uploads/2021/11/سوپرامیل-3-شیر-خشک-Supramil-3-Milk-Powder-3.jpg",
+          "https://payadaroo.com/wp-content/uploads/2021/11/سوپرامیل-3-شیر-خشک-Supramil-3-Milk-Powder-2.jpg",
+          "https://payadaroo.com/wp-content/uploads/2021/11/سوپرامیل-3-شیر-خشک-Supramil-3-Milk-Powder-1.jpg",
+          "https://payadaroo.com/product/شیر-خشک-سوپرامیل-3/"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": "محتویات قوطی پس از بازشدن حداکثر تا ۳۰ روز مصرف شود.",
+        "afterPreparation": "شیر آماده‌شده ظرف یک ساعت مصرف شود؛ شیر باقی‌مانده پس از تغذیه در شیشه نگهداری نشود."
+      }
     },
     {
       "key": "family:aptakid-pronutra-3plus-400",
@@ -39343,8 +39390,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "از تماس مستقیم با چشم جلوگیری شود؛ در پوست آتوپیک یا خشک، ترکیبات ملایم و فاقد عطر با پزشک بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای مناسب و دور از دسترس کودکان نگهداری شود. از قرار دادن در معرض تابش مستقیم آفتاب خودداری کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -39353,12 +39400,13 @@
         "strength",
         "manufacturer",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://asamdaroo.com/wp-content/uploads/2024/07/Adra-Baby-Bath-Gel-250-ml.jpg",
+        "https://asamdaroo.com/wp-content/uploads/2024/07/Adra-Baby-Bath-Gel.jpg",
         "https://www.davacenter.com/product/adra-baby-gel-250ml/",
         "https://www.darukade.com",
         "https://mosbatesabz.com"
@@ -39377,11 +39425,22 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۵۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "فرمولاسیون شوینده ملایم پوست/موی کودک (فهرست کامل INCI روی بطری کنترل شود)"
+      "genericOrActiveDisplayFa": "فرمولاسیون شوینده ملایم پوست/موی کودک (فهرست کامل INCI روی بطری کنترل شود)",
+      "review365StorageEvidence": {
+        "snapshotRow": 333,
+        "sources": [
+          "https://asamdaroo.com/wp-content/uploads/2024/07/Adra-Baby-Bath-Gel-250-ml.jpg",
+          "https://asamdaroo.com/wp-content/uploads/2024/07/Adra-Baby-Bath-Gel.jpg"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": null,
+        "afterPreparation": null
+      }
     },
     {
       "key": "family:medipain-baby-syndet-100",
@@ -54019,8 +54078,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "وجود یا عدم وجود فلوراید (ppm) و توصیه سنی روی تیوپ باید پیش از استفاده بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "فقط مدل آبی توتی‌فروتی: در محل خشک و خنک، دمای ۲۰ تا ۳۰ درجه سانتی‌گراد و دور از تابش مستقیم نور خورشید نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -54028,12 +54087,12 @@
         "active",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://darunet.com/wp-content/uploads/2026/09/دهانشویه-کودک-لبوبو-میسویک-2.jpg",
         "https://www.ramin24.com/products/83048",
         "https://www.darukade.com"
       ],
@@ -54051,11 +54110,21 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "فرآورده بهداشت دهان/لثه کودک (وجود یا عدم وجود فلوراید از روی برچسب کنترل شود)"
+      "genericOrActiveDisplayFa": "فرآورده بهداشت دهان/لثه کودک (وجود یا عدم وجود فلوراید از روی برچسب کنترل شود)",
+      "review365StorageEvidence": {
+        "snapshotRow": 412,
+        "sources": [
+          "https://darunet.com/wp-content/uploads/2026/09/دهانشویه-کودک-لبوبو-میسویک-2.jpg"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": null,
+        "afterPreparation": null
+      }
     },
     {
       "key": "pack:misswake-labubu-mouthwash-pink",
@@ -58297,7 +58366,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "دور از نور، رطوبت و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود. دمای نگهداری را از روی برچسب همین بطری بررسی کنید.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -58310,6 +58379,7 @@
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://www.rahapharm.com/wp-content/uploads/2024/11/salbutamol.webp",
         "https://www.rahapharm.com/product/salbutamol-syrup/",
         "https://www.darooyab.ir"
       ],
@@ -58326,12 +58396,23 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+      "afterOpeningNoteFa": "پس از هر بار مصرف درپوش ظرف محکم بسته شود.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۲ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "سالبوتامول به صورت سولفات"
+      "genericOrActiveDisplayFa": "سالبوتامول به صورت سولفات",
+      "partialStorage313": {
+        "snapshotRow": 313,
+        "sources": [
+          "https://www.rahapharm.com/wp-content/uploads/2024/11/salbutamol.webp",
+          "https://www.rahapharm.com/product/salbutamol-syrup/"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "light_moisture_freezing_closure_only",
+        "afterOpening": "پس از هر بار مصرف درپوش ظرف محکم بسته شود.",
+        "afterPreparation": null
+      }
     },
     {
       "key": "pack:lorextadin-kharazmi-120",
