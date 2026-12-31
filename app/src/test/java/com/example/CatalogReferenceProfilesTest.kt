@@ -449,7 +449,9 @@ class CatalogReferenceProfilesTest {
         )
         val batch353 = rawByKey.filterValues { it.has("storageReview353") }
         val review353 = batch353.filterValues { it.getJSONObject("storageReview353").getString("scope") == "package_storage_only" }.keys
-        val verifiedStorageAdditions = review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val batch336 = rawByKey.filterValues { it.has("storageReview336") }
+        val review336 = batch336.filterValues { it.getJSONObject("storageReview336").getString("scope") == "package_storage_only" }.keys
+        val verifiedStorageAdditions = review336 + review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30"
@@ -602,7 +604,7 @@ class CatalogReferenceProfilesTest {
         assertEquals(archivedExactStorage - storageHolds, profiles.values.filter { it.storageExact }.map { it.key }.toSet())
         val reconciled = rawByKey.filterValues { it.optString("storageReconciliation20261226") == "exact_package_source_required" }.keys
         assertEquals(reviewedKeys, reconciled)
-        for (key in reconciled - verifiedStorageAdditions - secondary359 - "base:alhavi-adokid") {
+        for (key in reconciled - verifiedStorageAdditions - secondary359 - "base:alhavi-adokid" - "family:ibukim-hakim") {
             val profile = requireNotNull(profiles[key])
             assertFalse(profile.storageExact)
             assertTrue(profile.storageFa.contains("بروشور همین بسته تأیید نشده"))
@@ -890,6 +892,12 @@ class CatalogReferenceProfilesTest {
                 } else if (obj.getString("key") == "base:pediabest-ad-drops") {
                     assertTrue(obj.getString("storageFa").contains("برچسب آرشیوی"))
                     assertTrue(obj.getString("afterOpeningNoteFa").contains("برچسب آرشیوی"))
+                } else if (obj.has("storageReview178")) {
+                    assertEquals("general_storage_different_volume_only", obj.getJSONObject("storageReview178").getString("scope"))
+                } else if (obj.has("storageReview306")) {
+                    assertTrue(obj.getJSONObject("storageReview306").getString("scope") in setOf("manufacturer_form_strength_no_volume", "general_guidance_only"))
+                } else if (obj.getString("key") in batch336) {
+                    assertTrue(obj.getJSONObject("storageReview336").getString("scope") in setOf("matching_label_only", "general_guidance_only", "prepared_and_opened_only"))
                 } else if (obj.getString("key") in secondary359 || obj.getString("key") in batch353) assertTrue(obj.getString("storageFa").startsWith("راهنمای عمومی بر اساس منبع ثانویه")) else assertEquals("شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.", obj.getString("storageFa"))
                 assertTrue(obj.getJSONArray("missingFields").toString().contains("\"storageExact\""))
                 assertNotEquals("high", obj.getString("completenessTier"))
@@ -907,10 +915,45 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(307, storageQuarantinedCount)
+        assertEquals(277, storageQuarantinedCount)
+        val crossVolume = rawByKey.filterValues { it.has("storageReview178") }
+        assertEquals(3, crossVolume.size)
+        for ((key, raw) in crossVolume) {
+            val entry = profiles.getValue(key)
+            assertFalse(entry.storageExact)
+            assertTrue("storageExact" in entry.missingFields)
+            val source = rawByKey.getValue(raw.getJSONObject("storageReview178").getString("referenceKey"))
+            assertNotEquals(raw.getString("reportedPackFa"), source.getString("reportedPackFa"))
+            assertTrue(entry.storageFa.startsWith("راهنمای عمومی از بستهٔ "))
+            assertTrue(entry.storageFa.endsWith(source.getString("storageFa")))
+        }
+        val general306 = rawByKey.filterValues { it.has("storageReview306") }
+        assertEquals(15, general306.size)
+        for ((key, raw) in general306) {
+            val entry = profiles.getValue(key)
+            assertFalse(entry.storageExact)
+            assertTrue("storageExact" in entry.missingFields)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val makerNote = key == "family:ibukim-hakim" || key == "family:metoclopramide-hakim-15"
+            assertTrue(entry.storageFa.startsWith(if (makerNote) "طبق بروشور حکیم برای همین شکل و قدرت، بدون ذکر حجم" else "راهنمای عمومی بر اساس منبع ثانویه"))
+        }
+        assertEquals(40, batch336.size)
+        assertEquals(30, review336.size)
+        assertEquals(setOf("family:olantin-sina-5"), review336.intersect(batch353.keys))
+        assertEquals(setOf("family:mupirocin-najo-oint-15","family:irox-kids-dental-strawberry","family:vitane-kids-plus-drops-30"), review336.intersect(secondary359))
+        for ((key, raw) in batch336) {
+            val entry = profiles.getValue(key)
+            assertEquals(key in review336, entry.storageExact)
+            assertEquals(key !in review336, "storageExact" in entry.missingFields)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val evidence = raw.getJSONObject("storageReview336")
+            if (!evidence.isNull("afterOpening") || !evidence.isNull("afterPreparation")) {
+                assertEquals(raw.getString("afterOpeningNoteFa"), atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa))
+            }
+        }
         assertEquals(36, batch353.size)
         assertEquals(17, review353.size)
-        for ((key, raw) in batch353) {
+        for ((key, raw) in batch353.filterKeys { it !in review336 }) {
             val entry = profiles.getValue(key)
             assertEquals(key in review353, entry.storageExact)
             assertEquals(key !in review353, "storageExact" in entry.missingFields)
@@ -923,7 +966,7 @@ class CatalogReferenceProfilesTest {
         assertEquals(review359, rawByKey.filterValues { it.has("review359StorageEvidence") }.keys)
         assertEquals(secondary359, rawByKey.filterValues { it.has("secondaryStorage359") }.keys)
         assertEquals(94, (review359 + secondary359).size)
-        for (key in review359 + secondary359) {
+        for (key in (review359 + secondary359) - review336) {
             val entry = profiles.getValue(key)
             assertEquals(key in review359, entry.storageExact)
             assertEquals(key in secondary359, "storageExact" in entry.missingFields)
@@ -1012,7 +1055,7 @@ class CatalogReferenceProfilesTest {
                 assertTrue(note.orEmpty().contains("۲۱ روز"))
             }
         }
-        assertFalse(requireNotNull(profiles["family:ciplex-sina-5"]).storageExact)
+        assertTrue(requireNotNull(profiles["family:ciplex-sina-5"]).storageExact)
         assertEquals(newStorage32, rawByKey.filterValues { it.has("scopedStorageEvidence32") }.keys)
         assertEquals(32, newStorage32.size)
         for (key in newStorage32) {
@@ -1158,7 +1201,7 @@ class CatalogReferenceProfilesTest {
             assertTrue(spray.storageFa.contains("یخ‌زدگی"))
             assertTrue(rawByKey.getValue(key).getJSONObject("nasalStorageEvidence").isNull("firstOpeningDays"))
         }
-        assertFalse(requireNotNull(profiles["family:rhinop-drop-065"]).storageExact)
+        assertTrue(requireNotNull(profiles["family:rhinop-drop-065"]).storageExact)
         assertEquals(10, eyeDrop28dCount)
         assertEquals(1, orsStorageCount)
         assertEquals(3, packConflictReviewedCount)
@@ -1216,8 +1259,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(153, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(558, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(148, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(563, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             4,
             notes.zip(displayNotes)
