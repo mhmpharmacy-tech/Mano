@@ -70,7 +70,6 @@ function SituationIllustration({situation}:{situation:number}) {
     {situation===2&&<g fill="#ed927e" stroke="none"><ellipse cx="62" cy="51" rx="10" ry="6"/><ellipse cx="82" cy="49" rx="7" ry="5"/></g>}
     {situation===3&&<g fill="#ed927e" stroke="#b35d4c"><ellipse cx="68" cy="51" rx="14" ry="8"/><circle cx="48" cy="42" r="3"/><circle cx="87" cy="44" r="3"/><circle cx="88" cy="61" r="3"/></g>}
     {situation===4&&<g><path d="M104 9l17 29H88z" fill="#ffe2bf" stroke="#ad5529"/><path d="M104 18v10m0 4v2" stroke="#ad5529" strokeWidth="3"/></g>}
-    {situation===4&&<g><path d="M104 9l17 29H88z" fill="#ffe2bf" stroke="#ad5529"/><path d="M104 18v10m0 4v2" stroke="#ad5529" strokeWidth="3"/></g>}
   </svg>;
 }
 
