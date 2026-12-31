@@ -1056,3 +1056,16 @@ test('Irox Vanilla 0508003 is a distinct manufacturer reference without a substi
   assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
   assert.equal(atlasProductPhotoState(key).kind, 'available');
 });
+
+
+test('approved Vitarol carton retains its captured source and visual-only scope', () => {
+  const row = intake.items.find(item => item.key === 'pack:vitarol-kharazmi-d3-30')!;
+  const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+  assert.equal(row.evidenceType, 'market_and_reviewed_pack');
+  assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+  assert.equal(receipt.clinicalApprovalGranted, false);
+  assert.equal(receipt.sourceCapturePath, 'docs/review/vitarol-20261231/source-web-capture.png');
+  const bytes = readFileSync(new URL('../../docs/review/vitarol-20261231/source-web-capture.png', import.meta.url));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), '0caec6494c2e8b42eb437f1255915960128a4299c5f7663cb0c82c97964b4408');
+  assert.ok(!isAtlasOwnerPackageEntry({ ...row, photo: { ...row.photo!, sha256: '0'.repeat(64) } }));
+});
