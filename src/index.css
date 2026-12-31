@@ -1577,8 +1577,8 @@ details[open] > *:not(summary) {
   .guide-group > button > div {display:grid;grid-template-columns:4px minmax(0,1fr);gap:8px;width:100%}
   .guide-group > button > div > span:first-child {grid-row:1 / span 2}
   .guide-group .guide-art[data-detailed=false] {grid-column:2;width:min(100%,104px)}
-  .guide-group .guide-art[data-detailed=false]:is([data-count="2"],[data-count="3"]) {width:min(100%,312px);grid-template-columns:repeat(3,minmax(0,1fr))}
-  .guide-group .guide-art[data-count="2"] {width:min(100%,218px);grid-template-columns:repeat(2,minmax(0,1fr))}
+  .guide-group .guide-art[data-detailed=false][data-count="3"] {width:min(100%,312px);grid-template-columns:repeat(auto-fit,minmax(min(100%,82px),1fr))}
+  .guide-group .guide-art[data-detailed=false][data-count="2"] {width:min(100%,218px);grid-template-columns:repeat(2,minmax(0,1fr))}
   .guide-group > button > div > div {grid-column:2}
 }
 

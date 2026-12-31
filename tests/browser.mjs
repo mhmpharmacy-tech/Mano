@@ -945,6 +945,8 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     await art.scrollIntoViewIfNeeded();
     await art.locator('[data-image-state="loaded"]').waitFor();
     const img = art.locator("img");
+    assert.equal(await img.getAttribute("loading"), "eager", slug+" filtered images must load eagerly");
+    assert.equal(await img.getAttribute("fetchpriority"), "high");
     assert.ok(await img.evaluate(el=>el.complete && el.naturalWidth===1600 && el.naturalHeight===1600));
     const box = await img.boundingBox();
     assert.ok(box && box.width>=80 && Math.abs(box.width-box.height)<=2,slug+" image must be visible in a square frame");
@@ -959,6 +961,12 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await vitaminArt.scrollIntoViewIfNeeded();
   await vitaminArt.locator('[data-image-state="loaded"]').nth(2).waitFor();
   assert.equal(await vitaminArt.locator('[data-guide-pack]').count(),3);
+  const guideViewport = page.viewportSize();
+  await page.setViewportSize({width:320,height:guideViewport.height});
+  const widths = await vitaminArt.locator('img').evaluateAll(images=>images.map(img=>img.getBoundingClientRect().width));
+  assert.ok(widths.length===3 && widths.every(w=>w>=80), 'All three supplement packs must remain readable at 320px');
+  await assertNoPageOverflow(page,"Narrow supplement guide");
+  await page.setViewportSize(guideViewport);
   await assertNoPageOverflow(page,"Multi-package guide images");
   await page.getByTestId("med-cat-filter-all").click();
   await page.getByTestId("medicine-overlap-open").click();
