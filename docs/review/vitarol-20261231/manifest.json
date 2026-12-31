@@ -1,0 +1,19 @@
+{
+  "scope": "visual_identification_only",
+  "productKey": "pack:vitarol-kharazmi-d3-30",
+  "sourcePage": "https://darunet.com/product/kharazmi-vitarol/",
+  "sourceImage": "https://darunet.com/wp-content/uploads/2025/01/ویتارول-2.jpg",
+  "sourceKind": "web_capture_of_retail_promotional_image",
+  "sourceSha256": "0caec6494c2e8b42eb437f1255915960128a4299c5f7663cb0c82c97964b4408",
+  "candidateSha256": "94001211991bbb686dab11e04621b2b234181b47656f31983ac44d422cc5cc79",
+  "processing": "carton crop and background isolation; no generated label text",
+  "canvas": [
+    1600,
+    1600
+  ],
+  "format": "lossless_webp",
+  "rightsStatus": "not_verified",
+  "clinicalApprovalGranted": false,
+  "publicationStatus": "review_candidate",
+  "limitations": "Carton extracted from a promotional image; native carton resolution approximately 228 x 390 px. No bottle pictured."
+}
