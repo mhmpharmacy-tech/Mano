@@ -92,7 +92,10 @@ test('unapproved family references never enter the default visual shelf or exact
   assert.ok(reviewOnlyFamilyVisualKeys.has('family:asmavit-vitabiotics'));
   assert.ok(reviewOnlyFamilyVisualKeys.has('family:clobiotic-sina-10'));
   assert.ok(approvedFamilyBrowseVisuals.every(p=>!reviewOnlyFamilyVisualKeys.has(p.productKey)));
-  assert.equal(atlasProductPhotoState('family:asmavit-vitabiotics').kind, 'missing');
+  const asmavit = atlasProductPhotoState('family:asmavit-vitabiotics');
+  assert.ok(asmavit.kind === 'available' && asmavit.entry.representative);
+  assert.equal(asmavit.entry.visual.sha256, 'c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4');
+  assert.equal(asmavit.entry.visual.clinicalApprovalGranted, false);
   assert.ok(!profilePacks('medicine','کلوبیوتیک سینا — قطره چشمی ۰٫۵٪، ۱۰ میلی‌لیتر').some(p=>p.key==='family:clobiotic-sina-5'));
   for (const group of Object.keys(profileGroups) as ProfileGroup[]) {
     for (const pack of profilePacks(group,'')) assert.ok(published.entries.some(row=>row.productKey===pack.key && row.name===pack.name));
