@@ -32,7 +32,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":462,"missing_pack":34,"missing_manufacturer":215,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":462,"missing_pack":30,"missing_manufacturer":215,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -631,3 +631,16 @@ test('PediaBest iron conflicting retail strengths never authorize comparison or 
 });
 
  test('Racip exact key is reclassified without clinical or label approval',()=>{const p=d.items.find(x=>x.key==='family:rasip-raha');assert.ok(p);assert.equal(p.group,'medicine');assert.equal(p.drugGroup,'antihistamine');assert.equal(p.reportedIdentity?.strength,'2 mg/5 mL');assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.ok(!search('','appetite_growth','all','all').some(x=>x.key===p.key));assert.equal(ingredientReviewFor(p),null);assert.equal(validate(),true);});
+
+test('four reviewed family packs use reportedIdentity only and leave the missing-pack queue',()=>{
+ const missing=new Set(search('','all','all','all','missing_pack').map(x=>x.key));
+ for(const [id,pack] of Object.entries({'cerelac-almond-puree':'400 g','cerelac-wheat-milk':'400 g','tru-vital-rice-milk':'۵ ساشهٔ ۵۰ گرمی','babyline-hair-body-shampoo':'500 mL'})){
+  const key='family:'+id;
+  const item=d.items.find(x=>x.key===key);
+  assert.ok(item);
+  assert.equal(item.pack,null);
+  assert.equal(item.reportedIdentity?.pack,pack);
+  assert.equal(missing.has(key),false);
+  assert.equal(item.labelVerified,false);
+ }
+});
