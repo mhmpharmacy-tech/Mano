@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 351 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 350 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 351);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 360);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 350);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 361);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -2262,7 +2262,7 @@ test('Storage review: three Iranian packages, seven foreign references and nine 
   }
 });
 
-test('127 review: only the 77 shared notes appear in the atlas, never the 42 pharmacist references', () => {
+test('127 review: only the 76 shared notes appear in the atlas, never the 42 pharmacist references', () => {
   const read = (file:string) => JSON.parse(readFileSync(new URL('../data/clinical-rules/'+file+'.json',import.meta.url),'utf8')) as {
     audience:string; entries:Record<string,{text:string;scope:string;sources:string[]}>;
   };
@@ -2270,9 +2270,9 @@ test('127 review: only the 77 shared notes appear in the atlas, never the 42 pha
   const staff=read('storage-references-pharmacist');
   assert.equal(shared.audience,'shared');
   assert.equal(staff.audience,'pharmacist');
-  assert.equal(Object.keys(shared.entries).length,77);
+  assert.equal(Object.keys(shared.entries).length,76);
   assert.equal(Object.keys(staff.entries).length,42);
-  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,119);
+  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,118);
   for(const [key,note] of Object.entries({...shared.entries,...staff.entries})){
     const visible=Object.hasOwn(shared.entries,key);
     assert.equal(note.scope==='foreign',!visible);
@@ -2328,4 +2328,17 @@ test('MANO-306 keeps food, device and reconstitution instructions form-specific'
     assert.equal(row.storageExact, false);
   }
   assert.match(getCatalogReferenceProfile('family:alfamino-400-recall-review')!.administrationFa, /^پیش از بازکردن.*فراخوان/);
+});
+
+test('Jaber Nistat: 12 mL is final volume, not water to add; only prepared suspension has a seven-day clock',()=>{
+  const key='family:nystat-jaber';
+  const row=getCatalogReferenceProfile(key);
+  assert.ok(row?.storageExact);
+  assert.ok(!row.missingFields.includes('storageExact'));
+  assert.equal(row.reportedPackFa,'12 mL');
+  assert.match(row.storageFa,/پودر خشک.*کمتر از ۳۰.*دور از نور/);
+  assert.match(row.administrationFa,/دو مرحله تا خط نشانه.*۱۲ میلی‌لیتر حجم نهایی است، نه مقدار آب/);
+  const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+  assert.match(html,/پس از آماده‌سازی، سوسپانسیون تا ۷ روز در یخچال.*یخ‌زدگی/);
+  assert.doesNotMatch(html,/shared-storage-guidance|حجم بسته نامعلوم|۷ تا ۱۴ روز/);
 });
