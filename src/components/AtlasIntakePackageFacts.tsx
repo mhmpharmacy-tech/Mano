@@ -1,3 +1,4 @@
+import { getCatalogReferenceProfile } from '../domain/catalogReferenceProfiles.ts';
 import { AtlasDisclosure } from './AtlasDisclosure.tsx';
 import facts from '../data/catalog-review/owner-intake-label-facts.json';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
@@ -29,7 +30,11 @@ export function AtlasIntakePackageFacts({ productKey }: { productKey: string }) 
     <AtlasDisclosure title="روش استفاده و نگهداری" tone="guidance">
       {row?.labelPopulationFa && <p className="pb-2 text-sm leading-7">{row.labelPopulationFa}</p>}
       {row?.handlingFa && <p className="pb-2 text-sm leading-7">{row.handlingFa}</p>}
-      <p className="pb-2 text-sm leading-7">{row?.storageFa ?? 'نگهداری پیش و پس از بازکردن برای همین بسته هنوز تأیید نشده است.'}</p>
+      <p className="pb-2 text-sm leading-7">{row?.storageFa ?? (
+        getCatalogReferenceProfile(productKey)
+          ? 'شرایط نگهداری و نکات پس از بازکردن را در بخش «شرایط نگهداری» همین صفحه ببینید.'
+          : 'نگهداری پیش و پس از بازکردن برای همین بسته هنوز تأیید نشده است.'
+      )}</p>
       <p className="pb-3 text-xs leading-6">این صفحه برنامهٔ مصرف یا محاسبهٔ دوز ارائه نمی‌کند.</p>
     </AtlasDisclosure>
     <AtlasDisclosure title="چطور مطمئن شوم همین محصول است؟" tone="identity">

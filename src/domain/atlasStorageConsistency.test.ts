@@ -1,0 +1,18 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { AtlasIntakePackageFacts } from '../components/AtlasIntakePackageFacts.tsx';
+import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfileSections.tsx';
+
+test('FaceDoux 5% and 10%: missing intake text does not deny the reviewed PAO', () => {
+  for (const strength of [5, 10]) {
+    const productKey = `pack:facedoux-keratosome-urea-${strength}-75`;
+    const intake = renderToStaticMarkup(createElement(AtlasIntakePackageFacts, { productKey }));
+    const profile = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey }));
+    assert.match(intake, /بخش «شرایط نگهداری»/);
+    assert.doesNotMatch(intake, /نگهداری پیش و پس از بازکردن برای همین بسته هنوز تأیید نشده/);
+    assert.match(profile, /۶ ماه/);
+    assert.match(profile, /راهنمای عمومی بر اساس منبع ثانویه/);
+  }
+});
