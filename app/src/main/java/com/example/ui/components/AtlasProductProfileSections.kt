@@ -269,7 +269,10 @@ fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}"): Ma
         val strengthHeld = key == "base:sanostol-plus-iron"
         val exactIranSanostolIron = strengthHeld && optNullableString(obj, "reportedPackFa") == "155 mL"
         // Match Web: a contradictory exact/missing archive field cannot be presented as verified.
-        val storageHeld = key in setOf("base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200", "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids") ||
+        val reviewedFerroPack = key == "base:eurhovital-ferrokids" && obj.optString("reportedPackFa") == "30 mL" &&
+            obj.optBoolean("storageExact", false) && obj.optString("storageFa").contains("آهن ۱۵ میلی‌گرم در میلی‌لیتر") &&
+            obj.optString("afterOpeningNoteFa").contains("۳۰ روز")
+        val storageHeld = !reviewedFerroPack && key in setOf("base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200", "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids") ||
             (obj.optBoolean("storageExact", false) && "storageExact" in optStringList(obj, "missingFields"))
         val storageLabelPending = "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است."
         val ownerConfirmedFort = key == "family:bsk-kid3-fort-15"
