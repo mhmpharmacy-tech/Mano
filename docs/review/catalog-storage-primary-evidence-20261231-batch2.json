@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "f09a2424ab708da6ea89e95475e9a2b220797f6c",
+  "reviewDate": "2026-12-31",
+  "status": "REVIEW_ONLY_NOT_RUNTIME",
+  "scope": "Exact Iranian-market package storage; no dosing, clinical approval or public release.",
+  "count": 17,
+  "counts": {
+    "EXACT_PACKAGE_EVIDENCE_FOR_PHARMACIST": 6,
+    "PACK_MISMATCH_HOLD": 1,
+    "FORMULATION_EVIDENCE_PACK_NOT_PRINTED": 1,
+    "FORM_MISMATCH_HOLD": 1,
+    "STRENGTH_CONFLICT_HOLD": 1,
+    "EXACT_PACKAGE_PARTIAL_STORAGE": 2,
+    "CONFLICTING_OPENED_STORAGE_HOLD": 3,
+    "OPENED_STORAGE_UNRESOLVED_HOLD": 2
+  },
+  "notes": [
+    "Null means not evidenced, not zero or not applicable.",
+    "Do not turn these observations into approved storage rules until pharmacist review. Only exact pack matching is eligible; other strengths, volumes and brands remain unresolved.",
+    "Conflicts are recorded as competing claims, never as a usable storage instruction. Dates and source locators are evidence pointers, not immutable leaflet digests."
+  ],
+  "rows": [
+    {
+      "key": "family:clobiotic-sina-5",
+      "name": "کلوبیوتیک — کلرامفنیکل محلول قطره چشمی 0.5%، 5 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "لابراتوارهای سینا دارو",
+        "authorizationHolder": "لابراتوارهای سینا دارو",
+        "strength": "0.5%",
+        "pack": "5 میلی‌لیتر",
+        "form": "محلول قطره چشمی"
+      },
+      "status": "EXACT_PACKAGE_EVIDENCE_FOR_PHARMACIST",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
+          "kind": "manufacturer_product_page",
+          "locator": "معرفی فرآورده، هر دو حجم ۵ و ۱۰ میلی‌لیتر در بطری ۱۰ میلی‌لیتری",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
+          "kind": "manufacturer_product_page",
+          "locator": "شرایط نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "min": 2,
+            "max": 8
+          },
+          "refrigerate": true,
+          "protectFromFreezing": true,
+          "originalCarton": true
+        },
+        "afterOpening": {
+          "temperatureC": {
+            "maxExclusive": 30
+          },
+          "closeAfterUse": true
+        },
+        "afterPreparation": null,
+        "discard": {
+          "trigger": "first_open",
+          "duration": 21,
+          "unit": "day"
+        }
+      },
+      "conflictingClaims": [],
+      "notes": "سازنده صریحاً هر دو حجم را ذکر کرده است؛ مهلت عمومی ۲۸ روز را جایگزین این شاهد نکنید. نیاز به تأیید داروساز برای انتشار."
+    },
+    {
+      "key": "family:clobiotic-sina-10",
+      "name": "کلوبیوتیک — کلرامفنیکل محلول قطره چشمی 0.5%، 10 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "لابراتوارهای سینا دارو",
+        "authorizationHolder": "لابراتوارهای سینا دارو",
+        "strength": "0.5%",
+        "pack": "10 میلی‌لیتر",
+        "form": "محلول قطره چشمی"
+      },
+      "status": "EXACT_PACKAGE_EVIDENCE_FOR_PHARMACIST",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
+          "kind": "manufacturer_product_page",
+          "locator": "معرفی فرآورده، هر دو حجم ۵ و ۱۰ میلی‌لیتر در بطری ۱۰ میلی‌لیتری",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
+          "kind": "manufacturer_product_page",
+          "locator": "شرایط نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "min": 2,
+            "max": 8
+          },
+          "refrigerate": true,
+          "protectFromFreezing": true,
+          "originalCarton": true
+        },
+        "afterOpening": {
+          "temperatureC": {
+            "maxExclusive": 30
+          },
+          "closeAfterUse": true
+        },
+        "afterPreparation": null,
+        "discard": {
+          "trigger": "first_open",
+          "duration": 21,
+          "unit": "day"
+        }
+      },
+      "conflictingClaims": [],
+      "notes": "سازنده صریحاً هر دو حجم را ذکر کرده است؛ مهلت عمومی ۲۸ روز را جایگزین این شاهد نکنید. نیاز به تأیید داروساز برای انتشار."
+    },
+    {
+      "key": "family:ciplex-sina-10",
+      "name": "سیپلکس — سیپروفلوکساسین (به صورت هیدروکلراید) محلول قطره چشمی 0.3%، 10 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "لابراتوارهای سینا دارو",
+        "authorizationHolder": "لابراتوارهای سینا دارو",
+        "strength": "0.3%",
+        "pack": "10 میلی‌لیتر",
+        "form": "محلول قطره چشمی"
+      },
+      "status": "EXACT_PACKAGE_EVIDENCE_FOR_PHARMACIST",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://sinadarou.com/product/%D8%B3%D9%8A%D9%BE%D9%84%D9%83%D8%B3-%D8%B3%DB%8C%D9%BE%D8%B1%D9%88%D9%81%D9%84%D9%88%DA%A9%D8%B3%D8%A7%D8%B3%DB%8C%D9%86/",
+          "kind": "manufacturer_product_page",
+          "locator": "معرفی محصول، حجم و شرایط نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 30
+          },
+          "protectFromFreezing": true
+        },
+        "afterOpening": {
+          "closeAfterUse": true
+        },
+        "afterPreparation": null,
+        "discard": {
+          "trigger": "first_open",
+          "duration": 1,
+          "unit": "month"
+        }
+      },
+      "conflictingClaims": [],
+      "notes": "یک ماه را به تعداد ثابت روز تبدیل نکنید."
+    },
+    {
+      "key": "family:ciplex-sina-5",
+      "name": "سیپلکس — سیپروفلوکساسین (به صورت هیدروکلراید) محلول قطره چشمی 0.3%، 5 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "لابراتوارهای سینا دارو",
+        "authorizationHolder": "لابراتوارهای سینا دارو",
+        "strength": "0.3%",
+        "pack": "5 میلی‌لیتر",
+        "form": "محلول قطره چشمی"
+      },
+      "status": "PACK_MISMATCH_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://sinadarou.com/product/%D8%B3%D9%8A%D9%BE%D9%84%D9%83%D8%B3-%D8%B3%DB%8C%D9%BE%D8%B1%D9%88%D9%81%D9%84%D9%88%DA%A9%D8%B3%D8%A7%D8%B3%DB%8C%D9%86/",
+          "kind": "manufacturer_product_page",
+          "locator": "معرفی محصول، حجم و شرایط نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "conflictingClaims": [],
+      "notes": "صفحه سازنده فقط بطری ۱۰ میلی‌لیتری را معرفی می‌کند؛ به ۵ میلی‌لیتر تسری داده نشود."
+    },
+    {
+      "key": "family:ketoftalmic-sina-5",
+      "name": "کتوفتالمیک — کتوتیفن (به صورت فومارات) محلول قطره چشمی 0.025%، 5 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "لابراتوارهای سینا دارو",
+        "authorizationHolder": "لابراتوارهای سینا دارو",
+        "strength": "0.025%",
+        "pack": "5 میلی‌لیتر",
+        "form": "محلول قطره چشمی"
+      },
+      "status": "EXACT_PACKAGE_EVIDENCE_FOR_PHARMACIST",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://sinadarou.com/product/%D9%83%D8%AA%D9%88%D9%81%D8%AA%D8%A7%D9%84%D9%85%DB%8C%D9%83-%DA%A9%D8%AA%D9%88%D8%AA%DB%8C%D9%81%D9%86/",
+          "kind": "manufacturer_product_page",
+          "locator": "معرفی حجم ۵ میلی‌لیتری و شرایط نگهداری",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://sinadarou.com/product/%D9%83%D8%AA%D9%88%D9%81%D8%AA%D8%A7%D9%84%D9%85%DB%8C%D9%83-%DA%A9%D8%AA%D9%88%D8%AA%DB%8C%D9%81%D9%86/",
+          "kind": "manufacturer_product_page",
+          "locator": "شرایط نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 30
+          },
+          "protectFromFreezing": true
+        },
+        "afterOpening": {
+          "closeAfterUse": true
+        },
+        "afterPreparation": null,
+        "discard": {
+          "trigger": "first_open",
+          "duration": 1,
+          "unit": "month"
+        }
+      },
+      "conflictingClaims": [],
+      "notes": "زمان بر اساس ماه تقویمی در منبع گزارش شده است."
+    },
+    {
+      "key": "pack:kidizol-ddp-90",
+      "name": "کیدیزول دارودرمان پارس",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "دارودرمان پارس",
+        "strength": "2 میلی‌گرم در 1 میلی‌لیتر (امپرازول؛ پس از آماده‌سازی ساشه 180 میلی‌گرمی)",
+        "pack": "۹۰ میلی‌لیتر حلال و یک ساشه",
+        "form": "پودر و حلال برای تهیه سوسپانسیون خوراکی"
+      },
+      "status": "EXACT_PACKAGE_EVIDENCE_FOR_PHARMACIST",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://ddp-group.com/product/%DA%A9%DB%8C%D8%AF%DB%8C%D8%B2%D9%88%D9%84/",
+          "kind": "manufacturer_product_page",
+          "locator": "شرایط نگهداری؛ شناسه بسته: یک ساشه ۱۸۰ میلی‌گرمی با حلال ۹۰ میلی‌لیتری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 30
+          },
+          "protectFromLight": true,
+          "protectFromMoisture": true
+        },
+        "afterOpening": null,
+        "afterPreparation": {
+          "temperatureC": {
+            "min": 2,
+            "max": 8
+          },
+          "refrigerate": true
+        },
+        "discard": {
+          "trigger": "reconstitution",
+          "duration": 1,
+          "unit": "month"
+        }
+      },
+      "conflictingClaims": [],
+      "notes": "با نمونه‌های دیگر امپرازول یا قواعد عمومی ۷ تا ۱۴ روز جایگزین نشود؛ زمان مستقل نخستین بازکردن مشخص نشده است."
+    },
+    {
+      "key": "family:majan-kid-350",
+      "name": "پودر شیر ماجان کید ۳۵۰ گرم — شیر کودکان در حال رشد، نه شیرخشک نوزاد",
+      "marketIdentity": {
+        "brandAndManufacturer": "صنایع غذایی سولیکو (ماجان کاله)",
+        "authorizationHolder": "صنایع غذایی سولیکو (ماجان کاله)",
+        "strength": null,
+        "pack": "350 گرم",
+        "form": "پودر شیر کودکان در حال رشد"
+      },
+      "status": "EXACT_PACKAGE_EVIDENCE_FOR_PHARMACIST",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://majan-food.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%DB%8C%D8%AF-%D8%AA%D8%A7%D9%86%DB%8C%D9%84%D8%A7%DA%A9-%D8%A7%D8%B1%DA%AF%D8%A7%D9%86%DB%8C%DA%A9/",
+          "kind": "official_brand_product_page",
+          "locator": "مشخصات ۳۵۰ گرم؛ نکات مهم مصرف و نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "coolDry": true,
+          "refrigerate": false
+        },
+        "afterOpening": {
+          "coolDry": true,
+          "refrigerate": false,
+          "closeAfterUse": true
+        },
+        "afterPreparation": {
+          "usePromptly": true,
+          "doNotStorePrepared": true
+        },
+        "discard": {
+          "trigger": "first_open",
+          "duration": 4,
+          "unit": "week",
+          "preparedLeftovers": "discard"
+        }
+      },
+      "conflictingClaims": [],
+      "notes": "تطابق نام و وزن شیر رشد تانیلاک؛ سایت برند ایران تولید آلمان را ذکر می‌کند و هویت شرکت تولیدکننده نباید از این ثبت استنباط شود."
+    },
+    {
+      "key": "family:allerband-darudarman-120",
+      "name": "آلربند — فکسوفنادین هیدروکلراید سوسپانسیون خوراکی 30 mg/5 mL، 120 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "دارودرمان پارس",
+        "authorizationHolder": "دارودرمان پارس",
+        "strength": "30 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "form": "سوسپانسیون خوراکی"
+      },
+      "status": "FORMULATION_EVIDENCE_PACK_NOT_PRINTED",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://ddp-group.com/wp-content/uploads/2026/06/Alerband-susp.-LEaflet.pdf",
+          "kind": "manufacturer_leaflet_pdf",
+          "locator": "صفحه ۱: نام/قدرت؛ صفحه ۲: شرایط نگهداری",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://pillix.ir/medicine/med-j3qh",
+          "kind": "local_market_identity_secondary",
+          "locator": "حجم ۱۲۰ میلی‌لیتر و قدرت ۳۰ میلی‌گرم در ۵ میلی‌لیتر",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 30
+          },
+          "protectFromLight": true,
+          "protectFromMoisture": true,
+          "refrigerate": false
+        },
+        "afterOpening": {
+          "closeAfterUse": true
+        },
+        "afterPreparation": null,
+        "discard": null
+      },
+      "conflictingClaims": [],
+      "notes": "بروشور رسمی حجم بطری را تعیین نمی‌کند؛ شاهد بازار مکمل است نه شاهد مستقل نگهداری بسته؛ زمان دورریز بازشدن ذکر نشده است."
+    },
+    {
+      "key": "family:rinosaltin-sina",
+      "name": "رینوسالتین — سدیم کلراید قطره بینی 0.65%، 20 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "لابراتوارهای سینا دارو",
+        "authorizationHolder": "لابراتوارهای سینا دارو",
+        "strength": "0.65%",
+        "pack": "20 میلی‌لیتر",
+        "form": "قطره بینی"
+      },
+      "status": "FORM_MISMATCH_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://sinadarou.com/product/%D8%B1%D9%8A%D9%86%D9%88%D8%B3%D8%A7%D9%84%D8%AA%D9%8A%D9%86-%D8%B3%D8%AF%DB%8C%D9%85-%DA%A9%D9%84%D8%B1%D8%A7%DB%8C%D8%AF/",
+          "kind": "manufacturer_product_page",
+          "locator": "معرفی محصول، بسته و جدول نیاز به یخچال",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "conflictingClaims": [],
+      "notes": "سازنده اسپری بینی ۰٫۶۵٪ ۲۰ میلی‌لیتر را معرفی می‌کند، در حالی که پروفایل قطره بینی ثبت کرده است؛ نیاز به تطابق فرم."
+    },
+    {
+      "key": "family:restanex-sina-nasal-20",
+      "name": "رستانکس — مومتازون فوروآت اسپری سوسپانسیون بینی 0.05%، 20 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "لابراتوارهای سینا دارو",
+        "authorizationHolder": "لابراتوارهای سینا دارو",
+        "strength": "0.05%",
+        "pack": "20 میلی‌لیتر",
+        "form": "اسپری سوسپانسیون بینی"
+      },
+      "status": "STRENGTH_CONFLICT_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://sinadarou.com/product/%D8%B1%D8%B3%D8%AA%D8%A7%D9%86%DA%A9%D8%B3-%D9%85%D9%88%D9%85%D8%AA%D8%A7%D8%B2%D9%88%D9%86/",
+          "kind": "manufacturer_product_page",
+          "locator": "معرفی محصول، بسته و جدول نیاز به یخچال",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "conflictingClaims": [],
+      "notes": "صفحه سازنده ۰٫۵۰ گرم در ۱۰۰ میلی‌لیتر و ۵۰ میکروگرم در پاف را ذکر کرده؛ غلظت ثبت‌شده ۰٫۰۵٪ است. نیاز به تطابق متن برچسب، نه تصحیح خودکار."
+    },
+    {
+      "key": "family:catosin-plus-sina-mdi-25-125",
+      "name": "کاتوسین پلاس — سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات اسپری استنشاقی با دوز اندازه‌گیری‌شده 25 µg + 125 µg/dose، 120 دوز",
+      "marketIdentity": {
+        "brandAndManufacturer": "لابراتوارهای سینا دارو",
+        "authorizationHolder": "لابراتوارهای سینا دارو",
+        "strength": "25 µg + 125 µg/dose",
+        "pack": "120 دوز",
+        "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
+      },
+      "status": "EXACT_PACKAGE_PARTIAL_STORAGE",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://sinadarou.com/product/%DA%A9%D8%A7%D8%AA%D9%88%D8%B3%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3-125-%D9%81%D9%84%D9%88%D8%AA%DB%8C%DA%A9%D8%A7%D8%B2%D9%88%D9%86%D8%B3%D8%A7%D9%84%D9%85%D8%AA%D8%B1%D9%88%D9%84/",
+          "kind": "manufacturer_product_page",
+          "locator": "معرفی محصول، بسته و جدول نیاز به یخچال",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "refrigerate": false
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "conflictingClaims": [],
+      "notes": "تطابق قدرت و تعداد ۱۲۰ پاف؛ فقط عدم نیاز به یخچال در مشخصات رسمی آمده؛ محدوده دما و پس از بازشدن تعیین نشده."
+    },
+    {
+      "key": "pack:salmex-sina-mdi-25-200",
+      "name": "سالمکس سینادارو ۲۵ میکروگرم در دوز",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی سینادارو",
+        "authorizationHolder": "داروسازی سینادارو",
+        "strength": "25 میکروگرم در هر پاف (سالمترول)",
+        "pack": "۲۰۰ پاف",
+        "form": "اسپری استنشاقی"
+      },
+      "status": "EXACT_PACKAGE_PARTIAL_STORAGE",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://sinadarou.com/product/%D8%B3%D8%A7%D9%84%D9%85%D9%83%D8%B3-%D8%B3%D8%A7%D9%84%D9%85%D8%AA%D8%B1%D9%88%D9%84/",
+          "kind": "manufacturer_product_page",
+          "locator": "معرفی محصول، بسته و جدول نیاز به یخچال",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "refrigerate": false
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "conflictingClaims": [],
+      "notes": "تطابق ۲۵ میکروگرم و ۲۰۰ پاف؛ فقط عدم نیاز به یخچال در مشخصات رسمی آمده؛ محدوده دما و پس از بازشدن تعیین نشده."
+    },
+    {
+      "key": "family:majan-almond-135",
+      "name": "حریره بادام ماجان کاله ۱۳۵ گرم",
+      "marketIdentity": {
+        "brandAndManufacturer": "صنایع غذایی سولیکو (ماجان کاله)",
+        "authorizationHolder": "صنایع غذایی سولیکو (ماجان کاله)",
+        "strength": null,
+        "pack": "135 گرم",
+        "form": "حریره"
+      },
+      "status": "CONFLICTING_OPENED_STORAGE_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://majan-food.com/product/%D8%AD%D8%B1%DB%8C%D8%B1%D9%87-%D8%A8%D8%A7%D8%AF%D8%A7%D9%85/",
+          "kind": "official_brand_product_page",
+          "locator": "مشخصات وزن ۱۳۵ گرم؛ ماندگاری بسته؛ شرایط پس از بازشدن در صورت وجود",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://majan-food.com/product-cat/ready-meal/",
+          "kind": "official_brand_category_faq",
+          "locator": "پرسش متداول درباره مدت نگهداری غذای آماده پس از بازشدن",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "ambient": true,
+          "reportedUnopenedShelfLife": {
+            "duration": 6,
+            "unit": "month",
+            "notExpiryFromPurchase": true
+          }
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "conflictingClaims": [
+        {
+          "sourceIndex": 0,
+          "phase": "first_open",
+          "refrigeratedHours": 24
+        },
+        {
+          "sourceIndex": 1,
+          "phase": "first_open",
+          "refrigeratedHours": 2
+        }
+      ],
+      "notes": "مدت پس از بازشدن برای انتشار مسدود بماند. ادعاهای سن مصرف از این صفحات استخراج نشده‌اند."
+    },
+    {
+      "key": "family:majan-grains-date",
+      "name": "پوره چندغله با خرما ماجان",
+      "marketIdentity": {
+        "brandAndManufacturer": "صنایع غذایی سولیکو (ماجان کاله)",
+        "authorizationHolder": "صنایع غذایی سولیکو (ماجان کاله)",
+        "strength": null,
+        "pack": "135 گرم",
+        "form": "پوره غذایی کودک"
+      },
+      "status": "CONFLICTING_OPENED_STORAGE_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://majan-food.com/product/%DA%86%D9%86%D8%AF-%D8%BA%D9%84%D9%87-%D8%A8%D8%A7-%D8%AE%D8%B1%D9%85%D8%A7/",
+          "kind": "official_brand_product_page",
+          "locator": "مشخصات وزن ۱۳۵ گرم؛ ماندگاری بسته؛ شرایط پس از بازشدن در صورت وجود",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://majan-food.com/product-cat/ready-meal/",
+          "kind": "official_brand_category_faq",
+          "locator": "پرسش متداول درباره مدت نگهداری غذای آماده پس از بازشدن",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "ambient": true,
+          "reportedUnopenedShelfLife": {
+            "duration": 6,
+            "unit": "month",
+            "notExpiryFromPurchase": true
+          }
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "conflictingClaims": [
+        {
+          "sourceIndex": 0,
+          "phase": "first_open",
+          "refrigeratedHours": 24
+        },
+        {
+          "sourceIndex": 1,
+          "phase": "first_open",
+          "refrigeratedHours": 2
+        }
+      ],
+      "notes": "مدت پس از بازشدن برای انتشار مسدود بماند. ادعاهای سن مصرف از این صفحات استخراج نشده‌اند."
+    },
+    {
+      "key": "family:majan-rice-135",
+      "name": "فرنی برنج ماجان کاله ۱۳۵ گرم",
+      "marketIdentity": {
+        "brandAndManufacturer": "صنایع غذایی سولیکو (ماجان کاله)",
+        "authorizationHolder": "صنایع غذایی سولیکو (ماجان کاله)",
+        "strength": null,
+        "pack": "135 گرم",
+        "form": "پودر فرنی کودک"
+      },
+      "status": "CONFLICTING_OPENED_STORAGE_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://majan-food.com/product/%D9%81%D8%B1%D9%86%DB%8C-%D8%A8%D8%B1%D9%86%D8%AC/",
+          "kind": "official_brand_product_page",
+          "locator": "مشخصات وزن ۱۳۵ گرم؛ ماندگاری بسته؛ شرایط پس از بازشدن در صورت وجود",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://majan-food.com/product-cat/ready-meal/",
+          "kind": "official_brand_category_faq",
+          "locator": "پرسش متداول درباره مدت نگهداری غذای آماده پس از بازشدن",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "ambient": true,
+          "reportedUnopenedShelfLife": {
+            "duration": 6,
+            "unit": "month",
+            "notExpiryFromPurchase": true
+          }
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "conflictingClaims": [
+        {
+          "sourceIndex": 0,
+          "phase": "first_open",
+          "refrigeratedHours": 24
+        },
+        {
+          "sourceIndex": 1,
+          "phase": "first_open",
+          "refrigeratedHours": 2
+        }
+      ],
+      "notes": "فرم/ترکیب نیاز به تطابق برچسب واقعی دارد؛ صفحات سازنده غذای آماده را معرفی می‌کنند. مدت پس از بازشدن برای انتشار مسدود بماند. ادعاهای سن مصرف از این صفحات استخراج نشده‌اند."
+    },
+    {
+      "key": "family:majan-wheat-honey-135",
+      "name": "فرنی گندم و عسل ماجان کاله ۱۳۵ گرم",
+      "marketIdentity": {
+        "brandAndManufacturer": "صنایع غذایی سولیکو (ماجان کاله)",
+        "authorizationHolder": "صنایع غذایی سولیکو (ماجان کاله)",
+        "strength": null,
+        "pack": "135 گرم",
+        "form": "پودر فرنی کودک"
+      },
+      "status": "OPENED_STORAGE_UNRESOLVED_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://majan-food.com/product/%DA%AF%D9%86%D8%AF%D9%85-%D9%88-%D8%B9%D8%B3%D9%84/",
+          "kind": "official_brand_product_page",
+          "locator": "مشخصات وزن ۱۳۵ گرم؛ ماندگاری بسته؛ شرایط پس از بازشدن در صورت وجود",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://majan-food.com/product-cat/ready-meal/",
+          "kind": "official_brand_category_faq",
+          "locator": "پرسش متداول درباره مدت نگهداری غذای آماده پس از بازشدن",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "ambient": true,
+          "reportedUnopenedShelfLife": {
+            "duration": 6,
+            "unit": "month",
+            "notExpiryFromPurchase": true
+          }
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "conflictingClaims": [
+        {
+          "sourceIndex": 1,
+          "phase": "first_open",
+          "refrigeratedHours": 2,
+          "scope": "category_only_not_package"
+        }
+      ],
+      "notes": "فرم/ترکیب نیاز به تطابق برچسب واقعی دارد؛ صفحات سازنده غذای آماده را معرفی می‌کنند. مدت پس از بازشدن برای انتشار مسدود بماند. ادعاهای سن مصرف از این صفحات استخراج نشده‌اند."
+    },
+    {
+      "key": "family:majan-wheat-135",
+      "name": "فرنی گندم ماجان کاله ۱۳۵ گرم",
+      "marketIdentity": {
+        "brandAndManufacturer": "صنایع غذایی سولیکو (ماجان کاله)",
+        "authorizationHolder": "صنایع غذایی سولیکو (ماجان کاله)",
+        "strength": null,
+        "pack": "135 گرم",
+        "form": "فرنی"
+      },
+      "status": "OPENED_STORAGE_UNRESOLVED_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://majan-food.com/product/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%DA%AF%D9%86%D8%AF%D9%85/",
+          "kind": "official_brand_product_page",
+          "locator": "مشخصات وزن ۱۳۵ گرم؛ ماندگاری بسته؛ شرایط پس از بازشدن در صورت وجود",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://majan-food.com/product-cat/ready-meal/",
+          "kind": "official_brand_category_faq",
+          "locator": "پرسش متداول درباره مدت نگهداری غذای آماده پس از بازشدن",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "ambient": true,
+          "reportedUnopenedShelfLife": {
+            "duration": 6,
+            "unit": "month",
+            "notExpiryFromPurchase": true
+          }
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "conflictingClaims": [
+        {
+          "sourceIndex": 1,
+          "phase": "first_open",
+          "refrigeratedHours": 2,
+          "scope": "category_only_not_package"
+        }
+      ],
+      "notes": "فرم/ترکیب نیاز به تطابق برچسب واقعی دارد؛ صفحات سازنده غذای آماده را معرفی می‌کنند. مدت پس از بازشدن برای انتشار مسدود بماند. عنوان گندم است اما جدول ترکیبات عسل نیز دارد؛ نیاز به بررسی بسته. ادعاهای سن مصرف از این صفحات استخراج نشده‌اند."
+    }
+  ]
+}
