@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 426,
+    "withExactStorage": 431,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -8472,8 +8472,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "موارد نیازمند بررسی روی قوطی: سن مجاز، قند افزوده، انرژی، ترکیب و نقش در رژیم یادداشت ثبت‌شده بسته: نسخه بالای یک سال اپتی پرو؛ تطبیق شماره مرحله و بازنگری فرمول با قوطی واقعی. داده اولیه هویت، نه توصیه انتخاب یا آماده‌سازی؛ IRC، برچسب و موجودی فعلی تأیید نشده. هرگونه تغییر برند یا مرحله شیر خشک یا مصرف هم‌زمان با شیر گاو زیر ۱۲ ماه باید با نظر پزشک باشد.",
-      "storageFa": "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر در جای خشک و خنک و خارج از یخچال نگهداری شود.",
-      "storageExact": false,
+      "storageFa": "پس از بازکردن قوطی، پودر را در جای خشک و خنک نگه دارید. درِ قوطی را بعد از هر بار مصرف محکم ببندید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -8482,12 +8482,12 @@
         "form",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://asamdaroo.com/wp-content/uploads/2024/06/6-1.jpg",
         "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%D9%BE%D8%AA%DB%8C-%D9%BE%D8%B1%D9%88-%DB%8C%DA%A9-%D8%B3%D8%A7%D9%84-%D8%A8%D9%87-%D8%A8%D8%A7%D9%84%D8%A7-%D9%86%D8%B3%D8%AA%D9%84/",
         "https://www.nestle.ir/fa/brands/fortified-milk",
         "https://publications.aap.org/pediatrics/article/doi/10.1542/peds.2023-064050/194469/Older-Infant-Young-Child-Formulas",
@@ -8511,7 +8511,7 @@
       "excipientNoteFa": "حاوی آلرژن‌های احتمالی شیر (لاکتوز/پروتئین شیر گاو)، سویا یا روغن‌های گیاهی؛ نوع هیدرولیزشده یا فاقد لاکتوز روی قوطی دقیق کنترل شود.",
       "timingNoteFa": "پیمانه را کاملاً هم‌سطح بردارید و ابتدا آب جوشیده ولرم و سپس پودر را اضافه کنید. هر وعده تازه آماده شود و باقی‌مانده شیر پس از یک ساعت دور ریخته شود.",
       "redFlagsFa": "واکنش آلرژیک فوری (کهیر، خس‌خس، تورم لب)، استفراغ جهنده، اسهال خونی یا علائم کم‌آبی (گریه بدون اشک، کاهش ادرار).",
-      "afterOpeningNoteFa": "مستند بروشوری: درِ قوطی را محکم ببندید و در جای خشک و خنک (نه یخچال) نگه دارید؛ مهلت مصرف پس از بازشدن (معمولاً ۳ تا ۴ هفته) روی قوطی کنترل شود.",
+      "afterOpeningNoteFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۴۰۰ گرم (g)",
@@ -8523,6 +8523,11 @@
         ],
         "approvedOn": "2026-12-31",
         "scope": "general_guidance_only"
+      },
+      "storageReviewOpenedPowder": {
+        "scope": "opened_powder_only",
+        "approvedOn": "2026-12-31",
+        "source": "https://asamdaroo.com/wp-content/uploads/2024/06/6-1.jpg"
       }
     },
     {
@@ -8867,8 +8872,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "موارد نیازمند بررسی روی قوطی: سن مجاز، قند افزوده، انرژی، ترکیب و نقش در رژیم یادداشت ثبت‌شده بسته: نمای فارسی بسته میلوپا و عبارت «از یک سالگی به بعد» با رکورد مرحله ۳ سازگار است. وزن ۴۰۰ گرم طبق صفحه داروخانه است. عکس جلوی بسته برای بازبینی ثبت شد. هرگونه تغییر برند یا مرحله شیر خشک یا مصرف هم‌زمان با شیر گاو زیر ۱۲ ماه باید با نظر پزشک باشد.",
-      "storageFa": "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر در جای خشک و خنک و خارج از یخچال نگهداری شود.",
-      "storageExact": false,
+      "storageFa": "پس از بازکردن قوطی، پودر را در جای خشک و خنک نگه دارید. در یخچال نگذارید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -8877,12 +8882,12 @@
         "form",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://asamdaroo.com/wp-content/uploads/2024/06/779.jpg",
         "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-3-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%DB%B1-%D8%B3%D8%A7%D9%84%DA%AF%DB%8C-%D8%A8/",
         "https://publications.aap.org/pediatrics/article/doi/10.1542/peds.2023-064050/194469/Older-Infant-Young-Child-Formulas",
         "https://www.darooyab.ir",
@@ -8905,7 +8910,7 @@
       "excipientNoteFa": "حاوی آلرژن‌های احتمالی شیر (لاکتوز/پروتئین شیر گاو)، سویا یا روغن‌های گیاهی؛ نوع هیدرولیزشده یا فاقد لاکتوز روی قوطی دقیق کنترل شود.",
       "timingNoteFa": "پیمانه را کاملاً هم‌سطح بردارید و ابتدا آب جوشیده ولرم و سپس پودر را اضافه کنید. هر وعده تازه آماده شود و باقی‌مانده شیر پس از یک ساعت دور ریخته شود.",
       "redFlagsFa": "واکنش آلرژیک فوری (کهیر، خس‌خس، تورم لب)، استفراغ جهنده، اسهال خونی یا علائم کم‌آبی (گریه بدون اشک، کاهش ادرار).",
-      "afterOpeningNoteFa": "مستند بروشوری: درِ قوطی را محکم ببندید و در جای خشک و خنک (نه یخچال) نگه دارید؛ مهلت مصرف پس از بازشدن (معمولاً ۳ تا ۴ هفته) روی قوطی کنترل شود.",
+      "afterOpeningNoteFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۴ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۴۰۰ گرم (g)",
@@ -8917,6 +8922,11 @@
         ],
         "approvedOn": "2026-12-31",
         "scope": "general_guidance_only"
+      },
+      "storageReviewOpenedPowder": {
+        "scope": "opened_powder_only",
+        "approvedOn": "2026-12-31",
+        "source": "https://asamdaroo.com/wp-content/uploads/2024/06/779.jpg"
       }
     },
     {
@@ -9441,8 +9451,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "موارد نیازمند بررسی روی قوطی: سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر یادداشت ثبت‌شده بسته: مرحله ۱؛ شماره پروانه در سایر منابع نیازمند تطبیق. داده اولیه هویت، نه توصیه انتخاب یا آماده‌سازی؛ IRC، برچسب و موجودی فعلی تأیید نشده. هرگونه تغییر برند یا مرحله شیر خشک یا مصرف هم‌زمان با شیر گاو زیر ۱۲ ماه باید با نظر پزشک باشد.",
-      "storageFa": "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر در جای خشک و خنک خارج از یخچال نگهداری شود.",
-      "storageExact": false,
+      "storageFa": "پس از بازکردن قوطی، پودر را در جای خشک و خنک نگه دارید. درِ قوطی را بعد از هر بار مصرف محکم ببندید. در یخچال نگذارید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -9452,12 +9462,12 @@
         "strength",
         "manufacturer",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-1-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-Supramil-1-Milk-Powder-2.jpg",
         "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-1/",
         "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-1-%D9%81%D8%A7%D8%B3%DA%A9%D8%A7/",
         "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/Choosing-an-Infant-Formula.aspx",
@@ -9481,7 +9491,7 @@
       "excipientNoteFa": "حاوی آلرژن‌های احتمالی شیر (لاکتوز/پروتئین شیر گاو)، سویا یا روغن‌های گیاهی؛ نوع هیدرولیزشده یا فاقد لاکتوز روی قوطی دقیق کنترل شود.",
       "timingNoteFa": "پیمانه را کاملاً هم‌سطح بردارید و ابتدا آب جوشیده ولرم و سپس پودر را اضافه کنید. هر وعده تازه آماده شود و باقی‌مانده شیر پس از یک ساعت دور ریخته شود.",
       "redFlagsFa": "واکنش آلرژیک فوری (کهیر، خس‌خس، تورم لب)، استفراغ جهنده، اسهال خونی یا علائم کم‌آبی (گریه بدون اشک، کاهش ادرار).",
-      "afterOpeningNoteFa": "مستند بروشوری: درِ قوطی را محکم ببندید و در جای خشک و خنک (نه یخچال) نگه دارید؛ مهلت مصرف پس از بازشدن (معمولاً ۳ تا ۴ هفته) روی قوطی کنترل شود.",
+      "afterOpeningNoteFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳۰ روز پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۴۰۰ گرم (g)",
@@ -9494,6 +9504,11 @@
         "approvedOn": "2026-12-31",
         "scope": "general_guidance_only",
         "afterOpening": null
+      },
+      "storageReviewOpenedPowder": {
+        "scope": "opened_powder_only",
+        "approvedOn": "2026-12-31",
+        "source": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-1-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-Supramil-1-Milk-Powder-2.jpg"
       }
     },
     {
@@ -35648,20 +35663,20 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "موارد نیازمند بررسی روی قوطی: اندیکاسیون پس از ترخیص، انرژی، پروتئین و رشد این فرآورده‌ها جایگزین خودسرانه شیر خشک معمولی نیستند؛ در آلرژی، ریفلاکس یا عدم تحمل لاکتوز پیگیری پزشکی ضروری است.",
-      "storageFa": "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر خشک در جای خشک و خنک و دور از دسترس کودکان نگهداری شود.",
-      "storageExact": false,
+      "storageFa": "پس از بازکردن قوطی، پودر را در جای خشک و خنک نگه دارید. در یخچال نگذارید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%DB%8C-%D8%AF%DB%8C-%D8%A7%D9%81-Aptamil-PDF-Milk-Powder-2.jpg",
         "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%DB%8C-%D8%AF%DB%8C-%D8%A7%D9%81/",
         "https://pubmed.ncbi.nlm.nih.gov/40341618/",
         "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
@@ -35681,7 +35696,7 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۴ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۴۰۰ گرم (g)",
@@ -35693,6 +35708,11 @@
         ],
         "approvedOn": "2026-12-31",
         "scope": "general_guidance_only"
+      },
+      "storageReviewOpenedPowder": {
+        "scope": "opened_powder_only",
+        "approvedOn": "2026-12-31",
+        "source": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%DB%8C-%D8%AF%DB%8C-%D8%A7%D9%81-Aptamil-PDF-Milk-Powder-2.jpg"
       }
     },
     {
@@ -35880,20 +35900,20 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "موارد نیازمند بررسی روی قوطی: نوع غلیظ‌کننده، انرژی، پروتئین و روش آماده‌سازی این فرآورده‌ها جایگزین خودسرانه شیر خشک معمولی نیستند؛ در آلرژی، ریفلاکس یا عدم تحمل لاکتوز پیگیری پزشکی ضروری است.",
-      "storageFa": "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: پودر در جای خشک و خنک، خارج از یخچال و در قوطی بسته نگهداری شود.",
-      "storageExact": false,
+      "storageFa": "پس از بازکردن قوطی، پودر را در جای خشک و خنک نگه دارید. درِ قوطی را بعد از هر بار مصرف محکم ببندید. در یخچال نگذارید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%A7%DB%8C-%D8%A2%D8%B1-Biomil-AR-3.jpg",
         "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%A7%DB%8C-%D8%A2%D8%B1/",
         "https://onlinelibrary.wiley.com/doi/full/10.1002/jpn3.12240",
         "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
@@ -35914,7 +35934,7 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳۰ روز پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۴۰۰ گرم (g)",
@@ -35927,6 +35947,11 @@
         "approvedOn": "2026-12-31",
         "scope": "general_guidance_only",
         "afterOpening": null
+      },
+      "storageReviewOpenedPowder": {
+        "scope": "opened_powder_only",
+        "approvedOn": "2026-12-31",
+        "source": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%A7%DB%8C-%D8%A2%D8%B1-Biomil-AR-3.jpg"
       }
     },
     {

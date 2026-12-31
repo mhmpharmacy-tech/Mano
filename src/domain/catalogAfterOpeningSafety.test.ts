@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 350 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 345 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 350);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 361);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 345);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 366);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -1497,6 +1497,23 @@ test('Verify 7 approved storage labels without changing treatment fields', () =>
   }
 });
 
+const openedPowder = new Map<string,string>([["base:nan-optipro-3", "۳ هفته"], ["base:bebelac-3", "۴ هفته"], ["base:supramil-1", "۳۰ روز"], ["family:biomil-ar-400", "۳۰ روز"], ["family:aptamil-pdf-400", "۴ هفته"]]);
+test('Opened powder: five 400 g label periods never describe prepared feeds',()=>{
+  assert.equal(openedPowder.size,5);
+  for(const [key,period] of openedPowder){
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row?.storageExact,key);
+    assert.ok(!row.missingFields.includes('storageExact'),key);
+    assert.match(row.reportedPackFa ?? '',/^400 (g|گرم)$/);
+    assert.match(row.storageFa,/خشک و خنک/);
+    assert.equal(row.storageFa.includes('یخچال'),key!=='base:nan-optipro-3');
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(html.includes(row.storageFa),key);
+    assert.ok(html.includes(period+' پس از اولین بازکردن'),key);
+    assert.ok(html.includes('این مهلت برای شیر آماده نیست.'),key);
+    assert.doesNotMatch(html,/۳ تا ۴ هفته|shared-storage-guidance/);
+  }
+});
 const general359 = new Set([
   "base:aptamil-1",
   "base:aptamil-2",
@@ -1599,6 +1616,7 @@ test('Separate six reviewed package labels from 88 general secondary storage not
   assert.equal(labels.size,6);
   assert.equal(general359.size,88);
   for (const key of [...labels,...general359]) {
+    if(openedPowder.has(key)) { assert.equal(getCatalogReferenceProfile(key)?.storageExact,true,key); continue; }
     if (['family:mupirocin-najo-oint-15','family:irox-kids-dental-strawberry','family:vitane-kids-plus-drops-30'].includes(key)) {
       assert.equal(getCatalogReferenceProfile(key)?.storageExact,true,key);
       continue;
@@ -1751,6 +1769,7 @@ test('36 approved notes distinguish exact, archival and secondary scopes', () =>
   assert.equal(Object.keys(cases).length,36);
   assert.equal(exact.size,17);
   for (const [key,parts] of Object.entries(cases)) {
+    if(openedPowder.has(key)) { assert.equal(getCatalogReferenceProfile(key)?.storageExact,true,key); continue; }
     const row=getCatalogReferenceProfile(key);
     assert.ok(row,key);
     if (key==='family:olantin-sina-5') {
@@ -2004,6 +2023,7 @@ test('Storage review: 2 volume-unspecified leaflets and 13 general notes retain 
 };
   assert.equal(Object.keys(cases).length,15);
   for (const [key,[text]] of Object.entries(cases)) {
+    if(openedPowder.has(key)) { assert.equal(getCatalogReferenceProfile(key)?.storageExact,true,key); continue; }
     const row=getCatalogReferenceProfile(key);
     assert.ok(row,key);
     assert.equal(row.storageExact,false,key);

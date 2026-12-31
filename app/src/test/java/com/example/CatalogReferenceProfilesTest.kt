@@ -484,7 +484,8 @@ class CatalogReferenceProfilesTest {
         val batch155 = rawByKey.filterValues { it.has("storageReview155") }
         val batch147 = rawByKey.filterValues { it.has("storageReview147") }
         val exact147 = setOf("pack:arvand-premilatic-20-tablets-60", "pack:gmp-prodigest-30", "pack:gmp-proflor-pouya-10")
-        val verifiedStorageAdditions = setOf("family:nystat-jaber") + exact147 + setOf("pack:dana-omega3-plus-acde-60") + review175 + review336 + review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val openedPowder = mapOf("base:nan-optipro-3" to "۳ هفته", "base:bebelac-3" to "۴ هفته", "base:supramil-1" to "۳۰ روز", "family:biomil-ar-400" to "۳۰ روز", "family:aptamil-pdf-400" to "۴ هفته")
+        val verifiedStorageAdditions = openedPowder.keys + setOf("family:nystat-jaber") + exact147 + setOf("pack:dana-omega3-plus-acde-60") + review175 + review336 + review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30"
@@ -960,7 +961,16 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(260, storageQuarantinedCount)
+        assertEquals(255, storageQuarantinedCount)
+        for ((key, period) in openedPowder) {
+            val formula = profiles.getValue(key)
+            assertTrue(formula.storageExact)
+            assertFalse("storageExact" in formula.missingFields)
+            assertTrue(formula.storageFa.contains("خشک و خنک"))
+            val shown = atlasAfterOpeningDisplayNoteFa(formula.afterOpeningNoteFa).orEmpty()
+            assertTrue(shown.contains("$period پس از اولین بازکردن"))
+            assertTrue(shown.contains("این مهلت برای شیر آماده نیست."))
+        }
         val nistatJaber = profiles.getValue("family:nystat-jaber")
         assertTrue(nistatJaber.storageExact)
         assertEquals("12 mL", nistatJaber.reportedPackFa)
@@ -1019,7 +1029,7 @@ class CatalogReferenceProfilesTest {
         }
         val general306 = rawByKey.filterValues { it.has("storageReview306") }
         assertEquals(15, general306.size)
-        for ((key, raw) in general306) {
+        for ((key, raw) in general306.filterKeys { it !in openedPowder }) {
             val entry = profiles.getValue(key)
             assertFalse(entry.storageExact)
             assertTrue("storageExact" in entry.missingFields)
@@ -1043,7 +1053,7 @@ class CatalogReferenceProfilesTest {
         }
         assertEquals(36, batch353.size)
         assertEquals(17, review353.size)
-        for ((key, raw) in batch353.filterKeys { it !in review336 }) {
+        for ((key, raw) in batch353.filterKeys { it !in review336 && it !in openedPowder }) {
             val entry = profiles.getValue(key)
             assertEquals(key in review353, entry.storageExact)
             assertEquals(key !in review353, "storageExact" in entry.missingFields)
@@ -1056,7 +1066,7 @@ class CatalogReferenceProfilesTest {
         assertEquals(review359, rawByKey.filterValues { it.has("review359StorageEvidence") }.keys)
         assertEquals(secondary359, rawByKey.filterValues { it.has("secondaryStorage359") }.keys)
         assertEquals(94, (review359 + secondary359).size)
-        for (key in (review359 + secondary359) - review336) {
+        for (key in (review359 + secondary359) - review336 - openedPowder.keys) {
             val entry = profiles.getValue(key)
             assertEquals(key in review359, entry.storageExact)
             assertEquals(key in secondary359, "storageExact" in entry.missingFields)
@@ -1349,8 +1359,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(350, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(361, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(345, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(366, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             6,
             notes.zip(displayNotes)
