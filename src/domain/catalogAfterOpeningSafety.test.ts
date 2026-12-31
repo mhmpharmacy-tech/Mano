@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 269 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 254 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 269);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 442);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 254);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 457);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -1130,7 +1130,7 @@ test('48 package-specific storage decisions preserve both phases and distinct ey
     assert.match(approved48[key][0],/۲ تا ۸/);
     assert.match(approved48[key][1],/زیر ۳۰.*۲۱ روز/);
   }
-  assert.equal(getCatalogReferenceProfile('family:ciplex-sina-5')?.storageExact,false);
+  assert.equal(getCatalogReferenceProfile('family:ciplex-sina-5')?.storageExact,true);
   assert.match(approved48['pack:simorgh-attentalin-120'][1],/۳۰ روز.*ترجیحی/);
 });
 
@@ -1598,6 +1598,10 @@ test('Separate six reviewed package labels from 88 general secondary storage not
   assert.equal(labels.size,6);
   assert.equal(general359.size,88);
   for (const key of [...labels,...general359]) {
+    if (['family:mupirocin-najo-oint-15','family:irox-kids-dental-strawberry','family:vitane-kids-plus-drops-30'].includes(key)) {
+      assert.equal(getCatalogReferenceProfile(key)?.storageExact,true,key);
+      continue;
+    }
     const row=getCatalogReferenceProfile(key);
     assert.ok(row,key);
     assert.equal(row.storageExact,labels.has(key),key);
@@ -1748,6 +1752,11 @@ test('36 approved notes distinguish exact, archival and secondary scopes', () =>
   for (const [key,parts] of Object.entries(cases)) {
     const row=getCatalogReferenceProfile(key);
     assert.ok(row,key);
+    if (key==='family:olantin-sina-5') {
+      assert.equal(row.storageExact,true);
+      assert.match(row.afterOpeningNoteFa ?? '',/یک ماه/);
+      continue;
+    }
     assert.equal(row.storageExact,exact.has(key),key);
     assert.equal(row.missingFields.includes('storageExact'),!exact.has(key),key);
     assert.equal(row.storageFa,parts[0],key);
@@ -1755,6 +1764,190 @@ test('36 approved notes distinguish exact, archival and secondary scopes', () =>
       assert.equal(parts.length,2);
       for(const part of parts) assert.match(part,/فقط در صورت تطابق با برچسب آرشیوی/);
     }
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    for(const part of parts) assert.ok(html.includes(part),key);
+  }
+});
+
+test('40 reviewed records: 30 exact, seven conditional and three general notes', () => {
+  const cases: Record<string,string[]> = {
+  "family:astalin-rayan-neb-2p5": [
+    "فقط با تطابق برچسب همین مدل: در دمای کمتر از ۲۵ درجه سانتی‌گراد، محافظت از نور و رطوبت.",
+    "فقط با تطابق برچسب همین مدل: محتوای هر ویال بلافاصله پس از باز شدن مصرف و ویال دور ریخته شود؛ برای هر نوبت ویال جدید."
+  ],
+  "family:ciplex-sina-5": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود.",
+    "یک ماه پس از باز شدن درپوش ظرف، باقیمانده دارو دور ریخته شود."
+  ],
+  "family:ciprofloxacin-dana-unitdose-05": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد نگهداری و از نور و یخ‌زدگی محافظت شود.",
+    "ویال یک‌بار مصرف است؛ مقدار مصرف‌نشده را دور بریزید."
+  ],
+  "family:lactulose-alborz": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و محافظت از یخ‌زدگی نگهداری شود."
+  ],
+  "family:lactulose-asa": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و محافظت از یخ‌زدگی نگهداری شود.",
+    "پس از هر بار مصرف درپوش شیشه را محکم ببندید."
+  ],
+  "family:lactulose-ramo": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و محافظت از یخ‌زدگی نگهداری شود.",
+    "پس از هر بار مصرف درپوش شیشه را محکم ببندید."
+  ],
+  "family:lactulose-razak": [
+    "در دمای زیر ۳۰ درجه سانتی‌گراد نگهداری و از نور و یخ‌زدگی محافظت شود."
+  ],
+  "family:lactulose-yarateb": [
+    "فقط مدل وارداتی H2 Pharma فرانسه ۶۶٫۵٪، ۲۰۰ میلی‌لیتر. فقط با تطابق برچسب همین مدل: قبل از باز شدن در دمای حداکثر ۲۵ درجه سانتی‌گراد نگهداری شود."
+  ],
+  "family:nystatin-emad": [
+    "پودر خشک در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور نگهداری شود.",
+    "سوسپانسیون آماده‌شده در یخچال تا ۷ روز پایدار است؛ از یخ‌زدگی محافظت شود."
+  ],
+  "family:olantin-sina-5": [
+    "درون جعبه در دمای کمتر از ۳۰ درجه سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود.",
+    "یک ماه پس از باز شدن درپوش ظرف، باقیمانده را دور بریزید."
+  ],
+  "family:sinatears-sina-10": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود؛ در ظرف محکم بسته باشد.",
+    "یک ماه بعد از باز شدن درپوش، باقی‌مانده دور ریخته شود."
+  ],
+  "family:catosin-plus-sina-mdi-25-125": [
+    "در دمای کمتر از ۳۰ درجه؛ محافظت از یخ‌زدگی، نور مستقیم آفتاب و گرما. دور از دسترس کودکان نگهداری شود؛ ظرف تحت فشار حتی پس از تخلیه سوراخ، شکسته یا سوزانده نشود. طبق سینادارو به یخچال نیاز ندارد؛ مهلت یک ماه پس از اولین مصرف طبق خوانش بروشور همین مدل توسط داروساز.",
+    "طبق خوانش بروشور همین مدل توسط داروساز: تا یک ماه پس از اولین مصرف."
+  ],
+  "family:ketoconazole-daroupakhsh-cream-30": [
+    "در دمای کمتر از ۳۰ درجه و دور از نور نگهداری، از یخ‌زدگی محافظت و پس از مصرف درپوش تیوب محکم بسته شود."
+  ],
+  "family:kingazole-rayan-400": [
+    "فقط با تطابق برچسب همین مدل: در جای خشک و خنک و دور از نور و دسترس کودکان نگهداری شود."
+  ],
+  "family:loratadine-nixada-60": [
+    "در دمای کمتر از ۳۰ درجه و دور از نور، محافظت از یخ‌زدگی؛ درپوش شیشه پس از مصرف محکم بسته و دور از دید و دسترس کودکان نگهداری شود."
+  ],
+  "family:mahbaflu-30": [
+    "در دمای کمتر از ۳۰ درجه و دور از نور و رطوبت و دور از دید و دسترس کودکان نگهداری شود."
+  ],
+  "family:mebendazole-mehr-100": [
+    "دور از نور و رطوبت در دمای زیر ۳۰ درجه و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:megacort-nasal-15": [
+    "در دمای کمتر از ۳۰ درجه و دور از نور و یخ‌زدگی، دور از دسترس کودکان؛ پس از هر بار مصرف ایستاده نگهداری شود."
+  ],
+  "family:metoclopramide-daroupakhsh-15": [
+    "در دمای کمتر از ۲۵ درجه، دور از نور و محافظت از یخ‌زدگی؛ پس از مصرف درپوش شیشه محکم بسته و دور از دسترس کودکان نگهداری شود.",
+    "پس از بازکردن در ظرف و قراردادن قطره‌چکان بر روی آن تا ۱۵ روز قابل مصرف است."
+  ],
+  "family:metromax-tehranchemie": [
+    "فقط با تطابق برچسب همین مدل: در دمای کمتر از ۳۰ درجه و دور از نور و محافظت از یخ‌زدگی؛ دور از دسترس کودکان."
+  ],
+  "family:mixacort-sina-5": [
+    "پیش از بازشدن در یخچال ۲ تا ۸ درجه؛ از نور و یخ‌زدگی محافظت شود و دور از دسترس کودکان نگهداری شود.",
+    "پس از بازشدن در دمای کمتر از ۳۰ درجه نگهداری و پس از یک ماه باقیمانده دور ریخته شود."
+  ],
+  "family:motilomid-omid-100": [
+    "در جعبه برای محافظت از نور، دمای کمتر از ۳۰ درجه، محافظت از یخ‌زدگی؛ درپوش پس از هر مصرف محکم بسته و دور از دید و دسترس کودکان نگهداری شود.",
+    "پس از بازشدن بطری تا سه ماه قابل مصرف است."
+  ],
+  "family:mupirocin-daroupakhsh-oint-15": [
+    "در دمای کمتر از ۳۰ درجه، دور از نور، محافظت از یخ‌زدگی و دور از دسترس کودکان؛ درپوش تیوب پس از هر مصرف محکم بسته شود."
+  ],
+  "family:mupirocin-najo-oint-15": [
+    "در دمای کمتر از ۳۰ درجه و محافظت از یخ‌زدگی؛ پس از هر مصرف درپوش تیوب محکم بسته و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:rasip-raha": [
+    "فقط با تطابق برچسب همین مدل: در دمای کمتر از ۳۰ درجه، دور از نور و رطوبت و محفوظ از یخ‌زدگی، دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:rhinop-drop-065": [
+    "در دمای کمتر از ۳۰ درجه و محافظت از یخ‌زدگی؛ پس از هر بار مصرف درپوش ظرف محکم بسته و دور از دید و دسترس کودکان نگهداری شود."
+  ],
+  "family:saline-amin-drop": [
+    "در دمای کمتر از ۳۰ درجه و محافظت از یخ‌زدگی؛ درپوش پس از مصرف محکم بسته و دور از دسترس کودکان نگهداری شود.",
+    "طبق پنل انگلیسی باقیمانده ۳۰ روز بعد از بازشدن دور ریخته شود (پنل فارسی یک ماه)."
+  ],
+  "family:saline-ani-spray-065": [
+    "در دمای کمتر از ۳۰ درجه و دور از نور و یخ‌زدگی؛ درپوش پس از هر مصرف محکم بسته و دور از دید و دسترس کودکان نگهداری شود."
+  ],
+  "family:saline-ani-spray-09": [
+    "در دمای کمتر از ۳۰ درجه و دور از نور و یخ‌زدگی؛ درپوش پس از هر مصرف محکم بسته و دور از دید و دسترس کودکان نگهداری شود."
+  ],
+  "family:seroflo-koushan-mdi-25-125": [
+    "در دمای کمتر از ۳۰ درجه و دور از یخ‌زدگی نگهداری شود؛ دور از چشم و دسترس کودکان."
+  ],
+  "family:simethicone-amin": [
+    "در دمای کمتر از ۳۰ درجه، دور از نور و محفوظ از یخ‌زدگی و دور از دسترس کودکان.",
+    "پس از بازکردن درب ظرف و قراردادن قطره‌چکان بر روی آن، تا یک ماه قابل مصرف است."
+  ],
+  "family:starix-pars-mdi-200": [
+    "فقط با تطابق برچسب همین مدل: در دمای کمتر از ۳۰ درجه در محل خشک و دور از نور و آفتاب و گرما؛ محفظه فشرده را سوراخ یا نسوزانید، حتی اگر ظاهراً خالی باشد؛ دور از دسترس کودکان."
+  ],
+  "family:triamcinolone-irandarou-oint-15": [
+    "در ظرف محکم بسته، دمای کمتر از ۳۰ درجه و محافظت از یخ‌زدگی."
+  ],
+  "family:trimizan-behvazan-oint-15": [
+    "در دمای کمتر از ۳۰ درجه و محافظت از یخ‌زدگی؛ پس از مصرف درپوش تیوب محکم بسته و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:irox-kids-dental-strawberry": [
+    "در دمای اتاق، دور از تابش نور خورشید و دور از دسترس کودکان نگهداری شود.",
+    "حداکثر شش ماه از بازکردن (نماد ظرف باز 6M)."
+  ],
+  "family:hihealth-felip-30": [
+    "فقط فلیپ معمولی ۷ میلی‌گرم در میلی‌لیتر. دور از دسترس کودکان نگهداری شود. دمای نگهداری پیش از آماده‌سازی در این پنل ذکر نشده است.",
+    "پس از باز شدن درب، طی مدت یک ماه مصرف شود. پس از آماده‌سازی در دمای ۲ تا ۸ درجه سانتی‌گراد نگهداری و از یخ‌زدگی جلوگیری شود."
+  ],
+  "family:vitane-kids-plus-drops-30": [
+    "در دمای اتاق کمتر از ۳۰ درجه سانتی‌گراد نگهداری شود؛ از یخ‌زدگی جلوگیری و دور از دید و دسترس کودکان قرار داده شود."
+  ],
+  "family:flixotide-armad-mdi-125": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: صرفاً مرجع بازار فرانسه، نه تأیید بستهٔ ایران: در دمای حداکثر ۳۰ درجه نگهداری شود. ظرف تحت فشار از گرمای زیاد، دمای بالاتر از ۵۰ درجه و آفتاب مستقیم دور بماند؛ حتی در حالت خالی سوراخ یا در آتش انداخته نشود. دور از دید و دسترس کودکان."
+  ],
+  "pack:sivand-calendula-vitamin-e-baby-soap": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط برای قالب ۹۰ گرمی ویتامین E و کالاندولا: در مکان خشک و خنک و دور از نور مستقیم نگهداری شود."
+  ],
+  "family:ardene-nappy": [
+    "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: فقط مدل ۱۰۰ میلی‌لیتری: در محیط خشک و خنک و دور از نور مستقیم و گرمای زیاد نگهداری شود."
+  ]
+};
+  const exact = new Set([
+  "family:ciplex-sina-5",
+  "family:ciprofloxacin-dana-unitdose-05",
+  "family:lactulose-alborz",
+  "family:lactulose-asa",
+  "family:lactulose-ramo",
+  "family:lactulose-razak",
+  "family:nystatin-emad",
+  "family:olantin-sina-5",
+  "family:sinatears-sina-10",
+  "family:catosin-plus-sina-mdi-25-125",
+  "family:ketoconazole-daroupakhsh-cream-30",
+  "family:loratadine-nixada-60",
+  "family:mahbaflu-30",
+  "family:mebendazole-mehr-100",
+  "family:megacort-nasal-15",
+  "family:metoclopramide-daroupakhsh-15",
+  "family:mixacort-sina-5",
+  "family:motilomid-omid-100",
+  "family:mupirocin-daroupakhsh-oint-15",
+  "family:mupirocin-najo-oint-15",
+  "family:rhinop-drop-065",
+  "family:saline-amin-drop",
+  "family:saline-ani-spray-065",
+  "family:saline-ani-spray-09",
+  "family:seroflo-koushan-mdi-25-125",
+  "family:simethicone-amin",
+  "family:triamcinolone-irandarou-oint-15",
+  "family:trimizan-behvazan-oint-15",
+  "family:irox-kids-dental-strawberry",
+  "family:vitane-kids-plus-drops-30"
+]);
+  assert.equal(Object.keys(cases).length,40);
+  assert.equal(exact.size,30);
+  for (const [key,parts] of Object.entries(cases)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row,key);
+    assert.equal(row.storageExact,exact.has(key),key);
+    assert.equal(row.missingFields.includes('storageExact'),!exact.has(key),key);
+    assert.equal(row.storageFa,parts[0],key);
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
     for(const part of parts) assert.ok(html.includes(part),key);
   }
