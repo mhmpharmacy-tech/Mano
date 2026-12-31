@@ -1178,5 +1178,73 @@
         "status": "EXACT_PACKAGE_PARTIAL_STORAGE"
       }
     }
-  ]
+  ],
+  "followupReview": {
+    "scope": "Ten archive items; source accessibility and identity review only. No release approval.",
+    "rows": [
+      {
+        "key": "family:acetaminophen-shafa",
+        "status": "HOLD",
+        "finding": "Company listing does not establish the 60 mL oral solution; manufacturer product page inaccessible."
+      },
+      {
+        "key": "family:novafen-children-alhavi",
+        "status": "IDENTITY_ONLY",
+        "finding": "Darooyab identifies acetaminophen 120 mg/5 mL suspension. Manufacturer Novafen page describes a different combination capsule. Neither establishes 120 mL storage.",
+        "sources": [
+          "https://www.darooyab.ir/B-1228068911/CHILDRENS-NOVAFEN-120MG-5ML-SUSP",
+          "https://www.alhavipharma.com/novafen/"
+        ]
+      },
+      {
+        "key": "family:ketof-behestan",
+        "status": "IDENTITY_CONFLICT_HOLD",
+        "finding": "Darooyab lists Ketof 1 mg/5 mL 100 mL as HEXAL Germany; archive front reads Hexal. Key says Behestan. Do not transfer without manufacturer reconciliation.",
+        "sources": [
+          "https://www.darooyab.ir/B-1228111785/KETOF-Syrup-1-mg-5-ml,100-ml"
+        ]
+      },
+      {
+        "key": "family:cefixime-tehranchemie",
+        "status": "IDENTITY_ONLY",
+        "finding": "Darooyab lists Tehran Chemie 100 mg/5 mL 50 mL separately from 100 mL. No exact pack storage established."
+      },
+      {
+        "key": "family:cefixigen-behestan",
+        "status": "HOLD",
+        "finding": "Direct Darooyab product page inaccessible; manufacturer/holder conflict unresolved."
+      },
+      {
+        "key": "family:ondansetron-daroupakhsh",
+        "status": "HOLD",
+        "finding": "Manufacturer category page is not evidence for 4 mg/5 mL 60 mL oral solution or its storage."
+      },
+      {
+        "key": "family:amoxicillin-tehranchemie-125",
+        "status": "IDENTITY_ONLY",
+        "finding": "Darooyab lists Tehran Chemie 125 mg/5 mL 100 mL powder for suspension; no verified storage after preparation."
+      },
+      {
+        "key": "family:coamoxiclav-shafa-125",
+        "status": "HOLD",
+        "finding": "Company and generic listing do not establish exact Shafa pack or post-preparation period."
+      },
+      {
+        "key": "pack:healthimin-zinc-gluconate-120",
+        "status": "IDENTITY_ONLY",
+        "finding": "Retailer lists Healthimin zinc gluconate 120 mL. Archive includes bottle and carton and bottle-only candidates. No readable storage panel confirmed.",
+        "sources": [
+          "https://asamdaroo.com/product/healthimin-zinc-gluconate-syrup-120-ml/"
+        ]
+      },
+      {
+        "key": "pack:prodentine-kids-icecream-70",
+        "status": "IDENTITY_ONLY",
+        "finding": "Manufacturer page lists Brave gel toothpaste 70 g. No storage or period-after-opening confirmed; external graphic in archived candidate requires review.",
+        "sources": [
+          "https://prodentine.co/product/pineapple-gel-toothpaste/"
+        ]
+      }
+    ]
+  }
 }
