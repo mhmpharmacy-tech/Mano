@@ -228,6 +228,21 @@ async function verifyIronProductDesign(browser) {
     await hph.locator('img').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('[data-testid="product-photo-published"] img')?.naturalWidth === 1600);
     assert.match(await hph.locator('img').getAttribute('src'), /normalized-display\/858540d284/);
+    // A failed derivative must recover only its own registered, unflagged source.
+    const hphDerivative = '**/normalized-display/858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5.webp';
+    await page.route(hphDerivative, route => route.abort());
+    try {
+      await page.reload({waitUntil:'networkidle'});
+      const recovered = page.getByTestId('supplement-variant-page-var_vit_ad_hph').getByTestId('product-photo-published').locator('img');
+      await recovered.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => {
+        const img = document.querySelector('[data-testid="product-photo-published"] img');
+        return img?.getAttribute('src')?.includes('/published-products/858540d284') && img.naturalWidth > 0;
+      });
+      assert.match(await recovered.getAttribute('src'), /published-products\/858540d284/);
+    } finally {
+      await page.unroute(hphDerivative);
+    }
     // Formula: lactose-free does not remove the allergy warning.
     const formulaVariant = 'var_form_bebelac_lf';
     await openRoute(page, 'supplements-hygiene?guide=supp_formula&variant='+formulaVariant, 'supplement-variant-page-'+formulaVariant);
@@ -901,6 +916,31 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await page.getByTestId("nutrition-family-guide").click();
   await nutrition.waitFor();
   await page.goto(`${origin}/?autostart=1#/medicines`, { waitUntil: "networkidle" });
+  // The GI filter previously exposed an empty ORS frame and a clipped drop image.
+  await page.getByTestId("med-cat-filter-hydration_gi").click();
+  const guideArt = page.locator('[data-testid^="med-guide-art-"]');
+  assert.equal(await guideArt.count(), 2);
+  for (const slug of ["ors-oral-rehydration","simethicone-dimethicone-drops"]) {
+    const art = page.getByTestId("med-guide-art-"+slug);
+    await art.scrollIntoViewIfNeeded();
+    await art.locator('[data-image-state="loaded"]').waitFor();
+    const img = art.locator("img");
+    assert.ok(await img.evaluate(el=>el.complete && el.naturalWidth===1600 && el.naturalHeight===1600));
+    const box = await img.boundingBox();
+    assert.ok(box && box.width>=80 && Math.abs(box.width-box.height)<=2,slug+" image must be visible in a square frame");
+  }
+  await assertNoPageOverflow(page,"GI guide images");
+  await page.getByTestId("med-form-filter-sachet_powder").click();
+  assert.equal(await guideArt.count(),1);
+  await page.getByTestId("med-guide-art-ors-oral-rehydration").locator('[data-image-state="loaded"]').waitFor();
+  await page.getByTestId("med-form-filter-all").click();
+  await page.getByTestId("med-cat-filter-vitamins_supplements").click();
+  const vitaminArt=page.getByTestId("med-guide-art-vitamin-d3-iron-drops");
+  await vitaminArt.scrollIntoViewIfNeeded();
+  await vitaminArt.locator('[data-image-state="loaded"]').nth(2).waitFor();
+  assert.equal(await vitaminArt.locator('[data-guide-pack]').count(),3);
+  await assertNoPageOverflow(page,"Multi-package guide images");
+  await page.getByTestId("med-cat-filter-all").click();
   await page.getByTestId("medicine-overlap-open").click();
   await page.getByLabel("داروی اول").waitFor({ state: "visible" });
   await page.getByTestId("medicine-family-safety-guide").click();
@@ -1334,10 +1374,22 @@ async function verifyRetiredAtlasSearch(browser, errors) {
         assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /تصویر نماینده؛ عکس دقیق این فرآورده نیست/);
         assert.equal(await result.locator("img").count(), 1, "Folimax has a labeled photographic reference");
       } else {
-        assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /مرجع تصویری عمومی در صفحه اختصاصی؛ توصیه مصرف کودک نیست/);
-        assert.equal(await result.locator("img").count(), 0, "Restricted reference must remain detail-only");
+        assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /مرجع تصویری عمومی؛ توصیه مصرف کودک نیست/);
+        const photo = result.locator('img[src*="51cfc87aa08415b74"]');
+        assert.equal(await photo.count(), 1, "Owner-authorized Feroglobin general reference must be visible");
+        await photo.scrollIntoViewIfNeeded();
+        await photo.evaluate(img => img.decode());
+        assert.ok(await photo.evaluate(img => img.naturalWidth > 0));
       }
     }
+    await search.fill("تاماویر");
+    const tamavirResult = catalog.locator("ul > li").filter({ has: page.locator('[data-atlas-product-link="family:tamavir-60-75"]') });
+    await tamavirResult.waitFor();
+    assert.match(await tamavirResult.getByTestId("atlas-result-photo-status").textContent(), /مرجع آرشیوی کم‌وضوح.*حجم بسته از تصویر تأیید نشده/);
+    const tamavirPhoto = tamavirResult.locator('img[src*="7c21ee5ffaa084a5"]');
+    await tamavirPhoto.scrollIntoViewIfNeeded();
+    await tamavirPhoto.evaluate(img => img.decode());
+    assert.ok(await tamavirPhoto.evaluate(img => img.naturalWidth > 0));
     await search.fill("استامینوفن فارماشیمی");
     const resultFor = (key) => catalog.locator("ul > li").filter({ has: page.locator('[data-atlas-product-link="'+key+'"]') });
     const existing125 = resultFor("family:acetaminophen-pharmachemi-rectal-125");

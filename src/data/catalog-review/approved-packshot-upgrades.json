@@ -74,6 +74,31 @@
       ],
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "key": "family:hydrocortisone-irandarou-cream-15",
+      "sourcePath": "/assets/images/family-representatives/fe090b3a0a1d164b337c0c788238c1e972e9cd4d317d49ad49ba1b6189c206e6.webp",
+      "sourceSha256": "fe090b3a0a1d164b337c0c788238c1e972e9cd4d317d49ad49ba1b6189c206e6",
+      "referenceUrl": "https://emaddarmanpars.com/fa/Store/Details/20",
+      "referenceScope": "prior_representative_identity_only",
+      "referenceFile": "_MG_0013.JPG",
+      "referenceSha256": "4461bb442c861a52f24403f6bb998af65a43bd480126a011995d553b33ab6185",
+      "sourceForegroundPixels": [
+        398,
+        387
+      ],
+      "displayPath": "/assets/images/packshot-upgrades/305462b59ae79920eddccbc28656893ee883b61b8a74a71ac7231f748bc93d4d.webp",
+      "displaySha256": "305462b59ae79920eddccbc28656893ee883b61b8a74a71ac7231f748bc93d4d",
+      "rights": "owner_attested_republication",
+      "representativeOnly": true,
+      "representativeKeys": [
+        "family:hydrocortisone-irandarou-cream-15",
+        "family:hydrocortisone-toliddaru-cream-15",
+        "family:dermid-pouber-cream-15"
+      ],
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "referenceImageUrl": "https://emaddarmanpars.com/Image/_MG_0013.JPG"
     }
   ]
 }
