@@ -24,3 +24,22 @@ export function countAtlasCategories(products: readonly { group: string }[]) {
   for (const { group } of products) counts.set(group, (counts.get(group) ?? 0) + 1);
   return counts;
 }
+
+/** A shelf is a browsing scope, not a product group or a clinical classification. */
+export const atlasShelfToken = (id: string) => 'shelf:' + id;
+export function atlasShelfForScope(scope: string) {
+  return ATLAS_CATEGORY_SHELVES.find(shelf =>
+    atlasShelfToken(shelf.id) === scope || shelf.categories.includes(scope));
+}
+export function atlasSelectedShelf(scope: string) {
+  return ATLAS_CATEGORY_SHELVES.find(shelf => atlasShelfToken(shelf.id) === scope);
+}
+export function atlasLeafCategory(scope: string): AtlasCategory | undefined {
+  return Object.hasOwn(ATLAS_CATEGORIES, scope) ? scope as AtlasCategory : undefined;
+}
+export function atlasScopeIncludes(scope: string, group: string): boolean {
+  const shelf = atlasSelectedShelf(scope);
+  if (shelf) return shelf.categories.includes(group);
+  const leaf = atlasLeafCategory(scope);
+  return !leaf || leaf === group;
+}

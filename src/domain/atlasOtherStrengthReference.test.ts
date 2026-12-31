@@ -5,10 +5,11 @@ import { atlasProductPhotoState } from './publicAtlasProduct.ts';
 
 test('other strengths remain detail-only unless a separately verified same-strength family image exists',()=>{
   const amorax='family:amorax-dana';
-  const ref=atlasResidualReference(amorax);
-  assert.equal(ref?.kind,'related_strength');
-  assert.match(ref?.warning??'',/غلظت متفاوت/);
-  assert.notEqual(atlasProductPhotoState(amorax).kind,'available');
+  assert.equal(atlasResidualReference(amorax), undefined);
+  const photo=atlasProductPhotoState(amorax);
+  assert.ok(photo.kind==='available' && photo.entry.representative && photo.entry.familyIdentityReference);
+  assert.equal(photo.entry.visual.sourceProductKey,'family:amoxicillin-kowsar');
+  assert.equal(photo.entry.product.reportedIdentity?.strength,'250 mg/5 mL');
   for(const key of ['family:cephalexin-jaber-125','family:cephalexin-loghman-125','family:cephalexin-kowsar-125']){
     const state=atlasProductPhotoState(key);
     assert.ok(state.kind==='available' && state.entry.familyIdentityReference && state.entry.representative,key);

@@ -1,7 +1,8 @@
 import orsBox from '../data/catalog-review/ors-guide-example.json' with { type: 'json' };
 import { normalizePersian } from "./persianNormalizer.ts";
 import photos from '../data/catalog-review/published-product-photos.json';
-import representatives from '../data/catalog-review/family-representative-visuals.json';
+import { approvedFamilyBrowseVisuals } from './familyVisualRegistry.ts';
+import { correctedPackageVisualFor } from './correctedPackageVisuals.ts';
 import { normalizedPackshotPath } from './normalizedPackshotPath.ts';
 import { isOwnerCatalogVisible } from './unifiedProductReview.ts';
 import type { DosageFormFilterId } from './productDisambiguation.ts';
@@ -27,13 +28,17 @@ export const medicineGuides: Record<string, { forms: Form[]; examples: Partial<R
 };
 
 export type GuideFilter = 'all' | Form;
-const catalog = [...photos.entries, ...representatives.entries.filter(p => p.ownerVisualApproved)];
+const catalog = [...photos.entries, ...approvedFamilyBrowseVisuals.filter(p => p.displayScope !== 'general_reference')];
+// A family reference from a different product is never a profile package.
+// Keep the original commercial variant, not a second alias of its photograph.
+const profileCatalog = photos.entries.filter(item =>
+  isOwnerCatalogVisible(item.productKey) &&
+  !('identityConflictReferenceOnly' in item && item.identityConflictReferenceOnly) &&
+  item.visualKind !== 'reference_reconstruction');
 export function exactProfilePack(name: string) {
   const label = name.trim();
   if (!label) return;
-  const matches = catalog.filter(p =>
-    ('sourceName' in p ? p.sourceName : p.name) === label && isOwnerCatalogVisible(p.productKey)
-  );
+  const matches = profileCatalog.filter(p => p.name === label);
   return matches.length === 1 ? pack(matches[0].productKey) : undefined;
 }
 
@@ -41,8 +46,10 @@ function pack(key: string) {
   if (key === orsBox.key) return { key, name: orsBox.name, path: orsBox.path };
   const item = catalog.find(p => p.productKey === key);
   if (!item || !isOwnerCatalogVisible(key)) return;
-  const path = normalizedPackshotPath(item.path, item.sha256);
-  if (path === '/assets/images/normalized-display/' + item.sha256 + '.webp') return { key, path, name: 'sourceName' in item ? item.sourceName : item.name };
+  const correction = correctedPackageVisualFor(key);
+  const current = correction ?? item;
+  const path = normalizedPackshotPath(current.path, current.sha256);
+  if (path === '/assets/images/normalized-display/' + current.sha256 + '.webp') return { key, path, name: 'sourceName' in current ? current.sourceName : current.name };
 }
 
 export function guidePacks(slug: string, filter: GuideFilter = 'all') {
@@ -61,9 +68,9 @@ export type ProfileGroup = keyof typeof profileGroups;
 
 export function profilePacks(group: ProfileGroup, query: string) {
   const terms = normalizePersian(query).split(/\s+/).filter(Boolean);
-  return catalog.flatMap(item => {
+  return profileCatalog.flatMap(item => {
     if (item.category !== group) return [];
-    const name = 'sourceName' in item ? item.sourceName : item.name;
+    const name = item.name;
     const label = normalizePersian(name);
     if (!terms.every(term => label.includes(term))) return [];
     const photo = exactProfilePack(name);

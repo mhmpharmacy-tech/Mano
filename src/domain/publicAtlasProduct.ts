@@ -1,3 +1,4 @@
+import makerPacks from '../data/catalog-review/20261231-manufacturer-packshots.json';
 import ownerEternivitZitoVitapedia from '../data/catalog-review/20261222-owner-eternivit-zito-vitapedia.json';
 import owner6755Extra from '../data/catalog-review/20261223-owner-6755-6763.json';
 import owner6736 from '../data/catalog-review/20261223-owner-6736-6745.json';
@@ -23,6 +24,7 @@ import familyVisualCrosswalk from '../data/catalog-review/atlas-family-visual-cr
 import published from '../data/catalog-review/published-product-photos.json';
 import ownerVisual from '../data/catalog-review/owner-visual-reference-three.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
+import { resolvedFamilyVisuals } from './familyVisualRegistry.ts';
 import catalog from '../data/clinical-rules/unified-product-review.json';
 import scope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import { publishedPackageVisualFor } from './publishedPackageVisual.ts';
@@ -82,6 +84,22 @@ for (const row of [...atlasBrowsablePackageEntries, ...zilineWeeCare.items.filte
     imageOrigin: manufacturerRender ? 'manufacturer_pack_render' : shelfVisual?.origin ?? marketVisual?.imageOrigin,
     limitation: manufacturerRender ? 'طرح بسته از سایت سازنده؛ تطابق با بسته فعلی بازار ایران و متن برچسب تأیید نشده است.' : shelfVisual?.origin === 'owner_authorized_reference_reconstruction' ? 'بازسازی تصویری؛ جزئیات بسته ممکن است متفاوت باشد و متن برچسب تأیید نشده است.' : shelfVisual?.origin === 'published_pack_render_normalized' ? 'رندر مرجع بسته؛ برای تأیید متن برچسب معتبر نیست.' : row.key === 'pack:colda-maris-throat-carragelose-20' ? 'عکس مرجعِ بستهٔ واقعی برای شناسایی محصول؛ نوشته‌های ریز خوانا نیست و این عکس برای تأیید برچسب یا دستور مصرف نیست.' : row.key === 'pack:fteco-pediatric-spacer' ? 'نمای دمیار و ماسک؛ جعبه در تصویر نیست.' : row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
   }, representative: false });
+}
+
+// Separate manufacturer evidence; never release held owner originals.
+if (makerPacks.schemaVersion === 1 && makerPacks.scope === 'package_identification_only') {
+  for (const asset of makerPacks.entries) {
+    const row = atlasBrowsablePackageEntries.find(item => item.key === asset.key);
+    if (!row || row.photo || !products.has(row.key) || photos.has(row.key) ||
+        row.nameFa !== asset.nameFa || row.nameEn !== asset.nameEn || row.group !== asset.group ||
+        row.form !== asset.form || row.brand !== asset.brand || row.pack !== asset.pack ||
+        asset.rights !== 'owner_attested_republication' || asset.imageOrigin !== 'manufacturer_pack_render' ||
+        asset.clinicalApprovalGranted !== false || asset.labelTextVerified !== false ||
+        !/^[a-f0-9]{64}$/.test(asset.sha256) || asset.path !== '/assets/images/manufacturer-references/' + asset.sha256 + '.webp') continue;
+    photos.set(row.key, {representative:false, visual:{productKey:row.key, name:row.nameFa,
+      category:row.group, path:asset.path, sha256:asset.sha256, imageOrigin:asset.imageOrigin,
+      visualKind:'manufacturer_pack_render', clinicalApprovalGranted:false, labelTextVerified:false}});
+  }
 }
 
 // Reuse the already approved Alborz syrup reference. Its source is explicitly
@@ -567,7 +585,7 @@ const additionalFamilySources: Record<string, string> = {
 function approvedFamilyReference(key: string) {
   const target = products.get(key);
   if (!target || target.group !== 'medicine' || target.packageIdentificationOnly) return undefined;
-  for (const visual of representatives.entries as Visual[]) {
+  for (const visual of resolvedFamilyVisuals as Visual[]) {
     if ((!visual.representedProductKeys?.includes(key) && additionalFamilySources[key] !== visual.productKey) || visual.visualKind !== 'family_representative' ||
         visual.ownerVisualApproved !== true || visual.clinicalApprovalGranted !== false ||
         visual.labelTextVerified !== false || visual.identityConflictReferenceOnly || !visual.sourceName || /جویدنی بودن.*تأیید نشده/.test(visual.limitation ?? '') ||
@@ -588,6 +606,14 @@ function approvedFamilyReference(key: string) {
 }
 export function atlasProductPhotoState(key: string) {
   const entry = findPublicAtlasProduct(key);
+  // #1147 resolved #1146 for this exact front only. Never promote it to an exact profile photo.
+  if (key === 'family:asmavit-vitabiotics' && (!entry?.representative ||
+      entry.product.company !== 'دکتر مایر' ||
+      entry.product.reportedIdentity?.manufacturer !== 'داروسازی بهامین فرابر پارس' ||
+      entry.visual.name !== entry.product.name ||
+      entry.visual.sha256 !== 'c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4' ||
+      entry.visual.path !== '/assets/images/published-products/' + entry.visual.sha256 + '.jpg' ||
+      entry.visual.clinicalApprovalGranted !== false || entry.visual.labelTextVerified !== false)) return {kind:'missing'} as const;
   // A validated same-identity reference takes precedence over a legacy family pin.
   if (!entry || (entry.representative && !entry.visual.regionalPhotographicReference && entry.visual.imageOrigin !== 'manufacturer_pack_render')) {
     const family = familyVisualReference(key) ?? approvedFamilyReference(key);
