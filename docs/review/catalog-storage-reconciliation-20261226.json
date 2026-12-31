@@ -6,7 +6,7 @@
   "counts": {
     "reviewed": 75,
     "metadataConflictsResolved": 75,
-    "withCandidateEvidence": 19,
+    "withCandidateEvidence": 23,
     "exactPackageVerified": 0,
     "pendingExactPackage": 75,
     "currentExactStorage": 69,
@@ -643,8 +643,11 @@
         ]
       },
       "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "candidateEvidenceFa": "فارابی، بخش شرایط نگهداری و بسته‌بندی، ۲۵۰ میلی‌گرم در ۵ میلی‌لیتر، حجم ۱۰۰ میلی‌لیتر. پودر در جای خشک، زیر ۳۰ درجهٔ سانتی‌گراد و دور از نور. از یخ‌زدگی محافظت شود. پس از تهیه ۱۴ روز در یخچال (۲ تا ۸ درجه) یا ۷ روز در اتاق (۲۰ تا ۲۵ درجه). تطابق نام روی بسته با بروشور فاراموکس بررسی شود.",
+      "candidateSources": [
+        "https://farabipharma.ir/آموکسی-سیلین/",
+        "https://farabipharma.ir/wp-content/uploads/brochures/faramox-brochure.pdf"
+      ],
       "releaseApproved": false
     },
     {
@@ -664,8 +667,10 @@
         ]
       },
       "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "candidateEvidenceFa": "لقمان، بخش بسته‌بندی و شرایط نگهداری، ۲۵۰ میلی‌گرم در ۵ میلی‌لیتر، شیشهٔ ۱۰۰ میلی‌لیتری. پودر خشک دور از نور و زیر ۳۰ درجهٔ سانتی‌گراد. پس از تهیه تا ۱۴ روز در یخچال و سپس دورریزی باقی‌مانده. از یخ‌زدگی محافظت شود. دمای عددی یخچال ذکر نشده است. واحد غلظت در منوی انتخاب با بخش بسته‌بندی ناسازگار است. غلظت و نسخهٔ بروشور همان شیشه بررسی شود.",
+      "candidateSources": [
+        "https://www.loghmanpharma.com/product/آموکسی-سیلین-2/"
+      ],
       "releaseApproved": false
     },
     {
@@ -928,8 +933,11 @@
         ]
       },
       "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "candidateEvidenceFa": "فارابی، بخش شرایط نگهداری آزیترومایسین، ۲۰۰ میلی‌گرم در ۵ میلی‌لیتر. پودر زیر ۳۰ درجهٔ سانتی‌گراد و دور از نور مستقیم و رطوبت. پس از تهیه حداکثر ۷ روز در دمای اتاق (۲۰ تا ۲۵ درجه). تطابق نام و حجم ۳۰ میلی‌لیتر با بروشور زیتروفار و وضعیت انجماد بررسی شود.",
+      "candidateSources": [
+        "https://farabipharma.ir/آزيترومايسين-azithromyicin/",
+        "https://farabipharma.ir/wp-content/uploads/brochures/zitrofar-brochure.pdf"
+      ],
       "releaseApproved": false
     },
     {
@@ -1077,8 +1085,10 @@
         ]
       },
       "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "candidateEvidenceFa": "لقمان، بخش بسته‌بندی و شرایط نگهداری، ۱۲۵ میلی‌گرم در ۵ میلی‌لیتر، شیشهٔ ۱۰۰ میلی‌لیتری. پودر خشک دور از نور و زیر ۳۰ درجهٔ سانتی‌گراد. پس از تهیه تا ۱۴ روز در یخچال و سپس دورریزی باقی‌مانده. از یخ‌زدگی محافظت شود. دمای عددی یخچال ذکر نشده است. واحد غلظت در منوی انتخاب با بخش بسته‌بندی ناسازگار است. غلظت و نسخهٔ بروشور همان شیشه بررسی شود.",
+      "candidateSources": [
+        "https://www.loghmanpharma.com/product/آموکسی-سیلین-2/"
+      ],
       "releaseApproved": false
     },
     {
@@ -1692,18 +1702,19 @@
   "p0ReconstitutionEvidenceReview": {
     "date": "2026-12-26",
     "scope": "review_only",
-    "policyFa": "شواهد مقایسه‌ای بازار خارجی معیار ریسک و یافتن بروشور هستند، نه دستور قابل استفاده برای محصول ایرانی. هیچ storageExact، دوز، توصیه خانواده یا تأیید انتشار تغییر نکرده است. شواهد اختصاصی فقط برای کلاوونات افزوده شده؛ سایر موارد هنوز منبع دقیق نیاز دارند.",
+    "policyFa": "فقط برای بررسی داروساز. چهار ردیف دارای شواهد صفحات سازندهٔ ایرانی و یک ردیف دارای شاهد بازار ترکیه است. اطلاعات پیلیکس فقط برای تطبیق هویت است. تا تطبیق بروشور بستهٔ ایران هیچ‌یک برای انتشار یا دستور مصرف تأیید نشده است.",
     "counts": {
       "reviewed": 21,
       "withNewBrandManufacturerStrengthPackCandidate": 1,
-      "pendingWithoutProductSpecificStorageSource": 20,
+      "pendingWithoutProductSpecificStorageSource": 16,
       "exactIranianPackVerified": 0,
       "groupCounts": {
         "amoxicillin": 9,
         "cefixime": 3,
         "coamoxiclav": 6,
         "azithromycin": 3
-      }
+      },
+      "withManufacturerPagePendingPack": 4
     },
     "comparatorSources": {
       "amoxicillin": [
@@ -1772,25 +1783,25 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه داروسازی کوثر، سازنده داروسازی کوثر. مدت مجاز در اتاق و یخچال جداگانه ثبت شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
       },
       {
         "key": "family:amoxicillin-farabi",
         "comparatorGroup": "amoxicillin",
         "iranianIdentityLocator": "https://pillix.ir/medicine/med-mys7",
-        "assessment": "no_exact_iranian_storage_label_found",
+        "assessment": "manufacturer_storage_pending_exact_iranian_pack",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "تطابق نام روی بسته با بروشور فاراموکس بررسی شود."
       },
       {
         "key": "family:amoxicillin-loghman",
         "comparatorGroup": "amoxicillin",
         "iranianIdentityLocator": "https://pillix.ir/medicine/med-1qgb",
-        "assessment": "no_exact_iranian_storage_label_found",
+        "assessment": "manufacturer_storage_pending_exact_iranian_pack",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "واحد غلظت در منوی انتخاب با بخش بسته‌بندی ناسازگار است. غلظت و نسخهٔ بروشور همان شیشه بررسی شود."
       },
       {
         "key": "family:amorax-dana",
@@ -1799,7 +1810,7 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه داروسازی دانا، سازنده داروسازی دانا. مدت مجاز در اتاق و یخچال جداگانه ثبت شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر. سه پیوست بررسی‌نشدهٔ سامانهٔ غذا و دارو در docs/review/antibiotic-manufacturer-and-leaflet-gaps-20261205.json باید از نظر نام و غلظت ۱۲۵ یا ۲۵۰ تطبیق داده شوند."
       },
       {
         "key": "family:afamox-afachemi",
@@ -1808,7 +1819,7 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه آفا شیمی، سازنده آفا شیمی. مدت مجاز در اتاق و یخچال جداگانه ثبت شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
       },
       {
         "key": "family:amoxil-jaber",
@@ -1817,7 +1828,7 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه داروسازی جابرابن حیان، سازنده داروسازی جابرابن حیان. مدت مجاز در اتاق و یخچال جداگانه ثبت شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
       },
       {
         "key": "family:cefixime-tehranchemie",
@@ -1826,7 +1837,7 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه داروسازی تهران شیمی، سازنده آفا شیمی. مجاز یا ممنوع بودن یخچال صریحاً بررسی شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
       },
       {
         "key": "family:afaxim-afachemi",
@@ -1835,7 +1846,7 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه آفا شیمی، سازنده آفا شیمی. مجاز یا ممنوع بودن یخچال صریحاً بررسی شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
       },
       {
         "key": "family:cefixigen-behestan",
@@ -1844,7 +1855,7 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه بهستان فارمد، سازنده نامشخص در پیلیکس. مجاز یا ممنوع بودن یخچال صریحاً بررسی شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
       },
       {
         "key": "family:clavicillin-kowsar",
@@ -1853,7 +1864,7 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه داروسازی کوثر، سازنده داروسازی کوثر. نسبت دو جزء و حجم نهایی با مهلت دورریزی تطبیق داده شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
       },
       {
         "key": "family:clavonate-arad",
@@ -1871,7 +1882,7 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه داروسازی جابرابن حیان، سازنده داروسازی جابرابن حیان. نسبت دو جزء و حجم نهایی با مهلت دورریزی تطبیق داده شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
       },
       {
         "key": "family:zimexir-exir",
@@ -1880,7 +1891,7 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه داروسازی اکسیر، سازنده داروسازی اکسیر. دمای پس از تهیه و مهلت دورریزی از روی همین حجم بررسی شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر. صفحهٔ https://exir.co.ir/product/zimexir-suspension-100-200/ فقط برای هویت محصول است و متن نگهداری قابل استناد ندارد."
       },
       {
         "key": "family:azithromycin-toliddaru",
@@ -1889,16 +1900,16 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه داروسازی تولید دارو، سازنده داروسازی تولید دارو. دمای پس از تهیه و مهلت دورریزی از روی همین حجم بررسی شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
       },
       {
         "key": "family:azithromycin-farabi",
         "comparatorGroup": "azithromycin",
         "iranianIdentityLocator": "https://pillix.ir/medicine/med-wjia",
-        "assessment": "no_exact_iranian_storage_label_found",
+        "assessment": "manufacturer_storage_pending_exact_iranian_pack",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "تطابق نام و حجم ۳۰ میلی‌لیتر با بروشور زیتروفار و وضعیت انجماد بررسی شود."
       },
       {
         "key": "family:amorax-dana-125",
@@ -1907,7 +1918,7 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه داروسازی دانا، سازنده داروسازی دانا. مدت مجاز در اتاق و یخچال جداگانه ثبت شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر. سه پیوست بررسی‌نشدهٔ سامانهٔ غذا و دارو در docs/review/antibiotic-manufacturer-and-leaflet-gaps-20261205.json باید از نظر نام و غلظت ۱۲۵ یا ۲۵۰ تطبیق داده شوند."
       },
       {
         "key": "family:amoxicillin-tehranchemie-125",
@@ -1916,7 +1927,7 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه داروسازی تهران شیمی، سازنده آفا شیمی. مدت مجاز در اتاق و یخچال جداگانه ثبت شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
       },
       {
         "key": "family:coamoxiclav-tehranchemie-125",
@@ -1925,16 +1936,16 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه داروسازی تهران شیمی، سازنده آفا شیمی. نسبت دو جزء و حجم نهایی با مهلت دورریزی تطبیق داده شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
       },
       {
         "key": "family:amoxicillin-loghman-125",
         "comparatorGroup": "amoxicillin",
         "iranianIdentityLocator": "https://pillix.ir/medicine/med-ejo8",
-        "assessment": "no_exact_iranian_storage_label_found",
+        "assessment": "manufacturer_storage_pending_exact_iranian_pack",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "واحد غلظت در منوی انتخاب با بخش بسته‌بندی ناسازگار است. غلظت و نسخهٔ بروشور همان شیشه بررسی شود."
       },
       {
         "key": "family:coamoxiclav-shafa-125",
@@ -1943,7 +1954,7 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه لابراتوار داروسازی و بهداشتی شفا، سازنده نامشخص در پیلیکس. نسبت دو جزء و حجم نهایی با مهلت دورریزی تطبیق داده شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
       },
       {
         "key": "family:coamoxiclav-afachemi-125",
@@ -1952,7 +1963,7 @@
         "assessment": "no_exact_iranian_storage_label_found",
         "exactPackVerified": false,
         "releaseApproved": false,
-        "nextEvidenceFa": "بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
+        "nextEvidenceFa": "صاحب پروانه آفا شیمی، سازنده آفا شیمی. نسبت دو جزء و حجم نهایی با مهلت دورریزی تطبیق داده شود. بروشور همان تولیدکننده، نام تجاری، غلظت و حجم؛ ثبت دما قبل از تهیه، دما و مدت پس از تهیه، یخ‌زدگی و نسخه بروشور؛ عدم تعمیم از ژنریک یا برند دیگر."
       }
     ],
     "identityAndLeafletAcquisition": {
@@ -1960,18 +1971,24 @@
       "policyFa": "فقط اطلاعات هویت فهرست ثانویه دارو و وضعیت دسترسی ثبت شده؛ درج هویت، تأیید موجودی بازار، پروانه فعال، برچسب یا نگهداری نیست. پاسخ خالی یا عدم دسترسی به معنای عدم وجود محصول نیست.",
       "counts": {
         "p0Records": 21,
-        "registryPagesWithMatchedIdentity": 12,
-        "manufacturerListed": 11,
-        "manufacturerUnspecified": 1,
-        "exactRegistryPageNotRetrievableInThisPass": 9,
+        "registryPagesWithMatchedIdentity": 21,
+        "manufacturerListed": 19,
+        "manufacturerUnspecified": 2,
+        "exactRegistryPageNotRetrievableInThisPass": 0,
         "exactIranianStorageLeafletFound": 0
       },
       "records": [
         {
           "key": "family:amoxicillin-kowsar",
           "exactRegistryUrl": "https://pillix.ir/medicine/med-oo0p",
-          "identityStatus": "registry_page_not_retrievable",
-          "listedFields": null,
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروسازی کوثر",
+            "صاحب برند": "داروسازی کوثر",
+            "تولیدکننده": "داروسازی کوثر",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": "1401/03/21"
+          },
           "needsExactIranianLeaflet": true,
           "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
         },
@@ -1992,8 +2009,14 @@
         {
           "key": "family:amoxicillin-loghman",
           "exactRegistryUrl": "https://pillix.ir/medicine/med-1qgb",
-          "identityStatus": "registry_page_not_retrievable",
-          "listedFields": null,
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروئی و بهداشتی لقمان",
+            "صاحب برند": "داروئی و بهداشتی لقمان",
+            "تولیدکننده": "داروئی و بهداشتی لقمان",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": null
+          },
           "needsExactIranianLeaflet": true,
           "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
         },
@@ -2028,8 +2051,14 @@
         {
           "key": "family:amoxil-jaber",
           "exactRegistryUrl": "https://pillix.ir/medicine/med-i6sn",
-          "identityStatus": "registry_page_not_retrievable",
-          "listedFields": null,
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروسازی جابرابن حیان",
+            "صاحب برند": "داروسازی جابرابن حیان",
+            "تولیدکننده": "داروسازی جابرابن حیان",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": null
+          },
           "needsExactIranianLeaflet": true,
           "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
         },
@@ -2134,32 +2163,56 @@
         {
           "key": "family:azithromycin-toliddaru",
           "exactRegistryUrl": "https://pillix.ir/medicine/med-bvdj",
-          "identityStatus": "registry_page_not_retrievable",
-          "listedFields": null,
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروسازی تولید دارو",
+            "صاحب برند": "داروسازی تولید دارو",
+            "تولیدکننده": "داروسازی تولید دارو",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": null
+          },
           "needsExactIranianLeaflet": true,
           "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
         },
         {
           "key": "family:azithromycin-farabi",
           "exactRegistryUrl": "https://pillix.ir/medicine/med-wjia",
-          "identityStatus": "registry_page_not_retrievable",
-          "listedFields": null,
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "دارو سازی فارابی",
+            "صاحب برند": "دارو سازی فارابی",
+            "تولیدکننده": "دارو سازی فارابی",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": null
+          },
           "needsExactIranianLeaflet": true,
           "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
         },
         {
           "key": "family:amorax-dana-125",
           "exactRegistryUrl": "https://pillix.ir/medicine/med-wk0f",
-          "identityStatus": "registry_page_not_retrievable",
-          "listedFields": null,
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروسازی دانا",
+            "صاحب برند": "داروسازی دانا",
+            "تولیدکننده": "داروسازی دانا",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": null
+          },
           "needsExactIranianLeaflet": true,
           "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
         },
         {
           "key": "family:amoxicillin-tehranchemie-125",
           "exactRegistryUrl": "https://pillix.ir/medicine/med-wu33",
-          "identityStatus": "registry_page_not_retrievable",
-          "listedFields": null,
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروسازی تهران شیمی",
+            "صاحب برند": "داروسازی تهران شیمی",
+            "تولیدکننده": "آفا شیمی",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": null
+          },
           "needsExactIranianLeaflet": true,
           "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
         },
@@ -2180,16 +2233,28 @@
         {
           "key": "family:amoxicillin-loghman-125",
           "exactRegistryUrl": "https://pillix.ir/medicine/med-ejo8",
-          "identityStatus": "registry_page_not_retrievable",
-          "listedFields": null,
+          "identityStatus": "registry_manufacturer_listed",
+          "listedFields": {
+            "صاحب پروانه": "داروئی و بهداشتی لقمان",
+            "صاحب برند": "داروئی و بهداشتی لقمان",
+            "تولیدکننده": "داروئی و بهداشتی لقمان",
+            "کشور تولیدکننده": "ایران",
+            "تاریخ اعتبار پروانه": null
+          },
           "needsExactIranianLeaflet": true,
           "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
         },
         {
           "key": "family:coamoxiclav-shafa-125",
           "exactRegistryUrl": "https://pillix.ir/medicine/med-1kf5",
-          "identityStatus": "registry_page_not_retrievable",
-          "listedFields": null,
+          "identityStatus": "registry_holder_only",
+          "listedFields": {
+            "صاحب پروانه": "لابراتوار داروسازی و بهداشتی شفا",
+            "صاحب برند": null,
+            "تولیدکننده": null,
+            "کشور تولیدکننده": null,
+            "تاریخ اعتبار پروانه": null
+          },
           "needsExactIranianLeaflet": true,
           "leafletRequestFa": "تصویر خوانای روی جعبه، بخش سازنده/صاحب پروانه، غلظت و حجم نهایی، بخش نگهداری بروشور، نسخه و سری ساخت؛ دمای پودر خشک، دما و مدت بعد از تهیه، و منع انجماد."
         },
