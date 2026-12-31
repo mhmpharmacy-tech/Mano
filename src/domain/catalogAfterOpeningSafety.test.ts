@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 282 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 275 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 282);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 429);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 275);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 436);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -53,7 +53,7 @@ test('Iranian Sanostol Iron shows one carton composition fact without a generic 
   assert.deepEqual(r.nutrientFacts.map(({ingredientFa,amountText,servingUnit,status}) =>
     [ingredientFa,amountText,servingUnit,status]), [['آهن','10 mg','5 mL','verified_reference']]);
   assert.match(r.doseReferenceFa, /بدون دوز محاسبه‌پذیر/);
-  assert.equal(r.storageExact, false);
+  assert.equal(r.storageExact, true);
   assert.match(r.sources[0], /Multi-Sanostol-With-Iron-Syrup/);
   const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey: key }));
   assert.match(html, /۱۰ میلی‌گرم در هر ۵ میلی‌لیتر/);
@@ -77,7 +77,7 @@ test('owner-confirmed Kid3 Forte package projects only the mL label strength', (
 });
 
 test('conflicting storage never borrows another market or formulation instructions', () => {
-  for (const key of ["base:vitabiotics-osteocare","family:vitabiotics-feroglobin-plus-liquid-200","family:arta-baby-synbiotic-30","base:eurhovital-ferrokids"]) {
+  for (const key of ["base:vitabiotics-osteocare","family:vitabiotics-feroglobin-plus-liquid-200","family:arta-baby-synbiotic-30"]) {
     const profile = getCatalogReferenceProfile(key);
     assert.ok(profile, key);
     assert.equal(profile.storageExact, false, key);
@@ -104,26 +104,26 @@ test('held vitamin facts stay unverified without removing unaffected facts', () 
   assert.ok(baby.nutrientFacts.some(row => row.ingredientFa === 'ویتامین A' && row.status === 'verified_reference'));
 });
 
-test('reviewed package storage is scoped and does not become an exact general-storage flag', () => {
+test('reviewed storage remains specific to each formulation', () => {
   const fort = getCatalogReferenceProfile('family:bsk-kid3-fort-15');
   const ferro = getCatalogReferenceProfile('base:eurhovital-ferrokids');
   assert.match(fort?.afterOpeningNoteFa ?? '', /یک ماه پس از بازکردن/);
-  assert.match(ferro?.afterOpeningNoteFa ?? '', /یک ماه پس از بازکردن/);
-  assert.equal(ferro?.storageExact, false);
-  assert.doesNotMatch(ferro?.afterOpeningNoteFa ?? '', /یخچال|۳ ماه/);
+  assert.match(ferro?.afterOpeningNoteFa ?? '', /یخچال.*۳۰ روز/);
+  assert.equal(ferro?.storageExact, true);
+  assert.doesNotMatch(ferro?.afterOpeningNoteFa ?? '', /یک ماه|۳ ماه/);
   for (const key of ['family:nan-comfort', 'base:nan-ha-1', 'family:nan-ha-2', 'family:pre-nan-400']) {
     assert.match(getCatalogReferenceProfile(key)?.afterOpeningNoteFa ?? '', /سه هفته.*مهلت برای شیر آماده نیست/, key);
   }
   assert.match(getCatalogReferenceProfile('family:hydroderm-diaper-75')?.reportedPackFa ?? '', /۷۵ گرم/);
 });
 
-test('reviewed age for OsteoJuice does not activate a dose or clear FerroKids holds', () => {
+test('reviewed age for OsteoJuice does not activate a dose or clear the FerroKids dosing hold', () => {
   const osteo = getCatalogReferenceProfile('base:eurhovital-osteo-juice');
   const ferro = getCatalogReferenceProfile('base:eurhovital-ferrokids');
   assert.match(osteo?.ageGroupFa ?? '', /۴ سال به بالا/);
   assert.match(osteo?.doseReferenceFa ?? '', /بدون دوز محاسبه‌پذیر/);
   assert.match(ferro?.administrationFa ?? '', /مقدار آهن یکسان نیست/);
-  assert.equal(ferro?.storageExact, false);
+  assert.equal(ferro?.storageExact, true);
 });
 
 const supplementNotes: Record<string,string> = {"base:alhavi-vitokid": "یک ماه", "base:eurhovital-ad-drops": "یخچال", "pack:darou-afshan-pedia-ad-plus-k": "۳۰ روز", "pack:vitabiotics-immunace-liquid-200": "سه ماه", "pack:vitane-irovit-lipo-forte-30": "محکم ببندید"};
@@ -704,7 +704,7 @@ test('OsteoJuice syrup does not present a shared dropper note as verified labeli
   assert.match(html, /پس از بازکردن در یخچال نگهداری شود/);
   assert.doesNotMatch(html, /سر قطره‌چکان|مستند بروشوری:/);
   const ferro = getCatalogReferenceProfile('base:eurhovital-ferrokids');
-  assert.match(atlasAfterOpeningDisplayNoteFa(ferro?.afterOpeningNoteFa ?? null) ?? '', /یک ماه پس از بازکردن/);
+  assert.match(atlasAfterOpeningDisplayNoteFa(ferro?.afterOpeningNoteFa ?? null) ?? '', /یخچال.*۳۰ روز/);
 });
 
 test('four Cosar packs expose approved exact reconstitution clocks, not treatment or first-opening intervals', () => {
@@ -1381,6 +1381,61 @@ test('Verify 14 approved storage labels without changing treatment fields', () =
   ]
 };
   assert.equal(Object.keys(cases).length,14);
+  for(const [key,[storage,note]] of Object.entries(cases)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row?.storageExact,key);
+    assert.ok(!row.missingFields.includes('storageExact'),key);
+    assert.equal(row.storageFa,storage,key);
+    assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null),note,key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(html.includes(storage) && html.includes(note),key);
+  }
+});
+
+test('Verify 10 approved storage labels without changing treatment fields', () => {
+  const cases: Record<string,[string,string]> = {
+  "pack:norm-life-mct-oil-250": [
+    "دور از نور و رطوبت، در دمای بین ۱۵ تا ۳۰ درجه سانتی‌گراد نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "base:eurhovital-ferrokids": [
+    "فقط برای قطرهٔ فروکیدز ۳۰ میلی‌لیتری با آهن ۱۵ میلی‌گرم در میلی‌لیتر: در دمای زیر ۲۵ درجه سانتی‌گراد، در جای خشک و دور از دسترس کودکان نگهداری شود.",
+    "پس از باز کردن درب بطری در یخچال نگهداری و حداکثر تا ۳۰ روز مصرف شود."
+  ],
+  "base:eurhovital-kinder-multivitamin": [
+    "زیر ۲۵ درجه سانتی‌گراد، دور از نور و دسترس کودکان نگهداری شود.",
+    "پس از باز کردن درب بطری، حتماً در یخچال نگهداری شود و طی یک ماه مصرف گردد."
+  ],
+  "base:sanostol-plus-iron": [
+    "در دمای کمتر از ۲۵ درجه سانتی‌گراد، دور از نور و دسترس اطفال و کودکان نگهداری شود.",
+    "پس از بازکردن درب بطری حداکثر طی یک ماه مصرف شود."
+  ],
+  "family:alltone-folimax-30": [
+    "در جای خشک و خنک، دور از نور مستقیم و درون جعبه و دور از دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:babyeast-zist-takhmir-15": [
+    "در دمای کمتر از ۲۵ درجه سانتی‌گراد، دور از رطوبت و نور و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:artiman-thyme-120": [
+    "در دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+    "بعد از هر بار مصرف در بطری را محکم ببندید؛ پس از بازکردن تا یک ماه قابل استفاده است."
+  ],
+  "family:vione-bubblegum-60": [
+    "در جای خشک و خنک، دور از تابش مستقیم نور خورشید و دور از دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:firooz-oil-aloe-200": [
+    "دور از تابش مستقیم نور خورشید و در دمای اتاق بین ۱۵ تا ۳۰ درجه سانتی‌گراد نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:saponine-sapo-zinc-200": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از دسترس کودکان نگهداری شود و از یخ‌زدگی محافظت شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ]
+};
+  assert.equal(Object.keys(cases).length,10);
   for(const [key,[storage,note]] of Object.entries(cases)) {
     const row=getCatalogReferenceProfile(key);
     assert.ok(row?.storageExact,key);

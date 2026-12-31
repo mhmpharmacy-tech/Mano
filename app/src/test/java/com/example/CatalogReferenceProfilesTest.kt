@@ -329,10 +329,22 @@ class CatalogReferenceProfilesTest {
             "pack:sanostol-immuno-orange-155",
             "pack:simosed-sleep-120"
         )
-        val verifiedStorageAdditions = review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val review375 = setOf(
+            "pack:norm-life-mct-oil-250",
+            "base:eurhovital-ferrokids",
+            "base:eurhovital-kinder-multivitamin",
+            "base:sanostol-plus-iron",
+            "family:alltone-folimax-30",
+            "pack:babyeast-zist-takhmir-15",
+            "family:artiman-thyme-120",
+            "family:vione-bubblegum-60",
+            "pack:firooz-oil-aloe-200",
+            "pack:saponine-sapo-zinc-200"
+        )
+        val verifiedStorageAdditions = review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
-            "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids"
+            "family:arta-baby-synbiotic-30"
         )
         val ownerConfirmedFort = "family:bsk-kid3-fort-15"
         val confirmedIronCarton = "base:sanostol-plus-iron"
@@ -573,7 +585,7 @@ class CatalogReferenceProfilesTest {
 
         // Verify zero active non-conflict items lack exact storage rules or dosageFormFa and 22 conflicts remain active
         assertEquals(
-            counts.getInt("activeMissingExactStorageNonConflict") + reviewedKeys.size - verifiedStorageAdditions.size,
+            counts.getInt("activeMissingExactStorageNonConflict") + reviewedKeys.size - verifiedStorageAdditions.count { !hasArchiveConflict(rawByKey.getValue(it)) },
             rawByKey.values.count { it.optString("catalogScope", "active") == "active" && !it.optBoolean("storageExact", false) && !hasArchiveConflict(it) }
         )
         assertEquals(
@@ -713,7 +725,7 @@ class CatalogReferenceProfilesTest {
         assertEquals("10 mg", ironCarton.nutrientFacts.single().amountText)
         assertEquals("5 mL", ironCarton.nutrientFacts.single().servingUnit)
         assertTrue(ironCarton.doseReferenceFa.contains("بدون دوز محاسبه‌پذیر"))
-        assertFalse(ironCarton.storageExact)
+        assertTrue(ironCarton.storageExact)
         assertTrue(ironCarton.sources.first().contains("Multi-Sanostol-With-Iron-Syrup"))
         val fort = requireNotNull(profiles["family:bsk-kid3-fort-15"])
         assertEquals("12,000 IU/mL", fort.reportedStrengthFa)
@@ -778,7 +790,17 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(340, storageQuarantinedCount)
+        assertEquals(334, storageQuarantinedCount)
+        assertEquals(review375, rawByKey.filterValues { it.has("review375StorageEvidence") }.keys)
+        assertEquals(10, review375.size)
+        for (key in review375) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertTrue(entry.storageExact)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val note = atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), note)
+        }
         assertEquals(review389, rawByKey.filterValues { it.has("review389StorageEvidence") }.keys)
         assertEquals(14, review389.size)
         for (key in review389) {
@@ -1045,8 +1067,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(160, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(551, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(156, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(555, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             4,
             notes.zip(displayNotes)
