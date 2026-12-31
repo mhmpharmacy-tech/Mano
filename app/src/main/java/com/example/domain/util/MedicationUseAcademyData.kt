@@ -412,7 +412,9 @@ object MedicationUseAcademyCatalog {
   }
 
   fun serializeCheckedKeys(checkedKeys: Set<String>): String {
-    val sanitized = checkedKeys.filter { it in validChecklistKeys }.sorted()
+    val sanitized = checkedKeys.filter { it in validChecklistKeys }.map {
+      if (it.startsWith("inhaler_spacer_")) it.replaceFirst("inhaler_spacer_", "inhaler_spacer_v2_") else it
+    }.sorted()
     return Json.encodeToString(ListSerializer(String.serializer()), sanitized)
   }
 
@@ -421,7 +423,14 @@ object MedicationUseAcademyCatalog {
     val parsed = runCatching {
       Json.decodeFromString(ListSerializer(String.serializer()), rawJson)
     }.getOrNull() ?: return emptySet()
-    return parsed.filter { it in validChecklistKeys }.toSet()
+    // Old masked-spacer indexes represent a different step order.
+    return parsed.mapNotNull {
+      when {
+        it.startsWith("inhaler_spacer_v2_") -> it.replaceFirst("inhaler_spacer_v2_", "inhaler_spacer_")
+        it.startsWith("inhaler_spacer_") -> null
+        else -> it
+      }
+    }.filter { it in validChecklistKeys }.toSet()
   }
 
   fun clearGuideChecklistKeys(checkedKeys: Set<String>, guideId: String): Set<String> {

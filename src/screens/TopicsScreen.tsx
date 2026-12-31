@@ -125,26 +125,13 @@ export const TopicsScreen: React.FC = () => {
       </div>
 
       {!query && selectedCategory === 'همه' && !matchChildAge && !savedOnly && spotlight && (
-        <MagazineLead slug={spotlight.slug} title={spotlight.titleFa} category={parentTopic(spotlight)}
+        <MagazineLead slug={spotlight.slug} title={spotlight.titleFa} category={parentTopic(spotlight)} takeaway={spotlight.keyTakeawaysFa[1]}
           onOpen={() => navigate({ name: 'topic-detail', slug: spotlight.slug })} />
       )}
-      {!query && selectedCategory === 'همه' && !matchChildAge && !savedOnly && spotlight?.keyTakeawaysFa[1] && (
-        <aside className="flex items-start gap-3 rounded-[18px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-4 text-[var(--mano-ink)]">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-surface)] text-[var(--mano-gold)]">
-            <BookOpen size={20} aria-hidden="true" />
-          </span>
-          <div className="space-y-2">
-            <h2 className="text-sm font-extrabold">دانستنی کوتاه والدین</h2>
-            <p className="text-sm leading-7">{spotlight.keyTakeawaysFa[1]}</p>
-            <button type="button" onClick={() => navigate({ name: 'topic-detail', slug: spotlight.slug })}
-              className="min-h-[44px] text-xs font-bold text-[var(--mano-primary)] underline">
-              ادامه مطلب و منابع
-            </button>
-          </div>
-        </aside>
-      )}
-      <div className="mano-sheet-section space-y-2"><MagazineGuide /></div>
-      <div className="mano-sheet-section"><a className="text-sm font-bold underline" href="/magazine/">فهرست وب مجله والدین</a></div>
+      <div className="mano-sheet-section flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <MagazineGuide />
+        <a className="inline-flex min-h-[44px] items-center text-sm font-bold underline" href="/magazine/">فهرست وب مجله والدین</a>
+      </div>
 
       <p role="status" className="mano-sheet-section text-xs text-[var(--mano-muted)]">{toPersianDigits(visible.length)} مقاله یافت شد.{visible.length === 0 ? (matchChildAge && childAgeBand === null ? ' ابتدا سن کودک را در پرونده ثبت کنید.' : ' عبارت جست‌وجو یا دسته را تغییر دهید.') : ''}</p>
       {visible.length === 0 && (

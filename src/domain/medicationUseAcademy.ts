@@ -101,7 +101,7 @@ export const MEDICATION_ACADEMY_GUIDES: readonly MedicationAcademyGuide[] = [
     badgeFa: 'تنفسی',
     routeHintFa: 'استنشاقی با دمیار و ماسک مناسب سن',
     accent: 'info',
-    leafletNoteFa: 'تعداد پاف و فاصله بین نوبت‌ها فقط از نسخه پزشک و برچسب داروخوانی است.',
+    leafletNoteFa: 'تعداد پاف و فاصله بین نوبت‌ها فقط از نسخه پزشک و برچسب داروساز است.',
     checklistStepsFa: [
       'درپوش اسپری را بردارید و وجود جسم خارجی داخل دهانه و آسم‌یار را بررسی کنید.',
       'اسپری فشاری سازگار را طبق بروشور همان اسپری آماده کنید و به آسم‌یار وصل کنید.',
@@ -406,20 +406,31 @@ export function formatCountdownMmSsFa(seconds: number): string {
   return `${toPersianDigits(String(mins).padStart(2, '0'))}:${toPersianDigits(String(secs).padStart(2, '0'))}`;
 }
 
+// The masked spacer order changed; legacy checked indexes must not attest to new steps.
+const SPACER_CHECKLIST_WIRE_KEY = 'inhaler_spacer_v2';
+
+export function decodeAcademyChecklists(parsed: unknown): Record<string, boolean[]> {
+  if (!parsed || typeof parsed !== 'object') return {};
+  const result: Record<string, boolean[]> = {};
+  for (const [k, v] of Object.entries(parsed as Record<string, unknown>)) {
+    if (!Array.isArray(v) || k === 'inhaler_spacer') continue;
+    if (!MEDICATION_ACADEMY_GUIDES.some(guide => guide.id === k) && k !== SPACER_CHECKLIST_WIRE_KEY) continue;
+    result[k === SPACER_CHECKLIST_WIRE_KEY ? 'inhaler_spacer' : k] = v.map(Boolean);
+  }
+  return result;
+}
+
+export function encodeAcademyChecklists(state: Record<string, boolean[]>): Record<string, boolean[]> {
+  const { inhaler_spacer, ...other } = state;
+  return inhaler_spacer ? { ...other, [SPACER_CHECKLIST_WIRE_KEY]: inhaler_spacer } : other;
+}
+
 export function loadAcademyChecklists(): Record<string, boolean[]> {
   if (typeof window === 'undefined') return {};
   try {
     const raw = window.localStorage.getItem(ACADEMY_CHECKLIST_STORAGE_KEY);
     if (!raw) return {};
-    const parsed = JSON.parse(raw) as unknown;
-    if (!parsed || typeof parsed !== 'object') return {};
-    const result: Record<string, boolean[]> = {};
-    for (const [k, v] of Object.entries(parsed as Record<string, unknown>)) {
-      if (Array.isArray(v)) {
-        result[k] = v.map(Boolean);
-      }
-    }
-    return result;
+    return decodeAcademyChecklists(JSON.parse(raw));
   } catch {
     return {};
   }
@@ -428,7 +439,7 @@ export function loadAcademyChecklists(): Record<string, boolean[]> {
 export function saveAcademyChecklists(state: Record<string, boolean[]>): void {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.setItem(ACADEMY_CHECKLIST_STORAGE_KEY, JSON.stringify(state));
+    window.localStorage.setItem(ACADEMY_CHECKLIST_STORAGE_KEY, JSON.stringify(encodeAcademyChecklists(state)));
   } catch {
     // ignore storage quota errors safely
   }

@@ -1,3 +1,4 @@
+import supplementDisplay from '../data/clinical-rules/supplement-counseling-display.json';
 import rawProfiles from '../data/clinical-rules/catalog-reference-profiles.json';
 
 import reviewedDisplay from '../data/catalog-review/20261225-reviewed-profile-display.json';
@@ -28,7 +29,18 @@ export interface AtlasNutrientFact {
   servingUnitDisplayFa?: string | null;
 }
 
+export interface SupplementCounselingDisplay {
+  topic: string;
+  indicationFa: string;
+  timingFa: string;
+  toothFa: string;
+  doseNoteFa: string;
+  sources: string[];
+}
+const supplementGuidance = supplementDisplay.entries as Record<string, SupplementCounselingDisplay>;
+
 export interface CatalogReferenceProfile {
+  supplementCounseling?: SupplementCounselingDisplay | null;
   key: string;
   name: string;
   nameEn: string | null;
@@ -158,7 +170,9 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
     const strengthHeld = PUBLIC_PROFILE_STRENGTH_HOLDS.has(key);
     // Keep the generic strength gated; only this exact carton label is displayable.
     const exactIranSanostolIron = strengthHeld && obj.reportedPackFa === '155 mL';
-    const storageHeld = STORAGE_LABEL_HOLDS.has(key);
+    // Contradictory archive metadata cannot be presented as verified storage.
+    const storageHeld = STORAGE_LABEL_HOLDS.has(key) ||
+      (obj.storageExact === true && asStringArray(obj.missingFields).includes('storageExact'));
     const ownerConfirmedFort = key === 'family:bsk-kid3-fort-15';
     const scoreRaw = typeof obj.completenessScore === 'number' ? obj.completenessScore : 0;
     const score = Math.max(0, Math.min(100, Math.round(scoreRaw)));
@@ -169,6 +183,7 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
 
     map.set(key, {
       key,
+      supplementCounseling: obj.group === 'supplement' ? (supplementGuidance[key] ?? null) : null,
       name: reviewed?.name ?? (ownerConfirmedFort ? "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر" : (asNonEmptyString(obj.name) ?? key)),
       nameEn: asNonEmptyString(obj.nameEn),
       group: asNonEmptyString(obj.group) ?? '',
@@ -232,6 +247,7 @@ export function persianLabelSortRank(priority: LabelScriptPriority): number {
 }
 
 const BATCH_F_UNVERIFIED_AFTER_OPENING_TEMPLATES = new Set([
+  "پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
   "دمای یخچال/اتاق بسته به سویه و فرم روی بسته متفاوت است؛ در جای خشک، با درِ کاملاً بسته و دور از رطوبت نگه دارید و تاریخ پس از بازشدن را روی جعبه ثبت کنید.",
   "به نماد PAO (ماه مجاز مصرف پس از بازشدن، مانند 6M یا 12M) روی بسته توجه کنید و در صورت تغییر بو، رنگ یا دوفازشدن استفاده نکنید.",
   "درِ قوطی را محکم ببندید و در جای خشک و خنک (نه یخچال) نگه دارید؛ مهلت مصرف پس از بازشدن (معمولاً ۳ تا ۴ هفته) روی قوطی کنترل شود.",

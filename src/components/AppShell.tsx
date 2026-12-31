@@ -14,6 +14,8 @@ import {
 import { useMano, type AppRoute } from '../state/ManoStore.tsx';
 import { FEATURES, FEATURE_GROUPS } from '../navigation/featureCatalog.ts';
 import { ManoFeatureGlyph } from './ManoFeatureGlyph.tsx';
+import { ManoSupplementGlyph } from './ManoSupplementGlyph.tsx';
+import { RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS } from '../data/supplementsHygiene.ts';
 import { getFeatureTheme, HARMONIC_FAMILIES } from './featureTheme.ts';
 import { AccessibleDialog } from './AccessibleDialog.tsx';
 import { GlobalSearchModal } from './GlobalSearchModal.tsx';
@@ -21,6 +23,14 @@ import { HighFeverUrgentAlertDialog } from './HighFeverUrgentAlertDialog.tsx';
 import { ManoOnboardingOverlay } from './ManoOnboardingOverlay.tsx';
 import { OfflineEmergencyModal } from './OfflineEmergencyModal.tsx';
 import { DayNightCapsule } from './DayNightCapsule.tsx';
+
+const supplementGuides: Readonly<Record<string, string>> = {
+  rec_vit_d3: 'supp_vit_ad_d3',
+  rec_iron_drops: 'supp_iron',
+  rec_zinc_multi: 'supp_zinc_multi',
+  rec_probiotic: 'supp_probiotic',
+  rec_omega3: 'supp_omega3',
+};
 
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const {
@@ -30,9 +40,29 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   } = useMano();
   const isPharmacistWorkspace = workspaceRole === 'pharmacist';
   const [hubOpen, setHubOpen] = useState(false);
+  const [hubGroup, setHubGroup] = useState('all');
+  const [toolsFlyoutLeft, setToolsFlyoutLeft] = useState<number | null>(null);
+  const toolsTrigger = React.useRef<HTMLButtonElement>(null);
   const [emergencyOpen, setEmergencyOpen] = useState(false);
   const [previewNoticeDismissed, setPreviewNoticeDismissed] = useState(false);
   const hubVisible = hubOpen && onboardingSeen && !searchOpen && !activeHighFeverAlert;
+  const toolsFlyoutVisible = toolsFlyoutLeft !== null && !hubOpen && onboardingSeen && !searchOpen && !activeHighFeverAlert;
+
+  React.useEffect(() => {
+    if (!toolsFlyoutVisible) return;
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      if (document.getElementById('mano-tools-flyout')?.contains(document.activeElement)) toolsTrigger.current?.focus();
+      setToolsFlyoutLeft(null);
+    };
+    const dismissOnResize = () => setToolsFlyoutLeft(null);
+    document.addEventListener('keydown', dismissOnEscape);
+    window.addEventListener('resize', dismissOnResize);
+    return () => {
+      document.removeEventListener('keydown', dismissOnEscape);
+      window.removeEventListener('resize', dismissOnResize);
+    };
+  }, [toolsFlyoutVisible]);
 
   // Native focus scrolling can leave controls behind sticky/fixed chrome,
   // particularly in Firefox when text is enlarged. Use actual viewport
@@ -138,7 +168,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     }`;
 
   return (
-    <div className="min-h-screen bg-transparent text-[var(--mano-ink)]">
+    <div className="mano-reference-shell min-h-screen bg-transparent text-[var(--mano-ink)]" data-reference-workspace={isPharmacistWorkspace ? 'professional' : 'family'}>
       <a
         href="#mano-main-content"
         data-testid="skip-to-main-link"
@@ -154,7 +184,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       {/* Luminous Frosted Soft-Glass Top Header Bar — Dual Family / Pharmacist Workspace Identity */}
       <header
         ref={headerRef}
-        data-workspace={workspaceRole}
+        data-workspace={workspaceRole} data-reference-nav
         className={`sticky top-0 z-30 border-b transition-colors duration-200 ${
           isPharmacistWorkspace
             ? 'border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/92 backdrop-blur-xl'
@@ -328,18 +358,57 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             <DayNightCapsule theme={theme} onToggle={toggleTheme} />
 
             {!isPharmacistWorkspace ? (
+              <div className="relative"
+                onPointerEnter={event => {
+                  if (event.pointerType !== 'mouse' || !window.matchMedia('(min-width: 64rem)').matches) return;
+                  const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+                  const viewportWidth = document.documentElement.clientWidth;
+                  const panelWidth = Math.min(44 * rem, viewportWidth - 3 * rem);
+                  const triggerLeft = event.currentTarget.getBoundingClientRect().left;
+                  const left = Math.max(rem, Math.min(triggerLeft, viewportWidth - panelWidth - rem));
+                  setToolsFlyoutLeft(left - triggerLeft);
+                }}
+                onPointerLeave={event => {
+                  if (!event.currentTarget.querySelector('[data-testid="header-tools-flyout"]')?.contains(document.activeElement)) setToolsFlyoutLeft(null);
+                }}
+                onBlur={event => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) setToolsFlyoutLeft(null);
+                }}>
               <button
+                ref={toolsTrigger}
                 type="button"
-                onClick={() => setHubOpen(true)}
+                onClick={() => { setToolsFlyoutLeft(null); setHubGroup('all'); setHubOpen(true); }}
                 data-testid="open-hub-drawer-btn"
                 aria-haspopup="dialog"
-                aria-expanded={Boolean(hubVisible)}
-                aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
+                aria-expanded={Boolean(hubVisible || toolsFlyoutVisible)}
+                aria-controls={hubVisible ? 'mano-tools-dialog' : toolsFlyoutVisible ? 'mano-tools-flyout' : undefined}
                 className="inline-flex min-h-[44px] min-w-[44px] max-w-full shrink-0 items-center gap-[6px] rounded-full bg-[var(--mano-primary)] px-[12px] text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
               >
                 <ManoFeatureGlyph iconKey="GridView" className="h-[17px] w-[17px] shrink-0" />
                 <span className="sr-only sm:not-sr-only">ابزارها</span>
               </button>
+              {toolsFlyoutVisible && (
+                <div id="mano-tools-flyout" data-testid="header-tools-flyout"
+                  style={{ left: toolsFlyoutLeft ?? 0 }}
+                  className="absolute top-full z-40 hidden w-[min(44rem,calc(100vw-3rem))] pt-2 lg:block">
+                  <nav aria-label="دسته‌بندی ابزارهای مانو"
+                    className="grid max-h-[min(64vh,36rem)] grid-cols-2 gap-4 overflow-y-auto rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-[var(--mano-shadow-focal)] xl:grid-cols-4">
+                    {FEATURE_GROUPS.map(group => (
+                      <section key={group.id} aria-label={group.titleFa}>
+                        <h2 className="mb-1 text-xs font-extrabold text-[var(--mano-primary)]">{group.titleFa}</h2>
+                        {group.featureIds.map(id => (
+                          <button key={id} type="button" data-testid={`header-tool-${id}`}
+                            className="block min-h-[44px] w-full rounded-lg px-2 text-start text-xs font-bold leading-5 hover:bg-[var(--mano-primary-soft)] focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]"
+                            onClick={() => { setToolsFlyoutLeft(null); navigate(FEATURES[id].route); }}>
+                            {FEATURES[id].labelFa}
+                          </button>
+                        ))}
+                      </section>
+                    ))}
+                  </nav>
+                </div>
+              )}
+              </div>
             ) : null}
           </div>
         </div>
@@ -376,7 +445,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       ) : null}
 
       {/* Main Content Container */}
-      <main ref={mainRef} id="mano-main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-12 pt-5 outline-none sm:px-6">{children}</main>
+      <main ref={mainRef} id="mano-main-content" tabIndex={-1} className="mano-reference-main mx-auto max-w-6xl px-4 pb-12 pt-5 outline-none sm:px-6">{children}</main>
 
       {/* Calm Frosted Soft-Glass Site Footer */}
       <footer
@@ -527,7 +596,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             ))}
             <button
               type="button"
-              onClick={() => setHubOpen(true)}
+              onClick={() => { setHubGroup('all'); setHubOpen(true); }}
               aria-haspopup="dialog"
               aria-expanded={Boolean(hubVisible)}
               aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
@@ -558,15 +627,15 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           describedBy="mano-tools-description"
           onClose={() => setHubOpen(false)}
           closeOnBackdrop
-          backdropClassName="fixed inset-0 z-50 flex justify-end bg-[var(--mano-overlay)]/65 backdrop-blur-md"
-          panelClassName="mano-drawer-enter flex h-full w-full max-w-md flex-col border-r border-[var(--mano-glass-edge)] bg-[var(--mano-glass-strong)] shadow-[var(--mano-shadow-focal)] backdrop-blur-2xl outline-none"
+          backdropClassName="fixed inset-0 z-50 flex justify-end bg-[var(--mano-overlay)]/65 backdrop-blur-md lg:items-center lg:justify-center lg:p-6"
+          panelClassName="mano-reference-tools mano-drawer-enter flex h-full w-full max-w-md flex-col border-r border-[var(--mano-glass-edge)] bg-[var(--mano-glass-strong)] shadow-[var(--mano-shadow-focal)] backdrop-blur-2xl outline-none lg:h-[min(90vh,60rem)] lg:max-w-[88rem] lg:rounded-3xl lg:border"
         >
             <div className="flex items-center justify-between border-b border-[var(--mano-border)] px-5 py-4">
               <div>
                 <h2 className="font-display-fa text-base font-bold text-[var(--mano-ink)]">
-                  ابزارها و پرونده
+                  جعبه ابزار و پرونده کودک مانو کید
                 </h2>
-                <p id="mano-tools-description" className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">ابزارهای آموزشی و ثبت‌های همین دستگاه</p>
+                <p id="mano-tools-description" className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">دسترسی به ابزارهای آموزشی و ثبت‌های کودک در همین دستگاه</p>
               </div>
               <button
                 type="button"
@@ -620,7 +689,33 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 </span>
               </button>
 
-              {FEATURE_GROUPS.map((group) => (
+              <div role="group" aria-label="دسته‌بندی ابزارها" className="mano-reference-filter-row">
+                {[{ id: 'all', titleFa: 'همه ابزارها' }, ...FEATURE_GROUPS].map(group => (
+                  <button type="button" key={group.id} aria-pressed={hubGroup === group.id}
+                    data-testid={'tool-group-' + group.id} onClick={() => setHubGroup(group.id)}>{group.titleFa}</button>
+                ))}
+              </div>
+
+              {(hubGroup === 'all' || hubGroup === 'care') && (
+                <section aria-label="دسته‌های مکمل" data-testid="toolbar-supplement-guides">
+                  <h3 className="mb-2 text-xs font-bold text-[var(--mano-muted)]">دسته‌های مکمل</h3>
+                  <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+                    {RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS.filter(item => item.group === 'supplements' && supplementGuides[item.id]).map(item => (
+                      <button key={item.id} type="button" data-testid={`toolbar-supplement-${item.id}`}
+                        className="flex min-h-[48px] min-w-0 items-center gap-2 rounded-xl border border-[var(--mano-border)] px-2 py-2 text-start text-xs font-bold hover:bg-[var(--mano-primary-soft)] focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]"
+                        onClick={() => {
+                          setHubOpen(false);
+                          navigate({ name: 'supplements-hygiene', initialTab: 'supplements', initialGuideId: supplementGuides[item.id] });
+                        }}>
+                        <ManoSupplementGlyph productId={item.id} />
+                        <span>{item.categoryTagFa}</span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {FEATURE_GROUPS.filter(group => hubGroup === 'all' || group.id === hubGroup).map((group) => (
                 <section key={group.id} aria-labelledby={`mano-tools-group-${group.id}`}>
                   <h3 id={`mano-tools-group-${group.id}`} className="mb-2 text-xs font-bold text-[var(--mano-muted)]">{group.titleFa}</h3>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">

@@ -134,6 +134,9 @@ class MedicationUseAcademyTest {
 
     assertEquals(setOf("eye_drops_0", "eye_drops_2", "inhaler_spacer_1"), decoded)
 
+    val legacy = MedicationUseAcademyCatalog.deserializeCheckedKeys("[\"inhaler_spacer_1\",\"eye_drops_0\"]")
+    assertEquals(setOf("eye_drops_0"), legacy)
+
     val corrupted = MedicationUseAcademyCatalog.deserializeCheckedKeys("{\"not\":\"array\"}")
     assertEquals(emptySet<String>(), corrupted)
 

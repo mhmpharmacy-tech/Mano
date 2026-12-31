@@ -1,0 +1,72 @@
+import orsBox from '../data/catalog-review/ors-guide-example.json' with { type: 'json' };
+import { normalizePersian } from "./persianNormalizer.ts";
+import photos from '../data/catalog-review/published-product-photos.json';
+import representatives from '../data/catalog-review/family-representative-visuals.json';
+import { normalizedPackshotPath } from './normalizedPackshotPath.ts';
+import { isOwnerCatalogVisible } from './unifiedProductReview.ts';
+import type { DosageFormFilterId } from './productDisambiguation.ts';
+
+type Form = Exclude<DosageFormFilterId, 'all' | 'formula'> | 'spray';
+export const guideForms: Record<Form, string> = {
+  drops: 'قطره', syrup_suspension: 'شربت / سوسپانسیون', sachet_powder: 'ساشه',
+  spray: 'اسپری بینی', topical: 'کرم / پماد',
+};
+
+// Only explicit examples. Never infer a product or strength from patient text.
+export const medicineGuides: Record<string, { forms: Form[]; examples: Partial<Record<Form, string>> }> = {
+  'acetaminophen-pediatric': { forms: ['drops','syrup_suspension'], examples: { drops: 'family:acetagrophen-drops-100', syrup_suspension: 'family:tylofen-exir' } },
+  'ibuprofen-pediatric': { forms: ['syrup_suspension'], examples: { syrup_suspension: 'family:adwikid-alhavi' } },
+  'ors-oral-rehydration': { forms: ['sachet_powder'], examples: { sachet_powder: orsBox.key } },
+  'otc-cough-cold-caution': { forms: ['syrup_suspension'], examples: { syrup_suspension: 'family:stadin-dc-raha-200' } },
+  'antibiotic-suspensions-pediatric': { forms: ['syrup_suspension'], examples: { syrup_suspension: 'family:loprax-exir' } },
+  'cetirizine-antihistamine-pediatric': { forms: ['syrup_suspension'], examples: { syrup_suspension: 'family:cetirizine-abidi-60' } },
+  'saline-nasal-drops-spray': { forms: ['drops','spray'], examples: { drops: 'family:rinosaltin-sina', spray: 'family:rhinop-spray-09' } },
+  'simethicone-dimethicone-drops': { forms: ['drops'], examples: {drops: 'family:simethicone-amin'} },
+  'vitamin-d3-iron-drops': { forms: ['drops'], examples: {drops: 'base:bsk-liposofer'} },
+  'topical-zinc-vs-steroid-cream': { forms: ['topical'], examples: {topical: 'family:firooz-zinc-10-50'} },
+};
+
+export type GuideFilter = 'all' | Form;
+const catalog = [...photos.entries, ...representatives.entries.filter(p => p.ownerVisualApproved)];
+export function exactProfilePack(name: string) {
+  const label = name.trim();
+  if (!label) return;
+  const matches = catalog.filter(p =>
+    ('sourceName' in p ? p.sourceName : p.name) === label && isOwnerCatalogVisible(p.productKey)
+  );
+  return matches.length === 1 ? pack(matches[0].productKey) : undefined;
+}
+
+function pack(key: string) {
+  if (key === orsBox.key) return { key, name: orsBox.name, path: orsBox.path };
+  const item = catalog.find(p => p.productKey === key);
+  if (!item || !isOwnerCatalogVisible(key)) return;
+  const path = normalizedPackshotPath(item.path, item.sha256);
+  if (path === '/assets/images/normalized-display/' + item.sha256 + '.webp') return { key, path, name: 'sourceName' in item ? item.sourceName : item.name };
+}
+
+export function guidePacks(slug: string, filter: GuideFilter = 'all') {
+  const examples = medicineGuides[slug]?.examples ?? {};
+  return Object.entries(examples).flatMap(([form, key]) => {
+    if (filter !== 'all' && form !== filter) return [];
+    const photo = pack(key);
+    return photo ? [{ ...photo, form: form as Form }] : [];
+  });
+}
+
+export const profileGroups = {
+  medicine: 'دارو', supplement: 'مکمل', cough: 'سرفه', appetite_growth: 'رشد و اشتها', colic_support: 'کولیک',
+};
+export type ProfileGroup = keyof typeof profileGroups;
+
+export function profilePacks(group: ProfileGroup, query: string) {
+  const terms = normalizePersian(query).split(/\s+/).filter(Boolean);
+  return catalog.flatMap(item => {
+    if (item.category !== group) return [];
+    const name = 'sourceName' in item ? item.sourceName : item.name;
+    const label = normalizePersian(name);
+    if (!terms.every(term => label.includes(term))) return [];
+    const photo = exactProfilePack(name);
+    return photo?.key === item.productKey ? [photo] : [];
+  });
+}

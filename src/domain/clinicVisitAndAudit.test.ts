@@ -141,6 +141,8 @@ test('buildClinicVisitSheet filters 24h vs 72h, toggles sections, escapes HTML, 
   });
 
   assert.equal(bundle24.windowHours, 24);
+  assert.equal(bundle24.windowSummary?.doseCount, 1);
+  assert.equal(bundle24.windowSummary?.doseRowsFa.some(row=>row.includes('قدیمی')), false);
   assert.ok(bundle24.feverCurveSvg.includes('<svg'));
   assert.ok(bundle24.printableHtmlFa.includes('استامینوفن جدید'));
   assert.equal(bundle24.printableHtmlFa.includes('استامینوفن قدیمی'), false);
@@ -166,6 +168,9 @@ test('buildClinicVisitSheet filters 24h vs 72h, toggles sections, escapes HTML, 
   });
 
   assert.equal(bundle72.windowHours, 72);
+  assert.equal(bundle72.windowSummary?.doseCount, 2);
+  assert.ok(bundle72.windowSummary?.doseRowsFa.some(row=>row.includes('قدیمی')));
+  assert.notEqual(bundle72.windowSummary?.peakHeadlineFa, bundle24.windowSummary?.peakHeadlineFa);
   assert.ok(bundle72.fullPlainTextFa.includes('استامینوفن قدیمی'));
   assert.ok(bundle72.printableHtmlFa.includes('۳۹.۴') || bundle72.printableHtmlFa.includes('۳۹٫۴'));
   assert.equal(bundle72.developmentalSummaryLinesFa.length, 0);
@@ -181,6 +186,7 @@ test('buildClinicVisitSheet filters 24h vs 72h, toggles sections, escapes HTML, 
     dosePoints,
     options: { includeFeverAndDoses: false },
   });
+  assert.equal(bundleNoFever.windowSummary, null);
   assert.equal(bundleNoFever.feverCurveSvg, '');
   assert.equal(bundleNoFever.printableHtmlFa.includes('تب و تب‌برهای'), false);
 });

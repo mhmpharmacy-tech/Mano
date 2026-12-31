@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-26",
+  "catalogBlobSha": "6eb2850573529e66481c5b221b016f1c1b5cbad8",
+  "sourceScope": "Follow-up to 20261223 coverage queue; source observations only, no clinical approval or runtime imports.",
+  "records": [
+    {
+      "key": "base:dayonix-kidssi-ad",
+      "sources": [
+        "https://dayonixpharma.com/dayonix-kidssi-vitamin-a-d/",
+        "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+        "https://ods.od.nih.gov/factsheets/VITAMIND-HealthProfessional/"
+      ],
+      "evidence": {
+        "ingredient": "ویتامین A 1500 IU و D3 400 IU در هر mL مطابق جدول سازنده بین‌المللی؛ نه هر قطره.",
+        "manufacturerAge": "۱ ماه تا ۲ سال طبق سازنده؛ مجوز ایران تأیید نشده.",
+        "manufacturerServing": "۱ mL روزانه در صفحه سازنده؛ نه تجویز بالینی.",
+        "storageBefore": null,
+        "storageAfter": "پس از بازشدن یخچال، حداکثر ۳۰ روز؛ بازه عددی دما ذکر نشده.",
+        "indication": "تکمیل دریافت A و D.",
+        "safety": "مجموع A و D از شیرخشک، غذا و سایر مکمل‌ها بررسی شود؛ نوع شیمیایی A برای تبدیل IU و ارزیابی سقف مجاز لازم است."
+      },
+      "holds": [
+        "تطبیق بسته ۳۰ mL ایران، فرم A، دمای قبل بازشدن و محدوده سن با پروتکل ایران."
+      ],
+      "reviewStatus": "evidence_pending_exact_label_and_pharmacist",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:bsk-liposofer",
+      "sources": [
+        "https://bsk.ir/products/قطره-لیپوزوفر/",
+        "https://bsk.ir/پرسش-و-پاسخ/",
+        "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+      ],
+      "evidence": {
+        "ingredient": "فریک پیروفسفات لیپوزومال؛ ۷ mg آهن در هر mL طبق سازنده.",
+        "pack": "۳۰ mL قطره سوسپانسیون خوراکی؛ با فورت ۱۴ mg/mL متفاوت.",
+        "manufacturerAge": "نوزادان و کودکان؛ حد عددی سن ذکر نشده.",
+        "manufacturerServing": "سازنده ۱ mL روزانه یا طبق تجویز را ذکر می‌کند؛ نه دوز درمان کم‌خونی.",
+        "handling": "تکان دادن و اندازه‌گیری با قطره‌چکان مدرج بسته.",
+        "storageBefore": "زیر ۲۵ درجه دور از نور و رطوبت.",
+        "storageAfter": "FAQ سازنده در پاسخ به سؤال نگهداری در یخچال، تا دو ماه پس از بازشدن ذکر می‌کند؛ بازه دما و تطابق نسخه نامعلوم.",
+        "indication": "تأمین آهن و پیشگیری کمبود.",
+        "safety": "بلع اتفاقی آهن خطر مسمومیت دارد و نیازمند ارزیابی فوری است؛ ادعای فقدان همه تداخلات یا عوارض پذیرفته نمی‌شود."
+      },
+      "holds": [
+        "تطبیق FAQ با بروشور جاری. سن شروع، مجموع مصرف آهن و دوز اختصاصی نیازمند ارزیابی داروساز."
+      ],
+      "reviewStatus": "evidence_pending_exact_label_and_pharmacist",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:abidi-ferro-fort-children",
+      "sources": [
+        "https://abidipharma.com/new-children-ferro-fort-iron-drop/",
+        "https://ebneyamin.ir/Store/قطره-آهن-فروفورت-کودکان-عبیدی-30-میلی-لی/",
+        "https://drahmadipharmacy.com/product/ghatre-ferrofort-kudakan-abidi-30-m-l/",
+        "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+      ],
+      "evidence": {
+        "ingredient": "دو داروخانه ۱۵ mg آهن لیپوزومال در هر mL گزارش می‌کنند؛ جدول رسمی بسته در انتظار.",
+        "pack": "قطره ۳۰ mL، عبیدی؛ سایت رسمی نام محصول را تأیید می‌کند.",
+        "manufacturerAge": null,
+        "storageBefore": null,
+        "storageAfter": null,
+        "handling": "منبع داروخانه مصرف مستقیم یا مخلوط با آب را ذکر می‌کند؛ بروشور لازم است.",
+        "safety": "بررسی آهن المنتال و مجموع مکمل‌ها؛ بلع مشکوک نیازمند ارزیابی فوری."
+      },
+      "holds": [
+        "حد سن، دوز، نگهداری و مقدار آهن المنتال از بروشور تأیید نشده‌اند. نگهداری لیپوزوفر تعمیم داده نشود."
+      ],
+      "reviewStatus": "evidence_pending_exact_label_and_pharmacist",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-drops-5",
+      "sources": [
+        "https://farabiotic.com/en/ramnoflor-drops/",
+        "https://farabiotic.com/wp-content/uploads/2022/08/Ramnoflor-Drop-Leaflet-1400-12.pdf",
+        "https://www.espghan.org/dam/jcr%3A299e3330-b1b6-4940-aa72-786501bffff1/2023_Probiotics_ESPGHAN.pdf"
+      ],
+      "evidence": {
+        "ingredient": "صفحه فعلی ۵۰ میلیارد CFU در ۱۰ قطره؛ PDF قدیمی مبنای mL و عدد متفاوت دارد؛ تبدیل قطره به mL ممنوع.",
+        "manufacturerAge": "صفحه فعلی بدو تولد تا ۲ سال؛ بروشور فارسی ۱۴۰۰/۱۲ تا ۳ سال.",
+        "storage": "هر دو یخچال ۲–۸ درجه؛ تحمل یک هفته بیرون یخچال صفحه فعلی و PDF انگلیسی زیر ۲۵ درجه، PDF فارسی زیر ۳۰ درجه.",
+        "handling": "تکان دادن، مخلوط سرد درست پیش از مصرف و پرهیز از مایع داغ.",
+        "clinicalEvidence": "ESPGHAN 2023 شواهد LGG برای اسهال حاد، قطعیت پایین و توصیه ضعیف؛ نام گونه به تنهایی اثبات سویه GG نیست."
+      },
+      "holds": [
+        "تعارض سن، مبنای CFU و دمای خارج یخچال باید با برچسب جاری حل شود.",
+        "ادعای مهلت یک ماه پس از بازشدن در رجیستری قبلی، در PDF بازبینی‌شده صریح نیست؛ منبع مجدد لازم است.",
+        "مصرف در نوزاد نارس یا کودک پرخطر فعال نشود."
+      ],
+      "reviewStatus": "source_conflict_hold",
+      "ageEligibility": null,
+      "pediatricDose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "approvedForRuntime": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ]
+}
