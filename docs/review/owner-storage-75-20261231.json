@@ -1557,5 +1557,100 @@
         "afterOpening": null
       }
     ]
+  },
+  "followupBatch6": {
+    "scope": "Storage only, no clinical release approval.",
+    "rows": [
+      {
+        "key": "family:coamoxiclav-tehranchemie-125",
+        "status": "SOURCE_REVIEW_PENDING",
+        "source": "https://zibalife.ir/drug-search/app/img/865771e7-45a1-494e-a376-3bb2b7e1cdcc.jpg",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:amoxicillin-loghman-125",
+        "status": "MANUFACTURER_LABEL_FOR_PHARMACIST_REVIEW",
+        "source": "https://www.loghmanpharma.com/product/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86-2/",
+        "releaseApproved": false,
+        "finding": "Loghman page packaging text lists 125 and 250 mg/5 mL, 100 mL. Dry below 30°C away from light; prepared refrigerated 14 days, protect from freezing. Selection field has inconsistent units.",
+        "afterPreparation": {
+          "refrigerate": true,
+          "durationDays": 14,
+          "protectFromFreezing": true
+        }
+      },
+      {
+        "key": "family:coamoxiclav-shafa-125",
+        "status": "SOURCE_REVIEW_PENDING",
+        "source": "https://www.darooyab.ir/Pharmaceuticalcompanies/124",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:coamoxiclav-afachemi-125",
+        "status": "SOURCE_REVIEW_PENDING",
+        "source": "https://zibalife.ir/drug-search/app/img/c7c0233e-d122-47d5-ad82-21b55e4e008c.jpg",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:stadin-g-raha-200",
+        "status": "MANUFACTURER_LABEL_FOR_PHARMACIST_REVIEW",
+        "source": "https://www.rahapharm.com/product/cetadin-g-syrup-acetaminophen-guaifenesin-phenylephrine/",
+        "releaseApproved": false,
+        "unopened": {
+          "temperatureMaxCExclusive": 30,
+          "protectFromLight": true,
+          "protectFromMoisture": true,
+          "protectFromFreezing": true
+        },
+        "afterOpening": null,
+        "finding": "Manufacturer page lists 200 mL syrup and matching ingredients. No after-opening period stated. Storage evidence only; no pediatric dosing approval."
+      },
+      {
+        "key": "family:tidiflu-toliddaru-120",
+        "status": "SOURCE_REVIEW_PENDING",
+        "source": "https://zibalife.ir/drug-search/app/img/6347c0fd-af83-488e-905e-faa82064b525.jpg",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:stadin-dc-raha-200",
+        "status": "MANUFACTURER_LABEL_FOR_PHARMACIST_REVIEW",
+        "source": "https://www.rahapharm.com/product/cetadin-dc-syrup-acetaminophen-chlorpheniramine-dextrometorphan-phenylephrine/",
+        "releaseApproved": false,
+        "unopened": {
+          "temperatureMaxCExclusive": 30,
+          "protectFromLight": true,
+          "protectFromMoisture": true,
+          "protectFromFreezing": true
+        },
+        "afterOpening": null,
+        "finding": "Manufacturer page lists 200 mL syrup and matching ingredients. No after-opening period stated. Storage evidence only; no pediatric dosing approval."
+      },
+      {
+        "key": "family:stadin-d-raha-200",
+        "status": "MANUFACTURER_LABEL_FOR_PHARMACIST_REVIEW",
+        "source": "https://www.rahapharm.com/product/cetadin-d-syrup-acetaminophen-diphenhydramine-phe-nylephrine/",
+        "releaseApproved": false,
+        "unopened": {
+          "temperatureMaxCExclusive": 30,
+          "protectFromLight": true,
+          "protectFromMoisture": true,
+          "protectFromFreezing": true
+        },
+        "afterOpening": null,
+        "finding": "Manufacturer page lists 200 mL syrup and matching ingredients. No after-opening period stated. Storage evidence only; no pediatric dosing approval."
+      },
+      {
+        "key": "family:dextacold-c-amin-60",
+        "status": "SOURCE_REVIEW_PENDING",
+        "source": "https://zibalife.ir/drug-search/app/img/f497e1de-f300-4a37-a9c7-ecaaf629b6f3.jpg",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:fourcold-tidi-120",
+        "status": "SOURCE_REVIEW_PENDING",
+        "source": "https://zibalife.ir/drug-search/app/img/739a6ffe-c61d-4ff7-b0b0-908977c11d66.jpg",
+        "releaseApproved": false
+      }
+    ]
   }
 }
