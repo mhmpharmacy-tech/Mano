@@ -1309,5 +1309,44 @@
       "existingCommit": "df0b0bda5bab9b33a3887b1dd351bb463ca79623",
       "source": "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/112"
     }
-  ]
+  ],
+  "followupBatch2": {
+    "scope": "Source review only. No runtime changes or release approval.",
+    "rows": [
+      {
+        "key": "family:cetirizine-daroupakhsh",
+        "status": "MANUFACTURER_LABEL_FOR_PHARMACIST_REVIEW",
+        "source": "https://dppharma.com/content/uploads/files/leaflet%2F%D8%B3%DB%8C%D8%B3%D8%AA%D9%85%20%D8%B9%D8%B5%D8%A8%DB%8C%20%D8%AE%D9%88%D8%AF%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%2Fcetirizine.pdf",
+        "finding": "Darou Pakhsh leaflet: oral syrup 60 mL, 5 mg per 5 mL. Storage below 30°C away from light and moisture. No after-opening period stated in leaflet. Do not copy generic opening duration or generalize to other brands.",
+        "unopened": {
+          "temperatureMaxCExclusive": 30,
+          "protectFromLight": true,
+          "protectFromMoisture": true
+        },
+        "afterOpening": null,
+        "releaseApproved": false
+      },
+      {
+        "key": "family:zadikid-alhavi",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "source": "https://pillix.ir/medicine/med-4thj",
+        "finding": "Indexed registry lists ketotifen 1 mg/5 mL 120 mL. Direct retrieval failed; no storage label verified.",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:ketotifen-kharazmi-60",
+        "status": "EXISTING_REVIEW",
+        "finding": "Already cross-referenced to batch4 in this document. Do not duplicate or infer storage from another brand.",
+        "releaseApproved": false
+      }
+    ],
+    "pendingKeys": [
+      "family:ibuprofen-daroupakhsh",
+      "family:cetirizine-amin",
+      "family:cetirizine-nixada",
+      "family:ketotifen-alborz",
+      "family:amiten-amin",
+      "family:ketotifen-abidi"
+    ]
+  }
 }
