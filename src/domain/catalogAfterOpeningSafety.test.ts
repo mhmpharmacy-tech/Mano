@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 338 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 333 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 338);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 373);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 333);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 378);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -2456,5 +2456,22 @@ test('Iranian cereal packs distinguish net weight, sachet count and serving',()=
     assert.ok(!row?.missingFields.includes('pack'));
     assert.equal(row?.storageExact,false);
     if(id==='tru-vital-rice-milk')assert.match(row?.indicationSummaryFa ?? '',/۲۵۰ گرم.*مقدار مصرف نیست/);
+  }
+});
+
+test('Two exact ophthalmic bottle intervals; no derived foil deadline or lactulose temperature',()=>{
+  for(const productKey of ['family:ketozifen-behvazan-5','family:ketson-toliddaru-5','family:lactulose-exir','family:lactulose-shahrdaru','family:budecort-koushan-neb-05']){
+    const row=getCatalogReferenceProfile(productKey);
+    assert.ok(row && !row.storageExact && row.missingFields.includes('storageExact'));
+    const note=atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa) ?? '';
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey}));
+    assert.ok(html.includes(note),productKey);
+    if(productKey.startsWith('family:ket')){
+      assert.equal(row.reportedPackFa,'5 میلی‌لیتر');
+      assert.match(note,/۲۸ روز .۴ هفته. پس از اولین بازکردن بطری/);
+    }else{
+      assert.doesNotMatch(note,/[۰-۹0-9]/);
+      assert.match(note,productKey.includes('budecort')?/ویال‌های هنوز بسته.*پاکت فویلی مهلتی ذکر نشده/:/فقط دمای نگهداری.*مهلت جداگانه‌ای/);
+    }
   }
 });

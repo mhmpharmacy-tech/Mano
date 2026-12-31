@@ -727,6 +727,16 @@ class CatalogReferenceProfilesTest {
         assertEquals("400 g", profiles["family:cerelac-almond-puree"]?.reportedPackFa)
         assertEquals("400 g", profiles["family:cerelac-wheat-milk"]?.reportedPackFa)
         assertEquals("۵ ساشهٔ ۵۰ گرمی", profiles["family:tru-vital-rice-milk"]?.reportedPackFa)
+        for (key in listOf("family:ketozifen-behvazan-5", "family:ketson-toliddaru-5")) {
+            val eye = profiles.getValue(key)
+            assertFalse(eye.storageExact)
+            assertTrue(atlasAfterOpeningDisplayNoteFa(eye.afterOpeningNoteFa).orEmpty().contains("۲۸ روز (۴ هفته)"))
+        }
+        for (key in listOf("family:lactulose-exir", "family:lactulose-shahrdaru", "family:budecort-koushan-neb-05")) {
+            val note = atlasAfterOpeningDisplayNoteFa(profiles.getValue(key).afterOpeningNoteFa).orEmpty()
+            assertTrue(note.contains(if (key.contains("budecort")) "پاکت فویلی" else "فقط دمای نگهداری"))
+            assertFalse(note.any { it.isDigit() })
+        }
         val conflict = requireNotNull(profiles["base:irox-sweet-sleep-shampoo"])
         assertNull(conflict.manufacturerFa)
         assertNull(conflict.authorizationHolderFa)
@@ -1378,8 +1388,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(338, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(373, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(333, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(378, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             6,
             notes.zip(displayNotes)
