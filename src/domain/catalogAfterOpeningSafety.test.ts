@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 415 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 398 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 415);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 296);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 398);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 313);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -156,6 +156,100 @@ const batchThreeNotes: Record<string,string> = {
   "family:zadikid-alhavi": "ظرف یک ماه",
   "family:zimexir-exir": "۱۰ روز پس از تهیه",
   "pack:bildex-raha-250": "چهار ماه"
+};
+const approved23: Record<string,[string|null,string]> = {
+  "base:nan-optipro-2": [
+    "در جای خشک و خنک نگهداری شود؛ پیش از تاریخ انقضای درج‌شده زیر قوطی مصرف شود.",
+    "فقط پودر خشک: هر بار پس از مصرف در قوطی را محکم ببندید؛ پودر تا سه هفته پس از باز کردن قوطی قابل مصرف است."
+  ],
+  "family:sma-pro-1-400": [
+    "در جای خنک و خشک نگهداری شود. تاریخ انقضا زیر قوطی است.",
+    "فقط پودر خشک: تا چهار هفته پس از باز کردن قوطی مصرف شود."
+  ],
+  "family:actolukast-5-chew": [
+    "در دمای اتاق، محیط خشک و دور از گرما، دسترس کودکان و حیوانات خانگی نگهداری شود؛ در حمام نگهداری نشود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:airokast-abidi-5-chew": [
+    "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و رطوبت و دسترس و دید کودکان نگهداری شود؛ داروی تاریخ‌گذشته مصرف نشود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:amoxicillin-farabi": [
+    "پودر برای تهیه سوسپانسیون را در محیط خشک، در دمای زیر ۳۰ درجه سانتی‌گراد و دور از نور نگهداری و از یخ‌زدگی محافظت کنید.",
+    "پس از آماده‌سازی: ۱۴ روز در یخچال ۲ تا ۸ درجه یا ۷ روز در دمای اتاق ۲۰ تا ۲۵ درجه سانتی‌گراد."
+  ],
+  "family:ketoconazole-behvazan-shampoo-100": [
+    "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از دید و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود. پس از انقضای درج‌شده مصرف نکنید.",
+    "بعد از هر بار مصرف در بطری را ببندید. برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "base:healthaid-argitall": [
+    "در محل خشک و خنک و دور از دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:behestan-l-arginine-strawberry-200": [
+    "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از رطوبت و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:hihealth-app-fizz-20": [
+    "دور از نور، رطوبت و دسترس کودکان و در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:hihealth-app-fizz-kids-20": [
+    "دور از نور، رطوبت و دسترس کودکان و در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:babyland-lavender-shampoo-200": [
+    "در دمای مناسب و دور از دسترس اطفال نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:cerita-kids-anti-dandruff-200": [
+    "در جای خشک و خنک، دور از نور مستقیم خورشید و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:firooz-baby-body-lavender-300": [
+    "در دمای اتاق و دور از نور مستقیم خورشید و دسترس کودکان نگهداری شود.",
+    "طبق نماد ۱۲M روی بطری ۳۰۰ میلی‌لیتری، مهلت پس از باز کردن ۱۲ ماه است."
+  ],
+  "pack:dineh-gripe-water-120": [
+    "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+    "در بطری را محکم ببندید. پس از باز کردن بطری حداکثر تا چهار هفته مصرف شود."
+  ],
+  "pack:minoo-gripe-mixture-120": [
+    "در دمای زیر ۲۵ درجهٔ سانتی‌گراد نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:behestan-prospan-menthol-100": [
+    "در دمای زیر ۲۵ درجهٔ سانتی‌گراد، دور از دید و دسترس کودکان نگهداری شود.",
+    "حداکثر تا شش ماه پس از اولین باز کردن بطری قابل مصرف است."
+  ],
+  "family:dineh-avipact-120": [
+    "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+    "در بطری را محکم ببندید. برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:facedoux-keratosome-urea-10-75": [
+    null,
+    "مدت مجاز مصرف پس از بازکردن ۶ ماه (نماد ظرف باز 6M)."
+  ],
+  "pack:facedoux-keratosome-urea-5-75": [
+    null,
+    "مدت مجاز مصرف پس از بازکردن ۶ ماه (نماد ظرف باز 6M)."
+  ],
+  "base:vitalogic-osteo-wellchild": [
+    "در دمای زیر ۲۵ درجهٔ سانتی‌گراد، در جای خشک و دور از دید و دسترس کودکان نگهداری شود؛ در یخچال نگهداری نشود.",
+    "بعد از هر بار مصرف در بطری کاملاً بسته و خارج از یخچال نگهداری شود. برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:hihealth-felip-fort-30": [
+    "پیش از آماده‌سازی در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت و دسترس کودکان نگهداری شود.",
+    "پس از باز شدن در بطری، طی یک ماه مصرف شود. پس از آماده‌سازی در دمای ۲ تا ۸ درجهٔ سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود."
+  ],
+  "pack:daymond-pediamond-dha-vitamin-d-30": [
+    "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:simorgh-calmerz-orange-syrup-200": [
+    "در جعبه، دور از نور، رطوبت، یخ‌زدگی و دسترس کودکان، در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+    "پس از هر بار مصرف در بطری بسته شود. برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ]
 };
 const approved38: Record<string,[string,string]> = {
   "family:zoviramin-amin-120": [
@@ -333,7 +427,7 @@ test('original 75 reconciled storage records remain held except explicitly scope
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38))) {
+  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved23))) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -521,5 +615,24 @@ test('38 pharmacist-reviewed packages: verify both displayed storage fields inde
     assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null),note,key);
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
     assert.ok(html.includes(storage) && html.includes(note),key);
+  }
+});
+
+test('21 package storage decisions and two PAO-only creams preserve separate clocks', () => {
+  assert.equal(Object.keys(approved23).length,23);
+  for(const [key,[storage,note]] of Object.entries(approved23)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row,key);
+    assert.equal(row.storageExact,storage!==null,key);
+    assert.equal(row.missingFields.includes('storageExact'),storage===null,key);
+    if(storage) assert.equal(row.storageFa,storage,key);
+    else {
+      assert.match(key,/facedoux-keratosome-urea-(5|10)-75$/);
+      assert.match(note,/۶ ماه/);
+      assert.doesNotMatch(row.storageFa,/درجه/);
+    }
+    assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null),note,key);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok((!storage || html.includes(storage)) && html.includes(note),key);
   }
 });

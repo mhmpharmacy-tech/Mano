@@ -140,7 +140,30 @@ class CatalogReferenceProfilesTest {
             "pack:vivakids-calcijoy-200",
             "pack:vivakids-lacinfant-baby-15"
         )
-        val verifiedStorageAdditions = approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val newStorage21 = setOf(
+            "base:nan-optipro-2",
+            "family:sma-pro-1-400",
+            "family:actolukast-5-chew",
+            "family:airokast-abidi-5-chew",
+            "family:amoxicillin-farabi",
+            "family:ketoconazole-behvazan-shampoo-100",
+            "base:healthaid-argitall",
+            "pack:behestan-l-arginine-strawberry-200",
+            "pack:hihealth-app-fizz-20",
+            "pack:hihealth-app-fizz-kids-20",
+            "pack:babyland-lavender-shampoo-200",
+            "pack:cerita-kids-anti-dandruff-200",
+            "pack:firooz-baby-body-lavender-300",
+            "pack:dineh-gripe-water-120",
+            "pack:minoo-gripe-mixture-120",
+            "family:behestan-prospan-menthol-100",
+            "family:dineh-avipact-120",
+            "base:vitalogic-osteo-wellchild",
+            "family:hihealth-felip-fort-30",
+            "pack:daymond-pediamond-dha-vitamin-d-30",
+            "pack:simorgh-calmerz-orange-syrup-200"
+        )
+        val verifiedStorageAdditions = newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids"
@@ -589,7 +612,18 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(506, storageQuarantinedCount)
+        assertEquals(487, storageQuarantinedCount)
+        val openingOnly = setOf("pack:facedoux-keratosome-urea-10-75","pack:facedoux-keratosome-urea-5-75")
+        assertEquals(newStorage21 + openingOnly, rawByKey.filterValues { it.has("scopedStorageEvidence23") }.keys)
+        assertEquals(21, newStorage21.size)
+        for (key in newStorage21 + openingOnly) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertEquals(key in newStorage21, entry.storageExact)
+            if (key in openingOnly) assertTrue(entry.afterOpeningNoteFa.orEmpty().contains("۶ ماه"))
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa))
+        }
         assertEquals(approved38, rawByKey.filterValues { it.has("scopedStorageEvidence38") }.keys)
         assertEquals(38, approved38.size)
         for (key in approved38) {
@@ -747,8 +781,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(192, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(519, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(184, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(527, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             4,
             notes.zip(displayNotes)
