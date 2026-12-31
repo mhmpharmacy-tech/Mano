@@ -3815,6 +3815,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/1246"
       ],
       "note": "34 new distinct active gap records reviewed; 4 exact candidates for pharmacist review, 4 exact-package partial storage, 26 held/incomplete/identity only. Prior batch 17 distinct; combined 51/637 reviewed, 10 exact candidates and 6 exact partial; no storage flag altered. Eight lactulose rows have probiotic_storage classification; recorded review-only correction finding. Exact file content and Git blob readback confirmed; CI pending; no publication."
+    },
+    {
+      "id": "storage-primary-evidence-20261231-pr1247",
+      "type": "system-check",
+      "observed_main": "3206c0301310d2e194543a32f78c138b184f6bb7",
+      "status": "review_evidence_committed_auto_merge_enabled_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1247",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/1245"
+      ],
+      "note": "14 distinct active gap profiles, 2 exact-package opening clock evidence candidates, 6 partial storage, 6 held. Combined batches 65 reviewed / 637 original active gaps, 12 exact clock candidates and 12 partial. PR1245 merged; excluded 4 already covered in PR1242/1243. Official leaflet visual readback documented; ibuprofen strength conflict and Bildex unprinted bottle volume held. Branch file independently read back; runtime flags, age/dose and publication untouched."
     }
   ]
 }
