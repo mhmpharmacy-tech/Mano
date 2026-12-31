@@ -164,20 +164,58 @@ class CatalogReferenceProfilesTest {
         assertEquals(counts.getInt("withBatch20261223"), profiles.values.count { it.hasBatch20261223 })
         assertEquals(counts.getInt("withLabelFacts"), profiles.values.count { it.hasLabelFacts })
         val archivedExactStorage = rawByKey.filterValues { it.optBoolean("storageExact", false) }.keys
-        assertEquals(counts.getInt("withExactStorage"), archivedExactStorage.size)
+        val storageReconciliation = JSONObject(readText("docs/review/catalog-storage-reconciliation-20261226.json"))
+        val reconciliationRows = storageReconciliation.getJSONArray("records")
+        val verifiedInUseKeys = setOf("base:alhavi-vitokid", "family:afamox-afachemi", "family:afaxim-afachemi", "family:amorax-dana", "family:amorax-dana-125", "family:amoxicillin-farabi", "family:amoxicillin-kowsar", "family:amoxicillin-loghman", "family:amoxicillin-loghman-125", "family:amoxil-jaber", "family:azithromycin-farabi", "family:clavicillin-kowsar", "family:clavonate-arad", "family:coamoxiclav-afachemi-125", "family:coamoxiclav-jaber", "family:coamoxiclav-tehranchemie-125", "family:zadikid-alhavi", "family:zimexir-exir", "pack:darou-afshan-pedia-ad-plus-k", "pack:simorgh-attentalin-120", "pack:vitabiotics-immunace-liquid-200")
+        val reviewedKeys = (0 until reconciliationRows.length()).map { index ->
+            val row = reconciliationRows.getJSONObject(index)
+            val key = row.getString("key")
+            assertEquals(key in verifiedInUseKeys, row.getBoolean("releaseApproved"))
+            key
+        }.toSet()
+        assertEquals(75, reviewedKeys.size)
+        val inUsePendingKeys = setOf("base:eurhovital-ad-drops", "family:acetagrophen-drops-100", "family:acetaminophen-hakim", "family:adwikid-alhavi", "family:amiten-amin", "family:cetirizine-abidi-60", "family:cetirizine-amin", "family:cetirizine-daroupakhsh", "family:cetirizine-nixada", "family:dextacold-c-amin-60", "family:fourcold-tidi-120", "family:ibukim-hakim", "family:ibuprofen-daroupakhsh", "family:ibuprofen-pharmachemi-100", "family:ketotifen-abidi", "family:ketotifen-alborz", "family:minophen-minoo", "family:ondansetron-asa", "family:ondansetron-exir", "family:sasfen-pharmachemi", "family:stadin-d-raha-200", "family:stadin-dc-raha-200", "family:stadin-g-raha-200", "family:tidiflu-toliddaru-120", "family:tylofen-exir", "family:volotil-kharazmi", "pack:alltone-allbone-liquid-200", "pack:artiman-zingaman-120", "pack:colda-maris-plus-20", "pack:colda-maris-pro-20", "pack:pelaroka-kids-120", "pack:salmex-sina-mdi-25-200", "pack:vitane-irovit-lipo-forte-30")
+        val verifiedGeneralKeys = inUsePendingKeys + verifiedInUseKeys
+        assertEquals(counts.getInt("withExactStorage") - reviewedKeys.size + verifiedGeneralKeys.size, archivedExactStorage.size)
+        assertEquals(123, root.getJSONObject("counts").getInt("withExactStorage"))
         val contradictoryStorage = rawByKey.filterValues { row ->
             row.optBoolean("storageExact", false) && row.optJSONArray("missingFields")?.let { fields ->
                 (0 until fields.length()).any { fields.optString(it) == "storageExact" }
             } == true
         }.keys
-        assertEquals(75, contradictoryStorage.size)
-        assertEquals(archivedExactStorage - storageHolds - contradictoryStorage, profiles.values.filter { it.storageExact }.map { it.key }.toSet())
-        for (key in contradictoryStorage) {
+        assertEquals(0, contradictoryStorage.size)
+        assertEquals(archivedExactStorage - storageHolds, profiles.values.filter { it.storageExact }.map { it.key }.toSet())
+        val reconciled = rawByKey.filterValues { it.optString("storageReconciliation20261226") in setOf("exact_package_source_required", "exact_general_storage_verified_in_use_pending", "manufacturer_storage_and_in_use_verified") }.keys
+        assertEquals(reviewedKeys, reconciled)
+        for (key in reconciled) {
             val profile = requireNotNull(profiles[key])
-            assertFalse(profile.storageExact)
-            assertTrue(profile.storageFa.contains("بروشور همین بسته تأیید نشده"))
-            assertEquals(profile.storageFa, profile.afterOpeningNoteFa)
-            assertTrue("storageExact" in profile.missingFields)
+            if (key in verifiedGeneralKeys) {
+                assertTrue(profile.storageExact)
+                assertFalse("storageExact" in profile.missingFields)
+                if (key in inUsePendingKeys) {
+                    if (key == "base:eurhovital-ad-drops") assertTrue(profile.afterOpeningNoteFa?.contains("یخچال") == true)
+                    assertTrue(profile.afterOpeningNoteFa?.contains("تأیید نشده است") == true)
+                } else {
+                    val expectedInUse = when (key) {
+                        "pack:vitabiotics-immunace-liquid-200" -> listOf("۳ ماه", "ببندید")
+                        "pack:darou-afshan-pedia-ad-plus-k", "pack:simorgh-attentalin-120" -> listOf("۳۰ روز")
+                        "family:clavonate-arad", "family:clavicillin-kowsar", "family:zimexir-exir" -> listOf("۱۰ روز", "یخچال")
+                        "family:amoxicillin-kowsar", "family:coamoxiclav-tehranchemie-125", "family:coamoxiclav-afachemi-125", "family:coamoxiclav-jaber" -> listOf("۷ روز", "یخچال")
+                        "family:amoxicillin-loghman", "family:afaxim-afachemi", "family:amoxicillin-loghman-125" -> listOf("۱۴ روز", "یخچال")
+                        "base:alhavi-vitokid", "family:zadikid-alhavi" -> listOf("ظرف یک ماه")
+                        "family:amorax-dana", "family:amorax-dana-125", "family:afamox-afachemi" -> listOf("۷ روز", "۱۴ روز", "دمای اتاق", "یخچال")
+                        "family:amoxil-jaber" -> listOf("۷ روز", "۱۴ روز", "دمای اتاق", "یخچال")
+                        else -> listOf("۷ روز", "۲۰ تا ۲۵")
+                    }
+                    assertTrue(expectedInUse.all { profile.afterOpeningNoteFa?.contains(it) == true })
+                    assertFalse(profile.afterOpeningNoteFa?.contains("تأیید نشده است") == true)
+                }
+            } else {
+                assertFalse(profile.storageExact)
+                assertTrue(profile.storageFa.contains("بروشور همین بسته تأیید نشده"))
+                assertEquals(profile.storageFa, profile.afterOpeningNoteFa)
+                assertTrue("storageExact" in profile.missingFields)
+            }
         }
         assertEquals(counts.getInt("withRecallNotice"), profiles.values.count { it.recallNoticeFa != null })
         assertEquals(counts.getInt("withG6pdRisk"), profiles.values.count { it.g6pdRiskFa != null })
@@ -203,10 +241,10 @@ class CatalogReferenceProfilesTest {
         assertEquals("داروسازی جابربن حیان", profiles["pack:flutizox-jaber-mdi-125-120"]?.manufacturerFa)
         assertEquals(false, profiles["pack:flutizox-jaber-mdi-125-120"]?.storageExact)
         assertEquals("داروسازی سینادارو", profiles["pack:salmex-sina-mdi-25-200"]?.manufacturerFa)
-        assertEquals(false, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
+        assertEquals(true, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
         assertEquals("وانا دارو گستر", profiles["pack:baby-and-dad-royal-sleep-30"]?.manufacturerFa)
         assertEquals(false, profiles["pack:baby-and-dad-royal-sleep-30"]?.storageExact)
-        assertEquals(false, profiles["family:coamoxiclav-jaber"]?.storageExact)
+        assertEquals(true, profiles["family:coamoxiclav-jaber"]?.storageExact)
         assertNull(profiles["family:lactulose-shahrdaru"]?.manufacturerFa)
         assertNull(profiles["family:lactulose-shahrdaru"]?.authorizationHolderFa)
 
@@ -263,7 +301,7 @@ class CatalogReferenceProfilesTest {
 
         // Verify zero active non-conflict items lack exact storage rules or dosageFormFa and 22 conflicts remain active
         assertEquals(
-            counts.getInt("activeMissingExactStorageNonConflict"),
+            counts.getInt("activeMissingExactStorageNonConflict") + reviewedKeys.size - verifiedGeneralKeys.size,
             rawByKey.values.count { it.optString("catalogScope", "active") == "active" && !it.optBoolean("storageExact", false) && !hasArchiveConflict(it) }
         )
         assertEquals(
@@ -482,8 +520,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(246, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(465, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(211, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(500, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             4,
             notes.zip(displayNotes)
