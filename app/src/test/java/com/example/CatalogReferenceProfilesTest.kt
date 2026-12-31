@@ -35,7 +35,7 @@ class CatalogReferenceProfilesTest {
         assertEquals("pharmacist", staff.getString("audience"))
         val notes = shared.getJSONObject("entries")
         val references = staff.getJSONObject("entries")
-        assertEquals(77, notes.length())
+        assertEquals(76, notes.length())
         assertTrue(notes.getJSONObject("pack:vitokid-alhavi-multivitamin-30").getString("text").contains("کمتر از ۳۰ درجه"))
         assertEquals(5, notes.keys().asSequence().count { it.startsWith("family:majan-") && notes.getJSONObject(it).getString("text").contains("۲ ساعت") })
         val secondaryKeys = setOf("base:aptamil-1", "base:nan-optipro-1", "family:guigoz-2-400", "family:guigoz-3-400", "base:bebelac-1", "family:biomil-plus-2-400")
@@ -495,7 +495,7 @@ class CatalogReferenceProfilesTest {
         val batch147 = rawByKey.filterValues { it.has("storageReview147") }
         val exact147 = setOf("pack:arvand-premilatic-20-tablets-60", "pack:gmp-prodigest-30", "pack:gmp-proflor-pouya-10")
         val openedPowder = mapOf("family:similac-total-comfort-1-400" to "۳ هفته", "family:similac-total-comfort-2-400" to "۳ هفته", "family:similac-neosure-400" to "۳ هفته", "family:pediasure-fsmp-400" to "۳ هفته", "base:guigoz-1" to "۳ هفته", "base:nan-optipro-3" to "۳ هفته", "base:bebelac-3" to "۴ هفته", "base:supramil-1" to "۳۰ روز", "family:biomil-ar-400" to "۳۰ روز", "family:aptamil-pdf-400" to "۴ هفته")
-        val verifiedStorageAdditions = openedPowder.keys + setOf("family:nystat-jaber") + exact147 + setOf("pack:dana-omega3-plus-acde-60") + review175 + review336 + review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val verifiedStorageAdditions = setOf("family:salbutamol-jaber-mdi-200") + openedPowder.keys + setOf("family:nystat-jaber") + exact147 + setOf("pack:dana-omega3-plus-acde-60") + review175 + review336 + review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30"
@@ -739,6 +739,10 @@ class CatalogReferenceProfilesTest {
             assertTrue(note.contains(if (key.contains("budecort")) "پاکت فویلی" else "فقط دمای نگهداری"))
             assertFalse(note.any { it.isDigit() })
         }
+        val salbutrex = profiles.getValue("family:salbutamol-jaber-mdi-200")
+        assertTrue(salbutrex.storageExact)
+        assertTrue(salbutrex.storageFa.contains("زیر ۳۰ درجه"))
+        assertEquals("۲۰۰ گرم", profiles["pack:irox-baby-shampoo"]?.reportedPackFa)
         val conflict = requireNotNull(profiles["base:irox-sweet-sleep-shampoo"])
         assertNull(conflict.manufacturerFa)
         assertNull(conflict.authorizationHolderFa)
@@ -992,7 +996,7 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(253, storageQuarantinedCount)
+        assertEquals(252, storageQuarantinedCount)
         for ((key, period) in openedPowder) {
             val formula = profiles.getValue(key)
             assertTrue(formula.storageExact)
@@ -1390,8 +1394,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(330, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(381, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(329, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(382, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             6,
             notes.zip(displayNotes)
@@ -1575,7 +1579,6 @@ class CatalogReferenceProfilesTest {
         "family:plazilin-zahravi-15",
         "family:salbudic-caspian-120",
         "family:salbutamol-emad-120",
-        "family:salbutamol-jaber-mdi-200",
         "family:salbutamol-kharazmi-120",
         "family:salinal-sehat",
         "family:saline-ramo-drop-065",

@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 725,
     "withActiveOrComposition": 579,
-    "withExactStorage": 436,
+    "withExactStorage": 437,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -26946,7 +26946,7 @@
     },
     {
       "key": "family:salbutamol-jaber-mdi-200",
-      "name": "سالبوتامول جابر — سالبوتامول (به صورت سولفات) اسپری استنشاقی با دوز اندازه‌گیری‌شده 100 µg/dose، 200 دوز",
+      "name": "سالبوترکس ۱۰۰ جابر — سالبوتامول (به صورت سولفات) اسپری استنشاقی با دوز اندازه‌گیری‌شده 100 µg/dose، 200 دوز",
       "nameEn": null,
       "registryOrigin": "upr",
       "group": "medicine",
@@ -26974,19 +26974,18 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "بتابلوکرها ممکن است اثر را کاهش دهند و برونکواسپاسم ایجاد کنند. دیورتیک‌های دفع‌کننده پتاسیم خطر هیپوکالمی را افزایش می‌دهند. MAOI و ضدافسردگی سه‌حلقه‌ای ممکن است اثر قلبی عروقی را تشدید کنند.",
       "warningsFa": "برونکواسپاسم پارادوکسیک نیازمند قطع و ارزیابی فوری است. افزایش نیاز به دارو نشانه احتمالی افت کنترل آسم است. تاکی‌کاردی، هیپوکالمی و حساسیت شدید ممکن است رخ دهد. در برچسب منتخب آمریکا برای سن حداقل ۴ سال، مقدار تحویلی از دهانه معادل 90 mcg سالبوتامول پایه است؛ مقدار نمک و مقدار اندازه‌گیری‌شده در شیر متفاوت‌اند. تعداد پاف بدون تطبیق برچسب دستگاه ایرانی منتقل نشود. در آسم تشخیص‌داده‌شده کودکان ۶ تا ۱۱ سال، درمان صرفاً با SABA مطابق GINA توصیه نمی‌شود و برنامه درمانی حاوی ICS لازم است. این اصل با کاربرد SABA در درمان حاد تناقض ندارد؛ تغییر درمان فقط با ارزیابی بالینی. در مرکز درمانی، افزایش نامناسب و مکرر سالبوتامول ممکن است لاکتات را افزایش دهد و تنفس جبرانی با تشدید آسم اشتباه شود؛ ادامه افزایش دوز بدون ارزیابی مجدد مناسب نیست. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است. در بستهٔ اصلی، دور از دید و دسترس کودک و دور از گرما و رطوبت نگه دارید. دمای مجاز و نیاز به یخچال را از برچسب یا داروساز بپرسید.",
-      "storageExact": false,
+      "storageFa": "سالبوترکس ۱۰۰ جابر را زیر ۳۰ درجهٔ سانتی‌گراد، دور از رطوبت زیاد و دسترس کودکان نگه دارید. از سرمای زیاد و یخ‌زدگی محافظت کنید. به قوطی تحت فشار ضربه نزنید و آن را حتی پس از خالی شدن سوراخ نکنید یا نسوزانید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
-        "https://pillix.ir/medicine/med-hrf3",
+        "https://www.jaber-pharma.com/fa-IR/DouranPortal/5205/ModuleViewer/view/15472/8",
         "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b7c6ae06-b1a8-4bf1-934d-439572e19931",
         "https://www.darooyab.ir",
         "https://medlineplus.gov/ency/patientinstructions/000534.htm",
@@ -27005,12 +27004,18 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "در راهنمای سازنده برای این اسپری مهلت جداگانه‌ای پس از شروع مصرف ذکر نشده است. تاریخ انقضا و تعداد دوزهای درج‌شده روی بسته را رعایت کنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ دوز",
       "reportedStrengthDisplayFa": "۱۰۰ میکروگرم (mcg)/dose",
-      "genericOrActiveDisplayFa": "سالبوتامول (به صورت سولفات)"
+      "genericOrActiveDisplayFa": "سالبوتامول (به صورت سولفات)",
+      "storageReviewSalbutrex": {
+        "scope": "manufacturer_storage_only",
+        "source": "https://www.jaber-pharma.com/fa-IR/DouranPortal/5205/ModuleViewer/view/15472/8",
+        "approvedOn": "2026-12-31",
+        "afterOpening": null
+      }
     },
     {
       "key": "family:asmasol-arang-mdi-200",
@@ -54920,8 +54925,8 @@
       "classNameFa": "شوینده و شامپو کودک",
       "dosageFormFa": "شامپو",
       "reportedStrengthFa": null,
-      "reportedPackFa": "200 میلی‌لیتر",
-      "packOrigin": null,
+      "reportedPackFa": "۲۰۰ گرم",
+      "packOrigin": "catalog_reported",
       "manufacturerFa": "ایران آوندفر",
       "authorizationHolderFa": "ایران آوندفر",
       "manufacturerOrigin": "catalog_reported",
@@ -54941,7 +54946,6 @@
       "missingFields": [
         "active",
         "strength",
-        "pack",
         "manufacturer",
         "storageExact",
         "irc"
@@ -54949,10 +54953,10 @@
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://iranavandfar.com/en/product/irox-baby-shampoo/",
         "https://iroxcare.com/product/%d8%b4%d8%a7%d9%85%d9%be%d9%88-%d8%a8%da%86%d9%87-%d8%a7%db%8c%d8%b1%d9%88%da%a9%d8%b3/",
         "https://www.darukade.com",
-        "https://mosbatesabz.com",
-        "https://shafacenter.com/product/irox-baby-shampoo-200ml/"
+        "https://mosbatesabz.com"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -54972,7 +54976,7 @@
       "afterOpeningNoteFa": "مستند بروشوری: به نماد PAO (ماه مجاز مصرف پس از بازشدن، مانند 6M یا 12M) روی بسته توجه کنید و در صورت تغییر بو، رنگ یا دوفازشدن استفاده نکنید.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
-      "reportedPackDisplayFa": "۲۰۰ میلی‌لیتر (mL)",
+      "reportedPackDisplayFa": "۲۰۰ گرم",
       "genericOrActiveDisplayFa": "فرمولاسیون شوینده ملایم پوست/موی کودک (فهرست کامل INCI روی بطری کنترل شود)",
       "storageReview353": {
         "snapshotRow": 357,
@@ -54982,6 +54986,12 @@
         "approvedOn": "2026-12-31",
         "scope": "general_guidance_only",
         "afterOpening": null
+      },
+      "manufacturerPackReview": {
+        "sku": "0501001",
+        "source": "https://iranavandfar.com/en/product/irox-baby-shampoo/",
+        "scope": "weight_only",
+        "date": "2026-12-31"
       }
     },
     {
