@@ -148,7 +148,7 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
         res.set('Cache-Control','private, no-store');
         const source = JSON.parse(readFileSync(new URL('../../src/data/clinical-rules/storage-references-pharmacist.json',import.meta.url),'utf8'));
         requireValue(source.audience==='pharmacist',503,'UNAVAILABLE');
-        return Object.values(source.entries).filter(row=>row.scope==='foreign');
+        return Object.values(source.entries).filter(row=>['foreign','local_manufacturer'].includes(row.scope));
       }
       if(req.method==='GET' && req.path==='/notifications') {
         requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
