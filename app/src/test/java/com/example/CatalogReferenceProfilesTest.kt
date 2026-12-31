@@ -60,7 +60,23 @@ class CatalogReferenceProfilesTest {
         val supplementKeys = setOf("base:alhavi-vitokid", "base:eurhovital-ad-drops", "pack:darou-afshan-pedia-ad-plus-k", "pack:vitabiotics-immunace-liquid-200", "pack:vitane-irovit-lipo-forte-30")
         val batchStorage = setOf("family:lactulose-kimazi-120", "pack:kidizol-ddp-90", "family:majan-kid-350", "family:bsk-colief-30", "family:bsk-dear-bear-d3-60", "family:bsk-kid3-15", "pack:bebewink-ad-dha-30")
         val powderStorage = setOf("base:nan-ha-1", "family:nan-ha-2", "family:pre-nan-400")
-        val verifiedStorageAdditions = powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val batchTwoStorage = setOf(
+            "family:acetagrophen-drops-100",
+            "family:adwikid-alhavi",
+            "family:afaxim-afachemi",
+            "family:amiten-amin",
+            "family:amorax-dana",
+            "family:amorax-dana-125",
+            "family:amoxil-jaber",
+            "family:cetirizine-abidi-60",
+            "family:cetirizine-amin",
+            "family:cetirizine-nixada",
+            "family:coamoxiclav-afachemi-125",
+            "family:coamoxiclav-tehranchemie-125",
+            "family:dextacold-c-amin-60",
+            "family:fourcold-tidi-120"
+        )
+        val verifiedStorageAdditions = batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids"
@@ -510,6 +526,20 @@ class CatalogReferenceProfilesTest {
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
         assertEquals(544, storageQuarantinedCount)
+        assertEquals(batchTwoStorage, rawByKey.filterValues { it.has("batchTwoStorageEvidence") }.keys)
+        assertEquals(14, batchTwoStorage.size)
+        for (key in batchTwoStorage) {
+            val entry = requireNotNull(profiles[key])
+            assertTrue(entry.storageExact)
+            val note = entry.afterOpeningNoteFa.orEmpty()
+            when (key) {
+                "family:acetagrophen-drops-100" -> assertTrue(note.contains("نصب قطره‌چکان، یک ماه"))
+                "family:afaxim-afachemi" -> assertTrue(note.contains("۱۴ روز در یخچال") && !note.contains("دمای اتاق"))
+                "family:coamoxiclav-afachemi-125", "family:coamoxiclav-tehranchemie-125" -> assertTrue(note.contains("۷ روز در یخچال") && entry.storageFa.contains("۲۵"))
+                "family:amorax-dana", "family:amorax-dana-125", "family:amoxil-jaber" -> assertTrue(note.contains("۷ روز در دمای اتاق یا ۱۴ روز در یخچال"))
+                else -> assertTrue(note.contains("مهلت عددی"))
+            }
+        }
         assertEquals(powderStorage, rawByKey.filterValues { it.has("powderStorageEvidence") }.keys)
         for (key in powderStorage) {
             val powder = requireNotNull(profiles[key])

@@ -127,8 +127,24 @@ test('reviewed age for OsteoJuice does not activate a dose or clear FerroKids ho
 });
 
 const supplementNotes: Record<string,string> = {"base:alhavi-vitokid": "یک ماه", "base:eurhovital-ad-drops": "یخچال", "pack:darou-afshan-pedia-ad-plus-k": "۳۰ روز", "pack:vitabiotics-immunace-liquid-200": "سه ماه", "pack:vitane-irovit-lipo-forte-30": "محکم ببندید"};
+const batchTwoNotes: Record<string,string> = {
+  "family:acetagrophen-drops-100": "نصب قطره‌چکان، یک ماه",
+  "family:adwikid-alhavi": "مهلت عددی",
+  "family:afaxim-afachemi": "۱۴ روز در یخچال",
+  "family:amiten-amin": "مهلت عددی",
+  "family:amorax-dana": "۷ روز در دمای اتاق یا ۱۴ روز در یخچال",
+  "family:amorax-dana-125": "۷ روز در دمای اتاق یا ۱۴ روز در یخچال",
+  "family:amoxil-jaber": "۷ روز در دمای اتاق یا ۱۴ روز در یخچال",
+  "family:cetirizine-abidi-60": "مهلت عددی",
+  "family:cetirizine-amin": "مهلت عددی",
+  "family:cetirizine-nixada": "مهلت عددی",
+  "family:coamoxiclav-afachemi-125": "۷ روز در یخچال",
+  "family:coamoxiclav-tehranchemie-125": "۷ روز در یخچال",
+  "family:dextacold-c-amin-60": "مهلت عددی",
+  "family:fourcold-tidi-120": "مهلت عددی"
+};
 const syrupKeys = ["family:cetirizine-daroupakhsh", "family:stadin-g-raha-200", "family:stadin-dc-raha-200", "family:stadin-d-raha-200"];
-test('original 75 reconciled storage records remain held except Clavicillin, four scoped syrups and five supplements', () => {
+test('original 75 reconciled storage records remain held except explicitly scoped storage decisions', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ key: string; storageExact: boolean; missingFields: string[]; storageReconciliation20261226?: string }>;
   };
@@ -139,7 +155,7 @@ test('original 75 reconciled storage records remain held except Clavicillin, fou
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes))) {
+  for (const row of reconciled.filter(row => row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes))) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -263,5 +279,23 @@ test('Nestle Iran 400 g HA1, HA2 and Pre-NAN keep the three weeks on dry powder 
     assert.match(p.storageFa,/۴۰۰ گرمی.*خشک و خنک/);
     assert.match(p.afterOpeningNoteFa ?? '', /سه هفته.*پیش از انقضای چاپ‌شده.*برای شیر آماده نیست/);
     assert.equal(p.missingFields.includes('storageExact'),false);
+  }
+});
+
+test('second batch distinguishes first opening, prepared suspensions and no numerical expiry', () => {
+  assert.equal(Object.keys(batchTwoNotes).length,14);
+  for (const [key,phrase] of Object.entries(batchTwoNotes)) {
+    const p=getCatalogReferenceProfile(key);
+    assert.ok(p?.storageExact,key);
+    assert.ok(!p.missingFields.includes('storageExact'),key);
+    assert.ok(p.afterOpeningNoteFa?.includes(phrase),key);
+    assert.equal(p.storageFa.includes('۲۵'),key.startsWith('family:coamoxiclav-'),key);
+    if (phrase.includes('روز')) {
+      assert.match(p.afterOpeningNoteFa ?? '',/از زمان تهیهٔ سوسپانسیون.*یخ‌زدگی.*طول درمان نیست/);
+      assert.equal(p.afterOpeningNoteFa?.includes('دمای اتاق'),phrase.includes('دمای اتاق'),key);
+    } else if (phrase==='مهلت عددی') assert.doesNotMatch(p.afterOpeningNoteFa ?? '',/روز|ماه|هفته/);
+  }
+  for(const held of ['family:amoxicillin-loghman','family:amoxicillin-loghman-125','family:clavonate-arad']) {
+    assert.equal(getCatalogReferenceProfile(held)?.storageExact,false,held);
   }
 });
