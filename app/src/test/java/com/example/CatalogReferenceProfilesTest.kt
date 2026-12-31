@@ -892,6 +892,8 @@ class CatalogReferenceProfilesTest {
                 } else if (obj.getString("key") == "base:pediabest-ad-drops") {
                     assertTrue(obj.getString("storageFa").contains("برچسب آرشیوی"))
                     assertTrue(obj.getString("afterOpeningNoteFa").contains("برچسب آرشیوی"))
+                } else if (obj.has("storageReview178")) {
+                    assertEquals("general_storage_different_volume_only", obj.getJSONObject("storageReview178").getString("scope"))
                 } else if (obj.has("storageReview306")) {
                     assertTrue(obj.getJSONObject("storageReview306").getString("scope") in setOf("manufacturer_form_strength_no_volume", "general_guidance_only"))
                 } else if (obj.getString("key") in batch336) {
@@ -914,6 +916,17 @@ class CatalogReferenceProfilesTest {
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
         assertEquals(277, storageQuarantinedCount)
+        val crossVolume = rawByKey.filterValues { it.has("storageReview178") }
+        assertEquals(3, crossVolume.size)
+        for ((key, raw) in crossVolume) {
+            val entry = profiles.getValue(key)
+            assertFalse(entry.storageExact)
+            assertTrue("storageExact" in entry.missingFields)
+            val source = rawByKey.getValue(raw.getJSONObject("storageReview178").getString("referenceKey"))
+            assertNotEquals(raw.getString("reportedPackFa"), source.getString("reportedPackFa"))
+            assertTrue(entry.storageFa.startsWith("راهنمای عمومی از بستهٔ "))
+            assertTrue(entry.storageFa.endsWith(source.getString("storageFa")))
+        }
         val general306 = rawByKey.filterValues { it.has("storageReview306") }
         assertEquals(15, general306.size)
         for ((key, raw) in general306) {

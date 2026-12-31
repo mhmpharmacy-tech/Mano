@@ -2014,3 +2014,26 @@ test('Storage review: 2 volume-unspecified leaflets and 13 general notes retain 
     assert.ok(html.includes(text),key);
   }
 });
+
+test('Three cross-volume notes remain general and identify the source bottle', () => {
+  const cases: Record<string,string[]> = {
+  "family:bromhexine-kharazmi-120": [
+    "راهنمای عمومی از بستهٔ ۶۰ میلی‌لیتری همین شرکت با همان ماده، شکل و قدرت؛ برچسب بطری در دست شما ملاک است. در بسته‌بندی اصلی و در دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور، یخ‌زدگی و دسترس کودکان نگه دارید."
+  ],
+  "family:dex-debet-alhavi-60": [
+    "راهنمای عمومی از بستهٔ ۱۲۰ میلی‌لیتری همین شرکت با همان ماده، شکل و قدرت؛ برچسب بطری در دست شما ملاک است. دور از نور و در دمای کمتر از ۳۰ درجه؛ محافظت از یخ‌زدگی؛ درپوش پس از هر بار مصرف محکم بسته و دور از دسترس کودکان نگهداری شود."
+  ],
+  "family:dextromethorphan-exir-60": [
+    "راهنمای عمومی از بستهٔ ۱۲۰ میلی‌لیتری همین شرکت با همان ماده، شکل و قدرت؛ برچسب بطری در دست شما ملاک است. دارو در جعبه، دور از نور و در دمای کمتر از ۳۰ درجه نگهداری و از یخ‌زدگی محافظت شود؛ درپوش بعد از مصرف محکم بسته و دور از دسترس کودکان."
+  ]
+};
+  for (const [key,[text]] of Object.entries(cases)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row,key);
+    assert.equal(row.storageExact,false,key);
+    assert.ok(row.missingFields.includes('storageExact'),key);
+    assert.equal(row.storageFa,text,key);
+    assert.ok(text.startsWith('راهنمای عمومی از بستهٔ '+(key.endsWith('-120')?'۶۰':'۱۲۰')+' میلی‌لیتری'));
+    assert.ok(renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key})).includes(text),key);
+  }
+});

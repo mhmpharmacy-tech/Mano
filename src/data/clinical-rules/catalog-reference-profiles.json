@@ -25400,7 +25400,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخلات نیازمند بررسی مستقل هستند.",
       "warningsFa": "محدودیت سنی مرجع بررسی شود. در صورت حساسیت یا علائم شدید پوستی مصرف قطع و ارزیابی شود. Medsafe نیوزیلند مصرف داروهای خوراکی سرفه و سرماخوردگی از جمله برم‌هگزین را به سن شش سال به بالا محدود می‌کند. EMA خطر کم اما مهم واکنش حساسیتی شدید و واکنش پوستی شدید را گزارش کرده است؛ بثورات پیشرونده نیازمند قطع و ارزیابی فوری است. در منابع AAP، زیر ۴ سال از داروهای OTC سرفه و سرماخوردگی استفاده نشود؛ ۴ تا ۶ سال تنها با توصیه پزشک. این مرجع عمومی جایگزین محدودیت اختصاصی فرآورده و کشور نیست. محدودیت سنی نیوزیلند برای برم‌هگزین حفظ شود؛ محدودیت عمومی ۴ سال آمریکا مجوز مصرف در ۴ تا ۵ سال نیست. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "راهنمای عمومی از بستهٔ ۶۰ میلی‌لیتری همین شرکت با همان ماده، شکل و قدرت؛ برچسب بطری در دست شما ملاک است. در بسته‌بندی اصلی و در دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور، یخ‌زدگی و دسترس کودکان نگه دارید.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -25414,7 +25414,9 @@
       "sources": [
         "https://pillix.ir/medicine/med-6tna",
         "https://www.medsafe.govt.nz/profs/PUArticles/June2016/CoughAndColdMedicinesInChildrenInappropriate.htm",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Beltyl_-60ml_V04.pdf",
+        "https://kharazmipharm.com/product/beltyl/"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -25434,7 +25436,19 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "برم هگزین هیدروکلراید"
+      "genericOrActiveDisplayFa": "برم هگزین هیدروکلراید",
+      "storageReview178": {
+        "snapshotRow": 153,
+        "sources": [
+          "https://pillix.ir/medicine/med-6tna",
+          "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Beltyl_-60ml_V04.pdf",
+          "https://kharazmipharm.com/product/beltyl/"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "general_storage_different_volume_only",
+        "referenceKey": "family:bromhexine-kharazmi-60",
+        "referencePackFa": "60 میلی‌لیتر"
+      }
     },
     {
       "key": "family:bromhexine-ramo-60",
@@ -25664,7 +25678,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "همزمان با MAOI یا تا ۱۴ روز پس از قطع آن مصرف نشود.",
       "warningsFa": "سرفه مزمن یا همراه خلط زیاد نیازمند ارزیابی است. مصرف بیش از حد نیازمند ارزیابی فوری است. طبق FDA، برچسب‌های داوطلبانه داروهای OTC سرفه و سرماخوردگی آمریکا مصرف زیر ۴ سال را منع می‌کنند؛ این محدودیت عمومی جایگزین بررسی برچسب اختصاصی ایران نیست. هم‌پوشانی دکسترومتورفان با Stadin DC و Stadex و دیگر فرآورده‌های ترکیبی باید پیش از هر توصیه بررسی شود؛ این شناسایی از هویت گزارش‌شده بازار است، نه برچسب تأییدشده. در منابع AAP، زیر ۴ سال از داروهای OTC سرفه و سرماخوردگی استفاده نشود؛ ۴ تا ۶ سال تنها با توصیه پزشک. این مرجع عمومی جایگزین محدودیت اختصاصی فرآورده و کشور نیست. در مطالعات مرورشده، سود بالینی ضدسرفه‌ها در کودکان مبتلا به عفونت تنفسی فوقانی به‌طور قابل اتکا اثبات نشده است؛ افزایش دوز برای جبران پاسخ ضعیف مجاز نیست. سرفه مزمن، عودکننده یا همراه خلط فراوان نیازمند ارزیابی است؛ از انتقال حجم مصرف برچسب ترکیبی خارجی به شربت تک‌جزئی ایرانی خودداری شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "راهنمای عمومی از بستهٔ ۱۲۰ میلی‌لیتری همین شرکت با همان ماده، شکل و قدرت؛ برچسب بطری در دست شما ملاک است. دارو در جعبه، دور از نور و در دمای کمتر از ۳۰ درجه نگهداری و از یخ‌زدگی محافظت شود؛ درپوش بعد از مصرف محکم بسته و دور از دسترس کودکان.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -25678,7 +25692,10 @@
       "sources": [
         "https://pillix.ir/medicine/med-1t5s",
         "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51e48201-bb62-4e89-85eb-e4a416f93522",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://zibalife.ir/drug-search/app/img/98096cdc-37c8-4b81-bdf5-56d0790cd3d1.jpg",
+        "https://zibalife.ir/drug-search/app/img/3815d7d6-3ef8-4d31-aca0-db25f5aa1c92.jpg",
+        "https://pillix.ir/medicine/med-1z8e"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -25698,7 +25715,20 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۶۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "دکسترومتورفان هیدروبروماید"
+      "genericOrActiveDisplayFa": "دکسترومتورفان هیدروبروماید",
+      "storageReview178": {
+        "snapshotRow": 183,
+        "sources": [
+          "https://pillix.ir/medicine/med-1t5s",
+          "https://zibalife.ir/drug-search/app/img/98096cdc-37c8-4b81-bdf5-56d0790cd3d1.jpg",
+          "https://zibalife.ir/drug-search/app/img/3815d7d6-3ef8-4d31-aca0-db25f5aa1c92.jpg",
+          "https://pillix.ir/medicine/med-1z8e"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "general_storage_different_volume_only",
+        "referenceKey": "family:dextromethorphan-exir-120",
+        "referencePackFa": "120 میلی‌لیتر"
+      }
     },
     {
       "key": "family:dextromethorphan-exir-120",
@@ -25887,7 +25917,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "همزمان با MAOI یا تا ۱۴ روز پس از قطع آن مصرف نشود.",
       "warningsFa": "سرفه مزمن یا همراه خلط زیاد نیازمند ارزیابی است. مصرف بیش از حد نیازمند ارزیابی فوری است. طبق FDA، برچسب‌های داوطلبانه داروهای OTC سرفه و سرماخوردگی آمریکا مصرف زیر ۴ سال را منع می‌کنند؛ این محدودیت عمومی جایگزین بررسی برچسب اختصاصی ایران نیست. هم‌پوشانی دکسترومتورفان با Stadin DC و Stadex و دیگر فرآورده‌های ترکیبی باید پیش از هر توصیه بررسی شود؛ این شناسایی از هویت گزارش‌شده بازار است، نه برچسب تأییدشده. در منابع AAP، زیر ۴ سال از داروهای OTC سرفه و سرماخوردگی استفاده نشود؛ ۴ تا ۶ سال تنها با توصیه پزشک. این مرجع عمومی جایگزین محدودیت اختصاصی فرآورده و کشور نیست. در مطالعات مرورشده، سود بالینی ضدسرفه‌ها در کودکان مبتلا به عفونت تنفسی فوقانی به‌طور قابل اتکا اثبات نشده است؛ افزایش دوز برای جبران پاسخ ضعیف مجاز نیست. سرفه مزمن، عودکننده یا همراه خلط فراوان نیازمند ارزیابی است؛ از انتقال حجم مصرف برچسب ترکیبی خارجی به شربت تک‌جزئی ایرانی خودداری شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
+      "storageFa": "راهنمای عمومی از بستهٔ ۱۲۰ میلی‌لیتری همین شرکت با همان ماده، شکل و قدرت؛ برچسب بطری در دست شما ملاک است. دور از نور و در دمای کمتر از ۳۰ درجه؛ محافظت از یخ‌زدگی؛ درپوش پس از هر بار مصرف محکم بسته و دور از دسترس کودکان نگهداری شود.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -25901,7 +25931,9 @@
       "sources": [
         "https://pillix.ir/medicine/med-9oh1",
         "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51e48201-bb62-4e89-85eb-e4a416f93522",
-        "https://www.darooyab.ir"
+        "https://www.darooyab.ir",
+        "https://zibalife.ir/drug-search/app/img/e9aa509f-6985-4b66-b15f-14c64ed1d332.jpg",
+        "https://pillix.ir/medicine/med-mytw"
       ],
       "clinicalApproved": false,
       "labelVerified": false,
@@ -25921,7 +25953,19 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۶۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "دکسترومتورفان هیدروبروماید"
+      "genericOrActiveDisplayFa": "دکسترومتورفان هیدروبروماید",
+      "storageReview178": {
+        "snapshotRow": 179,
+        "sources": [
+          "https://pillix.ir/medicine/med-9oh1",
+          "https://zibalife.ir/drug-search/app/img/e9aa509f-6985-4b66-b15f-14c64ed1d332.jpg",
+          "https://pillix.ir/medicine/med-mytw"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "general_storage_different_volume_only",
+        "referenceKey": "family:dex-debet-alhavi-120",
+        "referencePackFa": "120 میلی‌لیتر"
+      }
     },
     {
       "key": "family:dex-debet-alhavi-120",
