@@ -1,7 +1,7 @@
 import ownerShelfVariantVisuals from '../data/catalog-review/owner-shelf-variant-visuals.json';
 import { ownerSupplementCardPackshotsFor } from '../domain/ownerSupplementCardPackshots.ts';
 import { supplementPublishedVisualFor } from '../domain/supplementPublishedVisual.ts';
-import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
+import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
 import publishedPhotos from '../data/catalog-review/published-product-photos.json';
 import { publishedPackageVisualCaption, type PublishedPackageVisual } from '../domain/publishedPackageVisual.ts';
 import { useState } from 'react';
@@ -59,23 +59,31 @@ function getDosageVisualStyle(dosageFormFa: string) {
 }
 
 export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProductVariant }) {
-  const [failedPath, setFailedPath] = useState<string | null>(null);
+  // Each candidate is attempted at most once per variant. A failed derivative may
+  // retry only its own approved unflagged source, never another package.
+  const [failedPaths, setFailedPaths] = useState<ReadonlySet<string>>(() => new Set());
+  const candidateKey = (path:string) => variant.id + ':' + path;
+  const failed = (path:string) => failedPaths.has(candidateKey(path));
+  const markFailed = (path:string) => setFailedPaths(previous => {
+    const key = candidateKey(path);
+    return previous.has(key) ? previous : new Set([...previous,key]);
+  });
   const reconstruction = ownerShelfVariantVisuals.items.find(row =>
     row.variantId === variant.id && row.path === variant.photoPath &&
     (row.visualKind === 'reference_reconstruction' || row.visualKind === 'photographic_reference') && /^[a-f0-9]{64}$/.test(row.sha256));
-  if (reconstruction && failedPath !== reconstruction.path) {
+  if (reconstruction && !failed(reconstruction.path)) {
     return <figure className="w-28 max-w-[36%] shrink-0" data-testid="owner-shelf-reconstruction">
       <a href={reconstruction.path} target="_blank" rel="noopener noreferrer" aria-label={`مشاهده تصویر بزرگ ${variant.nameFa}`}>
-        <img src={reconstruction.path} alt={variant.nameFa} width={1600} height={1600} loading="lazy" decoding="async" onError={() => setFailedPath(reconstruction.path)} className="mano-product-photo aspect-square w-full object-contain" />
+        <img src={reconstruction.path} alt={variant.nameFa} width={1600} height={1600} loading="lazy" decoding="async" onError={() => markFailed(reconstruction.path)} className="mano-product-photo aspect-square w-full object-contain" />
       </a>
       <figcaption className="mt-1 text-xs leading-5">{reconstruction.visualKind === 'photographic_reference' ? 'عکس بسته‌بندی برای شناخت محصول؛ متن برچسب تأیید نشده است.' : 'بازسازی تصویری برای شناخت بسته؛ متن برچسب تأیید نشده است.'}</figcaption>
     </figure>;
   }
   const ownerPhoto = ownerSupplementCardPackshotsFor(variant.id).find(row => row.primary);
-  if (ownerPhoto && failedPath !== ownerPhoto.path) {
+  if (ownerPhoto && !failed(ownerPhoto.path)) {
     return <figure className="w-28 max-w-[36%] shrink-0" data-testid="owner-supplement-card-photo">
       <a href={ownerPhoto.path} target="_blank" rel="noopener noreferrer" aria-label={`مشاهدهٔ تصویر بزرگ ${ownerPhoto.name}`}>
-        <img src={ownerPhoto.path} alt={ownerPhoto.name} width={1600} height={1600} loading="lazy" decoding="async" onError={() => setFailedPath(ownerPhoto.path)} className="aspect-square w-full rounded-[18px] bg-white object-contain" />
+        <img src={ownerPhoto.path} alt={ownerPhoto.name} width={1600} height={1600} loading="lazy" decoding="async" onError={() => markFailed(ownerPhoto.path)} className="aspect-square w-full rounded-[18px] bg-white object-contain" />
       </a>
       <figcaption className="mt-1 text-xs leading-5">
         {ownerPhoto.scope === 'family_flavor_reference' ? `${ownerPhoto.name} · نمونهٔ یکی از طعم‌ها` : ownerPhoto.scope === 'foreign_package_reference' ? `${ownerPhoto.name} · نمونهٔ بسته‌بندی خارجی؛ Smart Choice FSMP نیست.` : ownerPhoto.name} · فقط برای شناخت بسته؛ متن برچسب و اطلاعات بالینی از عکس تأیید نشده‌اند.
@@ -88,10 +96,10 @@ export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProd
   if (published && published.clinicalApprovalGranted === false &&
       (reference || (published.visualKind === 'photographic_reference' && published.path === variant.photoPath && /^\/assets\/images\/products\/[a-z0-9-]+\.webp$/.test(published.path))) &&
       /^[a-f0-9]{64}$/.test(published.sha256) &&
-      failedPath !== published.path) {
+      !failed(published.path)) {
     return <figure className="w-28 max-w-[36%] shrink-0">
       <a href={published.path} target="_blank" rel="noopener noreferrer" aria-label={`مشاهده تصویر بزرگ ${variant.nameFa} (پنجره جدید)`} data-testid="product-photo-published" className="block rounded-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]">
-        <img src={normalizedPackshotPath(published.path,published.sha256)} alt={published.name} width={1600} height={1600} loading="lazy" decoding="async" onError={()=>setFailedPath(published.path)} className="mano-product-photo aspect-square w-full object-contain" />
+        <img src={normalizedPackshotPath(published.path,published.sha256)} alt={published.name} width={1600} height={1600} loading="lazy" decoding="async" onError={event=>{if(!recoverPackshotImage(event.currentTarget,published.path,published.sha256))markFailed(published.path);}} className="mano-product-photo aspect-square w-full object-contain" />
       </a>
       <figcaption className="mt-1 text-xs leading-5">{[reference?.caption ?? publishedPackageVisualCaption(published as PublishedPackageVisual), 'تصویر تأیید بالینی نیست.'].filter(Boolean).join(' · ')}</figcaption>
     </figure>;
@@ -118,7 +126,7 @@ export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProd
     /^[a-f0-9]{64}$/.test(registryEntry.sha256);
   const approved = !watermarkFlagged && (approvedByReview || approvedByRegistry);
 
-  if (!dedicated || !approved || failedPath === variant.photoPath) {
+  if (!dedicated || !approved || failed(variant.photoPath)) {
     const visual = getDosageVisualStyle(variant.dosageFormFa);
     const Icon = visual.Icon;
     return (
@@ -159,7 +167,7 @@ export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProd
         decoding="async"
         width={1600}
         height={1600}
-        onError={() => setFailedPath(variant.photoPath)}
+        onError={event => {if(!recoverPackshotImage(event.currentTarget,variant.photoPath,registryEntry?.sha256??undefined))markFailed(variant.photoPath);}}
         className="mano-product-photo aspect-square w-full object-contain"
       />
       <span aria-hidden="true" className="absolute bottom-1.5 end-1.5 rounded-full border border-[var(--mano-border)] bg-white/95 p-1 text-[var(--mano-primary)]">

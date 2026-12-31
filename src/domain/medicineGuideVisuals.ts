@@ -27,7 +27,31 @@ export const medicineGuides: Record<string, { forms: Form[]; examples: Partial<R
   'topical-zinc-vs-steroid-cream': { forms: ['topical'], examples: {topical: 'family:firooz-zinc-10-50'} },
 };
 
+// These are distinct subjects already named in the clinical guides, not substitutes
+// for one another. Each key points to an existing approved catalog visual.
+export const additionalGuideExamples: Partial<Record<string, readonly {form: Form; key: string; caption: string}[]>> = {
+  'antibiotic-suspensions-pediatric': [
+    {form:'syrup_suspension', key:'family:faramox-bd-200', caption:'آموکسی‌سیلین'},
+    {form:'syrup_suspension', key:'family:zimexir-exir', caption:'آزیروسین (آزیترومایسین)'},
+  ],
+  'vitamin-d3-iron-drops': [
+    {form:'drops', key:'family:pediabest-d3-30', caption:'ویتامین D3'},
+    {form:'drops', key:'base:vivakids-ad-drops', caption:'ویتامین A+D'},
+  ],
+  'topical-zinc-vs-steroid-cream': [
+    {form:'topical', key:'family:hydrocortisone-irandarou-oint-15', caption:'کورتون — فقط نمونه هشدار'},
+  ],
+};
+const primaryCaptions: Record<string,string> = {
+  [orsBox.key]: 'جعبه ORS',
+  'family:simethicone-amin': 'دایمتیکون امین',
+  'family:loprax-exir': 'سفیکسیم',
+  'base:bsk-liposofer': 'آهن',
+  'family:firooz-zinc-10-50': 'زینک اکساید',
+};
+
 export type GuideFilter = 'all' | Form;
+type GuidePhoto = {key:string; name:string; path:string; sourcePath?:string; sourceSha256?:string};
 const catalog = [...photos.entries, ...approvedFamilyBrowseVisuals.filter(p => p.displayScope !== 'general_reference')];
 // A family reference from a different product is never a profile package.
 // Keep the original commercial variant, not a second alias of its photograph.
@@ -42,22 +66,32 @@ export function exactProfilePack(name: string) {
   return matches.length === 1 ? pack(matches[0].productKey) : undefined;
 }
 
-function pack(key: string) {
+function pack(key: string): GuidePhoto | undefined {
   if (key === orsBox.key) return { key, name: orsBox.name, path: orsBox.path };
   const item = catalog.find(p => p.productKey === key);
   if (!item || !isOwnerCatalogVisible(key)) return;
   const correction = correctedPackageVisualFor(key);
   const current = correction ?? item;
   const path = normalizedPackshotPath(current.path, current.sha256);
-  if (path === '/assets/images/normalized-display/' + current.sha256 + '.webp') return { key, path, name: 'sourceName' in current ? current.sourceName : current.name };
+  // normalizedPackshotPath validates both the registered source hash and later
+  // reviewed display-only upgrades. Do not fall through to unapproved raw paths.
+  if (path === '/assets/images/normalized-display/' + current.sha256 + '.webp' ||
+      (path !== current.path && /^\/assets\/images\/packshot-upgrades\/[a-f0-9]{64}\.webp$/.test(path))) {
+    return { key, path, name: 'sourceName' in current ? current.sourceName : current.name,
+      sourcePath:current.path, sourceSha256:current.sha256 };
+  }
 }
 
 export function guidePacks(slug: string, filter: GuideFilter = 'all') {
   const examples = medicineGuides[slug]?.examples ?? {};
-  return Object.entries(examples).flatMap(([form, key]) => {
+  const entries = [
+    ...Object.entries(examples).map(([form,key]) => ({form:form as Form,key,caption:primaryCaptions[key] ?? guideForms[form as Form]})),
+    ...(additionalGuideExamples[slug] ?? []),
+  ];
+  return entries.flatMap(({form,key,caption}) => {
     if (filter !== 'all' && form !== filter) return [];
     const photo = pack(key);
-    return photo ? [{ ...photo, form: form as Form }] : [];
+    return photo ? [{ ...photo, form, caption }] : [];
   });
 }
 
