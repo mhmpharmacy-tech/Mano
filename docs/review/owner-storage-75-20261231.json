@@ -1348,5 +1348,53 @@
       "family:amiten-amin",
       "family:ketotifen-abidi"
     ]
+  },
+  "followupBatch3": {
+    "scope": "Registry identity checks only; no storage or runtime approval.",
+    "rows": [
+      {
+        "key": "family:ibuprofen-daroupakhsh",
+        "source": "https://pillix.ir/medicine/med-rvda",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "finding": "Registry search lists oral suspension 100 mg/5 mL 120 mL. Manufacturer page found is 400 mg tablet, not the suspension.",
+        "rejectedSource": "https://www.en.dppharma.com/products/detail/ibuprofen400tab/",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:cetirizine-amin",
+        "source": "https://pillix.ir/medicine/med-dawv",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "finding": "Registry search lists Amin 1 mg/mL syrup 60 mL. No package storage verified.",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:cetirizine-nixada",
+        "source": "https://pillix.ir/medicine/med-on5e",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "finding": "Registry search lists Nixada / Nik Saman Darou 1 mg/mL syrup 60 mL. Do not copy Darou Pakhsh label.",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:ketotifen-alborz",
+        "source": "https://pillix.ir/medicine/med-5xtb",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "finding": "Registry search lists Alborz Darou ketotifen 1 mg/5 mL syrup 120 mL. No storage panel verified.",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:amiten-amin",
+        "source": "https://pillix.ir/medicine/med-l5c9",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "finding": "Registry search lists Amite(n) Amin ketotifen 1 mg/5 mL syrup 60 mL. No storage panel verified.",
+        "releaseApproved": false
+      },
+      {
+        "key": "family:ketotifen-abidi",
+        "source": "https://pillix.ir/medicine/med-v892",
+        "status": "SECONDARY_IDENTITY_ONLY",
+        "finding": "Registry search lists Abidi ketotifen 1 mg/5 mL syrup 120 mL. No storage panel verified.",
+        "releaseApproved": false
+      }
+    ]
   }
 }
