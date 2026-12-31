@@ -35,7 +35,7 @@ class CatalogReferenceProfilesTest {
         assertEquals("pharmacist", staff.getString("audience"))
         val notes = shared.getJSONObject("entries")
         val references = staff.getJSONObject("entries")
-        assertEquals(76, notes.length())
+        assertEquals(75, notes.length())
         assertEquals(42, references.length())
         assertTrue(references.has("family:aptamil-fms"))
         assertTrue(notes.has("pack:facedoux-hydrasome-face-wash-200"))
@@ -484,7 +484,7 @@ class CatalogReferenceProfilesTest {
         val batch155 = rawByKey.filterValues { it.has("storageReview155") }
         val batch147 = rawByKey.filterValues { it.has("storageReview147") }
         val exact147 = setOf("pack:arvand-premilatic-20-tablets-60", "pack:gmp-prodigest-30", "pack:gmp-proflor-pouya-10")
-        val openedPowder = mapOf("base:nan-optipro-3" to "۳ هفته", "base:bebelac-3" to "۴ هفته", "base:supramil-1" to "۳۰ روز", "family:biomil-ar-400" to "۳۰ روز", "family:aptamil-pdf-400" to "۴ هفته")
+        val openedPowder = mapOf("family:similac-total-comfort-1-400" to "۳ هفته", "family:similac-total-comfort-2-400" to "۳ هفته", "family:similac-neosure-400" to "۳ هفته", "family:pediasure-fsmp-400" to "۳ هفته", "base:guigoz-1" to "۳ هفته", "base:nan-optipro-3" to "۳ هفته", "base:bebelac-3" to "۴ هفته", "base:supramil-1" to "۳۰ روز", "family:biomil-ar-400" to "۳۰ روز", "family:aptamil-pdf-400" to "۴ هفته")
         val verifiedStorageAdditions = openedPowder.keys + setOf("family:nystat-jaber") + exact147 + setOf("pack:dana-omega3-plus-acde-60") + review175 + review336 + review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
@@ -961,7 +961,7 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(255, storageQuarantinedCount)
+        assertEquals(253, storageQuarantinedCount)
         for ((key, period) in openedPowder) {
             val formula = profiles.getValue(key)
             assertTrue(formula.storageExact)
@@ -1359,8 +1359,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(345, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(366, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(340, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(371, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             6,
             notes.zip(displayNotes)
@@ -1604,7 +1604,6 @@ class CatalogReferenceProfilesTest {
         "family:cerelac-almond-puree",
         "family:cerelac-wheat-fruit-milk",
         "family:kidowit-junior-vitap-500",
-        "family:pediasure-fsmp-400",
         "family:tru-vital-rice-milk" ->
             " دستور نگهداری پودر و غذای آماده را جداگانه روی بسته بررسی کنید. مهلت مصرف پودر را برای غذای آماده به کار نبرید."
         "family:adt-baby-vanilla" ->

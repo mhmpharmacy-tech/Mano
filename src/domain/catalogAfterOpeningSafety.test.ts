@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 345 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 340 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 345);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 366);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 340);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 371);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -1616,7 +1616,7 @@ test('Separate six reviewed package labels from 88 general secondary storage not
   assert.equal(labels.size,6);
   assert.equal(general359.size,88);
   for (const key of [...labels,...general359]) {
-    if(openedPowder.has(key)) { assert.equal(getCatalogReferenceProfile(key)?.storageExact,true,key); continue; }
+    if(openedPowder.has(key) || key==="base:guigoz-1") { assert.equal(getCatalogReferenceProfile(key)?.storageExact,true,key); continue; }
     if (['family:mupirocin-najo-oint-15','family:irox-kids-dental-strawberry','family:vitane-kids-plus-drops-30'].includes(key)) {
       assert.equal(getCatalogReferenceProfile(key)?.storageExact,true,key);
       continue;
@@ -2282,7 +2282,7 @@ test('Storage review: three Iranian packages, seven foreign references and nine 
   }
 });
 
-test('127 review: only the 76 shared notes appear in the atlas, never the 42 pharmacist references', () => {
+test('127 review: only the 75 shared notes appear in the atlas, never the 42 pharmacist references', () => {
   const read = (file:string) => JSON.parse(readFileSync(new URL('../data/clinical-rules/'+file+'.json',import.meta.url),'utf8')) as {
     audience:string; entries:Record<string,{text:string;scope:string;sources:string[]}>;
   };
@@ -2290,9 +2290,9 @@ test('127 review: only the 76 shared notes appear in the atlas, never the 42 pha
   const staff=read('storage-references-pharmacist');
   assert.equal(shared.audience,'shared');
   assert.equal(staff.audience,'pharmacist');
-  assert.equal(Object.keys(shared.entries).length,76);
+  assert.equal(Object.keys(shared.entries).length,75);
   assert.equal(Object.keys(staff.entries).length,42);
-  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,118);
+  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,117);
   for(const [key,note] of Object.entries({...shared.entries,...staff.entries})){
     const visible=Object.hasOwn(shared.entries,key);
     assert.equal(note.scope==='foreign',!visible);
@@ -2361,4 +2361,22 @@ test('Jaber Nistat: 12 mL is final volume, not water to add; only prepared suspe
   const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
   assert.match(html,/پس از آماده‌سازی، سوسپانسیون تا ۷ روز در یخچال.*یخ‌زدگی/);
   assert.doesNotMatch(html,/shared-storage-guidance|حجم بسته نامعلوم|۷ تا ۱۴ روز/);
+});
+
+test('Three weeks for opened powder only: actual pack weights override historical key suffixes, not warnings',()=>{
+  const sizes: Record<string,string> = {"family:similac-total-comfort-1-400": "۳۶۰", "family:similac-total-comfort-2-400": "۳۶۰", "family:similac-neosure-400": "۳۷۰", "family:pediasure-fsmp-400": "۴۰۰", "base:guigoz-1": "۴۰۰"};
+  for (const [key,weight] of Object.entries(sizes)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row?.storageExact,key);
+    assert.ok(!row.missingFields.includes('storageExact'),key);
+    assert.ok(row.storageFa.includes(weight+' گرمی'),key);
+    assert.equal(row.storageFa.includes('یخچال'),key!=='base:guigoz-1');
+    if(key.startsWith('family:similac-')) assert.ok(row.identityConflictFa,key);
+    if(key==='family:pediasure-fsmp-400') assert.match(row.storageFa,/وانیلی/);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(html.includes(row.storageFa),key);
+    assert.ok(html.includes(weight+' گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن'),key);
+    assert.ok(html.includes('این مهلت برای شیر آماده نیست.'),key);
+    assert.doesNotMatch(html,/shared-storage-guidance|۳ تا ۴ هفته/);
+  }
 });

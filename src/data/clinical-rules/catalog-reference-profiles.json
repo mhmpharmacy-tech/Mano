@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 431,
+    "withExactStorage": 436,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -9624,8 +9624,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "موارد نیازمند بررسی روی قوطی: سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر یادداشت ثبت‌شده بسته: گیگوز ۱؛ قوطی ۴۰۰ گرم، ترکیبات برچسب و نسخه تولید نامشخص. داده اولیه هویت، نه توصیه انتخاب یا آماده‌سازی؛ IRC، برچسب و موجودی فعلی تأیید نشده. هرگونه تغییر برند یا مرحله شیر خشک یا مصرف هم‌زمان با شیر گاو زیر ۱۲ ماه باید با نظر پزشک باشد.",
-      "storageFa": "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: در محیط خشک و خنک، دور از نور مستقیم و رطوبت نگهداری شود.",
-      "storageExact": false,
+      "storageFa": "فقط برای قوطی ۴۰۰ گرمی: پس از بازکردن، درِ قوطی را محکم ببندید و پودر را در جای خشک و خنک نگه دارید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -9635,12 +9635,13 @@
         "strength",
         "manufacturer",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://payadaroo.com/wp-content/uploads/2021/11/%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-1-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-Guigoz-1-Milk-Powder-3.jpg",
+        "https://payadaroo.com/wp-content/uploads/2021/11/%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-1-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-Guigoz-1-Milk-Powder-1-1.jpg",
         "https://digionlinepharmacy.com/product/guigoz-1-milk-powder/",
         "https://genesabz.com/product/15900/guigoz-1-milk-powder",
         "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/Choosing-an-Infant-Formula.aspx",
@@ -9663,7 +9664,7 @@
       "excipientNoteFa": "حاوی آلرژن‌های احتمالی شیر (لاکتوز/پروتئین شیر گاو)، سویا یا روغن‌های گیاهی؛ نوع هیدرولیزشده یا فاقد لاکتوز روی قوطی دقیق کنترل شود.",
       "timingNoteFa": "پیمانه را کاملاً هم‌سطح بردارید و ابتدا آب جوشیده ولرم و سپس پودر را اضافه کنید. هر وعده تازه آماده شود و باقی‌مانده شیر پس از یک ساعت دور ریخته شود.",
       "redFlagsFa": "واکنش آلرژیک فوری (کهیر، خس‌خس، تورم لب)، استفراغ جهنده، اسهال خونی یا علائم کم‌آبی (گریه بدون اشک، کاهش ادرار).",
-      "afterOpeningNoteFa": "مستند بروشوری: درِ قوطی را محکم ببندید و در جای خشک و خنک (نه یخچال) نگه دارید؛ مهلت مصرف پس از بازشدن (معمولاً ۳ تا ۴ هفته) روی قوطی کنترل شود.",
+      "afterOpeningNoteFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
       "labelScriptPriority": "persian_primary",
       "labelScriptNoteFa": "تصویر جلو با برچسب فارسی (۴۰۰ گرم) در بررسی V33 ثبت شده است؛ تطبیق نهایی روی قوطی واقعی همچنان الزامی است.",
       "reportedPackDisplayFa": "۴۰۰ گرم (g)",
@@ -9675,6 +9676,12 @@
         ],
         "approvedOn": "2026-12-31",
         "scope": "general_guidance_only"
+      },
+      "storageReviewOpenedPowder": {
+        "scope": "opened_powder_only",
+        "approvedOn": "2026-12-31",
+        "source": "https://payadaroo.com/wp-content/uploads/2021/11/%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-1-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-Guigoz-1-Milk-Powder-3.jpg",
+        "packEvidence": "https://payadaroo.com/wp-content/uploads/2021/11/%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-1-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-Guigoz-1-Milk-Powder-1-1.jpg"
       }
     },
     {
@@ -19745,8 +19752,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "نکته بازبینی ۲۰۲۶۱۲۲۳: احتمال نسخه ۴۰۰ مستقل و دستور آماده‌سازی/نگهداری هنوز تأیید نشده است. موارد نیازمند بررسی روی قوطی: اندیکاسیون پس از ترخیص، انرژی، پروتئین و رشد این فرآورده‌ها جایگزین خودسرانه شیر خشک معمولی نیستند؛ در آلرژی، ریفلاکس یا عدم تحمل لاکتوز پیگیری پزشکی ضروری است.",
-      "storageFa": "در جای خشک و خنک نگهداری شود؛ پس از بازشدن درپوش محکم بسته و در بازه ذکرشده روی قوطی (اغلب ۳ تا ۴ هفته) مصرف شود.",
-      "storageExact": false,
+      "storageFa": "فقط برای قوطی ۳۷۰ گرمی: پس از بازکردن، درِ قوطی را محکم ببندید و پودر را در جای خشک و خنک نگه دارید. در یخچال نگذارید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): سیمیلاک نئوشور در بازارهای بین‌المللی ۳۷۰ گرم و در بسته‌بندی رایج بازار ایران ۴۰۰ گرم عرضه می‌شود؛ وزن دقیق روی قوطی فیزیکی بررسی شود.",
@@ -19756,12 +19763,13 @@
         "strength",
         "manufacturer",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 45,
       "completenessTier": "basic_reference",
       "sources": [
+        "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D9%86%D8%A6%D9%88%D8%B4%D9%88%D8%B1-Similac-Neosure-3.jpg",
+        "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D9%86%D8%A6%D9%88%D8%B4%D9%88%D8%B1-Similac-Neosure-2.jpg",
         "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=2",
         "https://pubmed.ncbi.nlm.nih.gov/40341618/",
         "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
@@ -19779,10 +19787,16 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "راهنمای عمومی دسته: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "پودر این قوطی ۳۷۰ گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
-      "reportedPackDisplayFa": "۳۷۰ گرم (g)"
+      "reportedPackDisplayFa": "۳۷۰ گرم (g)",
+      "storageReviewOpenedPowder": {
+        "scope": "opened_powder_only",
+        "approvedOn": "2026-12-31",
+        "source": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D9%86%D8%A6%D9%88%D8%B4%D9%88%D8%B1-Similac-Neosure-3.jpg",
+        "packEvidence": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D9%86%D8%A6%D9%88%D8%B4%D9%88%D8%B1-Similac-Neosure-2.jpg"
+      }
     },
     {
       "key": "family:similac-total-comfort-1-400",
@@ -19814,8 +19828,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "نکته بازبینی ۲۰۲۶۱۲۲۳: مرحله ۱ مستقل بماند؛ جدول روی قوطی و پیمانه راهنمای آماده‌سازی‌اند، نه شناسه تاریخی. موارد نیازمند بررسی روی قوطی: هیدرولیز، لاکتوز، منیزیم، بتاپالمیتات و شواهد همان فرمول این فرآورده‌ها جایگزین خودسرانه شیر خشک معمولی نیستند؛ در آلرژی، ریفلاکس یا عدم تحمل لاکتوز پیگیری پزشکی ضروری است.",
-      "storageFa": "در جای خشک و خنک نگهداری شود؛ پس از بازشدن درپوش محکم بسته و در بازه ذکرشده روی قوطی (اغلب ۳ تا ۴ هفته) مصرف شود.",
-      "storageExact": false,
+      "storageFa": "فقط برای قوطی ۳۶۰ گرمی: پس از بازکردن، درِ قوطی را محکم ببندید و پودر را در جای خشک و خنک نگه دارید. در یخچال نگذارید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): وزن رایج سیمیلاک توتال کامفورت ۱ در دارویاب ۳۶۰ گرم گزارش شده (کلید قدیمی ۴۰۰ گرم)؛ وزن روی قوطی فیزیکی بررسی شود.",
@@ -19825,12 +19839,13 @@
         "strength",
         "manufacturer",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 45,
       "completenessTier": "basic_reference",
       "sources": [
+        "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-1-Similac-Total-Comfort-1-4.jpg",
+        "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-1-Similac-Total-Comfort-1-1.jpg",
         "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf",
         "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=3",
         "https://onlinelibrary.wiley.com/doi/full/10.1002/jpn3.12240",
@@ -19848,10 +19863,16 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "راهنمای عمومی دسته: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "پودر این قوطی ۳۶۰ گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
-      "reportedPackDisplayFa": "۳۶۰ گرم (g)"
+      "reportedPackDisplayFa": "۳۶۰ گرم (g)",
+      "storageReviewOpenedPowder": {
+        "scope": "opened_powder_only",
+        "approvedOn": "2026-12-31",
+        "source": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-1-Similac-Total-Comfort-1-4.jpg",
+        "packEvidence": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-1-Similac-Total-Comfort-1-1.jpg"
+      }
     },
     {
       "key": "family:similac-total-comfort-2-400",
@@ -19883,8 +19904,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "نکته بازبینی ۲۰۲۶۱۲۲۳: مرحله ۲ مستقل بماند؛ سن و آماده‌سازی بدون برچسب همین مرحله وارد نشود. موارد نیازمند بررسی روی قوطی: هیدرولیز، لاکتوز، منیزیم، بتاپالمیتات و شواهد همان فرمول این فرآورده‌ها جایگزین خودسرانه شیر خشک معمولی نیستند؛ در آلرژی، ریفلاکس یا عدم تحمل لاکتوز پیگیری پزشکی ضروری است.",
-      "storageFa": "در جای خشک و خنک نگهداری شود؛ پس از بازشدن درپوش محکم بسته و در بازه ذکرشده روی قوطی (اغلب ۳ تا ۴ هفته) مصرف شود.",
-      "storageExact": false,
+      "storageFa": "فقط برای قوطی ۳۶۰ گرمی: پس از بازکردن، درِ قوطی را محکم ببندید و پودر را در جای خشک و خنک نگه دارید. در یخچال نگذارید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): وزن رایج سیمیلاک توتال کامفورت ۲ در دارویاب ۳۶۰ گرم گزارش شده (کلید قدیمی ۴۰۰ گرم)؛ وزن روی قوطی فیزیکی بررسی شود.",
@@ -19894,12 +19915,13 @@
         "strength",
         "manufacturer",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 45,
       "completenessTier": "basic_reference",
       "sources": [
+        "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-2-Similac-Total-Comfort-2-4.jpg",
+        "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-2-Similac-Total-Comfort-2-1.jpg",
         "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf",
         "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=4",
         "https://onlinelibrary.wiley.com/doi/full/10.1002/jpn3.12240",
@@ -19917,10 +19939,16 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "راهنمای عمومی دسته: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "پودر این قوطی ۳۶۰ گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
-      "reportedPackDisplayFa": "۳۶۰ گرم (g)"
+      "reportedPackDisplayFa": "۳۶۰ گرم (g)",
+      "storageReviewOpenedPowder": {
+        "scope": "opened_powder_only",
+        "approvedOn": "2026-12-31",
+        "source": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-2-Similac-Total-Comfort-2-4.jpg",
+        "packEvidence": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-2-Similac-Total-Comfort-2-1.jpg"
+      }
     },
     {
       "key": "family:pediasure-fsmp-400",
@@ -19952,8 +19980,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های موضعی، غذایی، بهداشتی و ابزار مراقبتی، تداخل دارویی سیستمی معمول نیست؛ در پوست حساس، آلرژی غذایی یا استفاده هم‌زمان با دارو با داروساز بررسی شود.",
       "warningsFa": "موارد نیازمند بررسی روی قوطی: نسخه FSMP، سن، انرژی، آلرژن، نقش مکمل یا تغذیه کامل با سایر مکمل‌ها یا شیرهای غنی‌شده بدون بررسی مجموع کالری و ریزمغذی‌ها ترکیب نشود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است. دستور نگهداری پودر و غذای آماده را جداگانه روی بسته بررسی کنید. مهلت مصرف پودر را برای غذای آماده به کار نبرید.",
-      "storageExact": false,
+      "storageFa": "فقط برای مدل وانیلی قوطی ۴۰۰ گرمی: پس از بازکردن، درِ قوطی را محکم ببندید و پودر را در جای خشک و خنک نگه دارید. در یخچال نگذارید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -19963,12 +19991,13 @@
         "strength",
         "manufacturer",
         "authorizationHolder",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://payadaroo.com/wp-content/uploads/2021/11/%D9%BE%D8%AF%DB%8C%D8%A7%D8%B4%D9%88%D8%B1-pediasure-3.jpg",
+        "https://payadaroo.com/wp-content/uploads/2021/11/%D9%BE%D8%AF%DB%8C%D8%A7%D8%B4%D9%88%D8%B1-pediasure-1.jpg",
         "https://ebneyamin.ir/Store/abbott-pedia-sure-complete/",
         "https://www.abbottnutrition.com/our-products/pediasure-grow-and-gain-shake-mix",
         "https://www.darukade.com",
@@ -19990,11 +20019,17 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۴۰۰ گرم (g)",
-      "genericOrActiveDisplayFa": "فرآورده تغذیه تخصصی کودک (جدول کامل ترکیبات و مجوز مصرف از پزشک/داروساز کنترل شود)"
+      "genericOrActiveDisplayFa": "فرآورده تغذیه تخصصی کودک (جدول کامل ترکیبات و مجوز مصرف از پزشک/داروساز کنترل شود)",
+      "storageReviewOpenedPowder": {
+        "scope": "opened_powder_only",
+        "approvedOn": "2026-12-31",
+        "source": "https://payadaroo.com/wp-content/uploads/2021/11/%D9%BE%D8%AF%DB%8C%D8%A7%D8%B4%D9%88%D8%B1-pediasure-3.jpg",
+        "packEvidence": "https://payadaroo.com/wp-content/uploads/2021/11/%D9%BE%D8%AF%DB%8C%D8%A7%D8%B4%D9%88%D8%B1-pediasure-1.jpg"
+      }
     },
     {
       "key": "family:guigoz-2-400",
