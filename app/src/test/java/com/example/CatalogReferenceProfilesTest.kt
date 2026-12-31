@@ -29,8 +29,11 @@ class CatalogReferenceProfilesTest {
         assertEquals("pharmacist", staff.getString("audience"))
         val notes = shared.getJSONObject("entries")
         val references = staff.getJSONObject("entries")
-        assertEquals(72, notes.length())
-        assertEquals(41, references.length())
+        assertEquals(77, notes.length())
+        assertEquals(42, references.length())
+        assertTrue(references.has("family:aptamil-fms"))
+        assertTrue(notes.has("pack:facedoux-hydrasome-face-wash-200"))
+        assertTrue(notes.has("pack:nini-love-hair-body-foam-150"))
         notes.keys().forEach { key ->
             assertFalse(references.has(key))
             assertTrue(notes.getJSONObject(key).getString("scope") in setOf("general", "secondary"))
@@ -690,6 +693,9 @@ class CatalogReferenceProfilesTest {
 
         val proderma = requireNotNull(profiles["family:proderma-cicavest"])
         assertEquals("آراشیمی پارس", proderma.manufacturerFa)
+        assertEquals("100 میلی‌لیتر", proderma.reportedPackFa)
+        assertEquals("فرنی آمادهٔ مصرف", profiles["family:majan-rice-135"]?.dosageFormFa)
+        assertEquals("فرنی آمادهٔ مصرف", profiles["family:majan-wheat-honey-135"]?.dosageFormFa)
 
         val babyFirst = requireNotNull(profiles["family:seagull-babyfirst-nappy"])
         assertEquals("لابراتوار دکتر اخوی", babyFirst.manufacturerFa)

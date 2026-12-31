@@ -371,6 +371,17 @@
         "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=8abda4ad-2ef7-9428-e053-2a95a90ac0fb&type=display"
       ],
       "scope": "foreign"
+    },
+    "family:aptamil-fms": {
+      "row": 75,
+      "name": "آپتامیل FMS — هویت دقیق بسته نیازمند تطبیق",
+      "text": "فقط مرجع خارجی برای مدل ۲۰۰ گرمی آپتامیل FMS: پودر در محل خشک و خنک نگهداری شود. وزن بستهٔ ایران تأیید نشده است. برای پیمانه، نسبت اختلاط یا مهلت مصرف به این مرجع استناد نکنید.",
+      "sources": [
+        "https://daroomaroo.com/product/milk-aptamil-fms-200g-powder/",
+        "https://www.nutricia.de/content/dam/sn/local/dach/hc/aptamil-hcp/at-produktdatenbl%C3%A4tter/178273_AM_FMS_200g_0924.pdf#page=1",
+        "https://shop.apotal.de/images/products/apotal/lmiv/02731966_lmiv.pdf#page=4"
+      ],
+      "scope": "foreign"
     }
   }
 }

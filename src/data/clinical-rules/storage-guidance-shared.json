@@ -683,6 +683,54 @@
         "https://www.cdc.gov/medication-safety/php/toolkit/index.html"
       ],
       "scope": "general"
+    },
+    "family:majan-rice-135": {
+      "row": 109,
+      "name": "فرنی برنج ماجان کاله ۱۳۵ گرم",
+      "text": "فرنی آمادهٔ مصرف است، نه پودر. برای نگهداری پس از بازکردن، نوشتهٔ همین پاکت ملاک است.",
+      "sources": [
+        "https://mosbatesabz.com/product/kale-majan-rice-puree-135-g/"
+      ],
+      "scope": "general"
+    },
+    "family:majan-wheat-honey-135": {
+      "row": 111,
+      "name": "فرنی گندم و عسل ماجان کاله ۱۳۵ گرم",
+      "text": "فرنی آمادهٔ مصرف؛ طبق منبع ثانویه، پاکت سالم و بازنشده در دمای اتاق نگهداری شود. پس از بازکردن فقط طبق برچسب پاکت.",
+      "sources": [
+        "https://mosbatesabz.com/product/kaleh-majan-wheat-and-honey-puree-135-g/"
+      ],
+      "scope": "secondary"
+    },
+    "family:proderma-cicavest": {
+      "row": 400,
+      "name": "کرم محافظ پای اطفال سیکاوست",
+      "text": "۱۰۰ میلی‌لیتر. طبق منبع ثانویه، در محل خشک و خنک، دور از تابش مستقیم خورشید و دسترس کودک نگهداری شود.",
+      "sources": [
+        "https://asamdaroo.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D8%B3%DB%8C%DA%A9%D8%A7%D9%88%D8%B3%D8%AA/"
+      ],
+      "scope": "secondary"
+    },
+    "pack:facedoux-hydrasome-face-wash-200": {
+      "row": 437,
+      "name": "ژل شستشوی صورت هیدرازوم فیس دوکس",
+      "text": "راهنمای عمومی: درپوش را پس از مصرف ببندید و از گرما یا سرمای شدید محافظت کنید. مهلت بازشدن تأیید نشده است.",
+      "sources": [
+        "https://beautikadeh.com/shop/personal-care-products/face-doux-hydrasome-cleansing-gel/",
+        "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely"
+      ],
+      "scope": "general"
+    },
+    "pack:nini-love-hair-body-foam-150": {
+      "row": 361,
+      "name": "شامپو فوم سر و بدن کودک نی‌نی‌لاو",
+      "text": "واحد درج‌شده برای اندازهٔ بسته نیاز به تطبیق با بطری دارد. راهنمای عمومی: ظرف تمیز و دربسته، دور از گرما یا سرمای شدید نگهداری شود.",
+      "sources": [
+        "https://ebneyamin.ir/Store/nini-love-baby-hair-body-wash-foam-150-g/",
+        "https://shirazbaby.ir/shop/baby-bath-accessories/shampoo-lotion-cream/ninilove-hairand-body/",
+        "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely"
+      ],
+      "scope": "general"
     }
   }
 }
