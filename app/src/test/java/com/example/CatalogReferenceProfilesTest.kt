@@ -180,7 +180,18 @@ class CatalogReferenceProfilesTest {
             "family:dana-omega3-plus-kids-100",
             "family:vanda-bonizom-plus-150"
         )
-        val verifiedStorageAdditions = newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val newStorage9 = setOf(
+            "family:eadeh-sunactin-forte-30",
+            "family:vitane-calcisure-200",
+            "family:zist-wellgut-multi-kids-30",
+            "pack:alltone-and-infants-30",
+            "pack:ams-pedia-well-multi-30",
+            "pack:bioformula-vitamin-d3-babies-15",
+            "pack:eurhovital-kids-fizz-cola-20",
+            "pack:gummy-galaxy-multi-60",
+            "pack:kharazmi-calcium-200"
+        )
+        val verifiedStorageAdditions = newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30", "base:eurhovital-ferrokids"
@@ -629,7 +640,18 @@ class CatalogReferenceProfilesTest {
             }
         }
         assertEquals(counts.getInt("batchCStorageQuarantined") - verifiedStorageAdditions.count { rawByKey.getValue(it).optString("storageRule20261224c").isNotEmpty() }, storageQuarantinedCount)
-        assertEquals(474, storageQuarantinedCount)
+        assertEquals(465, storageQuarantinedCount)
+        assertEquals(newStorage9, rawByKey.filterValues { it.has("scopedStorageEvidence9") }.keys)
+        assertEquals(9, newStorage9.size)
+        for (key in newStorage9) {
+            val entry = requireNotNull(profiles[key])
+            val raw = rawByKey.getValue(key)
+            assertTrue(entry.storageExact)
+            assertEquals(raw.getString("storageFa"), entry.storageFa)
+            val note = atlasAfterOpeningDisplayNoteFa(entry.afterOpeningNoteFa)
+            assertEquals(raw.getString("afterOpeningNoteFa"), note)
+            assertEquals(key == "pack:alltone-and-infants-30", note.orEmpty().contains("۳۰ روز"))
+        }
         assertEquals(newStorage15, rawByKey.filterValues { it.has("scopedStorageEvidence15") }.keys)
         assertEquals(15, newStorage15.size)
         for (key in newStorage15) {

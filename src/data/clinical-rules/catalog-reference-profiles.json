@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 706,
     "withActiveOrComposition": 579,
-    "withExactStorage": 202,
+    "withExactStorage": 211,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -21119,18 +21119,18 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود. برخی برچسب‌های لووتیروکسین فاصله حداقل چهار ساعت از آهن را توصیه می‌کنند؛ دستور دقیق داروی همزمان بررسی شود.",
       "warningsFa": "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود. تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود. مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند. طبق گزارش AAP ژوئن ۲۰۲۶، CBC و فریتین سرم از ابزارهای ارزیابی کمبود آهن‌اند؛ آستانه پیشنهادی فریتین در کودکان کم‌سن و سن مدرسه ۲۰ ng/mL یا کمتر و در نوجوانان و افراد دارای قاعدگی ۳۰ ng/mL یا کمتر است. التهاب می‌تواند فریتین را کاذباً طبیعی یا بالا نشان دهد. این آستانه‌ها به‌تنهایی تشخیص خودکار یا دستور درمان نیستند. راهنمای ASH ۲۰۲۶ برای سن ۹ ماه تا ۴ سال بدون التهاب شناخته‌شده یا مشکوک، آستانه فریتین ۲۰ ng/mL یا کمتر را با توصیه مشروط و قطعیت پایین پیشنهاد می‌کند. حدود مرجع و زمینه بالینی باید جداگانه ارزیابی شوند. توصیه AAP برای درمان اولیه کودکان کم‌سن بر فروس سولفات استوار است؛ مقدار آهن عنصری یا شواهد آن به‌تنهایی برابری درمانی حامل لیپوزومال یا میکروکپسوله را اثبات نمی‌کند. فرآورده و پاسخ درمانی جداگانه بررسی شوند. در شک به بلع اتفاقی بیش از مقدار تجویزشده، فوراً با اورژانس یا مرکز مسمومیت تماس گرفته شود؛ بهبود گذرای علائم، خطر مسمومیت شدید را رد نمی‌کند. یادداشت ثبت‌شده بسته: تصویر بسته در صفحه منبع مشاهده شد؛ اطلاعات روی بسته اولیه است. تطبیق IRC، نسخه برچسب و حقوق انتشار تأیید نشده؛ فایل در مخزن ذخیره نشده است. با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در جای خشک و خنک با دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم، دید و دسترس اطفال و محافظت از یخ‌زدگی نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://mosbatesabz.com/wp-content/uploads/2021/06/eadeh-darou-teb-sun-actin-iron-oral-drop-30-ml-1.jpg",
         "https://www.davacenter.com/product/eadeh-forte-drop-30ml/",
         "https://darukade.com/",
         "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
@@ -21150,7 +21150,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+      "afterOpeningNoteFa": "پس از هر مصرف در ظرف بسته شود.",
       "nutrientFacts": [
         {
           "ingredientFa": "آهن المنتال میکروانکپسوله (فریک پیروفسفات)",
@@ -21165,7 +21165,17 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۳۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۵ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
-      "genericOrActiveDisplayFa": "آهن میکروکپسوله"
+      "genericOrActiveDisplayFa": "آهن میکروکپسوله",
+      "scopedStorageEvidence9": {
+        "snapshotRow": 513,
+        "sources": [
+          "https://mosbatesabz.com/wp-content/uploads/2021/06/eadeh-darou-teb-sun-actin-iron-oral-drop-30-ml-1.jpg"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": "پس از هر مصرف در ظرف بسته شود.",
+        "afterPreparation": null
+      }
     },
     {
       "key": "family:vitane-kids-plus-drops-30",
@@ -35241,19 +35251,19 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود.",
       "warningsFa": "در نقص ایمنی شدید، بیماری بحرانی یا کاتتر وریدی مرکزی خطر عفونت نیازمند ارزیابی تخصصی است. شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند. اثربخشی وابسته به شناسه دقیق سویه و اندیکاسیون است؛ CFU هر سویه در پایان ماندگاری و اندازه وعده باید از برچسب تأیید شوند. CFU بیشتر یا تعداد سویه بیشتر به تنهایی دلیل اثربخشی بهتر نیست. در نوزاد نارس خطر عفونت مهاجم و بالقوه کشنده با پروبیوتیک طبق هشدار FDA وجود دارد؛ در نوزاد نارس، نقص ایمنی شدید، بیماری بحرانی یا کاتتر مرکزی توصیه خودکار مجاز نیست. مقدار ویتامین و مواد معدنی به تفکیک از CFU بررسی شود؛ دریافت تجمعی ریزمغذی‌ها و سن مناسب قرص جویدنی تأیید شوند. پیشگیری از اسهال مرتبط با آنتی‌بیوتیک با درمان گاستروانتریت حاد یکسان نیست؛ مطالعات گاستروانتریت نتایج متناقض داشته‌اند. پروبیوتیک جایگزین جبران آب و الکترولیت یا ارزیابی کم‌آبی نیست. توصیه‌های ESPGHAN برای سویه‌ها و اندیکاسیون‌های مشخص است؛ تطبیق ترکیب، مقدار زنده و شرایط نگهداری فرآورده ایرانی ضروری است و توصیه عمومی به همه کودکان مجاز نیست. با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت و دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://ebneyamin.ir/wp-content/uploads/2025/02/1657282869720242321.webp",
         "https://ebneyamin.ir/Store/zist-takhmir-well-gut-multi-kids-30-tabs/",
         "https://darukade.com/",
         "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
@@ -35273,7 +35283,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "nutrientFacts": [
         {
           "ingredientFa": "Lactobacillus rhamnosus GG (LGG)",
@@ -35303,7 +35313,17 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۳۰ قرص",
-      "genericOrActiveDisplayFa": "پروبیوتیک + ویتامین‌ها + مواد معدنی؛ مقادیر نیازمند تطبیق"
+      "genericOrActiveDisplayFa": "پروبیوتیک + ویتامین‌ها + مواد معدنی؛ مقادیر نیازمند تطبیق",
+      "scopedStorageEvidence9": {
+        "snapshotRow": 550,
+        "sources": [
+          "https://ebneyamin.ir/wp-content/uploads/2025/02/1657282869720242321.webp"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": null,
+        "afterPreparation": null
+      }
     },
     {
       "key": "family:eurhovital-calcikid-200",
@@ -35555,20 +35575,20 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود. کلسیم ممکن است جذب لووتیروکسین را کاهش دهد؛ برچسب برخی فرآورده‌های لووتیروکسین برای کلسیم کربنات فاصله حداقل چهار ساعت ذکر می‌کند. برای نمک‌های دیگر و داروهای همزمان، دستور اختصاصی بررسی شود. منیزیم و زینک می‌توانند با برخی تتراسایکلین‌ها و فلوروکینولون‌ها تداخل جذب داشته باشند؛ فاصله مصرف طبق برچسب آنتی‌بیوتیک تعیین شود.",
       "warningsFa": "مقدار کلسیم عنصری و دریافت تجمعی ویتامین D و سایر مینرال‌ها بررسی شود. در بیماری کلیوی یا هیپرکلسمی ارزیابی اختصاصی لازم است. مقادیر کلسیم، زینک و منیزیم بر اساس ماده عنصری و فقط برای اجزای موجود در برچسب بررسی شوند؛ حد بالای دریافت منیزیم از مکمل و دارو با حد دریافت کل کلسیم و زینک متفاوت است. مقدار هر وعده و دریافت تجمعی از تمام منابع نیازمند تأیید است. دریافت طولانی‌مدت بیش از حد زینک می‌تواند جذب مس را کاهش دهد؛ دوز درمانی و حد تغذیه‌ای یکسان نیستند. اختلال کلیوی می‌تواند خطر تجمع منیزیم را افزایش دهد؛ مقدار منیزیم عنصری از برچسب تأیید شود. حد بالای قابل تحمل دریافت (UL) وابسته به سن است و هدف درمان یا مقدار پیشنهادی مصرف نیست. مقدار دریافت از غذا، شیر، مکمل و دارو بر اساس نوع ماده و تعریف UL جمع‌بندی شود. با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در جای خشک و خنک زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور مستقیم خورشید و دسترس کودکان و با محافظت از یخ‌زدگی نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://ebneyamin.ir/wp-content/uploads/2024/09/Vitane-Calcisure-Oral-Liquid-200-ml-1.jpg",
         "https://ebneyamin.ir/Store/vitane-calcisure-oral-liquid-%DB%B2%DB%B0%DB%B0-ml/",
         "https://darukade.com/",
         "https://ods.od.nih.gov/factsheets/calcium-HealthProfessional/",
@@ -35588,7 +35608,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "nutrientFacts": [
         {
           "ingredientFa": "کلسیم",
@@ -35626,7 +35646,17 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "کلسیم + منیزیم + زینک + ویتامین D3"
+      "genericOrActiveDisplayFa": "کلسیم + منیزیم + زینک + ویتامین D3",
+      "scopedStorageEvidence9": {
+        "snapshotRow": 537,
+        "sources": [
+          "https://ebneyamin.ir/wp-content/uploads/2024/09/Vitane-Calcisure-Oral-Liquid-200-ml-1.jpg"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": null,
+        "afterPreparation": null
+      }
     },
     {
       "key": "family:vanda-bonizom-plus-150",
@@ -44299,20 +44329,20 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "این ورودی پدیاول مولتی است، نه پدیاول کامپلیت حاوی آهن. برای رفع اختلاف بین جدول و معرفی سازنده، جدول کمی و دستور مصرف در مانو نمایش داده نمی‌شود. با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در جای خشک و خنک، دور از دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://mosbatesabz.com/wp-content/uploads/2024/01/AMS-Multi-Vitamin-Pedia-Well-Drops-30.webp",
         "https://mosbatesabz.com/product/ams-multi-vitamin-pedia-well-drops/",
         "https://mosbatesabz.com/wp-content/uploads/2024/01/AMS-Multi-Vitamin-Pedia-Well-Drops-30-ml.webp",
         "https://www.darukade.com",
@@ -44331,7 +44361,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "nutrientFacts": [
         {
           "ingredientFa": "در پنل بررسی‌شده، A، C، D3، B1، B2، B3 و E خوانا هستند. معرفی سازنده از ۹ ویتامین نام می‌برد؛ شمار و ترکیب کامل را هنوز یکسان فرض نمی‌کنیم.",
@@ -44345,7 +44375,17 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۳۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "مولتی‌ویتامین"
+      "genericOrActiveDisplayFa": "مولتی‌ویتامین",
+      "scopedStorageEvidence9": {
+        "snapshotRow": 557,
+        "sources": [
+          "https://mosbatesabz.com/wp-content/uploads/2024/01/AMS-Multi-Vitamin-Pedia-Well-Drops-30.webp"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": null,
+        "afterPreparation": null
+      }
     },
     {
       "key": "pack:bebewink-ad-dha-30",
@@ -46192,20 +46232,20 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "مدل Infants A+D است، نه قطرهٔ ویتامین D تنها یا محصول دیگر آلتون. غلظت‌ها و دستور مصرف تا بررسی بروشور همین بسته در مانو نمایش داده نمی‌شوند. با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از گرما و نور و با محافظت از یخ‌زدگی نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://darunet.com/wp-content/uploads/2025/10/قطره-ای-ان-دی-ویتامینز-آلتون-5.webp",
         "https://darunet.com/product/alltone-and-vitamins/",
         "https://darunet.com/wp-content/uploads/2025/10/قطره-ای-ان-دی-ویتامینز-آلتون-4.webp",
         "https://www.darukade.com",
@@ -46224,7 +46264,7 @@
       "excipientNoteFa": "پایه روغنی یا طعم‌دهنده و آنتی‌اکسیدان؛ در صورت حساسیت به طعم‌دهنده یا آلرژی به ماهی/سویا، فهرست ترکیبات جانبی روی بسته کنترل شود.",
       "timingNoteFa": "به‌دلیل محلول‌بودن در چربی، معمولاً همراه غذا یا شیر بهتر جذب می‌شود. با قطره‌چکان مدرج همان بطری اندازه‌گیری شود و از دادن هم‌زمان چند مکمل مشابه خودداری شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: دور از نور و گرما و با درپوش محکم نگهداری شود؛ قطره‌چکان پس از مصرف تمیز/خشک شود و تاریخ بازشدن روی بطری یادداشت گردد.",
+      "afterOpeningNoteFa": "پس از بازشدن در یخچال نگهداری و تا ۳۰ روز مصرف شود.",
       "nutrientFacts": [
         {
           "ingredientFa": "ویتامین A",
@@ -46246,7 +46286,17 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۳۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "ویتامین A و D"
+      "genericOrActiveDisplayFa": "ویتامین A و D",
+      "scopedStorageEvidence9": {
+        "snapshotRow": 556,
+        "sources": [
+          "https://darunet.com/wp-content/uploads/2025/10/قطره-ای-ان-دی-ویتامینز-آلتون-5.webp"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": "پس از بازشدن در یخچال نگهداری و تا ۳۰ روز مصرف شود.",
+        "afterPreparation": null
+      }
     },
     {
       "key": "pack:vana-bd-vitamin-e-30",
@@ -46361,20 +46411,20 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در جای خشک و خنک، در دمای محیط و دور از تابش مستقیم نور خورشید نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://mosbatesabz.com/wp-content/uploads/2025/10/Aras-Univers-Gummy-Galaxy-Multi-Vitamin-Gummies.webp",
         "https://mosbatesabz.com/product/gummy-galaxy-multi-vitamin-gummies/",
         "https://www.darukade.com",
         "https://mosbatesabz.com"
@@ -46392,7 +46442,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "پس از مصرف در قوطی بسته شود.",
       "nutrientFacts": [
         {
           "ingredientFa": "مولتی‌ویتامین",
@@ -46406,7 +46456,17 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۶۰ عدد",
-      "genericOrActiveDisplayFa": "مولتی‌ویتامین"
+      "genericOrActiveDisplayFa": "مولتی‌ویتامین",
+      "scopedStorageEvidence9": {
+        "snapshotRow": 591,
+        "sources": [
+          "https://mosbatesabz.com/wp-content/uploads/2025/10/Aras-Univers-Gummy-Galaxy-Multi-Vitamin-Gummies.webp"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": "پس از مصرف در قوطی بسته شود.",
+        "afterPreparation": null
+      }
     },
     {
       "key": "pack:intrapharm-folico-15",
@@ -49429,20 +49489,20 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://darunet.com/wp-content/uploads/2026/08/شربت-کلسیم-خوارزمی-4.webp",
         "https://darunet.com/product/kharazmi-calcium-syrup/",
         "https://www.darukade.com",
         "https://mosbatesabz.com"
@@ -49460,7 +49520,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+      "afterOpeningNoteFa": "بعد از هر مصرف در بطری محکم بسته شود.",
       "nutrientFacts": [
         {
           "ingredientFa": "کلسیم المنتال (گلوبیونات / لاکتوبیونات)",
@@ -49474,7 +49534,17 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰۰ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "کلسیم گلوبیونات و لاکتوبیونات"
+      "genericOrActiveDisplayFa": "کلسیم گلوبیونات و لاکتوبیونات",
+      "scopedStorageEvidence9": {
+        "snapshotRow": 597,
+        "sources": [
+          "https://darunet.com/wp-content/uploads/2026/08/شربت-کلسیم-خوارزمی-4.webp"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": "بعد از هر مصرف در بطری محکم بسته شود.",
+        "afterPreparation": null
+      }
     },
     {
       "key": "pack:nora-calci-plus",
@@ -50265,20 +50335,20 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در جای خشک و خنک، در ظرف کاملاً دربسته و دور از دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://darunet.com/wp-content/uploads/2023/10/27-11.jpg",
         "https://darunet.com/product/قطره-ویتامین-د3-بایو-فرمولا/",
         "https://www.darukade.com",
         "https://mosbatesabz.com"
@@ -50296,7 +50366,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "nutrientFacts": [
         {
           "ingredientFa": "ویتامین D3",
@@ -50310,7 +50380,17 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۵ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "ویتامین D3"
+      "genericOrActiveDisplayFa": "ویتامین D3",
+      "scopedStorageEvidence9": {
+        "snapshotRow": 573,
+        "sources": [
+          "https://darunet.com/wp-content/uploads/2023/10/27-11.jpg"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": null,
+        "afterPreparation": null
+      }
     },
     {
       "key": "pack:darou-afshan-pedia-ad-plus-k",
@@ -52232,8 +52312,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "با سایر مکمل‌های حاوی ویتامین یا مواد معدنی مشابه هم‌زمان استفاده نشود تا از مصرف بیش‌ازحد جلوگیری شود.",
-      "storageFa": "شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "در دمای پایین‌تر از ۲۵ درجهٔ سانتی‌گراد، در جای خشک، دور از نور و دسترس کودکان نگهداری شود.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -52241,12 +52321,12 @@
         "active",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 79,
       "completenessTier": "medium",
       "sources": [
+        "https://darunet.com/wp-content/uploads/2026/01/قرص-جوشان-کیدز-فیز-یوروویتال-3.webp",
         "https://darunet.com/product/eurhovital-kids-fizz-eff-tablets/",
         "https://www.darukade.com",
         "https://mosbatesabz.com"
@@ -52265,7 +52345,7 @@
       "excipientNoteFa": "نوع شیرین‌کننده، رنگ/طعم‌دهنده، الکل‌نداشتن و آلرژن‌های احتمالی (گلوتن/لاکتوز/عسل برای زیر ۱ سال) روی برچسب فارسی بسته بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "واکنش حساسیتی (کهیر، تورم، تنگی نفس)، استفراغ مداوم، اسهال شدید یا مصرف اتفاقی حجم زیاد به‌ویژه در مکمل‌های حاوی آهن یا ویتامین‌های محلول در چربی.",
-      "afterOpeningNoteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+      "afterOpeningNoteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
       "nutrientFacts": [
         {
           "ingredientFa": "مکمل تغذیه‌ای/گیاهی کودک (جدول دقیق ویتامین‌ها، مواد معدنی و دوز روی برچسب بررسی شود)",
@@ -52279,7 +52359,17 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۲۰ عدد",
-      "genericOrActiveDisplayFa": "مکمل تغذیه‌ای/گیاهی کودک (جدول دقیق ویتامین‌ها، مواد معدنی و دوز روی برچسب بررسی شود)"
+      "genericOrActiveDisplayFa": "مکمل تغذیه‌ای/گیاهی کودک (جدول دقیق ویتامین‌ها، مواد معدنی و دوز روی برچسب بررسی شود)",
+      "scopedStorageEvidence9": {
+        "snapshotRow": 587,
+        "sources": [
+          "https://darunet.com/wp-content/uploads/2026/01/قرص-جوشان-کیدز-فیز-یوروویتال-3.webp"
+        ],
+        "approvedOn": "2026-12-31",
+        "scope": "package_storage_only",
+        "afterOpening": null,
+        "afterPreparation": null
+      }
     },
     {
       "key": "pack:fteco-pediatric-spacer",

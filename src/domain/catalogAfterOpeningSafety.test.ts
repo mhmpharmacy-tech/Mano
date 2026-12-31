@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 387 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 382 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 387);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 324);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 382);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 329);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -717,4 +717,57 @@ test('15 package-specific storage decisions; no clock from unrelated products', 
     assert.ok(html.includes(storage) && html.includes(note),key);
   }
   assert.match(approved15['family:biomil-plus-junior-400'][1], /پودر خشک تا ۳۰ روز.*شیر آماده‌شده را ظرف یک ساعت/);
+});
+
+test('nine supplement packages: the 30-day refrigerated interval is exclusive to Alltone', () => {
+  const cases: Record<string,[string,string]> = {
+  "family:eadeh-sunactin-forte-30": [
+    "در جای خشک و خنک با دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم، دید و دسترس اطفال و محافظت از یخ‌زدگی نگهداری شود.",
+    "پس از هر مصرف در ظرف بسته شود."
+  ],
+  "family:vitane-calcisure-200": [
+    "در جای خشک و خنک زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور مستقیم خورشید و دسترس کودکان و با محافظت از یخ‌زدگی نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "family:zist-wellgut-multi-kids-30": [
+    "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:alltone-and-infants-30": [
+    "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از گرما و نور و با محافظت از یخ‌زدگی نگهداری شود.",
+    "پس از بازشدن در یخچال نگهداری و تا ۳۰ روز مصرف شود."
+  ],
+  "pack:ams-pedia-well-multi-30": [
+    "در جای خشک و خنک، دور از دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:bioformula-vitamin-d3-babies-15": [
+    "در جای خشک و خنک، در ظرف کاملاً دربسته و دور از دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:eurhovital-kids-fizz-cola-20": [
+    "در دمای پایین‌تر از ۲۵ درجهٔ سانتی‌گراد، در جای خشک، دور از نور و دسترس کودکان نگهداری شود.",
+    "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
+  ],
+  "pack:gummy-galaxy-multi-60": [
+    "در جای خشک و خنک، در دمای محیط و دور از تابش مستقیم نور خورشید نگهداری شود.",
+    "پس از مصرف در قوطی بسته شود."
+  ],
+  "pack:kharazmi-calcium-200": [
+    "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری شود.",
+    "بعد از هر مصرف در بطری محکم بسته شود."
+  ]
+};
+  assert.equal(Object.keys(cases).length,9);
+  for (const [key,[storage,note]] of Object.entries(cases)) {
+    const row=getCatalogReferenceProfile(key);
+    assert.ok(row?.storageExact,key);
+    assert.ok(!row.missingFields.includes('storageExact'),key);
+    assert.equal(row.storageFa,storage,key);
+    assert.equal(atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null),note,key);
+    if (key==='pack:alltone-and-infants-30') assert.match(note,/یخچال.*۳۰ روز/);
+    else assert.doesNotMatch(note,/[۰-۹0-9]|یخچال/);
+    const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
+    assert.ok(html.includes(storage) && html.includes(note),key);
+  }
 });
