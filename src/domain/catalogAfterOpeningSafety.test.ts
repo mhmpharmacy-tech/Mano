@@ -2312,3 +2312,20 @@ test('Iran recall notices show every printed lot left to right on the correct pr
   }
   assert.equal(getCatalogReferenceProfile('family:nan-ha-2')?.recallNoticeFa,null);
 });
+
+test('MANO-306 keeps food, device and reconstitution instructions form-specific', () => {
+  for (const k of ['majan-rice-135', 'majan-wheat-honey-135', 'majan-grains-date']) {
+    const row = getCatalogReferenceProfile('family:' + k)!;
+    assert.doesNotMatch(row.storageFa + row.administrationFa, /پودر|مقدار مایع|پیمانه/);
+    assert.equal(row.storageExact, false);
+  }
+  const brush = getCatalogReferenceProfile('pack:rejoy-reborn-toothbrush-202')!;
+  assert.match(brush.storageFa, /خشک شود/);
+  assert.doesNotMatch(brush.storageFa, /حرف M/);
+  for (const k of ['amoxicillin-tehranchemie-125', 'cefixime-tehranchemie']) {
+    const row = getCatalogReferenceProfile('family:' + k)!;
+    assert.match(row.administrationFa, /حجم نهایی بطری مقدار آب لازم نیست/);
+    assert.equal(row.storageExact, false);
+  }
+  assert.match(getCatalogReferenceProfile('family:alfamino-400-recall-review')!.administrationFa, /^پیش از بازکردن.*فراخوان/);
+});
