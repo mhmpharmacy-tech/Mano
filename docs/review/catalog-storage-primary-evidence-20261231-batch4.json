@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "3206c0301310d2e194543a32f78c138b184f6bb7",
+  "reviewDate": "2026-12-31",
+  "status": "REVIEW_ONLY_NOT_RUNTIME",
+  "priorEvidencePRs": [
+    1245,
+    1246
+  ],
+  "scope": "Iranian manufacturer product pages and visually inspected official leaflets; no clinical runtime flag, dosage, publication or approval changed.",
+  "crossBranchDeduplication": {
+    "excludedAlreadyCovered": [
+      {
+        "key": "family:stadin-g-raha-200",
+        "pr": 1242
+      },
+      {
+        "key": "family:stadin-d-raha-200",
+        "pr": 1242
+      },
+      {
+        "key": "family:stadin-dc-raha-200",
+        "pr": 1242
+      },
+      {
+        "key": "pack:bebewink-ad-dha-30",
+        "pr": 1243
+      }
+    ],
+    "note": "PR 1243 has official web evidence; independently inspected leaflet confirms one month but not counted as new. PRs 1242/1243 are open, not release confirmation."
+  },
+  "count": 14,
+  "counts": {
+    "EXACT_PACKAGE_EVIDENCE_FOR_PHARMACIST": 2,
+    "EXACT_PACKAGE_PARTIAL_STORAGE": 6,
+    "IDENTITY_COMPOSITION_REVIEW_HOLD": 2,
+    "FORMULATION_EVIDENCE_PACK_NOT_PRINTED": 1,
+    "LOCAL_MARKET_IDENTITY_ONLY": 3
+  },
+  "rows": [
+    {
+      "key": "base:abidi-ferro-fort-children",
+      "name": "قطره آهن فروفورت کودکان عبیدی",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی دکتر عبیدی",
+        "authorizationHolder": null,
+        "strength": "15 mg/mL",
+        "pack": "30 mL",
+        "form": "قطره خوراکی"
+      },
+      "status": "EXACT_PACKAGE_EVIDENCE_FOR_PHARMACIST",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://abidipharma.com/wp-content/uploads/2022/04/Dr.Abidi-CHC-Ferrofort-Children-001221-V01-1.pdf",
+          "kind": "manufacturer_official_leaflet",
+          "locator": "ص ۱، عنوان قطره ۳۰ mL و جدول ۱۵ mg/mL؛ بخش Storage فارسی و انگلیسی",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://abidipharma.com/product/ferrofort-for-children/",
+          "kind": "manufacturer_product_page",
+          "locator": "بخش نگهداری، خطوط ۹۴–۱۰۵",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 25
+          },
+          "protectFromLight": true,
+          "keepUpright": true,
+          "originalPackage": true
+        },
+        "afterOpening": {
+          "refrigerate": true,
+          "keepUpright": true,
+          "originalPackage": true,
+          "protectFromFreezing": true
+        },
+        "afterPreparation": null,
+        "discard": {
+          "trigger": "first_open",
+          "duration": 1,
+          "unit": "month"
+        }
+      },
+      "notes": "بروشور رسمی و صفحه سازنده همسو هستند؛ بازه عددی یخچال در منبع اعلام نشده و افزوده نشد."
+    },
+    {
+      "key": "pack:bebewink-defense-strawberry-150",
+      "name": "دفنس توت‌فرنگی بب‌وینک",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "دکتر عبیدی",
+        "strength": null,
+        "pack": "۱۵۰ میلی‌لیتر",
+        "form": "مکمل مایع خوراکی"
+      },
+      "status": "EXACT_PACKAGE_EVIDENCE_FOR_PHARMACIST",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://abidipharma.com/wp-content/uploads/2024/07/Bebewink-Defense_Leaflet_Abidi.pdf",
+          "kind": "manufacturer_official_leaflet",
+          "locator": "ص ۱: هویت ۱۵۰ میلی‌لیتر توت‌فرنگی و شرایط نگهداری",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://abidipharma.com/product/bebewink-defense/",
+          "kind": "manufacturer_product_page",
+          "locator": "مشخصات بسته و بخش نگهداری، خطوط ۷۲–۸۰؛ مهلت یک ماه",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 25
+          },
+          "keepUpright": true,
+          "originalPackage": true
+        },
+        "afterOpening": {
+          "refrigerate": true
+        },
+        "afterPreparation": null,
+        "discard": {
+          "trigger": "first_open",
+          "duration": 1,
+          "unit": "month"
+        }
+      },
+      "notes": "بروشور جابه‌جایی به یخچال را مشخص می‌کند؛ مهلت یک ماه از صفحه همان فرآورده است. بازه عددی یخچال یا الزام عدم انجماد در این منابع ثبت نشده است."
+    },
+    {
+      "key": "base:kharazmi-adsol",
+      "name": "قطره ویتامین آ د آدسول خوارزمی (۳۰ میلی‌لیتر)",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی خوارزمی",
+        "authorizationHolder": "داروسازی خوارزمی",
+        "strength": null,
+        "pack": "30 mL",
+        "form": "قطره خوراکی"
+      },
+      "status": "EXACT_PACKAGE_PARTIAL_STORAGE",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_ADSOL_30ml_Pharmacy_V00.pdf",
+          "kind": "manufacturer_official_leaflet",
+          "locator": "ص ۱ هویت ۳۰mL و ترکیب؛ ص ۲ بخش نگهداری (دی ۱۴۰۰)",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://kharazmipharm.com/product/adsol-vitaminad-30ml/",
+          "kind": "manufacturer_product_page",
+          "locator": "هویت و حجم در خطوط ۱۷–۲۴",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 30
+          },
+          "coolDry": true,
+          "protectFromFreezing": true,
+          "originalPackage": true
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "منبع مهلت اختصاصی بازشدن یا نیاز یخچال را تعیین نمی‌کند؛ آن فازها خالی باقی می‌مانند."
+    },
+    {
+      "key": "family:plamid-gut-kharazmi-15",
+      "name": "پلامید گات — متوکلوپرامید هیدروکلراید قطره خوراکی 4 mg/mL، 15 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی خوارزمی",
+        "authorizationHolder": "داروسازی خوارزمی",
+        "strength": "4 mg/mL",
+        "pack": "15 میلی‌لیتر",
+        "form": "قطره خوراکی"
+      },
+      "status": "EXACT_PACKAGE_PARTIAL_STORAGE",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_PlamidGut_15ml_V04.pdf",
+          "kind": "manufacturer_official_leaflet",
+          "locator": "ص ۱ هویت قطره ۱۵mL، ۴mg/mL؛ ص ۲ بخش نگهداری (مهر ۱۴۰۴)",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://kharazmipharm.com/product/plamid-gut/",
+          "kind": "manufacturer_product_page",
+          "locator": "جدول مشخصات خطوط ۱۸–۲۶",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 30
+          },
+          "protectFromLight": true,
+          "protectFromFreezing": true,
+          "originalPackage": true
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "فقط نگهداری؛ هیچ دوز، سن یا توصیه مصرف از بروشور وارد نشده؛ مهلت پس از بازشدن نامعلوم."
+    },
+    {
+      "key": "family:bromhexine-kharazmi-60",
+      "name": "برم هگزین خوارزمی — برم هگزین هیدروکلراید محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی خوارزمی",
+        "authorizationHolder": "داروسازی خوارزمی",
+        "strength": "4 mg/5 mL",
+        "pack": "60 میلی‌لیتر",
+        "form": "محلول خوراکی"
+      },
+      "status": "EXACT_PACKAGE_PARTIAL_STORAGE",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Beltyl_-60ml_V04.pdf",
+          "kind": "manufacturer_official_leaflet",
+          "locator": "ص ۱ هویت الگزیر ۶۰mL و ۴mg/۵mL؛ ستون چپ شرایط نگهداری",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://kharazmipharm.com/product/beltyl/",
+          "kind": "manufacturer_product_page",
+          "locator": "جدول هویت، خطوط ۱۳–۲۱",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 30
+          },
+          "protectFromLight": true,
+          "protectFromFreezing": true,
+          "originalPackage": true
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "فقط بسته ۶۰ میلی‌لیتری؛ این شاهد به بسته ۱۲۰ میلی‌لیتری تعمیم داده نشد. مهلت بازشدن مشخص نیست."
+    },
+    {
+      "key": "family:neotadine-abidi-120",
+      "name": "نئوتادین عبیدی — دس لوراتادین شربت خوراکی 2.5 mg/5 mL، 120 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی دکتر عبیدی",
+        "authorizationHolder": "داروسازی دکتر عبیدی",
+        "strength": "2.5 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "form": "شربت خوراکی"
+      },
+      "status": "EXACT_PACKAGE_PARTIAL_STORAGE",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://abidipharma.com/wp-content/uploads/2024/02/Dr.Abidi-Neotadin-Leaflet.pdf",
+          "kind": "manufacturer_official_leaflet",
+          "locator": "ص ۱ بطری ۱۲۰ mL و ۲٫۵mg/۵mL؛ ص ۲ بند ذخیره مخصوص شربت؛ ویرایش ۱۳۹۷/۰۲/۰۸",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://abidipharma.com/product/neotadin-syrop/",
+          "kind": "manufacturer_product_page",
+          "locator": "صفحه رسمی و پیوند بروشور",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 30
+          },
+          "protectFromLight": true,
+          "protectFromFreezing": true,
+          "useBeforePrintedExpiry": true
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "بند نگهداری قرص و شربت جداست؛ فقط شربت؛ مهلت پس از بازشدن ذکر نشده و تاریخ انقضای چاپی جایگزین آن نیست."
+    },
+    {
+      "key": "pack:children-advalgin-abidi-120",
+      "name": "ادوالژین کودکان",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "دکتر عبیدی",
+        "strength": "100 میلی‌گرم در 5 میلی‌لیتر (ایبوپروفن)",
+        "pack": "۱۲۰ میلی‌لیتر",
+        "form": "سوسپانسیون خوراکی ۱۰۰ mg/5 mL"
+      },
+      "status": "EXACT_PACKAGE_PARTIAL_STORAGE",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://abidipharma.com/wp-content/uploads/2021/01/Advalgin_Suspension_Leaflet.pdf",
+          "kind": "manufacturer_official_leaflet",
+          "locator": "ص ۱ بسته ۱۲۰mL، ۱۰۰mg/۵mL؛ ص ۲ شرایط نگهداری (ویرایش مهر ۱۳۹۹)",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://abidipharma.com/product/advalginchildren/",
+          "kind": "manufacturer_product_page",
+          "locator": "مشخصات و پیوند بروشور رسمی",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 30
+          },
+          "protectFromLight": true,
+          "protectFromFreezing": true,
+          "useBeforePrintedExpiry": true
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "دستور مهلت بازشدن در بروشور مشخص نیست؛ طول دوره درمان با مهلت نگهداری متفاوت است."
+    },
+    {
+      "key": "family:stadex-raha-200",
+      "name": "ستادکس — دکسترومتورفان + گایافنزین + فنیل افرین شربت خوراکی 10 mg + 100 mg + 5 mg/5 mL، 200 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی رها اصفهان",
+        "authorizationHolder": "داروسازی رها اصفهان",
+        "strength": "10 mg + 100 mg + 5 mg/5 mL",
+        "pack": "200 میلی‌لیتر",
+        "form": "شربت خوراکی"
+      },
+      "status": "EXACT_PACKAGE_PARTIAL_STORAGE",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://www.rahapharm.com/product/cetadex-syrup/",
+          "kind": "manufacturer_product_page",
+          "locator": "ترکیب خطوط ۱۰–۱۱، ظرف ۲۰۰ mL بند ۴۰، نگهداری ۴۲–۴۳",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": {
+          "temperatureC": {
+            "maxExclusive": 30
+          },
+          "protectFromLight": true,
+          "protectFromMoisture": true,
+          "protectFromFreezing": true
+        },
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "بازه پس از بازشدن اعلام نشده؛ مدت مجاز مصرف درمانی از این موضوع جداست."
+    },
+    {
+      "key": "family:rasip-raha",
+      "name": "شربت راسیپ ۲۰۰ میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی رها اصفهان",
+        "authorizationHolder": "داروسازی رها اصفهان",
+        "strength": "2 mg/5 mL",
+        "pack": "200 میلی‌لیتر",
+        "form": "محلول خوراکی"
+      },
+      "status": "IDENTITY_COMPOSITION_REVIEW_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://www.rahapharm.com/product/racip-syrup/",
+          "kind": "manufacturer_product_page",
+          "locator": "خط ۱۱ ترکیب کامل، ۳۳ حجم ۲۰۰ mL، ۳۴ شرایط نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "هویت تجاری و مقدار سیپروهپتادین منطبق است اما اجزای همراه هنوز در پروفایل نیازمند تطبیق هستند؛ تا رفع هویت، داده فعال نشود.",
+      "nonOperationalObservation": "سازنده برای محصول با تمام اجزای درج‌شده نگهداری کمتر از ۳۰°، محافظت از نور، رطوبت و انجماد را بیان کرده؛ مهلت پس از بازشدن درج نشده. این یادداشت غیرعملیاتی است."
+    },
+    {
+      "key": "family:ibuprofen-kharazmi",
+      "name": "ایبوپروفن — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "داروسازی خوارزمی",
+        "strength": "100 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "form": "سوسپانسیون خوراکی"
+      },
+      "status": "IDENTITY_COMPOSITION_REVIEW_HOLD",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://kharazmipharm.com/product/ibuprofen-oral-suspension/",
+          "kind": "manufacturer_product_page",
+          "locator": "خط ۲۴ جدول قوت ۱۲۰ mg/۵mL، خط ۲۶ حجم ۱۲۰mL؛ توضیح همان صفحه ۱۰۰ mg/۵mL",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://kharazmipharm.com/wp-content/uploads/2025/09/leaflet_ibuprofen_120syrup.pdf",
+          "kind": "manufacturer_official_leaflet",
+          "locator": "ص ۱ عنوان ۱۰۰ mg/۵mL؛ ص ۲ شرایط نگهداری",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "تعارض قوت میان جدول صفحه سازنده و بروشور همان صفحه؛ تأیید بسته فیزیکی و اصلاح منبع لازم است. تغییر خودکار قوت یا دوز ممنوع.",
+      "nonOperationalObservation": "بروشور ۱۰۰ mg/۵mL و نگهداری کمتر از ۳۰°، دور از نور و یخ‌زدگی را ذکر کرده؛ فاقد مهلت مشخص بازشدن."
+    },
+    {
+      "key": "pack:bildex-raha-250",
+      "name": "بایلدکس رها",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "داروسازی رها",
+        "strength": "250 میلی‌گرم در 5 میلی‌لیتر (اورسودوکسی‌کولیک اسید)",
+        "pack": "۲۵۰ میلی‌لیتر",
+        "form": "سوسپانسیون خوراکی ۲۵۰ mg/5 mL"
+      },
+      "status": "FORMULATION_EVIDENCE_PACK_NOT_PRINTED",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://rahapharm.com/CAT/BILDEX250.pdf",
+          "kind": "manufacturer_official_leaflet",
+          "locator": "ص ۱ نام و قوت ۲۵۰mg/۵mL؛ ص ۲ شرایط نگهداری، بدون حجم عددی بطری",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://pillix.ir/medicine/med-1nsx",
+          "kind": "iran_registry_secondary_mirror",
+          "locator": "ثبت حجم ۲۵۰mL با همان نام و سازنده؛ صرفاً تطبیق هویت ثبتی",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "بروشور سازنده حجم عددی بطری را چاپ نکرده است. پیلیکس مکمل تطبیق هویت است؛ برای شاهد اختصاصی قطعی، برچسب همان بطری یا صفحه رسمی دارای حجم لازم است.",
+      "nonOperationalObservation": "بروشور این فرمول نگهداری کمتر از ۳۰°، محافظت از نور و انجماد و دورریختن باقی‌مانده چهار ماه پس از اولین باز کردن را ذکر کرده است؛ تا تطبیق مستقیم حجم، غیرعملیاتی."
+    },
+    {
+      "key": "family:ketotifen-kharazmi-60",
+      "name": "کتوتیفن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 60 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی خوارزمی",
+        "authorizationHolder": "داروسازی خوارزمی",
+        "strength": "1 mg/5 mL",
+        "pack": "60 میلی‌لیتر",
+        "form": "شربت خوراکی"
+      },
+      "status": "LOCAL_MARKET_IDENTITY_ONLY",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://kharazmipharm.com/product/peritifen/",
+          "kind": "manufacturer_product_page",
+          "locator": "خطوط ۱۴–۲۲ نام، ۱mg/۵mL و حجم ۶۰mL",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "صفحه رسمی هویت بسته را نشان می‌دهد؛ بخش نگهداری قابل استناد یا مهلت بازشدن در متن بازیابی‌شده یافت نشد."
+    },
+    {
+      "key": "family:salbutamol-kharazmi-120",
+      "name": "سالبوتامول خوارزمی — سالبوتامول (به صورت سولفات) شربت خوراکی 2 mg/5 mL، 120 میلی‌لیتر",
+      "marketIdentity": {
+        "brandAndManufacturer": "داروسازی خوارزمی",
+        "authorizationHolder": "داروسازی خوارزمی",
+        "strength": "2 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "form": "شربت خوراکی"
+      },
+      "status": "LOCAL_MARKET_IDENTITY_ONLY",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://kharazmipharm.com/product/salbutamol-2/",
+          "kind": "manufacturer_product_page",
+          "locator": "خطوط ۱۴–۲۲ هویت و حجم ۱۲۰mL",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "هویت درست؛ شرط یا مهلت اختصاصی نگهداری در متن بازیابی‌شده یافت نشد."
+    },
+    {
+      "key": "pack:salbutamol-raha-120",
+      "name": "سالبوتامول رها",
+      "marketIdentity": {
+        "brandAndManufacturer": null,
+        "authorizationHolder": "داروسازی رها اصفهان",
+        "strength": "۲ میلی‌گرم در ۵ میلی‌لیتر",
+        "pack": "۱۲۰ میلی‌لیتر",
+        "form": "شربت خوراکی"
+      },
+      "status": "LOCAL_MARKET_IDENTITY_ONLY",
+      "releaseApproved": false,
+      "sources": [
+        {
+          "url": "https://www.rahapharm.com/product/salbutamol-syrup/",
+          "kind": "manufacturer_product_page",
+          "locator": "خطوط ۸–۲۰ قوت ۲mg/۵mL و حجم ۱۲۰mL",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "evidence": {
+        "unopened": null,
+        "afterOpening": null,
+        "afterPreparation": null,
+        "discard": null
+      },
+      "notes": "عنوان بخش نگهداری در سایت موجود است ولی محتوای آن بازیابی نشد؛ از شربت تولیدکننده دیگر استنتاج نمی‌شود."
+    }
+  ]
+}
