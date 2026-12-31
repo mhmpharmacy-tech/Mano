@@ -1433,6 +1433,11 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const medicine = shelves.getByRole("button", { name: /^داروها/ });
     await medicine.click();
     assert.equal(await medicine.getAttribute("aria-pressed"), "true");
+    const categoryDisclosure = section.getByTestId("atlas-category-disclosure");
+    await categoryDisclosure.locator("summary").click();
+    assert.equal(await categoryDisclosure.evaluate(node => node.open), false);
+    await categoryDisclosure.locator("summary").click();
+    assert.equal(await medicine.getAttribute("aria-pressed"), "true", "Collapsing the category filter must preserve the selected category");
     const browseResults = section.locator("#atlas-browse-results");
     await section.getByRole("link", { name: "رفتن به نتایج", exact: true }).click();
     assert.equal(await browseResults.locator("details").evaluate(node => node.open), true, "Jumping to category results must open the list");
