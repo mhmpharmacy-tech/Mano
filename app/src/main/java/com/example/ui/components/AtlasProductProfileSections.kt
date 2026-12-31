@@ -490,7 +490,7 @@ fun AtlasProfileCardColorBlocks(
         )
         AtlasCompactColorStrip(
             title = if (profile.storageExact) "نگهداری (ثبت‌شده)" else "نگهداری (عمومی)",
-            value = profile.storageFa,
+            value = if (isPharmacistOnlyStorage(profile.key)) "برای شرایط اختصاصی نگهداری با داروساز مشورت کنید." else profile.storageFa,
             icon = Icons.Rounded.Thermostat,
             family = storageFam,
         )
@@ -798,7 +798,7 @@ fun AtlasProfileDetailSections(
             family = storageFam,
         ) {
             Text(
-                text = profile.storageFa,
+                text = if (isPharmacistOnlyStorage(profile.key)) "برای شرایط اختصاصی نگهداری با داروساز مشورت کنید." else profile.storageFa,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -809,7 +809,7 @@ fun AtlasProfileDetailSections(
                     data.takeIf { it.optString("audience") == "shared" }?.getJSONObject("entries")
                 }.getOrNull()
             }
-            if (!profile.storageExact) {
+            if (!isPharmacistOnlyStorage(profile.key) && !profile.storageExact) {
                 sharedNotes?.optJSONObject(profile.key)?.takeIf {
                     it.optString("scope") in setOf("general", "secondary")
                 }?.takeIf { it.optString("text").isNotBlank() }?.let { note ->
@@ -817,7 +817,7 @@ fun AtlasProfileDetailSections(
                     AtlasFieldLine(label, note.optString("text"))
                 }
             }
-            atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa)?.let { afterOpen ->
+            (if (isPharmacistOnlyStorage(profile.key)) null else atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa))?.let { afterOpen ->
                 HorizontalDivider(color = storageFam.border)
                 AtlasFieldLine("ماندگاری و نکات پس از بازشدن یا آماده‌سازی", afterOpen)
             }
@@ -1252,3 +1252,10 @@ private fun formatDualUnitAnnotatedString(
 
 internal fun isolateRecallLots(text: String): String =
     Regex("[0-9]{8}[YA][0-9]").replace(text) { "\u2066" + it.value + "\u2069" }
+
+internal fun isPharmacistOnlyStorage(key: String): Boolean = key in setOf(
+    "family:cetirizine-daroupakhsh",
+    "family:stadin-g-raha-200",
+    "family:stadin-dc-raha-200",
+    "family:stadin-d-raha-200",
+)
