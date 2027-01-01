@@ -602,7 +602,7 @@ try {
       const schematic = unifiedFallback.getByTestId('medicine-identity-'+fallbackProduct.id);
       await schematic.waitFor();
       assert.match(await schematic.textContent(), /عکس واقعی نیست/);
-      assert.match(await schematic.textContent(), /تصویر بازسازی‌شده/);
+      assert.match(await schematic.textContent(), /نمای آموزشی شکل دارویی · عکس واقعی نیست · مشخصات گزارش‌شده، نیازمند تأیید داروساز/);
       assert.equal(await schematic.getByTestId('generated-form-atlas').count(),1);
       for (const value of [fallbackProduct.reportedIdentity.active,fallbackProduct.reportedIdentity.form,fallbackProduct.reportedIdentity.strength]) {
         assert.ok((await schematic.textContent()).includes(value));
