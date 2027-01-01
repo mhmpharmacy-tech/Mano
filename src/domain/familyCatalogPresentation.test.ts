@@ -36,3 +36,8 @@ test('shared criteria leave unknown products unverified', async () => {
   const { productCriteria } = await import('../components/ProductCriteria.tsx');
   assert.deepEqual(productCriteria('missing:family-product', 0), [['وضعیت', 'برای این بسته تأیید نشده']]);
 });
+
+test('shared storage criterion respects package holds', async () => {
+  const { productCriteria } = await import('../components/ProductCriteria.tsx');
+  assert.match(String(productCriteria('base:vitabiotics-osteocare', 4)), /داروساز/);
+});
