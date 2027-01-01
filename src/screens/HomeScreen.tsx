@@ -234,17 +234,6 @@ export const HomeScreen: React.FC = () => {
                   <ShieldAlert aria-hidden="true" className="h-4 w-4 shrink-0" />
                   <span className="min-w-0 break-words text-center">راهنمای اورژانس</span>
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => navigate(FEATURES['ask-pharmacist'].route)}
-                  data-testid="hero-quick-pharmacist-btn"
-                  className="group inline-flex min-h-[44px] min-w-0 max-w-full flex-wrap items-center justify-center gap-[6px] rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-[12px] py-[8px] text-[13px] font-semibold leading-[20px] tracking-normal text-[var(--mano-plum-ink)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-plum)] hover:text-[var(--mano-on-plum)] active:scale-[0.98] sm:w-auto sm:text-[13.5px]"
-                >
-                  <ManoFeatureGlyph iconKey="NotebookPen" className="h-4 w-4 shrink-0" />
-                  <span className="min-w-0 break-words text-center">تنظیم پرسش دارویی</span>
-                  <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 ease-[var(--mano-ease-spring)] group-hover:-translate-x-0.5" />
-                </button>
               </div>
             </div>
 

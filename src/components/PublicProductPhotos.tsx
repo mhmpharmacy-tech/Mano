@@ -236,7 +236,9 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
           <div className={thumbnail ? 'flex flex-wrap items-start gap-3' : ''}>
           {thumbnail && <div className="w-14 shrink-0"><AtlasResultThumbnail key={thumbnail} path={thumbnail}/></div>}
           <div className={thumbnail ? 'min-w-0 flex-1 basis-[12rem] space-y-2' : 'min-w-0 space-y-2'}>
-          <a data-testid="atlas-result-open" href={'#/product-atlas/'+encodeURIComponent(product.key)} className="font-bold text-[var(--mano-primary)] underline focus-visible:outline-2 focus-visible:outline-offset-2">{product.name}</a>{product.packageIdentificationOnly && <span className="text-xs">فقط شناسایی بسته</span>}{selectedShelf && <p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[product.group] ?? product.group}</p>}
+          <a data-testid="atlas-result-open" href={'#/product-atlas/'+encodeURIComponent(product.key)} className="font-bold text-[var(--mano-primary)] underline focus-visible:outline-2 focus-visible:outline-offset-2">{product.name}</a>
+          {product.company && !product.name.includes(product.company) && <p className="text-xs text-[var(--mano-muted)]">سازنده: {product.company}</p>}
+          {product.packageIdentificationOnly && <span className="text-xs">فقط شناسایی بسته</span>}{selectedShelf && <p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[product.group] ?? product.group}</p>}
           <div className="flex flex-wrap gap-2 text-xs">
             {product.reportedIdentity?.strength&&<span data-testid="atlas-result-strength" className="min-w-0 max-w-full [overflow-wrap:anywhere] rounded-md bg-[var(--mano-primary-soft)] px-2 py-1 font-extrabold tabular-nums text-[var(--mano-primary)]" dir="auto">{product.reportedIdentity.strength}</span>}
             {product.reportedIdentity?.form&&<span className="break-words rounded-md border border-[var(--mano-border)] px-2 py-1">{product.reportedIdentity.form}</span>}
