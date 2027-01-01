@@ -21,7 +21,8 @@ import { useMano } from '../state/ManoStore.tsx';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, findActiveAtlasProduct } from '../domain/publicAtlasProduct.ts';
 import { atlasResidualReference } from '../domain/atlasResidualReference.ts';
 import manufacturerReferences from '../data/catalog-review/atlas-manufacturer-reference-review.json';
-import { atlasReportedFacts } from '../domain/atlasReportedFacts.ts';
+import packReviews from '../data/clinical-rules/catalog-owner-confirmed-packs.json';
+import { atlasReportedFacts, atlasPackForDisplay } from '../domain/atlasReportedFacts.ts';
 import { ATLAS_IDENTITY_FIELDS } from '../domain/atlasComparison.ts';
 
 function DifferentPackageDisclosure({children,adultPack=false}:{children:ReactNode;adultPack?:boolean}) {
@@ -39,7 +40,8 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
   const product=findActiveAtlasProduct(productKey);
   const manufacturerReference=manufacturerReferences.entries.find(row=>row.productKey===productKey);
   const compositionEvidence=iranCompositionEvidence.entries.find(row=>row.productKey===productKey);
-  const facts=atlasReportedFacts(product?.reportedIdentity,compositionEvidence,product);
+  const reported=atlasReportedFacts(product?.reportedIdentity,compositionEvidence,product);
+  const facts={...reported,pack:atlasPackForDisplay(productKey,reported.pack,packReviews.entries)};
   const pediatricNote=atlasPediatricSafetyNote(productKey);
   const packageReference=atlasOwnerPackageEntry(productKey);
   const photo=atlasProductPhotoState(productKey);
@@ -197,7 +199,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       </div>
       <AtlasDisclosure title="مشخصات تکمیلی فرآورده" tone="identity">
       <h2 id="atlas-detail-identity-heading" className="font-bold leading-7">مشخصات ثبت‌شده در کاتالوگ (تأیید برچسب نیست)</h2>
-      <dl className="grid min-w-0 gap-2 sm:grid-cols-2">{ATLAS_IDENTITY_FIELDS.filter(({key})=>key!=='strength'&&key!=='form'&&key!=='active').map(({key,label})=><div key={key} className="min-w-0 rounded-xl border border-[var(--mano-border)] p-3"><dt className="text-xs text-[var(--mano-muted)]">{label}</dt><dd className="text-sm font-medium break-words" dir="auto">{product.reportedIdentity?.[key] || (key==='pack'?facts.pack:key==='manufacturer'?facts.company:null) || 'اطلاعات کافی نیست'}</dd></div>)}</dl>
+      <dl className="grid min-w-0 gap-2 sm:grid-cols-2">{ATLAS_IDENTITY_FIELDS.filter(({key})=>key!=='strength'&&key!=='form'&&key!=='active').map(({key,label})=><div key={key} className="min-w-0 rounded-xl border border-[var(--mano-border)] p-3"><dt className="text-xs text-[var(--mano-muted)]">{label}</dt><dd className="text-sm font-medium break-words" dir="auto">{(key==='pack'?facts.pack:product.reportedIdentity?.[key] || (key==='manufacturer'?facts.company:null)) || 'اطلاعات کافی نیست'}</dd></div>)}</dl>
       </AtlasDisclosure>
       <p className="text-xs leading-6">این صفحه توصیه مصرف، تأیید موجودی یا مجوز جایگزینی نیست. نام و غلظت بسته واقعی را با داروساز بررسی کنید.</p>
       </section>
