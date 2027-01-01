@@ -39,9 +39,14 @@ export default function CoughSyrupGuide() {
 function VolumeCheck({product}:{product:AtlasProduct}) {
   const [photoFailed, setPhotoFailed] = useState(false);
   const photo = atlasProductPhotoState(product.key);
-  const visual = photo.kind === 'available' && !photo.entry.representative &&
-    !photo.entry.visual.identityConflictReferenceOnly && photo.entry.visual.productKey === product.key
-    ? photo.entry.visual : undefined;
+  const entry = photo.kind === 'available' ? photo.entry : undefined;
+  const approvedPeliomReference = product.key === 'family:peliom-plus-behshad-120' &&
+    entry?.visual.ownerVisualApproved === true &&
+    entry.visual.sourceProductKey === product.key &&
+    entry.visual.sha256 === '0b6282cc5cf767ca625bdc3dedf8bc90fcf4e230abb79fc760412a4e7a8b3ad4';
+  const visual = entry && (!entry.representative || approvedPeliomReference) &&
+    !entry.visual.identityConflictReferenceOnly && entry.visual.productKey === product.key
+    ? entry.visual : undefined;
   const [raw, setRaw] = useState('');
   const [device, setDevice] = useState('');
   const [confirmed, confirm] = useState(false);
@@ -50,7 +55,7 @@ function VolumeCheck({product}:{product:AtlasProduct}) {
     <div className="flex items-start gap-3 rounded-xl border border-[var(--mano-border)] p-3">
       {visual && !photoFailed && <img
         src={normalizedPackshotPath(visual.path, visual.sha256)}
-        alt={'تصویر بستهٔ ' + product.name}
+        alt={(approvedPeliomReference ? 'مرجع ظاهر بستهٔ ' : 'تصویر بستهٔ ') + product.name}
         className="aspect-square size-20 shrink-0 rounded-lg bg-white object-contain"
         onError={event => {
           if (!recoverPackshotImage(event.currentTarget, visual.path, visual.sha256)) setPhotoFailed(true);
@@ -60,6 +65,7 @@ function VolumeCheck({product}:{product:AtlasProduct}) {
         <p className="font-bold">{product.name}</p>
         <a className="inline-flex min-h-11 items-center underline"
           href={'#/product-atlas/' + encodeURIComponent(product.key)}>مشخصات همین شربت در اطلس</a>
+        {approvedPeliomReference && visual && !photoFailed && <p className="text-xs">مرجع ظاهر بستهٔ ۱۲۰ میلی‌لیتری. غلظت و فرمول را با برچسب بطری تطبیق دهید و مقدار مصرف را از تصویر تعیین نکنید.</p>}
         {(!visual || photoFailed) && <p className="text-xs">تصویر دقیق این بسته در دسترس نیست.</p>}
       </div>
     </div>
