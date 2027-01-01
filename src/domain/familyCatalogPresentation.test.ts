@@ -31,3 +31,8 @@ test('different strengths remain distinct in a family comparison', async () => {
   assert.equal(compareAtlasField('120 mg/5 mL', '60 mg/5 mL'), 'different_text');
   assert.equal(compareAtlasField(null, '120 mg/5 mL'), 'unknown');
 });
+
+test('shared criteria leave unknown products unverified', async () => {
+  const { productCriteria } = await import('../components/ProductCriteria.tsx');
+  assert.deepEqual(productCriteria('missing:family-product', 0), [['وضعیت', 'برای این بسته تأیید نشده']]);
+});
