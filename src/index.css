@@ -1743,3 +1743,30 @@ details[open] > *:not(summary) {
   [data-testid=product-atlas-screen] .mano-reference-atlas-steps button {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   [data-testid=product-atlas-screen] .orbit-pack-examples > div {gap:6px}
 }
+
+/* Calm, readable family surfaces; preserve semantic content and package imagery. */
+.mano-reference-home-tiles .mano-reference-tile[data-tone] {
+  background: var(--mano-surface);
+  color: var(--mano-ink);
+  border: 1px solid var(--mano-border);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--mano-primary) 9%, transparent);
+  text-shadow: none;
+}
+.mano-reference-home-tiles .mano-reference-tile[data-tone] small { color: var(--mano-muted); }
+.mano-reference-home-tiles .mano-reference-tile[data-tone]:hover {
+  background: var(--mano-primary-soft);
+  border-color: var(--mano-primary-border);
+  filter: none;
+}
+[data-testid="product-atlas-screen"] [data-testid="atlas-category-disclosure"] {
+  background: var(--mano-surface);
+  border-color: var(--mano-border);
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--mano-primary) 7%, transparent);
+}
+[data-testid="atlas-product-detail"] [data-testid="atlas-detail-product-header"] {
+  border-radius: 1.25rem;
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--mano-primary) 7%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mano-reference-home-tiles .mano-reference-tile[data-tone] { transition: none; }
+}
