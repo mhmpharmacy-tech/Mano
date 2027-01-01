@@ -95,9 +95,16 @@
       "description": "پماد موضعی کلسیپوتریول جابر ابن حیان، ۵۰ میکروگرم در گرم، ۱۵ گرم؛ فایل اصلی دریافت نشد",
       "referenceUrl": "https://www.daroosazi.com/drugs/calcipotriol/",
       "derivative": null,
-      "reviewStatus": "original_materialization_failed_hold",
+      "reviewStatus": "original_missing_pack_size_conflict_hold",
       "clinicalApprovalGranted": false,
-      "sourceSha256": null
+      "sourceSha256": null,
+      "packEvidence": {
+        "historicalIntakeGrams": 15,
+        "reportedJaberPackGrams": 30,
+        "reportedJaberPackSource": "https://pillix.ir/medicine/med-wt40",
+        "otherBrand15gSource": "https://www.daroosazi.com/drugs/calcipotriol/",
+        "note": "Pillix lists Jaber as 30 g. Daroosazi lists 15 g for Catriol by Iran Darou, and does not specify the Jaber pack weight. The original owner file or a readable photograph of the exact Jaber package is needed to reconcile the historical intake. Neither pack weight is confirmed from the physical label."
+      }
     },
     {
       "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6678.jpeg",
