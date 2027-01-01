@@ -1,0 +1,19 @@
+{
+  "id": "arginine-height-2026-abstract",
+  "key": "family:kasra-vitargin-200",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/41908342/",
+  "population": "Prepubertal children with idiopathic short stature",
+  "outcome": "Growth velocity",
+  "effect": {
+    "meanDifference": 0.59,
+    "unit": "cm/year",
+    "ci95": [
+      0.19,
+      1
+    ]
+  },
+  "certainty": "low-quality studies",
+  "limits": "Abstract reviewed; low-quality evidence, small benefit; 12-month-only effect not significant. No brand-level efficacy or final height conclusion.",
+  "status": "review_only",
+  "approvalGranted": false
+}
