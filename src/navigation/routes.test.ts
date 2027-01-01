@@ -118,3 +118,9 @@ it('keeps the staff portal explicitly professional and shared care surfaces role
   assert.equal(routeToHash(route),'#/supplements-hygiene?guide=supp_iron&variant=var_iron_sideral');
   assert.deepEqual(parseHashToRoute('#/supplements-hygiene?variant=var_iron_sideral'),{name:'supplements-hygiene',initialTab:'supplements'});
 });
+
+it('restores the supplement guide list after leaving a product', () => {
+  const route = { name: 'supplements-hygiene', initialTab: 'supplements', showGuides: true } as const;
+  assert.deepEqual(parseHashToRoute(routeToHash(route)), route);
+  assert.equal(routeToHash(route), '#/supplements-hygiene?view=guides');
+});
