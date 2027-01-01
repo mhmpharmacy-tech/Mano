@@ -74,6 +74,7 @@ export interface CatalogReferenceProfile {
   redFlagsFa: string | null;
   storageFa: string;
   afterOpeningNoteFa: string | null;
+  packageStorageFa?: string | null;
   foreignLabelOnly?: boolean;
   storageExact: boolean;
   recallNoticeFa: string | null;
@@ -164,6 +165,10 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
     const key = asNonEmptyString(obj.key);
     if (!key) continue;
     const reviewed = reviewedFor[key];
+    const packNote = obj.packageStorageReview20270101 as Record<string,unknown> | undefined;
+    const packageStorageFa = packNote?.scope === 'matching_edition_only' && packNote.key === key &&
+      packNote.pack === obj.reportedPackFa && packNote.strength === obj.reportedStrengthFa
+      ? asNonEmptyString(packNote.text) : null;
     const priorPackMatches = ownerConfirmedPacks.entries.some(row => row.key === key &&
       row.status === 'resolved_prior_review' && row.pack === (reviewed?.reportedPackFa ?? asNonEmptyString(obj.reportedPackFa)));
     const confirmedPack = ownerConfirmedPacks.entries.find(row => row.key === key && row.status === 'resolved_owner_confirmed');
@@ -228,6 +233,7 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       redFlagsFa: asNonEmptyString(obj.redFlagsFa),
       storageFa: reviewed?.storageFa ?? (storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." : (asNonEmptyString(obj.storageFa) ?? 'نامشخص')),
       afterOpeningNoteFa: reviewed?.afterOpeningNoteFa ?? (storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? 'مهلت اختصاصی پس از بازکردن تأیید نشده است.' : asNonEmptyString(obj.afterOpeningNoteFa)),
+      packageStorageFa,
       foreignLabelOnly: (obj.storageReview147 as { scope?: unknown } | null)?.scope === 'foreign_label_only',
       storageExact: !storageHeld && obj.storageExact === true,
       recallNoticeFa: asNonEmptyString(obj.recallNoticeFa),

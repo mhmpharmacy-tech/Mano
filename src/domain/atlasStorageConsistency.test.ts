@@ -40,3 +40,13 @@ test('foreign-only reference temperatures and opening periods stay off family ca
     assert.doesNotMatch(html, /مرجع خارجی؛ نه تأیید بستهٔ ایران/, productKey);
   }
 });
+
+test('five reviewed storage notes are edition-specific, not transferable', () => {
+  const render = (productKey:string) => renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey}));
+  assert.ok(render('family:cerelac-almond-puree').includes('فقط قوطی قدیمی سرلاک حریره بادام ۴۰۰ گرمی با همین برچسب: پودر خشک را در جای خشک و خنک نگه دارید و درِ قوطی را محکم ببندید. پس از بازکردن تا ۳۰ روز و فقط پیش از تاریخ انقضا مصرف کنید. این مهلت برای غذای آماده نیست؛ باقی‌ماندهٔ غذای آماده را دور بریزید.'));
+  assert.ok(render('pack:facedoux-keratosome-urea-15-75').includes('فقط کراتوزوم اوره ۱۵٪ فیس‌دوکس ۷۵ میلی‌لیتری با نشان 6M: مهلت مصرف پس از بازکردن ۶ ماه است.'));
+  assert.ok(render('pack:baby-first-detangling-150').includes('فقط اسپری گره‌بازکن بیبی‌فرست آووکادو و B5، ۱۵۰ میلی‌لیتری با نشان 6M: مهلت مصرف پس از بازکردن ۶ ماه است.'));
+  assert.ok(render('family:salbudic-caspian-120').includes('فقط شربت سالبودیک کاسپین ۲ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۲۰ میلی‌لیتری: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و یخ‌زدگی نگهداری شود.'));
+  assert.ok(render('base:razak-zinc-sulfate-5').includes('فقط شربت زینک سولفات رازک ۵ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۲۰ میلی‌لیتری: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری شود. از یخ‌زدگی محافظت کنید و درِ بطری را محکم ببندید.'));
+  assert.ok(!render('base:razak-zinc-sulfate-10').includes('فقط شربت زینک سولفات رازک ۵'));
+});
