@@ -2547,6 +2547,19 @@ test('Kharazmi Pritifen 60 mL uses the local label without inferring an opening 
   assert.ok(html.includes(row.storageFa));
 });
 
+test('Tolid Daru Tutti Frutti directions require explicit label selection', () => {
+  const productKey = 'family:azithromycin-toliddaru';
+  const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey }));
+  assert.match(html, /<details data-testid="tutti-frutti-label"/);
+  assert.doesNotMatch(html, /<details[^>]*open[^>]*data-testid="tutti-frutti-label"|<details data-testid="tutti-frutti-label"[^>]*open/);
+  assert.ok(html.includes('ترجیحاً در یخچال'));
+  assert.ok(html.includes('پس از ۱۰ روز دور بریزید'));
+  assert.ok(html.includes('نه طول دورهٔ درمان'));
+  assert.ok(!getCatalogReferenceProfile(productKey)?.storageExact);
+  const other = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey:'family:azithromycin-farabi' }));
+  assert.ok(!other.includes('tutti-frutti-label'));
+});
+
 test('owner-confirmed Iranian package sizes override stale reference gaps without clinical clearance', () => {
   for (const [key, pack] of [
     ['family:truvital-ar', '400 گرم'],
