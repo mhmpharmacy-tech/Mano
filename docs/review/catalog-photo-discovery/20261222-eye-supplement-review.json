@@ -28,7 +28,17 @@
       "sourceSha256": "71e042afbd623ac471fe5eb1364e671b1fbe7076543551efe0cb909948493ecd",
       "derivativeSha256": "0244c6cae258b226cc661beafcd5b7dbd59f08002a337375b10c85f3170e96a1",
       "observedDerivativeSha256": "98f2ebcef14e0eb499edc3657c7d3368de979223f01b8d62dae4c39ffcc6d953",
-      "archiveNote": "Source SHA-256 verified. The archived derivative matches the historical Git blob but differs from the recorded derivative SHA-256. Retain both hashes and keep the derivative on hold."
+      "archiveNote": "Source SHA-256 verified. The archived derivative matches the historical Git blob but differs from the recorded derivative SHA-256. Retain both hashes and keep the derivative on hold. The archived WebP is truncated (786444 bytes; RIFF declares 918436 bytes total) and fails decoding. Use the existing intact identification-only reference linked below.",
+      "resolution": {
+        "status": "existing_identification_reference_verified",
+        "productKey": "pack:owner-eye-xiloial",
+        "sourceOriginal": "docs/review/source-originals/20261222-owner-eye/IMG_6687.jpeg",
+        "sourceSha256": "71e042afbd623ac471fe5eb1364e671b1fbe7076543551efe0cb909948493ecd",
+        "path": "public/assets/images/regional-pack-references/9c020469488422e1c2b75c4a40f8fba3607bf55f33d46730c361c754a8b6593e.webp",
+        "sha256": "9c020469488422e1c2b75c4a40f8fba3607bf55f33d46730c361c754a8b6593e",
+        "clinicalApprovalGranted": false,
+        "labelTextVerified": false
+      }
     },
     {
       "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6686.jpeg",
@@ -85,9 +95,16 @@
       "description": "پماد موضعی کلسیپوتریول جابر ابن حیان، ۵۰ میکروگرم در گرم، ۱۵ گرم؛ فایل اصلی دریافت نشد",
       "referenceUrl": "https://www.daroosazi.com/drugs/calcipotriol/",
       "derivative": null,
-      "reviewStatus": "original_materialization_failed_hold",
+      "reviewStatus": "original_missing_pack_size_conflict_hold",
       "clinicalApprovalGranted": false,
-      "sourceSha256": null
+      "sourceSha256": null,
+      "packEvidence": {
+        "historicalIntakeGrams": 15,
+        "reportedJaberPackGrams": 30,
+        "reportedJaberPackSource": "https://pillix.ir/medicine/med-wt40",
+        "otherBrand15gSource": "https://www.daroosazi.com/drugs/calcipotriol/",
+        "note": "Pillix lists Jaber as 30 g. Daroosazi lists 15 g for Catriol by Iran Darou, and does not specify the Jaber pack weight. The original owner file or a readable photograph of the exact Jaber package is needed to reconcile the historical intake. Neither pack weight is confirmed from the physical label."
+      }
     },
     {
       "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6678.jpeg",
@@ -98,7 +115,17 @@
       "derivative": null,
       "reviewStatus": "watermark_on_package_hold",
       "clinicalApprovalGranted": false,
-      "sourceSha256": "6f589e27c67485e70c1453ec1724621a87eb262ceb8de668ae446e96d4c05489"
+      "sourceSha256": "6f589e27c67485e70c1453ec1724621a87eb262ceb8de668ae446e96d4c05489",
+      "resolution": {
+        "status": "existing_identification_reference_verified",
+        "productKey": "pack:owner-photo-barivital",
+        "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/barivital-retailer.jpg",
+        "sourceSha256": "ce53339a09cab870fdb7bb82be0ab83c924052f8ddaa65189e23bcad109e6671",
+        "path": "public/assets/images/regional-pack-references/6948e98ac48355163b9ed99f24f158cba549e9e875461f70696d819b45fe8aca.webp",
+        "sha256": "6948e98ac48355163b9ed99f24f158cba549e9e875461f70696d819b45fe8aca",
+        "clinicalApprovalGranted": false,
+        "labelTextVerified": false
+      }
     },
     {
       "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6676.jpeg",
