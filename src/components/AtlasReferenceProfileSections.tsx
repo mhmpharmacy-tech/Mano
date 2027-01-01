@@ -147,6 +147,7 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
   const profile = getCatalogReferenceProfile(productKey);
   if (!profile) return null;
   const guidance = sharedNotes.get(profile.key);
+  const variant = sharedStorage.tuttiFruttiLabel;
   const staffStorage = isPharmacistOnlyStorage(profile.key);
   const afterOpeningDisplayNoteFa = staffStorage ? null : atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa);
   const timingDisplayNoteFa = atlasTimingDisplayNoteFa(profile.timingNoteFa);
@@ -353,6 +354,14 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
             : 'شرایط نگهداری (راهنمای عمومی دسته)'}
         </h3>
         <p className="text-sm leading-6">{staffStorage ? 'برای شرایط اختصاصی نگهداری با داروساز مشورت کنید.' : profile.storageFa}</p>
+        {profile.key === variant.key && profile.reportedStrengthFa === variant.strength &&
+          profile.reportedPackFa === variant.pack && profile.manufacturerFa === variant.manufacturerFa && (
+            <details key={profile.key} data-testid="tutti-frutti-label" className="rounded-lg border border-[var(--mano-plum-border)] p-3 text-sm leading-6">
+              <summary className="cursor-pointer font-bold">{variant.title} · {variant.match}</summary>
+              <p>{variant.text}</p>
+              <p className="font-semibold">{variant.note}</p>
+            </details>
+        )}
         {!staffStorage && guidance && !profile.storageExact && (
           <aside data-testid="shared-storage-guidance" className="border-t border-[var(--mano-plum-border)] pt-2 text-sm leading-6">
             <strong>{guidance.scope === 'secondary' ? 'نگهداری به نقل از منبع ثانویه' : 'نکتهٔ عمومی نگهداری'}</strong>
