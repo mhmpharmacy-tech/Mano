@@ -91,7 +91,7 @@
       "product": "تایلوفن، استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر • 120 میلی‌لیتر",
       "storageFa": "طبق برچسب تایلوفن اکسیر بدون شکر، ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
       "inUseFa": "پس از بازشدن، سه هفته در یخچال.",
-      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
+      "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://zibalife.ir/drug-search/app/img/5acdb06c-80bf-48eb-841d-8d6cf6572f95.jpg"
@@ -756,8 +756,8 @@
       "existingEvidence": null,
       "previousStorageReview": {
         "storageFa": null,
-        "inUseFa": null,
-        "statusFa": "نیازمند سند",
+        "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
+        "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
         "noteFa": "دارویاب بستهٔ ۵۰ میلی‌لیتر را جداگانه ثبت کرده است. تصویر قبلی ۱۰۰ میلی‌لیتر بود. برای حجم ۵۰ میلی‌لیتر متن نگهداری پودر و سوسپانسیون پس از تهیه لازم است."
       },
       "ownerPackageAttestation": {
@@ -805,8 +805,8 @@
       "existingEvidence": null,
       "previousStorageReview": {
         "storageFa": null,
-        "inUseFa": null,
-        "statusFa": "نیازمند سند",
+        "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
+        "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
         "noteFa": "دارویاب ژنیان فارمد را سازنده معرفی می‌کند. شناسهٔ مانو به بهستان اشاره دارد. برای رفع ابهام، نام صاحب پروانه و سازنده را همراه با پنل نگهداری روی بستهٔ ۱۰۰ میلی‌لیتری بررسی کنید."
       },
       "ownerPackageAttestation": {
@@ -2401,11 +2401,7 @@
   },
   "ownerPackageAttestationReview": {
     "confirmedOn": "2027-01-01",
-    "count": 30,
-    "scope": "User-reported package readings; no independent image verification except explicitly identified Prodentine package photo.",
-    "linkedCount": 29,
-    "unlinkedKeys": [
-      "family:eurhovital-ad-drops"
-    ]
+    "count": 12,
+    "scope": "Owner confirmed reading the package/leaflet. Not independently verified. Three reconstitutable products now have reported dry-powder storage; release approval remains false."
   }
 }
