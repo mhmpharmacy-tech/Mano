@@ -1478,6 +1478,8 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const status = section.getByTestId("atlas-search-status");
     const subcategory = section.getByTestId("atlas-subcategory-filters").getByRole("combobox");
     const shelves = section.getByTestId("atlas-quick-categories");
+    assert.equal(await shelves.locator(".atlas-shelf-button").count(), 5);
+    assert.equal(await shelves.locator('.atlas-shelf-button [aria-hidden="true"] svg').count(), 5, "Each shelf has a decorative icon and an accessible text label");
     await shelves.getByRole("button", { name: "دارو و مکمل", exact: true }).click();
     const medicine = shelves.getByRole("button", { name: /^داروها/ });
     await medicine.click();
