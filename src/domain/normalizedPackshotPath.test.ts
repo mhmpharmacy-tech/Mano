@@ -112,5 +112,5 @@ test('accepted reconstructions omit warning captions while retaining provenance'
     assert.equal(asset.labelTextVerified, false);
     assert.equal(asset.clinicalApprovalGranted, false);
   }
-  assert.match(packshotNotice('/unreviewed-artwork.webp') ?? '', /بازسازی تصویری/);
+  assert.match(packshotNotice('/unreviewed-artwork.webp') ?? '', /متن برچسب.*قابل استناد نیست/);
 });

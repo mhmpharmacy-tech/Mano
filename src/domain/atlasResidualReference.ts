@@ -110,7 +110,7 @@ export function atlasResidualReference(key:string):ResidualReference|undefined {
       findPublicAtlasProduct(key)?.visual.identityConflictReferenceOnly===true)){
     return {kind:'regional_pack',path:flixotideTurkey.displayPath,
       title:'فلیکسوتاید ۱۲۵ میکروگرم در هر پاف، ۱۲۰ پاف · بستهٔ ترکیه',
-      warning:'نمونهٔ خارجی تأییدشده برای شناسایی بصری؛ بستهٔ بازار ایران تأیید نشده. واترمارک در بازسازی حذف شده و اصل عکس با منبع حفظ شده است. نوشته‌های ریز بازسازی‌شده تأیید مستقل برچسب نیستند.'};
+      warning:'نمونهٔ خارجی تأییدشده برای شناسایی بصری؛ بستهٔ بازار ایران تأیید نشده. نوشته‌های ریز تصویر تأیید مستقل برچسب نیستند.'};
   }
   const regionalPack=regional.entries.find(row=>row.productKey===key&&row.strength===product.reportedIdentity?.strength);
   if(regionalPack&&regional.displayScope==='atlas_detail_regional_reference_only'&&!regional.iranianPackVerified&&!regional.clinicalApprovalGranted){

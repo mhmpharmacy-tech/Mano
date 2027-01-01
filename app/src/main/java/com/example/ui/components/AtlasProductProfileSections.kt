@@ -202,7 +202,24 @@ data class CatalogReferenceProfile(
         }
 }
 
-fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}"): Map<String, CatalogReferenceProfile> {
+fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}", packsRaw: String = "{}"): Map<String, CatalogReferenceProfile> {
+    val packs = runCatching {
+        val header = JSONObject(packsRaw)
+        require(header.optInt("schemaVersion") == 1 && header.optString("scope") == "package_size_only")
+        require(header.optString("authority") == "owner_pharmacist_confirmation")
+        require(header.opt("clinicalApprovalGranted") == false && header.opt("labelVerificationGranted") == false)
+        val rows = header.getJSONArray("entries")
+        val confirmed = mutableMapOf<String, String>()
+        for (i in 0 until rows.length()) {
+            val row = rows.getJSONObject(i)
+            if (row.optString("status") != "resolved_owner_confirmed") continue
+            val id = row.getString("key")
+            val size = row.getString("pack")
+            require(id.isNotBlank() && size.isNotBlank() && id !in confirmed)
+            confirmed[id] = size
+        }
+        confirmed.toMap()
+    }.getOrDefault(emptyMap())
     val guidance = runCatching { JSONObject(counselingRaw) }.getOrNull()?.takeIf {
         it.optInt("schemaVersion") == 1 && it.optString("scope") == "educational_only"
     }?.optJSONObject("entries")
@@ -303,8 +320,8 @@ fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}"): Ma
             dosageFormFa = optNullableString(obj, "dosageFormFa"),
             reportedStrengthFa = if (ownerConfirmedFort) "12,000 IU/mL" else if (strengthHeld || calciKid) null else optNullableString(obj, "reportedStrengthFa"),
             reportedStrengthDisplayFa = if (ownerConfirmedFort) "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" else if (calciKid) calciKidNote else if (exactIranSanostolIron) "آهن: ۱۰ میلی‌گرم در هر ۵ میلی‌لیتر، طبق جدول جعبهٔ ایرانی ۱۵۵ میلی‌لیتری. این مقدار ترکیب شربت است، نه دوز مصرف." else if (strengthHeld) heldStrengthNote else optNullableString(obj, "reportedStrengthDisplayFa"),
-            reportedPackFa = optNullableString(obj, "reportedPackFa"),
-            reportedPackDisplayFa = optNullableString(obj, "reportedPackDisplayFa"),
+            reportedPackFa = packs[key] ?: optNullableString(obj, "reportedPackFa"),
+            reportedPackDisplayFa = packs[key] ?: optNullableString(obj, "reportedPackDisplayFa"),
             labelScriptPriority = optNullableString(obj, "labelScriptPriority") ?: "needs_script_check",
             labelScriptNoteFa = optNullableString(obj, "labelScriptNoteFa"),
             manufacturerFa = optNullableString(obj, "manufacturerFa"),
@@ -336,7 +353,7 @@ fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}"): Ma
             recallNoticeFa = optNullableString(obj, "recallNoticeFa"),
             g6pdRiskFa = optNullableString(obj, "g6pdRiskFa"),
             identityConflictFa = if (ownerConfirmedFort) null else if (exactIranSanostolIron) "این مقدار فقط برای بستهٔ ایرانی ۱۵۵ میلی‌لیتری با همین جدول تأیید شده و به طرح‌ها یا حجم‌های دیگر تعمیم ندارد." else optNullableString(obj, "identityConflictFa"),
-            missingFields = optStringList(obj, "missingFields"),
+            missingFields = optStringList(obj, "missingFields").filterNot { it == "pack" && key in packs },
             completenessScore = obj.optInt("completenessScore", 0).coerceIn(0, 100),
             completenessTier = obj.optString("completenessTier", "basic_reference"),
             sources = if (exactIranSanostolIron) (listOf("https://mosbatesabz.com/wp-content/uploads/2019/01/Multi-Sanostol-With-Iron-Syrup-150-Ml.jpg") + safeSources).distinct() else safeSources,

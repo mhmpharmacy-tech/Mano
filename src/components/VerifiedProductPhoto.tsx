@@ -76,7 +76,7 @@ export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProd
       <a href={reconstruction.path} target="_blank" rel="noopener noreferrer" aria-label={`مشاهده تصویر بزرگ ${variant.nameFa}`}>
         <img src={reconstruction.path} alt={variant.nameFa} width={1600} height={1600} loading="lazy" decoding="async" onError={() => markFailed(reconstruction.path)} className="mano-product-photo aspect-square w-full object-contain" />
       </a>
-      <figcaption className="mt-1 text-xs leading-5">{reconstruction.visualKind === 'photographic_reference' ? 'عکس بسته‌بندی برای شناخت محصول؛ متن برچسب تأیید نشده است.' : 'بازسازی تصویری برای شناخت بسته؛ متن برچسب تأیید نشده است.'}</figcaption>
+      <figcaption className="mt-1 text-xs leading-5">{reconstruction.visualKind === 'photographic_reference' ? 'عکس بسته‌بندی برای شناخت محصول؛ متن برچسب تأیید نشده است.' : 'مرجع شناخت بسته؛ متن برچسب تأیید نشده است.'}</figcaption>
     </figure>;
   }
   const ownerPhoto = ownerSupplementCardPackshotsFor(variant.id).find(row => row.primary);

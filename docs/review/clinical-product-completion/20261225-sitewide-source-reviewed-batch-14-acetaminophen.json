@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-25",
+  "batch": 14,
+  "status": "evidence_only",
+  "records": [
+    {
+      "title": "Kharazmi Velotyl oral solution 120 mg per 5 mL, 60 mL",
+      "url": "https://pillix.ir/medicine/med-l3df",
+      "status": "local registration mirror confirms identity; current leaflet not independently obtained",
+      "hold": "Prior project notes report an inconsistent neonatal mg/mL example; it could not be independently verified this pass. Do not operationalize, round, copy or extrapolate it. No such tuple located in selected exact-main dose/fever data files checked; not blanket exclusion from all runtime surfaces. Need exact insert edition and pharmacist reconciliation."
+    },
+    {
+      "title": "Kharazmi Velotyl oral drops 100 mg per mL, 15 mL",
+      "url": "https://pillix.ir/medicine/med-o1tz",
+      "status": "local registration mirror confirms separate presentation",
+      "hold": "The oral solution and concentrated drops are not interchangeable by volume. No drops-to-mL ratio, age, storage or opened lifetime from separate variant."
+    },
+    {
+      "title": "Abidi Children Corizan Pain & Fever oral solution 120 mg per 5 mL, 60 mL",
+      "url": "https://pillix.ir/medicine/med-hgah",
+      "status": "local registration mirror exact strength/size/form",
+      "hold": "No transfer from Corizan Grippe, 120-mL bottle or foreign product. Current brochure and age/dose metadata pending."
+    },
+    {
+      "title": "Abidi Children Corizan Pain & Fever oral solution 120 mg per 5 mL, 120 mL",
+      "url": "https://pillix.ir/medicine/med-zmv6",
+      "status": "local registration mirror exact strength/size/form; seller copy collision",
+      "conflictSource": "https://asamdaroo.com/product/abidi-corizan-acetaminophen-syrup-120-ml/",
+      "hold": "Seller's title suggests pain/fever but body describes triple-ingredient cold formulation. Do not import either ingredient list into another SKU or bind photo by Corizan name alone. Current carton controls."
+    }
+  ],
+  "clinicalContext": [
+    {
+      "url": "https://www.fda.gov/drugs/safe-use-over-counter-pain-relievers-and-fever-reducers/acetaminophen",
+      "scope": "Concentration-aware verification and avoid concurrent duplicate acetaminophen. Foreign clinical context only."
+    },
+    {
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Using-Liquid-Medicines.aspx",
+      "scope": "Accurate metric oral measuring device; general context, not dosing authorization."
+    }
+  ],
+  "alreadyResolved": "Behestamol Behestan 100 mg/mL 15 mL owner-confirmed and documented in 20261224-owner-shelf-four-product-evidence.json. Not recounted, changed, or re-asked.",
+  "limits": "No same-package instruction verified from UpToDate, Medscape or WebMD. No new clinical approval, public wording or executable rules."
+}

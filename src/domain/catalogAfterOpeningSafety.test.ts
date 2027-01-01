@@ -2559,3 +2559,17 @@ test('Tolid Daru Tutti Frutti directions require explicit label selection', () =
   const other = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey:'family:azithromycin-farabi' }));
   assert.ok(!other.includes('tutti-frutti-label'));
 });
+
+test('owner-confirmed Iranian package sizes override stale reference gaps without clinical clearance', () => {
+  for (const [key, pack] of [
+    ['family:truvital-ar', '400 گرم'],
+    ['base:aptamil-pepti-2', '400 گرم'],
+    ['family:nystatin-kimazi', '12 میلی‌لیتر'],
+  ] as const) {
+    const profile = getCatalogReferenceProfile(key);
+    assert.ok(profile, key);
+    assert.equal(profile.reportedPackFa, pack, key);
+    assert.equal(profile.reportedPackDisplayFa, pack, key);
+    assert.ok(!profile.missingFields.includes('pack'), key);
+  }
+});
