@@ -736,7 +736,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:vivakids-zinc-plus",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در جای خنک و خشک، محافظت‌شده از نور و دمای حداکثر ۲۵ درجه سانتی‌گراد و دور از دید و دسترس کودکان نگهداری شود؛ پس از انقضا مصرف نشود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2025/11/شربت-زینک-پلاس-ویواکیدز-5.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lte": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از بازکردن در یخچال نگهداری شود."
+      },
+      "authorizationHolderReported": "تحت لیسانس Vitapharmed سوئیس"
     },
     "base:alhavi-neo-zinc": {
       "group": "supplement",
@@ -1728,7 +1742,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:pediabest-sleep",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "بطری را ایستاده در محل خشک، دمای کمتر از ۲۵ درجه سانتی‌گراد، دور از نور و گرما و دور از دید و دسترس کودکان نگهداری کنید؛ یخ نزند.",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/09/944522870820242541.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از بازکردن در یخچال بگذارید و حداکثر تا ۳۰ روز مصرف کنید."
+      },
+      "authorizationHolderReported": "کیان سلامت پایدار (تحت لیسانس Pedorifamp پرتغال)"
     },
     "base:arsham-baby-sleep": {
       "group": "supplement",
@@ -3079,7 +3107,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
         "fever-tan-2020-review-only"
-      ]
+      ],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:acetaminophen-soha",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "سوسپانسیون خوراکی",
+        "storageFa": "زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری کنید و از یخ‌زدگی محافظت کنید. قبل از مصرف خوب تکان دهید.",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/3c753620-11e0-49b2-bc8e-741c15368b49.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "در برچسب بررسی‌شده مهلت عددی پس از بازکردن ذکر نشده است."
+      },
+      "authorizationHolderReported": "دارو سازی سها"
     },
     "family:acetaminophen-emad": {
       "group": "medicine",
@@ -3133,7 +3175,20 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
         "fever-tan-2020-review-only"
-      ]
+      ],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:acetaminophen-kharazmi-susp",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "سوسپانسیون خوراکی",
+        "storageFa": "در دمای زیر ۳۰ درجهٔ سانتی‌گراد و دور از نور و دسترس کودکان نگه دارید. از یخ‌زدگی محافظت کنید. پس از انقضا مصرف نکنید.",
+        "referenceLead": "https://kharazmipharm.com/folder/pdf//leaflet_velotyl_120_suspansion.pdf",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "داروسازی خوارزمی"
     },
     "family:sasfen-pharmachemi": {
       "group": "medicine",
@@ -3319,7 +3374,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
         "fever-tan-2020-review-only"
-      ]
+      ],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ibuprofen-daroupakhsh",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "سوسپانسیون خوراکی",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد و دور از نور و یخ‌زدگی نگهداری شود.",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/ffcf0ab1-deb6-4f46-ae8c-7bfcffd8298c.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "در بخش بررسی‌شدهٔ برچسب، مهلت عددی پس از بازکردن ذکر نشده است."
+      },
+      "authorizationHolderReported": "کارخانجات دارو پخش"
     },
     "family:cetirizine-amin": {
       "group": "medicine",
@@ -5611,7 +5680,20 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:colicez-vitane",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره",
+        "storageFa": "در دمای اتاق و کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از دید و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود.",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/10/Vitane-Colicez-Oral-Drops-30.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "ویتان فارما (Vitane Pharma)"
     },
     "family:gripe-mixture-nurse-harveyse": {
       "group": "colic_support",
@@ -6972,7 +7054,21 @@
       ],
       "strengthReported": "۴۰۰ واحد بین‌المللی بر میلی‌لیتر (واحد بین‌المللی (IU)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:vitane-d-trol-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "داخل جعبه، جای خشک و خنک با دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان، با محافظت از یخ‌زدگی نگهداری شود.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Vitane-D-trol-Oral-Drops-30.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "پس از هر بار استفاده در بطری کاملاً بسته شود."
+      },
+      "authorizationHolderReported": "دارو درمان سپهر"
     },
     "family:vitane-immusense-30": {
       "group": "supplement",
@@ -7114,7 +7210,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:vitane-multi-iron-zinc-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در دمای محیط زیر ۳۰ درجهٔ سانتی‌گراد، دور از دید و دسترس کودکان و با محافظت از یخ‌زدگی نگهداری شود.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Vitane-Oral-Drops.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "دارو درمان سپهر"
     },
     "family:fexofenadine-shayegan-120": {
       "group": "medicine",
@@ -8851,7 +8960,21 @@
         "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/momenix.jpg",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:momenix-jaber-nasal-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "اسپری سوسپانسیون بینی",
+        "storageFa": "دور از نور مستقیم آفتاب، در دمای کمتر از ۲۵ درجه سانتی‌گراد و دور از دسترس کودکان نگهداری کنید. از یخ‌زدگی و نگهداری در دمای پایین اجتناب شود. پس از انقضا استفاده نشود.",
+        "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/momenix.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "درپوش پس از هر بار مصرف در جای خود قرار گیرد."
+      },
+      "authorizationHolderReported": "داروسازی جابرابن حیان"
     },
     "family:mometomax-nasal-20": {
       "group": "medicine",
@@ -8905,7 +9028,20 @@
         "referenceLead": "https://pillix.ir/medicine/med-ipvh",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:megacort-nasal-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "اسپری سوسپانسیون بینی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه و دور از نور و یخ‌زدگی، دور از دسترس کودکان؛ پس از هر بار مصرف ایستاده نگهداری شود.",
+        "referenceLead": "https://pillix.ir/medicine/med-ipvh",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "کیش مدیفارم"
     },
     "family:ravizone-raha-nasal-20": {
       "group": "medicine",
@@ -9529,7 +9665,20 @@
         "referenceLead": "https://pillix.ir/medicine/med-nucc",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:hydrocortisone-toliddaru-cream-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "کرم موضعی",
+        "storageFa": "داخل جعبه، دور از نور و دسترس کودکان، در دمای زیر ۳۰ درجه نگهداری و از یخ‌زدگی محافظت شود. پس از هر مصرف درپوش تیوب را محکم ببندید.",
+        "referenceLead": "https://pillix.ir/medicine/med-nucc",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "داروسازی تولید دارو"
     },
     "family:dermid-pouber-cream-15": {
       "group": "medicine",
@@ -9573,7 +9722,21 @@
         "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/ointments/%D9%87%DB%8C%D8%AF%D8%B1%D9%88%DA%A9%D9%88%D8%B1%D8%AA%DB%8C%D8%B2%D9%88%D9%86.png",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:hydrocortisone-jaber-oint-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پماد موضعی",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از دسترس کودکان و محافظت‌شده از انجماد نگهداری شود. پس از انقضا مصرف نشود.",
+        "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/ointments/%D9%87%DB%8C%D8%AF%D8%B1%D9%88%DA%A9%D9%88%D8%B1%D8%AA%DB%8C%D8%B2%D9%88%D9%86.png",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "پس از هر بار مصرف درب تیوب محکم بسته شود."
+      },
+      "authorizationHolderReported": "داروسازی جابرابن حیان"
     },
     "family:hydrocortisone-irandarou-oint-15": {
       "group": "medicine",
@@ -9695,7 +9858,20 @@
         "referenceLead": "https://pillix.ir/medicine/med-yy4s",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:betamethasone-behsa-oint-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پماد موضعی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه نگهداری و از یخ‌زدگی محافظت شود؛ پس از هر مصرف درپوش تیوب محکم بسته شود و دور از دسترس کودکان نگهداری گردد.",
+        "referenceLead": "https://pillix.ir/medicine/med-yy4s",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "داروسازی بهسا"
     },
     "family:betamethasone-behsa-cream-15": {
       "group": "medicine",
@@ -9792,7 +9968,20 @@
         "referenceLead": "https://pillix.ir/medicine/med-3ilw",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:trimizan-behvazan-oint-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پماد موضعی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه و محافظت از یخ‌زدگی؛ پس از مصرف درپوش تیوب محکم بسته و دور از دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://pillix.ir/medicine/med-3ilw",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "داروسازی بهوزان"
     },
     "family:clotrimazole-tehranchemie-cream-15": {
       "group": "medicine",
@@ -9813,7 +10002,20 @@
         "referenceLead": "https://pillix.ir/medicine/med-8s95",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clotrimazole-tehranchemie-cream-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "کرم موضعی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه و دور از یخ‌زدگی نگهداری شود؛ پس از هر بار مصرف در تیوب محکم بسته شود و دور از دسترس کودکان قرار گیرد.",
+        "referenceLead": "https://pillix.ir/medicine/med-8s95",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "داروسازی تهران شیمی"
     },
     "family:clotrimazole-parsdaru-cream-15": {
       "group": "medicine",
@@ -9868,7 +10070,20 @@
         "referenceLead": "https://pillix.ir/medicine/med-do9i",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clotrimazole-pakdaru-sol-20",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "محلول موضعی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه و دور از رطوبت نگهداری، از یخ‌زدگی محافظت، پس از هر مصرف در ظرف محکم بسته شود و دور از دسترس کودکان نگهداری گردد.",
+        "referenceLead": "https://pillix.ir/medicine/med-do9i",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "داروسازی پاک دارو"
     },
     "family:clotrimazole-hydrocortisone-tolid-15": {
       "group": "medicine",
@@ -9892,7 +10107,20 @@
       "amountsByServing": [],
       "strengthReported": "۱% + ۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clotrimazole-betamethasone-caspian-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "کرم موضعی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه نگهداری و از یخ‌زدگی محافظت شود؛ پس از هر بار مصرف درپوش تیوب محکم بسته شود و دور از دسترس کودکان نگهداری گردد.",
+        "referenceLead": "https://pillix.ir/medicine/med-iikw",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "داروسازی کاسپین تأمین"
     },
     "family:ketoconazole-daroupakhsh-cream-30": {
       "group": "medicine",
@@ -9913,7 +10141,20 @@
         "referenceLead": "https://pillix.ir/medicine/med-m6ck",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ketoconazole-daroupakhsh-cream-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "کرم موضعی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه و دور از نور نگهداری، از یخ‌زدگی محافظت و پس از مصرف درپوش تیوب محکم بسته شود.",
+        "referenceLead": "https://pillix.ir/medicine/med-m6ck",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "کارخانجات دارو پخش"
     },
     "family:ketoconazole-behvazan-shampoo-100": {
       "group": "medicine",
@@ -9934,7 +10175,20 @@
         "referenceLead": "https://behvazan.com/product/ketozanol-2-shampoo/",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ketoconazole-behvazan-shampoo-100",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شامپو موضعی",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از دید و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود. پس از انقضای درج‌شده مصرف نکنید.",
+        "referenceLead": "https://behvazan.com/product/ketozanol-2-shampoo/",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "داروسازی بهوزان"
     },
     "family:ketoconazole-daroupakhsh-lotion-20": {
       "group": "medicine",
@@ -10010,7 +10264,20 @@
         "referenceLead": "https://pillix.ir/medicine/med-feii",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mupirocin-daroupakhsh-oint-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پماد موضعی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه، دور از نور، محافظت از یخ‌زدگی و دور از دسترس کودکان؛ درپوش تیوب پس از هر مصرف محکم بسته شود.",
+        "referenceLead": "https://pillix.ir/medicine/med-feii",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "کارخانجات دارو پخش"
     },
     "family:mupirocin-najo-oint-15": {
       "group": "medicine",
@@ -10031,7 +10298,20 @@
         "referenceLead": "https://pillix.ir/medicine/med-0jqs",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mupirocin-najo-oint-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پماد موضعی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه و محافظت از یخ‌زدگی؛ پس از هر مصرف درپوش تیوب محکم بسته و دور از دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://pillix.ir/medicine/med-0jqs",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "ایران ناژو"
     },
     "family:zinc-irandarou-oint-30": {
       "group": "medicine",
@@ -10107,7 +10387,20 @@
         "referenceLead": "https://pillix.ir/medicine/med-rll8",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:behzinc-behvazan-oint-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پماد موضعی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه نگهداری و از یخ‌زدگی محافظت شود؛ پس از هر بار مصرف در تیوب محکم بسته شود و دور از دسترس کودکان نگهداری گردد.",
+        "referenceLead": "https://pillix.ir/medicine/med-rll8",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "داروسازی بهوزان"
     },
     "family:exidel-aburaihan-cream-30": {
       "group": "medicine",
@@ -10303,10 +10596,37 @@
       "manufacturerReported": "داروسازی طب مفید نیکان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مبندازول",
+          "100 mg",
+          "1 chewable tablet"
+        ]
+      ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mebendazole-nikan-100",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قرص جویدنی خوراکی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود. پس از انقضا مصرف نشود.",
+        "referenceLead": "https://www.mofidpharma.com/ProductDetail/10",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "داروسازی طب مفید نیکان",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mebendazole-nikan-100",
+        "sourceField": "reportedStrengthFa",
+        "original": "100 mg",
+        "referenceLead": "https://www.mofidpharma.com/ProductDetail/10",
+        "approvalGranted": false
+      }
     },
     "family:albendazole-cipla-400": {
       "group": "medicine",
@@ -10633,7 +10953,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:vitabiotics-wellkid-liposomal-iron-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در جای خشک، زیر ۲۵ درجه سانتی‌گراد، دور از نور و دسترس اطفال نگهداری شود. از یخ‌زدگی محافظت شود.",
+        "referenceLead": "https://darunex.com/wp-content/uploads/2024/11/25319f.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از هر بار مصرف در بطری کاملاً بسته شود و حداکثر تا ۳ ماه پس از بازشدن مصرف شود."
+      },
+      "authorizationHolderReported": "ویتا آریا"
     },
     "family:majan-wheat-135": {
       "group": "food",
@@ -11322,7 +11656,23 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:zist-bbcare-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "بهترین شرایط نگهداری در یخچال، در دمای ۲ تا ۸ درجهٔ سانتی‌گراد است.",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/11/wmremove-transformed.jpeg",
+        "approvalGranted": false,
+        "preferredTemperatureC": {
+          "reportedRange": [
+            2,
+            8
+          ]
+        }
+      },
+      "authorizationHolderReported": "زیست تخمیر"
     },
     "family:zist-wellgut-d3-15": {
       "group": "supplement",
@@ -11519,7 +11869,20 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:vitane-calcisure-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "محلول خوراکی",
+        "storageFa": "در جای خشک و خنک زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور مستقیم خورشید و دسترس کودکان و با محافظت از یخ‌زدگی نگهداری شود.",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/09/Vitane-Calcisure-Oral-Liquid-200-ml-1.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "دارو درمان سپهر"
     },
     "family:vanda-bonizom-plus-150": {
       "group": "supplement",
@@ -12292,7 +12655,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:smartymax-arginine-lysine-150",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در جای خشک و دمای پایین‌تر از ۲۵ درجهٔ سانتی‌گراد، دور از دسترس اطفال نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2026/04/بروشور-شربت-ال-آرژنین-پلاس-لیزین-اسمارتی-مکس.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از هر مصرف در بطری کاملاً بسته شود."
+      },
+      "authorizationHolderReported": "روشا زیست پارسین"
     },
     "family:meyer-kidicare-200": {
       "group": "supplement",
@@ -12465,7 +12842,23 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:elvina-baby-hairbody-250",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شامپو سر و بدن",
+        "storageFa": "در دمای ۴ تا ۲۸ درجهٔ سانتی‌گراد، دور از نور مستقیم آفتاب و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/07/1729111950220269621.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "reportedRange": [
+            4,
+            28
+          ]
+        }
+      },
+      "authorizationHolderReported": "سایا طب مانا"
     },
     "family:seagull-babyfirst-shampoo-250g": {
       "group": "baby_cleanser",
@@ -13095,7 +13488,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pediabest-colic-mint-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "به صورت ایستاده، در جای خشک زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور، گرما و دید و دسترس کودکان نگهداری شود؛ یخ نزند.",
+        "referenceLead": "https://www.davacenter.com/wp-content/uploads/2026/06/Pedia-Best-Colic-Drops-30-ml-1-600x600.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از بازشدن در یخچال نگهداری و ظرف ۳۰ روز مصرف شود."
+      },
+      "authorizationHolderReported": "کیان سلامت پایدار (تحت لیسانس Pedorifamp پرتغال)"
     },
     "family:irox-kids-dental-strawberry": {
       "group": "oral_care",
@@ -13829,7 +14236,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:babyeast-zist-takhmir-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "ساشه خوراکی",
+        "storageFa": "در دمای کمتر از ۲۵ درجه سانتی‌گراد، دور از رطوبت و نور و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/04/ساشه-بیبی-یست-زیست-تخمیر-15-عددی-2.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "زیست‌تخمیر"
     },
     "pack:bioformula-osteokid-chocolate-200": {
       "group": "appetite_growth",
@@ -13869,7 +14289,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:eurho-vital-minajuice-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "مکمل مایع خوراکی",
+        "storageFa": "در جای خشک، زیر ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2026/08/شربت-میناجویس-یوروویتال-5.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از بازشدن در یخچال نگهداری شود."
+      },
+      "authorizationHolderReported": "یوروویتال"
     },
     "pack:doobis-protein-child-chocolate-300": {
       "group": "special_nutrition",
@@ -13881,7 +14315,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:doobis-protein-child-chocolate-300",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر خوراکی",
+        "storageFa": "دور از نور و در دمای زیر ۲۵ درجهٔ سانتی‌گراد نگهداری شود.",
+        "referenceLead": "https://doobis.ir/product/doobis-protein-child/",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "دوبیس"
     },
     "pack:eurho-vital-multiplus-kids-60": {
       "group": "supplement",
@@ -13909,7 +14356,20 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:eurho-vital-multiplus-kids-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قرص جویدنی",
+        "storageFa": "در دمای پایین‌تر از ۲۵ درجهٔ سانتی‌گراد، دور از نور و دسترس اطفال نگهداری شود.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2023/10/Eurhovital-Multiplus-Kids-Chewable-Tablets.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "یوروویتال"
     },
     "pack:fisher-kinder-multi-zinc-200": {
       "group": "supplement",
@@ -14017,7 +14477,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:eurho-vital-fokusplus-kids-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قرص جویدنی",
+        "storageFa": "در دمای پایین‌تر از ۲۵ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/قرص-فوکوس-پلاس-کیدز-4.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "یوروویتال"
     },
     "pack:apovital-immu-aktiv-family-200": {
       "group": "supplement",
@@ -14029,7 +14502,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:apovital-immu-aktiv-family-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "مکمل مایع خوراکی",
+        "storageFa": "در دمای پایین‌تر از ۲۵ درجهٔ سانتی‌گراد، جای خشک و دور از نور و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/3ه-57.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از بازشدن در شیشه، حتماً داخل یخچال و ظرف سه ماه مصرف شود."
+      },
+      "authorizationHolderReported": "آپوویتال"
     },
     "pack:eurho-vital-b12-folic-c-30": {
       "group": "supplement",
@@ -14057,7 +14544,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:eurho-vital-b12-folic-c-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در جای خشک، زیر ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/12/قطره-ب12-فولیک-اسید-و-ویتامین-سی-یوروویتال-30-میلی-لیتری-3.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از بازشدن در یخچال نگهداری شود."
+      },
+      "authorizationHolderReported": "یوروویتال"
     },
     "pack:vitabiotics-wellkid-multivitamin-liquid-150": {
       "group": "supplement",
@@ -14103,7 +14604,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:magnum-zincomax-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "در جای خشک، زیر ۲۵ درجهٔ سانتی‌گراد، دور از دید و دسترس کودکان و نور نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2025/12/جدول-شربت-زینکومکس-مگنوم-ویتامینز.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از هر بار بازشدن در بطری محکم بسته شود؛ ظرف ۳ ماه بعد از بازشدن مصرف شود."
+      },
+      "authorizationHolderReported": "مگنوم"
     },
     "pack:eurho-vital-argizink-plus-30": {
       "group": "supplement",
@@ -14126,7 +14641,20 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:eurho-vital-argizink-plus-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "کپسول",
+        "storageFa": "در دمای پایین‌تر از ۲۵ درجهٔ سانتی‌گراد، دور از نور و دسترس اطفال نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/کپسول-آرژی-زینک-پلاس-یوروویتال-2.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "یوروویتال"
     },
     "pack:ams-pedia-well-multi-30": {
       "group": "supplement",
@@ -14156,7 +14684,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:bebewink-ad-dha-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "ایستاده در بسته‌بندی اصلی، زیر ۲۵ درجه و دور از نور مستقیم، دید و دسترس کودکان.",
+        "referenceLead": "https://mosbatesabz.com/product/bebewink-ad-dha-oral-drops/",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "حداکثر تا یک ماه پس از بازکردن مصرف شود. از یخ‌زدگی محافظت شود."
+      },
+      "authorizationHolderReported": "دکتر عبیدی"
     },
     "pack:biocol-kids-ctr-orange-150": {
       "group": "supplement",
@@ -14222,7 +14764,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:avival-mirabel-roll-on-40",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "رول‌آن موضعی",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2026/03/Avival-Mirabel-Roll-on-.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "اویوال"
     },
     "pack:neo-peques-probiotic-eight-vials": {
       "group": "supplement",
@@ -14257,7 +14812,20 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:vivakids-kidybiome-inulin-baby-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "ساشه خوراکی",
+        "storageFa": "در محل تاریک و خشک، زیر ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Viva-Kids-Kidy-Biome-and-Inulin-15-Sachets.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "ویواکیدز"
     },
     "pack:drasanvi-sananitos-appetite-150": {
       "group": "appetite_growth",
@@ -14281,7 +14849,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:bebewink-defense-strawberry-150",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "مکمل مایع خوراکی",
+        "storageFa": "در بسته‌بندی اصلی، به‌صورت ایستاده در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد و دور از دید و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://abidipharma.com/wp-content/uploads/2024/07/Bebewink-Defense_Leaflet_Abidi.pdf",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از باز کردن بطری در یخچال نگهداری شود؛ مهلت مصرف از زمان بازشدن یک ماه است."
+      },
+      "authorizationHolderReported": "دکتر عبیدی"
     },
     "pack:barij-baby-colic-120": {
       "group": "colic_support",
@@ -14293,7 +14875,24 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:barij-baby-colic-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "دور از نور و دید و دسترس کودکان در دمای ۱۵ تا ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/02/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A8%DB%8C-%D8%A8%DB%8C-%DA%A9%D9%88%D9%84%DB%8C%DA%A9-%D8%A8%D8%A7%D8%B1%DB%8C%D8%AC-%D8%A7%D8%B3%D8%A7%D9%86%D8%B3-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-2.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "reportedRange": [
+            15,
+            30
+          ]
+        },
+        "afterOpeningOrPreparationFa": "بلافاصله پس از مصرف در فرآورده محکم بسته شود."
+      },
+      "authorizationHolderReported": "باریج اسانس"
     },
     "pack:karen-enterameal-pediatrics-vanilla-400": {
       "group": "special_nutrition",
@@ -14305,7 +14904,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:karen-enterameal-pediatrics-vanilla-400",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تغذیه تخصصی",
+        "storageFa": "پودر را جای خشک و خنک، زیر ۲۵ درجهٔ سانتی‌گراد و دور از تابش نور نگه دارید.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Karen-Pediatrics-Entera-Meal-400-g-persian-description-%D9%BE%D9%88%D8%AF%D8%B1-%D8%A7%D9%86%D8%AA%D8%B1%D8%A7%D9%85%DB%8C%D9%84-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%DA%A9%D8%A7%D8%B1%D9%86-400-%DA%AF%D8%B1%D9%85-%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%D8%A7%D8%AA-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "محتویات قوطی را پس از باز کردن حداکثر تا دو هفته مصرف کنید. قوطی بازشده را در یخچال نگذارید. محلول آماده بلافاصله مصرف شود."
+      },
+      "authorizationHolderReported": "کارن"
     },
     "pack:arian-dr-kids-orange-300": {
       "group": "supplement",
@@ -14329,7 +14942,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:vanda-hemosom-plus-150",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "سوسپانسیون خوراکی",
+        "storageFa": "در بسته‌بندی اصلی، در دمای اتاق و زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور مستقیم، رطوبت و دسترس اطفال نگهداری شود.",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Vanda-Pharmed-Hemosom-Plus-Suspension-150.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "واندا فارمد"
     },
     "pack:pediamond-lactoferrin-orange-30": {
       "group": "supplement",
@@ -14341,7 +14967,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:pediamond-lactoferrin-orange-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت و دور از دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2026/10/Daymond-Pedia-Mond-Lactoferrin-Oral-Drop-Persian-Descriptions-%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%D8%A7%D8%AA-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-%D9%82%D8%B7%D8%B1%D9%87-%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%81%D8%B1%DB%8C%D9%86-%D9%BE%D8%AF%DB%8C%D8%A7%D9%85%D9%88%D9%86%D8%AF-%D8%AF%DB%8C%D9%85%D9%88%D9%86%D8%AF-.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "پدیاموند"
     },
     "pack:abian-liqo-mune-250": {
       "group": "supplement",
@@ -14353,7 +14992,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:abian-liqo-mune-250",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "در جای خشک و دور از نور و دید و دسترس کودکان، در دمای زیر ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/12/شربت-لیکو-میون-ابیان-فارمد-250-میلی-لیتر-2.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "پس از مصرف در بطری کاملاً بسته شود."
+      },
+      "authorizationHolderReported": "ابیان فارمد"
     },
     "pack:abian-liqo-multi-strawberry-250": {
       "group": "supplement",
@@ -14365,7 +15018,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:abian-liqo-multi-strawberry-250",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "در جای خشک و دور از نور و دید و دسترس کودکان، در دمای زیر ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/12/شربت-لیکو-مولتی-ابیان-فارمد-250-میلی-لیتر-2.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "پس از مصرف در بطری کاملاً بسته شود."
+      },
+      "authorizationHolderReported": "ابیان فارمد"
     },
     "pack:abian-liqo-royal-jelly-250": {
       "group": "supplement",
@@ -14377,7 +15044,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:abian-liqo-royal-jelly-250",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "در جای خشک، دور از نور و دید و دسترس کودکان، دمای زیر ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/11/شربت-لیکو-رویال-ابیان-فارمد-2.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "پس از مصرف در بطری کاملاً بسته شود."
+      },
+      "authorizationHolderReported": "ابیان فارمد"
     },
     "pack:natures-plenty-teens-multi-30": {
       "group": "supplement",
@@ -14389,7 +15070,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:natures-plenty-teens-multi-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "کپسول",
+        "storageFa": "در جای خشک و خنک، دور از نور و رطوبت و دسترس کودکان، در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2025/10/Natures-Plenty-Multivitamin-For-Teenagers-30-Caps.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "نیچرز پلنتی"
     },
     "pack:artiman-zingaman-120": {
       "group": "appetite_growth",
@@ -14413,7 +15107,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:smarty-max-attention-focus-150",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "در جای خشک، زیر ۲۵ درجهٔ سانتی‌گراد و دور از دسترس اطفال نگهداری شود.",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2026/06/Smarty-Max-Attention-And-Focus-Syrup150-ml.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "اسمارتیمکس"
     },
     "pack:alltone-and-infants-30": {
       "group": "supplement",
@@ -14436,7 +15143,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:alltone-and-infants-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از گرما و نور و با محافظت از یخ‌زدگی نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2025/10/قطره-ای-ان-دی-ویتامینز-آلتون-5.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "پس از بازشدن در یخچال نگهداری و تا ۳۰ روز مصرف شود."
+      },
+      "authorizationHolderReported": "آل‌تون"
     },
     "pack:vana-bd-vitamin-e-30": {
       "group": "supplement",
@@ -14565,7 +15286,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:ahura-nini-syrup-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/03/شربت-اهورا-نی-نی-اهورا-دارو-2.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "اهورا دارو"
     },
     "pack:giah-essence-kolitic-30": {
       "group": "colic_support",
@@ -14589,7 +15323,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:dineh-gripe-water-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "محلول خوراکی",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Gripe-Water-Herbal-Syrup-1.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "در بطری را محکم ببندید. پس از باز کردن بطری حداکثر تا چهار هفته مصرف شود."
+      },
+      "authorizationHolderReported": "دینه"
     },
     "pack:barij-appetizer-elephant-120": {
       "group": "appetite_growth",
@@ -14601,7 +15349,23 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:barij-appetizer-elephant-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "دور از نور، دید و دسترس کودکان، در دمای ۱۵ تا ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/Appetizer-Syrup-For-Children-Barij-Essence-2.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "reportedRange": [
+            15,
+            30
+          ]
+        }
+      },
+      "authorizationHolderReported": "باریج اسانس"
     },
     "pack:dana-omega3-plus-acde-60": {
       "group": "supplement",
@@ -14613,7 +15377,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:dana-omega3-plus-acde-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "سافت‌ژل",
+        "storageFa": "در جای خشک و خنک، زیر ۲۵ درجه و دور از دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://www.technolife.com/product-171139/%DA%A9%D9%BE%D8%B3%D9%88%D9%84-%DA%98%D9%84%D8%A7%D8%AA%DB%8C%D9%86%DB%8C-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AF%D8%A7%D9%86%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%88-%D9%86%D9%88%D8%AC%D9%88%D8%A7%D9%86%D8%A7%D9%86",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "دانا"
     },
     "pack:hihealth-app-fizz-kids-20": {
       "group": "appetite_growth",
@@ -14625,7 +15402,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:hihealth-app-fizz-kids-20",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قرص جوشان",
+        "storageFa": "دور از نور، رطوبت و دسترس کودکان و در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Hi-Health-App-Fizz-20-Effervescent-Tablets.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "های‌هلث"
     },
     "pack:hihealth-app-fizz-20": {
       "group": "appetite_growth",
@@ -14655,7 +15445,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:simorgh-simovit-multivitamin-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "داخل جعبه، زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/08/%D9%82%D8%B7%D8%B1%D9%87-%D8%B3%DB%8C%D9%85%D9%88%D9%88%DB%8C%D8%AA-%D8%B3%DB%8C%D9%85%D8%B1%D8%BA-%D8%AF%D8%A7%D8%B1%D9%88-%D8%A8%D8%B1%D9%88%D8%B4%D9%88%D8%B1-2.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "پس از هر بار مصرف در بطری بسته شود. پس از بازشدن تا یک ماه قابل مصرف است؛ نگهداری در یخچال ترجیح دارد."
+      },
+      "authorizationHolderReported": "سیمرغ دارو عطار"
     },
     "pack:biocol-kids-gst-apple-90": {
       "group": "colic_support",
@@ -14685,7 +15489,20 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:behestan-l-arginine-strawberry-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از رطوبت و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2025/09/L-Arginine-Syrup3.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "بهستان"
     },
     "pack:behestan-zinc-gluconate-orange-120": {
       "group": "supplement",
@@ -14725,7 +15542,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:vitane-liquid-orange-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "مایع خوراکی",
+        "storageFa": "داخل جعبه در جای خشک و خنک و زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری شود. از یخ‌زدگی محافظت شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/105-2.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از هر بار استفاده در بطری کاملاً بسته شود."
+      },
+      "authorizationHolderReported": "ویتان"
     },
     "pack:hihealth-orix-ors-orange-12": {
       "group": "oral_rehydration",
@@ -14749,7 +15580,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:sanostol-immuno-orange-155",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور و دید و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/01/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-%D8%A7%DB%8C%D9%85%D9%88%D9%86%D9%88-%D8%B1%D9%88%DA%98%DB%8C%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%AF-2.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از بازکردن در بطری، حداکثر طی یک ماه مصرف شود."
+      },
+      "authorizationHolderReported": "سانستول"
     },
     "pack:shayegan-quatrekids-multivitamins-30": {
       "group": "supplement",
@@ -14791,7 +15636,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:bioformula-zincokid-chocolate-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت و دید و دسترس کودکان؛ از یخ‌زدگی محافظت شود.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2026/12/Bio-Formula-Zincokid-Syrup-200-ml-persian-description-توضیحات-فارسی-شربت-زینکوکید-بایو-فرمولا-200-میلی-لیتر.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "حداکثر تا ۳ ماه پس از بازشدن در بطری مصرف شود."
+      },
+      "authorizationHolderReported": "افق تولید دارو پارس"
     },
     "pack:gmp-prokid-capsules-10": {
       "group": "supplement",
@@ -14809,7 +15668,20 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:gmp-prokid-capsules-10",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "کپسول",
+        "storageFa": "در جای خشک، دور از نور، زیر ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Gostaresh-Milad-Pharmed-Prokid-10.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "گسترش میلاد فارمد"
     },
     "pack:kharazmi-l-arginine-peach-200": {
       "group": "appetite_growth",
@@ -14827,7 +15699,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:kharazmi-l-arginine-peach-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در جای خشک و خنک، زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور مستقیم و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://mer30daru.com/wp-content/uploads/2025/04/Mer30daru-kharazmi-l-arginine-syrup.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از هر بار مصرف در بطری محکم بسته شود."
+      },
+      "authorizationHolderReported": "خوارزمی"
     },
     "pack:pediabest-multi-iron-zinc-30": {
       "group": "supplement",
@@ -14839,7 +15725,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:pediabest-multi-iron-zinc-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در جای خشک و خنک، دور از گرما، نور و دسترس کودکان و در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد نگهداری شود.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2026/05/Pedia-Best-Multi-Zinc-Iron30-Ml.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از بازشدن در یخچال نگهداری و حداکثر تا ۳۰ روز مصرف شود."
+      },
+      "authorizationHolderReported": "پدیابست"
     },
     "pack:biofant-baby-15": {
       "group": "supplement",
@@ -14869,7 +15769,20 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:bio-sleep-melatonin-180",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "درون جعبه، دور از نور، در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد و با محافظت در برابر یخ‌زدگی نگهداری شود.",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2025/09/Bio-Sleep-Melatonin-Syrup2.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "Bio Sleep"
     },
     "pack:vita-khosh-arginine-200": {
       "group": "appetite_growth",
@@ -14929,7 +15842,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:bio-basics-children-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قرص جویدنی",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://www.naturesonly.ir/bio-basics-children-moh",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "Natures Only"
     },
     "pack:vitarol-kharazmi-d3-30": {
       "group": "supplement",
@@ -14941,7 +15867,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:vitarol-kharazmi-d3-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در محل خشک و خنک، زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2025/01/%D8%A8%D8%B1%D9%88%D8%B4%D9%88%D8%B1-%D9%88%DB%8C%D8%AA%D8%A7%D8%B1%D9%88%D9%84.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "خوارزمی"
     },
     "pack:apovital-new-calciumsoft-200": {
       "group": "supplement",
@@ -14986,7 +15925,20 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:vivakids-calcijoy-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "مایع خوراکی",
+        "storageFa": "در جای خشک و خنک، زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و دور از دید و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2026/07/Vivakids-Calcijoy-Liquid-200-ml.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "ویواکیدز"
     },
     "pack:kharazmi-calcium-200": {
       "group": "supplement",
@@ -15004,7 +15956,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:kharazmi-calcium-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2026/08/شربت-کلسیم-خوارزمی-4.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "بعد از هر مصرف در بطری محکم بسته شود."
+      },
+      "authorizationHolderReported": "خوارزمی"
     },
     "pack:nora-calci-plus": {
       "group": "supplement",
@@ -15028,7 +15994,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:eurho-vital-gelee-royal-plus-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "در جای خشک با دمای کمتر از ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/06/Eurho-Vital-Royal-Jelly-Plus-Multivitamin-Syrup-200-ml.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از بازشدن در یخچال و حداکثر تا ۳ ماه مصرف شود."
+      },
+      "authorizationHolderReported": "یوروویتال"
     },
     "pack:suprabion-calcitra-200": {
       "group": "supplement",
@@ -15040,7 +16020,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:suprabion-calcitra-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "در جای خشک و خنک، در دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2025/11/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D9%84%D8%B3%DB%8C%D8%AA%D8%B1%D8%A7-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D8%A8%DB%8C%D9%88%D9%86-3.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "سوپرابیون"
     },
     "pack:simosed-sleep-120": {
       "group": "supplement",
@@ -15052,7 +16045,22 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:simosed-sleep-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت گیاهی",
+        "storageFa": "دور از نور، رطوبت و دسترس کودکان در دمای زیر ۳۰ درجهٔ سانتی‌گراد نگهداری شود؛ نگهداری در یخچال ترجیحی است.",
+        "referenceLead": "https://darunex.com/wp-content/uploads/2024/12/%D8%AA%D8%B1%DA%A9%DB%8C%D8%A8%D8%A7%D8%AA-%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DB%8C%D9%85%D9%88%D8%B3%D8%AF-%D8%B3%DB%8C%D9%85%D8%B1%D8%BA-%D8%AF%D8%A7%D8%B1%D9%88.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "generalRefrigeration": "preferred",
+        "afterOpeningOrPreparationFa": "پس از هر بار مصرف در بطری بسته شود و ظرف ۳۰ روز پس از بازشدن مصرف گردد."
+      },
+      "authorizationHolderReported": "سیمرغ دارو عطار"
     },
     "pack:nutri-fizz-calcium-forte-500": {
       "group": "supplement",
@@ -15111,7 +16119,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:supplex-calcium-300",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "دور از نور و دسترس کودکان و در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری، و از یخ‌زدگی محافظت شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/12/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D9%84%D8%B3%DB%8C%D9%85-%D8%B3%D8%A7%D9%BE%D9%84%DA%A9%D8%B3-2.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "پس از بازشدن درب، در یخچال نگهداری شود."
+      },
+      "authorizationHolderReported": "ساپلکس"
     },
     "pack:daymond-pediamond-dha-vitamin-d-30": {
       "group": "supplement",
@@ -15134,7 +16156,20 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:daymond-pediamond-dha-vitamin-d-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2026/10/Daymond-DHA-And-Vit-D-Oral-Drop-Compounds-%D8%AC%D8%AF%D9%88%D9%84-%D8%AA%D8%B1%DA%A9%DB%8C%D8%A8%D8%A7%D8%AA-%D9%82%D8%B7%D8%B1%D9%87-%D8%AF%DB%8C-%D8%A7%DA%86-%D8%A7%DB%8C-%D9%88-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-D-%D9%BE%D8%AF%DB%8C%D8%A7%D9%85%D9%88%D9%86%D8%AF-%D8%AF%DB%8C%D9%85%D9%88%D9%86%D8%AF-.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "دیموند"
     },
     "pack:bioformula-vitamin-d3-babies-15": {
       "group": "supplement",
@@ -15228,7 +16263,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:hakim-multikim-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "در جای خشک و خنک در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/بروشور-شربت-مولتی-کیم.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "حکیم"
     },
     "pack:vivatune-osticap-liquid-200": {
       "group": "supplement",
@@ -15591,7 +16639,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:eurhovital-kids-fizz-cola-20",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قرص جوشان",
+        "storageFa": "در دمای پایین‌تر از ۲۵ درجهٔ سانتی‌گراد، در جای خشک، دور از نور و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2026/01/قرص-جوشان-کیدز-فیز-یوروویتال-3.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "حکیمان طب کار (تحت لیسانس Euro OTC Pharma آلمان)"
     },
     "pack:fteco-pediatric-spacer": {
       "group": "care_device",
@@ -15778,7 +16839,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:hihealth-camvit-fort-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دید و دسترس کودکان؛ از یخ‌زدگی محافظت شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2026/10/قطره-ویتامین-د3-کامویت-فورت-های-هلث-5.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "پس از هر بار مصرف در بطری محکم بسته شود؛ پس از بازکردن حداکثر تا ۴ هفته قابل مصرف است."
+      },
+      "authorizationHolderReported": "HiHealth"
     },
     "pack:optimum-vitamin-d3-30": {
       "group": "supplement",
@@ -15814,7 +16889,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:eurhovital-ad3k2-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در جای خشک، در دمای پایین‌تر از ۲۵ درجهٔ سانتی‌گراد و دور از نور و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/05/قطره-AD3K2-یوروویتال-30-میلی-لیتر-3.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از بازکردن بطری، در یخچال نگهداری شود."
+      },
+      "authorizationHolderReported": "EuRho Vital"
     },
     "pack:holland-barrett-healthy-kids-vitamin-d3-30": {
       "group": "supplement",
@@ -15966,7 +17055,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:vitabiotics-immunace-liquid-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "مایع خوراکی",
+        "storageFa": "داخل جعبه، در جای خشک و خنک، دور از نور و در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد نگهداری شود. دور از دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://vitaaria.com/vita-biotics/wp-content/uploads/2021/11/Immunace-Liquid-Back-New.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "afterOpeningOrPreparationFa": "پس از مصرف در بطری را کاملاً ببندید. حداکثر تا سه ماه پس از بازکردن مصرف شود."
+      },
+      "authorizationHolderReported": "ویتابیوتیکس تهران (تحت لیسانس Vitabiotics انگلستان؛ تولید قراردادی داخلی)"
     },
     "pack:baby-and-dad-royal-sleep-30": {
       "group": "supplement",
@@ -15996,7 +17099,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:vitane-irovit-lipo-forte-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "داخل جعبه، در جای خشک و خنک، دور از نور و در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود. دور از دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/cff972241d39c28ffa8a5e202283d359443202f6/docs/review/care-packshot-originals/20261221-residual-nine/vitane-irovit-lipo-forte-30.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "پس از هر بار مصرف در بطری را محکم ببندید. روی این بخش از بسته مهلت عددی ذکر نشده است."
+      },
+      "authorizationHolderReported": "تحت لیسانس Vitane آلمان"
     },
     "pack:alltone-allbone-liquid-200": {
       "group": "appetite_growth",
@@ -16070,7 +17187,23 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:norm-life-mct-oil-250",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "روغن خوراکی",
+        "storageFa": "دور از نور و رطوبت، در دمای بین ۱۵ تا ۳۰ درجه سانتی‌گراد نگهداری شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/07/روغن-ام-سی-تی-وانا-دارو-گستر-2.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "reportedRange": [
+            15,
+            30
+          ]
+        }
+      },
+      "authorizationHolderReported": "نورم لایف"
     },
     "pack:simorgh-mct-oil-120": {
       "group": "special_nutrition",
@@ -16082,7 +17215,22 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:simorgh-mct-oil-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "مایع خوراکی",
+        "storageFa": "در محل خشک و خنک زیر ۲۵ درجه سانتی‌گراد، ترجیحاً در یخچال، دور از نور مستقیم، رطوبت و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://simorghdarou.com/product/mct-oil-simorgh/",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        },
+        "generalRefrigeration": "preferred",
+        "afterOpeningOrPreparationFa": "پس از باز کردن درب، حداکثر ظرف یک ماه مصرف شود؛ بهتر است در یخچال نگهداری شود."
+      },
+      "authorizationHolderReported": "سیمرغ داروی عطار"
     },
     "pack:bildex-raha-250": {
       "group": "medicine",
@@ -16091,10 +17239,38 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "اورسودوکسی‌کولیک اسید",
+          "250 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL) (اورسودوکسی‌کولیک اسید)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:bildex-raha-250",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "سوسپانسیون خوراکی ۲۵۰ mg/5 mL",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد و دور از نور و یخ‌زدگی نگهداری شود.",
+        "referenceLead": "https://rahapharm.com/CAT/BILDEX250.pdf",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "چهار ماه پس از اولین بازکردن بطری، باقی‌مانده را دور بریزید."
+      },
+      "authorizationHolderReported": "داروسازی رها",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:bildex-raha-250",
+        "sourceField": "reportedStrengthFa",
+        "original": "250 میلی‌گرم در 5 میلی‌لیتر (اورسودوکسی‌کولیک اسید)",
+        "referenceLead": "https://rahapharm.com/CAT/BILDEX250.pdf",
+        "approvalGranted": false
+      }
     },
     "pack:joyfast-ofogh-120": {
       "group": "medicine",
@@ -16103,10 +17279,37 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "فکسوفنادین",
+          "30 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۳۰ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL) (فکسوفنادین)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:joyfast-ofogh-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "سوسپانسیون خوراکی ۳۰ mg/5 mL",
+        "storageFa": "در بسته‌بندی اصلی و دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و یخ‌زدگی نگهداری شود.",
+        "referenceLead": "https://ofoghdarou.com/medical/allergy/joyfast/",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "افق تولید دارو پارس",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:joyfast-ofogh-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "30 میلی‌گرم در 5 میلی‌لیتر (فکسوفنادین)",
+        "referenceLead": "https://ofoghdarou.com/medical/allergy/joyfast/",
+        "approvalGranted": false
+      }
     },
     "pack:children-advalgin-abidi-120": {
       "group": "medicine",
@@ -16115,10 +17318,37 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ایبوپروفن",
+          "100 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL) (ایبوپروفن)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:children-advalgin-abidi-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "سوسپانسیون خوراکی ۱۰۰ mg/5 mL",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و دور از دسترس و دید کودکان نگه دارید. از یخ‌زدگی محافظت کنید.",
+        "referenceLead": "https://abidipharma.com/wp-content/uploads/2021/01/Advalgin_Suspension_Leaflet.pdf",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "دکتر عبیدی",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:children-advalgin-abidi-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "100 میلی‌گرم در 5 میلی‌لیتر (ایبوپروفن)",
+        "referenceLead": "https://abidipharma.com/wp-content/uploads/2021/01/Advalgin_Suspension_Leaflet.pdf",
+        "approvalGranted": false
+      }
     },
     "pack:colda-maris-pro-20": {
       "group": "medicine",
@@ -16308,10 +17538,38 @@
       "manufacturerReported": "داروسازی جابربن حیان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "فلوتیکازون پروپیونات",
+          "125 mcg",
+          "1 puff"
+        ]
+      ],
       "strengthReported": "۱۲۵ میکروگرم (mcg) در هر پاف (فلوتیکازون پروپیونات)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:flutizox-jaber-mdi-125-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "اسپری استنشاقی",
+        "storageFa": "زیر ۳۰ درجه، دور از رطوبت زیاد، سرما، یخ‌زدگی و دسترس کودکان. به مخزن تحت فشار ضربه نزنید و حتی پس از خالی شدن آن را در آتش نیندازید.",
+        "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/inhaler/flutizox/flutizox125.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "در بروشور این بسته مهلت جداگانه‌ای پس از شروع مصرف ذکر نشده است."
+      },
+      "authorizationHolderReported": "داروسازی جابربن حیان",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:flutizox-jaber-mdi-125-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "125 میکروگرم در هر پاف (فلوتیکازون پروپیونات)",
+        "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/inhaler/flutizox/flutizox125.jpg",
+        "approvalGranted": false
+      }
     },
     "pack:salmex-sina-mdi-25-200": {
       "group": "medicine",
@@ -16320,10 +17578,37 @@
       "manufacturerReported": "داروسازی سینادارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سالمترول",
+          "25 mcg",
+          "1 puff"
+        ]
+      ],
       "strengthReported": "۲۵ میکروگرم (mcg) در هر پاف (سالمترول)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:salmex-sina-mdi-25-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "اسپری استنشاقی",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از یخ‌زدگی، آفتاب مستقیم و گرما نگهداری شود. قوطی تحت فشار را حتی پس از خالی شدن سوراخ یا گرم نکنید.",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/42392d8006749f29a3d14188d34ea41cb318719a/docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "داروسازی سینادارو",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:salmex-sina-mdi-25-200",
+        "sourceField": "reportedStrengthFa",
+        "original": "25 میکروگرم در هر پاف (سالمترول)",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/42392d8006749f29a3d14188d34ea41cb318719a/docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp",
+        "approvalGranted": false
+      }
     },
     "pack:pepsomid-omid-50": {
       "group": "medicine",
@@ -16366,10 +17651,38 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "امپرازول",
+          "2 mg",
+          "1 mL پس از آماده‌سازی"
+        ]
+      ],
       "strengthReported": "۲ میلی‌گرم (mg) در ۱ میلی‌لیتر (mL) (امپرازول؛ پس از آماده‌سازی ساشه 180 میلی‌گرمی)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:kidizol-ddp-90",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر و حلال برای تهیه سوسپانسیون خوراکی",
+        "storageFa": "قبل از آماده‌سازی زیر ۳۰ درجه، دور از نور و رطوبت.",
+        "referenceLead": "https://ddp-group.com/product/%DA%A9%DB%8C%D8%AF%DB%8C%D8%B2%D9%88%D9%84/",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        },
+        "afterOpeningOrPreparationFa": "بعد از آماده‌سازی، سوسپانسیون در یخچال (۲ تا ۸ درجهٔ سانتی‌گراد) حداکثر یک ماه نگهداری شود. مبدا زمان، آماده‌سازی است نه بازکردن بسته."
+      },
+      "authorizationHolderReported": "دارودرمان پارس",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:kidizol-ddp-90",
+        "sourceField": "reportedStrengthFa",
+        "original": "2 میلی‌گرم در 1 میلی‌لیتر (امپرازول؛ پس از آماده‌سازی ساشه 180 میلی‌گرمی)",
+        "referenceLead": "https://ddp-group.com/product/%DA%A9%DB%8C%D8%AF%DB%8C%D8%B2%D9%88%D9%84/",
+        "approvalGranted": false
+      }
     },
     "pack:ardene-baby-moisturizing-75": {
       "group": "skin_care",
@@ -16381,7 +17694,23 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:ardene-baby-moisturizing-75",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "کرم",
+        "storageFa": "در دمای ۱۵ تا ۳۰ درجهٔ سانتی‌گراد، دور از تابش نور آفتاب و دسترس اطفال نگهداری شود.",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/07/1623221561202681021.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "reportedRange": [
+            15,
+            30
+          ]
+        }
+      },
+      "authorizationHolderReported": "داروسازی پارس حیان"
     },
     "pack:firooz-baby-body-lavender-300": {
       "group": "baby_cleanser",
@@ -16442,7 +17771,23 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:ardene-healing-soothing-50",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "کرم",
+        "storageFa": "در دمای ۱۵ تا ۳۰ درجهٔ سانتی‌گراد، دور از تابش نور آفتاب و دسترس اطفال نگهداری شود.",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/07/Ardene-Healing-And-Soothing-Cream-50.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "reportedRange": [
+            15,
+            30
+          ]
+        }
+      },
+      "authorizationHolderReported": "داروسازی پارس حیان"
     },
     "pack:gmp-proflor-pouya-10": {
       "group": "supplement",
@@ -16476,10 +17821,42 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "125 mg",
+          "5 mL پس از آماده‌سازی"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:iramox-kosar-125",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم و رطوبت. سوسپانسیون آماده‌شده: در یخچال؛ از یخ‌زدگی محافظت شود. باقیمانده پس از ۷ روز از آماده‌سازی دور ریخته شود.",
+        "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/07/Iramox-125-FA.webp",
+        "approvalGranted": false,
+        "dryTemperatureC": {
+          "lt": 30
+        },
+        "afterPreparation": {
+          "refrigerate": true,
+          "discardAfterDays": 7,
+          "avoidFreezing": true
+        }
+      },
+      "authorizationHolderReported": "داروسازی کوثر",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:iramox-kosar-125",
+        "sourceField": "reportedStrengthFa",
+        "original": "۱۲۵ mg/5 mL",
+        "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/07/Iramox-125-FA.webp",
+        "approvalGranted": false
+      }
     },
     "pack:iramox-bd-kosar-200": {
       "group": "medicine",
@@ -16488,10 +17865,42 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "200 mg",
+          "5 mL پس از آماده‌سازی"
+        ]
+      ],
       "strengthReported": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:iramox-bd-kosar-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم و رطوبت. سوسپانسیون آماده‌شده: در یخچال؛ از یخ‌زدگی محافظت شود. باقیمانده پس از ۱۴ روز از آماده‌سازی دور ریخته شود.",
+        "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/12/iramox-bd-brochure.pdf",
+        "approvalGranted": false,
+        "dryTemperatureC": {
+          "lt": 30
+        },
+        "afterPreparation": {
+          "refrigerate": true,
+          "discardAfterDays": 14,
+          "avoidFreezing": true
+        }
+      },
+      "authorizationHolderReported": "داروسازی کوثر",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:iramox-bd-kosar-200",
+        "sourceField": "reportedStrengthFa",
+        "original": "200 mg/5 mL",
+        "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/12/iramox-bd-brochure.pdf",
+        "approvalGranted": false
+      }
     },
     "pack:iramox-bd-kosar-400": {
       "group": "medicine",
@@ -16500,10 +17909,42 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "400 mg",
+          "5 mL پس از آماده‌سازی"
+        ]
+      ],
       "strengthReported": "۴۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:iramox-bd-kosar-400",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم و رطوبت. سوسپانسیون آماده‌شده: در یخچال؛ از یخ‌زدگی محافظت شود. باقیمانده پس از ۱۴ روز از آماده‌سازی دور ریخته شود.",
+        "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/12/iramox-bd-brochure.pdf",
+        "approvalGranted": false,
+        "dryTemperatureC": {
+          "lt": 30
+        },
+        "afterPreparation": {
+          "refrigerate": true,
+          "discardAfterDays": 14,
+          "avoidFreezing": true
+        }
+      },
+      "authorizationHolderReported": "داروسازی کوثر",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:iramox-bd-kosar-400",
+        "sourceField": "reportedStrengthFa",
+        "original": "400 mg/5 mL",
+        "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/12/iramox-bd-brochure.pdf",
+        "approvalGranted": false
+      }
     },
     "pack:salbutamol-exir-120": {
       "group": "medicine",
@@ -16548,10 +17989,37 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "دسلوراتادین",
+          "2.5 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲٫۵ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:lorextadin-kharazmi-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در بسته‌بندی اصلی و دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور، یخ‌زدگی و دسترس کودکان نگهداری شود.",
+        "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Lorextadin_120ml_V02.pdf",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "داروسازی خوارزمی",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:lorextadin-kharazmi-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "۲٫۵ میلی‌گرم در ۵ میلی‌لیتر",
+        "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Lorextadin_120ml_V02.pdf",
+        "approvalGranted": false
+      }
     },
     "pack:firooz-glycerin-soap-100": {
       "group": "baby_cleanser",
@@ -16623,7 +18091,23 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:firooz-oil-aloe-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "روغن بدن",
+        "storageFa": "دور از تابش مستقیم نور خورشید و در دمای اتاق بین ۱۵ تا ۳۰ درجه سانتی‌گراد نگهداری شود.",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Firooz-Aloe-Vera-Body-Oil-For-Babies-200-1.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "reportedRange": [
+            15,
+            30
+          ]
+        }
+      },
+      "authorizationHolderReported": "گروه بهداشتی فیروز"
     },
     "pack:firooz-oil-lavender-200": {
       "group": "skin_care",
@@ -16671,7 +18155,20 @@
       "amountsByServing": [],
       "strengthReported": "دایمتیکون ۴٪",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:dilice-4-lotion-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "لوسیون",
+        "storageFa": "دور از نور، رطوبت و دسترس کودکان و در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2026/11/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D8%B6%D8%AF-%D8%B4%D9%BE%D8%B4-%D8%AF%D8%A7%DB%8C-%D9%84%DB%8C%D8%B3-4-%D8%AF%D8%B1%D8%B5%D8%AF-60-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-5-1.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "دایلیس"
     },
     "pack:nixetrin-1-shampoo-60": {
       "group": "medicine",
@@ -16713,7 +18210,20 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:vitaland-vitamin-c-syrup-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در جای خشک و خنک، دور از نور و رطوبت و زیر ۲۵ درجهٔ سانتی‌گراد نگهداری شود.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/12/Vitaland-Vitamin-C-Syrup-200-ml-3.jpg",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 25
+        }
+      },
+      "authorizationHolderReported": "ویتالند"
     },
     "pack:simorgh-calmerz-orange-syrup-200": {
       "group": "supplement",
@@ -16731,7 +18241,20 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:simorgh-calmerz-orange-syrup-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در جعبه، دور از نور، رطوبت، یخ‌زدگی و دسترس کودکان، در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+        "referenceLead": "https://simorghdarou.com/product/calmerz/",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "سیمرغ داروی عطار"
     },
     "pack:arvand-premilatic-20-tablets-60": {
       "group": "medicine",
@@ -16740,10 +18263,37 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "اپرمیلاست",
+          "20 mg",
+          "1 tablet"
+        ]
+      ],
       "strengthReported": "۲۰ میلی‌گرم (mg) در هر قرص",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:arvand-premilatic-20-tablets-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قرص خوراکی روکش‌دار",
+        "storageFa": "در دمای کمتر از ۳۰ درجه و دور از دید و دسترس کودکان نگهداری شود؛ در صورت آسیب یا دستکاری بسته مصرف نشود.",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/arvand-premilatic-20-tablets-60-front.webp",
+        "approvalGranted": false,
+        "generalTemperatureC": {
+          "lt": 30
+        }
+      },
+      "authorizationHolderReported": "زیست اروند فارمد",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:arvand-premilatic-20-tablets-60",
+        "sourceField": "reportedStrengthFa",
+        "original": "۲۰ میلی‌گرم در هر قرص",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/arvand-premilatic-20-tablets-60-front.webp",
+        "approvalGranted": false
+      }
     },
     "pack:colda-maris-throat-carragelose-20": {
       "group": "medicine",
