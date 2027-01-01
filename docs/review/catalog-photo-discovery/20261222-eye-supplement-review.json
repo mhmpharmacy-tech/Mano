@@ -23,10 +23,12 @@
       "description": "محلول چشمی ۱۰ میلی‌لیتر",
       "referenceUrl": "https://www.farmigea.it/prodotti/",
       "derivative": "docs/review/visual-derivatives/20261222-eye-supplement/xiloial.webp",
-      "reviewStatus": "normalized_candidate_identity_match_pending",
+      "reviewStatus": "derivative_hash_mismatch_hold",
       "clinicalApprovalGranted": false,
       "sourceSha256": "71e042afbd623ac471fe5eb1364e671b1fbe7076543551efe0cb909948493ecd",
-      "derivativeSha256": "0244c6cae258b226cc661beafcd5b7dbd59f08002a337375b10c85f3170e96a1"
+      "derivativeSha256": "0244c6cae258b226cc661beafcd5b7dbd59f08002a337375b10c85f3170e96a1",
+      "observedDerivativeSha256": "98f2ebcef14e0eb499edc3657c7d3368de979223f01b8d62dae4c39ffcc6d953",
+      "archiveNote": "Source SHA-256 verified. The archived derivative matches the historical Git blob but differs from the recorded derivative SHA-256. Retain both hashes and keep the derivative on hold."
     },
     {
       "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/IMG_6686.jpeg",
