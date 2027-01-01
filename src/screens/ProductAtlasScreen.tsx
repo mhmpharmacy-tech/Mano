@@ -71,7 +71,7 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
         <span className="orbit-step-icon" aria-hidden="true">
           {step === 'search' ? <Search/> : step === 'categories' ? <Package/> : <Scale/>}
         </span>
-        <span className="block text-sm font-bold">{(index+1).toLocaleString('fa-IR')}. {title}</span>
+        <span className="block text-sm font-bold">{(index+1).toLocaleString('fa-IR')}. {title}{step === 'compare' && selection.selected.length > 0 && ` (${selection.selected.length.toLocaleString('fa-IR')})`}</span>
         <span className="block text-xs leading-5 text-[var(--mano-muted)]">{hint}</span>
       </button>)}
     </nav>

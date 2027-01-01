@@ -16,7 +16,7 @@ export function AtlasQuickCompare({productKey}: {productKey: string}) {
   if (!session) return null;
   const product = findActiveAtlasProduct(productKey);
   if (!product || product.packageIdentificationOnly) return null;
-  const {selected, setSelected, setCategory, open} = session;
+  const {selected, setSelected, setCategory} = session;
   const picked = selected.some(item => item.key === productKey);
   const mismatch = selected.length > 0 && selected[0].group !== product.group;
   const full = !picked && selected.length >= MAX_ATLAS_COMPARE_PRODUCTS;
@@ -32,8 +32,5 @@ export function AtlasQuickCompare({productKey}: {productKey: string}) {
       <Icon aria-hidden="true" size={16}/>
       {picked ? 'انتخاب شد' : mismatch ? 'گروه متفاوت' : full ? '۴ انتخاب کامل' : 'مقایسه'}
     </button>
-    {(picked || mismatch || full) && <button type="button" onClick={open}>
-      {selected.length < 2 ? 'انتخاب بعدی' : 'مشاهده مقایسه'} ({selected.length.toLocaleString('fa-IR')})
-    </button>}
   </div>;
 }
