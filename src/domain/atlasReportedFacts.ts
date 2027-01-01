@@ -25,3 +25,11 @@ export function atlasReportedFacts(identity: AtlasIdentity | null | undefined, e
     sources: cleanList(catalog?.sources).filter(url => /^https:\/\//i.test(url)),
   };
 }
+
+/** A reviewed pack can fill an empty identity slot, never override a concrete size. */
+export function atlasPackForDisplay(key: string, current: string | null, reviews: readonly { key: string; status: string; pack: string }[]) {
+  if (current && !['نامشخص', 'اطلاعات کافی نیست'].includes(current.trim())) return current;
+  const matches = reviews.filter(row => row.key === key &&
+    (row.status === 'resolved_owner_confirmed' || row.status === 'resolved_prior_review'));
+  return matches.length === 1 ? cleanText(matches[0].pack) ?? current : current;
+}

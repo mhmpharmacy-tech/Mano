@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { atlasReportedFacts } from './atlasReportedFacts.ts';
+import { atlasReportedFacts, atlasPackForDisplay } from './atlasReportedFacts.ts';
 
 test('keeps explicitly recorded identity fields without deriving a concentration', () => {
   const facts = atlasReportedFacts({ active: 'Vitamin A', form: 'drops', strength: 'recorded', pack: '30 mL' },
@@ -26,4 +26,14 @@ test('uses catalog facts only when composition evidence is absent', () => {
   assert.deepEqual(facts.ingredients,['Vitamin A']);
   assert.deepEqual(facts.sources,['https://example.org/product']);
   assert.equal(facts.strength,null);
+});
+
+test('reviewed sizes fill only the exact empty package slot', () => {
+  const row = {key:'family:nystatin-kimazi', status:'resolved_owner_confirmed', pack:'12 میلی‌لیتر'};
+  assert.equal(atlasPackForDisplay(row.key, null, [row]), row.pack);
+  assert.equal(atlasPackForDisplay(row.key, 'نامشخص', [{...row,status:'resolved_prior_review'}]), row.pack);
+  assert.equal(atlasPackForDisplay(row.key, '15 mL', [row]), '15 mL');
+  assert.equal(atlasPackForDisplay('family:nystatin-other', null, [row]), null);
+  assert.equal(atlasPackForDisplay(row.key, null, [{...row,status:'pending'}]), null);
+  assert.equal(atlasPackForDisplay(row.key, null, [row,row]), null);
 });
