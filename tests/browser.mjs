@@ -1444,7 +1444,9 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const categoryDisclosure = section.getByTestId("atlas-category-disclosure");
     await categoryDisclosure.locator("summary").click();
     assert.equal(await categoryDisclosure.evaluate(node => node.open), false);
-    await categoryDisclosure.locator("summary").click();
+    await page.getByRole("navigation", { name: "مسیر دسترسی به محصولات" }).getByRole("button", { name: /دسته‌بندی تصویری/ }).click();
+    assert.equal(await categoryDisclosure.evaluate(node => node.open), true, "Category shortcut must reopen the collapsed filter");
+    assert.equal(await shelves.locator("button").first().evaluate(node => node === document.activeElement), true, "Category shortcut must move focus to a visible button");
     assert.equal(await medicine.getAttribute("aria-pressed"), "true", "Collapsing the category filter must preserve the selected category");
     const browseResults = section.locator("#atlas-browse-results");
     await section.getByRole("link", { name: "رفتن به نتایج", exact: true }).click();
