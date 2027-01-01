@@ -172,7 +172,114 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "sourceReview": {
+        "status": "foreign_manufacturer_page_pack_match_pending",
+        "source": "https://vitapharmed.ch/en-gb/products/multivitamin-liquid-0",
+        "reportedPack": "200 mL",
+        "reportedAge": "older than 1 year",
+        "storage": "below 25°C, dry",
+        "shelfLife": "24 months; after-opening period not specified",
+        "reportedComposition": [
+          [
+            "grape extract",
+            "100 mg",
+            "10 mL"
+          ],
+          [
+            "vitamin A",
+            "1000 IU",
+            "10 mL"
+          ],
+          [
+            "vitamin B1",
+            "0.7 mg",
+            "10 mL"
+          ],
+          [
+            "vitamin B2",
+            "0.8 mg",
+            "10 mL"
+          ],
+          [
+            "vitamin B3",
+            "9 mg",
+            "10 mL"
+          ],
+          [
+            "vitamin B5",
+            "3 mg",
+            "10 mL"
+          ],
+          [
+            "vitamin B6",
+            "1 mg",
+            "10 mL"
+          ],
+          [
+            "folic acid",
+            "100 mcg",
+            "10 mL"
+          ],
+          [
+            "vitamin B12",
+            "1 mcg",
+            "10 mL"
+          ],
+          [
+            "biotin",
+            "15 mcg",
+            "10 mL"
+          ],
+          [
+            "vitamin C",
+            "30 mg",
+            "10 mL"
+          ],
+          [
+            "vitamin D",
+            "200 IU",
+            "10 mL"
+          ],
+          [
+            "vitamin E",
+            "10 mg",
+            "10 mL"
+          ],
+          [
+            "vitamin K",
+            "37 mcg",
+            "10 mL"
+          ],
+          [
+            "magnesium",
+            "50 mg",
+            "10 mL"
+          ],
+          [
+            "selenium",
+            "20 mcg",
+            "10 mL"
+          ],
+          [
+            "iodine",
+            "60 mcg",
+            "10 mL"
+          ],
+          [
+            "zinc",
+            "3 mg",
+            "10 mL"
+          ],
+          [
+            "chromium",
+            "10 mcg",
+            "10 mL"
+          ]
+        ],
+        "limitations": "Manufacturer global page, match Iranian packaging before use; serving is not a child dose.",
+        "approvalGranted": false
+      }
     },
     "base:eurhovital-kinder-multivitamin": {
       "group": "supplement",
