@@ -162,7 +162,7 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     await quick.last().click();
     assert.equal(await panel.locator('[data-atlas-choice]').count(), 0);
     assert.equal(await atlas.locator('.orbit-pack-examples').getByRole('button', {name: /مشاهده مقایسه/}).count(), 0);
-    await atlas.getByRole('button', {name: /مقایسه بسته‌ها \(۲\)/}).click();
+    await page.getByRole('navigation', {name: 'مسیر دسترسی به محصولات'}).getByRole('button', {name: /مقایسه بسته‌ها \(۲\)/}).click();
     await panel.getByTestId('atlas-compare-differences').waitFor();
     assert.equal(await panel.getByLabel('دستهٔ مقایسه').inputValue(), 'supplement');
     assert.equal(await panel.getByTestId('atlas-compare-card').count(), 2);
