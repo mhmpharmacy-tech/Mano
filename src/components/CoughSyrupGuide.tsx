@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { publicAtlasProducts } from '../domain/publicAtlasProduct.ts';
+import { atlasProductPhotoState, publicAtlasProducts, type AtlasProduct } from '../domain/publicAtlasProduct.ts';
+import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
 import { oralSyringeScaleLayout } from '../domain/oralSyringe.ts';
 import { SyringeScale } from './OralSyringeGuide.tsx';
 
@@ -31,17 +32,37 @@ export default function CoughSyrupGuide() {
         {syrups.map(item => <option key={item.key} value={item.key}>{item.name}</option>)}
       </select>
     </label>
-    {product && <VolumeCheck key={product.key} name={product.name}/>}
+    {product && <VolumeCheck key={product.key} product={product}/>}
   </section>;
 }
 
-function VolumeCheck({name}:{name:string}) {
+function VolumeCheck({product}:{product:AtlasProduct}) {
+  const [photoFailed, setPhotoFailed] = useState(false);
+  const photo = atlasProductPhotoState(product.key);
+  const visual = photo.kind === 'available' && !photo.entry.representative &&
+    !photo.entry.visual.identityConflictReferenceOnly && photo.entry.visual.productKey === product.key
+    ? photo.entry.visual : undefined;
   const [raw, setRaw] = useState('');
   const [device, setDevice] = useState('');
   const [confirmed, confirm] = useState(false);
   const layout = device ? oralSyringeScaleLayout({...devices[Number(device)], confirmed:true}, raw) : null;
   return <>
-    <p className="font-bold">{name}</p>
+    <div className="flex items-start gap-3 rounded-xl border border-[var(--mano-border)] p-3">
+      {visual && !photoFailed && <img
+        src={normalizedPackshotPath(visual.path, visual.sha256)}
+        alt={'تصویر بستهٔ ' + product.name}
+        className="aspect-square size-20 shrink-0 rounded-lg bg-white object-contain"
+        onError={event => {
+          if (!recoverPackshotImage(event.currentTarget, visual.path, visual.sha256)) setPhotoFailed(true);
+        }}
+      />}
+      <div className="min-w-0 break-words">
+        <p className="font-bold">{product.name}</p>
+        <a className="inline-flex min-h-11 items-center underline"
+          href={'#/product-atlas/' + encodeURIComponent(product.key)}>مشخصات همین شربت در اطلس</a>
+        {(!visual || photoFailed) && <p className="text-xs">تصویر دقیق این بسته در دسترس نیست.</p>}
+      </div>
+    </div>
     <label className="block">حجم تجویزشده برای یک نوبت (میلی‌لیتر)
       <input dir="ltr" inputMode="decimal" autoComplete="off" className={control} value={raw}
         onChange={event => {setRaw(event.target.value); confirm(false);}}/>
