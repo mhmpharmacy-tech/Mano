@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "sourceFa": "تأیید کاربر از روی بسته یا بروشور؛ بدون بررسی مستقل تصویر",
+  "sourceFa": "گزارش کاربر از خواندن بسته؛ مستقلاً بررسی نشده مگر جایی که جداگانه ذکر شده",
   "records": [
     {
       "key": "family:acetaminophen-shafa",
@@ -97,10 +97,241 @@
       "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
       "trigger": "after_opening",
       "sourceType": "owner_package_attestation",
-      "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
       "independentlyVerified": false,
       "confirmedOn": "2027-01-01",
       "unopenedStorageConfirmed": true
+    },
+    {
+      "key": "family:tylofen-exir",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، سه هفته در یخچال.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "family:minophen-minoo",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "family:volotil-kharazmi",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "family:acetaminophen-soha",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، یک ماه در یخچال.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "family:acetaminophen-emad",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، یک ماه در یخچال.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "family:acetaminophen-kharazmi-susp",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، یک ماه در یخچال.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "family:sasfen-pharmachemi",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، یک ماه در یخچال.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "family:acetaminophen-hakim",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، سه هفته در یخچال.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "family:adwikid-alhavi",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "pack:minoo-gripe-mixture-120",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "pack:pelaroka-kids-120",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "pack:vivakids-lacinfant-baby-15",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "pack:vitabiotics-immunace-liquid-200",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "pack:baby-and-dad-royal-sleep-30",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "pack:vitane-irovit-lipo-forte-30",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "pack:alltone-allbone-liquid-200",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، دو ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "pack:simorgh-attentalin-120",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، ۳۰ روز زیر ۳۰ درجهٔ سانتی‌گراد.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "pack:colda-maris-pro-20",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، شش ماه؛ دمای این مدت هنوز از روی بسته تأیید نشده است.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "pack:prodentine-kids-icecream-70",
+      "storageFa": "دمای ۱۵ تا ۳۰ درجهٔ سانتی‌گراد، دور از نور آفتاب و دسترس اطفال.",
+      "inUseFa": "نماد ظرف باز 12M: دوازده ماه پس از بازشدن.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": true,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": true
+    },
+    {
+      "key": "pack:artiman-zingaman-120",
+      "storageFa": "در جعبه زیر ۳۰ درجه، دور از نور، رطوبت و دسترس کودکان.",
+      "inUseFa": "پس از بازشدن، دو ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": true
+    },
+    {
+      "key": "family:eurhovital-ad-drops",
+      "storageFa": null,
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجه و در جای خشک.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
     }
   ]
 }
