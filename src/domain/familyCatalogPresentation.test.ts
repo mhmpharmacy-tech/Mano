@@ -19,3 +19,9 @@ test('family comparison rejects unrelated groups and identification-only records
   assert.deepEqual(toggleAtlasSelection([first], { key: 'two', group: 'supplement' }, 'medicine'), [first]);
   assert.deepEqual(toggleAtlasSelection([first], { key: 'three', group: 'medicine', packageIdentificationOnly: true }), [first]);
 });
+
+test('family comparison allows removing a selected product and caps selection at four', () => {
+  const selected = ['a', 'b', 'c', 'd'].map(key => ({ key, group: 'medicine' }));
+  assert.deepEqual(toggleAtlasSelection(selected, selected[0]), selected.slice(1));
+  assert.deepEqual(toggleAtlasSelection(selected, { key: 'e', group: 'medicine' }), selected);
+});
