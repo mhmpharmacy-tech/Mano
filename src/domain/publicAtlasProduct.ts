@@ -89,7 +89,7 @@ for (const row of [...atlasBrowsablePackageEntries, ...zilineWeeCare.items.filte
     productKey: row.key, name, category: row.group, path: row.photo.path,
     clinicalApprovalGranted: false, labelTextVerified: false, visualKind: manufacturerRender || marketVisual?.imageOrigin === 'manufacturer_pack_render' ? 'manufacturer_pack_render' : (shelfVisual?.origin === 'published_pack_render_normalized' || shelfVisual?.origin === 'owner_authorized_reference_reconstruction') ? 'reference_reconstruction' : 'photographic_reference',
     imageOrigin: manufacturerRender ? 'manufacturer_pack_render' : shelfVisual?.origin ?? marketVisual?.imageOrigin,
-    limitation: manufacturerRender ? 'طرح بسته از سایت سازنده؛ تطابق با بسته فعلی بازار ایران و متن برچسب تأیید نشده است.' : shelfVisual?.origin === 'owner_authorized_reference_reconstruction' ? 'بازسازی تصویری؛ جزئیات بسته ممکن است متفاوت باشد و متن برچسب تأیید نشده است.' : shelfVisual?.origin === 'published_pack_render_normalized' ? 'رندر مرجع بسته؛ برای تأیید متن برچسب معتبر نیست.' : row.key === 'pack:colda-maris-throat-carragelose-20' ? 'عکس مرجعِ بستهٔ واقعی برای شناسایی محصول؛ نوشته‌های ریز خوانا نیست و این عکس برای تأیید برچسب یا دستور مصرف نیست.' : row.key === 'pack:fteco-pediatric-spacer' ? 'نمای دمیار و ماسک؛ جعبه در تصویر نیست.' : row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
+    limitation: manufacturerRender ? 'طرح بسته از سایت سازنده؛ تطابق با بسته فعلی بازار ایران و متن برچسب تأیید نشده است.' : shelfVisual?.origin === 'owner_authorized_reference_reconstruction' ? 'جزئیات تصویر بسته ممکن است متفاوت باشد و متن برچسب تأیید نشده است.' : shelfVisual?.origin === 'published_pack_render_normalized' ? 'رندر مرجع بسته؛ برای تأیید متن برچسب معتبر نیست.' : row.key === 'pack:colda-maris-throat-carragelose-20' ? 'عکس مرجعِ بستهٔ واقعی برای شناسایی محصول؛ نوشته‌های ریز خوانا نیست و این عکس برای تأیید برچسب یا دستور مصرف نیست.' : row.key === 'pack:fteco-pediatric-spacer' ? 'نمای دمیار و ماسک؛ جعبه در تصویر نیست.' : row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
   }, representative: false });
 }
 
@@ -243,14 +243,14 @@ if (shelfReconstructions.schemaVersion === 1 && shelfReconstructions.scope === '
         row.path !== '/assets/images/shelf-reference-reconstructions/' + row.sha256 + '.webp' ||
         row.visualKind !== 'reference_reconstruction' || row.clinicalApprovalGranted !== false ||
         row.labelTextVerified !== false || row.evidenceScope !== 'visual_identification_only') continue;
-    const name = row.nameFa + ' (' + row.nameEn + ') — ' + row.form + '، ' + row.pack + ' (بازسازی تصویری)';
+    const name = row.nameFa + ' (' + row.nameEn + ') — ' + row.form + '، ' + row.pack;
     products.set(row.key, {key:row.key, name, group:row.group, company:row.brand,
       sourceStatus:'reference_reconstruction', packageIdentificationOnly:true,
       reportedIdentity:{form:row.form, pack:row.pack}});
     photos.set(row.key, {representative:false, visual:{productKey:row.key, name, category:row.group,
       path:row.path, sha256:row.sha256, visualKind:'reference_reconstruction',
       clinicalApprovalGranted:false, labelTextVerified:false,
-      limitation:'بازسازی تصویری از عکس قفسه؛ برای تأیید متن برچسب یا مصرف بالینی معتبر نیست.'}});
+      limitation:'مرجع شناخت بسته؛ برای تأیید متن برچسب یا مصرف بالینی معتبر نیست.'}});
   }
 }
 

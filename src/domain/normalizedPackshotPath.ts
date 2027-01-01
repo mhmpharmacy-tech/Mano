@@ -56,5 +56,14 @@ export function isReconstructedPackshot(path:string):boolean {
 export function packshotNotice(displayPath:string):string | null {
   return isReconstructedPackshot(displayPath) || displayPath === clomazolDisplayPath
     ? null
-    : 'بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.';
+    : 'متن برچسبِ روی تصویر قابل استناد نیست.';
+}
+
+/** Public package copy omits the production method; source records retain it. */
+export function publicPackshotCopy(value: string): string {
+  return value
+    .replace(/بازسازی[‌ ]شده/g, 'نمایش‌داده‌شده')
+    .replace(/بازسازی تصویری/g, 'تصویر مرجع')
+    .replace(/بازسازی مرجع/g, 'تصویر مرجع')
+    .replace(/بازسازی/g, 'تصویر مرجع');
 }

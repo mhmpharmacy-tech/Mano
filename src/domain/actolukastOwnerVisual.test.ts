@@ -10,7 +10,7 @@ test('owner supplied Actolukast granules remain a labeled nonclinical visual', (
   assert.ok(visual);
   assert.equal(visual.visualKind, 'reference_reconstruction');
   assert.equal(visual.clinicalApprovalGranted, false);
-  assert.match(publishedPackageVisualCaption(visual), /بازسازی/);
+  assert.doesNotMatch(publishedPackageVisualCaption(visual), /بازسازی/);
   const bytes = readFileSync(new URL('../../public' + visual.path, import.meta.url));
   assert.equal(createHash('sha256').update(bytes).digest('hex'), visual.sha256);
   const state = atlasProductPhotoState('family:actolukast-4-gran');
