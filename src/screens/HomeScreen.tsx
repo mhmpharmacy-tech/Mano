@@ -155,6 +155,18 @@ export const HomeScreen: React.FC = () => {
               </div>
             </div>
 
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                data-testid="home-search-btn" data-reference-search
+                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-5 py-2.5 text-xs font-bold text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-glass)] backdrop-blur-md transition-all hover:bg-[var(--mano-surface)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] sm:w-auto"
+              >
+                <Search aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
+                <span>جست‌وجوی سریع علائم، دارو، مکمل یا بیماری کودک…</span>
+              </button>
+            </div>
+
             {/* Start by family need, not a medication name */}
             <div className="mano-stagger-grid grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3 pt-1">
               <button
@@ -238,24 +250,7 @@ export const HomeScreen: React.FC = () => {
             </div>
 
             <p className="orbit-wide orbit-intro">محاسبه حجم دارو، بررسی علائم و راهنمای مکمل‌های کودک در کنار پزشک و داروساز</p>
-            <div className="flex flex-wrap items-center gap-3 border-t border-[var(--mano-primary-border)]/60 pt-4 dark:border-white/15">
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                data-testid="home-search-btn" data-reference-search
-                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-5 py-2.5 text-xs font-bold text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-glass)] backdrop-blur-md transition-all hover:bg-[var(--mano-surface)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] sm:w-auto"
-              >
-                <Search aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
-                <span>جست‌وجوی سریع علائم، دارو، مکمل یا بیماری کودک…</span>
-              </button>
-            </div>
-            <div className="orbit-wide orbit-topics">
-              <button type="button" onClick={()=>navigate({name:'fever-dose'})}>💊 دوز تب‌بر</button>
-              <button type="button" onClick={()=>navigate({name:'supplements-hygiene'})}>☀️ ویتامین D3</button>
-              <button type="button" onClick={()=>navigate({name:'symptoms'})}>🌡️ بررسی تب</button>
-              <button type="button" onClick={()=>navigate({name:'product-atlas'})}>🧴 اطلس دارو</button>
-              <button type="button" onClick={()=>navigate({name:'vaccines'})}>📅 تقویم واکسن</button>
-            </div>
+
           </div>
 
           {/* Floating MANO Mascot on Desktop */}
@@ -276,6 +271,22 @@ export const HomeScreen: React.FC = () => {
               </picture>
             </div>
           </div>
+          <nav className="orbit-wide orbit-quick-rail" aria-label="دسترسی سریع مانو کید">
+            <h2>دسترسی سریع</h2>
+            {([
+              { label: 'دوز تب‌بر', icon: 'Calculator', route: { name: 'fever-dose' } },
+              { label: 'ویتامین D3', icon: 'Droplets', route: { name: 'supplements-hygiene' } },
+              { label: 'بررسی تب', icon: 'Thermometer', route: { name: 'symptoms' } },
+              { label: 'اطلس دارو', icon: 'Pill', route: { name: 'product-atlas' } },
+              { label: 'تقویم واکسن', icon: 'ClipboardList', route: { name: 'vaccines' } },
+            ] as const).map(({ label, icon, route }) => (
+              <button key={route.name} type="button" onClick={() => navigate(route)}>
+                <ManoFeatureGlyph iconKey={icon} className="size-5 shrink-0" />
+                <span>{label}</span>
+                <ChevronLeft aria-hidden="true" className="size-4 shrink-0" />
+              </button>
+            ))}
+          </nav>
         </div>
       </section>
       <div className="orbit-profile-strip">

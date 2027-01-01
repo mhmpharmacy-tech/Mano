@@ -2735,6 +2735,18 @@
         "approvedOn": "2026-12-31",
         "scope": "general_guidance_only",
         "afterOpening": null
+      },
+      "packageStorageReview20270101": {
+        "key": "base:razak-zinc-sulfate-5",
+        "pack": "120 mL",
+        "strength": "5 mg / 5 mL",
+        "approvedOn": "2027-01-01",
+        "scope": "matching_edition_only",
+        "text": "فقط شربت زینک سولفات رازک ۵ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۲۰ میلی‌لیتری: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری شود. از یخ‌زدگی محافظت کنید و درِ بطری را محکم ببندید.",
+        "sources": [
+          "https://ebneyamin.ir/wp-content/uploads/2025/07/Razak-Zinc-Sulfate-5mg-120-ml-4.jpg",
+          "https://ebneyamin.ir/wp-content/uploads/2025/07/1219556696202472031.webp"
+        ]
       }
     },
     {
@@ -11909,7 +11921,20 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "genericOrActiveDisplayFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
-      "reportedPackDisplayFa": "۴۰۰ گرم"
+      "reportedPackDisplayFa": "۴۰۰ گرم",
+      "packageStorageReview20270101": {
+        "key": "family:cerelac-almond-puree",
+        "pack": "400 g",
+        "strength": null,
+        "approvedOn": "2027-01-01",
+        "scope": "matching_edition_only",
+        "text": "فقط قوطی قدیمی سرلاک حریره بادام ۴۰۰ گرمی با همین برچسب: پودر خشک را در جای خشک و خنک نگه دارید و درِ قوطی را محکم ببندید. پس از بازکردن تا ۳۰ روز و فقط پیش از تاریخ انقضا مصرف کنید. این مهلت برای غذای آماده نیست؛ باقی‌ماندهٔ غذای آماده را دور بریزید.",
+        "sources": [
+          "https://asamdaroo.com/wp-content/uploads/2024/06/Nestle-Cerelac-Almond-with-Milk-400-g.jpg",
+          "https://asamdaroo.com/wp-content/uploads/2024/06/Nestle-Cerelac-Almond-with-Milk-400.jpg",
+          "https://asamdaroo.com/product/nestle-cerelac-almond-with-milk/"
+        ]
+      }
     },
     {
       "key": "family:cerelac-nutribiscuit",
@@ -25645,7 +25670,19 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۲ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "سالبوتامول (به صورت سولفات)"
+      "genericOrActiveDisplayFa": "سالبوتامول (به صورت سولفات)",
+      "packageStorageReview20270101": {
+        "key": "family:salbudic-caspian-120",
+        "pack": "120 میلی‌لیتر",
+        "strength": "2 mg/5 mL",
+        "approvedOn": "2027-01-01",
+        "scope": "matching_edition_only",
+        "text": "فقط شربت سالبودیک کاسپین ۲ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۲۰ میلی‌لیتری: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و یخ‌زدگی نگهداری شود.",
+        "sources": [
+          "https://caspiantamin.com/product/salbodic/",
+          "https://caspiantamin.com/wp-content/uploads/2024/07/بروشور-شربت-سالبودیک-1.pdf"
+        ]
+      }
     },
     {
       "key": "family:salbutamol-emad-120",
@@ -59614,7 +59651,18 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۷۵ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "فرآورده مراقبت پوست/ضدآفتاب کودک (ترکیبات مؤثره و فیلترها از روی بسته‌بندی کنترل شود)"
+      "genericOrActiveDisplayFa": "فرآورده مراقبت پوست/ضدآفتاب کودک (ترکیبات مؤثره و فیلترها از روی بسته‌بندی کنترل شود)",
+      "packageStorageReview20270101": {
+        "key": "pack:facedoux-keratosome-urea-15-75",
+        "pack": "۷۵ میلی‌لیتر",
+        "strength": null,
+        "approvedOn": "2027-01-01",
+        "scope": "matching_edition_only",
+        "text": "فقط کراتوزوم اوره ۱۵٪ فیس‌دوکس ۷۵ میلی‌لیتری با نشان 6M: مهلت مصرف پس از بازکردن ۶ ماه است.",
+        "sources": [
+          "https://mosbatesabz.com/wp-content/uploads/2026/01/Face-Doux-Urea-15-Keratosome-Moisturizing-.webp"
+        ]
+      }
     },
     {
       "key": "pack:eviderm-evikids-head-body-200",
@@ -62090,6 +62138,18 @@
         "approvedOn": "2026-12-31",
         "scope": "general_guidance_only",
         "afterOpening": null
+      },
+      "packageStorageReview20270101": {
+        "key": "pack:baby-first-detangling-150",
+        "pack": "۱۵۰ میلی‌لیتر",
+        "strength": null,
+        "approvedOn": "2027-01-01",
+        "scope": "matching_edition_only",
+        "text": "فقط اسپری گره‌بازکن بیبی‌فرست آووکادو و B5، ۱۵۰ میلی‌لیتری با نشان 6M: مهلت مصرف پس از بازکردن ۶ ماه است.",
+        "sources": [
+          "https://mosbatesabz.com/wp-content/uploads/2022/06/Seagull-Baby-First-Kids-Detangling-Spray.jpg",
+          "https://mosbatesabz.com/wp-content/uploads/2022/06/Seagull-Baby-First-Kids-Detangling-Spray-150ml.jpg"
+        ]
       }
     },
     {
