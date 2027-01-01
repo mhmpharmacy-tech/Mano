@@ -109,6 +109,9 @@ internal data class AtlasCompareItem(
     val fallbackMaker: String,
 )
 
+internal fun AtlasCompareItem.familyComparisonStorage(): String =
+    profile?.takeIf { it.key == key }?.let(::atlasFamilyStorageFa) ?: "نامشخص"
+
 /**
  * Pure-white photo stage that is directly tappable to add/remove a product
  * from the comparison tray (up to 4 items). Minimum 48.dp touch targets enforced.
@@ -759,7 +762,7 @@ internal fun AtlasMultiCompareDialog(
                                 ).joinToString(" | ").ifBlank { "نامشخص" }
                             },
                             Triple("شرایط نگهداری", storageFam) { it: AtlasCompareItem ->
-                                if (it.profile?.key?.let(::isPharmacistOnlyStorage) == true) "برای شرایط اختصاصی با داروساز مشورت کنید." else it.profile?.storageFa ?: "نامشخص"
+                                it.familyComparisonStorage()
                             },
                         )
 

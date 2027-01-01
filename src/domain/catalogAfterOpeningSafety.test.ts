@@ -1789,7 +1789,13 @@ test('36 approved notes distinguish exact, archival and secondary scopes', () =>
       for(const part of parts) assert.match(part,/فقط در صورت تطابق با برچسب آرشیوی/);
     }
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
-    for(const part of parts) assert.ok(html.includes(part),key);
+    if (key === 'pack:baby-first-detangling-150' || key === 'base:razak-zinc-sulfate-5') {
+      // Retain the historical secondary source in data; render the approved edition instead.
+      assert.ok(row.packageStorageFa && html.includes(row.packageStorageFa),key);
+      assert.ok(!html.includes(parts[0]),key);
+      if (key === 'pack:baby-first-detangling-150') assert.match(row.packageStorageFa,/آووکادو و B5.*۶ ماه/);
+      else assert.match(row.packageStorageFa,/۵ میلی‌گرم در ۵ میلی‌لیتر.*زیر ۳۰ درجه/);
+    } else for(const part of parts) assert.ok(html.includes(part),key);
   }
 });
 
@@ -2281,12 +2287,15 @@ test('Storage review: three Iranian packages, seven foreign references and nine 
     assert.equal(row.missingFields.includes('storageExact'),!exact,key);
     assert.equal(row.storageFa,parts[0],key);
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
-    for(const part of parts) assert.ok(html.includes(part),key);
+    if (row.foreignLabelOnly) {
+      assert.match(html,/برای شرایط اختصاصی نگهداری با داروساز مشورت کنید/);
+      for(const part of parts) assert.ok(!html.includes(part),key);
+    } else for(const part of parts) assert.ok(html.includes(part),key);
     if(parts.length===2) assert.equal(row.afterOpeningNoteFa,parts[1],key);
   }
 });
 
-test('127 review: only the 76 shared notes appear in the atlas, never the 75 pharmacist references', () => {
+test('127 review: only the 75 shared notes appear in the atlas, never the 74 pharmacist references', () => {
   const read = (file:string) => JSON.parse(readFileSync(new URL('../data/clinical-rules/'+file+'.json',import.meta.url),'utf8')) as {
     audience:string; entries:Record<string,{text:string;scope:string;sources:string[]}>;
   };
@@ -2302,10 +2311,10 @@ test('127 review: only the 76 shared notes appear in the atlas, never the 75 pha
   assert.equal(shared.audience,'shared');
   assert.equal(staff.audience,'pharmacist');
   assert.equal(Object.keys(shared.entries).length,75);
-  assert.equal(Object.keys(staff.entries).length,72);
+  assert.equal(Object.keys(staff.entries).length,74);
   assert.equal(staff.entries["family:coral-calcium-d-citrate-180"].scope,"foreign");
   assert.ok(!Object.hasOwn(shared.entries,"family:coral-calcium-d-citrate-180"));
-  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,140);
+  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,142);
   const readings=Object.entries(staff.entries).filter(([,n])=>n.scope==='pharmacist_label_reading');
   assert.deepEqual(readings.map(([k])=>k).sort(),["base:aptamil-2","base:aptamil-3","base:bebelac-2","base:bebelac-ar","base:bebelac-comfort","base:bebelac-lf","base:biomil-2","base:biomil-plus-1","base:biomil-soy","base:supramil-2","family:alfamino-400-recall-review","family:aptamil-ha2-400","family:bebelac-ha-400","family:bebelac-premature-400","family:biomil-lf-400","family:biomil-plus-3-400","family:pre-aptamil-400","family:truvital-1-400","family:truvital-2-400","family:truvital-ar","pack:nutricia-nutrinidrink-vanilla-400"]);
   assert.match(staff.entries['family:alfamino-400-recall-review'].text,/مجوز مصرف یا عرضه نیست/);

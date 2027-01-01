@@ -315,15 +315,6 @@
       ],
       "scope": "foreign"
     },
-    "family:salbudic-caspian-120": {
-      "row": 269,
-      "name": "سالبودیک — سالبوتامول (به صورت سولفات) شربت خوراکی 2 mg/5 mL، 120 میلی‌لیتر",
-      "text": "مرجع عمومیِ بازار خارجی (نه برچسب ایران): شربت در ظرف محکم بسته و مقاوم به نور نگهداری شود. شرایط عددی و مهلت پس از بازشدن این بسته ایرانی تأیید نشده است؛ برچسب همان بسته و نظر داروساز ملاک است.",
-      "sources": [
-        "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=8d215fe3-1cf6-4bb3-b005-75f1a9d62235&type=display"
-      ],
-      "scope": "foreign"
-    },
     "family:salbutamol-emad-120": {
       "row": 270,
       "name": "سالبوتامول عماد — سالبوتامول (به صورت سولفات) شربت خوراکی 2 mg/5 mL، 120 میلی‌لیتر",
@@ -642,6 +633,36 @@
       "sources": [
         "https://dsld.od.nih.gov/label/43338",
         "https://cdn.hellopharmacist.com/images/dsld/supplements/pdfs/43338.pdf"
+      ],
+      "scope": "foreign"
+    },
+    "family:ketof-behestan": {
+      "row": 217,
+      "name": "کتوف — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 100 میلی‌لیتر",
+      "text": "مرجع خارجی؛ نه تأیید بستهٔ ایران. طبق برچسب بازار رومانی، در بسته اصلی و دمای کمتر از ۲۵ درجه نگهداری شود. طبق برچسب بازار رومانی، بعد از بازکردن بطری تا ۴ هفته در بسته اصلی و دمای کمتر از ۲۵ درجه.",
+      "sources": [
+        "https://www.anm.ro/_/_RCP/RCP_9184_02.08.16.pdf",
+        "https://www.anm.ro/_/_AMB/AMB_9184_02.08.16.pdf",
+        "https://zibalife.ir/drug-search/app/img/05ed846d-8424-450a-a398-cb389c3ce31d.jpg"
+      ],
+      "scope": "foreign"
+    },
+    "pack:neo-peques-probiotic-eight-vials": {
+      "row": 88,
+      "name": "نئو پکس پروبیوتیک توتی‌فروتی",
+      "text": "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط مدل اسپانیایی ۸ ویال ۱۰ میلی‌لیتری؛ برچسب همین محصول ملاک است. ویال‌های بازنشده در دمای حداکثر ۳۰ درجه سانتی‌گراد، بی‌نیاز از یخچال نگهداری شوند.",
+      "sources": [
+        "https://www.neovitalhealth.com/products/neo-peques-probiotic-jarabe-infantil-8-viales"
+      ],
+      "scope": "foreign"
+    },
+    "pack:drasanvi-sananitos-appetite-150": {
+      "row": 326,
+      "name": "سانانیتوس اشتها و رشد دراسانوی",
+      "text": "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط برای مدل خارجی ۱۵۰ میلی‌لیتری: در جای خنک و خشک و دور از دسترس کودکان خردسال نگهداری شود.",
+      "sources": [
+        "https://drasanvi.com/en/producto/sananitos-crecimiento-y-apetito/",
+        "https://vademecum.drasanvi.com/producto/sananitos-crecimiento-y-apetito-150-ml-032050296"
       ],
       "scope": "foreign"
     }

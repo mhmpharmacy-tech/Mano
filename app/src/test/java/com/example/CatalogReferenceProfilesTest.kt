@@ -1,6 +1,8 @@
 package com.example
 
 import android.app.Application
+import com.example.ui.components.AtlasCompareItem
+import com.example.ui.components.familyComparisonStorage
 import com.example.ui.components.ATLAS_AFTER_OPENING_UNVERIFIED_FA
 import com.example.ui.components.ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA
 import com.example.ui.components.AtlasInfoDomain
@@ -21,6 +23,43 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
 class CatalogReferenceProfilesTest {
+    @Test
+    fun compareStorageUsesTheFamilyPolicyAndExactEdition() {
+        val records = parseCatalogReferenceProfiles(readText("src/data/clinical-rules/catalog-reference-profiles.json"))
+        fun item(key: String) = AtlasCompareItem(key, key, "formula", null, records.getValue(key), "", "", "", "", "")
+        val pair = listOf(item("base:biomil-plus-1"), item("base:biomil-2"))
+        pair.forEach {
+            assertEquals("برای شرایط اختصاصی نگهداری با داروساز مشورت کنید.", it.familyComparisonStorage())
+        }
+        val reviewed = item("base:razak-zinc-sulfate-5")
+        assertTrue(reviewed.familyComparisonStorage().contains("زیر ۳۰ درجه"))
+        assertEquals("نامشخص", reviewed.copy(key = "base:razak-zinc-sulfate-10").familyComparisonStorage())
+        val other = item("base:razak-zinc-sulfate-10")
+        assertEquals(other.profile!!.storageFa, other.familyComparisonStorage())
+        assertEquals("نامشخص", other.copy(profile = null).familyComparisonStorage())
+    }
+
+    @Test
+    fun matchingStorageEditionOnly() {
+        val raw = readText("src/data/clinical-rules/catalog-reference-profiles.json")
+        val records = parseCatalogReferenceProfiles(raw)
+        assertEquals("فقط قوطی قدیمی سرلاک حریره بادام ۴۰۰ گرمی با همین برچسب: پودر خشک را در جای خشک و خنک نگه دارید و درِ قوطی را محکم ببندید. پس از بازکردن تا ۳۰ روز و فقط پیش از تاریخ انقضا مصرف کنید. این مهلت برای غذای آماده نیست؛ باقی‌ماندهٔ غذای آماده را دور بریزید.", records.getValue("family:cerelac-almond-puree").packageStorageFa)
+        assertEquals("فقط کراتوزوم اوره ۱۵٪ فیس‌دوکس ۷۵ میلی‌لیتری با نشان 6M: مهلت مصرف پس از بازکردن ۶ ماه است.", records.getValue("pack:facedoux-keratosome-urea-15-75").packageStorageFa)
+        assertEquals("فقط اسپری گره‌بازکن بیبی‌فرست آووکادو و B5، ۱۵۰ میلی‌لیتری با نشان 6M: مهلت مصرف پس از بازکردن ۶ ماه است.", records.getValue("pack:baby-first-detangling-150").packageStorageFa)
+        assertEquals("فقط شربت سالبودیک کاسپین ۲ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۲۰ میلی‌لیتری: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و یخ‌زدگی نگهداری شود.", records.getValue("family:salbudic-caspian-120").packageStorageFa)
+        assertEquals("فقط شربت زینک سولفات رازک ۵ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۲۰ میلی‌لیتری: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری شود. از یخ‌زدگی محافظت کنید و درِ بطری را محکم ببندید.", records.getValue("base:razak-zinc-sulfate-5").packageStorageFa)
+        assertNull(records.getValue("base:razak-zinc-sulfate-10").packageStorageFa)
+    }
+
+    @Test
+    fun foreignStorageLabelsAreNotFamilyInstructions() {
+        val records = parseCatalogReferenceProfiles(readText("src/data/clinical-rules/catalog-reference-profiles.json"))
+        for (key in listOf("base:biomil-plus-1", "base:biomil-2", "base:biomil-soy", "family:ketof-behestan", "pack:nutricia-nutrinidrink-vanilla-400", "pack:neo-peques-probiotic-eight-vials", "pack:drasanvi-sananitos-appetite-150")) {
+            assertTrue(key, com.example.ui.components.hideReferenceStorageFromFamily(records.getValue(key)))
+        }
+        assertFalse(com.example.ui.components.hideReferenceStorageFromFamily(records.getValue("family:minophen-minoo")))
+    }
+
     @Test
     fun ownerPackOverlayOnlyChangesConfirmedSizes() {
         val raw = readText("src/data/clinical-rules/catalog-reference-profiles.json")
@@ -72,7 +111,7 @@ class CatalogReferenceProfilesTest {
         val labelKeys = setOf("base:aptamil-2", "base:aptamil-3", "base:bebelac-2", "base:bebelac-ar", "base:bebelac-comfort", "base:bebelac-lf", "base:biomil-2", "base:biomil-plus-1", "base:biomil-soy", "base:supramil-2", "family:alfamino-400-recall-review", "family:aptamil-ha2-400", "family:bebelac-ha-400", "family:bebelac-premature-400", "family:biomil-lf-400", "family:biomil-plus-3-400", "family:pre-aptamil-400", "family:truvital-1-400", "family:truvital-2-400", "family:truvital-ar", "pack:nutricia-nutrinidrink-vanilla-400")
         val preparedKeys = setOf("family:cefixime-tehranchemie", "family:cefixigen-behestan", "family:azithromycin-toliddaru", "family:amoxicillin-tehranchemie-125", "family:coamoxiclav-shafa-125", "pack:pepsomid-omid-50")
         val manufacturerKeys = setOf("family:cetirizine-daroupakhsh", "family:stadin-g-raha-200", "family:stadin-dc-raha-200", "family:stadin-d-raha-200")
-        assertEquals(72, references.length())
+        assertEquals(74, references.length())
         assertFalse(references.has("family:ketotifen-kharazmi-60"))
         assertFalse(references.has("family:acetaminophen-emad"))
         assertFalse(references.has("family:acetaminophen-soha"))
