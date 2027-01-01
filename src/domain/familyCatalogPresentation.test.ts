@@ -25,3 +25,9 @@ test('family comparison allows removing a selected product and caps selection at
   assert.deepEqual(toggleAtlasSelection(selected, selected[0]), selected.slice(1));
   assert.deepEqual(toggleAtlasSelection(selected, { key: 'e', group: 'medicine' }), selected);
 });
+
+test('different strengths remain distinct in a family comparison', async () => {
+  const { compareAtlasField } = await import('./atlasComparison.ts');
+  assert.equal(compareAtlasField('120 mg/5 mL', '60 mg/5 mL'), 'different_text');
+  assert.equal(compareAtlasField(null, '120 mg/5 mL'), 'unknown');
+});
