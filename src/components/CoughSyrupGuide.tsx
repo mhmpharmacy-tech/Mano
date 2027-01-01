@@ -48,7 +48,12 @@ function VolumeCheck({product}:{product:AtlasProduct}) {
   const thymexPlusReference = product.key === 'family:thymex-plus-irandarouk-140' &&
     entry?.visual.sourceProductKey === product.key &&
     entry.visual.sha256 === '902a18e46c22e76ab75469521040eec03280f20ffa46eac3f8fcc4267c9cc310';
-  const referenceOnly = approvedPeliomReference || thymexPlusReference;
+  // The existing owner-approved front-panel artwork is a family reference only.
+  const thymexFamilyReference = product.key === 'family:thymex-irandarouk' &&
+    entry?.visual.ownerVisualApproved === true &&
+    entry.visual.sourceProductKey === product.key &&
+    entry.visual.sha256 === '7adb895772969b8c7143136f83f90fcc7dfd63c06cd3c7d306c83018e0d63b5c';
+  const referenceOnly = approvedPeliomReference || thymexPlusReference || thymexFamilyReference;
   const visual = entry && (!entry.representative || referenceOnly) &&
     !entry.visual.identityConflictReferenceOnly && entry.visual.productKey === product.key
     ? entry.visual : undefined;
@@ -72,6 +77,7 @@ function VolumeCheck({product}:{product:AtlasProduct}) {
           href={'#/product-atlas/' + encodeURIComponent(product.key)}>مشخصات همین شربت در اطلس</a>
         {approvedPeliomReference && visual && !photoFailed && <p className="text-xs">مرجع ظاهر بستهٔ ۱۲۰ میلی‌لیتری. غلظت و فرمول را با برچسب بطری تطبیق دهید و مقدار مصرف را از تصویر تعیین نکنید.</p>}
         {thymexPlusReference && visual && !photoFailed && <p className="text-xs">تصویر سازنده برای تیمکس پلاس ۱۴۰ میلی‌لیتری. نام و غلظت را از برچسب همین بطری تطبیق دهید و مقدار مصرف را از تصویر تعیین نکنید.</p>}
+        {thymexFamilyReference && visual && !photoFailed && <p className="text-xs">تصویر نمایندهٔ ظاهر تیمکس ساده است. نام، غلظت و حجم کل را با برچسب همین بطری تطبیق دهید. مقدار هر نوبت را از تصویر تعیین نکنید.</p>}
         {product.key === 'family:thymex-irandarouk' && <p className="text-xs">برای تیمکس ساده، بسته‌های ۱۲۰ و ۱۴۰ میلی‌لیتری ثبت شده‌اند. حجم کل بطری را از روی همان بسته تطبیق دهید و در کادر حجم هر نوبت وارد نکنید.</p>}
         {(!visual || photoFailed) && <p className="text-xs">تصویر دقیق این بسته در دسترس نیست.</p>}
       </div>
