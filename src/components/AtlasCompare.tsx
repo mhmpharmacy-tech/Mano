@@ -1,3 +1,5 @@
+import { reviewedComparisonIdentity } from '../domain/atlasComparison.ts';
+import packReviews from '../data/clinical-rules/catalog-owner-confirmed-packs.json';
 import { useContext } from 'react';
 import { PackageSelection, usePackageSelection } from './AtlasQuickCompare.tsx';
 import { atlasDisplayableIdentificationReference } from '../domain/atlasResidualReference.ts';
@@ -123,7 +125,7 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
   const toggleProduct = useCallback((product: Product) => {
     setSelected(previous => toggleAtlasSelection(previous, product, group));
   }, [setSelected, group]);
-  const fields = useMemo(() => summarizeAtlasComparison(selected.map(product => product.reportedIdentity ?? {})), [selected]);
+  const fields = useMemo(() => summarizeAtlasComparison(selected.map(product => reviewedComparisonIdentity(product, packReviews.entries))), [selected]);
   const differences = fields.filter(field => field.differs);
   const incomplete = fields.filter(field => field.incomplete);
   const reset = () => { setExpanded(false); setSelected([]); resetSearch(n => n + 1); };
