@@ -423,7 +423,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "Meyer Organics انگلستان (زیرمجموعه Vitabiotics)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:meyer-mim-drops",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/Mim-Drops-Meyer-2.jpg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در جای خنک و خشک، دور از نور و دسترس کودکان نگهداری شود و در ظرف محکم بسته باشد.",
+        "afterOpeningOrPreparationFa": "در ظرف محکم بسته نگهداری شود."
+      }
     },
     "base:meyer-mim-syrup": {
       "group": "supplement",
@@ -435,7 +447,23 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "Meyer Organics انگلستان (زیرمجموعه Vitabiotics)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:meyer-mim-syrup",
+        "referenceLead": "https://www.davacenter.com/product/vitabiotics-orange-syrup-200ml/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "پیش از بازشدن: منبع داروخانه‌ای: زیر ۲۵ درجه، خشک و خنک؛ برچسب اصلی بررسی شود. | پس از بازشدن/آماده‌سازی: طبق همان منبع درب بطری محکم بسته شود؛ الزام یخچال مشخص نشده. | مهلت دورریختن: منبع ثانویه حداکثر ۳ ماه پس از بازشدن را گزارش می‌کند؛ نیازمند تطبیق بسته.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: منبع داروخانه‌ای: زیر ۲۵ درجه، خشک و خنک؛ برچسب اصلی بررسی شود.",
+          "inUse": "پس از بازشدن/آماده‌سازی: طبق همان منبع درب بطری محکم بسته شود؛ الزام یخچال مشخص نشده.",
+          "discard": "مهلت دورریختن: منبع ثانویه حداکثر ۳ ماه پس از بازشدن را گزارش می‌کند؛ نیازمند تطبیق بسته."
+        }
+      }
     },
     "base:sandrous-multivitamin-zinc": {
       "group": "supplement",
@@ -493,7 +521,23 @@
       ],
       "strengthReported": "۷ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "کیمیا سلامت ایرانیان (پروانه) / فارمانوترا ایتالیا (صاحب برند)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:pharmanutra-sideral-gocce",
+        "referenceLead": "https://digionlinepharmacy.com/product/sideral-gocce/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "پیش از بازشدن: برای بسته ۳۰ میلی‌لیتری همراه ساشه، منابع داروخانه‌ای دمای کمتر از ۲۵ درجه و دور از نور و رطوبت را گزارش کرده‌اند. | پس از بازشدن/آماده‌سازی: پس از ترکیب پودر و مایع در یخچال؛ دمای دقیق نسخه INT. نیازمند تطبیق برچسب است. | مهلت دورریختن: یک ماه پس از آماده‌سازی در منابع داروخانه‌ای گزارش شده؛ برچسب نسخه INT. و تاریخ انقضا بررسی شود.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: برای بسته ۳۰ میلی‌لیتری همراه ساشه، منابع داروخانه‌ای دمای کمتر از ۲۵ درجه و دور از نور و رطوبت را گزارش کرده‌اند.",
+          "inUse": "پس از بازشدن/آماده‌سازی: پس از ترکیب پودر و مایع در یخچال؛ دمای دقیق نسخه INT. نیازمند تطبیق برچسب است.",
+          "discard": "مهلت دورریختن: یک ماه پس از آماده‌سازی در منابع داروخانه‌ای گزارش شده؛ برچسب نسخه INT. و تاریخ انقضا بررسی شود."
+        }
+      }
     },
     "base:eurhovital-ferrokids": {
       "group": "supplement",
@@ -1122,7 +1166,19 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "امید دارو سلامت",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:dayonix-kidssi-ad",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/06/Dayonix-Kidssi-AD-Drops.jpg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در محل خشک و خنک، دور از گرما و نور نگهداری شود.",
+        "afterOpeningOrPreparationFa": "پس از بازکردن در یخچال نگهداری شود و حداکثر تا ۳۰ روز مصرف شود."
+      }
     },
     "base:zisttakhmir-pedilact": {
       "group": "supplement",
@@ -1271,7 +1327,23 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "تک ژن فارما",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:takgene-biolact",
+        "referenceLead": "https://sabads.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D8%A7%DB%8C%D9%88-%D9%84%D8%A7%DA%A9%D8%AA-%D8%AA%DA%A9-%DA%98%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "پیش از بازشدن: طبق منابع داروخانه‌ای، در محیط خشک و خنک و دور از نور؛ دمای دقیق قبل از بازشدن ذکر نشده. | پس از بازشدن/آماده‌سازی: یک منبع داروخانه‌ای نگهداری پس از بازشدن در ۲ تا ۸ درجه را گزارش می‌کند؛ نیازمند تطبیق برچسب. | مهلت دورریختن: یک ماه پس از بازکردن طبق گزارش منبع دوم؛ برچسب همین بسته ملاک است.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: طبق منابع داروخانه‌ای، در محیط خشک و خنک و دور از نور؛ دمای دقیق قبل از بازشدن ذکر نشده.",
+          "inUse": "پس از بازشدن/آماده‌سازی: یک منبع داروخانه‌ای نگهداری پس از بازشدن در ۲ تا ۸ درجه را گزارش می‌کند؛ نیازمند تطبیق برچسب.",
+          "discard": "مهلت دورریختن: یک ماه پس از بازکردن طبق گزارش منبع دوم؛ برچسب همین بسته ملاک است."
+        }
+      }
     },
     "base:takgene-biokid": {
       "group": "supplement",
@@ -1289,7 +1361,23 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر",
+      "authorizationHolderReported": "تک ژن فارما",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:takgene-biokid",
+        "referenceLead": "https://www.davacenter.com/product/takgene-bio-kid-no-15/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر",
+        "storageFa": "پیش از بازشدن: طبق منبع داروخانه‌ای ساشه بایوکید تک ژن فارما، جای خشک و خنک دور از نور مستقیم؛ دمای عددی و الزام یخچال مشخص نشده. | پس از بازشدن/آماده‌سازی: مدت و دمای نگهداری پس از مخلوط کردن در منبع مشخص نشده است. | مهلت دورریختن: مهلت پس از مخلوط کردن نامعلوم؛ بروشور اصلی بررسی شود.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: طبق منبع داروخانه‌ای ساشه بایوکید تک ژن فارما، جای خشک و خنک دور از نور مستقیم؛ دمای عددی و الزام یخچال مشخص نشده.",
+          "inUse": "پس از بازشدن/آماده‌سازی: مدت و دمای نگهداری پس از مخلوط کردن در منبع مشخص نشده است.",
+          "discard": "مهلت دورریختن: مهلت پس از مخلوط کردن نامعلوم؛ بروشور اصلی بررسی شود."
+        }
+      }
     },
     "base:gmp-prokid-drops": {
       "group": "supplement",
@@ -1301,7 +1389,23 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "گسترش میلاد فارمد",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:gmp-prokid-drops",
+        "referenceLead": "https://sabads.com/product/gostaresh-milad-pharmed-prokid-oral-drops-15ml/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "پیش از بازشدن: طبق دو منبع داروخانه‌ای برای قطره پروکید پویا ۱۵ میلی‌لیتری، خشک و دور از نور، کمتر از ۲۵ درجه؛ برچسب اصلی لازم است. | پس از بازشدن/آماده‌سازی: پس از بازشدن در یخچال طبق منابع داروخانه‌ای؛ محدوده عددی دمای یخچال در منابع مذکور مشخص نشده. | مهلت دورریختن: تا سه ماه پس از بازشدن در صورت نگهداری در یخچال طبق منابع داروخانه‌ای؛ تأیید بروشور اصلی باقی است.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: طبق دو منبع داروخانه‌ای برای قطره پروکید پویا ۱۵ میلی‌لیتری، خشک و دور از نور، کمتر از ۲۵ درجه؛ برچسب اصلی لازم است.",
+          "inUse": "پس از بازشدن/آماده‌سازی: پس از بازشدن در یخچال طبق منابع داروخانه‌ای؛ محدوده عددی دمای یخچال در منابع مذکور مشخص نشده.",
+          "discard": "مهلت دورریختن: تا سه ماه پس از بازشدن در صورت نگهداری در یخچال طبق منابع داروخانه‌ای؛ تأیید بروشور اصلی باقی است."
+        }
+      }
     },
     "base:gmp-prokid-sachet": {
       "group": "supplement",
@@ -1313,7 +1417,23 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "ساشه / پودر خوراکی",
+      "authorizationHolderReported": "گسترش میلاد فارمد",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:gmp-prokid-sachet",
+        "referenceLead": "https://daroozhi.com/brand/gostaresh-milad-pharmed/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "ساشه / پودر خوراکی",
+        "storageFa": "پیش از بازشدن: طبق منبع داروخانه‌ای ساشه پروکید ۱۰ عددی، محل خشک و خنک؛ محدوده عددی مشخص نشده. | پس از بازشدن/آماده‌سازی: شرایط نگهداری مخلوط آماده در منبع مشخص نشده؛ دستور قطره به ساشه تعمیم داده نشود. | مهلت دورریختن: مهلت مخلوط آماده مشخص نشده؛ بروشور اصلی بررسی شود.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: طبق منبع داروخانه‌ای ساشه پروکید ۱۰ عددی، محل خشک و خنک؛ محدوده عددی مشخص نشده.",
+          "inUse": "پس از بازشدن/آماده‌سازی: شرایط نگهداری مخلوط آماده در منبع مشخص نشده؛ دستور قطره به ساشه تعمیم داده نشود.",
+          "discard": "مهلت دورریختن: مهلت مخلوط آماده مشخص نشده؛ بروشور اصلی بررسی شود."
+        }
+      }
     },
     "base:gmp-protect-pouya": {
       "group": "supplement",
@@ -1331,7 +1451,23 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "گسترش میلاد فارمد",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:gmp-protect-pouya",
+        "referenceLead": "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%B1%D9%88%D8%AA%DA%A9%D8%AA-%D9%BE%D9%88%DB%8C%D8%A7-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-protect-pouya-15-ml-drop/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "پیش از بازشدن: داروخانه آسام برای قطره پروتکت پویا ۱۵ میلی‌لیتری نگهداری در دمای محیط بدون نیاز به یخچال را گزارش کرده است؛ محدوده عددی و مرحله پیش از بازشدن به‌صراحت تفکیک نشده‌اند. | پس از بازشدن/آماده‌سازی: شرایط اختصاصی پس از بازشدن مشخص نشده است؛ شرایط قطره پروکید به پروتکت تعمیم داده نشود. | مهلت دورریختن: مهلت پس از بازشدن مشخص نشده است؛ بروشور اصلی همان فرآورده بررسی شود.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: داروخانه آسام برای قطره پروتکت پویا ۱۵ میلی‌لیتری نگهداری در دمای محیط بدون نیاز به یخچال را گزارش کرده است؛ محدوده عددی و مرحله پیش از بازشدن به‌صراحت تفکیک نشده‌اند.",
+          "inUse": "پس از بازشدن/آماده‌سازی: شرایط اختصاصی پس از بازشدن مشخص نشده است؛ شرایط قطره پروکید به پروتکت تعمیم داده نشود.",
+          "discard": "مهلت دورریختن: مهلت پس از بازشدن مشخص نشده است؛ بروشور اصلی همان فرآورده بررسی شود."
+        }
+      }
     },
     "base:parsilact-kidiflora": {
       "group": "supplement",
@@ -1349,7 +1485,23 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "ساشه خوراکی",
+      "authorizationHolderReported": "پردیس رشد مهرگان",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:parsilact-kidiflora",
+        "referenceLead": "https://www.parsilact.com/product/life5/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "ساشه خوراکی",
+        "storageFa": "پیش از بازشدن: طبق صفحه فعلی سازنده برای بسته ۲۰ ساشه یک گرمی: زیر ۲۵ درجه، خشک و دور از نور مستقیم؛ اعتبار اعلام‌شده ۱۸ ماه از تولید، نه مهلت مخلوط آماده. | پس از بازشدن/آماده‌سازی: طبق راهنمای سازنده، پس از مخلوط کردن با غذای غیر داغ یا مایع، بلافاصله مصرف شود. | مهلت دورریختن: برای مخلوط آماده، سازنده مصرف بلافاصله را ذکر کرده است؛ مهلت نگهداری اضافه تأیید نشده.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: طبق صفحه فعلی سازنده برای بسته ۲۰ ساشه یک گرمی: زیر ۲۵ درجه، خشک و دور از نور مستقیم؛ اعتبار اعلام‌شده ۱۸ ماه از تولید، نه مهلت مخلوط آماده.",
+          "inUse": "پس از بازشدن/آماده‌سازی: طبق راهنمای سازنده، پس از مخلوط کردن با غذای غیر داغ یا مایع، بلافاصله مصرف شود.",
+          "discard": "مهلت دورریختن: برای مخلوط آماده، سازنده مصرف بلافاصله را ذکر کرده است؛ مهلت نگهداری اضافه تأیید نشده."
+        }
+      }
     },
     "base:yomogi-capsule": {
       "group": "supplement",
@@ -1367,7 +1519,23 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کپسول خوراکی",
+      "authorizationHolderReported": "آیریانیک",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:yomogi-capsule",
+        "referenceLead": "https://darunex.com/product/yomogi-irianic-capsule/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "کپسول خوراکی",
+        "storageFa": "پیش از بازشدن: داروخانه دارونکس برای یوموگی آیریانیک ۲۰ کپسولی نگهداری در دمای اتاق، دور از نور و رطوبت را گزارش کرده؛ محدوده عددی و بروشور اصلی تأیید نشده‌اند. | پس از بازشدن/آماده‌سازی: شرایط اختصاصی پس از بازکردن کپسول یا اختلاط در منبع مشخص نشده است. | مهلت دورریختن: مهلت پس از بازکردن کپسول مشخص نشده است؛ برچسب همان بسته بررسی شود.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: داروخانه دارونکس برای یوموگی آیریانیک ۲۰ کپسولی نگهداری در دمای اتاق، دور از نور و رطوبت را گزارش کرده؛ محدوده عددی و بروشور اصلی تأیید نشده‌اند.",
+          "inUse": "پس از بازشدن/آماده‌سازی: شرایط اختصاصی پس از بازکردن کپسول یا اختلاط در منبع مشخص نشده است.",
+          "discard": "مهلت دورریختن: مهلت پس از بازکردن کپسول مشخص نشده است؛ برچسب همان بسته بررسی شود."
+        }
+      }
     },
     "base:eurhovital-omega3-plus": {
       "group": "supplement",
@@ -1486,7 +1654,23 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "کیان سلامت پایدار (تحت لیسانس Pedorifamp پرتغال)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:pediabest-omega3",
+        "referenceLead": "https://multikade.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D9%84%DB%8C%D9%85%D9%88-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA-150-%D9%85%DB%8C%D9%84/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "پیش از بازشدن: برای بطری لیمویی ۱۵۰ میلی‌لیتری، محل خشک و خنک در منبع داروخانه ذکر شده است. | پس از بازشدن/آماده‌سازی: اطلاعات عمومی برند و منبع ایرانی، پس از باز شدن نگهداری در یخچال را ذکر می‌کنند. | مهلت دورریختن: ۳۰ روز پس از باز شدن طبق اطلاعات برند. دستور بطری ایران باید تطبیق داده شود.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: برای بطری لیمویی ۱۵۰ میلی‌لیتری، محل خشک و خنک در منبع داروخانه ذکر شده است.",
+          "inUse": "پس از بازشدن/آماده‌سازی: اطلاعات عمومی برند و منبع ایرانی، پس از باز شدن نگهداری در یخچال را ذکر می‌کنند.",
+          "discard": "مهلت دورریختن: ۳۰ روز پس از باز شدن طبق اطلاعات برند. دستور بطری ایران باید تطبیق داده شود."
+        }
+      }
     },
     "base:eternivit-omega3": {
       "group": "supplement",
@@ -1514,7 +1698,23 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "روشا زیست پارسین (تحت لیسانس انگلستان)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:eternivit-omega3",
+        "referenceLead": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A7%D8%AA%D8%B1%D9%86%DB%8C%D9%88%DB%8C%D8%AA-150-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "پیش از بازشدن: صفحه برند برای بطری پرتقالی محل خشک با دمای زیر ۲۵ درجه ذکر می‌کند. | پس از بازشدن/آماده‌سازی: برند تغییر احتمالی بوی فرآورده پس از باز شدن را ذکر کرده است. دما یا الزام یخچال برای بطری بازشده مشخص نشده است. | مهلت دورریختن: مهلت اختصاصی پس از باز شدن در منبع برند مشخص نشده است.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: صفحه برند برای بطری پرتقالی محل خشک با دمای زیر ۲۵ درجه ذکر می‌کند.",
+          "inUse": "پس از بازشدن/آماده‌سازی: برند تغییر احتمالی بوی فرآورده پس از باز شدن را ذکر کرده است. دما یا الزام یخچال برای بطری بازشده مشخص نشده است.",
+          "discard": "مهلت دورریختن: مهلت اختصاصی پس از باز شدن در منبع برند مشخص نشده است."
+        }
+      }
     },
     "base:vitabiotics-osteocare": {
       "group": "supplement",
@@ -1676,7 +1876,18 @@
       ],
       "strengthReported": "۵۰۰ میلی‌گرم (mg) / ۶ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "تحت لیسانس HealthAid انگلستان",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:healthaid-argitall",
+        "referenceLead": "https://darunex.com/wp-content/uploads/2024/12/%D8%AE%D8%B1%DB%8C%D8%AF-%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D8%B1%DA%98%DB%8C%D8%AA%D8%A7%D9%84-%D9%87%D9%84%D8%AB-%D8%A7%DB%8C%D8%AF-scaled.jpg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در محل خشک و خنک و دور از دسترس کودکان نگهداری شود."
+      }
     },
     "base:kinder-l-arginine-plus": {
       "group": "appetite_growth",
@@ -1859,7 +2070,18 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم موضعی",
+      "authorizationHolderReported": "ایران آوندفر",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:irox-nappy-cream-10",
+        "referenceLead": "https://iroxcare.com/product/کرم-محافظ-پای-بچه-ایروکس-صورتی/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "کرم موضعی",
+        "storageFa": "در دمای اتاق، دور از نور خورشید و دسترس کودکان نگهداری شود."
+      }
     },
     "base:irox-nappy-cream-20": {
       "group": "skin_care",
@@ -1871,7 +2093,18 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم موضعی",
+      "authorizationHolderReported": "ایران آوندفر",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:irox-nappy-cream-20",
+        "referenceLead": "https://iroxcare.com/product/کرم-پیش-محافظ-پای-کودک/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "کرم موضعی",
+        "storageFa": "در دمای اتاق، دور از دسترس کودکان نگهداری شود."
+      }
     },
     "base:firooz-nappy-cream-calendula": {
       "group": "skin_care",
@@ -2081,7 +2314,18 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر شیر خشک",
+      "authorizationHolderReported": "نوتریشیا (Nutricia / Danone)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:aptamil-pepti-1",
+        "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D9%BE%D8%AA%DB%8C-1/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر شیر خشک",
+        "storageFa": "شواهد ۲۰۲۶۱۲۲۳: طبق صفحه بریتانیا: جای خنک و خشک، نه یخچال؛ چهار هفته پس از بازشدن."
+      }
     },
     "base:aptamil-pepti-2": {
       "group": "formula",
@@ -2127,7 +2371,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر شیر خشک",
+      "authorizationHolderReported": "نستله (Nestlé)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:nan-optipro-2",
+        "referenceLead": "https://daroomaroo.com/wp-content/uploads/2023/11/d8b4db8cd8b1-d8aed8b4daa9-d986d8a7d986-dbb2-d8a7d988d9bed8aadb8c-d9bed8b1d988-d986d8b3d8aad984d987-d985d986d8a7d8b3d8a8-dbb6-d8aad8a7_6551782a1b67c.jpeg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر شیر خشک",
+        "storageFa": "در جای خشک و خنک نگهداری شود؛ پیش از تاریخ انقضای درج‌شده زیر قوطی مصرف شود.",
+        "afterOpeningOrPreparationFa": "فقط پودر خشک: هر بار پس از مصرف در قوطی را محکم ببندید؛ پودر تا سه هفته پس از باز کردن قوطی قابل مصرف است."
+      }
     },
     "base:nan-optipro-3": {
       "group": "formula",
@@ -2139,7 +2395,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر شیر خشک",
+      "authorizationHolderReported": "نستله (Nestlé)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:nan-optipro-3",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/6-1.jpg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر شیر خشک",
+        "storageFa": "پس از بازکردن قوطی، پودر را در جای خشک و خنک نگه دارید. درِ قوطی را بعد از هر بار مصرف محکم ببندید.",
+        "afterOpeningOrPreparationFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست."
+      }
     },
     "base:nan-ha-1": {
       "group": "formula",
@@ -2207,7 +2475,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر شیر خشک",
+      "authorizationHolderReported": "میلوپا / نوتریشیا (Milupa / Nutricia)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:bebelac-3",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/779.jpg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر شیر خشک",
+        "storageFa": "پس از بازکردن قوطی، پودر را در جای خشک و خنک نگه دارید. در یخچال نگذارید.",
+        "afterOpeningOrPreparationFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۴ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست."
+      }
     },
     "base:bebelac-ar": {
       "group": "formula",
@@ -2397,7 +2677,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر شیر خشک",
+      "authorizationHolderReported": "نستله ایران (Nestlé سوئیس)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:guigoz-1",
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-1-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-Guigoz-1-Milk-Powder-3.jpg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر شیر خشک",
+        "storageFa": "فقط برای قوطی ۴۰۰ گرمی: پس از بازکردن، درِ قوطی را محکم ببندید و پودر را در جای خشک و خنک نگه دارید.",
+        "afterOpeningOrPreparationFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست."
+      }
     },
     "family:cerelac-wheat-milk": {
       "group": "food",
@@ -2811,10 +3103,26 @@
       "manufacturerReported": "داروسازی تولید دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "تیمول",
+          "1–1.5 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱–۱٫۵ میلی‌گرم (mg) تیمول / ۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت",
+      "authorizationHolderReported": "داروسازی تولید دارو",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bronchotidi-toliddaru",
+        "referenceLead": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "1–1.5 mg تیمول / 5 mL"
+      }
     },
     "family:pelargin-drops": {
       "group": "cough",
@@ -2886,10 +3194,26 @@
       "manufacturerReported": "اهورادارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "عصاره خشک برگ عشقه",
+          "35 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۳۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت",
+      "authorizationHolderReported": "اهورادارو",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ivoramy-kids-ahura",
+        "referenceLead": "https://shafacenter.com/product/syrup-anti-head-fh-kids-ay-and-ra-my-ah-and-ra-dar-and-60-ml/",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "35 mg / 5 mL"
+      }
     },
     "family:pedi-cough-dineh": {
       "group": "cough",
@@ -4038,6 +4362,22 @@
         "original": "100 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-29kk",
         "approvalGranted": false
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "authorizationHolderReported": "داروسازی اکسیر",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:loprax-exir",
+        "referenceLead": "https://pillix.ir/medicine/med-29kk",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پیش از بازشدن: بروشور ثبت‌شده لوپراکس اکسیر ۱۰۰ mg/5 mL در اوکراین (۵۰ یا ۱۰۰ میلی‌لیتر): حداکثر ۳۰ درجه در بسته اصلی؛ برچسب بازار ایران هنوز تطبیق نشده است. | پس از بازشدن/آماده‌سازی: طبق همان بروشور و گزارش داروخانه ایرانی: حداکثر ۲۵ درجه یا یخچال ۲ تا ۸ درجه؛ از یخ‌زدگی محافظت شود. صرفاً برای بازبینی داروساز. | مهلت دورریختن: در بروشور بازار اوکراین: ۷ روز در دمای حداکثر ۲۵ درجه یا ۱۴ روز در یخچال؛ برای بسته ایران تأیید مستقل لازم است.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: بروشور ثبت‌شده لوپراکس اکسیر ۱۰۰ mg/5 mL در اوکراین (۵۰ یا ۱۰۰ میلی‌لیتر): حداکثر ۳۰ درجه در بسته اصلی؛ برچسب بازار ایران هنوز تطبیق نشده است.",
+          "inUse": "پس از بازشدن/آماده‌سازی: طبق همان بروشور و گزارش داروخانه ایرانی: حداکثر ۲۵ درجه یا یخچال ۲ تا ۸ درجه؛ از یخ‌زدگی محافظت شود. صرفاً برای بازبینی داروساز.",
+          "discard": "مهلت دورریختن: در بروشور بازار اوکراین: ۷ روز در دمای حداکثر ۲۵ درجه یا ۱۴ روز در یخچال؛ برای بسته ایران تأیید مستقل لازم است."
+        }
       }
     },
     "family:cefixigen-behestan": {
@@ -5074,7 +5414,9 @@
         "referenceLead": "https://pillix.ir/medicine/med-um0a",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "قطره بینی",
+      "authorizationHolderReported": "رامو فارمین"
     },
     "family:normonix-jaber": {
       "group": "medicine",
@@ -5303,7 +5645,9 @@
         "referenceLead": "https://pillix.ir/medicine/med-50m8",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "قطره بینی",
+      "authorizationHolderReported": "داروسازی تولید دارو"
     },
     "family:saline-amin-drop": {
       "group": "medicine",
@@ -5520,7 +5864,18 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت",
+      "authorizationHolderReported": "امید دارو سلامت (برند دایونیکس فارما آلمان)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:kidssi-appetite",
+        "referenceLead": "https://darumika.com/wp-content/uploads/2024/01/22-41.webp",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "در جای خشک و خنک، محافظت‌شده از گرما و نور نگهداری شود."
+      }
     },
     "family:argibest-nutribest": {
       "group": "appetite_growth",
@@ -5584,7 +5939,18 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت",
+      "authorizationHolderReported": "داروسازی پارس حیان",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pediabest-arginine",
+        "referenceLead": "https://multikade.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%84-%D8%A2%D8%B1%DA%98%DB%8C%D9%86%DB%8C%D9%86-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "شواهد ۲۰۲۶۱۲۲۳: پس از بازشدن (30 روز): یخچال؛ شرکت در متن صفحه برای این شرط دمای عددی درج نکرده است."
+      }
     },
     "family:pediabest-multivitamin": {
       "group": "supplement",
@@ -5652,7 +6018,18 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت",
+      "authorizationHolderReported": "کیان سلامت پایدار",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pediabest-multivitamin",
+        "referenceLead": "https://sabads.com/product/pedia-best-multivitamin/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "شواهد ۲۰۲۶۱۲۲۳: پس از بازشدن (30 روز): یخچال؛ شرکت در متن صفحه برای این شرط دمای عددی درج نکرده است."
+      }
     },
     "family:colicez-vitane": {
       "group": "colic_support",
@@ -5705,7 +6082,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "محلول خوراکی",
+      "authorizationHolderReported": "Nurse Harvey's (تحت لیسانس در ایران)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:gripe-mixture-nurse-harveyse",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/10/Nurse-Harveyse-Gripe-Mixture-145.jpg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "محلول خوراکی",
+        "storageFa": "داخل جعبه در محل خشک و خنک، دور از نور و دسترس کودکان نگهداری شود.",
+        "afterOpeningOrPreparationFa": "پس از هر بار مصرف در بطری را محکم ببندید و حداکثر تا ۴ هفته پس از اولین بازکردن مصرف کنید."
+      }
     },
     "family:dentikid-barij": {
       "group": "teething",
@@ -5741,7 +6130,18 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "خمیردندان",
+      "authorizationHolderReported": "تولیدی بهداشتی روژین",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:vione-bubblegum-60",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/11/vi-one-kids-toothpaste-60-g-description-توضیحات-خمیر-دندان-کودک-وی-وان-60-گرم.webp",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "خمیردندان",
+        "storageFa": "در جای خشک و خنک، دور از تابش مستقیم نور خورشید و دور از دسترس کودکان نگهداری شود."
+      }
     },
     "family:misswake-kitty-50": {
       "group": "oral_care",
@@ -5765,7 +6165,18 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "خمیردندان",
+      "authorizationHolderReported": "تحت لیسانس Misswake سوئیس",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:misswake-labubu-50",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2026/09/خمیر-دندان-ژله-ای-کودک-لبوبو-میس-3.jpg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "خمیردندان",
+        "storageFa": "فقط مدل آبی توتی‌فروتی: در محل خشک و خنک، دمای ۲۰ تا ۳۰ درجه سانتی‌گراد و دور از تابش مستقیم نور خورشید نگهداری شود."
+      }
     },
     "family:firooz-zinc-10-50": {
       "group": "diaper_care",
@@ -6033,7 +6444,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر مکمل غذایی",
+      "authorizationHolderReported": "Abbott (آمریکا)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pediasure-fsmp-400",
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D9%BE%D8%AF%DB%8C%D8%A7%D8%B4%D9%88%D8%B1-pediasure-3.jpg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر مکمل غذایی",
+        "storageFa": "فقط برای مدل وانیلی قوطی ۴۰۰ گرمی: پس از بازکردن، درِ قوطی را محکم ببندید و پودر را در جای خشک و خنک نگه دارید. در یخچال نگذارید.",
+        "afterOpeningOrPreparationFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست."
+      }
     },
     "family:guigoz-2-400": {
       "group": "formula",
@@ -6541,6 +6964,22 @@
         "original": "200 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-98oj",
         "approvalGranted": false
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "authorizationHolderReported": "دارو سازی فارابی",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:faramox-bd-200",
+        "referenceLead": "https://pillix.ir/medicine/med-98oj",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پیش از بازشدن: راهنمای ثانویه اختصاصی فاراموکس BD، غلظت ۲۰۰ mg/5 mL و حجم ۷۰ میلی‌لیتر: محیط خشک، زیر ۳۰ درجه؛ بروشور اصلی فارابی هنوز تطبیق نشده است. | پس از بازشدن/آماده‌سازی: طبق راهنمای ثانویه، سوسپانسیون آماده در یخچال یا دمای اتاق قابل نگهداری است؛ از یخ‌زدگی محافظت شود. محدوده عددی دمای اتاق و یخچال در منبع مشخص نشده است. | مهلت دورریختن: طبق راهنمای ثانویه: ۱۴ روز در یخچال یا ۷ روز در دمای اتاق؛ نیازمند تأیید بروشور اصلی همان بسته.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: راهنمای ثانویه اختصاصی فاراموکس BD، غلظت ۲۰۰ mg/5 mL و حجم ۷۰ میلی‌لیتر: محیط خشک، زیر ۳۰ درجه؛ بروشور اصلی فارابی هنوز تطبیق نشده است.",
+          "inUse": "پس از بازشدن/آماده‌سازی: طبق راهنمای ثانویه، سوسپانسیون آماده در یخچال یا دمای اتاق قابل نگهداری است؛ از یخ‌زدگی محافظت شود. محدوده عددی دمای اتاق و یخچال در منبع مشخص نشده است.",
+          "discard": "مهلت دورریختن: طبق راهنمای ثانویه: ۱۴ روز در یخچال یا ۷ روز در دمای اتاق؛ نیازمند تأیید بروشور اصلی همان بسته."
+        }
       }
     },
     "family:vivakids-ferosis-drops-30": {
@@ -6749,7 +7188,18 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "کیان سلامت پایدار",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pediabest-multivitamin-drops-30",
+        "referenceLead": "https://www.davacenter.com/product/pedia-best-multi-vitamin-drop-30ml/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "شواهد ۲۰۲۶۱۲۲۳: پس از بازشدن (30 روز): یخچال؛ شرکت در متن صفحه برای این شرط دمای عددی درج نکرده است."
+      }
     },
     "family:vitane-vitaglobin-drops-30": {
       "group": "supplement",
@@ -6959,7 +7409,17 @@
       ],
       "strengthReported": "۱۰۰۰ واحد بین‌المللی بر میلی‌لیتر (واحد بین‌المللی (IU)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قطره خوراکی",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pediabest-d3-30",
+        "referenceLead": "https://www.davacenter.com/product/pedia-best-vitamin-d3-drop-30-ml/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "شواهد ۲۰۲۶۱۲۲۳: پس از بازشدن (50 روز): یخچال؛ شرکت در متن صفحه برای این شرط دمای عددی درج نکرده است."
+      }
     },
     "family:vitabiotics-ultra-d3-30": {
       "group": "supplement",
@@ -6977,7 +7437,19 @@
       ],
       "strengthReported": "۱۰۰۰ واحد بین‌المللی (IU) / میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "ویتا آریا",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:vitabiotics-ultra-d3-30",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/بروشورقطره-اولترا-د3-1000-ویتابیوتیکس.jpg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "داخل جعبه، در جای خشک و خنک، دور از نور و دسترس کودکان نگهداری شود.",
+        "afterOpeningOrPreparationFa": "پس از باز شدن بطری حداکثر تا ۳ ماه مصرف شود؛ درب ظرف کاملاً بسته شود."
+      }
     },
     "family:bsk-kid3-15": {
       "group": "supplement",
@@ -7198,7 +7670,18 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت",
+      "authorizationHolderReported": "کیان سلامت پایدار",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pediabest-zinc-plus-multi-150",
+        "referenceLead": "https://www.davacenter.com/product/pedia-best-zinc-plus-multi-150-ml/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "شواهد ۲۰۲۶۱۲۲۳: پس از بازشدن (30 روز): یخچال؛ شرکت در متن صفحه برای این شرط دمای عددی درج نکرده است."
+      }
     },
     "family:vitane-multi-iron-zinc-30": {
       "group": "supplement",
@@ -8863,10 +9346,46 @@
       "manufacturerReported": "داروسازی طب مفید نیکان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مونته لوکاست (به صورت سدیم)",
+          "4 mg",
+          "1 sachet"
+        ]
+      ],
       "strengthReported": "۴ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "گرانول خوراکی",
+      "authorizationHolderReported": "کیمیاکالای رازی",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:loterix-kimazi-4-gran",
+        "referenceLead": "https://pillix.ir/medicine/med-2cw3",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "گرانول خوراکی",
+        "storageFa": "پیش از بازشدن: صفحه رسمی سازنده لوتریکس گرانول ۴ mg: ساشه بسته در دمای کمتر از ۲۵ درجه، دور از نور و رطوبت؛ بسته واقعی تطبیق شود. | پس از بازشدن/آماده‌سازی: طبق سازنده بلافاصله پس از بازکردن ساشه مصرف شود؛ مخلوط با شیر یا غذای مجاز برای وعده بعد نگهداری نشود. | مهلت دورریختن: حداکثر ۱۵ دقیقه از بازشدن ساشه، حتی اگر هنوز مخلوط نشده باشد؛ باقی‌مانده مخلوط با شیر یا غذا دور ریخته شود. به سایر برندها یا شکل‌های مونته‌لوکاست تعمیم داده نشود.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: صفحه رسمی سازنده لوتریکس گرانول ۴ mg: ساشه بسته در دمای کمتر از ۲۵ درجه، دور از نور و رطوبت؛ بسته واقعی تطبیق شود.",
+          "inUse": "پس از بازشدن/آماده‌سازی: طبق سازنده بلافاصله پس از بازکردن ساشه مصرف شود؛ مخلوط با شیر یا غذای مجاز برای وعده بعد نگهداری نشود.",
+          "discard": "مهلت دورریختن: حداکثر ۱۵ دقیقه از بازشدن ساشه، حتی اگر هنوز مخلوط نشده باشد؛ باقی‌مانده مخلوط با شیر یا غذا دور ریخته شود. به سایر برندها یا شکل‌های مونته‌لوکاست تعمیم داده نشود."
+        }
+      },
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:loterix-kimazi-4-gran",
+        "referenceLead": "https://pillix.ir/medicine/med-2cw3",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "4 mg"
+      },
+      "ingredientSafetyReview": {
+        "source": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+        "scope": "US FDA, montelukast, 2020-03-04",
+        "warningFa": "خطر عوارض جدی روانی و رفتاری. در رینیت آلرژیک، مصرف به موارد پاسخ ناکافی یا عدم تحمل درمان‌های جایگزین محدود شود.",
+        "approvalGranted": false
+      }
     },
     "family:actolukast-4-gran": {
       "group": "medicine",
@@ -8875,10 +9394,32 @@
       "manufacturerReported": "اکتوورکو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مونته لوکاست (به صورت سدیم)",
+          "4 mg",
+          "1 sachet"
+        ]
+      ],
       "strengthReported": "۴ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "گرانول خوراکی",
+      "authorizationHolderReported": "اکتوورکو",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:actolukast-4-gran",
+        "referenceLead": "https://pillix.ir/medicine/med-oude",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "4 mg"
+      },
+      "ingredientSafetyReview": {
+        "source": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+        "scope": "US FDA, montelukast, 2020-03-04",
+        "warningFa": "خطر عوارض جدی روانی و رفتاری. در رینیت آلرژیک، مصرف به موارد پاسخ ناکافی یا عدم تحمل درمان‌های جایگزین محدود شود.",
+        "approvalGranted": false
+      }
     },
     "family:montelukast-daroupakhsh-5-chew": {
       "group": "medicine",
@@ -8887,10 +9428,32 @@
       "manufacturerReported": "کارخانجات دارو پخش",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مونته لوکاست (به صورت سدیم)",
+          "5 mg",
+          "1 chewable tablet"
+        ]
+      ],
       "strengthReported": "۵ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قرص جویدنی خوراکی",
+      "authorizationHolderReported": "کارخانجات دارو پخش",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:montelukast-daroupakhsh-5-chew",
+        "referenceLead": "https://pillix.ir/medicine/med-fgu4",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "5 mg"
+      },
+      "ingredientSafetyReview": {
+        "source": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+        "scope": "US FDA, montelukast, 2020-03-04",
+        "warningFa": "خطر عوارض جدی روانی و رفتاری. در رینیت آلرژیک، مصرف به موارد پاسخ ناکافی یا عدم تحمل درمان‌های جایگزین محدود شود.",
+        "approvalGranted": false
+      }
     },
     "family:montex-aburaihan-5-chew": {
       "group": "medicine",
@@ -8899,10 +9462,32 @@
       "manufacturerReported": "داروسازی ابوریحان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مونته لوکاست (به صورت سدیم)",
+          "5 mg",
+          "1 chewable tablet"
+        ]
+      ],
       "strengthReported": "۵ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قرص جویدنی خوراکی",
+      "authorizationHolderReported": "داروسازی ابوریحان",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:montex-aburaihan-5-chew",
+        "referenceLead": "https://pillix.ir/medicine/med-ht03",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "5 mg"
+      },
+      "ingredientSafetyReview": {
+        "source": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+        "scope": "US FDA, montelukast, 2020-03-04",
+        "warningFa": "خطر عوارض جدی روانی و رفتاری. در رینیت آلرژیک، مصرف به موارد پاسخ ناکافی یا عدم تحمل درمان‌های جایگزین محدود شود.",
+        "approvalGranted": false
+      }
     },
     "family:actolukast-5-chew": {
       "group": "medicine",
@@ -8911,10 +9496,41 @@
       "manufacturerReported": "اکتوورکو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مونته لوکاست (به صورت سدیم)",
+          "5 mg",
+          "1 chewable tablet"
+        ]
+      ],
       "strengthReported": "۵ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قرص جویدنی خوراکی",
+      "authorizationHolderReported": "اکتوورکو",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:actolukast-5-chew",
+        "referenceLead": "https://www.actoverco.com/product/%D8%A7%DA%A9%D8%AA%D9%88%D9%84%D9%88%DA%A9%D8%A7%D8%B3%D8%AA-%D9%85%D9%88%D9%86%D8%AA%D9%87-%D9%84%D9%88%DA%A9%D8%A7%D8%B3%D8%AA/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قرص جویدنی خوراکی",
+        "storageFa": "در دمای اتاق، محیط خشک و دور از گرما، دسترس کودکان و حیوانات خانگی نگهداری شود؛ در حمام نگهداری نشود."
+      },
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:actolukast-5-chew",
+        "referenceLead": "https://www.actoverco.com/product/%D8%A7%DA%A9%D8%AA%D9%88%D9%84%D9%88%DA%A9%D8%A7%D8%B3%D8%AA-%D9%85%D9%88%D9%86%D8%AA%D9%87-%D9%84%D9%88%DA%A9%D8%A7%D8%B3%D8%AA/",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "5 mg"
+      },
+      "ingredientSafetyReview": {
+        "source": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+        "scope": "US FDA, montelukast, 2020-03-04",
+        "warningFa": "خطر عوارض جدی روانی و رفتاری. در رینیت آلرژیک، مصرف به موارد پاسخ ناکافی یا عدم تحمل درمان‌های جایگزین محدود شود.",
+        "approvalGranted": false
+      }
     },
     "family:airokast-abidi-5-chew": {
       "group": "medicine",
@@ -9104,10 +9720,26 @@
       "manufacturerReported": "لابراتوارهای دنیای بهداشت",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "فلوتیکازون پروپیونات",
+          "50 mcg",
+          "1 puff"
+        ]
+      ],
       "strengthReported": "۵۰ میکروگرم (mcg)/puff",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "اسپری بینی",
+      "authorizationHolderReported": "لابراتوارهای دنیای بهداشت",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:fluticomax-nasal-200",
+        "referenceLead": "https://pillix.ir/medicine/med-bkqz",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "50 µg/puff"
+      }
     },
     "family:apo-fluticasone-osveh-nasal-120": {
       "group": "medicine",
@@ -9116,10 +9748,26 @@
       "manufacturerReported": "Apotex",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "فلوتیکازون پروپیونات",
+          "50 mcg",
+          "1 puff"
+        ]
+      ],
       "strengthReported": "۵۰ میکروگرم (mcg)/puff",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "اسپری بینی",
+      "authorizationHolderReported": "داروسازی اسوه",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:apo-fluticasone-osveh-nasal-120",
+        "referenceLead": "https://pillix.ir/medicine/med-m9e4",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "50 µg/puff"
+      }
     },
     "family:flixotide-armad-mdi-125": {
       "group": "medicine",
@@ -9422,7 +10070,9 @@
         "referenceLead": "https://pillix.ir/medicine/med-zvmf",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "محلول قطره چشمی",
+      "authorizationHolderReported": "داروسازی بهوزان"
     },
     "family:ketson-toliddaru-5": {
       "group": "medicine",
@@ -9443,7 +10093,9 @@
         "referenceLead": "https://pillix.ir/medicine/med-h9zf",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "محلول قطره چشمی",
+      "authorizationHolderReported": "داروسازی تولید دارو"
     },
     "family:olantin-sina-5": {
       "group": "medicine",
@@ -9699,7 +10351,9 @@
         "referenceLead": "https://pillix.ir/medicine/med-kr8z",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "کرم موضعی",
+      "authorizationHolderReported": "پوبر"
     },
     "family:hydrocortisone-jaber-oint-15": {
       "group": "medicine",
@@ -9795,7 +10449,9 @@
         "referenceLead": "https://pillix.ir/medicine/med-a7w2",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "پماد موضعی",
+      "authorizationHolderReported": "داروسازی خوارزمی"
     },
     "family:betamethasone-aburaihan-cream-15": {
       "group": "medicine",
@@ -9816,7 +10472,9 @@
         "referenceLead": "https://pillix.ir/medicine/med-ovcd",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "کرم موضعی",
+      "authorizationHolderReported": "داروسازی ابوریحان"
     },
     "family:betazone-caspian-oint-15": {
       "group": "medicine",
@@ -9837,7 +10495,9 @@
         "referenceLead": "https://pillix.ir/medicine/med-6b6o",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "پماد موضعی",
+      "authorizationHolderReported": "داروسازی کاسپین تأمین"
     },
     "family:betamethasone-behsa-oint-15": {
       "group": "medicine",
@@ -9892,7 +10552,9 @@
         "referenceLead": "https://pillix.ir/medicine/med-f760",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "کرم موضعی",
+      "authorizationHolderReported": "داروسازی بهسا"
     },
     "family:mometasone-irandarou-cream-15": {
       "group": "medicine",
@@ -9913,7 +10575,9 @@
         "referenceLead": "https://pillix.ir/medicine/med-gnlr",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "کرم موضعی",
+      "authorizationHolderReported": "ایران دارو"
     },
     "family:triamcinolone-irandarou-oint-15": {
       "group": "medicine",
@@ -10209,7 +10873,9 @@
         "referenceLead": "https://pillix.ir/medicine/med-3u5i",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "لوسیون موضعی",
+      "authorizationHolderReported": "کارخانجات دارو پخش"
     },
     "family:afirocin-oint-15": {
       "group": "medicine",
@@ -10332,7 +10998,9 @@
         "referenceLead": "https://pillix.ir/medicine/med-ogmm",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "پماد موضعی",
+      "authorizationHolderReported": "ایران دارو"
     },
     "family:zinc-sobhan-oint-30": {
       "group": "medicine",
@@ -10464,7 +11132,9 @@
         "referenceLead": "https://pillix.ir/medicine/med-qjty",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "کرم موضعی",
+      "authorizationHolderReported": "داروسازی تهران شیمی"
     },
     "family:pimoderm-tehranchemie-cream-30": {
       "group": "medicine",
@@ -10492,7 +11162,9 @@
         "referenceLead": "https://pillix.ir/medicine/med-d6t1",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "کرم موضعی",
+      "authorizationHolderReported": "داروسازی تهران شیمی"
     },
     "family:tacril-tehranchemie-003-30": {
       "group": "medicine",
@@ -10515,7 +11187,9 @@
         "referenceLead": "https://pillix.ir/medicine/med-ewau",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "پماد موضعی",
+      "authorizationHolderReported": "داروسازی تهران شیمی"
     },
     "family:tacril-tehranchemie-01-30": {
       "group": "medicine",
@@ -10538,7 +11212,9 @@
         "referenceLead": "https://pillix.ir/medicine/med-cnyj",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "پماد موضعی",
+      "authorizationHolderReported": "داروسازی تهران شیمی"
     },
     "family:mebendazole-mehr-100": {
       "group": "medicine",
@@ -10572,10 +11248,26 @@
       "manufacturerReported": "روزدارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مبندازول",
+          "100 mg",
+          "1 chewable tablet"
+        ]
+      ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قرص جویدنی خوراکی",
+      "authorizationHolderReported": "روزدارو",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mebendazole-rouz-100",
+        "referenceLead": "https://pillix.ir/medicine/med-h2si",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "100 mg"
+      }
     },
     "family:mebendazole-modava-100": {
       "group": "medicine",
@@ -10584,10 +11276,26 @@
       "manufacturerReported": "داروسازی مداوا",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مبندازول",
+          "100 mg",
+          "1 chewable tablet"
+        ]
+      ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قرص جویدنی خوراکی",
+      "authorizationHolderReported": "داروسازی مداوا",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mebendazole-modava-100",
+        "referenceLead": "https://pillix.ir/medicine/med-18nx",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "100 mg"
+      }
     },
     "family:mebendazole-nikan-100": {
       "group": "medicine",
@@ -10635,10 +11343,26 @@
       "manufacturerReported": "Cipla",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آلبندازول",
+          "400 mg",
+          "1 chewable tablet"
+        ]
+      ],
       "strengthReported": "۴۰۰ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قرص جویدنی خوراکی",
+      "authorizationHolderReported": "ماه داروی حکیم",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:albendazole-cipla-400",
+        "referenceLead": "https://pillix.ir/medicine/med-vc0m",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "400 mg"
+      }
     },
     "family:alenda-sina-400": {
       "group": "medicine",
@@ -10647,10 +11371,26 @@
       "manufacturerReported": "Gepach International",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آلبندازول",
+          "400 mg",
+          "1 chewable tablet"
+        ]
+      ],
       "strengthReported": "۴۰۰ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قرص جویدنی خوراکی",
+      "authorizationHolderReported": "سینا پیشگام دارو نوین",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:alenda-sina-400",
+        "referenceLead": "https://pillix.ir/medicine/med-giof",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "400 mg"
+      }
     },
     "family:kingazole-rayan-400": {
       "group": "medicine",
@@ -10659,10 +11399,26 @@
       "manufacturerReported": "REDSON PHARMACEUTICALS",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آلبندازول",
+          "400 mg",
+          "1 chewable tablet"
+        ]
+      ],
       "strengthReported": "۴۰۰ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قرص جویدنی خوراکی",
+      "authorizationHolderReported": "رایان دارو ایرانیان",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:kingazole-rayan-400",
+        "referenceLead": "https://pillix.ir/medicine/med-r30p",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "400 mg"
+      }
     },
     "family:cloviraz-razan-120": {
       "group": "medicine",
@@ -10749,10 +11505,26 @@
       "manufacturerReported": "Neutec Ilac",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "اسلتامیویر (به صورت فسفات)",
+          "75 mg",
+          "1 capsule"
+        ]
+      ],
       "strengthReported": "۷۵ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کپسول خوراکی",
+      "authorizationHolderReported": "دارو بهداشت درنا",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:asflu-dorna-75",
+        "referenceLead": "https://pillix.ir/medicine/med-c21n",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "75 mg"
+      }
     },
     "family:influvir-fakhr-75": {
       "group": "medicine",
@@ -10761,10 +11533,26 @@
       "manufacturerReported": "Atabay Kimya Sanayi Ve Ticaret As",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "اسلتامیویر (به صورت فسفات)",
+          "75 mg",
+          "1 capsule"
+        ]
+      ],
       "strengthReported": "۷۵ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کپسول خوراکی",
+      "authorizationHolderReported": "نوآوران فخر دارو",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:influvir-fakhr-75",
+        "referenceLead": "https://pillix.ir/medicine/med-l2on",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "75 mg"
+      }
     },
     "family:tamiflu-roche-75": {
       "group": "medicine",
@@ -10773,10 +11561,26 @@
       "manufacturerReported": "Delpharm",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "اسلتامیویر (به صورت فسفات)",
+          "75 mg",
+          "1 capsule"
+        ]
+      ],
       "strengthReported": "۷۵ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کپسول خوراکی",
+      "authorizationHolderReported": "رش پارس",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:tamiflu-roche-75",
+        "referenceLead": "https://pillix.ir/medicine/med-x0jx",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "75 mg"
+      }
     },
     "family:mahbaflu-75": {
       "group": "medicine",
@@ -10810,10 +11614,26 @@
       "manufacturerReported": "F.hoffmann-la Roche",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "اسلتامیویر (به صورت فسفات)",
+          "30 mg",
+          "1 capsule"
+        ]
+      ],
       "strengthReported": "۳۰ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کپسول خوراکی",
+      "authorizationHolderReported": "روژین دارو",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:tamiflu-rojin-30",
+        "referenceLead": "https://pillix.ir/medicine/med-bjsu",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "30 mg"
+      }
     },
     "family:flubaan-tehrandaru-30": {
       "group": "medicine",
@@ -11003,7 +11823,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر شیر کودکان در حال رشد",
+      "authorizationHolderReported": "صنایع غذایی سولیکو (ماجان کاله)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:majan-kid-350",
+        "referenceLead": "https://majan-food.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%DB%8C%D8%AF-%D8%AA%D8%A7%D9%86%DB%8C%D9%84%D8%A7%DA%A9-%D8%A7%D8%B1%DA%AF%D8%A7%D9%86%DB%8C%DA%A9/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر شیر کودکان در حال رشد",
+        "storageFa": "جای خشک و خنک، خارج یخچال.",
+        "afterOpeningOrPreparationFa": "درِ قوطی را محکم ببندید. پودر تا چهار هفته پس از بازکردن قابل استفاده است. شیر آماده را بلافاصله مصرف کنید و باقی‌مانده را دور بریزید."
+      }
     },
     "family:behestan-prospan-cherry-100": {
       "group": "cough",
@@ -11147,7 +11979,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر فرمول تخصصی",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:aptamil-pepti-junior-400",
+        "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D9%BE%D8%AA%DB%8C-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر فرمول تخصصی",
+        "storageFa": "شواهد ۲۰۲۶۱۲۲۳: در مرجع ایرلند: چهار هفته، جای خنک و خشک، نه یخچال؛ صرفاً برای نسخه آن بازار."
+      }
     },
     "family:aptamil-ha2-400": {
       "group": "special_formula",
@@ -11248,7 +12090,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر فرمول تخصصی",
+      "authorizationHolderReported": "فاسکا بلژیک (Fasska) / تولید قراردادی داخل",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:biomil-ar-400",
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%A7%DB%8C-%D8%A2%D8%B1-Biomil-AR-3.jpg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر فرمول تخصصی",
+        "storageFa": "پس از بازکردن قوطی، پودر را در جای خشک و خنک نگه دارید. درِ قوطی را بعد از هر بار مصرف محکم ببندید. در یخچال نگذارید.",
+        "afterOpeningOrPreparationFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳۰ روز پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست."
+      }
     },
     "family:bebjunior-400": {
       "group": "food",
@@ -11340,7 +12194,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر",
+      "authorizationHolderReported": "Nestlé Nutrition (سوئیس)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:sma-pro-1-400",
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%D8%B4%DB%8C%D8%B1%D8%AE%D9%88%D8%A7%D8%B1%D8%A7%D9%86-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA%D9%88%D9%84%D8%AF-%D8%A7%D8%B3-%D8%A7%D9%85-%D8%A7%DB%8C-%D9%BE%D8%B1%D9%88-SMA-Pro-First-Infant-Milk-From-Birth-2.jpg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر",
+        "storageFa": "در جای خنک و خشک نگهداری شود. تاریخ انقضا زیر قوطی است.",
+        "afterOpeningOrPreparationFa": "فقط پودر خشک: تا چهار هفته پس از باز کردن قوطی مصرف شود."
+      }
     },
     "family:sma-pro-2-400": {
       "group": "formula",
@@ -11352,7 +12218,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر",
+      "authorizationHolderReported": "Nestlé Nutrition (سوئیس)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:sma-pro-2-400",
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/شیر-خشک-تکمیلی-از-شش-ماهگی-به-بعد-اس-ام-ای-پرو-SMA-Pro-Follow-on-Milk-6-Plus-Months-2.jpg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر",
+        "storageFa": "قوطی در جای خشک و خنک نگهداری شود. تاریخ انقضا زیر قوطی است.",
+        "afterOpeningOrPreparationFa": "پودر خشک را تا ۴ هفته پس از بازکردن قوطی مصرف کنید. هر بار فقط یک شیشه آماده کنید؛ بلافاصله مصرف شود و باقی‌ماندهٔ شیر در شیشه نگهداری نشود."
+      }
     },
     "family:supramil-3-400": {
       "group": "food",
@@ -11536,7 +12414,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر",
+      "authorizationHolderReported": "فاسکا بلژیک (Fasska) / تولید قراردادی داخل",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:biomil-plus-junior-400",
+        "referenceLead": "https://daroomaroo.com/wp-content/uploads/2023/11/d8b4db8cd8b1-d8aed8b4daa9-d8a8db8cd988d985db8cd984-d9bed984d8a7d8b3-d8acd988d986db8cd988d8b1-d985d8aed8b5d988d8b5-daa9d988d8afdaa9d8a7_6559fd35b1f91.jpeg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر",
+        "storageFa": "پودر در جای خشک و خنک نگهداری شود.",
+        "afterOpeningOrPreparationFa": "پودر خشک تا ۳۰ روز پس از باز کردن قوطی مصرف شود. شیر آماده‌شده را ظرف یک ساعت مصرف کنید."
+      }
     },
     "family:kidowit-junior-vitap-500": {
       "group": "food",
@@ -11566,7 +12456,18 @@
       ],
       "strengthReported": "۵۰ میلیارد سلول فعال / ۱۰ قطره",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "فرا دارو فن‌آور مهر",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:farabiotic-ramnoflor-drops-5",
+        "referenceLead": "https://farabiotic.com/fa_ir/ramnoflor/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "پیش از بازشدن: بروشور فارسی و انگلیسی ۵ میلی‌لیتری و صفحه سازنده: یخچال ۲ تا ۸ درجه؛ حداکثر یک هفته خارج از یخچال در دمای زیر ۲۵ درجه. | پس از بازشدن/آماده‌سازی: پس از بازشدن، درب ظرف بلافاصله بسته شود؛ در صورت اختلاط با شیر یا غذا، درست پیش از مصرف اضافه شود. شرایط نگهداری عمومی بروشور رعایت شود. | مهلت دورریختن: طبق بروشور رسمی، حداکثر یک ماه پس از بازشدن بطری؛ تاریخ انقضای زودتر رعایت شود. | شواهد ۲۰۲۶۱۲۲۳: ۲ تا ۸ درجه؛ طبق سازنده حداکثر یک هفته بیرون یخچال در دمای زیر ۲۵ درجه."
+      }
     },
     "family:farabiotic-ramnoflor-sachet-10": {
       "group": "supplement",
@@ -11584,7 +12485,18 @@
       ],
       "strengthReported": "۱۵ میلیارد سلول فعال / ساشه",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "ساشه خوراکی",
+      "authorizationHolderReported": "فرا دارو فن‌آور مهر",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:farabiotic-ramnoflor-sachet-10",
+        "referenceLead": "https://farabiotic.com/fa_ir/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B1%D8%A7%D9%85%D9%86%D9%88%D9%81%D9%84%D9%88%D8%B1/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "ساشه خوراکی",
+        "storageFa": "پیش از بازشدن: طبق صفحه رسمی سازنده، یخچال ۲ تا ۸ درجه، دور از رطوبت و آفتاب مستقیم؛ مهلت خارج از یخچال مشخص نشده. | پس از بازشدن/آماده‌سازی: محتوا با غذا یا مایع خنک مخلوط و بلافاصله مصرف شود؛ نوشیدنی گرم، گازدار یا تخمیری مناسب نیست. | مهلت دورریختن: مصرف بلافاصله پس از اختلاط؛ صفحه سازنده زمان کمتر از ۳۵ دقیقه را ذکر کرده است. به عنوان مهلت پایداری آزمایشگاهی تلقی نشود. | شواهد ۲۰۲۶۱۲۲۳: صفحه سازنده: ۲ تا ۸ درجه، دور از رطوبت و نور مستقیم."
+      }
     },
     "family:farabiotic-atoflor-drops-5": {
       "group": "supplement",
@@ -11602,7 +12514,18 @@
       ],
       "strengthReported": "۱ میلیارد سلول فعال مجموع / ۵ قطره",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "فرا دارو فن‌آور مهر",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:farabiotic-atoflor-drops-5",
+        "referenceLead": "https://farabiotic.com/fa_ir/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9/atoflor-drops/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "پیش از بازشدن: طبق صفحه رسمی سازنده، یخچال ۲ تا ۸ درجه؛ حداکثر یک هفته در دمای زیر ۲۵ درجه خارج از یخچال. دور از رطوبت و نور خورشید. | پس از بازشدن/آماده‌سازی: شرایط اختصاصی پس از بازشدن در صفحه سازنده مشخص نشده؛ به غذای داغ اضافه نشود. | مهلت دورریختن: مهلت مصرف پس از بازشدن مشخص نشده است؛ بروشور همان بسته بررسی شود. | شواهد ۲۰۲۶۱۲۲۳: ۲ تا ۸ درجه، دور از نور و رطوبت؛ تحمل حداکثر یک هفته زیر ۲۵ درجه."
+      }
     },
     "family:farabiotic-sabular-sachet-10": {
       "group": "supplement",
@@ -11620,7 +12543,18 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/sachet؛ واحد کلنی‌ساز (CFU) نیازمند تطبیق",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "ساشه خوراکی",
+      "authorizationHolderReported": "فرا دارو فن‌آور مهر",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:farabiotic-sabular-sachet-10",
+        "referenceLead": "https://ebneyamin.ir/Store/farabiotic-sabular-250-mg-10-sachets/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "ساشه خوراکی",
+        "storageFa": "پیش از بازشدن: اختلاف منابع رسمی: صفحه فعلی سازنده برای بسته ۱۰ ساشه‌ای یخچال ۲ تا ۸ درجه و حداکثر یک هفته زیر ۲۵ درجه را گزارش می‌کند؛ بروشور ۱۴۰۰/۱۲ برای بسته ۱۰ ساشه‌ای نگهداری در دمای اتاق زیر ۲۵ درجه را ذکر کرده است. برچسب همان بسته و نسخه بروشور باید تطبیق داده شود؛ مجوز نگهداری خارج از یخچال به‌صورت قطعی صادر نشده است. | پس از بازشدن/آماده‌سازی: طبق هر دو منبع، با غذا یا مایع خنک مخلوط و بلافاصله مصرف شود؛ به نوشیدنی داغ یا گازدار افزوده نشود. | مهلت دورریختن: هر دو منبع مصرف فوری پس از اختلاط، حداکثر ۳۰ دقیقه، را بیان می‌کنند؛ این زمان مهلت پایداری آزمایشگاهی نیست. تطبیق برچسب فعلی لازم است. | شواهد ۲۰۲۶۱۲۲۳: ۲ تا ۸ درجه؛ تحمل حداکثر یک هفته زیر ۲۵ درجه."
+      }
     },
     "family:farabiotic-reuteflor-sachet-10": {
       "group": "supplement",
@@ -12794,7 +13728,19 @@
       "amountsByServing": [],
       "strengthReported": "اوره ۶% گزارش‌شده",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم موضعی",
+      "authorizationHolderReported": "لابراتوار دکتر اخوی",
+      "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:seagull-babyfirst-urea-6-100",
+        "referenceLead": "https://www.davacenter.com/product/seagull-baby-eczema-cream-100ml/",
+        "approvalGranted": false,
+        "ingredientFa": "اوره",
+        "reported": "اوره 6% گزارش‌شده",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa"
+      }
     },
     "family:seagull-babyfirst-moisture-lotion-200": {
       "group": "skin_care",
@@ -12894,7 +13840,18 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شوینده بدن",
+      "authorizationHolderReported": "شمیم طبیعت آرا",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:adra-baby-gel-250",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/07/Adra-Baby-Bath-Gel-250-ml.jpg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شوینده بدن",
+        "storageFa": "در دمای مناسب و دور از دسترس کودکان نگهداری شود. از قرار دادن در معرض تابش مستقیم آفتاب خودداری کنید."
+      }
     },
     "family:medipain-baby-syndet-100": {
       "group": "baby_cleanser",
@@ -12918,7 +13875,17 @@
       "amountsByServing": [],
       "strengthReported": "SPF50+",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "لوسیون ضدآفتاب",
+      "authorizationHolderReported": "داروسازی پارس حیان",
+      "sunProtectionReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ardene-solaris-newgen-kids-100",
+        "referenceLead": "https://www.davacenter.com/product/ardene-solaris-newgen-suncreen/",
+        "approvalGranted": false,
+        "reportedSPF": "SPF50+",
+        "filtersVerified": false
+      }
     },
     "family:hydroderm-baby-sun-spray-100": {
       "group": "sun_care",
@@ -12930,7 +13897,17 @@
       "amountsByServing": [],
       "strengthReported": "SPF30",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "اسپری ضدآفتاب",
+      "authorizationHolderReported": "داروسازی پارس حیان",
+      "sunProtectionReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:hydroderm-baby-sun-spray-100",
+        "referenceLead": "https://www.davacenter.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D9%87%DB%8C%D8%AF%D8%B1%D9%88%D8%AF%D8%B1%D9%85-100ml/",
+        "approvalGranted": false,
+        "reportedSPF": "SPF30",
+        "filtersVerified": false
+      }
     },
     "family:babyskin-kids-sun-35-50": {
       "group": "sun_care",
@@ -12942,7 +13919,17 @@
       "amountsByServing": [],
       "strengthReported": "SPF35",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم ضدآفتاب",
+      "authorizationHolderReported": "طناز گستر آسیا (فرمولاسیون فرانسه)",
+      "sunProtectionReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:babyskin-kids-sun-35-50",
+        "referenceLead": "https://www.davacenter.com/product/%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C%D8%A8%DB%8C-%D8%A7%D8%B3%DA%A9%DB%8C%D9%86/",
+        "approvalGranted": false,
+        "reportedSPF": "SPF35",
+        "filtersVerified": false
+      }
     },
     "family:elvina-kids-sun-spray-150": {
       "group": "sun_care",
@@ -12954,7 +13941,17 @@
       "amountsByServing": [],
       "strengthReported": "SPF50+",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "اسپری ضدآفتاب",
+      "authorizationHolderReported": "سایا طب مانا",
+      "sunProtectionReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:elvina-kids-sun-spray-150",
+        "referenceLead": "https://www.davacenter.com/product/elvina-baby-sunscreen/",
+        "approvalGranted": false,
+        "reportedSPF": "SPF50+",
+        "filtersVerified": false
+      }
     },
     "family:aras-co-night-60": {
       "group": "cough",
@@ -13033,10 +14030,26 @@
       "manufacturerReported": "سینا پیشگام دارو نوین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "عصاره خشک برگ عشقه",
+          "35 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۳۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "سینا پیشگام دارو نوین",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:sina-icough-kids-60",
+        "referenceLead": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%DB%8C-%DA%A9%D8%A7%D9%81-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-60-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "35 mg / 5 mL"
+      }
     },
     "family:dineh-avipact-120": {
       "group": "cough",
@@ -13102,6 +14115,22 @@
         "original": "125 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-r99p",
         "approvalGranted": false
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "authorizationHolderReported": "دانا",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-dana-125",
+        "referenceLead": "https://pillix.ir/medicine/med-r99p",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پیش از بازشدن: شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است. | پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند. | مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است.",
+          "inUse": "پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
+          "discard": "مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی."
+        }
       }
     },
     "family:cephalexin-dana-250": {
@@ -13128,6 +14157,22 @@
         "original": "250 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-8z3x",
         "approvalGranted": false
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "authorizationHolderReported": "دانا",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-dana-250",
+        "referenceLead": "https://pillix.ir/medicine/med-8z3x",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پیش از بازشدن: شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است. | پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند. | مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است.",
+          "inUse": "پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
+          "discard": "مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی."
+        }
       }
     },
     "family:cephalexin-jaber-125": {
@@ -13872,10 +14917,40 @@
       "manufacturerReported": "بهشاد دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "عصاره خشک ریشه پلارگونیوم سیدوئیدز",
+          "12.2 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲٫۲ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "بهشاد دارو",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:peliom-behshad",
+        "referenceLead": "https://shafacenter.com/product/behshad-daru-plyum-anti-cough-syrup-120ml/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "پیش از بازشدن: منبع داروخانه‌ای نگهداری کمتر از ۳۰ درجه و دور از نور را گزارش می‌کند؛ تفکیک شرایط بسته باز و بسته نشده مشخص نشده؛ برچسب اصلی بررسی شود. | پس از بازشدن/آماده‌سازی: شرایط اختصاصی پس از بازشدن مشخص نشده؛ الزام یا عدم الزام یخچال تأیید نشده. | مهلت دورریختن: مهلت مصرف پس از بازشدن مشخص نشده؛ از پلیوم پلاس یا شربت دیگر منتقل نشود.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: منبع داروخانه‌ای نگهداری کمتر از ۳۰ درجه و دور از نور را گزارش می‌کند؛ تفکیک شرایط بسته باز و بسته نشده مشخص نشده؛ برچسب اصلی بررسی شود.",
+          "inUse": "پس از بازشدن/آماده‌سازی: شرایط اختصاصی پس از بازشدن مشخص نشده؛ الزام یا عدم الزام یخچال تأیید نشده.",
+          "discard": "مهلت دورریختن: مهلت مصرف پس از بازشدن مشخص نشده؛ از پلیوم پلاس یا شربت دیگر منتقل نشود."
+        }
+      },
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:peliom-behshad",
+        "referenceLead": "https://shafacenter.com/product/behshad-daru-plyum-anti-cough-syrup-120ml/",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "12.2 mg / 5 mL"
+      }
     },
     "family:peliom-plus-behshad-120": {
       "group": "cough",
@@ -13896,10 +14971,40 @@
       "manufacturerReported": "ایران داروک",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "تیمول",
+          "1.1 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱٫۱ میلی‌گرم (mg) تیمول / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "ایران داروک",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:thymex-irandarouk",
+        "referenceLead": "https://irteb.com/herbal/THYMEX.htm",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "پیش از بازشدن: منبع داروخانه‌ای شربت تیمکس ۱۴۰ میلی‌لیتری: زیر ۲۵ درجه، دور از نور و یخ‌زدگی؛ حجم و نوع بسته رکورد هنوز باید تطبیق شود. | پس از بازشدن/آماده‌سازی: شرایط اختصاصی پس از بازشدن مشخص نشده؛ برچسب بسته بررسی شود. | مهلت دورریختن: مهلت پس از بازشدن مشخص نشده؛ از پلاس یا نسخه بدون شکر منتقل نشود.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: منبع داروخانه‌ای شربت تیمکس ۱۴۰ میلی‌لیتری: زیر ۲۵ درجه، دور از نور و یخ‌زدگی؛ حجم و نوع بسته رکورد هنوز باید تطبیق شود.",
+          "inUse": "پس از بازشدن/آماده‌سازی: شرایط اختصاصی پس از بازشدن مشخص نشده؛ برچسب بسته بررسی شود.",
+          "discard": "مهلت دورریختن: مهلت پس از بازشدن مشخص نشده؛ از پلاس یا نسخه بدون شکر منتقل نشود."
+        }
+      },
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:thymex-irandarouk",
+        "referenceLead": "https://irteb.com/herbal/THYMEX.htm",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "1.1 mg تیمول / 5 mL"
+      }
     },
     "family:thymex-plus-irandarouk-140": {
       "group": "cough",
@@ -13934,10 +15039,40 @@
       "manufacturerReported": "کیهان دارو شیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "اس امپرازول (بصورت منیزیم)",
+          "5 mg",
+          "1 sachet"
+        ]
+      ],
       "strengthReported": "۵ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "گرانول انتریک کوتد خوراکی",
+      "authorizationHolderReported": "کیمیاکالای رازی",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:chymublock-kimazi-5",
+        "referenceLead": "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "گرانول انتریک کوتد خوراکی",
+        "storageFa": "پیش از بازشدن: طبق بروشور تصویری رسمی مشترک کیموبلاک ۵ و ۱۰ میلی‌گرم: ساشه خشک کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و رطوبت؛ بسته واقعی تطبیق شود. | پس از بازشدن/آماده‌سازی: طبق بروشور سازنده، پس از تهیه و غلیظ شدن طی ۲ تا ۳ دقیقه مجدداً هم زده شود؛ مصرف حداکثر طی ۳۰ دقیقه. حجم کل آب در عبارت بروشور مبهم است؛ نگهداری طولانی، یخچال یا تقسیم ساشه از آن استنباط نشود. | مهلت دورریختن: مهلت مصرف پس از آماده‌سازی طبق بروشور رسمی: ۳۰ دقیقه؛ برای مصرف بعدی نگهداری نشود. این زمان به سایر برندها یا سوسپانسیون‌های چنددوزی تعمیم داده نشود.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: طبق بروشور تصویری رسمی مشترک کیموبلاک ۵ و ۱۰ میلی‌گرم: ساشه خشک کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و رطوبت؛ بسته واقعی تطبیق شود.",
+          "inUse": "پس از بازشدن/آماده‌سازی: طبق بروشور سازنده، پس از تهیه و غلیظ شدن طی ۲ تا ۳ دقیقه مجدداً هم زده شود؛ مصرف حداکثر طی ۳۰ دقیقه. حجم کل آب در عبارت بروشور مبهم است؛ نگهداری طولانی، یخچال یا تقسیم ساشه از آن استنباط نشود.",
+          "discard": "مهلت دورریختن: مهلت مصرف پس از آماده‌سازی طبق بروشور رسمی: ۳۰ دقیقه؛ برای مصرف بعدی نگهداری نشود. این زمان به سایر برندها یا سوسپانسیون‌های چنددوزی تعمیم داده نشود."
+        }
+      },
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:chymublock-kimazi-5",
+        "referenceLead": "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "5 mg"
+      }
     },
     "family:chymublock-kimazi-10": {
       "group": "medicine",
@@ -13946,10 +15081,40 @@
       "manufacturerReported": "داروسازی کیمیا کالای رازی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "اس امپرازول (بصورت منیزیم)",
+          "10 mg",
+          "1 sachet"
+        ]
+      ],
       "strengthReported": "۱۰ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "گرانول انتریک کوتد خوراکی",
+      "authorizationHolderReported": "داروسازی کیمیا کالای رازی",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:chymublock-kimazi-10",
+        "referenceLead": "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "گرانول انتریک کوتد خوراکی",
+        "storageFa": "پیش از بازشدن: طبق بروشور تصویری رسمی مشترک کیموبلاک ۵ و ۱۰ میلی‌گرم: ساشه خشک کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و رطوبت؛ بسته واقعی تطبیق شود. | پس از بازشدن/آماده‌سازی: طبق بروشور سازنده، پس از تهیه و غلیظ شدن طی ۲ تا ۳ دقیقه مجدداً هم زده شود؛ مصرف حداکثر طی ۳۰ دقیقه. حجم کل آب در عبارت بروشور مبهم است؛ نگهداری طولانی، یخچال یا تقسیم ساشه از آن استنباط نشود. | مهلت دورریختن: مهلت مصرف پس از آماده‌سازی طبق بروشور رسمی: ۳۰ دقیقه؛ برای مصرف بعدی نگهداری نشود. این زمان به سایر برندها یا سوسپانسیون‌های چنددوزی تعمیم داده نشود.",
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: طبق بروشور تصویری رسمی مشترک کیموبلاک ۵ و ۱۰ میلی‌گرم: ساشه خشک کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و رطوبت؛ بسته واقعی تطبیق شود.",
+          "inUse": "پس از بازشدن/آماده‌سازی: طبق بروشور سازنده، پس از تهیه و غلیظ شدن طی ۲ تا ۳ دقیقه مجدداً هم زده شود؛ مصرف حداکثر طی ۳۰ دقیقه. حجم کل آب در عبارت بروشور مبهم است؛ نگهداری طولانی، یخچال یا تقسیم ساشه از آن استنباط نشود.",
+          "discard": "مهلت دورریختن: مهلت مصرف پس از آماده‌سازی طبق بروشور رسمی: ۳۰ دقیقه؛ برای مصرف بعدی نگهداری نشود. این زمان به سایر برندها یا سوسپانسیون‌های چنددوزی تعمیم داده نشود."
+        }
+      },
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:chymublock-kimazi-10",
+        "referenceLead": "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "10 mg"
+      }
     },
     "family:nan-althera": {
       "group": "special_formula",
@@ -14221,10 +15386,26 @@
       "manufacturerReported": "فارماشیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "استامینوفن",
+          "125 mg",
+          "1 suppository"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شیاف مقعدی",
+      "authorizationHolderReported": "فارماشیمی",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:acetaminophen-pharmachemi-rectal-125",
+        "referenceLead": "https://pillix.ir/medicine/med-qf07",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "125 mg"
+      }
     },
     "pack:babyeast-zist-takhmir-15": {
       "group": "supplement",
@@ -17360,7 +18541,28 @@
       "amountsByServing": [],
       "strengthReported": "۱٫۲ میلی‌گرم (mg) در ۱ میلی‌لیتر (mL) (یوتاکاراژینان)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "اسپری بینی",
+      "authorizationHolderReported": "Sigma Pharm / MoNo chem-pharm",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:colda-maris-pro-20",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/42392d8006749f29a3d14188d34ea41cb318719a/docs/review/care-packshot-originals/20261221-owner-shelf-sources/colda-maris-pro-20.original",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "اسپری بینی",
+        "storageFa": "مخصوص مدل پرو: در دمای ۵ تا ۳۰ درجهٔ سانتی‌گراد و دور از نور نگهداری شود."
+      },
+      "strengthReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:colda-maris-pro-20",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/42392d8006749f29a3d14188d34ea41cb318719a/docs/review/care-packshot-originals/20261221-owner-shelf-sources/colda-maris-pro-20.original",
+        "approvalGranted": false,
+        "original": "1.2 میلی‌گرم در 1 میلی‌لیتر (یوتاکاراژینان)",
+        "routeFormFa": "اسپری بینی",
+        "reportedIngredientFa": "محلول بینی حاوی کاراژینان (از جلبک قرمز؛ تطبیق تیپ دقیق روی جعبه)",
+        "requiresPackMatch": true
+      }
     },
     "pack:sivand-calendula-vitamin-e-baby-soap": {
       "group": "baby_cleanser",
@@ -17617,7 +18819,13 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "فاموتیدین",
+          "40 mg",
+          "5 mL پس از آماده‌سازی"
+        ]
+      ],
       "strengthReported": "۴۰ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL) (فاموتیدین)",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -17630,6 +18838,16 @@
         "storage": "refrigerator_only",
         "discardDays": null,
         "noteFa": "خوانش داروساز از برچسب همین بسته: سوسپانسیون پس از آماده‌سازی فقط در یخچال نگهداری شود. این دستور برای پودر خشک نیست. مهلت دورریزی و دمای دقیق را از بروشور همین بسته بررسی کنید."
+      },
+      "formReportedFa": "پودر برای تهیه سوسپانسیون خوراکی ۴۰ mg/5 mL",
+      "authorizationHolderReported": "داروئی امید بهبود",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:pepsomid-omid-50",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6527.webp",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "40 میلی‌گرم در 5 میلی‌لیتر (فاموتیدین)"
       }
     },
     "pack:hydroxyzine-alborz-120": {
@@ -17639,10 +18857,26 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "هیدروکسی‌زین",
+          "10 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۰ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL) (هیدروکسی‌زین)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت خوراکی ۱۰ mg/5 mL",
+      "authorizationHolderReported": "البرز دارو",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:hydroxyzine-alborz-120",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6527.webp",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "10 میلی‌گرم در 5 میلی‌لیتر (هیدروکسی‌زین)"
+      }
     },
     "pack:kidizol-ddp-90": {
       "group": "medicine",
@@ -17953,10 +19187,26 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سالبوتامول به صورت سولفات",
+          "2 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "اکسیر",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:salbutamol-exir-120",
+        "referenceLead": "https://exir.co.ir/product/salbutamol-syrup/",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "۲ میلی‌گرم در ۵ میلی‌لیتر"
+      }
     },
     "pack:salbutamol-alborz-120": {
       "group": "medicine",
@@ -17965,10 +19215,26 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سالبوتامول به صورت سولفات",
+          "2 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "البرز دارو",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:salbutamol-alborz-120",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261221-pediatric-market/salbutamol-alborz-owner.webp",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "۲ میلی‌گرم در ۵ میلی‌لیتر"
+      }
     },
     "pack:salbutamol-raha-120": {
       "group": "medicine",
@@ -17977,10 +19243,26 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سالبوتامول به صورت سولفات",
+          "2 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "داروسازی رها اصفهان",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:salbutamol-raha-120",
+        "referenceLead": "https://www.rahapharm.com/wp-content/uploads/2024/11/salbutamol.webp",
+        "approvalGranted": false,
+        "sourceField": "reportedStrengthFa",
+        "original": "۲ میلی‌گرم در ۵ میلی‌لیتر"
+      }
     },
     "pack:lorextadin-kharazmi-120": {
       "group": "medicine",
@@ -18180,7 +19462,19 @@
       "amountsByServing": [],
       "strengthReported": "پرمترین ۱٪",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شامپو",
+      "authorizationHolderReported": "نیکسترین",
+      "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:nixetrin-1-shampoo-60",
+        "referenceLead": "https://asamdaroo.com/product/gilaranco-nixetrin-1-permethrin-shampoo-60-ml/",
+        "approvalGranted": false,
+        "ingredientFa": "پرمترین",
+        "reported": "پرمترین ۱٪",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa"
+      }
     },
     "pack:laminin-baby-cleanser-200": {
       "group": "baby_cleanser",
@@ -18305,7 +19599,29 @@
       "amountsByServing": [],
       "strengthReported": "۱٫۲ میلی‌گرم (mg) در ۱ میلی‌لیتر (mL) (یوتاکاراژینان)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "اسپری دهانی و حلقی",
+      "authorizationHolderReported": "کلداماریس (سیگمافارم)",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:colda-maris-throat-carragelose-20",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/02/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%AF%D9%87%D8%A7%D9%86%DB%8C-%D8%AA%D8%B1%D9%88%D8%AA-%DA%A9%D9%84%D8%AF%D8%A7%D9%85%D8%A7%D8%B1%DB%8C%D8%B3-20-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-3.jpg",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "اسپری دهانی و حلقی",
+        "storageFa": "دور از نور و در دمای ۵ تا ۳۰ درجهٔ سانتی‌گراد، دور از دسترس کودکان نگهداری شود.",
+        "afterOpeningOrPreparationFa": "تا ۱۲ ماه پس از آغاز استفاده قابل مصرف است و استریل باقی می‌ماند."
+      },
+      "strengthReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:colda-maris-throat-carragelose-20",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/02/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%AF%D9%87%D8%A7%D9%86%DB%8C-%D8%AA%D8%B1%D9%88%D8%AA-%DA%A9%D9%84%D8%AF%D8%A7%D9%85%D8%A7%D8%B1%DB%8C%D8%B3-20-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-3.jpg",
+        "approvalGranted": false,
+        "original": "1.2 میلی‌گرم در 1 میلی‌لیتر (یوتاکاراژینان)",
+        "routeFormFa": "اسپری دهانی و حلقی",
+        "reportedIngredientFa": "کاراژلوز",
+        "requiresPackMatch": true
+      }
     }
   }
 }
