@@ -2586,3 +2586,13 @@ test('previously reviewed matching packs retain their original labels without st
     assert.ok(!profile.missingFields.includes('pack'), key);
   }
 });
+
+test('Kimazi 12 mL is finished volume; discard clock starts at preparation', () => {
+  const productKey = 'family:nystatin-kimazi';
+  const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey }));
+  assert.match(html, /دو مرحله تا خط نشانه/);
+  assert.match(html, /۱۲ میلی‌لیتر حجم نهایی سوسپانسیون است، نه مقدار آب/);
+  assert.match(html, /یخچال.*یخ‌زدگی/);
+  assert.match(html, /۷ روز پس از تهیه/);
+  assert.doesNotMatch(html, /۷ تا ۱۴ روز|مهلت پس از تهیه مشخص نشده/);
+});
