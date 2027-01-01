@@ -951,6 +951,9 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     await page.setViewportSize({ width, height: 820 });
     await page.evaluate(() => window.scrollTo(0, 0));
     const navTop = (await page.getByRole("navigation", { name: "ناوبری موبایل" }).boundingBox()).y;
+    const searchBox = await page.getByTestId("home-search-btn").boundingBox();
+    const symptomsBox = await page.getByTestId("home-cta-symptoms").boundingBox();
+    assert.ok(searchBox && symptomsBox && searchBox.y < symptomsBox.y, "Home search appears before the care shortcuts on mobile");
     for (const id of ["home-cta-symptoms", "home-cta-fever-guide"]) {
       const rect = await page.getByTestId(id).boundingBox();
       assert.ok(rect && rect.y >= 0 && rect.y + rect.height <= navTop, `${id} must be reachable in the first ${width}px viewport`);
