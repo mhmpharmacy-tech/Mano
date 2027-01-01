@@ -1201,6 +1201,10 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await page.keyboard.press("Escape");
   await toolsDialog.waitFor({ state: "detached" });
   assert.equal(await toolbarTools.evaluate(el => el === document.activeElement), true);
+  await toolbarTools.click();
+  await page.getByTestId("hub-product-atlas").click();
+  await page.getByTestId("product-atlas-screen").waitFor();
+  assert.equal(await page.locator("#mano-tools-dialog").count(), 0, "Opening the atlas closes the tools dialog");
   await openRoute(page, "my-child", "my-child-screen");
   const profileTimeline = page.getByTestId("profile-fever-timeline-section");
   await profileTimeline.getByTestId("fever-dose-timeline-card").screenshot({ path: "web-artifacts/reference-timeline-412.png" });
