@@ -71,8 +71,9 @@ const RouteView: React.FC = () => {
     case 'supplements-hygiene':
       return (
         <SupplementsHygieneScreen
-          key={`${route.initialTab || 'supplements'}:${route.initialGuideId || 'none'}`}
+          key={`${route.initialTab || 'supplements'}:${route.initialGuideId || 'none'}:${route.showGuides ? 'guides' : 'catalog'}`}
           initialTab={route.initialTab}
+          showGuides={route.showGuides}
           initialGuideId={route.initialGuideId}
           initialVariantId={route.initialVariantId}
         />

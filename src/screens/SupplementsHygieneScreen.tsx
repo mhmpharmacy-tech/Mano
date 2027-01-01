@@ -285,7 +285,7 @@ const SupplementGuides: React.FC<{
           initialVariantId={initialVariantId}
           onOpenVariant={(id) => navigate({ name: 'supplements-hygiene', initialGuideId: selectedGuide.id, initialVariantId: id })}
           onBackToProducts={() => selectedGuide.id === 'supp_food_cereal' ? navigate({name:'supplements-hygiene',initialTab:'food_supplements'}) : navigate({ name: 'supplements-hygiene', initialGuideId: selectedGuide.id })}
-          onBack={() => initialGuideId ? navigate({ name: 'supplements-hygiene' }) : setSelectedGuide(null)}
+          onBack={() => initialGuideId ? navigate({ name: 'supplements-hygiene', initialTab: activeTab, showGuides: true }) : setSelectedGuide(null)}
           onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
         />
       </div>
@@ -921,9 +921,10 @@ export const SupplementsHygieneScreen: React.FC<{
   initialTab?: CareGuideTab;
   initialGuideId?: string;
   initialVariantId?: string;
+  showGuides?: boolean;
 }> = props => {
   const { navigate } = useMano();
-  if (props.initialGuideId || (props.initialTab && props.initialTab !== 'supplements')) {
+  if (props.showGuides || props.initialGuideId || (props.initialTab && props.initialTab !== 'supplements')) {
     return <SupplementGuides {...props}/>;
   }
   return <main className="mano-flow-page space-y-4" dir="rtl" data-testid="supplements-hygiene-screen">
