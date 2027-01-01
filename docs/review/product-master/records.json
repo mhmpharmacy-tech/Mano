@@ -3061,10 +3061,29 @@
       "manufacturerReported": "داروسازی کوثر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "400 mg",
+          "5 mL"
+        ],
+        [
+          "کلاوولانات",
+          "57 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۴۰۰ میلی‌گرم (mg) + ۵۷ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clavicillin-kowsar",
+        "sourceField": "reportedStrengthFa",
+        "original": "400 mg + 57 mg/5 mL",
+        "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/04/AW.LIF_.SUS_.CLAV_.01-1404-01-27.pdf",
+        "approvalGranted": false
+      }
     },
     "family:clavonate-arad": {
       "group": "medicine",
@@ -3073,10 +3092,29 @@
       "manufacturerReported": "Atabay Kimya Sanayi Ve Ticaret As",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "400 mg",
+          "5 mL"
+        ],
+        [
+          "کلاوولانات",
+          "57 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۴۰۰ میلی‌گرم (mg) + ۵۷ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clavonate-arad",
+        "sourceField": "reportedStrengthFa",
+        "original": "400 mg + 57 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-f53m",
+        "approvalGranted": false
+      }
     },
     "family:coamoxiclav-jaber": {
       "group": "medicine",
@@ -3085,10 +3123,29 @@
       "manufacturerReported": "داروسازی جابرابن حیان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "400 mg",
+          "5 mL"
+        ],
+        [
+          "کلاوولانات",
+          "57 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۴۰۰ میلی‌گرم (mg) + ۵۷ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:coamoxiclav-jaber",
+        "sourceField": "reportedStrengthFa",
+        "original": "400 mg + 57 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-skpz",
+        "approvalGranted": false
+      }
     },
     "family:zimexir-exir": {
       "group": "medicine",
@@ -3420,10 +3477,24 @@
       "manufacturerReported": "داروسازی اکسیر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "لاکتولوز",
+          "10 g",
+          "15 mL"
+        ]
+      ],
       "strengthReported": "۱۰ گرم (g)/۱۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:lactulose-exir",
+        "sourceField": "reportedStrengthFa",
+        "original": "10 g/15 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-f9vu",
+        "approvalGranted": false
+      }
     },
     "family:lactulose-shahrdaru": {
       "group": "medicine",
@@ -3432,10 +3503,24 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "لاکتولوز",
+          "10 g",
+          "15 mL"
+        ]
+      ],
       "strengthReported": "۱۰ گرم (g)/۱۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:lactulose-shahrdaru",
+        "sourceField": "reportedStrengthFa",
+        "original": "10 g/15 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-2vzz",
+        "approvalGranted": false
+      }
     },
     "family:lactulose-yarateb": {
       "group": "medicine",
@@ -3444,10 +3529,24 @@
       "manufacturerReported": "Abbott",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "لاکتولوز",
+          "10 g",
+          "15 mL"
+        ]
+      ],
       "strengthReported": "۱۰ گرم (g)/۱۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:lactulose-yarateb",
+        "sourceField": "reportedStrengthFa",
+        "original": "10 g/15 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-hdm8",
+        "approvalGranted": false
+      }
     },
     "family:lactulose-razak": {
       "group": "medicine",
@@ -3456,10 +3555,24 @@
       "manufacturerReported": "داروسازی رازک",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "لاکتولوز",
+          "10 g",
+          "15 mL"
+        ]
+      ],
       "strengthReported": "۱۰ گرم (g)/۱۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:lactulose-razak",
+        "sourceField": "reportedStrengthFa",
+        "original": "10 g/15 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-ditc",
+        "approvalGranted": false
+      }
     },
     "family:lactulose-asa": {
       "group": "medicine",
@@ -3468,10 +3581,24 @@
       "manufacturerReported": "آسا دارو طوس",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "لاکتولوز",
+          "10 g",
+          "15 mL"
+        ]
+      ],
       "strengthReported": "۱۰ گرم (g)/۱۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:lactulose-asa",
+        "sourceField": "reportedStrengthFa",
+        "original": "10 g/15 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-gn0g",
+        "approvalGranted": false
+      }
     },
     "family:lactulose-alborz": {
       "group": "medicine",
@@ -3480,10 +3607,24 @@
       "manufacturerReported": "داروسازی البرز دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "لاکتولوز",
+          "10 g",
+          "15 mL"
+        ]
+      ],
       "strengthReported": "۱۰ گرم (g)/۱۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:lactulose-alborz",
+        "sourceField": "reportedStrengthFa",
+        "original": "10 g/15 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-2tsi",
+        "approvalGranted": false
+      }
     },
     "family:lactulose-ramo": {
       "group": "medicine",
@@ -3492,10 +3633,24 @@
       "manufacturerReported": "رامو فارمین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "لاکتولوز",
+          "10 g",
+          "15 mL"
+        ]
+      ],
       "strengthReported": "۱۰ گرم (g)/۱۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:lactulose-ramo",
+        "sourceField": "reportedStrengthFa",
+        "original": "10 g/15 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-9wyl",
+        "approvalGranted": false
+      }
     },
     "family:metronidazole-emad": {
       "group": "medicine",
@@ -3663,7 +3818,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "سدیم کلراید",
+        "reported": "0.65%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-2nti",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:saline-ramo-drop-065": {
       "group": "medicine",
@@ -3675,7 +3839,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "سدیم کلراید",
+        "reported": "0.65%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-um0a",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:normonix-jaber": {
       "group": "medicine",
@@ -3687,7 +3860,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "سدیم کلراید",
+        "reported": "0.65%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pharmindo.com/wp-content/uploads/2024/10/noromix-spray.jpg",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:soloride-kharazmi": {
       "group": "medicine",
@@ -3699,7 +3881,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "سدیم کلراید",
+        "reported": "0.65%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-wnti",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:rhinop-drop-065": {
       "group": "medicine",
@@ -3711,7 +3902,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "سدیم کلراید",
+        "reported": "0.65%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-ewgn",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:saline-ani-spray-09": {
       "group": "medicine",
@@ -3723,7 +3923,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۹%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "سدیم کلراید",
+        "reported": "0.9%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-hyjd",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:rhinop-spray-09": {
       "group": "medicine",
@@ -3735,7 +3944,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۹%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "سدیم کلراید",
+        "reported": "0.9%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://iranavandfarpharma.com/wp%2Dcontent/uploads/file/Rhnop%30%2E%39%2Epdf",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:db-saline-spray": {
       "group": "medicine",
@@ -3747,7 +3965,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "سدیم کلراید",
+        "reported": "0.65%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://donyayebehdasht.com/fa/Product/item/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA/%D8%AF%D8%A7%D8%B1%D9%88%D9%87%D8%A7/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C%20%D8%A8%DB%8C%D9%86%DB%8C/22/%D8%B3%D8%AF%DB%8C%D9%85%20%DA%A9%D9%84%D8%B1%D8%A7%DB%8C%D8%AF",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:saline-toliddaru-drop": {
       "group": "medicine",
@@ -3759,7 +3986,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "سدیم کلراید",
+        "reported": "0.65%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-50m8",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:saline-amin-drop": {
       "group": "medicine",
@@ -3771,7 +4007,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "سدیم کلراید",
+        "reported": "0.65%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-3kqr",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:rinosaltin-sina": {
       "group": "medicine",
@@ -3783,7 +4028,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "سدیم کلراید",
+        "reported": "0.65%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-7xlz",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:rhinop-spray-065": {
       "group": "medicine",
@@ -3795,7 +4049,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "سدیم کلراید",
+        "reported": "0.65%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://iranavandfarpharma.com/wp%2Dcontent/uploads/file/Rhnop%30%2E%39%2Epdf",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:pediabest-appetite": {
       "group": "appetite_growth",
@@ -4650,10 +4913,29 @@
       "manufacturerReported": "آفا شیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "125 mg",
+          "5 mL"
+        ],
+        [
+          "کلاوولانات",
+          "31.25 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg) + ۳۱٫۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:coamoxiclav-tehranchemie-125",
+        "sourceField": "reportedStrengthFa",
+        "original": "125 mg + 31.25 mg/5 mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/865771e7-45a1-494e-a376-3bb2b7e1cdcc.jpg",
+        "approvalGranted": false
+      }
     },
     "family:amoxicillin-loghman-125": {
       "group": "medicine",
@@ -4688,7 +4970,18 @@
       "manufacturerReported": "لابراتوار داروسازی و بهداشتی شفا",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "125 mg",
+          "5 mL"
+        ],
+        [
+          "کلاوولانات",
+          "31.25 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg) + ۳۱٫۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -4701,6 +4994,14 @@
         "storage": "refrigerator_only",
         "discardDays": null,
         "noteFa": "خوانش داروساز از برچسب همین بسته: سوسپانسیون پس از آماده‌سازی فقط در یخچال نگهداری شود. این دستور برای پودر خشک نیست. مهلت دورریزی و دمای دقیق را از بروشور همین بسته بررسی کنید."
+      },
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:coamoxiclav-shafa-125",
+        "sourceField": "reportedStrengthFa",
+        "original": "125 mg + 31.25 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-1kf5",
+        "approvalGranted": false
       }
     },
     "family:coamoxiclav-afachemi-125": {
@@ -4710,10 +5011,29 @@
       "manufacturerReported": "آفا شیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "125 mg",
+          "5 mL"
+        ],
+        [
+          "کلاوولانات",
+          "31.25 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg) + ۳۱٫۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:coamoxiclav-afachemi-125",
+        "sourceField": "reportedStrengthFa",
+        "original": "125 mg + 31.25 mg/5 mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/c7c0233e-d122-47d5-ad82-21b55e4e008c.jpg",
+        "approvalGranted": false
+      }
     },
     "family:faramox-bd-200": {
       "group": "medicine",
@@ -6576,7 +6896,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "مومتازون فوروآت",
+        "reported": "0.05%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/momenix.jpg",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:mometomax-nasal-20": {
       "group": "medicine",
@@ -6588,7 +6917,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "مومتازون فوروآت",
+        "reported": "0.05%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://donyayebehdasht.com/fa/Product/item/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA/%D8%AF%D8%A7%D8%B1%D9%88%D9%87%D8%A7/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C%20%D8%A8%DB%8C%D9%86%DB%8C/92/%D9%85%D9%88%D9%85%D8%AA%D8%A7%D8%B2%D9%88%D9%86",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:megacort-nasal-15": {
       "group": "medicine",
@@ -6600,7 +6938,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "مومتازون فوروآت",
+        "reported": "0.05%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-ipvh",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:ravizone-raha-nasal-20": {
       "group": "medicine",
@@ -6612,7 +6959,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "مومتازون فوروآت",
+        "reported": "0.05%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://rahapharm.com/CAT/RAVISON.pdf",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:restanex-sina-nasal-20": {
       "group": "medicine",
@@ -6624,7 +6980,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "مومتازون فوروآت",
+        "reported": "0.05%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-l5gp",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:fluticomax-nasal-200": {
       "group": "medicine",
@@ -6716,7 +7081,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "کلرامفنیکل",
+        "reported": "0.5%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:clobiotic-sina-10": {
       "group": "medicine",
@@ -6728,7 +7102,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "کلرامفنیکل",
+        "reported": "0.5%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:ciplex-sina-5": {
       "group": "medicine",
@@ -6740,7 +7123,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۳%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "سیپروفلوکساسین (به صورت هیدروکلراید)",
+        "reported": "0.3%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-ldf7",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:ciplex-sina-10": {
       "group": "medicine",
@@ -6752,7 +7144,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۳%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "سیپروفلوکساسین (به صورت هیدروکلراید)",
+        "reported": "0.3%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://sinadarou.com/product/%D8%B3%D9%8A%D9%BE%D9%84%D9%83%D8%B3-%D8%B3%DB%8C%D9%BE%D8%B1%D9%88%D9%81%D9%84%D9%88%DA%A9%D8%B3%D8%A7%D8%B3%DB%8C%D9%86/",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:ciprofloxacin-dana-unitdose-05": {
       "group": "medicine",
@@ -6764,7 +7165,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۳%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "سیپروفلوکساسین (به صورت هیدروکلراید)",
+        "reported": "0.3%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-i7zs",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:ketoftalmic-sina-5": {
       "group": "medicine",
@@ -6776,7 +7186,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۰۲۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "کتوتیفن (به صورت فومارات)",
+        "reported": "0.025%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://sinadarou.com/product/%D9%83%D8%AA%D9%88%D9%81%D8%AA%D8%A7%D9%84%D9%85%DB%8C%D9%83-%DA%A9%D8%AA%D9%88%D8%AA%DB%8C%D9%81%D9%86/",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:ketozifen-behvazan-5": {
       "group": "medicine",
@@ -6788,7 +7207,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۰۲۵%",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "کتوتیفن (به صورت فومارات)",
+        "reported": "0.025%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-zvmf",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:ketson-toliddaru-5": {
       "group": "medicine",
@@ -6800,7 +7228,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۰۲۵%",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "کتوتیفن (به صورت فومارات)",
+        "reported": "0.025%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-h9zf",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:olantin-sina-5": {
       "group": "medicine",
@@ -6812,7 +7249,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "اولوپاتادین (به صورت هیدروکلراید)",
+        "reported": "0.1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-ewd1",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:sinatears-sina-10": {
       "group": "medicine",
@@ -6910,7 +7356,16 @@
       "amountsByServing": [],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "هیدروکورتیزون استات",
+        "reported": "1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-e6fp",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:hydrocortisone-toliddaru-cream-15": {
       "group": "medicine",
@@ -6922,7 +7377,16 @@
       "amountsByServing": [],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "هیدروکورتیزون استات",
+        "reported": "1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-nucc",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:dermid-pouber-cream-15": {
       "group": "medicine",
@@ -6934,7 +7398,16 @@
       "amountsByServing": [],
       "strengthReported": "۱%",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "هیدروکورتیزون استات",
+        "reported": "1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-kr8z",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:hydrocortisone-jaber-oint-15": {
       "group": "medicine",
@@ -6946,7 +7419,16 @@
       "amountsByServing": [],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "هیدروکورتیزون استات",
+        "reported": "1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/ointments/%D9%87%DB%8C%D8%AF%D8%B1%D9%88%DA%A9%D9%88%D8%B1%D8%AA%DB%8C%D8%B2%D9%88%D9%86.png",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:hydrocortisone-irandarou-oint-15": {
       "group": "medicine",
@@ -6958,7 +7440,16 @@
       "amountsByServing": [],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "هیدروکورتیزون استات",
+        "reported": "1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-7kog",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:hydrocortisone-kharazmi-oint-15": {
       "group": "medicine",
@@ -6970,7 +7461,16 @@
       "amountsByServing": [],
       "strengthReported": "۱%",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "هیدروکورتیزون استات",
+        "reported": "1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-a7w2",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:betamethasone-aburaihan-cream-15": {
       "group": "medicine",
@@ -6982,7 +7482,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۱%",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "بتامتازون والرات",
+        "reported": "0.1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-ovcd",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:betazone-caspian-oint-15": {
       "group": "medicine",
@@ -6994,7 +7503,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۱%",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "بتامتازون والرات",
+        "reported": "0.1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-6b6o",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:betamethasone-behsa-oint-15": {
       "group": "medicine",
@@ -7006,7 +7524,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "بتامتازون والرات",
+        "reported": "0.1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-yy4s",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:betamethasone-behsa-cream-15": {
       "group": "medicine",
@@ -7018,7 +7545,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۱%",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "بتامتازون والرات",
+        "reported": "0.1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-f760",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:mometasone-irandarou-cream-15": {
       "group": "medicine",
@@ -7030,7 +7566,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۱%",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "مومتازون فوروآت",
+        "reported": "0.1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-gnlr",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:triamcinolone-irandarou-oint-15": {
       "group": "medicine",
@@ -7042,7 +7587,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "تریامسینولون استوناید",
+        "reported": "0.1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-hsfq",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:trimizan-behvazan-oint-15": {
       "group": "medicine",
@@ -7054,7 +7608,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "تریامسینولون استوناید",
+        "reported": "0.1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-3ilw",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:clotrimazole-tehranchemie-cream-15": {
       "group": "medicine",
@@ -7066,7 +7629,16 @@
       "amountsByServing": [],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "کلوتریمازول",
+        "reported": "1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-8s95",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:clotrimazole-parsdaru-cream-15": {
       "group": "medicine",
@@ -7078,7 +7650,16 @@
       "amountsByServing": [],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "کلوتریمازول",
+        "reported": "1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-p6jp",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:clotrimazole-pakdaru-sol-20": {
       "group": "medicine",
@@ -7090,7 +7671,16 @@
       "amountsByServing": [],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "کلوتریمازول",
+        "reported": "1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-do9i",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:clotrimazole-hydrocortisone-tolid-15": {
       "group": "medicine",
@@ -7126,7 +7716,16 @@
       "amountsByServing": [],
       "strengthReported": "۲%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "کتوکونازول",
+        "reported": "2%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-m6ck",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:ketoconazole-behvazan-shampoo-100": {
       "group": "medicine",
@@ -7138,7 +7737,16 @@
       "amountsByServing": [],
       "strengthReported": "۲%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "کتوکونازول",
+        "reported": "2%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://behvazan.com/product/ketozanol-2-shampoo/",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:ketoconazole-daroupakhsh-lotion-20": {
       "group": "medicine",
@@ -7150,7 +7758,16 @@
       "amountsByServing": [],
       "strengthReported": "۲%",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "کتوکونازول",
+        "reported": "2%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-3u5i",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:afirocin-oint-15": {
       "group": "medicine",
@@ -7162,7 +7779,16 @@
       "amountsByServing": [],
       "strengthReported": "۲%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "موپیروسین",
+        "reported": "2%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://iranavandfar.com/wp-content/uploads/2020/12/Afirocin-2-Mupirocin.png",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:mupirocin-daroupakhsh-oint-15": {
       "group": "medicine",
@@ -7174,7 +7800,16 @@
       "amountsByServing": [],
       "strengthReported": "۲%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "موپیروسین",
+        "reported": "2%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-feii",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:mupirocin-najo-oint-15": {
       "group": "medicine",
@@ -7186,7 +7821,16 @@
       "amountsByServing": [],
       "strengthReported": "۲%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "موپیروسین",
+        "reported": "2%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-0jqs",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:zinc-irandarou-oint-30": {
       "group": "medicine",
@@ -7198,7 +7842,16 @@
       "amountsByServing": [],
       "strengthReported": "۲۵%",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "زینک اکساید",
+        "reported": "25%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-ogmm",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:zinc-sobhan-oint-30": {
       "group": "medicine",
@@ -7210,7 +7863,16 @@
       "amountsByServing": [],
       "strengthReported": "۲۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "زینک اکساید",
+        "reported": "25%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-yuy9",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:behzinc-behvazan-oint-30": {
       "group": "medicine",
@@ -7222,7 +7884,16 @@
       "amountsByServing": [],
       "strengthReported": "۲۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "زینک اکساید",
+        "reported": "25%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-rll8",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:exidel-aburaihan-cream-30": {
       "group": "medicine",
@@ -7234,7 +7905,16 @@
       "amountsByServing": [],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "پیمکرولیموس",
+        "reported": "1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://www.aburaihan.com/product/eczidel/",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:pimoderm-tehranchemie-cream-15": {
       "group": "medicine",
@@ -7251,6 +7931,15 @@
         "days": 21,
         "basis": "owner_tube_reading",
         "noteFa": "پیمودرم ۱٪، تیوب ۱۵ گرمی: مهلت مصرف پس از اولین بازکردن تیوب ۲۱ روز است. این مهلت، طول دورهٔ درمان نیست."
+      },
+      "percentReview": {
+        "ingredientFa": "پیمکرولیموس",
+        "reported": "1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-qjty",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
       }
     },
     "family:pimoderm-tehranchemie-cream-30": {
@@ -7268,6 +7957,15 @@
         "days": 21,
         "basis": "owner_tube_reading",
         "noteFa": "پیمودرم ۱٪، تیوب ۳۰ گرمی: مهلت مصرف پس از اولین بازکردن تیوب ۲۱ روز است. این مهلت، طول دورهٔ درمان نیست."
+      },
+      "percentReview": {
+        "ingredientFa": "پیمکرولیموس",
+        "reported": "1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-d6t1",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
       }
     },
     "family:tacril-tehranchemie-003-30": {
@@ -7280,7 +7978,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۰۳%",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "تاکرولیموس",
+        "reported": "0.03%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-ewau",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:tacril-tehranchemie-01-30": {
       "group": "medicine",
@@ -7292,7 +7999,16 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۱%",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "percentReview": {
+        "ingredientFa": "تاکرولیموس",
+        "reported": "0.1%",
+        "basis": "unspecified_do_not_convert",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-cnyj",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      }
     },
     "family:mebendazole-mehr-100": {
       "group": "medicine",
@@ -9455,10 +10171,24 @@
       "manufacturerReported": "داروسازی کیمیا کالای رازی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "لاکتولوز",
+          "10 g",
+          "15 mL"
+        ]
+      ],
       "strengthReported": "۱۰ گرم (g)/۱۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:lactulose-kimazi-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "10 g/15 mL",
+        "referenceLead": "https://kimiakalarazi.com/%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%84%D9%88%D8%B2/",
+        "approvalGranted": false
+      }
     },
     "family:neotadine-abidi-120": {
       "group": "medicine",
