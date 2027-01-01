@@ -4852,7 +4852,8 @@
         "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/05/AW.LIF_.IRAM_.00-qr-code-1404-02-17.pdf",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی کوثر"
+      "authorizationHolderReported": "داروسازی کوثر",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:amoxicillin-farabi": {
       "group": "medicine",
@@ -4890,7 +4891,8 @@
         "referenceLead": "https://farabipharma.ir/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86/",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "دارو سازی فارابی"
+      "authorizationHolderReported": "دارو سازی فارابی",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:amoxicillin-loghman": {
       "group": "medicine",
@@ -4928,7 +4930,8 @@
         "referenceLead": "https://www.loghmanpharma.com/wp-content/uploads/2024/06/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86-%D8%AC%D8%B9%D8%A8%D9%87.png",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروئی و بهداشتی لقمان"
+      "authorizationHolderReported": "داروئی و بهداشتی لقمان",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:amorax-dana": {
       "group": "medicine",
@@ -4966,7 +4969,8 @@
         "referenceLead": "https://zibalife.ir/drug-search/app/img/2cf71895-8ceb-452f-a552-4f13920e9fa4.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی دانا"
+      "authorizationHolderReported": "داروسازی دانا",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:afamox-afachemi": {
       "group": "medicine",
@@ -5004,7 +5008,8 @@
         "referenceLead": "https://afachemi.com/products/afamox-suspension/",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "آفا شیمی"
+      "authorizationHolderReported": "آفا شیمی",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:amoxil-jaber": {
       "group": "medicine",
@@ -5042,7 +5047,8 @@
         "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C%20%D8%B3%DB%8C%D9%84%DB%8C%D9%86.png",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی جابرابن حیان"
+      "authorizationHolderReported": "داروسازی جابرابن حیان",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:cefixime-tehranchemie": {
       "group": "medicine",
@@ -5078,7 +5084,8 @@
         "storage": "refrigerator_only",
         "discardDays": null,
         "noteFa": "خوانش داروساز از برچسب همین بسته: سوسپانسیون پس از آماده‌سازی فقط در یخچال نگهداری شود. این دستور برای پودر خشک نیست. مهلت دورریزی و دمای دقیق را از بروشور همین بسته بررسی کنید."
-      }
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:afaxim-afachemi": {
       "group": "medicine",
@@ -5116,7 +5123,8 @@
         "referenceLead": "https://zibalife.ir/drug-search/app/img/a765cc57-14da-40e1-8da5-5162b89d4261.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "آفا شیمی"
+      "authorizationHolderReported": "آفا شیمی",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:loprax-exir": {
       "group": "medicine",
@@ -5194,7 +5202,8 @@
         "storage": "refrigerator_only",
         "discardDays": null,
         "noteFa": "خوانش داروساز از برچسب همین بسته: سوسپانسیون پس از آماده‌سازی فقط در یخچال نگهداری شود. این دستور برای پودر خشک نیست. مهلت دورریزی و دمای دقیق را از بروشور همین بسته بررسی کنید."
-      }
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:clavicillin-kowsar": {
       "group": "medicine",
@@ -5237,7 +5246,8 @@
         "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/04/AW.LIF_.SUS_.CLAV_.01-1404-01-27.pdf",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی کوثر"
+      "authorizationHolderReported": "داروسازی کوثر",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:clavonate-arad": {
       "group": "medicine",
@@ -5268,7 +5278,8 @@
         "original": "400 mg + 57 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-f53m",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:coamoxiclav-jaber": {
       "group": "medicine",
@@ -5311,7 +5322,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-skpz",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی جابرابن حیان"
+      "authorizationHolderReported": "داروسازی جابرابن حیان",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:zimexir-exir": {
       "group": "medicine",
@@ -5349,7 +5361,8 @@
         "referenceLead": "https://zibalife.ir/drug-search/app/img/f01a4db0-947e-4896-a188-e694e19ce9e8.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی اکسیر"
+      "authorizationHolderReported": "داروسازی اکسیر",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:azithromycin-toliddaru": {
       "group": "medicine",
@@ -5386,7 +5399,8 @@
         "discardDays": null,
         "exclude": "tutti_frutti_preferred_refrigeration",
         "noteFa": "فقط برای بسته با دستور الزامی یخچال؛ نه نسخهٔ توتی‌فروتی با عبارت «ترجیحاً در یخچال». خوانش داروساز از برچسب همین بسته: سوسپانسیون پس از آماده‌سازی فقط در یخچال نگهداری شود. این دستور برای پودر خشک نیست. مهلت دورریزی و دمای دقیق را از بروشور همین بسته بررسی کنید."
-      }
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:azithromycin-farabi": {
       "group": "medicine",
@@ -5424,7 +5438,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-wjia",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "دارو سازی فارابی"
+      "authorizationHolderReported": "دارو سازی فارابی",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:ondansetron-exir": {
       "group": "medicine",
@@ -5569,7 +5584,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-tlmr",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی امین"
+      "authorizationHolderReported": "داروسازی امین",
+      "formReportedFa": "سوسپانسیون قطره خوراکی"
     },
     "family:dimetin-toliddaru": {
       "group": "medicine",
@@ -5608,7 +5624,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-fve8",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی تولید دارو"
+      "authorizationHolderReported": "داروسازی تولید دارو",
+      "formReportedFa": "سوسپانسیون قطره خوراکی"
     },
     "family:dimetimax-shahrdaru": {
       "group": "medicine",
@@ -5646,7 +5663,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-b8c6",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "لابراتوارهای شهردارو"
+      "authorizationHolderReported": "لابراتوارهای شهردارو",
+      "formReportedFa": "سوسپانسیون قطره خوراکی"
     },
     "family:dicolic-kharazmi": {
       "group": "medicine",
@@ -5672,7 +5690,8 @@
         "original": "40 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-2bxt",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "سوسپانسیون قطره خوراکی"
     },
     "family:dicolic-gut-kharazmi": {
       "group": "medicine",
@@ -5711,7 +5730,8 @@
         "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/leaflet_DicolicGut_30ml_V03.pdf",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی خوارزمی"
+      "authorizationHolderReported": "داروسازی خوارزمی",
+      "formReportedFa": "سوسپانسیون قطره خوراکی"
     },
     "family:salinal-sehat": {
       "group": "medicine",
@@ -5737,7 +5757,8 @@
         "original": "40 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-a25u",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "سوسپانسیون قطره خوراکی"
     },
     "family:lactulose-exir": {
       "group": "medicine",
@@ -6101,7 +6122,8 @@
           "limitations": "صفحه محصول غلظت و حجم ۱۲ میلی‌لیتر را به‌صراحت تأیید نمی‌کند، تطبیق بسته لازم است."
         },
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:nystatin-emad": {
       "group": "medicine",
@@ -6139,7 +6161,8 @@
         "referenceLead": "https://www.daroosazi.com/drug-brands/nystatin-emad-100000u-ml-12ml-for-susp/",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی عماد درمان پارس"
+      "authorizationHolderReported": "داروسازی عماد درمان پارس",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:saline-ani-spray-065": {
       "group": "medicine",
@@ -6173,7 +6196,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-2nti",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "آنی درمان"
+      "authorizationHolderReported": "آنی درمان",
+      "formReportedFa": "اسپری بینی"
     },
     "family:saline-ramo-drop-065": {
       "group": "medicine",
@@ -6231,7 +6255,8 @@
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "درپوش پس از مصرف دوباره گذاشته شود."
       },
-      "authorizationHolderReported": "داروسازی جابرابن حیان"
+      "authorizationHolderReported": "داروسازی جابرابن حیان",
+      "formReportedFa": "اسپری بینی"
     },
     "family:soloride-kharazmi": {
       "group": "medicine",
@@ -6266,7 +6291,8 @@
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "بعد از هر بار مصرف درپوش محافظ دوباره گذاشته شود."
       },
-      "authorizationHolderReported": "داروسازی خوارزمی"
+      "authorizationHolderReported": "داروسازی خوارزمی",
+      "formReportedFa": "اسپری بینی"
     },
     "family:rhinop-drop-065": {
       "group": "medicine",
@@ -6300,7 +6326,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-ewgn",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "ایران آوند فر"
+      "authorizationHolderReported": "ایران آوند فر",
+      "formReportedFa": "قطره بینی"
     },
     "family:saline-ani-spray-09": {
       "group": "medicine",
@@ -6334,7 +6361,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-hyjd",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "آنی درمان"
+      "authorizationHolderReported": "آنی درمان",
+      "formReportedFa": "اسپری بینی"
     },
     "family:rhinop-spray-09": {
       "group": "medicine",
@@ -6369,7 +6397,8 @@
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "در بروشور این اسپری برای پس از بازکردن مدت جداگانه‌ای ذکر نشده است."
       },
-      "authorizationHolderReported": "ایران آوند فر"
+      "authorizationHolderReported": "ایران آوند فر",
+      "formReportedFa": "اسپری بینی"
     },
     "family:db-saline-spray": {
       "group": "medicine",
@@ -6404,7 +6433,8 @@
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "پس از هر بار مصرف درپوش ظرف را محکم ببندید؛ مهلت عددی پس از باز شدن ذکر نشده است."
       },
-      "authorizationHolderReported": "لابراتوارهای دنیای بهداشت"
+      "authorizationHolderReported": "لابراتوارهای دنیای بهداشت",
+      "formReportedFa": "اسپری بینی"
     },
     "family:saline-toliddaru-drop": {
       "group": "medicine",
@@ -6460,7 +6490,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-3kqr",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی امین"
+      "authorizationHolderReported": "داروسازی امین",
+      "formReportedFa": "قطره بینی"
     },
     "family:rinosaltin-sina": {
       "group": "medicine",
@@ -6494,7 +6525,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-7xlz",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "لابراتوارهای سینا دارو"
+      "authorizationHolderReported": "لابراتوارهای سینا دارو",
+      "formReportedFa": "قطره بینی"
     },
     "family:rhinop-spray-065": {
       "group": "medicine",
@@ -6529,7 +6561,8 @@
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "در بروشور این اسپری برای پس از بازکردن مدت جداگانه‌ای ذکر نشده است."
       },
-      "authorizationHolderReported": "ایران آوند فر"
+      "authorizationHolderReported": "ایران آوند فر",
+      "formReportedFa": "اسپری بینی"
     },
     "family:pediabest-appetite": {
       "group": "appetite_growth",
@@ -7871,7 +7904,8 @@
         "referenceLead": "https://zibalife.ir/drug-search/app/img/dc380988-073f-425e-8694-a8b29ec11c66.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی دانا"
+      "authorizationHolderReported": "داروسازی دانا",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:amoxicillin-tehranchemie-125": {
       "group": "medicine",
@@ -7907,7 +7941,8 @@
         "storage": "refrigerator_only",
         "discardDays": null,
         "noteFa": "خوانش داروساز از برچسب همین بسته: سوسپانسیون پس از آماده‌سازی فقط در یخچال نگهداری شود. این دستور برای پودر خشک نیست. مهلت دورریزی و دمای دقیق را از بروشور همین بسته بررسی کنید."
-      }
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:coamoxiclav-tehranchemie-125": {
       "group": "medicine",
@@ -7950,7 +7985,8 @@
         "referenceLead": "https://zibalife.ir/drug-search/app/img/865771e7-45a1-494e-a376-3bb2b7e1cdcc.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی تهران شیمی"
+      "authorizationHolderReported": "داروسازی تهران شیمی",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:amoxicillin-loghman-125": {
       "group": "medicine",
@@ -7988,7 +8024,8 @@
         "referenceLead": "https://www.loghmanpharma.com/wp-content/uploads/2024/06/%D8%A8%D8%A7%D8%B2%D8%B3%D8%A7%D8%B2%DB%8C-%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3.png",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروئی و بهداشتی لقمان"
+      "authorizationHolderReported": "داروئی و بهداشتی لقمان",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:coamoxiclav-shafa-125": {
       "group": "medicine",
@@ -8029,7 +8066,8 @@
         "original": "125 mg + 31.25 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-1kf5",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:coamoxiclav-afachemi-125": {
       "group": "medicine",
@@ -8072,7 +8110,8 @@
         "referenceLead": "https://zibalife.ir/drug-search/app/img/c7c0233e-d122-47d5-ad82-21b55e4e008c.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "آفا شیمی"
+      "authorizationHolderReported": "آفا شیمی",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:faramox-bd-200": {
       "group": "medicine",
@@ -9454,7 +9493,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-yhfw",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "کارخانجات دارو پخش"
+      "authorizationHolderReported": "کارخانجات دارو پخش",
+      "formReportedFa": "قطره خوراکی"
     },
     "family:metoclopramide-amin-15": {
       "group": "medicine",
@@ -9492,7 +9532,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-e8n7",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی امین"
+      "authorizationHolderReported": "داروسازی امین",
+      "formReportedFa": "قطره خوراکی"
     },
     "family:metoclopramide-behsa-15": {
       "group": "medicine",
@@ -9530,7 +9571,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-7zia",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی بهسا"
+      "authorizationHolderReported": "داروسازی بهسا",
+      "formReportedFa": "قطره خوراکی"
     },
     "family:metoclopramide-hakim-15": {
       "group": "medicine",
@@ -9556,7 +9598,8 @@
         "original": "4 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-0lzg",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "قطره خوراکی"
     },
     "family:plamid-gut-kharazmi-15": {
       "group": "medicine",
@@ -9595,7 +9638,8 @@
         "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_PlamidGut_15ml_V04.pdf",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی خوارزمی"
+      "authorizationHolderReported": "داروسازی خوارزمی",
+      "formReportedFa": "قطره خوراکی"
     },
     "family:plazilin-zahravi-15": {
       "group": "medicine",
@@ -9621,7 +9665,8 @@
         "original": "4 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-1up9",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "قطره خوراکی"
     },
     "family:salbutamol-kharazmi-120": {
       "group": "medicine",
@@ -10231,7 +10276,8 @@
           "limitations": "تعداد دوز و قوت از این صفحه احراز نشده؛ دستور مصرف و تکنیک باید با بروشور و راهنمای معتبر بررسی شود."
         },
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
     },
     "family:asmasol-arang-mdi-200": {
       "group": "medicine",
@@ -10271,7 +10317,8 @@
         "approvalGranted": false,
         "generalRefrigeration": "avoid"
       },
-      "authorizationHolderReported": "دارو درمان آرنگ"
+      "authorizationHolderReported": "دارو درمان آرنگ",
+      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
     },
     "family:starix-pars-mdi-200": {
       "group": "medicine",
@@ -10297,7 +10344,8 @@
         "original": "100 µg/dose",
         "referenceLead": "https://pillix.ir/medicine/med-wdd8",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
     },
     "family:salbutamol-ghazi-neb-2p5": {
       "group": "medicine",
@@ -10337,7 +10385,8 @@
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "فقط محلول استنشاقی ۲٫۵ میلی‌گرم در ۲٫۵ میلی‌لیتر: فویل فقط هنگام آمادگی برای مصرف اولین آمپول باز شود؛ آمپول‌های بازنشده دوباره در فویل و جعبه قرار گیرند. هر آمپول یک‌بار مصرف است و باقیمانده آمپول پس از مصرف دور ریخته شود."
       },
-      "authorizationHolderReported": "داروسازی شهید قاضی"
+      "authorizationHolderReported": "داروسازی شهید قاضی",
+      "formReportedFa": "محلول استنشاقی نبولایزر"
     },
     "family:astalin-rayan-neb-2p5": {
       "group": "medicine",
@@ -10363,7 +10412,8 @@
         "original": "2.5 mg/2.5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-tzcb",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "محلول استنشاقی نبولایزر"
     },
     "family:pulmicort-cobel-neb-05": {
       "group": "medicine",
@@ -10389,7 +10439,8 @@
         "original": "0.5 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-3fk8",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "سوسپانسیون استنشاقی نبولایزر"
     },
     "family:pulmicort-cobel-neb-025": {
       "group": "medicine",
@@ -10415,7 +10466,8 @@
         "original": "0.25 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-9ugn",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "سوسپانسیون استنشاقی نبولایزر"
     },
     "family:budecort-koushan-neb-05": {
       "group": "medicine",
@@ -10441,7 +10493,8 @@
         "original": "0.5 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-49jj",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "سوسپانسیون استنشاقی نبولایزر"
     },
     "family:combiprasal-pars-neb-2p5": {
       "group": "medicine",
@@ -10453,7 +10506,8 @@
       "amountsByServing": [],
       "strengthReported": "۲۰۰ میکروگرم (mcg) + ۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "محلول استنشاقی نبولایزر"
     },
     "family:stadin-dc-raha-200": {
       "group": "medicine",
@@ -10807,7 +10861,8 @@
         },
         "afterOpeningOrPreparationFa": "درپوش پس از هر بار مصرف در جای خود قرار گیرد."
       },
-      "authorizationHolderReported": "داروسازی جابرابن حیان"
+      "authorizationHolderReported": "داروسازی جابرابن حیان",
+      "formReportedFa": "اسپری سوسپانسیون بینی"
     },
     "family:mometomax-nasal-20": {
       "group": "medicine",
@@ -10840,7 +10895,8 @@
         "referenceLead": "https://donyayebehdasht.com/fa/Product/item/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA/%D8%AF%D8%A7%D8%B1%D9%88%D9%87%D8%A7/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C%20%D8%A8%DB%8C%D9%86%DB%8C/92/%D9%85%D9%88%D9%85%D8%AA%D8%A7%D8%B2%D9%88%D9%86",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "لابراتوارهای دنیای بهداشت"
+      "authorizationHolderReported": "لابراتوارهای دنیای بهداشت",
+      "formReportedFa": "اسپری سوسپانسیون بینی"
     },
     "family:megacort-nasal-15": {
       "group": "medicine",
@@ -10874,7 +10930,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "کیش مدیفارم"
+      "authorizationHolderReported": "کیش مدیفارم",
+      "formReportedFa": "اسپری سوسپانسیون بینی"
     },
     "family:ravizone-raha-nasal-20": {
       "group": "medicine",
@@ -10907,7 +10964,8 @@
         "referenceLead": "https://rahapharm.com/CAT/RAVISON.pdf",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی رها اصفهان"
+      "authorizationHolderReported": "داروسازی رها اصفهان",
+      "formReportedFa": "اسپری سوسپانسیون بینی"
     },
     "family:restanex-sina-nasal-20": {
       "group": "medicine",
@@ -10928,7 +10986,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-l5gp",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "اسپری سوسپانسیون بینی"
     },
     "family:fluticomax-nasal-200": {
       "group": "medicine",
@@ -11010,7 +11069,8 @@
         "original": "125 µg/dose",
         "referenceLead": "https://pillix.ir/medicine/med-tecc",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
     },
     "family:catosin-plus-sina-mdi-25-125": {
       "group": "medicine",
@@ -11041,7 +11101,8 @@
         "referenceLead": "https://sinadarou.com/product/%DA%A9%D8%A7%D8%AA%D9%88%D8%B3%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3-125-%D9%81%D9%84%D9%88%D8%AA%DB%8C%DA%A9%D8%A7%D8%B2%D9%88%D9%86%D8%B3%D8%A7%D9%84%D9%85%D8%AA%D8%B1%D9%88%D9%84/",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "لابراتوارهای سینا دارو"
+      "authorizationHolderReported": "لابراتوارهای سینا دارو",
+      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
     },
     "family:seroflo-koushan-mdi-25-125": {
       "group": "medicine",
@@ -11066,7 +11127,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-23sm",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "کوشان فارمد"
+      "authorizationHolderReported": "کوشان فارمد",
+      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
     },
     "family:clobiotic-sina-5": {
       "group": "medicine",
@@ -11099,7 +11161,8 @@
         "referenceLead": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "لابراتوارهای سینا دارو"
+      "authorizationHolderReported": "لابراتوارهای سینا دارو",
+      "formReportedFa": "محلول قطره چشمی"
     },
     "family:clobiotic-sina-10": {
       "group": "medicine",
@@ -11132,7 +11195,8 @@
         "referenceLead": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "لابراتوارهای سینا دارو"
+      "authorizationHolderReported": "لابراتوارهای سینا دارو",
+      "formReportedFa": "محلول قطره چشمی"
     },
     "family:ciplex-sina-5": {
       "group": "medicine",
@@ -11165,7 +11229,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-ldf7",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "لابراتوارهای سینا دارو"
+      "authorizationHolderReported": "لابراتوارهای سینا دارو",
+      "formReportedFa": "محلول قطره چشمی"
     },
     "family:ciplex-sina-10": {
       "group": "medicine",
@@ -11198,7 +11263,8 @@
         "referenceLead": "https://sinadarou.com/product/%D8%B3%D9%8A%D9%BE%D9%84%D9%83%D8%B3-%D8%B3%DB%8C%D9%BE%D8%B1%D9%88%D9%81%D9%84%D9%88%DA%A9%D8%B3%D8%A7%D8%B3%DB%8C%D9%86/",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "لابراتوارهای سینا دارو"
+      "authorizationHolderReported": "لابراتوارهای سینا دارو",
+      "formReportedFa": "محلول قطره چشمی"
     },
     "family:ciprofloxacin-dana-unitdose-05": {
       "group": "medicine",
@@ -11233,7 +11299,8 @@
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "ویال یک‌بار مصرف است؛ مقدار مصرف‌نشده را دور بریزید."
       },
-      "authorizationHolderReported": "داروسازی دانا"
+      "authorizationHolderReported": "داروسازی دانا",
+      "formReportedFa": "محلول قطره چشمی"
     },
     "family:ketoftalmic-sina-5": {
       "group": "medicine",
@@ -11266,7 +11333,8 @@
         "referenceLead": "https://sinadarou.com/product/%D9%83%D8%AA%D9%88%D9%81%D8%AA%D8%A7%D9%84%D9%85%DB%8C%D9%83-%DA%A9%D8%AA%D9%88%D8%AA%DB%8C%D9%81%D9%86/",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "لابراتوارهای سینا دارو"
+      "authorizationHolderReported": "لابراتوارهای سینا دارو",
+      "formReportedFa": "محلول قطره چشمی"
     },
     "family:ketozifen-behvazan-5": {
       "group": "medicine",
@@ -11345,7 +11413,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-ewd1",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "لابراتوارهای سینا دارو"
+      "authorizationHolderReported": "لابراتوارهای سینا دارو",
+      "formReportedFa": "محلول قطره چشمی"
     },
     "family:sinatears-sina-10": {
       "group": "medicine",
@@ -11383,7 +11452,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-2n8k",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "لابراتوارهای سینا دارو"
+      "authorizationHolderReported": "لابراتوارهای سینا دارو",
+      "formReportedFa": "محلول قطره چشمی"
     },
     "family:phenolglycerin-kimiagar-10": {
       "group": "medicine",
@@ -11407,7 +11477,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-ih96",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی کیمیاگر طوس"
+      "authorizationHolderReported": "داروسازی کیمیاگر طوس",
+      "formReportedFa": "محلول قطره گوشی"
     },
     "family:phenolglycerin-hannan-10": {
       "group": "medicine",
@@ -11419,7 +11490,8 @@
       "amountsByServing": [],
       "strengthReported": "۶٫۴ گرم (g) / ۹۳٫۶ گرم (g)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "محلول قطره گوشی"
     },
     "family:mixacort-sina-5": {
       "group": "medicine",
@@ -11443,7 +11515,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-joij",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "لابراتوارهای سینا دارو"
+      "authorizationHolderReported": "لابراتوارهای سینا دارو",
+      "formReportedFa": "سوسپانسیون قطره گوشی"
     },
     "family:otisept-sina-10": {
       "group": "medicine",
@@ -11467,7 +11540,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-41a9",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "لابراتوارهای سینا دارو"
+      "authorizationHolderReported": "لابراتوارهای سینا دارو",
+      "formReportedFa": "محلول قطره گوشی"
     },
     "family:ciprosonate-sina-otic": {
       "group": "medicine",
@@ -11479,7 +11553,8 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۳% + ۰٫۱%",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "سوسپانسیون قطره گوشی"
     },
     "family:hydrocortisone-irandarou-cream-15": {
       "group": "medicine",
@@ -11513,7 +11588,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-e6fp",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "ایران دارو"
+      "authorizationHolderReported": "ایران دارو",
+      "formReportedFa": "کرم موضعی"
     },
     "family:hydrocortisone-toliddaru-cream-15": {
       "group": "medicine",
@@ -11547,7 +11623,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "داروسازی تولید دارو"
+      "authorizationHolderReported": "داروسازی تولید دارو",
+      "formReportedFa": "کرم موضعی"
     },
     "family:dermid-pouber-cream-15": {
       "group": "medicine",
@@ -11607,7 +11684,8 @@
         },
         "afterOpeningOrPreparationFa": "پس از هر بار مصرف درب تیوب محکم بسته شود."
       },
-      "authorizationHolderReported": "داروسازی جابرابن حیان"
+      "authorizationHolderReported": "داروسازی جابرابن حیان",
+      "formReportedFa": "پماد موضعی"
     },
     "family:hydrocortisone-irandarou-oint-15": {
       "group": "medicine",
@@ -11643,7 +11721,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-7kog",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "ایران دارو"
+      "authorizationHolderReported": "ایران دارو",
+      "formReportedFa": "پماد موضعی"
     },
     "family:hydrocortisone-kharazmi-oint-15": {
       "group": "medicine",
@@ -11748,7 +11827,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "داروسازی بهسا"
+      "authorizationHolderReported": "داروسازی بهسا",
+      "formReportedFa": "پماد موضعی"
     },
     "family:betamethasone-behsa-cream-15": {
       "group": "medicine",
@@ -11828,7 +11908,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-hsfq",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "ایران دارو"
+      "authorizationHolderReported": "ایران دارو",
+      "formReportedFa": "پماد موضعی"
     },
     "family:trimizan-behvazan-oint-15": {
       "group": "medicine",
@@ -11862,7 +11943,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "داروسازی بهوزان"
+      "authorizationHolderReported": "داروسازی بهوزان",
+      "formReportedFa": "پماد موضعی"
     },
     "family:clotrimazole-tehranchemie-cream-15": {
       "group": "medicine",
@@ -11896,7 +11978,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "داروسازی تهران شیمی"
+      "authorizationHolderReported": "داروسازی تهران شیمی",
+      "formReportedFa": "کرم موضعی"
     },
     "family:clotrimazole-parsdaru-cream-15": {
       "group": "medicine",
@@ -11930,7 +12013,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-p6jp",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "پارس دارو"
+      "authorizationHolderReported": "پارس دارو",
+      "formReportedFa": "کرم موضعی"
     },
     "family:clotrimazole-pakdaru-sol-20": {
       "group": "medicine",
@@ -11964,7 +12048,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "داروسازی پاک دارو"
+      "authorizationHolderReported": "داروسازی پاک دارو",
+      "formReportedFa": "محلول موضعی"
     },
     "family:clotrimazole-hydrocortisone-tolid-15": {
       "group": "medicine",
@@ -11976,7 +12061,8 @@
       "amountsByServing": [],
       "strengthReported": "۱% + ۱%",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم موضعی"
     },
     "family:clotrimazole-betamethasone-caspian-15": {
       "group": "medicine",
@@ -12001,7 +12087,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "داروسازی کاسپین تأمین"
+      "authorizationHolderReported": "داروسازی کاسپین تأمین",
+      "formReportedFa": "کرم موضعی"
     },
     "family:ketoconazole-daroupakhsh-cream-30": {
       "group": "medicine",
@@ -12035,7 +12122,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "کارخانجات دارو پخش"
+      "authorizationHolderReported": "کارخانجات دارو پخش",
+      "formReportedFa": "کرم موضعی"
     },
     "family:ketoconazole-behvazan-shampoo-100": {
       "group": "medicine",
@@ -12069,7 +12157,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "داروسازی بهوزان"
+      "authorizationHolderReported": "داروسازی بهوزان",
+      "formReportedFa": "شامپو موضعی"
     },
     "family:ketoconazole-daroupakhsh-lotion-20": {
       "group": "medicine",
@@ -12126,7 +12215,8 @@
         "referenceLead": "https://iranavandfar.com/wp-content/uploads/2020/12/Afirocin-2-Mupirocin.png",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "ایران آوند فر"
+      "authorizationHolderReported": "ایران آوند فر",
+      "formReportedFa": "پماد موضعی"
     },
     "family:mupirocin-daroupakhsh-oint-15": {
       "group": "medicine",
@@ -12160,7 +12250,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "کارخانجات دارو پخش"
+      "authorizationHolderReported": "کارخانجات دارو پخش",
+      "formReportedFa": "پماد موضعی"
     },
     "family:mupirocin-najo-oint-15": {
       "group": "medicine",
@@ -12194,7 +12285,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "ایران ناژو"
+      "authorizationHolderReported": "ایران ناژو",
+      "formReportedFa": "پماد موضعی"
     },
     "family:zinc-irandarou-oint-30": {
       "group": "medicine",
@@ -12251,7 +12343,8 @@
         "referenceLead": "https://pillix.ir/medicine/med-yuy9",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "سبحان دارو"
+      "authorizationHolderReported": "سبحان دارو",
+      "formReportedFa": "پماد موضعی"
     },
     "family:behzinc-behvazan-oint-30": {
       "group": "medicine",
@@ -12285,7 +12378,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "داروسازی بهوزان"
+      "authorizationHolderReported": "داروسازی بهوزان",
+      "formReportedFa": "پماد موضعی"
     },
     "family:exidel-aburaihan-cream-30": {
       "group": "medicine",
@@ -12321,7 +12415,8 @@
         "referenceLead": "https://www.aburaihan.com/product/eczidel/",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی ابوریحان"
+      "authorizationHolderReported": "داروسازی ابوریحان",
+      "formReportedFa": "کرم موضعی"
     },
     "family:pimoderm-tehranchemie-cream-15": {
       "group": "medicine",
@@ -12713,7 +12808,8 @@
         "referenceLead": "https://aminpharma.com/product/%D8%B2%D9%88%D9%88%D8%A8%D8%B1%D8%A7%D9%85%DB%8C%D9%86/",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی امین"
+      "authorizationHolderReported": "داروسازی امین",
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:asflu-dorna-75": {
       "group": "medicine",
@@ -16416,7 +16512,8 @@
           "https://kimiakalarazi.com/nistatin/",
           "https://kimiakalarazi.com"
         ]
-      }
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
     },
     "family:bsk-liposofer-forte-30": {
       "group": "supplement",
@@ -17267,7 +17364,8 @@
         "referenceLead": "https://zibalife.ir/drug-search/app/img/6476b572-770f-4977-987d-bfc3d5c10411.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "دارویی و نهاده های زاگرس دارو پارسیان"
+      "authorizationHolderReported": "دارویی و نهاده های زاگرس دارو پارسیان",
+      "formReportedFa": "قطره خوراکی"
     },
     "family:ibuprofen-pharmachemi-100": {
       "group": "medicine",
@@ -18020,7 +18118,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "اویوال"
+      "authorizationHolderReported": "اویوال",
+      "formReportedFa": "رول‌آن موضعی"
     },
     "pack:neo-peques-probiotic-eight-vials": {
       "group": "supplement",
@@ -21982,7 +22081,8 @@
         "referenceLead": "https://tachra.com/en/coldamaris-flu-plus",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "Sigma Pharm / MoNo chem-pharm"
+      "authorizationHolderReported": "Sigma Pharm / MoNo chem-pharm",
+      "formReportedFa": "اسپری بینی"
     },
     "pack:flutizox-jaber-mdi-125-120": {
       "group": "medicine",
