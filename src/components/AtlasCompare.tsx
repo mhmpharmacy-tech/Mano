@@ -139,7 +139,7 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
     }}>
     <summary className="min-h-[44px] cursor-pointer rounded-lg font-extrabold text-[var(--mano-primary)] focus-visible:outline-2"><span className="inline-flex flex-wrap items-center gap-2"><span className="flex size-9 items-center justify-center rounded-xl bg-[var(--mano-primary-soft)]"><Scale aria-hidden="true" className="size-5"/></span>مقایسهٔ کارت‌محور محصولات{selected.length > 0 && <span className="rounded-full bg-[var(--mano-primary-soft)] px-2 py-1 text-xs">{selected.length.toLocaleString('fa-IR')} محصول انتخاب شده</span>}</span></summary>
     {hasOpened && <div className="space-y-4">
-      <p className="text-sm leading-6" data-testid="atlas-compare-category-hint">از یک دسته، دو تا چهار محصول انتخاب کنید. معیارهای اصلی ماده مؤثره، شکل، غلظت، بسته و شرکت هستند. جزئیات مصرف و نگهداری در هر کارت باز می‌شود. یکسان بودن متن مجوز جایگزینی نیست.</p>
+      <p className="text-sm leading-6" data-testid="atlas-compare-category-hint">از یک دسته، دو تا چهار محصول انتخاب کنید. معیارهای اصلی ماده مؤثره، شکل، غلظت، بسته و شرکت هستند. جزئیات مصرف و نگهداری در هر کارت باز می‌شود. یکسان بودن متن به معنی معادل‌بودن یا مجوز جایگزینی نیست.</p>
       <div className="space-y-1">
         <label htmlFor={categoryId} className="flex items-center gap-2 text-sm font-bold"><Layers3 aria-hidden="true" className="size-4 text-[var(--mano-primary)]"/>دستهٔ مقایسه</label>
         <select id={categoryId} value={group ?? ''} onChange={e => { setCategory(e.target.value); reset(); }}
