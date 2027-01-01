@@ -6833,13 +6833,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:saline-ani-spray-065",
+        "original": "0.65%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-2nti",
+        "approvalGranted": false,
         "ingredientFa": "سدیم کلراید",
         "reported": "0.65%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-2nti",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "سدیم کلراید",
+            "reported": "0.65%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -6868,13 +6876,21 @@
       "storageBasis": "review",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:saline-ramo-drop-065",
+        "original": "0.65%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-um0a",
+        "approvalGranted": false,
         "ingredientFa": "سدیم کلراید",
         "reported": "0.65%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-um0a",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "سدیم کلراید",
+            "reported": "0.65%"
+          }
+        ]
       },
       "formReportedFa": "قطره بینی",
       "authorizationHolderReported": "رامو فارمین"
@@ -6891,13 +6907,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:normonix-jaber",
+        "original": "0.65%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pharmindo.com/wp-content/uploads/2024/10/noromix-spray.jpg",
+        "approvalGranted": false,
         "ingredientFa": "سدیم کلراید",
         "reported": "0.65%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pharmindo.com/wp-content/uploads/2024/10/noromix-spray.jpg",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "سدیم کلراید",
+            "reported": "0.65%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -6927,13 +6951,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:soloride-kharazmi",
+        "original": "0.65%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-wnti",
+        "approvalGranted": false,
         "ingredientFa": "سدیم کلراید",
         "reported": "0.65%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-wnti",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "سدیم کلراید",
+            "reported": "0.65%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -6963,13 +6995,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:rhinop-drop-065",
+        "original": "0.65%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-ewgn",
+        "approvalGranted": false,
         "ingredientFa": "سدیم کلراید",
         "reported": "0.65%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-ewgn",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "سدیم کلراید",
+            "reported": "0.65%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -6998,13 +7038,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:saline-ani-spray-09",
+        "original": "0.9%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-hyjd",
+        "approvalGranted": false,
         "ingredientFa": "سدیم کلراید",
         "reported": "0.9%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-hyjd",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "سدیم کلراید",
+            "reported": "0.9%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -7033,13 +7081,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:rhinop-spray-09",
+        "original": "0.9%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://iranavandfarpharma.com/wp%2Dcontent/uploads/file/Rhnop%30%2E%39%2Epdf",
+        "approvalGranted": false,
         "ingredientFa": "سدیم کلراید",
         "reported": "0.9%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://iranavandfarpharma.com/wp%2Dcontent/uploads/file/Rhnop%30%2E%39%2Epdf",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "سدیم کلراید",
+            "reported": "0.9%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -7069,13 +7125,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:db-saline-spray",
+        "original": "0.65%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://donyayebehdasht.com/fa/Product/item/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA/%D8%AF%D8%A7%D8%B1%D9%88%D9%87%D8%A7/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C%20%D8%A8%DB%8C%D9%86%DB%8C/22/%D8%B3%D8%AF%DB%8C%D9%85%20%DA%A9%D9%84%D8%B1%D8%A7%DB%8C%D8%AF",
+        "approvalGranted": false,
         "ingredientFa": "سدیم کلراید",
         "reported": "0.65%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://donyayebehdasht.com/fa/Product/item/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA/%D8%AF%D8%A7%D8%B1%D9%88%D9%87%D8%A7/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C%20%D8%A8%DB%8C%D9%86%DB%8C/22/%D8%B3%D8%AF%DB%8C%D9%85%20%DA%A9%D9%84%D8%B1%D8%A7%DB%8C%D8%AF",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "سدیم کلراید",
+            "reported": "0.65%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -7105,13 +7169,21 @@
       "storageBasis": "review",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:saline-toliddaru-drop",
+        "original": "0.65%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-50m8",
+        "approvalGranted": false,
         "ingredientFa": "سدیم کلراید",
         "reported": "0.65%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-50m8",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "سدیم کلراید",
+            "reported": "0.65%"
+          }
+        ]
       },
       "formReportedFa": "قطره بینی",
       "authorizationHolderReported": "داروسازی تولید دارو"
@@ -7128,13 +7200,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:saline-amin-drop",
+        "original": "0.65%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-3kqr",
+        "approvalGranted": false,
         "ingredientFa": "سدیم کلراید",
         "reported": "0.65%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-3kqr",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "سدیم کلراید",
+            "reported": "0.65%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -7162,13 +7242,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:rinosaltin-sina",
+        "original": "0.65%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-7xlz",
+        "approvalGranted": false,
         "ingredientFa": "سدیم کلراید",
         "reported": "0.65%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-7xlz",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "سدیم کلراید",
+            "reported": "0.65%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -7197,13 +7285,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:rhinop-spray-065",
+        "original": "0.65%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://iranavandfarpharma.com/wp%2Dcontent/uploads/file/Rhnop%30%2E%39%2Epdf",
+        "approvalGranted": false,
         "ingredientFa": "سدیم کلراید",
         "reported": "0.65%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://iranavandfarpharma.com/wp%2Dcontent/uploads/file/Rhnop%30%2E%39%2Epdf",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "سدیم کلراید",
+            "reported": "0.65%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -11305,7 +11401,23 @@
       "manufacturerReported": "داروسازی رها اصفهان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "استامینوفن",
+          "125 mg",
+          "5 mL"
+        ],
+        [
+          "گایافنزین",
+          "50 mg",
+          "5 mL"
+        ],
+        [
+          "فنیل افرین",
+          "2.5 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg) + ۵۰ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -11347,7 +11459,15 @@
         }
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "داروسازی رها اصفهان"
+      "authorizationHolderReported": "داروسازی رها اصفهان",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:stadin-g-raha-200",
+        "original": "125 mg + 50 mg + 2.5 mg/5 mL",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://www.rahapharm.com/product/cetadin-g-syrup-acetaminophen-guaifenesin-phenylephrine/",
+        "approvalGranted": false
+      }
     },
     "family:tidiflu-toliddaru-120": {
       "group": "medicine",
@@ -11356,7 +11476,23 @@
       "manufacturerReported": "داروسازی تولید دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "استامینوفن",
+          "125 mg",
+          "5 mL"
+        ],
+        [
+          "گایافنزین",
+          "50 mg",
+          "5 mL"
+        ],
+        [
+          "فنیل افرین",
+          "2.5 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg) + ۵۰ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -11372,7 +11508,15 @@
         "referenceLead": "https://pillix.ir/medicine/med-8keb",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی تولید دارو"
+      "authorizationHolderReported": "داروسازی تولید دارو",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:tidiflu-toliddaru-120",
+        "original": "125 mg + 50 mg + 2.5 mg/5 mL",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-8keb",
+        "approvalGranted": false
+      }
     },
     "family:salbutamol-jaber-mdi-200": {
       "group": "medicine",
@@ -11742,7 +11886,28 @@
       "manufacturerReported": "داروسازی رها اصفهان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "استامینوفن",
+          "160 mg",
+          "5 mL"
+        ],
+        [
+          "کلرفنیرآمین",
+          "1 mg",
+          "5 mL"
+        ],
+        [
+          "دکسترومتورفان",
+          "5 mg",
+          "5 mL"
+        ],
+        [
+          "فنیل افرین",
+          "2.5 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۶۰ میلی‌گرم (mg) + ۱ میلی‌گرم (mg) + ۵ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -11789,7 +11954,15 @@
         }
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "داروسازی رها اصفهان"
+      "authorizationHolderReported": "داروسازی رها اصفهان",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:stadin-dc-raha-200",
+        "original": "160 mg + 1 mg + 5 mg + 2.5 mg/5 mL",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://www.rahapharm.com/product/cetadin-dc-syrup-acetaminophen-chlorpheniramine-dextrometorphan-phenylephrine/",
+        "approvalGranted": false
+      }
     },
     "family:stadin-d-raha-200": {
       "group": "medicine",
@@ -11798,7 +11971,23 @@
       "manufacturerReported": "داروسازی رها اصفهان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "استامینوفن",
+          "160 mg",
+          "5 mL"
+        ],
+        [
+          "دیفن هیدرامین",
+          "12.5 mg",
+          "5 mL"
+        ],
+        [
+          "فنیل افرین",
+          "2.5 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۶۰ میلی‌گرم (mg) + ۱۲٫۵ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -11840,7 +12029,15 @@
         }
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "داروسازی رها اصفهان"
+      "authorizationHolderReported": "داروسازی رها اصفهان",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:stadin-d-raha-200",
+        "original": "160 mg + 12.5 mg + 2.5 mg/5 mL",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://www.rahapharm.com/product/cetadin-d-syrup-acetaminophen-diphenhydramine-phe-nylephrine/",
+        "approvalGranted": false
+      }
     },
     "family:dextacold-c-amin-60": {
       "group": "medicine",
@@ -11849,7 +12046,28 @@
       "manufacturerReported": "داروسازی امین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "استامینوفن",
+          "160 mg",
+          "5 mL"
+        ],
+        [
+          "کلرفنیرآمین",
+          "1 mg",
+          "5 mL"
+        ],
+        [
+          "دکسترومتورفان",
+          "5 mg",
+          "5 mL"
+        ],
+        [
+          "فنیل افرین",
+          "2.5 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۶۰ میلی‌گرم (mg) + ۱ میلی‌گرم (mg) + ۵ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -11866,7 +12084,15 @@
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "پس از هر بار مصرف در بطری را محکم ببندید. روی برچسب بررسی‌شده مهلت عددی پس از بازکردن ذکر نشده است."
       },
-      "authorizationHolderReported": "داروسازی امین"
+      "authorizationHolderReported": "داروسازی امین",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dextacold-c-amin-60",
+        "original": "160 mg + 1 mg + 5 mg + 2.5 mg/5 mL",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/f497e1de-f300-4a37-a9c7-ecaaf629b6f3.jpg",
+        "approvalGranted": false
+      }
     },
     "family:stadex-raha-200": {
       "group": "medicine",
@@ -11875,7 +12101,23 @@
       "manufacturerReported": "داروسازی رها اصفهان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "دکسترومتورفان",
+          "10 mg",
+          "5 mL"
+        ],
+        [
+          "گایافنزین",
+          "100 mg",
+          "5 mL"
+        ],
+        [
+          "فنیل افرین",
+          "5 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۰ میلی‌گرم (mg) + ۱۰۰ میلی‌گرم (mg) + ۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -11891,7 +12133,15 @@
         "referenceLead": "https://www.rahapharm.com/product/cetadex-syrup/",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی رها اصفهان"
+      "authorizationHolderReported": "داروسازی رها اصفهان",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:stadex-raha-200",
+        "original": "10 mg + 100 mg + 5 mg/5 mL",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://www.rahapharm.com/product/cetadex-syrup/",
+        "approvalGranted": false
+      }
     },
     "family:fourcold-tidi-120": {
       "group": "medicine",
@@ -11900,7 +12150,28 @@
       "manufacturerReported": "داروسازی تولید دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "استامینوفن",
+          "160 mg",
+          "5 mL"
+        ],
+        [
+          "کلرفنیرآمین",
+          "1 mg",
+          "5 mL"
+        ],
+        [
+          "دکسترومتورفان",
+          "5 mg",
+          "5 mL"
+        ],
+        [
+          "فنیل افرین",
+          "2.5 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۶۰ میلی‌گرم (mg) + ۱ میلی‌گرم (mg) + ۵ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -11917,7 +12188,15 @@
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "پس از هر بار مصرف در بطری را محکم ببندید. روی برچسب بررسی‌شده مهلت عددی پس از بازکردن ذکر نشده است."
       },
-      "authorizationHolderReported": "داروسازی تولید دارو"
+      "authorizationHolderReported": "داروسازی تولید دارو",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:fourcold-tidi-120",
+        "original": "160 mg + 1 mg + 5 mg + 2.5 mg/5 mL",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/739a6ffe-c61d-4ff7-b0b0-908977c11d66.jpg",
+        "approvalGranted": false
+      }
     },
     "family:loterix-kimazi-4-gran": {
       "group": "medicine",
@@ -12119,7 +12398,13 @@
       "manufacturerReported": "داروسازی دکتر عبیدی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مونته لوکاست (به صورت سدیم)",
+          "5 mg",
+          "1 قرص جویدنی"
+        ]
+      ],
       "strengthReported": "۵ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -12135,7 +12420,15 @@
         "referenceLead": "https://abidipharma.com/wp-content/uploads/2019/08/Airokast-brochure.pdf",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی دکتر عبیدی"
+      "authorizationHolderReported": "داروسازی دکتر عبیدی",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:airokast-abidi-5-chew",
+        "original": "5 mg",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://abidipharma.com/wp-content/uploads/2019/08/Airokast-brochure.pdf",
+        "approvalGranted": false
+      }
     },
     "family:momenix-jaber-nasal-15": {
       "group": "medicine",
@@ -12149,13 +12442,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:momenix-jaber-nasal-15",
+        "original": "0.05%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/momenix.jpg",
+        "approvalGranted": false,
         "ingredientFa": "مومتازون فوروآت",
         "reported": "0.05%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/momenix.jpg",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "مومتازون فوروآت",
+            "reported": "0.05%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -12185,13 +12486,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mometomax-nasal-20",
+        "original": "0.05%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://donyayebehdasht.com/fa/Product/item/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA/%D8%AF%D8%A7%D8%B1%D9%88%D9%87%D8%A7/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C%20%D8%A8%DB%8C%D9%86%DB%8C/92/%D9%85%D9%88%D9%85%D8%AA%D8%A7%D8%B2%D9%88%D9%86",
+        "approvalGranted": false,
         "ingredientFa": "مومتازون فوروآت",
         "reported": "0.05%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://donyayebehdasht.com/fa/Product/item/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA/%D8%AF%D8%A7%D8%B1%D9%88%D9%87%D8%A7/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C%20%D8%A8%DB%8C%D9%86%DB%8C/92/%D9%85%D9%88%D9%85%D8%AA%D8%A7%D8%B2%D9%88%D9%86",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "مومتازون فوروآت",
+            "reported": "0.05%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -12219,13 +12528,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:megacort-nasal-15",
+        "original": "0.05%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-ipvh",
+        "approvalGranted": false,
         "ingredientFa": "مومتازون فوروآت",
         "reported": "0.05%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-ipvh",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "مومتازون فوروآت",
+            "reported": "0.05%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -12254,13 +12571,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ravizone-raha-nasal-20",
+        "original": "0.05%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://rahapharm.com/CAT/RAVISON.pdf",
+        "approvalGranted": false,
         "ingredientFa": "مومتازون فوروآت",
         "reported": "0.05%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://rahapharm.com/CAT/RAVISON.pdf",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "مومتازون فوروآت",
+            "reported": "0.05%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -12288,13 +12613,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:restanex-sina-nasal-20",
+        "original": "0.05%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-l5gp",
+        "approvalGranted": false,
         "ingredientFa": "مومتازون فوروآت",
         "reported": "0.05%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-l5gp",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "مومتازون فوروآت",
+            "reported": "0.05%"
+          }
+        ]
       },
       "formReportedFa": "اسپری سوسپانسیون بینی",
       "productIdentityReview": {
@@ -12422,7 +12755,18 @@
         "lowerOperator": ">",
         "lower": 12
       },
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سالمترول (به صورت زینافوات)",
+          "25 µg",
+          "1 dose"
+        ],
+        [
+          "فلوتیکازون پروپیونات",
+          "125 µg",
+          "1 dose"
+        ]
+      ],
       "strengthReported": "۲۵ میکروگرم (mcg) + ۱۲۵ میکروگرم (mcg)/dose",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -12439,7 +12783,15 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "لابراتوارهای سینا دارو",
-      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
+      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:catosin-plus-sina-mdi-25-125",
+        "original": "25 µg + 125 µg/dose",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-buxr",
+        "approvalGranted": false
+      }
     },
     "family:seroflo-koushan-mdi-25-125": {
       "group": "medicine",
@@ -12448,7 +12800,18 @@
       "manufacturerReported": "Cipla",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سالمترول (به صورت زینافوات)",
+          "25 µg",
+          "1 dose"
+        ],
+        [
+          "فلوتیکازون پروپیونات",
+          "125 µg",
+          "1 dose"
+        ]
+      ],
       "strengthReported": "۲۵ میکروگرم (mcg) + ۱۲۵ میکروگرم (mcg)/dose",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -12465,7 +12828,15 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "کوشان فارمد",
-      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
+      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:seroflo-koushan-mdi-25-125",
+        "original": "25 µg + 125 µg/dose",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-23sm",
+        "approvalGranted": false
+      }
     },
     "family:clobiotic-sina-5": {
       "group": "medicine",
@@ -12479,13 +12850,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clobiotic-sina-5",
+        "original": "0.5%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
+        "approvalGranted": false,
         "ingredientFa": "کلرامفنیکل",
         "reported": "0.5%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "کلرامفنیکل",
+            "reported": "0.5%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -12513,13 +12892,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clobiotic-sina-10",
+        "original": "0.5%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
+        "approvalGranted": false,
         "ingredientFa": "کلرامفنیکل",
         "reported": "0.5%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "کلرامفنیکل",
+            "reported": "0.5%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -12547,13 +12934,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ciplex-sina-5",
+        "original": "0.3%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-ldf7",
+        "approvalGranted": false,
         "ingredientFa": "سیپروفلوکساسین (به صورت هیدروکلراید)",
         "reported": "0.3%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-ldf7",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "سیپروفلوکساسین (به صورت هیدروکلراید)",
+            "reported": "0.3%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -12581,13 +12976,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ciplex-sina-10",
+        "original": "0.3%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://sinadarou.com/product/%D8%B3%D9%8A%D9%BE%D9%84%D9%83%D8%B3-%D8%B3%DB%8C%D9%BE%D8%B1%D9%88%D9%81%D9%84%D9%88%DA%A9%D8%B3%D8%A7%D8%B3%DB%8C%D9%86/",
+        "approvalGranted": false,
         "ingredientFa": "سیپروفلوکساسین (به صورت هیدروکلراید)",
         "reported": "0.3%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://sinadarou.com/product/%D8%B3%D9%8A%D9%BE%D9%84%D9%83%D8%B3-%D8%B3%DB%8C%D9%BE%D8%B1%D9%88%D9%81%D9%84%D9%88%DA%A9%D8%B3%D8%A7%D8%B3%DB%8C%D9%86/",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "سیپروفلوکساسین (به صورت هیدروکلراید)",
+            "reported": "0.3%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -12615,13 +13018,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ciprofloxacin-dana-unitdose-05",
+        "original": "0.3%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-i7zs",
+        "approvalGranted": false,
         "ingredientFa": "سیپروفلوکساسین (به صورت هیدروکلراید)",
         "reported": "0.3%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-i7zs",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "سیپروفلوکساسین (به صورت هیدروکلراید)",
+            "reported": "0.3%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -12651,13 +13062,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ketoftalmic-sina-5",
+        "original": "0.025%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://sinadarou.com/product/%D9%83%D8%AA%D9%88%D9%81%D8%AA%D8%A7%D9%84%D9%85%DB%8C%D9%83-%DA%A9%D8%AA%D9%88%D8%AA%DB%8C%D9%81%D9%86/",
+        "approvalGranted": false,
         "ingredientFa": "کتوتیفن (به صورت فومارات)",
         "reported": "0.025%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://sinadarou.com/product/%D9%83%D8%AA%D9%88%D9%81%D8%AA%D8%A7%D9%84%D9%85%DB%8C%D9%83-%DA%A9%D8%AA%D9%88%D8%AA%DB%8C%D9%81%D9%86/",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "کتوتیفن (به صورت فومارات)",
+            "reported": "0.025%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -12685,13 +13104,21 @@
       "storageBasis": "review",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ketozifen-behvazan-5",
+        "original": "0.025%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-zvmf",
+        "approvalGranted": false,
         "ingredientFa": "کتوتیفن (به صورت فومارات)",
         "reported": "0.025%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-zvmf",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "کتوتیفن (به صورت فومارات)",
+            "reported": "0.025%"
+          }
+        ]
       },
       "formReportedFa": "محلول قطره چشمی",
       "authorizationHolderReported": "داروسازی بهوزان"
@@ -12708,13 +13135,21 @@
       "storageBasis": "review",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ketson-toliddaru-5",
+        "original": "0.025%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-h9zf",
+        "approvalGranted": false,
         "ingredientFa": "کتوتیفن (به صورت فومارات)",
         "reported": "0.025%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-h9zf",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "کتوتیفن (به صورت فومارات)",
+            "reported": "0.025%"
+          }
+        ]
       },
       "formReportedFa": "محلول قطره چشمی",
       "authorizationHolderReported": "داروسازی تولید دارو"
@@ -12731,13 +13166,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:olantin-sina-5",
+        "original": "0.1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-ewd1",
+        "approvalGranted": false,
         "ingredientFa": "اولوپاتادین (به صورت هیدروکلراید)",
         "reported": "0.1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-ewd1",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "اولوپاتادین (به صورت هیدروکلراید)",
+            "reported": "0.1%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -12850,7 +13293,23 @@
       "manufacturerReported": "لابراتوارهای سینا دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "پلی‌میکسین B",
+          "10000 IU",
+          "1 mL"
+        ],
+        [
+          "نئومایسین سولفات",
+          "5 mg",
+          "1 mL"
+        ],
+        [
+          "هیدروکورتیزون",
+          "10 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۱۰۰۰۰ واحد بین‌المللی (IU) + ۵ میلی‌گرم (mg) + ۱۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -12866,7 +13325,15 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "لابراتوارهای سینا دارو",
-      "formReportedFa": "سوسپانسیون قطره گوشی"
+      "formReportedFa": "سوسپانسیون قطره گوشی",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mixacort-sina-5",
+        "original": "10000 IU + 5 mg + 10 mg/mL",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-joij",
+        "approvalGranted": false
+      }
     },
     "family:otisept-sina-10": {
       "group": "medicine",
@@ -12891,7 +13358,26 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "لابراتوارهای سینا دارو",
-      "formReportedFa": "محلول قطره گوشی"
+      "formReportedFa": "محلول قطره گوشی",
+      "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:otisept-sina-10",
+        "original": "1% + 2%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-41a9",
+        "approvalGranted": false,
+        "basis": "unspecified_do_not_convert",
+        "components": [
+          {
+            "ingredientFa": "هیدروکورتیزون",
+            "reported": "1%"
+          },
+          {
+            "ingredientFa": "استیک اسید",
+            "reported": "2%"
+          }
+        ]
+      }
     },
     "family:ciprosonate-sina-otic": {
       "group": "medicine",
@@ -12923,6 +13409,25 @@
         "volumeStatus": "unverified",
         "catalogPack": "10 mL",
         "requiresPackMatch": true
+      },
+      "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ciprosonate-sina-otic",
+        "original": "0.3% + 0.1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-s139",
+        "approvalGranted": false,
+        "basis": "unspecified_do_not_convert",
+        "components": [
+          {
+            "ingredientFa": "سیپروفلوکساسین",
+            "reported": "0.3%"
+          },
+          {
+            "ingredientFa": "دگزامتازون",
+            "reported": "0.1%"
+          }
+        ]
       }
     },
     "family:hydrocortisone-irandarou-cream-15": {
@@ -12937,13 +13442,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:hydrocortisone-irandarou-cream-15",
+        "original": "1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-e6fp",
+        "approvalGranted": false,
         "ingredientFa": "هیدروکورتیزون استات",
         "reported": "1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-e6fp",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "هیدروکورتیزون استات",
+            "reported": "1%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -12958,7 +13471,13 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "ایران دارو",
-      "formReportedFa": "کرم موضعی"
+      "formReportedFa": "کرم موضعی",
+      "ingredientEvidenceReview": {
+        "approvalGranted": false,
+        "scope": "not_brand_specific",
+        "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
+        "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      }
     },
     "family:hydrocortisone-toliddaru-cream-15": {
       "group": "medicine",
@@ -12972,13 +13491,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:hydrocortisone-toliddaru-cream-15",
+        "original": "1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-nucc",
+        "approvalGranted": false,
         "ingredientFa": "هیدروکورتیزون استات",
         "reported": "1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-nucc",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "هیدروکورتیزون استات",
+            "reported": "1%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -12993,7 +13520,13 @@
         }
       },
       "authorizationHolderReported": "داروسازی تولید دارو",
-      "formReportedFa": "کرم موضعی"
+      "formReportedFa": "کرم موضعی",
+      "ingredientEvidenceReview": {
+        "approvalGranted": false,
+        "scope": "not_brand_specific",
+        "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
+        "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      }
     },
     "family:dermid-pouber-cream-15": {
       "group": "medicine",
@@ -13007,16 +13540,30 @@
       "storageBasis": "review",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dermid-pouber-cream-15",
+        "original": "1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-kr8z",
+        "approvalGranted": false,
         "ingredientFa": "هیدروکورتیزون استات",
         "reported": "1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-kr8z",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "هیدروکورتیزون استات",
+            "reported": "1%"
+          }
+        ]
       },
       "formReportedFa": "کرم موضعی",
-      "authorizationHolderReported": "پوبر"
+      "authorizationHolderReported": "پوبر",
+      "ingredientEvidenceReview": {
+        "approvalGranted": false,
+        "scope": "not_brand_specific",
+        "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
+        "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      }
     },
     "family:hydrocortisone-jaber-oint-15": {
       "group": "medicine",
@@ -13032,13 +13579,21 @@
         "eczema-11898004-review-only"
       ],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:hydrocortisone-jaber-oint-15",
+        "original": "1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/ointments/%D9%87%DB%8C%D8%AF%D8%B1%D9%88%DA%A9%D9%88%D8%B1%D8%AA%DB%8C%D8%B2%D9%88%D9%86.png",
+        "approvalGranted": false,
         "ingredientFa": "هیدروکورتیزون استات",
         "reported": "1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/ointments/%D9%87%DB%8C%D8%AF%D8%B1%D9%88%DA%A9%D9%88%D8%B1%D8%AA%DB%8C%D8%B2%D9%88%D9%86.png",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "هیدروکورتیزون استات",
+            "reported": "1%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -13054,7 +13609,13 @@
         "afterOpeningOrPreparationFa": "پس از هر بار مصرف درب تیوب محکم بسته شود."
       },
       "authorizationHolderReported": "داروسازی جابرابن حیان",
-      "formReportedFa": "پماد موضعی"
+      "formReportedFa": "پماد موضعی",
+      "ingredientEvidenceReview": {
+        "approvalGranted": false,
+        "scope": "not_brand_specific",
+        "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
+        "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      }
     },
     "family:hydrocortisone-irandarou-oint-15": {
       "group": "medicine",
@@ -13070,13 +13631,21 @@
         "eczema-11898004-review-only"
       ],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:hydrocortisone-irandarou-oint-15",
+        "original": "1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-7kog",
+        "approvalGranted": false,
         "ingredientFa": "هیدروکورتیزون استات",
         "reported": "1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-7kog",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "هیدروکورتیزون استات",
+            "reported": "1%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -13091,7 +13660,13 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "ایران دارو",
-      "formReportedFa": "پماد موضعی"
+      "formReportedFa": "پماد موضعی",
+      "ingredientEvidenceReview": {
+        "approvalGranted": false,
+        "scope": "not_brand_specific",
+        "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
+        "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      }
     },
     "family:hydrocortisone-kharazmi-oint-15": {
       "group": "medicine",
@@ -13107,16 +13682,30 @@
         "eczema-11898004-review-only"
       ],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:hydrocortisone-kharazmi-oint-15",
+        "original": "1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-a7w2",
+        "approvalGranted": false,
         "ingredientFa": "هیدروکورتیزون استات",
         "reported": "1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-a7w2",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "هیدروکورتیزون استات",
+            "reported": "1%"
+          }
+        ]
       },
       "formReportedFa": "پماد موضعی",
-      "authorizationHolderReported": "داروسازی خوارزمی"
+      "authorizationHolderReported": "داروسازی خوارزمی",
+      "ingredientEvidenceReview": {
+        "approvalGranted": false,
+        "scope": "not_brand_specific",
+        "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
+        "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      }
     },
     "family:betamethasone-aburaihan-cream-15": {
       "group": "medicine",
@@ -13130,16 +13719,30 @@
       "storageBasis": "review",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:betamethasone-aburaihan-cream-15",
+        "original": "0.1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-ovcd",
+        "approvalGranted": false,
         "ingredientFa": "بتامتازون والرات",
         "reported": "0.1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-ovcd",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "بتامتازون والرات",
+            "reported": "0.1%"
+          }
+        ]
       },
       "formReportedFa": "کرم موضعی",
-      "authorizationHolderReported": "داروسازی ابوریحان"
+      "authorizationHolderReported": "داروسازی ابوریحان",
+      "ingredientEvidenceReview": {
+        "approvalGranted": false,
+        "scope": "not_brand_specific",
+        "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
+        "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      }
     },
     "family:betazone-caspian-oint-15": {
       "group": "medicine",
@@ -13153,16 +13756,30 @@
       "storageBasis": "review",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:betazone-caspian-oint-15",
+        "original": "0.1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-6b6o",
+        "approvalGranted": false,
         "ingredientFa": "بتامتازون والرات",
         "reported": "0.1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-6b6o",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "بتامتازون والرات",
+            "reported": "0.1%"
+          }
+        ]
       },
       "formReportedFa": "پماد موضعی",
-      "authorizationHolderReported": "داروسازی کاسپین تأمین"
+      "authorizationHolderReported": "داروسازی کاسپین تأمین",
+      "ingredientEvidenceReview": {
+        "approvalGranted": false,
+        "scope": "not_brand_specific",
+        "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
+        "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      }
     },
     "family:betamethasone-behsa-oint-15": {
       "group": "medicine",
@@ -13176,13 +13793,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:betamethasone-behsa-oint-15",
+        "original": "0.1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-yy4s",
+        "approvalGranted": false,
         "ingredientFa": "بتامتازون والرات",
         "reported": "0.1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-yy4s",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "بتامتازون والرات",
+            "reported": "0.1%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -13197,7 +13822,13 @@
         }
       },
       "authorizationHolderReported": "داروسازی بهسا",
-      "formReportedFa": "پماد موضعی"
+      "formReportedFa": "پماد موضعی",
+      "ingredientEvidenceReview": {
+        "approvalGranted": false,
+        "scope": "not_brand_specific",
+        "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
+        "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      }
     },
     "family:betamethasone-behsa-cream-15": {
       "group": "medicine",
@@ -13211,16 +13842,30 @@
       "storageBasis": "review",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:betamethasone-behsa-cream-15",
+        "original": "0.1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-f760",
+        "approvalGranted": false,
         "ingredientFa": "بتامتازون والرات",
         "reported": "0.1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-f760",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "بتامتازون والرات",
+            "reported": "0.1%"
+          }
+        ]
       },
       "formReportedFa": "کرم موضعی",
-      "authorizationHolderReported": "داروسازی بهسا"
+      "authorizationHolderReported": "داروسازی بهسا",
+      "ingredientEvidenceReview": {
+        "approvalGranted": false,
+        "scope": "not_brand_specific",
+        "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
+        "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      }
     },
     "family:mometasone-irandarou-cream-15": {
       "group": "medicine",
@@ -13234,16 +13879,30 @@
       "storageBasis": "review",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mometasone-irandarou-cream-15",
+        "original": "0.1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-gnlr",
+        "approvalGranted": false,
         "ingredientFa": "مومتازون فوروآت",
         "reported": "0.1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-gnlr",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "مومتازون فوروآت",
+            "reported": "0.1%"
+          }
+        ]
       },
       "formReportedFa": "کرم موضعی",
-      "authorizationHolderReported": "ایران دارو"
+      "authorizationHolderReported": "ایران دارو",
+      "ingredientEvidenceReview": {
+        "approvalGranted": false,
+        "scope": "not_brand_specific",
+        "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
+        "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      }
     },
     "family:triamcinolone-irandarou-oint-15": {
       "group": "medicine",
@@ -13257,13 +13916,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:triamcinolone-irandarou-oint-15",
+        "original": "0.1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-hsfq",
+        "approvalGranted": false,
         "ingredientFa": "تریامسینولون استوناید",
         "reported": "0.1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-hsfq",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "تریامسینولون استوناید",
+            "reported": "0.1%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -13278,7 +13945,13 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "ایران دارو",
-      "formReportedFa": "پماد موضعی"
+      "formReportedFa": "پماد موضعی",
+      "ingredientEvidenceReview": {
+        "approvalGranted": false,
+        "scope": "not_brand_specific",
+        "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
+        "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      }
     },
     "family:trimizan-behvazan-oint-15": {
       "group": "medicine",
@@ -13292,13 +13965,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:trimizan-behvazan-oint-15",
+        "original": "0.1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-3ilw",
+        "approvalGranted": false,
         "ingredientFa": "تریامسینولون استوناید",
         "reported": "0.1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-3ilw",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "تریامسینولون استوناید",
+            "reported": "0.1%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -13313,7 +13994,13 @@
         }
       },
       "authorizationHolderReported": "داروسازی بهوزان",
-      "formReportedFa": "پماد موضعی"
+      "formReportedFa": "پماد موضعی",
+      "ingredientEvidenceReview": {
+        "approvalGranted": false,
+        "scope": "not_brand_specific",
+        "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
+        "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      }
     },
     "family:clotrimazole-tehranchemie-cream-15": {
       "group": "medicine",
@@ -13327,13 +14014,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clotrimazole-tehranchemie-cream-15",
+        "original": "1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-8s95",
+        "approvalGranted": false,
         "ingredientFa": "کلوتریمازول",
         "reported": "1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-8s95",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "کلوتریمازول",
+            "reported": "1%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -13362,13 +14057,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clotrimazole-parsdaru-cream-15",
+        "original": "1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-p6jp",
+        "approvalGranted": false,
         "ingredientFa": "کلوتریمازول",
         "reported": "1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-p6jp",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "کلوتریمازول",
+            "reported": "1%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -13397,13 +14100,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clotrimazole-pakdaru-sol-20",
+        "original": "1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-do9i",
+        "approvalGranted": false,
         "ingredientFa": "کلوتریمازول",
         "reported": "1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-do9i",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "کلوتریمازول",
+            "reported": "1%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -13443,6 +14154,25 @@
         "referenceLead": "https://pillix.ir/medicine/med-keqt",
         "status": "indexed_listing_only",
         "approvalGranted": false
+      },
+      "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clotrimazole-hydrocortisone-tolid-15",
+        "original": "1% + 1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-keqt",
+        "approvalGranted": false,
+        "basis": "unspecified_do_not_convert",
+        "components": [
+          {
+            "ingredientFa": "کلوتریمازول",
+            "reported": "1%"
+          },
+          {
+            "ingredientFa": "هیدروکورتیزون استات",
+            "reported": "1%"
+          }
+        ]
       }
     },
     "family:clotrimazole-betamethasone-caspian-15": {
@@ -13469,7 +14199,26 @@
         }
       },
       "authorizationHolderReported": "داروسازی کاسپین تأمین",
-      "formReportedFa": "کرم موضعی"
+      "formReportedFa": "کرم موضعی",
+      "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clotrimazole-betamethasone-caspian-15",
+        "original": "1% + 0.05%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-iikw",
+        "approvalGranted": false,
+        "basis": "unspecified_do_not_convert",
+        "components": [
+          {
+            "ingredientFa": "کلوتریمازول",
+            "reported": "1%"
+          },
+          {
+            "ingredientFa": "بتامتازون دی‌پروپیونات",
+            "reported": "0.05%"
+          }
+        ]
+      }
     },
     "family:ketoconazole-daroupakhsh-cream-30": {
       "group": "medicine",
@@ -13483,13 +14232,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ketoconazole-daroupakhsh-cream-30",
+        "original": "2%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-m6ck",
+        "approvalGranted": false,
         "ingredientFa": "کتوکونازول",
         "reported": "2%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-m6ck",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "کتوکونازول",
+            "reported": "2%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -13518,13 +14275,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ketoconazole-behvazan-shampoo-100",
+        "original": "2%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://behvazan.com/product/ketozanol-2-shampoo/",
+        "approvalGranted": false,
         "ingredientFa": "کتوکونازول",
         "reported": "2%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://behvazan.com/product/ketozanol-2-shampoo/",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "کتوکونازول",
+            "reported": "2%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -13553,13 +14318,21 @@
       "storageBasis": "review",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ketoconazole-daroupakhsh-lotion-20",
+        "original": "2%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-3u5i",
+        "approvalGranted": false,
         "ingredientFa": "کتوکونازول",
         "reported": "2%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-3u5i",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "کتوکونازول",
+            "reported": "2%"
+          }
+        ]
       },
       "formReportedFa": "لوسیون موضعی",
       "authorizationHolderReported": "کارخانجات دارو پخش"
@@ -13576,13 +14349,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:afirocin-oint-15",
+        "original": "2%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://iranavandfar.com/wp-content/uploads/2020/12/Afirocin-2-Mupirocin.png",
+        "approvalGranted": false,
         "ingredientFa": "موپیروسین",
         "reported": "2%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://iranavandfar.com/wp-content/uploads/2020/12/Afirocin-2-Mupirocin.png",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "موپیروسین",
+            "reported": "2%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -13611,13 +14392,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mupirocin-daroupakhsh-oint-15",
+        "original": "2%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-feii",
+        "approvalGranted": false,
         "ingredientFa": "موپیروسین",
         "reported": "2%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-feii",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "موپیروسین",
+            "reported": "2%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -13646,13 +14435,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mupirocin-najo-oint-15",
+        "original": "2%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-0jqs",
+        "approvalGranted": false,
         "ingredientFa": "موپیروسین",
         "reported": "2%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-0jqs",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "موپیروسین",
+            "reported": "2%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -13681,13 +14478,21 @@
       "storageBasis": "review",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:zinc-irandarou-oint-30",
+        "original": "25%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-ogmm",
+        "approvalGranted": false,
         "ingredientFa": "زینک اکساید",
         "reported": "25%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-ogmm",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "زینک اکساید",
+            "reported": "25%"
+          }
+        ]
       },
       "formReportedFa": "پماد موضعی",
       "authorizationHolderReported": "ایران دارو"
@@ -13704,13 +14509,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:zinc-sobhan-oint-30",
+        "original": "25%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-yuy9",
+        "approvalGranted": false,
         "ingredientFa": "زینک اکساید",
         "reported": "25%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-yuy9",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "زینک اکساید",
+            "reported": "25%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -13739,13 +14552,21 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:behzinc-behvazan-oint-30",
+        "original": "25%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-rll8",
+        "approvalGranted": false,
         "ingredientFa": "زینک اکساید",
         "reported": "25%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-rll8",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "زینک اکساید",
+            "reported": "25%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -13776,13 +14597,21 @@
         "eczema-19067708-review-only"
       ],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:exidel-aburaihan-cream-30",
+        "original": "1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://www.aburaihan.com/product/eczidel/",
+        "approvalGranted": false,
         "ingredientFa": "پیمکرولیموس",
         "reported": "1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://www.aburaihan.com/product/eczidel/",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "پیمکرولیموس",
+            "reported": "1%"
+          }
+        ]
       },
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -13818,13 +14647,21 @@
         "noteFa": "پیمودرم ۱٪، تیوب ۱۵ گرمی: مهلت مصرف پس از اولین بازکردن تیوب ۲۱ روز است. این مهلت، طول دورهٔ درمان نیست."
       },
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pimoderm-tehranchemie-cream-15",
+        "original": "1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-qjty",
+        "approvalGranted": false,
         "ingredientFa": "پیمکرولیموس",
         "reported": "1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-qjty",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "پیمکرولیموس",
+            "reported": "1%"
+          }
+        ]
       },
       "formReportedFa": "کرم موضعی",
       "authorizationHolderReported": "داروسازی تهران شیمی"
@@ -13848,13 +14685,21 @@
         "noteFa": "پیمودرم ۱٪، تیوب ۳۰ گرمی: مهلت مصرف پس از اولین بازکردن تیوب ۲۱ روز است. این مهلت، طول دورهٔ درمان نیست."
       },
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pimoderm-tehranchemie-cream-30",
+        "original": "1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-d6t1",
+        "approvalGranted": false,
         "ingredientFa": "پیمکرولیموس",
         "reported": "1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-d6t1",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "پیمکرولیموس",
+            "reported": "1%"
+          }
+        ]
       },
       "formReportedFa": "کرم موضعی",
       "authorizationHolderReported": "داروسازی تهران شیمی"
@@ -13873,13 +14718,21 @@
         "eczema-11898004-review-only"
       ],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:tacril-tehranchemie-003-30",
+        "original": "0.03%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-ewau",
+        "approvalGranted": false,
         "ingredientFa": "تاکرولیموس",
         "reported": "0.03%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-ewau",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "تاکرولیموس",
+            "reported": "0.03%"
+          }
+        ]
       },
       "formReportedFa": "پماد موضعی",
       "authorizationHolderReported": "داروسازی تهران شیمی"
@@ -13898,13 +14751,21 @@
         "eczema-11898004-review-only"
       ],
       "percentReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:tacril-tehranchemie-01-30",
+        "original": "0.1%",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-cnyj",
+        "approvalGranted": false,
         "ingredientFa": "تاکرولیموس",
         "reported": "0.1%",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa",
-        "referenceLead": "https://pillix.ir/medicine/med-cnyj",
-        "status": "catalog_transcription_only",
-        "approvalGranted": false
+        "components": [
+          {
+            "ingredientFa": "تاکرولیموس",
+            "reported": "0.1%"
+          }
+        ]
       },
       "formReportedFa": "پماد موضعی",
       "authorizationHolderReported": "داروسازی تهران شیمی"
@@ -13916,7 +14777,13 @@
       "manufacturerReported": "مهردارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مبندازول",
+          "100 mg",
+          "1 قرص جویدنی"
+        ]
+      ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -13932,7 +14799,15 @@
         "referenceLead": "https://pillix.ir/medicine/med-s1qd",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "مهردارو"
+      "authorizationHolderReported": "مهردارو",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mebendazole-mehr-100",
+        "original": "100 mg",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-s1qd",
+        "approvalGranted": false
+      }
     },
     "family:mebendazole-rouz-100": {
       "group": "medicine",
@@ -14283,7 +15158,13 @@
       "manufacturerReported": "مهبان دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "اسلتامیویر (به صورت فسفات)",
+          "75 mg",
+          "1 کپسول"
+        ]
+      ],
       "strengthReported": "۷۵ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -14299,7 +15180,21 @@
         "referenceLead": "https://pillix.ir/medicine/med-erxq",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "مهبان دارو"
+      "authorizationHolderReported": "مهبان دارو",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mahbaflu-75",
+        "original": "75 mg",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-erxq",
+        "approvalGranted": false
+      },
+      "ingredientEvidenceReview": {
+        "approvalGranted": false,
+        "scope": "not_brand_specific",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/29186364/",
+        "summaryFa": "متاآنالیز ۵ کارآزمایی، ۱۵۹۸ کودک با آنفلوانزای تأییدشده. اختلاف مدت بیماری با اسلتامیویر نسبت به دارونما ‎−17.6 ساعت (95% CI −34.7 تا −0.62). افزایش خطر استفراغ گزارش شد."
+      }
     },
     "family:tamiflu-rojin-30": {
       "group": "medicine",
@@ -14336,7 +15231,13 @@
       "manufacturerReported": "داروسازی تهران دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "اسلتامیویر (به صورت فسفات)",
+          "30 mg",
+          "1 کپسول"
+        ]
+      ],
       "strengthReported": "۳۰ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -14352,7 +15253,21 @@
         "referenceLead": "https://www.tehrandarou.com/en/products/332",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی تهران دارو"
+      "authorizationHolderReported": "داروسازی تهران دارو",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:flubaan-tehrandaru-30",
+        "original": "30 mg",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://www.tehrandarou.com/en/products/332",
+        "approvalGranted": false
+      },
+      "ingredientEvidenceReview": {
+        "approvalGranted": false,
+        "scope": "not_brand_specific",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/29186364/",
+        "summaryFa": "متاآنالیز ۵ کارآزمایی، ۱۵۹۸ کودک با آنفلوانزای تأییدشده. اختلاف مدت بیماری با اسلتامیویر نسبت به دارونما ‎−17.6 ساعت (95% CI −34.7 تا −0.62). افزایش خطر استفراغ گزارش شد."
+      }
     },
     "family:mahbaflu-30": {
       "group": "medicine",
@@ -14361,7 +15276,13 @@
       "manufacturerReported": "مهبان دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "اسلتامیویر (به صورت فسفات)",
+          "30 mg",
+          "1 کپسول"
+        ]
+      ],
       "strengthReported": "۳۰ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -14377,7 +15298,21 @@
         "referenceLead": "https://pillix.ir/medicine/med-oj5b",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "مهبان دارو"
+      "authorizationHolderReported": "مهبان دارو",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mahbaflu-30",
+        "original": "30 mg",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://pillix.ir/medicine/med-oj5b",
+        "approvalGranted": false
+      },
+      "ingredientEvidenceReview": {
+        "approvalGranted": false,
+        "scope": "not_brand_specific",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/29186364/",
+        "summaryFa": "متاآنالیز ۵ کارآزمایی، ۱۵۹۸ کودک با آنفلوانزای تأییدشده. اختلاف مدت بیماری با اسلتامیویر نسبت به دارونما ‎−17.6 ساعت (95% CI −34.7 تا −0.62). افزایش خطر استفراغ گزارش شد."
+      }
     },
     "family:magnum-immumax-200": {
       "group": "supplement",
@@ -17231,7 +18166,13 @@
       "manufacturerReported": "داروسازی گلچای",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "تیمول",
+          "1.1 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱٫۱ میلی‌گرم (mg) تیمول / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -17246,7 +18187,15 @@
         "referenceLead": "https://darunet.com/wp-content/uploads/2024/02/شربت-آویشن-حاوی-عسل-آرتیمان-120-میلی-لیتر-3.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "سلامت گستر آرتیمان"
+      "authorizationHolderReported": "سلامت گستر آرتیمان",
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:artiman-thyme-120",
+        "original": "1.1 mg تیمول / 5 mL",
+        "sourceField": "reportedStrengthFa",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/02/شربت-آویشن-حاوی-عسل-آرتیمان-120-میلی-لیتر-3.jpg",
+        "approvalGranted": false
+      }
     },
     "family:sina-icough-kids-60": {
       "group": "cough",
