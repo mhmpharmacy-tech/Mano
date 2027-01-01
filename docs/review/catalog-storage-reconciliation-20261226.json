@@ -127,7 +127,18 @@
       "status": "exact_package_source_required",
       "candidateEvidenceFa": null,
       "candidateSources": [],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "family:tylofen-exir",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، سه هفته در یخچال.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "family:minophen-minoo",
@@ -809,14 +820,14 @@
       "releaseApproved": false,
       "ownerPackageAttestation": {
         "key": "family:cefixime-tehranchemie",
-        "storageFa": null,
+        "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
         "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
         "trigger": "after_reconstitution",
         "sourceType": "owner_package_attestation",
-        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
         "independentlyVerified": false,
         "confirmedOn": "2027-01-01",
-        "unopenedStorageConfirmed": false
+        "unopenedStorageConfirmed": true
       }
     },
     {
@@ -868,14 +879,14 @@
       "releaseApproved": false,
       "ownerPackageAttestation": {
         "key": "family:cefixigen-behestan",
-        "storageFa": null,
+        "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
         "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
         "trigger": "after_reconstitution",
         "sourceType": "owner_package_attestation",
-        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
         "independentlyVerified": false,
         "confirmedOn": "2027-01-01",
-        "unopenedStorageConfirmed": false
+        "unopenedStorageConfirmed": true
       }
     },
     {
@@ -1613,9 +1624,12 @@
           "https://www.darukade.com"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
+      "status": "package_photo_review_pending_approval",
+      "candidateEvidenceFa": "پشت تیوب بستنی ۷۰ گرم: ۱۵ تا ۳۰ درجه، دور از نور آفتاب و دسترس اطفال؛ نماد ظرف باز 12M. عبارت انقضای ۳ سال از تولید جداست.",
+      "candidateSources": [
+        "https://bizma.ir/product/prodentine-brave-ice-cream-gel-toothpaste-for-children-70g/",
+        "https://bizma.ir/wp-content/uploads/2026/01/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87%E2%80%8C%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-Brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85.webp"
+      ],
       "releaseApproved": false
     },
     {
@@ -2746,7 +2760,7 @@
   },
   "ownerPackageAttestationReview": {
     "confirmedOn": "2027-01-01",
-    "count": 9,
-    "scope": "Owner confirmed reading the package/leaflet. Not independent label verification or clinical/publication approval. Unopened storage for four powders was not confirmed."
+    "count": 12,
+    "scope": "Owner confirmed reading the package/leaflet. Not independently verified. Three reconstitutable products now have reported dry-powder storage; release approval remains false."
   }
 }

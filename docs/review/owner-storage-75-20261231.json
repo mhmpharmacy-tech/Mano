@@ -90,15 +90,33 @@
       "key": "family:tylofen-exir",
       "product": "تایلوفن، استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر • 120 میلی‌لیتر",
       "storageFa": "طبق برچسب تایلوفن اکسیر بدون شکر، ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "inUseFa": "پس از بازشدن، سه هفته در یخچال.",
+      "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://zibalife.ir/drug-search/app/img/5acdb06c-80bf-48eb-841d-8d6cf6572f95.jpg"
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "طبق برچسب تایلوفن اکسیر بدون شکر، ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "family:tylofen-exir",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، سه هفته در یخچال.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:minophen-minoo",
@@ -579,7 +597,7 @@
     {
       "key": "family:cefixime-tehranchemie",
       "product": "سفیکسیم — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر • 50 میلی‌لیتر",
-      "storageFa": null,
+      "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
       "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
       "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "دارویاب بستهٔ ۵۰ میلی‌لیتر را جداگانه ثبت کرده است. تصویر قبلی ۱۰۰ میلی‌لیتر بود. برای حجم ۵۰ میلی‌لیتر متن نگهداری پودر و سوسپانسیون پس از تهیه لازم است.",
@@ -594,22 +612,22 @@
       "existingEvidence": null,
       "previousStorageReview": {
         "storageFa": null,
-        "inUseFa": null,
-        "statusFa": "نیازمند سند",
+        "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
+        "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
         "noteFa": "دارویاب بستهٔ ۵۰ میلی‌لیتر را جداگانه ثبت کرده است. تصویر قبلی ۱۰۰ میلی‌لیتر بود. برای حجم ۵۰ میلی‌لیتر متن نگهداری پودر و سوسپانسیون پس از تهیه لازم است."
       },
       "ownerPackageAttestation": {
         "key": "family:cefixime-tehranchemie",
-        "storageFa": null,
+        "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
         "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
         "trigger": "after_reconstitution",
         "sourceType": "owner_package_attestation",
-        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
         "independentlyVerified": false,
         "confirmedOn": "2027-01-01",
-        "unopenedStorageConfirmed": false
+        "unopenedStorageConfirmed": true
       },
-      "storageVerificationStatus": "unopened_storage_not_confirmed",
+      "storageVerificationStatus": "owner_package_attested",
       "inUseVerificationStatus": "owner_package_attested"
     },
     {
@@ -629,7 +647,7 @@
     {
       "key": "family:cefixigen-behestan",
       "product": "سفکسی ژن — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 100 میلی‌لیتر • 100 میلی‌لیتر",
-      "storageFa": null,
+      "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
       "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
       "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "دارویاب ژنیان فارمد را سازنده معرفی می‌کند. شناسهٔ مانو به بهستان اشاره دارد. برای رفع ابهام، نام صاحب پروانه و سازنده را همراه با پنل نگهداری روی بستهٔ ۱۰۰ میلی‌لیتری بررسی کنید.",
@@ -643,22 +661,22 @@
       "existingEvidence": null,
       "previousStorageReview": {
         "storageFa": null,
-        "inUseFa": null,
-        "statusFa": "نیازمند سند",
+        "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
+        "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
         "noteFa": "دارویاب ژنیان فارمد را سازنده معرفی می‌کند. شناسهٔ مانو به بهستان اشاره دارد. برای رفع ابهام، نام صاحب پروانه و سازنده را همراه با پنل نگهداری روی بستهٔ ۱۰۰ میلی‌لیتری بررسی کنید."
       },
       "ownerPackageAttestation": {
         "key": "family:cefixigen-behestan",
-        "storageFa": null,
+        "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
         "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
         "trigger": "after_reconstitution",
         "sourceType": "owner_package_attestation",
-        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
         "independentlyVerified": false,
         "confirmedOn": "2027-01-01",
-        "unopenedStorageConfirmed": false
+        "unopenedStorageConfirmed": true
       },
-      "storageVerificationStatus": "unopened_storage_not_confirmed",
+      "storageVerificationStatus": "owner_package_attested",
       "inUseVerificationStatus": "owner_package_attested"
     },
     {
@@ -2027,7 +2045,7 @@
   },
   "ownerPackageAttestationReview": {
     "confirmedOn": "2027-01-01",
-    "count": 9,
-    "scope": "Owner confirmed reading the package/leaflet. Not independent label verification or clinical/publication approval. Unopened storage for four powders was not confirmed."
+    "count": 12,
+    "scope": "Owner confirmed reading the package/leaflet. Not independently verified. Three reconstitutable products now have reported dry-powder storage; release approval remains false."
   }
 }
