@@ -1,4 +1,4 @@
-import { reviewedComparisonIdentity } from '../domain/atlasComparison.ts';
+import { comparisonName, reviewedComparisonIdentity } from '../domain/atlasComparison.ts';
 import packReviews from '../data/clinical-rules/catalog-owner-confirmed-packs.json';
 import { useContext } from 'react';
 import { PackageSelection, usePackageSelection } from './AtlasQuickCompare.tsx';
@@ -57,7 +57,8 @@ function ProductPicker({ selected, onToggle, group, searchRef }: {
 }
 
 function ProductName({ product }: { product: Product }) {
-  const { name, reportedIdentity } = product;
+  const { reportedIdentity } = product;
+  const name = comparisonName(product, packReviews.entries);
   const strength = reportedIdentity?.strength;
   const at = strength ? name.indexOf(strength) : -1;
   return <bdi dir="auto" className="block min-w-0 [overflow-wrap:anywhere]">{strength && at >= 0 ? <>
@@ -150,10 +151,10 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
       {selected.length > 0 && <div className="space-y-2 rounded-2xl bg-[var(--mano-primary-soft)] p-3">
         <p role="status" className="text-sm font-bold">{selected.length.toLocaleString('fa-IR')} از ۴ محصول انتخاب شده</p>
         <div className="flex flex-wrap gap-2">
-          {selected.map(product => <button key={product.key} type="button" aria-label={'برداشتن ' + product.name}
+          {selected.map(product => <button key={product.key} type="button" aria-label={'برداشتن ' + comparisonName(product, packReviews.entries)}
             onClick={() => { setSelected(previous => previous.filter(item => item.key !== product.key)); focusComparisonTarget(searchRef.current); }}
             className="mano-btn-outline min-h-[44px] max-w-full whitespace-normal px-3 text-start text-xs">
-            <X aria-hidden="true" className="inline size-4 shrink-0"/><bdi dir="auto" className="[overflow-wrap:anywhere]">{product.name}</bdi>
+            <X aria-hidden="true" className="inline size-4 shrink-0"/><bdi dir="auto" className="[overflow-wrap:anywhere]">{comparisonName(product, packReviews.entries)}</bdi>
           </button>)}
         </div>
         <div className="flex flex-wrap gap-2">

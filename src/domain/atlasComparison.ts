@@ -84,3 +84,11 @@ export function reviewedComparisonIdentity(product: {key:string; reportedIdentit
   const pack = atlasPackForDisplay(product.key, identity.pack?.trim() || null, reviews);
   return pack ? {...identity, pack} : identity;
 }
+
+/** Remove only the obsolete unknown-size suffix when the exact review and displayed size agree. */
+export function comparisonName(product: Parameters<typeof reviewedComparisonIdentity>[0] & {name:string}, reviews: Parameters<typeof atlasPackForDisplay>[2]) {
+  const size = atlasPackForDisplay(product.key, null, reviews);
+  return size && size === reviewedComparisonIdentity(product, reviews).pack
+    ? product.name.replace(/؛ حجم بسته نامعلوم$/, '؛ ' + size)
+    : product.name;
+}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { reviewedComparisonIdentity, compareAtlasField, compareAtlasIdentities, summarizeAtlasComparison, toggleAtlasSelection, atlasComparisonTip } from './atlasComparison.ts';
+import { comparisonName, reviewedComparisonIdentity, compareAtlasField, compareAtlasIdentities, summarizeAtlasComparison, toggleAtlasSelection, atlasComparisonTip } from './atlasComparison.ts';
 
 test('different concentrations and dosage forms are never collapsed', () => {
   const result = compareAtlasIdentities(
@@ -46,4 +46,14 @@ test('two same-category medicine cards use reviewed size without inferred streng
   assert.deepEqual(fields.find(f=>f.key==='pack')?.values, ['12 میلی‌لیتر','15 میلی‌لیتر']);
   assert.ok(fields.find(f=>f.key==='strength')?.incomplete);
   assert.equal(cards[0].reportedIdentity.pack,'نامشخص');
+});
+
+test('comparison titles only replace the unknown pack suffix for one matching review', () => {
+  const name = 'نیستاتین کیمازی؛ حجم بسته نامعلوم';
+  const product = {name, key:'family:nystatin-kimazi'};
+  const review = {key:product.key, status:'resolved_owner_confirmed', pack:'12 میلی‌لیتر'};
+  assert.equal(comparisonName(product, [review]), 'نیستاتین کیمازی؛ 12 میلی‌لیتر');
+  assert.equal(comparisonName(product, [review, review]), name);
+  assert.equal(comparisonName({...product,key:'family:nystatin-other'}, [review]), name);
+  assert.equal(comparisonName({...product,reportedIdentity:{pack:'15 میلی‌لیتر'}}, [review]), name);
 });
