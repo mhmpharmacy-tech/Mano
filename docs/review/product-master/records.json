@@ -3588,7 +3588,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "زینک اکساید، بنزیل الکل، لانولین",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://bizdanal.org/product/%DA%A9%D8%B1%D9%85-%D8%AA%D8%B1%D9%85%DB%8C%D9%85-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%B3%D9%88%D8%AF%D9%88%DA%A9%D8%B1%D9%85-sudocrem-%D8%AD%D8%AC%D9%85-125-%DA%AF%D8%B1%D9%85/"
       }
     },
     "base:irox-sweet-sleep-hair-body": {
@@ -3738,7 +3742,11 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "لانولین",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://digionlinepharmacy.com/product/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D8%A8%DA%86%D9%87-%D9%81%DB%8C%D8%B1%D9%88%D8%B2/"
       }
     },
     "base:firooz-baby-moisturizing-cream": {
@@ -3901,7 +3909,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "روغن‌های گیاهی، لاکتوز، شیر بدون چربی، پروتئین آب پنیر",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://asamdaroo.com/product/nutricia-aptamil-1milk-powder-400g/"
       }
     },
     "base:aptamil-2": {
@@ -3990,7 +4002,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "شیر بدون چربی، روغن‌های گیاهی، لاکتوز و پروتئین آب پنیر",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://asamdaroo.com/product/nutricia-aptamil-3-milk-powder-400-g/"
       }
     },
     "base:aptamil-pepti-1": {
@@ -4313,7 +4329,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "تائورین",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://www.davacenter.com/product/bebelac-1-infant-milk-formulla-metal-box/"
       }
     },
     "base:bebelac-2": {
@@ -4359,7 +4379,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "شیر بدون چربی، پروتئین آب پنیر، لاکتوز و گالاکتوالیگوساکارید",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://asamdaroo.com/product/milupa-bebelac-2-milk-powder-for-infants-from-6-months-onwards-400-g/"
       }
     },
     "base:bebelac-3": {
@@ -4635,7 +4659,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "ingredientLeadFa": "لاکتوز، روغن‌های گیاهی، شیر چربی‌گرفته و پروتئین آب پنیر",
+        "compositionScope": "variant_check_required",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://asamdaroo.com/product/fassbel-biomil-2-milk-powder-follow-up-formula-from-6-to-12-months-400-g/"
       },
       "inUseReview": {
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
@@ -4888,7 +4916,11 @@
           "گندم",
           "شیر"
         ],
-        "nameTermsOnly": true
+        "nameTermsOnly": true,
+        "reportedCompositionFa": "ویتامین D",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://ebneyamin.ir/Store/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%DA%AF%D9%86%D8%AF%D9%85-%D8%A8%D8%A7-%D8%B4%DB%8C%D8%B1-6%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D9%86%D8%B3%D9%84%D9%87-400%DA%AF%D8%B1%D9%85/"
       }
     },
     "family:cerelac-wheat-apple-milk": {
@@ -4934,7 +4966,11 @@
           "سیب",
           "شیر"
         ],
-        "nameTermsOnly": true
+        "nameTermsOnly": true,
+        "reportedCompositionFa": "ویتامین B1، امگا ۳",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://www.davacenter.com/product/cerelac-wheat-apple-with-milk-metal/"
       }
     },
     "family:cerelac-rice-milk": {
@@ -4978,7 +5014,11 @@
           "برنج",
           "شیر"
         ],
-        "nameTermsOnly": true
+        "nameTermsOnly": true,
+        "reportedCompositionFa": "بیفیدوس",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://ebneyamin.ir/Store/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%D9%81%D8%B1%D9%86%DB%8C-%D8%A8%D8%B1%D9%86%D8%AC-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%DB%8C%D8%B1-%D9%86%D8%B3%D8%AA%D9%84%D9%87-400-%DA%AF%D8%B1%D9%85/"
       }
     },
     "family:cerelac-wheat-date-milk": {
@@ -5024,7 +5064,11 @@
           "خرما",
           "شیر"
         ],
-        "nameTermsOnly": true
+        "nameTermsOnly": true,
+        "compositionScope": "variant_check_required",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://digionlinepharmacy.com/product/cerelac-wheat-and-date-pieces-with-milk/",
+        "ingredientLeadFa": "بیفیدوس"
       }
     },
     "family:tru-vital-rice-milk": {
@@ -5057,7 +5101,12 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
           "scope": "general_only",
           "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
-        }
+        },
+        "ingredientLeadFa": "برنج، شیر",
+        "compositionScope": "title_only",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionSourceField": "name"
       }
     },
     "family:trulac-wheat-milk": {
@@ -6038,7 +6087,11 @@
           "میوه",
           "شیر"
         ],
-        "nameTermsOnly": true
+        "nameTermsOnly": true,
+        "reportedCompositionFa": "آهن، ید، امگا ۳",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://www.davacenter.com/product/cerelac-wheat-fruits-with-milk-powder/"
       }
     },
     "family:cerelac-wheat-honey-milk": {
@@ -6084,7 +6137,11 @@
           "عسل",
           "شیر"
         ],
-        "nameTermsOnly": true
+        "nameTermsOnly": true,
+        "reportedCompositionFa": "گندم، عسل، شیر",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://ebneyamin.ir/Store/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%DA%AF%D9%86%D8%AF%D9%85-%D9%88-%D8%B9%D8%B3%D9%84-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%DB%8C%D8%B1-%D9%86%D8%B3%D8%AA%D9%84%D9%87-400-%DA%AF%D8%B1%D9%85/"
       }
     },
     "family:cerelac-wheat-banana-milk": {
@@ -6130,7 +6187,11 @@
           "موز",
           "شیر"
         ],
-        "nameTermsOnly": true
+        "nameTermsOnly": true,
+        "reportedCompositionFa": "آرد گندم، شیر خشک بدون چربی، موز",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D8%BA%D8%B0%D8%A7%DB%8C-%D9%85%D8%A7%D8%AF%D8%B1-%DA%A9%D9%88%D8%AF%DA%A9/pid_66500777/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%DA%AF%D9%86%D8%AF%D9%85-%D9%85%D9%88%D8%B2-%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-400-%DA%AF%D8%B1%D9%85/"
       }
     },
     "family:cerelac-multigrain-fruit": {
@@ -6176,7 +6237,11 @@
           "میوه",
           "شیر"
         ],
-        "nameTermsOnly": true
+        "nameTermsOnly": true,
+        "reportedCompositionFa": "آهن، امگا ۳، روغن گیاهی، ویتامین A",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://www.davacenter.com/product/cerelac-multi-grains-multi-fruits-milk-metal/"
       }
     },
     "family:cerelac-almond-puree": {
@@ -6270,7 +6335,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "گلوتن، لاکتوز، سویا",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://darunet.com/product/nestle-cerelac-nutri-biscuit/"
       }
     },
     "family:acetaminophen-soha": {
@@ -10660,7 +10729,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "ingredientLeadFa": "بابونه، مریم‌گلی، پروویتامین B5",
+        "compositionScope": "variant_check_required",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://darumika.com/product/%DA%98%D9%84-%D8%AF%D9%86%D8%AA%DB%8C-%DA%A9%DB%8C%D8%AF-dentikid-gel/"
       }
     },
     "family:adt-baby-vanilla": {
@@ -10690,7 +10763,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "بابونه، سنبل‌الطیب، پروپولیس",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://sabads.com/product/baby-adt-gel/"
       }
     },
     "family:vione-bubblegum-60": {
@@ -10765,7 +10842,11 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "کلسیم، پروتئین شیر، فلوراید",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://ebneyamin.ir/Store/%D9%85%DB%8C%D8%B3%D9%88%DB%8C%DA%A9-%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%DA%A9%DB%8C%D8%AA%DB%8C/"
       }
     },
     "family:misswake-labubu-50": {
@@ -10803,14 +10884,17 @@
           "name"
         ],
         "externalReference": "https://beautymallrg.com/misswake-labubu-kids-toothpaste-50ml/",
-        "compositionScope": "needs_label",
+        "compositionScope": "partial_external_listing",
         "requiresPackCheck": true,
         "variantIngredientLeadFa": "فلوراید",
         "catalogPack": {
           "value": 50,
           "unit": "mL",
           "sourceField": "reportedPackFa"
-        }
+        },
+        "reportedCompositionFa": "گلیسیرین گیاهی",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://beautymallrg.com/misswake-labubu-kids-toothpaste-50ml/"
       }
     },
     "family:firooz-zinc-10-50": {
@@ -10888,7 +10972,12 @@
         ],
         "referenceLead": "https://sabads.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A2%D8%B1%D8%AF%D9%86/",
         "comparisonGroupFa": "محافظ ناحیه پوشک",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "ingredientLeadFa": "زینک اکساید، روغن کبد ماهی",
+        "compositionScope": "variant_check_required",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://multikade.ir/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%D8%A8%DA%86%D9%87-%D8%A2%D8%B1%D8%AF%D9%86-%D9%85%D8%AF%D9%84-001-%D8%AD%D8%AC%D9%85-100-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C/"
       }
     },
     "family:proderma-cicavest": {
@@ -10924,7 +11013,11 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "پانتنول، بابونه، روغن آفتابگردان",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://asamdaroo.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D8%B3%DB%8C%DA%A9%D8%A7%D9%88%D8%B3%D8%AA/"
       }
     },
     "family:seagull-babyfirst-nappy": {
@@ -10948,7 +11041,12 @@
         ],
         "referenceLead": "https://sabads.com/product/%DA%A9%D8%B1%D9%85-%D8%B3%D9%88%D8%AE%D8%AA%DA%AF%DB%8C-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D8%B3%DB%8C-%DA%AF%D9%84-%D9%85%D8%AF%D9%84-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%81%D8%B1%D8%B3%D8%AA/",
         "comparisonGroupFa": "محافظ ناحیه پوشک",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "reportedCompositionFa": "زینک اکساید",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://mer30daru.com/product/16204/seagull-baby-diaper-care-cream/"
       }
     },
     "family:matilda-nappy-3in1": {
@@ -10972,7 +11070,12 @@
         ],
         "referenceLead": "https://sabads.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7-%D9%85%D8%AF%D9%84-3-%D8%AF%D8%B1-1/",
         "comparisonGroupFa": "محافظ ناحیه پوشک",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "reportedCompositionFa": "زینک اکساید، دکسپانتنول",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://digionlinepharmacy.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-3-%D8%AF%D8%B1-1-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7-matilda-3-in-1-nappy-cream/"
       }
     },
     "family:eczacin-atopy-control-50": {
@@ -11062,7 +11165,11 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "گلیسیرین، آلوئه‌ورا، شی‌باتر",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://darooshafa.com/product/%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%A2%D8%AA%D9%88%D9%BE%DB%8C%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-200-%D9%85%DB%8C%D9%84-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7/"
       }
     },
     "family:matilda-cradle-cap-50": {
@@ -11092,7 +11199,11 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "روغن بادام",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://darooshafa.com/product/%DA%A9%D8%B1%D9%85-%D8%B1%D9%81%D8%B9-%D9%BE%D9%88%D8%B3%D8%AA%D9%87-%D9%88-%DA%86%D8%B1%D8%A8%DB%8C-%DA%A9%D9%81-%D8%B3%D8%B1-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7/"
       }
     },
     "family:matilda-atopic-cleanser": {
@@ -11152,7 +11263,11 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "گلیسیرین، لوریل گلوکوزاید",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://asamdaroo.com/product/matilda-baby-gentle-shampoo-200-ml/"
       }
     },
     "family:babyline-hair-body-shampoo": {
@@ -11238,7 +11353,11 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "ingredientLeadFa": "آلوئه‌ورا، گلیسیرین",
+        "compositionScope": "variant_check_required",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://darooshafa.com/product/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-spf-50-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7/"
       }
     },
     "family:hydroderm-kids-spf30": {
@@ -11263,7 +11382,12 @@
         "referenceLead": "https://sabads.com/product/daa9d8b1d985-d8b6d8af-d8a2d981d8aad8a7d8a8-daa9d988d8afdaa9d8a7d986-d987db8cd8afd8b1d988d8afd8b1d985-d8a8d8a7-spf30/",
         "comparisonGroupFa": "ضدآفتاب",
         "approvalGranted": false,
-        "spfAsNamed": "SPF30"
+        "spfAsNamed": "SPF30",
+        "ingredientLeadFa": "زینک اکساید، تیتانیوم دی‌اکسید",
+        "compositionScope": "variant_check_required",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://ebneyamin.ir/Store/hydroderm-total-sunblock-cream-spf30-for-children-50-ml/"
       }
     },
     "family:sunsafe-kids-spf30": {
@@ -11316,8 +11440,11 @@
         "comparisonGroupFa": "ضدآفتاب کودک",
         "formFa": "کرم",
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2020/06/Sunsafe-Sunblock-Cream-SPF30-For-Kids-50-gr-english-description-%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%D8%A7%D8%AA-%D8%A7%D9%86%DA%AF%D9%84%DB%8C%D8%B3%DB%8C-%DA%A9%D8%B1%D9%85-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-SPF30-%D8%B3%D8%A7%D9%86-%D8%B3%DB%8C%D9%81-50-%DA%AF%D8%B1%D9%85.webp",
-        "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "compositionScope": "partial_external_listing",
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "زینک اکساید، تیتانیوم دی‌اکسید",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://poosteman.com/product/%DA%A9%D8%B1%D9%85-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-spf30-%D8%B3%D8%A7%D9%86-%D8%B3%DB%8C%D9%81/"
       }
     },
     "family:similac-neosure-400": {
@@ -11548,7 +11675,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "آهن",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://www.davacenter.com/product/nestle-guigoz-2-powder-400gr/"
       }
     },
     "family:guigoz-3-400": {
@@ -11589,7 +11720,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "لاکتوباسیلوس روتری",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://www.davacenter.com/product/nestle-guigoz-400gr/"
       }
     },
     "family:biomil-plus-3-400": {
@@ -11630,7 +11765,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "ویتامین A",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://asamdaroo.com/product/fassbel-biomil-plus-3-for-children-from-1-to-3-years-400-g/"
       }
     },
     "family:majan-rice-135": {
@@ -11672,7 +11811,11 @@
         "nameIngredientTermsFa": [
           "برنج"
         ],
-        "nameTermsOnly": true
+        "nameTermsOnly": true,
+        "reportedCompositionFa": "آرد برنج، پودر آب پنیر",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://rotbe1.ir/shop/%D9%81%D8%B1%D9%86%DB%8C-%D8%A8%D8%B1%D9%86%D8%AC-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%82%D8%AF%D8%A7%D8%B1-135-%DA%AF%D8%B1%D9%85/product_729097"
       }
     },
     "family:majan-grains-date": {
@@ -11722,7 +11865,11 @@
           "چندغله",
           "خرما"
         ],
-        "nameTermsOnly": true
+        "nameTermsOnly": true,
+        "reportedCompositionFa": "آرد برنج، گندم و ذرت",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://www.highshop.ir/index.aspx?act=view&catid=1&fid=7730&subcatid=2&tabid=1"
       }
     },
     "family:zadiron-30": {
@@ -11911,7 +12058,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "ingredientLeadFa": "عصاره آلوئه‌ورا",
+        "compositionScope": "variant_check_required",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://www.ninisalamat.com/product/%D8%B5%D8%A7%D8%A8%D9%88%D9%86-%D8%A8%DA%86%D9%87-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-%D8%AD%D8%A7%D9%88%DB%8C-%D8%B9%D8%B5%D8%A7%D8%B1%D9%87-%D8%A2%D9%84%D9%88%D8%A6%D9%87-%D9%88%D8%B1%D8%A7-%DB%B7%DB%B5/"
       }
     },
     "family:firooz-shampoo-tropical": {
@@ -11941,7 +12092,11 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "ingredientLeadFa": "ویتامین B5 و E",
+        "compositionScope": "variant_check_required",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://www.highshop.ir/index.aspx?act=view&fid=1250"
       }
     },
     "family:firooz-soap-blueberry": {
@@ -11971,7 +12126,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "روغن نارگیل",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://bizdanal.org/product/%D8%B5%D8%A7%D8%A8%D9%88%D9%86-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86%D9%87-%DA%A9%D9%88%D8%AF%DA%A9-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-%D9%85%D8%AF%D9%84-%D8%A8%D9%84%D9%88%D8%A8%D8%B1%DB%8C-75/"
       }
     },
     "family:majan-wheat-honey-135": {
@@ -12015,7 +12174,11 @@
           "گندم",
           "عسل"
         ],
-        "nameTermsOnly": true
+        "nameTermsOnly": true,
+        "ingredientLeadFa": "گندم، عسل",
+        "compositionScope": "title_only",
+        "completeFormulaVerified": false,
+        "compositionSourceField": "name"
       }
     },
     "family:amorax-dana-125": {
@@ -12861,13 +13024,16 @@
         "comparisonGroupFa": "مولتی‌ویتامین و مینرال",
         "formFa": "قطره خوراکی",
         "referenceLead": "https://www.davacenter.com/product/pedia-best-multi-vitamin-drop-30ml/",
-        "compositionScope": "needs_label",
+        "compositionScope": "catalog_compositionItems",
         "requiresPackCheck": true,
         "catalogPack": {
           "value": 30,
           "unit": "mL",
           "sourceField": "reportedPackFa"
-        }
+        },
+        "reportedCompositionFa": "A، D، C، E و ویتامین‌های گروه B",
+        "completeFormulaVerified": false,
+        "compositionSourceField": "compositionItems"
       }
     },
     "family:vitane-vitaglobin-drops-30": {
@@ -13050,13 +13216,16 @@
         "comparisonGroupFa": "مولتی‌ویتامین و مینرال",
         "formFa": "قطره خوراکی",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Apovital-Multivitamin-for-Kids-30.jpg",
-        "compositionScope": "needs_label",
+        "compositionScope": "catalog_compositionItems",
         "requiresPackCheck": true,
         "catalogPack": {
           "value": 30,
           "unit": "mL",
           "sourceField": "reportedPackFa"
-        }
+        },
+        "reportedCompositionFa": "A، D3، E، K، C و ویتامین‌های گروه B",
+        "completeFormulaVerified": false,
+        "compositionSourceField": "compositionItems"
       }
     },
     "family:eadeh-sunactin-forte-30": {
@@ -21416,7 +21585,11 @@
         "nameIngredientTermsFa": [
           "گندم"
         ],
-        "nameTermsOnly": true
+        "nameTermsOnly": true,
+        "ingredientLeadFa": "گندم",
+        "compositionScope": "title_only",
+        "completeFormulaVerified": false,
+        "compositionSourceField": "name"
       }
     },
     "family:majan-almond-135": {
@@ -21764,7 +21937,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "DHA",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-3/"
       }
     },
     "family:aptamil-pepti-junior-400": {
@@ -21992,7 +22169,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "پروتئین آب پنیر تغلیظ‌شده",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%A7%D9%84-%D8%A7%D9%81-%D9%81%D8%A7%D8%B3%D8%A8%D9%84/"
       }
     },
     "family:biomil-ar-400": {
@@ -24990,7 +25171,11 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "دکسپانتنول",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://www.davacenter.com/product/love-sea-kids-hair-body-wash-pink-300ml/"
       }
     },
     "family:stemcell-kids-hairbody-250": {
@@ -25020,7 +25205,11 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "روغن بادام شیرین و زیتون",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://myrivan.com/product/960972/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A7%D8%B3%D8%AA%D9%85-%D8%B3%D9%84-200ml-%D8%AF%D8%A7%D8%B1%D8%A7%DB%8C-%D9%BE%D8%A7%DB%8C%D9%87-%DA%AF%DB%8C%D8%A7%D9%87%DB%8C-%D9%88-%D8%B7%D8%A8%DB%8C%D8%B9%DB%8C"
       }
     },
     "family:elvina-baby-hairbody-250": {
@@ -25073,13 +25262,16 @@
           "name"
         ],
         "externalReference": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=8",
-        "compositionScope": "needs_label",
+        "compositionScope": "partial_external_listing",
         "requiresPackCheck": true,
         "catalogPack": {
           "value": 250,
           "unit": "mL",
           "sourceField": "reportedPackFa"
-        }
+        },
+        "reportedCompositionFa": "آلوئه‌ورا، کراتین هیدرولیزشده",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://darooshafa.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-250-%D9%85%DB%8C%D9%84-%D8%A7%D9%84%D9%88%DB%8C%D9%86%D8%A7/"
       }
     },
     "family:seagull-babyfirst-shampoo-250g": {
@@ -25172,7 +25364,7 @@
           "name"
         ],
         "externalReference": "https://adrahealthcare.com/shop-online/%D8%A8%D9%87%D8%AF%D8%A7%D8%B4%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9/kids/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9/",
-        "compositionScope": "needs_label",
+        "compositionScope": "variant_check_required",
         "requiresPackCheck": true,
         "variantIngredientLeadFa": "عصاره کالاندولا",
         "packNoteFa": "وزن ۲۵۰ گرم در صفحه سازنده با حجم گزارش‌شده قابل تبدیل مستقیم نیست.",
@@ -25180,7 +25372,10 @@
           "value": 250,
           "unit": "mL",
           "sourceField": "reportedPackFa"
-        }
+        },
+        "ingredientLeadFa": "عصاره کالاندولا",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://adrahealthcare.com/shop-online/%D8%A8%D9%87%D8%AF%D8%A7%D8%B4%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9/kids/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9/"
       }
     },
     "family:medipain-baby-syndet-100": {
@@ -25210,7 +25405,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "زینک اکساید",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://ebneyamin.ir/Store/%D9%BE%D9%86-%D8%AF%D8%B1%D9%85%D8%A7%D8%AA%D9%88%D9%84%D9%88%DA%98%DB%8C%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%D9%BE%D9%88%D8%B3%D8%AA-%D9%87%D8%A7%DB%8C-%D8%AD/"
       }
     },
     "family:ardene-solaris-newgen-kids-100": {
@@ -25300,13 +25499,16 @@
         "comparisonGroupFa": "ضدآفتاب کودک",
         "formFa": "اسپری ضدآفتاب",
         "referenceLead": "https://www.davacenter.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D9%87%DB%8C%D8%AF%D8%B1%D9%88%D8%AF%D8%B1%D9%85-100ml/",
-        "compositionScope": "needs_label",
+        "compositionScope": "partial_external_listing",
         "requiresPackCheck": true,
         "catalogPack": {
           "value": 100,
           "unit": "mL",
           "sourceField": "reportedPackFa"
-        }
+        },
+        "reportedCompositionFa": "زینک اکساید، گلیسیرین",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://darumika.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-spf30-%D9%87%DB%8C%D8%AF%D8%B1%D9%88%D8%AF%D8%B1%D9%85-hydroderm-baby-sunblock-spray-sp/"
       }
     },
     "family:babyskin-kids-sun-35-50": {
@@ -25348,13 +25550,16 @@
         "comparisonGroupFa": "ضدآفتاب کودک",
         "formFa": "کرم ضدآفتاب",
         "referenceLead": "https://www.davacenter.com/product/%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C%D8%A8%DB%8C-%D8%A7%D8%B3%DA%A9%DB%8C%D9%86/",
-        "compositionScope": "needs_label",
+        "compositionScope": "variant_check_required",
         "requiresPackCheck": true,
         "catalogPack": {
           "value": 50,
           "unit": "mL",
           "sourceField": "reportedPackFa"
-        }
+        },
+        "ingredientLeadFa": "زینک اکساید",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://ebneyamin.ir/Store/baby-skin-kids-mineral-sunscreen-cream-for-face-and-body-spf35-50-ml/"
       }
     },
     "family:elvina-kids-sun-spray-150": {
@@ -26509,7 +26714,11 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         },
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "فلوراید",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://mer30daru.com/product/3027/irox-kids-tooth-gel/"
       }
     },
     "family:cerelac-wheat-date-pieces": {
@@ -26553,7 +26762,11 @@
           "گندم",
           "خرما"
         ],
-        "nameTermsOnly": true
+        "nameTermsOnly": true,
+        "reportedCompositionFa": "آرد گندم، شیر خشک بدون چربی",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://rotbe1.ir/shop/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%DA%AF%D9%86%D8%AF%D9%85-%D9%88-%D8%AA%DA%A9%D9%87-%D9%87%D8%A7%DB%8C-%D8%AE%D8%B1%D9%85%D8%A7-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D9%85%D9%82%D8%AF%D8%A7%D8%B1-400-%DA%AF%D8%B1%D9%85/product_1487307"
       }
     },
     "family:lactulose-kimazi-120": {
@@ -28813,7 +29026,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "ingredientLeadFa": "امگا ۳ و اسیدهای آمینه",
+        "compositionScope": "variant_check_required",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A8%D8%A7%DB%8C%D9%88%DA%A9%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2-%D8%B3%DB%8C-%D8%AA%DB%8C-%D8%A2%D8%B1-150-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
       },
       "formReportedFa": "محلول خوراکی",
       "authorizationHolderReported": "بایوکل"
@@ -29060,7 +29278,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "ingredientLeadFa": "فروکتوالیگوساکارید، مرزنجوش، ژل رویال و عصاره گرده گل",
+        "compositionScope": "variant_check_required",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionSourceField": "compositionItems"
       },
       "formReportedFa": "مکمل مایع خوراکی",
       "authorizationHolderReported": "دراسانوی"
@@ -29450,8 +29673,11 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "formFa": "شربت",
         "referenceLead": "https://darunet.com/wp-content/uploads/2023/12/شربت-لیکو-مولتی-ابیان-فارمد-250-میلی-لیتر-2.jpg",
-        "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "compositionScope": "variant_check_required",
+        "requiresPackCheck": true,
+        "ingredientLeadFa": "ویتامین A و D",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://darumika.com/product/%D9%84%DB%8C%DA%A9%D9%88-%D9%85%D9%88%D9%84%D8%AA%DB%8C/"
       }
     },
     "pack:abian-liqo-royal-jelly-250": {
@@ -29937,7 +30163,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "زنجبیل و رازیانه",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://digionlinepharmacy.com/product/sega-nose/"
       },
       "formReportedFa": "شربت خوراکی",
       "authorizationHolderReported": "سلامت گستر آرتیمان"
@@ -29989,8 +30220,11 @@
         "comparisonGroupFa": "فرآورده‌های کمکی کولیک نوزاد",
         "formFa": "شربت خوراکی",
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Minoo-Pharmaceutical-Company-Gripe-Mixture-Syrup.jpg",
-        "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "compositionScope": "partial_external_listing",
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "سدیم بی‌کربنات و روغن نعناع",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%AF%D8%B1%D8%A7%DB%8C%D9%BE-%D9%85%DB%8C%DA%A9%D8%B3%DA%86%D8%B1-%D9%85%DB%8C%D9%86%D9%88-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
       }
     },
     "pack:ahura-nini-syrup-120": {
@@ -30564,7 +30798,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "سدیم",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://darumika.com/product/%D9%82%D8%B1%D8%B5-%D8%AC%D9%88%D8%B4%D8%A7%D9%86-%D8%A7%D9%88%D8%B1%DB%8C%DA%A9%D8%B3-%D8%A7%D9%88-%D8%A2%D8%B1-%D8%A7%D8%B3-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-hi-health-orix-ors-efferve/"
       },
       "formReportedFa": "قرص جوشان",
       "authorizationHolderReported": "های‌هلث"
@@ -31475,8 +31714,11 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "formFa": "شربت گیاهی",
         "referenceLead": "https://darunex.com/wp-content/uploads/2024/12/%D8%AA%D8%B1%DA%A9%DB%8C%D8%A8%D8%A7%D8%AA-%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DB%8C%D9%85%D9%88%D8%B3%D8%AF-%D8%B3%DB%8C%D9%85%D8%B1%D8%BA-%D8%AF%D8%A7%D8%B1%D9%88.webp",
-        "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "compositionScope": "partial_external_listing",
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "گل ساعتی و بادرنجبویه",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://daroohome.com/p/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DB%8C%D9%85%D9%88%D8%B3%D8%AF-%D8%B3%DB%8C%D9%85%D8%B1%D8%BA-%D8%AF%D8%A7%D8%B1%D9%88-%D8%B9%D8%B7%D8%A7%D8%B1/"
       }
     },
     "pack:nutri-fizz-calcium-forte-500": {
@@ -32008,7 +32250,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "ingredientLeadFa": "گلیسیرین، سدیم بنزوات و سوکرالوز",
+        "compositionScope": "excipients_only",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%D8%B1%DB%8C-%D8%AF%DB%8C-%D8%AA%D8%B1%DB%8C-%D8%A7%D9%84%D8%AD%D8%A7%D9%88%DB%8C/"
       },
       "formReportedFa": "شربت",
       "authorizationHolderReported": "الحاوی"
@@ -32061,7 +32308,12 @@
         ],
         "referenceLead": "https://iranavandfar.com/en/product/irox-baby-shampoo/",
         "comparisonGroupFa": "شامپو",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "reportedCompositionFa": "پروتئین جوانه گندم",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/"
       }
     },
     "pack:irox-kids-anti-dandruff-200": {
@@ -32085,7 +32337,12 @@
         ],
         "referenceLead": "https://iranavandfar.com/product/شامپو-ضد-شوره-اطفال/",
         "comparisonGroupFa": "مراقبت پوست سر",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "reportedCompositionFa": "آویشن باغی و اکیناسه",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B6%D8%AF-%D8%B4%D9%88%D8%B1%D9%87-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/"
       }
     },
     "pack:irox-baby-moisturizer-50": {
@@ -32109,7 +32366,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "روغن جوانه گندم",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://darumika.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3-baby-moisturizing-cream-irox/"
       },
       "formReportedFa": "کرم",
       "authorizationHolderReported": "ایران آوندفر",
@@ -32295,7 +32557,12 @@
         ],
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/07/Cerita-Anti-Dandruff-For-Kids-Shampoo.jpg",
         "comparisonGroupFa": "مراقبت پوست سر",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "reportedCompositionFa": "گلیسرین، لاکتوز و پروتئین شیر",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://www.davacenter.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B6%D8%AF-%D8%B4%D9%88%D8%B1%D9%87-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%B3%D8%B1%DB%8C%D8%AA%D8%A7-200ml/"
       }
     },
     "pack:babyland-aloe-shampoo-200": {
@@ -32327,7 +32594,12 @@
         ],
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2021/06/Babyland-Aloe-vera-Extract-Baby-Shampoo.jpg",
         "comparisonGroupFa": "شامپو",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "reportedCompositionFa": "آلوئه‌ورا",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://mer30daru.com/product/18835/baby-land-baby-shampoo/"
       }
     },
     "pack:babyland-lavender-shampoo-200": {
@@ -32359,7 +32631,12 @@
         ],
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2021/06/Babyland-Hypoallergenic-Lavender-Extract-Shampoo.jpg",
         "comparisonGroupFa": "شامپو",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "reportedCompositionFa": "اسطوخودوس",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://mosbatesabz.com/product/babyland-hypoallergenic-lavender-extract-shampoo/"
       }
     },
     "pack:babyland-detangling-200": {
@@ -32383,7 +32660,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "آلوئه‌ورا",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://mer30daru.com/product/344172/babyland-detangling-spray/"
       },
       "formReportedFa": "اسپری",
       "authorizationHolderReported": "کالا کودک توس"
@@ -32409,7 +32691,12 @@
         ],
         "referenceLead": "https://mer30daru.com/product/509669/babyland-cleansing-water/",
         "comparisonGroupFa": "شوینده پوست",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "reportedCompositionFa": "پروتئین هیدرولیزشده ابریشم",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://ebneyamin.ir/Store/%D9%85%D8%AD%D9%84%D9%88%D9%84-%D9%BE%D8%A7%DA%A9-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D9%BE%D9%88%D8%B3%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9-200-%D9%85%DB%8C%D9%84-%D8%A8%DB%8C-%D8%A8%DB%8C-%D9%84%D9%86/"
       }
     },
     "pack:nini-love-kids-body-lotion-200": {
@@ -32433,7 +32720,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "ویتامین C و E و بابونه",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://mer30daru.com/product/577006/nini-love-kids-hydrating-body-lotion/"
       },
       "formReportedFa": "لوسیون",
       "authorizationHolderReported": "برند نی‌نی‌لاو"
@@ -32459,7 +32751,12 @@
         ],
         "referenceLead": "https://shirazbaby.ir/shop/baby-bath-accessories/shampoo-lotion-cream/ninilove-hairand-body/",
         "comparisonGroupFa": "شوینده سر و بدن",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "reportedCompositionFa": "بابونه و روغن آووکادو",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://bizdanal.org/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D9%86%DB%8C-%D9%86%DB%8C-%D9%84%D8%A7%D9%88-nini-love-%D8%A8%D8%A7-%D8%B1%D8%A7%DB%8C%D8%AD%D9%87-%D8%A8/"
       }
     },
     "pack:firooz-baby-powder-120": {
@@ -32483,7 +32780,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "تالک",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://darooshafa.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%DA%86%D9%87-120-%DA%AF%D8%B1%D9%85%DB%8C-%D9%81%DB%8C%D8%B1%D9%88%D8%B2/"
       },
       "formReportedFa": "پودر",
       "authorizationHolderReported": "گروه بهداشتی فیروز"
@@ -32509,7 +32811,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "تالک",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://darooshafa.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%DA%86%D9%87-200-%DA%AF%D8%B1%D9%85%DB%8C-%D9%81%DB%8C%D8%B1%D9%88%D8%B2/"
       },
       "formReportedFa": "پودر",
       "authorizationHolderReported": "گروه بهداشتی فیروز"
@@ -32535,7 +32842,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "روغن آووکادو و آلوئه‌ورا",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://darumika.com/product/%DA%A9%D8%B1%D9%85-%D8%A8%D8%B1%D8%B7%D8%B1%D9%81-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D9%BE%D9%88%D8%B3%D8%AA%D9%87-%D9%87%D8%A7%DB%8C-%DA%86%D8%B1%D8%A8-%D8%B3%D8%B1-%D9%86%D9%88%D8%B2%D8%A7%D8%AF-cradl/"
       },
       "formReportedFa": "کرم",
       "authorizationHolderReported": "داروسازی پارس حیان"
@@ -32656,8 +32968,11 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "formFa": "قرص جوشان",
         "referenceLead": "https://darunet.com/wp-content/uploads/2026/01/قرص-جوشان-کیدز-فیز-یوروویتال-3.webp",
-        "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "compositionScope": "partial_external_listing",
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "ویتامین‌های B1، B6، B12 و روی",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://digionlinepharmacy.com/product/eurho-vital-kidz-fizz-effervescent-tablets/"
       }
     },
     "pack:fteco-pediatric-spacer": {
@@ -32820,7 +33135,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "سدیم ساخارین",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://poosteman.com/product/%D8%AF%D9%87%D8%A7%D9%86%D8%B4%D9%88%DB%8C%D9%87-%DA%A9%D9%88%D8%AF%DA%A9-%D9%84%D8%A8%D9%88%D8%A8%D9%88-%D8%A2%D8%A8%DB%8C-%D9%85%DB%8C%D8%B3%D9%88%DB%8C%DA%A9/"
       },
       "formReportedFa": "دهان‌شویه",
       "authorizationHolderReported": "تحت لیسانس Misswake سوئیس",
@@ -32854,7 +33174,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "سدیم ساخارین",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://poosteman.com/product/%D8%AF%D9%87%D8%A7%D9%86%D8%B4%D9%88%DB%8C%D9%87-%DA%A9%D9%88%D8%AF%DA%A9-%D9%84%D8%A8%D9%88%D8%A8%D9%88-%D8%B5%D9%88%D8%B1%D8%AA%DB%8C-%D9%85%DB%8C%D8%B3%D9%88%DB%8C%DA%A9/"
       },
       "formReportedFa": "دهان‌شویه",
       "authorizationHolderReported": "تحت لیسانس Misswake سوئیس",
@@ -32914,7 +33239,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "ویتامین E و A",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://mer30daru.com/product/3517/frice-cola-kids-gel-toothpaste/"
       },
       "formReportedFa": "خمیردندان ژلی",
       "authorizationHolderReported": "برند فریس (نیازمند تطبیق نام شرکت روی تیوپ)"
@@ -33677,8 +34007,11 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "formFa": "شربت",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Simorgh-Darou-Attar-Attentalin-Syrup-120.jpg",
-        "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "compositionScope": "partial_external_listing",
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "بادرنجبویه و بهارنارنج",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://www.davacenter.com/product/simorgh-darou-attar-attentalin-syrup-120ml/"
       }
     },
     "pack:norm-life-mct-oil-250": {
@@ -34060,7 +34393,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "ویتامین E",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://mer30daru.com/product/5416/sivand-calendula-baby-soap/"
       },
       "formReportedFa": "صابون",
       "authorizationHolderReported": "برند سیوند (ایران)"
@@ -34103,8 +34441,11 @@
         "comparisonGroupFa": "مراقبت از پوست کودک",
         "formFa": "شامپو",
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/10/Saponine-Sapo-Zinc-Shampoo.jpg",
-        "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "compositionScope": "partial_external_listing",
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "زینک پیریتیون",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://sehat724.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B3%D8%A7%D9%BE%D9%88-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D8%A7%D9%BE%D9%88%D9%86%DB%8C%D9%86/"
       }
     },
     "pack:facedoux-keratosome-urea-5-75": {
@@ -34128,7 +34469,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "اوره ۵٪ و اوسرین",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://mer30daru.com/product/507755/face-doux-keratosome-moisturizing-cream/"
       },
       "formReportedFa": "کرم",
       "authorizationHolderReported": "البرز تجارت یگانه",
@@ -34164,7 +34510,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "اوره ۱۰٪",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://myrivan.com/product/1452509/%DA%A9%D8%B1%D9%85-%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D9%88-%D9%86%D8%B1%D9%85-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%A9%D8%B1%D8%A7%D8%AA%D9%88%D8%B2%D9%85-%D9%81%DB%8C%D8%B3-%D8%AF%D9%88%DA%A9%D8%B3-%D8%AD%D8%A7%D9%88%DB%8C-%D8%A7%D9%88%D8%B1%D9%87-10"
       },
       "formReportedFa": "کرم",
       "authorizationHolderReported": "البرز تجارت یگانه",
@@ -34211,7 +34562,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "اوره ۱۵٪",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://ebneyamin.ir/Store/%DA%A9%D8%B1%D9%85-%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D9%88-%D9%86%D8%B1%D9%85-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%A9%D8%B1%D8%A7%D8%AA%D9%88%D8%B2%D9%88%D9%85-%D9%81%DB%8C/"
       },
       "formReportedFa": "کرم",
       "authorizationHolderReported": "البرز تجارت یگانه",
@@ -34247,7 +34603,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "روغن آووکادو و بادام شیرین",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://ebneyamin.ir/Store/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D9%81%D9%88%D9%85-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A7%D9%88%DB%8C%DA%A9%DB%8C%D8%AF%D8%B2-150%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C/"
       },
       "formReportedFa": "شامپو",
       "authorizationHolderReported": "کیمیا فراز زیبایی"
@@ -34273,7 +34634,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "ingredientLeadFa": "گلیسیرین و سدیم PCA",
+        "compositionScope": "variant_check_required",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://www.davacenter.com/product/facedoux-hydrasome-wash-gel-200ml/"
       },
       "formReportedFa": "ژل شستشو",
       "authorizationHolderReported": "البرز تجارت یگانه"
@@ -34325,7 +34691,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "پانتنول",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://darooshafa.com/product/%D9%85%DB%8C%D8%B3%D9%84%D8%A7%D8%B1-%D9%88%D8%A7%D8%AA%D8%B1-%D9%BE%D9%88%D8%B3%D8%AA-%D8%AE%D8%B4%DA%A9-%D9%81%DB%8C%D8%B3-%D8%AF%D9%88%DA%A9%D8%B3/"
       },
       "formReportedFa": "میسلار واتر",
       "authorizationHolderReported": "البرز تجارت یگانه"
@@ -34351,7 +34722,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "گلیسیرین",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://www.davacenter.com/product/facedoux-hydrasome-cream-75ml/"
       },
       "formReportedFa": "کرم دست",
       "authorizationHolderReported": "البرز تجارت یگانه"
@@ -34759,14 +35135,17 @@
           "name"
         ],
         "externalReference": "https://myrivan.com/product/1090554/%DA%A9%D8%B1%D9%85-%D9%86%D8%B1%D9%85-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D9%88-%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A2%D8%B1%D8%AF%D9%86",
-        "compositionScope": "needs_label",
+        "compositionScope": "variant_check_required",
         "requiresPackCheck": true,
         "variantIngredientLeadFa": "روغن بادام شیرین، روغن کالاندولا، گلیسرین",
         "catalogPack": {
           "value": 75,
           "unit": "g",
           "sourceField": "reportedPackFa"
-        }
+        },
+        "ingredientLeadFa": "روغن بادام شیرین و کالاندولا",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://myrivan.com/product/1090554/%DA%A9%D8%B1%D9%85-%D9%86%D8%B1%D9%85-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D9%88-%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A2%D8%B1%D8%AF%D9%86"
       }
     },
     "pack:firooz-baby-body-lavender-300": {
@@ -34876,8 +35255,11 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "formFa": "کپسول خوراکی",
         "referenceLead": "https://asamdaroo.com/product/gostaresh-milad-pharmed-prodigest-pouya-30-caps/",
-        "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "compositionScope": "partial_external_listing",
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "لاکتوباسیلوس اسیدوفیلوس و بیفیدوباکتریوم بیفیدوم",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://ebneyamin.ir/Store/gostaresh-milad-pharmed-prodigest-pouya-30-caps/"
       }
     },
     "pack:ardene-healing-soothing-50": {
@@ -34921,8 +35303,11 @@
         "comparisonGroupFa": "مراقبت از پوست کودک",
         "formFa": "کرم",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/07/Ardene-Healing-And-Soothing-Cream-50.jpg",
-        "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "compositionScope": "partial_external_listing",
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "زینک اکساید",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://www.ramin24.com/products/85879"
       }
     },
     "pack:gmp-proflor-pouya-10": {
@@ -34972,8 +35357,11 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "formFa": "کپسول خوراکی",
         "referenceLead": "https://gmp-co.ir/%da%a9%d9%be%d8%b3%d9%88%d9%84-%d9%be%d8%b1%d9%88%d9%81%d9%84%d9%88%d8%b1/",
-        "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "compositionScope": "partial_external_listing",
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "ساکارومایسس بولاردی و مانان الیگوساکارید",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://daroozhi.com/product/proflor-pouya-gostaresh-milad-farmed-digestion-treatment-10caps/"
       }
     },
     "pack:iramox-kosar-125": {
@@ -35468,7 +35856,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "ingredientLeadFa": "روغن آرگان",
+        "compositionScope": "variant_check_required",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://www.ramin24.com/products/78507"
       },
       "formReportedFa": "لوسیون",
       "authorizationHolderReported": "رزآرای آسیا"
@@ -35494,7 +35887,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "ویتامین E",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://myrivan.com/product/967558/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D9%86%D8%B1%D9%85-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D9%84%D9%86%D8%AF-%D8%AD%D8%A7%D9%88%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-E"
       },
       "formReportedFa": "شامپو",
       "authorizationHolderReported": "کالا کودک توس",
@@ -35528,7 +35926,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "پروتئین هیدرولیزشده جوانه گندم",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://ebneyamin.ir/Store/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D8%AD%D8%A7%D9%88%DB%8C-%D9%BE%D8%B1%D9%88%D8%AA%D8%A6%DB%8C%D9%86-%D8%AC%D9%88%D8%A7%D9%86%D9%87-%DA%AF%D9%86%D8%AF%D9%85-%D8%A8%DB%8C%D8%A8%DB%8C/"
       },
       "formReportedFa": "شامپو",
       "authorizationHolderReported": "کالا کودک توس",
@@ -35562,7 +35965,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "ویتامین E",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://salamdaro.ir/product/firooz-vitamin-e-body-oil-spray-for-kids/"
       },
       "formReportedFa": "روغن بدن",
       "authorizationHolderReported": "گروه بهداشتی فیروز"
@@ -35608,8 +36016,11 @@
         "comparisonGroupFa": "مراقبت از پوست کودک",
         "formFa": "روغن بدن",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Firooz-Aloe-Vera-Body-Oil-For-Babies-200-1.jpg",
-        "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "compositionScope": "partial_external_listing",
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "عصاره آلوئه‌ورا",
+        "completeFormulaVerified": false,
+        "compositionReference": "https://kafegheymat.com/product/kfg-633221/%D8%B1%D9%88%D8%BA%D9%86-%D8%A8%D8%AF%D9%86-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-%D8%A2%D9%84%D9%88%D8%A6%D9%87-%D9%88%D8%B1%D8%A7-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1"
       }
     },
     "pack:firooz-oil-lavender-200": {
@@ -35671,7 +36082,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "ingredientLeadFa": "روغن بادام",
+        "compositionScope": "variant_check_required",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://www.pinobaby.ir/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%DA%AF%D8%B1%D9%87-%D8%A8%D8%A7%D8%B2-%DA%A9%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%85%D9%88%D9%87%D8%A7%DB%8C-%D9%81/"
       },
       "formReportedFa": "اسپری",
       "authorizationHolderReported": "لابراتوار دکتر اخوی"
@@ -35802,7 +36218,12 @@
           "name",
           "dosageFormFa",
           "genericOrActiveFa"
-        ]
+        ],
+        "reportedCompositionFa": "زینک اکساید و گلیسیرین",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true,
+        "compositionReference": "https://www.ramin24.com/products/85823"
       },
       "formReportedFa": "کرم ژل",
       "authorizationHolderReported": "گل‌افشان آرایش"
