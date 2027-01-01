@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import upgrades from '../data/catalog-review/approved-packshot-upgrades.json';
-import { isReconstructedPackshot, packshotZoomPath } from './normalizedPackshotPath.ts';
+import { packshotNotice, isReconstructedPackshot, packshotZoomPath } from './normalizedPackshotPath.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { isLowResolutionPackshot, normalizedPackshotPath, recoverPackshotImage } from './normalizedPackshotPath.ts';
@@ -101,5 +101,13 @@ test('detail and zoom never upgrade an image with a different or empty supplied 
       assert.equal(normalizedPackshotPath(asset.sourcePath,digest),asset.sourcePath);
       assert.equal(packshotZoomPath(asset.sourcePath,digest),asset.sourcePath);
     }
+  }
+});
+
+test('guide captions remain scoped and never validate label text', () => {
+  for (const asset of upgrades.entries.filter(a => isReconstructedPackshot(a.displayPath))) {
+    const notice = packshotNotice(asset.displayPath);
+    assert.ok(notice.includes('متن برچسب قابل استناد نیست.'));
+    assert.equal(notice.includes('بازسازی'), asset.key.startsWith('family:tacril-'));
   }
 });

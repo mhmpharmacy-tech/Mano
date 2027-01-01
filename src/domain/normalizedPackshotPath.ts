@@ -50,3 +50,11 @@ export function recoverPackshotImage(image: Pick<HTMLImageElement,'getAttribute'
 export function isReconstructedPackshot(path:string):boolean {
   return upgrades.entries.some(asset => 'visualKind' in asset && asset.visualKind === 'reference_reconstruction' && asset.displayPath === path);
 }
+
+const guideKeys = new Set(['family:bebelac-ha-400', 'family:rhinop-spray-09', 'family:adwikid-alhavi']);
+export function packshotNotice(displayPath: string): string {
+  const match = upgrades.entries.find(asset => asset.displayPath === displayPath);
+  return match && guideKeys.has(match.key) && isReconstructedPackshot(displayPath)
+    ? 'تصویر راهنماست؛ متن برچسب قابل استناد نیست.'
+    : 'بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.';
+}
