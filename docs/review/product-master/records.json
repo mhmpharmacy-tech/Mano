@@ -7379,7 +7379,13 @@
       "manufacturerReported": "داروسازی رها اصفهان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سیپروهپتادین هیدروکلراید",
+          "2 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -7397,7 +7403,16 @@
         "reportedCompositionFa": "سیپروهپتادین هیدروکلراید (ترکیبات همراه نیازمند تطبیق)"
       },
       "formReportedFa": "محلول خوراکی",
-      "authorizationHolderReported": "داروسازی رها اصفهان"
+      "authorizationHolderReported": "داروسازی رها اصفهان",
+      "amountReview": {
+        "sourceKey": "family:rasip-raha",
+        "original": "2 mg/5 mL",
+        "approvalGranted": false,
+        "status": "catalog_transcription_only",
+        "referenceLead": "https://pillix.ir/medicine/med-uari",
+        "sourceField": "reportedStrengthFa",
+        "noteFa": "فقط جزء ثبت‌شده در فهرست دارویی؛ ترکیبات همراه تأیید نشده‌اند."
+      }
     },
     "family:kidssi-appetite": {
       "group": "appetite_growth",
@@ -11843,7 +11858,18 @@
       "manufacturerReported": "Laboratorio Aldo-Unión",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ایپراتروپیوم برماید",
+          "200 µg",
+          "1 mL"
+        ],
+        [
+          "سالبوتامول (به صورت سولفات)",
+          "1 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۲۰۰ میکروگرم (mcg) + ۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -11877,6 +11903,15 @@
           ]
         ],
         "requiresPackMatch": true
+      },
+      "amountReview": {
+        "sourceKey": "family:combiprasal-pars-neb-2p5",
+        "original": "200 µg + 1 mg/mL",
+        "approvalGranted": false,
+        "status": "catalog_transcription_only",
+        "referenceLead": "https://pillix.ir/medicine/med-xuit",
+        "sourceField": "reportedStrengthFa",
+        "noteFa": "حجم واحد ۲٫۵ میلی‌لیتر است. مقادیر برای یک میلی‌لیتر ثبت شده‌اند."
       }
     },
     "family:stadin-dc-raha-200": {
@@ -13258,7 +13293,26 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی کیمیاگر طوس",
-      "formReportedFa": "محلول قطره گوشی"
+      "formReportedFa": "محلول قطره گوشی",
+      "formulaMassReview": {
+        "sourceKey": "family:phenolglycerin-kimiagar-10",
+        "original": "6.4 g / 93.6 g",
+        "approvalGranted": false,
+        "status": "catalog_transcription_only",
+        "referenceLead": "https://pillix.ir/medicine/med-ih96",
+        "reportedPair": [
+          [
+            "فنل",
+            "6.4 g"
+          ],
+          [
+            "گلیسرین",
+            "93.6 g"
+          ]
+        ],
+        "basis": "formula_only_not_per_bottle",
+        "volumeConversionAllowed": false
+      }
     },
     "family:phenolglycerin-hannan-10": {
       "group": "medicine",
@@ -13284,6 +13338,25 @@
         "status": "indexed_listing_only",
         "approvalGranted": false,
         "noteFa": "جرم دو جزء را به غلظت حجمی تبدیل نکنید."
+      },
+      "formulaMassReview": {
+        "sourceKey": "family:phenolglycerin-hannan-10",
+        "original": "6.4 g / 93.6 g",
+        "approvalGranted": false,
+        "status": "catalog_transcription_only",
+        "referenceLead": "https://pillix.ir/medicine/med-j12w",
+        "reportedPair": [
+          [
+            "فنل",
+            "6.4 g"
+          ],
+          [
+            "گلیسرین",
+            "93.6 g"
+          ]
+        ],
+        "basis": "formula_only_not_per_bottle",
+        "volumeConversionAllowed": false
       }
     },
     "family:mixacort-sina-5": {
@@ -17829,14 +17902,21 @@
       "formReportedFa": "کرم موضعی",
       "authorizationHolderReported": "لابراتوار دکتر اخوی",
       "percentReview": {
-        "status": "catalog_transcription_only",
         "sourceKey": "family:seagull-babyfirst-urea-6-100",
-        "referenceLead": "https://www.davacenter.com/product/seagull-baby-eczema-cream-100ml/",
+        "original": "اوره 6% گزارش‌شده",
         "approvalGranted": false,
+        "status": "catalog_transcription_only",
+        "referenceLead": "https://www.davacenter.com/product/seagull-baby-eczema-cream-100ml/",
         "ingredientFa": "اوره",
         "reported": "اوره 6% گزارش‌شده",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa"
+        "sourceField": "reportedStrengthFa",
+        "components": [
+          {
+            "ingredientFa": "اوره",
+            "reported": "6%"
+          }
+        ]
       }
     },
     "family:seagull-babyfirst-moisture-lotion-200": {
@@ -18024,12 +18104,17 @@
       "formReportedFa": "لوسیون ضدآفتاب",
       "authorizationHolderReported": "داروسازی پارس حیان",
       "sunProtectionReview": {
-        "status": "catalog_transcription_only",
         "sourceKey": "family:ardene-solaris-newgen-kids-100",
-        "referenceLead": "https://www.davacenter.com/product/ardene-solaris-newgen-suncreen/",
+        "original": "SPF50+",
         "approvalGranted": false,
+        "status": "catalog_transcription_only",
+        "referenceLead": "https://www.davacenter.com/product/ardene-solaris-newgen-suncreen/",
         "reportedSPF": "SPF50+",
-        "filtersVerified": false
+        "filtersVerified": false,
+        "spfNumber": 50,
+        "plusQualifier": true,
+        "metric": "SPF",
+        "ingredientConcentrationKnown": false
       }
     },
     "family:hydroderm-baby-sun-spray-100": {
@@ -18046,12 +18131,17 @@
       "formReportedFa": "اسپری ضدآفتاب",
       "authorizationHolderReported": "داروسازی پارس حیان",
       "sunProtectionReview": {
-        "status": "catalog_transcription_only",
         "sourceKey": "family:hydroderm-baby-sun-spray-100",
-        "referenceLead": "https://www.davacenter.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D9%87%DB%8C%D8%AF%D8%B1%D9%88%D8%AF%D8%B1%D9%85-100ml/",
+        "original": "SPF30",
         "approvalGranted": false,
+        "status": "catalog_transcription_only",
+        "referenceLead": "https://www.davacenter.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D9%87%DB%8C%D8%AF%D8%B1%D9%88%D8%AF%D8%B1%D9%85-100ml/",
         "reportedSPF": "SPF30",
-        "filtersVerified": false
+        "filtersVerified": false,
+        "spfNumber": 30,
+        "plusQualifier": false,
+        "metric": "SPF",
+        "ingredientConcentrationKnown": false
       }
     },
     "family:babyskin-kids-sun-35-50": {
@@ -18068,12 +18158,17 @@
       "formReportedFa": "کرم ضدآفتاب",
       "authorizationHolderReported": "طناز گستر آسیا (فرمولاسیون فرانسه)",
       "sunProtectionReview": {
-        "status": "catalog_transcription_only",
         "sourceKey": "family:babyskin-kids-sun-35-50",
-        "referenceLead": "https://www.davacenter.com/product/%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C%D8%A8%DB%8C-%D8%A7%D8%B3%DA%A9%DB%8C%D9%86/",
+        "original": "SPF35",
         "approvalGranted": false,
+        "status": "catalog_transcription_only",
+        "referenceLead": "https://www.davacenter.com/product/%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C%D8%A8%DB%8C-%D8%A7%D8%B3%DA%A9%DB%8C%D9%86/",
         "reportedSPF": "SPF35",
-        "filtersVerified": false
+        "filtersVerified": false,
+        "spfNumber": 35,
+        "plusQualifier": false,
+        "metric": "SPF",
+        "ingredientConcentrationKnown": false
       }
     },
     "family:elvina-kids-sun-spray-150": {
@@ -18090,12 +18185,17 @@
       "formReportedFa": "اسپری ضدآفتاب",
       "authorizationHolderReported": "سایا طب مانا",
       "sunProtectionReview": {
-        "status": "catalog_transcription_only",
         "sourceKey": "family:elvina-kids-sun-spray-150",
-        "referenceLead": "https://www.davacenter.com/product/elvina-baby-sunscreen/",
+        "original": "SPF50+",
         "approvalGranted": false,
+        "status": "catalog_transcription_only",
+        "referenceLead": "https://www.davacenter.com/product/elvina-baby-sunscreen/",
         "reportedSPF": "SPF50+",
-        "filtersVerified": false
+        "filtersVerified": false,
+        "spfNumber": 50,
+        "plusQualifier": true,
+        "metric": "SPF",
+        "ingredientConcentrationKnown": false
       }
     },
     "family:aras-co-night-60": {
@@ -24745,6 +24845,19 @@
         "routeFormFa": "اسپری بینی",
         "reportedIngredientFa": "محلول بینی حاوی کاراژینان (از جلبک قرمز؛ تطبیق تیپ دقیق روی جعبه)",
         "requiresPackMatch": true
+      },
+      "carrageenanReview": {
+        "sourceKey": "pack:colda-maris-pro-20",
+        "original": "1.2 میلی‌گرم در 1 میلی‌لیتر (یوتاکاراژینان)",
+        "approvalGranted": false,
+        "status": "catalog_transcription_only",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/42392d8006749f29a3d14188d34ea41cb318719a/docs/review/care-packshot-originals/20261221-owner-shelf-sources/colda-maris-pro-20.original",
+        "route": "nasal",
+        "typeVerified": false,
+        "reportedMgPerMl": {
+          "iota": 1.2
+        },
+        "perSprayAmountKnown": false
       }
     },
     "pack:sivand-calendula-vitamin-e-baby-soap": {
@@ -25071,7 +25184,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "Sigma Pharm / MoNo chem-pharm",
-      "formReportedFa": "اسپری بینی"
+      "formReportedFa": "اسپری بینی",
+      "carrageenanReview": {
+        "sourceKey": "pack:colda-maris-plus-20",
+        "original": "1.2 میلی‌گرم یوتاکاراژینان + 0.4 میلی‌گرم کاپاکاراژینان در 1 میلی‌لیتر",
+        "approvalGranted": false,
+        "status": "catalog_transcription_only",
+        "referenceLead": "https://tachra.com/en/coldamaris-flu-plus",
+        "route": "nasal",
+        "typeVerified": false,
+        "reportedMgPerMl": {
+          "iota": 1.2,
+          "kappa": 0.4
+        },
+        "perSprayAmountKnown": false
+      }
     },
     "pack:flutizox-jaber-mdi-125-120": {
       "group": "medicine",
@@ -25910,7 +26037,21 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "دایلیس"
+      "authorizationHolderReported": "دایلیس",
+      "percentReview": {
+        "sourceKey": "pack:dilice-4-lotion-60",
+        "original": "دایمتیکون ۴٪",
+        "approvalGranted": false,
+        "status": "catalog_transcription_only",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2026/11/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D8%B6%D8%AF-%D8%B4%D9%BE%D8%B4-%D8%AF%D8%A7%DB%8C-%D9%84%DB%8C%D8%B3-4-%D8%AF%D8%B1%D8%B5%D8%AF-60-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-5-1.webp",
+        "basis": "unspecified_do_not_convert",
+        "components": [
+          {
+            "ingredientFa": "دایمتیکون",
+            "reported": "4%"
+          }
+        ]
+      }
     },
     "pack:nixetrin-1-shampoo-60": {
       "group": "medicine",
@@ -25926,14 +26067,21 @@
       "formReportedFa": "شامپو",
       "authorizationHolderReported": "نیکسترین",
       "percentReview": {
-        "status": "catalog_transcription_only",
         "sourceKey": "pack:nixetrin-1-shampoo-60",
-        "referenceLead": "https://asamdaroo.com/product/gilaranco-nixetrin-1-permethrin-shampoo-60-ml/",
+        "original": "پرمترین ۱٪",
         "approvalGranted": false,
+        "status": "catalog_transcription_only",
+        "referenceLead": "https://asamdaroo.com/product/gilaranco-nixetrin-1-permethrin-shampoo-60-ml/",
         "ingredientFa": "پرمترین",
         "reported": "پرمترین ۱٪",
         "basis": "unspecified_do_not_convert",
-        "sourceField": "reportedStrengthFa"
+        "sourceField": "reportedStrengthFa",
+        "components": [
+          {
+            "ingredientFa": "پرمترین",
+            "reported": "1%"
+          }
+        ]
       }
     },
     "pack:laminin-baby-cleanser-200": {
@@ -26095,6 +26243,19 @@
         "routeFormFa": "اسپری دهانی و حلقی",
         "reportedIngredientFa": "کاراژلوز",
         "requiresPackMatch": true
+      },
+      "carrageenanReview": {
+        "sourceKey": "pack:colda-maris-throat-carragelose-20",
+        "original": "1.2 میلی‌گرم در 1 میلی‌لیتر (یوتاکاراژینان)",
+        "approvalGranted": false,
+        "status": "catalog_transcription_only",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/02/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%AF%D9%87%D8%A7%D9%86%DB%8C-%D8%AA%D8%B1%D9%88%D8%AA-%DA%A9%D9%84%D8%AF%D8%A7%D9%85%D8%A7%D8%B1%DB%8C%D8%B3-20-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-3.jpg",
+        "route": "throat",
+        "typeVerified": false,
+        "reportedMgPerMl": {
+          "iota": 1.2
+        },
+        "perSprayAmountKnown": false
       }
     }
   }
