@@ -29,12 +29,13 @@ class CatalogReferenceProfilesTest {
         val updated = parseCatalogReferenceProfiles(raw, packsRaw = packs)
         val expected = mapOf("family:truvital-ar" to "400 گرم", "base:aptamil-pepti-2" to "400 گرم",
             "family:nystatin-kimazi" to "12 میلی‌لیتر")
+        assertEquals("400 گرم", baseline.getValue("family:nan-comfort").reportedPackFa)
         assertTrue(baseline.keys.containsAll(expected.keys))
         assertEquals(baseline.keys, updated.keys)
         for ((key, before) in baseline) {
             val size = expected[key]
             val after = if (key in setOf("pack:darou-afshan-pedia-ad-plus-k", "family:majan-grains-date",
-                    "family:proderma-cicavest")) before.copy(missingFields = before.missingFields - "pack")
+                    "family:proderma-cicavest", "family:nan-comfort")) before.copy(missingFields = before.missingFields - "pack")
                 else if (size == null) before else before.copy(reportedPackFa = size,
                 reportedPackDisplayFa = size, missingFields = before.missingFields - "pack")
             assertEquals(key, after, updated[key])

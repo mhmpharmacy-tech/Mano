@@ -41,6 +41,13 @@
       "key": "base:irox-sweet-sleep-hair-body",
       "pack": "200 گرم",
       "status": "resolved_prior_review"
+    },
+    {
+      "key": "family:nan-comfort",
+      "pack": "400 گرم",
+      "status": "resolved_prior_review",
+      "source": "https://www.nestle.ir/fa/brands/nan-comfort",
+      "note": "Manufacturer-confirmed catalog pack weight only. Confirm the physical pack revision independently."
     }
   ],
   "policy": {
