@@ -1,3 +1,4 @@
+import { CriteriaPicker, CriteriaValues } from './ProductCriteria.tsx';
 import { comparisonName, reviewedComparisonIdentity } from '../domain/atlasComparison.ts';
 import packReviews from '../data/clinical-rules/catalog-owner-confirmed-packs.json';
 import { useContext } from 'react';
@@ -113,6 +114,7 @@ const availableGroups = Array.from(new Set(Array.from(productByKey.values(), pro
 const groupTitle = (group: string) => ATLAS_CATEGORIES[group] ?? group;
 
 export function AtlasCompare({ initialCategory }: { initialCategory?: string } = {}) {
+  const [criterion, setCriterion] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
   const local = usePackageSelection();
@@ -129,7 +131,7 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
   const fields = useMemo(() => summarizeAtlasComparison(selected.map(product => reviewedComparisonIdentity(product, packReviews.entries))), [selected]);
   const differences = fields.filter(field => field.differs);
   const incomplete = fields.filter(field => field.incomplete);
-  const reset = () => { setExpanded(false); setSelected([]); resetSearch(n => n + 1); };
+  const reset = () => { setExpanded(false); setCriterion(0); setSelected([]); resetSearch(n => n + 1); };
   return <details className="mano-card rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4"
     data-testid="atlas-comparison" onToggle={event => {
       if (!event.currentTarget.open) return;
@@ -171,6 +173,8 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
           <p className="flex items-start gap-2 font-bold"><Info aria-hidden="true" className="mt-1 size-4 shrink-0"/>{differences.length ? 'تفاوت‌های ثبت‌شده: ' + differences.map(field => field.label).join('، ') : 'در داده‌های موجود تفاوتی ثبت نشده؛ این به معنی معادل‌بودن نیست.'}</p>
           {incomplete.length > 0 && <p>دادهٔ ناکافی: {incomplete.map(field => field.label).join('، ')}</p>}
         </div>
+        <CriteriaPicker value={criterion} onChange={setCriterion}/>
+        <p className="text-xs leading-6">تفاوت‌های بالا مربوط به مشخصات بسته است. معیار انتخابی را در هر کارت بخوانید؛ غلظت بالاتر به معنی اثر بهتر نیست.</p>
         <button type="button" className="mano-btn-outline min-h-11 text-sm" aria-pressed={expanded}
           onClick={() => setExpanded(value => !value)}>
           {expanded ? 'فقط تفاوت‌ها و داده‌های ناقص' : 'نمایش همه مشخصات'}
@@ -180,6 +184,7 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
             className="flex min-w-0 flex-col gap-3 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 shadow-sm">
             <h3 className="text-sm font-extrabold" data-testid="atlas-compare-selected-identity"><ProductName product={product}/></h3>
             <SelectedPackage product={product}/>
+            <CriteriaValues productKey={product.key} index={criterion}/>
             <dl className="space-y-1.5 text-sm">
               {[...differences, ...fields.filter(field => !field.differs && (expanded || field.incomplete || !differences.length))].map(field => {
                 const value = field.values[index];
