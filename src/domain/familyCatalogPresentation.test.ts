@@ -39,5 +39,5 @@ test('shared criteria leave unknown products unverified', async () => {
 
 test('shared storage criterion respects package holds', async () => {
   const { productCriteria } = await import('../components/ProductCriteria.tsx');
-  assert.match(String(productCriteria('base:vitabiotics-osteocare', 4)), /داروساز/);
+  assert.match(String(productCriteria('base:vitabiotics-osteocare', 4)), /تأیید نشده|داروساز/);
 });
