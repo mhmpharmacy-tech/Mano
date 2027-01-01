@@ -1,0 +1,25 @@
+{
+  "scope": "Review only. No clinical or production approval.",
+  "entries": [
+    {
+      "volumeMl": 120,
+      "kind": "reference_reconstruction",
+      "file": "thymex120-reconstructed.webp",
+      "sha256": "e39ca9f628cfc0cfeba68b823fba95dab50898ff0cc51b936ba3536a6ef58293",
+      "source": "https://www.medicib.com/storage/legacy/medicib/product/irandarouk-thymex120.jpg",
+      "labelVerified": false,
+      "limitation": "AI reconstruction. Printed text and volume may differ from original. Owner review required."
+    },
+    {
+      "volumeMl": 140,
+      "kind": "source_photo",
+      "file": "thymex140-source.webp",
+      "sha256": "26f6a08a35fcdd4555fb43aea72d3eac8c59d1eb885fcb550a79872711964013",
+      "sourcePage": "https://asamdaroo.com/product/iran-darouk-thymex-140-ml/",
+      "source": "https://asamdaroo.com/wp-content/uploads/2024/06/Iran-Darouk-Thymex-120-ml-1.jpg",
+      "originalSha256": "6294c2a5bb4884507d4350ba1462d7ddeb1c569be88f6ce1922b3b9190b3c5c9",
+      "labelVerified": false,
+      "limitation": "Source filename says 120; visible pack appears 140. Confirm physical pack and reuse rights before production."
+    }
+  ]
+}
