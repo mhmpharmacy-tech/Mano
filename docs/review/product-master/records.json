@@ -9672,7 +9672,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "arginine-height-2026-abstract"
+      ],
       "sourceReview": {
         "status": "manufacturer_page_review_only",
         "source": "https://bsk.ir/products/شربت-ویتارژین/",
@@ -10515,7 +10517,9 @@
       ],
       "strengthReported": "سایمتیکون ۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "colic-simethicone-cochrane-2016"
+      ],
       "sourceReview": {
         "status": "manufacturer_page_review_only",
         "source": "https://bsk.ir/products/کولیف/",
