@@ -10821,7 +10821,15 @@
       ],
       "strengthReported": "۶۰۰ واحد بین‌المللی (IU) / gummy",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "sourceReview": {
+        "status": "manufacturer_page_review_only",
+        "source": "https://bsk.ir/products/پاستیل-ویتامین-د3-دیر-بر/",
+        "reportedPack": "60 gummies",
+        "reportedAmount": "600 IU; table says per sachet despite gummy packaging",
+        "limitations": "ابهام واحد جدول و حداقل سن، بررسی بسته و خطر خفگی لازم است",
+        "approvalGranted": false
+      }
     },
     "family:pediabest-colic-mint-30": {
       "group": "colic_support",
@@ -12163,7 +12171,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "sourceReview": {
+        "status": "retailer_page_review_only",
+        "source": "https://ebneyamin.ir/Store/klever-kids-dha-200mg-30ml/",
+        "reportedPack": "30 mL",
+        "reportedComposition": [
+          [
+            "DHA",
+            "200 mg",
+            "1 mL"
+          ]
+        ],
+        "limitations": "تطبیق برچسب سازنده و عدم اشتباه با کلوی کیدز 40 mg/mL ضروری است",
+        "approvalGranted": false
+      }
     },
     "pack:meyer-colicaid-30": {
       "group": "colic_support",
