@@ -15,7 +15,7 @@ import { buildAtlasDermatologyCounseling } from '../domain/atlasDermatologyCouns
 import { buildAtlasRespiratoryCounseling } from '../domain/atlasRespiratoryCounseling.ts';
 import { AtlasNutritionCounseling } from './AtlasNutritionCounseling.tsx';
 import { MedicationUseEducation } from './MedicationUseEducation.tsx';
-import { isLowResolutionPackshot, packshotZoomPath, normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
+import { isReconstructedPackshot, isLowResolutionPackshot, packshotZoomPath, normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useMano } from '../state/ManoStore.tsx';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, findActiveAtlasProduct } from '../domain/publicAtlasProduct.ts';
@@ -150,7 +150,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         </p>
       )}
       {entry.visual.imageOrigin==='manufacturer_pack_render'&&<p className="text-sm font-bold">طرح دیجیتال بسته سازنده؛ متن برچسب قابل استناد نیست.</p>}
-      {(entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork')&&<p className="text-sm font-bold">متن روی تصویر برای تعیین دوز یا تأیید برچسب قابل استناد نیست.</p>}
+      {(entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork')&&!isReconstructedPackshot(normalizedPackshotPath(entry.visual.path,entry.visual.sha256))&&<p className="text-sm font-bold">متن روی تصویر برای تعیین دوز یا تأیید برچسب قابل استناد نیست.</p>}
       {failed?<p role="status" className="mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center rounded-xl border border-[var(--mano-border)] p-3 text-center">تصویر در دسترس نیست</p>:<a href={packshotZoomPath(entry.visual.path,entry.visual.sha256)} target="_blank" rel="noopener noreferrer" aria-label="بزرگ‌نمایی تصویر بسته در پنجره جدید" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={normalizedPackshotPath(entry.visual.path,entry.visual.sha256)} decoding="async" alt={productKey==='pack:fteco-pediatric-spacer'?'نمای دمیار اطفال و ماسک':('مرجع ظاهری '+(entry.visual.sourceName??entry.visual.name))} className="block h-full w-full object-contain" onError={event=>{if(!recoverPackshotImage(event.currentTarget,entry.visual.path,entry.visual.sha256))setFailed(true);}}/></a>}
       {atlasPackageRevisionsFor(productKey).map(revision=><details key={revision.sha256} className="rounded-xl border border-[var(--mano-border)] p-3">
         <summary className="cursor-pointer font-bold">نمای دیگر بسته‌بندی</summary>

@@ -1,4 +1,4 @@
-import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
+import { isReconstructedPackshot, normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
 import { useState, useRef, useId } from 'react';
 import { AccessibleDialog } from './AccessibleDialog.tsx';
 import { publishedPackageVisualFor, publishedPackageVisualCaption } from '../domain/publishedPackageVisual.ts';
@@ -43,7 +43,7 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
   const referenceOnly = Boolean(!publishedVisual && !approvedPath && !candidatePath && referencePath);
   const representative = publishedVisual || referenceOnly ? undefined : selectedRepresentative;
   const path = publishedVisual?.path ?? approvedPath ?? candidatePath ?? referencePath;
-  const upgradedArtwork = false;
+  const upgradedArtwork = Boolean(path && isReconstructedPackshot(normalizedPackshotPath(path)));
   const reconstructed = upgradedArtwork || (publishedVisual ? publishedVisual.visualKind === 'reference_reconstruction' : Boolean(!approvedPath && candidatePath && (family ? familyRegistry : candidateRegistry).candidates.find(e => e.category + '/' + e.id === key)?.imageOrigin === 'reference_reconstruction'));
   const processed = Boolean(family && approvedPath && familyLibrary.entries.find(e => e.category + '/' + e.id === key)?.imageOrigin === 'processed_photograph');
   const region = atlasUrl && import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' && atlas.schemaVersion===1 && atlas.kind==='generated_dosage_form_illustration' && identity?.form ? atlas.regions[atlas.forms[identity.form]] : undefined;

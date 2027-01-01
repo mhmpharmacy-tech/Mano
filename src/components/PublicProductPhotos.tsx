@@ -4,7 +4,7 @@ import { OrbitIndex } from './OrbitIndex.tsx';
 import { isOwnerCatalogVisible } from '../domain/unifiedProductReview.ts';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
 import { correctedPackageVisualFor } from '../domain/correctedPackageVisuals.ts';
-import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
+import { isReconstructedPackshot, normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
 import { atlasResidualReference, atlasResidualSearchNotice, atlasDisplayableIdentificationReference, atlasOwnerGalleryReference } from '../domain/atlasResidualReference.ts';
 import { useCallback, useMemo, useContext, useEffect, useId, useState, type ReactNode } from 'react';
 import { atlasDeviceBrowseGuides, atlasDeviceGuideSearch } from '../domain/atlasDeviceGuideSearch.ts';
@@ -231,7 +231,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
           !entry.visual.regionalPhotographicReference && entry.visual.imageOrigin !== 'manufacturer_pack_render'
           ? entry.visual.path : undefined;
         const thumbnail = ownerReference?.path ?? browsePackshot ?? ((isIdentificationSearch || product.packageIdentificationOnly) && entry && (entry.familyIdentityReference || entry.visual.regionalPhotographicReference || entry.visual.imageOrigin === 'manufacturer_pack_render' || !entry.representative) && !entry.visual.identityConflictReferenceOnly ? entry.visual.path : (isIdentificationSearch || product.packageIdentificationOnly) && identification && atlasDisplayableIdentificationReference(product.key) ? identificationPath : undefined);
-        const photoStatus = ownerReference?.kind==='general_only'?'مرجع تصویری عمومی؛ توصیه مصرف کودک نیست.':ownerReference?.kind==='reviewed_alternate'?'مرجع آرشیوی کم‌وضوح تاماویر ۶۰؛ حجم بسته از تصویر تأیید نشده است.':entry?(entry.visual.ownerVisualApproved === false?'مرجع تصویری نیازمند بازبینی؛ عکس دقیق بسته تأیید نشده است.':entry.visual.imageOrigin==='manufacturer_pack_render'?'طرح دیجیتال بسته برند مرجع؛ بسته دقیق این محصول نیست.':entry.familyIdentityReference?'نماینده از بستهٔ مرجع: '+entry.visual.sourceName+'؛ عکس دقیق این محصول نیست.':entry.representative?'تصویر نماینده؛ عکس دقیق این فرآورده نیست.':(entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork')?'متن روی تصویر برای تأیید برچسب قابل استناد نیست.':null):photo.kind==='different-strength'?([ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE,residualNotice].filter(Boolean).join(' ')):residualNotice??'مرجع تصویری عمومی ثبت نشده است.';
+        const photoStatus = ownerReference?.kind==='general_only'?'مرجع تصویری عمومی؛ توصیه مصرف کودک نیست.':ownerReference?.kind==='reviewed_alternate'?'مرجع آرشیوی کم‌وضوح تاماویر ۶۰؛ حجم بسته از تصویر تأیید نشده است.':entry?(entry.visual.ownerVisualApproved === false?'مرجع تصویری نیازمند بازبینی؛ عکس دقیق بسته تأیید نشده است.':entry.visual.imageOrigin==='manufacturer_pack_render'?'طرح دیجیتال بسته برند مرجع؛ بسته دقیق این محصول نیست.':entry.familyIdentityReference?'نماینده از بستهٔ مرجع: '+entry.visual.sourceName+'؛ عکس دقیق این محصول نیست.':entry.representative?'تصویر نماینده؛ عکس دقیق این فرآورده نیست.':(entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork')&&!isReconstructedPackshot(normalizedPackshotPath(entry.visual.path,entry.visual.sha256))?'متن روی تصویر برای تأیید برچسب قابل استناد نیست.':null):photo.kind==='different-strength'?([ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE,residualNotice].filter(Boolean).join(' ')):residualNotice??'مرجع تصویری عمومی ثبت نشده است.';
         return <li key={product.key} data-atlas-result-category={product.group} className="min-w-0 break-words rounded-xl border border-[var(--mano-border)] p-3 text-sm">
           <div className={thumbnail ? 'flex flex-wrap items-start gap-3' : ''}>
           {thumbnail && <div className="w-14 shrink-0"><AtlasResultThumbnail key={thumbnail} path={thumbnail}/></div>}
@@ -414,7 +414,7 @@ function PublicPackagePhoto({ photo, atlasMode, compact=false }: { photo: (typeo
       </a>}
     <figcaption className={(compact?"min-w-0":"mt-2")+" space-y-1 text-sm leading-6"}>
       <p className="break-words font-medium">{galleryTitle(photo)}</p><p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[photo.category] ?? photo.category}</p><PackageIdentity photo={photo}/>
-      {photo.visualKind === 'reference_reconstruction' && <p className="text-[var(--mano-muted)]">متن روی تصویر برای تأیید برچسب قابل استناد نیست.</p>}
+      {photo.visualKind === 'reference_reconstruction' && !isReconstructedPackshot(displayPath) && <p className="text-[var(--mano-muted)]">متن روی تصویر برای تأیید برچسب قابل استناد نیست.</p>}
       {photo.productKey === 'family:salbutamol-jaber-mdi-200' && <p className="text-[var(--mano-muted)]">اصالت تصویر و متن برچسب تأیید نشده است.</p>}
     </figcaption>
     {atlasMode&&<div className={compact?"col-span-full":""}><AtlasDetailLink productKey={photo.productKey}/></div>}
