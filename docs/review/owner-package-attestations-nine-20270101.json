@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "sourceFa": "تأیید کاربر از روی بسته یا بروشور؛ بدون بررسی مستقل تصویر",
+  "records": [
+    {
+      "key": "family:acetaminophen-shafa",
+      "storageFa": "زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": true
+    },
+    {
+      "key": "family:novafen-children-alhavi",
+      "storageFa": "زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": true
+    },
+    {
+      "key": "family:ketof-behestan",
+      "storageFa": "پیش از بازشدن، زیر ۲۵ درجهٔ سانتی‌گراد، در بسته‌بندی اصلی.",
+      "inUseFa": "پس از بازشدن، سه هفته در یخچال.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": true
+    },
+    {
+      "key": "family:cefixime-tehranchemie",
+      "storageFa": null,
+      "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
+      "trigger": "after_reconstitution",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "family:cefixigen-behestan",
+      "storageFa": null,
+      "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
+      "trigger": "after_reconstitution",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "family:ondansetron-daroupakhsh",
+      "storageFa": "زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": true
+    },
+    {
+      "key": "family:amoxicillin-tehranchemie-125",
+      "storageFa": null,
+      "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
+      "trigger": "after_reconstitution",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "family:coamoxiclav-shafa-125",
+      "storageFa": null,
+      "inUseFa": "پس از افزودن آب، ۷ تا ۱۰ روز در یخچال.",
+      "trigger": "after_reconstitution",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": false
+    },
+    {
+      "key": "pack:healthimin-zinc-gluconate-120",
+      "storageFa": "زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "trigger": "after_opening",
+      "sourceType": "owner_package_attestation",
+      "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+      "independentlyVerified": false,
+      "confirmedOn": "2027-01-01",
+      "unopenedStorageConfirmed": true
+    }
+  ]
+}
