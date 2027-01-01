@@ -892,7 +892,22 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [
+        "biogaia-us-protectis-baby-2027"
+      ],
+      "sourceReview": {
+        "status": "foreign_label_lead_only",
+        "source": "https://www.biogaia.com/products/protectis-baby-drops",
+        "scope": "US Protectis Baby 5 mL, without vitamin D",
+        "reportedComposition": [
+          "L. reuteri DSM 17938",
+          "100 million CFU / 5 drops"
+        ],
+        "administration": "Shake 10 seconds; dispense on spoon or breast milk; avoid hot food and direct bottle-to-mouth.",
+        "storage": "Dry, room temperature; local pack and after-opening duration unverified.",
+        "ageRestriction": "US page excludes premature infants; Iranian label age unverified.",
+        "approvalGranted": false
+      }
     },
     "base:takgene-biolact": {
       "group": "supplement",
@@ -2016,10 +2031,24 @@
       "manufacturerReported": "پارس گیتا دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "عسل",
+          "20 g",
+          "100 mL"
+        ]
+      ],
       "strengthReported": "۲۲۷٫۵ میلی‌گرم (mg) عصاره پلارگونیوم در ۱۰۰ میلی‌لیتر (mL) (حدود 11.4 میلی‌گرم در 5 میلی‌لیتر)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pelargin-kids",
+        "sourceField": "compositionItems",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Pars-Gita-Darou-Pelargin-Kids-Syrup.jpg",
+        "approvalGranted": false,
+        "partialComposition": true
+      }
     },
     "family:pediabest-cough": {
       "group": "cough",
@@ -2028,10 +2057,39 @@
       "manufacturerReported": "الحاوی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "عصاره برگ پیچک (عشقه / Hedera helix؛ استانداردشده بر اساس هدراکوزید C)",
+          "35 mg",
+          "5 mL"
+        ],
+        [
+          "عسل",
+          "1000 mg",
+          "5 mL"
+        ],
+        [
+          "ویتامین C",
+          "10 mg",
+          "5 mL"
+        ],
+        [
+          "زینک (روی)",
+          "8 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۳۵ میلی‌گرم (mg) عصاره برگ پیچک / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pediabest-cough",
+        "sourceField": "compositionItems",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2024/04/Pedia-Best-Cough-Syrup-150-Ml-persian-description-%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D8%A7%D9%81-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA-150-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%D8%A7%D8%AA-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C.webp",
+        "approvalGranted": false,
+        "partialComposition": false
+      }
     },
     "family:tylofen-exir": {
       "group": "medicine",
@@ -2144,10 +2202,24 @@
       "manufacturerReported": "داروسازی گلچای",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ترکیبات فنلی کل بر حسب تیمول",
+          "0.85 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۰٫۸۵ میلی‌گرم (mg) تیمول / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:zingavish-artiman",
+        "sourceField": "compositionItems",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Artiman-Zingavish-Syrup-120-ml.jpg",
+        "approvalGranted": false,
+        "partialComposition": true
+      }
     },
     "family:tussiyan-kids-goldaru": {
       "group": "cough",
@@ -2156,10 +2228,24 @@
       "manufacturerReported": "گل دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "عصاره مایع برگ و سرشاخه گلدار آویشن (Thymus vulgaris)",
+          "750 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۰٫۷–۰٫۹ میلی‌گرم (mg) تیمول / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:tussiyan-kids-goldaru",
+        "sourceField": "compositionItems",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2021/10/Goldaru-Children-Tussian-Cough-60-ml-persian-description-%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%D9%88%D8%B3%DB%8C%D8%A7%D9%86-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%DA%AF%D9%84-%D8%AF%D8%A7%D8%B1%D9%88-60-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%D8%A7%D8%AA-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C.webp",
+        "approvalGranted": false,
+        "partialComposition": true
+      }
     },
     "family:bronchotidi-toliddaru": {
       "group": "cough",
@@ -2180,10 +2266,24 @@
       "manufacturerReported": "پارس گیتا دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "عصاره ریشه پلارگونیوم سیدوئیدز",
+          "136.5 mg",
+          "30 mL"
+        ]
+      ],
       "strengthReported": "۱۳۶٫۵ میلی‌گرم (mg) / ۳۰ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pelargin-drops",
+        "sourceField": "compositionItems",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/avali-18.jpg",
+        "approvalGranted": false,
+        "partialComposition": false
+      }
     },
     "family:asmavit-vitabiotics": {
       "group": "cough",
@@ -2228,10 +2328,29 @@
       "manufacturerReported": "مجتمع صنایع دینه ایران",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "عصاره برگ عشقه (پیچک)",
+          "125 mg",
+          "5 mL"
+        ],
+        [
+          "عصاره گل و ریشه ختمی",
+          "62.5 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pedi-cough-dineh",
+        "sourceField": "compositionItems",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Pedi-Cough-Herbal-Pediatric-Cough-Syrup-1.jpg",
+        "approvalGranted": false,
+        "partialComposition": true
+      }
     },
     "family:respovit-vitane": {
       "group": "cough",
@@ -2240,10 +2359,54 @@
       "manufacturerReported": "داروسازی امین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "عصاره برگ پیچک (Ivy Leaf)",
+          "15 mg",
+          "5 mL"
+        ],
+        [
+          "ویتامین D3",
+          "800 IU",
+          "5 mL"
+        ],
+        [
+          "ویتامین C",
+          "30 mg",
+          "5 mL"
+        ],
+        [
+          "ویتامین E",
+          "5 IU",
+          "5 mL"
+        ],
+        [
+          "ویتامین B12",
+          "2 mcg",
+          "5 mL"
+        ],
+        [
+          "سلنیوم",
+          "40 mcg",
+          "5 mL"
+        ],
+        [
+          "منگنز",
+          "2 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۵ میلی‌گرم (mg) عصاره برگ پیچک در ۵ میلی‌لیتر (mL) (همراه ویتامین‌ها)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:respovit-vitane",
+        "sourceField": "compositionItems",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2025/09/Vitane-Respovit-Oral-Liquid-200-ml3.webp",
+        "approvalGranted": false,
+        "partialComposition": true
+      }
     },
     "family:cerelac-wheat-fruit-milk": {
       "group": "food",
@@ -8352,10 +8515,24 @@
       "manufacturerReported": "Engelhard Arzneimittel",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "عصاره خشک برگ عشقه (Hedera helix؛ استانداردشده بر حسب هدراکوزید C)",
+          "35 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۳۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:behestan-prospan-cherry-100",
+        "sourceField": "compositionItems",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Engellhard-Prospan-Cough-Syrup-Persian-Description-توضیحات-فارسی-شربت-پروسپان-بهستان-بهداشت.webp",
+        "approvalGranted": false,
+        "partialComposition": false
+      }
     },
     "family:behestan-prospan-menthol-100": {
       "group": "cough",
@@ -8364,10 +8541,24 @@
       "manufacturerReported": "Engelhard Arzneimittel",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "عصاره خشک برگ عشقه (Hedera helix)",
+          "35 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۳۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL) (عصاره برگ عشقه)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:behestan-prospan-menthol-100",
+        "sourceField": "compositionItems",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2025/10/1157592942820246631.webp",
+        "approvalGranted": false,
+        "partialComposition": true
+      }
     },
     "family:truvital-1-400": {
       "group": "formula",
@@ -9814,10 +10005,44 @@
       "manufacturerReported": "داروسازی آرام پیشداد ارس‌آزما",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "عصاره گل ختمی (Althaea)",
+          "100 mg",
+          "5 mL"
+        ],
+        [
+          "عصاره آویشن (Thyme)",
+          "70 mg",
+          "5 mL"
+        ],
+        [
+          "عصاره بابونه آلمانی (Chamomile)",
+          "50 mg",
+          "5 mL"
+        ],
+        [
+          "عصاره خشک برگ عشقه (Ivy)",
+          "9 mg",
+          "5 mL"
+        ],
+        [
+          "عسل طبیعی",
+          "1.2 g",
+          "5 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:aras-co-night-60",
+        "sourceField": "compositionItems",
+        "referenceLead": "https://ebneyamin.ir/Store/co-night-syrup-aras-60ml/",
+        "approvalGranted": false,
+        "partialComposition": false
+      }
     },
     "family:artiman-thyme-120": {
       "group": "cough",
@@ -9850,10 +10075,24 @@
       "manufacturerReported": "مجتمع صنایع دینه ایران",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "استانداردشده بر حسب ترکیبات فنلی معادل تیمول",
+          "1 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱ میلی‌گرم (mg) تیمول / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dineh-avipact-120",
+        "sourceField": "compositionItems",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2025/07/Dineh-Avipect-Syrup-120-1.jpg",
+        "approvalGranted": false,
+        "partialComposition": true
+      }
     },
     "family:cephalexin-dana-125": {
       "group": "medicine",
@@ -10427,10 +10666,24 @@
       "manufacturerReported": "ایران داروک",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ترکیبات فنلی تام بر حسب تیمول",
+          "1.1 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱٫۱ میلی‌گرم (mg) تیمول / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:thymex-plus-irandarouk-140",
+        "sourceField": "compositionItems",
+        "referenceLead": "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/",
+        "approvalGranted": false,
+        "partialComposition": true
+      }
     },
     "family:chymublock-kimazi-5": {
       "group": "medicine",
