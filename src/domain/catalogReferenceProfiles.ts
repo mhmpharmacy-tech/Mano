@@ -163,6 +163,8 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
     const key = asNonEmptyString(obj.key);
     if (!key) continue;
     const reviewed = reviewedFor[key];
+    const priorPackMatches = ownerConfirmedPacks.entries.some(row => row.key === key &&
+      row.status === 'resolved_prior_review' && row.pack === (reviewed?.reportedPackFa ?? asNonEmptyString(obj.reportedPackFa)));
     const confirmedPack = ownerConfirmedPacks.entries.find(row => row.key === key && row.status === 'resolved_owner_confirmed');
     const calciKid = key === 'family:eurhovital-calcikid-200';
     const babyJuice = key === 'base:eurhovital-baby-juice';
@@ -229,7 +231,7 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       recallNoticeFa: asNonEmptyString(obj.recallNoticeFa),
       g6pdRiskFa: asNonEmptyString(obj.g6pdRiskFa),
       identityConflictFa: ownerConfirmedFort ? kid3FortConflictFa : exactIranSanostolIron ? 'این مقدار فقط برای بستهٔ ایرانی ۱۵۵ میلی‌لیتری با همین جدول تأیید شده و به طرح‌ها یا حجم‌های دیگر تعمیم ندارد.' : asNonEmptyString(obj.identityConflictFa),
-      missingFields: confirmedPack ? asStringArray(obj.missingFields).filter(field => field !== 'pack') : asStringArray(obj.missingFields),
+      missingFields: (confirmedPack || priorPackMatches) ? asStringArray(obj.missingFields).filter(field => field !== 'pack') : asStringArray(obj.missingFields),
       completenessScore: score,
       completenessTier: tier,
       sources: [...new Set([...(exactIranSanostolIron ? [sanostolIronCartonSource] : []), ...(reviewed?.source ? [reviewed.source] : []), ...asStringArray(obj.sources)])].filter(isSafeHttpsSource),
