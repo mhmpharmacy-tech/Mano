@@ -10,7 +10,7 @@ test('browser projection preserves every authorized path and hash guard without 
   const projected=compactDisplayRegistry(registry);
   const bySource=new Map(projected.entries.map(row=>[row.sourcePath,row]));
   const approved=new Map(upgrades.entries.map(a=>[a.sourcePath,a]));
-  assert.equal(approved.size,5);
+  assert.equal(approved.size,10);
   for(const row of registry.entries){
     const p=bySource.get(row.sourcePath);
     const asset=approved.get(row.sourcePath);

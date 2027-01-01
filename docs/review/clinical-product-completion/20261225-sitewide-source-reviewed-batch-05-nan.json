@@ -1,0 +1,116 @@
+{
+  "checkedOn": "2026-12-25",
+  "mode": "review_only",
+  "approvedForPublic": false,
+  "doseRulesEnabled": false,
+  "entries": [
+    {
+      "name": "NAN Comfort 400 g",
+      "productMappingStatus": "match_current_Iranian_package_before_promotion",
+      "fields": {
+        "afterOpening": {
+          "status": "Iranian_manufacturer_page_exact_named_variant",
+          "valueDays": 21,
+          "notes": "Dry powder in open can; cool dry storage, lid tightly closed. Not prepared feed shelf life. Conflicts with blanket 30-day default; do not overwrite a different revision without carton reconciliation."
+        },
+        "preparation": {
+          "status": "current_carton_and_risk_review_required",
+          "notes": "No shared scoop size, water volume or water temperature. CDC context distinguishes premature/high-risk infants; do not copy a generic cooled-water instruction to a premature product without qualification."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.nestle.ir/fa/brands/nan-comfort",
+          "role": "Iranian_manufacturer_product_page"
+        },
+        {
+          "url": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+          "role": "public_health_context_only"
+        }
+      ]
+    },
+    {
+      "name": "NAN HA1 400 g",
+      "productMappingStatus": "match_current_Iranian_package_before_promotion",
+      "fields": {
+        "afterOpening": {
+          "status": "Iranian_manufacturer_page_exact_named_variant",
+          "valueDays": 21,
+          "notes": "Dry powder in open can; cool dry storage, lid tightly closed. Not prepared feed shelf life. Conflicts with blanket 30-day default; do not overwrite a different revision without carton reconciliation."
+        },
+        "preparation": {
+          "status": "current_carton_and_risk_review_required",
+          "notes": "No shared scoop size, water volume or water temperature. CDC context distinguishes premature/high-risk infants; do not copy a generic cooled-water instruction to a premature product without qualification."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.nestle.ir/fa/brands/nan-ha1",
+          "role": "Iranian_manufacturer_product_page"
+        },
+        {
+          "url": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+          "role": "public_health_context_only"
+        }
+      ]
+    },
+    {
+      "name": "NAN HA2 400 g",
+      "productMappingStatus": "match_current_Iranian_package_before_promotion",
+      "fields": {
+        "afterOpening": {
+          "status": "Iranian_manufacturer_page_exact_named_variant",
+          "valueDays": 21,
+          "notes": "Dry powder in open can; cool dry storage, lid tightly closed. Not prepared feed shelf life. Conflicts with blanket 30-day default; do not overwrite a different revision without carton reconciliation."
+        },
+        "preparation": {
+          "status": "current_carton_and_risk_review_required",
+          "notes": "No shared scoop size, water volume or water temperature. CDC context distinguishes premature/high-risk infants; do not copy a generic cooled-water instruction to a premature product without qualification."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.nestle.ir/fa/brands/nan-ha2",
+          "role": "Iranian_manufacturer_product_page"
+        },
+        {
+          "url": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+          "role": "public_health_context_only"
+        }
+      ]
+    },
+    {
+      "name": "Pre-NAN 400 g",
+      "productMappingStatus": "match_current_Iranian_package_before_promotion",
+      "fields": {
+        "afterOpening": {
+          "status": "Iranian_manufacturer_page_exact_named_variant",
+          "valueDays": 21,
+          "notes": "Dry powder in open can; cool dry storage, lid tightly closed. Not prepared feed shelf life. Conflicts with blanket 30-day default; do not overwrite a different revision without carton reconciliation."
+        },
+        "preparation": {
+          "status": "current_carton_and_risk_review_required",
+          "notes": "No shared scoop size, water volume or water temperature. CDC context distinguishes premature/high-risk infants; do not copy a generic cooled-water instruction to a premature product without qualification."
+        },
+        "restriction": {
+          "status": "Iranian_manufacturer_page",
+          "notes": "Manufacturer describes specialist supervision and contraindications for galactosemia, glucose–galactose malabsorption and cow milk protein allergy. Previous official dilution label error specific to batch AC 13540346; do not extrapolate recall status to other lots."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.nestle.ir/fa/brands/pre-nan",
+          "role": "Iranian_manufacturer_product_page"
+        },
+        {
+          "url": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+          "role": "public_health_context_only"
+        },
+        {
+          "url": "https://www.nestle.ir/fa/media/public-advisory-note-nestl%C3%A9-pre-nan",
+          "role": "Iranian_manufacturer_historical_lot_notice"
+        }
+      ]
+    }
+  ]
+}

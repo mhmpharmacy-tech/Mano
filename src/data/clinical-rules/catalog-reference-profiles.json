@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 725,
     "withActiveOrComposition": 579,
-    "withExactStorage": 437,
+    "withExactStorage": 442,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -2735,6 +2735,18 @@
         "approvedOn": "2026-12-31",
         "scope": "general_guidance_only",
         "afterOpening": null
+      },
+      "packageStorageReview20270101": {
+        "key": "base:razak-zinc-sulfate-5",
+        "pack": "120 mL",
+        "strength": "5 mg / 5 mL",
+        "approvedOn": "2027-01-01",
+        "scope": "matching_edition_only",
+        "text": "فقط شربت زینک سولفات رازک ۵ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۲۰ میلی‌لیتری: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری شود. از یخ‌زدگی محافظت کنید و درِ بطری را محکم ببندید.",
+        "sources": [
+          "https://ebneyamin.ir/wp-content/uploads/2025/07/Razak-Zinc-Sulfate-5mg-120-ml-4.jpg",
+          "https://ebneyamin.ir/wp-content/uploads/2025/07/1219556696202472031.webp"
+        ]
       }
     },
     {
@@ -10453,18 +10465,18 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "فرآورده‌های ترکیبی حاوی استامینوفن؛ خطر دریافت تکراری. وارفارین؛ نیازمند بررسی داروساز.",
       "warningsFa": "خطر آسیب کبدی در مصرف بیش از حد یا هم‌زمانی با فرآورده حاوی استامینوفن. بیماری کبدی و حساسیت به ترکیبات باید بررسی شوند. در شک به مصرف بیش از حد، ارزیابی فوری حتی بدون علامت لازم است. طبق AAP (2026)، مصرف زیر دو سال بدون راهنمایی پزشک توصیه نمی‌شود؛ تب در ۱۲ هفته نخست زندگی نیازمند ارزیابی فوری است. در واکنش پوستی شدید مانند تاول یا راش جدید، مصرف متوقف و ارزیابی پزشکی فوری انجام شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری کنید و از یخ‌زدگی محافظت کنید. بعد از هر مصرف در شیشه را محکم ببندید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
       "completenessTier": "high",
       "sources": [
+        "https://zibalife.ir/drug-search/app/img/e641935d-15e3-4108-bea9-91dce8c43f94.jpg",
         "https://pillix.ir/medicine/med-s020",
         "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
         "https://www.darooyab.ir",
@@ -10483,13 +10495,21 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "در برچسب بررسی‌شده مهلت عددی پس از بازکردن ذکر نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۶۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۲۰ میلی‌گرم (mg)/۵میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "استامینوفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "storageLabelReview20270101": {
+        "scope": "exact_package_storage_only",
+        "sources": [
+          "https://zibalife.ir/drug-search/app/img/e641935d-15e3-4108-bea9-91dce8c43f94.jpg"
+        ],
+        "approvedOn": "2027-01-01",
+        "afterOpening": null
+      }
     },
     {
       "key": "family:volotil-kharazmi",
@@ -11901,7 +11921,20 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "genericOrActiveDisplayFa": "غذای کمکی/تغذیه‌ای کودک بر پایه غلات یا پوره (آلرژن‌ها و ترکیبات دقیق روی جعبه بررسی شود)",
-      "reportedPackDisplayFa": "۴۰۰ گرم"
+      "reportedPackDisplayFa": "۴۰۰ گرم",
+      "packageStorageReview20270101": {
+        "key": "family:cerelac-almond-puree",
+        "pack": "400 g",
+        "strength": null,
+        "approvedOn": "2027-01-01",
+        "scope": "matching_edition_only",
+        "text": "فقط قوطی قدیمی سرلاک حریره بادام ۴۰۰ گرمی با همین برچسب: پودر خشک را در جای خشک و خنک نگه دارید و درِ قوطی را محکم ببندید. پس از بازکردن تا ۳۰ روز و فقط پیش از تاریخ انقضا مصرف کنید. این مهلت برای غذای آماده نیست؛ باقی‌ماندهٔ غذای آماده را دور بریزید.",
+        "sources": [
+          "https://asamdaroo.com/wp-content/uploads/2024/06/Nestle-Cerelac-Almond-with-Milk-400-g.jpg",
+          "https://asamdaroo.com/wp-content/uploads/2024/06/Nestle-Cerelac-Almond-with-Milk-400.jpg",
+          "https://asamdaroo.com/product/nestle-cerelac-almond-with-milk/"
+        ]
+      }
     },
     {
       "key": "family:cerelac-nutribiscuit",
@@ -12015,19 +12048,20 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "فرآورده‌های ترکیبی حاوی استامینوفن؛ خطر دریافت تکراری. وارفارین؛ نیازمند بررسی داروساز.",
       "warningsFa": "خطر آسیب کبدی در مصرف بیش از حد یا هم‌زمانی با فرآورده حاوی استامینوفن. بیماری کبدی و حساسیت به ترکیبات باید بررسی شوند. در شک به مصرف بیش از حد، ارزیابی فوری حتی بدون علامت لازم است. طبق AAP (2026)، مصرف زیر دو سال بدون راهنمایی پزشک توصیه نمی‌شود؛ تب در ۱۲ هفته نخست زندگی نیازمند ارزیابی فوری است. در واکنش پوستی شدید مانند تاول یا راش جدید، مصرف متوقف و ارزیابی پزشکی فوری انجام شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری کنید و از یخ‌زدگی محافظت کنید. قبل از مصرف خوب تکان دهید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 90,
       "completenessTier": "high",
       "sources": [
+        "https://zibalife.ir/drug-search/app/img/3c753620-11e0-49b2-bc8e-741c15368b49.jpg",
+        "https://zibalife.ir/drug-search/app/img/9e5de83d-a9b7-43c6-adf0-e957cb99c321.jpg",
         "https://pillix.ir/medicine/med-quu7",
         "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
         "https://www.darooyab.ir",
@@ -12046,13 +12080,22 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "در برچسب بررسی‌شده مهلت عددی پس از بازکردن ذکر نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۲۰ میلی‌گرم (mg)/۵میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "استامینوفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "storageLabelReview20270101": {
+        "scope": "exact_package_storage_only",
+        "sources": [
+          "https://zibalife.ir/drug-search/app/img/3c753620-11e0-49b2-bc8e-741c15368b49.jpg",
+          "https://zibalife.ir/drug-search/app/img/9e5de83d-a9b7-43c6-adf0-e957cb99c321.jpg"
+        ],
+        "approvedOn": "2027-01-01",
+        "afterOpening": null
+      }
     },
     {
       "key": "family:acetaminophen-emad",
@@ -12084,18 +12127,19 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "فرآورده‌های ترکیبی حاوی استامینوفن؛ خطر دریافت تکراری. وارفارین؛ نیازمند بررسی داروساز.",
       "warningsFa": "خطر آسیب کبدی در مصرف بیش از حد یا هم‌زمانی با فرآورده حاوی استامینوفن. بیماری کبدی و حساسیت به ترکیبات باید بررسی شوند. در شک به مصرف بیش از حد، ارزیابی فوری حتی بدون علامت لازم است. طبق AAP (2026)، مصرف زیر دو سال بدون راهنمایی پزشک توصیه نمی‌شود؛ تب در ۱۲ هفته نخست زندگی نیازمند ارزیابی فوری است. در واکنش پوستی شدید مانند تاول یا راش جدید، مصرف متوقف و ارزیابی پزشکی فوری انجام شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری و از یخ‌زدگی محافظت کنید. پیش از هر مصرف شیشه را خوب تکان دهید و بعد از مصرف در آن را محکم ببندید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
       "completenessTier": "high",
       "sources": [
+        "https://zibalife.ir/drug-search/app/img/4a76a247-fd18-4e24-b8f2-11d15c42d77a.jpg",
+        "https://zibalife.ir/drug-search/app/img/8c670134-05a8-4e38-8b07-5a82fa13d17b.jpg",
         "https://pillix.ir/medicine/med-c8kf",
         "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
         "https://www.darooyab.ir",
@@ -12114,13 +12158,22 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "در برچسب بررسی‌شده مهلت عددی پس از بازکردن ذکر نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۲۰ میلی‌گرم (mg)/۵میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "استامینوفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "storageLabelReview20270101": {
+        "scope": "exact_package_storage_only",
+        "sources": [
+          "https://zibalife.ir/drug-search/app/img/4a76a247-fd18-4e24-b8f2-11d15c42d77a.jpg",
+          "https://zibalife.ir/drug-search/app/img/8c670134-05a8-4e38-8b07-5a82fa13d17b.jpg"
+        ],
+        "approvedOn": "2027-01-01",
+        "afterOpening": null
+      }
     },
     {
       "key": "family:acetaminophen-kharazmi-susp",
@@ -12375,7 +12428,7 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "فرآورده‌های ترکیبی حاوی استامینوفن؛ خطر دریافت تکراری. وارفارین؛ نیازمند بررسی داروساز.",
       "warningsFa": "خطر آسیب کبدی در مصرف بیش از حد یا هم‌زمانی با فرآورده حاوی استامینوفن. بیماری کبدی و حساسیت به ترکیبات باید بررسی شوند. در شک به مصرف بیش از حد، ارزیابی فوری حتی بدون علامت لازم است. طبق AAP (2026)، مصرف زیر دو سال بدون راهنمایی پزشک توصیه نمی‌شود؛ تب در ۱۲ هفته نخست زندگی نیازمند ارزیابی فوری است. در واکنش پوستی شدید مانند تاول یا راش جدید، مصرف متوقف و ارزیابی پزشکی فوری انجام شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "راهنمای عمومی بر اساس منبع ثانویه؛ برچسب همین بسته ملاک است: زیر ۳۰ درجه، دور از نور و رطوبت و محافظت از یخ زدگی.",
+      "storageFa": "طبق بروشور حکیم برای همین شکل و قدرت، بدون ذکر حجم: زیر ۳۰ درجه، در ظرف دربسته و دور از نور، رطوبت و دسترس کودکان نگهداری کنید. از یخ‌زدگی محافظت کنید و بعد از هر مصرف در بطری را محکم ببندید.",
       "storageExact": false,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -12422,6 +12475,13 @@
         ],
         "approvedOn": "2026-12-31",
         "scope": "general_guidance_only"
+      },
+      "storageReviewHakim": {
+        "scope": "manufacturer_form_strength_only",
+        "source": "https://hakimpharm.com/wp-content/uploads/2023/07/Acetaminophen.pdf",
+        "approvedOn": "2027-01-01",
+        "afterOpening": null,
+        "volumeVerified": false
       }
     },
     {
@@ -13128,18 +13188,19 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "داروهای آرام بخش، سایر آنتی هیستامین ها و داروهای خوراکی ضد دیابت نیازمند بررسی هستند. در SmPC ایرلند مصرف همزمان داروهای خوراکی ضددیابت به علت خطر ترومبوسیتوپنی منع شده است؛ این محدودیت و سایر تداخلات با برچسب ایران تطبیق داده شوند. در SmPC ایرلند احتمال تقویت اثر ضدانعقادها نیز ذکر شده است؛ مصرف همزمان نیازمند بررسی اختصاصی است.",
       "warningsFa": "خواب آلودگی و افزایش وزن ممکن است رخ دهد. سابقه تشنج نیازمند بررسی اختصاصی است. حساسیت به ماده موثره یا اجزای فرآورده منع مصرف است. درمان کنترل کننده آسم نباید خودسرانه قطع شود. در SmPC ایرلند محلول خوراکی Zaditen 1 mg/5 mL برای علائم آلرژی، رژیم از دو سالگی ارائه شده است؛ این حد سنی با برخی منابع قدیمی متفاوت است. در صرع و مصرف همزمان داروهای خوراکی ضددیابت منع مصرف ذکر شده است؛ برای اختلال کلیوی یا کبدی داده کافی وجود ندارد. محلول مرجع ایرلند حاوی مالتیتول است و در عدم تحمل ارثی فروکتوز نباید مصرف شود؛ وجود مالتیتول، اتانول و سایر مواد جانبی در شربت ایرانی باید جداگانه بررسی شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری و از یخ‌زدگی محافظت کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
       "completenessTier": "high",
       "sources": [
+        "https://zibalife.ir/drug-search/app/img/02a1b4cc-79e2-4291-b075-5d20ea7825c7.jpg",
+        "https://kharazmipharm.com/product/peritifen/",
         "https://pillix.ir/medicine/med-gpmq",
         "https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf",
         "https://www.darooyab.ir",
@@ -13159,13 +13220,22 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "در برچسب بررسی‌شده مهلت عددی پس از بازکردن ذکر نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۶۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "کتوتیفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "storageLabelReview20270101": {
+        "scope": "exact_package_storage_only",
+        "sources": [
+          "https://zibalife.ir/drug-search/app/img/02a1b4cc-79e2-4291-b075-5d20ea7825c7.jpg",
+          "https://kharazmipharm.com/product/peritifen/"
+        ],
+        "approvedOn": "2027-01-01",
+        "afterOpening": null
+      }
     },
     {
       "key": "family:ketotifen-abidi",
@@ -25600,7 +25670,19 @@
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۲ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "سالبوتامول (به صورت سولفات)"
+      "genericOrActiveDisplayFa": "سالبوتامول (به صورت سولفات)",
+      "packageStorageReview20270101": {
+        "key": "family:salbudic-caspian-120",
+        "pack": "120 میلی‌لیتر",
+        "strength": "2 mg/5 mL",
+        "approvedOn": "2027-01-01",
+        "scope": "matching_edition_only",
+        "text": "فقط شربت سالبودیک کاسپین ۲ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۲۰ میلی‌لیتری: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و یخ‌زدگی نگهداری شود.",
+        "sources": [
+          "https://caspiantamin.com/product/salbodic/",
+          "https://caspiantamin.com/wp-content/uploads/2024/07/بروشور-شربت-سالبودیک-1.pdf"
+        ]
+      }
     },
     {
       "key": "family:salbutamol-emad-120",
@@ -43934,7 +44016,7 @@
     },
     {
       "key": "family:nystatin-kimazi",
-      "name": "نیستاتین کیمازی — پودر تهیه سوسپانسیون خوراکی 100000 IU/mL؛ حجم بسته نامعلوم",
+      "name": "نیستاتین کیمازی — پودر تهیه سوسپانسیون خوراکی 100000 IU/mL؛ حجم نهایی ۱۲ میلی‌لیتر",
       "nameEn": null,
       "registryOrigin": "upr",
       "group": "medicine",
@@ -43960,11 +44042,11 @@
       ],
       "indicationSummaryFa": "کاندیدیاز؛ مرجع سوسپانسیون آماده خوراکی نه دستور بازسازی پودر ایرانی. برچسب سوسپانسیون خوراکی آمریکا درمان کاندیدیاز حفره دهان را ذکر می‌کند؛ برای قارچ سیستمیک مناسب نیست. این برچسب دستور بازسازی پودر ایرانی محسوب نمی‌شود. سازنده تکان دادن بطری پیش از اندازه‌گیری را ذکر کرده است. پودر تهیه سوسپانسیون خوراکی 100000 IU/mL",
       "ageGroupFa": "نامشخص — برچسب سنی روی بسته واقعی و نظر داروساز بررسی شود",
-      "administrationFa": "بازسازی و پایداری پس از بازسازی فقط طبق برچسب بسته؛ پس از آماده سازی طبق دستور تکان داده شود، تماس با مخاط حفظ شود و طبق تجویز پس از غذا مصرف شود.",
+      "administrationFa": "بطری را تکان دهید تا ذرات پودر از هم جدا شوند. آب جوشیدهٔ سردشده را در دو مرحله تا خط نشانهٔ بطری اضافه کنید و هر بار خوب تکان دهید. ۱۲ میلی‌لیتر حجم نهایی سوسپانسیون است، نه مقدار آب افزودنی. تماس با مخاط حفظ شود و طبق تجویز پس از غذا مصرف شود.",
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "فهرست جامع تداخلات نیازمند بررسی مستقل است.",
-      "warningsFa": "تهوع، تحریک مخاط و بثورات ممکن است رخ دهند. دوره تجویزشده کامل شود؛ بهبود علائم به تنهایی معیار قطع نیست. دستور بازسازی پودر، غلظت پس از بازسازی و محل مصرف باید از برچسب همان فرآورده تأیید شود. سوسپانسیون خوراکی نیستاتین برای عفونت قارچی سیستمیک مناسب نیست؛ در حساسیت یا تحریک قابل توجه، مصرف متوقف و ارزیابی شود. نکته بازبینی ۲۰۲۶۱۲۲۳: حجم نهایی، مقدار آب و مهلت پس از بازسازی تأیید نشدند. نکته بازبینی ۲۰۲۶۱۲۲۳: دستور تماس دهانی برای کودک خردسال از متن عمومی سازنده تعمیم داده نمی‌شود. یادداشت ثبت‌شده بسته: تصویر رسمی مستقل جعبه، بطری و قطره‌چکان همان بسته؛ نیستاتین ۱۰۰۰۰۰ واحد در میلی‌لیتر و پودر تهیه سوسپانسیون خوراکی خوانا است؛ حجم بسته از تصویر تأیید نشده. فایل محلی، مجوز بازنشر و برچسب کامل تأیید نشده‌اند. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "پیش از بازشدن: سازنده برای فرآورده پودری ۱۰۰٬۰۰۰ واحد/میلی‌لیتر، نگهداری زیر ۳۰ درجه و دور از نور و یخ‌زدگی را ذکر کرده است؛ مرحله نگهداری در صفحه تفکیک نشده است. | پس از بازشدن/آماده‌سازی: دمای اختصاصی سوسپانسیون پس از افزودن آب و الزام یخچال در صفحه سازنده مشخص نشده است؛ بروشور همان بسته لازم است. | مهلت دورریختن: مهلت پس از تهیه مشخص نشده است؛ تاریخ انقضا جایگزین مهلت پس از تهیه نیست. | شواهد ۲۰۲۶۱۲۲۳: سایت سازنده: کمتر از ۳۰ درجه و محافظت از نور و یخ‌زدگی؛ مرحله نگهداری در صفحه صریحاً تفکیک نشده.",
+      "warningsFa": "تهوع، تحریک مخاط و بثورات ممکن است رخ دهند. دوره تجویزشده کامل شود؛ بهبود علائم به تنهایی معیار قطع نیست. دستور بازسازی پودر، غلظت پس از بازسازی و محل مصرف باید از برچسب همان فرآورده تأیید شود. سوسپانسیون خوراکی نیستاتین برای عفونت قارچی سیستمیک مناسب نیست؛ در حساسیت یا تحریک قابل توجه، مصرف متوقف و ارزیابی شود. مقدار عددی آب در بروشور مشخص نشده است. نکته بازبینی ۲۰۲۶۱۲۲۳: دستور تماس دهانی برای کودک خردسال از متن عمومی سازنده تعمیم داده نمی‌شود. یادداشت ثبت‌شده بسته: تصویر رسمی مستقل جعبه، بطری و قطره‌چکان همان بسته؛ نیستاتین ۱۰۰۰۰۰ واحد در میلی‌لیتر و پودر تهیه سوسپانسیون خوراکی خوانا است؛ حجم بسته از تصویر تأیید نشده. فایل محلی، مجوز بازنشر و برچسب کامل تأیید نشده‌اند. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
+      "storageFa": "پودر خشک را پیش از آماده‌سازی در دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت نگه دارید. پس از تهیه، سوسپانسیون را در یخچال نگه دارید و از یخ‌زدگی محافظت کنید. پیش از هر مصرف بطری را خوب تکان دهید.",
       "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
@@ -43978,6 +44060,8 @@
       "completenessScore": 85,
       "completenessTier": "high",
       "sources": [
+        "https://kimiakalarazi.com/wp-content/uploads/2025/05/Leaflet-Nystatin-1.jpg",
+        "https://kimiakalarazi.com/wp-content/uploads/2025/05/Leaflet-Nystatin-2.jpg",
         "https://kimiakalarazi.com/nistatin/",
         "https://www.medicinesforchildren.org.uk/medicines/nystatin-for-candida-infections/",
         "https://kimiakalarazi.com",
@@ -43995,7 +44079,7 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "مستند بروشوری: مهلت مصرف و نیاز به یخچال پس از آماده‌سازی سوسپانسیون کوتاه است (معمولاً ۷ تا ۱۴ روز طبق بروشور)؛ تاریخ بازشدن را حتماً روی بطری بنویسید.",
+      "afterOpeningNoteFa": "باقی‌مانده را ۷ روز پس از تهیه دور بریزید. این مهلت، طول دورهٔ درمان نیست.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedStrengthDisplayFa": "۱۰۰۰۰۰ واحد بین‌المللی بر میلی‌لیتر (واحد بین‌المللی (IU)/میلی‌لیتر (mL))",
@@ -59567,7 +59651,18 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۷۵ میلی‌لیتر (mL)",
-      "genericOrActiveDisplayFa": "فرآورده مراقبت پوست/ضدآفتاب کودک (ترکیبات مؤثره و فیلترها از روی بسته‌بندی کنترل شود)"
+      "genericOrActiveDisplayFa": "فرآورده مراقبت پوست/ضدآفتاب کودک (ترکیبات مؤثره و فیلترها از روی بسته‌بندی کنترل شود)",
+      "packageStorageReview20270101": {
+        "key": "pack:facedoux-keratosome-urea-15-75",
+        "pack": "۷۵ میلی‌لیتر",
+        "strength": null,
+        "approvedOn": "2027-01-01",
+        "scope": "matching_edition_only",
+        "text": "فقط کراتوزوم اوره ۱۵٪ فیس‌دوکس ۷۵ میلی‌لیتری با نشان 6M: مهلت مصرف پس از بازکردن ۶ ماه است.",
+        "sources": [
+          "https://mosbatesabz.com/wp-content/uploads/2026/01/Face-Doux-Urea-15-Keratosome-Moisturizing-.webp"
+        ]
+      }
     },
     {
       "key": "pack:eviderm-evikids-head-body-200",
@@ -60052,8 +60147,8 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "تداخل دارویی مستقیم در کاتالوگ ثبت نشده؛ در صورت مصرف هم‌زمان با داروها یا مکمل‌های دیگر با داروساز مشورت کنید.",
       "warningsFa": "تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "زیر ۳۰ درجه، دور از رطوبت زیاد، سرما، یخ‌زدگی و دسترس کودکان. به مخزن تحت فشار ضربه نزنید و حتی پس از خالی شدن آن را در آتش نیندازید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
@@ -60061,12 +60156,12 @@
         "active",
         "strength",
         "manufacturer",
-        "storageExact",
         "irc"
       ],
       "completenessScore": 100,
       "completenessTier": "high",
       "sources": [
+        "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/inhaler/flutizox/flutizox125.jpg",
         "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/flutizox-jaber-mdi-125-120-scene.webp",
         "https://jaber-pharma.com",
         "https://www.darooyab.ir"
@@ -60084,13 +60179,19 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "طبق برچسب فارسی، زمان و نسبت به غذا (با یا بدون غذا) و فواصل میان وعده‌ها باید با تأیید پزشک یا داروساز رعایت شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "در بروشور این بسته مهلت جداگانه‌ای پس از شروع مصرف ذکر نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ پاف",
       "reportedStrengthDisplayFa": "۱۲۵ میکروگرم (mcg) در هر پاف (فلوتیکازون پروپیونات)",
       "genericOrActiveDisplayFa": "فلوتیکازون پروپیونات ۱۲۵ میکروگرم (mcg) در پاف",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "storageReviewFlutizox": {
+        "scope": "manufacturer_storage_only",
+        "source": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/inhaler/flutizox/flutizox125.jpg",
+        "approvedOn": "2027-01-01",
+        "afterOpening": null
+      }
     },
     {
       "key": "pack:salmex-sina-mdi-25-200",
@@ -62037,6 +62138,18 @@
         "approvedOn": "2026-12-31",
         "scope": "general_guidance_only",
         "afterOpening": null
+      },
+      "packageStorageReview20270101": {
+        "key": "pack:baby-first-detangling-150",
+        "pack": "۱۵۰ میلی‌لیتر",
+        "strength": null,
+        "approvedOn": "2027-01-01",
+        "scope": "matching_edition_only",
+        "text": "فقط اسپری گره‌بازکن بیبی‌فرست آووکادو و B5، ۱۵۰ میلی‌لیتری با نشان 6M: مهلت مصرف پس از بازکردن ۶ ماه است.",
+        "sources": [
+          "https://mosbatesabz.com/wp-content/uploads/2022/06/Seagull-Baby-First-Kids-Detangling-Spray.jpg",
+          "https://mosbatesabz.com/wp-content/uploads/2022/06/Seagull-Baby-First-Kids-Detangling-Spray-150ml.jpg"
+        ]
       }
     },
     {

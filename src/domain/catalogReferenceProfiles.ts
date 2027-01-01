@@ -1,5 +1,6 @@
 import supplementDisplay from '../data/clinical-rules/supplement-counseling-display.json';
 import rawProfiles from '../data/clinical-rules/catalog-reference-profiles.json';
+import ownerConfirmedPacks from '../data/clinical-rules/catalog-owner-confirmed-packs.json';
 
 import reviewedDisplay from '../data/catalog-review/20261225-reviewed-profile-display.json';
 
@@ -73,6 +74,8 @@ export interface CatalogReferenceProfile {
   redFlagsFa: string | null;
   storageFa: string;
   afterOpeningNoteFa: string | null;
+  packageStorageFa?: string | null;
+  foreignLabelOnly?: boolean;
   storageExact: boolean;
   recallNoticeFa: string | null;
   g6pdRiskFa: string | null;
@@ -162,6 +165,13 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
     const key = asNonEmptyString(obj.key);
     if (!key) continue;
     const reviewed = reviewedFor[key];
+    const packNote = obj.packageStorageReview20270101 as Record<string,unknown> | undefined;
+    const packageStorageFa = packNote?.scope === 'matching_edition_only' && packNote.key === key &&
+      packNote.pack === obj.reportedPackFa && packNote.strength === obj.reportedStrengthFa
+      ? asNonEmptyString(packNote.text) : null;
+    const priorPackMatches = ownerConfirmedPacks.entries.some(row => row.key === key &&
+      row.status === 'resolved_prior_review' && row.pack === (reviewed?.reportedPackFa ?? asNonEmptyString(obj.reportedPackFa)));
+    const confirmedPack = ownerConfirmedPacks.entries.find(row => row.key === key && row.status === 'resolved_owner_confirmed');
     const calciKid = key === 'family:eurhovital-calcikid-200';
     const babyJuice = key === 'base:eurhovital-baby-juice';
     const calciKidNote = reviewed?.vitaminD3TypeOnly ? 'نوع D3 طبق خوانش همین بسته تأیید شده است؛ مقدار و مبنای آن هنوز تأیید نشده‌اند.' : 'نوع و مقدار ویتامین D برای این بسته تأیید نشده‌اند.';
@@ -198,8 +208,8 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       dosageFormFa: asNonEmptyString(obj.dosageFormFa),
       reportedStrengthFa: ownerConfirmedFort ? "12,000 IU/mL" : (strengthHeld || calciKid) ? null : asNonEmptyString(obj.reportedStrengthFa),
       reportedStrengthDisplayFa: ownerConfirmedFort ? "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" : calciKid ? calciKidNote : exactIranSanostolIron ? sanostolIronCartonFactFa : strengthHeld ? PROFILE_STRENGTH_PENDING_FA : asNonEmptyString(obj.reportedStrengthDisplayFa),
-      reportedPackFa: reviewed?.reportedPackFa ?? asNonEmptyString(obj.reportedPackFa),
-      reportedPackDisplayFa: reviewed?.reportedPackDisplayFa ?? asNonEmptyString(obj.reportedPackDisplayFa),
+      reportedPackFa: confirmedPack?.pack ?? reviewed?.reportedPackFa ?? asNonEmptyString(obj.reportedPackFa),
+      reportedPackDisplayFa: confirmedPack?.pack ?? reviewed?.reportedPackDisplayFa ?? asNonEmptyString(obj.reportedPackDisplayFa),
       labelScriptPriority: parseLabelScriptPriority(obj.labelScriptPriority),
       labelScriptNoteFa: asNonEmptyString(obj.labelScriptNoteFa),
       manufacturerFa: asNonEmptyString(obj.manufacturerFa),
@@ -223,11 +233,13 @@ function buildProfileMap(): Map<string, CatalogReferenceProfile> {
       redFlagsFa: asNonEmptyString(obj.redFlagsFa),
       storageFa: reviewed?.storageFa ?? (storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." : (asNonEmptyString(obj.storageFa) ?? 'نامشخص')),
       afterOpeningNoteFa: reviewed?.afterOpeningNoteFa ?? (storageHeld ? STORAGE_LABEL_PENDING_FA : ownerConfirmedFort ? 'مهلت اختصاصی پس از بازکردن تأیید نشده است.' : asNonEmptyString(obj.afterOpeningNoteFa)),
+      packageStorageFa,
+      foreignLabelOnly: (obj.storageReview147 as { scope?: unknown } | null)?.scope === 'foreign_label_only',
       storageExact: !storageHeld && obj.storageExact === true,
       recallNoticeFa: asNonEmptyString(obj.recallNoticeFa),
       g6pdRiskFa: asNonEmptyString(obj.g6pdRiskFa),
       identityConflictFa: ownerConfirmedFort ? kid3FortConflictFa : exactIranSanostolIron ? 'این مقدار فقط برای بستهٔ ایرانی ۱۵۵ میلی‌لیتری با همین جدول تأیید شده و به طرح‌ها یا حجم‌های دیگر تعمیم ندارد.' : asNonEmptyString(obj.identityConflictFa),
-      missingFields: asStringArray(obj.missingFields),
+      missingFields: (confirmedPack || priorPackMatches) ? asStringArray(obj.missingFields).filter(field => field !== 'pack') : asStringArray(obj.missingFields),
       completenessScore: score,
       completenessTier: tier,
       sources: [...new Set([...(exactIranSanostolIron ? [sanostolIronCartonSource] : []), ...(reviewed?.source ? [reviewed.source] : []), ...asStringArray(obj.sources)])].filter(isSafeHttpsSource),

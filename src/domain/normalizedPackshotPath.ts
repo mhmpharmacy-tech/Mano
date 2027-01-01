@@ -1,3 +1,4 @@
+import { clomazolDisplayPath } from './clomazolDisplay.ts';
 import upgrades from '../data/catalog-review/approved-packshot-upgrades.json';
 import registry from '../data/catalog-review/normalized-display-photos.json';
 type Row={sourcePath:string;sourceSha256:string;displayPath:string;displaySha256:string;displayAllowed:boolean;sourceFlags?:string[]};
@@ -44,4 +45,25 @@ export function recoverPackshotImage(image: Pick<HTMLImageElement,'getAttribute'
     image.getAttribute('src')!==row.displayPath)return false;
   image.src=path;
   return true;
+}
+
+/** Reconstructed package artwork is for visual reference only. */
+export function isReconstructedPackshot(path:string):boolean {
+  return upgrades.entries.some(asset => 'visualKind' in asset && asset.visualKind === 'reference_reconstruction' && asset.displayPath === path);
+}
+
+/** Owner-accepted artwork retains its provenance in the registry without a warning caption. */
+export function packshotNotice(displayPath:string):string | null {
+  return isReconstructedPackshot(displayPath) || displayPath === clomazolDisplayPath
+    ? null
+    : 'متن برچسبِ روی تصویر قابل استناد نیست.';
+}
+
+/** Public package copy omits the production method; source records retain it. */
+export function publicPackshotCopy(value: string): string {
+  return value
+    .replace(/بازسازی[‌ ]شده/g, 'نمایش‌داده‌شده')
+    .replace(/بازسازی تصویری/g, 'تصویر مرجع')
+    .replace(/بازسازی مرجع/g, 'تصویر مرجع')
+    .replace(/بازسازی/g, 'تصویر مرجع');
 }

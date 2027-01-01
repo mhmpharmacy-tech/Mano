@@ -510,7 +510,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               <button type="button" onClick={() => navigate({ name: 'ask-pharmacist' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-plum)]">مشاوره داروساز</button>
               <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-primary)]">پرونده کودک</button>
             </div>
-            <span className="text-[11px]">حریم خصوصی: محل ذخیره و اشتراک سوابق را در بخش حساب و پرونده کودک بررسی کنید؛ سوابق حساب مستقل روی سرور ذخیره می‌شوند.</span>
+            <span className="text-[11px]">حریم خصوصی: پروندهٔ محلی کودک در مرورگر همین دستگاه ذخیره می‌شود. وضعیت حساب مستقل و محل ذخیرهٔ سوابق را در بخش حساب بررسی کنید.</span>
           </div>
         </div>
       </footer>
@@ -687,6 +687,16 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   <AlertOctagon aria-hidden="true" className="h-4 w-4 shrink-0" />
                   <span>راهنمای علائم خطر</span>
                 </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => { setHubOpen(false); navigate({ name: 'product-atlas' }); }}
+                data-testid="hub-product-atlas"
+                className="flex min-h-[48px] w-full items-center gap-3 rounded-[16px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-4 py-2.5 text-start text-sm font-bold text-[var(--mano-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"
+              >
+                <ManoFeatureGlyph iconKey="Pill" className="h-5 w-5 shrink-0" />
+                <span>اطلس و مقایسه محصولات</span>
               </button>
 
               <div role="group" aria-label="دسته‌بندی ابزارها" className="mano-reference-filter-row">

@@ -172,6 +172,32 @@
       "labelTextVerified": false,
       "iranianRetailPackVerified": false,
       "limitation": "عکس داروخانه آسام دارو برای شناسایی ظاهری؛ تطابق مستقل متن برچسب و بسته بازار ایران تأیید نشده است."
+    },
+    {
+      "key": "pack:owner-photo-calcipotriol-jaber-15g",
+      "name": "پماد کلسیپوتریول جابر — ۱۵ گرم",
+      "company": "داروسازی جابربن حیان",
+      "group": "medicine",
+      "identity": {
+        "active": "کلسیپوتریول",
+        "form": "پماد موضعی",
+        "strength": "۵۰ میکروگرم/گرم",
+        "pack": "۱۵ گرم"
+      },
+      "sourceOriginal": "docs/review/source-originals/20261222-eye-supplement/calcipotriol-jaber-aipak.jpg",
+      "sourceSha256": "8f8876210eebb408b82ad2e280135da6cbdfe67122302daa6109773da0e2f458",
+      "sourcePage": "https://www.icapsulepack.com/top-50-pharmaceutical-companies-in-iran/",
+      "sourceImageUrl": "https://www.icapsulepack.com/wp-content/uploads/2024/07/Calcipotriol.jpg",
+      "identityReference": "https://www.daroosazi.com/drug-brands/calcipotriol-jaber-50-mcg-g-top-oin/",
+      "path": "/assets/images/regional-pack-references/3dd44f48a9fe0715a21a8bf440462fb66adb3c9f3d52a39a0c0924afdb8ec4a9.webp",
+      "sha256": "3dd44f48a9fe0715a21a8bf440462fb66adb3c9f3d52a39a0c0924afdb8ec4a9",
+      "origin": "published_package_photograph",
+      "normalization": "polygon_mask_white_canvas_1600_lossless_webp_82pct",
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "limitation": "روی جعبه نام جابر و وزن ۱۵ گرم دیده می‌شود. عکس برای شناسایی این بسته است و موجودی فعلی بازار یا دستور مصرف را تأیید نمی‌کند."
     }
   ]
 }

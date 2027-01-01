@@ -1,6 +1,8 @@
 package com.example
 
 import android.app.Application
+import com.example.ui.components.AtlasCompareItem
+import com.example.ui.components.familyComparisonStorage
 import com.example.ui.components.ATLAS_AFTER_OPENING_UNVERIFIED_FA
 import com.example.ui.components.ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA
 import com.example.ui.components.AtlasInfoDomain
@@ -22,6 +24,66 @@ import java.io.File
 @Config(sdk = [34], application = Application::class)
 class CatalogReferenceProfilesTest {
     @Test
+    fun compareStorageUsesTheFamilyPolicyAndExactEdition() {
+        val records = parseCatalogReferenceProfiles(readText("src/data/clinical-rules/catalog-reference-profiles.json"))
+        fun item(key: String) = AtlasCompareItem(key, key, "formula", null, records.getValue(key), "", "", "", "", "")
+        val pair = listOf(item("base:biomil-plus-1"), item("base:biomil-2"))
+        pair.forEach {
+            assertEquals("برای شرایط اختصاصی نگهداری با داروساز مشورت کنید.", it.familyComparisonStorage())
+        }
+        val reviewed = item("base:razak-zinc-sulfate-5")
+        assertTrue(reviewed.familyComparisonStorage().contains("زیر ۳۰ درجه"))
+        assertEquals("نامشخص", reviewed.copy(key = "base:razak-zinc-sulfate-10").familyComparisonStorage())
+        val other = item("base:razak-zinc-sulfate-10")
+        assertEquals(other.profile!!.storageFa, other.familyComparisonStorage())
+        assertEquals("نامشخص", other.copy(profile = null).familyComparisonStorage())
+    }
+
+    @Test
+    fun matchingStorageEditionOnly() {
+        val raw = readText("src/data/clinical-rules/catalog-reference-profiles.json")
+        val records = parseCatalogReferenceProfiles(raw)
+        assertEquals("فقط قوطی قدیمی سرلاک حریره بادام ۴۰۰ گرمی با همین برچسب: پودر خشک را در جای خشک و خنک نگه دارید و درِ قوطی را محکم ببندید. پس از بازکردن تا ۳۰ روز و فقط پیش از تاریخ انقضا مصرف کنید. این مهلت برای غذای آماده نیست؛ باقی‌ماندهٔ غذای آماده را دور بریزید.", records.getValue("family:cerelac-almond-puree").packageStorageFa)
+        assertEquals("فقط کراتوزوم اوره ۱۵٪ فیس‌دوکس ۷۵ میلی‌لیتری با نشان 6M: مهلت مصرف پس از بازکردن ۶ ماه است.", records.getValue("pack:facedoux-keratosome-urea-15-75").packageStorageFa)
+        assertEquals("فقط اسپری گره‌بازکن بیبی‌فرست آووکادو و B5، ۱۵۰ میلی‌لیتری با نشان 6M: مهلت مصرف پس از بازکردن ۶ ماه است.", records.getValue("pack:baby-first-detangling-150").packageStorageFa)
+        assertEquals("فقط شربت سالبودیک کاسپین ۲ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۲۰ میلی‌لیتری: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و یخ‌زدگی نگهداری شود.", records.getValue("family:salbudic-caspian-120").packageStorageFa)
+        assertEquals("فقط شربت زینک سولفات رازک ۵ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۲۰ میلی‌لیتری: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری شود. از یخ‌زدگی محافظت کنید و درِ بطری را محکم ببندید.", records.getValue("base:razak-zinc-sulfate-5").packageStorageFa)
+        assertNull(records.getValue("base:razak-zinc-sulfate-10").packageStorageFa)
+    }
+
+    @Test
+    fun foreignStorageLabelsAreNotFamilyInstructions() {
+        val records = parseCatalogReferenceProfiles(readText("src/data/clinical-rules/catalog-reference-profiles.json"))
+        for (key in listOf("base:biomil-plus-1", "base:biomil-2", "base:biomil-soy", "family:ketof-behestan", "pack:nutricia-nutrinidrink-vanilla-400", "pack:neo-peques-probiotic-eight-vials", "pack:drasanvi-sananitos-appetite-150")) {
+            assertTrue(key, com.example.ui.components.hideReferenceStorageFromFamily(records.getValue(key)))
+        }
+        assertFalse(com.example.ui.components.hideReferenceStorageFromFamily(records.getValue("family:minophen-minoo")))
+    }
+
+    @Test
+    fun ownerPackOverlayOnlyChangesConfirmedSizes() {
+        val raw = readText("src/data/clinical-rules/catalog-reference-profiles.json")
+        val packs = readText("src/data/clinical-rules/catalog-owner-confirmed-packs.json")
+        val baseline = parseCatalogReferenceProfiles(raw)
+        val updated = parseCatalogReferenceProfiles(raw, packsRaw = packs)
+        val expected = mapOf("family:truvital-ar" to "400 گرم", "base:aptamil-pepti-2" to "400 گرم",
+            "family:nystatin-kimazi" to "12 میلی‌لیتر")
+        assertEquals("400 گرم", baseline.getValue("family:nan-comfort").reportedPackFa)
+        assertTrue(baseline.keys.containsAll(expected.keys))
+        assertEquals(baseline.keys, updated.keys)
+        for ((key, before) in baseline) {
+            val size = expected[key]
+            val after = if (key in setOf("pack:darou-afshan-pedia-ad-plus-k", "family:majan-grains-date",
+                    "family:proderma-cicavest", "family:nan-comfort")) before.copy(missingFields = before.missingFields - "pack")
+                else if (size == null) before else before.copy(reportedPackFa = size,
+                reportedPackDisplayFa = size, missingFields = before.missingFields - "pack")
+            assertEquals(key, after, updated[key])
+        }
+        val invalid = JSONObject(packs).put("clinicalApprovalGranted", true).toString()
+        assertEquals(baseline, parseCatalogReferenceProfiles(raw, packsRaw = invalid))
+    }
+
+    @Test
     fun referenceSearchNormalizesBothInputs() {
         assertEquals("کید120", com.example.ui.screens.normalizeStorageQuery("كي‌د ۱۲۰"))
         assertEquals("کید120", com.example.ui.screens.normalizeStorageQuery("کید ١٢٠"))
@@ -33,16 +95,26 @@ class CatalogReferenceProfilesTest {
         val staff = JSONObject(readText("src/data/clinical-rules/storage-references-pharmacist.json"))
         assertEquals("shared", shared.getString("audience"))
         assertEquals("pharmacist", staff.getString("audience"))
+        val variant = shared.getJSONObject("tuttiFruttiLabel")
+        assertEquals("family:azithromycin-toliddaru", variant.getString("key"))
+        assertEquals("200 mg/5 mL", variant.getString("strength"))
+        assertEquals("30 میلی‌لیتر", variant.getString("pack"))
+        assertTrue(variant.getString("match").contains("ترجیحاً در یخچال"))
+        assertTrue(variant.getString("text").contains("پس از ۱۰ روز دور بریزید"))
         val notes = shared.getJSONObject("entries")
         val references = staff.getJSONObject("entries")
-        assertEquals(76, notes.length())
+        assertEquals(75, notes.length())
+        assertFalse(notes.has("family:minophen-minoo"))
         assertTrue(notes.getJSONObject("pack:vitokid-alhavi-multivitamin-30").getString("text").contains("کمتر از ۳۰ درجه"))
         assertEquals(5, notes.keys().asSequence().count { it.startsWith("family:majan-") && notes.getJSONObject(it).getString("text").contains("۲ ساعت") })
         val secondaryKeys = setOf("base:aptamil-1", "base:nan-optipro-1", "family:guigoz-2-400", "family:guigoz-3-400", "base:bebelac-1", "family:biomil-plus-2-400")
         val labelKeys = setOf("base:aptamil-2", "base:aptamil-3", "base:bebelac-2", "base:bebelac-ar", "base:bebelac-comfort", "base:bebelac-lf", "base:biomil-2", "base:biomil-plus-1", "base:biomil-soy", "base:supramil-2", "family:alfamino-400-recall-review", "family:aptamil-ha2-400", "family:bebelac-ha-400", "family:bebelac-premature-400", "family:biomil-lf-400", "family:biomil-plus-3-400", "family:pre-aptamil-400", "family:truvital-1-400", "family:truvital-2-400", "family:truvital-ar", "pack:nutricia-nutrinidrink-vanilla-400")
         val preparedKeys = setOf("family:cefixime-tehranchemie", "family:cefixigen-behestan", "family:azithromycin-toliddaru", "family:amoxicillin-tehranchemie-125", "family:coamoxiclav-shafa-125", "pack:pepsomid-omid-50")
         val manufacturerKeys = setOf("family:cetirizine-daroupakhsh", "family:stadin-g-raha-200", "family:stadin-dc-raha-200", "family:stadin-d-raha-200")
-        assertEquals(75, references.length())
+        assertEquals(74, references.length())
+        assertFalse(references.has("family:ketotifen-kharazmi-60"))
+        assertFalse(references.has("family:acetaminophen-emad"))
+        assertFalse(references.has("family:acetaminophen-soha"))
         assertFalse(notes.has("family:coral-calcium-d-citrate-180"))
         assertEquals("foreign", references.getJSONObject("family:coral-calcium-d-citrate-180").getString("scope"))
         assertTrue(preparedKeys.all { references.getJSONObject(it).getString("text").contains("پس از آماده‌سازی فقط در یخچال") })
@@ -497,7 +569,7 @@ class CatalogReferenceProfilesTest {
         val batch147 = rawByKey.filterValues { it.has("storageReview147") }
         val exact147 = setOf("pack:arvand-premilatic-20-tablets-60", "pack:gmp-prodigest-30", "pack:gmp-proflor-pouya-10")
         val openedPowder = mapOf("family:similac-total-comfort-1-400" to "۳ هفته", "family:similac-total-comfort-2-400" to "۳ هفته", "family:similac-neosure-400" to "۳ هفته", "family:pediasure-fsmp-400" to "۳ هفته", "base:guigoz-1" to "۳ هفته", "base:nan-optipro-3" to "۳ هفته", "base:bebelac-3" to "۴ هفته", "base:supramil-1" to "۳۰ روز", "family:biomil-ar-400" to "۳۰ روز", "family:aptamil-pdf-400" to "۴ هفته")
-        val verifiedStorageAdditions = setOf("family:salbutamol-jaber-mdi-200") + openedPowder.keys + setOf("family:nystat-jaber") + exact147 + setOf("pack:dana-omega3-plus-acde-60") + review175 + review336 + review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
+        val verifiedStorageAdditions = setOf("family:ketotifen-kharazmi-60", "family:acetaminophen-emad", "family:minophen-minoo", "family:acetaminophen-soha", "family:salbutamol-jaber-mdi-200", "pack:flutizox-jaber-mdi-125-120") + openedPowder.keys + setOf("family:nystat-jaber") + exact147 + setOf("pack:dana-omega3-plus-acde-60") + review175 + review336 + review353 + review359 + review365 + review375 + review389 + review393 + review406 + review421 + newStorage48 + newStorage32 + newStorage9 + newStorage15 + newStorage21 + approved38 + batchFourStorage + batchThreeStorage + batchTwoStorage + powderStorage + batchStorage + supplementKeys + approvedCosarStorage + approvedSprayStorage + syrupKeys
         val storageHolds = setOf(
             "base:vitabiotics-osteocare", "family:vitabiotics-feroglobin-plus-liquid-200",
             "family:arta-baby-synbiotic-30"
@@ -696,7 +768,17 @@ class CatalogReferenceProfilesTest {
         assertEquals("داروسازی الحاوی", profiles["base:alhavi-adokid"]?.manufacturerFa)
         assertEquals("داروسازی بهداشت کار", profiles["base:biomil-soy"]?.manufacturerFa)
         assertEquals("داروسازی جابربن حیان", profiles["pack:flutizox-jaber-mdi-125-120"]?.manufacturerFa)
-        assertEquals(false, profiles["pack:flutizox-jaber-mdi-125-120"]?.storageExact)
+        assertTrue(profiles.getValue("family:minophen-minoo").storageExact)
+        assertEquals("زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری کنید و از یخ‌زدگی محافظت کنید. بعد از هر مصرف در شیشه را محکم ببندید.", profiles.getValue("family:minophen-minoo").storageFa)
+        assertTrue(profiles.getValue("family:acetaminophen-soha").storageExact)
+        assertEquals("زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری کنید و از یخ‌زدگی محافظت کنید. قبل از مصرف خوب تکان دهید.", profiles.getValue("family:acetaminophen-soha").storageFa)
+        assertTrue(profiles.getValue("family:acetaminophen-emad").storageExact)
+        assertEquals("زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری و از یخ‌زدگی محافظت کنید. پیش از هر مصرف شیشه را خوب تکان دهید و بعد از مصرف در آن را محکم ببندید.", profiles.getValue("family:acetaminophen-emad").storageFa)
+        assertTrue(profiles.getValue("family:ketotifen-kharazmi-60").storageExact)
+        assertEquals("زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری و از یخ‌زدگی محافظت کنید.", profiles.getValue("family:ketotifen-kharazmi-60").storageFa)
+        val flutizox125 = profiles.getValue("pack:flutizox-jaber-mdi-125-120")
+        assertTrue(flutizox125.storageExact)
+        assertEquals("زیر ۳۰ درجه، دور از رطوبت زیاد، سرما، یخ‌زدگی و دسترس کودکان. به مخزن تحت فشار ضربه نزنید و حتی پس از خالی شدن آن را در آتش نیندازید.", flutizox125.storageFa)
         assertEquals("داروسازی سینادارو", profiles["pack:salmex-sina-mdi-25-200"]?.manufacturerFa)
         assertEquals(true, profiles["pack:salmex-sina-mdi-25-200"]?.storageExact)
         assertEquals("وانا دارو گستر", profiles["pack:baby-and-dad-royal-sleep-30"]?.manufacturerFa)
@@ -995,7 +1077,8 @@ class CatalogReferenceProfilesTest {
                     assertTrue(obj.getJSONObject("storageReview306").getString("scope") in setOf("manufacturer_form_strength_no_volume", "general_guidance_only"))
                 } else if (obj.getString("key") in batch336) {
                     assertTrue(obj.getJSONObject("storageReview336").getString("scope") in setOf("matching_label_only", "general_guidance_only", "prepared_and_opened_only"))
-                } else if (obj.getString("key") in secondary359 || obj.getString("key") in batch353) assertTrue(obj.getString("storageFa").startsWith("راهنمای عمومی بر اساس منبع ثانویه")) else assertEquals("شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است." + mano306StorageSuffix(obj.getString("key")), obj.getString("storageFa"))
+                } else if (obj.getString("key") == "family:acetaminophen-hakim") assertEquals("طبق بروشور حکیم برای همین شکل و قدرت، بدون ذکر حجم: زیر ۳۰ درجه، در ظرف دربسته و دور از نور، رطوبت و دسترس کودکان نگهداری کنید. از یخ‌زدگی محافظت کنید و بعد از هر مصرف در بطری را محکم ببندید.", obj.getString("storageFa"))
+                else if (obj.getString("key") in secondary359 || obj.getString("key") in batch353) assertTrue(obj.getString("storageFa").startsWith("راهنمای عمومی بر اساس منبع ثانویه")) else assertEquals("شرایط نگهداری این بسته هنوز از برچسب یا بروشور معتبرِ همین محصول تأیید نشده است." + mano306StorageSuffix(obj.getString("key")), obj.getString("storageFa"))
                 assertTrue(obj.getJSONArray("missingFields").toString().contains("\"storageExact\""))
                 assertNotEquals("high", obj.getString("completenessTier"))
             }
@@ -1121,7 +1204,8 @@ class CatalogReferenceProfilesTest {
             val entry = profiles.getValue(key)
             assertEquals(key in review359, entry.storageExact)
             assertEquals(key in secondary359, "storageExact" in entry.missingFields)
-            assertEquals(key in secondary359, entry.storageFa.startsWith("راهنمای عمومی بر اساس منبع ثانویه"))
+            if (key == "family:acetaminophen-hakim") assertEquals("طبق بروشور حکیم برای همین شکل و قدرت، بدون ذکر حجم: زیر ۳۰ درجه، در ظرف دربسته و دور از نور، رطوبت و دسترس کودکان نگهداری کنید. از یخ‌زدگی محافظت کنید و بعد از هر مصرف در بطری را محکم ببندید.", entry.storageFa)
+            else assertEquals(key in secondary359, entry.storageFa.startsWith("راهنمای عمومی بر اساس منبع ثانویه"))
             assertEquals(rawByKey.getValue(key).getString("storageFa"), entry.storageFa)
         }
         assertEquals(review365, rawByKey.filterValues { it.has("review365StorageEvidence") }.keys)
@@ -1410,8 +1494,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(329, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(382, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(328, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(383, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             6,
             notes.zip(displayNotes)
@@ -1421,6 +1505,10 @@ class CatalogReferenceProfilesTest {
                 .size,
         )
 
+        val kimazi = parseCatalogReferenceProfiles(readText("src/data/clinical-rules/catalog-reference-profiles.json")).getValue("family:nystatin-kimazi")
+        val discard = atlasAfterOpeningDisplayNoteFa(kimazi.afterOpeningNoteFa).orEmpty()
+        assertTrue(discard.contains("۷ روز پس از تهیه"))
+        assertTrue(discard.contains("طول دورهٔ درمان نیست"))
         val exactFixture = "برچسب همین بسته: مدت پس از بازشدن برابر با مقدار درج‌شده روی جعبه است."
         assertEquals(exactFixture, atlasAfterOpeningDisplayNoteFa(exactFixture))
         assertNull(atlasAfterOpeningDisplayNoteFa(null))

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2027-01-01",
+  "scope": "package_size_only",
+  "authority": "owner_pharmacist_confirmation",
+  "clinicalApprovalGranted": false,
+  "labelVerificationGranted": false,
+  "entries": [
+    {
+      "key": "family:truvital-ar",
+      "pack": "400 گرم",
+      "status": "resolved_owner_confirmed"
+    },
+    {
+      "key": "base:aptamil-pepti-2",
+      "pack": "400 گرم",
+      "status": "resolved_owner_confirmed"
+    },
+    {
+      "key": "family:nystatin-kimazi",
+      "pack": "12 میلی‌لیتر",
+      "status": "resolved_owner_confirmed",
+      "note": "Volume only; do not infer reconstitution water amount or final preparation method."
+    },
+    {
+      "key": "pack:darou-afshan-pedia-ad-plus-k",
+      "pack": "30 میلی‌لیتر",
+      "status": "resolved_prior_review"
+    },
+    {
+      "key": "family:majan-grains-date",
+      "pack": "135 گرم",
+      "status": "resolved_prior_review"
+    },
+    {
+      "key": "family:proderma-cicavest",
+      "pack": "100 میلی‌لیتر",
+      "status": "resolved_prior_review"
+    },
+    {
+      "key": "base:irox-sweet-sleep-hair-body",
+      "pack": "200 گرم",
+      "status": "resolved_prior_review"
+    },
+    {
+      "key": "family:nan-comfort",
+      "pack": "400 گرم",
+      "status": "resolved_prior_review",
+      "source": "https://www.nestle.ir/fa/brands/nan-comfort",
+      "note": "Manufacturer-confirmed catalog pack weight only. Confirm the physical pack revision independently."
+    }
+  ],
+  "policy": {
+    "neverReopenWithout": "new contradictory exact-package evidence",
+    "doNotMergeVariants": true,
+    "doNotInferClinicalApproval": true,
+    "ircRequired": false
+  }
+}

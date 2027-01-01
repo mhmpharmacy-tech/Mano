@@ -1,5 +1,14 @@
 import { useState } from 'react';
+import { Droplets, Milk, Pill, Thermometer, Wind } from 'lucide-react';
 import { ATLAS_CATEGORIES, ATLAS_CATEGORY_SHELVES, atlasShelfForScope, atlasShelfToken } from '../domain/atlasBrowseTaxonomy.ts';
+
+const shelfIcons: Record<string, typeof Pill> = {
+  'medicine-supplements': Pill,
+  'feeding-growth': Milk,
+  'skin-hygiene': Droplets,
+  'care-devices': Thermometer,
+  'cough-colic': Wind,
+};
 
 type Props = {
   selected: string;
@@ -29,16 +38,17 @@ export function AtlasCategoryBrowser({ selected, counts, mappedCounts, previews,
         <button type="button" aria-pressed={!selected} onClick={() => onSelect('')} className="mano-btn-outline min-h-[44px] aria-pressed:ring-2 aria-pressed:ring-[var(--mano-primary)]">همه محصولات</button>
       </div>
       <div role="group" aria-label="گروه‌های اصلی" className="flex flex-wrap gap-2">
-        {ATLAS_CATEGORY_SHELVES.map(item => (
-          <button key={item.id} type="button" aria-pressed={activeShelf?.id === item.id}
+        {ATLAS_CATEGORY_SHELVES.map(item => {
+          const Icon = shelfIcons[item.id];
+          return <button key={item.id} type="button" aria-pressed={activeShelf?.id === item.id}
             onClick={() => onSelect(atlasShelfToken(item.id))}
             className="atlas-shelf-button min-h-[44px] rounded-xl border border-[var(--mano-border)] px-3 text-sm font-bold text-[var(--mano-ink)] aria-pressed:border-[var(--mano-primary)] aria-pressed:bg-[var(--mano-primary-soft)] focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]">
-            <span className="orbit-symbol" aria-hidden="true">{({"medicine-supplements":"💊","feeding-growth":"🍼","skin-hygiene":"🧼","care-devices":"🌡️","cough-colic":"🫁"} as Record<string,string>)[item.id]}</span>
+            <span className="orbit-symbol text-[var(--mano-primary)]" aria-hidden="true">{Icon && <Icon size={20}/>}</span>
             <span className="text-start">{item.label}
               <small aria-hidden="true" className="block font-normal text-[var(--mano-muted)]">{item.examples}</small>
             </span>
-          </button>
-        ))}
+          </button>;
+        })}
       </div>
       <div role="group" aria-label={shelf.label} className="atlas-leaf-grid grid grid-cols-2 gap-2 min-[420px]:grid-cols-3 lg:grid-cols-4">
         {shelf.categories.map(id => (

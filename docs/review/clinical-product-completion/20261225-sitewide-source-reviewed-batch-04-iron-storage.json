@@ -1,0 +1,57 @@
+{
+  "checkedOn": "2026-12-25",
+  "mode": "review_only",
+  "approvedForPublic": false,
+  "doseRulesEnabled": false,
+  "entries": [
+    {
+      "key": "base:eurhovital-ferrokids",
+      "name": "فروکیدز یوروویتال",
+      "fields": {
+        "afterOpening": {
+          "status": "manufacturer_historical_replies_conflict",
+          "valueDays": null,
+          "notes": "پاسخ صفحهٔ حکیمان طب در ۲۴ آوریل ۲۰۲۳ یک ماه و پاسخ ۹ نوامبر ۲۰۱۹ سه ماه را ذکر کرده‌اند. هیچ‌یک به بچ یا نسخه فعلی بسته مقید نیست؛ زمان یا الزام یخچال از این پاسخ‌ها به کارت عمومی منتقل نشود."
+        },
+        "storage": {
+          "status": "current_same_package_leaflet_needed",
+          "notes": "دمای نگهداری و شرایط قبل و بعد بازشدن از متن بسته فعلی لازم است؛ متن عمومی دسته جایگزین نیست."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://hakimanteb.com/products/فرو-كيدز/",
+          "role": "Iranian_authorization_holder",
+          "scope": "historical replies, lines 174–212"
+        }
+      ]
+    },
+    {
+      "key": "family:bsk-adzofer-30",
+      "name": "آدزوفر BSK، ۳۰ میلی‌لیتر",
+      "fields": {
+        "storage": {
+          "status": "manufacturer_product_page_confirmed",
+          "text": "دمای کمتر از ۲۵ درجه؛ دور از نور و رطوبت، از یخ‌زدگی محافظت شود و دور از دسترس کودکان.",
+          "scope": "شرایط کلی نگهداری؛ نه مدت بعد از بازکردن"
+        },
+        "afterOpening": {
+          "status": "not_stated_in_exact_product_page",
+          "valueDays": null,
+          "notes": "پاسخ عمومی لیپوزوفر متعلق به فرآوردهٔ دیگری است. راهنمای عمومی را به‌عنوان دستور اختصاصی این بروشور معرفی نکنید."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://bsk.ir/products/قطره-آدزوفر/",
+          "role": "manufacturer_Persian"
+        },
+        {
+          "url": "https://bsk.ir/en/products/قطره-آدزوفر/",
+          "role": "manufacturer_English",
+          "scope": "storage statement, line 191"
+        }
+      ]
+    }
+  ]
+}

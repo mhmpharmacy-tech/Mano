@@ -99,6 +99,76 @@
       "labelTextVerified": false,
       "clinicalApprovalGranted": false,
       "referenceImageUrl": "https://emaddarmanpars.com/Image/_MG_0013.JPG"
+    },
+    {
+      "key": "family:tacril-tehranchemie-003-30",
+      "sourcePath": "/assets/images/published-products/b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30.webp",
+      "sourceSha256": "b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30",
+      "referenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/d6660eed44083efa70ccea7a0384f81254b8b354/docs/review/packshot-sources/471b3c4653780d701969eb19713f3049a10cc7b0493f3d2c50adb38b831a4df1.png",
+      "referenceSha256": "471b3c4653780d701969eb19713f3049a10cc7b0493f3d2c50adb38b831a4df1",
+      "referenceArchivePath": "docs/review/packshot-sources/471b3c4653780d701969eb19713f3049a10cc7b0493f3d2c50adb38b831a4df1.png",
+      "displayPath": "/assets/images/packshot-upgrades/9d85d17f4d21c65b97bb538ab20ece927ffae1d9f463cb1e58fa0f62f4e8d13b.webp",
+      "displaySha256": "9d85d17f4d21c65b97bb538ab20ece927ffae1d9f463cb1e58fa0f62f4e8d13b",
+      "visualKind": "reference_reconstruction",
+      "rights": "owner_attested_republication",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "family:tacril-tehranchemie-01-30",
+      "sourcePath": "/assets/images/published-products/d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3.webp",
+      "sourceSha256": "d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3",
+      "referenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/d6660eed44083efa70ccea7a0384f81254b8b354/docs/review/packshot-sources/ed6e20e3b5d5423c2f496c5843632404b94cd37bad79f132f09f3c35c8b53c09.png",
+      "referenceSha256": "ed6e20e3b5d5423c2f496c5843632404b94cd37bad79f132f09f3c35c8b53c09",
+      "referenceArchivePath": "docs/review/packshot-sources/ed6e20e3b5d5423c2f496c5843632404b94cd37bad79f132f09f3c35c8b53c09.png",
+      "displayPath": "/assets/images/packshot-upgrades/06845a487128a22c82d70edad8a186633bc17834338eeb7f0bcec2ef91790e02.webp",
+      "displaySha256": "06845a487128a22c82d70edad8a186633bc17834338eeb7f0bcec2ef91790e02",
+      "visualKind": "reference_reconstruction",
+      "rights": "owner_attested_republication",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "family:bebelac-ha-400",
+      "sourcePath": "/assets/images/family-representatives/302baa26ac7cbdd26ca650b0d2c6f05afe324336d60fc4ed9d1a498e9e1cd4bb.webp",
+      "sourceSha256": "302baa26ac7cbdd26ca650b0d2c6f05afe324336d60fc4ed9d1a498e9e1cd4bb",
+      "referenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/61b1489ad3db0a9258b8be7dbee11b37ebe5abe4/public/assets/images/normalized-display/302baa26ac7cbdd26ca650b0d2c6f05afe324336d60fc4ed9d1a498e9e1cd4bb.webp",
+      "referenceSha256": "b3b6106fc49448df805a983b44e6e4b43e1c45eaa0f8477cfb9bde09ab871a27",
+      "referenceArchivePath": "docs/review/packshot-sources/b3b6106fc49448df805a983b44e6e4b43e1c45eaa0f8477cfb9bde09ab871a27.png",
+      "displayPath": "/assets/images/packshot-upgrades/00f44373a4c8c800b15f5d51e8e17f25ed8cdecd2be73a41f52aa8d7d480c676.webp",
+      "displaySha256": "00f44373a4c8c800b15f5d51e8e17f25ed8cdecd2be73a41f52aa8d7d480c676",
+      "visualKind": "reference_reconstruction",
+      "rights": "owner_attested_republication",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "family:rhinop-spray-09",
+      "sourcePath": "/assets/images/published-products/0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28.webp",
+      "sourceSha256": "0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28",
+      "referenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/61b1489ad3db0a9258b8be7dbee11b37ebe5abe4/public/assets/images/normalized-display/0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28.webp",
+      "referenceSha256": "d0af1d15a1c944d56f5e1624529f6f1cd5ec6767adb13f8efb3d63b50bff5928",
+      "referenceArchivePath": "docs/review/packshot-sources/d0af1d15a1c944d56f5e1624529f6f1cd5ec6767adb13f8efb3d63b50bff5928.png",
+      "displayPath": "/assets/images/packshot-upgrades/ec275db7ed8eec750e536384e7e84622bd3cbb4427806bfeffa73e3b297b60e1.webp",
+      "displaySha256": "ec275db7ed8eec750e536384e7e84622bd3cbb4427806bfeffa73e3b297b60e1",
+      "visualKind": "reference_reconstruction",
+      "rights": "owner_attested_republication",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "family:adwikid-alhavi",
+      "sourcePath": "/assets/images/published-products/8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45.png",
+      "sourceSha256": "8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45",
+      "referenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/61b1489ad3db0a9258b8be7dbee11b37ebe5abe4/public/assets/images/normalized-display/8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45.webp",
+      "referenceSha256": "282a27b40b9a8a0877bb6b40916b2d43097256f52bc680cba26707ca1ce431a0",
+      "referenceArchivePath": "docs/review/packshot-sources/282a27b40b9a8a0877bb6b40916b2d43097256f52bc680cba26707ca1ce431a0.png",
+      "displayPath": "/assets/images/packshot-upgrades/75f6d8ef4122b6c660f340f52851b763e0001b07730630b1add52796f783ed93.webp",
+      "displaySha256": "75f6d8ef4122b6c660f340f52851b763e0001b07730630b1add52796f783ed93",
+      "visualKind": "reference_reconstruction",
+      "rights": "owner_attested_republication",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }

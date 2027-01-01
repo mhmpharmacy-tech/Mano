@@ -6,13 +6,13 @@ import { AtlasReferenceProfileSections } from '../components/AtlasReferenceProfi
 import { readFileSync } from 'node:fs';
 import { ATLAS_AFTER_OPENING_UNVERIFIED_FA, ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA, atlasAfterOpeningDisplayNoteFa, atlasTimingDisplayNoteFa, getCatalogReferenceProfile } from './catalogReferenceProfiles.ts';
 
-test('Atlas quarantines remaining 329 known Batch F after-opening templates', () => {
+test('Atlas quarantines remaining 328 known Batch F after-opening templates', () => {
   const { profiles } = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-reference-profiles.json', import.meta.url), 'utf8')) as {
     profiles: Array<{ afterOpeningNoteFa?: string }>;
   };
   const display = profiles.map(row => atlasAfterOpeningDisplayNoteFa(row.afterOpeningNoteFa ?? null));
-  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 329);
-  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 382);
+  assert.equal(display.filter(value => value === ATLAS_AFTER_OPENING_UNVERIFIED_FA).length, 328);
+  assert.equal(display.filter((value, i) => value !== null && value === profiles[i].afterOpeningNoteFa).length, 383);
   assert.equal(display.filter(value => value === null).length, 21);
 
   const exactPackage = 'برچسب همین بسته: اطلاعات تأییدشده برای همین بسته.';
@@ -683,7 +683,7 @@ test('original 75 reconciled storage records remain held except explicitly scope
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled.filter(row => !['family:ketof-behestan','pack:prodentine-kids-icecream-70','family:azithromycin-farabi','family:coamoxiclav-jaber','family:clavonate-arad','family:tidiflu-toliddaru-120'].includes(row.key) && row.key !== 'family:ibukim-hakim' && row.key !== 'pack:alltone-allbone-liquid-200' && row.key !== 'base:alhavi-adokid' && !general359.has(row.key) && row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved48) && !(row.key in approved23) && !(row.key in approved15))) {
+  for (const row of reconciled.filter(row => !["family:ketotifen-kharazmi-60","family:acetaminophen-emad","family:minophen-minoo","family:acetaminophen-soha"].includes(row.key) && row.key !== 'pack:flutizox-jaber-mdi-125-120' && !['family:ketof-behestan','pack:prodentine-kids-icecream-70','family:azithromycin-farabi','family:coamoxiclav-jaber','family:clavonate-arad','family:tidiflu-toliddaru-120'].includes(row.key) && row.key !== 'family:ibukim-hakim' && row.key !== 'pack:alltone-allbone-liquid-200' && row.key !== 'base:alhavi-adokid' && !general359.has(row.key) && row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved48) && !(row.key in approved23) && !(row.key in approved15))) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -1625,7 +1625,11 @@ test('Separate six reviewed package labels from 88 general secondary storage not
     assert.ok(row,key);
     assert.equal(row.storageExact,labels.has(key),key);
     assert.equal(row.missingFields.includes('storageExact'),general359.has(key),key);
-    assert.equal(row.storageFa.startsWith('راهنمای عمومی بر اساس منبع ثانویه'),general359.has(key),key);
+    if (key === 'family:acetaminophen-hakim') {
+      assert.equal(row.storageFa, 'طبق بروشور حکیم برای همین شکل و قدرت، بدون ذکر حجم: زیر ۳۰ درجه، در ظرف دربسته و دور از نور، رطوبت و دسترس کودکان نگهداری کنید. از یخ‌زدگی محافظت کنید و بعد از هر مصرف در بطری را محکم ببندید.');
+      assert.equal(row.storageExact, false);
+      assert.doesNotMatch(row.afterOpeningNoteFa ?? '', /[۰-۹0-9]|هفته|ماه|روز/);
+    } else assert.equal(row.storageFa.startsWith('راهنمای عمومی بر اساس منبع ثانویه'),general359.has(key),key);
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
     assert.ok(html.includes(row.storageFa),key);
   }
@@ -1785,7 +1789,13 @@ test('36 approved notes distinguish exact, archival and secondary scopes', () =>
       for(const part of parts) assert.match(part,/فقط در صورت تطابق با برچسب آرشیوی/);
     }
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
-    for(const part of parts) assert.ok(html.includes(part),key);
+    if (key === 'pack:baby-first-detangling-150' || key === 'base:razak-zinc-sulfate-5') {
+      // Retain the historical secondary source in data; render the approved edition instead.
+      assert.ok(row.packageStorageFa && html.includes(row.packageStorageFa),key);
+      assert.ok(!html.includes(parts[0]),key);
+      if (key === 'pack:baby-first-detangling-150') assert.match(row.packageStorageFa,/آووکادو و B5.*۶ ماه/);
+      else assert.match(row.packageStorageFa,/۵ میلی‌گرم در ۵ میلی‌لیتر.*زیر ۳۰ درجه/);
+    } else for(const part of parts) assert.ok(html.includes(part),key);
   }
 });
 
@@ -2277,12 +2287,15 @@ test('Storage review: three Iranian packages, seven foreign references and nine 
     assert.equal(row.missingFields.includes('storageExact'),!exact,key);
     assert.equal(row.storageFa,parts[0],key);
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
-    for(const part of parts) assert.ok(html.includes(part),key);
+    if (row.foreignLabelOnly) {
+      assert.match(html,/برای شرایط اختصاصی نگهداری با داروساز مشورت کنید/);
+      for(const part of parts) assert.ok(!html.includes(part),key);
+    } else for(const part of parts) assert.ok(html.includes(part),key);
     if(parts.length===2) assert.equal(row.afterOpeningNoteFa,parts[1],key);
   }
 });
 
-test('127 review: only the 76 shared notes appear in the atlas, never the 75 pharmacist references', () => {
+test('127 review: only the 75 shared notes appear in the atlas, never the 74 pharmacist references', () => {
   const read = (file:string) => JSON.parse(readFileSync(new URL('../data/clinical-rules/'+file+'.json',import.meta.url),'utf8')) as {
     audience:string; entries:Record<string,{text:string;scope:string;sources:string[]}>;
   };
@@ -2297,11 +2310,11 @@ test('127 review: only the 76 shared notes appear in the atlas, never the 75 pha
   }
   assert.equal(shared.audience,'shared');
   assert.equal(staff.audience,'pharmacist');
-  assert.equal(Object.keys(shared.entries).length,76);
-  assert.equal(Object.keys(staff.entries).length,75);
+  assert.equal(Object.keys(shared.entries).length,75);
+  assert.equal(Object.keys(staff.entries).length,74);
   assert.equal(staff.entries["family:coral-calcium-d-citrate-180"].scope,"foreign");
   assert.ok(!Object.hasOwn(shared.entries,"family:coral-calcium-d-citrate-180"));
-  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,144);
+  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,142);
   const readings=Object.entries(staff.entries).filter(([,n])=>n.scope==='pharmacist_label_reading');
   assert.deepEqual(readings.map(([k])=>k).sort(),["base:aptamil-2","base:aptamil-3","base:bebelac-2","base:bebelac-ar","base:bebelac-comfort","base:bebelac-lf","base:biomil-2","base:biomil-plus-1","base:biomil-soy","base:supramil-2","family:alfamino-400-recall-review","family:aptamil-ha2-400","family:bebelac-ha-400","family:bebelac-premature-400","family:biomil-lf-400","family:biomil-plus-3-400","family:pre-aptamil-400","family:truvital-1-400","family:truvital-2-400","family:truvital-ar","pack:nutricia-nutrinidrink-vanilla-400"]);
   assert.match(staff.entries['family:alfamino-400-recall-review'].text,/مجوز مصرف یا عرضه نیست/);
@@ -2504,4 +2517,91 @@ test('Salbutrex maker storage applies only to Jaber 100 and Irox regular baby sh
  const shampoo=getCatalogReferenceProfile('pack:irox-baby-shampoo');
  assert.equal(shampoo?.reportedPackFa,'۲۰۰ گرم');
  assert.equal(shampoo?.storageExact,false);
+});
+
+test('Jaber Flutizox 125 storage is scoped to the 120-puff pack, not a discard interval', () => {
+  const productKey = 'pack:flutizox-jaber-mdi-125-120';
+  const row = getCatalogReferenceProfile(productKey);
+  assert.ok(row?.storageExact);
+  assert.equal(row.reportedPackFa, '۱۲۰ پاف');
+  assert.ok(!row.missingFields.includes('storageExact'));
+  assert.equal(row.storageFa, 'زیر ۳۰ درجه، دور از رطوبت زیاد، سرما، یخ‌زدگی و دسترس کودکان. به مخزن تحت فشار ضربه نزنید و حتی پس از خالی شدن آن را در آتش نیندازید.');
+  assert.doesNotMatch(row.afterOpeningNoteFa ?? '', /[0-9۰-۹]|هفته|ماه|روز/);
+  const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey }));
+  assert.match(html, /زیر ۳۰ درجه.*رطوبت زیاد.*یخ‌زدگی.*تحت فشار.*آتش/);
+});
+
+test('Minoo solution and Soha and Emad suspensions keep separate verified storage directions', () => {
+  for (const [productKey, expected] of [["family:acetaminophen-emad","زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری و از یخ‌زدگی محافظت کنید. پیش از هر مصرف شیشه را خوب تکان دهید و بعد از مصرف در آن را محکم ببندید."],["family:minophen-minoo","زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری کنید و از یخ‌زدگی محافظت کنید. بعد از هر مصرف در شیشه را محکم ببندید."],["family:acetaminophen-soha","زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری کنید و از یخ‌زدگی محافظت کنید. قبل از مصرف خوب تکان دهید."]] as const) {
+    const row = getCatalogReferenceProfile(productKey);
+    assert.ok(row?.storageExact);
+    assert.equal(row.storageFa, expected);
+    assert.ok(!row.missingFields.includes('storageExact'));
+    assert.doesNotMatch(row.afterOpeningNoteFa ?? '', /[۰-۹0-9]|هفته|ماه|روز/);
+    const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey }));
+    assert.ok(html.includes(expected));
+    assert.doesNotMatch(html, /shared-storage-guidance/);
+  }
+});
+
+test('Kharazmi Pritifen 60 mL uses the local label without inferring an opening interval', () => {
+  const productKey = 'family:ketotifen-kharazmi-60';
+  const row = getCatalogReferenceProfile(productKey);
+  assert.ok(row?.storageExact);
+  assert.equal(row.reportedPackFa, '60 میلی‌لیتر');
+  assert.equal(row.storageFa, 'زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری و از یخ‌زدگی محافظت کنید.');
+  assert.ok(!row.missingFields.includes('storageExact'));
+  assert.doesNotMatch(row.afterOpeningNoteFa ?? '', /[۰-۹0-9]|هفته|ماه|روز/);
+  const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey }));
+  assert.ok(html.includes(row.storageFa));
+});
+
+test('Tolid Daru Tutti Frutti directions require explicit label selection', () => {
+  const productKey = 'family:azithromycin-toliddaru';
+  const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey }));
+  assert.match(html, /<details data-testid="tutti-frutti-label"/);
+  assert.doesNotMatch(html, /<details[^>]*open[^>]*data-testid="tutti-frutti-label"|<details data-testid="tutti-frutti-label"[^>]*open/);
+  assert.ok(html.includes('ترجیحاً در یخچال'));
+  assert.ok(html.includes('پس از ۱۰ روز دور بریزید'));
+  assert.ok(html.includes('نه طول دورهٔ درمان'));
+  assert.ok(!getCatalogReferenceProfile(productKey)?.storageExact);
+  const other = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey:'family:azithromycin-farabi' }));
+  assert.ok(!other.includes('tutti-frutti-label'));
+});
+
+test('owner-confirmed Iranian package sizes override stale reference gaps without clinical clearance', () => {
+  for (const [key, pack] of [
+    ['family:truvital-ar', '400 گرم'],
+    ['base:aptamil-pepti-2', '400 گرم'],
+    ['family:nystatin-kimazi', '12 میلی‌لیتر'],
+  ] as const) {
+    const profile = getCatalogReferenceProfile(key);
+    assert.ok(profile, key);
+    assert.equal(profile.reportedPackFa, pack, key);
+    assert.equal(profile.reportedPackDisplayFa, pack, key);
+    assert.ok(!profile.missingFields.includes('pack'), key);
+  }
+});
+
+test('previously reviewed matching packs retain their original labels without stale gaps', () => {
+  for (const [key, pack] of [
+    ['pack:darou-afshan-pedia-ad-plus-k', '30 میلی‌لیتر'],
+    ['family:majan-grains-date', '135 گرم'],
+    ['family:proderma-cicavest', '100 میلی‌لیتر'],
+  ] as const) {
+    const profile = getCatalogReferenceProfile(key);
+    assert.ok(profile, key);
+    assert.equal(profile.reportedPackFa, pack, key);
+    assert.ok(!profile.missingFields.includes('pack'), key);
+  }
+});
+
+test('Kimazi 12 mL is finished volume; discard clock starts at preparation', () => {
+  const productKey = 'family:nystatin-kimazi';
+  const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey }));
+  assert.match(html, /دو مرحله تا خط نشانه/);
+  assert.match(html, /۱۲ میلی‌لیتر حجم نهایی سوسپانسیون است، نه مقدار آب/);
+  assert.match(html, /یخچال.*یخ‌زدگی/);
+  assert.match(html, /۷ روز پس از تهیه/);
+  assert.doesNotMatch(html, /۷ تا ۱۴ روز|مهلت پس از تهیه مشخص نشده/);
 });

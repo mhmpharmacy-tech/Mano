@@ -110,8 +110,8 @@ export const PharmacistPortalScreen: React.FC = () => {
 
         </div>
 
-        {/* 3 Core Pharmacist Desk Tools */}
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+        {/* Pharmacist desk tools */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <button
             type="button"
             onClick={() => {
@@ -175,6 +175,12 @@ export const PharmacistPortalScreen: React.FC = () => {
               </p>
             </div>
             <ArrowLeft aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-[var(--mano-muted)] transition-transform group-hover:-translate-x-0.5 group-hover:text-[var(--mano-plum)]" />
+          </button>
+          <button type="button" onClick={() => navigate({ name: 'product-atlas' })} data-testid="pharmacist-quick-atlas"
+            className="group flex min-h-[84px] min-w-0 items-start gap-3 rounded-[18px] border border-[var(--mano-plum-border)] bg-[var(--mano-surface)] p-3.5 text-start shadow-[var(--mano-shadow-card)] transition-colors hover:border-[var(--mano-plum)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]">
+            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]"><ManoFeatureGlyph iconKey="Pill" className="h-5 w-5" /></span>
+            <span className="min-w-0 flex-1"><span className="block text-xs font-extrabold text-[var(--mano-ink)]">اطلس و مقایسه بسته‌ها</span><span className="mt-1 block break-words text-xs leading-6 text-[var(--mano-muted)]">جست‌وجوی فرآورده و بررسی مشخصات ثبت‌شده</span></span>
+            <ArrowLeft aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-[var(--mano-muted)]" />
           </button>
         </div>
       </section>

@@ -218,15 +218,6 @@
       ],
       "scope": "general"
     },
-    "family:minophen-minoo": {
-      "row": 240,
-      "name": "مینوفن، استامینوفن محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر",
-      "text": "راهنمای عمومی، نه برچسب این بسته: در ظرف اصلی با درپوش بسته، دور از گرمای زیاد، رطوبت و دسترس کودکان نگه دارید.",
-      "sources": [
-        "https://www.medlineplus.gov/druginfo/meds/a681004.html"
-      ],
-      "scope": "general"
-    },
     "family:novafen-children-alhavi": {
       "row": 253,
       "name": "نوافن کودکان — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
@@ -734,5 +725,20 @@
       ],
       "scope": "general"
     }
+  },
+  "tuttiFruttiLabel": {
+    "key": "family:azithromycin-toliddaru",
+    "manufacturerFa": "داروسازی تولید دارو",
+    "strength": "200 mg/5 mL",
+    "pack": "30 میلی‌لیتر",
+    "title": "فقط توتی‌فروتی تولیددارو ۲۰۰ میلی‌گرم در ۵ میلی‌لیتر، حجم نهایی ۳۰ میلی‌لیتر",
+    "match": "روی بستهٔ من «ترجیحاً در یخچال» نوشته شده است",
+    "text": "پودر خشک: داخل جعبه، زیر ۳۰ درجه و دور از نور و رطوبت. پس از تهیه: زیر ۳۰ درجه، ترجیحاً در یخچال، بدون یخ‌زدگی. باقی‌مانده را پس از ۱۰ روز دور بریزید.",
+    "note": "این مهلت از زمان تهیه است، نه طول دورهٔ درمان. اگر برچسب متفاوت است، دستور همان بسته را رعایت کنید.",
+    "sources": [
+      "https://zibalife.ir/drug-search/app/img/f4e88ce7-fe7d-4e0d-befb-51f227bef09f.jpg",
+      "https://zibalife.ir/drug-search/app/img/3f81d1a0-bfc1-4396-962e-c1a54f56c59b.jpg"
+    ],
+    "approvedOn": "2027-01-01"
   }
 }

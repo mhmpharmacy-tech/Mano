@@ -158,6 +158,8 @@ data class CatalogReferenceProfile(
     val redFlagsFa: String? = null,
     val storageFa: String,
     val afterOpeningNoteFa: String? = null,
+    val packageStorageFa: String? = null,
+    val foreignLabelOnly: Boolean = false,
     val storageExact: Boolean,
     val recallNoticeFa: String?,
     val g6pdRiskFa: String?,
@@ -202,7 +204,25 @@ data class CatalogReferenceProfile(
         }
 }
 
-fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}"): Map<String, CatalogReferenceProfile> {
+fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}", packsRaw: String = "{}"): Map<String, CatalogReferenceProfile> {
+    val packs = runCatching {
+        val header = JSONObject(packsRaw)
+        require(header.optInt("schemaVersion") == 1 && header.optString("scope") == "package_size_only")
+        require(header.optString("authority") == "owner_pharmacist_confirmation")
+        require(header.opt("clinicalApprovalGranted") == false && header.opt("labelVerificationGranted") == false)
+        val rows = header.getJSONArray("entries")
+        val confirmed = mutableMapOf<String, Pair<String, String>>()
+        for (i in 0 until rows.length()) {
+            val row = rows.getJSONObject(i)
+            val status = row.optString("status")
+            if (status != "resolved_owner_confirmed" && status != "resolved_prior_review") continue
+            val id = row.getString("key")
+            val size = row.getString("pack")
+            require(id.isNotBlank() && size.isNotBlank() && id !in confirmed)
+            confirmed[id] = status to size
+        }
+        confirmed.toMap()
+    }.getOrDefault(emptyMap())
     val guidance = runCatching { JSONObject(counselingRaw) }.getOrNull()?.takeIf {
         it.optInt("schemaVersion") == 1 && it.optString("scope") == "educational_only"
     }?.optJSONObject("entries")
@@ -282,6 +302,10 @@ fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}"): Ma
                 !url.contains("vertexaisearch") &&
                 !url.contains("grounding-api-redirect")
         }
+        val packReview = packs[key]
+        val ownerSize = packReview?.takeIf { it.first == "resolved_owner_confirmed" }?.second
+        val priorMatches = packReview != null && packReview.first == "resolved_prior_review" &&
+            packReview.second == optNullableString(obj, "reportedPackFa")
         result[key] = CatalogReferenceProfile(
             key = key,
             supplementCounseling = if (obj.optString("group") == "supplement") guidance?.optJSONObject(key)?.let { g ->
@@ -303,8 +327,8 @@ fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}"): Ma
             dosageFormFa = optNullableString(obj, "dosageFormFa"),
             reportedStrengthFa = if (ownerConfirmedFort) "12,000 IU/mL" else if (strengthHeld || calciKid) null else optNullableString(obj, "reportedStrengthFa"),
             reportedStrengthDisplayFa = if (ownerConfirmedFort) "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" else if (calciKid) calciKidNote else if (exactIranSanostolIron) "آهن: ۱۰ میلی‌گرم در هر ۵ میلی‌لیتر، طبق جدول جعبهٔ ایرانی ۱۵۵ میلی‌لیتری. این مقدار ترکیب شربت است، نه دوز مصرف." else if (strengthHeld) heldStrengthNote else optNullableString(obj, "reportedStrengthDisplayFa"),
-            reportedPackFa = optNullableString(obj, "reportedPackFa"),
-            reportedPackDisplayFa = optNullableString(obj, "reportedPackDisplayFa"),
+            reportedPackFa = ownerSize ?: optNullableString(obj, "reportedPackFa"),
+            reportedPackDisplayFa = ownerSize ?: optNullableString(obj, "reportedPackDisplayFa"),
             labelScriptPriority = optNullableString(obj, "labelScriptPriority") ?: "needs_script_check",
             labelScriptNoteFa = optNullableString(obj, "labelScriptNoteFa"),
             manufacturerFa = optNullableString(obj, "manufacturerFa"),
@@ -332,11 +356,16 @@ fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}"): Ma
             redFlagsFa = optNullableString(obj, "redFlagsFa"),
             storageFa = if (storageHeld) storageLabelPending else if (ownerConfirmedFort) "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." else obj.optString("storageFa"),
             afterOpeningNoteFa = if (storageHeld) storageLabelPending else if (ownerConfirmedFort) "مهلت اختصاصی پس از بازکردن تأیید نشده است." else optNullableString(obj, "afterOpeningNoteFa"),
+            packageStorageFa = obj.optJSONObject("packageStorageReview20270101")?.takeIf {
+                it.optString("scope") == "matching_edition_only" && it.optString("key") == key &&
+                    it.opt("pack") == obj.opt("reportedPackFa") && it.opt("strength") == obj.opt("reportedStrengthFa")
+            }?.let { optNullableString(it, "text") },
+            foreignLabelOnly = obj.optJSONObject("storageReview147")?.optString("scope") == "foreign_label_only",
             storageExact = !storageHeld && obj.optBoolean("storageExact", false),
             recallNoticeFa = optNullableString(obj, "recallNoticeFa"),
             g6pdRiskFa = optNullableString(obj, "g6pdRiskFa"),
             identityConflictFa = if (ownerConfirmedFort) null else if (exactIranSanostolIron) "این مقدار فقط برای بستهٔ ایرانی ۱۵۵ میلی‌لیتری با همین جدول تأیید شده و به طرح‌ها یا حجم‌های دیگر تعمیم ندارد." else optNullableString(obj, "identityConflictFa"),
-            missingFields = optStringList(obj, "missingFields"),
+            missingFields = optStringList(obj, "missingFields").filterNot { it == "pack" && (ownerSize != null || priorMatches) },
             completenessScore = obj.optInt("completenessScore", 0).coerceIn(0, 100),
             completenessTier = obj.optString("completenessTier", "basic_reference"),
             sources = if (exactIranSanostolIron) (listOf("https://mosbatesabz.com/wp-content/uploads/2019/01/Multi-Sanostol-With-Iron-Syrup-150-Ml.jpg") + safeSources).distinct() else safeSources,
@@ -490,7 +519,7 @@ fun AtlasProfileCardColorBlocks(
         )
         AtlasCompactColorStrip(
             title = if (profile.storageExact) "نگهداری (ثبت‌شده)" else "نگهداری (عمومی)",
-            value = if (isPharmacistOnlyStorage(profile.key)) "برای شرایط اختصاصی نگهداری با داروساز مشورت کنید." else profile.storageFa,
+            value = atlasFamilyStorageFa(profile),
             icon = Icons.Rounded.Thermostat,
             family = storageFam,
         )
@@ -798,16 +827,31 @@ fun AtlasProfileDetailSections(
             family = storageFam,
         ) {
             Text(
-                text = if (isPharmacistOnlyStorage(profile.key)) "برای شرایط اختصاصی نگهداری با داروساز مشورت کنید." else profile.storageFa,
+                text = atlasFamilyStorageFa(profile),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             val storageAssets = androidx.compose.ui.platform.LocalContext.current.assets
-            val sharedNotes = remember(storageAssets) {
+            val storageData = remember(storageAssets) {
                 runCatching {
                     val data = storageAssets.open("storage-guidance-shared.json").bufferedReader().use { JSONObject(it.readText()) }
-                    data.takeIf { it.optString("audience") == "shared" }?.getJSONObject("entries")
+                    data.takeIf { it.optString("audience") == "shared" }
                 }.getOrNull()
+            }
+            val sharedNotes = storageData?.optJSONObject("entries")
+            storageData?.optJSONObject("tuttiFruttiLabel")?.takeIf {
+                it.optString("key") == profile.key && it.optString("strength") == profile.reportedStrengthFa &&
+                    it.optString("pack") == profile.reportedPackFa && it.optString("manufacturerFa") == profile.manufacturerFa
+            }?.let { label ->
+                var matched by remember(profile.key) { mutableStateOf(false) }
+                Text(label.getString("title"), style = MaterialTheme.typography.bodyMedium)
+                TextButton(onClick = { matched = !matched }) {
+                    Text(if (matched) "بستن راهنمای این بسته" else label.getString("match"))
+                }
+                if (matched) {
+                    Text(label.getString("text"))
+                    Text(label.getString("note"))
+                }
             }
             if (!isPharmacistOnlyStorage(profile.key) && !profile.storageExact) {
                 sharedNotes?.optJSONObject(profile.key)?.takeIf {
@@ -817,7 +861,7 @@ fun AtlasProfileDetailSections(
                     AtlasFieldLine(label, note.optString("text"))
                 }
             }
-            (if (isPharmacistOnlyStorage(profile.key)) null else atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa))?.let { afterOpen ->
+            (if (hideReferenceStorageFromFamily(profile) || profile.packageStorageFa != null) null else atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa))?.let { afterOpen ->
                 HorizontalDivider(color = storageFam.border)
                 AtlasFieldLine("ماندگاری و نکات پس از بازشدن یا آماده‌سازی", afterOpen)
             }
@@ -1259,3 +1303,11 @@ internal fun isPharmacistOnlyStorage(key: String): Boolean = key in setOf(
     "family:stadin-dc-raha-200",
     "family:stadin-d-raha-200",
 )
+
+internal fun hideReferenceStorageFromFamily(profile: CatalogReferenceProfile): Boolean =
+    isPharmacistOnlyStorage(profile.key) ||
+        profile.foreignLabelOnly
+
+internal fun atlasFamilyStorageFa(profile: CatalogReferenceProfile): String =
+    if (hideReferenceStorageFromFamily(profile)) "برای شرایط اختصاصی نگهداری با داروساز مشورت کنید."
+    else profile.packageStorageFa ?: profile.storageFa

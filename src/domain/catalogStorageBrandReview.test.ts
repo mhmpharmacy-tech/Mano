@@ -54,12 +54,13 @@ test('supplements and all other non-medicine products always keep their own iden
  for(const row of other)assert.ok(!groupedKeys.has(row.key),row.key);
 });
 
-test('partial manufacturer storage statement must not infer the constituted suspension lifetime',()=>{
+test('Kimazi leaflet covers only its own reconstituted suspension',()=>{
  const p=productStorageEvidence('family:nystatin-kimazi');
  assert.ok(p);
- assert.match(p.before,/مرحله نگهداری.*تفکیک نشده/);
- assert.match(p.after,/مشخص نشده/);
- assert.match(p.discard,/مشخص نشده/);
+ assert.match(p.before,/زیر ۳۰.*نور و رطوبت/);
+ assert.match(p.after,/یخچال.*یخ‌زدگی/);
+ assert.match(p.discard,/۷ روز پس از تهیه/);
+ assert.ok(p.sources.includes('https://kimiakalarazi.com/wp-content/uploads/2025/05/Leaflet-Nystatin-2.jpg'));
  assert.equal(productStorageEvidence('family:nystat-jaber'),undefined);
  assert.equal(productStorageEvidence('family:nystatin-emad'),undefined);
 });

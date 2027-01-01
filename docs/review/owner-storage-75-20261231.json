@@ -112,7 +112,25 @@
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "طبق برچسب مینوفن مینو ۶۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "family:minophen-minoo",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:volotil-kharazmi",
@@ -250,6 +268,25 @@
       "reviewOnly": true,
       "releaseApproved": false,
       "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "طبق جعبه ادوی‌کید الحاوی ۱۲۰ میلی‌لیتری، در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "family:adwikid-alhavi",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:ibukim-hakim",

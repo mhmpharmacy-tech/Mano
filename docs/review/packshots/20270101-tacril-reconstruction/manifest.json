@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "createdOn": "2027-01-01",
+  "baseMain": "3ab2d27a17c7729d3f2a941cd64bd0bf43c1f8a3",
+  "sourceWorkflow": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/53041104568",
+  "rows": [
+    {
+      "productKey": "family:tacril-tehranchemie-003-30",
+      "referencePage": "https://digionlinepharmacy.com/product/tacril-0-03-topical-oint/",
+      "sourceOriginalPath": "docs/review/packshots/20270101-tacril-reconstruction/tacril-003-source.jpg",
+      "sourceOriginalSha256": "e67b13da221a86bd6f48f11c414ecfa31fb368f9d7a800e6da5b6e2f999d6ffc",
+      "generatedOriginalPath": "docs/review/packshots/20270101-tacril-reconstruction/tacril-003-generated.png",
+      "generatedOriginalSha256": "471b3c4653780d701969eb19713f3049a10cc7b0493f3d2c50adb38b831a4df1",
+      "displayPath": "/assets/images/packshot-upgrades/aa1c1e7ba394be662ae19ea7d0922f3754625936477854354e4f3703c0b9e324.webp",
+      "displaySha256": "aa1c1e7ba394be662ae19ea7d0922f3754625936477854354e4f3703c0b9e324",
+      "origin": "reference_reconstruction_from_watermarked_market_photo",
+      "rights": "owner_attested_republication",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "publicScope": "visual_identification_only",
+      "note": "Reconstructed small printed text may differ from the actual carton. Read strength and directions from the user's real pack and reviewed text."
+    },
+    {
+      "productKey": "family:tacril-tehranchemie-01-30",
+      "referencePage": "https://digionlinepharmacy.com/product/tacril-0-1-topical-oint/",
+      "sourceOriginalPath": "docs/review/packshots/20270101-tacril-reconstruction/tacril-01-source.jpg",
+      "sourceOriginalSha256": "3dda9b45e4c9a41375c17f50f1cc80cc178d6a5896168601bb4d7eb898d0f65e",
+      "generatedOriginalPath": "docs/review/packshots/20270101-tacril-reconstruction/tacril-01-generated.png",
+      "generatedOriginalSha256": "ed6e20e3b5d5423c2f496c5843632404b94cd37bad79f132f09f3c35c8b53c09",
+      "displayPath": "/assets/images/packshot-upgrades/74699e93e58d70a38a4c36890edfcf35d43e2242c93eee0a6f89783aac4be9ef.webp",
+      "displaySha256": "74699e93e58d70a38a4c36890edfcf35d43e2242c93eee0a6f89783aac4be9ef",
+      "origin": "reference_reconstruction_from_watermarked_market_photo",
+      "rights": "owner_attested_republication",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "publicScope": "visual_identification_only",
+      "note": "Reconstructed small printed text may differ from the actual carton. Read strength and directions from the user's real pack and reviewed text."
+    }
+  ],
+  "entries": []
+}

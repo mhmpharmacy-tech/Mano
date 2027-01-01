@@ -155,6 +155,18 @@ export const HomeScreen: React.FC = () => {
               </div>
             </div>
 
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                data-testid="home-search-btn" data-reference-search
+                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-5 py-2.5 text-xs font-bold text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-glass)] backdrop-blur-md transition-all hover:bg-[var(--mano-surface)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] sm:w-auto"
+              >
+                <Search aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
+                <span>جست‌وجوی سریع علائم، دارو، مکمل یا بیماری کودک…</span>
+              </button>
+            </div>
+
             {/* Start by family need, not a medication name */}
             <div className="mano-stagger-grid grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3 pt-1">
               <button
@@ -234,39 +246,11 @@ export const HomeScreen: React.FC = () => {
                   <ShieldAlert aria-hidden="true" className="h-4 w-4 shrink-0" />
                   <span className="min-w-0 break-words text-center">راهنمای اورژانس</span>
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => navigate(FEATURES['ask-pharmacist'].route)}
-                  data-testid="hero-quick-pharmacist-btn"
-                  className="group inline-flex min-h-[44px] min-w-0 max-w-full flex-wrap items-center justify-center gap-[6px] rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-[12px] py-[8px] text-[13px] font-semibold leading-[20px] tracking-normal text-[var(--mano-plum-ink)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-plum)] hover:text-[var(--mano-on-plum)] active:scale-[0.98] sm:w-auto sm:text-[13.5px]"
-                >
-                  <ManoFeatureGlyph iconKey="NotebookPen" className="h-4 w-4 shrink-0" />
-                  <span className="min-w-0 break-words text-center">تنظیم پرسش دارویی</span>
-                  <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 ease-[var(--mano-ease-spring)] group-hover:-translate-x-0.5" />
-                </button>
               </div>
             </div>
 
             <p className="orbit-wide orbit-intro">محاسبه حجم دارو، بررسی علائم و راهنمای مکمل‌های کودک در کنار پزشک و داروساز</p>
-            <div className="flex flex-wrap items-center gap-3 border-t border-[var(--mano-primary-border)]/60 pt-4 dark:border-white/15">
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                data-testid="home-search-btn" data-reference-search
-                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-5 py-2.5 text-xs font-bold text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-glass)] backdrop-blur-md transition-all hover:bg-[var(--mano-surface)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] sm:w-auto"
-              >
-                <Search aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
-                <span>جست‌وجوی سریع علائم، دارو، مکمل یا بیماری کودک…</span>
-              </button>
-            </div>
-            <div className="orbit-wide orbit-topics">
-              <button type="button" onClick={()=>navigate({name:'fever-dose'})}>💊 دوز تب‌بر</button>
-              <button type="button" onClick={()=>navigate({name:'supplements-hygiene'})}>☀️ ویتامین D3</button>
-              <button type="button" onClick={()=>navigate({name:'symptoms'})}>🌡️ بررسی تب</button>
-              <button type="button" onClick={()=>navigate({name:'product-atlas'})}>🧴 اطلس دارو</button>
-              <button type="button" onClick={()=>navigate({name:'vaccines'})}>📅 تقویم واکسن</button>
-            </div>
+
           </div>
 
           {/* Floating MANO Mascot on Desktop */}
@@ -287,6 +271,22 @@ export const HomeScreen: React.FC = () => {
               </picture>
             </div>
           </div>
+          <nav className="orbit-wide orbit-quick-rail" aria-label="دسترسی سریع مانو کید">
+            <h2>دسترسی سریع</h2>
+            {([
+              { label: 'دوز تب‌بر', icon: 'Calculator', route: { name: 'fever-dose' } },
+              { label: 'ویتامین D3', icon: 'Droplets', route: { name: 'supplements-hygiene' } },
+              { label: 'بررسی تب', icon: 'Thermometer', route: { name: 'symptoms' } },
+              { label: 'اطلس دارو', icon: 'Pill', route: { name: 'product-atlas' } },
+              { label: 'تقویم واکسن', icon: 'ClipboardList', route: { name: 'vaccines' } },
+            ] as const).map(({ label, icon, route }) => (
+              <button key={route.name} type="button" onClick={() => navigate(route)}>
+                <ManoFeatureGlyph iconKey={icon} className="size-5 shrink-0" />
+                <span>{label}</span>
+                <ChevronLeft aria-hidden="true" className="size-4 shrink-0" />
+              </button>
+            ))}
+          </nav>
         </div>
       </section>
       <div className="orbit-profile-strip">
