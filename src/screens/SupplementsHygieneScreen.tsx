@@ -1,3 +1,4 @@
+import { CatalogToolsDisclosure, FamilyMedicationCatalog, SUPPLEMENT_CATALOG_GROUPS } from '../components/FamilyMedicationCatalog.tsx';
 import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -173,7 +174,7 @@ function AgeFilterIcon({ id }: { id: AgeFilter }) {
   }
 }
 
-export const SupplementsHygieneScreen: React.FC<{
+const SupplementGuides: React.FC<{
   initialTab?: CareGuideTab;
   initialGuideId?: string;
   initialVariantId?: string;
@@ -284,7 +285,7 @@ export const SupplementsHygieneScreen: React.FC<{
           initialVariantId={initialVariantId}
           onOpenVariant={(id) => navigate({ name: 'supplements-hygiene', initialGuideId: selectedGuide.id, initialVariantId: id })}
           onBackToProducts={() => selectedGuide.id === 'supp_food_cereal' ? navigate({name:'supplements-hygiene',initialTab:'food_supplements'}) : navigate({ name: 'supplements-hygiene', initialGuideId: selectedGuide.id })}
-          onBack={() => initialGuideId ? navigate({ name: 'supplements-hygiene' }) : setSelectedGuide(null)}
+          onBack={() => initialGuideId ? navigate({ name: 'supplements-hygiene', initialTab: activeTab, showGuides: true }) : setSelectedGuide(null)}
           onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
         />
       </div>
@@ -309,7 +310,7 @@ export const SupplementsHygieneScreen: React.FC<{
 
         {activeTab === 'supplements' && (
           <nav className="mano-sheet-section" aria-label="راهنمای خانواده درباره مکمل">
-            <a href="#/faq?guide=nutrition" className="mano-btn-outline min-h-[44px]" data-testid="nutrition-family-guide">آیا کودک به مکمل نیاز دارد؟</a>
+            <a href="#/faq?guide=nutrition" className="mano-btn-outline min-h-[44px]" >آیا کودک به مکمل نیاز دارد؟</a>
           </nav>
         )}
 
@@ -913,4 +914,27 @@ export const SupplementsHygieneScreen: React.FC<{
       ) : null}
     </div>
   );
+};
+
+
+export const SupplementsHygieneScreen: React.FC<{
+  initialTab?: CareGuideTab;
+  initialGuideId?: string;
+  initialVariantId?: string;
+  showGuides?: boolean;
+}> = props => {
+  const { navigate } = useMano();
+  if (props.showGuides || props.initialGuideId || (props.initialTab && props.initialTab !== 'supplements')) {
+    return <SupplementGuides {...props}/>;
+  }
+  return <main className="mano-flow-page space-y-4" dir="rtl" data-testid="supplements-hygiene-screen">
+    <ManoPageHeader variant="sheet" density="compact" accentTone="emerald"
+      titleFa="مکمل‌های کودک" descriptionFa="ترکیبات، شکل و غلظت مکمل را با بسته خود تطبیق دهید."
+      onBackHome={() => navigate({ name: 'home' })}/>
+    <FamilyMedicationCatalog groups={SUPPLEMENT_CATALOG_GROUPS}/>
+    <a href="#/faq?guide=nutrition" data-testid="nutrition-family-guide" className="mano-btn-outline min-h-[44px]">آیا کودک به مکمل نیاز دارد؟</a>
+    <CatalogToolsDisclosure title="راهنماها و سایر محصولات کودک" description="راهنمای مکمل، شیرخشک، غذا و بهداشت">
+      <SupplementGuides {...props}/>
+    </CatalogToolsDisclosure>
+  </main>;
 };

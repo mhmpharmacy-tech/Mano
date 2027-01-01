@@ -1,3 +1,4 @@
+import { familyGuidanceRows } from './FamilyProductFacts.tsx';
 import { CriteriaPicker, CriteriaValues } from './ProductCriteria.tsx';
 import { comparisonName, reviewedComparisonIdentity } from '../domain/atlasComparison.ts';
 import packReviews from '../data/clinical-rules/catalog-owner-confirmed-packs.json';
@@ -140,7 +141,7 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
     }}>
     <summary className="min-h-[44px] cursor-pointer rounded-lg font-extrabold text-[var(--mano-primary)] focus-visible:outline-2"><span className="inline-flex flex-wrap items-center gap-2"><span className="flex size-9 items-center justify-center rounded-xl bg-[var(--mano-primary-soft)]"><Scale aria-hidden="true" className="size-5"/></span>مقایسهٔ کارت‌محور محصولات{selected.length > 0 && <span className="rounded-full bg-[var(--mano-primary-soft)] px-2 py-1 text-xs">{selected.length.toLocaleString('fa-IR')} محصول انتخاب شده</span>}</span></summary>
     {hasOpened && <div className="space-y-4">
-      <p className="text-sm leading-6" data-testid="atlas-compare-category-hint">از یک دسته، دو تا چهار محصول انتخاب کنید. یکسان بودن متن، معادل‌بودن یا مجوز جایگزینی نیست.</p>
+      <p className="text-sm leading-6" data-testid="atlas-compare-category-hint">از یک دسته، دو تا چهار محصول انتخاب کنید. معیارهای اصلی ماده مؤثره، شکل، غلظت، بسته و شرکت هستند. جزئیات مصرف و نگهداری در هر کارت باز می‌شود. یکسان بودن متن به معنی معادل‌بودن یا مجوز جایگزینی نیست.</p>
       <div className="space-y-1">
         <label htmlFor={categoryId} className="flex items-center gap-2 text-sm font-bold"><Layers3 aria-hidden="true" className="size-4 text-[var(--mano-primary)]"/>دستهٔ مقایسه</label>
         <select id={categoryId} value={group ?? ''} onChange={e => { setCategory(e.target.value); reset(); }}
@@ -195,6 +196,16 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
                 </div>;
               })}
             </dl>
+            <details className="rounded-xl border border-[var(--mano-border)] p-2">
+              <summary className="min-h-[44px] cursor-pointer py-2 text-sm font-bold">مصرف، ایمنی و نگهداری</summary>
+              <dl className="space-y-2">
+                {familyGuidanceRows(product.key).map(row => <div key={row.label} className="rounded-lg bg-[var(--mano-surface-soft)] p-2">
+                  <dt className="text-xs font-bold text-[var(--mano-muted)]">{row.label}</dt>
+                  <dd className="text-sm leading-6">{row.value}</dd>
+                </div>)}
+                {!familyGuidanceRows(product.key).length && <p className="text-xs">اطلاعات اختصاصی کافی ثبت نشده است.</p>}
+              </dl>
+            </details>
             <div className="mt-auto rounded-xl border-s-4 border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-3 py-2 text-xs leading-6">
               <p className="flex items-center gap-2 font-bold"><Info aria-hidden="true" className="size-4 shrink-0"/>قبل از انتخاب</p><p>{atlasComparisonTip(product.group, product.reportedIdentity ?? {})}</p>
             </div>
@@ -208,3 +219,4 @@ export function AtlasCompare({ initialCategory }: { initialCategory?: string } =
     </div>}
   </details>;
 }
+
