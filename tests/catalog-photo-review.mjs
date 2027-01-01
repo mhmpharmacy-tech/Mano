@@ -49,6 +49,7 @@ try {
         }
       });
       await page.goto(origin + '/?autostart=1#/supplements-hygiene');
+      await page.getByRole('button', { name: /راهنماها و سایر محصولات کودک/ }).click();
       const catalog = page.getByTestId('catalog-intake-review');
       await catalog.locator('summary').click();
       const items = catalog.locator('li[data-testid^="intake-product-"]');

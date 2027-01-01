@@ -36,6 +36,14 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     assert.ok(await page.getByTestId('symptom-emergency-guide-btn').isVisible());
 
     await openRoute('medicines', 'medicines-screen');
+    const familyCatalog = page.getByTestId('family-medication-catalog');
+    await familyCatalog.waitFor();
+    assert.ok(await familyCatalog.getByRole('searchbox').isVisible());
+    assert.equal(await page.getByTestId('g6pd-active-shield-card').isVisible(), false);
+    await page.getByRole('button', { name: /تنظیمات ایمنی فاویسم/ }).click();
+    assert.ok(await page.getByTestId('g6pd-active-shield-card').isVisible());
+    await page.getByRole('button', { name: /تنظیمات ایمنی فاویسم/ }).click();
+    await page.getByRole('button', { name: /راهنماها و ابزارهای دارویی/ }).click();
     const medicineSearch = page.getByRole('searchbox', { name: 'جست‌وجوی نام دارو' });
     await page.getByRole('button', {name:'جست‌وجو در فهرست داروها'}).click();
     assert.ok(await medicineSearch.evaluate(el => document.activeElement === el));
@@ -75,6 +83,7 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     assert.equal(await medicine.locator('figure').count(), 0, 'A formula query must not return a package in medicine');
 
     await openRoute('supplements-hygiene', 'supplements-hygiene-screen');
+    await page.getByRole('button', { name: /راهنماها و سایر محصولات کودک/ }).click();
     await assertShelf(await openPhotos(), 'supplement');
     assert.ok(await page.getByTestId('quick-academy-link-multivitamin_drops').isVisible());
     await page.getByTestId('tab-formula').click();

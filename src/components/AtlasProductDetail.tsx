@@ -173,7 +173,8 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
           <figcaption className="text-sm leading-7">{revision.caption} · فقط برای شناسایی ظاهری؛ متن برچسب تأیید نشده است.</figcaption>
         </figure>
       </details>)}
-      {entry.visual.limitation&&<details className="text-xs"><summary className="cursor-pointer">جزئیات تصویر</summary><p>{publicPackshotCopy(entry.visual.limitation)}</p></details>}
+      {entry.visual.limitation&&(entry.representative || entry.familyIdentityReference) && <p className="text-xs leading-6 text-[var(--mano-muted)]">{publicPackshotCopy(entry.visual.limitation)}</p>}
+      {entry.visual.limitation&&!entry.representative&&!entry.familyIdentityReference&&<details className="text-xs"><summary className="cursor-pointer">جزئیات تصویر</summary><p>{publicPackshotCopy(entry.visual.limitation)}</p></details>}
       {productKey===proFlorReconstruction.productKey&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="proflor-reconstruction">
         <summary className="cursor-pointer font-bold">نمای جلوی بسته</summary>
         <figure className="space-y-2 pt-3">
