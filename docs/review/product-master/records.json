@@ -446,6 +446,25 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "base:eurhovital-baby-juice",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مولتی‌ویتامین کودکان (به‌همراه یا بدون زینک/آهن)",
+        "formFa": "قطره خوراکی",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/09/EuRho-Vital-New-Baby-Juice-Drops-1.jpg",
+        "reportedCompositionFa": "ویتامین A — 1500 IU / 1 mL، ویتامین D3 — 400 IU / 1 mL، ویتامین E، K، C و گروه B (B1، B2، B3، B5، B6، B7، B9، B12 — ۱۳ ویتامین؛ مقادیر دقیق نیازمند تطبیق جعبه)",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "ویتامین A",
+        "completeFormulaVerified": false
       }
     },
     "base:alhavi-vitokid": {
@@ -572,6 +591,23 @@
         "formFa": "قطره خوراکی",
         "storageFa": "در جای خنک و خشک، دور از نور و دسترس کودکان نگهداری شود و در ظرف محکم بسته باشد.",
         "afterOpeningOrPreparationFa": "در ظرف محکم بسته نگهداری شود."
+      },
+      "productIdentityReview": {
+        "sourceKey": "base:meyer-mim-drops",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مولتی‌ویتامین کودکان (به‌همراه یا بدون زینک/آهن)",
+        "formFa": "قطره خوراکی",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/Mim-Drops-Meyer-2.jpg",
+        "reportedCompositionFa": "ویتامین‌های A، D3، C، B1، B2، B6، B12، آهن و روی (مقادیر دقیق نیازمند تطبیق برچسب)",
+        "compositionScope": "reported_only"
       }
     },
     "base:meyer-mim-syrup": {
@@ -600,6 +636,23 @@
           "inUse": "پس از بازشدن/آماده‌سازی: طبق همان منبع درب بطری محکم بسته شود؛ الزام یخچال مشخص نشده.",
           "discard": "مهلت دورریختن: منبع ثانویه حداکثر ۳ ماه پس از بازشدن را گزارش می‌کند؛ نیازمند تطبیق بسته."
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "base:meyer-mim-syrup",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مولتی‌ویتامین کودکان (به‌همراه یا بدون زینک/آهن)",
+        "formFa": "شربت خوراکی",
+        "referenceLead": "https://www.davacenter.com/product/vitabiotics-orange-syrup-200ml/",
+        "reportedCompositionFa": "آهن (فریک آمونیوم سیترات) + روی (زینک) + مس + سلنیوم + ید، ویتامین‌های گروه B و عصاره بابونه، مقادیر دقیق میلی‌گرمی در هر ۵ میلی‌لیتر در برچسب فارسی جعبه باید کنترل شود",
+        "compositionScope": "reported_only"
       }
     },
     "base:sandrous-multivitamin-zinc": {
@@ -999,6 +1052,25 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "base:vivakids-ferosis-liposomal",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مکمل آهن خوراکی کودکان (قطره، شربت و فرم‌های لیپوزومال/سوکروزومیال)",
+        "formFa": "شربت خوراکی",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/06/فروسیس-لیپوزومال-لیکوئید-ویواکیدز-2.jpg",
+        "reportedCompositionFa": "آهن لیپوزومال (فریک پیروفسفات میکرونایزد، عنصری) — 15 mg / 10 mL، اسید فولیک (ویتامین B9) — 150 mcg / 10 mL، ویتامین B12 — 0.5 mcg / 10 mL",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "آهن لیپوزومال (فریک پیروفسفات میکرونایزد، عنصری)، اسید فولیک (ویتامین B9)، ویتامین B12",
+        "completeFormulaVerified": false
       }
     },
     "base:eurhovital-zinc-plus": {
@@ -1137,6 +1209,25 @@
         "noteFa": "پس از بازکردن در یخچال نگهداری شود.",
         "status": "catalog_transcription_only",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "base:vivakids-zinc-plus",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مکمل زینک (روی) مایع کودکان — سولفات، گلوکونات و زینک پلاس",
+        "formFa": "شربت خوراکی",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2025/11/شربت-زینک-پلاس-ویواکیدز-5.webp",
+        "reportedCompositionFa": "زینک (روی) — 5 mg / 5 mL (10 mg / 10 mL)، ویتامین‌های گروه B (B-complex) و کولین (مقادیر دقیق نیازمند تطبیق با برچسب فارسی)",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "زینک (روی)",
+        "completeFormulaVerified": false
       }
     },
     "base:alhavi-neo-zinc": {
@@ -1903,6 +1994,23 @@
         "noteFa": "مستند بروشوری: دمای یخچال/اتاق بسته به سویه و فرم روی بسته متفاوت است؛ در جای خشک، با درِ کاملاً بسته و دور از رطوبت نگه دارید و تاریخ پس از بازشدن را روی جعبه ثبت کنید.",
         "status": "catalog_transcription_only",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "base:zisttakhmir-kidilact",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
+        "formFa": "ساشه / پودر خوراکی",
+        "referenceLead": "https://daroohome.com/p/ساشه-کیدی-لاکت-زیست-تخمیر/",
+        "reportedCompositionFa": "۱۰ سویه پروبیوتیک (لاکتوباسیلوس‌ها، بیفیدوباکتریوم‌ها و استرپتوکوکوس ترموفیلوس)، فروکتوالیگوساکارید (FOS)",
+        "compositionScope": "reported_only"
       }
     },
     "base:zisttakhmir-kidilact-zinc": {
@@ -1941,6 +2049,25 @@
         "noteFa": "مستند بروشوری: دمای یخچال/اتاق بسته به سویه و فرم روی بسته متفاوت است؛ در جای خشک، با درِ کاملاً بسته و دور از رطوبت نگه دارید و تاریخ پس از بازشدن را روی جعبه ثبت کنید.",
         "status": "catalog_transcription_only",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "base:zisttakhmir-kidilact-zinc",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
+        "formFa": "ساشه / پودر خوراکی",
+        "referenceLead": "https://ebneyamin.ir/Store/ساشه-کیدی-لاکت-زینک-زیست-تخمیر-15-عددی/",
+        "reportedCompositionFa": "۷ سویه پروبیوتیک (شامل بیفیدوباکتریوم اینفنتیس)، زینک گلوکونات — 5 mg در هر ساشه، فروکتوالیگوساکارید (FOS)",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "زینک گلوکونات",
+        "completeFormulaVerified": false
       }
     },
     "base:zisttakhmir-kidiguard": {
@@ -2204,6 +2331,23 @@
           "inUse": "پس از بازشدن/آماده‌سازی: شرایط نگهداری مخلوط آماده در منبع مشخص نشده؛ دستور قطره به ساشه تعمیم داده نشود.",
           "discard": "مهلت دورریختن: مهلت مخلوط آماده مشخص نشده؛ بروشور اصلی بررسی شود."
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "base:gmp-prokid-sachet",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
+        "formFa": "ساشه / پودر خوراکی",
+        "referenceLead": "https://daroozhi.com/brand/gostaresh-milad-pharmed/",
+        "reportedCompositionFa": "سویه‌های پروبیوتیک (جزئیات سویه‌ها نیازمند تطبیق برچسب)",
+        "compositionScope": "reported_only"
       }
     },
     "base:gmp-protect-pouya": {
@@ -2285,6 +2429,25 @@
           "inUse": "پس از بازشدن/آماده‌سازی: طبق راهنمای سازنده، پس از مخلوط کردن با غذای غیر داغ یا مایع، بلافاصله مصرف شود.",
           "discard": "مهلت دورریختن: برای مخلوط آماده، سازنده مصرف بلافاصله را ذکر کرده است؛ مهلت نگهداری اضافه تأیید نشده."
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "base:parsilact-kidiflora",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "پروبیوتیک؛ سویه نامشخص",
+        "formFa": "ساشه خوراکی",
+        "referenceLead": "https://www.parsilact.com/product/life5/",
+        "reportedCompositionFa": "Limosilactobacillus reuteri (شناسه سویه نامشخص)",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "لاکتوباسیلوس روتری",
+        "completeFormulaVerified": false
       }
     },
     "base:yomogi-capsule": {
@@ -3062,6 +3225,25 @@
           "value": 30,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "base:pediabest-sleep",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "فرآورده‌های خواب کودکان — ملاتونین و شربت‌های آرام‌بخش گیاهی",
+        "formFa": "شربت خوراکی",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/09/944522870820242541.webp",
+        "reportedCompositionFa": "ملاتونین — 1 mg / 10 mL (0.5 mg / 5 mL)، عصاره بادرنجبویه (Melissa officinalis) — 250 mg / 10 mL (125 mg / 5 mL)، عصاره گل ساعتی (Passiflora incarnata) — 200 mg / 10 mL (100 mg / 5 mL)، ویتامین B1، ویتامین B6 و زینک (مقادیر دقیق نیازمند تطبیق با برچسب)",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "ملاتونین، عصاره بادرنجبویه (Melissa officinalis)، عصاره گل ساعتی (Passiflora incarnata)",
+        "completeFormulaVerified": false
       }
     },
     "base:arsham-baby-sleep": {
@@ -4714,6 +4896,22 @@
           "value": 30,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:trulac-wheat-milk",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "غذای کمکی کودک",
+        "formFa": "پودر غله‌ای کودک",
+        "referenceLead": "https://daroomaroo.com/product-category/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%85%DA%A9%DB%8C/",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "family:pelargin-kids": {
@@ -9821,6 +10019,25 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "formFa": "شربت",
         "storageFa": "در جای خشک و خنک، محافظت‌شده از گرما و نور نگهداری شود."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:kidssi-appetite",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مکمل رشد و اشتهای کودکان",
+        "formFa": "شربت",
+        "referenceLead": "https://darumika.com/wp-content/uploads/2024/01/22-41.webp",
+        "reportedCompositionFa": "عصاره ریشه کاسنی + تخم شنبلیله + ژل رویال + اینولین + زینک + منگنز + ویتامین‌های C، D3، بیوتین و گروه B",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "عصاره ریشه کاسنی، عصاره تخم شنبلیله، ژل رویال، اینولین، ویتامین C، ویتامین B3، زینک",
+        "completeFormulaVerified": false
       }
     },
     "family:argibest-nutribest": {
@@ -10011,6 +10228,24 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "formFa": "شربت",
         "storageFa": "شواهد ۲۰۲۶۱۲۲۳: پس از بازشدن (30 روز): یخچال؛ شرکت در متن صفحه برای این شرط دمای عددی درج نکرده است."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:pediabest-multivitamin",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مولتی‌ویتامین خوراکی؛ مرجع اولیه",
+        "formFa": "شربت",
+        "referenceLead": "https://sabads.com/product/pedia-best-multivitamin/",
+        "reportedCompositionFa": "ویتامین A، ویتامین D3، ویتامین E، ویتامین C، ویتامین B1، ویتامین B2، نیاسین (B3)، پانتوتنیک اسید (B5)، ویتامین B6، اسید فولیک (B9)، ویتامین B12",
+        "compositionScope": "amountsByServing",
+        "quantifiedIngredientsFa": "ویتامین A، ویتامین D3، ویتامین E، ویتامین C، ویتامین B1، ویتامین B2، نیاسین (B3)، پانتوتنیک اسید (B5)، ویتامین B6، اسید فولیک (B9)، ویتامین B12",
+        "completeFormulaVerified": false
       }
     },
     "family:colicez-vitane": {
@@ -10062,6 +10297,24 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:colicez-vitane",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "فرآورده‌های کمکی کولیک نوزاد",
+        "formFa": "قطره",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/10/Vitane-Colicez-Oral-Drops-30.jpg",
+        "reportedCompositionFa": "سایمتیکون، روغن شوید، روغن رازیانه",
+        "compositionScope": "amountsByServing",
+        "quantifiedIngredientsFa": "سایمتیکون، روغن شوید، روغن رازیانه",
+        "completeFormulaVerified": false
       }
     },
     "family:gripe-mixture-nurse-harveyse": {
@@ -10269,6 +10522,22 @@
           "value": 12,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:firooz-zinc-10-50",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "کرم و محافظ ناحیه پوشک",
+        "formFa": "کرم",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Firooz-Zinc-Oxide-Cream-10-50-g.jpg",
+        "reportedCompositionFa": "زینک اکساید",
+        "compositionScope": "name_only"
       }
     },
     "family:ardene-nappy": {
@@ -10642,6 +10911,22 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:sunsafe-kids-spf30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "ضدآفتاب کودک",
+        "formFa": "کرم",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2020/06/Sunsafe-Sunblock-Cream-SPF30-For-Kids-50-gr-english-description-%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%D8%A7%D8%AA-%D8%A7%D9%86%DA%AF%D9%84%DB%8C%D8%B3%DB%8C-%DA%A9%D8%B1%D9%85-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-SPF30-%D8%B3%D8%A7%D9%86-%D8%B3%DB%8C%D9%81-50-%DA%AF%D8%B1%D9%85.webp",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "family:similac-neosure-400": {
@@ -10806,6 +11091,22 @@
           "value": 3,
           "unit": "week"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:pediasure-fsmp-400",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "تغذیه تخصصی و تقویتی کودک",
+        "formFa": "پودر مکمل غذایی",
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D9%BE%D8%AF%DB%8C%D8%A7%D8%B4%D9%88%D8%B1-pediasure-3.jpg",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "family:guigoz-2-400": {
@@ -12082,6 +12383,22 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "formFa": "قطره خوراکی",
         "storageFa": "شواهد ۲۰۲۶۱۲۲۳: پس از بازشدن (30 روز): یخچال؛ شرکت در متن صفحه برای این شرط دمای عددی درج نکرده است."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:pediabest-multivitamin-drops-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مولتی‌ویتامین و مینرال",
+        "formFa": "قطره خوراکی",
+        "referenceLead": "https://www.davacenter.com/product/pedia-best-multi-vitamin-drop-30ml/",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "family:vitane-vitaglobin-drops-30": {
@@ -12250,6 +12567,22 @@
         "noteFa": "پس از بازکردن در یخچال نگهداری شود.",
         "status": "catalog_transcription_only",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:apovital-multivitamin-tropfen-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مولتی‌ویتامین و مینرال",
+        "formFa": "قطره خوراکی",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Apovital-Multivitamin-for-Kids-30.jpg",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "family:eadeh-sunactin-forte-30": {
@@ -20796,6 +21129,25 @@
           "value": 6,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:behestan-prospan-menthol-100",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "خلط‌آور گیاهی؛ مرجع اولیه",
+        "formFa": "محلول خوراکی",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2025/10/1157592942820246631.webp",
+        "reportedCompositionFa": "عصاره خشک برگ عشقه؛ طعم منتول",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "عصاره خشک برگ عشقه (Hedera helix)",
+        "completeFormulaVerified": false
       }
     },
     "family:truvital-1-400": {
@@ -20923,6 +21275,23 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "formFa": "پودر فرمول تخصصی",
         "storageFa": "شواهد ۲۰۲۶۱۲۲۳: در مرجع ایرلند: چهار هفته، جای خنک و خشک، نه یخچال؛ صرفاً برای نسخه آن بازار."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:aptamil-pepti-junior-400",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "شیر خشک تخصصی",
+        "formFa": "پودر فرمول تخصصی",
+        "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D9%BE%D8%AA%DB%8C-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1/",
+        "reportedCompositionFa": "پروتئین وی به‌طور گسترده هیدرولیزشده + MCT؛ مقادیر نیازمند برچسب",
+        "compositionScope": "reported_only"
       }
     },
     "family:aptamil-ha2-400": {
@@ -20996,6 +21365,22 @@
           "value": 4,
           "unit": "week"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:aptamil-pdf-400",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "شیر خشک تخصصی",
+        "formFa": "پودر فرمول تخصصی",
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%DB%8C-%D8%AF%DB%8C-%D8%A7%D9%81-Aptamil-PDF-Milk-Powder-2.jpg",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "family:biomil-plus-2-400": {
@@ -21109,6 +21494,23 @@
           "value": 30,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:biomil-ar-400",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "شیر خشک تخصصی",
+        "formFa": "پودر فرمول تخصصی",
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%A7%DB%8C-%D8%A2%D8%B1-Biomil-AR-3.jpg",
+        "reportedCompositionFa": "پروتئین شیر و نشاسته گزارش‌شده؛ ترکیب کمی تأیید نشده",
+        "compositionScope": "reported_only"
       }
     },
     "family:bebjunior-400": {
@@ -21292,6 +21694,22 @@
           "value": 4,
           "unit": "week"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:sma-pro-1-400",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "شیر خشک معمولی نوزاد و کودک",
+        "formFa": "پودر",
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%D8%B4%DB%8C%D8%B1%D8%AE%D9%88%D8%A7%D8%B1%D8%A7%D9%86-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA%D9%88%D9%84%D8%AF-%D8%A7%D8%B3-%D8%A7%D9%85-%D8%A7%DB%8C-%D9%BE%D8%B1%D9%88-SMA-Pro-First-Infant-Milk-From-Birth-2.jpg",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "family:sma-pro-2-400": {
@@ -21330,6 +21748,22 @@
           "value": 4,
           "unit": "week"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:sma-pro-2-400",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "شیر خشک معمولی نوزاد و کودک",
+        "formFa": "پودر",
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/شیر-خشک-تکمیلی-از-شش-ماهگی-به-بعد-اس-ام-ای-پرو-SMA-Pro-Follow-on-Milk-6-Plus-Months-2.jpg",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "family:supramil-3-400": {
@@ -21372,6 +21806,23 @@
           "value": 1,
           "unit": "hour"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:supramil-3-400",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "غذای کمکی کودک",
+        "formFa": "پودر شیر کودکان در حال رشد",
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/سوپرامیل-3-شیر-خشک-Supramil-3-Milk-Powder-3.jpg",
+        "reportedCompositionFa": "شیر کودکان در حال رشد؛ DHA و AA گزارش‌شده",
+        "compositionScope": "reported_only"
       }
     },
     "family:aptakid-pronutra-3plus-400": {
@@ -21471,6 +21922,22 @@
           "value": 3,
           "unit": "week"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:nan-ha-2",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "شیر خشک تخصصی",
+        "formFa": "پودر",
+        "referenceLead": "https://www.nestle.ir/fa/brands/nan-ha2",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "family:truvital-ar": {
@@ -21657,6 +22124,23 @@
         "formFa": "پودر",
         "storageFa": "پودر در جای خشک و خنک نگهداری شود.",
         "afterOpeningOrPreparationFa": "پودر خشک تا ۳۰ روز پس از باز کردن قوطی مصرف شود. شیر آماده‌شده را ظرف یک ساعت مصرف کنید."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:biomil-plus-junior-400",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "غذای کمکی کودک",
+        "formFa": "پودر",
+        "referenceLead": "https://daroomaroo.com/wp-content/uploads/2023/11/d8b4db8cd8b1-d8aed8b4daa9-d8a8db8cd988d985db8cd984-d9bed984d8a7d8b3-d8acd988d986db8cd988d8b1-d985d8aed8b5d988d8b5-daa9d988d8afdaa9d8a7_6559fd35b1f91.jpeg",
+        "reportedCompositionFa": "پودر شیر کودکان در حال رشد؛ ترکیب دقیق نیازمند برچسب",
+        "compositionScope": "reported_only"
       }
     },
     "family:kidowit-junior-vitap-500": {
@@ -21710,6 +22194,25 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "formFa": "قطره خوراکی",
         "storageFa": "پیش از بازشدن: بروشور فارسی و انگلیسی ۵ میلی‌لیتری و صفحه سازنده: یخچال ۲ تا ۸ درجه؛ حداکثر یک هفته خارج از یخچال در دمای زیر ۲۵ درجه. | پس از بازشدن/آماده‌سازی: پس از بازشدن، درب ظرف بلافاصله بسته شود؛ در صورت اختلاط با شیر یا غذا، درست پیش از مصرف اضافه شود. شرایط نگهداری عمومی بروشور رعایت شود. | مهلت دورریختن: طبق بروشور رسمی، حداکثر یک ماه پس از بازشدن بطری؛ تاریخ انقضای زودتر رعایت شود. | شواهد ۲۰۲۶۱۲۲۳: ۲ تا ۸ درجه؛ طبق سازنده حداکثر یک هفته بیرون یخچال در دمای زیر ۲۵ درجه."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:farabiotic-ramnoflor-drops-5",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "پروبیوتیک یا سین‌بیوتیک",
+        "formFa": "قطره خوراکی",
+        "referenceLead": "https://farabiotic.com/fa_ir/ramnoflor/",
+        "reportedCompositionFa": "Lactobacillus rhamnosus؛ شناسه سویه نیازمند تطبیق",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "Lactobacillus rhamnosus (سلول فعال لیوفیلیزه)",
+        "completeFormulaVerified": false
       }
     },
     "family:farabiotic-ramnoflor-sachet-10": {
@@ -21739,6 +22242,25 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "formFa": "ساشه خوراکی",
         "storageFa": "پیش از بازشدن: طبق صفحه رسمی سازنده، یخچال ۲ تا ۸ درجه، دور از رطوبت و آفتاب مستقیم؛ مهلت خارج از یخچال مشخص نشده. | پس از بازشدن/آماده‌سازی: محتوا با غذا یا مایع خنک مخلوط و بلافاصله مصرف شود؛ نوشیدنی گرم، گازدار یا تخمیری مناسب نیست. | مهلت دورریختن: مصرف بلافاصله پس از اختلاط؛ صفحه سازنده زمان کمتر از ۳۵ دقیقه را ذکر کرده است. به عنوان مهلت پایداری آزمایشگاهی تلقی نشود. | شواهد ۲۰۲۶۱۲۲۳: صفحه سازنده: ۲ تا ۸ درجه، دور از رطوبت و نور مستقیم."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:farabiotic-ramnoflor-sachet-10",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "پروبیوتیک یا سین‌بیوتیک",
+        "formFa": "ساشه خوراکی",
+        "referenceLead": "https://farabiotic.com/fa_ir/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B1%D8%A7%D9%85%D9%86%D9%88%D9%81%D9%84%D9%88%D8%B1/",
+        "reportedCompositionFa": "Lacticaseibacillus rhamnosus (LGG گزارش‌شده)؛ مقدار CFU نیازمند تطبیق",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "Lacticaseibacillus rhamnosus (LGG)",
+        "completeFormulaVerified": false
       }
     },
     "family:farabiotic-atoflor-drops-5": {
@@ -21768,6 +22290,25 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "formFa": "قطره خوراکی",
         "storageFa": "پیش از بازشدن: طبق صفحه رسمی سازنده، یخچال ۲ تا ۸ درجه؛ حداکثر یک هفته در دمای زیر ۲۵ درجه خارج از یخچال. دور از رطوبت و نور خورشید. | پس از بازشدن/آماده‌سازی: شرایط اختصاصی پس از بازشدن در صفحه سازنده مشخص نشده؛ به غذای داغ اضافه نشود. | مهلت دورریختن: مهلت مصرف پس از بازشدن مشخص نشده است؛ بروشور همان بسته بررسی شود. | شواهد ۲۰۲۶۱۲۲۳: ۲ تا ۸ درجه، دور از نور و رطوبت؛ تحمل حداکثر یک هفته زیر ۲۵ درجه."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:farabiotic-atoflor-drops-5",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "پروبیوتیک یا سین‌بیوتیک",
+        "formFa": "قطره خوراکی",
+        "referenceLead": "https://farabiotic.com/fa_ir/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9/atoflor-drops/",
+        "reportedCompositionFa": "Lactobacillus rhamnosus + Bifidobacterium lactis؛ شناسه سویه نامشخص",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "Lactobacillus rhamnosus + Bifidobacterium lactis",
+        "completeFormulaVerified": false
       }
     },
     "family:farabiotic-sabular-sachet-10": {
@@ -21797,6 +22338,25 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "formFa": "ساشه خوراکی",
         "storageFa": "پیش از بازشدن: اختلاف منابع رسمی: صفحه فعلی سازنده برای بسته ۱۰ ساشه‌ای یخچال ۲ تا ۸ درجه و حداکثر یک هفته زیر ۲۵ درجه را گزارش می‌کند؛ بروشور ۱۴۰۰/۱۲ برای بسته ۱۰ ساشه‌ای نگهداری در دمای اتاق زیر ۲۵ درجه را ذکر کرده است. برچسب همان بسته و نسخه بروشور باید تطبیق داده شود؛ مجوز نگهداری خارج از یخچال به‌صورت قطعی صادر نشده است. | پس از بازشدن/آماده‌سازی: طبق هر دو منبع، با غذا یا مایع خنک مخلوط و بلافاصله مصرف شود؛ به نوشیدنی داغ یا گازدار افزوده نشود. | مهلت دورریختن: هر دو منبع مصرف فوری پس از اختلاط، حداکثر ۳۰ دقیقه، را بیان می‌کنند؛ این زمان مهلت پایداری آزمایشگاهی نیست. تطبیق برچسب فعلی لازم است. | شواهد ۲۰۲۶۱۲۲۳: ۲ تا ۸ درجه؛ تحمل حداکثر یک هفته زیر ۲۵ درجه."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:farabiotic-sabular-sachet-10",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "پروبیوتیک یا سین‌بیوتیک",
+        "formFa": "ساشه خوراکی",
+        "referenceLead": "https://ebneyamin.ir/Store/farabiotic-sabular-250-mg-10-sachets/",
+        "reportedCompositionFa": "Saccharomyces boulardii؛ شناسه سویه نیازمند تطبیق",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "Saccharomyces boulardii (مخمر لیوفیلیزه)",
+        "completeFormulaVerified": false
       }
     },
     "family:farabiotic-reuteflor-sachet-10": {
@@ -21893,6 +22453,23 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:zist-bbcare-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "پروبیوتیک یا سین‌بیوتیک",
+        "formFa": "قطره خوراکی",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/11/wmremove-transformed.jpeg",
+        "reportedCompositionFa": "پروبیوتیک + پری‌بیوتیک؛ سویه‌ها و مقادیر نیازمند تطبیق",
+        "compositionScope": "reported_only"
       }
     },
     "family:zist-wellgut-d3-15": {
@@ -21984,6 +22561,23 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:zist-wellgut-eczema-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "پروبیوتیک یا سین‌بیوتیک",
+        "formFa": "ساشه خوراکی",
+        "referenceLead": "https://darunex.com/wp-content/uploads/2025/01/102582967920247821.jpeg",
+        "reportedCompositionFa": "سه نوع پروبیوتیک + اینولین؛ شناسه سویه‌ها نیازمند تطبیق",
+        "compositionScope": "reported_only"
       }
     },
     "family:zist-wellgut-gum-gut-30": {
@@ -22019,6 +22613,23 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:zist-wellgut-gum-gut-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "پروبیوتیک یا سین‌بیوتیک",
+        "formFa": "قرص جویدنی",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/02/قرص-جویدنی-ول-گات-گام-و-گات-زیست-تخمیر-30-عددی-2.jpg",
+        "reportedCompositionFa": "پروبیوتیک؛ ترکیب کامل نیازمند تطبیق",
+        "compositionScope": "reported_only"
       }
     },
     "family:zist-wellgut-multi-kids-30": {
@@ -22054,6 +22665,23 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:zist-wellgut-multi-kids-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "پروبیوتیک یا سین‌بیوتیک",
+        "formFa": "قرص جویدنی",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2025/02/1657282869720242321.webp",
+        "reportedCompositionFa": "پروبیوتیک + ویتامین‌ها + مواد معدنی؛ مقادیر نیازمند تطبیق",
+        "compositionScope": "reported_only"
       }
     },
     "family:eurhovital-calcikid-200": {
@@ -22437,6 +23065,25 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:arian-calcipower-300",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مکمل کلسیم و استخوان",
+        "formFa": "شربت خوراکی",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2025/11/شربت-کلسی-پاور-2.webp",
+        "reportedCompositionFa": "کلسیم + ویتامین D3؛ سایر مواد معدنی نیازمند تطبیق",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "کلسیم (کربنات)، منیزیم (دریایی)، زینک (روی)، ویتامین D3",
+        "completeFormulaVerified": false
       }
     },
     "family:apovital-omega3-150": {
@@ -23087,6 +23734,25 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:abian-liquo-up-250",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مکمل آمینواسیدی رشد",
+        "formFa": "شربت خوراکی",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/11/99.jpg",
+        "reportedCompositionFa": "ال آرژینین + ویتامین‌ها و مواد معدنی؛ ترکیب کمی نیازمند تطبیق",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "ال-آرژینین",
+        "completeFormulaVerified": false
       }
     },
     "family:vitamediq-tallfactor-240": {
@@ -23128,6 +23794,25 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:vitamediq-tallfactor-240",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مکمل آمینواسیدی رشد",
+        "formFa": "شربت خوراکی",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/11/Vitamediq-Tallfactor-Syrap-2.jpg",
+        "reportedCompositionFa": "ال آرژینین؛ ترکیب کامل و مقدار نیازمند تطبیق",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "ال-آرژینین",
+        "completeFormulaVerified": false
       }
     },
     "family:buddy-baby-arginine-multi-200": {
@@ -23415,6 +24100,23 @@
           "value": 3,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:meyer-kidicare-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مولتی‌ویتامین و مینرال",
+        "formFa": "شربت خوراکی",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/414کم-54.jpg",
+        "reportedCompositionFa": "مولتی‌ویتامین + آهن + روی + منیزیم؛ مقادیر نیازمند تطبیق",
+        "compositionScope": "reported_only"
       }
     },
     "family:supplex-multivitamin-mineral-300": {
@@ -23586,6 +24288,23 @@
             "reported": "6%"
           }
         ]
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:seagull-babyfirst-urea-6-100",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مراقبت از پوست کودک",
+        "formFa": "کرم موضعی",
+        "referenceLead": "https://www.davacenter.com/product/seagull-baby-eczema-cream-100ml/",
+        "reportedCompositionFa": "اوره، سرامید، گلیسیرین؛ ترکیب کامل نیازمند برچسب",
+        "compositionScope": "reported_only"
       }
     },
     "family:seagull-babyfirst-moisture-lotion-200": {
@@ -23734,6 +24453,23 @@
           "value": 12,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:seagull-babyfirst-shampoo-250g",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "شوینده و شامپو کودک",
+        "formFa": "شامپو",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2024/05/Baby-First-Prebiotic-Kids-Shampoo.jpg",
+        "reportedCompositionFa": "اینولین، گلیسیرین و ترکیبات شوینده؛ فهرست کامل نیازمند برچسب",
+        "compositionScope": "reported_only"
       }
     },
     "family:adra-baby-gel-250": {
@@ -23808,6 +24544,22 @@
         "plusQualifier": true,
         "metric": "SPF",
         "ingredientConcentrationKnown": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:ardene-solaris-newgen-kids-100",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "ضدآفتاب کودک",
+        "formFa": "لوسیون ضدآفتاب",
+        "referenceLead": "https://www.davacenter.com/product/ardene-solaris-newgen-suncreen/",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "family:hydroderm-baby-sun-spray-100": {
@@ -23835,6 +24587,22 @@
         "plusQualifier": false,
         "metric": "SPF",
         "ingredientConcentrationKnown": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:hydroderm-baby-sun-spray-100",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "ضدآفتاب کودک",
+        "formFa": "اسپری ضدآفتاب",
+        "referenceLead": "https://www.davacenter.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D9%87%DB%8C%D8%AF%D8%B1%D9%88%D8%AF%D8%B1%D9%85-100ml/",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "family:babyskin-kids-sun-35-50": {
@@ -23862,6 +24630,22 @@
         "plusQualifier": false,
         "metric": "SPF",
         "ingredientConcentrationKnown": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:babyskin-kids-sun-35-50",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "ضدآفتاب کودک",
+        "formFa": "کرم ضدآفتاب",
+        "referenceLead": "https://www.davacenter.com/product/%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C%D8%A8%DB%8C-%D8%A7%D8%B3%DA%A9%DB%8C%D9%86/",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "family:elvina-kids-sun-spray-150": {
@@ -23889,6 +24673,22 @@
         "plusQualifier": true,
         "metric": "SPF",
         "ingredientConcentrationKnown": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:elvina-kids-sun-spray-150",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "ضدآفتاب کودک",
+        "formFa": "اسپری ضدآفتاب",
+        "referenceLead": "https://www.davacenter.com/product/elvina-baby-sunscreen/",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "family:aras-co-night-60": {
@@ -24886,6 +25686,23 @@
           "value": 30,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:pediabest-colic-mint-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "فرآورده‌های کمکی کولیک نوزاد",
+        "formFa": "قطره خوراکی",
+        "referenceLead": "https://www.davacenter.com/wp-content/uploads/2026/06/Pedia-Best-Colic-Drops-30-ml-1-600x600.jpg",
+        "reportedCompositionFa": "سایمتیکون، عصاره بابونه، رازیانه و بادرنجبویه",
+        "compositionReference": "https://darunet.com/product/pedia-best-colic/",
+        "compositionScope": "partial_external_listing"
       }
     },
     "family:irox-kids-dental-strawberry": {
@@ -26818,6 +27635,23 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:eurho-vital-fokusplus-kids-60",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "قرص جویدنی",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/قرص-فوکوس-پلاس-کیدز-4.webp",
+        "reportedCompositionFa": "فسفولیپیدها، روی و ویتامین‌های B12، D، C و E",
+        "compositionReference": "https://hakimanteb.com/products/%D8%AA%D9%82%D9%88%DB%8C%D8%AA-%D8%AD%D8%A7%D9%81%D8%B8%D9%87-%DB%8C%D8%A7%D8%AF%DA%AF%DB%8C%D8%B1%DB%8C/",
+        "compositionScope": "partial_external_listing"
       }
     },
     "pack:apovital-immu-aktiv-family-200": {
@@ -26858,6 +27692,23 @@
           "value": 3,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:apovital-immu-aktiv-family-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "مکمل مایع خوراکی",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/3ه-57.jpg",
+        "reportedCompositionFa": "آهن، روی، سلنیوم، مس، منگنز و ید، ویتامین‌های A، D، B6، نیاسین، بیوتین و پانتوتنیک اسید از مواد نام‌برده‌شده‌اند.",
+        "compositionScope": "reported_only"
       }
     },
     "pack:eurho-vital-b12-folic-c-30": {
@@ -27322,7 +28173,23 @@
         }
       },
       "authorizationHolderReported": "اویوال",
-      "formReportedFa": "رول‌آن موضعی"
+      "formReportedFa": "رول‌آن موضعی",
+      "productIdentityReview": {
+        "sourceKey": "pack:avival-mirabel-roll-on-40",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مراقبت از پوست کودک",
+        "formFa": "رول‌آن موضعی",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2026/03/Avival-Mirabel-Roll-on-.webp",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
+      }
     },
     "pack:neo-peques-probiotic-eight-vials": {
       "group": "supplement",
@@ -27475,6 +28342,23 @@
           "value": 1,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:bebewink-defense-strawberry-150",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "مکمل مایع خوراکی",
+        "referenceLead": "https://abidipharma.com/wp-content/uploads/2024/07/Bebewink-Defense_Leaflet_Abidi.pdf",
+        "reportedCompositionFa": "مقادیر در ۲۰ میلی‌لیتر طبق جدول بروشور؛ این واحدِ جدول است، نه مقدار مصرف.، ویتامین C مقدار ۴۰، زینک گلوکونات ۲۰٫۸ (جرم نمک)، B1 مقدار ۰٫۵۵، B2 مقدار ۰٫۷، B3 مقدار ۸، B5 مقدار ۳ و B6 مقدار ۰٫۷ میلی‌گرم؛ فولیک‌اسید ۱۰۰، B12 مقدار ۱٫۲۵ و بیوتین ۲۵ میکروگرم، آسرولا ۸۰، فروکتوالیگوساکارید ۵۰۰، لاکتوفرین ۲۵، ریشی ۲۰، گون ۴۰ و چغندر ۴۰ میلی‌گرم",
+        "compositionScope": "reported_only"
       }
     },
     "pack:barij-baby-colic-120": {
@@ -27791,6 +28675,22 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:abian-liqo-multi-strawberry-250",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "شربت",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/12/شربت-لیکو-مولتی-ابیان-فارمد-250-میلی-لیتر-2.jpg",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "pack:abian-liqo-royal-jelly-250": {
@@ -27874,6 +28774,22 @@
         "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
         "status": "catalog_transcription_only",
         "approvalGranted": false,
+        "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:natures-plenty-teens-multi-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "کپسول",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2025/10/Natures-Plenty-Multivitamin-For-Teenagers-30-Caps.webp",
+        "compositionScope": "needs_label",
         "requiresPackCheck": true
       }
     },
@@ -28298,6 +29214,22 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:minoo-gripe-mixture-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "فرآورده‌های کمکی کولیک نوزاد",
+        "formFa": "شربت خوراکی",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Minoo-Pharmaceutical-Company-Gripe-Mixture-Syrup.jpg",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "pack:ahura-nini-syrup-120": {
@@ -28560,6 +29492,22 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:hihealth-app-fizz-kids-20",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مکمل رشد و اشتهای کودکان",
+        "formFa": "قرص جوشان",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Hi-Health-App-Fizz-20-Effervescent-Tablets.jpg",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "pack:hihealth-app-fizz-20": {
@@ -28640,6 +29588,24 @@
           "value": 1,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:simorgh-simovit-multivitamin-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "قطره خوراکی",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/08/%D9%82%D8%B7%D8%B1%D9%87-%D8%B3%DB%8C%D9%85%D9%88%D9%88%DB%8C%D8%AA-%D8%B3%DB%8C%D9%85%D8%B1%D8%BA-%D8%AF%D8%A7%D8%B1%D9%88-%D8%A8%D8%B1%D9%88%D8%B4%D9%88%D8%B1-2.jpg",
+        "reportedCompositionFa": "B1",
+        "compositionScope": "amountsByServing",
+        "quantifiedIngredientsFa": "B1",
+        "completeFormulaVerified": false
       }
     },
     "pack:biocol-kids-gst-apple-90": {
@@ -29367,7 +30333,24 @@
         }
       },
       "authorizationHolderReported": "Natures Only",
-      "formReportedFa": "قرص جویدنی"
+      "formReportedFa": "قرص جویدنی",
+      "productIdentityReview": {
+        "sourceKey": "pack:bio-basics-children-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "قرص جویدنی",
+        "referenceLead": "https://www.naturesonly.ir/bio-basics-children-moh",
+        "reportedCompositionFa": "مولتی‌ویتامین و مینرال",
+        "compositionScope": "reported_only"
+      }
     },
     "pack:vitarol-kharazmi-d3-30": {
       "group": "supplement",
@@ -29717,6 +30700,22 @@
           "value": 30,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:simosed-sleep-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "شربت گیاهی",
+        "referenceLead": "https://darunex.com/wp-content/uploads/2024/12/%D8%AA%D8%B1%DA%A9%DB%8C%D8%A8%D8%A7%D8%AA-%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DB%8C%D9%85%D9%88%D8%B3%D8%AF-%D8%B3%DB%8C%D9%85%D8%B1%D8%BA-%D8%AF%D8%A7%D8%B1%D9%88.webp",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "pack:nutri-fizz-calcium-forte-500": {
@@ -29895,7 +30894,26 @@
         }
       },
       "authorizationHolderReported": "دیموند",
-      "formReportedFa": "قطره خوراکی"
+      "formReportedFa": "قطره خوراکی",
+      "productIdentityReview": {
+        "sourceKey": "pack:daymond-pediamond-dha-vitamin-d-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "قطره خوراکی",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2026/10/Daymond-DHA-And-Vit-D-Oral-Drop-Compounds-%D8%AC%D8%AF%D9%88%D9%84-%D8%AA%D8%B1%DA%A9%DB%8C%D8%A8%D8%A7%D8%AA-%D9%82%D8%B7%D8%B1%D9%87-%D8%AF%DB%8C-%D8%A7%DA%86-%D8%A7%DB%8C-%D9%88-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-D-%D9%BE%D8%AF%DB%8C%D8%A7%D9%85%D9%88%D9%86%D8%AF-%D8%AF%DB%8C%D9%85%D9%88%D9%86%D8%AF-.webp",
+        "reportedCompositionFa": "DHA و ویتامین D",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "امگا ۳ گیاهی (DHA)، ویتامین D3",
+        "completeFormulaVerified": false
+      }
     },
     "pack:bioformula-vitamin-d3-babies-15": {
       "group": "supplement",
@@ -29984,6 +31002,25 @@
           "value": 30,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:darou-afshan-pedia-ad-plus-k",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "قطره خوراکی",
+        "referenceLead": "https://statics.darukade.com/Images/Products/145252009520212331.jpg",
+        "reportedCompositionFa": "ویتامین‌های A، D و K",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "ویتامین A، ویتامین D3، ویتامین K2",
+        "completeFormulaVerified": false
       }
     },
     "pack:osteo-healthimin-200": {
@@ -30075,7 +31112,24 @@
         }
       },
       "authorizationHolderReported": "حکیم",
-      "formReportedFa": "شربت"
+      "formReportedFa": "شربت",
+      "productIdentityReview": {
+        "sourceKey": "pack:hakim-multikim-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "شربت",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/بروشور-شربت-مولتی-کیم.jpg",
+        "reportedCompositionFa": "ویتامین‌ها و املاح از جمله کلسیم لاکتات گلوکونات و کلسیم پیروات",
+        "compositionReference": "https://mosbatesabz.com/product/hakim-multikim-syruo-120-ml/",
+        "compositionScope": "partial_external_listing"
+      }
     },
     "pack:vivatune-osticap-liquid-200": {
       "group": "supplement",
@@ -30147,6 +31201,23 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:vivatune-osticap-liquid-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "شربت",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2025/11/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%88%D8%B3%D8%AA%DB%8C-%DA%A9%D9%BE-%D9%88%DB%8C%D9%88%D8%A7%D8%AA%DB%8C%D9%88%D9%86-2.webp",
+        "reportedCompositionFa": "کلسیم، منیزیم و ویتامین D3",
+        "compositionReference": "https://mer30daru.com/product/380213/viva-tune-osticap-liquid-200ml/",
+        "compositionScope": "partial_external_listing"
       }
     },
     "pack:alhavi-trid3-120-white-cap": {
@@ -30723,7 +31794,24 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "فاران شیمی",
-      "formReportedFa": "شربت"
+      "formReportedFa": "شربت",
+      "productIdentityReview": {
+        "sourceKey": "pack:pelaroka-kids-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "فرآورده‌های سرفه و تنفسی کودکان",
+        "formFa": "شربت",
+        "referenceLead": "https://statics.darukade.com/Images/Products/14525128737202421031.jpg",
+        "reportedCompositionFa": "عصاره ریشه پلارگونیوم سیدوایدس (و زینک/ویتامین C در تیپ‌های مرتبط؛ روی برچسب تطبیق دهید)",
+        "compositionScope": "reported_only"
+      }
     },
     "pack:eurhovital-kids-fizz-cola-20": {
       "group": "supplement",
@@ -30749,7 +31837,23 @@
         }
       },
       "authorizationHolderReported": "حکیمان طب کار (تحت لیسانس Euro OTC Pharma آلمان)",
-      "formReportedFa": "قرص جوشان"
+      "formReportedFa": "قرص جوشان",
+      "productIdentityReview": {
+        "sourceKey": "pack:eurhovital-kids-fizz-cola-20",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "قرص جوشان",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2026/01/قرص-جوشان-کیدز-فیز-یوروویتال-3.webp",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
+      }
     },
     "pack:fteco-pediatric-spacer": {
       "group": "care_device",
@@ -31190,6 +32294,23 @@
           "value": 4,
           "unit": "week"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:hihealth-camvit-fort-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "قطره خوراکی",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2026/10/قطره-ویتامین-د3-کامویت-فورت-های-هلث-5.webp",
+        "reportedCompositionFa": "ویتامین D3 (طبق نمای بسته)",
+        "compositionScope": "reported_only"
       }
     },
     "pack:optimum-vitamin-d3-30": {
@@ -31280,6 +32401,23 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:eurhovital-ad3k2-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "قطره خوراکی",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/05/قطره-AD3K2-یوروویتال-30-میلی-لیتر-3.jpg",
+        "reportedCompositionFa": "ویتامین A و D3 و K2 (طبق نمای بسته)",
+        "compositionScope": "reported_only"
       }
     },
     "pack:holland-barrett-healthy-kids-vitamin-d3-30": {
@@ -31368,7 +32506,23 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "تحت لیسانس Vitapharmed سوئیس",
-      "formReportedFa": "قطره خوراکی"
+      "formReportedFa": "قطره خوراکی",
+      "productIdentityReview": {
+        "sourceKey": "pack:vivakids-lacinfant-baby-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "قطره خوراکی",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/05/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%D8%A7%DA%A9%D8%AA-%D8%A7%DB%8C%D9%86%D9%81%D9%86%D8%AA-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2-2.jpg",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
+      }
     },
     "pack:vitabiotics-immunace-liquid-200": {
       "group": "supplement",
@@ -31499,6 +32653,24 @@
           "value": 3,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:vitabiotics-immunace-liquid-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "مایع خوراکی",
+        "referenceLead": "https://vitaaria.com/vita-biotics/wp-content/uploads/2021/11/Immunace-Liquid-Back-New.webp",
+        "reportedCompositionFa": "ویتامین D3، بتاکاروتن طبیعی، ویتامین C، ویتامین B1 (تیامین)، ویتامین B3 (نیاسین)، ویتامین B6، ویتامین B12، اسید پانتوتنیک (B5)، بیوتین (B7)، آهن، منیزیم، منگنز، مس، سلنیوم، ید، کروم، کولین بی‌تارترات، ال-کارنیتین تارترات",
+        "compositionScope": "amountsByServing",
+        "quantifiedIngredientsFa": "ویتامین D3، بتاکاروتن طبیعی، ویتامین C، ویتامین B1 (تیامین)، ویتامین B3 (نیاسین)، ویتامین B6، ویتامین B12، اسید پانتوتنیک (B5)، بیوتین (B7)، آهن، منیزیم، منگنز، مس، سلنیوم، ید، کروم، کولین بی‌تارترات، ال-کارنیتین تارترات",
+        "completeFormulaVerified": false
       }
     },
     "pack:baby-and-dad-royal-sleep-30": {
@@ -31568,6 +32740,25 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:vitane-irovit-lipo-forte-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "قطره خوراکی",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/cff972241d39c28ffa8a5e202283d359443202f6/docs/review/care-packshot-originals/20261221-residual-nine/vitane-irovit-lipo-forte-30.webp",
+        "reportedCompositionFa": "آهن لیپوزومال (مقدار دقیق آهن المنتال روی جعبه کنترل شود)",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "آهن (لیپوزومال)",
+        "completeFormulaVerified": false
       }
     },
     "pack:alltone-allbone-liquid-200": {
@@ -31667,6 +32858,22 @@
           "value": 30,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:simorgh-attentalin-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "شربت",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Simorgh-Darou-Attar-Attentalin-Syrup-120.jpg",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "pack:norm-life-mct-oil-250": {
@@ -31696,7 +32903,24 @@
         }
       },
       "authorizationHolderReported": "نورم لایف",
-      "formReportedFa": "روغن خوراکی"
+      "formReportedFa": "روغن خوراکی",
+      "productIdentityReview": {
+        "sourceKey": "pack:norm-life-mct-oil-250",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "تغذیه تخصصی و تقویتی کودک",
+        "formFa": "روغن خوراکی",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/07/روغن-ام-سی-تی-وانا-دارو-گستر-2.jpg",
+        "reportedCompositionFa": "Medium-chain triglycerides",
+        "compositionScope": "reported_only"
+      }
     },
     "pack:simorgh-mct-oil-120": {
       "group": "special_nutrition",
@@ -31737,6 +32961,23 @@
           "value": 1,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:simorgh-mct-oil-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "تغذیه تخصصی و تقویتی کودک",
+        "formFa": "مایع خوراکی",
+        "referenceLead": "https://simorghdarou.com/product/mct-oil-simorgh/",
+        "reportedCompositionFa": "Medium-chain triglycerides",
+        "compositionScope": "reported_only"
       }
     },
     "pack:bildex-raha-250": {
@@ -31791,6 +33032,25 @@
           "value": 4,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:bildex-raha-250",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "سوسپانسیون خوراکی ۲۵۰ mg/5 mL",
+        "referenceLead": "https://rahapharm.com/CAT/BILDEX250.pdf",
+        "reportedCompositionFa": "Ursodeoxycholic acid",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "اورسودوکسی‌کولیک اسید",
+        "completeFormulaVerified": false
       }
     },
     "pack:joyfast-ofogh-120": {
@@ -31831,7 +33091,26 @@
         "referenceLead": "https://ofoghdarou.com/medical/allergy/joyfast/",
         "approvalGranted": false
       },
-      "formReportedFa": "سوسپانسیون خوراکی"
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "productIdentityReview": {
+        "sourceKey": "pack:joyfast-ofogh-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "سوسپانسیون خوراکی ۳۰ mg/5 mL",
+        "referenceLead": "https://ofoghdarou.com/medical/allergy/joyfast/",
+        "reportedCompositionFa": "Fexofenadine hydrochloride",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "فکسوفنادین",
+        "completeFormulaVerified": false
+      }
     },
     "pack:children-advalgin-abidi-120": {
       "group": "medicine",
@@ -31871,7 +33150,26 @@
         "referenceLead": "https://abidipharma.com/wp-content/uploads/2021/01/Advalgin_Suspension_Leaflet.pdf",
         "approvalGranted": false
       },
-      "formReportedFa": "سوسپانسیون خوراکی"
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "productIdentityReview": {
+        "sourceKey": "pack:children-advalgin-abidi-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "سوسپانسیون خوراکی ۱۰۰ mg/5 mL",
+        "referenceLead": "https://abidipharma.com/wp-content/uploads/2021/01/Advalgin_Suspension_Leaflet.pdf",
+        "reportedCompositionFa": "Ibuprofen",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "ایبوپروفن",
+        "completeFormulaVerified": false
+      }
     },
     "pack:colda-maris-pro-20": {
       "group": "medicine",
@@ -31917,6 +33215,23 @@
           "iota": 1.2
         },
         "perSprayAmountKnown": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:colda-maris-pro-20",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "اسپری بینی",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/42392d8006749f29a3d14188d34ea41cb318719a/docs/review/care-packshot-originals/20261221-owner-shelf-sources/colda-maris-pro-20.original",
+        "reportedCompositionFa": "محلول بینی حاوی کاراژینان (از جلبک قرمز؛ تطبیق تیپ دقیق روی جعبه)",
+        "compositionScope": "reported_only"
       }
     },
     "pack:sivand-calendula-vitamin-e-baby-soap": {
@@ -31969,7 +33284,23 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "ساپونین ایران",
-      "formReportedFa": "شامپو"
+      "formReportedFa": "شامپو",
+      "productIdentityReview": {
+        "sourceKey": "pack:saponine-sapo-zinc-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مراقبت از پوست کودک",
+        "formFa": "شامپو",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/10/Saponine-Sapo-Zinc-Shampoo.jpg",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
+      }
     },
     "pack:facedoux-keratosome-urea-5-75": {
       "group": "skin_care",
@@ -32258,6 +33589,23 @@
           "kappa": 0.4
         },
         "perSprayAmountKnown": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:colda-maris-plus-20",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "اسپری بینی",
+        "referenceLead": "https://tachra.com/en/coldamaris-flu-plus",
+        "reportedCompositionFa": "محلول بینی حاوی کاراژینان (از جلبک قرمز؛ تطبیق تیپ دقیق روی جعبه)",
+        "compositionScope": "reported_only"
       }
     },
     "pack:flutizox-jaber-mdi-125-120": {
@@ -32308,6 +33656,25 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:flutizox-jaber-mdi-125-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "اسپری استنشاقی",
+        "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/inhaler/flutizox/flutizox125.jpg",
+        "reportedCompositionFa": "فلوتیکازون پروپیونات ۱۲۵ میکروگرم در پاف",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "فلوتیکازون پروپیونات",
+        "completeFormulaVerified": false
       }
     },
     "pack:salmex-sina-mdi-25-200": {
@@ -32348,7 +33715,26 @@
         "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/42392d8006749f29a3d14188d34ea41cb318719a/docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp",
         "approvalGranted": false
       },
-      "formReportedFa": "اسپری استنشاقی"
+      "formReportedFa": "اسپری استنشاقی",
+      "productIdentityReview": {
+        "sourceKey": "pack:salmex-sina-mdi-25-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "اسپری استنشاقی",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/42392d8006749f29a3d14188d34ea41cb318719a/docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp",
+        "reportedCompositionFa": "سالمترول زینافوات ۲۵ میکروگرم در پاف",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "سالمترول",
+        "completeFormulaVerified": false
+      }
     },
     "pack:pepsomid-omid-50": {
       "group": "medicine",
@@ -32386,6 +33772,25 @@
         "approvalGranted": false,
         "sourceField": "reportedStrengthFa",
         "original": "40 میلی‌گرم در 5 میلی‌لیتر (فاموتیدین)"
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:pepsomid-omid-50",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "پودر برای تهیه سوسپانسیون خوراکی ۴۰ mg/5 mL",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6527.webp",
+        "reportedCompositionFa": "Famotidine",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "فاموتیدین",
+        "completeFormulaVerified": false
       }
     },
     "pack:hydroxyzine-alborz-120": {
@@ -32414,6 +33819,25 @@
         "approvalGranted": false,
         "sourceField": "reportedStrengthFa",
         "original": "10 میلی‌گرم در 5 میلی‌لیتر (هیدروکسی‌زین)"
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:hydroxyzine-alborz-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "شربت خوراکی ۱۰ mg/5 mL",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6527.webp",
+        "reportedCompositionFa": "Hydroxyzine hydrochloride",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "هیدروکسی‌زین",
+        "completeFormulaVerified": false
       }
     },
     "pack:kidizol-ddp-90": {
@@ -32468,6 +33892,25 @@
           "value": 1,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:kidizol-ddp-90",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "پودر و حلال برای تهیه سوسپانسیون خوراکی",
+        "referenceLead": "https://ddp-group.com/product/%DA%A9%DB%8C%D8%AF%DB%8C%D8%B2%D9%88%D9%84/",
+        "reportedCompositionFa": "Omeprazole",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "امپرازول",
+        "completeFormulaVerified": false
       }
     },
     "pack:ardene-baby-moisturizing-75": {
@@ -32570,6 +34013,22 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:gmp-prodigest-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "کپسول خوراکی",
+        "referenceLead": "https://asamdaroo.com/product/gostaresh-milad-pharmed-prodigest-pouya-30-caps/",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
       }
     },
     "pack:ardene-healing-soothing-50": {
@@ -32599,7 +34058,23 @@
         }
       },
       "authorizationHolderReported": "داروسازی پارس حیان",
-      "formReportedFa": "کرم"
+      "formReportedFa": "کرم",
+      "productIdentityReview": {
+        "sourceKey": "pack:ardene-healing-soothing-50",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مراقبت از پوست کودک",
+        "formFa": "کرم",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/07/Ardene-Healing-And-Soothing-Cream-50.jpg",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
+      }
     },
     "pack:gmp-proflor-pouya-10": {
       "group": "supplement",
@@ -32633,6 +34108,22 @@
         "noteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
         "status": "catalog_transcription_only",
         "approvalGranted": false,
+        "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:gmp-proflor-pouya-10",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "کپسول خوراکی",
+        "referenceLead": "https://gmp-co.ir/%da%a9%d9%be%d8%b3%d9%88%d9%84-%d9%be%d8%b1%d9%88%d9%81%d9%84%d9%88%d8%b1/",
+        "compositionScope": "needs_label",
         "requiresPackCheck": true
       }
     },
@@ -32692,6 +34183,25 @@
           "value": 7,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:iramox-kosar-125",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/07/Iramox-125-FA.webp",
+        "reportedCompositionFa": "آموکسی‌سیلین",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "آموکسی‌سیلین",
+        "completeFormulaVerified": false
       }
     },
     "pack:iramox-bd-kosar-200": {
@@ -32750,6 +34260,25 @@
           "value": 14,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:iramox-bd-kosar-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/12/iramox-bd-brochure.pdf",
+        "reportedCompositionFa": "آموکسی‌سیلین",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "آموکسی‌سیلین",
+        "completeFormulaVerified": false
       }
     },
     "pack:iramox-bd-kosar-400": {
@@ -32808,6 +34337,25 @@
           "value": 14,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:iramox-bd-kosar-400",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/12/iramox-bd-brochure.pdf",
+        "reportedCompositionFa": "آموکسی‌سیلین",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "آموکسی‌سیلین",
+        "completeFormulaVerified": false
       }
     },
     "pack:salbutamol-exir-120": {
@@ -32836,6 +34384,25 @@
         "approvalGranted": false,
         "sourceField": "reportedStrengthFa",
         "original": "۲ میلی‌گرم در ۵ میلی‌لیتر"
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:salbutamol-exir-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "شربت خوراکی",
+        "referenceLead": "https://exir.co.ir/product/salbutamol-syrup/",
+        "reportedCompositionFa": "سالبوتامول به صورت سولفات",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "سالبوتامول به صورت سولفات",
+        "completeFormulaVerified": false
       }
     },
     "pack:salbutamol-alborz-120": {
@@ -32864,6 +34431,25 @@
         "approvalGranted": false,
         "sourceField": "reportedStrengthFa",
         "original": "۲ میلی‌گرم در ۵ میلی‌لیتر"
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:salbutamol-alborz-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "شربت خوراکی",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261221-pediatric-market/salbutamol-alborz-owner.webp",
+        "reportedCompositionFa": "سالبوتامول به صورت سولفات",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "سالبوتامول به صورت سولفات",
+        "completeFormulaVerified": false
       }
     },
     "pack:salbutamol-raha-120": {
@@ -32892,6 +34478,25 @@
         "approvalGranted": false,
         "sourceField": "reportedStrengthFa",
         "original": "۲ میلی‌گرم در ۵ میلی‌لیتر"
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:salbutamol-raha-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "شربت خوراکی",
+        "referenceLead": "https://www.rahapharm.com/wp-content/uploads/2024/11/salbutamol.webp",
+        "reportedCompositionFa": "سالبوتامول به صورت سولفات",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "سالبوتامول به صورت سولفات",
+        "completeFormulaVerified": false
       }
     },
     "pack:lorextadin-kharazmi-120": {
@@ -32932,7 +34537,26 @@
         "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Lorextadin_120ml_V02.pdf",
         "approvalGranted": false
       },
-      "formReportedFa": "شربت خوراکی"
+      "formReportedFa": "شربت خوراکی",
+      "productIdentityReview": {
+        "sourceKey": "pack:lorextadin-kharazmi-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "شربت خوراکی",
+        "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Lorextadin_120ml_V02.pdf",
+        "reportedCompositionFa": "دسلوراتادین",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "دسلوراتادین",
+        "completeFormulaVerified": false
+      }
     },
     "pack:firooz-glycerin-soap-100": {
       "group": "baby_cleanser",
@@ -33113,7 +34737,23 @@
         }
       },
       "authorizationHolderReported": "گروه بهداشتی فیروز",
-      "formReportedFa": "روغن بدن"
+      "formReportedFa": "روغن بدن",
+      "productIdentityReview": {
+        "sourceKey": "pack:firooz-oil-aloe-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "مراقبت از پوست کودک",
+        "formFa": "روغن بدن",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Firooz-Aloe-Vera-Body-Oil-For-Babies-200-1.jpg",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true
+      }
     },
     "pack:firooz-oil-lavender-200": {
       "group": "skin_care",
@@ -33217,7 +34857,24 @@
           }
         ]
       },
-      "formReportedFa": "لوسیون"
+      "formReportedFa": "لوسیون",
+      "productIdentityReview": {
+        "sourceKey": "pack:dilice-4-lotion-60",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "لوسیون",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2026/11/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D8%B6%D8%AF-%D8%B4%D9%BE%D8%B4-%D8%AF%D8%A7%DB%8C-%D9%84%DB%8C%D8%B3-4-%D8%AF%D8%B1%D8%B5%D8%AF-60-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-5-1.webp",
+        "reportedCompositionFa": "دایمتیکون ۴٪",
+        "compositionScope": "reported_only"
+      }
     },
     "pack:nixetrin-1-shampoo-60": {
       "group": "medicine",
@@ -33248,6 +34905,23 @@
             "reported": "1%"
           }
         ]
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:nixetrin-1-shampoo-60",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "شامپو",
+        "referenceLead": "https://asamdaroo.com/product/gilaranco-nixetrin-1-permethrin-shampoo-60-ml/",
+        "reportedCompositionFa": "پرمترین ۱٪",
+        "compositionScope": "reported_only"
       }
     },
     "pack:laminin-baby-cleanser-200": {
@@ -33306,7 +34980,26 @@
         }
       },
       "authorizationHolderReported": "ویتالند",
-      "formReportedFa": "شربت خوراکی"
+      "formReportedFa": "شربت خوراکی",
+      "productIdentityReview": {
+        "sourceKey": "pack:vitaland-vitamin-c-syrup-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "شربت خوراکی",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/12/Vitaland-Vitamin-C-Syrup-200-ml-3.jpg",
+        "reportedCompositionFa": "ویتامین C",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "ویتامین C",
+        "completeFormulaVerified": false
+      }
     },
     "pack:simorgh-calmerz-orange-syrup-200": {
       "group": "supplement",
@@ -33347,6 +35040,25 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:simorgh-calmerz-orange-syrup-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
+        "formFa": "شربت خوراکی",
+        "referenceLead": "https://simorghdarou.com/product/calmerz/",
+        "reportedCompositionFa": "کلسیم، منیزیم، روی و ویتامین D",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "کلسیم (به فرم کربنات)",
+        "completeFormulaVerified": false
       }
     },
     "pack:arvand-premilatic-20-tablets-60": {
@@ -33396,6 +35108,25 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:arvand-premilatic-20-tablets-60",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "قرص خوراکی روکش‌دار",
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/arvand-premilatic-20-tablets-60-front.webp",
+        "reportedCompositionFa": "اپرمیلاست",
+        "compositionScope": "catalog_and_amounts",
+        "quantifiedIngredientsFa": "اپرمیلاست",
+        "completeFormulaVerified": false
       }
     },
     "pack:colda-maris-throat-carragelose-20": {
@@ -33443,6 +35174,23 @@
           "iota": 1.2
         },
         "perSprayAmountKnown": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:colda-maris-throat-carragelose-20",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "comparisonGroupFa": "داروهای کودکان",
+        "formFa": "اسپری دهانی و حلقی",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/02/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%AF%D9%87%D8%A7%D9%86%DB%8C-%D8%AA%D8%B1%D9%88%D8%AA-%DA%A9%D9%84%D8%AF%D8%A7%D9%85%D8%A7%D8%B1%DB%8C%D8%B3-20-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-3.jpg",
+        "reportedCompositionFa": "کاراژلوز",
+        "compositionScope": "reported_only"
       }
     }
   }
