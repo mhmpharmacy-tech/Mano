@@ -26,10 +26,15 @@ export function compareAtlasField(a?: string | null, b?: string | null): AtlasDi
   return left === right ? 'same_text' : 'different_text';
 }
 
+// Only a standalone integer volume. Do not normalize concentration or multi-pack expressions.
+function comparisonValue(key: AtlasField, value?: string | null) {
+  return key === 'pack' ? value?.trim().replace(/^([0-9۰-۹٠-٩]+)\s*(?:ml|میلی[\s\u200c]*لیتر)$/i, '$1 mL') : value;
+}
+
 export function compareAtlasIdentities(a: AtlasIdentity, b: AtlasIdentity) {
   return ATLAS_IDENTITY_FIELDS.map(({ key, label }) => ({
     key, label, left: a[key], right: b[key],
-    status: compareAtlasField(a[key], b[key]),
+    status: compareAtlasField(comparisonValue(key, a[key]), comparisonValue(key, b[key])),
   }));
 }
 
@@ -53,7 +58,7 @@ export function summarizeAtlasComparison(identities: readonly AtlasIdentity[]) {
     return {
       ...field,
       values,
-      differs: known.some(value => compareAtlasField(known[0], value) === 'different_text'),
+      differs: known.some(value => compareAtlasField(comparisonValue(field.key, known[0]), comparisonValue(field.key, value)) === 'different_text'),
       incomplete: known.length < values.length,
     };
   });
@@ -83,4 +88,12 @@ export function reviewedComparisonIdentity(product: {key:string; reportedIdentit
   const identity = product.reportedIdentity ?? {};
   const pack = atlasPackForDisplay(product.key, identity.pack?.trim() || null, reviews);
   return pack ? {...identity, pack} : identity;
+}
+
+/** Remove only the obsolete unknown-size suffix when the exact review and displayed size agree. */
+export function comparisonName(product: Parameters<typeof reviewedComparisonIdentity>[0] & {name:string}, reviews: Parameters<typeof atlasPackForDisplay>[2]) {
+  const size = atlasPackForDisplay(product.key, null, reviews);
+  return size && size === reviewedComparisonIdentity(product, reviews).pack
+    ? product.name.replace(/؛ حجم بسته نامعلوم$/, '؛ ' + size)
+    : product.name;
 }
