@@ -44,7 +44,12 @@ function VolumeCheck({product}:{product:AtlasProduct}) {
     entry?.visual.ownerVisualApproved === true &&
     entry.visual.sourceProductKey === product.key &&
     entry.visual.sha256 === '0b6282cc5cf767ca625bdc3dedf8bc90fcf4e230abb79fc760412a4e7a8b3ad4';
-  const visual = entry && (!entry.representative || approvedPeliomReference) &&
+  // Manufacturer carton, confirmed by its exact Plus SKU and the 140 mL pack.
+  const thymexPlusReference = product.key === 'family:thymex-plus-irandarouk-140' &&
+    entry?.visual.sourceProductKey === product.key &&
+    entry.visual.sha256 === '902a18e46c22e76ab75469521040eec03280f20ffa46eac3f8fcc4267c9cc310';
+  const referenceOnly = approvedPeliomReference || thymexPlusReference;
+  const visual = entry && (!entry.representative || referenceOnly) &&
     !entry.visual.identityConflictReferenceOnly && entry.visual.productKey === product.key
     ? entry.visual : undefined;
   const [raw, setRaw] = useState('');
@@ -55,7 +60,7 @@ function VolumeCheck({product}:{product:AtlasProduct}) {
     <div className="flex items-start gap-3 rounded-xl border border-[var(--mano-border)] p-3">
       {visual && !photoFailed && <img
         src={normalizedPackshotPath(visual.path, visual.sha256)}
-        alt={(approvedPeliomReference ? 'مرجع ظاهر بستهٔ ' : 'تصویر بستهٔ ') + product.name}
+        alt={(referenceOnly ? 'مرجع ظاهر بستهٔ ' : 'تصویر بستهٔ ') + product.name}
         className="aspect-square size-20 shrink-0 rounded-lg bg-white object-contain"
         onError={event => {
           if (!recoverPackshotImage(event.currentTarget, visual.path, visual.sha256)) setPhotoFailed(true);
@@ -66,6 +71,7 @@ function VolumeCheck({product}:{product:AtlasProduct}) {
         <a className="inline-flex min-h-11 items-center underline"
           href={'#/product-atlas/' + encodeURIComponent(product.key)}>مشخصات همین شربت در اطلس</a>
         {approvedPeliomReference && visual && !photoFailed && <p className="text-xs">مرجع ظاهر بستهٔ ۱۲۰ میلی‌لیتری. غلظت و فرمول را با برچسب بطری تطبیق دهید و مقدار مصرف را از تصویر تعیین نکنید.</p>}
+        {thymexPlusReference && visual && !photoFailed && <p className="text-xs">تصویر سازنده برای تیمکس پلاس ۱۴۰ میلی‌لیتری. نام و غلظت را از برچسب همین بطری تطبیق دهید و مقدار مصرف را از تصویر تعیین نکنید.</p>}
         {(!visual || photoFailed) && <p className="text-xs">تصویر دقیق این بسته در دسترس نیست.</p>}
       </div>
     </div>
