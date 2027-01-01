@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "scope": "Review only; unverified historical links. No product, storage, preparation, dose, label or display authorization. Never import into runtime.",
+  "clinicalApprovalGranted": false,
+  "sourceHead": "e05c42b060b7018adb4c62be9c29c50c261bd70e",
+  "mergeBase": "e34792c90b1d1f9b16d615522748e55de473c2a9",
+  "mainAtReview": "19eee045dcad516a5db4ea8906aacd3ca96e3cf2",
+  "sourcePath": "src/data/clinical-rules/catalog-reference-profiles.json",
+  "selection": "Per key: URLs added relative to merge base and absent from the same main profile, or storageExact true on main and false on the old branch. References may exist in other archives. Do not overwrite newer records.",
+  "entries": [
+    {
+      "key": "base:alhavi-vitokid",
+      "referenceCandidates": [
+        "https://darukade.com/products/supplement-boost-baby-growth-320/drops-vitokid-6732"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "base:eurhovital-ad-drops",
+      "referenceCandidates": [
+        "https://statics.darukade.com/Images/Products/125322174820241111.jpg",
+        "https://darukade.com/products/supplement-boost-baby-growth-320/drops-a-and-d-food-supplement-drops-21748"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:tylofen-exir",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/7f6d42bd-5251-47de-b485-aa66d47a49ae.jpg"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:minophen-minoo",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/a191375d-0958-4edb-986b-69a668e88423.jpg"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:volotil-kharazmi",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/71cb73d1-780e-41da-b268-86b756c6f74b.jpg",
+        "https://zibalife.ir/drug-search/app/img/f9169647-2367-4863-abbd-b36ccdb1bf22.jpg"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:acetaminophen-soha",
+      "referenceCandidates": [],
+      "wouldRevertVerifiedStorage": true
+    },
+    {
+      "key": "family:acetaminophen-emad",
+      "referenceCandidates": [],
+      "wouldRevertVerifiedStorage": true
+    },
+    {
+      "key": "family:acetaminophen-kharazmi-susp",
+      "referenceCandidates": [],
+      "wouldRevertVerifiedStorage": true
+    },
+    {
+      "key": "family:sasfen-pharmachemi",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/drug/31967/%D8%B3%D8%A7%D8%B3%D9%81%D9%86-%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1-%D8%A8%D8%B3%D8%AA%D9%87-%D8%A8%D9%86%D8%AF%DB%8C"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:acetaminophen-hakim",
+      "referenceCandidates": [
+        "https://hakimpharm.com/product/سوسپانسیون-استامینوفن/"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:adwikid-alhavi",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/a6e44def-a380-4ef5-8fa8-39556d52a05e.jpg",
+        "https://zibalife.ir/drug-search/app/img/854f7f3d-2d07-4329-813d-c80643cd0349.jpg"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:ibukim-hakim",
+      "referenceCandidates": [
+        "https://hakimpharm.com/product/سوسپانسیون-ایبوکیم/"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:ibuprofen-daroupakhsh",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/cabc8d8c-b698-41c2-8fc7-da7636eeb5d0.jpg",
+        "https://zibalife.ir/drug-search/app/img/e8dd74de-15ca-4db4-85f0-2096252c7286.jpg",
+        "https://zibalife.ir/drug-search/app/drug/48242/%D8%A7%DB%8C%D8%A8%D9%88%D9%BE%D8%B1%D9%88%D9%81%D9%86-%D8%A8%D8%AF%D9%88%D9%86-%D8%AC%D8%B9%D8%A8%D9%87-%DA%86%D8%A7%D9%BE%DB%8C"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:cetirizine-amin",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/drug/34781/%D8%B3%D8%AA%DB%8C%D8%B1%DB%8C%D8%B2%DB%8C%D9%86-%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1%D9%81%D8%B1%D9%85%D9%88%D9%84-%D8%A8%D8%B3%D8%AA%D9%87-%D8%A8%D9%86%D8%AF%DB%8C-%D8%B4%DB%8C%D8%B4%D9%87-%D8%A7%D8%B3%D8%A7%D9%86%D8%B3-%D9%87%D9%86%D8%AF%D9%88%D8%A7%D9%86%D9%87"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:ketotifen-alborz",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/eb9d46cf-908e-46b7-9b82-8dd50a2537ed.jpg"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:ketotifen-kharazmi-60",
+      "referenceCandidates": [],
+      "wouldRevertVerifiedStorage": true
+    },
+    {
+      "key": "family:ketotifen-abidi",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/f298f457-503d-4e00-8c3e-e9173bb417d4.jpg"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:zadikid-alhavi",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/6e0fbcc9-5ed6-4fd8-8068-7fb3269a217d.jpg",
+        "https://zibalife.ir/drug-search/app/drug/44600/%D8%B2%D8%A7%D8%AF%DB%8C-%DA%A9%DB%8C%D8%AF-%D8%AF%D8%B1%D8%A8-%D9%BE%D9%84%D8%A7%D8%B3%D8%AA%DB%8C%DA%A9%DB%8C"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:amoxicillin-kowsar",
+      "referenceCandidates": [
+        "https://cosarpharm.com/iramox/"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:amoxicillin-farabi",
+      "referenceCandidates": [
+        "https://farabipharma.ir/آموکسی-سیلین/"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:amoxicillin-loghman",
+      "referenceCandidates": [
+        "https://www.loghmanpharma.com/product/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86-2/"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:amorax-dana",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/cd0ad453-4145-4a55-b00f-94f2479791c4.jpg",
+        "https://zibalife.ir/drug-search/app/img/593f067c-4710-48a1-878b-acf0f6a2f182.jpg",
+        "https://zibalife.ir/drug-search/app/drug/38445/%D8%A2%D9%85%D9%88%D8%B1%D8%A7%DA%A9%D8%B3-%D8%A8%D8%A7-%D8%B9%D9%85%D8%B1%D9%82%D9%81%D8%B3%D9%87-%D8%A7%DB%8C-3-%D8%B3%D8%A7%D9%84-%D8%A8%D8%A7-%D8%B4%DA%A9%D8%B1"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:amoxil-jaber",
+      "referenceCandidates": [
+        "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/114"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:afaxim-afachemi",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/0de08182-9d37-41d8-bc45-810d8b1162fb.jpg",
+        "https://zibalife.ir/drug-search/app/img/f3ca7533-1972-453c-b5ab-48c0d936a75c.jpg",
+        "https://zibalife.ir/drug-search/app/img/30b197d6-5456-4308-9728-72e491fb33de.jpg",
+        "https://afachemi.com/products/afixim/"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:clavicillin-kowsar",
+      "referenceCandidates": [
+        "https://cosarpharm.com/wp-content/uploads/2025/04/AW.LIF_.SUS_.CLAV_.01-1404-01-27-1.pdf",
+        "https://cosarpharm.com/clavicillin/"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:clavonate-arad",
+      "referenceCandidates": [
+        "https://titck.gov.tr/storage/Archive/2026/kubKtAttachments/KlavunatBID400mgkt_ddf03e9b-520d-4e1d-85cd-c7d0ef9982b4.pdf#page=11"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:coamoxiclav-jaber",
+      "referenceCandidates": [
+        "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%DA%A9%D9%88%D9%84%D8%A7%DA%A9%D8%AA%D8%A7%D9%85.png",
+        "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/116",
+        "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/15504/Modules/Media/Download/c5799519-5bba-4afd-b27d-f8613a88e65c"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:zimexir-exir",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/76487ee1-e11a-4496-aeae-51fe39bffa3b.jpg",
+        "https://zibalife.ir/drug-search/app/img/886e15b0-227b-4194-a60f-59a90deaf3be.jpg",
+        "https://zibalife.ir/drug-search/app/drug/3641/%D8%B2%DB%8C%D9%85%DA%A9%D8%B3%DB%8C%D8%B1-%D8%B9%D9%85%D8%B1-%D9%82%D9%81%D8%B3%D9%87-%D8%A7%DB%8C-2%D8%B3%D8%A7%D9%84"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:azithromycin-farabi",
+      "referenceCandidates": [
+        "https://farabipharma.ir/wp-content/uploads/brochures/zitrofar-brochure.pdf",
+        "https://farabipharma.ir/آزيترومايسين-azithromyicin/"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:ondansetron-exir",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/1b08d59e-a108-4f1f-ac6f-a5ec69bc0180.jpg",
+        "https://zibalife.ir/drug-search/app/img/5c5d29dc-8c26-4fbd-b333-caaa38ae72cf.jpg",
+        "https://zibalife.ir/drug-search/app/drug/33262/%D8%A7%D9%86%D8%AF%D8%A7%D9%86%D8%B3%D8%AA%D8%B1%D9%88%D9%86-%D9%81%D8%B1%D9%85%D9%88%D9%84-%D8%AC%D8%AF%DB%8C%D8%AF",
+        "https://pillix.ir/medicine/med-pac8"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:ondansetron-asa",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/046c3920-14c6-4805-b501-e76dec6ae9a8.jpg",
+        "https://zibalife.ir/drug-search/app/img/8dae3dbe-d409-4377-a091-bbe4bc126691.jpg",
+        "https://zibalife.ir/drug-search/app/drug/45212/%D8%A7%D9%86%D8%AF%D8%A7%D9%86%D8%B3%D8%AA%D8%B1%D9%88%D9%86"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:amorax-dana-125",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/6e8b635a-f26e-4024-bd2c-9aac669a0214.jpg",
+        "https://zibalife.ir/drug-search/app/img/3e4e3420-34b4-4062-ac04-d750379f4a78.jpg",
+        "https://zibalife.ir/drug-search/app/img/077cf908-47a4-4da1-9cdb-648fc65c3c22.jpg"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:coamoxiclav-tehranchemie-125",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/8865a5e4-f7b3-4e63-9ac3-1ce52c51f8d1.jpg"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:amoxicillin-loghman-125",
+      "referenceCandidates": [
+        "https://www.loghmanpharma.com/product/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86-2/"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:coamoxiclav-afachemi-125",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/drug/28610/%D8%A2%D9%81%D8%A7%DA%A9%D9%84%D8%A7%D9%88",
+        "https://afachemi.com/products/afaclav/"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:tidiflu-toliddaru-120",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/drug/31799/%D8%AA%DB%8C%D8%AF%DB%8C-%D9%81%D9%84%D9%88-%DA%A9%D9%BE-%D9%BE%D9%84%D8%A7%D8%B3%D8%AA%DB%8C%DA%A9%DB%8C"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:dextacold-c-amin-60",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/40e9c310-f3e8-4d38-95ef-228fe1f8b2c7.jpg",
+        "https://zibalife.ir/drug-search/app/img/87d20ea0-6063-4b05-9178-56ced6d26155.jpg",
+        "https://zibalife.ir/drug-search/app/drug/25001/%D8%AF%DA%A9%D8%B3%D8%AA%D8%A7-%DA%A9%D9%84%D8%AF-%D8%B3%DB%8C"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:fourcold-tidi-120",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/drug/31797/%D9%81%D9%88%D8%B1-%DA%A9%D9%84%D8%AF-%D8%AA%DB%8C%D8%AF%DB%8C-%DA%A9%D9%BE-%D9%BE%D9%84%D8%A7%D8%B3%D8%AA%DB%8C%DA%A9%DB%8C"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:cetirizine-abidi-60",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/7424450d-476f-45ad-9b2f-1f0492bb4588.jpg",
+        "https://zibalife.ir/drug-search/app/drug/31403/%D8%B3%D8%AA%DB%8C%D8%B1%DB%8C%D8%B2%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C-%D9%BE%D8%AA"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:acetagrophen-drops-100",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/0247dadc-23f5-48d0-9cc9-ca6eda2fe02a.jpg"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "family:ibuprofen-pharmachemi-100",
+      "referenceCandidates": [
+        "https://zibalife.ir/drug-search/app/img/db355183-9091-402e-83af-c3e58e9f3bde.jpg"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "pack:artiman-zingaman-120",
+      "referenceCandidates": [
+        "https://darukade.com/products/supplement-kids-appetizer-suplements-961/syrup-zingaman-apptizer-8449"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "pack:minoo-gripe-mixture-120",
+      "referenceCandidates": [],
+      "wouldRevertVerifiedStorage": true
+    },
+    {
+      "key": "pack:darou-afshan-pedia-ad-plus-k",
+      "referenceCandidates": [
+        "https://statics.darukade.com/Images/Products/1451202009520212311.jpg",
+        "https://darukade.com/products/supplement-boost-baby-growth-320/drops-pedia-a-d-plus-k-20095"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "pack:pelaroka-kids-120",
+      "referenceCandidates": [
+        "https://faranshimi.com/en/wp-content/uploads/2024/04/Farn-Shimi-Pelaroka-Kids-Site-LBL.pdf",
+        "https://statics.darukade.com/Images/Products/14524328737202421011.jpg"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "pack:vivakids-lacinfant-baby-15",
+      "referenceCandidates": [],
+      "wouldRevertVerifiedStorage": true
+    },
+    {
+      "key": "pack:vitabiotics-immunace-liquid-200",
+      "referenceCandidates": [
+        "https://vitaaria.com/vita-biotics/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86%D8%B3/",
+        "https://vitaaria.com/vita-biotics/wp-content/uploads/2021/11/immunace-New-Syrup.webp"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "pack:simorgh-attentalin-120",
+      "referenceCandidates": [
+        "https://simorghdarou.com/product/attentalin/",
+        "https://digionlinepharmacy.com/product/attentalin/",
+        "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D8%AA%D9%86%D8%AA%D8%A7%D9%84%DB%8C%D9%86-%D8%B3%DB%8C%D9%85%D8%B1%D8%BA/"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "pack:colda-maris-pro-20",
+      "referenceCandidates": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/colda-maris-pro-20.original",
+        "https://sigmapharm.at/de/wp-content/uploads/sites/3/2023/06/coldamaris-pro-cdmp-at20-bp-03.pdf"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "pack:colda-maris-plus-20",
+      "referenceCandidates": [
+        "https://tachra.com/uploads/ed660297-cb69-4ae6-83ea-92efdda32dbe-coldamaris-plus.png",
+        "https://darukade.com/products/supplement-cough-and-cold-224/spray-flu-nasal-spray-14228"
+      ],
+      "wouldRevertVerifiedStorage": false
+    },
+    {
+      "key": "pack:flutizox-jaber-mdi-125-120",
+      "referenceCandidates": [],
+      "wouldRevertVerifiedStorage": true
+    }
+  ]
+}
