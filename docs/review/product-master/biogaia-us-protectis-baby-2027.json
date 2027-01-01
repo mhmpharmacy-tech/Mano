@@ -1,0 +1,16 @@
+{
+  "id": "biogaia-us-protectis-baby-2027",
+  "status": "foreign_label_lead_only",
+  "source": "https://www.biogaia.com/products/protectis-baby-drops",
+  "market": "US",
+  "form": "Protectis Baby drops, without vitamin D",
+  "reportedServing": "5 drops",
+  "reportedCount": "100 million CFU",
+  "strain": "Limosilactobacillus reuteri DSM 17938",
+  "limitations": [
+    "Iranian package label, importer, approved ages and after-opening duration unverified",
+    "US manufacturer page excludes premature infants",
+    "No clinical or runtime approval"
+  ],
+  "approvalGranted": false
+}
