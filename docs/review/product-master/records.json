@@ -11009,7 +11009,77 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "sourceReview": {
+        "status": "foreign_manufacturer_page_pack_match_pending",
+        "source": "https://vitapharmed.ch/en-gb/products/multivitamin-drop-0",
+        "reportedPack": "30 mL",
+        "storage": "below 25°C, dry",
+        "reportedComposition": [
+          [
+            "vitamin A",
+            "1500 IU",
+            "1 mL"
+          ],
+          [
+            "vitamin C",
+            "30 mg",
+            "1 mL"
+          ],
+          [
+            "vitamin D3",
+            "400 IU",
+            "1 mL"
+          ],
+          [
+            "vitamin E",
+            "6 mg",
+            "1 mL"
+          ],
+          [
+            "vitamin B1",
+            "0.3 mg",
+            "1 mL"
+          ],
+          [
+            "vitamin B2",
+            "0.3 mg",
+            "1 mL"
+          ],
+          [
+            "vitamin B6",
+            "0.2 mg",
+            "1 mL"
+          ],
+          [
+            "niacin",
+            "2 mg",
+            "1 mL"
+          ],
+          [
+            "vitamin B12",
+            "0.4 mcg",
+            "1 mL"
+          ],
+          [
+            "folic acid",
+            "60 mcg",
+            "1 mL"
+          ],
+          [
+            "pantothenic acid",
+            "1.5 mg",
+            "1 mL"
+          ],
+          [
+            "biotin",
+            "5 mcg",
+            "1 mL"
+          ]
+        ],
+        "limitations": "Global manufacturer's listing; confirm exact Iranian pack and age labeling before use.",
+        "approvalGranted": false
+      }
     },
     "family:alltone-folimax-30": {
       "group": "supplement",
