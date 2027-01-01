@@ -840,6 +840,33 @@ async function verifyShortScreenCareDialogs(browser, errors) {
   console.log("Short-screen care dialog browser checks passed: heading focus, both keyboard traps, inert background, scrolling, explicit emergency acknowledgement and preserved measurements.");
 }
 
+async function verifyDesktopFamilyQuickRail(browser, errors) {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "fa-IR" });
+  try {
+    const page = await context.newPage();
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(`${origin}/?autostart=1#/home`, { waitUntil: "networkidle" });
+    const rail = page.getByRole("navigation", { name: "دسترسی سریع مانو کید" });
+    await rail.waitFor({ state: "visible" });
+    const actions = rail.getByRole("button");
+    assert.equal(await actions.count(), 5);
+    for (const action of await actions.all()) {
+      const box = await action.boundingBox();
+      assert.ok(box && box.height >= 44, "Quick actions need a 44px touch target");
+      assert.equal(await action.locator('svg[aria-hidden="true"]').count(), 2);
+    }
+    await assertNoPageOverflow(page, "Desktop family quick rail");
+    await page.screenshot({ path: "web-artifacts/family-desktop-quick-rail.png", fullPage: true });
+    await rail.getByRole("button", { name: "اطلس دارو" }).click();
+    await page.getByTestId("product-atlas-screen").waitFor();
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto(`${origin}/?autostart=1#/home`, { waitUntil: "networkidle" });
+    assert.equal(await rail.isVisible(), false, "Mobile uses the compact care cards");
+    await page.getByTestId("reference-care-tiles").waitFor();
+    await assertNoPageOverflow(page, "Mobile family home");
+  } finally { await context.close(); }
+}
+
 async function verifyHomeTileContrast(browser, errors) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "fa-IR" });
   try {
@@ -2307,6 +2334,7 @@ try {
   await verifyRetiredAtlasSearch(browser, errors);
   await verifyKeyboardAndTaskNavigation(browser, errors);
   await verifyHomeTileContrast(browser, errors);
+  await verifyDesktopFamilyQuickRail(browser, errors);
   await verifyAtlasComparePicker(browser, errors);
   await verifyShortScreenCareDialogs(browser, errors);
   await verifyRemainingFormDialogs(browser, errors);
