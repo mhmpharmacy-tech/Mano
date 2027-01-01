@@ -1,3 +1,4 @@
+import { clomazolDisplay } from './clomazolDisplay.ts';
 import makerPacks from '../data/catalog-review/20261231-manufacturer-packshots.json';
 import ownerEternivitZitoVitapedia from '../data/catalog-review/20261222-owner-eternivit-zito-vitapedia.json';
 import owner6755Extra from '../data/catalog-review/20261223-owner-6755-6763.json';
@@ -541,6 +542,8 @@ export function findPublicAtlasProduct(key: string) {
   const visual = photos.get(key);
   const product = products.get(key);
   if (!visual || !product) return undefined;
+  const replacement = clomazolDisplay(key, visual.visual);
+  if (replacement) return {...visual, visual: {...visual.visual, ...replacement}, product, key};
   return {...visual, product, key};
 }
 // A known different strength must never appear as the selected product photo.

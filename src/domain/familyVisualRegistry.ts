@@ -1,3 +1,4 @@
+import { clomazolDisplay } from './clomazolDisplay.ts';
 import ownerVisual from '../data/catalog-review/owner-visual-reference-three.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 import formulaGallery from '../data/catalog-review/owner-formula-gallery.json';
@@ -12,6 +13,9 @@ export const resolvedFamilyVisuals = [
   ...formulaGallery.entries,
 ];
 export const approvedFamilyBrowseVisuals = resolvedFamilyVisuals.filter(row =>
-  isOwnerCatalogVisible(row.productKey) && row.ownerVisualApproved === true);
+  isOwnerCatalogVisible(row.productKey) && row.ownerVisualApproved === true).map(row => {
+    const replacement = clomazolDisplay(row.productKey, row);
+    return replacement ? {...row, ...replacement} : row;
+  });
 export const reviewOnlyFamilyVisualKeys = new Set(resolvedFamilyVisuals.filter(row =>
   isOwnerCatalogVisible(row.productKey) && row.ownerVisualApproved !== true).map(row => row.productKey));
