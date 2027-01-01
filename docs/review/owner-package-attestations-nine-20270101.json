@@ -38,25 +38,25 @@
     },
     {
       "key": "family:cefixime-tehranchemie",
-      "storageFa": null,
+      "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
       "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
       "trigger": "after_reconstitution",
       "sourceType": "owner_package_attestation",
-      "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
       "independentlyVerified": false,
       "confirmedOn": "2027-01-01",
-      "unopenedStorageConfirmed": false
+      "unopenedStorageConfirmed": true
     },
     {
       "key": "family:cefixigen-behestan",
-      "storageFa": null,
+      "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
       "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
       "trigger": "after_reconstitution",
       "sourceType": "owner_package_attestation",
-      "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+      "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
       "independentlyVerified": false,
       "confirmedOn": "2027-01-01",
-      "unopenedStorageConfirmed": false
+      "unopenedStorageConfirmed": true
     },
     {
       "key": "family:ondansetron-daroupakhsh",
@@ -309,7 +309,21 @@
       "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
       "independentlyVerified": true,
       "confirmedOn": "2027-01-01",
-      "unopenedStorageConfirmed": true
+      "unopenedStorageConfirmed": true,
+      "photoEvidence": {
+        "key": "pack:prodentine-kids-icecream-70",
+        "storageFa": "۱۵ تا ۳۰ درجهٔ سانتی‌گراد؛ دور از نور آفتاب و دسترس اطفال.",
+        "inUseFa": "۱۲ ماه پس از بازشدن، طبق نماد 12M روی تیوب.",
+        "sourceType": "retailer_hosted_package_photo",
+        "sourceFa": "بازخوانی عکس پشت تیوب در صفحهٔ بیزما؛ عکس مستقلأ بررسی شد.",
+        "sourceUrl": "https://bizma.ir/wp-content/uploads/2026/01/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87%E2%80%8C%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-Brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85.webp",
+        "sha256": "770b795c39f9935e3781f5e51c1ee16a0aa548c0386878daf5214da9d4960c59",
+        "reviewOnly": true,
+        "releaseApproved": false,
+        "reference": "docs/review/prodentine-package-photo-review.json"
+      },
+      "releaseApproved": false,
+      "reviewOnly": true
     },
     {
       "key": "pack:artiman-zingaman-120",
