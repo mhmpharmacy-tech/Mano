@@ -9282,7 +9282,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "آنی درمان",
-      "formReportedFa": "اسپری بینی"
+      "formReportedFa": "اسپری بینی",
+      "productIdentityReview": {
+        "sourceKey": "family:saline-ani-spray-09",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "nasal | سالین بینی",
+        "reportedCompositionFa": "سدیم کلراید",
+        "referenceLead": "https://pillix.ir/medicine/med-hyjd"
+      }
     },
     "family:rhinop-spray-09": {
       "group": "medicine",
@@ -9326,7 +9340,21 @@
         "afterOpeningOrPreparationFa": "در بروشور این اسپری برای پس از بازکردن مدت جداگانه‌ای ذکر نشده است."
       },
       "authorizationHolderReported": "ایران آوند فر",
-      "formReportedFa": "اسپری بینی"
+      "formReportedFa": "اسپری بینی",
+      "productIdentityReview": {
+        "sourceKey": "family:rhinop-spray-09",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "nasal | سالین بینی",
+        "reportedCompositionFa": "سدیم کلراید",
+        "referenceLead": "https://iranavandfarpharma.com/wp%2Dcontent/uploads/file/Rhnop%30%2E%39%2Epdf"
+      }
     },
     "family:db-saline-spray": {
       "group": "medicine",
@@ -9370,7 +9398,21 @@
         "afterOpeningOrPreparationFa": "پس از هر بار مصرف درپوش ظرف را محکم ببندید؛ مهلت عددی پس از باز شدن ذکر نشده است."
       },
       "authorizationHolderReported": "لابراتوارهای دنیای بهداشت",
-      "formReportedFa": "اسپری بینی"
+      "formReportedFa": "اسپری بینی",
+      "productIdentityReview": {
+        "sourceKey": "family:db-saline-spray",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "nasal | سالین بینی",
+        "reportedCompositionFa": "سدیم کلراید",
+        "referenceLead": "https://donyayebehdasht.com/fa/Product/item/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA/%D8%AF%D8%A7%D8%B1%D9%88%D9%87%D8%A7/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C%20%D8%A8%DB%8C%D9%86%DB%8C/22/%D8%B3%D8%AF%DB%8C%D9%85%20%DA%A9%D9%84%D8%B1%D8%A7%DB%8C%D8%AF"
+      }
     },
     "family:saline-toliddaru-drop": {
       "group": "medicine",
@@ -9401,7 +9443,21 @@
         ]
       },
       "formReportedFa": "قطره بینی",
-      "authorizationHolderReported": "داروسازی تولید دارو"
+      "authorizationHolderReported": "داروسازی تولید دارو",
+      "productIdentityReview": {
+        "sourceKey": "family:saline-toliddaru-drop",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "nasal | سالین بینی",
+        "reportedCompositionFa": "سدیم کلراید",
+        "referenceLead": "https://pillix.ir/medicine/med-50m8"
+      }
     },
     "family:saline-amin-drop": {
       "group": "medicine",
@@ -9453,6 +9509,20 @@
         "approvalGranted": false,
         "event": "opening",
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:saline-amin-drop",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "nasal | سالین بینی",
+        "reportedCompositionFa": "سدیم کلراید",
+        "referenceLead": "https://pillix.ir/medicine/med-3kqr"
       }
     },
     "family:rinosaltin-sina": {
@@ -9496,7 +9566,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "لابراتوارهای سینا دارو",
-      "formReportedFa": "قطره بینی"
+      "formReportedFa": "قطره بینی",
+      "productIdentityReview": {
+        "sourceKey": "family:rinosaltin-sina",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "nasal | سالین بینی",
+        "reportedCompositionFa": "سدیم کلراید",
+        "referenceLead": "https://pillix.ir/medicine/med-7xlz"
+      }
     },
     "family:rhinop-spray-065": {
       "group": "medicine",
@@ -9540,7 +9624,21 @@
         "afterOpeningOrPreparationFa": "در بروشور این اسپری برای پس از بازکردن مدت جداگانه‌ای ذکر نشده است."
       },
       "authorizationHolderReported": "ایران آوند فر",
-      "formReportedFa": "اسپری بینی"
+      "formReportedFa": "اسپری بینی",
+      "productIdentityReview": {
+        "sourceKey": "family:rhinop-spray-065",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "nasal | سالین بینی",
+        "reportedCompositionFa": "سدیم کلراید",
+        "referenceLead": "https://iranavandfarpharma.com/wp%2Dcontent/uploads/file/Rhnop%30%2E%39%2Epdf"
+      }
     },
     "family:pediabest-appetite": {
       "group": "appetite_growth",
@@ -11153,6 +11251,20 @@
           "roomTemperature": 7,
           "refrigerated": 14
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:amorax-dana-125",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک آمینوپنی‌سیلین",
+        "reportedCompositionFa": "آموکسی‌سیلین",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/dc380988-073f-425e-8694-a8b29ec11c66.jpg"
       }
     },
     "family:amoxicillin-tehranchemie-125": {
@@ -11264,6 +11376,20 @@
           "value": 7,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:coamoxiclav-tehranchemie-125",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک بتالاکتام + مهارکننده بتالاکتاماز",
+        "reportedCompositionFa": "آموکسی‌سیلین + کلاوولانات",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/865771e7-45a1-494e-a376-3bb2b7e1cdcc.jpg"
       }
     },
     "family:amoxicillin-loghman-125": {
@@ -11317,6 +11443,20 @@
           "value": 14,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:amoxicillin-loghman-125",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک آمینوپنی‌سیلین",
+        "reportedCompositionFa": "آموکسی‌سیلین",
+        "referenceLead": "https://www.loghmanpharma.com/wp-content/uploads/2024/06/%D8%A8%D8%A7%D8%B2%D8%B3%D8%A7%D8%B2%DB%8C-%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3.png"
       }
     },
     "family:coamoxiclav-shafa-125": {
@@ -11433,6 +11573,20 @@
           "value": 7,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:coamoxiclav-afachemi-125",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک بتالاکتام + مهارکننده بتالاکتاماز",
+        "reportedCompositionFa": "آموکسی‌سیلین + کلاوولانات",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/c7c0233e-d122-47d5-ad82-21b55e4e008c.jpg"
       }
     },
     "family:faramox-bd-200": {
@@ -11475,6 +11629,20 @@
           "inUse": "پس از بازشدن/آماده‌سازی: طبق راهنمای ثانویه، سوسپانسیون آماده در یخچال یا دمای اتاق قابل نگهداری است؛ از یخ‌زدگی محافظت شود. محدوده عددی دمای اتاق و یخچال در منبع مشخص نشده است.",
           "discard": "مهلت دورریختن: طبق راهنمای ثانویه: ۱۴ روز در یخچال یا ۷ روز در دمای اتاق؛ نیازمند تأیید بروشور اصلی همان بسته."
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:faramox-bd-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک آمینوپنی‌سیلین",
+        "reportedCompositionFa": "آموکسی‌سیلین",
+        "referenceLead": "https://pillix.ir/medicine/med-98oj"
       }
     },
     "family:vivakids-ferosis-drops-30": {
@@ -12533,6 +12701,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:fexofenadine-shayegan-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
+        "reportedCompositionFa": "فکسوفنادین هیدروکلراید",
+        "referenceLead": "https://shayganpharma.com/wp-content/uploads/2025/08/Fexofenadine-Leaflet-QR-040515.pdf"
       }
     },
     "family:fexofenadine-kharazmi-120": {
@@ -12582,6 +12764,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:fexofenadine-kharazmi-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
+        "reportedCompositionFa": "فکسوفنادین هیدروکلراید",
+        "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/05/Leaflet_Fexofenadine_120ml_V01.pdf"
       }
     },
     "family:fexofenadine-amin-120": {
@@ -12631,6 +12827,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:fexofenadine-amin-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
+        "reportedCompositionFa": "فکسوفنادین هیدروکلراید",
+        "referenceLead": "https://aminpharma.com/wp-content/uploads/2024/06/Fexofenadine.pdf"
       }
     },
     "family:kidofast-alhavi-120": {
@@ -12722,6 +12932,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:allerband-darudarman-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
+        "reportedCompositionFa": "فکسوفنادین هیدروکلراید",
+        "referenceLead": "https://pillix.ir/medicine/med-j3qh"
       }
     },
     "family:allegrax-omid-100": {
@@ -12771,6 +12995,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:allegrax-omid-100",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
+        "reportedCompositionFa": "فکسوفنادین هیدروکلراید",
+        "referenceLead": "https://pillix.ir/medicine/med-lyoc"
       }
     },
     "family:dezokid-alhavi-120": {
@@ -12861,6 +13099,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:desloratadine-asa-60",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
+        "reportedCompositionFa": "دس لوراتادین",
+        "referenceLead": "https://pillix.ir/medicine/med-fqtq"
       }
     },
     "family:loratadine-tehranchemie-60": {
@@ -12910,6 +13162,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:loratadine-tehranchemie-60",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
+        "reportedCompositionFa": "لوراتادین",
+        "referenceLead": "https://pillix.ir/medicine/med-kjdm"
       }
     },
     "family:loratadine-nixada-60": {
@@ -12959,6 +13225,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:loratadine-nixada-60",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
+        "reportedCompositionFa": "لوراتادین",
+        "referenceLead": "https://pillix.ir/medicine/med-36h8"
       }
     },
     "family:domperidone-sinapishgam-120": {
@@ -13093,6 +13373,20 @@
           "value": 3,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:motilomid-omid-100",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "gastrointestinal | آنتاگونیست D2",
+        "reportedCompositionFa": "دومپریدون",
+        "referenceLead": "https://pillix.ir/medicine/med-j89d"
       }
     },
     "family:domperidone-ofogh-200": {
@@ -13141,6 +13435,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:domperidone-ofogh-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "gastrointestinal | آنتاگونیست D2",
+        "reportedCompositionFa": "دومپریدون",
+        "referenceLead": "https://pillix.ir/medicine/med-2tvv"
       }
     },
     "family:metoclopramide-daroupakhsh-15": {
@@ -13194,6 +13502,20 @@
           "value": 15,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:metoclopramide-daroupakhsh-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "gastrointestinal | آنتاگونیست D2 و پروکینتیک",
+        "reportedCompositionFa": "متوکلوپرامید هیدروکلراید",
+        "referenceLead": "https://pillix.ir/medicine/med-yhfw"
       }
     },
     "family:metoclopramide-amin-15": {
@@ -13247,6 +13569,20 @@
           "value": 1,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:metoclopramide-amin-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "gastrointestinal | آنتاگونیست D2 و پروکینتیک",
+        "reportedCompositionFa": "متوکلوپرامید هیدروکلراید",
+        "referenceLead": "https://pillix.ir/medicine/med-e8n7"
       }
     },
     "family:metoclopramide-behsa-15": {
@@ -13300,6 +13636,20 @@
           "value": 30,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:metoclopramide-behsa-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "gastrointestinal | آنتاگونیست D2 و پروکینتیک",
+        "reportedCompositionFa": "متوکلوپرامید هیدروکلراید",
+        "referenceLead": "https://pillix.ir/medicine/med-7zia"
       }
     },
     "family:metoclopramide-hakim-15": {
@@ -13388,7 +13738,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی خوارزمی",
-      "formReportedFa": "قطره خوراکی"
+      "formReportedFa": "قطره خوراکی",
+      "productIdentityReview": {
+        "sourceKey": "family:plamid-gut-kharazmi-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "gastrointestinal | آنتاگونیست D2 و پروکینتیک",
+        "reportedCompositionFa": "متوکلوپرامید هیدروکلراید",
+        "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_PlamidGut_15ml_V04.pdf"
+      }
     },
     "family:plazilin-zahravi-15": {
       "group": "medicine",
@@ -13620,6 +13984,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:bromhexine-kharazmi-60",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | موکولیتیک",
+        "reportedCompositionFa": "برم هگزین هیدروکلراید",
+        "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Beltyl_-60ml_V04.pdf"
       }
     },
     "family:bromhexine-kharazmi-120": {
@@ -13710,6 +14088,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:bromhexine-ramo-60",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | موکولیتیک",
+        "reportedCompositionFa": "برم هگزین هیدروکلراید",
+        "referenceLead": "https://pillix.ir/medicine/med-b2k7"
       }
     },
     "family:mucolin-toliddaru-60": {
@@ -13882,6 +14274,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:dextromethorphan-exir-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | ضدسرفه مرکزی",
+        "reportedCompositionFa": "دکسترومتورفان هیدروبروماید",
+        "referenceLead": "https://pillix.ir/medicine/med-1z8e"
       }
     },
     "family:dextromethorphan-amin-60": {
@@ -13931,6 +14337,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:dextromethorphan-amin-60",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | ضدسرفه مرکزی",
+        "reportedCompositionFa": "دکسترومتورفان هیدروبروماید",
+        "referenceLead": "https://pillix.ir/medicine/med-jzyc"
       }
     },
     "family:dex-debet-alhavi-60": {
@@ -14021,6 +14441,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:dex-debet-alhavi-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | ضدسرفه مرکزی",
+        "reportedCompositionFa": "دکسترومتورفان هیدروبروماید",
+        "referenceLead": "https://pillix.ir/medicine/med-mytw"
       }
     },
     "family:guaiaphax-kharazmi-60": {
@@ -14111,6 +14545,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:guaifenesin-amin-60",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | خلط آور",
+        "reportedCompositionFa": "گایافنزین",
+        "referenceLead": "https://pillix.ir/medicine/med-4xuz"
       }
     },
     "family:guaifenesin-ramo-60": {
@@ -14160,6 +14608,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:guaifenesin-ramo-60",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | خلط آور",
+        "reportedCompositionFa": "گایافنزین",
+        "referenceLead": "https://ramopharmin.org/fa/products/cold-respiratory/guaifenesin-100-mg-5-ml-syrup/"
       }
     },
     "family:guaifenesin-shahrdaru-60": {
@@ -14335,6 +14797,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:tidiflu-toliddaru-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | ترکیب چندجزئی سرماخوردگی",
+        "reportedCompositionFa": "استامینوفن + گایافنزین + فنیل افرین",
+        "referenceLead": "https://pillix.ir/medicine/med-8keb"
       }
     },
     "family:salbutamol-jaber-mdi-200": {
@@ -14364,7 +14840,21 @@
         },
         "approvalGranted": false
       },
-      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
+      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+      "productIdentityReview": {
+        "sourceKey": "family:salbutamol-jaber-mdi-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | آگونیست کوتاه‌اثر گیرنده بتا۲ (SABA)",
+        "reportedCompositionFa": "سالبوتامول (به صورت سولفات)",
+        "referenceLead": "https://www.jaber-pharma.com/fa-IR/DouranPortal/5205/ModuleViewer/view/15472/8"
+      }
     },
     "family:asmasol-arang-mdi-200": {
       "group": "medicine",
@@ -14405,7 +14895,21 @@
         "generalRefrigeration": "avoid"
       },
       "authorizationHolderReported": "دارو درمان آرنگ",
-      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
+      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+      "productIdentityReview": {
+        "sourceKey": "family:asmasol-arang-mdi-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | آگونیست کوتاه‌اثر گیرنده بتا۲ (SABA)",
+        "reportedCompositionFa": "سالبوتامول (به صورت سولفات)",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/2d848a95-7bbf-4d50-b36d-e9d9eef36c75.jpg"
+      }
     },
     "family:starix-pars-mdi-200": {
       "group": "medicine",
@@ -14489,7 +14993,21 @@
         "afterOpeningOrPreparationFa": "فقط محلول استنشاقی ۲٫۵ میلی‌گرم در ۲٫۵ میلی‌لیتر: فویل فقط هنگام آمادگی برای مصرف اولین آمپول باز شود؛ آمپول‌های بازنشده دوباره در فویل و جعبه قرار گیرند. هر آمپول یک‌بار مصرف است و باقیمانده آمپول پس از مصرف دور ریخته شود."
       },
       "authorizationHolderReported": "داروسازی شهید قاضی",
-      "formReportedFa": "محلول استنشاقی نبولایزر"
+      "formReportedFa": "محلول استنشاقی نبولایزر",
+      "productIdentityReview": {
+        "sourceKey": "family:salbutamol-ghazi-neb-2p5",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | آگونیست کوتاه‌اثر بتا۲ (SABA)",
+        "reportedCompositionFa": "سالبوتامول (به صورت سولفات)",
+        "referenceLead": "https://pillix.ir/medicine/med-zj13"
+      }
     },
     "family:astalin-rayan-neb-2p5": {
       "group": "medicine",
@@ -14961,6 +15479,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:dextacold-c-amin-60",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | ترکیب چندجزئی سرماخوردگی",
+        "reportedCompositionFa": "استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/f497e1de-f300-4a37-a9c7-ecaaf629b6f3.jpg"
       }
     },
     "family:stadex-raha-200": {
@@ -15020,6 +15552,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:stadex-raha-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | ترکیب چندجزئی سرماخوردگی",
+        "reportedCompositionFa": "دکسترومتورفان + گایافنزین + فنیل افرین",
+        "referenceLead": "https://www.rahapharm.com/product/cetadex-syrup/"
       }
     },
     "family:fourcold-tidi-120": {
@@ -15085,6 +15631,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:fourcold-tidi-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | ترکیب چندجزئی سرماخوردگی",
+        "reportedCompositionFa": "استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/739a6ffe-c61d-4ff7-b0b0-908977c11d66.jpg"
       }
     },
     "family:loterix-kimazi-4-gran": {
@@ -15133,6 +15693,20 @@
         "scope": "US FDA, montelukast, 2020-03-04",
         "warningFa": "خطر عوارض جدی روانی و رفتاری. در رینیت آلرژیک، مصرف به موارد پاسخ ناکافی یا عدم تحمل درمان‌های جایگزین محدود شود.",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:loterix-kimazi-4-gran",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | آنتاگونیست گیرنده لکوترین CysLT1",
+        "reportedCompositionFa": "مونته لوکاست (به صورت سدیم)",
+        "referenceLead": "https://pillix.ir/medicine/med-2cw3"
       }
     },
     "family:actolukast-4-gran": {
@@ -15167,6 +15741,20 @@
         "scope": "US FDA, montelukast, 2020-03-04",
         "warningFa": "خطر عوارض جدی روانی و رفتاری. در رینیت آلرژیک، مصرف به موارد پاسخ ناکافی یا عدم تحمل درمان‌های جایگزین محدود شود.",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:actolukast-4-gran",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | آنتاگونیست گیرنده لکوترین CysLT1",
+        "reportedCompositionFa": "مونته لوکاست (به صورت سدیم)",
+        "referenceLead": "https://pillix.ir/medicine/med-oude"
       }
     },
     "family:montelukast-daroupakhsh-5-chew": {
@@ -15201,6 +15789,20 @@
         "scope": "US FDA, montelukast, 2020-03-04",
         "warningFa": "خطر عوارض جدی روانی و رفتاری. در رینیت آلرژیک، مصرف به موارد پاسخ ناکافی یا عدم تحمل درمان‌های جایگزین محدود شود.",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:montelukast-daroupakhsh-5-chew",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | آنتاگونیست گیرنده لکوترین CysLT1",
+        "reportedCompositionFa": "مونته لوکاست (به صورت سدیم)",
+        "referenceLead": "https://pillix.ir/medicine/med-fgu4"
       }
     },
     "family:montex-aburaihan-5-chew": {
@@ -15235,6 +15837,20 @@
         "scope": "US FDA, montelukast, 2020-03-04",
         "warningFa": "خطر عوارض جدی روانی و رفتاری. در رینیت آلرژیک، مصرف به موارد پاسخ ناکافی یا عدم تحمل درمان‌های جایگزین محدود شود.",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:montex-aburaihan-5-chew",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | آنتاگونیست گیرنده لکوترین CysLT1",
+        "reportedCompositionFa": "مونته لوکاست (به صورت سدیم)",
+        "referenceLead": "https://pillix.ir/medicine/med-ht03"
       }
     },
     "family:actolukast-5-chew": {
@@ -15278,6 +15894,20 @@
         "scope": "US FDA, montelukast, 2020-03-04",
         "warningFa": "خطر عوارض جدی روانی و رفتاری. در رینیت آلرژیک، مصرف به موارد پاسخ ناکافی یا عدم تحمل درمان‌های جایگزین محدود شود.",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:actolukast-5-chew",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | آنتاگونیست گیرنده لکوترین CysLT1",
+        "reportedCompositionFa": "مونته لوکاست (به صورت سدیم)",
+        "referenceLead": "https://www.actoverco.com/product/%D8%A7%DA%A9%D8%AA%D9%88%D9%84%D9%88%DA%A9%D8%A7%D8%B3%D8%AA-%D9%85%D9%88%D9%86%D8%AA%D9%87-%D9%84%D9%88%DA%A9%D8%A7%D8%B3%D8%AA/"
       }
     },
     "family:airokast-abidi-5-chew": {
@@ -15327,6 +15957,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:airokast-abidi-5-chew",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | آنتاگونیست گیرنده لکوترین CysLT1",
+        "reportedCompositionFa": "مونته لوکاست (به صورت سدیم)",
+        "referenceLead": "https://abidipharma.com/wp-content/uploads/2019/08/Airokast-brochure.pdf"
       }
     },
     "family:momenix-jaber-nasal-15": {
@@ -15371,7 +16015,21 @@
         "afterOpeningOrPreparationFa": "درپوش پس از هر بار مصرف در جای خود قرار گیرد."
       },
       "authorizationHolderReported": "داروسازی جابرابن حیان",
-      "formReportedFa": "اسپری سوسپانسیون بینی"
+      "formReportedFa": "اسپری سوسپانسیون بینی",
+      "productIdentityReview": {
+        "sourceKey": "family:momenix-jaber-nasal-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "nasal | کورتیکواستروئید داخل بینی",
+        "reportedCompositionFa": "مومتازون فوروآت",
+        "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/momenix.jpg"
+      }
     },
     "family:mometomax-nasal-20": {
       "group": "medicine",
@@ -15427,6 +16085,20 @@
           "value": 2,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:mometomax-nasal-20",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "nasal | کورتیکواستروئید داخل بینی",
+        "reportedCompositionFa": "مومتازون فوروآت",
+        "referenceLead": "https://donyayebehdasht.com/fa/Product/item/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA/%D8%AF%D8%A7%D8%B1%D9%88%D9%87%D8%A7/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C%20%D8%A8%DB%8C%D9%86%DB%8C/92/%D9%85%D9%88%D9%85%D8%AA%D8%A7%D8%B2%D9%88%D9%86"
       }
     },
     "family:megacort-nasal-15": {
@@ -15470,7 +16142,21 @@
         }
       },
       "authorizationHolderReported": "کیش مدیفارم",
-      "formReportedFa": "اسپری سوسپانسیون بینی"
+      "formReportedFa": "اسپری سوسپانسیون بینی",
+      "productIdentityReview": {
+        "sourceKey": "family:megacort-nasal-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "nasal | کورتیکواستروئید داخل بینی",
+        "reportedCompositionFa": "مومتازون فوروآت",
+        "referenceLead": "https://pillix.ir/medicine/med-ipvh"
+      }
     },
     "family:ravizone-raha-nasal-20": {
       "group": "medicine",
@@ -15526,6 +16212,20 @@
           "value": 1,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:ravizone-raha-nasal-20",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "nasal | کورتیکواستروئید داخل بینی",
+        "reportedCompositionFa": "مومتازون فوروآت",
+        "referenceLead": "https://rahapharm.com/CAT/RAVISON.pdf"
       }
     },
     "family:restanex-sina-nasal-20": {
@@ -15600,6 +16300,20 @@
         "approvalGranted": false,
         "sourceField": "reportedStrengthFa",
         "original": "50 µg/puff"
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:fluticomax-nasal-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "nasal | کورتیکواستروئید داخل بینی",
+        "reportedCompositionFa": "فلوتیکازون پروپیونات",
+        "referenceLead": "https://pillix.ir/medicine/med-bkqz"
       }
     },
     "family:apo-fluticasone-osveh-nasal-120": {
@@ -15628,6 +16342,20 @@
         "approvalGranted": false,
         "sourceField": "reportedStrengthFa",
         "original": "50 µg/puff"
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:apo-fluticasone-osveh-nasal-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "nasal | کورتیکواستروئید داخل بینی",
+        "reportedCompositionFa": "فلوتیکازون پروپیونات",
+        "referenceLead": "https://pillix.ir/medicine/med-m9e4"
       }
     },
     "family:flixotide-armad-mdi-125": {
@@ -15732,6 +16460,20 @@
           "value": 1,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:catosin-plus-sina-mdi-25-125",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | ICS + LABA",
+        "reportedCompositionFa": "سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات",
+        "referenceLead": "https://pillix.ir/medicine/med-buxr"
       }
     },
     "family:seroflo-koushan-mdi-25-125": {
@@ -15777,6 +16519,20 @@
         "sourceField": "reportedStrengthFa",
         "referenceLead": "https://pillix.ir/medicine/med-23sm",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:seroflo-koushan-mdi-25-125",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "respiratory | ICS + LABA",
+        "reportedCompositionFa": "سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات",
+        "referenceLead": "https://pillix.ir/medicine/med-23sm"
       }
     },
     "family:clobiotic-sina-5": {
@@ -15833,6 +16589,20 @@
           "value": 21,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:clobiotic-sina-5",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "ophthalmic | آنتی بیوتیک چشمی",
+        "reportedCompositionFa": "کلرامفنیکل",
+        "referenceLead": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/"
       }
     },
     "family:clobiotic-sina-10": {
@@ -15889,6 +16659,20 @@
           "value": 21,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:clobiotic-sina-10",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "ophthalmic | آنتی بیوتیک چشمی",
+        "reportedCompositionFa": "کلرامفنیکل",
+        "referenceLead": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/"
       }
     },
     "family:ciplex-sina-5": {
@@ -15945,6 +16729,20 @@
           "value": 1,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:ciplex-sina-5",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "ophthalmic | فلوروکینولون چشمی",
+        "reportedCompositionFa": "سیپروفلوکساسین (به صورت هیدروکلراید)",
+        "referenceLead": "https://pillix.ir/medicine/med-ldf7"
       }
     },
     "family:ciplex-sina-10": {
@@ -16001,6 +16799,20 @@
           "value": 1,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:ciplex-sina-10",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "ophthalmic | فلوروکینولون چشمی",
+        "reportedCompositionFa": "سیپروفلوکساسین (به صورت هیدروکلراید)",
+        "referenceLead": "https://sinadarou.com/product/%D8%B3%D9%8A%D9%BE%D9%84%D9%83%D8%B3-%D8%B3%DB%8C%D9%BE%D8%B1%D9%88%D9%81%D9%84%D9%88%DA%A9%D8%B3%D8%A7%D8%B3%DB%8C%D9%86/"
       }
     },
     "family:ciprofloxacin-dana-unitdose-05": {
@@ -16045,7 +16857,21 @@
         "afterOpeningOrPreparationFa": "ویال یک‌بار مصرف است؛ مقدار مصرف‌نشده را دور بریزید."
       },
       "authorizationHolderReported": "داروسازی دانا",
-      "formReportedFa": "محلول قطره چشمی"
+      "formReportedFa": "محلول قطره چشمی",
+      "productIdentityReview": {
+        "sourceKey": "family:ciprofloxacin-dana-unitdose-05",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "ophthalmic | فلوروکینولون چشمی",
+        "reportedCompositionFa": "سیپروفلوکساسین (به صورت هیدروکلراید)",
+        "referenceLead": "https://pillix.ir/medicine/med-i7zs"
+      }
     },
     "family:ketoftalmic-sina-5": {
       "group": "medicine",
@@ -16101,6 +16927,20 @@
           "value": 1,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:ketoftalmic-sina-5",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "ophthalmic | آنتی‌هیستامین چشمی H1",
+        "reportedCompositionFa": "کتوتیفن (به صورت فومارات)",
+        "referenceLead": "https://sinadarou.com/product/%D9%83%D8%AA%D9%88%D9%81%D8%AA%D8%A7%D9%84%D9%85%DB%8C%D9%83-%DA%A9%D8%AA%D9%88%D8%AA%DB%8C%D9%81%D9%86/"
       }
     },
     "family:ketozifen-behvazan-5": {
@@ -16146,6 +16986,20 @@
           "value": 28,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:ketozifen-behvazan-5",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "ophthalmic | آنتی‌هیستامین چشمی H1",
+        "reportedCompositionFa": "کتوتیفن (به صورت فومارات)",
+        "referenceLead": "https://pillix.ir/medicine/med-zvmf"
       }
     },
     "family:ketson-toliddaru-5": {
@@ -16191,6 +17045,20 @@
           "value": 28,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:ketson-toliddaru-5",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "ophthalmic | آنتی‌هیستامین چشمی H1",
+        "reportedCompositionFa": "کتوتیفن (به صورت فومارات)",
+        "referenceLead": "https://pillix.ir/medicine/med-h9zf"
       }
     },
     "family:olantin-sina-5": {
@@ -16247,6 +17115,20 @@
           "value": 1,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:olantin-sina-5",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "ophthalmic | آنتی هیستامین چشمی",
+        "reportedCompositionFa": "اولوپاتادین (به صورت هیدروکلراید)",
+        "referenceLead": "https://pillix.ir/medicine/med-ewd1"
       }
     },
     "family:sinatears-sina-10": {
@@ -16300,6 +17182,20 @@
           "value": 1,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:sinatears-sina-10",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "ophthalmic | روان‌کننده سطح چشم",
+        "reportedCompositionFa": "پلی وینیل الکل",
+        "referenceLead": "https://pillix.ir/medicine/med-2n8k"
       }
     },
     "family:phenolglycerin-kimiagar-10": {
@@ -16358,6 +17254,20 @@
           "value": 20,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:phenolglycerin-kimiagar-10",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "otic | نرم‌کننده جرم گوش؛ شواهد اختصاصی محدود",
+        "reportedCompositionFa": "فنل + گلیسرین",
+        "referenceLead": "https://pillix.ir/medicine/med-ih96"
       }
     },
     "family:phenolglycerin-hannan-10": {
@@ -16466,6 +17376,20 @@
           "value": 1,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:mixacort-sina-5",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "otic | آنتی بیوتیک آمینوگلیکوزیدی ترکیبی با کورتیکواستروئید",
+        "reportedCompositionFa": "پلی‌میکسین B + نئومایسین سولفات + هیدروکورتیزون",
+        "referenceLead": "https://pillix.ir/medicine/med-joij"
       }
     },
     "family:otisept-sina-10": {
@@ -16524,6 +17448,20 @@
           "value": 1,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:otisept-sina-10",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "otic | اسیدی کننده موضعی همراه کورتیکواستروئید",
+        "reportedCompositionFa": "هیدروکورتیزون + استیک اسید",
+        "referenceLead": "https://pillix.ir/medicine/med-41a9"
       }
     },
     "family:ciprosonate-sina-otic": {
@@ -16638,6 +17576,20 @@
         "scope": "not_brand_specific",
         "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
         "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:hydrocortisone-irandarou-cream-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
+        "reportedCompositionFa": "هیدروکورتیزون استات",
+        "referenceLead": "https://pillix.ir/medicine/med-e6fp"
       }
     },
     "family:hydrocortisone-toliddaru-cream-15": {
@@ -16687,6 +17639,20 @@
         "scope": "not_brand_specific",
         "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
         "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:hydrocortisone-toliddaru-cream-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
+        "reportedCompositionFa": "هیدروکورتیزون استات",
+        "referenceLead": "https://pillix.ir/medicine/med-nucc"
       }
     },
     "family:dermid-pouber-cream-15": {
@@ -16724,6 +17690,20 @@
         "scope": "not_brand_specific",
         "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
         "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:dermid-pouber-cream-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
+        "reportedCompositionFa": "هیدروکورتیزون استات",
+        "referenceLead": "https://pillix.ir/medicine/med-kr8z"
       }
     },
     "family:hydrocortisone-jaber-oint-15": {
@@ -16776,6 +17756,20 @@
         "scope": "not_brand_specific",
         "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
         "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:hydrocortisone-jaber-oint-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
+        "reportedCompositionFa": "هیدروکورتیزون استات",
+        "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/ointments/%D9%87%DB%8C%D8%AF%D8%B1%D9%88%DA%A9%D9%88%D8%B1%D8%AA%DB%8C%D8%B2%D9%88%D9%86.png"
       }
     },
     "family:hydrocortisone-irandarou-oint-15": {
@@ -16827,6 +17821,20 @@
         "scope": "not_brand_specific",
         "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
         "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:hydrocortisone-irandarou-oint-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
+        "reportedCompositionFa": "هیدروکورتیزون استات",
+        "referenceLead": "https://pillix.ir/medicine/med-7kog"
       }
     },
     "family:hydrocortisone-kharazmi-oint-15": {
@@ -16866,6 +17874,20 @@
         "scope": "not_brand_specific",
         "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
         "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:hydrocortisone-kharazmi-oint-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
+        "reportedCompositionFa": "هیدروکورتیزون استات",
+        "referenceLead": "https://pillix.ir/medicine/med-a7w2"
       }
     },
     "family:betamethasone-aburaihan-cream-15": {
@@ -16903,6 +17925,20 @@
         "scope": "not_brand_specific",
         "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
         "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:betamethasone-aburaihan-cream-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
+        "reportedCompositionFa": "بتامتازون والرات",
+        "referenceLead": "https://pillix.ir/medicine/med-ovcd"
       }
     },
     "family:betazone-caspian-oint-15": {
@@ -16940,6 +17976,20 @@
         "scope": "not_brand_specific",
         "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
         "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:betazone-caspian-oint-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
+        "reportedCompositionFa": "بتامتازون والرات",
+        "referenceLead": "https://pillix.ir/medicine/med-6b6o"
       }
     },
     "family:betamethasone-behsa-oint-15": {
@@ -16989,6 +18039,20 @@
         "scope": "not_brand_specific",
         "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
         "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:betamethasone-behsa-oint-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
+        "reportedCompositionFa": "بتامتازون والرات",
+        "referenceLead": "https://pillix.ir/medicine/med-yy4s"
       }
     },
     "family:betamethasone-behsa-cream-15": {
@@ -17026,6 +18090,20 @@
         "scope": "not_brand_specific",
         "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
         "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:betamethasone-behsa-cream-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
+        "reportedCompositionFa": "بتامتازون والرات",
+        "referenceLead": "https://pillix.ir/medicine/med-f760"
       }
     },
     "family:mometasone-irandarou-cream-15": {
@@ -17063,6 +18141,20 @@
         "scope": "not_brand_specific",
         "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
         "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:mometasone-irandarou-cream-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
+        "reportedCompositionFa": "مومتازون فوروآت",
+        "referenceLead": "https://pillix.ir/medicine/med-gnlr"
       }
     },
     "family:triamcinolone-irandarou-oint-15": {
@@ -17112,6 +18204,20 @@
         "scope": "not_brand_specific",
         "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
         "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:triamcinolone-irandarou-oint-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
+        "reportedCompositionFa": "تریامسینولون استوناید",
+        "referenceLead": "https://pillix.ir/medicine/med-hsfq"
       }
     },
     "family:trimizan-behvazan-oint-15": {
@@ -17161,6 +18267,20 @@
         "scope": "not_brand_specific",
         "source": "https://www.cochrane.org/evidence/CD013356_what-best-way-use-topical-corticosteroids-treat-people-eczema",
         "summaryFa": "اگزما، ۴ کارآزمایی با ۴۲۰ نفر. بهبود چشمگیر یا پاک شدن ضایعات با کورتیکواستروئید موضعی قدرت متوسط در برابر ضعیف، ۵۲٪ در برابر ۳۴٪، OR 2.07 (95% CI 1.41–3.04)، قطعیت متوسط. این مقایسه تعیین‌کننده قدرت این بسته نیست."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:trimizan-behvazan-oint-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
+        "reportedCompositionFa": "تریامسینولون استوناید",
+        "referenceLead": "https://pillix.ir/medicine/med-3ilw"
       }
     },
     "family:clotrimazole-tehranchemie-cream-15": {
@@ -17204,7 +18324,21 @@
         }
       },
       "authorizationHolderReported": "داروسازی تهران شیمی",
-      "formReportedFa": "کرم موضعی"
+      "formReportedFa": "کرم موضعی",
+      "productIdentityReview": {
+        "sourceKey": "family:clotrimazole-tehranchemie-cream-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | ضدقارچ آزولی موضعی",
+        "reportedCompositionFa": "کلوتریمازول",
+        "referenceLead": "https://pillix.ir/medicine/med-8s95"
+      }
     },
     "family:clotrimazole-parsdaru-cream-15": {
       "group": "medicine",
@@ -17247,7 +18381,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "پارس دارو",
-      "formReportedFa": "کرم موضعی"
+      "formReportedFa": "کرم موضعی",
+      "productIdentityReview": {
+        "sourceKey": "family:clotrimazole-parsdaru-cream-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | ضدقارچ آزولی موضعی",
+        "reportedCompositionFa": "کلوتریمازول",
+        "referenceLead": "https://pillix.ir/medicine/med-p6jp"
+      }
     },
     "family:clotrimazole-pakdaru-sol-20": {
       "group": "medicine",
@@ -17290,7 +18438,21 @@
         }
       },
       "authorizationHolderReported": "داروسازی پاک دارو",
-      "formReportedFa": "محلول موضعی"
+      "formReportedFa": "محلول موضعی",
+      "productIdentityReview": {
+        "sourceKey": "family:clotrimazole-pakdaru-sol-20",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | ضدقارچ آزولی موضعی",
+        "reportedCompositionFa": "کلوتریمازول",
+        "referenceLead": "https://pillix.ir/medicine/med-do9i"
+      }
     },
     "family:clotrimazole-hydrocortisone-tolid-15": {
       "group": "medicine",
@@ -17379,6 +18541,20 @@
             "reported": "0.05%"
           }
         ]
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:clotrimazole-betamethasone-caspian-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | ضدقارچ همراه استروئید",
+        "reportedCompositionFa": "کلوتریمازول + بتامتازون دی‌پروپیونات",
+        "referenceLead": "https://pillix.ir/medicine/med-iikw"
       }
     },
     "family:ketoconazole-daroupakhsh-cream-30": {
@@ -17422,7 +18598,21 @@
         }
       },
       "authorizationHolderReported": "کارخانجات دارو پخش",
-      "formReportedFa": "کرم موضعی"
+      "formReportedFa": "کرم موضعی",
+      "productIdentityReview": {
+        "sourceKey": "family:ketoconazole-daroupakhsh-cream-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | ضدقارچ آزولی موضعی",
+        "reportedCompositionFa": "کتوکونازول",
+        "referenceLead": "https://pillix.ir/medicine/med-m6ck"
+      }
     },
     "family:ketoconazole-behvazan-shampoo-100": {
       "group": "medicine",
@@ -17465,7 +18655,21 @@
         }
       },
       "authorizationHolderReported": "داروسازی بهوزان",
-      "formReportedFa": "شامپو موضعی"
+      "formReportedFa": "شامپو موضعی",
+      "productIdentityReview": {
+        "sourceKey": "family:ketoconazole-behvazan-shampoo-100",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | ضدقارچ آزولی موضعی",
+        "reportedCompositionFa": "کتوکونازول",
+        "referenceLead": "https://behvazan.com/product/ketozanol-2-shampoo/"
+      }
     },
     "family:ketoconazole-daroupakhsh-lotion-20": {
       "group": "medicine",
@@ -17496,7 +18700,21 @@
         ]
       },
       "formReportedFa": "لوسیون موضعی",
-      "authorizationHolderReported": "کارخانجات دارو پخش"
+      "authorizationHolderReported": "کارخانجات دارو پخش",
+      "productIdentityReview": {
+        "sourceKey": "family:ketoconazole-daroupakhsh-lotion-20",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | ضدقارچ آزولی موضعی",
+        "reportedCompositionFa": "کتوکونازول",
+        "referenceLead": "https://pillix.ir/medicine/med-3u5i"
+      }
     },
     "family:afirocin-oint-15": {
       "group": "medicine",
@@ -17539,7 +18757,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "ایران آوند فر",
-      "formReportedFa": "پماد موضعی"
+      "formReportedFa": "پماد موضعی",
+      "productIdentityReview": {
+        "sourceKey": "family:afirocin-oint-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | آنتی بیوتیک موضعی",
+        "reportedCompositionFa": "موپیروسین",
+        "referenceLead": "https://iranavandfar.com/wp-content/uploads/2020/12/Afirocin-2-Mupirocin.png"
+      }
     },
     "family:mupirocin-daroupakhsh-oint-15": {
       "group": "medicine",
@@ -17582,7 +18814,21 @@
         }
       },
       "authorizationHolderReported": "کارخانجات دارو پخش",
-      "formReportedFa": "پماد موضعی"
+      "formReportedFa": "پماد موضعی",
+      "productIdentityReview": {
+        "sourceKey": "family:mupirocin-daroupakhsh-oint-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | آنتی بیوتیک موضعی",
+        "reportedCompositionFa": "موپیروسین",
+        "referenceLead": "https://pillix.ir/medicine/med-feii"
+      }
     },
     "family:mupirocin-najo-oint-15": {
       "group": "medicine",
@@ -17625,7 +18871,21 @@
         }
       },
       "authorizationHolderReported": "ایران ناژو",
-      "formReportedFa": "پماد موضعی"
+      "formReportedFa": "پماد موضعی",
+      "productIdentityReview": {
+        "sourceKey": "family:mupirocin-najo-oint-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | آنتی بیوتیک موضعی",
+        "reportedCompositionFa": "موپیروسین",
+        "referenceLead": "https://pillix.ir/medicine/med-0jqs"
+      }
     },
     "family:zinc-irandarou-oint-30": {
       "group": "medicine",
@@ -17656,7 +18916,21 @@
         ]
       },
       "formReportedFa": "پماد موضعی",
-      "authorizationHolderReported": "ایران دارو"
+      "authorizationHolderReported": "ایران دارو",
+      "productIdentityReview": {
+        "sourceKey": "family:zinc-irandarou-oint-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | محافظ سد پوستی",
+        "reportedCompositionFa": "زینک اکساید",
+        "referenceLead": "https://pillix.ir/medicine/med-ogmm"
+      }
     },
     "family:zinc-sobhan-oint-30": {
       "group": "medicine",
@@ -17699,7 +18973,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "سبحان دارو",
-      "formReportedFa": "پماد موضعی"
+      "formReportedFa": "پماد موضعی",
+      "productIdentityReview": {
+        "sourceKey": "family:zinc-sobhan-oint-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | محافظ سد پوستی",
+        "reportedCompositionFa": "زینک اکساید",
+        "referenceLead": "https://pillix.ir/medicine/med-yuy9"
+      }
     },
     "family:behzinc-behvazan-oint-30": {
       "group": "medicine",
@@ -17742,7 +19030,21 @@
         }
       },
       "authorizationHolderReported": "داروسازی بهوزان",
-      "formReportedFa": "پماد موضعی"
+      "formReportedFa": "پماد موضعی",
+      "productIdentityReview": {
+        "sourceKey": "family:behzinc-behvazan-oint-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | محافظ سد پوستی",
+        "reportedCompositionFa": "زینک اکساید",
+        "referenceLead": "https://pillix.ir/medicine/med-rll8"
+      }
     },
     "family:exidel-aburaihan-cream-30": {
       "group": "medicine",
@@ -17787,7 +19089,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی ابوریحان",
-      "formReportedFa": "کرم موضعی"
+      "formReportedFa": "کرم موضعی",
+      "productIdentityReview": {
+        "sourceKey": "family:exidel-aburaihan-cream-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | مهارکننده کلسینورین",
+        "reportedCompositionFa": "پیمکرولیموس",
+        "referenceLead": "https://www.aburaihan.com/product/eczidel/"
+      }
     },
     "family:pimoderm-tehranchemie-cream-15": {
       "group": "medicine",
@@ -17839,6 +19155,20 @@
           "value": 21,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:pimoderm-tehranchemie-cream-15",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | مهارکننده کلسینورین",
+        "reportedCompositionFa": "پیمکرولیموس",
+        "referenceLead": "https://pillix.ir/medicine/med-qjty"
       }
     },
     "family:pimoderm-tehranchemie-cream-30": {
@@ -17891,6 +19221,20 @@
           "value": 21,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:pimoderm-tehranchemie-cream-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | مهارکننده کلسینورین",
+        "reportedCompositionFa": "پیمکرولیموس",
+        "referenceLead": "https://pillix.ir/medicine/med-d6t1"
       }
     },
     "family:tacril-tehranchemie-003-30": {
@@ -17938,6 +19282,20 @@
           "value": 21,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:tacril-tehranchemie-003-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | مهارکننده کلسینورین",
+        "reportedCompositionFa": "تاکرولیموس",
+        "referenceLead": "https://pillix.ir/medicine/med-ewau"
       }
     },
     "family:tacril-tehranchemie-01-30": {
@@ -17985,6 +19343,20 @@
           "value": 21,
           "unit": "day"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:tacril-tehranchemie-01-30",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "dermatologic | مهارکننده کلسینورین",
+        "reportedCompositionFa": "تاکرولیموس",
+        "referenceLead": "https://pillix.ir/medicine/med-cnyj"
       }
     },
     "family:mebendazole-mehr-100": {
@@ -22969,6 +24341,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:neotadine-abidi-120",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
+        "reportedCompositionFa": "دس لوراتادین",
+        "referenceLead": "https://abidipharma.com/wp-content/uploads/2024/02/Dr.Abidi-Neotadin-Leaflet.pdf"
       }
     },
     "family:cetirizine-abidi-60": {
@@ -23019,6 +24405,20 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:cetirizine-abidi-60",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFields": [
+          "classNameFa",
+          "genericOrActiveFa",
+          "dosageFormFa"
+        ],
+        "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
+        "reportedCompositionFa": "ستیریزین",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/38464217-bac9-437d-ad20-8ac16c3e644e.jpg"
       }
     },
     "family:nystatin-kimazi": {
