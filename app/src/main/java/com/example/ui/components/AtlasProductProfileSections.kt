@@ -209,14 +209,15 @@ fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}", pac
         require(header.optString("authority") == "owner_pharmacist_confirmation")
         require(header.opt("clinicalApprovalGranted") == false && header.opt("labelVerificationGranted") == false)
         val rows = header.getJSONArray("entries")
-        val confirmed = mutableMapOf<String, String>()
+        val confirmed = mutableMapOf<String, Pair<String, String>>()
         for (i in 0 until rows.length()) {
             val row = rows.getJSONObject(i)
-            if (row.optString("status") != "resolved_owner_confirmed") continue
+            val status = row.optString("status")
+            if (status != "resolved_owner_confirmed" && status != "resolved_prior_review") continue
             val id = row.getString("key")
             val size = row.getString("pack")
             require(id.isNotBlank() && size.isNotBlank() && id !in confirmed)
-            confirmed[id] = size
+            confirmed[id] = status to size
         }
         confirmed.toMap()
     }.getOrDefault(emptyMap())
@@ -299,6 +300,10 @@ fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}", pac
                 !url.contains("vertexaisearch") &&
                 !url.contains("grounding-api-redirect")
         }
+        val packReview = packs[key]
+        val ownerSize = packReview?.takeIf { it.first == "resolved_owner_confirmed" }?.second
+        val priorMatches = packReview != null && packReview.first == "resolved_prior_review" &&
+            packReview.second == optNullableString(obj, "reportedPackFa")
         result[key] = CatalogReferenceProfile(
             key = key,
             supplementCounseling = if (obj.optString("group") == "supplement") guidance?.optJSONObject(key)?.let { g ->
@@ -320,8 +325,8 @@ fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}", pac
             dosageFormFa = optNullableString(obj, "dosageFormFa"),
             reportedStrengthFa = if (ownerConfirmedFort) "12,000 IU/mL" else if (strengthHeld || calciKid) null else optNullableString(obj, "reportedStrengthFa"),
             reportedStrengthDisplayFa = if (ownerConfirmedFort) "۱۲٬۰۰۰ واحد بین‌المللی در هر ۱ میلی‌لیتر (طبق جعبهٔ تأییدشده)" else if (calciKid) calciKidNote else if (exactIranSanostolIron) "آهن: ۱۰ میلی‌گرم در هر ۵ میلی‌لیتر، طبق جدول جعبهٔ ایرانی ۱۵۵ میلی‌لیتری. این مقدار ترکیب شربت است، نه دوز مصرف." else if (strengthHeld) heldStrengthNote else optNullableString(obj, "reportedStrengthDisplayFa"),
-            reportedPackFa = packs[key] ?: optNullableString(obj, "reportedPackFa"),
-            reportedPackDisplayFa = packs[key] ?: optNullableString(obj, "reportedPackDisplayFa"),
+            reportedPackFa = ownerSize ?: optNullableString(obj, "reportedPackFa"),
+            reportedPackDisplayFa = ownerSize ?: optNullableString(obj, "reportedPackDisplayFa"),
             labelScriptPriority = optNullableString(obj, "labelScriptPriority") ?: "needs_script_check",
             labelScriptNoteFa = optNullableString(obj, "labelScriptNoteFa"),
             manufacturerFa = optNullableString(obj, "manufacturerFa"),
@@ -353,7 +358,7 @@ fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}", pac
             recallNoticeFa = optNullableString(obj, "recallNoticeFa"),
             g6pdRiskFa = optNullableString(obj, "g6pdRiskFa"),
             identityConflictFa = if (ownerConfirmedFort) null else if (exactIranSanostolIron) "این مقدار فقط برای بستهٔ ایرانی ۱۵۵ میلی‌لیتری با همین جدول تأیید شده و به طرح‌ها یا حجم‌های دیگر تعمیم ندارد." else optNullableString(obj, "identityConflictFa"),
-            missingFields = optStringList(obj, "missingFields").filterNot { it == "pack" && key in packs },
+            missingFields = optStringList(obj, "missingFields").filterNot { it == "pack" && (ownerSize != null || priorMatches) },
             completenessScore = obj.optInt("completenessScore", 0).coerceIn(0, 100),
             completenessTier = obj.optString("completenessTier", "basic_reference"),
             sources = if (exactIranSanostolIron) (listOf("https://mosbatesabz.com/wp-content/uploads/2019/01/Multi-Sanostol-With-Iron-Syrup-150-Ml.jpg") + safeSources).distinct() else safeSources,

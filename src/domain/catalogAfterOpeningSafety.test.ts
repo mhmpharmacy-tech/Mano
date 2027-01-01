@@ -2573,3 +2573,16 @@ test('owner-confirmed Iranian package sizes override stale reference gaps withou
     assert.ok(!profile.missingFields.includes('pack'), key);
   }
 });
+
+test('previously reviewed matching packs retain their original labels without stale gaps', () => {
+  for (const [key, pack] of [
+    ['pack:darou-afshan-pedia-ad-plus-k', '30 میلی‌لیتر'],
+    ['family:majan-grains-date', '135 گرم'],
+    ['family:proderma-cicavest', '100 میلی‌لیتر'],
+  ] as const) {
+    const profile = getCatalogReferenceProfile(key);
+    assert.ok(profile, key);
+    assert.equal(profile.reportedPackFa, pack, key);
+    assert.ok(!profile.missingFields.includes('pack'), key);
+  }
+});

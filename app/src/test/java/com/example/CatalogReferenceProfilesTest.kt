@@ -33,7 +33,9 @@ class CatalogReferenceProfilesTest {
         assertEquals(baseline.keys, updated.keys)
         for ((key, before) in baseline) {
             val size = expected[key]
-            val after = if (size == null) before else before.copy(reportedPackFa = size,
+            val after = if (key in setOf("pack:darou-afshan-pedia-ad-plus-k", "family:majan-grains-date",
+                    "family:proderma-cicavest")) before.copy(missingFields = before.missingFields - "pack")
+                else if (size == null) before else before.copy(reportedPackFa = size,
                 reportedPackDisplayFa = size, missingFields = before.missingFields - "pack")
             assertEquals(key, after, updated[key])
         }
