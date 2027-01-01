@@ -11553,7 +11553,19 @@
         "referenceLead": "https://pillix.ir/medicine/med-tzcb",
         "approvalGranted": false
       },
-      "formReportedFa": "محلول استنشاقی نبولایزر"
+      "formReportedFa": "محلول استنشاقی نبولایزر",
+      "productIdentityReview": {
+        "sourceKey": "family:astalin-rayan-neb-2p5",
+        "comparisonGroupFa": "سالبوتامول نبولایزر",
+        "route": "inhaled_nebulizer",
+        "formFa": "محلول استنشاقی نبولایزر",
+        "reportedCompositionFa": "سالبوتامول (به صورت سولفات)",
+        "reportedStrength": "2.5 mg/2.5 mL",
+        "strengthBasis": "per_2.5_mL",
+        "referenceLead": "https://pillix.ir/medicine/med-tzcb",
+        "status": "indexed_listing_only",
+        "approvalGranted": false
+      }
     },
     "family:pulmicort-cobel-neb-05": {
       "group": "medicine",
@@ -11580,7 +11592,19 @@
         "referenceLead": "https://pillix.ir/medicine/med-3fk8",
         "approvalGranted": false
       },
-      "formReportedFa": "سوسپانسیون استنشاقی نبولایزر"
+      "formReportedFa": "سوسپانسیون استنشاقی نبولایزر",
+      "productIdentityReview": {
+        "sourceKey": "family:pulmicort-cobel-neb-05",
+        "comparisonGroupFa": "بودزوناید نبولایزر",
+        "route": "inhaled_nebulizer",
+        "formFa": "سوسپانسیون استنشاقی نبولایزر",
+        "reportedCompositionFa": "بودزوناید",
+        "reportedStrength": "0.5 mg/mL",
+        "strengthBasis": "per_mL",
+        "referenceLead": "https://pillix.ir/medicine/med-3fk8",
+        "status": "indexed_listing_only",
+        "approvalGranted": false
+      }
     },
     "family:pulmicort-cobel-neb-025": {
       "group": "medicine",
@@ -11607,7 +11631,23 @@
         "referenceLead": "https://pillix.ir/medicine/med-9ugn",
         "approvalGranted": false
       },
-      "formReportedFa": "سوسپانسیون استنشاقی نبولایزر"
+      "formReportedFa": "سوسپانسیون استنشاقی نبولایزر",
+      "productIdentityReview": {
+        "sourceKey": "family:pulmicort-cobel-neb-025",
+        "comparisonGroupFa": "بودزوناید نبولایزر",
+        "route": "inhaled_nebulizer",
+        "formFa": "سوسپانسیون استنشاقی نبولایزر",
+        "reportedCompositionFa": "بودزوناید",
+        "reportedStrength": "0.25 mg/mL",
+        "strengthBasis": "per_mL",
+        "referenceLead": "https://pillix.ir/medicine/med-9ugn",
+        "status": "directory_review_only",
+        "approvalGranted": false,
+        "holder": "کوبل دارو",
+        "manufacturer": "Astrazeneca Ab",
+        "manufacturingCountry": "سوئد",
+        "packCount": "20 آمپول در 1 جعبه"
+      }
     },
     "family:budecort-koushan-neb-05": {
       "group": "medicine",
@@ -11634,7 +11674,23 @@
         "referenceLead": "https://pillix.ir/medicine/med-49jj",
         "approvalGranted": false
       },
-      "formReportedFa": "سوسپانسیون استنشاقی نبولایزر"
+      "formReportedFa": "سوسپانسیون استنشاقی نبولایزر",
+      "productIdentityReview": {
+        "sourceKey": "family:budecort-koushan-neb-05",
+        "comparisonGroupFa": "بودزوناید نبولایزر",
+        "route": "inhaled_nebulizer",
+        "formFa": "سوسپانسیون استنشاقی نبولایزر",
+        "reportedCompositionFa": "بودزوناید",
+        "reportedStrength": "0.5 mg/mL",
+        "strengthBasis": "per_mL",
+        "referenceLead": "https://pillix.ir/medicine/med-49jj",
+        "status": "directory_review_only",
+        "approvalGranted": false,
+        "holder": "کوشان فارمد",
+        "manufacturer": "Cipla",
+        "manufacturingCountry": "هند",
+        "packCount": "40 VIAL, دوز تک در 1 جعبه"
+      }
     },
     "family:combiprasal-pars-neb-2p5": {
       "group": "medicine",
@@ -11647,7 +11703,37 @@
       "strengthReported": "۲۰۰ میکروگرم (mcg) + ۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
       "evidenceIds": [],
-      "formReportedFa": "محلول استنشاقی نبولایزر"
+      "formReportedFa": "محلول استنشاقی نبولایزر",
+      "productIdentityReview": {
+        "sourceKey": "family:combiprasal-pars-neb-2p5",
+        "comparisonGroupFa": "نبولایزر ترکیبی",
+        "route": "inhaled_nebulizer",
+        "formFa": "محلول استنشاقی نبولایزر",
+        "reportedCompositionFa": "ایپراتروپیوم برماید + سالبوتامول (به صورت سولفات)",
+        "reportedStrength": "200 µg + 1 mg/mL",
+        "strengthBasis": "per_mL",
+        "referenceLead": "https://pillix.ir/medicine/med-xuit",
+        "status": "manufacturer_conflict",
+        "approvalGranted": false,
+        "holder": "پارس بهروزان جم",
+        "manufacturer": "LABORATOIRE UNITHER",
+        "manufacturingCountry": "فرانسه",
+        "packCount": "2 بسته در 1 جعبه",
+        "catalogManufacturer": "Laboratorio Aldo-Unión",
+        "reportedComposition": [
+          [
+            "ایپراتروپیوم برماید",
+            "200 mcg",
+            "1 mL"
+          ],
+          [
+            "سالبوتامول",
+            "1 mg",
+            "1 mL"
+          ]
+        ],
+        "requiresPackMatch": true
+      }
     },
     "family:stadin-dc-raha-200": {
       "group": "medicine",
@@ -12210,7 +12296,23 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false
       },
-      "formReportedFa": "اسپری سوسپانسیون بینی"
+      "formReportedFa": "اسپری سوسپانسیون بینی",
+      "productIdentityReview": {
+        "sourceKey": "family:restanex-sina-nasal-20",
+        "comparisonGroupFa": "کورتون بینی",
+        "route": "nasal",
+        "formFa": "اسپری سوسپانسیون بینی",
+        "reportedCompositionFa": "مومتازون فوروآت",
+        "reportedStrength": "0.05%",
+        "strengthBasis": "percent_unspecified",
+        "referenceLead": "https://pillix.ir/medicine/med-l5gp",
+        "status": "directory_review_only",
+        "approvalGranted": false,
+        "holder": "لابراتوارهای سینا دارو",
+        "manufacturer": "لابراتوارهای سینا دارو",
+        "manufacturingCountry": "ایران",
+        "packCount": "1 BOTTLE, اسپری در 1 جعبه"
+      }
     },
     "family:fluticomax-nasal-200": {
       "group": "medicine",
@@ -12293,7 +12395,19 @@
         "referenceLead": "https://pillix.ir/medicine/med-tecc",
         "approvalGranted": false
       },
-      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
+      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+      "productIdentityReview": {
+        "sourceKey": "family:flixotide-armad-mdi-125",
+        "comparisonGroupFa": "کورتون استنشاقی",
+        "route": "inhaled_mdi",
+        "formFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "reportedCompositionFa": "فلوتیکازون پروپیونات",
+        "reportedStrength": "125 µg/dose",
+        "strengthBasis": "per_metered_dose",
+        "referenceLead": "https://pillix.ir/medicine/med-tecc",
+        "status": "catalog_only_exact_listing_unavailable",
+        "approvalGranted": false
+      }
     },
     "family:catosin-plus-sina-mdi-25-125": {
       "group": "medicine",
@@ -12714,7 +12828,20 @@
       "strengthReported": "۶٫۴ گرم (g) / ۹۳٫۶ گرم (g)",
       "storageBasis": "review",
       "evidenceIds": [],
-      "formReportedFa": "محلول قطره گوشی"
+      "formReportedFa": "محلول قطره گوشی",
+      "productIdentityReview": {
+        "sourceKey": "family:phenolglycerin-hannan-10",
+        "comparisonGroupFa": "قطره گوشی فنل و گلیسرین",
+        "route": "otic",
+        "formFa": "محلول قطره گوشی",
+        "reportedCompositionFa": "فنل + گلیسرین",
+        "reportedStrength": "6.4 g / 93.6 g",
+        "strengthBasis": "ingredient_mass_pair",
+        "referenceLead": "https://pillix.ir/medicine/med-j12w",
+        "status": "indexed_listing_only",
+        "approvalGranted": false,
+        "noteFa": "جرم دو جزء را به غلظت حجمی تبدیل نکنید."
+      }
     },
     "family:mixacort-sina-5": {
       "group": "medicine",
@@ -12777,7 +12904,26 @@
       "strengthReported": "۰٫۳% + ۰٫۱%",
       "storageBasis": "review",
       "evidenceIds": [],
-      "formReportedFa": "سوسپانسیون قطره گوشی"
+      "formReportedFa": "سوسپانسیون قطره گوشی",
+      "productIdentityReview": {
+        "sourceKey": "family:ciprosonate-sina-otic",
+        "comparisonGroupFa": "قطره گوشی آنتی‌بیوتیک و کورتون",
+        "route": "otic",
+        "formFa": "سوسپانسیون قطره گوشی",
+        "reportedCompositionFa": "سیپروفلوکساسین + دگزامتازون",
+        "reportedStrength": "0.3% + 0.1%",
+        "strengthBasis": "percent_unspecified",
+        "referenceLead": "https://pillix.ir/medicine/med-s139",
+        "status": "directory_review_only",
+        "approvalGranted": false,
+        "holder": "لابراتوارهای سینا دارو",
+        "manufacturer": "لابراتوارهای سینا دارو",
+        "manufacturingCountry": "ایران",
+        "packCount": "1 BOTTLE, قطره چکان در 1 جعبه",
+        "volumeStatus": "unverified",
+        "catalogPack": "10 mL",
+        "requiresPackMatch": true
+      }
     },
     "family:hydrocortisone-irandarou-cream-15": {
       "group": "medicine",
@@ -13285,7 +13431,19 @@
       "strengthReported": "۱% + ۱%",
       "storageBasis": "review",
       "evidenceIds": [],
-      "formReportedFa": "کرم موضعی"
+      "formReportedFa": "کرم موضعی",
+      "productIdentityReview": {
+        "sourceKey": "family:clotrimazole-hydrocortisone-tolid-15",
+        "comparisonGroupFa": "کرم ضدقارچ و کورتون",
+        "route": "topical",
+        "formFa": "کرم موضعی",
+        "reportedCompositionFa": "کلوتریمازول + هیدروکورتیزون استات",
+        "reportedStrength": "1% + 1%",
+        "strengthBasis": "percent_unspecified",
+        "referenceLead": "https://pillix.ir/medicine/med-keqt",
+        "status": "indexed_listing_only",
+        "approvalGranted": false
+      }
     },
     "family:clotrimazole-betamethasone-caspian-15": {
       "group": "medicine",
@@ -18103,7 +18261,20 @@
           "https://kimiakalarazi.com"
         ]
       },
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "productIdentityReview": {
+        "sourceKey": "family:nystatin-kimazi",
+        "comparisonGroupFa": "نیستاتین خوراکی",
+        "route": "oral",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "reportedCompositionFa": "نیستاتین",
+        "reportedStrength": "100000 IU/mL",
+        "strengthBasis": "per_mL_after_reconstitution",
+        "referenceLead": "https://kimiakalarazi.com/nistatin/",
+        "status": "manufacturer_form_strength_only",
+        "approvalGranted": false,
+        "noteFa": "حجم نهایی ثبت‌شده با حجم آب افزودنی تفاوت دارد. صفحهٔ سازنده مهلت پس از تهیه را تأیید نمی‌کند."
+      }
     },
     "family:bsk-liposofer-forte-30": {
       "group": "supplement",
