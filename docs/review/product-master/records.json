@@ -160,7 +160,18 @@
       ],
       "strengthReported": "روی ۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:sanostol-plus-zinc",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری شود.",
+        "noteType": "general_only",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/بروشور-مولتی-سانستول-1.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "شرکت روژین فارمد"
     },
     "base:vivakids-multivitamin-liquid": {
       "group": "supplement",
@@ -312,7 +323,20 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:eurhovital-baby-juice",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "overrideFile": "src/data/catalog-review/20261225-reviewed-profile-display.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در محل خشک، دمای کمتر از ۲۵ درجه سانتی‌گراد، دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازکردن در یخچال نگهداری شود. مهلت یک ماه طبق خوانش قبلی داروساز از بستهٔ ۳۰ میلی‌لیتری حفظ می‌شود؛ روی تصویر جدید مهلت عددی دیده نمی‌شود.",
+        "referenceLead": "https://hakimanteb.com/products/بیبی-جویس/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "حکیمان طب کار (تحت لیسانس Euro OTC Pharma آلمان)"
     },
     "base:alhavi-vitokid": {
       "group": "supplement",
@@ -375,7 +399,19 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:alhavi-vitokid",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "داخل جعبه، دور از نور و در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود. دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از باز کردن در بطری و نصب قطره‌چکان، ظرف یک ماه مصرف شود.",
+        "referenceLead": "https://statics.darukade.com/Images/Products/1257386732202341611.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی الحاوی"
     },
     "base:meyer-mim-drops": {
       "group": "supplement",
@@ -498,7 +534,18 @@
       ],
       "strengthReported": "۱۵ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL) (آهن؛ فرآورده ترکیبی)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:kimiakala-lipiferr-forte",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+        "noteType": "general_only",
+        "referenceLead": "https://kimiakalarazi.com/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%86%D8%A7%D9%86%D9%88%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%D9%BE%DB%8C%D9%81-2/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "کیمیا کالای رازی"
     },
     "base:abidi-ferro-fort-children": {
       "group": "supplement",
@@ -516,7 +563,18 @@
       ],
       "strengthReported": "۱۵ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:abidi-ferro-fort-children",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "پیش از بازکردن، بطری را ایستاده و در بسته‌بندی اصلی، دور از نور و در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد نگهداری کنید. دور از دید و دسترس کودکان باشد و یخ نزند.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازکردن، بطری را ایستاده و در بسته‌بندی اصلی در یخچال بگذارید. از یخ‌زدگی محافظت کنید و پس از گذشت یک ماه از اولین بازکردن، مصرف نکنید.",
+        "referenceLead": "https://abidipharma.com/wp-content/uploads/2022/04/Dr.Abidi-CHC-Ferrofort-Children-001221-V01-1.pdf",
+        "approvalGranted": false
+      }
     },
     "base:intrapharm-fefol-kids": {
       "group": "supplement",
@@ -574,7 +632,18 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:vivakids-ferosis-liposomal",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در جای خشک و خنک، دمای کمتر از ۲۵ درجه سانتی‌گراد، دور از نور و دید و دسترس کودکان نگهداری شود.",
+        "noteType": "general_only",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/06/فروسیس-لیپوزومال-لیکوئید-ویواکیدز-2.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "پوراطب گستر ایرانیان (تحت لیسانس Vitapharmed سوئیس)"
     },
     "base:eurhovital-zinc-plus": {
       "group": "supplement",
@@ -637,7 +706,19 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:eurhovital-zinc-plus",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در دمای کمتر از ۲۵ درجه سانتی‌گراد، جای خشک و دور از نور مستقیم و دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازکردن حتماً در یخچال نگهداری شود.",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/09/EuRho-Vital-Zink-Plus-Juice.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "حکیمان طب کار"
     },
     "base:vivakids-zinc-plus": {
       "group": "supplement",
@@ -673,7 +754,19 @@
       ],
       "strengthReported": "۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:alhavi-neo-zinc",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "دور از نور و دسترس کودکان، دمای کمتر از ۳۰ درجه سانتی‌گراد و محافظت از یخ‌زدگی.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازکردن ظرف یک ماه مصرف شود؛ پس از هر بار مصرف در بطری محکم بسته شود.",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/09/163632104232026113041.webp",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی الحاوی"
     },
     "base:alborzdarou-zinc-sulfate": {
       "group": "supplement",
@@ -691,7 +784,18 @@
       ],
       "strengthReported": "۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:alborzdarou-zinc-sulfate",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود.",
+        "noteType": "general_only",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/02/شربت-زینک-سولفات-البرز-دارو-120-میلی-لیتر-2.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "البرز دارو"
     },
     "base:razak-zinc-sulfate-5": {
       "group": "supplement",
@@ -757,7 +861,19 @@
       ],
       "strengthReported": "۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:abyan-liqo-zinc",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در جای خشک، دور از نور و دید و دسترس کودکان، در دمای زیر ۳۰ درجه سانتی‌گراد نگهداری شود.",
+        "noteType": "handling",
+        "afterOpeningOrPreparationFa": "بعد از هر بار مصرف در بطری کاملاً بسته شود؛ شرایط دمای زیر ۳۰ درجه، خشک و دور از نور رعایت گردد.",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/10/Liqo-Zinc3.webp",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "ابیان فارمد"
     },
     "base:hihealth-zinc-sulfate-drops": {
       "group": "supplement",
@@ -821,7 +937,19 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:eurhovital-ad-drops",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "پیش از بازکردن در جای خشک و دمای کمتر از ۲۵ درجهٔ سانتی‌گراد نگهداری شود. دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازکردن در یخچال نگهداری شود. روی این بخش از بسته مهلت عددی ذکر نشده است.",
+        "referenceLead": "https://statics.darukade.com/Images/Products/125372174820241121.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "حکیمان طب کار (تحت لیسانس Euro OTC Pharma آلمان)"
     },
     "base:vivakids-ad-drops": {
       "group": "supplement",
@@ -899,7 +1027,19 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:hihealth-camvit-ad",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و رطوبت و دید و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود. در بطری محکم بسته شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازکردن حداکثر ۴ هفته مصرف شود؛ در بطری محکم بسته شود.",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/12/1648322009220259931.webp",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "دارو سلامت فارمد (برند های هلث)"
     },
     "base:hegmatan-ad-drops": {
       "group": "supplement",
@@ -934,7 +1074,18 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:kharazmi-adsol",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در بسته‌بندی اصلی، در محل خشک و خنک با دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از دسترس کودکان و محافظت‌شده از یخ‌زدگی نگهداری شود.",
+        "noteType": "general_only",
+        "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_ADSOL_30ml_Pharmacy_V00.pdf",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی خوارزمی"
     },
     "base:dayonix-kidssi-ad": {
       "group": "supplement",
@@ -975,7 +1126,18 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:zisttakhmir-pedilact",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "پیش از بازشدن: دمای ترجیحی ۲ تا ۸ درجه سانتی‌گراد؛ منبع داروخانه‌ای پایداری دو هفته در ۲۵ درجه را نیز گزارش کرده است. | پس از بازشدن/آماده‌سازی: پس از باز کردن، در یخچال نگهداری شود (گزارش داروخانه). | مهلت دورریختن: تا دو ماه پس از باز شدن طبق گزارش منبع؛ برچسب بسته و تاریخ انقضا ملاک نهایی‌اند.",
+        "noteType": "general_only",
+        "referenceLead": "https://digionlinepharmacy.com/product/pedilact/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "زیست تخمیر"
     },
     "base:zisttakhmir-kidilact": {
       "group": "supplement",
@@ -987,7 +1149,18 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:zisttakhmir-kidilact",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "ساشه / پودر خوراکی",
+        "storageFa": "پیش از بازشدن: دمای ترجیحی ۲ تا ۸ درجه سانتی‌گراد؛ سازنده در مطلب منتشرشده خود پایداری دو هفته در ۲۵ درجه را نیز گزارش کرده است. | پس از بازشدن/آماده‌سازی: شرایط نگهداری مخلوط آماده در منابع بررسی‌شده مشخص نشده است. | مهلت دورریختن: مهلت نگهداری مخلوط نامعلوم؛ از فرآورده دیگر تعمیم داده نشود.",
+        "noteType": "general_only",
+        "referenceLead": "https://daroohome.com/p/ساشه-کیدی-لاکت-زیست-تخمیر/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "زیست تخمیر"
     },
     "base:zisttakhmir-kidilact-zinc": {
       "group": "supplement",
@@ -1005,7 +1178,18 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:zisttakhmir-kidilact-zinc",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "ساشه / پودر خوراکی",
+        "storageFa": "پیش از بازشدن: دمای ترجیحی ۲ تا ۸ درجه سانتی‌گراد؛ طبق گزارش داروخانه. | پس از بازشدن/آماده‌سازی: طبق گزارش منبع، مخلوط بلافاصله پس از آماده‌سازی مصرف شود. | مهلت دورریختن: نگهداری مخلوط آماده برای مصرف بعدی در منبع توصیه نشده است.",
+        "noteType": "general_only",
+        "referenceLead": "https://ebneyamin.ir/Store/ساشه-کیدی-لاکت-زینک-زیست-تخمیر-15-عددی/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "زیست تخمیر"
     },
     "base:zisttakhmir-kidiguard": {
       "group": "supplement",
@@ -1017,7 +1201,18 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:zisttakhmir-kidiguard",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "ساشه / پودر خوراکی",
+        "storageFa": "پیش از بازشدن: کمتر از ۲۵ درجه سانتی‌گراد، دور از نور و رطوبت، طبق منابع داروخانه‌ای؛ با کیدی لاکت اشتباه نشود. | پس از بازشدن/آماده‌سازی: شرایط پس از آماده‌سازی در منابع بررسی‌شده مشخص نشده است. | مهلت دورریختن: نامعلوم؛ برچسب همان فرآورده بررسی شود.",
+        "noteType": "general_only",
+        "referenceLead": "https://daroubank.com/product/کیدی-گارد-زیست-تخمیر/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "زیست تخمیر"
     },
     "base:biogaia-drops": {
       "group": "supplement",
@@ -1207,7 +1402,19 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:eurhovital-omega3-plus",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در جای خشک، دمای کمتر از ۲۵ درجه سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازکردن در یخچال نگهداری شود و حداکثر تا ۳ ماه مصرف شود.",
+        "referenceLead": "https://hakimanteb.com/products/شربت-امگا-3-پلاس-omega-3-plus/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "حکیمان طب کار"
     },
     "base:eurhovital-omega3-zinc-kids": {
       "group": "supplement",
@@ -1571,7 +1778,19 @@
       ],
       "strengthReported": "۱ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:vitaviva-melatonight",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و دسترس کودکان و محافظت‌شده از یخ‌زدگی نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازکردن حداکثر تا ۳۰ روز مصرف شود.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2025/08/Vitaviva-Melatonight-Drop-30.webp",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی گل دارو (برند ویتاویوا)"
     },
     "base:irox-nappy-cream-10": {
       "group": "skin_care",
@@ -1691,7 +1910,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:firooz-baby-moisturizing-cream",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "کرم موضعی",
+        "storageFa": "در دمای اتاق، بین ۱۵ تا ۳۰ درجهٔ سانتی‌گراد، دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "طبق نشان ۱۲M روی جعبه، تا ۱۲ ماه پس از باز کردن مصرف شود.",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/08/Firooz-Moisturizing-Cream-g.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "گروه بهداشتی فیروز"
     },
     "base:seagull-kids-sunscreen-spf30": {
       "group": "skin_care",
@@ -2063,7 +2294,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:supramil-1",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر شیر خشک",
+        "storageFa": "پس از بازکردن قوطی، پودر را در جای خشک و خنک نگه دارید. درِ قوطی را بعد از هر بار مصرف محکم ببندید. در یخچال نگذارید.",
+        "noteType": "opening_and_preparation",
+        "afterOpeningOrPreparationFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳۰ روز پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-1-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-Supramil-1-Milk-Powder-2.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "تحت لیسانس Fasska بلژیک"
     },
     "base:supramil-2": {
       "group": "formula",
@@ -2169,7 +2412,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:trulac-wheat-milk",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر غله‌ای کودک",
+        "storageFa": "برای قوطی ۴۰۰ گرمی ترولاک گندم و شیر: پس از هر بار مصرف در قوطی بسته، در جای خشک و خنک خارج یخچال نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "برای قوطی ۴۰۰ گرمی ترولاک گندم و شیر: پودر داخل قوطی حداکثر تا ۳۰ روز بعد از بازشدن مصرف شود.",
+        "referenceLead": "https://daroomaroo.com/product-category/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%85%DA%A9%DB%8C/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "نیکسان سلامت بهبود"
     },
     "family:pelargin-kids": {
       "group": "cough",
@@ -2236,7 +2491,19 @@
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2024/04/Pedia-Best-Cough-Syrup-150-Ml-persian-description-%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D8%A7%D9%81-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA-150-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%D8%A7%D8%AA-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C.webp",
         "approvalGranted": false,
         "partialComposition": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pediabest-cough",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "در جای خشک و خنک، در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از گرما، نور و دسترس کودکان نگهداری شود و از یخ‌زدگی محافظت گردد.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "حداکثر ۳۰ روز مصرف شود و پس از بازشدن در یخچال نگهداری شود.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2024/04/Pedia-Best-Cough-Syrup-150-Ml-persian-description-%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D8%A7%D9%81-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA-150-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%D8%A7%D8%AA-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C.webp",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "کیان سلامت پایدار"
     },
     "family:tylofen-exir": {
       "group": "medicine",
@@ -2392,7 +2659,19 @@
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2021/10/Goldaru-Children-Tussian-Cough-60-ml-persian-description-%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%D9%88%D8%B3%DB%8C%D8%A7%D9%86-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%DA%AF%D9%84-%D8%AF%D8%A7%D8%B1%D9%88-60-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%D8%A7%D8%AA-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C.webp",
         "approvalGranted": false,
         "partialComposition": true
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:tussiyan-kids-goldaru",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "تا ۳ ماه پس از بازشدن در بطری قابل استفاده است.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2021/10/Goldaru-Children-Tussian-Cough-60-ml-persian-description-%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%D9%88%D8%B3%DB%8C%D8%A7%D9%86-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%DA%AF%D9%84-%D8%AF%D8%A7%D8%B1%D9%88-60-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%D8%A7%D8%AA-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C.webp",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "گل دارو"
     },
     "family:bronchotidi-toliddaru": {
       "group": "cough",
@@ -2497,7 +2776,19 @@
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Pedi-Cough-Herbal-Pediatric-Cough-Syrup-1.jpg",
         "approvalGranted": false,
         "partialComposition": true
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pedi-cough-dineh",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت و دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "حداکثر ۴ هفته پس از بازشدن قابل استفاده است.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Pedi-Cough-Herbal-Pediatric-Cough-Syrup-1.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "مجتمع صنایع دینه ایران"
     },
     "family:respovit-vitane": {
       "group": "cough",
@@ -3056,7 +3347,19 @@
         "original": "1 mg/5 mL",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/dbafccbe-27ab-4471-adc3-05f691d79fbc.jpg",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:zadikid-alhavi",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد و دور از نور و یخ‌زدگی نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازکردن در بطری، ظرف یک ماه مصرف شود.",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/dbafccbe-27ab-4471-adc3-05f691d79fbc.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "الحاوی"
     },
     "family:ketof-behestan": {
       "group": "medicine",
@@ -3108,7 +3411,19 @@
         "original": "250 mg/5 mL",
         "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/05/AW.LIF_.IRAM_.00-qr-code-1404-02-17.pdf",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amoxicillin-kowsar",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک آموکسی‌سیلین کوثر را در دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم، رطوبت و دسترس کودکان نگه دارید.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "پس از تهیه: در یخچال، دور از یخ‌زدگی؛ پس از ۷ روز دورریز.",
+        "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/05/AW.LIF_.IRAM_.00-qr-code-1404-02-17.pdf",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی کوثر"
     },
     "family:amoxicillin-farabi": {
       "group": "medicine",
@@ -3134,7 +3449,19 @@
         "original": "250 mg/5 mL",
         "referenceLead": "https://farabipharma.ir/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86/",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amoxicillin-farabi",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر برای تهیه سوسپانسیون را در محیط خشک، در دمای زیر ۳۰ درجه سانتی‌گراد و دور از نور نگهداری و از یخ‌زدگی محافظت کنید.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "پس از آماده‌سازی: ۱۴ روز در یخچال ۲ تا ۸ درجه یا ۷ روز در دمای اتاق ۲۰ تا ۲۵ درجه سانتی‌گراد.",
+        "referenceLead": "https://farabipharma.ir/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "دارو سازی فارابی"
     },
     "family:amoxicillin-loghman": {
       "group": "medicine",
@@ -3160,7 +3487,19 @@
         "original": "250 mg/5 mL",
         "referenceLead": "https://www.loghmanpharma.com/wp-content/uploads/2024/06/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86-%D8%AC%D8%B9%D8%A8%D9%87.png",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amoxicillin-loghman",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک آموکسی‌سیلین لقمان را در دمای زیر ۳۰ درجهٔ سانتی‌گراد و دور از نور نگه دارید.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "پس از تهیه در یخچال نگهداری و از یخ‌زدگی محافظت شود. باقیمانده پس از ۱۴ روز از زمان تهیه دور ریخته شود.",
+        "referenceLead": "https://www.loghmanpharma.com/wp-content/uploads/2024/06/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86-%D8%AC%D8%B9%D8%A8%D9%87.png",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروئی و بهداشتی لقمان"
     },
     "family:amorax-dana": {
       "group": "medicine",
@@ -3186,7 +3525,19 @@
         "original": "250 mg/5 mL",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/2cf71895-8ceb-452f-a552-4f13920e9fa4.jpg",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amorax-dana",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک را در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد و دور از نور نگه دارید.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "مهلت نگهداری از زمان تهیهٔ سوسپانسیون: ۷ روز در دمای اتاق یا ۱۴ روز در یخچال؛ از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید. این مهلت، طول درمان نیست؛ دورهٔ درمان را طبق نسخه دنبال کنید.",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/2cf71895-8ceb-452f-a552-4f13920e9fa4.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی دانا"
     },
     "family:afamox-afachemi": {
       "group": "medicine",
@@ -3212,7 +3563,19 @@
         "original": "250 mg/5 mL",
         "referenceLead": "https://afachemi.com/products/afamox-suspension/",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:afamox-afachemi",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک آفاموکس را در دمای زیر ۳۰ درجهٔ سانتی‌گراد و دور از رطوبت نگه دارید.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "پس از تهیه: ۷ روز در دمای اتاق یا ۱۴ روز در یخچال؛ سپس دورریز.",
+        "referenceLead": "https://afachemi.com/products/afamox-suspension/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "آفا شیمی"
     },
     "family:amoxil-jaber": {
       "group": "medicine",
@@ -3238,7 +3601,19 @@
         "original": "250 mg/5 mL",
         "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C%20%D8%B3%DB%8C%D9%84%DB%8C%D9%86.png",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amoxil-jaber",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک را در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد و دور از نور نگه دارید.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "مهلت نگهداری از زمان تهیهٔ سوسپانسیون: ۷ روز در دمای اتاق یا ۱۴ روز در یخچال؛ از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید. این مهلت، طول درمان نیست؛ دورهٔ درمان را طبق نسخه دنبال کنید.",
+        "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C%20%D8%B3%DB%8C%D9%84%DB%8C%D9%86.png",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی جابرابن حیان"
     },
     "family:cefixime-tehranchemie": {
       "group": "medicine",
@@ -3300,7 +3675,19 @@
         "original": "100 mg/5 mL",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/a765cc57-14da-40e1-8da5-5162b89d4261.jpg",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:afaxim-afachemi",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک را در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد و دور از نور و رطوبت نگه دارید.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "مهلت نگهداری از زمان تهیهٔ سوسپانسیون: ۱۴ روز در یخچال؛ از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید. این مهلت، طول درمان نیست؛ دورهٔ درمان را طبق نسخه دنبال کنید.",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/a765cc57-14da-40e1-8da5-5162b89d4261.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "آفا شیمی"
     },
     "family:loprax-exir": {
       "group": "medicine",
@@ -3393,7 +3780,19 @@
         "original": "400 mg + 57 mg/5 mL",
         "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/04/AW.LIF_.SUS_.CLAV_.01-1404-01-27.pdf",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clavicillin-kowsar",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک: زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور مستقیم و رطوبت. سوسپانسیون آماده‌شده: در یخچال؛ از یخ‌زدگی محافظت شود. باقیمانده پس از ۱۰ روز از آماده‌سازی دور ریخته شود.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "مهلت ۱۰ روزه از زمان آماده‌سازی محاسبه می‌شود، نه از نخستین بازکردن درپوش. مهلت مستقلی برای بازشدن پودر خشک در منبع مشخص نشده است؛ مدت درمان مطابق نسخهٔ پزشک است.",
+        "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/04/AW.LIF_.SUS_.CLAV_.01-1404-01-27.pdf",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی کوثر"
     },
     "family:clavonate-arad": {
       "group": "medicine",
@@ -3455,7 +3854,19 @@
         "original": "400 mg + 57 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-skpz",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:coamoxiclav-jaber",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک دور از نور و رطوبت و در دمای زیر ۲۵ درجه نگهداری شود.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "سوسپانسیون آماده را در یخچال نگه دارید و از یخ‌زدگی محافظت کنید. پس از ۷ روز باقی‌مانده را دور بریزید.",
+        "referenceLead": "https://pillix.ir/medicine/med-skpz",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی جابرابن حیان"
     },
     "family:zimexir-exir": {
       "group": "medicine",
@@ -3481,7 +3892,19 @@
         "original": "200 mg/5 mL",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/f01a4db0-947e-4896-a188-e694e19ce9e8.jpg",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:zimexir-exir",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک را پیش از تهیه در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد و دور از نور و رطوبت نگهداری کنید.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "سوسپانسیون آماده را در یخچال نگهداری و از یخ‌زدگی محافظت کنید. باقی‌مانده را ۱۰ روز پس از تهیه دور بریزید. این مهلت، طول درمان نیست.",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/f01a4db0-947e-4896-a188-e694e19ce9e8.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی اکسیر"
     },
     "family:azithromycin-toliddaru": {
       "group": "medicine",
@@ -3544,7 +3967,19 @@
         "original": "200 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-wjia",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:azithromycin-farabi",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک را در دمای زیر ۳۰ درجه، دور از نور و رطوبت نگه دارید.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "پس از آماده‌سازی، سوسپانسیون تا ۷ روز در دمای اتاق قابل استفاده است. از یخ‌زدگی محافظت شود.",
+        "referenceLead": "https://pillix.ir/medicine/med-wjia",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "دارو سازی فارابی"
     },
     "family:ondansetron-exir": {
       "group": "medicine",
@@ -3648,7 +4083,19 @@
         "original": "40 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-tlmr",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:simethicone-amin",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "سوسپانسیون قطره خوراکی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه، دور از نور و محفوظ از یخ‌زدگی و دور از دسترس کودکان.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازکردن درب ظرف و قراردادن قطره‌چکان بر روی آن، تا یک ماه قابل مصرف است.",
+        "referenceLead": "https://pillix.ir/medicine/med-tlmr",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی امین"
     },
     "family:dimetin-toliddaru": {
       "group": "medicine",
@@ -3700,7 +4147,19 @@
         "original": "40 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-b8c6",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dimetimax-shahrdaru",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "سوسپانسیون قطره خوراکی",
+        "storageFa": "دارو درون جعبه و در دمای کمتر از ۳۰ درجه نگهداری و از یخ‌زدگی محافظت شود؛ دور از دسترس کودکان.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازکردن در فلزی و گذاشتن قطره‌چکان بر بطری، تا یک ماه قابل مصرف است.",
+        "referenceLead": "https://pillix.ir/medicine/med-b8c6",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "لابراتوارهای شهردارو"
     },
     "family:dicolic-kharazmi": {
       "group": "medicine",
@@ -4127,7 +4586,19 @@
         "original": "100000 IU/mL",
         "referenceLead": "https://www.daroosazi.com/drug-brands/nystatin-emad-100000u-ml-12ml-for-susp/",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:nystatin-emad",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور نگهداری شود.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "سوسپانسیون آماده‌شده در یخچال تا ۷ روز پایدار است؛ از یخ‌زدگی محافظت شود.",
+        "referenceLead": "https://www.daroosazi.com/drug-brands/nystatin-emad-100000u-ml-12ml-for-susp/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی عماد درمان پارس"
     },
     "family:saline-ani-spray-065": {
       "group": "medicine",
@@ -4337,7 +4808,19 @@
         "referenceLead": "https://pillix.ir/medicine/med-3kqr",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:saline-amin-drop",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره بینی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه و محافظت از یخ‌زدگی؛ درپوش پس از مصرف محکم بسته و دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "طبق پنل انگلیسی باقیمانده ۳۰ روز بعد از بازشدن دور ریخته شود (پنل فارسی یک ماه).",
+        "referenceLead": "https://pillix.ir/medicine/med-3kqr",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی امین"
     },
     "family:rinosaltin-sina": {
       "group": "medicine",
@@ -4422,7 +4905,19 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pediabest-appetite",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "بطری را ایستاده در جای خشک و خنک، زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور، گرما و دسترس کودکان نگهداری و از یخ‌زدگی محافظت کنید.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از باز کردن در یخچال نگهداری و حداکثر طی ۳۰ روز مصرف شود.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2021/07/Pedia-Best-Appetite-Syrup.webp",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی پارس حیان"
     },
     "family:rasip-raha": {
       "group": "medicine",
@@ -4713,7 +5208,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:firooz-zinc-10-50",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "کرم",
+        "storageFa": "دور از تابش مستقیم آفتاب و در دمای معتدل، دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "نشان ظرف باز ۱۲ ماه (12M) روی جعبه درج شده است.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Firooz-Zinc-Oxide-Cream-10-50-g.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "گروه بهداشتی فیروز"
     },
     "family:ardene-nappy": {
       "group": "diaper_care",
@@ -4773,7 +5280,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:eczacin-atopy-control-50",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "کرم",
+        "storageFa": "در دمای اتاق ۱۵ تا ۲۵ درجه سانتی‌گراد، دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از باز کردن، ۱۲ ماه (نماد ظرف باز 12M).",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/06/Holistica-Eczacin-Atopy-Control-1.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "فارمد سلامت سینا"
     },
     "family:matilda-atopic-200": {
       "group": "skin_care",
@@ -5198,7 +5717,19 @@
         "original": "125 mg/5 mL",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/dc380988-073f-425e-8694-a8b29ec11c66.jpg",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amorax-dana-125",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک را در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد و دور از نور نگه دارید.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "مهلت نگهداری از زمان تهیهٔ سوسپانسیون: ۷ روز در دمای اتاق یا ۱۴ روز در یخچال؛ از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید. این مهلت، طول درمان نیست؛ دورهٔ درمان را طبق نسخه دنبال کنید.",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/dc380988-073f-425e-8694-a8b29ec11c66.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی دانا"
     },
     "family:amoxicillin-tehranchemie-125": {
       "group": "medicine",
@@ -5265,7 +5796,19 @@
         "original": "125 mg + 31.25 mg/5 mL",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/865771e7-45a1-494e-a376-3bb2b7e1cdcc.jpg",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:coamoxiclav-tehranchemie-125",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک را در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد و دور از نور و رطوبت نگه دارید.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "مهلت نگهداری از زمان تهیهٔ سوسپانسیون: ۷ روز در یخچال؛ از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید. این مهلت، طول درمان نیست؛ دورهٔ درمان را طبق نسخه دنبال کنید.",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/865771e7-45a1-494e-a376-3bb2b7e1cdcc.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی تهران شیمی"
     },
     "family:amoxicillin-loghman-125": {
       "group": "medicine",
@@ -5291,7 +5834,19 @@
         "original": "125 mg/5 mL",
         "referenceLead": "https://www.loghmanpharma.com/wp-content/uploads/2024/06/%D8%A8%D8%A7%D8%B2%D8%B3%D8%A7%D8%B2%DB%8C-%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3.png",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amoxicillin-loghman-125",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک آموکسی‌سیلین لقمان را در دمای زیر ۳۰ درجهٔ سانتی‌گراد و دور از نور و رطوبت نگه دارید.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "پس از تهیه در یخچال نگهداری و از یخ‌زدگی محافظت شود. باقیمانده پس از ۱۴ روز از زمان تهیه دور ریخته شود.",
+        "referenceLead": "https://www.loghmanpharma.com/wp-content/uploads/2024/06/%D8%A8%D8%A7%D8%B2%D8%B3%D8%A7%D8%B2%DB%8C-%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3.png",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروئی و بهداشتی لقمان"
     },
     "family:coamoxiclav-shafa-125": {
       "group": "medicine",
@@ -5363,7 +5918,19 @@
         "original": "125 mg + 31.25 mg/5 mL",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/c7c0233e-d122-47d5-ad82-21b55e4e008c.jpg",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:coamoxiclav-afachemi-125",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "پودر خشک را در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد و دور از نور و رطوبت نگه دارید.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "مهلت نگهداری از زمان تهیهٔ سوسپانسیون: ۷ روز در یخچال؛ از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید. این مهلت، طول درمان نیست؛ دورهٔ درمان را طبق نسخه دنبال کنید.",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/c7c0233e-d122-47d5-ad82-21b55e4e008c.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "آفا شیمی"
     },
     "family:faramox-bd-200": {
       "group": "medicine",
@@ -5435,7 +6002,19 @@
       ],
       "strengthReported": "۷ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL) (آهن)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:kimazi-lipiferr-drops-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "یک ماه پس از بازشدن، باقی‌ماندهٔ بطری را دور بریزید.",
+        "referenceLead": "https://kimiakalarazi.com/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%86%D8%A7%D9%86%D9%88%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%D9%BE%DB%8C%D9%81/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "کیمیا کالای رازی"
     },
     "family:hihealth-felip-fort-30": {
       "group": "supplement",
@@ -5453,7 +6032,19 @@
       ],
       "strengthReported": "۱۵ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:hihealth-felip-fort-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "پیش از آماده‌سازی در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت و دسترس کودکان نگهداری شود.",
+        "noteType": "opening_and_preparation",
+        "afterOpeningOrPreparationFa": "پس از باز شدن در بطری، طی یک ماه مصرف شود. پس از آماده‌سازی در دمای ۲ تا ۸ درجهٔ سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود.",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/09/163816243482025121631.webp",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "دارو سلامت فارمد"
     },
     "family:hihealth-felip-30": {
       "group": "supplement",
@@ -5535,7 +6126,18 @@
       ],
       "strengthReported": "۷٫۵ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:vitabiotics-wellbaby-iron-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در جای خشک، زیر ۲۵ درجه سانتی‌گراد، دور از نور و دید و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از هر بار مصرف در بطری کاملاً بسته شود و حداکثر تا ۳ ماه پس از بازشدن مصرف شود.",
+        "referenceLead": "https://multikade.ir/wp-content/uploads/2024/04/IMG_1758.jpeg",
+        "approvalGranted": false
+      }
     },
     "family:pediabest-multivitamin-drops-30": {
       "group": "supplement",
@@ -5865,7 +6467,19 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:alhavi-zitokid-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در جعبه، دور از نور، در دمای کمتر از ۳۰ درجه سانتی‌گراد و محافظت‌شده از یخ‌زدگی و دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازکردن در ظرف و قرار دادن قطره‌چکان روی آن، حداکثر یک ماه مصرف شود.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/ZitoKid-Alhavi-3.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی الحاوی"
     },
     "family:pediabest-zinc-plus-multi-150": {
       "group": "supplement",
@@ -6278,7 +6892,19 @@
         "original": "1 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-j89d",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:motilomid-omid-100",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "سوسپانسیون خوراکی",
+        "storageFa": "در جعبه برای محافظت از نور، دمای کمتر از ۳۰ درجه، محافظت از یخ‌زدگی؛ درپوش پس از هر مصرف محکم بسته و دور از دید و دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازشدن بطری تا سه ماه قابل مصرف است.",
+        "referenceLead": "https://pillix.ir/medicine/med-j89d",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروئی امید بهبود"
     },
     "family:domperidone-ofogh-200": {
       "group": "medicine",
@@ -6304,7 +6930,19 @@
         "original": "1 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-2tvv",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:domperidone-ofogh-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "سوسپانسیون خوراکی",
+        "storageFa": "فقط مدل وارداتی ۲۰۰ میلی‌لیتری افق دارو: در دمای کمتر از ۲۵ درجه (پنل فارسی)، دور از نور و رطوبت و در جعبه اصلی، دور از دید و دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "فقط مدل وارداتی ۲۰۰ میلی‌لیتری افق دارو: پس از باز نمودن در بطری ظرف سه ماه مصرف شود.",
+        "referenceLead": "https://pillix.ir/medicine/med-2tvv",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "افق تولید دارو پارس"
     },
     "family:metoclopramide-daroupakhsh-15": {
       "group": "medicine",
@@ -6330,7 +6968,19 @@
         "original": "4 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-yhfw",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:metoclopramide-daroupakhsh-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در دمای کمتر از ۲۵ درجه، دور از نور و محافظت از یخ‌زدگی؛ پس از مصرف درپوش شیشه محکم بسته و دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازکردن در ظرف و قراردادن قطره‌چکان بر روی آن تا ۱۵ روز قابل مصرف است.",
+        "referenceLead": "https://pillix.ir/medicine/med-yhfw",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "کارخانجات دارو پخش"
     },
     "family:metoclopramide-amin-15": {
       "group": "medicine",
@@ -6356,7 +7006,19 @@
         "original": "4 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-e8n7",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:metoclopramide-amin-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه، دور از نور و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود. درپوش پس از هر بار مصرف محکم بسته شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "از زمان بازکردن ظرف و قرار دادن قطره‌چکان، یک ماه قابل مصرف است.",
+        "referenceLead": "https://pillix.ir/medicine/med-e8n7",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی امین"
     },
     "family:metoclopramide-behsa-15": {
       "group": "medicine",
@@ -6382,7 +7044,19 @@
         "original": "4 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-7zia",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:metoclopramide-behsa-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "درون جعبه، زیر ۳۰ درجه، دور از نور، رطوبت و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود. پس از هر بار مصرف درپوش را محکم ببندید.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "از زمان بازکردن شیشه و نصب قطره‌چکان، ۳۰ روز قابل مصرف است.",
+        "referenceLead": "https://pillix.ir/medicine/med-7zia",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی بهسا"
     },
     "family:metoclopramide-hakim-15": {
       "group": "medicine",
@@ -7334,7 +8008,19 @@
         "referenceLead": "https://donyayebehdasht.com/fa/Product/item/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA/%D8%AF%D8%A7%D8%B1%D9%88%D9%87%D8%A7/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C%20%D8%A8%DB%8C%D9%86%DB%8C/92/%D9%85%D9%88%D9%85%D8%AA%D8%A7%D8%B2%D9%88%D9%86",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mometomax-nasal-20",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "اسپری سوسپانسیون بینی",
+        "storageFa": "در جعبه و دمای کمتر از ۳۰ درجه سانتی‌گراد، در وضعیت ایستاده و دور از دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود.",
+        "noteType": "first_use",
+        "afterOpeningOrPreparationFa": "پس از هر بار استفاده درپوش را محکم ببندید؛ دارو تا دو ماه پس از اولین مصرف قابل استفاده است.",
+        "referenceLead": "https://donyayebehdasht.com/fa/Product/item/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA/%D8%AF%D8%A7%D8%B1%D9%88%D9%87%D8%A7/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C%20%D8%A8%DB%8C%D9%86%DB%8C/92/%D9%85%D9%88%D9%85%D8%AA%D8%A7%D8%B2%D9%88%D9%86",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "لابراتوارهای دنیای بهداشت"
     },
     "family:megacort-nasal-15": {
       "group": "medicine",
@@ -7376,7 +8062,19 @@
         "referenceLead": "https://rahapharm.com/CAT/RAVISON.pdf",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ravizone-raha-nasal-20",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "اسپری سوسپانسیون بینی",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و دور از دید و دسترس کودکان نگه دارید. از یخ‌زدگی محافظت کنید.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "بعد از هر بار مصرف درپوش را محکم ببندید. یک ماه پس از بازشدن درپوش ظرف، باقی‌ماندهٔ دارو را دور بریزید.",
+        "referenceLead": "https://rahapharm.com/CAT/RAVISON.pdf",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی رها اصفهان"
     },
     "family:restanex-sina-nasal-20": {
       "group": "medicine",
@@ -7465,7 +8163,20 @@
       "amountsByServing": [],
       "strengthReported": "۲۵ میکروگرم (mcg) + ۱۲۵ میکروگرم (mcg)/dose",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:catosin-plus-sina-mdi-25-125",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "overrideFile": "src/data/catalog-review/20261225-reviewed-profile-display.json",
+        "formFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "storageFa": "در دمای کمتر از ۳۰ درجه؛ محافظت از یخ‌زدگی، نور مستقیم آفتاب و گرما. دور از دسترس کودکان نگهداری شود؛ ظرف تحت فشار حتی پس از تخلیه سوراخ، شکسته یا سوزانده نشود. طبق سینادارو به یخچال نیاز ندارد؛ مهلت یک ماه پس از اولین مصرف طبق خوانش بروشور همین مدل توسط داروساز.",
+        "noteType": "first_use",
+        "afterOpeningOrPreparationFa": "طبق خوانش بروشور همین مدل توسط داروساز: تا یک ماه پس از اولین مصرف.",
+        "referenceLead": "https://sinadarou.com/product/%DA%A9%D8%A7%D8%AA%D9%88%D8%B3%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3-125-%D9%81%D9%84%D9%88%D8%AA%DB%8C%DA%A9%D8%A7%D8%B2%D9%88%D9%86%D8%B3%D8%A7%D9%84%D9%85%D8%AA%D8%B1%D9%88%D9%84/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "لابراتوارهای سینا دارو"
     },
     "family:seroflo-koushan-mdi-25-125": {
       "group": "medicine",
@@ -7498,7 +8209,19 @@
         "referenceLead": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clobiotic-sina-5",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "محلول قطره چشمی",
+        "storageFa": "پیش از باز شدن در یخچال، ۲ تا ۸ درجهٔ سانتی‌گراد و در جعبهٔ اصلی نگهداری شود. از یخ‌زدگی محافظت شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از باز شدن زیر ۳۰ درجهٔ سانتی‌گراد نگهداری کنید. پس از هر بار استفاده در بطری را ببندید و ۲۱ روز پس از اولین بازکردن، باقیمانده را دور بریزید.",
+        "referenceLead": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "لابراتوارهای سینا دارو"
     },
     "family:clobiotic-sina-10": {
       "group": "medicine",
@@ -7519,7 +8242,19 @@
         "referenceLead": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clobiotic-sina-10",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "محلول قطره چشمی",
+        "storageFa": "پیش از باز شدن در یخچال، ۲ تا ۸ درجهٔ سانتی‌گراد و در جعبهٔ اصلی نگهداری شود. از یخ‌زدگی محافظت شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از باز شدن زیر ۳۰ درجهٔ سانتی‌گراد نگهداری کنید. پس از هر بار استفاده در بطری را ببندید و ۲۱ روز پس از اولین بازکردن، باقیمانده را دور بریزید.",
+        "referenceLead": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "لابراتوارهای سینا دارو"
     },
     "family:ciplex-sina-5": {
       "group": "medicine",
@@ -7540,7 +8275,19 @@
         "referenceLead": "https://pillix.ir/medicine/med-ldf7",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ciplex-sina-5",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "محلول قطره چشمی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "یک ماه پس از باز شدن درپوش ظرف، باقیمانده دارو دور ریخته شود.",
+        "referenceLead": "https://pillix.ir/medicine/med-ldf7",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "لابراتوارهای سینا دارو"
     },
     "family:ciplex-sina-10": {
       "group": "medicine",
@@ -7561,7 +8308,19 @@
         "referenceLead": "https://sinadarou.com/product/%D8%B3%D9%8A%D9%BE%D9%84%D9%83%D8%B3-%D8%B3%DB%8C%D9%BE%D8%B1%D9%88%D9%81%D9%84%D9%88%DA%A9%D8%B3%D8%A7%D8%B3%DB%8C%D9%86/",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ciplex-sina-10",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "محلول قطره چشمی",
+        "storageFa": "در دمای زیر ۳۰ درجهٔ سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از هر بار استفاده در بطری را ببندید. یک ماه پس از اولین بازکردن بطری، باقیمانده را دور بریزید.",
+        "referenceLead": "https://sinadarou.com/product/%D8%B3%D9%8A%D9%BE%D9%84%D9%83%D8%B3-%D8%B3%DB%8C%D9%BE%D8%B1%D9%88%D9%81%D9%84%D9%88%DA%A9%D8%B3%D8%A7%D8%B3%DB%8C%D9%86/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "لابراتوارهای سینا دارو"
     },
     "family:ciprofloxacin-dana-unitdose-05": {
       "group": "medicine",
@@ -7603,7 +8362,19 @@
         "referenceLead": "https://sinadarou.com/product/%D9%83%D8%AA%D9%88%D9%81%D8%AA%D8%A7%D9%84%D9%85%DB%8C%D9%83-%DA%A9%D8%AA%D9%88%D8%AA%DB%8C%D9%81%D9%86/",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ketoftalmic-sina-5",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "محلول قطره چشمی",
+        "storageFa": "در دمای زیر ۳۰ درجهٔ سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از هر بار استفاده در بطری را ببندید. یک ماه پس از اولین بازکردن بطری، باقیمانده را دور بریزید.",
+        "referenceLead": "https://sinadarou.com/product/%D9%83%D8%AA%D9%88%D9%81%D8%AA%D8%A7%D9%84%D9%85%DB%8C%D9%83-%DA%A9%D8%AA%D9%88%D8%AA%DB%8C%D9%81%D9%86/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "لابراتوارهای سینا دارو"
     },
     "family:ketozifen-behvazan-5": {
       "group": "medicine",
@@ -7666,7 +8437,19 @@
         "referenceLead": "https://pillix.ir/medicine/med-ewd1",
         "status": "catalog_transcription_only",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:olantin-sina-5",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "محلول قطره چشمی",
+        "storageFa": "درون جعبه در دمای کمتر از ۳۰ درجه سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "یک ماه پس از باز شدن درپوش ظرف، باقیمانده را دور بریزید.",
+        "referenceLead": "https://pillix.ir/medicine/med-ewd1",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "لابراتوارهای سینا دارو"
     },
     "family:sinatears-sina-10": {
       "group": "medicine",
@@ -7692,7 +8475,19 @@
         "original": "14 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-2n8k",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:sinatears-sina-10",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "محلول قطره چشمی",
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد نگهداری و از یخ‌زدگی محافظت شود؛ در ظرف محکم بسته باشد.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "یک ماه بعد از باز شدن درپوش، باقی‌مانده دور ریخته شود.",
+        "referenceLead": "https://pillix.ir/medicine/med-2n8k",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "لابراتوارهای سینا دارو"
     },
     "family:phenolglycerin-kimiagar-10": {
       "group": "medicine",
@@ -7704,7 +8499,19 @@
       "amountsByServing": [],
       "strengthReported": "۶٫۴ گرم (g) / ۹۳٫۶ گرم (g)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:phenolglycerin-kimiagar-10",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "محلول قطره گوشی",
+        "storageFa": "در جای خشک و دمای ۸ تا ۳۰ درجه سانتی‌گراد دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از هر مصرف درب ظرف محکم بسته شود؛ حداکثر ۲۰ روز پس از باز شدن درب بطری قابل استفاده است.",
+        "referenceLead": "https://pillix.ir/medicine/med-ih96",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی کیمیاگر طوس"
     },
     "family:phenolglycerin-hannan-10": {
       "group": "medicine",
@@ -7728,7 +8535,19 @@
       "amountsByServing": [],
       "strengthReported": "۱۰۰۰۰ واحد بین‌المللی (IU) + ۵ میلی‌گرم (mg) + ۱۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mixacort-sina-5",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "سوسپانسیون قطره گوشی",
+        "storageFa": "پیش از بازشدن در یخچال ۲ تا ۸ درجه؛ از نور و یخ‌زدگی محافظت شود و دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازشدن در دمای کمتر از ۳۰ درجه نگهداری و پس از یک ماه باقیمانده دور ریخته شود.",
+        "referenceLead": "https://pillix.ir/medicine/med-joij",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "لابراتوارهای سینا دارو"
     },
     "family:otisept-sina-10": {
       "group": "medicine",
@@ -7740,7 +8559,19 @@
       "amountsByServing": [],
       "strengthReported": "۱% + ۲%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:otisept-sina-10",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "محلول قطره گوشی",
+        "storageFa": "زیر ۳۰ درجه، دور از نور و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "یک ماه پس از بازکردن، باقیمانده را دور بریزید.",
+        "referenceLead": "https://pillix.ir/medicine/med-41a9",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "لابراتوارهای سینا دارو"
     },
     "family:ciprosonate-sina-otic": {
       "group": "medicine",
@@ -8568,7 +9399,19 @@
         "original": "200 mg/5 mL",
         "referenceLead": "https://aminpharma.com/product/%D8%B2%D9%88%D9%88%D8%A8%D8%B1%D8%A7%D9%85%DB%8C%D9%86/",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:zoviramin-amin-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "storageFa": "دارو در بسته‌بندی اصلی و دمای زیر ۳۰ درجهٔ سانتی‌گراد و دور از نور و رطوبت نگهداری شود. از یخ‌زدگی محافظت شود.",
+        "noteType": "preparation_mentioned",
+        "afterOpeningOrPreparationFa": "پس از تهیه: ۳۰ روز؛ سپس دورریز. دمای مستقل محلول تصریح نشده است.",
+        "referenceLead": "https://aminpharma.com/product/%D8%B2%D9%88%D9%88%D8%A8%D8%B1%D8%A7%D9%85%DB%8C%D9%86/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "داروسازی امین"
     },
     "family:asflu-dorna-75": {
       "group": "medicine",
@@ -8777,7 +9620,19 @@
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Engellhard-Prospan-Cough-Syrup-Persian-Description-توضیحات-فارسی-شربت-پروسپان-بهستان-بهداشت.webp",
         "approvalGranted": false,
         "partialComposition": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:behestan-prospan-cherry-100",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در دمای زیر ۲۵ درجهٔ سانتی‌گراد و دور از دید و دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "فقط شربت گیلاسی ۱۰۰ میلی‌لیتری: تا ۶ ماه پس از اولین بازکردن در بطری قابل استفاده است.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Engellhard-Prospan-Cough-Syrup-Persian-Description-توضیحات-فارسی-شربت-پروسپان-بهستان-بهداشت.webp",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "بهستان بهداشت"
     },
     "family:behestan-prospan-menthol-100": {
       "group": "cough",
@@ -8803,7 +9658,19 @@
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2025/10/1157592942820246631.webp",
         "approvalGranted": false,
         "partialComposition": true
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:behestan-prospan-menthol-100",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "محلول خوراکی",
+        "storageFa": "در دمای زیر ۲۵ درجهٔ سانتی‌گراد، دور از دید و دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "حداکثر تا شش ماه پس از اولین باز کردن بطری قابل مصرف است.",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2025/10/1157592942820246631.webp",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "بهستان بهداشت"
     },
     "family:truvital-1-400": {
       "group": "formula",
@@ -8905,7 +9772,18 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:aptamil-pdf-400",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر فرمول تخصصی",
+        "storageFa": "پس از بازکردن قوطی، پودر را در جای خشک و خنک نگه دارید. در یخچال نگذارید.",
+        "noteType": "opening_and_preparation",
+        "afterOpeningOrPreparationFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۴ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%DB%8C-%D8%AF%DB%8C-%D8%A7%D9%81-Aptamil-PDF-Milk-Powder-2.jpg",
+        "approvalGranted": false
+      }
     },
     "family:biomil-plus-2-400": {
       "group": "formula",
@@ -8985,7 +9863,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pre-nan-400",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "overrideFile": "src/data/catalog-review/20261225-reviewed-profile-display.json",
+        "formFa": "پودر",
+        "storageFa": "قوطی پودر ۴۰۰ گرمی را در جای خشک و خنک نگه دارید و پس از هر بار مصرف در آن را محکم ببندید.",
+        "noteType": "opening_and_preparation",
+        "afterOpeningOrPreparationFa": "پودر قوطی ۴۰۰ گرمی تا سه هفته پس از بازکردن و پیش از انقضای چاپ‌شده؛ قوطی را خشک و خنک و محکم بسته نگه دارید. این مهلت برای شیر آماده نیست.",
+        "referenceLead": "https://www.nestle.ir/fa/brands/pre-nan",
+        "approvalGranted": false
+      }
     },
     "family:pre-aptamil-400": {
       "group": "special_formula",
@@ -9065,7 +9955,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:supramil-3-400",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "پودر شیر کودکان در حال رشد",
+        "storageFa": "قوطی را در جای خشک و خنک، نه در یخچال، نگهداری کنید و پس از هر بار استفاده در آن را محکم ببندید.",
+        "noteType": "opening_and_preparation",
+        "afterOpeningOrPreparationFa": "محتویات قوطی پس از بازشدن حداکثر تا ۳۰ روز مصرف شود. شیر آماده‌شده ظرف یک ساعت مصرف شود؛ شیر باقی‌مانده پس از تغذیه در شیشه نگهداری نشود.",
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/سوپرامیل-3-شیر-خشک-Supramil-3-Milk-Powder-3.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "تحت لیسانس Fasska بلژیک"
     },
     "family:aptakid-pronutra-3plus-400": {
       "group": "food",
@@ -9112,7 +10014,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:nan-ha-2",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "overrideFile": "src/data/catalog-review/20261225-reviewed-profile-display.json",
+        "formFa": "پودر",
+        "storageFa": "قوطی پودر ۴۰۰ گرمی را در جای خشک و خنک نگه دارید و پس از هر بار مصرف در آن را محکم ببندید.",
+        "noteType": "opening_and_preparation",
+        "afterOpeningOrPreparationFa": "پودر قوطی ۴۰۰ گرمی تا سه هفته پس از بازکردن و پیش از انقضای چاپ‌شده؛ قوطی را خشک و خنک و محکم بسته نگه دارید. این مهلت برای شیر آماده نیست.",
+        "referenceLead": "https://www.nestle.ir/fa/brands/nan-ha2",
+        "approvalGranted": false
+      }
     },
     "family:truvital-ar": {
       "group": "special_formula",
@@ -9416,7 +10330,19 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:eurhovital-calcikid-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در جای خشک، زیر ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازشدن در یخچال و طی ۳ ماه مصرف شود.",
+        "referenceLead": "https://hakimanteb.com/products/سلامت-استخوانها-و-دندانها-در-کودکا/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "حکیمان طب کار"
     },
     "family:alltone-albone-150": {
       "group": "supplement",
@@ -9434,7 +10360,19 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:alltone-albone-150",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در دمای حداکثر ۲۵ درجه سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازکردن در جای خنک نگهداری و حداکثر تا ۲ ماه مصرف شود.",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2026/08/4950411.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "آلتون"
     },
     "family:vitane-calcisure-200": {
       "group": "supplement",
@@ -9609,7 +10547,19 @@
       ],
       "strengthReported": "امگا ۳ کل ۱۲۰۰ میلی‌گرم (mg)؛ EPA ۴۵۰ میلی‌گرم (mg)؛ DHA ۵۹۰ میلی‌گرم (mg)؛ A ۲۵۰ میکروگرم (mcg)؛ D ۱۰ میکروگرم (mcg)؛ E ۱۰ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:apovital-omega3-150",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در جای خشک با دمای پایین‌تر از ۲۵ درجهٔ سانتی‌گراد و دور از دسترس اطفال نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "بعد از بازشدن بطری در یخچال نگهداری شود و تا ۳ ماه قابل استفاده است.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/05/شربت-امگا-3-آپوویتال-150-میلی-لیتر-2.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "سمر طب درمان"
     },
     "family:bioformula-megakid-200": {
       "group": "supplement",
@@ -9637,7 +10587,19 @@
       ],
       "strengthReported": "امگا ۳ کل ۱۲۰۰ میلی‌گرم (mg)؛ EPA ۴۵۰ میلی‌گرم (mg)؛ DHA ۵۹۰ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)؛ مقدار ویتامین‌ها نیازمند تطبیق",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bioformula-megakid-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت و دید و دسترس کودکان نگهداری و از یخ‌زدگی محافظت شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "حداکثر تا ۳ ماه پس از بازشدن بطری مصرف شود.",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2026/10/14946362.webp",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "افق تولید دارو پارس"
     },
     "family:dana-omega3-plus-kids-100": {
       "group": "supplement",
@@ -9721,7 +10683,19 @@
       ],
       "strengthReported": "امگا ۳ کل ۲۸۸۰ میلی‌گرم (mg)؛ EPA ۱۲۴۰ میلی‌گرم (mg)؛ DHA ۱۰۹۰ میلی‌گرم (mg)؛ A ۸۳۳ واحد بین‌المللی (IU)؛ D ۴۰۰ واحد بین‌المللی (IU)؛ E ۱۰ میلی‌گرم (mg) / ۱۰ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:eurhovital-omega3-max-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در جای خشک، زیر ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازشدن در یخچال نگهداری و طی ۳ ماه مصرف شود.",
+        "referenceLead": "https://hakimanteb.com/products/شربت-امگا-3-مکس-omega-3-max/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "حکیمان طب کار"
     },
     "family:vitabiotics-ultra-omega-d-250": {
       "group": "supplement",
@@ -10012,7 +10986,19 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:buddy-baby-arginine-multi-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد، دور از نور و رطوبت و دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازکردن بطری در یخچال نگهداری و طی ۳۰ روز مصرف شود.",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2025/08/bff87207b82a8bb69d5eefe730c979eadbff0477_1761564216.webp",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "تریتا داروی آرتا"
     },
     "family:eurhovital-argi-plus-200": {
       "group": "supplement",
@@ -10045,7 +11031,19 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:eurhovital-argi-plus-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در جای خشک، زیر ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازشدن داخل یخچال و ظرف ۱ ماه مصرف شود.",
+        "referenceLead": "https://shafacenter.com/wp-content/uploads/2025/09/50144143-6fc1-4d86-926e-1648adaaa0e9.webp",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "حکیمان طب کار"
     },
     "family:smartymax-arginine-lysine-150": {
       "group": "supplement",
@@ -10100,7 +11098,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:meyer-kidicare-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در جای خشک، زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و دید و دسترس کودکان و خارج از یخچال نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از هر بار بازکردن در بطری محکم بسته شود؛ تا ۳ ماه بعد از بازشدن مصرف شود؛ در یخچال قرار نگیرد.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/414کم-54.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "ویتا آریا"
     },
     "family:supplex-multivitamin-mineral-300": {
       "group": "supplement",
@@ -10261,7 +11271,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:seagull-babyfirst-shampoo-250g",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شامپو",
+        "storageFa": "در جای خشک و خنک، دور از نور مستقیم آفتاب و دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "طبق نماد ۱۲M روی بطری، مهلت پس از باز کردن ۱۲ ماه است.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2024/05/Baby-First-Prebiotic-Kids-Shampoo.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "لابراتوار دکتر اخوی"
     },
     "family:adra-baby-gel-250": {
       "group": "baby_cleanser",
@@ -10391,7 +11413,19 @@
       "amountsByServing": [],
       "strengthReported": "۱٫۱ میلی‌گرم (mg) تیمول / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:artiman-thyme-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت خوراکی",
+        "storageFa": "در دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "بعد از هر بار مصرف در بطری را محکم ببندید؛ پس از بازکردن تا یک ماه قابل استفاده است.",
+        "referenceLead": "https://darunet.com/wp-content/uploads/2024/02/شربت-آویشن-حاوی-عسل-آرتیمان-120-میلی-لیتر-3.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "سلامت گستر آرتیمان"
     },
     "family:sina-icough-kids-60": {
       "group": "cough",
@@ -10853,7 +11887,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:irox-kids-dental-strawberry",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "ژل دندان",
+        "storageFa": "در دمای اتاق، دور از تابش نور خورشید و دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "حداکثر شش ماه از بازکردن (نماد ظرف باز 6M).",
+        "referenceLead": "https://iroxcare.com/product/%DA%98%D9%84-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3-%D8%AA%D9%88%D8%AA-%D9%81%D8%B1%D9%86%DA%AF%DB%8C/",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "ایران آوندفر"
     },
     "family:irox-kids-dental-banana": {
       "group": "oral_care",
@@ -11466,7 +12512,19 @@
         "original": "100 mg/mL",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/6476b572-770f-4977-987d-bfc3d5c10411.jpg",
         "approvalGranted": false
-      }
+      },
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:acetagrophen-drops-100",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "در جعبه، در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد و دور از نور و یخ‌زدگی نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از بازکردن بطری و نصب قطره‌چکان، یک ماه قابل استفاده است.",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/6476b572-770f-4977-987d-bfc3d5c10411.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "دارویی و نهاده های زاگرس دارو پارسیان"
     },
     "family:ibuprofen-pharmachemi-100": {
       "group": "medicine",
@@ -12842,7 +13900,19 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:darou-afshan-pedia-ad-plus-k",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "قطره خوراکی",
+        "storageFa": "دور از نور و رطوبت و در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود. دور از دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از هر بار مصرف در بطری را محکم ببندید. تا ۳۰ روز پس از بازکردن قابل استفاده است.",
+        "referenceLead": "https://statics.darukade.com/Images/Products/145252009520212331.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "دارو افشان شایگان"
     },
     "pack:osteo-healthimin-200": {
       "group": "supplement",
@@ -13036,7 +14106,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:cinere-baby-moisturizer-75",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "کرم",
+        "storageFa": "در جای خشک و خنک، دور از آفتاب و دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "طبق نماد ظرف باز ۱۲M تا ۱۲ ماه پس از بازکردن مصرف شود.",
+        "referenceLead": "https://cinere.ir/wp-content/uploads/2022/04/CINERE-BABY-MOISTURIZING-CREAM.png",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "طبیعت زنده"
     },
     "pack:cerita-kids-fortifying-200": {
       "group": "baby_cleanser",
@@ -13048,7 +14130,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:cerita-kids-fortifying-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شامپو",
+        "storageFa": "در جای خشک و خنک و دور از نور آفتاب و دسترس کودکان نگهداری شود. پس از تاریخ انقضا استفاده نشود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "طبق نماد ۲۴M، مهلت پس از باز کردن ۲۴ ماه است.",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/07/Cerita-Fortifying-Shampoo-For-Kids-200-ml-english-description-شامپو-تقویت-کننده-مو-کودکان-سریتا-200-میلی-لیتر-توضیحات-انگلیسی.webp",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "پارس آزما طب"
     },
     "pack:cerita-kids-anti-dandruff-200": {
       "group": "baby_cleanser",
@@ -13652,7 +14746,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:simorgh-attentalin-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شربت",
+        "storageFa": "در دمای زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "پس از هر بار مصرف درب بطری بسته شود؛ تا ۳۰ روز پس از بازشدن مصرف گردد. متن انگلیسی روی بسته نگهداری در یخچال را ترجیحی معرفی کرده است.",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Simorgh-Darou-Attar-Attentalin-Syrup-120.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "سیمرغ دارو عطار"
     },
     "pack:norm-life-mct-oil-250": {
       "group": "special_nutrition",
@@ -13961,7 +15067,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:firooz-baby-body-lavender-300",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "formFa": "شامپو بدن",
+        "storageFa": "در دمای اتاق و دور از نور مستقیم خورشید و دسترس کودکان نگهداری شود.",
+        "noteType": "opening_mentioned",
+        "afterOpeningOrPreparationFa": "طبق نماد ۱۲M روی بطری ۳۰۰ میلی‌لیتری، مهلت پس از باز کردن ۱۲ ماه است.",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Firooz-Baby-Body-Shampoo-With-Lavender.jpg",
+        "approvalGranted": false
+      },
+      "authorizationHolderReported": "گروه بهداشتی فیروز"
     },
     "pack:gmp-prodigest-30": {
       "group": "supplement",
