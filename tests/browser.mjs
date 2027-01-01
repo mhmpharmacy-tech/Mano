@@ -840,6 +840,43 @@ async function verifyShortScreenCareDialogs(browser, errors) {
   console.log("Short-screen care dialog browser checks passed: heading focus, both keyboard traps, inert background, scrolling, explicit emergency acknowledgement and preserved measurements.");
 }
 
+async function verifyHomeTileContrast(browser, errors) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "fa-IR" });
+  try {
+    const page = await context.newPage();
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(`${origin}/?autostart=1#/home`, { waitUntil: "networkidle" });
+    const tiles = page.getByTestId("reference-care-tiles");
+    await tiles.waitFor();
+    for (const mode of ["light", "dark"]) {
+      if (mode === "dark") {
+        await page.getByTestId("open-hub-drawer-btn").click();
+        await page.getByTestId("theme-toggle-btn").click();
+        await page.getByRole("button", { name: "بستن منو", exact: true }).click();
+        assert.equal(await page.evaluate(() => document.documentElement.classList.contains("dark")), true);
+      }
+      const ratios = await tiles.locator("button").evaluateAll(nodes => {
+        const luminance = value => {
+          const parts = value.match(/[\\d.]+/g);
+          if (!parts || parts.length < 3) throw new Error("Unrecognised computed colour: " + value);
+          const channels = parts.slice(0, 3).map(v => Number(v) / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+          return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+        };
+        return nodes.flatMap(node => {
+          const bg = luminance(getComputedStyle(node).backgroundColor);
+          return [...node.querySelectorAll("strong, small")].map(text => {
+            const fg = luminance(getComputedStyle(text).color);
+            return (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05);
+          });
+        });
+      });
+      assert.equal(ratios.length, 8);
+      assert.ok(ratios.every(ratio => ratio >= 4.5), mode + " home card text must meet 4.5:1 contrast");
+      await assertNoPageOverflow(page, mode + " home cards");
+    }
+  } finally { await context.close(); }
+}
+
 async function verifyAtlasComparePicker(browser, errors) {
   const context = await browser.newContext({ viewport: { width: 360, height: 800 }, locale: "fa-IR" });
   try {
@@ -2257,6 +2294,7 @@ try {
   await verifyCarePlanTrust(browser, errors);
   await verifyRetiredAtlasSearch(browser, errors);
   await verifyKeyboardAndTaskNavigation(browser, errors);
+  await verifyHomeTileContrast(browser, errors);
   await verifyAtlasComparePicker(browser, errors);
   await verifyShortScreenCareDialogs(browser, errors);
   await verifyRemainingFormDialogs(browser, errors);
