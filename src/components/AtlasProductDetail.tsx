@@ -1,5 +1,6 @@
 import { getCatalogReferenceProfile } from '../domain/catalogReferenceProfiles.ts';
 import { FamilyProductFacts } from './FamilyProductFacts.tsx';
+import { ProductCriteria } from './ProductCriteria.tsx';
 import { atlasPackageRevisionsFor } from '../domain/atlasPackageRevisions.ts';
 import ownerSidePanel from '../data/catalog-review/folimax-owner-side-panel.json';
 import fefolLabel from '../data/catalog-review/fefol-kids-immunity-label-reference.json';
@@ -91,6 +92,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         {[safetyProfile.recallNoticeFa, safetyProfile.identityConflictFa, safetyProfile.redFlagsFa].filter(Boolean).map((notice, i) =>
           <p key={i} className="text-sm leading-7">{notice}</p>)}
       </aside>}
+      {!product.packageIdentificationOnly && <ProductCriteria key={productKey} productKey={productKey}/>}
       {manufacturerReference&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="atlas-manufacturer-reference">
         <summary className="min-h-[44px] cursor-pointer py-2 font-bold">اطلاعات مرجع خارجی سازنده</summary>
         <div className="space-y-2">

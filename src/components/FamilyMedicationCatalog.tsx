@@ -5,7 +5,7 @@ import { ATLAS_CATEGORIES } from '../domain/atlasBrowseTaxonomy.ts';
 import { normalizedPackshotPath, recoverPackshotImage, isReconstructedPackshot } from '../domain/normalizedPackshotPath.ts';
 import { compareAtlasField, MAX_ATLAS_COMPARE_PRODUCTS, toggleAtlasSelection } from '../domain/atlasComparison.ts';
 import { usePackageSelection } from './AtlasQuickCompare.tsx';
-import { familyGuidanceRows } from './FamilyProductFacts.tsx';
+import { CriteriaPicker, productCriteria } from './ProductCriteria.tsx';
 import { ATLAS_IDENTITY_FIELDS } from '../domain/atlasComparison.ts';
 
 export const MEDICINE_CATALOG_GROUPS = ['medicine', 'cough', 'colic_support', 'oral_rehydration'] as const;
@@ -36,6 +36,7 @@ export function FamilyMedicationCatalog({ groups }: { groups: readonly string[] 
   const [group, setGroup] = useState('');
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [compareOpen, setCompareOpen] = useState(false);
+  const [criterion, setCriterion] = useState(0);
   const selection = usePackageSelection();
   const compareRef = useRef<HTMLDivElement>(null);
   const { selected, setSelected, setCategory } = selection;
@@ -49,14 +50,15 @@ export function FamilyMedicationCatalog({ groups }: { groups: readonly string[] 
     setCompareOpen(true);
     requestAnimationFrame(() => compareRef.current?.scrollIntoView({ block: 'start' }));
   };
+  const criterionLabels = Array.from(new Set(selected.flatMap(p => productCriteria(p.key, criterion).map(([label]) => label))));
   const comparisonRows = selected.length >= 2 ? [
     ...ATLAS_IDENTITY_FIELDS.map(field => ({
       label: field.label,
       values: selected.map(p => p.reportedIdentity?.[field.key] || (field.key === 'manufacturer' ? p.company : field.key === 'pack' ? p.pack : null) || 'ثبت نشده'),
     })),
-    ...Array.from(new Set(selected.flatMap(p => familyGuidanceRows(p.key).map(row => row.label)))).map(label => ({
-      label,
-      values: selected.map(p => familyGuidanceRows(p.key).find(item => item.label === label)?.value || 'اطلاعات اختصاصی تأیید نشده'),
+    ...criterionLabels.map(label => ({
+      label: 'بررسی · ' + label,
+      values: selected.map(p => productCriteria(p.key, criterion).find(([name]) => name === label)?.[1] || 'برای این بسته تأیید نشده'),
     })),
   ] : [];
   return <section dir="rtl" className="space-y-4" aria-label="فهرست محصولات" data-testid="family-medication-catalog">
@@ -120,6 +122,7 @@ export function FamilyMedicationCatalog({ groups }: { groups: readonly string[] 
       <p className="text-sm leading-7 text-[var(--mano-muted)]">معیارها در هر ردیف یکسان‌اند. تفاوت مشخصات به معنی امکان جایگزینی نیست. اطلاعات نامشخص را با داروساز بررسی کنید.</p>
       {new Set(selected.map(p => p.reportedIdentity?.active).filter(Boolean)).size > 1 &&
         <p className="rounded-xl bg-[var(--mano-gold-soft)] p-3 text-sm font-bold text-[var(--mano-gold-ink)]">ترکیب ثبت‌شده محصولات متفاوت است. برای بررسی جایگزینی با داروساز مشورت کنید.</p>}
+      <CriteriaPicker value={criterion} onChange={setCriterion}/>
       <div className="overflow-x-auto" tabIndex={0} aria-label="جدول مقایسه محصولات">
         <table className="w-full border-collapse text-start text-sm">
           <thead><tr><th scope="col" className="min-w-28 border border-[var(--mano-border)] p-2 text-start">معیار</th>
