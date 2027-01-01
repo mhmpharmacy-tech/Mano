@@ -322,7 +322,17 @@
       ],
       "strengthReported": "۷ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "sourceReview": {
+        "status": "manufacturer_page_review_only",
+        "source": "https://bsk.ir/products/قطره-لیپوزوفر/",
+        "reportedFacts": {
+          "administration": "تکان دادن پیش از مصرف؛ استفاده از قطره‌چکان مدرج",
+          "storage": "زیر ۲۵ درجه، دور از نور و رطوبت",
+          "age": "حداقل سن عددی احراز نشده؛ احتیاط در نوزاد نارس"
+        },
+        "approvalGranted": false
+      }
     },
     "base:pharmanutra-sideral-gocce": {
       "group": "supplement",
@@ -1331,7 +1341,17 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "sourceReview": {
+        "status": "manufacturer_page_review_only",
+        "source": "https://kinder.ir/l-arginine-plus-syrup/",
+        "reportedFacts": {
+          "age": "گروه ۳ تا ۱۲ سال در صفحه سازنده؛ نوجوانان و بزرگسالان جدا",
+          "pack": "200 mL",
+          "indication": "مکمل تغذیه‌ای؛ ادعای افزایش قد نیازمند شواهد مستقل است"
+        },
+        "approvalGranted": false
+      }
     },
     "base:pediabest-sleep": {
       "group": "supplement",
@@ -4957,7 +4977,16 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "sourceReview": {
+        "status": "manufacturer_page_review_only",
+        "source": "https://bsk.ir/products/قطره-لیپوزوفر-مولتی/",
+        "reportedFacts": {
+          "administration": "قطره خوراکی؛ قطره‌چکان مدرج",
+          "age": "صفحه به زیر ۲ سال اشاره دارد؛ حد پایین سن مشخص نیست"
+        },
+        "approvalGranted": false
+      }
     },
     "family:firooz-soap-aloe": {
       "group": "baby_cleanser",
@@ -5419,14 +5448,60 @@
       "age": null,
       "amountsByServing": [
         [
-          "زینک (روی)",
+          "ویتامین A",
+          "1500 IU",
+          "1 mL"
+        ],
+        [
+          "ویتامین D3",
+          "400 IU",
+          "1 mL"
+        ],
+        [
+          "آهن لیپوزومال",
+          "15 mg",
+          "1 mL"
+        ],
+        [
+          "زینک گلوکونات",
           "5 mg",
-          "هر 1 mL"
+          "1 mL"
         ]
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "sourceReview": {
+        "status": "manufacturer_page_review_only",
+        "source": "https://bsk.ir/products/قطره-آدزوفر/",
+        "reportedFacts": {
+          "pack": "30 mL",
+          "composition": [
+            [
+              "ویتامین A",
+              "1500 IU",
+              "1 mL"
+            ],
+            [
+              "ویتامین D3",
+              "400 IU",
+              "1 mL"
+            ],
+            [
+              "آهن لیپوزومال",
+              "15 mg",
+              "1 mL"
+            ],
+            [
+              "زینک گلوکونات",
+              "5 mg",
+              "1 mL"
+            ]
+          ],
+          "limitations": "مبنای روی عنصری در برابر نمک روشن نیست؛ تأیید جعبه ضروری است."
+        },
+        "approvalGranted": false
+      }
     },
     "family:apovital-multivitamin-tropfen-30": {
       "group": "supplement",
