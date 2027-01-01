@@ -250,13 +250,7 @@ export const HomeScreen: React.FC = () => {
             </div>
 
             <p className="orbit-wide orbit-intro">محاسبه حجم دارو، بررسی علائم و راهنمای مکمل‌های کودک در کنار پزشک و داروساز</p>
-            <div className="orbit-wide orbit-topics">
-              <button type="button" onClick={()=>navigate({name:'fever-dose'})}>💊 دوز تب‌بر</button>
-              <button type="button" onClick={()=>navigate({name:'supplements-hygiene'})}>☀️ ویتامین D3</button>
-              <button type="button" onClick={()=>navigate({name:'symptoms'})}>🌡️ بررسی تب</button>
-              <button type="button" onClick={()=>navigate({name:'product-atlas'})}>🧴 اطلس دارو</button>
-              <button type="button" onClick={()=>navigate({name:'vaccines'})}>📅 تقویم واکسن</button>
-            </div>
+
           </div>
 
           {/* Floating MANO Mascot on Desktop */}
@@ -277,6 +271,22 @@ export const HomeScreen: React.FC = () => {
               </picture>
             </div>
           </div>
+          <nav className="orbit-wide orbit-quick-rail" aria-label="دسترسی سریع مانو کید">
+            <h2>دسترسی سریع</h2>
+            {([
+              { label: 'دوز تب‌بر', icon: 'Calculator', route: { name: 'fever-dose' } },
+              { label: 'ویتامین D3', icon: 'Droplets', route: { name: 'supplements-hygiene' } },
+              { label: 'بررسی تب', icon: 'Thermometer', route: { name: 'symptoms' } },
+              { label: 'اطلس دارو', icon: 'Pill', route: { name: 'product-atlas' } },
+              { label: 'تقویم واکسن', icon: 'ClipboardList', route: { name: 'vaccines' } },
+            ] as const).map(({ label, icon, route }) => (
+              <button key={route.name} type="button" onClick={() => navigate(route)}>
+                <ManoFeatureGlyph iconKey={icon} className="size-5 shrink-0" />
+                <span>{label}</span>
+                <ChevronLeft aria-hidden="true" className="size-4 shrink-0" />
+              </button>
+            ))}
+          </nav>
         </div>
       </section>
       <div className="orbit-profile-strip">

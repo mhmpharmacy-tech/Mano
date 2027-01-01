@@ -1770,3 +1770,67 @@ details[open] > *:not(summary) {
 @media (prefers-reduced-motion: reduce) {
   .mano-reference-home-tiles .mano-reference-tile[data-tone] { transition: none; }
 }
+
+
+/* Desktop family home: introduction, companion and quick actions share one visual row. */
+[data-reference-hero] .orbit-quick-rail {display:none}
+@media (min-width:75rem) {
+  [data-reference-hero] > .grid {
+    grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr) minmax(0,.75fr);
+    gap:clamp(16px,2vw,32px);
+    align-items:center;
+    min-height:260px;
+  }
+  [data-reference-hero] > .grid > div:first-child {min-width:0}
+  [data-reference-hero] > .grid > div:nth-child(2) {
+    transform:none;
+    min-width:0;
+  }
+  [data-reference-hero] .mano-reference-mascot {
+    transform:none;
+    width:min(100%,258px);
+    height:auto;
+    aspect-ratio:1;
+  }
+  [data-reference-hero] .mano-reference-mascot img {transform:none}
+  [data-reference-hero] .orbit-quick-rail {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:6px;
+    min-width:0;
+  }
+  .orbit-quick-rail h2 {
+    color:var(--mano-muted);
+    font-size:.8rem;
+    font-weight:700;
+    margin-block-end:2px;
+  }
+  .orbit-quick-rail button {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-height:44px;
+    padding:6px 12px;
+    border:1px solid var(--mano-border);
+    border-radius:12px;
+    background:var(--mano-surface);
+    color:var(--mano-ink);
+    text-align:start;
+    font-size:.875rem;
+    font-weight:700;
+  }
+  .orbit-quick-rail button > svg:first-child {color:var(--mano-primary)}
+  .orbit-quick-rail button > span {flex:1;min-width:0;overflow-wrap:anywhere}
+  .orbit-quick-rail button:hover {background:var(--mano-primary-soft);border-color:var(--mano-primary-border)}
+  .orbit-quick-rail button:focus-visible {outline:2px solid var(--mano-primary);outline-offset:2px}
+  [data-testid=home-role-entry] {order:-4;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  [data-testid=home-role-entry] > p,
+  [data-testid=home-role-entry] > [data-testid=home-continue-care] {grid-column:1/-1}
+  .orbit-profile-strip {order:-3}
+  .mano-reference-home-tiles {order:-2}
+  .orbit-links {order:-1}
+}
+@media (min-width:75rem) and (prefers-reduced-motion:reduce) {
+  .orbit-quick-rail button {transition:none}
+}
