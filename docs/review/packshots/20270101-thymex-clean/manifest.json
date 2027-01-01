@@ -3,12 +3,28 @@
   "entries": [
     {
       "volumeMl": 120,
+      "kind": "user_supplied_reference_reconstruction",
+      "file": "thymex120-normalized.webp",
+      "sha256": "5cbe74c76259ed16b071db194d7ff6b3e11d5780d4890183e42569330a64ee08",
+      "originalFile": "thymex120-original.png",
+      "originalSha256": "432a47ad33bb15cd250c1a43e8c0cfd024bccbd77fe6dfafcf58c92195dd3a0c",
+      "sourceLibraryId": "libfile_2e9941b756f08191905fd46dd2d4340b",
+      "width": 1600,
+      "height": 1600,
+      "labelVerified": false,
+      "clinicalApprovalGranted": false,
+      "productionDisplayAllowed": false,
+      "limitation": "Watermark-free user-supplied reconstruction. Label and pack identity require independent verification."
+    },
+    {
+      "volumeMl": 120,
       "kind": "reference_reconstruction",
       "file": "thymex120-reconstructed.webp",
       "sha256": "e39ca9f628cfc0cfeba68b823fba95dab50898ff0cc51b936ba3536a6ef58293",
       "source": "https://www.medicib.com/storage/legacy/medicib/product/irandarouk-thymex120.jpg",
       "labelVerified": false,
-      "limitation": "AI reconstruction. Printed text and volume may differ from original. Owner review required."
+      "limitation": "AI reconstruction. Printed text and volume may differ from original. Owner review required.",
+      "status": "superseded_review_candidate"
     },
     {
       "volumeMl": 140,
