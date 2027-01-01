@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { compareAtlasField, compareAtlasIdentities, summarizeAtlasComparison, toggleAtlasSelection, atlasComparisonTip } from './atlasComparison.ts';
+import { reviewedComparisonIdentity, compareAtlasField, compareAtlasIdentities, summarizeAtlasComparison, toggleAtlasSelection, atlasComparisonTip } from './atlasComparison.ts';
 
 test('different concentrations and dosage forms are never collapsed', () => {
   const result = compareAtlasIdentities(
@@ -34,4 +34,16 @@ test('a field can have both a known difference and an unknown value', () => {
   assert.ok(rows.every(row => row.incomplete));
   assert.match(atlasComparisonTip('medicine', {}), /غلظت ثبت نشده/);
   assert.match(atlasComparisonTip('formula', {}), /همین بسته/);
+});
+
+test('two same-category medicine cards use reviewed size without inferred strength or water', () => {
+  const reviews = [{key:'family:nystatin-kimazi', status:'resolved_owner_confirmed', pack:'12 میلی‌لیتر'}];
+  const cards = [
+    {group:'medicine', key:'family:nystatin-kimazi', reportedIdentity:{pack:'نامشخص'}},
+    {group:'medicine', key:'family:nystatin-other', reportedIdentity:{pack:'15 میلی‌لیتر'}},
+  ];
+  const fields = summarizeAtlasComparison(cards.map(card=>reviewedComparisonIdentity(card,reviews)));
+  assert.deepEqual(fields.find(f=>f.key==='pack')?.values, ['12 میلی‌لیتر','15 میلی‌لیتر']);
+  assert.ok(fields.find(f=>f.key==='strength')?.incomplete);
+  assert.equal(cards[0].reportedIdentity.pack,'نامشخص');
 });

@@ -1,3 +1,4 @@
+import { atlasPackForDisplay } from './atlasReportedFacts.ts';
 import { normalizePackageSearch } from './packagePhotoSearch.ts';
 
 export type AtlasIdentity = {
@@ -76,4 +77,10 @@ export function atlasComparisonTip(group: string, identity: AtlasIdentity) {
     return 'گروه سنی و هشدارهای همین مدل را روی بسته بررسی کنید.';
   if (group === 'food') return 'مرحلهٔ سنی و فهرست مواد حساسیت‌زا را روی بسته بررسی کنید.';
   return 'ترکیبات و موارد احتیاط همین بسته را بررسی کنید؛ مشخصات مدل دیگر به این محصول تعمیم ندارد.';
+}
+
+export function reviewedComparisonIdentity(product: {key:string; reportedIdentity?:AtlasIdentity | null}, reviews: Parameters<typeof atlasPackForDisplay>[2]): AtlasIdentity {
+  const identity = product.reportedIdentity ?? {};
+  const pack = atlasPackForDisplay(product.key, identity.pack?.trim() || null, reviews);
+  return pack ? {...identity, pack} : identity;
 }
