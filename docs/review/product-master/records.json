@@ -102,7 +102,24 @@
       "strengthReported": "آهن ۱۰ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
-      "restriction": "matching Iranian 155 mL carton only"
+      "restriction": "matching Iranian 155 mL carton only",
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "base:sanostol-plus-iron",
+        "comparisonGroupFa": "مولتی‌ویتامین",
+        "approvalGranted": false,
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/jaja-30.jpg",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+        "packAsRecorded": "155 mL",
+        "restriction": "matching Iranian 155 mL carton only"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "شرکت روژین فارمد"
     },
     "base:sanostol-plus-zinc": {
       "group": "supplement",
@@ -305,7 +322,22 @@
         ],
         "limitations": "Manufacturer global page, match Iranian packaging before use; serving is not a child dose.",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:vivakids-multivitamin-liquid",
+        "comparisonGroupFa": "مولتی‌ویتامین",
+        "approvalGranted": false,
+        "referenceLead": "https://vitapharmed.ch/en-gb/node/6661",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "مولتی‌ویتامین + مواد معدنی + عصاره انگور"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "تحت لیسانس Vitapharmed سوئیس"
     },
     "base:eurhovital-kinder-multivitamin": {
       "group": "supplement",
@@ -317,7 +349,22 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "base:eurhovital-kinder-multivitamin",
+        "comparisonGroupFa": "مولتی‌ویتامین",
+        "approvalGranted": false,
+        "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/بروشور-شربت-کیندر-مولتی-ویتامین-یوروویتال.jpg",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): برند یوروویتال تحت لیسانس Euro OTC Pharma آلمان و تولید/پروانه شرکت حکیمان طب کار در ایران گزارش شده است؛ به دلیل حفظ تعارض اولیه، برچسب فیزیکی بطری ملاک است.",
+        "packAsRecorded": "200 mL",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      }
     },
     "base:eurhovital-baby-juice": {
       "group": "supplement",
@@ -533,6 +580,29 @@
           "age": "حداقل سن عددی احراز نشده؛ احتیاط در نوزاد نارس"
         },
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:bsk-liposofer",
+        "comparisonGroupFa": "آهن",
+        "approvalGranted": false,
+        "referenceLead": "https://bsk.ir/products/قطره-لیپوزوفر",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "آهن لیپوزومال"
+      },
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "بنیان سلامت کسری",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:bsk-liposofer",
+        "referenceLead": "https://bsk.ir/products/قطره-لیپوزوفر",
+        "storageFa": "طبق سازنده زیر ۲۵ درجه و دور از نور و رطوبت.",
+        "formFa": "قطره خوراکی",
+        "approvalGranted": false
       }
     },
     "base:pharmanutra-sideral-gocce": {
@@ -585,7 +655,22 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "base:eurhovital-ferrokids",
+        "comparisonGroupFa": "آهن",
+        "approvalGranted": false,
+        "referenceLead": "https://hakimanteb.com/products/%D9%81%D8%B1%D9%88-%D9%83%D9%8A%D8%AF%D8%B2/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): قطره فروکیدز یوروویتال تحت لیسانس Euro OTC Pharma آلمان و تولید شرکت حکیمان طب کار در ایران گزارش شده است؛ برچسب فیزیکی بسته و غلظت آهن المنتال پیش از مصرف بررسی شود.",
+        "packAsRecorded": "30 mL",
+        "restriction": "تأیید قبلی داروساز حفظ شود و مقدار از متن آرشیوی جایگزین نشود."
+      }
     },
     "base:kimiakala-lipiferr-forte": {
       "group": "supplement",
@@ -660,7 +745,24 @@
       "amountsByServing": [],
       "strengthReported": "۷ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL) (بسته مشاهده‌شده)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "base:intrapharm-fefol-kids",
+        "comparisonGroupFa": "آهن",
+        "approvalGranted": false,
+        "referenceLead": "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+        "packAsRecorded": "15 mL",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "افق تولید دارو پارس"
     },
     "base:freshmorning-lipoferrous": {
       "group": "supplement",
@@ -1452,6 +1554,34 @@
         "storage": "Dry, room temperature; local pack and after-opening duration unverified.",
         "ageRestriction": "US page excludes premature infants; Iranian label age unverified.",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:biogaia-drops",
+        "comparisonGroupFa": "پروبیوتیک",
+        "approvalGranted": false,
+        "referenceLead": "https://www.biogaia.com/products/protectis-baby-drops",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "Limosilactobacillus reuteri DSM 17938"
+      },
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "BioGaia AB",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:biogaia-drops",
+        "referenceLead": "https://www.biogaia.com/products/protectis-baby-drops",
+        "storageFa": "پیش از بازشدن: سازنده برای نسخه بازار آمریکا نگهداری در محیط خشک و دمای اتاق را گزارش می‌کند؛ برچسب بازار ایران هنوز تأیید نشده. | پس از بازشدن/آماده‌سازی: طبق راهنمای سازنده، دمای اتاق پایدار و دور از گرما یا سرمای شدید؛ تعمیم به بسته ایران بدون تطبیق مجاز نیست. | مهلت دورریختن: تا سه ماه پس از بازشدن طبق راهنمای سازنده برای Baby Drops؛ برچسب بسته ایرانی باید تطبیق داده شود.",
+        "formFa": "قطره خوراکی",
+        "approvalGranted": false,
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: سازنده برای نسخه بازار آمریکا نگهداری در محیط خشک و دمای اتاق را گزارش می‌کند؛ برچسب بازار ایران هنوز تأیید نشده.",
+          "inUse": "پس از بازشدن/آماده‌سازی: طبق راهنمای سازنده، دمای اتاق پایدار و دور از گرما یا سرمای شدید؛ تعمیم به بسته ایران بدون تطبیق مجاز نیست.",
+          "discard": "مهلت دورریختن: تا سه ماه پس از بازشدن طبق راهنمای سازنده برای Baby Drops؛ برچسب بسته ایرانی باید تطبیق داده شود."
+        }
       }
     },
     "base:takgene-biolact": {
@@ -1757,7 +1887,22 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "base:eurhovital-omega3-zinc-kids",
+        "comparisonGroupFa": "امگا ۳",
+        "approvalGranted": false,
+        "referenceLead": "https://hakimanteb.com/products/بهبود-عملکرد-شناختی/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۲۰۰ میلی‌لیتری تحت لیسانس Euro OTC Pharma آلمان و دارنده پروانه شرکت حکیمان طب کار در ایران گزارش شده است؛ به دلیل حفظ تعارض اولیه، قفل بالینی باز نمی‌شود.",
+        "packAsRecorded": "200 mL",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      }
     },
     "base:sanostol-omega3": {
       "group": "supplement",
@@ -1769,7 +1914,22 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "base:sanostol-omega3",
+        "comparisonGroupFa": "امگا ۳",
+        "approvalGranted": false,
+        "referenceLead": "https://darunex.com/product/sunstol-omega3-syrup/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۱۵۵ میلی‌لیتری پرتقالی سانستول امگا ۳ به نام روژین فارمد در داروکده ثبت شده است؛ به دلیل حفظ تعارض اولیه، برچسب فیزیکی بسته بررسی شود.",
+        "packAsRecorded": "155 mL",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      }
     },
     "base:pediabest-omega3": {
       "group": "supplement",
@@ -1869,7 +2029,22 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "base:vitabiotics-osteocare",
+        "comparisonGroupFa": "مکمل استخوان",
+        "approvalGranted": false,
+        "referenceLead": "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۲۰۰ میلی‌لیتری تحت لیسانس Vitabiotics انگلستان (ویتا آریا / داروسازی مداوا) در داروکده گزارش شده است؛ قفل تعارض بالینی تا تأیید جعبه فیزیکی فعال می‌ماند.",
+        "packAsRecorded": "200 mL",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      }
     },
     "base:eurhovital-osteo-juice": {
       "group": "supplement",
@@ -2039,7 +2214,22 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "base:osteo-quinone-syrup",
+        "comparisonGroupFa": "مکمل استخوان",
+        "approvalGranted": false,
+        "referenceLead": "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88%DA%A9%DB%8C%D9%86%D9%88%D9%86/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۳۰۰ میلی‌لیتری ساخت ایران توسط شرکت آرین سلامت سینا در داروکده ثبت شده است؛ قفل تعارض تا تطبیق برچسب فیزیکی باقی می‌ماند.",
+        "packAsRecorded": "300 mL",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      }
     },
     "base:healthaid-argitall": {
       "group": "appetite_growth",
@@ -2106,6 +2296,29 @@
           "indication": "مکمل تغذیه‌ای؛ ادعای افزایش قد نیازمند شواهد مستقل است"
         },
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:kinder-l-arginine-plus",
+        "comparisonGroupFa": "آرژینین",
+        "approvalGranted": false,
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/08/Fisher-Kinder-L-Arginine-Plus-200.jpg",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "ال-آرژنین پلاس کودکان"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "تحت لیسانس فیشر کیندر بلژیک",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:kinder-l-arginine-plus",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/08/Fisher-Kinder-L-Arginine-Plus-200.jpg",
+        "storageFa": "در جای خشک و خنک و دور از گرما نگهداری شود.",
+        "formFa": "شربت خوراکی",
+        "approvalGranted": false
       }
     },
     "base:pediabest-sleep": {
@@ -2171,7 +2384,24 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "historical_recall_review",
+        "sourceKey": "base:arsham-baby-sleep",
+        "comparisonGroupFa": "خواب",
+        "approvalGranted": false,
+        "referenceLead": "https://digionlinepharmacy.com/product/baby-sleep/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedNoticeFa": "اطلاعیه فراخوان ثبت‌شده (2025-09-17 — بازار: IR):",
+        "archivedLotCodes": [],
+        "currentRecallStatus": "unverified"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "آرشام دارو"
     },
     "base:kharazmi-meldox": {
       "group": "supplement",
@@ -2422,7 +2652,22 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "base:irox-sweet-sleep-shampoo",
+        "comparisonGroupFa": "شامپو مو",
+        "approvalGranted": false,
+        "referenceLead": "https://www.ramin24.com/products/83080",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "اگر روی بطری «سر و بدن» نوشته شده، کارت «شامپو سر و بدن بچه سوییت اسلیپ ایروکس» را بررسی کنید. مشخصات مدل فقط مو را به آن تعمیم ندهید. این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+        "packAsRecorded": null,
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      }
     },
     "base:irox-baby-body-lotion": {
       "group": "skin_care",
@@ -2822,7 +3067,27 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "historical_recall_review",
+        "sourceKey": "base:nan-ha-1",
+        "comparisonGroupFa": "تغذیه تخصصی",
+        "approvalGranted": false,
+        "referenceLead": "https://www.nestle.ir/fa/brands/nan-ha1",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedNoticeFa": "فراخوان تاریخی نستله در ایران، ژانویهٔ ۲۰۲۶ • نان اچ آ ۱ ۴۰۰ گرمی. سری‌های اعلام‌شده: 52680017A1، 52690017A1 . در صورت تطابق، مصرف و عرضه را متوقف کنید و با داروساز تماس بگیرید. نبودن کد در این فهرست مجوز مصرف یا عرضه نیست؛ اطلاعیهٔ جاری را بررسی کنید.",
+        "archivedLotCodes": [
+          "52680017A1",
+          "52690017A1"
+        ],
+        "currentRecallStatus": "unverified"
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "authorizationHolderReported": "نستله (Nestlé)"
     },
     "base:bebelac-1": {
       "group": "formula",
@@ -3657,7 +3922,22 @@
       "storageBasis": "review",
       "evidenceIds": [
         "fever-tan-2020-review-only"
-      ]
+      ],
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:acetaminophen-shafa",
+        "comparisonGroupFa": "تب و درد",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-bawh",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "استامینوفن"
+      },
+      "formReportedFa": "محلول خوراکی",
+      "authorizationHolderReported": "لابراتوار داروسازی و بهداشتی شفا"
     },
     "family:pediabest-iron": {
       "group": "supplement",
@@ -3669,7 +3949,24 @@
       "amountsByServing": [],
       "strengthReported": "۷ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "family:pediabest-iron",
+        "comparisonGroupFa": "آهن",
+        "approvalGranted": false,
+        "referenceLead": "https://hivaj.com/product/pediabest-iron-drops/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+        "packAsRecorded": "30 mL",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReportedFa": "قطره",
+      "authorizationHolderReported": "کیان سلامت پایدار"
     },
     "family:zingavish-artiman": {
       "group": "cough",
@@ -3825,7 +4122,24 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "family:asmavit-vitabiotics",
+        "comparisonGroupFa": "مولتی‌ویتامین",
+        "approvalGranted": false,
+        "referenceLead": "https://drugkade.com/wp-content/uploads/2026/07/InShot_20260712_221210903.jpg",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+        "packAsRecorded": "200 میلی‌لیتر",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "authorizationHolderReported": "ویتا آریا"
     },
     "family:bb-cold-goldaru": {
       "group": "cough",
@@ -3837,7 +4151,22 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bb-cold-goldaru",
+        "comparisonGroupFa": "پماد موضعی تنفسی",
+        "approvalGranted": false,
+        "referenceLead": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "اسانس اکالیپتوس + اسانس آویشن + منتول"
+      },
+      "formReportedFa": "پماد",
+      "authorizationHolderReported": "گل دارو"
     },
     "family:ivoramy-kids-ahura": {
       "group": "cough",
@@ -4358,7 +4687,22 @@
         "original": "120 mg/5mL",
         "referenceLead": "https://pillix.ir/medicine/med-dl8m",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:novafen-children-alhavi",
+        "comparisonGroupFa": "تب و درد",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-dl8m",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "استامینوفن"
+      },
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "authorizationHolderReported": "الحاوی"
     },
     "family:acetaminophen-hakim": {
       "group": "medicine",
@@ -4378,7 +4722,22 @@
       "storageBasis": "review",
       "evidenceIds": [
         "fever-tan-2020-review-only"
-      ]
+      ],
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:acetaminophen-hakim",
+        "comparisonGroupFa": "تب و درد",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-u0ji",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "استامینوفن"
+      },
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "authorizationHolderReported": "دارو سازی حکیم"
     },
     "family:adwikid-alhavi": {
       "group": "medicine",
@@ -4438,7 +4797,22 @@
       "storageBasis": "review",
       "evidenceIds": [
         "fever-tan-2020-review-only"
-      ]
+      ],
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ibukim-hakim",
+        "comparisonGroupFa": "تب و درد",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-bbmc",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "ایبوپروفن"
+      },
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "authorizationHolderReported": "دارو سازی حکیم"
     },
     "family:ibuprofen-kharazmi": {
       "group": "medicine",
@@ -4458,7 +4832,22 @@
       "storageBasis": "review",
       "evidenceIds": [
         "fever-tan-2020-review-only"
-      ]
+      ],
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ibuprofen-kharazmi",
+        "comparisonGroupFa": "تب و درد",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-amd6",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "ایبوپروفن"
+      },
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "authorizationHolderReported": "داروسازی خوارزمی"
     },
     "family:ibuprofen-daroupakhsh": {
       "group": "medicine",
@@ -4558,7 +4947,23 @@
         "original": "1 mg/mL",
         "referenceLead": "https://dppharma.com/content/uploads/files/leaflet%2F%D8%B3%DB%8C%D8%B3%D8%AA%D9%85%20%D8%B9%D8%B5%D8%A8%DB%8C%20%D8%AE%D9%88%D8%AF%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%2Fcetirizine.pdf",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cetirizine-daroupakhsh",
+        "comparisonGroupFa": "ضدحساسیت",
+        "approvalGranted": false,
+        "referenceLead": "https://dppharma.com/content/uploads/files/leaflet%2F%D8%B3%DB%8C%D8%B3%D8%AA%D9%85%20%D8%B9%D8%B5%D8%A8%DB%8C%20%D8%AE%D9%88%D8%AF%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%2Fcetirizine.pdf",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "ستیریزین",
+        "storageScope": "pharmacist_only"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "کارخانجات دارو پخش"
     },
     "family:cetirizine-nixada": {
       "group": "medicine",
@@ -4814,7 +5219,22 @@
         "original": "1 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-ftk9",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ketof-behestan",
+        "comparisonGroupFa": "ضدحساسیت",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-ftk9",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "کتوتیفن"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "بهستان دارو"
     },
     "family:amoxicillin-kowsar": {
       "group": "medicine",
@@ -5085,7 +5505,23 @@
         "discardDays": null,
         "noteFa": "خوانش داروساز از برچسب همین بسته: سوسپانسیون پس از آماده‌سازی فقط در یخچال نگهداری شود. این دستور برای پودر خشک نیست. مهلت دورریزی و دمای دقیق را از بروشور همین بسته بررسی کنید."
       },
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cefixime-tehranchemie",
+        "comparisonGroupFa": "سفیکسیم",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-csf6",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "سفیکسیم",
+        "strengthBasis": "per_5_mL_after_reconstitution",
+        "reportedStrength": "100 mg/5 mL"
+      },
+      "authorizationHolderReported": "داروسازی تهران شیمی"
     },
     "family:afaxim-afachemi": {
       "group": "medicine",
@@ -5203,7 +5639,22 @@
         "discardDays": null,
         "noteFa": "خوانش داروساز از برچسب همین بسته: سوسپانسیون پس از آماده‌سازی فقط در یخچال نگهداری شود. این دستور برای پودر خشک نیست. مهلت دورریزی و دمای دقیق را از بروشور همین بسته بررسی کنید."
       },
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cefixigen-behestan",
+        "comparisonGroupFa": "سفیکسیم",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-wxp4",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "سفیکسیم",
+        "strengthBasis": "per_5_mL_after_reconstitution",
+        "reportedStrength": "100 mg/5 mL"
+      }
     },
     "family:clavicillin-kowsar": {
       "group": "medicine",
@@ -5279,7 +5730,23 @@
         "referenceLead": "https://pillix.ir/medicine/med-f53m",
         "approvalGranted": false
       },
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clavonate-arad",
+        "comparisonGroupFa": "آموکسی‌سیلین و کلاوولانات",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-f53m",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "آموکسی‌سیلین + کلاوولانات",
+        "strengthBasis": "per_5_mL_after_reconstitution",
+        "reportedStrength": "400 mg + 57 mg/5 mL"
+      },
+      "authorizationHolderReported": "سلامت سازان آراد دارو"
     },
     "family:coamoxiclav-jaber": {
       "group": "medicine",
@@ -5400,7 +5867,23 @@
         "exclude": "tutti_frutti_preferred_refrigeration",
         "noteFa": "فقط برای بسته با دستور الزامی یخچال؛ نه نسخهٔ توتی‌فروتی با عبارت «ترجیحاً در یخچال». خوانش داروساز از برچسب همین بسته: سوسپانسیون پس از آماده‌سازی فقط در یخچال نگهداری شود. این دستور برای پودر خشک نیست. مهلت دورریزی و دمای دقیق را از بروشور همین بسته بررسی کنید."
       },
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:azithromycin-toliddaru",
+        "comparisonGroupFa": "آزیترومایسین",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-bvdj",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "آزیترومایسین",
+        "strengthBasis": "per_5_mL_after_reconstitution",
+        "reportedStrength": "200 mg/5 mL"
+      },
+      "authorizationHolderReported": "داروسازی تولید دارو"
     },
     "family:azithromycin-farabi": {
       "group": "medicine",
@@ -5546,7 +6029,22 @@
         "original": "4 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-ur14",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ondansetron-daroupakhsh",
+        "comparisonGroupFa": "ضدتهوع",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-ur14",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "اندانسترون"
+      },
+      "formReportedFa": "محلول خوراکی",
+      "authorizationHolderReported": "کارخانجات دارو پخش"
     },
     "family:simethicone-amin": {
       "group": "medicine",
@@ -5691,7 +6189,23 @@
         "referenceLead": "https://pillix.ir/medicine/med-2bxt",
         "approvalGranted": false
       },
-      "formReportedFa": "سوسپانسیون قطره خوراکی"
+      "formReportedFa": "سوسپانسیون قطره خوراکی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dicolic-kharazmi",
+        "comparisonGroupFa": "نفخ",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-2bxt",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "سایمتیکون",
+        "strengthBasis": "per_mL",
+        "reportedStrength": "40 mg/mL"
+      },
+      "authorizationHolderReported": "داروسازی خوارزمی"
     },
     "family:dicolic-gut-kharazmi": {
       "group": "medicine",
@@ -5758,7 +6272,23 @@
         "referenceLead": "https://pillix.ir/medicine/med-a25u",
         "approvalGranted": false
       },
-      "formReportedFa": "سوسپانسیون قطره خوراکی"
+      "formReportedFa": "سوسپانسیون قطره خوراکی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:salinal-sehat",
+        "comparisonGroupFa": "نفخ",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-a25u",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "سایمتیکون",
+        "strengthBasis": "per_mL",
+        "reportedStrength": "40 mg/mL"
+      },
+      "authorizationHolderReported": "صحت دارو پارس"
     },
     "family:lactulose-exir": {
       "group": "medicine",
@@ -5784,7 +6314,22 @@
         "original": "10 g/15 mL",
         "referenceLead": "https://pillix.ir/medicine/med-f9vu",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:lactulose-exir",
+        "comparisonGroupFa": "لاکتولوز",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-f9vu",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "لاکتولوز"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "داروسازی اکسیر"
     },
     "family:lactulose-shahrdaru": {
       "group": "medicine",
@@ -5810,7 +6355,21 @@
         "original": "10 g/15 mL",
         "referenceLead": "https://pillix.ir/medicine/med-2vzz",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:lactulose-shahrdaru",
+        "comparisonGroupFa": "لاکتولوز",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-2vzz",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "لاکتولوز"
+      },
+      "formReportedFa": "شربت خوراکی"
     },
     "family:lactulose-yarateb": {
       "group": "medicine",
@@ -5836,7 +6395,22 @@
         "original": "10 g/15 mL",
         "referenceLead": "https://pillix.ir/medicine/med-hdm8",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:lactulose-yarateb",
+        "comparisonGroupFa": "لاکتولوز",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-hdm8",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "لاکتولوز"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "یارا طب خاورمیانه"
     },
     "family:lactulose-razak": {
       "group": "medicine",
@@ -5941,6 +6515,29 @@
         "original": "10 g/15 mL",
         "referenceLead": "https://pillix.ir/medicine/med-2tsi",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:lactulose-alborz",
+        "comparisonGroupFa": "لاکتولوز",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-2tsi",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "لاکتولوز"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "داروسازی البرز دارو",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:lactulose-alborz",
+        "referenceLead": "https://pillix.ir/medicine/med-2tsi",
+        "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و محافظت از یخ‌زدگی نگهداری شود.",
+        "formFa": "شربت خوراکی",
+        "approvalGranted": false
       }
     },
     "family:lactulose-ramo": {
@@ -6007,7 +6604,22 @@
         "original": "125 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-ze53",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:metronidazole-emad",
+        "comparisonGroupFa": "مترونیدازول",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-ze53",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "مترونیدازول"
+      },
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "authorizationHolderReported": "عماد درمان پارس"
     },
     "family:metronidazole-pakdaru": {
       "group": "medicine",
@@ -6033,7 +6645,22 @@
         "original": "125 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-4ase",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:metronidazole-pakdaru",
+        "comparisonGroupFa": "مترونیدازول",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-4ase",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "مترونیدازول"
+      },
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "authorizationHolderReported": "داروسازی پاک دارو"
     },
     "family:metromax-tehranchemie": {
       "group": "medicine",
@@ -6059,7 +6686,22 @@
         "original": "125 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-4krm",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:metromax-tehranchemie",
+        "comparisonGroupFa": "مترونیدازول",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-4krm",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "مترونیدازول"
+      },
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "authorizationHolderReported": "داروسازی تهران شیمی"
     },
     "family:metronidazole-alhavi": {
       "group": "medicine",
@@ -6085,7 +6727,22 @@
         "original": "125 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-wqd6",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:metronidazole-alhavi",
+        "comparisonGroupFa": "مترونیدازول",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-wqd6",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "مترونیدازول"
+      },
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "authorizationHolderReported": "الحاوی"
     },
     "family:nystat-jaber": {
       "group": "medicine",
@@ -6629,7 +7286,22 @@
       "amountsByServing": [],
       "strengthReported": "۲ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:rasip-raha",
+        "comparisonGroupFa": "سیپروهپتادین؛ ترکیب کامل نیازمند تطبیق",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-uari",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "سیپروهپتادین هیدروکلراید (ترکیبات همراه نیازمند تطبیق)"
+      },
+      "formReportedFa": "محلول خوراکی",
+      "authorizationHolderReported": "داروسازی رها اصفهان"
     },
     "family:kidssi-appetite": {
       "group": "appetite_growth",
@@ -7410,7 +8082,22 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "family:similac-neosure-400",
+        "comparisonGroupFa": "تغذیه تخصصی",
+        "approvalGranted": false,
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D9%86%D8%A6%D9%88%D8%B4%D9%88%D8%B1-Similac-Neosure-3.jpg",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): سیمیلاک نئوشور در بازارهای بین‌المللی ۳۷۰ گرم و در بسته‌بندی رایج بازار ایران ۴۰۰ گرم عرضه می‌شود؛ وزن دقیق روی قوطی فیزیکی بررسی شود.",
+        "packAsRecorded": "370 گرم",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      }
     },
     "family:similac-total-comfort-1-400": {
       "group": "special_formula",
@@ -7422,7 +8109,22 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "family:similac-total-comfort-1-400",
+        "comparisonGroupFa": "تغذیه تخصصی",
+        "approvalGranted": false,
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-1-Similac-Total-Comfort-1-4.jpg",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): وزن رایج سیمیلاک توتال کامفورت ۱ در دارویاب ۳۶۰ گرم گزارش شده (کلید قدیمی ۴۰۰ گرم)؛ وزن روی قوطی فیزیکی بررسی شود.",
+        "packAsRecorded": "360 گرم",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      }
     },
     "family:similac-total-comfort-2-400": {
       "group": "special_formula",
@@ -7434,7 +8136,22 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "family:similac-total-comfort-2-400",
+        "comparisonGroupFa": "تغذیه تخصصی",
+        "approvalGranted": false,
+        "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-2-Similac-Total-Comfort-2-4.jpg",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): وزن رایج سیمیلاک توتال کامفورت ۲ در دارویاب ۳۶۰ گرم گزارش شده (کلید قدیمی ۴۰۰ گرم)؛ وزن روی قوطی فیزیکی بررسی شود.",
+        "packAsRecorded": "360 گرم",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      }
     },
     "family:pediasure-fsmp-400": {
       "group": "special_nutrition",
@@ -7761,6 +8478,29 @@
           "age": "صفحه به زیر ۲ سال اشاره دارد؛ حد پایین سن مشخص نیست"
         },
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:liposofer-multi",
+        "comparisonGroupFa": "مولتی‌ویتامین",
+        "approvalGranted": false,
+        "referenceLead": "https://bsk.ir/products/قطره-لیپوزوفر-مولتی/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "آهن لیپوزومال + ویتامین A + D3 + E + B1 + B2 + B3 + B6 + B12 + فولیک اسید"
+      },
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "بنیان سلامت کسری",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:liposofer-multi",
+        "referenceLead": "https://bsk.ir/products/قطره-لیپوزوفر-مولتی/",
+        "storageFa": "طبق سازنده زیر ۲۵ درجه، دور از نور و رطوبت.",
+        "formFa": "قطره خوراکی",
+        "approvalGranted": false
       }
     },
     "family:firooz-soap-aloe": {
@@ -7942,7 +8682,23 @@
         "discardDays": null,
         "noteFa": "خوانش داروساز از برچسب همین بسته: سوسپانسیون پس از آماده‌سازی فقط در یخچال نگهداری شود. این دستور برای پودر خشک نیست. مهلت دورریزی و دمای دقیق را از بروشور همین بسته بررسی کنید."
       },
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amoxicillin-tehranchemie-125",
+        "comparisonGroupFa": "آموکسی‌سیلین",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-wu33",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "آموکسی‌سیلین",
+        "strengthBasis": "per_5_mL_after_reconstitution",
+        "reportedStrength": "125 mg/5 mL"
+      },
+      "authorizationHolderReported": "داروسازی تهران شیمی"
     },
     "family:coamoxiclav-tehranchemie-125": {
       "group": "medicine",
@@ -8067,7 +8823,23 @@
         "referenceLead": "https://pillix.ir/medicine/med-1kf5",
         "approvalGranted": false
       },
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:coamoxiclav-shafa-125",
+        "comparisonGroupFa": "آموکسی‌سیلین و کلاوولانات",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-1kf5",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "آموکسی‌سیلین + کلاوولانات",
+        "strengthBasis": "per_5_mL_after_reconstitution",
+        "reportedStrength": "125 mg + 31.25 mg/5 mL"
+      },
+      "authorizationHolderReported": "لابراتوار داروسازی و بهداشتی شفا"
     },
     "family:coamoxiclav-afachemi-125": {
       "group": "medicine",
@@ -8532,6 +9304,29 @@
           "limitations": "مبنای روی عنصری در برابر نمک روشن نیست؛ تأیید جعبه ضروری است."
         },
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bsk-adzofer-30",
+        "comparisonGroupFa": "مولتی‌ویتامین",
+        "approvalGranted": false,
+        "referenceLead": "https://bsk.ir/products/قطره-آدزوفر",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "ویتامین A + ویتامین D + روی + آهن لیپوزومال"
+      },
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "بنیان سلامت کسری",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bsk-adzofer-30",
+        "referenceLead": "https://bsk.ir/products/قطره-آدزوفر",
+        "storageFa": "طبق سازنده زیر ۲۵ درجه و دور از نور و رطوبت.",
+        "formFa": "قطره خوراکی",
+        "approvalGranted": false
       }
     },
     "family:apovital-multivitamin-tropfen-30": {
@@ -8717,6 +9512,28 @@
           "pack": "15 mL"
         },
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bsk-kid3-15",
+        "comparisonGroupFa": "ویتامین D",
+        "approvalGranted": false,
+        "referenceLead": "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "ویتامین D3"
+      },
+      "formReportedFa": "قطره خوراکی",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bsk-kid3-15",
+        "referenceLead": "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3/",
+        "storageFa": "زیر ۲۵ درجه، دور از نور، رطوبت، یخ‌زدگی و دسترس کودکان؛ فقط کید۳ معمولی.",
+        "formFa": "قطره خوراکی",
+        "approvalGranted": false
       }
     },
     "family:bsk-kid3-fort-15": {
@@ -8749,7 +9566,23 @@
           "hold": true
         },
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "family:bsk-kid3-fort-15",
+        "comparisonGroupFa": "ویتامین D",
+        "approvalGranted": false,
+        "referenceLead": "https://bsk.ir/products/کید3-فورت/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+        "packAsRecorded": "15 میلی‌لیتر",
+        "restriction": "تأیید قبلی داروساز حفظ شود و مقدار از متن آرشیوی جایگزین نشود."
+      },
+      "formReportedFa": "قطره خوراکی"
     },
     "family:vitane-d-trol-30": {
       "group": "supplement",
@@ -9105,7 +9938,22 @@
         "original": "30 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-ij99",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:kidofast-alhavi-120",
+        "comparisonGroupFa": "ضدحساسیت",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-ij99",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "فکسوفنادین هیدروکلراید"
+      },
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "authorizationHolderReported": "الحاوی"
     },
     "family:allerband-darudarman-120": {
       "group": "medicine",
@@ -9210,7 +10058,22 @@
         "original": "2.5 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-imnh",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dezokid-alhavi-120",
+        "comparisonGroupFa": "ضدحساسیت",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-imnh",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "دس لوراتادین"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "الحاوی"
     },
     "family:desloratadine-asa-60": {
       "group": "medicine",
@@ -9353,7 +10216,22 @@
         "original": "1 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-rax7",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:domperidone-sinapishgam-120",
+        "comparisonGroupFa": "ضدتهوع",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-rax7",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "دومپریدون"
+      },
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "authorizationHolderReported": "سینا پیشگام دارو نوین"
     },
     "family:domperidone-nona-100": {
       "group": "medicine",
@@ -9379,7 +10257,22 @@
         "original": "1 mg/mL",
         "referenceLead": "https://pillix.ir/medicine/med-zcvn",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:domperidone-nona-100",
+        "comparisonGroupFa": "ضدتهوع",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-zcvn",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "دومپریدون"
+      },
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "authorizationHolderReported": "نونا دارو پارس"
     },
     "family:motilomid-omid-100": {
       "group": "medicine",
@@ -9599,7 +10492,28 @@
         "referenceLead": "https://pillix.ir/medicine/med-0lzg",
         "approvalGranted": false
       },
-      "formReportedFa": "قطره خوراکی"
+      "formReportedFa": "قطره خوراکی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:metoclopramide-hakim-15",
+        "comparisonGroupFa": "ضدتهوع",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-0lzg",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "متوکلوپرامید هیدروکلراید",
+        "safetyReference": {
+          "scope": "EMA",
+          "source": "https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines",
+          "noteFa": "منع مصرف زیر یک سال به دلیل خطر عوارض عصبی؛ محدودیت اندیکاسیون در کودکان بررسی شود."
+        },
+        "strengthBasis": "per_mL",
+        "reportedStrength": "4 mg/mL"
+      },
+      "authorizationHolderReported": "دارو سازی حکیم"
     },
     "family:plamid-gut-kharazmi-15": {
       "group": "medicine",
@@ -9666,7 +10580,28 @@
         "referenceLead": "https://pillix.ir/medicine/med-1up9",
         "approvalGranted": false
       },
-      "formReportedFa": "قطره خوراکی"
+      "formReportedFa": "قطره خوراکی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:plazilin-zahravi-15",
+        "comparisonGroupFa": "ضدتهوع",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-1up9",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "متوکلوپرامید هیدروکلراید",
+        "safetyReference": {
+          "scope": "EMA",
+          "source": "https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines",
+          "noteFa": "منع مصرف زیر یک سال به دلیل خطر عوارض عصبی؛ محدودیت اندیکاسیون در کودکان بررسی شود."
+        },
+        "strengthBasis": "per_mL",
+        "reportedStrength": "4 mg/mL"
+      },
+      "authorizationHolderReported": "داروسازی زهراوی"
     },
     "family:salbutamol-kharazmi-120": {
       "group": "medicine",
@@ -9692,7 +10627,22 @@
         "original": "2 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-bemz",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:salbutamol-kharazmi-120",
+        "comparisonGroupFa": "سالبوتامول خوراکی",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-bemz",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "سالبوتامول (به صورت سولفات)"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "داروسازی خوارزمی"
     },
     "family:salbudic-caspian-120": {
       "group": "medicine",
@@ -9730,7 +10680,22 @@
         "original": "2 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-gxg4",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:salbudic-caspian-120",
+        "comparisonGroupFa": "سالبوتامول خوراکی",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-gxg4",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "سالبوتامول (به صورت سولفات)"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "داروسازی کاسپین تأمین"
     },
     "family:salbutamol-emad-120": {
       "group": "medicine",
@@ -9756,7 +10721,22 @@
         "original": "2 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-b2bd",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:salbutamol-emad-120",
+        "comparisonGroupFa": "سالبوتامول خوراکی",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-b2bd",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "سالبوتامول (به صورت سولفات)"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "عماد درمان پارس"
     },
     "family:bromhexine-kharazmi-60": {
       "group": "medicine",
@@ -9821,7 +10801,22 @@
         "original": "4 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-6tna",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bromhexine-kharazmi-120",
+        "comparisonGroupFa": "برم‌هگزین",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-6tna",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "برم هگزین هیدروکلراید"
+      },
+      "formReportedFa": "محلول خوراکی",
+      "authorizationHolderReported": "داروسازی خوارزمی"
     },
     "family:bromhexine-ramo-60": {
       "group": "medicine",
@@ -9886,7 +10881,22 @@
         "original": "4 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-f9b0",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mucolin-toliddaru-60",
+        "comparisonGroupFa": "برم‌هگزین",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-f9b0",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "برم هگزین هیدروکلراید"
+      },
+      "formReportedFa": "محلول خوراکی",
+      "authorizationHolderReported": "داروسازی تولید دارو"
     },
     "family:bromosil-daroupakhsh-60": {
       "group": "medicine",
@@ -9912,7 +10922,22 @@
         "original": "4 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-erbo",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bromosil-daroupakhsh-60",
+        "comparisonGroupFa": "برم‌هگزین",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-erbo",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "برم هگزین هیدروکلراید"
+      },
+      "formReportedFa": "محلول خوراکی",
+      "authorizationHolderReported": "کارخانجات دارو پخش"
     },
     "family:dextromethorphan-exir-60": {
       "group": "medicine",
@@ -9938,7 +10963,22 @@
         "original": "15 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-1t5s",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dextromethorphan-exir-60",
+        "comparisonGroupFa": "ضدسرفه",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-1t5s",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "دکسترومتورفان هیدروبروماید"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "داروسازی اکسیر"
     },
     "family:dextromethorphan-exir-120": {
       "group": "medicine",
@@ -10042,7 +11082,22 @@
         "original": "15 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-9oh1",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dex-debet-alhavi-60",
+        "comparisonGroupFa": "ضدسرفه",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-9oh1",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "دکسترومتورفان هیدروبروماید"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "الحاوی"
     },
     "family:dex-debet-alhavi-120": {
       "group": "medicine",
@@ -10107,7 +11162,22 @@
         "original": "100 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-l4pp",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:guaiaphax-kharazmi-60",
+        "comparisonGroupFa": "گایافنزین",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-l4pp",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "گایافنزین"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "داروسازی خوارزمی"
     },
     "family:guaifenesin-amin-60": {
       "group": "medicine",
@@ -10211,7 +11281,22 @@
         "original": "100 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-dwjn",
         "approvalGranted": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:guaifenesin-shahrdaru-60",
+        "comparisonGroupFa": "گایافنزین",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-dwjn",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "گایافنزین"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "لابراتوارهای شهردارو"
     },
     "family:stadin-g-raha-200": {
       "group": "medicine",
@@ -10223,7 +11308,46 @@
       "amountsByServing": [],
       "strengthReported": "۱۲۵ میلی‌گرم (mg) + ۵۰ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:stadin-g-raha-200",
+        "comparisonGroupFa": "سرماخوردگی ترکیبی",
+        "approvalGranted": false,
+        "referenceLead": "https://www.rahapharm.com/product/cetadin-g-syrup-acetaminophen-guaifenesin-phenylephrine/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "استامینوفن + گایافنزین + فنیل افرین",
+        "storageScope": "pharmacist_only",
+        "reportedComposition": [
+          [
+            "استامینوفن",
+            "125 mg",
+            "5 mL"
+          ],
+          [
+            "گایافنزین",
+            "50 mg",
+            "5 mL"
+          ],
+          [
+            "فنیل افرین",
+            "2.5 mg",
+            "5 mL"
+          ]
+        ],
+        "overlapCheckFa": "استامینوفن و سایر مواد مشترک با داروهای هم‌زمان بررسی شوند.",
+        "safetyReference": {
+          "scope": "US FDA general OTC guidance",
+          "source": "https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids",
+          "noteFa": "هشدار مصرف فرآورده‌های سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان در زیر دو سال و خطر تکرار مواد مؤثره."
+        }
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "داروسازی رها اصفهان"
     },
     "family:tidiflu-toliddaru-120": {
       "group": "medicine",
@@ -10345,7 +11469,23 @@
         "referenceLead": "https://pillix.ir/medicine/med-wdd8",
         "approvalGranted": false
       },
-      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
+      "formReportedFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:starix-pars-mdi-200",
+        "comparisonGroupFa": "سالبوتامول استنشاقی",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-wdd8",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "سالبوتامول (به صورت سولفات)",
+        "strengthBasis": "per_metered_dose",
+        "reportedStrength": "100 µg/dose"
+      },
+      "authorizationHolderReported": "دارو درمان سلامت پارس"
     },
     "family:salbutamol-ghazi-neb-2p5": {
       "group": "medicine",
@@ -10519,7 +11659,51 @@
       "amountsByServing": [],
       "strengthReported": "۱۶۰ میلی‌گرم (mg) + ۱ میلی‌گرم (mg) + ۵ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:stadin-dc-raha-200",
+        "comparisonGroupFa": "سرماخوردگی ترکیبی",
+        "approvalGranted": false,
+        "referenceLead": "https://www.rahapharm.com/product/cetadin-dc-syrup-acetaminophen-chlorpheniramine-dextrometorphan-phenylephrine/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین",
+        "storageScope": "pharmacist_only",
+        "reportedComposition": [
+          [
+            "استامینوفن",
+            "160 mg",
+            "5 mL"
+          ],
+          [
+            "کلرفنیرآمین",
+            "1 mg",
+            "5 mL"
+          ],
+          [
+            "دکسترومتورفان",
+            "5 mg",
+            "5 mL"
+          ],
+          [
+            "فنیل افرین",
+            "2.5 mg",
+            "5 mL"
+          ]
+        ],
+        "overlapCheckFa": "استامینوفن و سایر مواد مشترک با داروهای هم‌زمان بررسی شوند.",
+        "safetyReference": {
+          "scope": "US FDA general OTC guidance",
+          "source": "https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids",
+          "noteFa": "هشدار مصرف فرآورده‌های سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان در زیر دو سال و خطر تکرار مواد مؤثره."
+        }
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "داروسازی رها اصفهان"
     },
     "family:stadin-d-raha-200": {
       "group": "medicine",
@@ -10531,7 +11715,46 @@
       "amountsByServing": [],
       "strengthReported": "۱۶۰ میلی‌گرم (mg) + ۱۲٫۵ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:stadin-d-raha-200",
+        "comparisonGroupFa": "سرماخوردگی ترکیبی",
+        "approvalGranted": false,
+        "referenceLead": "https://www.rahapharm.com/product/cetadin-d-syrup-acetaminophen-diphenhydramine-phe-nylephrine/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "استامینوفن + دیفن هیدرامین + فنیل افرین",
+        "storageScope": "pharmacist_only",
+        "reportedComposition": [
+          [
+            "استامینوفن",
+            "160 mg",
+            "5 mL"
+          ],
+          [
+            "دیفن هیدرامین",
+            "12.5 mg",
+            "5 mL"
+          ],
+          [
+            "فنیل افرین",
+            "2.5 mg",
+            "5 mL"
+          ]
+        ],
+        "overlapCheckFa": "استامینوفن و سایر مواد مشترک با داروهای هم‌زمان بررسی شوند.",
+        "safetyReference": {
+          "scope": "US FDA general OTC guidance",
+          "source": "https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids",
+          "noteFa": "هشدار مصرف فرآورده‌های سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان در زیر دو سال و خطر تکرار مواد مؤثره."
+        }
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "داروسازی رها اصفهان"
     },
     "family:dextacold-c-amin-60": {
       "group": "medicine",
@@ -13889,7 +15112,33 @@
         "canGrams": 400,
         "hold": "recall_check_required",
         "noteFa": "هشدار فراخوان آلفامینو: ابتدا سری ساخت و اطلاعیهٔ جاری بررسی شود. این یادداشت مجوز مصرف یا عرضه نیست. خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
-      }
+      },
+      "productIdentityReview": {
+        "status": "historical_recall_review",
+        "sourceKey": "family:alfamino-400-recall-review",
+        "comparisonGroupFa": "تغذیه تخصصی",
+        "approvalGranted": false,
+        "referenceLead": "https://www.nestle-mena.com/sites/g/files/pydnoa581/files/2026-01/Iran%20Batch.pdf",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedNoticeFa": "فراخوان تاریخی نستله در ایران، ژانویهٔ ۲۰۲۶ • آلفامینو ۴۰۰ گرمی. سری‌های اعلام‌شده: 51480017Y2، 51550017Y1، 51560017Y1، 51990017Y1، 52040017Y2، 52050017Y1، 52060017Y1، 52090017Y1 . در صورت تطابق، مصرف و عرضه را متوقف کنید و با داروساز تماس بگیرید. نبودن کد در این فهرست مجوز مصرف یا عرضه نیست؛ اطلاعیهٔ جاری را بررسی کنید.",
+        "archivedLotCodes": [
+          "51480017Y2",
+          "51550017Y1",
+          "51560017Y1",
+          "51990017Y1",
+          "52040017Y2",
+          "52050017Y1",
+          "52060017Y1",
+          "52090017Y1"
+        ],
+        "currentRecallStatus": "unverified"
+      },
+      "formReportedFa": "پودر",
+      "authorizationHolderReported": "Nestrade S.A"
     },
     "family:bebelac-ha-400": {
       "group": "special_formula",
@@ -14136,7 +15385,24 @@
       "amountsByServing": [],
       "strengthReported": "۸۰۰ میلیون واحد کلنی‌ساز (CFU) / ساشه (گزارش سازنده، نه دوز)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "family:farabiotic-reuteflor-sachet-10",
+        "comparisonGroupFa": "پروبیوتیک",
+        "approvalGranted": false,
+        "referenceLead": "https://ebneyamin.ir/Store/farabiotic-reuteflor-300-mg-sachets-10-pack/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "در بازبینی ۲۰۲۶۱۲۲۳ تعارض/ابهام فرمولاسیون ثبت شده است؛ تطبیق فیزیکی برچسب بسته الزامی است.",
+        "packAsRecorded": "10 ساشه",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReportedFa": "ساشه خوراکی",
+      "authorizationHolderReported": "فرا دارو فن‌آور مهر"
     },
     "family:arta-baby-synbiotic-30": {
       "group": "supplement",
@@ -14148,7 +15414,24 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "family:arta-baby-synbiotic-30",
+        "comparisonGroupFa": "پروبیوتیک",
+        "approvalGranted": false,
+        "referenceLead": "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A2%D8%B1%D8%AA%D8%A7-%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%B3%DB%8C%D9%86/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+        "packAsRecorded": "30 ساشه",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReportedFa": "ساشه خوراکی",
+      "authorizationHolderReported": "بهیان طب آرتا"
     },
     "family:zist-bbcare-15": {
       "group": "supplement",
@@ -14949,6 +16232,29 @@
         "referenceLead": "https://bsk.ir/products/شربت-ویتارژین/",
         "approvalGranted": false,
         "limitations": "Match physical pack before clinical use; no patient dose inferred."
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:kasra-vitargin-200",
+        "comparisonGroupFa": "آرژینین",
+        "approvalGranted": false,
+        "referenceLead": "https://bsk.ir/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D8%B1%DA%98%DB%8C%D9%86/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "ال-آرژینین + لیزین + زینک + ویتامین‌های A، D3 و گروه B"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "بنیان سلامت کسری",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:kasra-vitargin-200",
+        "referenceLead": "https://bsk.ir/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D8%B1%DA%98%DB%8C%D9%86/",
+        "storageFa": "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور، رطوبت، یخ‌زدگی و دسترس کودکان نگهداری شود.",
+        "formFa": "شربت خوراکی",
+        "approvalGranted": false
       }
     },
     "family:apovital-calcium-saft-150": {
@@ -15743,7 +17049,22 @@
         "referenceLead": "https://ebneyamin.ir/Store/co-night-syrup-aras-60ml/",
         "approvalGranted": false,
         "partialComposition": false
-      }
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:aras-co-night-60",
+        "comparisonGroupFa": "سرفه و علائم تنفسی",
+        "approvalGranted": false,
+        "referenceLead": "https://ebneyamin.ir/Store/co-night-syrup-aras-60ml/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "آویشن + گل ختمی + بابونه آلمانی + عسل؛ مقادیر و مشخصات عصاره نیازمند تطبیق"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "داروسازی آرام پیشداد ارس‌آزما"
     },
     "family:artiman-thyme-120": {
       "group": "cough",
@@ -15945,6 +17266,36 @@
         "original": "125 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-jlpu",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-jaber-125",
+        "comparisonGroupFa": "سفالکسین",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-jlpu",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "سفالکسین",
+        "strengthBasis": "per_5_mL_after_reconstitution",
+        "reportedStrength": "125 mg/5 mL"
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "authorizationHolderReported": "جابر ابن حیان",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-jaber-125",
+        "referenceLead": "https://pillix.ir/medicine/med-jlpu",
+        "storageFa": "پیش از بازشدن: شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است. | پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند. | مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی.",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "approvalGranted": false,
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است.",
+          "inUse": "پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
+          "discard": "مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی."
+        }
       }
     },
     "family:cephalexin-jaber-250": {
@@ -15971,6 +17322,36 @@
         "original": "250 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-0suo",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-jaber-250",
+        "comparisonGroupFa": "سفالکسین",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-0suo",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "سفالکسین",
+        "strengthBasis": "per_5_mL_after_reconstitution",
+        "reportedStrength": "250 mg/5 mL"
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "authorizationHolderReported": "جابر ابن حیان",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-jaber-250",
+        "referenceLead": "https://pillix.ir/medicine/med-0suo",
+        "storageFa": "پیش از بازشدن: شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است. | پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند. | مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی.",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "approvalGranted": false,
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است.",
+          "inUse": "پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
+          "discard": "مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی."
+        }
       }
     },
     "family:cephalexin-loghman-125": {
@@ -15997,6 +17378,36 @@
         "original": "125 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-ugvl",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-loghman-125",
+        "comparisonGroupFa": "سفالکسین",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-ugvl",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "سفالکسین",
+        "strengthBasis": "per_5_mL_after_reconstitution",
+        "reportedStrength": "125 mg/5 mL"
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "authorizationHolderReported": "لقمان",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-loghman-125",
+        "referenceLead": "https://pillix.ir/medicine/med-ugvl",
+        "storageFa": "پیش از بازشدن: شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است. | پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند. | مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی.",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "approvalGranted": false,
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است.",
+          "inUse": "پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
+          "discard": "مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی."
+        }
       }
     },
     "family:cephalexin-loghman-250": {
@@ -16023,6 +17434,36 @@
         "original": "250 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-fwnt",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-loghman-250",
+        "comparisonGroupFa": "سفالکسین",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-fwnt",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "سفالکسین",
+        "strengthBasis": "per_5_mL_after_reconstitution",
+        "reportedStrength": "250 mg/5 mL"
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "authorizationHolderReported": "لقمان",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-loghman-250",
+        "referenceLead": "https://pillix.ir/medicine/med-fwnt",
+        "storageFa": "پیش از بازشدن: شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است. | پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند. | مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی.",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "approvalGranted": false,
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است.",
+          "inUse": "پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
+          "discard": "مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی."
+        }
       }
     },
     "family:cephalexin-kowsar-125": {
@@ -16049,6 +17490,36 @@
         "original": "125 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-mksd",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-kowsar-125",
+        "comparisonGroupFa": "سفالکسین",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-mksd",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "سفالکسین",
+        "strengthBasis": "per_5_mL_after_reconstitution",
+        "reportedStrength": "125 mg/5 mL"
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "authorizationHolderReported": "کوثر",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-kowsar-125",
+        "referenceLead": "https://pillix.ir/medicine/med-mksd",
+        "storageFa": "پیش از بازشدن: شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است. | پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند. | مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی.",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "approvalGranted": false,
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است.",
+          "inUse": "پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
+          "discard": "مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی."
+        }
       }
     },
     "family:cephalexin-kowsar-250": {
@@ -16075,6 +17546,36 @@
         "original": "250 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-nt4u",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-kowsar-250",
+        "comparisonGroupFa": "سفالکسین",
+        "approvalGranted": false,
+        "referenceLead": "https://pillix.ir/medicine/med-nt4u",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "سفالکسین",
+        "strengthBasis": "per_5_mL_after_reconstitution",
+        "reportedStrength": "250 mg/5 mL"
+      },
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "authorizationHolderReported": "کوثر",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-kowsar-250",
+        "referenceLead": "https://pillix.ir/medicine/med-nt4u",
+        "storageFa": "پیش از بازشدن: شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است. | پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند. | مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی.",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "approvalGranted": false,
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است.",
+          "inUse": "پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
+          "discard": "مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی."
+        }
       }
     },
     "family:bsk-colief-30": {
@@ -16135,6 +17636,28 @@
         "referenceLead": "https://bsk.ir/products/کولیف/",
         "approvalGranted": false,
         "limitations": "Match physical pack before clinical use; no patient dose inferred."
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bsk-colief-30",
+        "comparisonGroupFa": "نفخ",
+        "approvalGranted": false,
+        "referenceLead": "https://bsk.ir/products/%DA%A9%D9%88%D9%84%DB%8C%D9%81/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "سایمتیکون + روغن شوید + روغن رازیانه"
+      },
+      "formReportedFa": "سوسپانسیون قطره خوراکی",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bsk-colief-30",
+        "referenceLead": "https://bsk.ir/products/%DA%A9%D9%88%D9%84%DB%8C%D9%81/",
+        "storageFa": "زیر ۲۵ درجه، دور از نور، رطوبت، یخ‌زدگی و دسترس کودکان.",
+        "formFa": "سوسپانسیون قطره خوراکی",
+        "approvalGranted": false
       }
     },
     "family:bsk-klevikids-30": {
@@ -16203,6 +17726,28 @@
         "referenceLead": "https://bsk.ir/products/کلوی-کیدز/",
         "approvalGranted": false,
         "limitations": "Match physical pack before clinical use; no patient dose inferred."
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bsk-klevikids-30",
+        "comparisonGroupFa": "امگا ۳",
+        "approvalGranted": false,
+        "referenceLead": "https://bsk.ir/products/کلوی-کیدز/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "DHA + ویتامین A + D3 + E"
+      },
+      "formReportedFa": "قطره خوراکی",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bsk-klevikids-30",
+        "referenceLead": "https://bsk.ir/products/کلوی-کیدز/",
+        "storageFa": "طبق سازنده زیر ۲۵ درجه، دور از نور، رطوبت و یخ‌زدگی.",
+        "formFa": "قطره خوراکی",
+        "approvalGranted": false
       }
     },
     "family:bsk-dear-bear-multi-60": {
@@ -16240,6 +17785,28 @@
           "جدول مقدار با عنوان هر ساشه آمده، مبنای هر پاستیل مبهم است",
           "عبارت همه سنین مجوز مصرف نوزاد نیست؛ خطر خفگی بررسی شود"
         ],
+        "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bsk-dear-bear-multi-60",
+        "comparisonGroupFa": "ویتامین D",
+        "approvalGranted": false,
+        "referenceLead": "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AF%DB%8C%D8%B1-%D8%A8%D8%B1/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "ویتامین‌های D3، A، E، B1، B3، B6، B9، B7 و B12"
+      },
+      "formReportedFa": "پاستیل",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bsk-dear-bear-multi-60",
+        "referenceLead": "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AF%DB%8C%D8%B1-%D8%A8%D8%B1/",
+        "storageFa": "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
+        "formFa": "پاستیل",
         "approvalGranted": false
       }
     },
@@ -16403,6 +17970,29 @@
         "original": "10 g/15 mL",
         "referenceLead": "https://kimiakalarazi.com/%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%84%D9%88%D8%B2/",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:lactulose-kimazi-120",
+        "comparisonGroupFa": "لاکتولوز",
+        "approvalGranted": false,
+        "referenceLead": "https://kimiakalarazi.com/%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%84%D9%88%D8%B2/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "لاکتولوز"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "داروسازی کیمیا کالای رازی",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:lactulose-kimazi-120",
+        "referenceLead": "https://kimiakalarazi.com/%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%84%D9%88%D8%B2/",
+        "storageFa": "زیر ۳۰ درجه، دور از نور و یخ‌زدگی. پس از هر بار مصرف در بطری را محکم ببندید.",
+        "formFa": "شربت خوراکی",
+        "approvalGranted": false
       }
     },
     "family:neotadine-abidi-120": {
@@ -16540,6 +18130,29 @@
           "pack": "30 mL"
         },
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bsk-liposofer-forte-30",
+        "comparisonGroupFa": "آهن",
+        "approvalGranted": false,
+        "referenceLead": "https://bsk.ir/products/قطره-لیپوزوفر-فورت",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "آهن لیپوزومال"
+      },
+      "formReportedFa": "قطره سوسپانسیون خوراکی",
+      "authorizationHolderReported": "بنیان سلامت کسری",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bsk-liposofer-forte-30",
+        "referenceLead": "https://bsk.ir/products/قطره-لیپوزوفر-فورت",
+        "storageFa": "طبق سازنده زیر ۲۵ درجه و دور از نور و رطوبت.",
+        "formFa": "قطره سوسپانسیون خوراکی",
+        "approvalGranted": false
       }
     },
     "family:vivakids-multivitamin-drops-30": {
@@ -16653,6 +18266,29 @@
         ],
         "limitations": "Global manufacturer's listing; confirm exact Iranian pack and age labeling before use.",
         "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:vivakids-multivitamin-drops-30",
+        "comparisonGroupFa": "مولتی‌ویتامین",
+        "approvalGranted": false,
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/07/Viva-Kids-Multivitamin-Drops-30-ml-persian-description-قطره-مولتی-ویتامین-ویواکیدز-30-میلی-لیتر-توضیحات-فارسی.webp",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "مولتی‌ویتامین"
+      },
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "تحت لیسانس Vitapharmed سوئیس",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:vivakids-multivitamin-drops-30",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/07/Viva-Kids-Multivitamin-Drops-30-ml-persian-description-قطره-مولتی-ویتامین-ویواکیدز-30-میلی-لیتر-توضیحات-فارسی.webp",
+        "storageFa": "در جای خشک و دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از دید و دسترس کودکان نگهداری شود.",
+        "formFa": "قطره خوراکی",
+        "approvalGranted": false
       }
     },
     "family:alltone-folimax-30": {
@@ -16665,7 +18301,24 @@
       "amountsByServing": [],
       "strengthReported": "۴۰۰ میکروگرم (mcg) / ۱ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "family:alltone-folimax-30",
+        "comparisonGroupFa": "فولات",
+        "approvalGranted": false,
+        "referenceLead": "https://darunet.com/wp-content/uploads/2025/12/قطره-فولیمکس-آلتون-1.webp",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+        "packAsRecorded": "30 میلی‌لیتر",
+        "restriction": "تأیید قبلی داروساز حفظ شود و مقدار از متن آرشیوی جایگزین نشود."
+      },
+      "formReportedFa": "قطره خوراکی",
+      "authorizationHolderReported": "آلتون"
     },
     "family:dayonix-irofix-drops-30": {
       "group": "supplement",
@@ -16772,7 +18425,24 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "family:peliom-plus-behshad-120",
+        "comparisonGroupFa": "سرفه و علائم تنفسی",
+        "approvalGranted": false,
+        "referenceLead": "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+        "packAsRecorded": "120 میلی‌لیتر",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "بهشاد دارو"
     },
     "family:thymex-irandarouk": {
       "group": "cough",
@@ -16840,6 +18510,34 @@
         "referenceLead": "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/",
         "approvalGranted": false,
         "partialComposition": true
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:thymex-plus-irandarouk-140",
+        "comparisonGroupFa": "سرفه و علائم تنفسی",
+        "approvalGranted": false,
+        "referenceLead": "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "عصاره آویشن باغی + عسل"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "ایران داروک",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:thymex-plus-irandarouk-140",
+        "referenceLead": "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/",
+        "storageFa": "پیش از بازشدن: تعارض منابع ثانویه: مدی‌سیب و آسام دارو زیر ۲۵ درجه و محافظت از یخ‌زدگی، نسخه اول زیر ۳۰ درجه گزارش می‌کند؛ حد دمای قطعی بسته ایران تأیید نشده. | پس از بازشدن/آماده‌سازی: شرایط اختصاصی پس از بازشدن مشخص نشده؛ الزام یخچال تأیید نشده. | مهلت دورریختن: مهلت پس از بازشدن مشخص نشده؛ نسخه ساده قابل انتقال نیست.",
+        "formFa": "شربت خوراکی",
+        "approvalGranted": false,
+        "reportedStagesFa": {
+          "beforeOpening": "پیش از بازشدن: تعارض منابع ثانویه: مدی‌سیب و آسام دارو زیر ۲۵ درجه و محافظت از یخ‌زدگی، نسخه اول زیر ۳۰ درجه گزارش می‌کند؛ حد دمای قطعی بسته ایران تأیید نشده.",
+          "inUse": "پس از بازشدن/آماده‌سازی: شرایط اختصاصی پس از بازشدن مشخص نشده؛ الزام یخچال تأیید نشده.",
+          "discard": "مهلت دورریختن: مهلت پس از بازشدن مشخص نشده؛ نسخه ساده قابل انتقال نیست."
+        }
       }
     },
     "family:chymublock-kimazi-5": {
@@ -17095,7 +18793,24 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "family:fefol-kids-immunity-120",
+        "comparisonGroupFa": "آهن",
+        "approvalGranted": false,
+        "referenceLead": "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolkids-immunity-syrup/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+        "packAsRecorded": "120 میلی‌لیتر",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "افق تولید دارو پارس"
     },
     "family:dayonix-irofix-syrup-150": {
       "group": "supplement",
@@ -17281,7 +18996,24 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "family:vitabiotics-feroglobin-plus-liquid-200",
+        "comparisonGroupFa": "آهن",
+        "approvalGranted": false,
+        "referenceLead": "https://www.davacenter.com/product/vitabiotics-feroglobin-liquid-200ml/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+        "packAsRecorded": "200 میلی‌لیتر",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReportedFa": "مایع خوراکی",
+      "authorizationHolderReported": "ویتا آریا"
     },
     "family:nan-ar-iran-370": {
       "group": "special_formula",
@@ -17326,7 +19058,23 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "archived_identity_discrepancy",
+        "sourceKey": "family:dayonix-irofix-forte-drops-30",
+        "comparisonGroupFa": "آهن",
+        "approvalGranted": false,
+        "referenceLead": "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+        "packAsRecorded": "30 میلی‌لیتر",
+        "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReportedFa": "قطره خوراکی"
     },
     "family:acetagrophen-drops-100": {
       "group": "medicine",
@@ -17640,6 +19388,29 @@
           "حجم ۲۰۰ میلی‌لیتر و برچسب واقعی تطبیق نشده",
           "مقادیر مواد از صفحه احراز نشده"
         ],
+        "approvalGranted": false
+      },
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:fisher-kinder-multi-zinc-200",
+        "comparisonGroupFa": "مولتی‌ویتامین",
+        "approvalGranted": false,
+        "referenceLead": "https://kinder.ir/multi-zinc/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "مولتی‌ویتامین و روی"
+      },
+      "formReportedFa": "شربت",
+      "authorizationHolderReported": "فیشر کیندر",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:fisher-kinder-multi-zinc-200",
+        "referenceLead": "https://kinder.ir/multi-zinc/",
+        "storageFa": "در جای خشک و خنک و دور از دسترس اطفال نگهداری شود.",
+        "formFa": "شربت",
         "approvalGranted": false
       }
     },
@@ -18001,7 +19772,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:biocol-kids-ctr-orange-150",
+        "comparisonGroupFa": "مکمل تغذیه‌ای",
+        "approvalGranted": false,
+        "referenceLead": "https://genesabz.com/product/14907/biocol-kids",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ]
+      },
+      "formReportedFa": "محلول خوراکی",
+      "authorizationHolderReported": "بایوکل"
     },
     "pack:dr-browns-options-plus-narrow-120": {
       "group": "feeding_device",
@@ -18195,7 +19980,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "foreign_only",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:drasanvi-sananitos-appetite-150",
+        "comparisonGroupFa": "مکمل تغذیه‌ای",
+        "approvalGranted": false,
+        "referenceLead": "https://vademecum.drasanvi.com/producto/sananitos-crecimiento-y-apetito-150-ml-032050296",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ]
+      },
+      "formReportedFa": "مکمل مایع خوراکی",
+      "authorizationHolderReported": "دراسانوی"
     },
     "pack:bebewink-defense-strawberry-150": {
       "group": "supplement",
@@ -18759,7 +20558,21 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:artiman-sega-nose-syrup-200",
+        "comparisonGroupFa": "سرفه و علائم تنفسی",
+        "approvalGranted": false,
+        "referenceLead": "https://darukala.ir/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DA%AF%D8%A7-%D9%86%D9%88%D8%B2-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ]
+      },
+      "formReportedFa": "شربت خوراکی",
+      "authorizationHolderReported": "سلامت گستر آرتیمان"
     },
     "pack:minoo-gripe-mixture-120": {
       "group": "colic_support",
@@ -18952,7 +20765,29 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:hihealth-app-fizz-20",
+        "comparisonGroupFa": "مکمل تغذیه‌ای",
+        "approvalGranted": false,
+        "referenceLead": "https://darunex.com/wp-content/uploads/2024/11/IMG_3476.jpg",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ]
+      },
+      "formReportedFa": "قرص جوشان",
+      "authorizationHolderReported": "های‌هلث",
+      "storageReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:hihealth-app-fizz-20",
+        "referenceLead": "https://darunex.com/wp-content/uploads/2024/11/IMG_3476.jpg",
+        "storageFa": "دور از نور، رطوبت و دسترس کودکان و در دمای کمتر از ۳۰ درجهٔ سانتی‌گراد نگهداری شود.",
+        "formFa": "قرص جوشان",
+        "approvalGranted": false
+      }
     },
     "pack:simorgh-simovit-multivitamin-30": {
       "group": "supplement",
@@ -20050,7 +21885,27 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:pedicold-alborz-60",
+        "comparisonGroupFa": "سرماخوردگی ترکیبی",
+        "approvalGranted": false,
+        "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/6a37fbdadf66198075adc72b57da65c8635abef3/docs/review/care-packshot-originals/20261220-6437-6446/IMG_6439.jpeg",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ],
+        "reportedCompositionFa": "کلرفنیرامین و سودوافدرین",
+        "safetyReference": {
+          "scope": "US FDA general OTC guidance",
+          "source": "https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids",
+          "noteFa": "هشدار مصرف فرآورده‌های سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان در زیر دو سال و خطر تکرار مواد مؤثره."
+        }
+      },
+      "formReportedFa": "شربت",
+      "authorizationHolderReported": "البرز دارو"
     },
     "pack:hakim-multikim-120": {
       "group": "supplement",
@@ -20155,7 +22010,21 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:alhavi-trid3-120-white-cap",
+        "comparisonGroupFa": "شربت با ترکیب نیازمند تطبیق",
+        "approvalGranted": false,
+        "referenceLead": "https://asamdaroo.com/product/alhavi-tri-d3-120-syrup-120-ml/",
+        "sourceFields": [
+          "name",
+          "dosageFormFa",
+          "genericOrActiveFa"
+        ]
+      },
+      "formReportedFa": "شربت",
+      "authorizationHolderReported": "الحاوی"
     },
     "pack:arti-cold-kids-artiman-60": {
       "group": "supplement",
