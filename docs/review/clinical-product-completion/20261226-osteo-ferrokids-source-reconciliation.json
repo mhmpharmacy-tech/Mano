@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-26",
+  "scope": "evidence_review_only",
+  "clinicalApprovalGranted": false,
+  "records": [
+    {
+      "key": "base:eurhovital-osteo-juice",
+      "pack": "200 mL",
+      "ownerScope": "4 years and above for owner-reviewed Iranian package",
+      "sources": [
+        {
+          "url": "https://www.davacenter.com/product/eurho-vital-osteojuice-200-ml/",
+          "supports": "Iranian 200 mL listing: 4–10 years; 7.5 mL daily reported; 15 µg D3 per 7.5 mL; refrigerated after opening up to one month"
+        },
+        {
+          "url": "https://ebneyamin.ir/Store/eurho-vital-osteo-juice-200-ml/",
+          "supports": "Conflicting retailer age and volume instructions; do not apply to owner-reviewed package"
+        },
+        {
+          "url": "https://www.eurho-vital.com/produkte/eurho-vital-osteojuice/",
+          "supports": "EU comparator only; different D amount"
+        }
+      ],
+      "decision": "Preserve existing owner-scoped 4+ review and no automated dosing; verify age 11 boundary and full physical insert."
+    },
+    {
+      "key": "base:eurhovital-ferrokids",
+      "pack": "30 mL",
+      "sources": [
+        {
+          "url": "https://hakimanteb.com/products/فرو-كيدز/",
+          "supports": "License holder reports 10 mg microencapsulated iron pyrophosphate per mL; exact elemental basis and pack revision require confirmation"
+        },
+        {
+          "url": "https://hakimanteb.com/products/%D9%81%D8%B1%D9%88-%D9%83%D9%8A%D8%AF%D8%B2/",
+          "supports": "Persian product page; compare historic 15/16 mg reports separately"
+        }
+      ],
+      "decision": "Preserve #1138 historical sample reconciliation; no universal conversion or therapeutic dose."
+    }
+  ],
+  "runtimeChanges": false
+}
