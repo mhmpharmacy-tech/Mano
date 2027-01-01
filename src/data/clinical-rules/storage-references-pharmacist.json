@@ -13,15 +13,6 @@
       "scope": "foreign",
       "pharmacistReadingDate": "2026-12-31"
     },
-    "family:acetaminophen-emad": {
-      "row": 117,
-      "name": "استامینوفن عماد — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
-      "text": "در نمونهٔ خارجی هم‌ماده و هم‌شکل: حفاظت از نور و نگهداری در بسته اصلی؛ برای بستهٔ ایران، شرایط درج‌شده روی همان بسته ملاک است و دما یا مهلت اختصاصی از نمونهٔ خارجی منتقل نشده است.",
-      "sources": [
-        "https://www.medicines.org.uk/emc/product/6693/pil"
-      ],
-      "scope": "foreign"
-    },
     "family:acetaminophen-pharmachemi-rectal-125": {
       "row": 120,
       "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 125 mg، 5 عدد",
