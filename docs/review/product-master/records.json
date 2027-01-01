@@ -9625,19 +9625,49 @@
       "age": null,
       "amountsByServing": [
         [
-          "ال-آرژینین",
+          "ال آرژینین",
           "500 mg",
-          "هر 5 mL"
+          "5 mL"
         ],
         [
-          "ال-لیزین",
+          "لایزین",
           "100 mg",
-          "هر 5 mL"
+          "5 mL"
         ],
         [
-          "زینک",
+          "ویتامین A",
+          "600 IU",
+          "5 mL"
+        ],
+        [
+          "ویتامین D3",
+          "600 IU",
+          "5 mL"
+        ],
+        [
+          "زینک گلوکونات",
           "5 mg",
-          "هر 5 mL"
+          "5 mL"
+        ],
+        [
+          "ویتامین B1",
+          "1 mg",
+          "5 mL"
+        ],
+        [
+          "ویتامین B3",
+          "5 mg",
+          "5 mL"
+        ],
+        [
+          "ویتامین B6",
+          "2 mg",
+          "5 mL"
+        ],
+        [
+          "ویتامین B12",
+          "1.2 mcg",
+          "5 mL"
         ]
       ],
       "strengthReported": null,
@@ -9695,6 +9725,13 @@
         ],
         "note": "سن گزارش‌شده ۳ تا ۷ و بالای ۷ سال؛ زیر ۳ سال طبق دستور. مصرف بعد از غذا. مقدار روی نمک یا عنصر نیازمند تطبیق است.",
         "approvalGranted": false
+      },
+      "amountReview": {
+        "status": "manufacturer_page_transcription_only",
+        "sourceKey": "family:kasra-vitargin-200",
+        "referenceLead": "https://bsk.ir/products/شربت-ویتارژین/",
+        "approvalGranted": false,
+        "limitations": "Match physical pack before clinical use; no patient dose inferred."
       }
     },
     "family:apovital-calcium-saft-150": {
@@ -10463,7 +10500,17 @@
         [
           "سایمتیکون",
           "40 mg",
-          "هر 1 mL"
+          "1 mL"
+        ],
+        [
+          "روغن شوید",
+          "0.005 mL",
+          "1 mL"
+        ],
+        [
+          "روغن رازیانه",
+          "0.0007 mL",
+          "1 mL"
         ]
       ],
       "strengthReported": "سایمتیکون ۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
@@ -10491,6 +10538,13 @@
         ],
         "note": "مصرف گزارش‌شده ۱۵ دقیقه پیش از غذا؛ جدول سنی سازنده ثبت شد، نیازمند بررسی مستقل ایمنی و اثربخشی کولیک.",
         "approvalGranted": false
+      },
+      "amountReview": {
+        "status": "manufacturer_page_transcription_only",
+        "sourceKey": "family:bsk-colief-30",
+        "referenceLead": "https://bsk.ir/products/کولیف/",
+        "approvalGranted": false,
+        "limitations": "Match physical pack before clinical use; no patient dose inferred."
       }
     },
     "family:bsk-klevikids-30": {
@@ -10504,7 +10558,22 @@
         [
           "DHA",
           "40 mg",
-          "هر 1 mL"
+          "1 mL"
+        ],
+        [
+          "ویتامین A",
+          "1500 IU",
+          "1 mL"
+        ],
+        [
+          "ویتامین D3",
+          "600 IU",
+          "1 mL"
+        ],
+        [
+          "ویتامین E",
+          "10 IU",
+          "1 mL"
         ]
       ],
       "strengthReported": "DHA ۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
@@ -10537,6 +10606,13 @@
         ],
         "note": "حداقل سن از صفحه احراز نشد؛ دریافت تجمعی ویتامین‌های محلول در چربی بررسی شود.",
         "approvalGranted": false
+      },
+      "amountReview": {
+        "status": "manufacturer_page_transcription_only",
+        "sourceKey": "family:bsk-klevikids-30",
+        "referenceLead": "https://bsk.ir/products/کلوی-کیدز/",
+        "approvalGranted": false,
+        "limitations": "Match physical pack before clinical use; no patient dose inferred."
       }
     },
     "family:bsk-dear-bear-multi-60": {
