@@ -7419,7 +7419,9 @@
       "amountsByServing": [],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-11898004-review-only"
+      ],
       "percentReview": {
         "ingredientFa": "هیدروکورتیزون استات",
         "reported": "1%",
@@ -7440,7 +7442,9 @@
       "amountsByServing": [],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-11898004-review-only"
+      ],
       "percentReview": {
         "ingredientFa": "هیدروکورتیزون استات",
         "reported": "1%",
@@ -7461,7 +7465,9 @@
       "amountsByServing": [],
       "strengthReported": "۱%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-11898004-review-only"
+      ],
       "percentReview": {
         "ingredientFa": "هیدروکورتیزون استات",
         "reported": "1%",
@@ -7905,7 +7911,9 @@
       "amountsByServing": [],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-19067708-review-only"
+      ],
       "percentReview": {
         "ingredientFa": "پیمکرولیموس",
         "reported": "1%",
@@ -7926,7 +7934,9 @@
       "amountsByServing": [],
       "strengthReported": "۱%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-19067708-review-only"
+      ],
       "opening": {
         "days": 21,
         "basis": "owner_tube_reading",
@@ -7952,7 +7962,9 @@
       "amountsByServing": [],
       "strengthReported": "۱%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-19067708-review-only"
+      ],
       "opening": {
         "days": 21,
         "basis": "owner_tube_reading",
@@ -7978,7 +7990,9 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۰۳%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-11898004-review-only"
+      ],
       "percentReview": {
         "ingredientFa": "تاکرولیموس",
         "reported": "0.03%",
@@ -7999,7 +8013,9 @@
       "amountsByServing": [],
       "strengthReported": "۰٫۱%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-11898004-review-only"
+      ],
       "percentReview": {
         "ingredientFa": "تاکرولیموس",
         "reported": "0.1%",
