@@ -4090,6 +4090,17 @@
         "original": "100000 IU/mL",
         "referenceLead": "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/112",
         "approvalGranted": false
+      },
+      "sourceReview": {
+        "status": "manufacturer_page_pack_match_pending",
+        "source": "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/112",
+        "reportedFacts": {
+          "preparation": "آب جوشیده سردشده در دو مرحله تا خط نشانه؛ تکان دادن",
+          "dryStorage": "کمتر از ۳۰ درجه دور از نور",
+          "afterPreparation": "۷ روز یخچال، از یخ‌زدگی محافظت شود",
+          "limitations": "صفحه محصول غلظت و حجم ۱۲ میلی‌لیتر را به‌صراحت تأیید نمی‌کند، تطبیق بسته لازم است."
+        },
+        "approvalGranted": false
       }
     },
     "family:nystatin-emad": {
@@ -6945,7 +6956,17 @@
       ],
       "strengthReported": "۱۰۰ میکروگرم (mcg)/dose",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "sourceReview": {
+        "status": "manufacturer_page_pack_match_pending",
+        "source": "https://www.jaber-pharma.com/fa-IR/DouranPortal/5205/ModuleViewer/view/15472/8",
+        "reportedFacts": {
+          "form": "اسپری استنشاقی دهانی",
+          "storage": "کمتر از ۳۰ درجه، حفاظت از یخ‌زدگی و گرما",
+          "limitations": "تعداد دوز و قوت از این صفحه احراز نشده؛ دستور مصرف و تکنیک باید با بروشور و راهنمای معتبر بررسی شود."
+        },
+        "approvalGranted": false
+      }
     },
     "family:asmasol-arang-mdi-200": {
       "group": "medicine",
