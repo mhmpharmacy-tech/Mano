@@ -131,9 +131,9 @@
     {
       "key": "family:acetaminophen-shafa",
       "product": "استامینوفن شفا، محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر • 60 میلی‌لیتر",
-      "storageFa": null,
-      "inUseFa": null,
-      "statusFa": "نیازمند سند",
+      "storageFa": "زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "فهرست شفا در دارویاب قرص‌های استامینوفن را نشان می‌دهد. برای محلول ۶۰ میلی‌لیتری با غلظت ۱۲۰ میلی‌گرم در ۵ میلی‌لیتر برچسب پیدا نشد.",
       "sources": [
         "https://www.darooyab.ir/Pharmaceuticalcompanies/124",
@@ -142,7 +142,26 @@
       "reviewOnly": true,
       "imageEvidence": [],
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": null,
+        "inUseFa": null,
+        "statusFa": "نیازمند سند",
+        "noteFa": "فهرست شفا در دارویاب قرص‌های استامینوفن را نشان می‌دهد. برای محلول ۶۰ میلی‌لیتری با غلظت ۱۲۰ میلی‌گرم در ۵ میلی‌لیتر برچسب پیدا نشد."
+      },
+      "ownerPackageAttestation": {
+        "key": "family:acetaminophen-shafa",
+        "storageFa": "زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": true
+      },
+      "storageVerificationStatus": "owner_package_attested",
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:acetaminophen-soha",
@@ -207,9 +226,9 @@
     {
       "key": "family:novafen-children-alhavi",
       "product": "نوافن کودکان — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر • 120 میلی‌لیتر",
-      "storageFa": null,
-      "inUseFa": null,
-      "statusFa": "نیازمند سند",
+      "storageFa": "زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "دارویاب سوسپانسیون استامینوفن ۱۲۰ میلی‌گرم در ۵ میلی‌لیتر را با نام الحاوی فهرست کرده است. حجم ۱۲۰ میلی‌لیتر و شرایط نگهداری باید روی بسته بررسی شود.",
       "sources": [
         "https://www.darooyab.ir/B-1228068911/CHILDRENS-NOVAFEN-120MG-5ML-SUSP",
@@ -221,7 +240,26 @@
       "reviewOnly": true,
       "imageEvidence": [],
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": null,
+        "inUseFa": null,
+        "statusFa": "نیازمند سند",
+        "noteFa": "دارویاب سوسپانسیون استامینوفن ۱۲۰ میلی‌گرم در ۵ میلی‌لیتر را با نام الحاوی فهرست کرده است. حجم ۱۲۰ میلی‌لیتر و شرایط نگهداری باید روی بسته بررسی شود."
+      },
+      "ownerPackageAttestation": {
+        "key": "family:novafen-children-alhavi",
+        "storageFa": "زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": true
+      },
+      "storageVerificationStatus": "owner_package_attested",
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:acetaminophen-hakim",
@@ -416,9 +454,9 @@
     {
       "key": "family:ketof-behestan",
       "product": "کتوف — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 100 میلی‌لیتر • 100 میلی‌لیتر",
-      "storageFa": null,
-      "inUseFa": null,
-      "statusFa": "نیازمند سند",
+      "storageFa": "پیش از بازشدن، زیر ۲۵ درجهٔ سانتی‌گراد، در بسته‌بندی اصلی.",
+      "inUseFa": "پس از بازشدن، سه هفته در یخچال.",
+      "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "نمای جلو شربت ۱ میلی‌گرم در ۵ میلی‌لیتر و حجم ۱۰۰ میلی‌لیتر را نشان می‌دهد. تصویر کنارهٔ بستهٔ عرضه‌شده در ایران لازم است.",
       "sources": [
         "https://www.darooyab.ir/B-1228111785/KETOF-Syrup-1-mg-5-ml,100-ml",
@@ -433,7 +471,26 @@
         }
       ],
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": null,
+        "inUseFa": null,
+        "statusFa": "نیازمند سند",
+        "noteFa": "نمای جلو شربت ۱ میلی‌گرم در ۵ میلی‌لیتر و حجم ۱۰۰ میلی‌لیتر را نشان می‌دهد. تصویر کنارهٔ بستهٔ عرضه‌شده در ایران لازم است."
+      },
+      "ownerPackageAttestation": {
+        "key": "family:ketof-behestan",
+        "storageFa": "پیش از بازشدن، زیر ۲۵ درجهٔ سانتی‌گراد، در بسته‌بندی اصلی.",
+        "inUseFa": "پس از بازشدن، سه هفته در یخچال.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": true
+      },
+      "storageVerificationStatus": "owner_package_attested",
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:amoxicillin-kowsar",
@@ -523,8 +580,8 @@
       "key": "family:cefixime-tehranchemie",
       "product": "سفیکسیم — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر • 50 میلی‌لیتر",
       "storageFa": null,
-      "inUseFa": null,
-      "statusFa": "نیازمند سند",
+      "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
+      "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "دارویاب بستهٔ ۵۰ میلی‌لیتر را جداگانه ثبت کرده است. تصویر قبلی ۱۰۰ میلی‌لیتر بود. برای حجم ۵۰ میلی‌لیتر متن نگهداری پودر و سوسپانسیون پس از تهیه لازم است.",
       "sources": [
         "https://www.darooyab.ir/B-1228077135/CEFIXIME-TEHRANCHEMIE-100MG-5ML-50ML-SUSP",
@@ -534,7 +591,26 @@
       "reviewOnly": true,
       "imageEvidence": [],
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": null,
+        "inUseFa": null,
+        "statusFa": "نیازمند سند",
+        "noteFa": "دارویاب بستهٔ ۵۰ میلی‌لیتر را جداگانه ثبت کرده است. تصویر قبلی ۱۰۰ میلی‌لیتر بود. برای حجم ۵۰ میلی‌لیتر متن نگهداری پودر و سوسپانسیون پس از تهیه لازم است."
+      },
+      "ownerPackageAttestation": {
+        "key": "family:cefixime-tehranchemie",
+        "storageFa": null,
+        "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
+        "trigger": "after_reconstitution",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "storageVerificationStatus": "unopened_storage_not_confirmed",
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:afaxim-afachemi",
@@ -554,8 +630,8 @@
       "key": "family:cefixigen-behestan",
       "product": "سفکسی ژن — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 100 میلی‌لیتر • 100 میلی‌لیتر",
       "storageFa": null,
-      "inUseFa": null,
-      "statusFa": "نیازمند سند",
+      "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
+      "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "دارویاب ژنیان فارمد را سازنده معرفی می‌کند. شناسهٔ مانو به بهستان اشاره دارد. برای رفع ابهام، نام صاحب پروانه و سازنده را همراه با پنل نگهداری روی بستهٔ ۱۰۰ میلی‌لیتری بررسی کنید.",
       "sources": [
         "https://www.darooyab.ir/B-1228125096/CEFIXIGEN-100MG-5ML-100ML-SUSP",
@@ -564,7 +640,26 @@
       "reviewOnly": true,
       "imageEvidence": [],
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": null,
+        "inUseFa": null,
+        "statusFa": "نیازمند سند",
+        "noteFa": "دارویاب ژنیان فارمد را سازنده معرفی می‌کند. شناسهٔ مانو به بهستان اشاره دارد. برای رفع ابهام، نام صاحب پروانه و سازنده را همراه با پنل نگهداری روی بستهٔ ۱۰۰ میلی‌لیتری بررسی کنید."
+      },
+      "ownerPackageAttestation": {
+        "key": "family:cefixigen-behestan",
+        "storageFa": null,
+        "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
+        "trigger": "after_reconstitution",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "storageVerificationStatus": "unopened_storage_not_confirmed",
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:clavicillin-kowsar",
@@ -683,9 +778,9 @@
     {
       "key": "family:ondansetron-daroupakhsh",
       "product": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر • 60 میلی‌لیتر",
-      "storageFa": null,
-      "inUseFa": null,
-      "statusFa": "نیازمند سند",
+      "storageFa": "زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "مدخل داروپخش برای قرص ۴ میلی‌گرمی است. برای محلول ۴ میلی‌گرم در ۵ میلی‌لیتر، بطری ۶۰ میلی‌لیتری، عکس لازم است.",
       "sources": [
         "https://www.darooyab.ir/Pharmaceuticalcompanies/24",
@@ -695,7 +790,26 @@
       "reviewOnly": true,
       "imageEvidence": [],
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": null,
+        "inUseFa": null,
+        "statusFa": "نیازمند سند",
+        "noteFa": "مدخل داروپخش برای قرص ۴ میلی‌گرمی است. برای محلول ۴ میلی‌گرم در ۵ میلی‌لیتر، بطری ۶۰ میلی‌لیتری، عکس لازم است."
+      },
+      "ownerPackageAttestation": {
+        "key": "family:ondansetron-daroupakhsh",
+        "storageFa": "زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": true
+      },
+      "storageVerificationStatus": "owner_package_attested",
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:amorax-dana-125",
@@ -715,8 +829,8 @@
       "key": "family:amoxicillin-tehranchemie-125",
       "product": "آموکسی‌سیلین تهران شیمی — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر • 100 میلی‌لیتر",
       "storageFa": null,
-      "inUseFa": null,
-      "statusFa": "نیازمند سند",
+      "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
+      "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "تصویر معرفی محصول، ۱۲۵ میلی‌گرم در ۵ میلی‌لیتر و حجم نهایی ۱۰۰ میلی‌لیتر را نشان می‌دهد. متن ریز پنل کناری خوانا نیست. عکس مستقیم از بخش نگهداری قبل و بعد از تهیه لازم است.",
       "sources": [
         "https://www.darooyab.ir/B-1228054310/AMOXICILLIN-TEHRANCHEMI-125MG-5ML-100ML-POW-SUSP",
@@ -732,7 +846,26 @@
         }
       ],
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": null,
+        "inUseFa": null,
+        "statusFa": "نیازمند سند",
+        "noteFa": "تصویر معرفی محصول، ۱۲۵ میلی‌گرم در ۵ میلی‌لیتر و حجم نهایی ۱۰۰ میلی‌لیتر را نشان می‌دهد. متن ریز پنل کناری خوانا نیست. عکس مستقیم از بخش نگهداری قبل و بعد از تهیه لازم است."
+      },
+      "ownerPackageAttestation": {
+        "key": "family:amoxicillin-tehranchemie-125",
+        "storageFa": null,
+        "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
+        "trigger": "after_reconstitution",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "storageVerificationStatus": "unopened_storage_not_confirmed",
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:coamoxiclav-tehranchemie-125",
@@ -766,8 +899,8 @@
       "key": "family:coamoxiclav-shafa-125",
       "product": "کوآموکسی‌کلاو شفا — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر • 100 میلی‌لیتر",
       "storageFa": null,
-      "inUseFa": null,
-      "statusFa": "نیازمند سند",
+      "inUseFa": "پس از افزودن آب، ۷ تا ۱۰ روز در یخچال.",
+      "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "برای شفا با غلظت ۱۲۵ + ۳۱٫۲۵ میلی‌گرم در ۵ میلی‌لیتر و حجم ۱۰۰ میلی‌لیتر، تصویر اختصاصی لازم است. دستور برندهای دیگر منتقل نشد.",
       "sources": [
         "https://www.darooyab.ir/Pharmaceuticalcompanies/124",
@@ -777,7 +910,26 @@
       "reviewOnly": true,
       "imageEvidence": [],
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": null,
+        "inUseFa": null,
+        "statusFa": "نیازمند سند",
+        "noteFa": "برای شفا با غلظت ۱۲۵ + ۳۱٫۲۵ میلی‌گرم در ۵ میلی‌لیتر و حجم ۱۰۰ میلی‌لیتر، تصویر اختصاصی لازم است. دستور برندهای دیگر منتقل نشد."
+      },
+      "ownerPackageAttestation": {
+        "key": "family:coamoxiclav-shafa-125",
+        "storageFa": null,
+        "inUseFa": "پس از افزودن آب، ۷ تا ۱۰ روز در یخچال.",
+        "trigger": "after_reconstitution",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "storageVerificationStatus": "unopened_storage_not_confirmed",
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:coamoxiclav-afachemi-125",
@@ -969,9 +1121,9 @@
     {
       "key": "pack:healthimin-zinc-gluconate-120",
       "product": "شربت زینک گلوکونات هلثی‌مین • ۱۲۰ میلی‌لیتر",
-      "storageFa": null,
-      "inUseFa": null,
-      "statusFa": "نیازمند سند",
+      "storageFa": "زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "روی جعبه و بطری ۱۲۰ میلی‌لیتری دیده می‌شود. عکس پشت بطری یا کنارهٔ جعبه با متن نگهداری لازم است.",
       "sources": [
         "https://asamdaroo.com/wp-content/uploads/2024/06/Healthimin-Zinc-Gluconate-Syrup.jpg",
@@ -993,7 +1145,26 @@
         }
       ],
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": null,
+        "inUseFa": null,
+        "statusFa": "نیازمند سند",
+        "noteFa": "روی جعبه و بطری ۱۲۰ میلی‌لیتری دیده می‌شود. عکس پشت بطری یا کنارهٔ جعبه با متن نگهداری لازم است."
+      },
+      "ownerPackageAttestation": {
+        "key": "pack:healthimin-zinc-gluconate-120",
+        "storageFa": "زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": true
+      },
+      "storageVerificationStatus": "owner_package_attested",
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "pack:pelaroka-kids-120",
@@ -1853,5 +2024,10 @@
         "releaseApproved": false
       }
     ]
+  },
+  "ownerPackageAttestationReview": {
+    "confirmedOn": "2027-01-01",
+    "count": 9,
+    "scope": "Owner confirmed reading the package/leaflet. Not independent label verification or clinical/publication approval. Unopened storage for four powders was not confirmed."
   }
 }
