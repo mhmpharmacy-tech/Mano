@@ -104,15 +104,13 @@ test('detail and zoom never upgrade an image with a different or empty supplied 
   }
 });
 
-test('only three approved guide images omit their captions; provenance stays intact', () => {
-  const hidden = upgrades.entries.filter(a => packshotNotice(a.displayPath) === null);
-  assert.deepEqual(hidden.map(a => a.key).sort(), ['family:adwikid-alhavi','family:bebelac-ha-400','family:rhinop-spray-09']);
-  for (const asset of hidden) {
-    assert.ok(isReconstructedPackshot(asset.displayPath));
+test('accepted reconstructions omit warning captions while retaining provenance', () => {
+  const reconstructed = upgrades.entries.filter(a => isReconstructedPackshot(a.displayPath));
+  assert.ok(reconstructed.length >= 5);
+  for (const asset of reconstructed) {
+    assert.equal(packshotNotice(asset.displayPath), null);
     assert.equal(asset.labelTextVerified, false);
     assert.equal(asset.clinicalApprovalGranted, false);
   }
-  for (const asset of upgrades.entries.filter(a => a.key.startsWith('family:tacril-'))) {
-    assert.match(packshotNotice(asset.displayPath) ?? '', /بازسازی تصویری/);
-  }
+  assert.match(packshotNotice('/unreviewed-artwork.webp') ?? '', /بازسازی تصویری/);
 });

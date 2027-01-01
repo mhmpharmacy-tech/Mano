@@ -1,3 +1,4 @@
+import { clomazolDisplayPath } from './clomazolDisplay.ts';
 import upgrades from '../data/catalog-review/approved-packshot-upgrades.json';
 import registry from '../data/catalog-review/normalized-display-photos.json';
 type Row={sourcePath:string;sourceSha256:string;displayPath:string;displaySha256:string;displayAllowed:boolean;sourceFlags?:string[]};
@@ -51,10 +52,9 @@ export function isReconstructedPackshot(path:string):boolean {
   return upgrades.entries.some(asset => 'visualKind' in asset && asset.visualKind === 'reference_reconstruction' && asset.displayPath === path);
 }
 
-const guideKeys = new Set(['family:bebelac-ha-400', 'family:rhinop-spray-09', 'family:adwikid-alhavi']);
-export function packshotNotice(displayPath: string): string | null {
-  const match = upgrades.entries.find(asset => asset.displayPath === displayPath);
-  return match && guideKeys.has(match.key) && isReconstructedPackshot(displayPath)
+/** Owner-accepted artwork retains its provenance in the registry without a warning caption. */
+export function packshotNotice(displayPath:string):string | null {
+  return isReconstructedPackshot(displayPath) || displayPath === clomazolDisplayPath
     ? null
     : 'بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.';
 }
