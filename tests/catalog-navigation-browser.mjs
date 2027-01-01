@@ -41,7 +41,7 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     assert.ok(await familyCatalog.getByRole('searchbox').isVisible());
     assert.equal(await page.getByTestId('g6pd-active-shield-card').count(), 0);
     await page.getByRole('button', { name: /تنظیمات ایمنی فاویسم/ }).click();
-    assert.ok(await page.getByTestId('g6pd-active-shield-card').isVisible());
+    await page.getByTestId('g6pd-active-shield-card').waitFor({ state: 'visible' });
     await page.getByRole('button', { name: /تنظیمات ایمنی فاویسم/ }).click();
     await page.getByRole('button', { name: /راهنماها و ابزارهای دارویی/ }).click();
     const medicineSearch = page.getByRole('searchbox', { name: 'جست‌وجوی نام دارو' });
